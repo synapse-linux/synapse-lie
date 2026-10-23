@@ -1298,3 +1298,12 @@ complete state and overflow. Core bench identity stores a null
 `prefix_cache_bytes` for automatic requests and numeric zero for explicit off;
 samples carry the effective budget and status. Cached tokens never contribute
 to measured new-token prefill rate; full hits report no prefill rate.
+
+## Private encoded-row request-retention counters
+
+Qualification-only `lie_row_request_retention_info` copies bounded-request,
+successful-publication and bypassed-publication totals under the reader's
+existing mutex. A bounded request may hit above the bound or bypass nothing;
+the request count is not a count of useful speedups. Totals do not attribute
+hits,service time or physical I/O to a phase/context. No public metrics ABI,
+HTTP field or benchmark clock changes. Normal builds omit these private fields.

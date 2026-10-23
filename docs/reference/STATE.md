@@ -1414,3 +1414,15 @@ jobs: all64large completions per candidate process return issued credits to0,
 no clock error, and two external process/group/KFD scans pass after checked
 retirement. Numerical/output/state gates pass, but the mixed service-credit
 performance result is not admitted. The ordinary32-reader product is unchanged.
+
+## Private per-request encoded-row retention (October 23)
+
+A qualified private submit copies its publication limit into the same retained
+reader request before worker dispatch. A different submit cannot alter that
+limit. Cache lookup remains valid above the bound;only missed-row publication
+changes. Normal untagged requests retain native publication. The original
+FREE/READING/FINALIZING/READY and staging states/transitions are unchanged.
+Cancellation still retires actual issued writes before collection;stage release
+detaches its output borrow while independently owned storage drains. No global
+live-policy setter or additional thread/lock is introduced. Model-context
+selection is not yet connected by this CPU-qualified primitive.

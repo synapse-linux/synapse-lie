@@ -637,6 +637,19 @@ if(BUILD_TESTING)
   target_link_options(test-row-cache-first PRIVATE -Wl,--wrap=pread)
   add_test(NAME core-row-cache-first-diagnostic COMMAND test-row-cache-first)
   set_tests_properties(core-row-cache-first-diagnostic PROPERTIES TIMEOUT 30)
+  add_executable(test-row-request-retention
+    tools/qualification/test-row-request-retention.c src/row_reader.c src/row_stage.c)
+  target_include_directories(test-row-request-retention PRIVATE include)
+  target_compile_definitions(test-row-request-retention PRIVATE
+    LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-request-retention PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-request-retention PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-request-retention PRIVATE -Wl,--wrap=pread)
+  foreach(retention_case native bounded limits mixed cancel cached stage stage-cancel interrupted io-error)
+    add_test(NAME core-row-request-retention-${retention_case}
+      COMMAND test-row-request-retention ${retention_case})
+    set_tests_properties(core-row-request-retention-${retention_case} PROPERTIES TIMEOUT 30)
+  endforeach()
   add_executable(test-row-phase-admission
     tools/qualification/test-row-phase-admission.c src/row_reader.c)
   target_include_directories(test-row-phase-admission PRIVATE include)

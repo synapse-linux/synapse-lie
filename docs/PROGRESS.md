@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R272 per-request retention delivery CPU-qualified
+
+The private C17reader/staging API now copies a selected encoded-row publication
+limit into each accepted request. Zero is native;cache hits above the bound
+still work and every miss is read/decoded normally. Two concurrent tickets can
+carry different limits without mutating a reader-wide live policy. Existing
+key/row copies,output borrows,cancellation and checked retirement are retained.
+No new worker,lock,cache payload,math kernel or public ABI change is introduced.
+
+Ten new private-file cases plus32existing checks pass:42normal and42with
+ASan/UBSan/LeakSanitizer,explicit leak detection and no suppressions. Successful
+normal/sanitizer/object-check peaks68.0/80.125/68.5Cunder98C,nice10,GPUmasked.
+Six complete before/after object pairs match byte-for-byte:reader/stage normal
+flag0,old cold-admission variant and old service-credit variant. C++20private
+header parsing and rejection of two conflicting admission policies pass.
+
+Initial CMake configure1(missing verified-state option)and CTest8(two wrong
+new-fixture INVALID expectations for existing STALE semantics)are retained.
+Only the fixture is corrected for those assertions;the product contract stays.
+This closes request delivery,not model-layout/phase/context/cohort selection,
+actual bench/server wiring,GPUqualification,performance or normal admission.
+NormalR223unchanged,MTPpaused,no .157job or futuregrant from this CPUblock.
+[Source,contracts,all checks and remaining connection](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-REQUEST-RETENTION.md).
+
 ## 2026-10-23 — R270 complete256K comparison; retain scoped positives
 
 All three continuation walks complete128frontiers/model0/wrapper0/case-review0.

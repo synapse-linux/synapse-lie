@@ -4620,3 +4620,16 @@ copies under the existing mutex. Exclusive checked close and partial-create
 retirement retain ownership on errors; no pointer into private state escapes.
 Normal flag-zero machine bodies/relocation records match the retained source.
 Actual-model qualification and any normal admission are separate gates.
+
+## Private request-retention qualification (October 23)
+
+`row_request_retention.h` is available only with
+`LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1`. Reader/stage ABI2 and their public
+records remain unchanged. A retained submit takes a copied uint64 publication
+limit;zero is native. No pointer to a mutable policy is borrowed. The staging
+variant preserves exact key/row and checked-retirement contracts. This private
+variant rejects compilation with the older reader-wide cold-admission variant.
+Flag0 omits all added implementation fields/code. Complete before/after object
+bytes match for normal and both retained cold/service private configurations.
+This is CPU-qualified delivery,not a selected model phase/context policy.
+[Contract and remaining binding](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-REQUEST-RETENTION.md).

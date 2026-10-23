@@ -26,11 +26,20 @@
 #ifndef LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
 #define LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC 0
 #endif
+#ifndef LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+#define LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC 0
+#endif
+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC && LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+#error "Cold phase admission and per-request retention are separate qualification variants"
+#endif
 #if LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC
 #include "lie/row_service_credits.h"
 #endif
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
 #include "lie/row_phase_admission.h"
+#endif
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+#include "lie/row_request_retention.h"
 #endif
 
 _Static_assert(sizeof(off_t) >= 8, "64-bit file offsets are required");
@@ -63,6 +72,9 @@ typedef struct {
 #if LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC
     bool service_expanded;
 #endif
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    uint64_t retention_end;
+#endif
 } request;
 typedef struct {
     struct lie_row_reader *reader;
@@ -87,6 +99,9 @@ struct lie_row_reader {
 #endif
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
     lie_row_phase_admission_info admission;
+#endif
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    lie_row_request_retention_info retention;
 #endif
     pthread_mutex_t mutex;
     pthread_cond_t wake, done;
@@ -164,12 +179,12 @@ static bool cached(lie_row_reader *r, uint32_t row, float *out) {
 }
 typedef struct {
     uint64_t hits, calls, bytes;
-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
     uint64_t published, bypassed;
 #endif
 } read_counts;
 static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,
-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
                     uint64_t admit_below,
 #endif
                     read_counts *counts) {
@@ -199,7 +214,7 @@ static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,
     }
     const unsigned char *encoded = buffer + (size_t)(offset - begin);
     bool publish = r->cache_count != 0;
-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
     if (publish && admit_below && row >= admit_below) {
         publish = false;
         ++counts->bypassed;
@@ -212,7 +227,7 @@ static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,
             memcpy(r->cache + slot * r->info.row_bytes, encoded, r->info.row_bytes);
             c->row = row;
             c->valid = true;
-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
             ++counts->published;
 #endif
             atomic_flag_clear_explicit(&c->busy, memory_order_release);
@@ -295,6 +310,8 @@ static void *run(void *context) {
         uint64_t admit_below = r->admission.enabled &&
             q->count == r->admission.policy.request_rows && q->job_count >= LARGE_GATHER
                 ? r->admission.policy.row_end : 0;
+#elif LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+        const uint64_t admit_below = q->retention_end;
 #endif
 #if LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC
         bool sample_service = r->credit_info.enabled && !q->service_expanded &&
@@ -314,7 +331,7 @@ static void *run(void *context) {
         for (size_t i = 0; i < n; ++i) {
             int rc = read_one(r, jobs[i].row, q->out + (size_t)jobs[i].output * r->options.elements,
                               w->scratch,
-#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
+#if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
                               admit_below,
 #endif
                               &counts);
@@ -331,6 +348,9 @@ static void *run(void *context) {
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
         r->admission.published_rows += counts.published;
         r->admission.bypassed_rows += counts.bypassed;
+#elif LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+        r->retention.published_rows += counts.published;
+        r->retention.bypassed_rows += counts.bypassed;
 #endif
         if (error && !q->io_errno)
             q->io_errno = error;
@@ -630,15 +650,26 @@ static int compare_jobs(const void *a, const void *b) {
     uint32_t x = ((const row_job *)a)->row, y = ((const row_job *)b)->row;
     return (x > y) - (x < y);
 }
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+static lie_row_status submit_retained(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,
+    size_t capacity, lie_row_priority priority, uint64_t tag, lie_row_ticket *ticket,
+    uint64_t retention_end)
+#else
 lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,
                                      size_t capacity, lie_row_priority priority, uint64_t tag,
-                                     lie_row_ticket *ticket) {
+                                     lie_row_ticket *ticket)
+#endif
+{
     if (r && r->closing)
         return LIE_ROW_CLOSED;
     if (!r || !ticket || (unsigned)priority > LIE_ROW_PREFETCH || n > r->options.max_rows ||
         (n && (!rows || !out)) || n > SIZE_MAX / r->options.elements ||
         n * r->options.elements > capacity || n * r->options.elements > SIZE_MAX / sizeof(float))
         return LIE_ROW_INVALID;
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    if (retention_end > r->options.rows)
+        return LIE_ROW_INVALID;
+#endif
     size_t output_bytes = n * r->options.elements * sizeof(float), hash_count = 1;
     if (output_bytes > UINTPTR_MAX - (uintptr_t)out)
         return LIE_ROW_INVALID;
@@ -695,6 +726,11 @@ lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, si
                    .out = out,
                    .output_bytes = output_bytes,
                    .bytes = plan_bytes};
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    q->retention_end = retention_end;
+    if (retention_end)
+        ++r->retention.bounded_requests;
+#endif
     for (size_t i = 0; i < n; ++i) {
         size_t h = ((uint32_t)(rows[i] * UINT32_C(2654435761))) & (hash_count - 1);
         while (hash[h] && jobs[hash[h] - 1].row != rows[i])
@@ -776,6 +812,33 @@ refuse:
     pthread_mutex_unlock(&r->mutex);
     return rc;
 }
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,
+    size_t capacity, lie_row_priority priority, uint64_t tag, lie_row_ticket *ticket) {
+    return submit_retained(r, rows, n, out, capacity, priority, tag, ticket, 0);
+}
+lie_row_status lie_row_reader_submit_retained(lie_row_reader *r, const uint32_t *rows,
+    size_t n, float *out, size_t capacity, lie_row_priority priority, uint64_t tag,
+    uint64_t row_end, lie_row_ticket *ticket) {
+    return submit_retained(r, rows, n, out, capacity, priority, tag, ticket, row_end);
+}
+lie_row_status lie_row_reader_retention_limit(const lie_row_reader *r, uint64_t row_end) {
+    if (r && r->closing)
+        return LIE_ROW_CLOSED;
+    return r && row_end <= r->options.rows ? LIE_ROW_OK : LIE_ROW_INVALID;
+}
+lie_row_status lie_row_reader_retention_describe(lie_row_reader *r,
+    lie_row_request_retention_info *out) {
+    if (r && r->closing)
+        return LIE_ROW_CLOSED;
+    if (!r || !out)
+        return LIE_ROW_INVALID;
+    pthread_mutex_lock(&r->mutex);
+    *out = r->retention;
+    pthread_mutex_unlock(&r->mutex);
+    return LIE_ROW_OK;
+}
+#endif
 static lie_row_status collect(lie_row_reader *r, lie_row_ticket t, lie_row_completion *out,
                               bool wait) {
     if (r && r->closing)

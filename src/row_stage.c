@@ -6,6 +6,13 @@
 #include <string.h>
 #include <time.h>
 
+#ifndef LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+#define LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC 0
+#endif
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+#include "lie/row_request_retention.h"
+#endif
+
 typedef enum { EMPTY, READING, READY, CLAIMED, DRAINING } stage_phase;
 typedef struct {
     stage_phase phase;
@@ -101,11 +108,24 @@ lie_row_status lie_row_stage_create(const lie_row_stage_options *o, lie_row_stag
     *out = p;
     return LIE_ROW_OK;
 }
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+static lie_row_status submit_retained(lie_row_stage *p, const lie_row_stage_key *key,
+    const uint32_t *rows, size_t count, lie_row_ticket *out, uint64_t row_end)
+#else
 lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *key,
-                                    const uint32_t *rows, size_t count, lie_row_ticket *out) {
+                                    const uint32_t *rows, size_t count, lie_row_ticket *out)
+#endif
+{
     if (!p || !key_valid(key) || !rows || !count || !out || count > SIZE_MAX / sizeof(*rows) ||
         count > SIZE_MAX / sizeof(float) / p->elements)
         return LIE_ROW_INVALID;
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    if (row_end) {
+        lie_row_status valid = lie_row_reader_retention_limit(p->options.reader, row_end);
+        if (valid != LIE_ROW_OK)
+            return valid;
+    }
+#endif
     size_t ids = count * sizeof(*rows), values = count * p->elements * sizeof(float);
     if (ids > SIZE_MAX - values || ids + values > p->options.max_bytes - p->info.owned_bytes)
         return LIE_ROW_LIMIT;
@@ -134,8 +154,13 @@ lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *k
     memcpy(ids_copy, rows, ids);
     lie_row_ticket ticket;
     lie_row_status status =
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+        lie_row_reader_submit_retained(p->options.reader, ids_copy, count, buffer,
+            count * p->elements, LIE_ROW_PREFETCH, key->sequence, row_end, &ticket);
+#else
         lie_row_reader_submit(p->options.reader, ids_copy, count, buffer, count * p->elements,
                               LIE_ROW_PREFETCH, key->sequence, &ticket);
+#endif
     if (status != LIE_ROW_OK) {
         free(ids_copy);
         free(buffer);
@@ -156,6 +181,16 @@ lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *k
     *out = ticket;
     return LIE_ROW_OK;
 }
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *key,
+    const uint32_t *rows, size_t count, lie_row_ticket *out) {
+    return submit_retained(p, key, rows, count, out, 0);
+}
+lie_row_status lie_row_stage_submit_retained(lie_row_stage *p, const lie_row_stage_key *key,
+    const uint32_t *rows, size_t count, uint64_t row_end, lie_row_ticket *out) {
+    return submit_retained(p, key, rows, count, out, row_end);
+}
+#endif
 static lie_row_status collect(lie_row_stage *p, stage_slot *s, bool wait) {
     if (s->phase != READING && s->phase != DRAINING)
         return s->status;
