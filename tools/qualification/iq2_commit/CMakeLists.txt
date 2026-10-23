@@ -27,7 +27,8 @@ if(DEFINED LIE_ROUTED_OBJECT)
     COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
   add_executable(lie-iq2-commit-qualify ../iq2-halfwave-gpu.cpp
     $<TARGET_OBJECTS:lie-iq2-commit-kernel>
-    "${LIE_ROUTED_OBJECT}" "${LIE_ROOT}/src/models/qwen_routed.c")
+    "${LIE_ROUTED_OBJECT}" "${LIE_ROOT}/src/models/qwen_routed.c"
+    "${LIE_ROOT}/src/models/qwen_iq2_commit.c")
   target_compile_definitions(lie-iq2-commit-qualify PRIVATE LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1)
   target_include_directories(lie-iq2-commit-qualify PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/tools/qualification")
   target_link_libraries(lie-iq2-commit-qualify PRIVATE ZLIB::ZLIB)
@@ -42,7 +43,8 @@ foreach(mode IN ITEMS normal sanitized)
       set(test_source "${LIE_ROOT}/tests/test_qwen_routed_plan.cpp")
     endif()
     set(test_name "iq2-commit-${kind}-${mode}")
-    add_executable(${test_name} ${test_source} "${LIE_ROOT}/src/models/qwen_routed.c")
+    add_executable(${test_name} ${test_source} "${LIE_ROOT}/src/models/qwen_routed.c"
+      "${LIE_ROOT}/src/models/qwen_iq2_commit.c")
     target_include_directories(${test_name} PRIVATE "${LIE_ROOT}/include")
     if(mode STREQUAL "sanitized")
       target_compile_options(${test_name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
@@ -50,4 +52,18 @@ foreach(mode IN ITEMS normal sanitized)
     endif()
     add_test(NAME ${test_name} COMMAND ${test_name})
   endforeach()
+endforeach()
+add_test(NAME iq2-commit-model-recipe COMMAND ${CMAKE_COMMAND}
+  -DREPOSITORY=${LIE_ROOT} -DHC_MOE_SIGNATURE=native
+  -P "${LIE_ROOT}/tests/qwen_iq2_commit_recipe.cmake")
+foreach(mode IN ITEMS normal sanitized)
+  set(test_name "iq2-commit-model-policy-${mode}")
+  add_executable(${test_name} "${LIE_ROOT}/tests/test_qwen_iq2_commit.c"
+    "${LIE_ROOT}/src/models/qwen_routed.c" "${LIE_ROOT}/src/models/qwen_iq2_commit.c")
+  target_include_directories(${test_name} PRIVATE "${LIE_ROOT}/include")
+  if(mode STREQUAL "sanitized")
+    target_compile_options(${test_name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(${test_name} PRIVATE -fsanitize=address,undefined)
+  endif()
+  add_test(NAME ${test_name} COMMAND ${test_name})
 endforeach()

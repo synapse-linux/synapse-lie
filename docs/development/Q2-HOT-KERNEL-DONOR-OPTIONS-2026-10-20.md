@@ -1462,7 +1462,13 @@ No GPU result, model selector or normal promotion is inferred.
 R251 component positive: uniform5.670134to5.448245ms(-3.9133%),skew4.979402to
 4.779745ms(-4.0097%),6/6favorable each.30complete pairs/960FP64witnesses/
 3changed-inputgraphs/110refusals,22hashes,exact CPUreplay/external closure pass.
-- [ ] Connect exact BN128body to shared C17ordinary C1PP2048 caller; verify
-  actual launches/fallbacks and matched historical PP2048/TG128 through128K
-  plus ordinaryAR before automatic normal admission. R223 unchanged meanwhile.
+- [x] R252 connects the exact BN128body to one shared C17ordinary C1PP2048
+  caller and compiles both bench/server. Three normal and three sanitizer CPU
+  checks plus actual source-recipe isolation pass. All1237native device occurrences
+  remain identical; the sole new body/metadata match the R251qualified object.
+  Initial private batch-consumer link failure is retained and fixed by compiling
+  that real header dependency. No legacy wrapper or arithmetic change.
+- [ ] Verify actual original-model launches/fallbacks and matched historical
+  PP2048/TG128 through128K plus ordinaryAR before automatic normal admission.
+  R223 stays selected; R252 is opt-in internal qualification, not a speed claim.
 [Full scope/samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT.md).

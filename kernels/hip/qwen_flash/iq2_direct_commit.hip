@@ -3,7 +3,7 @@
 // Original group-owned compact store from the preserved Gufo-derived producer;
 // see experiments/q2-iq2-slice-commit-control.inc and third_party/gufo-NOTICE.
 #include "lie/hip_qwen_routed.h"
-#include "iq2-commit-probe.h"
+#include "lie/qwen_iq2_commit.h"
 #if !defined(LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC) || !LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC
 #error "This instance is an opt-in synthetic qualification capability"
 #endif
@@ -14,10 +14,8 @@
 #undef LIE_QWEN_ROUTED_TEMPLATE_ONLY
 extern "C" bool lie_hip_qwen_routed_iq2_direct_commit(
     const lie_qwen_routed_request *r, const lie_qwen_routed_bindings *b, void *opaque) {
-    if (!lie_iq2_commit_bindings_valid(r, b))
-        return false;
     lie_qwen_routed_plan p;
-    if (!lie_qwen_routed_plan_make(r, &p))
+    if (!lie_qwen_iq2_commit_plan(r, b, &p))
         return false;
     using namespace lie::qwen_hip::routed;
     hipLaunchKernelGGL(

@@ -245,3 +245,12 @@ list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_indexer_pair.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_indexer_pair.h
   src/models/qwen_indexer_pair.c kernels/hip/qwen_flash/indexer_query_pair.hip
   adapters/gufo-state/qwen-indexer-pair-candidate-edits.json)
+
+# Component-qualified original IQ2 producer: shared host policy, private selector
+# remains off until original-model launch/throughput qualification.
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_iq2_commit.c)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_iq2_commit.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_iq2_commit.h
+  src/models/qwen_iq2_commit.c kernels/hip/qwen_flash/iq2_direct_commit.hip
+  adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json
+  third_party/gufo/qwen-iq2-direct-commit.json)

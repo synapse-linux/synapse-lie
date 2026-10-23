@@ -198,6 +198,25 @@ option(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC
   "Build the internal qualified-component HC publication comparison" OFF)
 option(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC
   "Build the internal exact HC normalized-view model comparison" OFF)
+option(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC
+  "Build the internal exact IQ2 direct-group commit comparison" OFF)
+if(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "IQ2 commit comparison requires optimized gfx1151")
+  endif()
+  target_sources(gufo_qwen38_flash_next PRIVATE
+    "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_direct_commit.hip")
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_direct_commit.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1")
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_direct_commit.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS
+    -O3 -ffast-math -fno-finite-math-only)
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC=1")
+endif()
 option(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC
   "Build the internal context-selected exact indexer model comparison" OFF)
 if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC)

@@ -1,0 +1,52 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Shared ordinary C1PP2048 original IQ2 BN128 component-to-model qualifier. Keep BN64/decode/MTP/batch/predictor/vision/steering native. Numerical body R251exact and faster; model admission pending.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_attention.h\"",
+      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/qwen_iq2_commit.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool MatrixRows(std::uint32_t rows) {",
+      "new": "bool Iq2DirectCommitEnabled() {\n#if defined(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC\n  static const bool enabled=[] {\n    const char* value=std::getenv(\"LIE_DIAG_IQ2_DIRECT_COMMIT\");\n    return value && std::strcmp(value,\"1\")==0;\n  }();\n  return enabled;\n#else\n  return false;\n#endif\n}\nbool MatrixRows(std::uint32_t rows) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                   bool last_only) const {",
+      "new": "                   bool last_only, bool ordinary_iq2_prefill) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool Moe(const DeviceLayer& l, const float* x, float* out,\n           std::uint32_t n_tokens, std::string* error_msg,\n           bool last_only = false) const;",
+      "new": "  bool Moe(const DeviceLayer& l, const float* x, float* out,\n           std::uint32_t n_tokens, std::string* error_msg,\n           bool last_only = false, bool ordinary_iq2_prefill = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  return MoeExperts(l, x, out, n_tokens, error_msg);",
+      "new": "  return MoeExperts(l, x, out, n_tokens, error_msg, false, false,\n                    ordinary_iq2_prefill);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          bool down_ready) const {",
+      "new": "                          bool down_ready, bool ordinary_iq2_prefill) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                  bool gated_ready = false, bool down_ready = false) const;",
+      "new": "                  bool gated_ready = false, bool down_ready = false,\n                  bool ordinary_iq2_prefill = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    } else if (!Moe(l, s_.mixed, s_.block_out, n, error_msg)) {",
+      "new": "    } else if (!Moe(l, s_.mixed, s_.block_out, n, error_msg, false,\n                   prefill_phase && !session.mtp_enabled_ && !speculative &&\n                   !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n                   session.VisionLayout().PrefixLength()==0)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      return RoutedGatedIQ2Gemm(l.ffn_gate_exps.data, l.ffn_up_exps.data,\n                                static_cast<const __half*>(s_.x_half),",
+      "new": "#if defined(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC\n      const lie_qwen_routed_request request{\n          LIE_QWEN_ROUTED_IQ2_PAIR,16,rows,count,c.expert_ff,c.hidden_size,false};\n      const lie_qwen_iq2_commit_request choice{\n          request,n_tokens,c.num_experts,used,\n          Iq2DirectCommitEnabled(),true,ordinary_iq2_prefill};\n      if (lie_qwen_iq2_commit_select(&choice)) {\n        const lie_qwen_routed_bindings binding{\n            l.ffn_gate_exps.data,l.ffn_up_exps.data,s_.x_half,nullptr,nullptr,\n            s_.routed_tiles+offset,s_.routed_bounds,s_.rows_token,s_.rows_slot,\n            s_.gate_e,nullptr};\n        // Accepted producer failure is sticky; never retry the native producer.\n        return lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_);\n      }\n#endif\n      return RoutedGatedIQ2Gemm(l.ffn_gate_exps.data, l.ffn_up_exps.data,\n                                static_cast<const __half*>(s_.x_half),"
+    }
+  ]
+}

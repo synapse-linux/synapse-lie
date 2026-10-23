@@ -11,7 +11,7 @@
   "candidate": "kernels/hip/qwen_flash/iq2_direct_commit.hip",
   "private_template_flag": "Fixed-bounds body renamed RoutedIq2DirectCommitKernel in standalone translation unit; no new normal template argument.",
   "compiled_gate": "LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1,standalone gfx1151 qualifier only",
-  "C17_eligibility": "Private lie_iq2_commit_bindings_valid with original shared planner/binding validators",
+  "C17_eligibility": "Shared lie_qwen_iq2_commit_plan for numerical binding, lie_qwen_iq2_commit_select for actual ordinary2048row phase/format scope; same owner for bench/server.",
   "default_enabled": false,
   "model_selector": false,
   "GPU_qualified": true,
@@ -36,5 +36,8 @@
   "measured_component_latency_delta_pct": {
     "6": -3.9133015301819785,
     "7": -4.00965960331543
-  }
+  },
+  "shared_model_build": "docs/development/validation/qwen-iq2-direct-commit-model-build-2026-10-23.json",
+  "shared_model_implementation": true,
+  "actual_model_launch_verified": false
 }

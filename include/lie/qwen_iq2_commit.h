@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_IQ2_COMMIT_H
+#define LIE_QWEN_IQ2_COMMIT_H
+#include "lie/qwen_routed.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Internal component-to-model qualifier. Phase/session semantics are supplied
+ * by the shared executor; dimensions alone cannot identify ordinary prefill. */
+typedef struct {
+    lie_qwen_routed_request routed;
+    uint32_t tokens, experts, used;
+    bool enabled, qualified_target, ordinary_prefill;
+} lie_qwen_iq2_commit_request;
+bool lie_qwen_iq2_commit_select(const lie_qwen_iq2_commit_request *);
+/* Borrowed original buffers and stream. No allocation/wait/transfer of lifetime.
+ * Refusal submits no work and leaves the plan unchanged. Once accepted, an
+ * execution failure must never retry a different producer. */
+bool lie_qwen_iq2_commit_plan(const lie_qwen_routed_request *,
+                             const lie_qwen_routed_bindings *, lie_qwen_routed_plan *);
+bool lie_hip_qwen_routed_iq2_direct_commit(const lie_qwen_routed_request *,
+                                         const lie_qwen_routed_bindings *, void *stream);
+#ifdef __cplusplus
+}
+#endif
+#endif

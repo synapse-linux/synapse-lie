@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — IQ2 component wired to shared C17 model qualifier
+
+R252 centralizes the exact numerical binding and ordinaryPP2048 selector in C17.
+The shared executor carries real session semantics through Moe/MoeExperts;
+BN64/decode/MTP/batch/draft/catchup/vision/steering stay native. Accepted producer
+failure never retries another producer. Both bench/server link the identical
+module:all1237native function occurrences/body/ABI/resources remain unchanged,
+plus one exact R251qualified candidate. Three normal and three ASan/UBSan/LSan
+checks plus the actual source-composition recipe pass. The initial build-before-
+composition refusal and stale batch-consumer link failure remain; the actual
+batch.cpp header consumer is rebuilt without source/math change or ABI shims.
+No model GPU launch,PP/TG,quality or normal promotion is claimed. Next actual
+original-model tracing and matched PP2048/TG128 through128K with ARguards.
+NormalR223 unchanged,MTPpaused; no owned GPUjob/waiter/reservation/future grant.
+[Shared build/contract](development/validation/qwen-iq2-direct-commit-model-build-2026-10-23.json).
+
+
 ## 2026-10-23 — IQ2 direct-group commit GPU component positive
 
 R251 passes30complete F32pairs,960FP64witnesses,3changed-input graphs,110refusals.
