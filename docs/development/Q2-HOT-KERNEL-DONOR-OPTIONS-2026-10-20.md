@@ -1481,3 +1481,13 @@ match frozen fullbytes. Target137.369668to134.296071ms(-2.237%),other kernels
 not a throughput claim. The two fullwarmups/fourABBA128Kwalks are active;
 model performance/default admission remains unchecked.
 [Actual launch/loaded-image checkpoint](validation/qwen-iq2-direct-commit-model-launch-2026-10-23.json).
+
+R254read-only intake keeps BN64separate from the admitted-component BN128scope.
+The actual selected narrow body has1005instructions,104VGPR/26SGPR/17536LDS,
+16WMMA/8ds_bpermute/zero scratch; wide1686/150/34/25728,32WMMA/8ds_bpermute.
+Its64-token tile descriptor, multi-tile97/129expert cases and invalid-width
+refusals need their own qualifier. Existing BN128numerics or timing cannot admit
+it. This is a priced conditional follow-up inside P02, not another family,
+implementation, performance result or GPU window. R253128K comparison remains
+the only active numerical work and normalR223 remains selected.
+[Selected-entry/resource intake](validation/qwen-iq2-narrow-intake-2026-10-23.json).
