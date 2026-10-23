@@ -29,10 +29,49 @@ it is not a prohibition on preparing or admitting a later window. Likewise,
 or reservation for another run. It does not revoke the owner's standing test
 authorization. Actual admission always requires the fresh checks above.
 
-The next prepared comparison is R280, frozen plan SHA256
-`c7254df7c7a0a67efab3bf4b64add5e3e5fd2651354db383389e87f664291de9`.
-Its scope, binaries, runtime checks and limits are unchanged. This document
-correction is not a claim that execution review or GPU admission has passed.
+The prepared retry is R282, frozen plan SHA256
+`69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`.
+R280 passed ordinary execution review after this clarification, then failed
+input validation and closed. R282 still needs its own runtime admission.
+
+## October 24 — R282 input correction frozen; no admission yet
+
+Only `lie-q2-row-capacity-envelope-model128k-20261024-r282`, plan
+`69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`.
+This preserves all R280 executable inputs, eight cases, PP2048/chunk2048/TG128,
+C1 AR, 128K main walks and historical 8K guards, limits and closure functions.
+The staged corpus is now the exact first 131072 IDs of the original 262144-ID
+file, so the whole supplied array fits capacity131201. All 64 main physical
+prefixes and all four guard prefixes are identical to the originally planned
+inputs; no benchmark implementation or numerical module changes.
+
+Predecessor R280 strong
+`ae6cede1d34becb60eea83c3d29af772de845230458276b026079491db65e8af`,
+release `a72452f5f1114ba7355c0c16c4f1c10a4ea7db888b0cfa0b475af88e9edd361c`.
+Read-only registry SHA256
+`910193dedd105b9c6ccf0df993e1eba9f4d99388b098e376da87cc2adb98b24f`
+matches that release; KFD is empty and boot/model metadata match. These checks
+must repeat at admission. Full command1500s, guard300s, whole10500s, CPU100C;
+the existing owner waivers and all live checks above apply. No new job or
+reservation is claimed from freezing this plan.
+
+## October 24 — R280 admitted, input validation failed, external closure passed
+
+Ordinary automatic execution review accepted the direct launcher after the
+owner-requested wording correction. R280 was admitted at
+`2026-10-23T22:28:19.562733Z`, supervisor43680/start19566793; both masked
+build-info checks passed. The first control warmup exited2 after0.064s with
+`Invalid core benchmark arguments`; no inference result was produced.
+The CLI rejected the 262144-token file against capacity131201/TG128 before
+model initialization. Subsequent cases and the independent model reviewer
+were not run. Actual launcher/driver exit1 is retained.
+
+All25 collected artifact hashes verify. Strong
+`ae6cede1d34becb60eea83c3d29af772de845230458276b026079491db65e8af`,
+release `a72452f5f1114ba7355c0c16c4f1c10a4ea7db888b0cfa0b475af88e9edd361c`
+at `2026-10-23T22:28:20.570669Z`. Two external scans find no owned PID/group or
+KFD client; boot, model metadata and registry receipts match. No owned GPU
+work remains. This failure does not establish a performance regression.
 
 ## October24 — historical R280 execution rejections before clarification
 

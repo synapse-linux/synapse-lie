@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — approval block cleared; R280 failure isolated and R282 prepared
+
+Commit175c3b718 clarified the historical coordination wording at the owner's
+request. The same direct R280 launcher then passed automatic execution review
+and live admission. Its first warmup exited2 before model initialization:
+the unchanged CLI validates the entire supplied corpus against context minus
+TG, and the 262144-token file does not fit capacity131201/TG128. Build-info
+preflights did not exercise that input validation. The runner stopped, strongly
+closed and released; all25 hashes and the external two scans pass. There is
+no new throughput measurement. The original failure and approval records stay
+retained.
+
+R282 supplies the exact original first131072 IDs, preserving every physical
+prefix used by the comparison. All executable stage inputs are byte-identical
+to R280. Both actual saved binaries reproduce the oversized-input rejection
+and accept the corrected-prefix and historical-guard arguments in six local
+GPU-masked checks with an absent model. The eight-case CPU reviewer and43
+negative controls pass;57 scope/staging controls and both masked preflights
+pass. Unchanged keeper/driver qualification is reused by exact source hash.
+CPU peaks89.75/95.25/90.625C remain below98C; these are not GPU results.
+
+The frozen R282 plan is
+`69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`.
+It retains the six full128K walks (two warmups plus ABBA), two8K guards,
+PP2048/TG128/C1AR, runtime limits and original-model comparison requirements.
+Normal selection and R02.scope4 remain open; MTP remains paused.
+
 ## 2026-10-24 — owner-authorized coordination wording correction
 
 The original session records confirm three automatic rejections of the R280

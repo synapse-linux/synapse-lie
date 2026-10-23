@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Prospective automatic encoded-row admission by capacity
 
+Current attempt status, October24: R280 passed execution review and admission,
+but its first warmup exited2 before model initialization because the supplied
+262144-ID file exceeded capacity131201 minus TG128. All25 artifact hashes and
+strong/release/external closure checks pass. No throughput result exists for
+R280. The failure and all frozen inputs remain intact.
+
+R282 plan `69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`
+changes the staged input to the exact original first131072 IDs. All main/guard
+physical prefixes and all executable stage inputs are unchanged. Actual saved
+binary parser checks now cover this input/capacity combination with GPUs masked
+and no model; the CPU reviewer and staging checks also pass. R282 is frozen,
+not yet an inference or performance result.
+
 R279 implements the next existing R02.scope4 candidate in the shared C17 model
 owner. Source, CPU contracts and actual bench/server link selection are
 qualified. Original-model selection, speed and normal admission remain open.
