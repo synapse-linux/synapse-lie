@@ -1,0 +1,107 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Phase-aware encoded-row cache admission: CPU-qualified candidate
+
+R268 implements a distinct R02 retention rule. It keeps the existing cache size,
+pool size, reads, original encoded BF16 bits and decoding. Only a matching large
+prefill gather suppresses publication of newly read3gram rows into the cache.
+Every row may still hit an existing cache entry. Small ordinary-AR requests and
+nonmatching work continue admitting all row IDs. No production default changes.
+
+This follows the [actual256K critical-path attribution](PREFILL-PREPARED-256K.md):
+98.345/98.938%of observed GPU gaps overlap the actual reader wait,whereas the
+20MiB CPU copy/DMA each take about1ms. R268 targets only repeated encoded-row
+work and cache pollution. It cannot remove first reads or every decompression/
+outside-callback wait,and is not sufficient by itself to reach the overall target.
+
+## One changed axis
+
+The exact original metadata places eight2gram heads below row160000374 and
+eight3gram heads above it in the320001536-row BF16/160table. Prior history
+evidence finds most repeated prompt rows in2gram heads,while sorted replacement
+leaves much of the native cache occupied by3gram heads. The prior larger-cache
+experiment changed capacity and ownership; this candidate does neither.
+
+The C17 cold-only policy is copied under the existing reader mutex before any
+submission. It matches original32768-row requests only when at least1024unique
+jobs use the native large-gather route. A worker snapshots the effective row
+limit under that mutex. Missed rows above the limit are still read and decoded
+normally; only their encoded-cache publication is skipped. No extra lock,
+thread,buffer,read reorder,scheduler or numerical kernel is introduced. The
+existing cache's nonblocking per-entry ownership and reactive retirement remain.
+
+The private constructor selector restricts the hypothesis to the frozen original
+BF16/160buffered geometry,three tickets,automatic pool and native8MiBbudget/
+64MiBquota. Other formats,shapes and explicit resource choices preserve their
+route. The diagnostic0/1choice is latched at cold creation,not polled in the hot
+path. No model-specific policy becomes a global default or public CLI setting.
+
+## Exact256K address simulation, not runtime timing
+
+The saved physical IDs and all128committed ARanchors per point generate exact
+current C17 row vectors,independently checked with Python at all128depths. The
+first64depth hash also matches the retained128K census. Both simulated policies
+use16384slots/5MiBencoded payload; the8MiBrequested budget's native power-of-two
+rounding remains unchanged. No future input or model payload is read.
+
+|Serial address metric,all128depths|Native|Phase-aware candidate|Change|
+|---|---:|---:|---:|
+|Prefill row misses|4,080,624|4,051,571|-0.712%|
+|Prefill encoded publications|4,080,624|1,957,071|-52.040%|
+|Ordinary-AR row misses|65,052|59,716|-8.203%|
+|Encoded payload bytes|5,242,880|5,242,880|unchanged|
+
+These are serial address/admission counts,not measured live cache hits,physical
+I/O or a speed prediction. Real32worker completion and busy-slot skips can differ.
+The first cold prefill has zero hits under either policy; its candidate AR has
+three additional simulated misses. That loss remains in the full table. A small
+expected saving is not rejected by a minimum-gain threshold,but still requires
+actual timing and guard qualification.
+[All256policy/depth cells](ROW-PHASE-ADMISSION-256K-ADDRESS-MODEL.csv).
+
+## Implemented and CPU-qualified
+
+The private policy lives in C17row_reader,shared by the model clients. Normal
+builds compile the diagnostic flag to0: before/after machine instructions and
+relocations are identical,and no new private symbol exists in that object.
+The normal public reader ABI remains2. The private constructor's owned bytes
+are5,703,976for both OFF/ON; the additional policy/counters are40bytes compared
+with the retained original constructor. No extra encoded payload is allocated.
+
+All32focused CTests pass normally and with ASan/UBSan/LeakSanitizer. They include
+eleven direct policy cases plus the actual constructor binding and existing
+reader,checked-retirement,cache-first and service-credit contracts. Private
+files verify complete output bits and guard regions,colliding low/high keys,
+high-row cache lookups,small-request admission,other shapes,duplicate/tail
+planning,PREFETCH/DEMAND,concurrent workers,cold-only refusal after completion
+or cancellation,quota/zero-cache refusal,short reads,EINTR and I/O errors.
+The constructor fixture uses a sparse address space with only a small written
+row; it does not allocate,copy or scan a102GBmodel. All files/threads are owned.
+
+Both bench and server private clients link successfully. R223bench is first
+reconstructed byte-identically. Only row_reader.c.o changes in the reached
+provider and standalone reader archives; all other members and original link
+inputs remain unchanged. Actual NgramTable callsites reach the selector,which
+calls the C17configure function. The complete HIP fatbin remains byte-identical
+to R223 in both clients. Masked build-info/help exits0prove only linkage/CLI;
+they are not original-model serving,numerical GPU or performance evidence.
+
+## Remaining model and normal-product gate
+
+The next comparison needs one fresh frozen plan and live ownership checks:
+two predeclared full process warmups followed by four original-model C1 AR
+ABBA walks at PP2048/chunk2048/TG128through256K,identical physical IDs,YARN2,
+RAM0/liveOFF/SSD0 and exact carried-prefix snapshots. Use the same private
+binary with0/1policy to isolate admission,stop at the first failed command,
+record actual policy,counters,owned memory and all native output vectors.
+Keep every slow point,first-cold cost and both signs of PP/AR change.
+
+The private OFF client is an experimental control,not a replacement historical
+reference. Normal-product promotion still needs comparison against retained
+R223and the shared automatic model-owner policy. No phase/context is admitted
+from this address simulation. No new GPU plan is frozen or admitted yet.
+All16families and the PP/ordinary-AR targets remain open;MTP stays paused.
+
+[Portable census,full checks,actual callsites,build inputs and qualified C17source](../../../../../development/validation/qwen-row-phase-admission-cpu-2026-10-23.json).
+Raw local evidence:`evidence/q2-ar-prefill-recovery-20261019/r268-row-phase-admission/`.
+No remote model/GPU work,build,installation,tuning,foreign cleanup or future grant
+occurs in this CPU block. Standing original-FD/GLM-off waivers remain unchanged.

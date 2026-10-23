@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Phase-aware encoded-row admission](ROW-PHASE-ADMISSION.md): a private C17
+same-capacity retention candidate with32normal/32sanitizer checks,actual
+bench/server callsites and identical whole GPU modules. Full256K address
+counts improve; model timing and normal admission remain unmeasured.
+
 [Actual prepared-prefill attribution through256K](PREFILL-PREPARED-256K.md):
 two complete PP2048/TG128 walks,256exact-output frames,16selected device
 profiles and56verified hashes. Reader waits overlap98.345/98.938%of observed

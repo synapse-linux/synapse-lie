@@ -637,6 +637,32 @@ if(BUILD_TESTING)
   target_link_options(test-row-cache-first PRIVATE -Wl,--wrap=pread)
   add_test(NAME core-row-cache-first-diagnostic COMMAND test-row-cache-first)
   set_tests_properties(core-row-cache-first-diagnostic PROPERTIES TIMEOUT 30)
+  add_executable(test-row-phase-admission
+    tools/qualification/test-row-phase-admission.c src/row_reader.c)
+  target_include_directories(test-row-phase-admission PRIVATE include)
+  target_compile_definitions(test-row-phase-admission PRIVATE
+    LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-phase-admission PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-phase-admission PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-phase-admission PRIVATE -Wl,--wrap=pread)
+  foreach(admission_case native phase prefetch concurrent cached-high other-shape
+      duplicates limits cancel short-interrupted io-error)
+    add_test(NAME core-row-phase-admission-${admission_case}
+      COMMAND test-row-phase-admission ${admission_case})
+    set_tests_properties(core-row-phase-admission-${admission_case} PROPERTIES TIMEOUT 30)
+  endforeach()
+  add_executable(test-row-phase-admission-probe
+    tools/qualification/test-row-phase-admission-probe.c
+    tools/qualification/row-phase-admission-probe.c src/row_reader.c)
+  target_include_directories(test-row-phase-admission-probe PRIVATE include)
+  target_compile_definitions(test-row-phase-admission-probe PRIVATE
+    LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-phase-admission-probe PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-phase-admission-probe PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-phase-admission-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close)
+  add_test(NAME core-row-phase-admission-probe COMMAND test-row-phase-admission-probe)
+  set_tests_properties(core-row-phase-admission-probe PROPERTIES TIMEOUT 30)
   # The link-only observer is never part of a production library or client.
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
   add_executable(test-row-residency-probe tools/qualification/test-row-residency-probe.c

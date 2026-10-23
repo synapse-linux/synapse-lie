@@ -81,6 +81,13 @@ pass. A frozen reviewer priority-label mistake remains exit1; a separate
 read-only corrected CPU replay passes without rerunning inference or changing
 the saved evidence. This is diagnostic attribution, not a new throughput
 reference or normal-default promotion.
+The [phase-aware encoded-row cache candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PHASE-ADMISSION.md)
+is now implemented privately in the shared C17 reader,at unchanged cache/pool
+size. Its large-prefill admission preserves the more reusable2gram head range,
+while small decode requests and all cache lookups retain their behavior.
+Both clients link with identical whole GPU modules;32normal and32sanitizer
+checks pass. The full256K address simulation predicts fewer row misses,not
+measured speed. Original-model timing and normal-policy admission remain open.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

@@ -1,5 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — phase-aware encoded-row cache admission implemented privately
+
+R268 implements one new R02axis at native16Kcache slots/5MiBpayload,not another
+capacity increase or reader-pool change. Matching32768-row large gathers may
+look up all rows,but publish newly read rows only in the original2gram head
+range. Small ordinaryAR and nonmatching shapes admit normally. Values remain
+the original encoded BF16bytes and exact native F32preparation. Policy is
+latched cold under the existing mutex and cannot change after any submission.
+
+An exact C17/independent Python address census uses all128physical frontiers
+through256K and all128ARanchors each. Serial PPmisses4,080,624to4,051,571
+(-0.712%);encoded publications4,080,624to1,957,071(-52.040%);ARmisses65,052to
+59,716(-8.203%). These are address simulations,not live cache/timing results.
+First-cold PPmisses remain identical; three extra first-point ARmisses remain
+in the table. No minimum-gain veto and no predicted t/s claim.
+
+All32focused CTests pass normally and with ASan/UBSan/LSan. Complete private
+output bits/guards,collisions,all-ID lookup,small/high-row admission,duplicate/
+other shapes,concurrent readers,priority,cold-only refusal,cancellation,quota,
+short read,EINTR,error and existing lifetime/service-credit contracts pass.
+No original model is read. The original-size constructor binding uses a
+private sparse address space,not a102GBallocation or scan.
+
+R223bench is reconstructed byte-identically before private linking. Only the
+reached row_reader.c.o changes in provider/standalone archives; other members
+and all original link inputs remain intact. Both bench/server actual NgramTable
+calls reach the selector and C17policy. Complete HIP modules remain identical.
+Normal flag0instructions/relocations and ABI2are unchanged. Private control/
+candidate each own5,703,976bytes at cold creation,40bytes above retained native
+for policy/counters; no extra encoded row storage or worker is allocated.
+
+Actual model selection,matched PP2048/TG128warmups/ABBA through256K and ordinary
+ARguards are pending. No GPU window is frozen/admitted in this CPU block.
+NormalR223remains selected,MTPpaused;all16families/overalltargetsremainopen.
+[Source,callsite/build/bit/lifetime evidence and model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PHASE-ADMISSION.md).
+
 ## 2026-10-23 — actual 256K prepared-prefill attribution completed
 
 R267 completes both original-Qwen Q2 C1 AR walks through256K:128frontiers
