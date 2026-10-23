@@ -11035,3 +11035,32 @@ exact registry/boot/model metadata match. Observed CPU/GPU38.125/37C. Standing
 FD/GLM-off waivers entail no held/released/reacquired lock claim. No owned job,
 waiter,reservation or future grant remains. R267model observers were relinked
 locally GPU-masked only; no following model window is frozen or admitted.
+
+
+## October23 — R267 same-history prepared-prefill attribution through256K
+
+Frozen label`lie-q2-prefill-boundary-model256k-20261023-r267`,plan SHA256
+`ebf57a89773370b379d5838f6699bd38bc3cf38ff23b956e803bed1b4029a667`.
+Read-only exact R266 strong/release/registry,emptyKFD,boot/originalmodelstat,
+installedprofiler/ROCtx andmemory checks pass and repeat beforestage. Standing
+original-five-FD/GLMoff waivers apply:leases=[],owner-waived-five-fds,no lock
+ownership/releaseclaim orfuturegrant.
+
+Two originalQwenQ2 C1AR corpus-walk-core walks at128frontiers2K..256K,
+PP2048/chunk2048/TG128/ctx262273/YARN2,RAM0/liveOFF/SSD0,exactcarriedprefix
+snapshots,ignoreEOS,noMTP. Same nativeR223/privateR260 numericalmodules; only
+the qualified C17observer is linked. Exactly8prepared ROIs are traced at
+2/8/64/128/192/224/244/256K with selected-regions; full128-token native witnesses
+are pinned atall128depths. Native HSAimage roles explicitly alias identical
+native bytes; private expects native plus newIQ2image. No throughput or quality
+claim and no warmup/ABBA benchmark rerun.
+
+CPUchecks:42badframe/trace/clock/output controls,20badcommand/status controls,
+actualsavednative128pointwalk,exactfrozenstage roundtrip/refusals andowneddriver
+failure/timeout receipts. Initialtest-witness alias failure1is preserved;
+independent witnesses rejectwrongoutputs. Case<=2400s,whole<=6000s,CPU100C,
+CPUreview<=300s. Parent/child actualexits,hash/review/strongownedretirement,
+release andtwoexternalchecks required. No remote build/install/tuning/modelhash/
+conversion/change,globalcacheeviction,port/service/Harborpatch/foreigncleanup.
+NormalR223 staysselected; all16families/2300PP/37ARremainopen,MTPpaused.
+Thisfreeze isnot GPUadmission.

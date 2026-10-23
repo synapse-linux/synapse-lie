@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — full256K same-history dependency attribution frozen
+
+R267 prepares two original-Qwen C1 AR walks with PP2048/TG128 at all128
+frontiers through256K. Only eight prepared regions are traced; exact native
+output vectors remain pinned for every point. Numerical modules,original
+weights,cache/snapshot policy and ordinary AR history are unchanged. This
+is attribution, not a repeated throughput curve or an admitted optimization.
+
+Actual host call sites reach the C17 preparation/prefill and n-gram stage-copy
+wrappers.42 frame/trace/clock/output controls,20 command/status controls,
+the saved native128-point walk and frozen stage/driver checks pass. An initial
+CPU test alias failure is retained; independent witnesses now reject changed
+outputs. Conservative clock offsets use actual phase/API brackets. Numerical
+dispatches are compared per stream; all copy transports and time deltas remain
+in the device ledger. Planebf57a89 is frozen against verified R266 release;
+fresh live gates still precede stage. No model GPU work is claimed yet.
+[Exact plan and checks](development/validation/qwen-prefill-boundary-model256k-plan-2026-10-23.json).
+
 ## 2026-10-23 — actual GPU prepared-region scope qualified
 
 R266 synthetic fixture, frozen remote review, actual launcher/collector and
