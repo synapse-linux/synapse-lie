@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Current capacity-scoped row-admission comparison](ROW-CAPACITY-ENVELOPE.md):
+R282 is admitted under plan69fb6b87 after the preserved R280 input-validation
+failure. Both full 128K process warmups and case reviews pass; the four measured
+ABBA walks and historical-capacity 8K guards are pending final review/closure.
+PP2048/TG128/C1 AR, identical numerical modules and original physical prefixes.
+The historical automatic-approval block is resolved. R02.scope4 remains open;
+no final speed or normal-promotion result is claimed while this run is active.
+
 [Phase-aware encoded-row admission](ROW-PHASE-ADMISSION.md): a private C17
 same-capacity retention candidate with32normal/32sanitizer checks,actual
 bench/server callsites and identical whole GPU modules. Full256K address

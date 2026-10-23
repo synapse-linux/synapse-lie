@@ -1692,9 +1692,10 @@ not a golden stream from another allocation.43reviewer and57scope controls,
 five CPUkeeper modes,driver tests and real masked preflights pass. No GPU
 admission or speed/default claim yet;this parent stays unchecked.
 [Frozen source,reference provenance and actual CPUexits](validation/qwen-context-envelope-model128k-plan-2026-10-24.json).
-R280execution is not admitted:automaticexecapproval rejects the direct command
-even after explicit user authorization. No launcher/modelstage exists;no
-indirect execution is attempted. Unaffected R281extends the original address
+Before the October24 owner-requested coordination clarification, automatic
+execution review rejected the direct R280 command despite explicit user
+authorization. At that historical point no launcher/model stage existed and
+no indirect execution was attempted. Unaffected R281extends the original address
 audit through256K:within actual eight-job batches,8KiBspan grouping removes
 only0.213436%of cold planned calls while returning2.445022%more bytes.
 Consecutive-only grouping saves0.009229%;all tiny positives remain recorded,
@@ -1702,6 +1703,23 @@ not silently rejected or promoted. This is not physical I/O or speed evidence.
 At256K,26.688255%ofrows were requested in prior prompt chunks;first logical
 requests remain the majority. R02.scope4and physical read-service work stay
 open. [All128depths,exact arithmetic and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-READ-GROUPING.md).
+
+The approval block is now resolved. Commit175c3b718 separates dated execution
+state from standing authorization. R280 then passed ordinary execution review
+and live admission, but its first warmup exited2 before inference because the
+262144-ID input exceeded capacity131201 minus TG128. All 25 collected hashes and
+external retirement pass; the failed input and exact exits remain preserved.
+R282, method commit7a3dc92e5 and plan69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4,
+uses the exact original first131072 IDs. Every measured prefix and executable
+stage input remains unchanged. Both actual binaries pass the corrected-input
+parser checks; 43 reviewer and 57 scope controls pass. R282 is actually admitted at
+2026-10-23T22:38:40.180792+00:00, supervisor43905/start19628813. Both 128K warmups
+and their case reviews exit0; the four measured ABBA walks are in progress.
+R02.scope4 stays unchecked pending the collected comparison, final review and
+external closure. No normal promotion, completed whole-256K remedy or achieved
+2300 PP / 37 AR target is inferred from admission or warmup success. MTP is paused.
+[Input correction and preserved prior failure](validation/qwen-context-envelope-input-correction-2026-10-24.json).
+
 [Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).
 [Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).
