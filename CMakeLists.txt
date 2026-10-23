@@ -645,10 +645,26 @@ if(BUILD_TESTING)
   target_compile_options(test-row-request-retention PRIVATE -UNDEBUG)
   target_link_libraries(test-row-request-retention PRIVATE lie_weight_decode Threads::Threads)
   target_link_options(test-row-request-retention PRIVATE -Wl,--wrap=pread)
-  foreach(retention_case native bounded limits mixed cancel cached stage stage-cancel interrupted io-error)
+  foreach(retention_case native bounded limits mixed cancel cached stage stage-cancel interrupted io-error minimum)
     add_test(NAME core-row-request-retention-${retention_case}
       COMMAND test-row-request-retention ${retention_case})
     set_tests_properties(core-row-request-retention-${retention_case} PROPERTIES TIMEOUT 30)
+  endforeach()
+  add_executable(test-qwen-context-retention
+    tools/qualification/test-qwen-context-retention.c src/models/qwen_ngram.c
+    src/models/qwen_row_retention.c src/models/qwen_preparation.c src/row_reader.c src/row_stage.c)
+  target_include_directories(test-qwen-context-retention PRIVATE include)
+  target_compile_definitions(test-qwen-context-retention PRIVATE
+    LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-qwen-context-retention PRIVATE -UNDEBUG)
+  target_link_libraries(test-qwen-context-retention PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-qwen-context-retention PRIVATE -Wl,--wrap=pread)
+  foreach(retention_case policy boundaries fallbacks cold reader-used submit legacy unconfigured
+      disabled lower-outside upper-boundary upper-outside multiple-sequences mtp vision width ar
+      unknown-layout lookahead-lower lookahead-upper scope-mismatch restore cancel io-error duplicate-minimum)
+    add_test(NAME qwen-context-retention-${retention_case}
+      COMMAND test-qwen-context-retention ${retention_case})
+    set_tests_properties(qwen-context-retention-${retention_case} PROPERTIES TIMEOUT 30)
   endforeach()
   add_executable(test-row-phase-admission
     tools/qualification/test-row-phase-admission.c src/row_reader.c)

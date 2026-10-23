@@ -1629,8 +1629,8 @@ whole-history/boundary/ARqualification remain the unchecked admission item.
 ### R02 bounded phase/context follow-up — existing admission item remains open
 
 - [x] R02.scope1: implement immutable per-request retention delivery through the C17reader/staging owner. R272passes42normal/42sanitizer checks;all six normal/cold/service complete-object pairs are identical with the new flag0. No model selector or default is inferred.
-- [ ] R02.scope2: bind actual immutable model head layout and authoritative phase/frontier/configured and active cohort state. Preserve unsupported,AR/MTP/vision and legacy fallbacks;qualify boundaries,restore,lookahead and cancellation through the shared C17owner.
-- [ ] R02.scope3: verify actual bench/server callsites and unchanged numerical modules for the complete prospective private policy.
+- [x] R02.scope2: R273 binds actual immutable model head offsets and authoritative prefill/frontier/configured width/registered preparation cohort in the shared C17owner. Native AR/MTP-admitted/vision/legacy/unsupported fallbacks, all128depth boundaries, lookahead crossing/scope mismatch, restore, cancellation and EIO pass69normal/69sanitizer checks. This is source/CPU qualification, not concurrent original-model performance admission.
+- [x] R02.scope3: R273 links both actual private model clients and verifies machine-code calls through shared C17configuration/scoped submission/staging/reader, unchanged complete HIPmodules and every unaffected archive member. Nine full C17object pairs and one full C++20provider pair are identical with flag0. Masked build-info/help pass; actual GPU policy selection is still unverified.
 - [ ] R02.scope4: fresh bounded original-model whole-history comparison through256K,including activation/deactivation and later ARcache effects;then separate normal-product admission against the retained reference.
 
 These are substeps of the existing unchecked R02admission requirement,not new
@@ -1638,3 +1638,11 @@ families or a renumbering of the16family roadmap. R272reads only owned CPU
 fixture files;its successful lifetimes and byte neutrality are not inference
 or performance evidence. All prior favorable and regressing model cells remain.
 [Delivery primitive and exact evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-REQUEST-RETENTION.md).
+
+R273completes scope2/scope3 only. Its private10K..128Kpolicy is derived from
+the retained R270descriptive cohort and actual GGUFoffset160000374,not half
+the padded table. Reader minimum1024distinct rows preserves repeated small
+work. No new model timing/default,altered numerical kernel or MTPwork follows.
+The next comparison must retain the complete256Khistory and ordinaryARguard;
+the parent R02admission checkbox stays open.
+[Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).

@@ -5,6 +5,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#ifndef LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+#define LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC 0
+#endif
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+#include "lie/qwen_row_retention.h"
+#endif
 
 typedef enum { VACANT, READING, SELECTED, CONSUMED, DISCARDED } phase;
 typedef struct {
@@ -16,6 +22,9 @@ typedef struct {
     int32_t *tokens;
     size_t history_count, count, bytes;
     bool ready, timed, lookahead;
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    lie_qwen_row_retention_scope scope;
+#endif
 } plan;
 struct lie_qwen_preparation {
     lie_qwen_preparation_options options;
@@ -25,6 +34,9 @@ struct lie_qwen_preparation {
     bool failed;
     lie_qwen_preparation_sequence sequences[LIE_QWEN_PREPARATION_MAX_SEQUENCES];
     plan slots[LIE_ROW_STAGE_MAX_SLOTS];
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    lie_qwen_row_retention_info retention;
+#endif
 };
 static lie_status fail(lie_error *e, lie_status rc, const char *text) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", text);
@@ -105,6 +117,53 @@ lie_status lie_qwen_preparation_create(const lie_qwen_preparation_options *o,
     *out = p;
     return LIE_OK;
 }
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+lie_status lie_qwen_preparation_retention_configure(lie_qwen_preparation *p,
+    const char *architecture, const char *mode, lie_error *e) {
+    if (!p || p->retention.configured || p->next_sequence != 1 || p->next_ticket != 1 ||
+        p->info.submitted)
+        return fail(e, LIE_INVALID, "private retention must be configured before preparation work");
+    lie_row_retention_geometry geometry;
+    if (lie_row_reader_retention_geometry(p->options.reader, &geometry) != LIE_ROW_OK)
+        return fail(e, LIE_BACKEND_FAILED, "private retention reader geometry unavailable");
+    if (geometry.submitted)
+        return fail(e, LIE_INVALID, "private retention reader already used");
+    lie_qwen_row_retention_policy policy;
+    lie_status rc = lie_qwen_row_retention_build(&p->options.ngram, &geometry,
+        p->options.context, p->options.max_chunk, architecture, mode, &policy, e);
+    if (rc == LIE_OK)
+        p->retention = (lie_qwen_row_retention_info){.configured = true, .policy = policy};
+    return rc;
+}
+lie_status lie_qwen_preparation_retention_describe(const lie_qwen_preparation *p,
+    lie_qwen_row_retention_info *out) {
+    if (!p || !out) return LIE_INVALID;
+    *out = p->retention;
+    return LIE_OK;
+}
+static uint32_t registered_sequences(const lie_qwen_preparation *p) {
+    uint32_t n = 0;
+    for (size_t i = 0; i < LIE_QWEN_PREPARATION_MAX_SEQUENCES; ++i)
+        n += p->sequences[i].sequence != 0;
+    return n;
+}
+static bool same_scope(const lie_qwen_row_retention_scope *a,
+                       const lie_qwen_row_retention_scope *b) {
+    const lie_qwen_row_retention_scope zero = {0};
+    if (!b) b = &zero;
+    return a->phase == b->phase && a->configured_width == b->configured_width &&
+           a->mtp == b->mtp && a->vision == b->vision;
+}
+static void record_retention(lie_qwen_preparation *p, uint32_t end, bool limited) {
+    if (limited) ++p->retention.limited_plans;
+    else ++p->retention.native_plans;
+    if (end && !(end % 2048) && end <= 262144) {
+        uint32_t index = end / 2048 - 1;
+        uint64_t *mask = limited ? p->retention.limited_contexts : p->retention.native_contexts;
+        mask[index / 64] |= UINT64_C(1) << (index % 64);
+    }
+}
+#endif
 lie_status lie_qwen_preparation_sequence_open(lie_qwen_preparation *p,
     lie_qwen_preparation_sequence *s, lie_error *e) {
     if (!p || !s || s->sequence) return fail(e, LIE_INVALID, "invalid preparation sequence destination");
@@ -141,7 +200,11 @@ static lie_status poll_plan(lie_qwen_preparation *p, plan *q, lie_error *e) {
 }
 static lie_status create_plan(lie_qwen_preparation *p,
     const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
-    size_t history_count, const int32_t *tokens, size_t count, uint64_t *out, lie_error *e) {
+    size_t history_count, const int32_t *tokens, size_t count, uint64_t *out, lie_error *e
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    , const lie_qwen_row_retention_scope *scope
+#endif
+    ) {
     if (!out || !history || history_count < p->options.ngram.order - 1 ||
         history_count >= LIE_QWEN4EXP_NGRAM_ORDER || !tokens || !count || count > p->options.max_chunk ||
         begin > p->options.context || count > p->options.context - begin || by_sequence(p, s))
@@ -176,8 +239,16 @@ static lie_status create_plan(lie_qwen_preparation *p,
     memcpy(next.history, history, history_count * sizeof(*history));
     bool valid = lie_qwen_ngram_plan(&p->options.ngram, next.history, history_count, copy,
         count, rows, count * heads, next.tail, LIE_QWEN4EXP_NGRAM_ORDER - 1);
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    if (scope) next.scope = *scope;
+    lie_row_retention_hint hint = lie_qwen_row_retention_choose(&p->retention.policy, scope,
+        begin, count, p->retention.policy.enabled ? registered_sequences(p) : 0);
+    lie_row_status status = valid ? lie_row_stage_submit_retained(p->options.stage, &next.key,
+        rows, count * heads, hint, &next.row_ticket) : LIE_ROW_INVALID;
+#else
     lie_row_status status = valid ? lie_row_stage_submit(p->options.stage, &next.key, rows,
         count * heads, &next.row_ticket) : LIE_ROW_INVALID;
+#endif
     free(rows); p->info.owned_bytes -= row_bytes;
     if (status != LIE_ROW_OK) {
         free(copy); p->info.owned_bytes -= token_bytes;
@@ -193,6 +264,9 @@ static lie_status create_plan(lie_qwen_preparation *p,
     }
     *q = next; ++p->next_ticket; ++p->info.tickets;
     add(p, &p->info.submitted, 1);
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    record_retention(p, next.key.end, hint.row_end != 0);
+#endif
     *out = q->ticket;
     return LIE_OK;
 }
@@ -201,9 +275,17 @@ static bool frontier_matches(const plan *q, const lie_qwen_preparation_sequence 
     return key_matches(q, s) && begin == q->key.begin && history && count == q->history_count &&
            !memcmp(q->history, history, count * sizeof(*history));
 }
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+static lie_status submit_scoped(lie_qwen_preparation *p,
+    const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
+    size_t history_count, const int32_t *tokens, size_t count, uint64_t *out, lie_error *e,
+    const lie_qwen_row_retention_scope *scope)
+#else
 lie_status lie_qwen_preparation_submit(lie_qwen_preparation *p,
     const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
-    size_t history_count, const int32_t *tokens, size_t count, uint64_t *out, lie_error *e) {
+    size_t history_count, const int32_t *tokens, size_t count, uint64_t *out, lie_error *e)
+#endif
+{
     if (!sequence_valid(p, s) || !out)
         return fail(e, LIE_INVALID, "invalid preparation sequence or destination");
     if (p->failed) return fail(e, LIE_BACKEND_FAILED, "row preparation owner failed");
@@ -221,12 +303,34 @@ lie_status lie_qwen_preparation_submit(lie_qwen_preparation *p,
             !frontier_matches(q, s, begin, history, history_count) || !tokens ||
             count != q->count || memcmp(tokens, q->tokens, count * sizeof(*tokens)))
             return fail(e, LIE_INVALID, "lookahead physical frontier/history differ");
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+        if (!same_scope(&q->scope, scope))
+            return fail(e, LIE_INVALID, "lookahead request scope differs");
+#endif
         q->lookahead = false;
         *out = q->ticket;
         return LIE_OK;
     }
-    return create_plan(p, s, begin, history, history_count, tokens, count, out, e);
+    return create_plan(p, s, begin, history, history_count, tokens, count, out, e
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+        , scope
+#endif
+        );
 }
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+lie_status lie_qwen_preparation_submit(lie_qwen_preparation *p,
+    const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
+    size_t history_count, const int32_t *tokens, size_t count, uint64_t *out, lie_error *e) {
+    return submit_scoped(p, s, begin, history, history_count, tokens, count, out, e, NULL);
+}
+lie_status lie_qwen_preparation_submit_scoped(lie_qwen_preparation *p,
+    const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
+    size_t history_count, const int32_t *tokens, size_t count,
+    const lie_qwen_row_retention_scope *scope, uint64_t *out, lie_error *e) {
+    if (!scope) return fail(e, LIE_INVALID, "private preparation request scope absent");
+    return submit_scoped(p, s, begin, history, history_count, tokens, count, out, e, scope);
+}
+#endif
 lie_status lie_qwen_preparation_lookahead(lie_qwen_preparation *p,
     const lie_qwen_preparation_sequence *s, uint64_t parent,
     const int32_t *prefix, size_t count, lie_error *e) {
@@ -248,7 +352,11 @@ lie_status lie_qwen_preparation_lookahead(lie_qwen_preparation *p,
     ++next.revision;
     uint64_t ticket = 0;
     lie_status rc = create_plan(p, &next, q->key.end, q->tail, q->history_count,
-        prefix + q->key.end, count - q->key.end, &ticket, e);
+        prefix + q->key.end, count - q->key.end, &ticket, e
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+        , &q->scope
+#endif
+        );
     if (rc == LIE_OK) {
         plan *hint = by_ticket(p, ticket);
         hint->lookahead = true;

@@ -57,9 +57,17 @@ static lie_status submit_preparation(lie_sequence *s, const int32_t *prefix, siz
     if (n == prior.size()) return error(e, LIE_INVALID, "empty prepared prefill chunk");
     rc = preparation_sequence(s, e); if (rc != LIE_OK) return rc;
     auto h = qfn::LieStateAccess::RowHistory(*s->session);
+#if defined(LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC) && LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    const lie_qwen_row_retention_scope scope{LIE_QWEN_ROW_PHASE_PREFILL,
+        s->runtime->width, s->runtime->model->HasMtp(), s->runtime->vision_admitted};
+    return preparation_status(*s->runtime, lie_qwen_preparation_submit_scoped(s->runtime->preparation,
+        &s->preparation, static_cast<uint32_t>(prior.size()), h.data(), h.size(), prefix + prior.size(),
+        n - prior.size(), &scope, out, e));
+#else
     return preparation_status(*s->runtime, lie_qwen_preparation_submit(s->runtime->preparation,
         &s->preparation, static_cast<uint32_t>(prior.size()), h.data(), h.size(), prefix + prior.size(),
         n - prior.size(), out, e));
+#endif
 }
 static lie_status ready_preparation(lie_model *m, uint64_t t, bool *ready, lie_error *e) noexcept {
     if (!m || !m->runtime->preparation) return error(e, LIE_INVALID, "invalid preparation model");
@@ -163,8 +171,26 @@ extern "C" lie_status lie_model_preparation(lie_model *m, lie_preparation_api *o
         std::copy(c.ple_multipliers.begin(), c.ple_multipliers.end(), o.ngram.multipliers);
         std::copy(c.ple_head_vocab.begin(), c.ple_head_vocab.end(), o.ngram.vocab);
         std::copy(c.ple_head_offsets.begin(), c.ple_head_offsets.end(), o.ngram.offsets);
+#if defined(LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC) && LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+        lie_qwen_preparation *created = nullptr;
+        rc = lie_qwen_preparation_create(&o, &created, e);
+        if (rc != LIE_OK) return rc;
+#ifdef LIE_HIP_ARCHITECTURE
+        const char *architecture = LIE_HIP_ARCHITECTURE;
+#else
+        const char *architecture = nullptr;
+#endif
+        rc = lie_qwen_preparation_retention_configure(created, architecture,
+            std::getenv(LIE_QWEN_ROW_RETENTION_ENV), e);
+        if (rc != LIE_OK) {
+            lie_qwen_preparation_destroy(created);
+            return rc;
+        }
+        r.preparation = created;
+#else
         rc = lie_qwen_preparation_create(&o, &r.preparation, e);
         if (rc != LIE_OK) return rc;
+#endif
     }
     *out = {LIE_PREPARATION_ABI, sizeof(*out), table->RowReadyFd(), submit_preparation,
         ready_preparation, bind_preparation, release_preparation, progress_preparation,

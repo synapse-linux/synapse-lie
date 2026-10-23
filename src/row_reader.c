@@ -653,7 +653,7 @@ static int compare_jobs(const void *a, const void *b) {
 #if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
 static lie_row_status submit_retained(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,
     size_t capacity, lie_row_priority priority, uint64_t tag, lie_row_ticket *ticket,
-    uint64_t retention_end)
+    lie_row_retention_hint retention)
 #else
 lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,
                                      size_t capacity, lie_row_priority priority, uint64_t tag,
@@ -667,7 +667,7 @@ lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, si
         n * r->options.elements > capacity || n * r->options.elements > SIZE_MAX / sizeof(float))
         return LIE_ROW_INVALID;
 #if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
-    if (retention_end > r->options.rows)
+    if (retention.row_end > r->options.rows || retention.minimum_unique_rows > r->options.max_rows)
         return LIE_ROW_INVALID;
 #endif
     size_t output_bytes = n * r->options.elements * sizeof(float), hash_count = 1;
@@ -726,11 +726,6 @@ lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, si
                    .out = out,
                    .output_bytes = output_bytes,
                    .bytes = plan_bytes};
-#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
-    q->retention_end = retention_end;
-    if (retention_end)
-        ++r->retention.bounded_requests;
-#endif
     for (size_t i = 0; i < n; ++i) {
         size_t h = ((uint32_t)(rows[i] * UINT32_C(2654435761))) & (hash_count - 1);
         while (hash[h] && jobs[hash[h] - 1].row != rows[i])
@@ -743,6 +738,11 @@ lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, si
         }
     }
     free(hash);
+#if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+    q->retention_end = q->job_count >= retention.minimum_unique_rows ? retention.row_end : 0;
+    if (q->retention_end)
+        ++r->retention.bounded_requests;
+#endif
     r->info.unique_rows += q->job_count;
     r->info.owned_bytes += plan_bytes;
     size_t peak = r->info.owned_bytes + hash_bytes;
@@ -815,17 +815,35 @@ refuse:
 #if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
 lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,
     size_t capacity, lie_row_priority priority, uint64_t tag, lie_row_ticket *ticket) {
-    return submit_retained(r, rows, n, out, capacity, priority, tag, ticket, 0);
+    return submit_retained(r, rows, n, out, capacity, priority, tag, ticket, (lie_row_retention_hint){0});
 }
 lie_row_status lie_row_reader_submit_retained(lie_row_reader *r, const uint32_t *rows,
     size_t n, float *out, size_t capacity, lie_row_priority priority, uint64_t tag,
-    uint64_t row_end, lie_row_ticket *ticket) {
-    return submit_retained(r, rows, n, out, capacity, priority, tag, ticket, row_end);
+    lie_row_retention_hint hint, lie_row_ticket *ticket) {
+    return submit_retained(r, rows, n, out, capacity, priority, tag, ticket, hint);
 }
-lie_row_status lie_row_reader_retention_limit(const lie_row_reader *r, uint64_t row_end) {
+lie_row_status lie_row_reader_retention_limit(const lie_row_reader *r, lie_row_retention_hint hint) {
     if (r && r->closing)
         return LIE_ROW_CLOSED;
-    return r && row_end <= r->options.rows ? LIE_ROW_OK : LIE_ROW_INVALID;
+    return r && hint.row_end <= r->options.rows && hint.minimum_unique_rows <= r->options.max_rows
+        ? LIE_ROW_OK : LIE_ROW_INVALID;
+}
+lie_row_status lie_row_reader_retention_geometry(lie_row_reader *r,
+    lie_row_retention_geometry *out) {
+    if (r && r->closing)
+        return LIE_ROW_CLOSED;
+    if (!r || !out)
+        return LIE_ROW_INVALID;
+    pthread_mutex_lock(&r->mutex);
+    *out = (lie_row_retention_geometry){.rows = r->options.rows, .submitted = r->info.submitted,
+        .elements = r->options.elements, .configured_readers = r->options.readers,
+        .readers = r->info.readers, .requests = r->options.requests,
+        .encoding = r->options.encoding, .io = r->options.io, .direct = r->info.direct,
+        .cache_slots = r->cache_count, .cache_payload_bytes = r->cache_count * r->info.row_bytes,
+        .requested_cache_bytes = r->options.cache_bytes, .max_rows = r->options.max_rows,
+        .max_owned_bytes = r->options.max_owned_bytes};
+    pthread_mutex_unlock(&r->mutex);
+    return LIE_ROW_OK;
 }
 lie_row_status lie_row_reader_retention_describe(lie_row_reader *r,
     lie_row_request_retention_info *out) {

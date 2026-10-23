@@ -1424,5 +1424,11 @@ changes. Normal untagged requests retain native publication. The original
 FREE/READING/FINALIZING/READY and staging states/transitions are unchanged.
 Cancellation still retires actual issued writes before collection;stage release
 detaches its output borrow while independently owned storage drains. No global
-live-policy setter or additional thread/lock is introduced. Model-context
-selection is not yet connected by this CPU-qualified primitive.
+live-policy setter or additional thread/lock is introduced. R273connects the
+private shared C17model owner: policy is configured once before any sequence,
+ticket or reader submission; accepted requests copy their scoped hint.
+Lookahead inherits copied scope,chooses at its own frontier and refuses scope
+mismatch on promotion without losing the hint. A later sequence registration
+cannot rewrite issued work;new non-C1work falls back. The minimum distinct-row
+guard uses the existing dedup plan. Source/CPU/static client qualification does
+not establish GPUperformance,concurrent-model acceptance or normal admission.

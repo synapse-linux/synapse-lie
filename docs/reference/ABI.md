@@ -4625,11 +4625,17 @@ Actual-model qualification and any normal admission are separate gates.
 
 `row_request_retention.h` is available only with
 `LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1`. Reader/stage ABI2 and their public
-records remain unchanged. A retained submit takes a copied uint64 publication
-limit;zero is native. No pointer to a mutable policy is borrowed. The staging
+records remain unchanged. A retained submit takes a copied private hint with
+uint64 publication limit and minimum unique-row count;zero limit is native.
+The reader checks the minimum against its existing dedup plan. No pointer to
+a mutable policy is borrowed. The staging
 variant preserves exact key/row and checked-retirement contracts. This private
 variant rejects compilation with the older reader-wide cold-admission variant.
 Flag0 omits all added implementation fields/code. Complete before/after object
 bytes match for normal and both retained cold/service private configurations.
-This is CPU-qualified delivery,not a selected model phase/context policy.
+R273adds private `qwen_row_retention.h`: copied cold model/resource policy,
+per-plan phase/width/MTP/vision scope and source/CPU-qualified context choice
+in the shared preparation owner. Unscoped public submission remains native;
+no public ABI changes. Both private clients are statically linked,while actual
+GPU/performance selection and normal admission remain unqualified.
 [Contract and remaining binding](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-REQUEST-RETENTION.md).

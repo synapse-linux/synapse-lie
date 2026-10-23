@@ -1307,3 +1307,10 @@ existing mutex. A bounded request may hit above the bound or bypass nothing;
 the request count is not a count of useful speedups. Totals do not attribute
 hits,service time or physical I/O to a phase/context. No public metrics ABI,
 HTTP field or benchmark clock changes. Normal builds omit these private fields.
+
+The private C17model owner also counts accepted limited/native plans and records
+two128-depth bitsets. These are requested policy choices,not effective cache
+publications or t/s: a plan below1024distinct rows is native at the reader.
+Lookahead records once at admission,not again on promotion. A later original-
+model qualification must reconcile owner choices and reader-effective counts;
+neither counter attributes physical I/O,wait time or phase hit rates by itself.

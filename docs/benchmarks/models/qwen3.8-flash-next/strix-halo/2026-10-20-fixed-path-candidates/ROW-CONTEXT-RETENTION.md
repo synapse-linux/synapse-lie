@@ -1,0 +1,104 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Context-scoped encoded-row retention: shared owner and client binding
+
+R273 completes the source/CPU and static-client prerequisites for a prospective
+bounded policy after the [full 256K comparison](ROW-PHASE-ADMISSION-MODEL256K.md).
+The earlier globally applied variant regressed whole-curve PP by 1.403% and AR
+by 0.279%. Its descriptive 10K–128K PP gain of 4.858% motivates this new test;
+it is not a measurement of the selector implemented here.
+
+## Shared C17 decision
+
+`src/models/qwen_row_retention.c` validates the actual immutable model metadata,
+reader geometry, target and context before constructing a copied policy.
+`src/models/qwen_preparation.c` chooses one hint for each validated physical
+frontier. The reader/staging owner retains that hint with the accepted ticket;
+there is no mutable reader-wide setting that can retag issued work.
+
+The original metadata describes 320,001,446 used head rows in a table padded
+to 320,001,536 rows. The boundary comes from the supplied offset of the first
+three-gram head: **160,000,374**, not half the padded table. Unknown profiles
+keep native publication. The fixture's metadata is independently taken from
+the retained R209 metadata audit, not generated from the policy implementation.
+
+This private prospective envelope requires all of:
+
+- `gfx1151`, the qualified original BF16 table with 160 elements per row;
+- context capacity 262273, chunk 2048, explicit prefill, configured width one
+  and exactly one registered preparation sequence when a plan is admitted;
+- physical request end from 10240 through 131072 inclusive;
+- the original auto-32-worker buffered reader, three requests, requested 8 MiB
+  cache/effective 16384 slots/5 MiB payload and unchanged 64 MiB owner quota;
+- at least 1024 distinct requested rows, checked using the existing dedup plan.
+
+Only publication of missed rows at/above the boundary is suppressed. Hits in
+either range still work; every miss is read and decoded normally. Rows, float
+bits, dedup/sort order and numerical algorithms are unchanged. No extra sort,
+thread, lock or cache payload is introduced. AR, a model with an admitted MTP
+predictor, vision, legacy/unscoped submits and unsupported cases remain native.
+This policy is compiled only with `LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1`;
+`LIE_QWEN_PLE_CONTEXT_RETENTION=0/1` is read once at cold owner configuration.
+It is not a new public tuning option or a selected product default.
+
+Lookahead inherits the parent's copied scope and chooses for its own future
+frontier. Thus a parent ending at 8K can prepare a limited 10K child, while a
+parent ending at 128K prepares a native 130K child. Promotion checks scope as
+well as the original exact tokens, history and key. A scope mismatch refuses
+promotion without losing the retained hint. Restore/cancellation invalidates
+logical identity while the staging pool independently retires issued reads.
+New multi-sequence work is native; opening another sequence cannot rewrite
+already admitted tickets. Concurrent original-model behavior is not qualified.
+
+## Actual verification
+
+All **69 focused CTests pass normally and with ASan/UBSan/LeakSanitizer**,
+including 25 new model-owner cases and 11 request-level cases. Leak detection
+is enabled outside ptrace, without suppressions. Checks cover all 128 policy
+frontiers through 256K, exact metadata/padding and unsupported geometry, cold
+configuration, native AR/MTP/vision/cohort paths, both lookahead crossings,
+scope mismatch, restore, cancellation with held I/O, real EIO, repeated-row
+fallback, exact copied BF16-to-F32 bits and output guards.
+
+These use an unlinked private sparse file at the metadata's address space.
+Only one invented 320-byte marker row is written; remaining rows are holes.
+There is no original-model payload read, CPU model forward or GPU inference.
+
+Nine complete C17 before/after object pairs are byte-identical with the new
+flag zero: reader, stage and preparation owner in normal, retained cold-policy
+and retained service-credit configurations. A complete C++20 provider object
+pair is also identical with the flag zero. The public reader/stage/preparation
+ABI remains version 2. Combining the two competing retention variants is
+rejected at compilation.
+
+Both private model clients are linked from retained R223 inputs. Their actual
+machine-code callsites connect `lie_model_preparation` to C17 cold configuration,
+the provider submit callback to scoped C17 submission, and the C17 plan to
+retained staging/reader submission. Every unaffected archive member is compared
+byte-for-byte; the complete HIP module in both binaries is unchanged:
+`dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168`.
+Masked bench build-info and server help exit zero. This proves static linkage,
+not that a real GPU request has selected the new policy.
+
+Normal/sanitizer/object/client checks peak at 87.5/91.625/90.125/92.75 C CPU,
+under a 98 C guard, nice 10, at most two compiler jobs and GPU visibility masked.
+The first normal build's exit 2 is retained: an extra requested test target was
+absent from core-only CMake. The first private provider build's exit 1 is also
+retained: `Session::MtpEnabled` is private. The binding now uses the existing
+public model predictor-admission fact, so any MTP-admitted model falls back.
+No failed test outcome is relabeled or hidden.
+
+## Remaining admission
+
+The next block is a fresh prospective original-model comparison of this exact
+selector over the entire advancing history through 256K, using PP2048/TG128,
+declared warmups and ABBA, fixed physical/native output vectors and unchanged
+cache/snapshot protocol. It must verify requested-plan masks separately from
+effective reader limits, retain activation/deactivation and later AR effects,
+and include every positive and negative context. The old favorable interval is
+a hypothesis, not a fitted table of isolated winners.
+
+Normal-product admission against the retained selected reference remains open.
+No new GPU window, task-quality result, performance gain, MTP optimization or
+completion of the broader 16-family roadmap is claimed by this delivery.
+
+[Exact sources, failed attempts, all checks, callsites and client hashes](../../../../../development/validation/qwen-context-retention-owner-2026-10-23.json).

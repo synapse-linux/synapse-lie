@@ -110,7 +110,7 @@ lie_row_status lie_row_stage_create(const lie_row_stage_options *o, lie_row_stag
 }
 #if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
 static lie_row_status submit_retained(lie_row_stage *p, const lie_row_stage_key *key,
-    const uint32_t *rows, size_t count, lie_row_ticket *out, uint64_t row_end)
+    const uint32_t *rows, size_t count, lie_row_ticket *out, lie_row_retention_hint hint)
 #else
 lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *key,
                                     const uint32_t *rows, size_t count, lie_row_ticket *out)
@@ -120,8 +120,8 @@ lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *k
         count > SIZE_MAX / sizeof(float) / p->elements)
         return LIE_ROW_INVALID;
 #if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
-    if (row_end) {
-        lie_row_status valid = lie_row_reader_retention_limit(p->options.reader, row_end);
+    if (hint.row_end || hint.minimum_unique_rows) {
+        lie_row_status valid = lie_row_reader_retention_limit(p->options.reader, hint);
         if (valid != LIE_ROW_OK)
             return valid;
     }
@@ -156,7 +156,7 @@ lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *k
     lie_row_status status =
 #if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
         lie_row_reader_submit_retained(p->options.reader, ids_copy, count, buffer,
-            count * p->elements, LIE_ROW_PREFETCH, key->sequence, row_end, &ticket);
+            count * p->elements, LIE_ROW_PREFETCH, key->sequence, hint, &ticket);
 #else
         lie_row_reader_submit(p->options.reader, ids_copy, count, buffer, count * p->elements,
                               LIE_ROW_PREFETCH, key->sequence, &ticket);
@@ -184,11 +184,11 @@ lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *k
 #if LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
 lie_row_status lie_row_stage_submit(lie_row_stage *p, const lie_row_stage_key *key,
     const uint32_t *rows, size_t count, lie_row_ticket *out) {
-    return submit_retained(p, key, rows, count, out, 0);
+    return submit_retained(p, key, rows, count, out, (lie_row_retention_hint){0});
 }
 lie_row_status lie_row_stage_submit_retained(lie_row_stage *p, const lie_row_stage_key *key,
-    const uint32_t *rows, size_t count, uint64_t row_end, lie_row_ticket *out) {
-    return submit_retained(p, key, rows, count, out, row_end);
+    const uint32_t *rows, size_t count, lie_row_retention_hint hint, lie_row_ticket *out) {
+    return submit_retained(p, key, rows, count, out, hint);
 }
 #endif
 static lie_row_status collect(lie_row_stage *p, stage_slot *s, bool wait) {

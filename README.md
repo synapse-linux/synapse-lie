@@ -101,8 +101,10 @@ policy qualification. A separate [slot-address audit](docs/benchmarks/models/qwe
 retains small mixed serial improvements without mistaking them for live speed.
 The [private per-request retention primitive](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-REQUEST-RETENTION.md)
 now passes42normal/42sanitizer CPU tests;normal reader/stage objects and ABI2
-are unchanged. Shared model phase/context selection and actual client/GPU
-qualification remain pending;this primitive is not a new selected optimization.
+are unchanged. The [shared C17 context selector](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md)
+now passes69normal/69sanitizer tests and links into both private clients with
+unchanged numerical modules. Actual whole-history GPU/performance qualification
+remains pending;this private selector is not a new selected optimization.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

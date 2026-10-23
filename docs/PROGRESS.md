@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R273 shared context-retention owner and clients qualified
+
+The private C17model owner now copies a policy derived from actual original
+GGUFhead metadata and reader resources. Its boundary160000374comes from the
+first3gram head offset,not half the padded320001536-row table. Explicit C1
+prefill/chunk2048ends10K..128Kselect retained publication;AR,MTP-admitted,
+vision,legacy/unscoped,unsupported layouts/resources and other cohorts remain
+native. Existing dedup enforces1024distinct rows. Lookahead selects using its
+own future frontier,with copied scope and exact promotion checks. No math,
+float format,cache payload,extra worker/lock or public ABI/default change.
+
+All69focused normal and69ASan/UBSan/LeakSanitizer tests pass:25new model-owner
+cases,11request cases and retained core/reader checks. Leak detection is on,
+no suppressions. Nine full C17object pairs and one C++20provider object pair
+are identical with flag0. Both private bench/server binaries link the actual
+C17configure/scoped-submit/stage/reader calls;all unaffected archive members
+and the complete numerical HIPmodule remain byte-identical. Masked client
+build-info/help exit0. CPUpeaks87.5/91.625/90.125/92.75Cunder98C,nice10.
+
+Initial build2for an unavailable extra core-only target and private-provider
+compile1for an inaccessible session accessor remain retained. The binding
+uses public model predictor admission;no upstream type/visibility change.
+R02.scope2/scope3close at source/CPU/static-link level. Scope4and normal
+admission stay open:the prospective full256Kmodel comparison must verify
+activation/deactivation,effective limits,exact outputs,PPand later AReffects.
+No GPUrun or new speed claim;normalR223unchanged and MTPoptimization paused.
+[Exact source,checks,actual client linkage and remaining admission](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).
+
 ## 2026-10-23 — R272 per-request retention delivery CPU-qualified
 
 The private C17reader/staging API now copies a selected encoded-row publication

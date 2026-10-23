@@ -16,6 +16,9 @@
 #include "gufo_matrix_observer.hpp"
 #include "lie/preparation.h"
 #include "lie/qwen_preparation.h"
+#if defined(LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC) && LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
+#include "lie/qwen_row_retention.h"
+#endif
 #include "lie/sequence_policy.h"
 #include "lie/prefill.h"
 #include "lie/qwen_chat.h"
