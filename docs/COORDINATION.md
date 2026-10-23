@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R257 bounded IQ2 first-use diagnostic frozen
+
+`lie-q2-iq2-first-use-host-20261023-r257`,planSHA256
+`dda1e204f67b8fbd0c05e670516725ee494040c95742e56df30235aca95d49f8`,
+pins verified R253release`276cde0f10d2ba4c519eb0e9f84535a2d822cc1b2d87e14445b4d35233ba568e`.
+Six original-Qwen-Q2 C1AR fixed2K corpus-walk commands PP2048/TG1,
+ctx262273/YARN2/RAM0/liveOFF/SSD0:unwrapped same-source OFF/ON pair,then
+host-observed ABBA. The entire numerical module equals R252; bounded C17
+launch/sync clocks add no preload,extra GPU call/sync or numerical operation.
+No rocprof; first-use HIP API blocking is distinguished from other API calls
+and gaps. This does not separately identify module loading versus internal
+work or device durations,and does not admit model throughput or task quality.
+
+CPU100C,180s/command,1200swhole; standing originalFD/GLM-off waivers,
+no lock claim/futuregrant. Freshboot/exact registry/KFD/modelstat/memory gates
+before stage,owned bounded groups/hash/review/strong closure/release/two
+external scans remain mandatory. No remote build/install/modelhash/change/
+conversion,tuning,globalcacheeviction,Harborpatch or foreign cleanup. Actual
+stage/preflight roundtrip and17bad plan/stage controls pass on CPU; normal
+and ASan/UBSan/LSan host mocks and15reviewer negative controls pass. No normal
+selection change. Context-sensitive selection remains a qualified-policy
+follow-up after first-use attribution. No admission is inferred from this plan.
+
 ## October23 — R253 complete and externally released
 
 The model128K plan below completes386jobs/frozen review with exit0,95verified
