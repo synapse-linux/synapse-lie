@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R280 execution blocked externally; R281 address audit complete
+
+R280method remains committed5dc386583 and frozen c7254df7;no command or GPU
+stage has started. Automaticexecapproval rejected the same direct launcher
+before execution,including after the user explicitly answered"Autorizzo solo
+R280"andconfirmed"hai a disposizione la .157 per tutti i test". The recorded
+reason asserts a categorical postR277GPUban despite the original coordination
+text requiring a new frozen scope/live gates. The reason and exact original
+policy check remain in local evidence;no indirect execution,policy rewrite,
+repeated permission request or further retry is used. Local process scan and
+read-only remote status show no launcher/admission. This is an execution
+approval block,not a failed model or changed frozen method. No results are
+fabricated. User authorization is retained; no future runtime grant inferred.
+
+Unaffected R02CPUwork now prices bounded row-read grouping at all128depths
+through256K. All original C17/Python rows,128unique counts and128K/256Kvector
+hashes match. Within the real eight-job batches,consecutive-only grouping
+removes0.009229%of planned calls;4KiB/8KiBspan grouping removes0.098637/
+0.213436%while returning0.499752/2.445022%more encoded bytes. Every tiny
+positive cell is retained; no actual call/time/throughput or default gain is
+claimed. The256Kpoint has26.688255%previously requested rows,extending the
+128K18.693806%finding without confusing logical reuse with page residency.
+
+All128CSVcells and four summaries verify. Auditexit0,peak85.375Cunder98C,
+nice10,GPUmasked,maxresident333.766MiB,no model payload. No model/source/default
+change. The small bounded grouping counts do not establish a remedy for the
+large read-service delay. First-cold service,R280actual qualification and the
+16-family/2300PP/37AR objective stay open;MTPpaused.
+[Complete address audit and limitations](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-READ-GROUPING.md),
+[source/inputs/CPUexit](development/validation/qwen-row-read-grouping-address-audit-2026-10-24.json).
+
 ## 2026-10-24 — R280 actual-normal capacity comparison qualified and frozen
 
 R279now has an exact retained-normal reference:the complete R223ELF is

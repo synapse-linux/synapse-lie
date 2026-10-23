@@ -1692,6 +1692,16 @@ not a golden stream from another allocation.43reviewer and57scope controls,
 five CPUkeeper modes,driver tests and real masked preflights pass. No GPU
 admission or speed/default claim yet;this parent stays unchecked.
 [Frozen source,reference provenance and actual CPUexits](validation/qwen-context-envelope-model128k-plan-2026-10-24.json).
+R280execution is not admitted:automaticexecapproval rejects the direct command
+even after explicit user authorization. No launcher/modelstage exists;no
+indirect execution is attempted. Unaffected R281extends the original address
+audit through256K:within actual eight-job batches,8KiBspan grouping removes
+only0.213436%of cold planned calls while returning2.445022%more bytes.
+Consecutive-only grouping saves0.009229%;all tiny positives remain recorded,
+not silently rejected or promoted. This is not physical I/O or speed evidence.
+At256K,26.688255%ofrows were requested in prior prompt chunks;first logical
+requests remain the majority. R02.scope4and physical read-service work stay
+open. [All128depths,exact arithmetic and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-READ-GROUPING.md).
 [Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).
 [Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).

@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## October24 — R280 direct execution not started
+
+The user explicitly authorized R280andthen .157for all required tests.
+Automaticexecapproval nevertheless rejected the direct frozen launcher before
+execution,asserting a categorical postR277ban. No workaround or indirect
+execution is used. There is no local launcher process/transcript/driver result;
+the read-only remote status is admission=null,stage_pending=true,no release.
+R280is frozen only,not an admitted or failed model run. Plan c7254df7 remains
+unchanged. LocalCPUaddress analysis does not stage anything remotely. R277
+remains the last verified release;every eventual admission must still repeat
+all live gates. No held/released-five-FD claim or future runtime grant.
+
 ## October24 — R280 capacity comparison frozen, not admitted
 
 Only lie-q2-row-capacity-envelope-model128k-20261023-r280, plan
