@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Current-original IQ2 wide first-use envelope rechecked
+
+R322 uses the same corrected saved R320 product with only BN128 enabled;
+BN64 stays OFF. Two actual-launch traces, two process warmups and four ABBA
+2K..8K walks close:26 jobs, frozen review0,148 hashes, exact CPU replay and
+external retirement pass. All native physical/output128-ID witnesses agree;
+48newwide launches replace48native, all other prefill/AR calls and grids stay
+exact and HSA images match. No new build/default or task-quality claim.
+
+PP control/candidate2K1659.723/1663.133(+0.205%),4K1560.581/1563.347(+0.177%),
+6K1537.887/1536.810(-0.070%),8K1517.174/1521.573(+0.290%). Six adjacent
+pairs improve; both6K pairs regress. Keep every small gain and slowdown. The
+historical R253 first-point -32.204% is not reproduced on the current original
+source; this does not by itself isolate the historical cause. AR27.72..27.78
+has small negative guards despite unchanged dispatch; no causal decode gain.
+Wide target137.431341->133.603671ms, other kernels+3.717827ms, net-0.109843ms;
+the paired diagnostic ledger closes. Normal default remains unchanged pending
+full128K/256K current-source performance/AR coverage, with no fitted cutoff.
+[All samples and target calls](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-CURRENT8K.md).
+
+CPU replay of these same traces also closes role-aware current attribution:
+experts31.194%,HC25.950%,Q8-stored SSM projection/convolution12.392%,GDN9.844%.
+Every dispatch is classified and phase totals match. The HC normalized mixer
+lives in the F16 namespace and is now charged to HC. F16 computation is not
+uncompressed-weight evidence: reached SSM/attention matrix entries have Q8_0
+weights. No hardware bandwidth/occupancy ceiling or new throughput is inferred.
+[Complete current roles and every kernel](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS.md).
+
 ## 2026-10-24 — Current-original BN64 model screen closes negative
 
 R321 completes both actual-launch traces, two full-process warmups and four

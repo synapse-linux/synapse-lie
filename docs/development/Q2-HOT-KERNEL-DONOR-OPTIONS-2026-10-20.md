@@ -1679,10 +1679,16 @@ the only active numerical work and normalR223 remains selected.
   closes. Reached grid-Y84..354 differs from uniform synthetic512; no resource
   cause or general algorithm veto follows. Every slow/warm sample remains.
   [Whole-model result and48-call ledger](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-MODEL8K.md).
-- [ ] Requalify retained positive wide/context IQ2 envelopes against the repaired
-  current-original cold owner before further admission. Current BN64 numerical
-  correctness and standalone gains do not support its normal model default;
-  broader P02 operand/fragment work remains open. No posthoc context cutoff.
+- [x] R322 rechecks wide first-use on the current-original owner:26jobs,
+  148hashes/exact CPU replay/external closure, native output128IDs/HSA bytes and
+  all48wide actual launches pass. PP+0.205/+0.177/-0.070/+0.290%at2/4/6/8K;
+  six favorable pairs, both6K pairs negative. The historical first2K collapse
+  is not reproduced; retain small gains and both negatives without fitting a
+  cutoff. Decode dispatch stays native; small AR guard losses remain.
+  [Current wide screen](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-CURRENT8K.md).
+- [ ] Complete current-original wide128K/256K performance and AR guards before
+  normal admission. Historical R253 causality and broader P02 operand/fragment
+  work stay open; BN64 remains OFF. No arbitrary context cutoff.
 [BN64 component scope and every sample](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
 [Private narrow preparation](validation/qwen-iq2-narrow-commit-build-2026-10-23.json).
 

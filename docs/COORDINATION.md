@@ -12106,3 +12106,47 @@ External two owned PID/start/group scans empty, KFD empty, ports free, original
 model/boot/source extents and empty payload-cache inventory unchanged, registry
 release exact. Leases=[], no acquisition/held/release/reacquisition lock claim.
 No owned GPU job/waiter remains, and no new admission or future grant follows.
+
+## October24 — R322 current-original IQ2 wide first-use screen
+
+Frozen `lie-q2-iq2-wide-current8k-20261024-r322`, plan SHA256
+`a86e46aafa9f4c4079ac9c14efe39e5e2768c7cee531a776a98a17a5a2c4a987`.
+R321 strongf7f02ee7/release0905d9ee, exact registry release tail, model/boot and
+empty KFD verified read-only. No new build. Same saved corrected R320 bench/
+server numerical image: exact R251-qualified BN128 body/ABI/resources, all1237
+native functions unchanged, R310 direct-original cold owner retained. Only
+BN128 ordinary-prefill private selector OFF/ON differs; BN64 remains OFF.
+This repeats the historical first-use envelope on the repaired current original,
+not the old copied/encoded source. Existing positives/negatives stay historical.
+
+Two separate2K/TG1 rocprof traces gate48new actual BN128 calls versus48native,
+all other prefill/AR counts/grids, exact physical/output IDs and HSA image bytes.
+Then two fresh-process warmups and four ABBA2K..8K corpus walks: PP2048/TG128/
+C1AR/chunk2048/capacity262273/YaRN2/RAM0/liveOFF/SSD0, unchanged snapshots.
+All26 jobs/slow samples retained, no default promotion or guessed context cutoff.
+This short first-use gate is not full128K/256K performance or task quality.
+
+41 CPU rejection controls, complete14-member actual stage roundtrip and two
+masked executable preflights pass. Fresh live boot/registry/release/KFD/model/
+source/memory/CPU100C gates repeat before stage; each command<=240s,whole2400s.
+Owned process groups, collection/hash/independent review/exact CPU replay,
+strong closure/release and independent external scans remain mandatory.
+Standing owner-waived-five-fds: leases=[], no acquisition/held/release/
+reacquisition lock claim. No remote build/install/tuning/model hash/mutation,
+new payload copy, global cache flush, MTP optimization, foreign cleanup or
+future grant. No existing throughput result is reused as a new measurement.
+
+### R322 actual completion/release
+
+All26 original-model jobs and frozen review exit0;148 hashes, exact independent
+CPU replay and external retirement pass. All48newwide launches, unchanged other
+prefill/AR dispatch/grids, native128-ID vectors and HSA image bytes match. PP
++0.205/+0.177/-0.070/+0.290%at2/4/6/8K; six favorable pairs, both6K negative.
+Keep positive/negative scope; no default promotion or context cutoff. Original
+cold owner/model/source extents and empty payload cache unchanged. Strong SHA256
+`2a75b0390b25809b14c18f8b09aa50fc679a7d639f99ba598f3ccb586399c030`;
+release SHA256
+`6efec027175469ca54c710f37dba1c6fa67d3208773d568b21af6056a6db1a9b`.
+Two external owned PID/start/group scans empty, KFD empty, ports free, exact
+registry release and model/boot identity pass. Leases=[], no waived-lock claim,
+no current owned GPU job/waiter/reservation and no future grant.

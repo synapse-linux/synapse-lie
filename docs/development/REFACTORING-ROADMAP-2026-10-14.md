@@ -277,9 +277,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       external closure. All eight depth/pair PP changes regress, means
       -0.590/-0.654/-0.828/-0.701%; BN64 stays OFF. Preserve the negative
       result and standalone positive's narrower scope; no default promotion.
-    - [ ] Requalify retained wide/context IQ2 positives against the repaired
-      original cold owner. Broader P02 operand/fragment work and long-context
-      gates stay open; the short BN64 screen is not128K/256K qualification.
+    - [x] R322 requalifies the wide first-use envelope against the current
+      original cold owner:26jobs/148hashes/exact CPU replay/external closure;
+      all48new launches, native outputs and HSA images pass. PP means
+      +0.205/+0.177/-0.070/+0.290%at2/4/6/8K, six favorable pairs and two6K
+      losses. Historical first-point collapse not reproduced; cause not proven.
+    - [ ] Complete current-original wide128K/256K qualification and AR guards
+      before normal admission. Broader P02 work remains open; no fitted cutoff.
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
   - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
    81->79dynamic barriers at the selected K10240/BK256; original C17 gate,
