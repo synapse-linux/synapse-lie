@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Retired build trees consolidated
+
+The owner-requested cleanup removes 856 inactive build directories and retains
+41 current/reference/recent directories in this worktree. All 197,074 retired
+files, including configuration, logs, source copies and numerical fixtures,
+remain in a 369 MiB compressed archive compared byte-for-byte before removal.
+The build tree now accounts for 6.55 GiB of allocated file blocks. Filesystem
+available space remains approximately 53 GiB; allocated blocks on Btrfs are not
+an exclusive physical-space recovery measurement.
+
+All 137 protected files rehash unchanged, including the historical 1570 PP
+binary, the active R293 inputs and the prepared R294 fixture. R293 continues
+without a restart. No tracked source, qualification evidence, other worktree or
+remote directory is removed. The initial inventory's FIFO-fixture rejection is
+retained; the corrected archive stores its type without opening the pipe.
+[Archive identity, preservation checks and cleanup receipt](development/validation/qwen-retired-build-archive-2026-10-24.json).
+
 ## 2026-10-24 — P07 carry candidate has separate controls through 256K
 
 R294 completes local preparation of the retained R237 exact register-carry
