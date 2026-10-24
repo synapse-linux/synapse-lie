@@ -5,8 +5,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Internal component-to-model qualifier. Phase/session semantics are supplied
- * by the shared executor; dimensions alone cannot identify ordinary prefill. */
+/* Accepted BN128 delivery on the measured gfx1151 ordinary-prefill envelope.
+ * Phase/session semantics come from the shared executor; dimensions alone
+ * cannot identify ordinary prefill. The override is internal qualification
+ * control, not a user-facing optimization option. */
+bool lie_qwen_iq2_commit_enabled(bool qualified_default, const char *override);
 typedef struct {
     lie_qwen_routed_request routed;
     uint32_t tokens, experts, used;

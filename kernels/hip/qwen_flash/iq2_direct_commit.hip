@@ -5,7 +5,7 @@
 #include "lie/hip_qwen_routed.h"
 #include "lie/qwen_iq2_commit.h"
 #if !defined(LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC) || !LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC
-#error "This instance is an opt-in synthetic qualification capability"
+#error "This instance requires the qualified direct-group delivery body"
 #endif
 #define LIE_QWEN_ROUTED_TEMPLATE_ONLY 1
 #define RoutedIq2FixedBoundsKernel RoutedIq2DirectCommitKernel

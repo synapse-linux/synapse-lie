@@ -10,12 +10,12 @@
   "adaptation": "Requalify original group-owned compact IQ2 commit against selected four-peer fixed-bounds producer. Same original10byte fetch, exact codebook/signhighbytes, halfscale boundary, K16 accumulation, activation masks/tails and SwiGLU.",
   "candidate": "kernels/hip/qwen_flash/iq2_direct_commit.hip",
   "private_template_flag": "Fixed-bounds body renamed RoutedIq2DirectCommitKernel in standalone translation unit; no new normal template argument.",
-  "compiled_gate": "LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1,standalone gfx1151 qualifier only",
+  "compiled_gate": "Exact historical LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1 body; compiled automatically only for optimized gfx1151, with identical R323 function bytes/ABI/resources.",
   "C17_eligibility": "Shared lie_qwen_iq2_commit_plan for numerical binding, lie_qwen_iq2_commit_select for actual ordinary2048row phase/format scope; same owner for bench/server.",
-  "default_enabled": false,
-  "model_selector": false,
+  "default_enabled": true,
+  "model_selector": true,
   "GPU_qualified": true,
-  "performance_claim": false,
+  "performance_claim": true,
   "oracle": {
     "SPDX-License-Identifier": "MIT",
     "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
@@ -31,7 +31,7 @@
     "source_inventory_file_key": "src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp"
   },
   "qualification": "docs/development/validation/qwen-iq2-direct-commit-build-2026-10-23.json",
-  "decision": "Exact component benefit and actual shared-model launches/outputs qualified. Model PP49positive/15negative depths, repeatable first-point penalty; retain positive envelopes, defer normal admission pending cause/guard qualification.",
+  "decision": "R323 current direct-original full2K..256K ABBA passes128/128 mean PP cells (+0.309255% overall), native output vectors and exact independent replay. Retain small prefill gain; normal shared bench/server delivery is compiled with R323-exact body, pending fresh runtime delivery confirmation. BN64, decode, MTP, batch, vision and steering remain native.",
   "GPU_qualification": "docs/development/validation/qwen-iq2-direct-commit-2026-10-23.json",
   "measured_component_latency_delta_pct": {
     "6": -3.9133015301819785,
@@ -51,5 +51,19 @@
     "default_enabled": false,
     "GPU_window_frozen": false
   },
-  "actual_model_qualification": "docs/development/validation/qwen-iq2-direct-commit-model128k-2026-10-23.json"
+  "actual_model_qualification": "docs/development/validation/qwen-iq2-direct-commit-model128k-2026-10-23.json",
+  "historical_model128k_decision": "Exact component benefit and actual shared-model launches/outputs qualified. Model PP49positive/15negative depths, repeatable first-point penalty; retain positive envelopes, defer normal admission pending cause/guard qualification.",
+  "current_full256k_qualification": "docs/development/validation/qwen-iq2-wide-current256k-2026-10-24.json",
+  "normal_delivery": {
+    "build": "docs/development/validation/qwen-iq2-wide-normal-delivery-2026-10-25.json",
+    "automatic_target": "optimized gfx1151",
+    "tokens_per_chunk": 2048,
+    "physical_frontier_range": [
+      2048,
+      262144
+    ],
+    "fitted_context_cutoff": false,
+    "actual_new_normal_product_launch_verified": false,
+    "BN64_enabled": false
+  }
 }

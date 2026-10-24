@@ -293,6 +293,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         shared bench/server owner; bind the identical qualified numerical
         body and verify normal launch/guards. BN64 remains OFF, no fitted
         context threshold. Broader P02 operand/fragment work remains open.
+        - [x] R326 compiles normal automatic optimized-gfx1151 C17 selection
+          through the shared owner. All ten CPU CTests/ASan/UBSan/LSan pass;
+          all1237 native bodies/ABI/resources remain exact, added BN128 body
+          matches R323, BN64 absent, bench/server/captured HIP bytes identical.
+        - [ ] Confirm automatic selection without candidate environment
+          override in a fresh model launch and matched performance guards.
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
   - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
    81->79dynamic barriers at the selected K10240/BK256; original C17 gate,

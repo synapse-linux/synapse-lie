@@ -7,6 +7,14 @@
 #include <stdio.h>
 #include <string.h>
 int main(void) {
+    assert(lie_qwen_iq2_commit_enabled(true,NULL));
+    assert(!lie_qwen_iq2_commit_enabled(false,NULL));
+    for (unsigned target=0;target<2;++target) {
+        assert(lie_qwen_iq2_commit_enabled(target,"1"));
+        const char *refused[]={"","0","true","01","10"," 1","1 ","off"};
+        for (unsigned i=0;i<sizeof(refused)/sizeof(refused[0]);++i)
+            assert(!lie_qwen_iq2_commit_enabled(target,refused[i]));
+    }
     lie_qwen_iq2_commit_request r = {
         {LIE_QWEN_ROUTED_IQ2_PAIR,16,128,512,640,2560,false},
         2048,512,10,true,true,true};
@@ -64,6 +72,11 @@ int main(void) {
     assert(!lie_qwen_iq2_commit_context_allowed(&extended,260096,2048,262143));
     assert(!lie_qwen_iq2_commit_context_allowed(&extended,0,2048,262273));
     assert(lie_qwen_iq2_commit_context_allowed(&extended,63488,2048,262273));
+    /* Normal admission spans the complete R323 envelope, no fitted threshold. */
+    const lie_qwen_iq2_commit_context_scope normal={2048,262144};
+    for (uint32_t prefix=0;prefix<262144;prefix+=2048)
+        assert(lie_qwen_iq2_commit_context_allowed(&normal,prefix,2048,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(&normal,262144,2048,264192));
     puts("IQ2 commit shared model scope/refusal passed; no GPU work");
     return 0;
 }

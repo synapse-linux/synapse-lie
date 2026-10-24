@@ -1722,6 +1722,11 @@ the only active numerical work and normalR223 remains selected.
   bench/server owner and verify normal launch/guards with the identical
   numerical body. Historical R253 causality and broader P02 operand/fragment
   work remain open; BN64 stays OFF, no arbitrary context cutoff.
+  R326 now compiles normal optimized-gfx1151 automatic selection: ten focused
+  CPU CTests/sanitizers pass, all1237 native device functions/ABI/resources
+  remain exact, the added wide body matches R323, BN64 is not linked and
+  bench/server/captured share identical HIP bytes. Fresh automatic model launch
+  and matched guards remain pending; this build proof is not a new GPU result.
 [BN64 component scope and every sample](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
 [Private narrow preparation](validation/qwen-iq2-narrow-commit-build-2026-10-23.json).
 

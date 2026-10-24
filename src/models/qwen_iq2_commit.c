@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_iq2_commit.h"
+bool lie_qwen_iq2_commit_enabled(bool qualified_default, const char *override) {
+    return override ? override[0] == '1' && override[1] == '\0' : qualified_default;
+}
 static bool shape(const lie_qwen_routed_request *r, lie_qwen_routed_plan *p,
                   uint32_t tile_rows) {
     return r && r->operation == LIE_QWEN_ROUTED_IQ2_PAIR && r->tile_rows == tile_rows &&

@@ -27970,3 +27970,19 @@ production selection is unchanged. Strong/release and two independent empty
 owned-process scans pass, KFD empty and model/boot unchanged. Leases=[] under
 the standing waiver; no lock ownership or future grant is claimed.
 [Numerics, timings and remaining integration](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN.md).
+
+## 2026-10-25 — P02 normal shared IQ2 wide delivery R326
+
+The accepted R323 BN128 producer is connected to normal optimized-gfx1151
+bench/server selection, through one C17 policy and the existing ordinary
+PP2048/512experts/10used scope. All128 measured physical frontiers are covered;
+no fitted context threshold. MTP/decode/batch/vision/steering remain native,
+BN64 is absent from the product and the internal native override is retained.
+Historical numerical compile flag/fast-math settings are preserved explicitly.
+Ten focused CTests pass with ASan/UBSan/LSan. Rebuilt normal bench/server and
+capture wrapper share identical HIP bytes; all1237 native functions/ABI/resources
+are exact and the single added wide function matches R323. The repaired direct
+original row owner/ngram object and every unrelated archive member are exact.
+CPU-only masked preparation peaks94.625C; no new model inference or performance
+claim. Fresh automatic runtime selection and matched guards are the next gate.
+[Build and scope record](development/validation/qwen-iq2-wide-normal-delivery-2026-10-25.json).

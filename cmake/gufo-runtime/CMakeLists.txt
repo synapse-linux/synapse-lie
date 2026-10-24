@@ -210,7 +210,8 @@ option(LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC
 if(LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC AND NOT LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
   message(FATAL_ERROR "IQ2 context qualifier requires the internal IQ2 candidate")
 endif()
-if(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
+if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
+    LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "IQ2 commit comparison requires optimized gfx1151")
   endif()
@@ -218,6 +219,8 @@ if(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
     "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_direct_commit.hip")
   set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_direct_commit.hip"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    # Historical name selects the exact R251/R320/R323 numerical body.
+    # Do not drop this definition when enabling normal shared-owner delivery.
     "LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1")
   set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_direct_commit.hip"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS
@@ -225,7 +228,8 @@ if(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
   set_property(SOURCE
     "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-    "LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC=1"
+    "LIE_QWEN_IQ2_COMMIT_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
+    "LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC=$<BOOL:${LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC}>"
     "LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC=$<BOOL:${LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC}>")
   if(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC)
     target_sources(gufo_qwen38_flash_next PRIVATE

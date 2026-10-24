@@ -7,6 +7,13 @@ set(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC OFF)
 include("${REPOSITORY}/tests/qwen_hc_q8_norm_view_recipe.cmake")
 set(LIE_QWEN_Q2_OPTIMIZED ON)
 lie_variant_files(ON ON parent parent_changed)
+string(JSON normal_code GET "${parent_changed}" "${executor}")
+if(NOT normal_code MATCHES "lie_qwen_iq2_commit_select")
+  message(FATAL_ERROR "Normal optimized owner omitted accepted BN128 delivery")
+endif()
+if(normal_code MATCHES "Iq2NarrowDirectCommitEnabled|lie_qwen_iq2_narrow_commit_select")
+  message(FATAL_ERROR "Normal owner admitted negative BN64 experiment")
+endif()
 set(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC ON)
 lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
@@ -25,6 +32,10 @@ foreach(fragment "#include \"lie/qwen_iq2_commit.h\""
     "LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC"
     "scope{65536,262144}"
     "std::getenv(\"LIE_DIAG_IQ2_DIRECT_COMMIT\")"
+    "lie_qwen_iq2_commit_enabled(qualified_default,"
+    "constexpr bool qualified_default=true;"
+    "scope{2048,262144}"
+    "LIE_QWEN_IQ2_COMMIT_ENABLED"
     "return MoeExperts(l, x, out, n_tokens, error_msg, false, false,"
     "return RoutedGatedIQ2Gemm(l.ffn_gate_exps.data, l.ffn_up_exps.data")
   string(FIND "${code}" "${fragment}" at)
@@ -32,6 +43,9 @@ foreach(fragment "#include \"lie/qwen_iq2_commit.h\""
     message(FATAL_ERROR "IQ2 shared-owner phase/fallback lost ${fragment}")
   endif()
 endforeach()
+if(NOT normal_code STREQUAL code)
+  message(FATAL_ERROR "Diagnostic build switch changed normal shared-owner source")
+endif()
 string(REGEX MATCHALL "ordinary_iq2_prefill = false" defaults "${declaration}")
 list(LENGTH defaults count)
 if(NOT count EQUAL 2)
@@ -45,6 +59,17 @@ foreach(i RANGE 0 ${last})
   string(JSON new GET "${selected}" "${name}")
   if(NOT name STREQUAL executor AND NOT name STREQUAL header AND NOT old STREQUAL new)
     message(FATAL_ERROR "IQ2 recipe changed unrelated provider source ${name}")
+  endif()
+endforeach()
+file(READ "${REPOSITORY}/cmake/gufo-runtime/CMakeLists.txt" runtime)
+foreach(fragment
+    [=[if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR]=]
+    [=[LIE_QWEN_IQ2_COMMIT_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>]=]
+    "LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1"
+    "-O3 -ffast-math -fno-finite-math-only")
+  string(FIND "${runtime}" "${fragment}" at)
+  if(at LESS 0)
+    message(FATAL_ERROR "Automatic BN128 target/body/flags contract lost ${fragment}")
   endif()
 endforeach()
 if(DEFINED OUTPUT_EXECUTOR)
