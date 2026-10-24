@@ -1,0 +1,536 @@
+{
+  "schema": "lie.read-wakeup.preparation.v1",
+  "license": "MIT",
+  "repository_head_before_commit": "d362bca54d1fb9748f9f275874df803135170951",
+  "source_sha256": {
+    "tools/qualification/read-wait-wire.h": "30bbbc71dc852f4d6945885bf9f5566adbeb697cc4961e5a786b3b562b60f42f",
+    "tools/qualification/read-wait/CMakeLists.txt": "617b3dfae8f2b2cc3c36145288307a3c53fe071695ec3ac5af7dc0a7114693b0",
+    "tools/qualification/read-wait-probe.bpf.c": "2b7392e52aaabf5d1154a1337cdee34c0b4d53904e20fd1a3ece5cc60d90bdf1",
+    "tools/qualification/read-wait-capture.c": "5ed184d3491a00d26879350016c223c8b298d0b438a0daf96327bacb4c54a381",
+    "tools/qualification/read-wait-decode.py": "d598a8717d43581be1ef1e0af2642b575c2ac4b63a0cdb080d7b36cb3f0fdc0a",
+    "tools/qualification/test-read-wait.py": "a4081352690c0720537436690a793286c90b6c486f030fb6bb9197380ce1944d"
+  },
+  "products": {
+    "build/q2-read-wakeup-r300/wake-normal/read-wait-capture": "2a47b8ac9aef3249936efca82a2c3d248cb7b16976908aad820399c1fe6035ee",
+    "build/q2-read-wakeup-r300/wake-normal/read-wait-probe.bpf.o": "41a1f063475a68af75d96b7268eabb13558684556dd0514ca0919933466e34b1",
+    "build/q2-read-wakeup-r300/wake-sanitizer/read-wait-capture": "efb71c6d1b2594a13310bbe0088fb062255937182b0f71383dbe7386b8ef318f",
+    "build/q2-read-wakeup-r300/wake-sanitizer/read-wait-probe.bpf.o": "05b7fde2f7a39150c8327393e56a638907751ceed222fae19bbda21418d31a18",
+    "build/q2-read-wakeup-r300/legacy-function/read-wait-capture": "85d5df78a59d65b5ce00c923a14d129b9b9fef8f180cdf016ae683f2ebaa8f5f",
+    "build/q2-read-wakeup-r300/legacy-function/read-wait-probe.bpf.o": "2bc42bfc310beec4966e6fddcca23d0c38510a148f534af49c54826e03e38e5c",
+    "build/q2-read-wakeup-r300/legacy-tracepoint/read-wait-capture": "8b292162175744ff1312138282ff8b144ce724e17fa81d2087681f8bb226e141",
+    "build/q2-read-wakeup-r300/legacy-tracepoint/read-wait-probe.bpf.o": "1ecff10ecafc78d819e437d23270b6b9c4fbfe625abc1ac9f2ce6e42691394e9"
+  },
+  "commands": [
+    {
+      "label": "wake-normal",
+      "step": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/read-wait",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/wake-normal",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_RW_FUNCTION_HOOK=ON",
+        "-DLIE_RW_WAKE_STACK=ON",
+        "-DLIE_RW_SANITIZERS=OFF"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    },
+    {
+      "label": "wake-normal",
+      "step": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/wake-normal",
+        "-j2"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    },
+    {
+      "label": "wake-normal",
+      "step": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/wake-normal",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-r2/wake-normal-ctest.xml"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    },
+    {
+      "label": "wake-sanitizer",
+      "step": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/read-wait",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/wake-sanitizer",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_RW_FUNCTION_HOOK=ON",
+        "-DLIE_RW_WAKE_STACK=ON",
+        "-DLIE_RW_SANITIZERS=ON"
+      ],
+      "env": {
+        "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "actual_exit_code": 0
+    },
+    {
+      "label": "wake-sanitizer",
+      "step": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/wake-sanitizer",
+        "-j2"
+      ],
+      "env": {
+        "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "actual_exit_code": 0
+    },
+    {
+      "label": "wake-sanitizer",
+      "step": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/wake-sanitizer",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-r2/wake-sanitizer-ctest.xml"
+      ],
+      "env": {
+        "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "actual_exit_code": 0
+    },
+    {
+      "label": "legacy-function",
+      "step": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/read-wait",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/legacy-function",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_RW_FUNCTION_HOOK=ON",
+        "-DLIE_RW_WAKE_STACK=OFF",
+        "-DLIE_RW_SANITIZERS=OFF"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    },
+    {
+      "label": "legacy-function",
+      "step": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/legacy-function",
+        "-j2"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    },
+    {
+      "label": "legacy-function",
+      "step": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/legacy-function",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-r2/legacy-function-ctest.xml"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    },
+    {
+      "label": "legacy-tracepoint",
+      "step": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/read-wait",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/legacy-tracepoint",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_RW_FUNCTION_HOOK=OFF",
+        "-DLIE_RW_WAKE_STACK=OFF",
+        "-DLIE_RW_SANITIZERS=OFF"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    },
+    {
+      "label": "legacy-tracepoint",
+      "step": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/legacy-tracepoint",
+        "-j2"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    },
+    {
+      "label": "legacy-tracepoint",
+      "step": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-read-wakeup-r300/legacy-tracepoint",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-r2/legacy-tracepoint-ctest.xml"
+      ],
+      "env": {},
+      "actual_exit_code": 0
+    }
+  ],
+  "ctest": {
+    "legacy-function-ctest.xml": 5,
+    "legacy-tracepoint-ctest.xml": 5,
+    "wake-normal-ctest.xml": 5,
+    "wake-sanitizer-ctest.xml": 5
+  },
+  "legacy_replay": {
+    "passed": true,
+    "decoder_sha256": "d598a8717d43581be1ef1e0af2642b575c2ac4b63a0cdb080d7b36cb3f0fdc0a",
+    "verified_historical_artifacts": 34,
+    "captures": [
+      {
+        "label": "target",
+        "exact_review": true,
+        "exact_association": true,
+        "read_count": 3,
+        "wait_count": 2
+      },
+      {
+        "label": "parallel",
+        "exact_review": true,
+        "exact_association": true,
+        "read_count": 262147,
+        "wait_count": 161770
+      },
+      {
+        "label": "wrong-device",
+        "expected_rejection": "incomplete capture or privilege drop"
+      },
+      {
+        "label": "wrong-root",
+        "expected_rejection": "incomplete capture or privilege drop"
+      },
+      {
+        "label": "wrong-tgid",
+        "expected_rejection": "incomplete capture or privilege drop"
+      }
+    ],
+    "GPU_used": false,
+    "live_probe_attached": false,
+    "v5_live_qualification": false,
+    "performance_assessed": false
+  },
+  "local_thermal": {
+    "argv": [
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/run-tests.py",
+      "--record",
+      "local-r2"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 37.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 37.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 72.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 95.375
+    },
+    "elapsed_s": 3.043393318017479
+  },
+  "retained_failures": {
+    "sandbox_LSan": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/run-tests.py"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 38.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 38.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 71.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 94.875
+      },
+      "elapsed_s": 2.042646115005482
+    },
+    "replay_script": {
+      "actual_exit_code": 1,
+      "error": "ValueError: missing wrapper identity",
+      "cause": "New offline replay script supplied private-fixture read records without mapping to the established wrapper schema.",
+      "decoder_changed": false,
+      "live_probe_attached": false,
+      "GPU_used": false
+    },
+    "private_probe": {
+      "GPU_used": false,
+      "KFD_empty": true,
+      "captures": [
+        {
+          "actual_exit_code": 1,
+          "argv": [
+            "sudo",
+            "-n",
+            "--",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-r1/read-wait-capture",
+            "--object",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-r1/read-wait-probe.bpf.o",
+            "--seconds",
+            "60",
+            "--max-events",
+            "2000000",
+            "--uid",
+            "1000",
+            "--gid",
+            "1000",
+            "--inode",
+            "131384498",
+            "--device",
+            "52",
+            "--root-id",
+            "257",
+            "--begin",
+            "262144",
+            "--end",
+            "786432",
+            "--cookie",
+            "30001",
+            "--tgid",
+            "2008887"
+          ],
+          "label": "target",
+          "reads": []
+        }
+      ],
+      "checks_passed": false,
+      "complete": false,
+      "error": "AssertionError('collector stopped before readiness')",
+      "files": [
+        {
+          "encoded_extents": [
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 0,
+              "physical": 3803082752
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 131072,
+              "physical": 3788726272
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 262144,
+              "physical": 3794980864
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 393216,
+              "physical": 3798036480
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 524288,
+              "physical": 3803389952
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 655360,
+              "physical": 3803398144
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 786432,
+              "physical": 3804848128
+            },
+            {
+              "flags": 9,
+              "length": 131072,
+              "logical": 917504,
+              "physical": 3905486848
+            }
+          ],
+          "inode": 131384498,
+          "name": "target.bin",
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+          "stat_device": 52
+        },
+        {
+          "encoded_extents": [
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 0,
+              "physical": 3906121728
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 131072,
+              "physical": 3907252224
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 262144,
+              "physical": 3907293184
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 393216,
+              "physical": 3907588096
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 524288,
+              "physical": 3910283264
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 655360,
+              "physical": 3908194304
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 786432,
+              "physical": 3910291456
+            },
+            {
+              "flags": 9,
+              "length": 131072,
+              "logical": 917504,
+              "physical": 3918970880
+            }
+          ],
+          "inode": 131384499,
+          "name": "decoy.bin",
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+          "stat_device": 52
+        }
+      ],
+      "model_access": false,
+      "owned": [
+        {
+          "group": 2008888,
+          "pid": 2008888,
+          "start": 23653558,
+          "state": "R"
+        }
+      ],
+      "plan_sha256": "faf0650c913d731ea0e16f07adc64d03b6a3781527febf754c85d142aaedd8fc",
+      "registry_applicable": false,
+      "retired": true,
+      "retirement_scans": [
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "temperatures_after": {
+        "/sys/class/hwmon/hwmon5/temp1_input": 65.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 86.625
+      },
+      "temperatures_before": {
+        "/sys/class/hwmon/hwmon5/temp1_input": 66.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 87.0
+      },
+      "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-r1/fixture.py\", line 106, in main\n    assert child.poll() is None, \"collector stopped before readiness\"\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: collector stopped before readiness\n"
+    },
+    "private_probe_log": "sudo: a password is required\n",
+    "private_thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-r1/fixture.py",
+        "--directory",
+        "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-r1"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 39.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 39.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 66.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 87.0
+      },
+      "elapsed_s": 1.025422670005355
+    }
+  },
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/run-tests.py": "a4e481b37a3ee0c6c5354185432bc0406cab68fd1d800bf994a1c736cc9ab6c5",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/freeze-local.py": "f6c6dfdd311462328965e33278dc48016d5195dc4dc7e76cad4ca30fddab4a92",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-fixture.diff": "5feeeee039f0821cb8c619a33033eabfe2979e7a988132df7631d899c94074ef",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/replay-legacy.py": "cd0902d8a1f34988cb5db401d1ccfeb05e8d610dd8dc302a8790a2fb42bc4661",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/legacy-replay-r1-failure.json": "65a5aac2bb78696c239eb4e0d01bfd0d0fa8a50d18b7e481592db1e025b68d9d",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/legacy-replay.json": "ad70ecd410c54461a732faf9946af40b8c462c373dff12555953c275bd471f9d",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-r1/commands.json": "e47c15d82a0b19b8b30abc40c405afb3290cfdc00806a525e51bbf0aa997d2b3",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-r2/commands.json": "61d658f13729b059e584d4dce375a8a90134ae8f64c1093157d10499d8ecda44",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-r2/products.json": "e9ad6c023777b7a99554447df01bc8cf23946bab63eaa1308aff1a8e3703777f",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-thermal-r1/result.json": "d435ebc708d13259885f03f43f93a742d3c6db9c16306ec528fe35a2618c4c1d",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/local-thermal-r2/result.json": "34da9ed4be6e0a8889174e24a7dafc530736c1bd8d466fcefb7d0f5b9799257f",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-thermal-r1/result.json": "83cd692f491ca86330d793580872aa04713c45567886c3d818a92c3ab4007b73",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-r1/plan.json": "faf0650c913d731ea0e16f07adc64d03b6a3781527febf754c85d142aaedd8fc",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-r1/fixture-result.json": "0fae8bb51fd95cc02fa1deebddde0af3200ef87e80e0db92ff874db76364dd3f",
+    "evidence/q2-ar-prefill-recovery-20261019/r300-read-wakeup-path/private-local-r1/target.log": "9b3a3b7a78f239c4473bb193476b1a860c91f1c2b4fab9c7639eceea414a60fb"
+  },
+  "cpu_preparation_passed": true,
+  "v5_live_qualification": false,
+  "model_attribution": false,
+  "performance_assessed": false,
+  "normal_product_changed": false,
+  "GPU_used": false,
+  "ongoing_r299_changed": false,
+  "roadmap_family": "R02",
+  "remaining": "Qualify the v5 observer on the target after R299 closure, resolve actual wake PCs with matching installed-kernel ranges, then identify and qualify the read-completion remedy. No claimed prefill fix."
+}

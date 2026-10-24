@@ -564,6 +564,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       boundaries and preparation lead. Keep every depth and slow sample. Retain the
       same benchmark and arithmetic. Complete broader HC observer integration separately; no
       phase-wide/256K/concurrency/HTTP/task closure.
+      R300 adds CPU-tested private wakeup-stack attribution to this same item;
+      legacy captures replay exactly. Live target qualification and the
+      completion-path remedy remain open; no new proposal family or default.
+      [Prepared observer and retained failures](validation/qwen-read-wakeup-preparation-2026-10-24.json).
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

@@ -121,7 +121,7 @@ class ReadWaitV4(ReadWait):
     def test_metadata_and_migration(self):
         self.events[-1]['exit_cpu']=9
         r=rw.decode(self.data(),self.config,self.lifecycle,keep_records=True)
-        self.assertEqual(r['schema'],'synapse-lie.read-wait-qualification.v4')
+        self.assertEqual(r['schema'],f'synapse-lie.read-wait-qualification.v{self.events[0]["version"]}')
         self.assertEqual(tuple(r['read_records'][0][k] for k in ('fd','enter_cpu','exit_cpu')),(7,3,9))
         for index,key,value in [(3,'fd',-1),(0,'fd',0),(0,'exit_cpu',4),(3,'reserved',1),
                                 (3,'enter_cpu',2**32-1),(3,'exit_cpu',2**32-1)]:
@@ -209,6 +209,92 @@ class ReadWaitV4(ReadWait):
         self.assertFalse(rw.associate_reads(result,[wrapper])['complete'])
         result['schema']='synapse-lie.read-wait-qualification.v3'
         with self.assertRaises(ValueError):rw.associate_reads(result,[wrapper])
+
+
+class ReadWaitV5(ReadWaitV4):
+    """Upstream wake-path evidence stays distinct from blocked reader stacks."""
+    def setUp(self):
+        super().setUp()
+        for e in self.events:e['version']=5
+        wake=self.events[1]
+        wake.update(size=rw.WIRE4.size+rw.STACK.size,stack_depth=2,
+                    value0=(90<<32)|91,addresses=[8192,8224]+[0]*62)
+        self.lifecycle[0]['link_ids']=[81,82,83,84]
+        stats=[dict(name=rw.PROGRAMS[i],link_id=81+i,program_id=71+i,
+                    valid=True,missed=3) for i in (2,3)]
+        for stage in self.lifecycle:
+            stage.update(read_boundary='x86_64-syscall-function',wakeup_boundary='raw-sched-wakeup',
+                         hook_stats=copy.deepcopy(stats),wakeup_stacks=True)
+        self.sync_counts()
+
+    def data(self):
+        if self.events and self.events[0]['version']!=5:return super().data()
+        return b'LIERDW05'+b''.join(rw.WIRE4.pack(*(e[k] for k in rw.FIELDS4))+
+            (rw.STACK.pack(*e['addresses']) if 'addresses' in e else b'') for e in self.events)
+
+    def decode(self):
+        if self.events and self.events[0]['version']!=5:return super().decode()
+        return rw.decode(self.data(),self.config,self.lifecycle)
+
+    def test_accounting(self):
+        r=rw.decode(self.data(),self.config,self.lifecycle,keep_records=True)
+        self.assertEqual((r['read_cpu_sum_ns'],r['off_cpu_sum_ns']),(8,12))
+        self.assertEqual(r['stacks'][0]['before_observed_wakeup_ns'],8)
+        self.assertEqual(r['stacks'][0]['after_observed_wakeup_ns'],4)
+        self.assertEqual(r['stacks'][0]['frames'][0]['address'],4096)
+        self.assertEqual(r['wakeup_stacks'][0]['frames'][0]['address'],8192)
+        self.assertIsNone(r['wakeup_stacks'][0]['frames'][0]['symbol'])
+        self.assertEqual(r['wakeup_records'][0]['target_tid'],42)
+        self.assertEqual((r['wakeup_records'][0]['current_tgid'],r['wakeup_records'][0]['current_tid']),(90,91))
+        self.assertEqual(len(r['wait_records'][0]['observed_wakeups']),1)
+        self.assertFalse(r['upstream_completion_attributed'])
+
+    def test_tracepoint_rejects_function_counters(self):
+        for stage in self.lifecycle:stage['read_boundary']='syscall-tracepoint'
+        with self.assertRaises(ValueError):self.decode()
+
+    def test_wakeup_corruptions(self):
+        original=copy.deepcopy(self.events[1])
+        for key,value in [('value0',90<<32),('value0',91),('value1',1),('stack_depth',0),
+                          ('stack_depth',65),('stack_depth',1),('size',rw.WIRE4.size),
+                          ('tid',43),('tgid',90),('offset',1),('read_start_ns',10),
+                          ('addresses',[8192,0]+[0]*62),('addresses',[8192,8224,1]+[0]*61)]:
+            with self.subTest(key=key,value=value):
+                self.events[1]={**original,key:value}
+                with self.assertRaises(ValueError):self.decode()
+        self.events[1]=original
+
+    def test_idle_current_task_is_valid(self):
+        self.events[1]['value0']=0
+        r=rw.decode(self.data(),self.config,self.lifecycle,keep_records=True)
+        self.assertEqual((r['wakeup_records'][0]['current_tgid'],r['wakeup_records'][0]['current_tid']),(0,0))
+
+    def test_all_wakes_retained_and_outside_counted(self):
+        more=copy.deepcopy(self.events[1]);more.update(start_ns=21,end_ns=21)
+        outside=copy.deepcopy(more);outside.update(start_ns=26,end_ns=26)
+        self.events.extend([more,outside]);self.sync_counts()
+        r=rw.decode(self.data(),self.config,self.lifecycle,keep_records=True)
+        association=r['wakeup_association']
+        self.assertEqual((association['raw_events'],association['linked_to_read_wait'],
+                          association['outside_read_wait'],association['waits_with_multiple_wakes']),(3,2,1,1))
+        self.assertEqual([w['at_ns'] for w in r['wait_records'][0]['observed_wakeups']],[20,21])
+        self.assertEqual(r['wakeup_stacks'][0]['events'],3)
+
+    def test_duplicate_wakeup_rejected(self):
+        self.events.append(copy.deepcopy(self.events[1]));self.sync_counts()
+        with self.assertRaisesRegex(ValueError,'duplicate wakeup'):self.decode()
+
+    def test_missing_lifecycle_mode_rejected(self):
+        for index in (0,1):
+            original=copy.deepcopy(self.lifecycle[index])
+            for key in ('wakeup_stacks','read_boundary','wakeup_boundary'):
+                self.lifecycle[index]=copy.deepcopy(original);del self.lifecycle[index][key]
+                with self.assertRaises(ValueError):self.decode()
+            self.lifecycle[index]=original
+
+    def test_nearest_symbol_inference_rejected(self):
+        with self.assertRaisesRegex(ValueError,'bounded kernel symbol ranges'):
+            rw.decode(self.data(),self.config,self.lifecycle,[(4096,'unknown_extent')])
 
 
 def cli(helper):

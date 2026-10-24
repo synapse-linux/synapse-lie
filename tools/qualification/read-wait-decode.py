@@ -108,8 +108,9 @@ def associate_reads(result, wrappers):
     the userspace bracket and the kernel entry. Matching requires thread, FD,
     offset, byte count, return value and containment of the kernel interval.
     """
-    if result.get('schema') != 'synapse-lie.read-wait-qualification.v4' or result.get('valid') is not True:
-        raise ValueError('association requires a complete v4 decode')
+    if result.get('schema') not in ('synapse-lie.read-wait-qualification.v4',
+                                   'synapse-lie.read-wait-qualification.v5') or result.get('valid') is not True:
+        raise ValueError('association requires a complete v4/v5 decode')
     if 'read_records' not in result or not wrappers:
         raise ValueError('missing association records')
     by_key=collections.defaultdict(list)
@@ -137,16 +138,28 @@ def associate_reads(result, wrappers):
 
 
 def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
-    version = {b'LIERDW03': 3, b'LIERDW04': 4}.get(data[:8])
+    version = {b'LIERDW03': 3, b'LIERDW04': 4, b'LIERDW05': 5}.get(data[:8])
     if not version: raise ValueError('bad header')
-    wire, fields = (WIRE4, FIELDS4) if version == 4 else (WIRE, FIELDS)
+    wire, fields = (WIRE4, FIELDS4) if version >= 4 else (WIRE, FIELDS)
     if not lifecycle or not lifecycle[0].get('ready'): raise ValueError('missing collector readiness')
     ready,final=lifecycle[0],lifecycle[-1]
     if (ready.get('attach_mode')!='LINK' or not ready.get('uid') or not ready.get('gid') or
             final.get('exit_code')!=0 or final.get('links_closed') is not True or final.get('frames_drained') is not True or
             final.get('reason') not in ('requested','duration')): raise ValueError('incomplete capture or privilege drop')
     if any(final.get(k)!=0 for k in ERRORS): raise ValueError('observer integrity error')
-    accounting = v4_accounting(ready, final) if version == 4 else None
+    accounting = v4_accounting(ready, final) if version >= 4 else None
+    if version == 5:
+        if any(stage.get('wakeup_stacks') is not True or
+               stage.get('read_boundary') != 'x86_64-syscall-function' or
+               stage.get('wakeup_boundary') != 'raw-sched-wakeup' for stage in (ready, final)):
+            raise ValueError('missing wakeup-stack capture identity')
+        # Nearest-name lookup is retained only for historical v3/v4 API replay.
+        # Resolve these PCs separately against the matching installed ELF's
+        # explicit executable ranges and build/BTF/relocation witnesses.
+        if symbol_table is not None:
+            raise ValueError('v5 wakeup attribution requires bounded kernel symbol ranges')
+    elif any('wakeup_stacks' in stage for stage in (ready, final)):
+        raise ValueError('unexpected wakeup-stack capture identity')
     if not config.get('tgid') or config['begin']>=config['end']: raise ValueError('invalid target')
     stacks={};stack_keys={}
     if len(lifecycle)!=2:raise ValueError('unexpected lifecycle records')
@@ -155,17 +168,22 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
     while at<len(data):
         if len(data)-at<wire.size:raise ValueError('partial event header')
         e=dict(zip(fields,wire.unpack_from(data,at)));kinds[e['kind']]+=1
-        expected=wire.size+(STACK.size if e['kind']==2 else 0)
+        wake_stack = version == 5 and e['kind'] == 4
+        with_stack = e['kind'] == 2 or wake_stack
+        expected=wire.size+(STACK.size if with_stack else 0)
         if (e['version']!=version or e['size']!=expected or e['kind'] not in (1,2,3,4) or not e['tid'] or
                 e['tgid']!=config['tgid'] or e['cookie']!=config['cookie'] or not e['start_ns'] or
-                e['end_ns']<e['start_ns'] or e['start_ns']<ready['start_ns'] or e['end_ns']>final['end_ns'] or e['value0']):
+                e['end_ns']<e['start_ns'] or e['start_ns']<ready['start_ns'] or e['end_ns']>final['end_ns'] or
+                (e['value0'] and not wake_stack)):
             raise ValueError('invalid event identity or clock')
-        if version == 4 and (e['reserved'] or e['enter_cpu'] == 2**32-1 or e['exit_cpu'] == 2**32-1 or
+        if wake_stack and bool(e['value0'] & (2**32-1)) != bool(e['value0'] >> 32):
+            raise ValueError('invalid wakeup current-task identity')
+        if version >= 4 and (e['reserved'] or e['enter_cpu'] == 2**32-1 or e['exit_cpu'] == 2**32-1 or
                 (e['kind'] == 1 and e['fd'] < 0) or
                 (e['kind'] != 1 and (e['fd'] != -1 or e['enter_cpu'] != e['exit_cpu']))):
             raise ValueError('invalid file or CPU identity')
         if len(data)-at<expected:raise ValueError('partial stack payload')
-        if e['kind']==2:
+        if with_stack:
             depth=e['stack_depth'];pcs=STACK.unpack_from(data,at+wire.size)
             if not 1<=depth<=64 or any(not pc for pc in pcs[:depth]) or any(pcs[depth:]):
                 raise ValueError('invalid inline stack')
@@ -184,7 +202,8 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
             reads[key]=e
         else:
             if (e['start_ns']!=e['end_ns'] or e['read_start_ns'] or e['offset'] or e['bytes'] or e['result'] or
-                    (e['kind']==2 and e['stack_id'] not in stacks) or (e['kind']!=2 and (e['stack_id']!=-1 or e['value1']))):
+                    (with_stack and e['stack_id'] not in stacks) or
+                    (e['kind'] != 2 and e['value1']) or (not with_stack and e['stack_id']!=-1)):
                 raise ValueError('invalid scheduler boundary')
             scheduling[e['tid']].append(e)
     if (not reads or final.get('samples')!=sum(kinds.values()) or final.get('bytes')!=len(data) or
@@ -192,6 +211,14 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
             any(final.get(k)!=kinds[2] for k in ('off_cpu_events','switch_out_events')) or
             final.get('switch_in_events')!=kinds[3] or final.get('wakes')!=kinds[4] or final.get('wakeup_events')!=kinds[4]):
         raise ValueError('incomplete records or inconsistent counters')
+    if version == 5:
+        # Ring delivery order is not a stable identity for completion stacks.
+        ordered=sorted(stacks.items(),key=lambda kv:kv[1])
+        remap={old:new for new,(old,_) in enumerate(ordered)}
+        stacks={new:pcs for new,(_,pcs) in enumerate(ordered)}
+        for edges in scheduling.values():
+            for e in edges:
+                if e['stack_id']>=0:e['stack_id']=remap[e['stack_id']]
     by_tid=collections.defaultdict(list)
     for read in reads.values():by_tid[read['tid']].append(read)
     for rr in by_tid.values():
@@ -199,10 +226,14 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
         if any(a['end_ns']>b['start_ns'] for a,b in zip(rr,rr[1:])):raise ValueError('overlapping reads on one thread')
     if set(scheduling)-set(by_tid):raise ValueError('scheduler thread without target read')
     waits=collections.defaultdict(list);outside_pairs=clipped_pairs=raw_pairs=0
+    wake_records=[];linked_wakes=set();multi_wake_waits=0
     for tid,edges in scheduling.items():
-        edges.sort(key=lambda e:(e['start_ns'],e['kind']));pending=None;pairs=[];wakeups=[]
+        edges.sort(key=lambda e:(e['start_ns'],e['kind']));pending=None;pairs=[];wakeups=[];wake_edges=[]
         for edge in edges:
-            if edge['kind']==4:wakeups.append(edge['start_ns'])
+            if edge['kind']==4:
+                if version == 5 and wakeups and wakeups[-1] == edge['start_ns']:
+                    raise ValueError('duplicate wakeup identity')
+                wakeups.append(edge['start_ns']);wake_edges.append(edge)
             elif edge['kind']==2:
                 if pending is not None:raise ValueError('duplicate switch-out')
                 pending=edge
@@ -210,6 +241,10 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
                 if pending is None:raise ValueError('switch-in without switch-out')
                 pairs.append((pending,edge['start_ns']));pending=None
         if pending is not None:raise ValueError('switch-out without switch-in')
+        if version == 5:
+            wake_records.extend(dict(target_tid=tid,at_ns=e['start_ns'],cpu=e['enter_cpu'],
+                current_tid=e['value0'] & (2**32-1),current_tgid=e['value0'] >> 32,
+                stack_id=e['stack_id']) for e in wake_edges)
         rr=by_tid[tid];starts=[r['start_ns'] for r in rr]
         for out,end in pairs:
             raw_pairs+=1;matched=0;k=max(0,bisect.bisect_right(starts,out['start_ns'])-1)
@@ -219,6 +254,16 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
                 pos=bisect.bisect_left(wakeups,a);wake=wakeups[pos] if pos<len(wakeups) and wakeups[pos]<=b else 0
                 wait={**read,'kind':2,'start_ns':a,'end_ns':b,'value0':wake,'value1':out['value1'],
                       'stack_id':out['stack_id'],'result':0,'raw_switch_out_ns':out['start_ns'],'raw_switch_in_ns':end}
+                if version == 5:
+                    stop=bisect.bisect_right(wakeups,b)
+                    # Preserve multiple wakes instead of assigning all delay
+                    # to an arbitrarily selected completion stack.
+                    observed=[dict(at_ns=e['start_ns'],stack_id=e['stack_id'],
+                        current_tid=e['value0'] & (2**32-1),current_tgid=e['value0'] >> 32,
+                        cpu=e['enter_cpu']) for e in wake_edges[pos:stop]]
+                    wait['observed_wakeups']=observed
+                    multi_wake_waits+=len(observed)>1
+                    linked_wakes.update((tid,w['at_ns']) for w in observed)
                 waits[(tid,read['read_start_ns'])].append(wait);matched+=1
                 clipped_pairs+=a!=out['start_ns'] or b!=end
             outside_pairs+=matched==0
@@ -253,8 +298,22 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
         stacks=resolved,physical_IO_bytes_measured=False,model_performance_assessed=False,
         note='Raw scheduler edges are joined offline and clipped to read bounds. Outside observer edges remain counted. Concurrent sums overlap; stacks do not identify every upstream completion dependency.')
     if accounting is not None: result['entry_accounting'] = accounting
+    if version == 5:
+        wake_groups=collections.defaultdict(list)
+        for e in wake_records:wake_groups[e['stack_id']].append(e)
+        result['wakeup_stacks']=[dict(stack_id=k,events=len(group),
+            frames=[dict(address=pc,symbol=None) for pc in stacks[k]],
+            current_tasks=[dict(tgid=tgid,tid=tid) for tgid,tid in
+                           sorted({(e['current_tgid'],e['current_tid']) for e in group})])
+            for k,group in sorted(wake_groups.items())]
+        result['wakeup_association']=dict(raw_events=len(wake_records),
+            linked_to_read_wait=len(linked_wakes),outside_read_wait=len(wake_records)-len(linked_wakes),
+            waits_with_multiple_wakes=multi_wake_waits,
+            interpretation='Kernel wakeup stacks identify the observed wake path. Current task may be interrupted; no device/codec duration or causal process attribution follows automatically.')
+        result['upstream_completion_attributed']=False
     if keep_records:
         result['read_records']=list(reads.values());result['wait_records']=[w for group in waits.values() for w in group]
+        if version == 5:result['wakeup_records']=wake_records
     return result
 
 

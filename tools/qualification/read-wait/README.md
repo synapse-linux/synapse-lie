@@ -171,3 +171,29 @@ completion/residency attribution remain required. No observer enters the normal
 product or throughput benchmark, and no performance gain follows from these
 instrument tests.
 [Source, products, complete private qualification and failures](../../../docs/development/validation/qwen-read-wait-function-2026-10-24.json).
+
+`-DLIE_RW_WAKE_STACK=ON` additionally requires `LIE_RW_FUNCTION_HOOK=ON`.
+This private v5 mode records the bounded kernel stack at each existing raw
+`sched_wakeup` callback, together with the current TGID/TID and target TID.
+It uses the same four owned hooks; it adds no product observer. Wakeup records
+are624 bytes, with the same112-byte base and64-PC bound. Other v4 records keep
+their layout. The decoder still accepts v3/v4; the opt-in is off by default.
+
+The offline join retains all wakeups, including multiple wakes during one wait
+and wakes outside a recorded read wait. The current task can be interrupted,
+so its identity does not by itself identify the process responsible for I/O.
+No device/codec latency follows from a wake stack alone. Exact installed-kernel
+symbol ranges remain a separate requirement; v5 refuses nearest-name lookup.
+
+R300 CPU checks pass in normal and ASan/UBSan/LSan modes and both legacy
+attachment modes:20 CTests, including60 decoder cases. The new decoder exactly
+replays both retained R291 reviews and their262,150 wrapper associations after
+verifying all34 artifacts. Three empty controls still fail. The first sandbox
+LSan failure and an offline replay-script schema error remain recorded.
+
+The actual local private-file probe attempt stopped before attachment because
+`sudo -n` required a password. No payload capture ran; its exit1, empty owned
+retirement scans and unchanged KFD state are retained. This is CPU preparation,
+not a passed live v5 fixture, model attribution, or a prefill fix. Qualification
+on the target and the observed completion path remain open.
+[Preparation and preserved failures](../../../docs/development/validation/qwen-read-wakeup-preparation-2026-10-24.json).

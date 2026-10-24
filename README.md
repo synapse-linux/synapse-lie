@@ -40,6 +40,9 @@ the dominant reader suspension waits for a locked file-cache page. This uses
 matching kernel build/BTF identities and explicit symbol bounds; upstream
 completion and the historical capture gaps remain open. The historical slow
 capture and the new fast execution remain distinct diagnostic evidence.
+The [private wakeup-stack extension](tools/qualification/read-wait/README.md)
+passes CPU/sanitizer and historical replay checks. Target attachment and
+upstream completion attribution remain pending; it changes no product default.
 
 The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
 completes 512 points, unchanged independent review/replay, 84 verified hashes

@@ -162,13 +162,26 @@ static bool parse(int argc, char **argv, struct options *o) {
     return true;
 }
 
+static bool has_stack(__u32 kind) {
+#ifdef LIE_RW_WAKE_STACK
+    return kind == LIE_RW_SWITCH_OUT || kind == LIE_RW_WAKEUP;
+#else
+    return kind == LIE_RW_SWITCH_OUT;
+#endif
+}
 static bool valid_event(const struct lie_rw_event *e, size_t size,
                         const struct lie_rw_config *c) {
-    size_t expected = e->kind == LIE_RW_SWITCH_OUT ? sizeof(struct lie_rw_stack_event) : sizeof(*e);
+    size_t expected = has_stack(e->kind) ? sizeof(struct lie_rw_stack_event) : sizeof(*e);
+    bool current_task = false;
+#ifdef LIE_RW_WAKE_STACK
+    current_task = e->kind == LIE_RW_WAKEUP;
+#endif
     if (size != expected || e->size != expected || e->version != LIE_RW_VERSION ||
         e->cookie != c->cookie || e->tgid != c->tgid || !e->tid || !e->start_ns ||
-        e->end_ns < e->start_ns || e->value0 || e->reserved ||
+        e->end_ns < e->start_ns || (!current_task && e->value0) || e->reserved ||
         e->enter_cpu == UINT32_MAX || e->exit_cpu == UINT32_MAX)
+        return false;
+    if (current_task && ((!(__u32)e->value0) != (!(e->value0 >> 32))))
         return false;
     if (e->kind == LIE_RW_READ)
         return e->fd >= 0 && e->start_ns == e->read_start_ns && e->stack_depth == -1 && !e->value1 &&
@@ -180,6 +193,10 @@ static bool valid_event(const struct lie_rw_event *e, size_t size,
         return false;
     if (e->kind == LIE_RW_SWITCH_OUT)
         return e->stack_depth > 0 && e->stack_depth <= (int)LIE_RW_STACK_DEPTH;
+#ifdef LIE_RW_WAKE_STACK
+    if (e->kind == LIE_RW_WAKEUP)
+        return !e->value1 && e->stack_depth > 0 && e->stack_depth <= (int)LIE_RW_STACK_DEPTH;
+#endif
     return (e->kind == LIE_RW_SWITCH_IN || e->kind == LIE_RW_WAKEUP) && e->stack_depth == -1 && !e->value1;
 }
 
@@ -198,7 +215,7 @@ static int sample(void *opaque, void *data, size_t size) {
             (int64_t)e.result, e.stack_depth);
         o->failed = true; return -EINVAL;
     }
-    if (e.kind == LIE_RW_SWITCH_OUT) {
+    if (has_stack(e.kind)) {
         __u64 addresses[LIE_RW_STACK_DEPTH];
         memcpy(addresses, (const char *)data+sizeof(e), sizeof(addresses));
         for (unsigned i=0; i<LIE_RW_STACK_DEPTH; ++i)
@@ -315,7 +332,19 @@ static bool self_test(void) {
     e.stack_depth=65; ok = ok && !valid_event(&e, e.size, &c);
     e.kind=LIE_RW_SWITCH_IN; e.value1=0; e.size=sizeof(e); e.stack_depth=-1;
     ok = ok && valid_event(&e,sizeof(e),&c);
-    e.kind=LIE_RW_WAKEUP; ok = ok && valid_event(&e,sizeof(e),&c);
+    e.kind=LIE_RW_WAKEUP;
+#ifdef LIE_RW_WAKE_STACK
+    ok = ok && !valid_event(&e,sizeof(e),&c);
+    e.size=sizeof(struct lie_rw_stack_event); e.stack_depth=2;
+    e.value0=(UINT64_C(90)<<32)|91;
+    ok = ok && valid_event(&e,e.size,&c);
+    e.value0=UINT64_C(90)<<32; ok = ok && !valid_event(&e,e.size,&c);
+    e.value0=91; ok = ok && !valid_event(&e,e.size,&c);
+    e.value0=0; ok = ok && valid_event(&e,e.size,&c);
+    e.value1=1; ok = ok && !valid_event(&e,e.size,&c);
+#else
+    ok = ok && valid_event(&e,sizeof(e),&c);
+#endif
     struct lie_rw_counts totals = {.entries=1, .selected=1, .completed=1, .off_cpu_events=1, .switch_in_events=1};
     struct output o = {.samples=3, .reads=1, .waits=1, .ins=1};
     ok = ok && counts_ok(&totals, &o);
@@ -433,6 +462,9 @@ int main(int argc, char **argv) {
     print_program_samples(program_before);
     fprintf(stderr, ",\"read_boundary\":\"%s\"", READ_BOUNDARY);
     fprintf(stderr, ",\"wakeup_boundary\":\"%s\"", WAKEUP_BOUNDARY);
+#ifdef LIE_RW_WAKE_STACK
+    fputs(",\"wakeup_stacks\":true", stderr);
+#endif
 #ifdef LIE_RW_FUNCTION_HOOK
     fputs(",\"ring_notification\":\"periodic-consume\"", stderr);
     print_hook_samples(hook_before);
@@ -520,6 +552,9 @@ cleanup:
     print_program_samples(program_after);
     fprintf(stderr, ",\"read_boundary\":\"%s\"", READ_BOUNDARY);
     fprintf(stderr, ",\"wakeup_boundary\":\"%s\"", WAKEUP_BOUNDARY);
+#ifdef LIE_RW_WAKE_STACK
+    fputs(",\"wakeup_stacks\":true", stderr);
+#endif
 #ifdef LIE_RW_FUNCTION_HOOK
     print_hook_samples(hook_after);
 #endif

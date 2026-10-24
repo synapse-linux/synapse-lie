@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R300 prepares upstream read-wakeup attribution
+
+The existing R02 investigation gains an opt-in private v5 record for the kernel
+path that wakes each reader. The same four function/raw-scheduler hooks retain
+complete PC stacks, current/target task identities and every wake association.
+Multiple or outside-wait wakes are preserved; interrupted current tasks are
+not labelled causal I/O owners. Exact installed-kernel range resolution remains
+mandatory. No model, numerical module, product reader or benchmark changes.
+
+All20 focused CTests pass across normal/sanitized v5 and both legacy modes;
+the decoder covers60 cases. All34 retained R291 artifacts rehash, both complete
+reviews and262,150 wrapper associations replay identically, and three empty
+controls still reject. The initial sandbox LSan exit8 and replay-helper exit1
+remain recorded. Successful local guarded checks peak at95.375C.
+
+The local private-file attempt returns1 before attachment: `sudo -n` requires
+a password. It captures no reads and retires its owned child, with two empty
+scans and empty KFD. Live v5 qualification is therefore pending, not passed.
+The ongoing R299 full256K comparison is unchanged; no additional target probe
+is attached during it. Root-cause closure and normal admission remain open.
+[Source hashes, checks, replay and retained failures](development/validation/qwen-read-wakeup-preparation-2026-10-24.json).
+
 ## 2026-10-24 — R299 corrected full256K comparison frozen
 
 The original-model carry comparison is refrozen after R297's preserved image-check

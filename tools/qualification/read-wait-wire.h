@@ -4,8 +4,16 @@
 #include <linux/types.h>
 
 /* Private little-endian observation ABI. No file contents are recorded. */
+#ifdef LIE_RW_WAKE_STACK
+#ifndef LIE_RW_FUNCTION_HOOK
+#error "Wakeup stacks require the qualified raw wakeup/function boundary"
+#endif
+#define LIE_RW_VERSION 5u
+#define LIE_RW_MAGIC "LIERDW05"
+#else
 #define LIE_RW_VERSION 4u
 #define LIE_RW_MAGIC "LIERDW04"
+#endif
 #define LIE_RW_READ 1u
 #define LIE_RW_SWITCH_OUT 2u
 #define LIE_RW_SWITCH_IN 3u
@@ -20,9 +28,11 @@ struct lie_rw_config {
 struct lie_rw_event {
     __u32 version, size, kind, tid;
     __u64 cookie, read_start_ns, start_ns, end_ns, offset, bytes;
-    /* READ: values zero. Scheduler records: timestamp only; SWITCH_OUT value1
-     * is raw prev_state. Intervals are joined offline, never in a preemptible
-     * syscall observer. No contents are recorded. */
+    /* READ: values zero. SWITCH_OUT value1 is raw prev_state. In v5 WAKEUP
+     * value0 holds the observed current TGID/TID, and an inline kernel stack
+     * follows. In interrupt context this is the interrupted task, not a claim
+     * that its userspace code caused completion. PID zero is valid for idle.
+     * Intervals are joined offline. No file contents are recorded. */
     __u64 value0, value1;
     __s64 result;
     /* SWITCH_OUT carries this many inline PCs; other events use -1. */

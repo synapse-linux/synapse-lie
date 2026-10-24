@@ -218,8 +218,15 @@ static __always_inline void scheduling(void *ctx, __u32 tid, __u32 kind,
         .tid=tid, .tgid=cfg->tgid, .cookie=cfg->cookie, .start_ns=at, .end_ns=at,
         .value1=state, .stack_depth=-1, .fd=-1,
         .enter_cpu=bpf_get_smp_processor_id(), .exit_cpu=bpf_get_smp_processor_id()};
-    if (kind == LIE_RW_SWITCH_OUT) {
-        INC(c,off_cpu_events);
+    int with_stack = kind == LIE_RW_SWITCH_OUT;
+#ifdef LIE_RW_WAKE_STACK
+    with_stack = with_stack || kind == LIE_RW_WAKEUP;
+    if (kind == LIE_RW_WAKEUP) e.value0 = bpf_get_current_pid_tgid();
+#endif
+    if (kind == LIE_RW_SWITCH_OUT) INC(c,off_cpu_events);
+    else if (kind == LIE_RW_SWITCH_IN) INC(c,switch_in_events);
+    else INC(c,wakes);
+    if (with_stack) {
         /* Carry the complete bounded stack with this event. Stack-map hashes
          * can collide; reusing their IDs would silently relabel old samples. */
         struct lie_rw_stack_event *out = bpf_ringbuf_reserve(&events, sizeof(*out), 0);
@@ -236,8 +243,7 @@ static __always_inline void scheduling(void *ctx, __u32 tid, __u32 kind,
         out->event.stack_depth = bytes / sizeof(__u64);
         bpf_ringbuf_submit(out,RW_RING_FLAGS);
         return;
-    } else if (kind == LIE_RW_SWITCH_IN) INC(c,switch_in_events);
-    else INC(c,wakes);
+    }
     if (bpf_ringbuf_output(&events,&e,sizeof(e),RW_RING_FLAGS)) INC(c,lost);
 }
 
