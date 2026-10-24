@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R286 private CPU file qualification closed
+
+`lie-q2-row-async-private-20261024-r286-r2`, plan SHA256
+`abd145d692200eb31507c222e56189575ef01eb553c4ca573541ce101fa69d58`,
+passed four CPU-only real-kernel cases on its own synthetic compressed files.
+No model payload or GPU was accessed, and the model registry did not advance.
+Both owned process/group scans and KFD checks are empty; peak CPU37 C.
+The earlier private r1 stopped on its compressed-file assertion before reads;
+its failure and clean retirement remain preserved. Neither run claims a
+model admission, GPU performance, acquisition/release of waived locks, or a
+future reservation. R285 remains the latest model-window predecessor.
+[Exact files, identities, failures and hashes](development/validation/qwen-row-async-batch-2026-10-24.json).
+
 ## 2026-10-24 — R285 completed model work; failed review and external release retained
 
 `lie-q2-read-wait-model128k-20261024-r285`, plan SHA256

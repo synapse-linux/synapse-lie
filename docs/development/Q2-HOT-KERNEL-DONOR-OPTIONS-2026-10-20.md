@@ -1400,6 +1400,22 @@ All31 R285 hashes and independent external retirement pass; normalR223 stays
 selected. No new model run is needed to reanalyze this saved capture.
 [All64 points, failures and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-MODEL128K.md).
 
+R286 advances the existing bounded lossless remedy instead of repeating the
+reader-count/cache-size/RANDOM comparisons. The private C17 reader issues the
+existing eight-row group together through io_uring, preserving32 userspace
+readers, exact conversion and single-row dispatch. Maximum logical issue width
+is256 across32 rings; each ring limits its bounded kernel fallback pool to1.
+This adds kernel worker and ring costs; it is not a free concurrency claim.
+
+- [x] Implement the private current-request batch and checked buffer retirement;22normal/22ASan-UBSan-LSan cases pass, including reverse completions, short reads, faults, cancellation and failed-close retry.
+- [x] Verify the actual `.157` buffered compressed-file path: four CPU cases pass,8encoded extents/file,0/241resident pages before reading,32-ring selection and349184additional accounted bytes. Retain the first fixture failure and both empty owned-process scans.
+- [x] Preserve all six complete disabled reader objects byte-for-byte; normalR223 and numerical kernels are unchanged.
+- [ ] Bind and verify actual shared bench/server model callers and loaded images, then measure canonical PP2048/TG128 ordinary AR with full preparation/resource costs. Private file success is not model performance.
+- [ ] Assess long-context/cache-history interference before normal admission, including the later256K envelope; do not fit a cutoff from a single history.
+
+These are substeps of R02's existing open remedy, not another family or a closed
+optimization objective. [Qualification and exact source identities](validation/qwen-row-async-batch-2026-10-24.json).
+
 R242 observes callback interval coverage74.170/70.827%of reader-service time,
 but not a pure-codec critical-path fraction. Scheduled callback CPU overlap is
 about1.5CPU-seconds per callback-union second; this is not a verified kernel

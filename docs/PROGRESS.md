@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R286 bounded row batching implemented and privately qualified
+
+The existing R02 remedy now has a private C17 candidate: submit each existing
+eight-row BF16/160 buffered batch together, preserving32 userspace readers,
+single-row dispatch, original bytes, cache budget and output/ticket contracts.
+Each ring limits its fallback worker pool; failure retains kernel-visible
+buffers until checked retirement. No future input or untimed model prewarming.
+
+All22 CPU cases pass normally and under ASan/UBSan/LSan. Four real-kernel
+`.157` cases pass on private compressed files with0/241 resident pages before
+reading. Actual32-ring selection adds349184 accounted bytes; kernel metadata
+and worker stacks still need model-level accounting. The first compressed-file
+fixture failure, initial enum build error and sandbox syscall refusal remain
+retained. Both private process/group scans are empty and KFD is empty.
+
+All six disabled reader objects match the parent exactly. No model/GPU work
+or speedup is claimed, and normalR223 remains selected. Actual bench/server
+binding, matched PP2048/TG128 comparison and admission remain open under R02.
+[Source, resource and qualification record](development/validation/qwen-row-async-batch-2026-10-24.json).
+
 ## 2026-10-24 — R285 model completed; partial read-wait evidence, full review failed
 
 The original PP2048/TG128 walk completes all64 frontiers through128K, model

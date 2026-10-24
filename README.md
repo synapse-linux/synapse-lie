@@ -10,6 +10,10 @@ All26jobs,83hashes, exact native output IDs, actual automatic launch,
 independent replay and external release pass. Both front ends share the same
 caller and numerical module; no new precision conversion or user switch.
 
+A [private asynchronous row-batch candidate](tools/qualification/row-async/README.md)
+now passes CPU and compressed-file qualification. Its model performance and
+admission remain unmeasured; the normal product above is unchanged.
+
 The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
 completes 512 points, unchanged independent review/replay, 84 verified hashes
 and external retirement. A private 1M-slot cache reduces whole-reader calls

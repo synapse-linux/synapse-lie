@@ -29,6 +29,16 @@
 #ifndef LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
 #define LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC 0
 #endif
+#ifndef LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+#define LIE_ROW_ASYNC_BATCH_DIAGNOSTIC 0
+#endif
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+#include "lie/row_async_diagnostic.h"
+#include "row_async_batch.h"
+#if LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC || LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC || LIE_ROW_CACHE_FIRST_DIAGNOSTIC
+#error "Async batches are qualified separately from cache and service-credit policies"
+#endif
+#endif
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC && LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
 #error "Cold phase admission and per-request retention are separate qualification variants"
 #endif
@@ -80,6 +90,9 @@ typedef struct {
     struct lie_row_reader *reader;
     pthread_t thread;
     void *scratch;
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+    lie_row_async_batch *async;
+#endif
 } worker;
 struct lie_row_reader {
     lie_row_reader_options options;
@@ -90,6 +103,9 @@ struct lie_row_reader {
     unsigned started, joined;
     bool close_busy;
     bool closing, mutex_ready, wake_ready, done_ready;
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+    lie_row_async_diagnostic async;
+#endif
 #if LIE_ROW_CACHE_FIRST_DIAGNOSTIC
     bool cache_gather_first;
 #endif
@@ -184,10 +200,18 @@ typedef struct {
 #endif
 } read_counts;
 static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+                    const unsigned char *prepared,
+#endif
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
                     uint64_t admit_below,
 #endif
                     read_counts *counts) {
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+    /* Completed ring bytes share the same publication/conversion as pread. */
+    const unsigned char *encoded = prepared;
+    if (!prepared) {
+#endif
     if (cached(r, row, out)) {
         ++counts->hits;
         return 0;
@@ -212,7 +236,12 @@ static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,
         got += (size_t)n;
         counts->bytes += (uint64_t)n;
     }
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+    encoded = buffer + (size_t)(offset - begin);
+    }
+#else
     const unsigned char *encoded = buffer + (size_t)(offset - begin);
+#endif
     bool publish = r->cache_count != 0;
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
     if (publish && admit_below && row >= admit_below) {
@@ -238,6 +267,43 @@ static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,
                ? 0
                : EIO;
 }
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+_Static_assert((unsigned)READ_BATCH == (unsigned)LIE_ROW_ASYNC_WIDTH,
+               "Preserve the existing eight-row batch");
+static int read_many(worker *w, const row_job *jobs, size_t n, float *out, read_counts *counts) {
+    lie_row_reader *r = w->reader;
+    uint64_t offsets[READ_BATCH];
+    size_t index[READ_BATCH], misses = 0;
+    for (size_t i = 0; i < n; ++i) {
+        if (cached(r, jobs[i].row, out + (size_t)jobs[i].output * r->options.elements)) {
+            ++counts->hits;
+            continue;
+        }
+        index[misses] = i;
+        offsets[misses++] = r->options.offset + (uint64_t)jobs[i].row * r->info.row_bytes;
+    }
+    if (!misses)
+        return 0;
+    lie_row_async_result results[READ_BATCH] = {0};
+    int error = lie_row_async_batch_read(w->async, r->fd, offsets, misses, results);
+    for (size_t j = 0; j < misses; ++j) {
+        counts->calls += results[j].calls;
+        counts->bytes += results[j].bytes;
+    }
+    if (error)
+        return error;
+    for (size_t j = 0; j < misses; ++j) {
+        row_job job = jobs[index[j]];
+        int rc = results[j].error;
+        if (!rc)
+            rc = read_one(r, job.row, out + (size_t)job.output * r->options.elements,
+                          NULL, results[j].data, counts);
+        if (rc && !error)
+            error = rc;
+    }
+    return error;
+}
+#endif
 /* Called with the mutex held and no read outstanding. While copying outside
  * the mutex, FINALIZING prevents slot/buffer reuse and cancellation only latches. */
 static void finish(lie_row_reader *r, request *q) {
@@ -328,9 +394,18 @@ static void *run(void *context) {
 #endif
         int error = 0;
         read_counts counts = {0};
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+        const bool async = w->async && n > 1;
+        if (async)
+            error = read_many(w, jobs, n, q->out, &counts);
+        else
+#endif
         for (size_t i = 0; i < n; ++i) {
             int rc = read_one(r, jobs[i].row, q->out + (size_t)jobs[i].output * r->options.elements,
                               w->scratch,
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+                              NULL,
+#endif
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
                               admit_below,
 #endif
@@ -345,6 +420,13 @@ static void *run(void *context) {
         r->info.cache_hits += counts.hits;
         r->info.read_calls += counts.calls;
         r->info.read_bytes += counts.bytes;
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+        if (async) {
+            ++r->async.batches;
+            r->async.rows += n;
+            r->async.failures += error != 0;
+        }
+#endif
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC
         r->admission.published_rows += counts.published;
         r->admission.bypassed_rows += counts.bypassed;
@@ -455,6 +537,16 @@ lie_row_status lie_row_reader_close(lie_row_reader **owner, int *io_errno) {
             return close_error(r, code, io_errno);
         ++r->joined;
     }
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+    /* Raw ring buffers and the backing descriptor survive any failed checked
+     * retirement. No new request or buffer reuse occurs after closing begins. */
+    if (r->workers)
+        for (unsigned i = 0; i < r->info.readers; ++i) {
+            int rc = lie_row_async_batch_close(&r->workers[i].async);
+            if (rc)
+                return close_error(r, rc, io_errno);
+        }
+#endif
     int code = close_descriptor(&r->fd);
     if (code)
         return close_error(r, code, io_errno);
@@ -614,6 +706,26 @@ lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_re
         if (posix_memalign(&r->workers[i].scratch, PAGE, scratch))
             goto limit;
     }
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+    const char *async_option = getenv("LIE_DIAG_ROW_ASYNC_BATCH");
+    if (async_option && !strcmp(async_option, "1") && !r->info.direct &&
+        o->encoding == LIE_WEIGHT_ENCODING_BF16 && o->elements == 160) {
+        for (unsigned i = 0; i < readers; ++i) {
+            int rc = lie_row_async_batch_create(row_bytes, o->max_owned_bytes - r->info.owned_bytes,
+                                                 &r->workers[i].async);
+            if (rc)
+                return failed_creation(r, out, rc == ENOMEM ? LIE_ROW_LIMIT : LIE_ROW_IO);
+            size_t extra = lie_row_async_batch_owned(r->workers[i].async);
+            r->info.owned_bytes += extra;
+            r->base_owned_bytes += extra;
+            r->async.owned_bytes += extra;
+            ++r->async.rings;
+        }
+        r->info.peak_owned_bytes = r->info.owned_bytes;
+        r->async.width = READ_BATCH;
+        r->async.bounded_workers_per_ring = 1;
+    }
+#endif
     for (unsigned i = 0; i < readers; ++i) {
         if (pthread_create(&r->workers[i].thread, NULL, run, r->workers + i))
             goto limit;
@@ -624,6 +736,16 @@ lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_re
 limit:
     return failed_creation(r, out, LIE_ROW_LIMIT);
 }
+#if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
+lie_row_status lie_row_reader_async_describe(lie_row_reader *r, lie_row_async_diagnostic *out) {
+    if (!r || !out)
+        return LIE_ROW_INVALID;
+    pthread_mutex_lock(&r->mutex);
+    *out = r->async;
+    pthread_mutex_unlock(&r->mutex);
+    return LIE_ROW_OK;
+}
+#endif
 #if LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC
 lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_reader **out) {
     return create_reader(o, NULL, out);

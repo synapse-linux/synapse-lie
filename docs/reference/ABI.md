@@ -3878,6 +3878,18 @@ Open cannot return a retained root and therefore fail fast on retirement error.
 Final C17 mapped-model/session ownership and hardware fault qualification remain
 open; CPU temporary-file tests are not original-weight inference.
 
+The R286 private asynchronous batch does not change that public ABI. With
+`LIE_ROW_ASYNC_BATCH_DIAGNOSTIC=1` only, each reader may own an eight-entry
+io_uring and encoded-byte buffers. Completion order does not define output
+order. The kernel never borrows caller-owned float output. Infrastructure
+failure poisons the ring; checked close must finish or synchronously cancel
+issued operations before freeing kernel-visible storage or the backing FD.
+Failed retirement retains the owner for an explicit retry. Mapped ring and
+encoded-buffer bytes count against reader ownership; kernel metadata/stacks
+are separately excluded from that accounting. The private describe contract
+reports selection and batch/failure counts without changing public metrics.
+The candidate is CPU-qualified only; model binding and performance remain open.
+
 `lie/file_mapping.h` owns a read-only descriptor and optional MAP_PRIVATE view
 for both model compositions. It preserves caller open flags, duplicates with
 F_DUPFD_CLOEXEC, and applies sequential advice only when explicitly requested.
