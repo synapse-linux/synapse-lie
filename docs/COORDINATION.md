@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — frozen R284 reader-wait model diagnostic
+
+The owner-authorized next diagnostic is
+`lie-q2-read-wait-model128k-20261024-r284`, plan SHA256
+`96ceea302668d7001f7c6c1978d292e0658006cb9d6725050bf2316bf16e3fe0`.
+One original-model PP2048/TG128 C1 AR corpus walk reaches128K at262273
+capacity. Existing saved observer binary/numerical module, one masked
+build-info and collector self-test; one owned-TGID/file/root/range pread64
+and scheduler capture. Kernel symbols are read-only same-boot metadata.
+No model/host/cache-policy mutation, build, install, tuning or foreign cleanup.
+
+The exact predecessor is R282 stronga0298118/releasec03aea8d; fresh read-only
+registry/KFD/boot/model/BTF/memory checks pass and repeat before stage.
+Whole2000s/model1300s/CPU100C. Standing original-five-FD/GLM-off waivers apply:
+leases=[],owner-waived-five-fds, no lock acquisition/release claim. The keeper
+owns bounded children through collection/review/two retirement scans/strong
+closure, then registry release and an independent external process/BPF check.
+This frozen plan is not admission or a future reservation.
+[Exact scope and local qualification](development/validation/qwen-read-wait-model128k-plan-2026-10-24.json).
+
 ## Current .157 authorization and admission rules — owner clarification, October 24
 
 The owner explicitly authorized R280 ("Autorizzo solo R280"), then made `.157`

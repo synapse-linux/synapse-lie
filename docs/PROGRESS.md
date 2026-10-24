@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R284 original-model reader-wait diagnostic frozen
+
+Plan96ceea302668d7001f7c6c1978d292e0658006cb9d6725050bf2316bf16e3fe0
+binds one PP2048/TG128 C1 AR corpus walk through128K at historical262273
+capacity. It reuses the exact R242 observer ELF and R223 numerical module;
+the newly qualified syscall observer selects only its own pre-exec child PID,
+model inode/root and encoded-row range. Preparation frames, full output
+witnesses and scheduler stacks are checked independently. No new kernel,
+cache policy or performance claim is in scope; MTP remains paused.
+
+Thirteen model-contract negatives, five association boundary cases and the
+owned stopped-child gate pass. Seven ownership/thermal/closure functions are
+AST-identical to the qualified keeper. An initial local source assertion
+found that today's probe source differs from the retained ELF's original
+source; the corrected binding uses the hash-verified retained source.
+No stage or model work occurred in that failure. Fresh live predecessor,
+model metadata, BTF and KFD checks pass. Admission remains separate; whole
+bound2000s, model1300s, CPU100C and automatic owned closure apply.
+[Frozen method](development/validation/qwen-read-wait-model128k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R283 fast/slow audit and reader-wait instrument qualified
 
 The saved R253/R282 control comparison verifies all64 physical-input and
