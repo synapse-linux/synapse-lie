@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R286 shared bench/server binding completed
+
+Both private clients select the shared C17 reader; only its row object is
+replaced and the asynchronous helper added. All other archive members and
+the complete GPU module match R223. Bare normal bench/server reproduce their
+retained hashes exactly. Matched control/candidate clients add the same cold
+create/close telemetry and existing post-main loaded-image check; no PP/TG
+callback or GPU synchronization is added. All22 existing functional/error/close
+cases also pass with the probe, normally and under ASan/UBSan/LSan.
+
+Candidate ownership is6053424 bytes versus5703936 in the normal reader:
+349184 ring/buffer bytes plus304 structure bytes. Kernel worker stacks and
+metadata remain excluded. Single-row scheduling below the existing1024-unique
+row threshold keeps ordinary AR reads synchronous. Actual model selection,
+matched long-context performance and any promotion remain open.
+[Exact products, callsite qualification and resource accounting](development/validation/qwen-row-async-binding-2026-10-24.json).
+
 ## 2026-10-24 — R286 bounded row batching implemented and privately qualified
 
 The existing R02 remedy now has a private C17 candidate: submit each existing

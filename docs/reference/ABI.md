@@ -3888,7 +3888,8 @@ Failed retirement retains the owner for an explicit retry. Mapped ring and
 encoded-buffer bytes count against reader ownership; kernel metadata/stacks
 are separately excluded from that accounting. The private describe contract
 reports selection and batch/failure counts without changing public metrics.
-The candidate is CPU-qualified only; model binding and performance remain open.
+The candidate is CPU-qualified and privately linked to both model clients;
+actual model selection and performance remain open.
 
 `lie/file_mapping.h` owns a read-only descriptor and optional MAP_PRIVATE view
 for both model compositions. It preserves caller open flags, duplicates with

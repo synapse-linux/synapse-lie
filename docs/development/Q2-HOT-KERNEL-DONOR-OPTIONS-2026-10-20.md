@@ -1410,7 +1410,8 @@ This adds kernel worker and ring costs; it is not a free concurrency claim.
 - [x] Implement the private current-request batch and checked buffer retirement;22normal/22ASan-UBSan-LSan cases pass, including reverse completions, short reads, faults, cancellation and failed-close retry.
 - [x] Verify the actual `.157` buffered compressed-file path: four CPU cases pass,8encoded extents/file,0/241resident pages before reading,32-ring selection and349184additional accounted bytes. Retain the first fixture failure and both empty owned-process scans.
 - [x] Preserve all six complete disabled reader objects byte-for-byte; normalR223 and numerical kernels are unchanged.
-- [ ] Bind and verify actual shared bench/server model callers and loaded images, then measure canonical PP2048/TG128 ordinary AR with full preparation/resource costs. Private file success is not model performance.
+- [x] Link both private bench/server clients through the shared reader. Reproduce bare R223 products exactly; keep every other archive member and the whole GPU module identical. Cold create/close probe passes the22normal/22sanitizer cases; candidate accounting includes349184ring bytes plus304structure bytes. [Binding receipt](validation/qwen-row-async-binding-2026-10-24.json).
+- [ ] Verify actual model selection and loaded images, then measure canonical PP2048/TG128 ordinary AR with full preparation/resource costs. Private file success is not model performance.
 - [ ] Assess long-context/cache-history interference before normal admission, including the later256K envelope; do not fit a cutoff from a single history.
 
 These are substeps of R02's existing open remedy, not another family or a closed

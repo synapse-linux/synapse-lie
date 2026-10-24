@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "products": {
+    "control-bench": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-async-r286/products/control-synapse-lie-bench",
+      "sha256": "425dd2183d406ae1103490f3e1c01c8af0cc14cf76b2577692b92cc5a79956ab",
+      "private_API_present": false
+    },
+    "candidate-bench": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-async-r286/products/candidate-synapse-lie-bench",
+      "sha256": "ec0ae23fe938387093e468764cba2f47117ae62bcd84ce55ec045f3cb1e7f32c",
+      "private_API_present": true
+    },
+    "control-server": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-async-r286/products/control-synapse-lie-server",
+      "sha256": "ba7850160d7acbaa24d4a70e965829749c6d07c63eed9ca7caa4a958697259ba",
+      "private_API_present": false
+    },
+    "candidate-server": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-async-r286/products/candidate-synapse-lie-server",
+      "sha256": "93764c171ad03921b1b287c236f1096e2e8d3b3ecfe8a5dbbf7a9ab1229382cd",
+      "private_API_present": true
+    }
+  },
+  "parent_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/synapse-lie-bench",
+  "parent_sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+  "bare_control_bench_server_reproduced_exactly": true,
+  "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "unchanged_numeric_modules": true,
+  "qualified_HSA_bridge_object_sha256": "a691bee2e260d4ac639813773df54247f55c74f57ee6f81ad48f87a48b606572",
+  "direct_main_object_sha256": "4ed38a21013c05489459b25c95a63d01de4febe683067ac7e7e91dd55db74b19",
+  "cold_probe_object_sha256": "b701f0912f5ff76c5e845966a73d9cb187ec6a7a3abd8ae8f360a1a690db6e6a",
+  "source_sha256": {
+    "src/row_reader.c": "1f813a51d311d8f7dd1b5c2a9869837c2d1f75a3de34ad138ff1dd2cfd65b682",
+    "src/row_async_batch.c": "437ad70c1759c8e240e6b493b5e60906cb93fccb867c2d825cc0881d0f3f8e07",
+    "src/row_async_batch.h": "efc4f5dd0d2449c763176e5bc7c52411944681fc1c148ed6a3d2440d8d76b5ef",
+    "include/lie/row_async_diagnostic.h": "a8675ad75bc99daac00571f133217361317cb6348897ef54d2e6c47720c2949a",
+    "tools/qualification/row-async-probe.c": "ddd9876d1168dbfb23360d0d5b9656a69250f0861a176d06cd652551564cfd12"
+  },
+  "fixture_tests_per_mode": 22,
+  "no_hot_probe": true,
+  "model_payload_accessed": false,
+  "GPU_used": false,
+  "actual_model_selection_verified": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "build_thermal": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r286-row-async-batch/build-products.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 34.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 34.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 62.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 90.25
+    },
+    "elapsed_s": 8.105225317995064
+  },
+  "reader_sizes": {
+    "0": {
+      "reader": 1536,
+      "worker": 24
+    },
+    "1": {
+      "reader": 1584,
+      "worker": 32
+    },
+    "32_reader_structure_delta": 304,
+    "expected_full_candidate_owned_bytes": 6053424
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r286-row-async-batch",
+  "full_receipt_sha256": "18c298d4e8a0a4253e5adfb142a768a5052826067411bcca41cfb2bd7b0468d8"
+}

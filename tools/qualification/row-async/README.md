@@ -54,8 +54,9 @@ until retirement. These are correctness/resource checks, not model throughput.
 
 Six complete disabled reader objects match their parent byte-for-byte. The
 normal benchmark, numerical kernels and public row-reader ABI remain unchanged.
-Actual model-client binding, model selection, matched PP/AR performance and
-normal admission remain open. See the [qualification record](../../../docs/development/validation/qwen-row-async-batch-2026-10-24.json)
+Private bench/server linkage is verified against the retained normal products;
+the same cold create/close probe runs in both comparison roles. Actual model
+selection, matched PP/AR performance and normal admission remain open. See the [qualification record](../../../docs/development/validation/qwen-row-async-batch-2026-10-24.json)
 for source/plan/binary hashes, actual failures and all results.
 
 The code is first-party MIT C17 over Linux UAPI headers. The implementation
