@@ -24,3 +24,18 @@ foreach(case exact off invalid-flag fd-leading-zero fd-overflow wrong-source
         geometry invalid-ABI offset range closed-fd extra-metadata)
     add_test(NAME backing-${case} COMMAND test-row-backing ${case})
 endforeach()
+add_executable(test-row-backing-cache test-cache.c cache.c "${ROOT}/src/artifact_sha256.c")
+target_include_directories(test-row-backing-cache PRIVATE "${ROOT}/src")
+target_compile_options(test-row-backing-cache PRIVATE -O2 -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+target_link_options(test-row-backing-cache PRIVATE -Wl,--wrap=pread,--wrap=pwrite,--wrap=clock_gettime,--wrap=close)
+if(LIE_SANITIZERS)
+    target_compile_options(test-row-backing-cache PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(test-row-backing-cache PRIVATE -fsanitize=address,undefined)
+endif()
+foreach(case exact short-io read-eintr write-eintr stale-source damaged-data
+        damaged-receipt incomplete symlink-data busy-builder over-budget disk-floor
+        bad-range writable-source nonprivate-directory deadline lookup-miss
+        corrupt-copy mutating-source read-eof write-zero deadline-mid-copy
+        occupied-result close-fail reuse-close-fail)
+    add_test(NAME backing-cache-${case} COMMAND test-row-backing-cache ${case})
+endforeach()

@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R308 prepares C17 backing ownership while R306 runs
+
+The private cold-cache prototype passes25 normal and25 ASan/UBSan/LeakSanitizer
+cases. It publishes only a fully byte-compared, unencoded, sealed range and its
+identity receipt together; reuse reads256metadata bytes and no model payload.
+Corruption, incomplete writes, stale identity, source mutation, concurrent
+builder ownership, disk/deadline limits and close failures are exercised.
+The initial sandbox LSan failure and report-parser mismatch remain recorded;
+the complete CPU replay passes in2.028s at peak88.5C with GPU visibility masked.
+
+This is preparation for the shared model reader, not a normal default or a
+performance result. R306 remains the only active .157 comparison. Its two full
+warmups have completed; the four measured ABBA walks and closure remain pending.
+The post8K remedy and actual bench/server integration stay open.
+[CPU scope and source hashes](development/validation/qwen-row-backing-cache-cpu-2026-10-24.json).
+
 ## 2026-10-24 — R307 prices cumulative row-address footprint, CPU only
 
 The independent integer index formula matches the complete retained256K

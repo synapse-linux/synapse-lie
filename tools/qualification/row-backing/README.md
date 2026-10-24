@@ -37,3 +37,33 @@ The hypothesis addresses compressed random-read servicing, conditional on the
 R301 wakeup evidence. It does not establish compression as the sole cause of
 the historical decline. An independently reviewed original-model comparison
 with PP2048/TG128 and complete depth/AR guards is still required.
+
+## Cold cache ownership prototype (R308, CPU only)
+
+`cache.c`/`cache.h` prepare and reuse an exact file range through a borrowed
+private-directory FD. They are not linked into the normal products or the
+running R306 binary. No new GPU result follows from their CPU qualification.
+The intended caller is the shared model-table owner used by bench and server;
+source selection, directory admission and normal-product integration stay open.
+
+The first creation preserves encoded bytes and compares the entire copy with
+the source. It verifies complete unencoded extent coverage, seals the files,
+and atomically publishes data and receipt in one directory rename. Source
+inode/size/timestamps and range identify the entry; the receipt binds the sealed
+backing inode too. Reuse reads only the 256-byte receipt and file metadata.
+No data are published after a copy, close, identity or deadline failure.
+Incomplete or changed entries are rejected, not overwritten. A competing
+builder returns immediately; small lock inodes remain to prevent lock races.
+
+The caller supplies disk allowance, free-space floor and an absolute deadline.
+Preparation uses about 2 MiB of bounded scratch; disk and initialization costs
+are separate from subsequent inference. Deadlines are checked between chunks;
+an outer keeper must bound a stalled filesystem syscall. Only newly created
+owned files receive compression flags and cache advice. Source files, host-wide
+cache policy, row ordering, numerical decoding and GPU modules are unchanged.
+
+Twenty-five cases pass normally and under ASan/UBSan/LeakSanitizer, including
+partial I/O, EINTR, corruption, stale source, symlinks, concurrent ownership,
+budget/deadline refusal and checked close errors. The initial sandbox LSan
+failure is retained; the complete unsandboxed CPU replay passes.
+[Exact CPU record](../../../docs/development/validation/qwen-row-backing-cache-cpu-2026-10-24.json).

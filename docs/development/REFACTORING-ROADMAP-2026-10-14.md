@@ -585,6 +585,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       at128K,4KiB versus128KiB geometric footprints are7.376GB versus90.961GB.
       These are address bins, not observed I/O/residency or a speedup; retain
       the distinction while R306 measures the actual delivery intervention.
+      R308 adds a private C17 cold-cache owner:25normal/25sanitizer checks pass
+      for complete exact-byte publication, immutable reuse, concurrent builder
+      refusal, disk/deadline bounds and failure retirement. It is not selected
+      by the model or the running R306; no performance/default claim follows.
+      [CPU ownership record](validation/qwen-row-backing-cache-cpu-2026-10-24.json).
       Normal integration remains open. The
       remedy/default checkbox stays open until actual matched recovery passes.
       [Exact preparation and measured costs](validation/qwen-exact-row-backing-export-result-2026-10-24.json).
