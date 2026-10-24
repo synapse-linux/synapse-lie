@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R299 corrected full256K comparison frozen
+
+The original-model carry comparison is refrozen after R297's preserved image-check
+failure and R298's host-only correction. Plan SHA256
+`388a57e2a9a8488fadf179a6c5560b549c2d0febdd9d39dc337029ebddc5b74b`
+uses the same numerical fatbin and shared C17 owner, with explicit loaded-image
+requirements: native for OFF, native plus carry for ON. No unused image is
+preloaded. Four focused host CTests, the complete eight-case synthetic method
+fixture and 72 rejection controls pass; the earlier CPU fixture failure remains
+retained. These checks are not model performance evidence.
+
+Scope remains two complete warmups, four original-Qwen Q2 PP2048/TG128/C1 AR
+ABBA walks at every 2K frontier through256K, followed by two separate TG1
+dispatch traces. All512 measured points,256 warmup points and256 diagnostic
+profile points are required. No prior throughput is reused; normal row reading,
+prefix snapshots, context capacity262273 and MTP-off stay matched.
+
+Fresh read-only checks find empty KFD and the exact R297 release tail; runtime
+admission repeats boot/registry/model/memory/thermal checks before staging.
+No admission or performance gain is claimed at freeze. The P07 model-comparison
+and normal-admission gates remain open.
+[Frozen scope and complete method checks](development/validation/qwen-indexer-carry-model256k-r299-plan-2026-10-24.json).
+
 ## 2026-10-24 — R297 image-check failure closed; R298 host correction tested
 
 R297's native warmup emits all 128 original-model frontiers through256K and

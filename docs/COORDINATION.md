@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R299 corrected indexer model comparison frozen
+
+Only `lie-q2-indexer-carry-model256k-20261024-r299`, plan SHA256
+`388a57e2a9a8488fadf179a6c5560b549c2d0febdd9d39dc337029ebddc5b74b`.
+R297 remains a failed, externally closed predecessor: strong
+`58278a275263d019f40dd1be730520f8a3fa0605f2d129c9e5935d407d5b3cb0`, release
+`19cedb30ef53412d0bf0079247f15050e0a4351cd04bfe5f4e475d9f19edff57`.
+Fresh read-only registry SHA256
+`b76b3107cb27af7390c18439ae3aa4f77f6fd3f78568d2a751d5989d3ff5a184`
+matches that release, KFD is empty, and boot/model metadata/tool hashes match.
+
+The corrected host checker requires native-only images in OFF and both selected
+images in ON; all numerical bytes and model scope remain unchanged. Two full256K
+warmups, four PP2048/TG128/C1 AR ABBA walks, then two separate TG1 traces are
+bounded to1500s per walk,900s per trace and12000s total, with CPU100C.
+The owner waivers remain explicit: `leases=[]`,
+`lease_policy=owner-waived-five-fds`; no lock acquisition/release is claimed.
+Fresh live gates precede stage, and collection/hash, independent CPU review,
+two owned retirement scans, strong closure, release receipt and external
+verification remain mandatory. No remote build/install/model hash/conversion,
+tuning, server, global cache flush or foreign cleanup. This plan is not
+admission and grants no future window.
+[Exact frozen scope](development/validation/qwen-indexer-carry-model256k-r299-plan-2026-10-24.json).
+
 ## 2026-10-24 — R297 failed qualification and externally retired
 
 `lie-q2-indexer-carry-model256k-20261024-r297` preserves exit1 after its complete

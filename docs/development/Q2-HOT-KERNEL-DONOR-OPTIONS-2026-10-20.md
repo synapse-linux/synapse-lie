@@ -1397,6 +1397,15 @@ open. No unused kernel is preloaded to satisfy the checker, no old result is
 converted to PASS, and no phase or context is promoted from this host fix.
 [Failure and correction](validation/qwen-indexer-image-scope-fix-2026-10-24.json).
 
+R299 freezes the corrected complete model comparison against R297's exact
+retirement receipts, without changing the numerical fatbin or C17 owner. The
+complete eight-case CPU method fixture and72 rejection controls pass, including
+required native/carry image checks for each arm. Two full256K warmups, four
+PP2048/TG128 ABBA walks and two separate TG1 profiles remain required; previous
+throughput is not reused. The model-measurement and normal-admission boxes stay
+open pending actual execution, independent review and external retirement.
+[R299 exact scope and method checks](validation/qwen-indexer-carry-model256k-r299-plan-2026-10-24.json).
+
 R236/R238 now close the model numerical/launch evidence in that checklist.
 R236 all six unprofiled walks pass their complete validation, but its candidate
 profile stops at98.125Cagainst frozen98C; actual exit1and79verified artifacts
