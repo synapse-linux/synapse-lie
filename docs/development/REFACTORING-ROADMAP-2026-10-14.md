@@ -590,6 +590,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       refusal, disk/deadline bounds and failure retirement. It is not selected
       by the model or the running R306; no performance/default claim follows.
       [CPU ownership record](validation/qwen-row-backing-cache-cpu-2026-10-24.json).
+      R309 moves the unchanged storage owner to C17 core source and prepares
+      target/extent/directory/budget admission:49normal/49sanitizer cases pass.
+      The automatic boundary is still linked only by CPU fixtures; actual
+      shared model selection awaits complete R306 performance/AR guards.
+      [Cold-load boundary record](validation/qwen-row-backing-owner-cpu-2026-10-24.json).
       Normal integration remains open. The
       remedy/default checkbox stays open until actual matched recovery passes.
       [Exact preparation and measured costs](validation/qwen-exact-row-backing-export-result-2026-10-24.json).

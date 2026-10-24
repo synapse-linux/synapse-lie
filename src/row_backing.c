@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #define _GNU_SOURCE
-#include "cache.h"
+#include "lie/row_backing.h"
 #include "artifact_sha256.h"
 #include <errno.h>
 #include <fcntl.h>

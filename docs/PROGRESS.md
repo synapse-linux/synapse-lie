@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R309 prepares the shared cold-load backing boundary
+
+The exact-range owner now lives in `src/row_backing.c`, with the same
+copy/reuse/retirement implementation qualified in R308. The new C17 Qwen
+boundary checks the measured gfx1151 BF16/160 geometry and actual compressed
+extents before preparing a private LIE cache entry. It supplies a one-table
+disk allowance, an 8GiB free-space floor and a 900-second preparation deadline.
+Directory and backing descriptors have checked retirement. Unsupported routes
+retain their existing source; no request/KV or numerical policy changes.
+
+[CPU qualification](development/validation/qwen-row-backing-owner-cpu-2026-10-24.json)
+passes 49 normal and 49 ASan/UBSan/LeakSanitizer cases in 2.026 seconds, with
+92.125C peak CPU under the 98C local guard and GPU visibility masked. The 24
+automatic-boundary cases use sparse synthetic metadata and a stub cache backend;
+the 25 cache cases exercise actual small-file byte equivalence and failure
+retirement. Configuration reads are injected without changing HOME or the
+parent environment. No model performance claim follows from these checks.
+
+These sources remain linked only by the CPU fixtures. Actual normal bench/server
+selection and its original-model check are pending the complete R306 256K
+comparison, which remains the sole active .157 workload. The R02 remedy stays
+open; this is preparation inside that item, not another completed optimization.
+
 ## 2026-10-24 — R308 prepares C17 backing ownership while R306 runs
 
 The private cold-cache prototype passes25 normal and25 ASan/UBSan/LeakSanitizer

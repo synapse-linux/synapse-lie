@@ -1,11 +1,14 @@
 /* SPDX-License-Identifier: MIT */
-#ifndef LIE_PRIVATE_ROW_BACKING_CACHE_H
-#define LIE_PRIVATE_ROW_BACKING_CACHE_H
+#ifndef LIE_ROW_BACKING_H
+#define LIE_ROW_BACKING_H
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-/* Cold-load prototype, not enabled in the product. The caller owns admission,
+/* Internal cold-load owner. The caller owns admission,
  * the source's immutability, disk budget, deadline and the private directory.
  * This is encoded weight storage, independent of request/KV caches. */
 typedef enum {
@@ -41,4 +44,7 @@ typedef struct {
 lie_backing_status lie_backing_open(const lie_backing_options *, lie_backing_result *);
 /* Linux close relinquishes its number even on an error; do not retry it. */
 lie_backing_status lie_backing_close(lie_backing_result *);
+#ifdef __cplusplus
+}
+#endif
 #endif

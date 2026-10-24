@@ -24,8 +24,23 @@ foreach(case exact off invalid-flag fd-leading-zero fd-overflow wrong-source
         geometry invalid-ABI offset range closed-fd extra-metadata)
     add_test(NAME backing-${case} COMMAND test-row-backing ${case})
 endforeach()
-add_executable(test-row-backing-cache test-cache.c cache.c "${ROOT}/src/artifact_sha256.c")
-target_include_directories(test-row-backing-cache PRIVATE "${ROOT}/src")
+add_executable(test-row-backing-auto test-auto.c "${ROOT}/src/models/qwen_row_backing.c"
+    "${ROOT}/src/row_backing.c" "${ROOT}/src/artifact_sha256.c")
+target_include_directories(test-row-backing-auto PRIVATE "${ROOT}/src" "${ROOT}/include")
+target_compile_options(test-row-backing-auto PRIVATE -O2 -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+target_link_options(test-row-backing-auto PRIVATE -Wl,--wrap=lie_backing_open,--wrap=ioctl,--wrap=close,--wrap=getenv)
+if(LIE_SANITIZERS)
+    target_compile_options(test-row-backing-auto PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(test-row-backing-auto PRIVATE -fsanitize=address,undefined)
+endif()
+foreach(case exact reuse home suffix unknown-target wrong-format wrong-rows wrong-width
+        direct bad-abi unencoded map-error later-extent relative-base unsafe-directory
+        symlink-directory cache-busy cache-limit cache-stale cache-io cache-deadline
+        directory-close final-close occupied-result)
+    add_test(NAME backing-auto-${case} COMMAND test-row-backing-auto ${case})
+endforeach()
+add_executable(test-row-backing-cache test-cache.c "${ROOT}/src/row_backing.c" "${ROOT}/src/artifact_sha256.c")
+target_include_directories(test-row-backing-cache PRIVATE "${ROOT}/src" "${ROOT}/include")
 target_compile_options(test-row-backing-cache PRIVATE -O2 -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
 target_link_options(test-row-backing-cache PRIVATE -Wl,--wrap=pread,--wrap=pwrite,--wrap=clock_gettime,--wrap=close)
 if(LIE_SANITIZERS)

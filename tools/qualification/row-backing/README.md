@@ -40,7 +40,7 @@ with PP2048/TG128 and complete depth/AR guards is still required.
 
 ## Cold cache ownership prototype (R308, CPU only)
 
-`cache.c`/`cache.h` prepare and reuse an exact file range through a borrowed
+`src/row_backing.c` and `include/lie/row_backing.h` prepare and reuse an exact file range through a borrowed
 private-directory FD. They are not linked into the normal products or the
 running R306 binary. No new GPU result follows from their CPU qualification.
 The intended caller is the shared model-table owner used by bench and server;
@@ -67,3 +67,15 @@ partial I/O, EINTR, corruption, stale source, symlinks, concurrent ownership,
 budget/deadline refusal and checked close errors. The initial sandbox LSan
 failure is retained; the complete unsandboxed CPU replay passes.
 [Exact CPU record](../../../docs/development/validation/qwen-row-backing-cache-cpu-2026-10-24.json).
+
+The C17 files above were moved without changing their copy/reuse/retirement
+logic. `src/models/qwen_row_backing.c` adds the cold model admission boundary
+under qualification, still unselected by the normal products. It checks the
+measured gfx1151 BF16/160 table and actual compressed extents before accessing
+a private LIE directory under the user's cache base. The storage allowance is
+one exact table, with an 8GiB free-space floor and a 900-second preparation
+deadline. Existing numerical and request/KV cache policies are independent.
+The directory and backing FDs have checked retirement. Unsupported targets and
+unencoded sources do not create cache entries. No old entries are deleted.
+The automatic-boundary fixture uses sparse synthetic metadata and a stubbed
+cache backend; it proves selection and ownership, not original-model performance.
