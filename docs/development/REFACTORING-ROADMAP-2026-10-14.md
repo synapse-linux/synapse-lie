@@ -461,11 +461,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       [Delivery](validation/qwen-hc-moe-next-product-delivery-2026-10-21.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
-      in registers; odd streams keep LDS. Six focused CPU tests pass including
+      in registers; odd streams keep LDS. Seven focused CPU tests pass including
       ASan/UBSan/LSan, complete scalar-coordinate/tail mapping and negative
       reviewer controls. All21 native HC bodies remain exact; the linked
       private fixture has the identical audited11 bodies. LDS41472->20992,
-      VGPR92->91, zero scratch, four barriers, instructions2889->3059.
+      VGPR92->91, zero scratch, four barriers, instruction packets2833->2945.
       [Preparation](validation/qwen-hc-moe-register-even-preparation-2026-10-24.json).
       - [ ] Actual GPU arrays/FP64, changed-input graphs, loaded-image binding
         and complete-operator timing after the admitted R323 window releases.

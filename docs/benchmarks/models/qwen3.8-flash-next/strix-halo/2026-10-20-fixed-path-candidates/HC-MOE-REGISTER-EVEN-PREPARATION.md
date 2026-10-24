@@ -58,18 +58,26 @@ the saving.
 | VGPR metadata count | 92 | 91 |
 | SGPR metadata count | 38 | 38 |
 | Private segment bytes | 0 | 0 |
-| Static instructions | 2889 | 3059 |
+| Static instruction packets within ELF function | 2833 | 2945 |
 | Block barriers | 4 | 4 |
 
-LDS falls by20480 bytes; instruction count grows by170. Metadata does not
+LDS falls by20480 bytes; instruction count grows by112. Metadata does not
 establish achieved occupancy, a bandwidth limit or a speedup.
+
+The initial2889/3059 count included trailing objdump alignment:56 native NOPs
+and114 candidate code-end sentinels beyond ELF `st_size`. The corrected parser
+checks every encoded instruction byte within each function and includes all
+return blocks. Five parser cases cover padding, dual-word packets, branch
+annotations, multiple returns and deliberately damaged inventories. Initial
+whitespace/annotation parser failures are retained; numerical binaries and
+compiled resource metadata are unchanged.
 
 The rebuilt ordinary HC module retains all21 current-product native function
 bodies and resource/argument metadata exactly. The private fixture retains its
 ten common native bodies exactly and adds one distinct kernel. All11 bodies
 and metadata are unchanged by the final executable link.
 
-Six focused CTests pass, including normal and ASan/UBSan/LSan ownership and
+Seven focused CTests pass, including normal and ASan/UBSan/LSan ownership and
 binding fixtures. The independent permutation fixture checks all10240 scalar
 coordinates, all5120 unique odd-stream stores and128 tail threads, rejecting
 ten deliberately wrong stream2 mappings. The existing C17 validator rejects58
@@ -88,6 +96,14 @@ replays, actual captured function identity, guarded inputs/outputs and all
 declared timing samples. After the measured work, the retained HSA image reader
 must bind the co-resident parent/candidate code image to the audited bytes.
 These are requirements, not completed GPU checks.
+
+The subsequent R325 local keeper/stage template passes35 rejecting scope,
+archive, executable-identity and loaded-image controls, with18 protected keeper
+functions unchanged from the completed R319. Its actual six-member stage
+roundtrip and GPU-masked executable preflight pass. A premature freeze is
+deliberately tested and refused locally before SSH because R323 has not yet
+published its final verified release. R325 remains a local method template,
+with no frozen admission plan, stage or GPU job.
 
 The current shared model caller is `Executor::CombinePrepared` through
 `lie_hip_qwen_hc_moe_next_inject`. A successful component still needs a private

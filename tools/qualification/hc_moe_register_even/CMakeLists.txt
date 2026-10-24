@@ -30,6 +30,8 @@ add_test(NAME hc_register_even_review COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_LIST_DIR}/../test-hc-moe-register-even-review.py")
 add_test(NAME hc_original_review COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_LIST_DIR}/../test-hc-moe-next-review.py")
+add_test(NAME hc_register_even_ISA_parser COMMAND "${Python3_EXECUTABLE}"
+  "${CMAKE_CURRENT_LIST_DIR}/../test-amdgpu-function-isa.py")
 foreach(mode IN ITEMS normal sanitized)
   foreach(kind IN ITEMS map binding)
     if(kind STREQUAL "map")

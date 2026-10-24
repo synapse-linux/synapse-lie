@@ -1209,8 +1209,8 @@ MoE-to-next-injection fusion. The current R322 profile attributes83.213280ms
 to46 actual parent calls. Even streams retain rounded F32 values in registers;
 odd streams still publish through LDS. The locally compiled private candidate
 uses20992 versus41472 LDS bytes,91 versus92 VGPR, zero scratch and the same
-four barriers, but3059 versus2889 static instructions. All21 native HC bodies
-remain exact, and six focused CPU checks pass including sanitizers, full
+four barriers, but2945 versus2833 static instruction packets. All21 native HC bodies
+remain exact, and seven focused CPU checks pass including sanitizers, full
 coordinate/tail mapping and rejecting reviewer controls. Numerical GPU gates,
 changed-input graph/module binding, component timing and any model admission
 remain pending after R323. This is a data-delivery hypothesis, not an occupancy

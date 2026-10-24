@@ -27916,11 +27916,15 @@ parent at83.213280ms/46calls,6.7134%of PP2048 kernel time. The candidate keeps
 even streams in existing per-thread F32 registers and stores odd streams in
 LDS, retaining all arithmetic/half-conversion boundaries, alias validation,
 four barriers and dot/reduction order. Static LDS41472->20992bytes, VGPR92->91,
-zero scratch, but instructions2889->3059. No occupancy or speed claim follows.
+zero scratch, but instruction packets2833->2945. No occupancy or speed claim
+follows. The initial2889/3059 counts included56NOP/114code-end alignment
+packets beyond ELF st_size. The corrected byte-complete parser includes all
+return blocks and excludes trailing padding; initial checker failures remain
+retained, with the numerical binary unchanged.
 
 All21 native module bodies/resources remain exact; the private fixture's10
 common native bodies plus one candidate survive the final link identically.
-Six focused CTests pass, with ASan/UBSan/LSan, exhaustive10240-coordinate and
+Seven focused CTests pass, with ASan/UBSan/LSan, exhaustive10240-coordinate and
 128-tail ownership, ten wrong-map controls,58binding refusals and rejecting
 reviewer/FP64 controls. CPU-only masked builds/tests peak83.375C. The prepared
 GPU protocol requires96full-array pairs, independent FP64, three changed-input

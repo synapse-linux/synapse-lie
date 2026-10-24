@@ -12,7 +12,7 @@
     "tools/qualification/review-hc-moe-register-even.py": "597d572993724e99c215d7a5159cf02499a27cf58c9d0da595ff5a4c7a94fcab",
     "tools/qualification/test-hc-moe-register-even-map.c": "0d128718f2052fcee3d0567112c81d1075683becf0d26bca99cfa2fb240e8500",
     "tools/qualification/test-hc-moe-register-even-review.py": "5f3a0318f812a614a84c20b6c8c3c5a8ffc434feaa24212b3bb0e9362308cff9",
-    "tools/qualification/hc_moe_register_even/CMakeLists.txt": "1db5f6cf92c6a2d7d3cba858117a3e10b729c0a5def8e92dd30c9ba902f46c59",
+    "tools/qualification/hc_moe_register_even/CMakeLists.txt": "e5f98acd54ab2ed4bd33b0dcd84ec0c90dd4db8e3b9a04235b13fc4f3620e0a4",
     "tools/qualification/review-hc-moe-next.py": "bbef12738ebcc474358cda505d7624bba8a0c918bd8d4b124bed34ec5b221641",
     "include/lie/qwen_hc_moe_next.h": "9f1d324532d92b4692320de7ee84b24864f75fed8c1c3fb2c0bfdb9570d43616",
     "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
@@ -32,20 +32,22 @@
   "candidate_axis": "normalized F32 row delivery: even streams in existing registers, odd streams in LDS",
   "resources": {
     "native": {
-      "instructions": 2889,
+      "instructions": 2833,
       ".vgpr_count": 92,
       ".sgpr_count": 38,
       ".group_segment_fixed_size": 41472,
       ".private_segment_fixed_size": 0,
-      "barriers": 4
+      "barriers": 4,
+      "excluded_alignment_packets": 56
     },
     "candidate": {
-      "instructions": 3059,
+      "instructions": 2945,
       ".vgpr_count": 91,
       ".sgpr_count": 38,
       ".group_segment_fixed_size": 20992,
       ".private_segment_fixed_size": 0,
-      "barriers": 4
+      "barriers": 4,
+      "excluded_alignment_packets": 114
     }
   },
   "native_functions_identical": 21,
@@ -60,14 +62,15 @@
     }
   ],
   "CPU_checks": {
-    "focused_ctest_passed": 6,
+    "focused_ctest_passed": 7,
     "normal_ASan_UBSan_LSan": true,
     "scalar_coordinates": 10240,
     "unique_odd_stores": 5120,
     "tail_threads": 128,
     "incorrect_chunk_maps_refused": 10,
     "invalid_binding_controls": 58,
-    "checks_gpu_used": false
+    "checks_gpu_used": false,
+    "ELF_parser_fixture_cases": 5
   },
   "planned_GPU_checks": {
     "complete_array_pairs": 96,
@@ -108,6 +111,26 @@
     "static-audit.json": "485b54a32d14a3b604884638e9a4985f99f41e38d06c61ab9a917ec35f256601",
     "fixture-build-receipt.json": "5dd84e82c6bfad37a3950072b6311db6190e1482c0565fd91b5898d2f85146e1",
     "fixture-binding-audit.json": "fe5f9de53259d246bf8e2d469613fda153d3dfd9a83e88c9e1e16a486aed2e78",
-    "final-map-checks.json": "44708907ab42c80a56778637a86f350f02294679854b830da6dcda8b03b170af"
+    "final-map-checks.json": "44708907ab42c80a56778637a86f350f02294679854b830da6dcda8b03b170af",
+    "bounded-ISA-audit.json": "c0d4ef24da50d8fd4508b13c72e11ade69d5c7980e86e8da8ebba8da5c89789f",
+    "final-CPU-checks.json": "fd57e3e5b5bb9c0b04993c7c1876dd4d4b2a3da3171b4deb63ce5c64edc5c315"
+  },
+  "instruction_inventory_scope": "Static instruction packets within ELF st_size, byte-complete; all return blocks included and trailing disassembler alignment excluded",
+  "ISA_correction": {
+    "original_unbounded_counts": {
+      "native": 2889,
+      "candidate": 3059
+    },
+    "bounded_audit_sha256": "c0d4ef24da50d8fd4508b13c72e11ade69d5c7980e86e8da8ebba8da5c89789f",
+    "GPU_module_or_binary_changed": false,
+    "coverage": "Every encoded byte in both ELF function extents matches disassembly;56nativeNOP/114candidatecode-end padding excluded",
+    "retained_initial_errors": [
+      "ISA-parser-thermal",
+      "bounded-ISA-attempt1-failure.json"
+    ]
+  },
+  "analysis_source_sha256": {
+    "tools/qualification/amdgpu_function_isa.py": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d",
+    "tools/qualification/test-amdgpu-function-isa.py": "8e4329f71310dae643ae121cf750dbb85b5048ecaf990869189966c010fdea14"
   }
 }
