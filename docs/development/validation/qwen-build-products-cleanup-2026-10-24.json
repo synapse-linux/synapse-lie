@@ -1,0 +1,115 @@
+{
+  "schema": "synapse-lie.obsolete-refactor-products-cleanup-summary.v1",
+  "date": "2026-10-24",
+  "scope": "Old linked ELF files in superseded ref-/refactor- builds only",
+  "source_commit": "dc090cca66fe7af0fb12f70e9ea6472aad13c287",
+  "result": {
+    "completed": true,
+    "removed_files": 5009,
+    "selected_builds": 608,
+    "removed_allocated_bytes": 24368652288,
+    "disk_free_before": 49821708288,
+    "disk_free_after": 59820376064,
+    "elapsed_s": 3.738433337013703,
+    "retained_files_unchanged": true,
+    "protected_hashes_unchanged": true,
+    "inventory_sha256": "a2dc76b70abf4cf9f86eea7abc82a194af28e43717bf99bffae4f51bc4ccd3f2",
+    "other_worktrees_modified": false,
+    "evidence_deleted": false,
+    "sources_modified": false,
+    "GPU_used": false
+  },
+  "actual_exit_code": 0,
+  "protected_files_verified": 88,
+  "retained_metadata_files": 170983,
+  "historical_binary": "build/refactor-phase4-product-20261015/synapse-lie-bench",
+  "historical_sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+  "host_check": {
+    "same_uid_processes_checked": 248,
+    "conflicts": [],
+    "uninspected_desktop_processes": [
+      {
+        "pid": 1433,
+        "comm": "systemd",
+        "argv0": "/usr/lib/systemd/systemd",
+        "start": "4358",
+        "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+      },
+      {
+        "pid": 1436,
+        "comm": "(sd-pam)",
+        "argv0": "(sd-pam)",
+        "start": "4358",
+        "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+      },
+      {
+        "pid": 1511,
+        "comm": "kwin_wayland",
+        "argv0": "/usr/bin/kwin_wayland",
+        "start": "4388",
+        "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+      },
+      {
+        "pid": 1677,
+        "comm": "polkit-kde-auth",
+        "argv0": "/usr/lib/polkit-kde-authentication-agent-1",
+        "start": "4444",
+        "reason": "Existing desktop/user-manager process is non-dumpable; no build/compiler role. Only old compiled intermediates are removed; all executables remain."
+      },
+      {
+        "pid": 260700,
+        "comm": "kscreenlocker_g",
+        "argv0": "/usr/lib/kscreenlocker_greet",
+        "start": "21749900",
+        "reason": "Existing non-dumpable KDE screen locker, child of the recorded desktop compositor. Exact comm, argv0 and start identity are checked; not a build/compiler process."
+      }
+    ]
+  },
+  "protected_builds": [
+    "iq2-context256-policy-r260",
+    "prefill-boundary-observer-r264",
+    "prefill-scope-protocol-r265",
+    "prefill-scope-protocol-r266",
+    "q2-auto-cache-product-r130c",
+    "q2-context-envelope-r279",
+    "q2-context-retention-probe-r274",
+    "q2-context-retention-r273",
+    "q2-hc-mix-parallel-model-r205",
+    "q2-hc-moe-next-host-r198",
+    "q2-hc-moe-next-model-r198",
+    "q2-hc-moe-next-product-r201",
+    "q2-hc-q8-norm-default-r223",
+    "q2-hc-q8-norm-model-r220",
+    "q2-http-deadlines-r278",
+    "q2-iq2-context256-model-r260",
+    "q2-planar-decode-product-r77b",
+    "q2-planar-decode-r77b",
+    "q2-preparation-snapshot-probe-r276",
+    "q2-read-wait-observed-r290-r2",
+    "q2-read-wait-r283",
+    "q2-read-wait-r288",
+    "q2-request-retention-r272",
+    "q2-row-async-r286",
+    "q2-row-async-r286-asan",
+    "q2-row-phase-admission-model-r269",
+    "q2-row-phase-admission-model-r269b",
+    "q2-row-phase-admission-r268",
+    "q2-row-service-probe-r209",
+    "refactor-phase4-product-20261015",
+    "refactor-phase4-provider-r2-20261015"
+  ],
+  "receipt_hashes": {
+    "evidence/maintenance/build-cleanup-20261024-r2/inventory.json": "a2dc76b70abf4cf9f86eea7abc82a194af28e43717bf99bffae4f51bc4ccd3f2",
+    "evidence/maintenance/build-cleanup-20261024-r2/result.json": "d95729eda0ea3a5e21c307b77500a46df65e7e3111717fe62b36622dee33cf00",
+    "evidence/maintenance/build-cleanup-20261024-r2/cleanup.py": "4dcc811ac4fe124a74620959d45386a1b777380511fc2048c8d2b8ede25ede27",
+    "evidence/maintenance/build-cleanup-20261024-r2/host-inspection-exceptions.json": "aa647f4b0d93ecd749e452fcb6bc456345d0f1ac7eb7174514987d6d2162098b",
+    "evidence/maintenance/build-cleanup-20261024-r2/initial-host-check.json": "ebd200fba756c282ec72797de46a0dad479be70993face472241517ceece996c"
+  },
+  "preserved": "Sources, build configuration, logs, numerical fixtures, evidence, all Q2 optimization builds, historical 1570 PP product, current link inputs and other worktrees.",
+  "initial_host_check": "Retained exit1: inventory reader still held an ELF; new non-dumpable KDE screen locker was identified. Recheck passed after inventory completion with exact desktop identities recorded. No process terminated.",
+  "measurement_note": "Removed bytes sum per-file st_blocks, not exclusive physical Btrfs storage. Available space grew by 9998667776 bytes during removal; compressed/shared extents and concurrent host writes affect df. No additional 40 GiB from the preceding cleanup is counted here.",
+  "restore": "Removed linked products require rebuilding using retained sources/metadata before rerunning those historical build directories.",
+  "algorithm_changed": false,
+  "performance_assessed": false,
+  "optimization_status": "R02 remains open; cleanup does not complete or qualify an optimization."
+}

@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Obsolete refactoring executables pruned
+
+Owner-requested cleanup removes 5,009 old linked ELF products from 608
+superseded refactoring builds. Their recorded allocated sizes total 22.695 GiB;
+filesystem available space grows from 46.40 to 55.71 GiB during removal,
+with compressed/shared extents and concurrent host work affecting that reading.
+This is additional to the earlier object/archive cleanup, not a repeat of it.
+
+The historical 1570 PP executable retains SHA256 `ef4c69f4…`. All 88 protected
+products/link inputs and 170,983 retained metadata files verify unchanged.
+Sources, logs, numerical fixtures, evidence, current Q2 optimization builds and
+other worktrees remain. Host process/file checks pass; no process is terminated.
+Old removed executables require rebuilding before reuse. No algorithm or
+performance claim changes; R02 remains open.
+[Cleanup receipt](development/validation/qwen-build-products-cleanup-2026-10-24.json).
+
 ## 2026-10-24 — R289 identifies the saved page-lock wait with bounded kernel symbols
 
 The installed kernel ELF matches the running and captured boot through GNU
