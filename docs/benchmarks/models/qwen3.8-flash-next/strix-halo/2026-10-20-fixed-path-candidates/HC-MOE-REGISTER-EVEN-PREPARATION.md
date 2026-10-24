@@ -2,9 +2,10 @@
 # HC normalized-row register delivery preparation — October 24
 
 R324 prepares one private P05 data-delivery experiment while the already
-admitted R323 full256K comparison runs. It executes CPU checks and GPU-masked
-local compilation only. The candidate has not run on the GPU, is not selected
-by the model and has no performance or task-quality result.
+admitted R323 full256K comparison runs. This preparation snapshot contains CPU
+checks and GPU-masked local compilation only. The subsequent
+[R325 component qualification](HC-MOE-REGISTER-EVEN.md) passes; actual shared
+model selection and model performance remain pending.
 
 The retained R322 current-parent PP2048/TG1 trace records 46
 `HcMoeHalfNextInjectKernel` calls taking 83.213280 ms, 6.7134% of prefill kernel
@@ -133,15 +134,19 @@ independent FP64 witnesses, two continuations, three changed-input graph
 replays, actual captured function identity, guarded inputs/outputs and all
 declared timing samples. After the measured work, the retained HSA image reader
 must bind the co-resident parent/candidate code image to the audited bytes.
-These are requirements, not completed GPU checks.
+These were the preparation requirements; R325 subsequently completes them
+with96 exact pairs,737856FP64 values, all graphs/loaded-image checks and full
+raw-array CPU replay. Complete latency1.934437->1.797384ms(-7.084919%),6/6
+favorable pairs,27verified hashes and independent external retirement.
 
 The subsequent R325 local keeper/stage template passes36 rejecting scope,
 archive, executable-identity and loaded-image controls, with18 protected keeper
 functions unchanged from the completed R319. Its actual six-member stage
 roundtrip and GPU-masked executable preflight pass. A premature freeze is
-deliberately tested and refused locally before SSH because R323 has not yet
-published its final verified release. R325 remains a local method template,
-with no frozen admission plan, stage or GPU job.
+deliberately tested and refused locally before SSH because R323 had not yet
+published its final verified release. R325 was a local method template
+at that preparation checkpoint. It was subsequently frozen, admitted and
+completed under its own recorded plan; the template checks are not GPU evidence.
 
 The current shared model caller is `Executor::CombinePrepared` through
 `lie_hip_qwen_hc_moe_next_inject`. A successful component still needs a private

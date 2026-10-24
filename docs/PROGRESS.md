@@ -27940,3 +27940,33 @@ once; repeated CTA references and physical DRAM are distinct. No global tensor
 traffic saving, occupancy bound or hardware bandwidth ceiling is claimed.
 [Preparation and remaining work](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN-PREPARATION.md),
 [source/build evidence](development/validation/qwen-hc-moe-register-even-preparation-2026-10-24.json).
+
+## 2026-10-24 — P02 wide IQ2 full256K qualification R323
+
+All six original-model walks complete: two declared process warmups followed
+by four ABBA walks,768 frontiers total and112 verified artifact hashes. Frozen
+review, exact independent CPU replay and external retirement pass. PP means
+improve at all128 depths, with247/256 favorable adjacent pairs; all nine
+negative pairs remain in the published samples. Equal-token aggregate PP
+1353.038->1357.223t/s(+0.309255%); at256K1248.035->1252.845t/s. Ordinary AR
+aggregate26.581565->26.576514t/s is an unchanged-dispatch guard, not an isolated
+decode effect. The small prefill gain is retained for normal shared bench/server
+delivery; that integration is still pending, BN64 stays off, and no context
+threshold is fitted. No task-quality, active-cache256K or family-wide completion
+claim. Standing owner-waived-five-fds, leases=[], no future grant.
+[All cells, timings and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-CURRENT256K.md).
+
+## 2026-10-24 — P05 HC register-even component qualification R325
+
+The single synthetic GPU fixture and frozen review pass, followed by an exact
+independent full-array CPU replay. All96 array pairs,737856 FP64 witnesses,
+three changed-input graphs, actual function binding and loaded HSA image pass.
+All27 artifact hashes verify;26 are collected locally and the complete hashed
+raw arrays remain remote. All six measured latency pairs favor the candidate:
+1.934437->1.797384ms(-7.084919%), with both declared warmups and all samples
+retained. This qualifies the component, not model PP/TG or task quality.
+The private shared-model caller and matched model comparison remain open;
+production selection is unchanged. Strong/release and two independent empty
+owned-process scans pass, KFD empty and model/boot unchanged. Leases=[] under
+the standing waiver; no lock ownership or future grant is claimed.
+[Numerics, timings and remaining integration](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN.md).

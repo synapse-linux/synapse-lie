@@ -1221,6 +1221,15 @@ bytes/call at2048rows, unchanged by register-even delivery. The vocabulary
 weight-payload proxy is not a measured DRAM ceiling or an HC speed limit.
 [Private preparation and remaining gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN-PREPARATION.md).
 
+R325 subsequently completes the numerical/component gate:96 exact full-array
+pairs,737856FP64 values, three changed-input graphs, actual function/HSA binding,
+27hashes and independent full raw-array CPU replay pass. Complete operator
+1.934437->1.797384ms(-7.084919%),6/6favorable pairs, no discarded samples.
+Independent external retirement passes. This positive remains a component
+result; shared original-model caller/launch and matched model performance are
+next, with the normal model selector still unchanged.
+[Component measurements and raw timings](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN.md).
+
 R222 closes the full128K comparison above. The complete HC target reduces
 10.844884to9.786310s across64separate TG1depths(-9.761%), and all64per-depth
 kernel-delta ledgers close. Large unprofiled PP means are confounded by process/
@@ -1703,9 +1712,16 @@ the only active numerical work and normalR223 remains selected.
   is not reproduced; retain small gains and both negatives without fitting a
   cutoff. Decode dispatch stays native; small AR guard losses remain.
   [Current wide screen](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-CURRENT8K.md).
-- [ ] Complete current-original wide128K/256K performance and AR guards before
-  normal admission. Historical R253 causality and broader P02 operand/fragment
-  work stay open; BN64 remains OFF. No arbitrary context cutoff.
+- [x] R323 completes current-original full256K performance/AR guards:
+  768frontiers/112hashes/exact CPU replay/external closure;128/128positive PP
+  mean cells and247/256favorable adjacent pairs. All nine negative pairs remain.
+  OverallPP+0.309%, AR guard-0.019%; at128K PP1343.414->1349.663 and256K
+  PP1248.035->1252.845. Same source/output vectors/HSA images, no guessed cutoff.
+  [Every cell and all768 samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-CURRENT256K.md).
+- [ ] Deliver accepted small wide-prefill gain through the normal shared
+  bench/server owner and verify normal launch/guards with the identical
+  numerical body. Historical R253 causality and broader P02 operand/fragment
+  work remain open; BN64 stays OFF, no arbitrary context cutoff.
 [BN64 component scope and every sample](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
 [Private narrow preparation](validation/qwen-iq2-narrow-commit-build-2026-10-23.json).
 

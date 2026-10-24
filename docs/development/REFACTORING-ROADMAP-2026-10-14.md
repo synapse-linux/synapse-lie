@@ -282,8 +282,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       all48new launches, native outputs and HSA images pass. PP means
       +0.205/+0.177/-0.070/+0.290%at2/4/6/8K, six favorable pairs and two6K
       losses. Historical first-point collapse not reproduced; cause not proven.
-    - [ ] Complete current-original wide128K/256K qualification and AR guards
-      before normal admission. Broader P02 work remains open; no fitted cutoff.
+    - [x] R323 completes current-original wide128K/256K qualification:
+      768frontiers/112hashes/exact CPU replay/external closure. PP means improve
+      at128/128depths,247/256adjacent pairs favorable; nine small negative
+      pairs retained. OverallPP+0.309%, AR guard-0.019% with native decode.
+      At256K PP1248.035->1252.845, AR25.414->25.403. Exact native outputs/HSA
+      images and original direct storage pass. Preserve the small gain.
+      [Full128-cell table](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-CURRENT256K.md).
+      - [ ] Deliver accepted wide ordinary-prefill selection in the normal
+        shared bench/server owner; bind the identical qualified numerical
+        body and verify normal launch/guards. BN64 remains OFF, no fitted
+        context threshold. Broader P02 operand/fragment work remains open.
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
   - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
    81->79dynamic barriers at the selected K10240/BK256; original C17 gate,
@@ -471,8 +480,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       image unchanged. Global tensor-boundary payload is336068608bytes/call,
       unchanged by this LDS experiment; physical DRAM/occupancy remain unmeasured.
       [Preparation](validation/qwen-hc-moe-register-even-preparation-2026-10-24.json).
-      - [ ] Actual GPU arrays/FP64, changed-input graphs, loaded-image binding
-        and complete-operator timing after the admitted R323 window releases.
+      - [x] R325 GPU qualification:96 exact full-array pairs,737856FP64 values,
+        three changed-input graphs/two continuations and actual function/HSA
+        binding pass. Complete operator1.934437->1.797384ms(-7.084919%),6/6
+        pairs favorable; all samples retained. All27hashes, independent full
+        raw-array CPU replay and external retirement pass. No model PP/TG claim.
+        [Component result](validation/qwen-hc-moe-register-even-component-2026-10-24.json).
       - [ ] Shared model caller and matched model performance if the component
         qualifies; private compilation is not model selection or admission.
     - [ ] Broader HC plan observability and projection/writeback scope; current

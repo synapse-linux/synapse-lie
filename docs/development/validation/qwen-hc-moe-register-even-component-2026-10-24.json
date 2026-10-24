@@ -1,0 +1,97 @@
+{
+  "schema": "synapse-lie.hc-moe-register-even-component.v1",
+  "passed": true,
+  "plan_sha256": "fa79a1efcd133e9c73169137d55843250c30d2d2282338a3fd24d7eddb56d1a3",
+  "source_commit": "5afe45df1982ba256a7ab995e6e817be8a8095bc",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r325-hc-moe-register-even",
+  "strong_sha256": "4a76d91d31889ab4f1d87ee659ecae0c2dd2c313cfa4e5ebdb6f88e946e269d7",
+  "release_sha256": "fd44a8ba545a62054a9764cf7581b62beb30557d396590389a6ae4d4fc9d0e3c",
+  "artifact_hashes_verified": 27,
+  "local_artifact_hashes_verified": 26,
+  "raw_arrays_collected_locally": false,
+  "raw_arrays_retained_remote": true,
+  "full_array_CPU_replay": true,
+  "actual_loaded_images_exact": true,
+  "complete_array_pairs": 96,
+  "FP64_witness_values": 737856,
+  "changed_input_graphs": 3,
+  "in_place_injection": true,
+  "actual_gate_stride": 513,
+  "means_ms": {
+    "native": 1.9344374141666667,
+    "candidate": 1.7973840825
+  },
+  "latency_change_percent": -7.084919401525724,
+  "paired_change_percent": [
+    -7.870743229441302,
+    -4.672745742037154,
+    -7.3346066790651365,
+    -8.937534568122807,
+    -5.090746976727667,
+    -8.604448868409753
+  ],
+  "all_measured_samples_ms": {
+    "native": [
+      1.936493995,
+      1.93371403,
+      1.938434005,
+      1.92979455,
+      1.93365395,
+      1.934533955
+    ],
+    "candidate": [
+      1.784077525,
+      1.84335649,
+      1.796257495,
+      1.757318495,
+      1.83521652,
+      1.76807797
+    ]
+  },
+  "favorable_pairs": 6,
+  "discarded_samples": 0,
+  "static_resources": {
+    "candidate": {
+      ".group_segment_fixed_size": 20992,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 38,
+      ".vgpr_count": 91,
+      "barriers": 4,
+      "excluded_alignment_packets": 114,
+      "instructions": 2945
+    },
+    "native": {
+      ".group_segment_fixed_size": 41472,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 38,
+      ".vgpr_count": 92,
+      "barriers": 4,
+      "excluded_alignment_packets": 56,
+      "instructions": 2833
+    }
+  },
+  "GPU_executed": true,
+  "model_inference": false,
+  "model_selected": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "default_promoted": false,
+  "external_passed": true,
+  "future_grant": false,
+  "source_sha256": {
+    "include/lie/qwen_hc_moe_next.h": "9f1d324532d92b4692320de7ee84b24864f75fed8c1c3fb2c0bfdb9570d43616",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "1642b162e73dfe8fcf8963a7fa354aeafbb8dccd65ea679734ddfd9fd7b87eeb",
+    "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/hc-moe-next-gpu.cpp": "6611712cf9e661f2028d3d615b5993659dd94f4f2ab7d580fb977b1350cea686",
+    "tools/qualification/hc-moe-register-even-gpu.cpp": "efe8d4eef4cc49dd139287ec9cc39059600d4d12ac785365978c440fa5c589ac",
+    "tools/qualification/hc-moe-register-even-probe.h": "ad8126f37679f54b878d867b70fd5cf9e3dc4e6757993f84b60cbfa73b912b6e",
+    "tools/qualification/hc-moe-register-even-probe.hip": "d1549f0872052b0063bcae1f897ea0cadeaef655697c32ff1882410fa9d6f6f4",
+    "tools/qualification/hc_moe_register_even/CMakeLists.txt": "e5f98acd54ab2ed4bd33b0dcd84ec0c90dd4db8e3b9a04235b13fc4f3620e0a4",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "tools/qualification/review-hc-moe-register-even.py": "06a9ec1487cb3e6208d346e66abae38d26824052a7a959d4ded545f5772af0b1",
+    "tools/qualification/test-hc-moe-register-even-map.c": "0d128718f2052fcee3d0567112c81d1075683becf0d26bca99cfa2fb240e8500",
+    "tools/qualification/test-hc-moe-register-even-review.py": "fdc2e2f61e1bbf4cb9912c8ccd0dc4142d46d7226baab64b79d77bf73268994e"
+  }
+}

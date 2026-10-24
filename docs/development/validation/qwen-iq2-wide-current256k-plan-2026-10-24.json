@@ -1,7 +1,7 @@
 {
   "schema": "synapse-lie.qwen-iq2-wide-current256k-plan.v1",
-  "state": "running-first-declared-warmup",
-  "qualification_complete": false,
+  "state": "complete-verified-released",
+  "qualification_complete": true,
   "evidence": "evidence/q2-ar-prefill-recovery-20261019/r323-iq2-wide-current256k",
   "frozen_plan_sha256": "1084dbdc24d4c3646c3820e6655a85dfa9b45c05b37006ca69a56ba3433697c5",
   "frozen_run": "lie-q2-iq2-wide-current256k-20261024-r323",
@@ -56,8 +56,21 @@
     "supervisor_pid": 64453,
     "supervisor_start_ticks": 27401998
   },
-  "latest_observation_UTC": "2026-10-24T20:19:35Z",
-  "latest_cases": {
+  "parent_binary_sha256": "a6d6022c59414568c9cabcb44d3a6eee688661d710fe736adcdaac2ca2e5ca6c",
+  "candidate_binary_sha256": "a826681fe4fbfb6c728ce4910b1ea5aa7fc47ca7fcd33d39ad718718b10a89be",
+  "previous_release_sha256": "6efec027175469ca54c710f37dba1c6fa67d3208773d568b21af6056a6db1a9b",
+  "no_new_build": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "final_measurement_available": true,
+  "artifact_hashes_verified": 112,
+  "strong_sha256": "d88aace806dd0d61972b9b624c783ae748a474bcae466cb8c5777151cf6c3def",
+  "release_sha256": "19aa4fef54870d0dc09e7c9c7e2d92237ef8a90adbbec352e8c86a711e7956f2",
+  "exact_independent_CPU_replay": true,
+  "external_passed": true,
+  "initial_admission_observation_UTC": "2026-10-24T20:19:35Z",
+  "initial_cases_observation": {
     "control-warmup": {
       "completed_frontiers": 38,
       "last_context": 77824
@@ -83,12 +96,36 @@
       "last_context": null
     }
   },
-  "parent_binary_sha256": "a6d6022c59414568c9cabcb44d3a6eee688661d710fe736adcdaac2ca2e5ca6c",
-  "candidate_binary_sha256": "a826681fe4fbfb6c728ce4910b1ea5aa7fc47ca7fcd33d39ad718718b10a89be",
-  "previous_release_sha256": "6efec027175469ca54c710f37dba1c6fa67d3208773d568b21af6056a6db1a9b",
-  "no_new_build": true,
-  "leases": [],
-  "lease_policy": "owner-waived-five-fds",
-  "future_grant": false,
-  "final_measurement_available": false
+  "complete_cases": {
+    "control-warmup": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "candidate-warmup": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "control-a": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "candidate-a": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "candidate-b": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    },
+    "control-b": {
+      "completed_frontiers": 128,
+      "last_context": 262144,
+      "actual_exit_code": 0
+    }
+  }
 }

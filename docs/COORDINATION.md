@@ -12180,3 +12180,63 @@ strong closure/release and independent external scans remain mandatory.
 Standing owner-waived-five-fds: leases=[], no acquisition/held/release/
 reacquisition lock claim. No remote build/install/tuning/model hash/mutation,
 new weight payload, global cache flush, foreign cleanup or future grant.
+
+
+### R323 actual full256K completion/release
+
+All six full original-model walks and frozen review exit0;768 frontiers,
+112 hashes, exact independent CPU replay and external retirement pass. All128
+PP aggregate cells improve,119 with both adjacent pairs favorable; all nine
+negative individual pairs and AR guard changes remain retained. Overall PP
++0.309%, ordinary AR guard-0.019% with unchanged decode dispatch. At256K
+PP1248.035->1252.845, AR25.414->25.403. No fitted context cutoff or task-quality
+claim. Normal shared-owner delivery is a separate pending admission.
+Strong `d88aace806dd0d61972b9b624c783ae748a474bcae466cb8c5777151cf6c3def`;
+release `19aa4fef54870d0dc09e7c9c7e2d92237ef8a90adbbec352e8c86a711e7956f2`.
+Two independent owned PID/start/group scans empty, KFD empty, original model/
+boot/source/cache inventory unchanged and exact registry release. Leases=[]
+under the standing waiver; no acquired/held/released/reacquired lock claim.
+No R323 GPU job/waiter/reservation/future grant remains.
+
+## October24 — R325 private HC register-even numerical qualification frozen
+
+Frozen `lie-hc-moe-register-even-20261024-r325`, plan SHA256
+`fa79a1efcd133e9c73169137d55843250c30d2d2282338a3fd24d7eddb56d1a3`. The prepared
+R324 executable preserves all native bodies and binds the one co-resident
+control/candidate HSA image. R323 strong/release/replay and fresh read-only
+registry/boot/model/KFD/memory gates pass; live checks repeat before stage.
+
+One bounded synthetic command only: selected fused HC MoE next-injection
+versus register-even F32 delivery, same four barriers/arithmetic/half output.
+Exactly96complete array pairs, independent FP64 witnesses, two continuations,
+three changed-input graphs with exact function binding and post-timing HSA
+image capture. Rows16/17/95/96/127/128/2047/2048/2049, used1/10/32, actual
+router513 stride, eager alternatingAB/BA timings with two declared warmups
+and six measured pairs. Thirty-six rejecting CPU scope/stage/preflight/image
+controls and actual six-member stage roundtrip pass against this frozen plan.
+No original-model inference or throughput/quality claim follows.
+
+CPU100C, command180s, whole1200s, CPUreview600s. Owned process/group retirement,
+collection/hash/frozen independent CPU review/full raw-array CPU replay, strong
+closure/release and two independent external scans remain mandatory. Raw
+arrays stay hash-verified on target; metadata/images are collected locally.
+Owner-waived-five-fds: leases=[], no waived-lock claim. No model payload hash/
+mutation, remote build/install/tuning/globalcacheflush/foreigncleanup, normal
+selection, waiter/reservation or future grant. Frozen is not admission.
+
+### R325 actual component completion/release
+
+Admission2026-10-24T21:49:33.910918+00:00, supervisor65843/start27973930.
+The single fixture and frozen review exit0;96 complete array pairs,737856 FP64
+witness values, three changed-input graphs and exact loaded-image checks pass.
+Full saved raw-array CPU replay independently matches the frozen review.
+All27 hashes verify,26 locally collected; raw arrays remain hashed on target.
+Component latency1.934437->1.797384ms(-7.084919%),6/6 favorable measured pairs.
+No original-model inference, model PP/TG gain or normal default promotion.
+Strong `4a76d91d31889ab4f1d87ee659ecae0c2dd2c313cfa4e5ebdb6f88e946e269d7`;
+release `fd44a8ba545a62054a9764cf7581b62beb30557d396590389a6ae4d4fc9d0e3c`.
+Independent external verification passes: two empty owned PID/start/group scans,
+KFD empty, boot/model unchanged and exact registry release. Standing original-FD
+waiver, leases=[], no acquired/held/released/reacquired lock claim. No R325 job,
+waiter, reservation or future grant remains. A model comparison requires its
+own fresh admission against this receipt.
