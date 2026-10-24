@@ -1,0 +1,117 @@
+{
+  "GPU_used": false,
+  "captures": [
+    {
+      "actual_exit_code": 0,
+      "label": "target",
+      "link_ids": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "read_count": 6
+    },
+    {
+      "actual_exit_code": 1,
+      "label": "wrong-device",
+      "link_ids": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "read_count": 6
+    },
+    {
+      "actual_exit_code": 1,
+      "label": "wrong-root",
+      "link_ids": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "read_count": 6
+    },
+    {
+      "actual_exit_code": 1,
+      "label": "wrong-tgid",
+      "link_ids": [
+        72,
+        73,
+        74,
+        75
+      ],
+      "read_count": 6
+    }
+  ],
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause",
+  "exact_local_replay": true,
+  "external_sha256": "5616cc35a39e55daab550236ae9c70b25ce0a1443a1880e6ac82484d49c9edfa",
+  "history_audit_sha256": "dea3fd81034fb5798fa7edd664d20fa2c125df482c2f9d75b158a6efefa30773",
+  "history_delta": {
+    "checkpoint_capture_sum_ns": 1184276605,
+    "checkpoint_restore_sum_ns": 79186986,
+    "decode_sum_ns": 78379883,
+    "prefill_sum_ns": 50919110056,
+    "queue_sum_ns": -152269
+  },
+  "limitations": [
+    "Private CPU-file validation is not model/GPU performance or a demonstrated Btrfs cause.",
+    "Stacks identify reader blocking sites, not all upstream dependencies.",
+    "Concurrent CPU/off-CPU sums are not critical-path fractions; observed wakeup gaps are separately labelled."
+  ],
+  "local_hashes_verified": 24,
+  "model_access": false,
+  "model_performance_assessed": false,
+  "normal_ctest_passed": true,
+  "normal_test_source": "build-r2-thermal/command.log",
+  "passed": true,
+  "private_fixture_sha256": "900a2a402e48c4eb142d61aa87d5eb7d77fda34b245b016e034aab967e1f1457",
+  "private_plan_sha256": "188d3b8c1e057babe8e78998c312e9e6aadc6552f2eb7630a8cde084613d415f",
+  "product_default_changed": false,
+  "retained_failures": [
+    {
+      "external_passed": true,
+      "plan_sha256": "992cd6181f7b536cb150d6b74e8a56ec4d52e7ee102b77e3e1f1f7fd64807dda",
+      "reason": "vfs_read did not receive pread64 calls; zero entries is unverified, not zero wait",
+      "result_sha256": "82489ef632d9b39fbc6d2c4a07c14a114d5eadd5a00f06bc33cf8df1251f1db3",
+      "scope": "private r1"
+    },
+    {
+      "actual_exit_code": 8,
+      "reason": "LeakSanitizer cannot operate under ptrace; unchanged unsandboxed checks passed",
+      "scope": "sandbox sanitizer"
+    }
+  ],
+  "sanitizer_exit_code": 0,
+  "sanitizer_peak_C": 89.125,
+  "sanitizer_result_sha256": "b47838c4d4a481633aacbcff317a900eea5d9df8cd28d3dc2d4d761f58ba7751",
+  "schema": "synapse-lie.read-wait-private-qualification.v1",
+  "source_sha256": {
+    "tools/qualification/read-wait-capture.c": "1beb024851eec481611c8651bc01924ca17c4d45ef70a2c2b72f40ec3e9e1d6e",
+    "tools/qualification/read-wait-decode.py": "e87ef5c89fd91f934a90d71393cfdd31659d155ccf4b685de3d1b9393812e20e",
+    "tools/qualification/read-wait-private-fixture.py": "33f41fb01b246d386536f404fb3d1862723bf873cb9c2fd7bbbe5c98d64f9812",
+    "tools/qualification/read-wait-probe.bpf.c": "3751a889870e00ca61ae9beadca2d954bf4568f3fefde6520275b48a8f2d827b",
+    "tools/qualification/read-wait-wire.h": "0a510779f638556690afbef27774778f05a0eb5955425364de0e3751a5b46ae3",
+    "tools/qualification/test-read-wait.py": "017d87bb46501ab1380c6d079c42822cc035e4756045a2847f9dd77ff455bb8f"
+  },
+  "target_review": {
+    "failed_or_short_reads": 0,
+    "logical_requested_bytes": 786432,
+    "model_performance_assessed": false,
+    "note": "Concurrent sums overlap. A stack records where a reader stopped; it does not identify every upstream completion dependency.",
+    "off_cpu_interval_union_ns": 89357,
+    "off_cpu_sum_ns": 89357,
+    "physical_IO_bytes_measured": false,
+    "read_cpu_sum_ns": 168727,
+    "read_interval_union_ns": 258084,
+    "read_wall_sum_ns": 258084,
+    "reads": 3,
+    "schema": "synapse-lie.read-wait-qualification.v1",
+    "thread_count": 1,
+    "valid": true,
+    "wait_events": 2
+  }
+}

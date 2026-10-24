@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R283 fast/slow audit and reader-wait instrument qualified
+
+The saved R253/R282 control comparison verifies all64 physical-input and
+output-ID vectors. For the first controls, the prefill sum grows by50.919s,
+while decode grows by0.078s and checkpoint capture/restore by1.184/0.079s.
+This is historical attribution, not a matched randomized regression test:
+capacity, post-main observer linkage and machine/file history differ.
+
+A separate C17/CO-RE observer now measures actual pread64 CPU/off-CPU time,
+observed wakeup intervals and blocking stacks for one owned TGID/file/root/
+byte range. Normal focused tests and unsandboxed ASan/UBSan/LSan pass. The
+sandbox LSan failure and the first private probe's zero-entry failure remain.
+The corrected private CPU fixture passes target, decoy/range, wrong-device,
+wrong-root and wrong-TGID checks: three selected reads, two waits,24verified
+artifacts, exact CPU replay and external retirement of16links/programs.
+
+This qualifies the instrument, not a model remedy or compression diagnosis.
+No GPU/model work occurred in R283, no normal default changed and R02 stays
+open. Next bind the observer to the original model's preparation intervals.
+[Tool contract](../tools/qualification/read-wait/README.md),
+[qualification](development/validation/qwen-read-wait-private-2026-10-24.json).
+
 ## 2026-10-24 — R282 closed; no normal promotion, long-context dispatch audited
 
 All eight original-model processes, frozen review and unchanged CPU replay

@@ -1366,6 +1366,17 @@ unmeasured R237carry a promoted variant.
 - [ ] Separate callback CPU/off-CPU from initial I/O, workspace and memory-reclaim waits. Keep activity without a measured causal association unassigned.
 - [ ] Implement and admit a bounded lossless remedy with preparation/memory/interference costs and matched PP2048/TG128/ordinary-AR checks.
 
+R283 adds a privately qualified pread64/scheduler observer to the still-open
+wait-attribution item. It records one owned TGID/file/root/range, complete CPU/
+off-CPU accounting and observed wakeup/blocking stacks. Four private CPU-file
+captures, exact replay,24hashes and external16link/program retirement pass.
+The original vfs_read zero-entry failure stays retained. This is instrument
+qualification only; model association and the lossless remedy remain open.
+The saved fast/slow controls have identical64input/output vectors but50.919s
+more prefill, with0.078s decode delta. Capacity, observer and file history
+still confound that historical comparison; Btrfs-only causation is unproven.
+[Scope and source identities](validation/qwen-read-wait-private-2026-10-24.json).
+
 R242 observes callback interval coverage74.170/70.827%of reader-service time,
 but not a pure-codec critical-path fraction. Scheduled callback CPU overlap is
 about1.5CPU-seconds per callback-union second; this is not a verified kernel

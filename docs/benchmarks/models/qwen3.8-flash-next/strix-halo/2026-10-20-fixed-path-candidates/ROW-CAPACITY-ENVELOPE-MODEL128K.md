@@ -97,6 +97,16 @@ The next causal comparison must distinguish the retained fast execution from
 the slow one, including preparation, actual selection and execution setup.
 Another unchanged throughput curve or an arbitrary 8K cutoff is insufficient.
 
+The subsequent R283 saved-data audit compares both normal controls from each
+run, including commands, process usage and all phase counters. All64 input
+and output-ID vectors match. In the first control pair, cumulative prefill
+increases50.919s while decode increases0.078s, checkpoint capture1.184s and
+checkpoint restore0.079s. Whole-process CPU work changes little, but includes
+loading, decode and shutdown and therefore cannot isolate prefill CPU cost.
+The same capacity/observer/history confounds remain. A private CPU-file wait
+observer is now qualified to test where actual model readers stop; its small
+file timings are not model measurements.
+
 [Exact dispatch-count changes, all64 attention selections and source identities](../../../../../development/validation/qwen-long-context-dispatch-audit-2026-10-24.json).
 
 ## Closure
