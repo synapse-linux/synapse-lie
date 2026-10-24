@@ -1,5 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R310 connects normal bench/server cold storage
+
+NgramTable now calls one C17 storage constructor. Only the admitted file
+FD/base offset change; the original reader/staging, cache budget, row order,
+numerical decoder and entire GPU module remain unchanged. Temporary backing
+retirement is checked; partial readers remain caller-owned for checked close.
+Cold records expose selection/reuse/copy/verify costs and explicit fallback.
+64normal plus64ASan/UBSan/LSan cases pass, including15 real-reader ownership
+cases;19focused main-CMake tests pass. Both actual selected bench/server binaries
+link the same new constructor and unchanged GPU module. Provider verification
+now binds21row-owner files; its stale synthetic fixture was updated to include
+the resource-slot/matrix inventories already required by production verification.
+Both initial fixture failures remain retained. No verifier requirement is removed.
+Normal model first-creation/reuse verification remains open for R311.
+[CPU/build proof](development/validation/qwen-shared-row-storage-cpu-2026-10-24.json).
+
+## 2026-10-24 — R306 full256K read-service recovery measured and closed
+
+The complete warmup+ABBA comparison verifies all768 original-model frontiers,
+103 artifact hashes, exact independent CPU replay and external retirement.
+Same-binary cold backing substitution improves PP852.515 to1274.660t/s
+(+49.518%; adjacent pairs+39.868/+60.124%). AR26.539 to26.569t/s remains
+essentially unchanged; all native output IDs match and GPU modules are identical.
+All128 averaged PP depths improve;118 improve in both adjacent pairs. Early
+16–32K counterexamples and all warmups are retained. The prior warm32K R305
+has+0.046% only: history affects the original file's service. No codec-only
+causality, quality-suite pass or normal product integration is inferred.
+The exact local encoded backing requires95.368GiB additional disk; preparation
+and complete byte comparison costs are reported separately. Original GGUF,
+precision, row reader/cache/pool, request cache and GPU arithmetic are unchanged.
+Automatic shared bench/server creation/reuse and its model verification are
+now the next integration step. R02 remains open until that step is qualified.
+[Complete128-depth curve, all samples and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/EXACT-ROW-BACKING-MODEL256K.md).
+
 ## 2026-10-24 — R309 prepares the shared cold-load backing boundary
 
 The exact-range owner now lives in `src/row_backing.c`, with the same

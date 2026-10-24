@@ -48,7 +48,17 @@ passes all96frontiers,103 hashes, exact CPU replay and external closure. PP is
 in this history, so this result qualifies the binding but does not establish
 the slow-service remedy. Full256K coverage follows before normal admission.
 The original R304 checker failure remains retained.
-The long-context regression is still open; numerical precision remains unchanged.
+The [complete256K ABBA comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/EXACT-ROW-BACKING-MODEL256K.md)
+now reproduces the severe control slowdown and improves PP852.515 to1274.660t/s
+(+49.518%), with AR26.539 to26.569 and identical native outputs/numerical module.
+All128 depth averages improve; both pairs improve at118 depths. Initialization
+requires95.368GiB of extra disk and is reported separately. The shared C17
+normal bench/server owner now automatically creates and reuses the exact
+encoded backing for the measured compressed gfx1151 BF16/160 table. Its64normal
+and64sanitized ownership checks,19main-build tests and both product links pass;
+first-creation/reuse original-model verification remains pending. The explicit
+cold storage record reports selection, fallback and initialization costs.
+Numerical precision and the original GGUF remain unchanged.
 
 The [private read observer](tools/qualification/read-wait/README.md) now also
 qualifies [255,240 actual prefill read associations through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-QUALIFIED16K.md),

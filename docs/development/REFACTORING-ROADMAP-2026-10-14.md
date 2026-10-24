@@ -579,12 +579,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       R305 completes same-binary OFF/ON through32K:96frontiers,103hashes, exact
       CPU replay and external release pass. PP1494.596 to1495.291(+0.046%)
       and AR-0.049%; both paths stay fast, so this does not reproduce or resolve
-      the large delay. R306 now runs the complete256K history using the same
-      saved binary and backing; all768points and final release remain pending.
+      the large delay. R306 completes the full256K history: all768points/103hashes and
+      exact CPU replay/external release pass. PP852.515->1274.660(+49.518%),
+      paired+39.868/+60.124%; AR+0.111% with unchanged numerical module.
+      All128 averaged PP depths improve;118 improve in both pairs. The
+      original fast-history counterexamples and initialization/storage costs
+      are retained in the complete report. Automatic normal integration is
+      still a separate open gate.
       R307 reproduces the complete historical C17/Python ID-vector hash offline:
       at128K,4KiB versus128KiB geometric footprints are7.376GB versus90.961GB.
       These are address bins, not observed I/O/residency or a speedup; retain
-      the distinction while R306 measures the actual delivery intervention.
+      the distinction from R306's measured delivery intervention.
       R308 adds a private C17 cold-cache owner:25normal/25sanitizer checks pass
       for complete exact-byte publication, immutable reuse, concurrent builder
       refusal, disk/deadline bounds and failure retirement. It is not selected
@@ -592,8 +597,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       [CPU ownership record](validation/qwen-row-backing-cache-cpu-2026-10-24.json).
       R309 moves the unchanged storage owner to C17 core source and prepares
       target/extent/directory/budget admission:49normal/49sanitizer cases pass.
-      The automatic boundary is still linked only by CPU fixtures; actual
-      shared model selection awaits complete R306 performance/AR guards.
+      R310 now connects the automatic boundary to shared NgramTable loading
+      through a C17 storage constructor. CPU ownership qualification and
+      normal bench/server build plus original-model verification are tracked
+      separately; the model verification remains open.
       [Cold-load boundary record](validation/qwen-row-backing-owner-cpu-2026-10-24.json).
       Normal integration remains open. The
       remedy/default checkbox stays open until actual matched recovery passes.

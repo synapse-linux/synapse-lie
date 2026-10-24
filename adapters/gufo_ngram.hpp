@@ -5,6 +5,7 @@
 #define LIE_GUFO_NGRAM_HPP
 #include "lie/prefill.h"
 #include "lie/qwen_ngram.h"
+#include "lie/qwen_row_backing.h"
 #include "lie/row_reader.h"
 #include <algorithm>
 #include <stdexcept>
@@ -112,11 +113,25 @@ bool NgramTable::LieOpen(int fd,std::uint64_t offset,std::uint64_t rows,
         cache_candidate && cache_candidate[0] == '1' && cache_candidate[1] == '\0');
     retained->reset(new NgramTable());
     auto& table=*retained;
-    auto rc = lie_row_reader_create(&o, &table->reader_);
+    const char* architecture = nullptr;
+#ifdef LIE_HIP_ARCHITECTURE
+    architecture = LIE_HIP_ARCHITECTURE;
+#endif
+    lie_qwen_row_storage_info storage{};
+    auto rc = lie_qwen_row_storage_create(&o, architecture, &table->reader_, &storage);
+    std::fprintf(stderr, "LIE_QWEN_ROW_STORAGE status=%u selected=%u reused=%u bytes=%llu "
+        "copy_ns=%llu verify_ns=%llu scratch_bytes=%zu reader_status=%u close_status=%u\n",
+        unsigned(storage.backing_status), unsigned(storage.selected), unsigned(storage.reused),
+        static_cast<unsigned long long>(storage.bytes),
+        static_cast<unsigned long long>(storage.copy_ns),
+        static_cast<unsigned long long>(storage.verify_ns), storage.scratch_bytes,
+        unsigned(storage.reader_status), unsigned(storage.close_status));
     if (rc != LIE_ROW_OK) {
         if (error)
             *error = "cannot open bound n-gram table (row reader status " +
-                     std::to_string(static_cast<unsigned>(rc)) + ")";
+                     std::to_string(static_cast<unsigned>(rc)) + ", backing status " +
+                     std::to_string(unsigned(storage.backing_status)) + ", close status " +
+                     std::to_string(unsigned(storage.close_status)) + ")";
         return false;
     }
     staging.reader = table->reader_;

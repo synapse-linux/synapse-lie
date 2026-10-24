@@ -15,7 +15,7 @@
 
 /* Storage preparation only; no change to the reader pool, cache, encoding,
  * index order or inference. Keep this target admission narrower than a generic
- * "large model" guess. GPU qualification precedes product selection. */
+ * "large model" guess. The original reader and numerical path stay shared. */
 enum { ELEMENTS = 160, EXTENTS = 64 };
 #define TABLE_ROWS UINT64_C(320001536)
 #define TABLE_BYTES (TABLE_ROWS * ELEMENTS * 2)

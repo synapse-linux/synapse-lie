@@ -79,3 +79,14 @@ The directory and backing FDs have checked retirement. Unsupported targets and
 unencoded sources do not create cache entries. No old entries are deleted.
 The automatic-boundary fixture uses sparse synthetic metadata and a stubbed
 cache backend; it proves selection and ownership, not original-model performance.
+
+
+R306 now completes the full256K ABBA: PP852.515 to1274.660t/s (+49.518%),
+all128 depth averages improve, both pairs improve at118. AR26.539 to26.569,
+identical native IDs and GPU module. This is the private binding measurement;
+[all samples and limits](../../../docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/EXACT-ROW-BACKING-MODEL256K.md).
+R310 connects the normal NgramTable through C17 `lie_qwen_row_storage_create`,
+which admits automatic storage, creates the original reader and retires the
+temporary FD with checked errors. Shared bench/server links and64normal plus
+64sanitized ownership cases pass. Normal first creation/reuse model qualification
+remains separate; the earlier private probe is not linked into normal products.
