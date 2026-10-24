@@ -28003,3 +28003,21 @@ envelope. Bench/server share the same host object and HIP module; HTTP is not
 measured here. BN64 stays off, no fitted context cutoff, no task-quality or
 whole-P02 completion claim. No remaining R327 job or future grant.
 [All24 unprofiled samples and launch ledger](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-NORMAL8K.md).
+
+## 2026-10-25 — P05 HC register-even shared model preparation R328
+
+The R325-qualified kernel has one owned numerical definition shared by the
+fixture and private model instance. One existing C17 borrowed-span binding and
+enqueue helper preserve alias/epsilon refusal before submission and the
+accepted producer's stream-error contract. The shared caller retains the
+same single-use norm/injection/half publications. A default-false scope
+explicitly excludes MTP/speculation/vision/steering/trace/batch and nonadjacent
+consumers. IQ2 wide remains normal ON; private HC remains OFF.
+Ten focused CTests pass with ASan/UBSan/LSan. All1238 current device functions
+and ordinary21 HC bodies/ABI/resources remain exact; the added HC matches
+R325 and the relocated fixture retains all11 bodies. Bench/server/capture
+share identical HIP bytes, original row storage and every unrelated archive
+member are exact. Initial log-collision and raw-ELF extractor failures are
+retained; neither launches GPU work. Actual model launches and matched PP/TG
+remain pending; this is a build record, not another performance result.
+[Shared preparation evidence](development/validation/qwen-hc-register-even-model-build-2026-10-25.json).

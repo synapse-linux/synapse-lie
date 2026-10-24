@@ -496,6 +496,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         pairs favorable; all samples retained. All27hashes, independent full
         raw-array CPU replay and external retirement pass. No model PP/TG claim.
         [Component result](validation/qwen-hc-moe-register-even-component-2026-10-24.json).
+        - [x] R328 owns one shared numerical definition for fixture/model and
+          composes the private shared caller. All1238 current device functions
+          and ordinary21 HC bodies/ABI/resources remain exact; new HC matches
+          R325, relocated fixture11 functions exact. Ten focused CTests with
+          ASan/UBSan/LSan pass. Explicit C1/AR/no-vision/no-steering scope and
+          native defaults isolate other callers. IQ2 wide stays ON; HC stays
+          OFF pending actual launches and matched model PP/TG.
+          [Build record](validation/qwen-hc-register-even-model-build-2026-10-25.json).
       - [ ] Shared model caller and matched model performance if the component
         qualifies; private compilation is not model selection or admission.
     - [ ] Broader HC plan observability and projection/writeback scope; current

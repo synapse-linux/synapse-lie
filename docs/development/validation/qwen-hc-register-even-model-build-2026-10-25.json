@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.hc-register-even-model-build.v1",
+  "passed": true,
+  "state": "private-shared-model-built-not-GPU-admitted",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r328-hc-register-even-model",
+  "parent": "R326 normal IQ2 wide, R327 runtime verified",
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "model_performance_assessed": false,
+  "default_enabled": false,
+  "normal_IQ2_wide_enabled": true,
+  "source_definition": "kernels/hip/qwen_flash/hc_moe_register_even.hpp",
+  "body_and_ABI_resources_match_R325": true,
+  "component_qualification": "docs/development/validation/qwen-hc-moe-register-even-component-2026-10-24.json",
+  "all_1238_parent_device_functions_unchanged": true,
+  "ordinary_HC_21_functions_exact": true,
+  "relocated_fixture_11_functions_exact": true,
+  "one_shared_C17_binding_and_policy": true,
+  "all_other_archive_members_exact": true,
+  "identical_bench_server_and_captured_HIP": true,
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-register-even-model-r328c/synapse-lie-bench",
+      "sha256": "824a43f30f92c6d007a767020d59e187d4af6e12dafda7521b37624e98795b98"
+    },
+    "server": {
+      "path": "build/q2-hc-register-even-model-r328c/synapse-lie-server",
+      "sha256": "36d972383b710355e985924b3cf4d63e8bf49dc5b198fc8b0becc83fef96318f"
+    },
+    "captured": {
+      "path": "build/q2-hc-register-even-model-r328c/synapse-lie-bench-captured",
+      "sha256": "536cb2e4fcfdd69df10e4963c0c845038f81f224bca63b18b5a8726bc04bee9f"
+    }
+  },
+  "hip_fatbin_sha256": "5ecc0dd66c2292aea2436677b11e830985b6d05cbd7ad095efa45d67724338be",
+  "focused_CTests": 10,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "new_model_phase_scope": "ordinary C1 PP2048, hidden2560/streams4/used10/parts3/router513, adjacent non-PLE, no MTP/speculation/vision/steering/trace; other callers default false",
+  "failure_contract": "Full borrowed-span/alias/epsilon refusal before enqueue; accepted producer returns true and retains ordinary stream error checks, never retries a mutated residual.",
+  "source_sha256": {
+    "include/lie/qwen_hc_moe_next.h": "27044181765a4b5fbdf8ac629b16d30f0e56a6ef2eb459356a690ba0a0b9481b",
+    "include/lie/hip_qwen_hc.h": "e640d773a91879b4cd575379bf21e4cc47191045699a47380ef8ce8073c25ace",
+    "kernels/hip/qwen_flash/hc.hip": "fccc447c990d1b403d427dddab04fe5ff5086e5640aca3b57cb72541e9d6b92b",
+    "kernels/hip/qwen_flash/hc_moe_register_even.hpp": "5b3503ef2ecf2545d1808d00a8c554ea929ebfccb54e0ff0340374623d6a8a09",
+    "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "1642b162e73dfe8fcf8963a7fa354aeafbb8dccd65ea679734ddfd9fd7b87eeb",
+    "tools/qualification/hc-moe-register-even-probe.hip": "4af1ce6058f41ad1cc3fecfabdaa7979de5a4f22fcd085f66a9086253f781733",
+    "tests/test_qwen_hc_moe_register_even.c": "b245145ce3245a3f70e69010713963778b2378a4f27eff221f25a3038963ae4c",
+    "tests/qwen_hc_moe_register_even_recipe.cmake": "f5a5623882277662e455713e58d4a35670f5a6a186be2088389c6e6c6418c88d",
+    "cmake/provider/Source.cmake": "121b9fcf1bde42efab6b3369e65befd8537fe1ef4295deacef9284a4879434ff",
+    "cmake/gufo-runtime/CMakeLists.txt": "b3e2303fb420a9f33e2b450891ec4e4d640c5571136f01204b2dbc229b5d33ce",
+    "cmake/qwen-matrix.cmake": "f0e8d99a94939ef6718f6651dae6a9ca054a8fcce67288a91b7da075adaf4406",
+    "adapters/gufo-state/qwen-hc-moe-register-even-candidate-edits.json": "7617e467545e54e1dec35397762df4ff9d69d751cb12ab5a200b38ebaa33e0cb",
+    "tools/qualification/hc_moe_register_even/CMakeLists.txt": "636a88fabe2cda763ee690d17b252697ec63950e9f32ea79728415db4f1edec4"
+  },
+  "build_receipt_sha256": "f9c61bb6993921323b0e5bac439212f425a93e829ade343e7df677c3f852a777",
+  "module_audit_sha256": "830d4ad1165a487ed164f2228a1574a7d6c6e6a29c27ea06bc906b93cd74f751",
+  "CPU_checks_sha256": "40a1d841a71b90772f1ba1d91d806a35670753c28a1a36b4b9eadba7b45af380",
+  "retained_pre_GPU_failures": [
+    "model-build-thermal: existing CPU configure log collision, before CMake/GPU",
+    "module-audit-thermal: host-fatbin extractor refused raw AMDGPU ELF; direct code-object reader used in r2"
+  ],
+  "future_grant": false
+}

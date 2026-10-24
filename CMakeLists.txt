@@ -1068,6 +1068,9 @@ if(BUILD_TESTING)
   add_executable(test-qwen-iq2-commit tests/test_qwen_iq2_commit.c)
   target_link_libraries(test-qwen-iq2-commit PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-iq2-commit-shared-policy COMMAND test-qwen-iq2-commit)
+  add_executable(test-qwen-hc-moe-register-even tests/test_qwen_hc_moe_register_even.c)
+  target_include_directories(test-qwen-hc-moe-register-even PRIVATE include)
+  add_test(NAME qwen-hc-moe-register-even-shape COMMAND test-qwen-hc-moe-register-even)
   add_executable(test-qwen-iq2-narrow-commit tests/test_qwen_iq2_narrow_commit.c)
   target_link_libraries(test-qwen-iq2-narrow-commit PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-iq2-narrow-commit-shared-policy COMMAND test-qwen-iq2-narrow-commit)
@@ -1957,6 +1960,11 @@ if(BUILD_TESTING)
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_commit_recipe.cmake)
   set_tests_properties(qwen-iq2-commit-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-hc-register-even-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_moe_register_even_recipe.cmake)
+  set_tests_properties(qwen-hc-register-even-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference")
   add_test(NAME qwen-iq2-narrow-commit-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native

@@ -247,8 +247,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_indexer_pair.h
   kernels/hip/qwen_flash/indexer_float_carry.hip
   adapters/gufo-state/qwen-indexer-pair-candidate-edits.json)
 
-# Component-qualified original IQ2 producer: shared host policy, private selector
-# remains off until original-model launch/throughput qualification.
+# R323/R327-qualified BN128 producer: shared ordinary-prefill policy. The
+# distinct BN64 and interval experiments remain private and unselected.
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_iq2_commit.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_iq2_commit.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_iq2_commit.h
@@ -257,3 +257,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_iq2_commit.h
   adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json
   adapters/gufo-state/qwen-iq2-narrow-commit-candidate-edits.json
   third_party/gufo/qwen-iq2-direct-commit.json)
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  kernels/hip/qwen_flash/hc_moe_register_even.hpp
+  kernels/hip/qwen_flash/hc_moe_register_even_map.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  adapters/gufo-state/qwen-hc-moe-register-even-candidate-edits.json)

@@ -33,9 +33,11 @@ add_test(NAME hc_original_review COMMAND "${Python3_EXECUTABLE}"
 add_test(NAME hc_register_even_ISA_parser COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_LIST_DIR}/../test-amdgpu-function-isa.py")
 foreach(mode IN ITEMS normal sanitized)
-  foreach(kind IN ITEMS map binding)
+  foreach(kind IN ITEMS map binding model_policy)
     if(kind STREQUAL "map")
       set(test_source ../test-hc-moe-register-even-map.c)
+    elseif(kind STREQUAL "model_policy")
+      set(test_source "${LIE_ROOT}/tests/test_qwen_hc_moe_register_even.c")
     else()
       set(test_source ../test-hc-moe-next-binding.c)
     endif()
@@ -50,3 +52,9 @@ foreach(mode IN ITEMS normal sanitized)
     add_test(NAME ${test_name} COMMAND ${test_name})
   endforeach()
 endforeach()
+add_test(NAME hc_register_even_model_recipe COMMAND "${CMAKE_COMMAND}"
+  -DREPOSITORY=${LIE_ROOT}
+  -DOUTPUT_EXECUTOR=${CMAKE_CURRENT_BINARY_DIR}/model-executor.cpp
+  -DOUTPUT_HEADER=${CMAKE_CURRENT_BINARY_DIR}/model-executor.hpp
+  -P "${LIE_ROOT}/tests/qwen_hc_moe_register_even_recipe.cmake")
+set_tests_properties(hc_register_even_model_recipe PROPERTIES TIMEOUT 180)

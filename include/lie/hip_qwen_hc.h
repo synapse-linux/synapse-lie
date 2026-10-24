@@ -121,6 +121,10 @@ bool lie_hip_qwen_hc_deferred_half(float* res, const void* expert_out_buffer,
  * ordinary HIP error/stream checks. Never retry a mutated residual. */
 bool lie_hip_qwen_hc_moe_next_inject(const lie_qwen_hc_moe_next_binding *binding,
                                    float eps, void *stream_handle);
+/* Private component-to-model qualification; same borrowed binding, four
+ * barriers and enqueue-only error contract as the selected parent above. */
+bool lie_hip_qwen_hc_moe_register_even(const lie_qwen_hc_moe_next_binding *binding,
+                                     float eps, void *stream_handle);
 #ifdef __cplusplus
 }
 #endif
