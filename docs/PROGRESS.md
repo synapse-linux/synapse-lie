@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R293 complete matched row-batch curve through 256K
+
+All six original-Qwen Q2 walks, frozen review and exact CPU replay exit 0;
+103 collected hashes and external retirement pass. The complete tables retain
+512 measured ABBA points and 256 separately declared warmup points, with
+PP2048/chunk2048/TG128/C1 AR at every 2K frontier. Original input/output vectors,
+loaded numerical images and actual asynchronous selection agree. No task
+quality claim or new default follows from output equality.
+
+Full-curve PP is 809.894 to 867.703 t/s (+7.138%), with paired +8.509/+5.737%.
+124/128 depths improve; the four negative aggregate depths and all slow samples
+remain. At 256K PP is 679.983 to 728.666 (+7.159%). AR aggregate +0.226% has mixed
+pair signs and substantial 2K/4K losses in the first candidate; those require
+assessment before normal admission. Every arm peaks at 52 observed threads;
+zero io-wq tasks were sampled, not proven absent for the full lifetime.
+Peak model-window CPU is 87.375 C; the extra reader-owned allocation is 349488 bytes.
+
+Strong a010f7f0 / release f4cb8a2f at 07:17:06 UTC; both external scans show
+no owned processes/groups or KFD clients, with unchanged model/boot and exact
+registry receipts. The owner-waived five FDs are not claimed as acquired.
+The collection took 804.490 s; actual collection/replay/render/plot exits are 0.
+This closes the 256K comparison within R02. Normal admission and the broader
+optimization roadmap remain open; the prepared R295 component may now bind
+to this verified predecessor with fresh live checks.
+[All 128 comparison rows, individual samples and graph](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL256K.md).
+[Exact receipts and resource observations](development/validation/qwen-row-async-model256k-2026-10-24.json).
+
 ## 2026-10-24 — P07 dispatch boundaries verified on saved native traces
 
 All 13,236 saved R267 intervals reconcile again to the independent review.

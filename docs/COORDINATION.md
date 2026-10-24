@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R293 complete and externally retired
+
+The exact R293 scope below completes all six original-model walks, frozen
+review and identical CPU replay with exit 0. All 103 collected artifact hashes
+verify. Strong closure SHA256
+`a010f7f0c0547e8d09973cc08824efc06bc23e8f2145593fccb3c2511bc46975`;
+release SHA256
+`f4cb8a2fe2ddff1f8a697ce0636eeded2dd0ae265ab059b8ef37ef7057c2ff02`
+at 2026-10-24T07:17:06.934244Z. Two external scans find no owned identities,
+groups or KFD clients; boot/model metadata and registry receipts agree.
+Standing five-FD waiver remains explicit, without acquired/released-lock
+claims. No R293 job, reservation or future grant remains.
+[Full comparison and exact receipts](development/validation/qwen-row-async-model256k-2026-10-24.json).
+
 ## 2026-10-24 — R293 full256K row-batch comparison frozen
 
 Only `lie-q2-row-async-model256k-20261024-r293`, plan SHA256

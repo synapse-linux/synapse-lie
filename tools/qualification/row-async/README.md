@@ -58,8 +58,16 @@ Private bench/server linkage is verified against the retained normal products;
 the same cold create/close probe runs in both comparison roles. R287 now verifies
 actual model selection and completes the [matched PP/AR curve through 128K](../../../docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL128K.md):
 aggregate PP +6.752%, AR -0.025367%, with four regressing PP depths and large
-process-history variation. Normal admission, complete kernel-worker accounting
-and the 256K envelope remain open. See the [qualification record](../../../docs/development/validation/qwen-row-async-batch-2026-10-24.json)
+process-history variation. R293 also completes the
+[full 256K envelope](../../../docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL256K.md):
+512 measured points, 256 separately declared warmup points, 103 verified hashes
+and exact CPU replay pass. Aggregate PP improves 7.138% with both adjacent
+pairs positive; 124 of 128 depths improve. All four negative PP depths and the
+first candidate's 2K/4K AR losses remain retained. The sampled model process
+peaks at 52 threads in every arm and reports no io-wq worker tasks; sampling
+does not establish a complete lifetime census. Normal admission, history/AR
+interference and complete kernel-worker accounting remain open.
+See the [qualification record](../../../docs/development/validation/qwen-row-async-batch-2026-10-24.json)
 for source/plan/binary hashes, actual failures and all results.
 
 The code is first-party MIT C17 over Linux UAPI headers. The implementation

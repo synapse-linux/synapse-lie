@@ -16,11 +16,15 @@ Across 256 measured ABBA points, PP is 1108.701 to 1183.555 t/s (+6.752%);
 AR is 27.225017 to 27.218111 (-0.025367%). Both full-curve PP pairs improve,
 but four contexts regress and individual runs show substantial history
 variation. All 103 hashes, exact review/replay, outputs, loaded images and
-external closure pass. Keep the positive result; normal admission and the
-256K envelope remain open, and the selected product above is unchanged.
-The [full256K comparison is now frozen](docs/development/validation/qwen-row-async-model256k-plan-2026-10-24.json)
-with the same saved pair and canonical protocol: two full process warmups and
-four ABBA walks. Its512 measured points are pending; preparation is not a gain.
+external closure pass. The same saved pair now also completes the
+[full 256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL256K.md):
+512 measured points plus 256 separate warmup points, all 103 hashes and the
+exact CPU replay pass. Full-curve PP is 809.894 to 867.703 t/s (+7.138%), with
+both paired aggregates positive; 124 of 128 depths improve. At 256K PP is
+679.983 to 728.666 t/s (+7.159%). AR aggregate is +0.226%, but the first
+candidate has substantial 2K/4K losses, retained with every other sample.
+The complete envelope is measured; history/AR interference assessment and
+normal admission remain open. The selected product above is unchanged.
 The [private read observer](tools/qualification/read-wait/README.md) now also
 qualifies [255,240 actual prefill read associations through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-QUALIFIED16K.md),
 with zero missed hooks or records. This fast execution does not reproduce the
@@ -177,14 +181,14 @@ Eight retained native regions through256K independently reconcile13,236 GPU
 dispatches. At the observed192K..256K depths attention/indexer is the largest
 numerical stage; indexer score+mark grows117.464to231.386ms from128Kto256K,
 while residual-WMMA attention remains near217ms. R293's separate full256K
-asynchronous-reader comparison remains in progress; no new default is inferred.
+asynchronous-reader comparison is complete above; no new default is inferred.
 The [next indexer fixture](docs/development/validation/qwen-indexer-float-carry256k-preparation-2026-10-24.json)
 is locally ready through256K with native, paired and exact F32 register-carry
 arms, keeping conversion and query reuse separately measurable. CPU/static and
 sanitizer checks pass; GPU correctness and performance remain pending.
 Its [bounded execution method](docs/development/validation/qwen-indexer-float-carry-window-preparation-2026-10-24.json)
-passes the staged-input checks and 29 rejection controls. Admission waits for
-R293 closure and fresh live predecessor checks; no second GPU scope is active.
+passes the staged-input checks and 29 rejection controls. R293 closure is
+verified; freezing and admission still require fresh live predecessor checks.
 
 The [service-aware PLE comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md)
 closes512original-model jobs and89verified artifacts through128K. The private
