@@ -1354,6 +1354,19 @@ gate remain open. This closes no family or objective and does not make the
 unmeasured R237carry a promoted variant.
 [All samples, profile ledgers and scope statuses](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR-MODEL128K.md).
 
+The October24 saved-data extension now verifies P07's cost at eight native
+R267 regions through256K:13,236 raw dispatches,56 artifact hashes,complete
+symbol/stage sums and six rejection controls. At the observed192K..256K depths,
+attention/indexer is the largest GPU family. Residual-WMMA remains near217ms
+from128Kto256K; score+mark grows117.464to231.386ms. Its depth-dependent work
+remains after a readiness remedy, and is not a blanket generic-kernel fallback.
+The current paired-query128K negative and unmeasured R237 register-carry option
+retain their original statuses. Closing R293's R02 comparison comes first;
+subsequent P07 work must price and qualify the long-context score+mark path,
+not transfer the positive8K/32K component envelope. No checklist item above or
+proposal family is closed by this attribution.
+[Eight regions and exact signed-cost closure](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md#native-module-diagnostic-extension-through256k--october24).
+
 ### R02 decompression discriminator checkpoint — October22
 
 - [x] Reuse existing copy/read-service/filemap evidence; do not repeat the already qualified copy-versus-readiness diagnosis.

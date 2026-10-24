@@ -3,8 +3,9 @@
 
 The selected normal binary has real phase/shape specialization: large stacked
 Q8 decode projections use two waves per CTA, HC down uses16 and HC up/mix uses8.
-The full128K same-module profile also places attention/indexer second among
-numerical prefill stages at128K, while it is sixth at2K. File readiness is a
+The full128K same-module profile places attention/indexer second among
+numerical prefill stages at128K, while it is sixth at2K. The separately retained
+R267 regions place it first at the observed192K..256K depths. File readiness is a
 separate host dependency and cannot be folded into these kernel sums.
 
 This is a saved-data analysis, not a new GPU run, performance promotion or
@@ -93,6 +94,71 @@ ties; a different dot precision needs its own numerical contract. The existing
 scorer already reuses each F16key across four heads, so key reuse alone is not
 a missing feature. Native AR/few-row and PP512-query tiles require independent
 eligibility and measurement.
+
+## Native-module diagnostic extension through256K — October24
+
+Eight saved R267 native regions extend the same numerical-module census to
+256K. These are instrumented PP2048 regions at2K,8K,64K,128K,192K,224K,
+244K and256K; no unobserved point is interpolated. Their13,236 raw GPU
+dispatches independently regroup to the saved reviewer counts and every
+per-symbol duration. All56 original artifact hashes reverify, including
+the exact local inputs omitted as duplicate staged executables. The complete
+native HIP module matches selected R223 and both R293 numerical modules.
+R267's original reviewer exit1 remains recorded; its separate priority-label
+CPU replay exits0. No historical failure or throughput result is rewritten.
+
+| Prefix | GPU kernel sum ms | Routed ms | HC ms | Dense F16-compute ms | Attention/indexer ms | Reader dependency wait ms |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2K | 1240.225 | 387.210 | 321.840 | 304.163 | 43.361 | 1074.289 |
+| 8K | 1351.007 | 387.418 | 321.592 | 304.634 | 150.615 | 1179.779 |
+| 64K | 1453.224 | 379.040 | 321.511 | 304.576 | 260.917 | 803.067 |
+| 128K | 1532.896 | 381.137 | 321.722 | 307.156 | 334.879 | 199.347 |
+| 192K | 1587.302 | 380.011 | 324.542 | 306.928 | 388.236 | 1133.182 |
+| 224K | 1614.475 | 379.850 | 322.427 | 307.167 | 417.686 | 630.281 |
+| 244K | 1637.763 | 382.079 | 322.811 | 307.039 | 438.114 | 368.719 |
+| 256K | 1649.595 | 381.985 | 322.697 | 307.887 | 448.898 | 446.965 |
+
+The reader column is a measured host dependency in the same pass. It is
+neither part of the kernel sum nor a physical-I/O byte measurement; its
+overlap with the device timeline was bounded separately by the original
+review. The variable host wait and the growth of numerical work are distinct.
+
+| Prefix | Residual-WMMA attention ms | Indexer scores ms | Exact top-k mask ms | Pool/RoPE/store ms |
+| ---: | ---: | ---: | ---: | ---: |
+| 2K | 43.201 | 0.000 | 0.000 | 0.160 |
+| 8K | 126.361 | 21.842 | 2.105 | 0.306 |
+| 64K | 196.723 | 51.045 | 12.843 | 0.306 |
+| 128K | 217.104 | 85.417 | 32.047 | 0.311 |
+| 192K | 217.394 | 118.882 | 51.634 | 0.326 |
+| 224K | 218.053 | 135.647 | 63.660 | 0.327 |
+| 244K | 219.214 | 145.980 | 72.595 | 0.325 |
+| 256K | 217.187 | 151.947 | 79.439 | 0.325 |
+
+The attention/indexer increase is405.536920ms; all other signed family
+deltas sum to3.833147ms. Together they exactly close the observed
+409.370067ms2K-to256K kernel increase. At the observed192K,224K,
+244K and256K regions this family is the largest GPU stage. Between128K and
+256K the residual-WMMA portion is nearly constant, while scores and exact
+mask selection grow. At256K the two indexer operators total231.385670ms,
+exceeding the217.187274ms attention calculation. This identifies a P07
+long-context boundary worth addressing; it does not establish a generic
+fallback after8K, a memory-bandwidth ceiling or a new token/s gain.
+
+The existing paired-query scorer improves its qualified short component
+shapes but loses at128K; its current envelope must not be extended on the
+basis of this table. The prepared F32-register carry alternative still lacks
+component timing/qualification. A subsequent P07 variant must retain native
+F32 reduction, exact top-k/ties and masks, and account for full score+mark
+latency at the long contexts. Dense projections, HC and routed stages remain
+substantial costs. R293 continues the separate R02 readiness comparison;
+this saved-data analysis changes neither its frozen scope nor any default.
+
+No physical byte counter, occupancy measurement or hardware ceiling is
+derived here. Family ordering is measured interval cost, not a bandwidth
+verdict. Six missing/duplicate/altered-interval/symbol/unknown-family controls
+are rejected. Full13-family sums close at all eight regions.
+[Every stage row](SELECTED-STAGE-LEDGER-256K.csv).
+[Trace/hash/closure and analysis checks](../../../../../development/validation/qwen-selected-stage-ledger-256k-2026-10-24.json).
 
 ## Qualified resource metadata
 

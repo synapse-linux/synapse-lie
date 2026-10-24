@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — P07 long-context cost separated from R02 readiness
+
+Eight saved R267 native regions through256K independently reconcile all13,236
+raw kernel dispatches, every symbol duration and all56 original artifact hashes.
+The native numerical module matches R223/R286. No model or GPU request is added;
+the original frozen-review exit1 and corrected CPU priority-label replay0 remain
+distinct. Six corrupted/missing/unknown trace controls reject, and local analysis
+exits0 with CPU peak81.25C.
+
+The attention/indexer family is the largest GPU stage at the observed192K,
+224K,244K and256K regions. Its405.536920ms growth plus3.833147ms from all other
+signed family deltas exactly closes the409.370067ms2K-to256K kernel increase.
+From128Kto256K residual-WMMA attention remains near217ms; indexer score+mark
+grows117.464to231.386ms. Host reader waits remain a separate variable component,
+not a numerical stage or a bandwidth measurement. Existing P07 long-context
+work therefore retains substantial scope beyond the R02 readiness remedy.
+R293 continues unchanged; no candidate/default or proposal-family closure.
+[All eight regions, 104 stage rows and qualification limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md#native-module-diagnostic-extension-through256k--october24).
+
 ## 2026-10-24 — Further owner-requested Q2 build cleanup
 
 Removed 1,222 obsolete linked outputs and 58 extracted HIP bundle copies from

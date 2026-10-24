@@ -173,6 +173,11 @@ The [selected numerical-stage ledger](docs/benchmarks/models/qwen3.8-flash-next/
 binds actual Q8/F16 work, wave geometry and static resources. It separates
 long-context attention growth from host readiness and logical weight payload
 from physical memory traffic; it claims no hardware ceiling or new speedup.
+Eight retained native regions through256K independently reconcile13,236 GPU
+dispatches. At the observed192K..256K depths attention/indexer is the largest
+numerical stage; indexer score+mark grows117.464to231.386ms from128Kto256K,
+while residual-WMMA attention remains near217ms. R293's separate full256K
+asynchronous-reader comparison remains in progress; no new default is inferred.
 
 The [service-aware PLE comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md)
 closes512original-model jobs and89verified artifacts through128K. The private
