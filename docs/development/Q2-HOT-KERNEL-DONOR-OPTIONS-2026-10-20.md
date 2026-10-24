@@ -1242,6 +1242,22 @@ zero CPU cost. Causality is unproven; keep HC private OFF pending balanced
 native/private-OFF/private-ON confirmation and envelope/default admission.
 [Model timings and retained guards](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-MODEL8K.md).
 
+Current register-even delivery gates within the existing P05 item:
+
+- [x] R325 complete numerical arrays/FP64, changed-input graphs and component timing.
+- [x] R328 shared model binding, exact native/new device bodies and caller-scope checks.
+- [x] R329 actual normal/ON launch, physical/output/image witnesses and matched8K PP/TG.
+- [x] R330 read-only host-code difference audit; no direct CPU timing conclusion.
+- [x] R331 balanced normal/private-OFF/private-ON comparison: all22commands/
+  85frontiers/357hashes, frozen review/exact CPU replay/external closure pass.
+  Same-artifact HC PP+0.166..0.379%; total PP+0.010..0.203%,14positive/10negative
+  blocks retained. R329's uniform negative AR pattern is not reproduced:
+  total-0.0377..+0.0322%,12positive/12negative blocks. This is no direct CPU
+  timing proof. [All arms and contrasts](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-THREE-ARM8K.md).
+- [ ] Complete the AR guard over the supported context envelope and connect
+  any accepted HC improvement to the normal shared caller. Keep private OFF
+  until those gates; the accepted normal IQ2-wide path stays ON.
+
 R222 closes the full128K comparison above. The complete HC target reduces
 10.844884to9.786310s across64separate TG1depths(-9.761%), and all64per-depth
 kernel-delta ledgers close. Large unprofiled PP means are confounded by process/

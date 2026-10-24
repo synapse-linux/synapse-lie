@@ -12329,3 +12329,55 @@ boot/model/source inventory unchanged and exact registry release. Leases=[]
 under the standing waiver, no waived-lock claim. No R329 job, waiter,
 reservation or future grant remains. R330 is local GPU-masked host ELF analysis
 only, with no device admission or model execution.
+
+## October25 — R331 balanced HC three-arm comparison frozen
+
+Frozen `lie-q2-hc-three-arm8k-20261025-r331`, plan SHA256
+`23fe551c9887e7f6b888a52eb291bd53aa810c49dad4d5a41924d96be6ee370f`.
+No new build: N is the accepted R326 normal product, P0 is the exact R328d
+private product with HC register-even OFF, and P1 is that same private product
+with HC ON. IQ2 wide remains automatic in every arm. R329's PP benefit and
+small unresolved AR guard motivate separate P0/N, P1/P0 and P1/N contrasts;
+P0/N includes host route and code-image delivery, not isolated CPU time.
+
+One private-OFF2K/TG1 diagnostic must prove46native HC calls, zero new HC
+calls, unchanged other dispatches and exact loaded image bytes. Previous
+normal/ON launch proofs are retained, but no performance observations reused.
+Three declared full-process8K warmups precede all six N/P0/P1 permutations:
+18measured walks, six observations per arm/context. Canonical C1 AR PP2048/
+chunk2048/TG128/capacity262273/YaRN2/RAM0/liveOFF/SSD0/noMTP; same physical
+2K/4K/6K/8K prefixes and native output128IDs. All85frontiers remain, including
+12declaredwarm and one diagnostic. No discarded slow jobs or default promotion.
+
+Sixty-three rejecting CPU controls, actual complete archive roundtrip and two
+GPU-masked executable preflights pass. The initial receiver inventory failure
+is retained; only the explicit prior-launch-proof.json inventory entry changed
+before freezing. Protected live admission, thermal, owned retirement and
+registry functions remain identical to R329. Live predecessor/boot/KFD/model/
+source/memory guards repeat before stage. CPU100C, each command<=240s, whole
+<=6000s, bounded owned groups, collection/hash/frozen independent CPU review,
+exact CPU replay, strong closure/release and two independent external scans.
+Standing owner-waived-five-fds: leases=[], no waived-lock acquisition/holding/
+release/reacquisition claim. No model payload hash/mutation/copy, remote build/
+install/tuning/global cache flush/foreign cleanup, waiter/reservation/future
+grant. No new256K, MTP, HTTP, task-quality or bandwidth claim. Frozen is not
+admission; actual START and terminal receipts establish runtime state.
+
+### R331 actual completion/release
+
+Admission2026-10-24T23:19:25.072440+00:00, supervisor67604/start28512973.
+All22model cases and frozen review exit0,85frontiers;357artifact hashes,
+exact independent CPU replay and two independent external retirement scans
+pass. Actual private-OFF trace proves46native HC calls and unchanged other
+dispatches; all new output/prefix/HSA witnesses pass. Balanced same-artifact
+PP means+0.166..0.379%, total versus normal+0.010..0.203%. Total AR means are
+mixed-0.0377..+0.0322%; no sole CPU cause or AR speedup is established. All
+slower observations remain. HC stays private OFF pending envelope/default
+qualification; normal IQ2 wide stays ON.
+Strong `4131dfb1e6cbdc27a13a1342e00c9ebbf56ab2c875003e0aa91b82301a6ca58c`;
+release `4fc6878515d55970326bc69b9def26cd14c8aa2b404aed76d958bdd38f289b80`.
+Two empty owned PID/start/group scans, KFD empty, boot/model/source inventory
+unchanged and exact registry release. No server/HTTP work or port-probe claim.
+Leases=[] under the standing original-FD waiver; no waived-lock ownership/
+release/reacquisition claim. No R331 job, waiter, reservation or future grant
+remains. Another window requires fresh live admission against this receipt.

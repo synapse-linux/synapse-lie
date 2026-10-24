@@ -1,0 +1,771 @@
+{
+  "schema": "synapse-lie.hc-three-arm8k.v1",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r331-hc-three-arm8k",
+  "source_commit": "8f60c3d6e9c7becdea1e0b7b8470a163c2c3edce",
+  "plan_sha256": "23fe551c9887e7f6b888a52eb291bd53aa810c49dad4d5a41924d96be6ee370f",
+  "strong_sha256": "4131dfb1e6cbdc27a13a1342e00c9ebbf56ab2c875003e0aa91b82301a6ca58c",
+  "release_sha256": "4fc6878515d55970326bc69b9def26cd14c8aa2b404aed76d958bdd38f289b80",
+  "artifact_hashes_verified": 357,
+  "independent_CPU_replay_sha256": "438b97d5de2c20561c6371215d7bcc3aa6506a3ee5fe866082ea9c5100030b73",
+  "original_model_frontiers": 85,
+  "measured_frontiers": 72,
+  "warmup_frontiers": 12,
+  "diagnostic_frontiers": 1,
+  "arm_cells": [
+    {
+      "context": 2048,
+      "arms": {
+        "normal": {
+          "PP": 1657.9981704030668,
+          "TG": 27.76902902305176,
+          "PP_samples": [
+            1663.85945899106,
+            1653.8589717501377,
+            1661.3278002313414,
+            1657.1146749579234,
+            1655.0582205721546,
+            1656.8141157287864
+          ],
+          "TG_samples": [
+            27.770250412752812,
+            27.825741124903075,
+            27.743271956847266,
+            27.75911244936173,
+            27.727597739716504,
+            27.78841898738234
+          ]
+        },
+        "private-off": {
+          "PP": 1655.0841539337007,
+          "TG": 27.757124642832473,
+          "PP_samples": [
+            1652.3096075668834,
+            1655.4633025996895,
+            1656.8861049347765,
+            1657.9174485259234,
+            1658.7175973485969,
+            1649.2510002280508
+          ],
+          "TG_samples": [
+            27.739838371664554,
+            27.76351235131067,
+            27.71996912365328,
+            27.815081508343496,
+            27.73266987404108,
+            27.77188884758857
+          ]
+        },
+        "private-on": {
+          "PP": 1661.3650400885301,
+          "TG": 27.758568403670814,
+          "PP_samples": [
+            1669.283296762132,
+            1654.1676744866302,
+            1658.7977999504092,
+            1666.5240139470354,
+            1672.4215306718181,
+            1647.2783029237019
+          ],
+          "TG_samples": [
+            27.77760998485809,
+            27.773384996241344,
+            27.76101946004044,
+            27.756296560653496,
+            27.753938999258406,
+            27.72921362855868
+          ]
+        }
+      },
+      "contrasts": {
+        "host": {
+          "left": "normal",
+          "right": "private-off",
+          "PP_delta_percent": -0.17575510765839297,
+          "TG_delta_percent": -0.04286927068788415,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": -0.6941602766846744,
+              "TG_delta_percent": -0.1095130243200515
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.09700529954219661,
+              "TG_delta_percent": -0.22363743453616136
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.26735815147054254,
+              "TG_delta_percent": -0.08399453831628989
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.048444056415131165,
+              "TG_delta_percent": 0.2016240940118763
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.22110260116270375,
+              "TG_delta_percent": 0.018292729042701517
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.4564854577792432,
+              "TG_delta_percent": -0.05948571525884461
+            }
+          ]
+        },
+        "delivery": {
+          "left": "private-off",
+          "right": "private-on",
+          "PP_delta_percent": 0.3794904410087785,
+          "TG_delta_percent": 0.005201406330512803,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 1.0272705016975303,
+              "TG_delta_percent": 0.13616378252627737
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.07826377733802792,
+              "TG_delta_percent": 0.03555978366767132
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.11537878252094735,
+              "TG_delta_percent": 0.14808940155757178
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.519119056788031,
+              "TG_delta_percent": -0.21134199327212944
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.8261763994743099,
+              "TG_delta_percent": 0.07669339199554148
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.11961170883486583,
+              "TG_delta_percent": -0.1536633653695385
+            }
+          ]
+        },
+        "total": {
+          "left": "normal",
+          "right": "private-on",
+          "PP_delta_percent": 0.20306835951724445,
+          "TG_delta_percent": -0.03767009416232314,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.32597932125595364,
+              "TG_delta_percent": 0.026501641129939024
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.01866560219254687,
+              "TG_delta_percent": -0.18815717585640712
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.15228784352973035,
+              "TG_delta_percent": 0.06397047623214469
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.5678145955319014,
+              "TG_delta_percent": -0.010144015639446113
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 1.0491056981464464,
+              "TG_delta_percent": 0.09500015035261988
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.5755511565574745,
+              "TG_delta_percent": -0.21305767287640442
+            }
+          ]
+        }
+      }
+    },
+    {
+      "context": 4096,
+      "arms": {
+        "normal": {
+          "PP": 1561.8471587629258,
+          "TG": 27.76935433063057,
+          "PP_samples": [
+            1564.253365573033,
+            1558.5894425820838,
+            1562.4290570046246,
+            1563.7663689583067,
+            1559.1736886486137,
+            1562.889391640695
+          ],
+          "TG_samples": [
+            27.750636926168873,
+            27.820069959216863,
+            27.791440056947128,
+            27.754053711442683,
+            27.720972313840246,
+            27.779171993199917
+          ]
+        },
+        "private-off": {
+          "PP": 1557.5822829967933,
+          "TG": 27.75743115606614,
+          "PP_samples": [
+            1550.2207817549188,
+            1564.0501938776154,
+            1562.0877173897811,
+            1558.8076433727601,
+            1558.1842201122802,
+            1552.2374405224753
+          ],
+          "TG_samples": [
+            27.738591503271202,
+            27.778595950264968,
+            27.760628492890802,
+            27.80967259350689,
+            27.73329438608136,
+            27.723992774541813
+          ]
+        },
+        "private-on": {
+          "PP": 1562.4313658822987,
+          "TG": 27.775201453042477,
+          "PP_samples": [
+            1569.063510266594,
+            1557.4783763462838,
+            1560.785716143339,
+            1568.4240195616417,
+            1567.4422276670787,
+            1551.55502295298
+          ],
+          "TG_samples": [
+            27.74755598643502,
+            27.766239483216832,
+            27.75660143047523,
+            27.80395377627092,
+            27.80014208109646,
+            27.776811062772623
+          ]
+        }
+      },
+      "contrasts": {
+        "host": {
+          "left": "normal",
+          "right": "private-off",
+          "PP_delta_percent": -0.273066141088385,
+          "TG_delta_percent": -0.04293644865656088,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": -0.8970787039332184,
+              "TG_delta_percent": -0.04340593309521967
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.3503649611847015,
+              "TG_delta_percent": -0.1490794559923625
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.021846727268237665,
+              "TG_delta_percent": -0.11086710150027823
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": -0.31710143433061333,
+              "TG_delta_percent": 0.20039912959193273
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": -0.0634610847744077,
+              "TG_delta_percent": 0.04445036090947596
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.6815550207962984,
+              "TG_delta_percent": -0.1986352173189765
+            }
+          ]
+        },
+        "delivery": {
+          "left": "private-off",
+          "right": "private-on",
+          "PP_delta_percent": 0.3113211377941294,
+          "TG_delta_percent": 0.06401996235323448,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 1.2154867702356853,
+              "TG_delta_percent": 0.03231773020184736
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.42017945185240935,
+              "TG_delta_percent": -0.04448197119198971
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.08335007259501204,
+              "TG_delta_percent": -0.014506380561973842
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.6169058914847758,
+              "TG_delta_percent": -0.020564130040512385
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.594153594632818,
+              "TG_delta_percent": 0.24103770033410132
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.04396347824632274,
+              "TG_delta_percent": 0.1905147236920035
+            }
+          ]
+        },
+        "total": {
+          "left": "normal",
+          "right": "private-on",
+          "PP_delta_percent": 0.03740488408836562,
+          "TG_delta_percent": 0.02105602579840493,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.30750419333755996,
+              "TG_delta_percent": -0.011102230705728466
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.0712866522411093,
+              "TG_delta_percent": -0.1934951137036789
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.10517859060020784,
+              "TG_delta_percent": -0.12535739925858547
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.2978482397237858,
+              "TG_delta_percent": 0.17979378921380018
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.5303154535420296,
+              "TG_delta_percent": 0.28559520337130273
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.7252188637493107,
+              "TG_delta_percent": -0.008498922962396627
+            }
+          ]
+        }
+      }
+    },
+    {
+      "context": 6144,
+      "arms": {
+        "normal": {
+          "PP": 1535.3132248397496,
+          "TG": 27.783201822892046,
+          "PP_samples": [
+            1537.304207766982,
+            1531.6126228901317,
+            1536.24031291997,
+            1536.9653329596706,
+            1535.4834744914363,
+            1534.2879571116173
+          ],
+          "TG_samples": [
+            27.815654030320722,
+            27.831464043777544,
+            27.806813207992963,
+            27.74283239915497,
+            27.72104031603261,
+            27.781746751190436
+          ]
+        },
+        "private-off": {
+          "PP": 1531.6582768243939,
+          "TG": 27.780687517422663,
+          "PP_samples": [
+            1527.8142420959246,
+            1534.8489799135873,
+            1534.6640093729545,
+            1535.9970432056919,
+            1532.3093520961581,
+            1524.3854568241456
+          ],
+          "TG_samples": [
+            27.76383761998028,
+            27.80013356165855,
+            27.781427418109896,
+            27.791353220559508,
+            27.758957421512847,
+            27.788462990571553
+          ]
+        },
+        "private-on": {
+          "PP": 1537.1476494222482,
+          "TG": 27.784968262859323,
+          "PP_samples": [
+            1543.4584585537802,
+            1530.5885952207127,
+            1533.6201076131345,
+            1541.8279934070652,
+            1544.7331294381142,
+            1528.8164933763621
+          ],
+          "TG_samples": [
+            27.80005982737938,
+            27.763340214263195,
+            27.71836473219631,
+            27.81802740876772,
+            27.800554806115827,
+            27.80971772138839
+          ]
+        }
+      },
+      "contrasts": {
+        "host": {
+          "left": "normal",
+          "right": "private-off",
+          "PP_delta_percent": -0.23805878541411918,
+          "TG_delta_percent": -0.009049732588095605,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": -0.6173121509139845,
+              "TG_delta_percent": -0.18628506913395126
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.2113038881429885,
+              "TG_delta_percent": -0.11257216677394988
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.10260787545792738,
+              "TG_delta_percent": -0.09129341680825798
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": -0.06300010372479736,
+              "TG_delta_percent": 0.1748949808239919
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": -0.20671810853122308,
+              "TG_delta_percent": 0.13678096149338792
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.6454134141881451,
+              "TG_delta_percent": 0.024175007573368212
+            }
+          ]
+        },
+        "delivery": {
+          "left": "private-off",
+          "right": "private-on",
+          "PP_delta_percent": 0.35839408051483446,
+          "TG_delta_percent": 0.015409069462291036,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 1.0239606378059651,
+              "TG_delta_percent": 0.13046542014434337
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.2775768006253232,
+              "TG_delta_percent": -0.1323495346299386
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.06802151828964043,
+              "TG_delta_percent": -0.2269958449740317
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.3796198845021026,
+              "TG_delta_percent": 0.09598017051029029
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.810787803713442,
+              "TG_delta_percent": 0.1498521142971443
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": 0.29067691064490475,
+              "TG_delta_percent": 0.07648760863114834
+            }
+          ]
+        },
+        "total": {
+          "left": "normal",
+          "right": "private-on",
+          "PP_delta_percent": 0.11948210650565283,
+          "TG_delta_percent": 0.006357942394608074,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.40032745345421894,
+              "TG_delta_percent": -0.05606268658772118
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.06685944305464542,
+              "TG_delta_percent": -0.2447727126650423
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.17055959831279166,
+              "TG_delta_percent": -0.31808202951940645
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.3163806198563268,
+              "TG_delta_percent": 0.27104301583511514
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.6023936499701898,
+              "TG_delta_percent": 0.2868380449532637
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.3566125713165058,
+              "TG_delta_percent": 0.10068110708969513
+            }
+          ]
+        }
+      }
+    },
+    {
+      "context": 8192,
+      "arms": {
+        "normal": {
+          "PP": 1519.0750731648268,
+          "TG": 27.76516654348612,
+          "PP_samples": [
+            1521.7308767957486,
+            1514.5169436671813,
+            1517.216525999791,
+            1520.3267594951114,
+            1521.0465111335807,
+            1519.6372455529283
+          ],
+          "TG_samples": [
+            27.77220897374909,
+            27.819683566904484,
+            27.782030442150308,
+            27.756306244976454,
+            27.732087063971314,
+            27.728891567435305
+          ]
+        },
+        "private-off": {
+          "PP": 1516.7086138222473,
+          "TG": 27.757985069410946,
+          "PP_samples": [
+            1514.6621231220738,
+            1518.0447556270158,
+            1520.4672675061333,
+            1517.3177059705313,
+            1518.6470931861477,
+            1511.149142156972
+          ],
+          "TG_samples": [
+            27.727527663181387,
+            27.777653935737316,
+            27.754415324009077,
+            27.815242857566954,
+            27.705497333871854,
+            27.767841946181225
+          ]
+        },
+        "private-on": {
+          "PP": 1519.22181605139,
+          "TG": 27.77412015278276,
+          "PP_samples": [
+            1523.5687001974181,
+            1513.1523859261588,
+            1517.3894715356569,
+            1526.2316352452337,
+            1524.0152216407894,
+            1511.103330503025
+          ],
+          "TG_samples": [
+            27.77626253684485,
+            27.74471135622639,
+            27.76183596520404,
+            27.78169614847637,
+            27.77851606659346,
+            27.801765868993886
+          ]
+        }
+      },
+      "contrasts": {
+        "host": {
+          "left": "normal",
+          "right": "private-off",
+          "PP_delta_percent": -0.15578290924418425,
+          "TG_delta_percent": -0.025865049517803662,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": -0.46452061803196054,
+              "TG_delta_percent": -0.16088497177138006
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": 0.23293314575223434,
+              "TG_delta_percent": -0.15107875352388112
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.21425692711858346,
+              "TG_delta_percent": -0.09939920769553856
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": -0.1979214998214851,
+              "TG_delta_percent": 0.21233593573413145
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": -0.15774783544553195,
+              "TG_delta_percent": -0.09588073929712726
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.5585611579866145,
+              "TG_delta_percent": 0.14046857463161366
+            }
+          ]
+        },
+        "delivery": {
+          "left": "private-off",
+          "right": "private-on",
+          "PP_delta_percent": 0.16570105861066775,
+          "TG_delta_percent": 0.058127718317702026,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.588024017989297,
+              "TG_delta_percent": 0.17576350208885483
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.3222809922251768,
+              "TG_delta_percent": -0.11859381496773791
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": -0.20242434916238894,
+              "TG_delta_percent": 0.02673679523899075
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.5874794210616985,
+              "TG_delta_percent": -0.12060548693522133
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.35348096860208233,
+              "TG_delta_percent": 0.26355322859459296
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.0030315772724831547,
+              "TG_delta_percent": 0.1221698210412292
+            }
+          ]
+        },
+        "total": {
+          "left": "normal",
+          "right": "private-on",
+          "PP_delta_percent": 0.009660015436740998,
+          "TG_delta_percent": 0.03224763403675279,
+          "within_block": [
+            {
+              "block": 0,
+              "PP_delta_percent": 0.12077190715478192,
+              "TG_delta_percent": 0.014595753256751998
+            },
+            {
+              "block": 1,
+              "PP_delta_percent": -0.0900985457263026,
+              "TG_delta_percent": -0.2694933984342063
+            },
+            {
+              "block": 2,
+              "PP_delta_percent": 0.01139886976593285,
+              "TG_delta_percent": -0.07268898861917394
+            },
+            {
+              "block": 3,
+              "PP_delta_percent": 0.3883951731589175,
+              "TG_delta_percent": 0.09147436000966902
+            },
+            {
+              "block": 4,
+              "PP_delta_percent": 0.19517552457986032,
+              "TG_delta_percent": 0.16741979251344574
+            },
+            {
+              "block": 5,
+              "PP_delta_percent": -0.5615758020459771,
+              "TG_delta_percent": 0.2628100058790883
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "balanced_six_permutations": true,
+  "all_samples_preserved": true,
+  "all_native_output_IDs_equal": true,
+  "actual_private_OFF_launch_and_image_verified": true,
+  "prior_normal_ON_launch_proof_reused": true,
+  "reused_performance_measurements": false,
+  "ordinary_IQ2_wide_ON_all": true,
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "CPU_cost_measured_directly": false,
+  "causal_interpretation": "OFF/N includes host+code-image delivery, not a sole CPU cost. ON/OFF uses identical artifact; total uses accepted normal reference.",
+  "long_context_qualified": false,
+  "future_grant": false,
+  "decision": {
+    "same_artifact_prefill_mean_positive_contexts": 4,
+    "total_prefill_mean_positive_contexts": 4,
+    "total_PP_positive_blocks": 14,
+    "total_PP_negative_blocks": 10,
+    "total_AR_positive_blocks": 12,
+    "total_AR_negative_blocks": 12,
+    "private_OFF_vs_normal_prefill_mean_negative_contexts": 4,
+    "uniform_negative_R329_AR_pattern_reproduced": false,
+    "direct_executed_CPU_cost_measured": false,
+    "host_route_or_code_image_sole_cause_proven": false,
+    "AR_speedup_claimed": false,
+    "accepted_small_prefill_gain_retained": true,
+    "normal_HC_default": "private-OFF-pending-envelope-and-normal-delivery",
+    "remaining": "Supported long-context envelope and normal shared-caller automatic delivery/guard qualification; broader P05 remains open."
+  }
+}

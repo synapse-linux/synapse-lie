@@ -511,9 +511,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           three negatives retained. AR guard-0.085..-0.122% unresolved; native
           GPU dispatch alone does not prove zero CPU caller cost(R330 audit).
           [Model result](validation/qwen-hc-register-even-model8k-2026-10-25.json).
-      - [ ] Resolve the ordinary-AR guard with balanced native/private-OFF/
-        private-ON observations; then complete envelope/default admission.
-        Preserve all small gains and losses. HC stays private OFF meanwhile.
+      - [x] R331 balanced native/private-OFF/private-ON observations complete:
+        all22commands/85frontiers/357hashes, frozen review/exact CPU replay/
+        external closure pass. Same-artifact HC PP+0.166..0.379%; total PP
+        +0.010..0.203%. All14positive/10negative PP and12positive/12negative AR
+        blocks retained; R329's uniformly negative AR means do not repeat.
+        Host-route/code-image difference is not isolated CPU time.
+        [Three-arm result](validation/qwen-hc-three-arm8k-2026-10-25.json).
+      - [ ] Complete supported-context AR/envelope and normal default delivery
+        qualification. Preserve all small gains/losses; HC stays private OFF.
     - [ ] Broader HC plan observability and projection/writeback scope; current
       typed HC handoff/static fingerprint and traces do not extend the live
       dense-only observer to every HC operator. Long-context/C2–C8/HTTP and

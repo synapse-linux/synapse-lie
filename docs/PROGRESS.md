@@ -28053,3 +28053,28 @@ discriminator before normal HC admission. Candidate remains private OFF;
 broader envelope/P05 and2300PP/37AR goals remain open. No new GPU job remains.
 [Model result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-MODEL8K.md),
 [host submission audit](development/validation/qwen-hc-host-submission-audit-2026-10-25.json).
+
+## 2026-10-25 — P05 balanced HC guard discriminator R331
+
+Same saved R326 normal(N) and R328d private products, private HC OFF(P0)/ON(P1).
+One private-OFF2K/TG1 trace, three declared full-process8K warmups and all six
+N/P0/P1 permutations complete:22model commands/85frontiers,72measured/12warm/
+1diagnostic. Every arm occupies each within-block position twice. Physical
+prefixes/native128outputIDs, co-resident HSA bytes and46native HC calls with
+unchanged other dispatches pass. All357hashes, frozen review, exact independent
+CPU replay and external retirement pass; no build or algorithm change.
+
+Same-artifact P1/P0 PP improves+0.3795/+0.3113/+0.3584/+0.1657%at2/4/6/8K.
+P0/N is-0.1758/-0.2731/-0.2381/-0.1558%; it includes host route/code-image
+delivery and is not an isolated CPU-time measurement. Complete P1/N PP is
++0.2031/+0.0374/+0.1195/+0.0097%,14positive/10negative within-block contrasts.
+Retain all small benefits and every slower observation. P1/N ordinary AR
+-0.0377/+0.0211/+0.0064/+0.0322%,12positive/12negative blocks, does not repeat
+R329's uniformly negative means; neither zero CPU cost nor an AR gain follows.
+
+This closes the balanced short-context discriminator. Supported-context
+envelope and normal shared-caller delivery/guard remain pending; HC stays
+private OFF and accepted IQ2 wide stays normal ON. No task-quality, active-cache,
+MTP, new256K or physical-bandwidth claim. Standing owner-waived-five-fds,
+leases=[]; no remaining GPU job/waiter/reservation/future grant on .157.
+[Every arm, signed contrast and receipt](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-THREE-ARM8K.md).
