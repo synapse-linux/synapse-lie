@@ -55,8 +55,11 @@ until retirement. These are correctness/resource checks, not model throughput.
 Six complete disabled reader objects match their parent byte-for-byte. The
 normal benchmark, numerical kernels and public row-reader ABI remain unchanged.
 Private bench/server linkage is verified against the retained normal products;
-the same cold create/close probe runs in both comparison roles. Actual model
-selection, matched PP/AR performance and normal admission remain open. See the [qualification record](../../../docs/development/validation/qwen-row-async-batch-2026-10-24.json)
+the same cold create/close probe runs in both comparison roles. R287 now verifies
+actual model selection and completes the [matched PP/AR curve through 128K](../../../docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL128K.md):
+aggregate PP +6.752%, AR -0.025367%, with four regressing PP depths and large
+process-history variation. Normal admission, complete kernel-worker accounting
+and the 256K envelope remain open. See the [qualification record](../../../docs/development/validation/qwen-row-async-batch-2026-10-24.json)
 for source/plan/binary hashes, actual failures and all results.
 
 The code is first-party MIT C17 over Linux UAPI headers. The implementation

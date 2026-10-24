@@ -11,8 +11,13 @@ independent replay and external release pass. Both front ends share the same
 caller and numerical module; no new precision conversion or user switch.
 
 A [private asynchronous row-batch candidate](tools/qualification/row-async/README.md)
-now passes CPU and compressed-file qualification. Its model performance and
-admission remain unmeasured; the normal product above is unchanged.
+now completes the [matched original-model curve through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL128K.md).
+Across 256 measured ABBA points, PP is 1108.701 to 1183.555 t/s (+6.752%);
+AR is 27.225017 to 27.218111 (-0.025367%). Both full-curve PP pairs improve,
+but four contexts regress and individual runs show substantial history
+variation. All 103 hashes, exact review/replay, outputs, loaded images and
+external closure pass. Keep the positive result; normal admission and the
+256K envelope remain open, and the selected product above is unchanged.
 
 The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
 completes 512 points, unchanged independent review/replay, 84 verified hashes

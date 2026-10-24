@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R287 complete curve retained; positive aggregate, admission open
+
+Six original Qwen Q2 walks complete all 384 frontiers: 128 declared warmup
+points and 256 measured ABBA points, every 2K through 128K. Canonical
+PP2048/TG128/C1 AR, capacity262273, physical prefixes, timing scope and the
+complete numerical GPU module are unchanged. The frozen reviewer and exact
+local CPU replay pass; all 103 artifact hashes and external closure pass.
+
+Full-curve PP is 1108.701 to 1183.555 t/s (+6.752%), with both paired
+aggregates positive (+7.570%, +5.660%). AR is 27.225017 to 27.218111
+(-0.025367%). PP improves at 60 of 64 depths; 25 improve in both pairs.
+Retain all gains and negatives: 2K -10.789%, 116K -0.783%, 122K -1.606%,
+124K -1.073%. The long-band second pair is -1.191% despite a positive
+aggregate, and both implementations show large process-history variation.
+The initial-read slowdown is not solved and no context cutoff is fitted.
+
+Actual candidates complete 256041 batches/2048239 async rows per process,
+zero async/I/O errors and clean ownership at close; +349488 accounted bytes.
+Sampled model-window CPU peaks at 85.5 C. Resource limits and all individual
+samples are retained, without claiming complete kernel-worker accounting.
+The matched model-comparison substep is complete; normal R223 selection,
+R02 admission, initial-cold/history attribution and the 256K envelope remain
+open. MTP stays paused. No subsequent job starts.
+[All 64 rows, ABBA samples, warmups and raw timing CSVs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL128K.md).
+
 ## 2026-10-24 — R287 matched asynchronous row comparison frozen
 
 The R286 candidate now has one bounded model plan: two full128K process

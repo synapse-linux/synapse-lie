@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R287 complete, independently verified and released
+
+`lie-q2-row-async-model128k-20261024-r287`, plan
+`1e848bac6b859531f95cff6afe289b5c6de480ccc718812e71ecb51ef179a623`,
+completes six original-model walks, masked preflights and all case/full
+reviews with exit0. Exact CPU replay agrees; all 103 hashes verify.
+Local launcher/driver and external checks also exit0.
+
+Strong `df3d08ff871194d94b2a4bc5c52a115ad880e9caaf40d6d0fd67ba04ad1408ab`;
+release `564223a7f459498d21e9e54937bf0242a1774ee2e182cd7eac09d097dbed15a7`
+at `2026-10-24T02:56:23.002417+00:00`. Two external own-process/group scans
+are empty, KFD empty, ports free, model metadata/boot unchanged and registry
+tail matched. The standing `owner-waived-five-fds` policy is explicit; no
+waived lock operation is claimed. No owned GPU job or future grant remains.
+The earlier frozen entry below is historical.
+[Result and exact receipts](development/validation/qwen-row-async-model128k-2026-10-24.json).
+
 ## 2026-10-24 — R287 frozen current-request row-batch comparison
 
 Only `lie-q2-row-async-model128k-20261024-r287`, plan SHA256
