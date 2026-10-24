@@ -32,14 +32,41 @@ completion dependency, physical I/O bytes or a model critical-path fraction.
 Concurrent duration sums overlap; the decoder also returns interval unions.
 These are instrumented durations, not unprofiled throughput measurements.
 
-Wire v3 (`LIERDW03`) stores96-byte read/switch-in/wakeup records and608-byte
-switch-out records containing up to64 kernel PCs. Stacks are deduplicated by
+Wire v4 (`LIERDW04`) stores112-byte read/switch-in/wakeup records and624-byte
+switch-out records containing up to64 kernel PCs. Reads include the actual FD
+and observed entry/exit CPU identities as well as offset and length. The
+decoder also accepts retained v3 (`LIERDW03`,96/608-byte) captures, without
+inventing their missing identity fields. Stacks are deduplicated by
 their complete PC sequence offline. No stack-map hash ID is reused: the Linux
 [stack-map implementation](https://github.com/torvalds/linux/blob/master/kernel/bpf/stackmap.c)
 can return EEXIST on a collision, and ID replacement could mislabel earlier
 records. Missing PCs, malformed padding, unmatched scheduler edges and dropped
-events invalidate the capture. Previous wire versions require their retained
+events invalidate the capture. Versions before v3 require their retained
 decoders.
+
+Every observed target-TGID syscall entry must partition into selection, one
+explicit rejection (stopping, FD, file, inode, device, Btrfs root, empty length
+or byte range), or an entry error. Missing/overflowing/inconsistent counts
+invalidate completeness. This partition cannot see a program that was never
+entered. The collector therefore queries each of its four owned programs'
+`bpf_prog_info.recursion_misses` before accepting reads and after detachment,
+checking the program IDs and returned ABI length. Unavailable, decreasing or
+nonzero-delta counters invalidate a complete capture. The
+[Linux program-info API](https://github.com/torvalds/linux/blob/master/kernel/bpf/syscall.c)
+exposes this counter separately from the observer's ring-buffer losses.
+It covers program invocations **before** the target filter: a nonzero count is
+not proof that a particular target read was lost. No global statistics/sysctl
+setting is enabled, and this is not a retrospective explanation of R285.
+
+The separately linked row-service wrapper now emits `LIRSVC02` 104-byte records
+with FD, signed offset and observed CPU brackets. Its decoder still supports
+the historical 80-byte R209 format. It preserves exact return values, errno,
+EOF/errors and overlap rejection. `associate_reads` requires the v4 syscall
+records and every explicitly supplied wrapper call to match by thread, FD,
+offset, requested/returned bytes and time containment. Duplicated, missing or
+foreign calls remain failures. CPU IDs need not agree across the user/kernel
+bracket, because migration can occur between observations. No wrapper or BPF
+observer is added to the normal product or throughput comparison.
 
 Use `read-wait-decode.py` with the exact config, binary capture and JSON
 lifecycle. An optional kernel symbol table must belong to the same boot.
@@ -76,3 +103,22 @@ bounds and counts. Do not weaken that gate or treat a partial ftrace function
 map as complete symbols. The saved-data analysis labels62 fully associated
 frontiers and two incomplete frontiers; it is not a full qualification pass.
 [Recorded model coverage and limits](../../../docs/development/validation/qwen-read-wait-model128k-r285-2026-10-24.json).
+
+R288 qualifies this v4 accounting on the same-boot `.157` kernel, using five
+new private-file captures. The parallel case matches all 16,387 selected reads
+across 33 threads to independently recorded FD/offset/count/result/time brackets;
+the single-reader case matches 3. The wrong-device/root/TGID captures remain
+empty with expected exit 1. All 20 owned program statistics are readable after
+root drop, with zero recursion-miss deltas. Entry outcomes reconcile exactly.
+All 34 collected hashes, independent local replay and external process/group/
+program/link retirement pass; the model registry is unchanged. Four CTests
+pass normally and with ASan/UBSan/LSan, including 32 decoder tests, 15 CLI
+refusals, real wrapper forwarding/errno/overlap and 7 corrupt-stream controls.
+The first sandbox LSan failure is retained; no sanitizer was disabled.
+Both historical v3 captures and two original R209 wrapper files replay exactly.
+
+This closes the new instrument's private-file gate only. R285's 13 missing
+calls and failed model reviews remain, kernel symbols are still a separate
+attribution limitation, and neither a model performance gain nor complete
+model coverage is established by R288.
+[Exact R288 source, products, checks and closure](../../../docs/development/validation/qwen-read-wait-accounting-2026-10-24.json).

@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R288 observer coverage strengthened and privately qualified
+
+The read observer now reconciles every observed target entry with selection or
+an explicit filter/error outcome. It records FD/offset/CPU identities and
+queries owned BPF program recursion-miss counters before acceptance and after
+detachment. Missing counters or skipped invocations cannot silently pass as
+complete coverage. Program counters precede target filtering and do not identify
+the cause of R285's 13 missing calls. The companion C17 wrapper preserves
+forwarding/errno/EOF and records the same identity; normal inference is unchanged.
+
+Four CTests pass normally and under ASan/UBSan/LSan: 32 Python decoder cases,
+15 actual CLI refusals, native wrapper/error/overlap and 7 wire-corruption checks.
+The initial sandbox LSan error is retained; the same tests pass outside it.
+Two original R209 files and both qualified v3 captures replay exactly.
+The bounded CPU-only `.157` fixture passes five captures: all 16,387 concurrent
+target reads and 3 single-reader reads independently match their user brackets;
+wrong-device/root/TGID controls remain empty. All 34 artifact hashes verify;
+external scans find no owned processes/groups/programs/links or KFD client.
+The registry remains at R287 release. No model payload/GPU work or speed claim.
+
+R02 remains open: bind the new observer to the actual retained normal model,
+then distinguish initial read service/history from upstream waits without
+weakening R285's failed reviews or promoting R287's mixed-context result.
+[Instrument contract and evidence](../tools/qualification/read-wait/README.md).
+
 ## 2026-10-24 — R287 complete curve retained; positive aggregate, admission open
 
 Six original Qwen Q2 walks complete all 384 frontiers: 128 declared warmup

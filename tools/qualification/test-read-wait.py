@@ -95,6 +95,87 @@ class ReadWait(unittest.TestCase):
         with self.assertRaises(ValueError):rw.symbols('0000000000000000 T hidden')
 
 
+class ReadWaitV4(ReadWait):
+    """The old wire stays independently tested; v4 adds selection coverage."""
+    def setUp(self):
+        super().setUp()
+        for e in self.events:
+            e.update(version=4, size=e['size']+16, fd=7 if e['kind']==1 else -1,
+                     enter_cpu=3, exit_cpu=3, reserved=0)
+        self.lifecycle[0]['program_ids']=[71,72,73,74]
+        stats=[dict(name=n,id=i,valid=True,recursion_misses=2) for n,i in zip(rw.PROGRAMS,[71,72,73,74])]
+        self.lifecycle[0]['program_stats']=copy.deepcopy(stats)
+        self.lifecycle[-1].update(program_stats=stats,program_stats_complete=True,program_recursion_misses=0)
+        self.sync_counts()
+
+    def sync_counts(self):
+        super().sync_counts()
+        self.lifecycle[-1].update({k:0 for k in rw.OUTCOMES if k!='selected'})
+        self.lifecycle[-1]['entries']=self.lifecycle[-1]['selected']
+
+    def data(self):
+        if self.events and self.events[0]['version']==3:return super().data()
+        return b'LIERDW04'+b''.join(rw.WIRE4.pack(*(e[k] for k in rw.FIELDS4))+
+            (rw.STACK.pack(*e['addresses']) if 'addresses' in e else b'') for e in self.events)
+
+    def test_metadata_and_migration(self):
+        self.events[-1]['exit_cpu']=9
+        r=rw.decode(self.data(),self.config,self.lifecycle,keep_records=True)
+        self.assertEqual(r['schema'],'synapse-lie.read-wait-qualification.v4')
+        self.assertEqual(tuple(r['read_records'][0][k] for k in ('fd','enter_cpu','exit_cpu')),(7,3,9))
+        for index,key,value in [(3,'fd',-1),(0,'fd',0),(0,'exit_cpu',4),(3,'reserved',1),
+                                (3,'enter_cpu',2**32-1),(3,'exit_cpu',2**32-1)]:
+            old=self.events[index][key];self.events[index][key]=value
+            with self.assertRaisesRegex(ValueError,'identity'):self.decode()
+            self.events[index][key]=old
+
+    def test_all_entry_rejections_are_accounted(self):
+        f=self.lifecycle[-1]
+        for key in rw.OUTCOMES[1:-1]:
+            f[key]=2;f['entries']+=2
+        self.assertEqual(self.decode()['entry_accounting']['entries'],17)
+        for key in ('entries',)+rw.OUTCOMES:
+            old=f[key]
+            for value in (-1,True,None,2**64):
+                f[key]=value
+                with self.assertRaises(ValueError):self.decode()
+            f[key]=old
+        f['entries']+=1
+        with self.assertRaisesRegex(ValueError,'selection accounting'):self.decode()
+
+    def test_missing_or_skipped_program_observation_is_rejected(self):
+        original=copy.deepcopy(self.lifecycle)
+        variants=[]
+        for k,v in [('program_stats_complete',False),('program_recursion_misses',1),('program_stats',[]),('program_stats',None)]:
+            bad=copy.deepcopy(original);bad[-1][k]=v;variants.append(bad)
+        for k,v in [('valid',False),('id',99),('name','wrong'),('recursion_misses',1),('recursion_misses',True)]:
+            bad=copy.deepcopy(original);bad[-1]['program_stats'][3][k]=v;variants.append(bad)
+        bad=copy.deepcopy(original);bad[-1]['program_stats'][3]['recursion_misses']=3
+        bad[-1]['program_recursion_misses']=1;variants.append(bad)
+        bad=copy.deepcopy(original);bad[0]['program_ids'][2]=71;variants.append(bad)
+        for bad in variants:
+            self.lifecycle=bad
+            with self.assertRaises(ValueError):self.decode()
+        self.lifecycle=original
+
+    def test_exact_wrapper_association(self):
+        result=rw.decode(self.data(),self.config,self.lifecycle,keep_records=True)
+        wrapper=dict(kind=0,tid=42,fd=7,offset=100,requested=40,returned=40,saved_errno=0,
+                     begin=8,end=32,enter_cpu=1,exit_cpu=9)
+        self.assertTrue(rw.associate_reads(result,[wrapper])['complete'])
+        for key,value in [('tid',43),('fd',8),('offset',101),('requested',39),('returned',39),
+                          ('begin',11),('end',29)]:
+            bad={**wrapper,key:value};found=rw.associate_reads(result,[bad])
+            self.assertFalse(found['complete']);self.assertEqual(found['matched'],0)
+            self.assertEqual(len(found['missing_syscalls']),1)
+            self.assertEqual(len(found['unmatched_syscalls']),1)
+        self.assertFalse(rw.associate_reads(result,[wrapper,wrapper])['complete'])
+        result['read_records'].append(copy.deepcopy(result['read_records'][0]))
+        self.assertFalse(rw.associate_reads(result,[wrapper])['complete'])
+        result['schema']='synapse-lie.read-wait-qualification.v3'
+        with self.assertRaises(ValueError):rw.associate_reads(result,[wrapper])
+
+
 def cli(helper):
     good=["--object","/nonexistent-read-wait-object","--seconds","1","--max-events","10",
           "--inode","7","--device","34","--begin","0","--end","4096","--cookie","283",

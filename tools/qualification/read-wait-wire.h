@@ -4,7 +4,8 @@
 #include <linux/types.h>
 
 /* Private little-endian observation ABI. No file contents are recorded. */
-#define LIE_RW_VERSION 3u
+#define LIE_RW_VERSION 4u
+#define LIE_RW_MAGIC "LIERDW04"
 #define LIE_RW_READ 1u
 #define LIE_RW_SWITCH_OUT 2u
 #define LIE_RW_SWITCH_IN 3u
@@ -27,6 +28,9 @@ struct lie_rw_event {
     /* SWITCH_OUT carries this many inline PCs; other events use -1. */
     __s32 stack_depth;
     __u32 tgid;
+    /* Read identity and observed CPUs, not a claim about physical I/O. */
+    __s32 fd;
+    __u32 enter_cpu, exit_cpu, reserved;
 };
 struct lie_rw_stack_event {
     struct lie_rw_event event;
@@ -36,11 +40,16 @@ struct lie_rw_counts {
     __u64 entries, selected, completed, off_cpu_events;
     __u64 lost, map_errors, read_errors, clock_errors, nested_errors;
     __u64 switch_errors, stack_errors, wakes, switch_in_events;
+    /* Every observed target-TGID entry has exactly one selection outcome.
+     * Calls skipped before BPF entry are accounted separately by prog_info. */
+    __u64 rejected_stopping, rejected_fd, rejected_file, rejected_inode;
+    __u64 rejected_device, rejected_root, rejected_empty, rejected_range;
+    __u64 entry_errors;
 };
 #ifndef __BPF__
 _Static_assert(sizeof(struct lie_rw_config) == 56, "read-wait config ABI");
-_Static_assert(sizeof(struct lie_rw_event) == 96, "read-wait event ABI");
-_Static_assert(sizeof(struct lie_rw_stack_event) == 608, "read-wait stack event ABI");
-_Static_assert(sizeof(struct lie_rw_counts) == 104, "read-wait counts ABI");
+_Static_assert(sizeof(struct lie_rw_event) == 112, "read-wait event ABI");
+_Static_assert(sizeof(struct lie_rw_stack_event) == 624, "read-wait stack event ABI");
+_Static_assert(sizeof(struct lie_rw_counts) == 176, "read-wait counts ABI");
 #endif
 #endif

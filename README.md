@@ -18,6 +18,9 @@ but four contexts regress and individual runs show substantial history
 variation. All 103 hashes, exact review/replay, outputs, loaded images and
 external closure pass. Keep the positive result; normal admission and the
 256K envelope remain open, and the selected product above is unchanged.
+The [private read observer](tools/qualification/read-wait/README.md) now also
+qualifies complete FD/offset/time association on 16,387 concurrent synthetic
+reads; actual-model wait attribution remains open and this is not a speed claim.
 
 The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
 completes 512 points, unchanged independent review/replay, 84 verified hashes

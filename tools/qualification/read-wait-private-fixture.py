@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Calibrate read identity and wait accounting on two new private CPU files."""
 import argparse
+import ctypes
 import hashlib
 import importlib.util
 import json
@@ -12,6 +13,16 @@ import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
+
+_getcpu=ctypes.CDLL(None,use_errno=True).sched_getcpu
+_getcpu.argtypes=[]
+_getcpu.restype=ctypes.c_int
+
+
+def cpu():
+    result=_getcpu()
+    if result<0:raise OSError(ctypes.get_errno(),'sched_getcpu')
+    return result
 
 
 def load(name, path):
@@ -99,25 +110,37 @@ def main():
                     for name, index, offset, cold in cases:
                         common.temperatures()
                         if cold: os.posix_fadvise(fds[index], 0, length, os.POSIX_FADV_DONTNEED)
+                        enter_cpu=cpu()
                         start = time.monotonic_ns()
                         actual = os.pread(fds[index], 262144, offset)
                         end = time.monotonic_ns()
+                        exit_cpu=cpu()
                         assert actual == payload[offset:offset+262144]
                         capture["reads"].append(dict(label=name, start_ns=start, end_ns=end,
-                            inode=record["files"][index]["inode"], offset=offset, bytes=len(actual)))
+                            inode=record["files"][index]["inode"], offset=offset, bytes=len(actual),
+                            tid=threading.get_native_id(), fd=fds[index],enter_cpu=enter_cpu,exit_cpu=exit_cpu))
                     if label == "parallel":
                         # Exercise migration/wakeup races with the model's reader
                         # count, using only this private file and exact payloads.
                         stop = threading.Event()
                         def worker(index):
+                            brackets=[]
                             for i in range(512):
                                 if stop.is_set():
                                     raise RuntimeError("private reader stopped")
                                 offset=262144+((i*811+index*1301) % (524288-320))
                                 if i % 8 == 0:
                                     os.posix_fadvise(fds[0],262144,524288,os.POSIX_FADV_DONTNEED)
-                                assert os.pread(fds[0],320,offset)==payload[offset:offset+320]
-                            return 512
+                                enter_cpu=cpu()
+                                start=time.monotonic_ns()
+                                actual=os.pread(fds[0],320,offset)
+                                end=time.monotonic_ns()
+                                exit_cpu=cpu()
+                                assert actual==payload[offset:offset+320]
+                                brackets.append(dict(label='target-parallel',start_ns=start,end_ns=end,
+                                    offset=offset,bytes=320,tid=threading.get_native_id(),fd=fds[0],
+                                    enter_cpu=enter_cpu,exit_cpu=exit_cpu))
+                            return brackets
                         with ThreadPoolExecutor(max_workers=32) as pool:
                             futures = [pool.submit(worker, index) for index in range(32)]
                             pending = set(futures)
@@ -131,7 +154,9 @@ def main():
                                     done, pending = wait(pending, timeout=.1)
                                     for future in done:
                                         future.result()
-                                capture['parallel_reads'] = sum(f.result() for f in futures)
+                                parallel=[r for f in futures for r in f.result()]
+                                capture['parallel_reads'] = len(parallel)
+                                capture['reads'].extend(parallel)
                             finally:
                                 stop.set()
                 finally:
@@ -145,19 +170,28 @@ def main():
             final = lifecycle[-1]
             assert final["links_closed"] and final["frames_drained"]
             assert all(final[k] == 0 for k in decoder.ERRORS)
+            decoder.v4_accounting(lifecycle[0],final)
             if label in ("target", "parallel"):
                 assert capture["actual_exit_code"] == 0
                 result = decoder.decode((directory / (label + ".capture")).read_bytes(), config, lifecycle, keep_records=True)
                 assert result["reads"] == 3+capture.get('parallel_reads',0) and result["wait_events"] > 0 and result["failed_or_short_reads"] == 0
-                actual = sorted(result["read_records"], key=lambda r: r["start_ns"])
                 expected = [r for r in capture["reads"] if r["label"].startswith("target-")]
-                for got, want in zip(actual[:3], expected):
-                    assert want["start_ns"] <= got["start_ns"] <= got["end_ns"] <= want["end_ns"]
-                    assert got["offset"] == want["offset"] and got["bytes"] == want["bytes"]
+                # All parallel reads carry independent user brackets, not merely
+                # an expected total that could hide compensating omissions.
+                wrappers=[dict(kind=0,tid=r['tid'],fd=r['fd'],offset=r['offset'],requested=r['bytes'],
+                    returned=r['bytes'],saved_errno=0,begin=r['start_ns'],end=r['end_ns'],
+                    enter_cpu=r['enter_cpu'],exit_cpu=r['exit_cpu']) for r in expected]
+                association=decoder.associate_reads(result,wrappers)
+                common.save(directory/(label+'-association.json'),association)
+                assert association['complete'] and association['matched']==len(expected)
+                assert final['rejected_inode']>=1 and final['rejected_range']>=2
                 common.save(directory / (label+"-review.json"), result)
             else:
                 assert capture["actual_exit_code"] == 1 and final["selected"] == final["completed"] == final["samples"] == 0
-                assert (directory / (label + ".capture")).read_bytes() == b"LIERDW03"
+                assert (directory / (label + ".capture")).read_bytes() == b"LIERDW04"
+                if label=='wrong-device':assert final['rejected_device']>=5
+                elif label=='wrong-root':assert final['rejected_root']>=5
+                else:assert final['entries']==0
         record["checks_passed"] = True
     except BaseException as error:
         record.update(checks_passed=False, error=repr(error), traceback=traceback.format_exc())

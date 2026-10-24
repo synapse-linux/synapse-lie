@@ -8,10 +8,48 @@ import struct
 from pathlib import Path
 
 WIRE = struct.Struct('<4I8QqiI')
+WIRE4 = struct.Struct('<4I8QqiIi3I')
 STACK = struct.Struct('<64Q')
 FIELDS = ('version', 'size', 'kind', 'tid', 'cookie', 'read_start_ns', 'start_ns', 'end_ns',
           'offset', 'bytes', 'value0', 'value1', 'result', 'stack_depth', 'tgid')
 ERRORS = ('lost', 'map_errors', 'read_errors', 'clock_errors', 'nested_errors', 'switch_errors', 'stack_errors')
+FIELDS4 = FIELDS + ('fd', 'enter_cpu', 'exit_cpu', 'reserved')
+OUTCOMES = ('selected', 'rejected_stopping', 'rejected_fd', 'rejected_file',
+            'rejected_inode', 'rejected_device', 'rejected_root', 'rejected_empty',
+            'rejected_range', 'entry_errors')
+PROGRAMS = ('read_switch', 'read_wakeup', 'read_leave', 'read_enter')
+
+
+def unsigned(value):
+    return type(value) is int and 0 <= value < 2**64
+
+
+def v4_accounting(ready, final):
+    if (not unsigned(final.get('entries')) or
+            any(not unsigned(final.get(k)) for k in OUTCOMES) or
+            final['entries'] != sum(final[k] for k in OUTCOMES) or final['entry_errors']):
+        raise ValueError('incomplete entry selection accounting')
+    before, after = ready.get('program_stats'), final.get('program_stats')
+    ids = ready.get('program_ids')
+    if (not isinstance(before, list) or not isinstance(after, list) or
+            len(before) != 4 or len(after) != 4 or not isinstance(ids, list) or len(ids) != 4 or
+            any(type(i) is not int or not 0 < i < 2**32 for i in ids) or len(set(ids)) != 4 or
+            final.get('program_stats_complete') is not True):
+        raise ValueError('missing program accounting')
+    delta = 0
+    for name, pid, a, b in zip(PROGRAMS, ids, before, after):
+        if (not isinstance(a, dict) or not isinstance(b, dict) or
+                any(s.get('name') != name or s.get('id') != pid or s.get('valid') is not True or
+                    not unsigned(s.get('recursion_misses')) for s in (a, b)) or
+                b['recursion_misses'] < a['recursion_misses']):
+            raise ValueError('invalid program accounting')
+        delta += b['recursion_misses'] - a['recursion_misses']
+    if (not unsigned(final.get('program_recursion_misses')) or
+            final['program_recursion_misses'] != delta or delta):
+        raise ValueError('program observation incomplete: recursion misses')
+    return dict(entries=final['entries'], outcomes={k: final[k] for k in OUTCOMES},
+                program_recursion_misses=delta,
+                program_counter_scope='All invocations before target filters; not target-read attribution')
 
 
 def union_ns(intervals):
@@ -31,30 +69,72 @@ def symbols(text):
     return result
 
 
+def associate_reads(result, wrappers):
+    """Join every explicitly supplied wrapper and syscall; never omit failures.
+
+    CPU identities are retained but need not agree: scheduling can occur between
+    the userspace bracket and the kernel entry. Matching requires thread, FD,
+    offset, byte count, return value and containment of the kernel interval.
+    """
+    if result.get('schema') != 'synapse-lie.read-wait-qualification.v4' or result.get('valid') is not True:
+        raise ValueError('association requires a complete v4 decode')
+    if 'read_records' not in result or not wrappers:
+        raise ValueError('missing association records')
+    by_key=collections.defaultdict(list)
+    for index,read in enumerate(result['read_records']):
+        by_key[(read['tid'],read['fd'],read['offset'],read['bytes'])].append((read['start_ns'],index,read))
+    for group in by_key.values():group.sort(key=lambda v:v[0])
+    starts={k:[item[0] for item in v] for k,v in by_key.items()}
+    used=set();missing=[];matched=0
+    for wrapper in wrappers:
+        if (wrapper.get('kind') != 0 or any(k not in wrapper for k in
+                ('tid','fd','offset','requested','returned','saved_errno','begin','end','enter_cpu','exit_cpu'))):
+            raise ValueError('missing wrapper identity')
+        key=(wrapper['tid'],wrapper['fd'],wrapper['offset'],wrapper['requested'])
+        group=by_key.get(key,[]);times=starts.get(key,[])
+        a=bisect.bisect_left(times,wrapper['begin']);b=bisect.bisect_right(times,wrapper['end'])
+        expected=wrapper['returned'] if wrapper['returned']>=0 else -wrapper['saved_errno']
+        candidates=[(i,r) for _,i,r in group[a:b] if r['end_ns']<=wrapper['end'] and r['result']==expected]
+        if len(candidates)!=1 or candidates[0][0] in used:
+            missing.append(wrapper)
+        else:
+            used.add(candidates[0][0]);matched+=1
+    unmatched=[r for i,r in enumerate(result['read_records']) if i not in used]
+    return dict(complete=not missing and not unmatched,matched=matched,
+                missing_syscalls=missing,unmatched_syscalls=unmatched)
+
+
 def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
-    if not data.startswith(b'LIERDW03'): raise ValueError('bad header')
+    version = {b'LIERDW03': 3, b'LIERDW04': 4}.get(data[:8])
+    if not version: raise ValueError('bad header')
+    wire, fields = (WIRE4, FIELDS4) if version == 4 else (WIRE, FIELDS)
     if not lifecycle or not lifecycle[0].get('ready'): raise ValueError('missing collector readiness')
     ready,final=lifecycle[0],lifecycle[-1]
     if (ready.get('attach_mode')!='LINK' or not ready.get('uid') or not ready.get('gid') or
             final.get('exit_code')!=0 or final.get('links_closed') is not True or final.get('frames_drained') is not True or
             final.get('reason') not in ('requested','duration')): raise ValueError('incomplete capture or privilege drop')
     if any(final.get(k)!=0 for k in ERRORS): raise ValueError('observer integrity error')
+    accounting = v4_accounting(ready, final) if version == 4 else None
     if not config.get('tgid') or config['begin']>=config['end']: raise ValueError('invalid target')
     stacks={};stack_keys={}
     if len(lifecycle)!=2:raise ValueError('unexpected lifecycle records')
     reads={};scheduling=collections.defaultdict(list);kinds=collections.Counter()
     at=8
     while at<len(data):
-        if len(data)-at<WIRE.size:raise ValueError('partial event header')
-        e=dict(zip(FIELDS,WIRE.unpack_from(data,at)));kinds[e['kind']]+=1
-        expected=WIRE.size+(STACK.size if e['kind']==2 else 0)
-        if (e['version']!=3 or e['size']!=expected or e['kind'] not in (1,2,3,4) or not e['tid'] or
+        if len(data)-at<wire.size:raise ValueError('partial event header')
+        e=dict(zip(fields,wire.unpack_from(data,at)));kinds[e['kind']]+=1
+        expected=wire.size+(STACK.size if e['kind']==2 else 0)
+        if (e['version']!=version or e['size']!=expected or e['kind'] not in (1,2,3,4) or not e['tid'] or
                 e['tgid']!=config['tgid'] or e['cookie']!=config['cookie'] or not e['start_ns'] or
                 e['end_ns']<e['start_ns'] or e['start_ns']<ready['start_ns'] or e['end_ns']>final['end_ns'] or e['value0']):
             raise ValueError('invalid event identity or clock')
+        if version == 4 and (e['reserved'] or e['enter_cpu'] == 2**32-1 or e['exit_cpu'] == 2**32-1 or
+                (e['kind'] == 1 and e['fd'] < 0) or
+                (e['kind'] != 1 and (e['fd'] != -1 or e['enter_cpu'] != e['exit_cpu']))):
+            raise ValueError('invalid file or CPU identity')
         if len(data)-at<expected:raise ValueError('partial stack payload')
         if e['kind']==2:
-            depth=e['stack_depth'];pcs=STACK.unpack_from(data,at+WIRE.size)
+            depth=e['stack_depth'];pcs=STACK.unpack_from(data,at+wire.size)
             if not 1<=depth<=64 or any(not pc for pc in pcs[:depth]) or any(pcs[depth:]):
                 raise ValueError('invalid inline stack')
             key=tuple(pcs[:depth])
@@ -132,7 +212,7 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
             index=bisect.bisect_right(addresses,pc)-1
             frames.append(dict(address=pc,symbol=symbol_table[index][1] if index>=0 else None,offset=pc-addresses[index] if index>=0 else None))
         resolved.append(dict(stack_id=key,frames=frames,**values))
-    result=dict(schema='synapse-lie.read-wait-qualification.v3',valid=True,reads=len(reads),wait_events=sum(map(len,waits.values())),
+    result=dict(schema=f'synapse-lie.read-wait-qualification.v{version}',valid=True,reads=len(reads),wait_events=sum(map(len,waits.values())),
         thread_count=len(by_tid),raw_switch_pairs=raw_pairs,outside_read_switch_pairs=outside_pairs,clipped_switch_pairs=clipped_pairs,
         raw_wakeup_events=kinds[4],read_wall_sum_ns=sum(e['end_ns']-e['start_ns'] for e in reads.values()),
         read_cpu_sum_ns=sum(e['value0'] for e in reads.values()),off_cpu_sum_ns=sum(e['value1'] for e in reads.values()),
@@ -140,6 +220,7 @@ def decode(data, config, lifecycle, symbol_table=None, keep_records=False):
         logical_requested_bytes=sum(e['bytes'] for e in reads.values()),failed_or_short_reads=sum(e['result']!=e['bytes'] for e in reads.values()),
         stacks=resolved,physical_IO_bytes_measured=False,model_performance_assessed=False,
         note='Raw scheduler edges are joined offline and clipped to read bounds. Outside observer edges remain counted. Concurrent sums overlap; stacks do not identify every upstream completion dependency.')
+    if accounting is not None: result['entry_accounting'] = accounting
     if keep_records:
         result['read_records']=list(reads.values());result['wait_records']=[w for group in waits.values() for w in group]
     return result

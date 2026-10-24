@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <inttypes.h>
+#include <sched.h>
 #include <stdatomic.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -22,13 +23,15 @@ typedef struct {
     uint32_t tid, kind;
     int32_t status, saved_errno;
     uint64_t input_blocks, voluntary, involuntary;
+    int64_t offset;
+    int32_t fd, enter_cpu, exit_cpu, reserved;
 } record;
 typedef struct {
     uint64_t magic, record_bytes, count, sequence, submitted_ns, ready_ns;
     uint64_t instance, generation, rows, elements;
     uint32_t slot, valid;
 } frame;
-_Static_assert(sizeof(record) == 80 && sizeof(frame) == 88, "Probe wire layout");
+_Static_assert(sizeof(record) == 104 && sizeof(frame) == 88, "Probe wire layout v2");
 static record records[CAPACITY];
 static _Atomic bool active, poisoned;
 static _Atomic unsigned count, completed, inflight;
@@ -75,7 +78,8 @@ static void finish_call(unsigned slot, record r, uint64_t cpu_start,
     struct rusage after = {0};
     uint64_t cpu_end = stamp(CLOCK_THREAD_CPUTIME_ID);
     bool valid = usage_ok && !getrusage(RUSAGE_THREAD, &after) && r.begin &&
-                 r.end >= r.begin && cpu_start && cpu_end >= cpu_start;
+                 r.end >= r.begin && cpu_start && cpu_end >= cpu_start &&
+                 r.enter_cpu >= 0 && r.exit_cpu >= 0;
     r.cpu_ns = cpu_end >= cpu_start ? cpu_end - cpu_start : 0;
     r.input_blocks = delta(before->ru_inblock, after.ru_inblock, &valid);
     r.voluntary = delta(before->ru_nvcsw, after.ru_nvcsw, &valid);
@@ -94,13 +98,16 @@ ssize_t __wrap_pread(int fd, void *p, size_t n, off_t at) {
     if (!enter(&slot)) { errno = entry_errno; return __real_pread(fd, p, n, at); }
     struct rusage before = {0};
     bool ok = !getrusage(RUSAGE_THREAD, &before);
+    int enter_cpu = sched_getcpu();
     uint64_t cpu = stamp(CLOCK_THREAD_CPUTIME_ID), a = stamp(CLOCK_MONOTONIC);
     errno = entry_errno;
     ssize_t rc = __real_pread(fd, p, n, at);
     int saved = errno;
     uint64_t b = stamp(CLOCK_MONOTONIC);
+    int exit_cpu = sched_getcpu();
     finish_call(slot, (record){.begin=a,.end=b,.requested=n,.returned=rc,
-                .kind=READ_CALL,.status=rc < 0 ? -1 : 0,.saved_errno=saved},
+                .kind=READ_CALL,.status=rc < 0 ? -1 : 0,.saved_errno=saved,
+                .fd=fd,.offset=at,.enter_cpu=enter_cpu,.exit_cpu=exit_cpu},
                 cpu, &before, ok);
     errno = saved;
     return rc;
@@ -117,13 +124,16 @@ lie_weight_status __wrap_lie_weight_decode_f32(lie_weight_encoding encoding,
     }
     struct rusage before = {0};
     bool ok = !getrusage(RUSAGE_THREAD, &before);
+    int enter_cpu = sched_getcpu();
     uint64_t cpu = stamp(CLOCK_THREAD_CPUTIME_ID), a = stamp(CLOCK_MONOTONIC);
     errno = entry_errno;
     lie_weight_status rc = __real_lie_weight_decode_f32(encoding,p,bytes,elements,out,capacity);
     int saved = errno;
     uint64_t b = stamp(CLOCK_MONOTONIC);
+    int exit_cpu = sched_getcpu();
     finish_call(slot, (record){.begin=a,.end=b,.requested=bytes,.returned=(int64_t)elements,
-                .kind=DECODE_CALL,.status=(int32_t)rc,.saved_errno=saved},
+                .kind=DECODE_CALL,.status=(int32_t)rc,.saved_errno=saved,
+                .fd=-1,.offset=-1,.enter_cpu=enter_cpu,.exit_cpu=exit_cpu},
                 cpu, &before, ok);
     errno = saved;
     return rc;
@@ -162,7 +172,7 @@ void lie_row_service_end(lie_row_ticket t,const lie_row_completion *c) {
             if (output_fd<0 || atexit(close_output)) valid=false;
         }
     }
-    frame f={.magic=UINT64_C(0x003930325352494c),.record_bytes=sizeof(record),
+    frame f={.magic=UINT64_C(0x323043565352494c),.record_bytes=sizeof(record),
         .count=n,.sequence=++sequence,.submitted_ns=c->submitted_ns,.ready_ns=c->ready_ns,
         .instance=t.instance,.generation=t.generation,.rows=c->rows,.elements=c->elements,
         .slot=t.slot,.valid=valid};

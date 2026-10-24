@@ -1,0 +1,505 @@
+{
+  "GPU_used": false,
+  "actual_private_execution": {
+    "GPU_used": false,
+    "actual_exit_code": 0,
+    "argv": [
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=10s",
+      "120s",
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-read-wait-private-20261024-r288-r1/fixture.py",
+      "--directory",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-read-wait-private-20261024-r288-r1"
+    ],
+    "elapsed_seconds": 2.725344620994292,
+    "keeper_identity": {
+      "group": 48367,
+      "pid": 48370,
+      "start": 21358067
+    },
+    "model_access": false
+  },
+  "captures": [
+    {
+      "actual_exit_code": 0,
+      "entry_accounting": {
+        "entries": 6,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 0,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 1,
+          "rejected_range": 2,
+          "rejected_root": 0,
+          "rejected_stopping": 0,
+          "selected": 3
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0
+      },
+      "exact_replay": true,
+      "independent_identity_matches": 3,
+      "label": "target",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 3,
+      "threads": 1,
+      "waits": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "entry_accounting": {
+        "entries": 16390,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 0,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 1,
+          "rejected_range": 2,
+          "rejected_root": 0,
+          "rejected_stopping": 0,
+          "selected": 16387
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0
+      },
+      "exact_replay": true,
+      "independent_identity_matches": 16387,
+      "label": "parallel",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 16387,
+      "threads": 33,
+      "waits": 8727
+    },
+    {
+      "actual_exit_code": 1,
+      "entry_accounting": {
+        "entries": 6,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 5,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 1,
+          "rejected_range": 0,
+          "rejected_root": 0,
+          "rejected_stopping": 0,
+          "selected": 0
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0
+      },
+      "expected_negative": true,
+      "label": "wrong-device",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 0
+    },
+    {
+      "actual_exit_code": 1,
+      "entry_accounting": {
+        "entries": 6,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 0,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 1,
+          "rejected_range": 0,
+          "rejected_root": 5,
+          "rejected_stopping": 0,
+          "selected": 0
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0
+      },
+      "expected_negative": true,
+      "label": "wrong-root",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 0
+    },
+    {
+      "actual_exit_code": 1,
+      "entry_accounting": {
+        "entries": 0,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 0,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 0,
+          "rejected_range": 0,
+          "rejected_root": 0,
+          "rejected_stopping": 0,
+          "selected": 0
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0
+      },
+      "expected_negative": true,
+      "label": "wrong-tgid",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 0
+    }
+  ],
+  "external_verification": {
+    "GPU_used": false,
+    "boot_matches": true,
+    "inventory": {
+      "execution.json": "b521ced72788303f04ea07000aa9c7121fbf7bafc2ea74f036b1ecf51ad45256",
+      "fixture-result.json": "22fde059e57d286c661882dcd5f4dab0e967e9e5b33785edb8754bf413b977c0",
+      "fixture.py": "69244daba80d1bfc520e3d6f3cc03c318db18a3f898a08afe069384e4befd3a4",
+      "fixture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixture.stdout": "c97d6c543da0687e9164a1445e0bc1952a893ee2b2bd77de46b3a2ed740ab112",
+      "parallel-association.json": "35f5ce4b0f56ffbd0ae31c1953b0e4d500f92aeca808e7985afad0f92ad36467",
+      "parallel-config.json": "2e4d872f42abc03b679a055c008a1481f67eb3623b6c4be269912e6ff0055344",
+      "parallel-lifecycle.json": "8b3f80b832d7946f6b1207f4cf9731ac12c585099658ff0db937f9a4e20ba7f2",
+      "parallel-review.json": "ebb75d2c6fa46a878059e32e7f75e5e8cb90fb9fc451f1976bcac93abbc68c91",
+      "parallel.capture": "0d8858ddcda8989954b02e92bb7920829d5991d8fb8b7a572863c9f20ba2989c",
+      "parallel.log": "e51aad399ab82ea75450a0f15cf2fd4f695d221ffb1ec28523647679363bf042",
+      "plan.json": "fbecdba9cf99da83d215d33f58e6ebba48944988606c7aa6866d69bf76abe82a",
+      "private-common.py": "aa84a92b8c38c6cbfe27a31baa653bbec963c09491520938775d11cc29542bee",
+      "read-wait-capture": "1b46d25ac5fb5f07ef42406b46968decde92bda881fdc65941aba775e79511f7",
+      "read-wait-decode.py": "bc244838bdca511647c7dc45a06b8c8f6800f67d1b8b3d1eb40bbe6e116fc5a5",
+      "read-wait-probe.bpf.o": "6c9fd388c952f0d8d739618ff14116ef49be2b2a0e4d28f14db9ca285d5f0a2e",
+      "target-association.json": "0dd1d024e8bf0874c96bff02fb6966f9bcc9d0493b3b182a261b72c765dfdfdc",
+      "target-config.json": "2e4d872f42abc03b679a055c008a1481f67eb3623b6c4be269912e6ff0055344",
+      "target-lifecycle.json": "2565cd4226060215a7feb4e95472f64b2103f0fe9f1d30f9248438affdb2ccb9",
+      "target-review.json": "3691689b9cb7403d6e4aa0be7f4dc0976ce5d12009d1a936e241d19313d1ee37",
+      "target.capture": "9cf39fa21ef8360e2773b91b2a7b6a3c35dc0947d2a9f03ccc15098fadcc98be",
+      "target.log": "b62e51bf04979cc991ffc5ba0d15453ab9afa93a119f10e2f903526de239c812",
+      "wrong-device-config.json": "4bcb5d5946a32de8e6758dacd79d47bc46f68fe9d22235becc7b9833402b57e5",
+      "wrong-device-lifecycle.json": "ebe4a089dd97c8235a0f9af6f350659cabe627f6a6718e9223b5ba73c52009d4",
+      "wrong-device.capture": "dab788d20ad0aaf1406de2af961358ad69e9e2065148c4b3dffed5b5270e3707",
+      "wrong-device.log": "e49a5e4a9381e3e47a6956947ad555868a630e34dde2d6363a877b6edd726b23",
+      "wrong-root-config.json": "06d7bff07b06d37f9642346d5fc3180c47a250f065ee04c9a038ba4ac9a438fd",
+      "wrong-root-lifecycle.json": "c14d557a0bf1c972715227c7c915656a6ac661d8c373e59e53038e20dc1418ed",
+      "wrong-root.capture": "dab788d20ad0aaf1406de2af961358ad69e9e2065148c4b3dffed5b5270e3707",
+      "wrong-root.log": "478eaeab0e12e40b726e6040a044fafbaa1f06062072104d06c31e45ab7cf75f",
+      "wrong-tgid-config.json": "a8e62fde63b914faef1e076262dd773422a177bc0ee9a1263e7c2826819c4c00",
+      "wrong-tgid-lifecycle.json": "a1ec543a39e85d4cc4bd2692da48b7730485814200fb8522d3bd8dfd831a3908",
+      "wrong-tgid.capture": "dab788d20ad0aaf1406de2af961358ad69e9e2065148c4b3dffed5b5270e3707",
+      "wrong-tgid.log": "0b875e76cdd4a8fa49c9d499ada9e4fec05feddcccbf61d01c1b3e115484eabf"
+    },
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_hashes_verified": 34,
+    "model_access": false,
+    "owned_identities": [
+      {
+        "group": 48374,
+        "pid": 48374,
+        "start": 21358093,
+        "state": "R"
+      },
+      {
+        "group": 48374,
+        "pid": 48376,
+        "start": 21358094,
+        "state": "S"
+      },
+      {
+        "group": 48380,
+        "pid": 48380,
+        "start": 21358126,
+        "state": "R"
+      },
+      {
+        "group": 48380,
+        "pid": 48382,
+        "start": 21358127,
+        "state": "S"
+      },
+      {
+        "group": 48418,
+        "pid": 48418,
+        "start": 21358222,
+        "state": "R"
+      },
+      {
+        "group": 48418,
+        "pid": 48420,
+        "start": 21358223,
+        "state": "S"
+      },
+      {
+        "group": 48425,
+        "pid": 48425,
+        "start": 21358256,
+        "state": "R"
+      },
+      {
+        "group": 48425,
+        "pid": 48427,
+        "start": 21358257,
+        "state": "S"
+      },
+      {
+        "group": 48432,
+        "pid": 48432,
+        "start": 21358289,
+        "state": "R"
+      },
+      {
+        "group": 48432,
+        "pid": 48437,
+        "start": 21358290,
+        "state": "S"
+      },
+      {
+        "group": 48367,
+        "pid": 48370,
+        "start": 21358067
+      }
+    ],
+    "owned_link_ids": [
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163
+    ],
+    "owned_program_ids": [
+      785,
+      786,
+      784,
+      783,
+      795,
+      796,
+      794,
+      793,
+      805,
+      806,
+      804,
+      803,
+      815,
+      816,
+      814,
+      813,
+      825,
+      826,
+      824,
+      823
+    ],
+    "passed": true,
+    "registry_unchanged": true,
+    "scans": [
+      {
+        "KFD": [],
+        "link": [],
+        "owned": [],
+        "prog": []
+      },
+      {
+        "KFD": [],
+        "link": [],
+        "owned": [],
+        "prog": []
+      }
+    ]
+  },
+  "extra_unchanged_test_sources_sha256": {
+    "include/lie/row_reader.h": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1",
+    "include/lie/weight_decode.h": "ff634406e7cf077b857403dda5cfe331140684e96bbb3a7ef39bc2d722f52d00",
+    "src/weight_decode.c": "ee8a89495a58f856c68f19e835f4b06f328581d05b438d9ab779cfb2015cee7a",
+    "tools/qualification/test-row-service-probe.c": "c881a98f9c51eef1881ca25ead75b41fea071a390a2393f600d522b7b0bac5a5"
+  },
+  "future_grant": false,
+  "historical_R285_reviews_unchanged": true,
+  "historical_missing_13_reads_explained": false,
+  "independent_identity_matches": 16390,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_tests": {
+    "CPU_limit_C": 98,
+    "GPU_masked": true,
+    "actual_CLI_refusals": 15,
+    "corrupt_wrapper_streams": 7,
+    "decoder_cases": 32,
+    "legacy_R209_replay": {
+      "GPU_used": false,
+      "checks": [
+        {
+          "exact_match": true,
+          "frames": 2,
+          "path": "evidence/q2-ar-prefill-recovery-20261019/r209-row-service/normal-forward.bin",
+          "sha256": "5877cfd846e7baf28ab9e12ef3a68b22ee22408cb961e4708fd024d8c4faa0e9"
+        },
+        {
+          "exact_match": true,
+          "frames": 2,
+          "path": "evidence/q2-ar-prefill-recovery-20261019/r209-row-service/sanitized-forward.bin",
+          "sha256": "4512e2fb014d871dd01d43b8cf8494cbf9616fba65a54fd36f0af1a6bfe11e20"
+        }
+      ],
+      "old_decoder_sha256": "0f9390c908d6e09f7124ef233a52b0a89ee36698a35f8d612c50711c9a1f758c",
+      "passed": true
+    },
+    "legacy_v3_replay": [
+      {
+        "exact_replay": true,
+        "hashes": {
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/target-config.json": "47add6e8b906c456bcc28e75fb66f3cbb05961c2ec0ecdfc021abd62b35ae98f",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/target-lifecycle.json": "2233972d0d9b0ea020d9744e3eff00a52857006bc58313b0b03dea418d5e5463",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/target-review.json": "c72067ef7f0ad34473a3c927e399c6c14c1f709c8fe8cce20e1ad96bd51dfb0d",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/target.capture": "585b00e08ddd431a4e03147e485961a60c63c5cd534a8d462cd7b5ef2198b2f5"
+        },
+        "label": "target",
+        "reads": 3
+      },
+      {
+        "exact_replay": true,
+        "hashes": {
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/parallel-config.json": "47add6e8b906c456bcc28e75fb66f3cbb05961c2ec0ecdfc021abd62b35ae98f",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/parallel-lifecycle.json": "1e373cc3fefff30471f4a4e3fab73df36f027a85d0768934df344dfdfb7069c0",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/parallel-review.json": "a6acc285171120c7d5f986d6b078bf9589398b5d9f425699d55d8c07f98fddc7",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/parallel.capture": "dcfb0b752351123570f45a5465eb7c399dea57eb59de3a731915fc7d7eb05eb2"
+        },
+        "label": "parallel",
+        "reads": 16387
+      }
+    ],
+    "max_build_parallelism": 2,
+    "native_wrapper_errno_EOF_overlap_verified": true,
+    "nice": 10,
+    "normal_CTest": 4,
+    "sanitized_CTest": 4,
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LSan"
+    ]
+  },
+  "model_payload_access": false,
+  "next_required": [
+    "Bind v4 and wrapper v2 into the retained model observer and verify loaded-module identity",
+    "Obtain complete model read associations without weakening R285 failed reviews",
+    "Qualify reliable symbols before attributing upstream waits by stack",
+    "Qualify lossless remedy over phase/context/history and eventual256K, including ordinary AR/resource guards"
+  ],
+  "no_product_change": true,
+  "performance_claim": false,
+  "plan": {
+    "BTF_sha256": "073c5065c75a58291ee3c7cac6e5f3fcd7086e93cc50b67fadff27ab7d59d008",
+    "CPU_limit_C": 100,
+    "GPU_used": false,
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "bytes_per_file": 1048576,
+    "collector_seconds": 15,
+    "cookie": 28801,
+    "filemap_device": 34,
+    "future_grant": false,
+    "gid": 1000,
+    "kernel": "7.2.2-1-cachyos",
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "model_access": false,
+    "predecessor_release_sha256": "564223a7f459498d21e9e54937bf0242a1774ee2e182cd7eac09d097dbed15a7",
+    "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+    "registry_sha256": "22ba67ca05f53c64ecf5f3d3c369ae1eb7233a4e74a06559b2d7d73d101c182f",
+    "root_id": 257,
+    "run_id": "lie-read-wait-private-20261024-r288-r1",
+    "scope": "CPU-only v4 observer qualification on two new private O_EXCL 1MiB compressed files. Five bounded FD-owned syscall/scheduler captures: target, 32-reader target, wrong-device/root/TGID. Every one of 16387 selected parallel reads must match its independently recorded thread/FD/offset/count/result/clock bracket. Entry outcomes must partition observed target entries; program-level pre-filter recursion misses or unavailable counters invalidate completeness. Root dropped before readiness, original payloads checked in full; DONTNEED only owned synthetic files. No model/GPU access, build/install/tuning, global cache change, foreign signal/cleanup or future grant. Externally verify owned processes/groups and BPF programs/links retired; model registry unchanged.",
+    "source_sha256": {
+      "tools/qualification/read-wait-capture.c": "cfd6de9ee24d39b6083cece62955817d6dab7d4daa33ddfaae18ec5b04e6d2d1",
+      "tools/qualification/read-wait-decode.py": "bc244838bdca511647c7dc45a06b8c8f6800f67d1b8b3d1eb40bbe6e116fc5a5",
+      "tools/qualification/read-wait-private-fixture.py": "69244daba80d1bfc520e3d6f3cc03c318db18a3f898a08afe069384e4befd3a4",
+      "tools/qualification/read-wait-probe.bpf.c": "e6cf7d2f9b5b8b5a98d39544cbcb7b5818336c222e6e3842e342d92ed3b7e6da",
+      "tools/qualification/read-wait-wire.h": "82b5dcc3e4d75282218e6c6d8049f7768d0c73fc652749644becee54a9205e1e",
+      "tools/qualification/read-wait/CMakeLists.txt": "328b7aa70723d252d60f53fdaa540e9c8339eb5b28862b4b18efdf27fdb465ad",
+      "tools/qualification/row-service-probe.c": "f594d0ae127213fac29f7614cb86207b04ec7150fa83b75e226dcb2405fa3f9d",
+      "tools/qualification/row_service_records.py": "e7be11194d043a9e6563a06d07c277778e76e83d7e28444fb5c2dd751c2d8979",
+      "tools/qualification/test-read-wait.py": "df22a087bde5dc4fc6a1f9507ee6af7f472548c3eeaf7e3411ddfcd18025bdca",
+      "tools/qualification/test-row-service-records.py": "75149c38c5f611a1d3e64690d84b05e00cf0d9b1c6a8ed8edbe241abe1ae9339"
+    },
+    "staged_sha256": {
+      "fixture.py": "69244daba80d1bfc520e3d6f3cc03c318db18a3f898a08afe069384e4befd3a4",
+      "private-common.py": "aa84a92b8c38c6cbfe27a31baa653bbec963c09491520938775d11cc29542bee",
+      "read-wait-capture": "1b46d25ac5fb5f07ef42406b46968decde92bda881fdc65941aba775e79511f7",
+      "read-wait-decode.py": "bc244838bdca511647c7dc45a06b8c8f6800f67d1b8b3d1eb40bbe6e116fc5a5",
+      "read-wait-probe.bpf.o": "6c9fd388c952f0d8d739618ff14116ef49be2b2a0e4d28f14db9ca285d5f0a2e"
+    },
+    "uid": 1000,
+    "whole_seconds": 120
+  },
+  "plan_sha256": "fbecdba9cf99da83d215d33f58e6ebba48944988606c7aa6866d69bf76abe82a",
+  "product_sha256": {
+    "build/q2-read-wait-r288/normal/read-wait-capture": "1b46d25ac5fb5f07ef42406b46968decde92bda881fdc65941aba775e79511f7",
+    "build/q2-read-wait-r288/normal/read-wait-probe.bpf.o": "6c9fd388c952f0d8d739618ff14116ef49be2b2a0e4d28f14db9ca285d5f0a2e",
+    "build/q2-read-wait-r288/normal/row-service-fixture": "071ead401a4dd8f0664eb323a35f5c4e493067fe869103a8a9b8c8b7dc71317d",
+    "build/q2-read-wait-r288/sanitizer/read-wait-capture": "e2cd386b1abc8ebc354b9e41b66365ada37d5201c55697c171912d202b2cf578",
+    "build/q2-read-wait-r288/sanitizer/read-wait-probe.bpf.o": "7c12e01d1ee9a6550617506eac3117af46a0075621c49a920ec346cb19c40fa1",
+    "build/q2-read-wait-r288/sanitizer/row-service-fixture": "56f6df297bb2d0698a1ce77fcf29960ad99b28f5ab258cbc456deb53e0e2f994"
+  },
+  "receipts_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/legacy-service-replay.json": "40a46ee84443da8f1f2843f436aa5a516961081544258f9fb0f922763370c3d6",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/execution.json": "b521ced72788303f04ea07000aa9c7121fbf7bafc2ea74f036b1ecf51ad45256",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/fixture-result.json": "22fde059e57d286c661882dcd5f4dab0e967e9e5b33785edb8754bf413b977c0",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/local-r1/commands.json": "77df73d78fabdb552b9f2a046f9a78d3f9722b3c4dc92d16f79416709fbfc3d9",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/local-r1/sanitizer-ctest.log": "e51d6c864498cd5f37d31df1194a0e7248cbc7bd44bc96987f526b40f6ad63a7",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/local-r2/normal-ctest.xml": "7022cce08a2ebc9fcc140f1bb5f1c222b1e5a8e95d0fd1661e0557fd8209eeef",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/local-r2/result.json": "134b662c491a4edfc0f3a3472fd09b47ad2e8550767fb2af18946736389f72c6",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/local-r2/sanitizer-ctest.xml": "dcfbfbf9184f115da08158c589ee40ecce45f1866bdf18b506374dc723dfeaca",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/private-r1-external.json": "e7191e86efe96515408640d27045f284b09993324d2920f9f429d2a6a880adec",
+    "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/private-replay.json": "d8682da91839528c3a7e9b2f53b1ba28995c5a324f5622356010789d846423de"
+  },
+  "recorded_at": "2026-10-24T03:32:15.428681+00:00",
+  "retained_failures": [
+    {
+      "CTest_exit_code": 8,
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/local-r1/sanitizer-ctest.log",
+      "reason": "LSan cannot inspect processes under sandbox ptrace restriction; identical checks pass outside sandbox with detect_leaks=1"
+    }
+  ],
+  "run_id": "lie-read-wait-private-20261024-r288-r1",
+  "schema": "synapse-lie.read-wait-accounting.v1",
+  "source_sha256": {
+    "tools/qualification/read-wait-capture.c": "cfd6de9ee24d39b6083cece62955817d6dab7d4daa33ddfaae18ec5b04e6d2d1",
+    "tools/qualification/read-wait-decode.py": "bc244838bdca511647c7dc45a06b8c8f6800f67d1b8b3d1eb40bbe6e116fc5a5",
+    "tools/qualification/read-wait-private-fixture.py": "69244daba80d1bfc520e3d6f3cc03c318db18a3f898a08afe069384e4befd3a4",
+    "tools/qualification/read-wait-probe.bpf.c": "e6cf7d2f9b5b8b5a98d39544cbcb7b5818336c222e6e3842e342d92ed3b7e6da",
+    "tools/qualification/read-wait-wire.h": "82b5dcc3e4d75282218e6c6d8049f7768d0c73fc652749644becee54a9205e1e",
+    "tools/qualification/read-wait/CMakeLists.txt": "328b7aa70723d252d60f53fdaa540e9c8339eb5b28862b4b18efdf27fdb465ad",
+    "tools/qualification/row-service-probe.c": "f594d0ae127213fac29f7614cb86207b04ec7150fa83b75e226dcb2405fa3f9d",
+    "tools/qualification/row_service_records.py": "e7be11194d043a9e6563a06d07c277778e76e83d7e28444fb5c2dd751c2d8979",
+    "tools/qualification/test-read-wait.py": "df22a087bde5dc4fc6a1f9507ee6af7f472548c3eeaf7e3411ddfcd18025bdca",
+    "tools/qualification/test-row-service-records.py": "75149c38c5f611a1d3e64690d84b05e00cf0d9b1c6a8ed8edbe241abe1ae9339"
+  },
+  "status": "CPU/private-kernel qualification passed; model binding and attribution remain open",
+  "temperature_endpoint_values_are_not_peak": true,
+  "temperature_limit_C": 100,
+  "temperatures_after": {
+    "/sys/class/hwmon/hwmon2/temp1_input": 38.0,
+    "/sys/class/hwmon/hwmon3/temp1_input": 42.25
+  },
+  "temperatures_before": {
+    "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+    "/sys/class/hwmon/hwmon3/temp1_input": 38.875
+  }
+}

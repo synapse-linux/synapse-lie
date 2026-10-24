@@ -7,6 +7,8 @@ from pathlib import Path
 HEADER = struct.Struct('<10Q2I')
 RECORD = struct.Struct('<4Qq2I2i3Q')
 MAGIC = 0x003930325352494c
+RECORD2 = struct.Struct('<4Qq2I2i3Qq4i')
+MAGIC2 = int.from_bytes(b'LIRSVC02', 'little')
 CAPACITY = 131072
 
 
@@ -23,14 +25,15 @@ def union_ns(intervals):
     return total
 
 
-def read_frames(path, *, allow_errors=False):
+def read_frames(path, *, allow_errors=False, keep_records=False):
     frames = []
     with Path(path).open('rb') as stream:
         while data := stream.read(HEADER.size):
             assert len(data) == HEADER.size, 'truncated frame header'
             (magic, width, count, sequence, submitted, ready, instance,
              generation, rows, elements, slot, valid) = HEADER.unpack(data)
-            assert magic == MAGIC and width == RECORD.size and valid == 1
+            record = {MAGIC: RECORD, MAGIC2: RECORD2}.get(magic)
+            assert record is not None and width == record.size and valid == 1
             assert 0 < count <= CAPACITY and sequence == len(frames) + 1
             assert 0 < submitted <= ready and instance and generation
             assert rows >= 512 and elements > 0 and elements % rows == 0
@@ -38,9 +41,15 @@ def read_frames(path, *, allow_errors=False):
             assert len(data) == count * width, 'truncated records'
             events = []
             last = 0
-            for values in RECORD.iter_unpack(data):
+            for values in record.iter_unpack(data):
                 (a, b, cpu, requested, returned, tid, kind, status, saved_errno,
-                 blocks, voluntary, involuntary) = values
+                 blocks, voluntary, involuntary) = values[:12]
+                identity = {}
+                if record is RECORD2:
+                    offset, fd, enter_cpu, exit_cpu, reserved = values[12:]
+                    assert enter_cpu >= 0 and exit_cpu >= 0 and reserved == 0
+                    assert kind == 0 or (fd == -1 and offset == -1)
+                    identity = dict(fd=fd, offset=offset, enter_cpu=enter_cpu, exit_cpu=exit_cpu)
                 assert submitted <= a <= b <= ready and a >= last
                 last = a
                 assert tid and kind in (0, 1) and 0 < requested <= 320
@@ -58,7 +67,7 @@ def read_frames(path, *, allow_errors=False):
                                    returned=returned, tid=tid, kind=kind, status=status,
                                    saved_errno=saved_errno, input_operations=blocks,
                                    voluntary_switches=voluntary,
-                                   involuntary_switches=involuntary))
+                                   involuntary_switches=involuntary, **identity))
             intervals = [(e['begin'], e['end']) for e in events]
             combined = union_ns(intervals)
             service = ready - submitted
@@ -89,5 +98,7 @@ def read_frames(path, *, allow_errors=False):
                                other_service_ns=service-combined,
                                partition_closed=True, by_kind=kinds,
                                worker_threads=sorted({e['tid'] for e in events})))
+            if keep_records:
+                frames[-1]['records'] = events
     assert frames, 'empty event stream'
     return frames

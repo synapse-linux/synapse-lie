@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R288 private CPU observer qualification retired
+
+`lie-read-wait-private-20261024-r288-r1`, frozen plan
+`fbecdba9cf99da83d215d33f58e6ebba48944988606c7aa6866d69bf76abe82a`,
+passes five bounded captures on two new 1 MiB synthetic files. No model payload
+or GPU access occurs, and the model registry remains unchanged at R287 release.
+All 34 collected hashes and independent replay pass. Two external scans find
+owned PID/groups and all 20 BPF programs/links absent, KFD empty, boot unchanged.
+The owner five-FD waiver is explicit; no waived lock operation is claimed.
+No active job or future reservation remains. This is private instrument
+qualification, not a new model admission or a performance result.
+[Exact evidence](development/validation/qwen-read-wait-accounting-2026-10-24.json).
+
 ## 2026-10-24 — R287 complete, independently verified and released
 
 `lie-q2-row-async-model128k-20261024-r287`, plan
@@ -147,9 +160,10 @@ it is not a prohibition on preparing or admitting a later window. Likewise,
 or reservation for another run. It does not revoke the owner's standing test
 authorization. Actual admission always requires the fresh checks above.
 
-The latest completed model window is R285, with completed model work, failed
-full diagnostic review and verified release recorded above. The preceding
-successful performance comparison is R282, plan
+The latest completed model window is R287, with complete model work, passing
+review/replay and verified release recorded above. R288 is CPU-only and does
+not advance that registry. R285 retains its failed full diagnostic reviews.
+The earlier successful performance comparison R282 used plan
 `69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`.
 R280 passed ordinary execution review after this clarification, then failed
 input validation and closed. R282 passed its fresh live admission at

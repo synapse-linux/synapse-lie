@@ -60,6 +60,12 @@ static __always_inline struct lie_rw_counts *counts(void) {
         INC(c, read_errors); return 0; \
     } \
 } while (0)
+#define READ_ENTRY(c, dst, field) do { \
+    if (bpf_core_read(&(dst), sizeof(dst), &(field))) { \
+        INC(c, read_errors); INC(c, entry_errors); return 0; \
+    } \
+} while (0)
+#define REJECT(c, reason) do { INC(c, rejected_##reason); return 0; } while (0)
 
 SEC("tracepoint/syscalls/sys_enter_pread64")
 int read_enter(struct syscall_trace_enter *ctx) {
@@ -68,59 +74,61 @@ int read_enter(struct syscall_trace_enter *ctx) {
     struct lie_rw_counts *c = counts();
     __u64 id = bpf_get_current_pid_tgid();
     if (!cfg || !c || (id >> 32) != cfg->tgid) return 0;
+    INC(c, entries);
     __u32 tid = (__u32)id;
     struct frame *f = bpf_map_lookup_elem(&frames, &tid);
     if (!f) {
-        if (!cfg->accept_new) return 0;
+        if (!cfg->accept_new) REJECT(c, stopping);
         struct frame empty = {};
         if (bpf_map_update_elem(&frames, &tid, &empty, BPF_NOEXIST)) {
-            INC(c, map_errors); return 0;
+            INC(c, map_errors); INC(c, entry_errors); return 0;
         }
         f = bpf_map_lookup_elem(&frames, &tid);
-        if (!f) { INC(c, map_errors); return 0; }
+        if (!f) { INC(c, map_errors); INC(c, entry_errors); return 0; }
     }
-    INC(c, entries);
-    if (f->depth == 0xffffffffu) { INC(c, nested_errors); return 0; }
+    if (f->depth == 0xffffffffu) { INC(c, nested_errors); INC(c, entry_errors); return 0; }
     ++f->depth;
-    if (!cfg->accept_new) return 0;
+    if (!cfg->accept_new) REJECT(c, stopping);
     unsigned long fd = 0, arg_count = 0, offset = 0;
-    READ(c, fd, ctx->args[0]);
-    READ(c, arg_count, ctx->args[2]);
-    READ(c, offset, ctx->args[3]);
+    READ_ENTRY(c, fd, ctx->args[0]);
+    READ_ENTRY(c, arg_count, ctx->args[2]);
+    READ_ENTRY(c, offset, ctx->args[3]);
     struct task_struct *task = (void *)bpf_get_current_task();
     struct files_struct *files = 0;
     struct fdtable *fdt = 0;
     struct file **array = 0, *file = 0;
     unsigned int max_fds = 0;
-    READ(c, files, task->files);
-    READ(c, fdt, files->fdt);
-    READ(c, max_fds, fdt->max_fds);
-    if (fd >= max_fds) return 0;
-    READ(c, array, fdt->fd);
-    if (bpf_probe_read_kernel(&file, sizeof(file), array + fd)) { INC(c, read_errors); return 0; }
-    if (!file) return 0;
+    READ_ENTRY(c, files, task->files);
+    READ_ENTRY(c, fdt, files->fdt);
+    READ_ENTRY(c, max_fds, fdt->max_fds);
+    if (fd >= max_fds) REJECT(c, fd);
+    READ_ENTRY(c, array, fdt->fd);
+    if (bpf_probe_read_kernel(&file, sizeof(file), array + fd)) {
+        INC(c, read_errors); INC(c, entry_errors); return 0;
+    }
+    if (!file) REJECT(c, file);
     struct inode *inode = 0;
     struct super_block *sb = 0;
     unsigned long ino = 0;
     __u32 device = 0;
-    READ(c, inode, file->f_inode);
-    READ(c, ino, inode->i_ino);
-    if (ino != cfg->inode) return 0;
-    READ(c, sb, inode->i_sb);
-    READ(c, device, sb->s_dev);
-    if (device != cfg->device) return 0;
+    READ_ENTRY(c, inode, file->f_inode);
+    READ_ENTRY(c, ino, inode->i_ino);
+    if (ino != cfg->inode) REJECT(c, inode);
+    READ_ENTRY(c, sb, inode->i_sb);
+    READ_ENTRY(c, device, sb->s_dev);
+    if (device != cfg->device) REJECT(c, device);
     /* CO-RE container offset, never a host-layout or cross-boot constant. */
     struct btrfs_inode *owner = (void *)((char *)inode -
         bpf_core_field_offset(struct btrfs_inode, vfs_inode));
     struct btrfs_root *root = 0;
     __u64 root_id = 0;
-    READ(c, root, owner->root);
-    READ(c, root_id, root->root_key.objectid);
-    if (root_id != cfg->root_id) return 0;
-    if (!arg_count) return 0;
+    READ_ENTRY(c, root, owner->root);
+    READ_ENTRY(c, root_id, root->root_key.objectid);
+    if (root_id != cfg->root_id) REJECT(c, root);
+    if (!arg_count) REJECT(c, empty);
     if (offset > ~(__u64)0 - arg_count || offset < cfg->begin ||
-        offset + arg_count > cfg->end) return 0;
-    if (f->selected_depth) { INC(c, nested_errors); return 0; }
+        offset + arg_count > cfg->end) REJECT(c, range);
+    if (f->selected_depth) { INC(c, nested_errors); INC(c, entry_errors); return 0; }
     /* Scheduler events use only the active key/config, not mutable read fields.
      * Publish selection before the read timestamp: any observer preemption is
      * retained as raw edges and clipped to actual read bounds offline. */
@@ -130,7 +138,8 @@ int read_enter(struct syscall_trace_enter *ctx) {
         .version = LIE_RW_VERSION, .size = sizeof(f->read), .kind = LIE_RW_READ,
         .tid = tid, .tgid = id >> 32, .cookie = cfg->cookie,
         .read_start_ns = at, .start_ns = at, .offset = offset,
-        .bytes = arg_count, .stack_depth = -1
+        .bytes = arg_count, .stack_depth = -1,
+        .fd = (__s32)fd, .enter_cpu = bpf_get_smp_processor_id()
     };
     INC(c, selected);
     return 0;
@@ -150,6 +159,7 @@ int read_leave(struct syscall_trace_exit *ctx) {
          * combine later scheduler updates into an earlier end timestamp. */
         struct lie_rw_event e = f->read;
         e.end_ns = bpf_ktime_get_ns();
+        e.exit_cpu = bpf_get_smp_processor_id();
         long result = 0;
         if (bpf_core_read(&result, sizeof(result), &ctx->ret)) INC(c, read_errors);
         e.result = (__s64)result;
@@ -172,7 +182,8 @@ static __always_inline void scheduling(void *ctx, __u32 tid, __u32 kind,
     if (!cfg) { INC(c, map_errors); return; }
     struct lie_rw_event e = {.version=LIE_RW_VERSION, .size=sizeof(e), .kind=kind,
         .tid=tid, .tgid=cfg->tgid, .cookie=cfg->cookie, .start_ns=at, .end_ns=at,
-        .value1=state, .stack_depth=-1};
+        .value1=state, .stack_depth=-1, .fd=-1,
+        .enter_cpu=bpf_get_smp_processor_id(), .exit_cpu=bpf_get_smp_processor_id()};
     if (kind == LIE_RW_SWITCH_OUT) {
         INC(c,off_cpu_events);
         /* Carry the complete bounded stack with this event. Stack-map hashes

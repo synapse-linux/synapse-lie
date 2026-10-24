@@ -12,9 +12,17 @@ find_program(BPF_CLANG clang REQUIRED)
 add_executable(read-wait-capture ../read-wait-capture.c)
 target_compile_options(read-wait-capture PRIVATE -Wall -Wextra -Werror -Wpedantic)
 target_link_libraries(read-wait-capture PRIVATE PkgConfig::BPF)
+find_package(Threads REQUIRED)
+add_executable(row-service-fixture ../row-service-probe.c ../test-row-service-probe.c
+  ../../../src/weight_decode.c)
+target_include_directories(row-service-fixture PRIVATE ../../../include)
+target_compile_options(row-service-fixture PRIVATE -Wall -Wextra -Werror -Wpedantic -UNDEBUG)
+target_link_libraries(row-service-fixture PRIVATE Threads::Threads)
 if(LIE_RW_SANITIZERS)
-  target_compile_options(read-wait-capture PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
-  target_link_options(read-wait-capture PRIVATE -fsanitize=address,undefined)
+  foreach(target read-wait-capture row-service-fixture)
+    target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(${target} PRIVATE -fsanitize=address,undefined)
+  endforeach()
 endif()
 add_custom_command(OUTPUT read-wait-probe.bpf.o
   COMMAND "${BPF_CLANG}" -target bpfel -D__BPF__ -g -O2 -Wall -Wextra -Werror
@@ -27,4 +35,6 @@ add_test(NAME read_wait_cli COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/../test-read-wait.py" --helper $<TARGET_FILE:read-wait-capture>)
 add_test(NAME read_wait_decoder COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/../test-read-wait.py")
-set_tests_properties(read_wait_collector read_wait_cli read_wait_decoder PROPERTIES TIMEOUT 30)
+add_test(NAME row_service_identity COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/../test-row-service-records.py" $<TARGET_FILE:row-service-fixture>)
+set_tests_properties(read_wait_collector read_wait_cli read_wait_decoder row_service_identity PROPERTIES TIMEOUT 30)

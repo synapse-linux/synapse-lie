@@ -9,6 +9,7 @@
 #include <inttypes.h>
 #include <limits.h>
 #include <signal.h>
+#include <stddef.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -29,6 +30,45 @@ struct output {
     uint64_t samples, reads, waits, ins, wakes, limit, bytes;
     bool failed;
 };
+enum { PROGRAMS = 4 };
+static const char *const program_names[PROGRAMS] = {
+    "read_switch", "read_wakeup", "read_leave", "read_enter"
+};
+struct program_sample { uint32_t id; uint64_t misses; bool valid; };
+static struct program_sample program_sample(struct bpf_object *obj, unsigned index,
+                                             uint32_t expected_id) {
+    struct bpf_program *p = bpf_object__find_program_by_name(obj, program_names[index]);
+    struct bpf_prog_info info = {0};
+    uint32_t size = sizeof(info);
+    struct program_sample s = {0};
+    if (p && expected_id &&
+        !bpf_prog_get_info_by_fd(bpf_program__fd(p), &info, &size) &&
+        size >= offsetof(struct bpf_prog_info, recursion_misses) + sizeof(info.recursion_misses) &&
+        info.id == expected_id && info.type == BPF_PROG_TYPE_TRACEPOINT)
+        s = (struct program_sample){info.id, info.recursion_misses, true};
+    return s;
+}
+static void print_program_samples(const struct program_sample s[PROGRAMS]) {
+    fputc('[', stderr);
+    for (unsigned i = 0; i < PROGRAMS; ++i)
+        fprintf(stderr, "%s{\"name\":\"%s\",\"id\":%u,\"valid\":%s,\"recursion_misses\":%" PRIu64 "}",
+            i ? "," : "", program_names[i], s[i].id, s[i].valid ? "true" : "false", s[i].misses);
+    fputc(']', stderr);
+}
+/* Counters precede the TGID/file filter: a nonzero delta is conservative
+ * evidence of incomplete program observation, not proof of a lost target read.
+ * Querying these counters does not enable global BPF runtime statistics. */
+static bool program_delta(const struct program_sample before[PROGRAMS],
+                          const struct program_sample after[PROGRAMS], uint64_t *misses) {
+    *misses = 0;
+    for (unsigned i = 0; i < PROGRAMS; ++i) {
+        if (!before[i].valid || !after[i].valid || !before[i].id ||
+            before[i].id != after[i].id || after[i].misses < before[i].misses ||
+            after[i].misses - before[i].misses > UINT64_MAX - *misses) return false;
+        *misses += after[i].misses - before[i].misses;
+    }
+    return true;
+}
 static volatile sig_atomic_t stopped;
 static void stop(int sig) { stopped = sig; }
 static uint64_t now(void) {
@@ -74,14 +114,16 @@ static bool valid_event(const struct lie_rw_event *e, size_t size,
     size_t expected = e->kind == LIE_RW_SWITCH_OUT ? sizeof(struct lie_rw_stack_event) : sizeof(*e);
     if (size != expected || e->size != expected || e->version != LIE_RW_VERSION ||
         e->cookie != c->cookie || e->tgid != c->tgid || !e->tid || !e->start_ns ||
-        e->end_ns < e->start_ns || e->value0)
+        e->end_ns < e->start_ns || e->value0 || e->reserved ||
+        e->enter_cpu == UINT32_MAX || e->exit_cpu == UINT32_MAX)
         return false;
     if (e->kind == LIE_RW_READ)
-        return e->start_ns == e->read_start_ns && e->stack_depth == -1 && !e->value1 &&
+        return e->fd >= 0 && e->start_ns == e->read_start_ns && e->stack_depth == -1 && !e->value1 &&
             e->bytes && e->offset >= c->begin && e->offset <= UINT64_MAX-e->bytes &&
             e->offset+e->bytes <= c->end &&
             (e->result < 0 || (__u64)e->result <= e->bytes);
-    if (e->start_ns != e->end_ns || e->read_start_ns || e->offset || e->bytes || e->result)
+    if (e->fd != -1 || e->enter_cpu != e->exit_cpu ||
+        e->start_ns != e->end_ns || e->read_start_ns || e->offset || e->bytes || e->result)
         return false;
     if (e->kind == LIE_RW_SWITCH_OUT)
         return e->stack_depth > 0 && e->stack_depth <= (int)LIE_RW_STACK_DEPTH;
@@ -148,11 +190,20 @@ static struct bpf_link *attach_syscall(struct bpf_object *obj, const char *name,
     return libbpf_get_error(l) ? NULL : l;
 }
 static bool counts_ok(const struct lie_rw_counts *c, const struct output *o) {
+    uint64_t remainder = c->entries;
+    const uint64_t outcomes[] = {c->selected, c->rejected_stopping, c->rejected_fd,
+        c->rejected_file, c->rejected_inode, c->rejected_device, c->rejected_root,
+        c->rejected_empty, c->rejected_range, c->entry_errors};
+    for (unsigned i = 0; i < sizeof(outcomes)/sizeof(*outcomes); ++i) {
+        if (outcomes[i] > remainder) return false;
+        remainder -= outcomes[i];
+    }
+    if (remainder) return false;
     return o->reads && c->selected == c->completed && c->completed == o->reads &&
         c->off_cpu_events == o->waits && c->switch_in_events == o->ins && c->wakes == o->wakes &&
         o->waits == o->ins && o->samples == o->reads + o->waits + o->ins + o->wakes &&
         !c->lost && !c->map_errors && !c->read_errors && !c->clock_errors &&
-        !c->nested_errors && !c->switch_errors && !c->stack_errors && !o->failed;
+        !c->nested_errors && !c->switch_errors && !c->stack_errors && !c->entry_errors && !o->failed;
 }
 static bool self_test(void) {
     struct lie_rw_config c = {.inode=7, .device=9, .begin=100, .end=200, .cookie=11, .root_id=257, .tgid=41};
@@ -166,9 +217,10 @@ static bool self_test(void) {
     BAD(version, 1); BAD(size, 0); BAD(kind, 0); BAD(start_ns, 31); BAD(value0, 21);
     BAD(value1, 11); BAD(tgid, 8); BAD(cookie, 12); BAD(offset, UINT64_MAX);
     BAD(offset, 200); BAD(offset, 99); BAD(bytes, 0); BAD(tid, 0); BAD(stack_depth, 1); BAD(result, 41);
+    BAD(fd, -1); BAD(reserved, 1); BAD(enter_cpu, UINT32_MAX); BAD(exit_cpu, UINT32_MAX);
 #undef BAD
     e.kind=LIE_RW_SWITCH_OUT; e.start_ns=e.end_ns=12; e.read_start_ns=e.offset=e.bytes=0;
-    e.value1=2; e.stack_depth=2; e.result=0; e.size=sizeof(struct lie_rw_stack_event);
+    e.value1=2; e.stack_depth=2; e.result=0; e.size=sizeof(struct lie_rw_stack_event); e.fd=-1;
     ok = ok && valid_event(&e, e.size, &c);
     e.value0=25; ok = ok && !valid_event(&e, e.size, &c);
     e.value0=0; e.stack_depth=0; ok = ok && !valid_event(&e, e.size, &c);
@@ -176,12 +228,22 @@ static bool self_test(void) {
     e.kind=LIE_RW_SWITCH_IN; e.value1=0; e.size=sizeof(e); e.stack_depth=-1;
     ok = ok && valid_event(&e,sizeof(e),&c);
     e.kind=LIE_RW_WAKEUP; ok = ok && valid_event(&e,sizeof(e),&c);
-    struct lie_rw_counts totals = {.selected=1, .completed=1, .off_cpu_events=1, .switch_in_events=1};
+    struct lie_rw_counts totals = {.entries=1, .selected=1, .completed=1, .off_cpu_events=1, .switch_in_events=1};
     struct output o = {.samples=3, .reads=1, .waits=1, .ins=1};
     ok = ok && counts_ok(&totals, &o);
     totals.lost=1; ok = ok && !counts_ok(&totals, &o); totals.lost=0;
     totals.stack_errors=1; ok = ok && !counts_ok(&totals, &o); totals.stack_errors=0;
     totals.selected=2; ok = ok && !counts_ok(&totals, &o);
+    totals.selected=1; totals.entries=2; ok = ok && !counts_ok(&totals, &o);
+    totals.rejected_inode=1; ok = ok && counts_ok(&totals, &o);
+    totals.rejected_inode=UINT64_MAX; ok = ok && !counts_ok(&totals, &o);
+    struct program_sample a[PROGRAMS], b[PROGRAMS]; uint64_t misses=0;
+    for (unsigned i=0; i<PROGRAMS; ++i) a[i]=b[i]=(struct program_sample){i+1,2,true};
+    ok = ok && program_delta(a,b,&misses) && misses==0;
+    b[3].misses=5; ok = ok && program_delta(a,b,&misses) && misses==3;
+    b[3].misses=1; ok = ok && !program_delta(a,b,&misses);
+    b[3]=a[3]; b[2].id=99; ok = ok && !program_delta(a,b,&misses);
+    b[2]=a[2]; b[1].valid=false; ok = ok && !program_delta(a,b,&misses);
     printf("{\"self_test\":%s,\"GPU_used\":false,\"probe_attached\":false}\n", ok ? "true" : "false");
     return ok;
 }
@@ -206,6 +268,9 @@ int main(int argc, char **argv) {
     struct bpf_link *links[4] = {0};
     struct bpf_link_info link_info[4] = {0};
     uint32_t program_ids[4] = {0};
+    struct program_sample program_before[PROGRAMS] = {0}, program_after[PROGRAMS] = {0};
+    uint64_t recursion_misses = 0;
+    bool program_stats_ok = false;
     struct ring_buffer *rb = NULL;
     struct output output = {.cfg = o.cfg, .limit = o.max_events};
     struct lie_rw_counts total = {0};
@@ -239,21 +304,25 @@ int main(int argc, char **argv) {
         if (bpf_obj_get_info_by_fd(bpf_link__fd(links[i]), &link_info[i], &info_size) ||
             !link_info[i].id || !link_info[i].prog_id) goto cleanup;
         program_ids[i]=link_info[i].prog_id;
+        program_before[i]=program_sample(obj, (unsigned)i, program_ids[i]);
+        if (!program_before[i].valid) { reason="program_stats_unavailable"; goto cleanup; }
     }
     if (setgroups(0, NULL) || setgid((gid_t)o.gid) || setuid((uid_t)o.uid) ||
         geteuid() != o.uid || getegid() != o.gid || prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)) {
         reason = "credential_drop_failed"; goto cleanup;
     }
-    if (setvbuf(stdout, NULL, _IOFBF, 65536) || fwrite("LIERDW03", 8, 1, stdout) != 1) goto cleanup;
+    if (setvbuf(stdout, NULL, _IOFBF, 65536) || fwrite(LIE_RW_MAGIC, 8, 1, stdout) != 1) goto cleanup;
     output.bytes = 8;
     o.cfg.accept_new = 1;
     if (bpf_map_update_elem(cfg_fd, &zero, &o.cfg, BPF_ANY)) goto cleanup;
     fprintf(stderr, "{\"ready\":true,\"pid\":%ld,\"uid\":%lu,\"gid\":%lu,"
         "\"start_ns\":%" PRIu64 ",\"clock\":\"CLOCK_MONOTONIC\",\"attach_mode\":\"LINK\","
-        "\"program_ids\":[%u,%u,%u,%u],\"link_ids\":[%u,%u,%u,%u]}\n",
+        "\"program_ids\":[%u,%u,%u,%u],\"link_ids\":[%u,%u,%u,%u],\"program_stats\":",
         (long)getpid(), (unsigned long)geteuid(), (unsigned long)getegid(), now(),
         program_ids[0], program_ids[1], program_ids[2], program_ids[3],
         link_info[0].id, link_info[1].id, link_info[2].id, link_info[3].id);
+    print_program_samples(program_before);
+    fputs("}\n", stderr);
     fflush(stderr);
     reason = "duration"; result = 0;
     while (!stopped) {
@@ -287,6 +356,13 @@ cleanup:
     bool detached = true;
     for (size_t i = 4; i > 0; --i)
         if (bpf_link__destroy(links[i - 1])) { detached = false; result = 1; }
+    for (unsigned i=0; i<PROGRAMS; ++i)
+        program_after[i]=program_sample(obj,i,program_ids[i]);
+    program_stats_ok=program_delta(program_before,program_after,&recursion_misses);
+    if (!program_stats_ok || recursion_misses) {
+        if (!result) reason=program_stats_ok ? "program_recursion_misses" : "program_stats_unavailable";
+        result=1;
+    }
     if (rb && ring_buffer__consume(rb) < 0) result = 1;
     if (count_fd < 0 || bpf_map_lookup_elem(count_fd, &zero, &total) ||
         !frames_drained || !counts_ok(&total, &output) || fflush(stdout) || ferror(stdout)) result = 1;
@@ -295,12 +371,21 @@ cleanup:
         "\"lost\":%llu,\"map_errors\":%llu,\"read_errors\":%llu,\"clock_errors\":%llu,"
         "\"nested_errors\":%llu,\"off_cpu_events\":%llu,\"switch_errors\":%llu,\"stack_errors\":%llu,\"wakes\":%llu,\"read_events\":%" PRIu64 ",\"switch_out_events\":%" PRIu64 ","
         "\"switch_in_events\":%llu,\"wakeup_events\":%" PRIu64 ","
-        "\"links_closed\":%s,\"frames_drained\":%s,\"end_ns\":%" PRIu64 "}\n", result, reason,
+        "\"links_closed\":%s,\"frames_drained\":%s,\"end_ns\":%" PRIu64, result, reason,
         output.samples, output.bytes, total.entries, total.selected, total.completed,
         total.lost, total.map_errors, total.read_errors, total.clock_errors,
         total.nested_errors, total.off_cpu_events, total.switch_errors, total.stack_errors, total.wakes, output.reads, output.waits,
         total.switch_in_events,output.wakes,
         detached ? "true" : "false", frames_drained ? "true" : "false", now());
+    fprintf(stderr, ",\"rejected_stopping\":%llu,\"rejected_fd\":%llu,\"rejected_file\":%llu,"
+        "\"rejected_inode\":%llu,\"rejected_device\":%llu,\"rejected_root\":%llu,"
+        "\"rejected_empty\":%llu,\"rejected_range\":%llu,\"entry_errors\":%llu,"
+        "\"program_stats_complete\":%s,\"program_recursion_misses\":%" PRIu64 ",\"program_stats\":",
+        total.rejected_stopping,total.rejected_fd,total.rejected_file,total.rejected_inode,
+        total.rejected_device,total.rejected_root,total.rejected_empty,total.rejected_range,total.entry_errors,
+        program_stats_ok ? "true" : "false",recursion_misses);
+    print_program_samples(program_after);
+    fputs("}\n", stderr);
     ring_buffer__free(rb);
     bpf_object__close(obj);
     return result;

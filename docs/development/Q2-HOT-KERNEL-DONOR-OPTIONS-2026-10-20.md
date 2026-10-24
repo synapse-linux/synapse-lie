@@ -1396,6 +1396,9 @@ reconstruction; preserve this observation debt without changing inference or
 the failed reviews. The R287 remedy comparison proceeds without this observer.
 [CPU audit](validation/qwen-read-wait-missing-bursts-2026-10-24.json).
 
+- [x] R288 adds explicit entry-selection outcomes, per-program pre-filter recursion-miss accounting and FD/offset/CPU identities to the private observers, with backward v3/R209 decoding. Four normal/four sanitizer CTests pass. Five same-boot private-file captures reconcile all 16,387 concurrent reads and 3 single-reader reads; 34 hashes, independent replay and external retirement of 20 programs/links pass. Registry unchanged; no model/GPU work or speed claim. [Source and qualification](validation/qwen-read-wait-accounting-2026-10-24.json).
+- [ ] Bind the qualified v4 observer and wrapper to the retained normal model executable, then establish complete actual-read association under the original model workload. This new instrumentation does not recover R285's missing records or resolve its 13-call discrepancy retrospectively. Keep kernel-symbol qualification and upstream-wait attribution separately open.
+
 At128K, all wrapper/syscall reads match and the core waits1520.558ms for
 PLE within3029.459ms instrumented prefill. Post-wakeup dispatch is small in
 the matched reader-duration sums; sums overlap across32 readers and are not
