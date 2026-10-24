@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Further owner-requested Q2 build cleanup
+
+Removed 1,222 obsolete linked outputs and 58 extracted HIP bundle copies from
+old owned Q2 build directories. Recorded build allocation falls from 20.180 to
+10.058 GiB; this is not an exclusive physical-space claim on compressed/shared
+Btrfs extents. The filesystem has approximately 53 GiB available afterward.
+All 129 protected products/link inputs rehash unchanged, including the retained
+historical 1570 PP build and the active R293 control/candidate. Every frozen
+R293 stage input also verifies. Source, logs, numerical fixtures, evidence and
+other worktrees remain intact. The obsolete products need rebuilding to reuse;
+no algorithm, performance policy or active GPU scope changes.
+[Exact cleanup inventory and receipts](development/validation/qwen-obsolete-q2-build-cleanup-2026-10-24.json).
+
 ## 2026-10-24 — R293 full256K asynchronous-row comparison prepared
 
 The previously qualified R286 control/candidate pair is retained byte-for-byte.
