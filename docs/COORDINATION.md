@@ -11934,3 +11934,51 @@ reacquisition assertion,no futuregrant. No live owned .157job or reservation
 remains. Any subsequent GPUwork needs a fresh plan/live admission check.
 NormalR223unchanged;no global cache-policy promotion or task-quality claim.
 [Complete receipts,commands and all timing cells](development/validation/qwen-row-phase-admission-complete-model256k-2026-10-23.json).
+
+
+## October24 — R316 direct-original 2K–8K reproducibility
+
+Frozen `lie-q2-original-aa8k-20261024-r316`, SHA256 `82c3fc4a23cd7b3c6e1a86364fa8b2160332d851f1328fd6d9068ca04caecdeb`.
+Two declared fresh-process warmups and four identical measured original-Qwen
+C1 AR walks at 2/4/6/8K, PP2048/TG128, allocation262273, YaRN2, physical
+input/cache/snapshot policy unchanged. This is A/A, no feature effect claim.
+Same R310 captured binary/numerical image; no payload copy or filesystem
+mutation. CPU-only method fixtures pass, 33 negative controls and seven
+archive refusals. Latest R315 strong2736b451/release4b4df2fa and empty KFD,
+source metadata and empty persistent-cache inventory are freshly verified.
+Repeat live boot/registry/release/KFD/model/resource/CPU100C gates before stage.
+Each model process<=240s, whole<=1800s; stop first failure; collect/hash and
+independent CPU review, two owned retirement scans, strong closure/release
+and external verification. Standing owner-waived-five-fds: leases=[], no
+held/released/reacquired lock claim. No remote build/install/tuning/modelhash/
+cacheflush/foreign cleanup, reservation or future grant. Frozen is not admission.
+
+
+### R316 preserved metadata-review failure and R317 replacement
+
+R316 first warmup model exit0; wrapper/case review1 because its metadata
+incorrectly marked the declared warmup performance_assessed=true. No further
+arm ran. Strong fdcc50e4/release d62d9bec retain passed:false; external
+retirement/release verification passes and 31 artifact hashes verify.
+No numerical failure or successful full-campaign claim.
+
+R317 `lie-q2-original-aa8k-20261024-r317`, frozen SHA256 `d5bd48e7812ceac28e57a4d0848d44d71b930e37c1ec5cea672a68484c2e64aa`,
+restarts all six same original-source walks after that release. Only the
+warmup metadata is corrected, using one command-record constructor shared
+by the actual wrapper and CPU fixture. Same 33 negative and seven archive
+refusals pass; no numerical/source/reader/binary change. Same bounded R316
+scope and owner-waived-five-fds apply. Fresh live gates before stage;
+owned strong closure/release and independent external check after completion.
+No future grant; frozen plan is not admission.
+
+
+### R317 actual completion and release
+
+All six original-model processes, wrappers/case reviews and final frozen
+review exit0; exact local CPU replay agrees, 112 artifact hashes verify.
+Strong `26a1a795e7d5259176679054f5d1f839c308cea26a24e7560377d30480aeaee2`;
+release `16114e5d9fc0bb3da8411fbb934c59b25ae3f213f3af405ed5dd9e08f5aec114`.
+Two external owned-PID/start/group scans empty, KFD empty, unchanged original
+model/boot and exact registry release; cache inventory remains empty.
+Leases=[] under owner waiver, no held/released/reacquired lock claim or
+future grant. No current owned .157 workload/waiter/reservation.

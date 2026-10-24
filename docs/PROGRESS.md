@@ -27778,3 +27778,19 @@ No model inference/hash/mutation,remote build/install/tuning/foreign cleanup,
 waiter,reservation or future grant. This closes one negative experiment, not
 the larger dense/expert work or2300PP/37ordinaryAR goals.
 [Full report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-LIFETIME.md).
+
+
+## 2026-10-24 — P07 direct-original early-prefill recheck R316/R317
+
+Owner reports the R315 early PP loss. R316 actual model0/reviewer1 is
+preserved: wrong warmup metadata, fixed by sharing the actual command-record
+constructor with its fixture. R317 all six fresh processes/model/wrapper/case
+reviews0, frozen review0 and exact CPU replay0; 112 hashes/external closure pass.
+Same original source, binary and numerical image, no extra payload copy.
+Measured aggregate PP2/4/6/8K is 1656.420, 1558.782, 1534.367, 1516.513 t/s (four repetitions after two declared warmups).
+The prior10–13% loss does not repeat. Historical R313/R315 are singles, not a
+matched treatment effect. Storage/page-cache warmth remains a hypothesis; no
+isolated cold-start cause or new kernel gain is claimed. Preserve raw slow
+values and all24 new samples. C1 PP2048/TG128/chunk2048/capacity262273/cache0/
+YaRN2/noMTP, exact native vectors; no new256K or task-quality claim.
+[Report and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-AA8K.md).

@@ -69,6 +69,10 @@ measures1261.206 aggregate PP/26.308 AR; PP is1268.656 at128K and1181.882 at256K
 This is integration qualification, not another matched ABBA speedup. Both
 redundant95.368GiB payloads are retired after qualification; historical/current
 builds and all original receipts remain. No quality/MTP claim follows.
+The [repeated 2K–8K check](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-AA8K.md)
+measures PP1656/1559/1534/1517 tokens/s on the same original-source build,
+with four measured processes after two declared warmups and no extra payload.
+The earlier slow curve remains retained; cold-start cause is not isolated.
 
 The [private read observer](tools/qualification/read-wait/README.md) now also
 qualifies [255,240 actual prefill read associations through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-QUALIFIED16K.md),

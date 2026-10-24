@@ -620,6 +620,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       weights, historical/current binaries and all small receipts. This is
       integration proof, not another matched ABBA or phase-wide closure.
       [Direct-original curve and cleanup](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-ROW-STORAGE-MODEL256K.md).
+      R317 rechecks the reported early PP loss in six fresh original-source
+      processes (two declared warmups, four measured): PP1656/1559/1534/1517
+      at2/4/6/8K, all24 native vectors/112 hashes/exact CPU replay/external
+      closure pass. Same numerical image, no copy; prior10–13% loss does not
+      repeat. Historical singles remain; initial storage/page-cache cause is
+      unisolated, not a new kernel gain or cold-start guarantee.
+      [Repeated early-context measurements](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-AA8K.md).
       [Exact preparation and measured costs](validation/qwen-exact-row-backing-export-result-2026-10-24.json).
       R299 independently closes the exact-indexer full256K comparison inside
       P07:512 ABBA points,256 warmups and256 separate profile points;131 hashes

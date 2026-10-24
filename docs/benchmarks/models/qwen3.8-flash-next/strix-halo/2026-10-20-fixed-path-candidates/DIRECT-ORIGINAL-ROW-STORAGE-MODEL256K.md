@@ -9,6 +9,11 @@ and ordinary AR 26.308 tokens/s. All128 physical prefixes/native
 output vectors and loaded numerical images match the pinned R306 reference.
 This is one integration/performance qualification, not a new matched ABBA claim.
 
+The follow-up [six-process 2K–8K check](DIRECT-ORIGINAL-AA8K.md) repeats
+the early measurements after two declared process warmups, using the same
+binary and original source without duplication. R315 slow points below remain
+unaltered; the follow-up is A/A and does not replace the full256K curve.
+
 The unchanged protocol is C1 AR, PP2048/TG128, every2K frontier through262144
 physical tokens, capacity262273, YaRN2, no MTP, RAM/live/SSD prefix caches off,
 with carried-prefix snapshots. Snapshot capture/restore remains separate from
