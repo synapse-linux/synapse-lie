@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R297 exact indexer model comparison frozen
+
+The R296 shared-owner candidate has a frozen same-binary OFF/ON comparison
+through 256K: two complete process warmups, four PP2048/TG128 C1 AR walks in
+ABBA order, then two separate TG1 kernel traces. The normal row reader, native
+decode, physical inputs, prefix snapshots and context capacity stay matched.
+The carry selector covers only ordinary prefill at 8K through 256K.
+
+The complete eight-case CPU parser fixture and 64 rejection controls pass;
+all 20 non-scope keeper functions remain identical to the qualified R293
+runner. The local fixture's initial syntax failure is retained separately.
+CPU peak is 89.25 C; no GPU work is inferred from these checks. The reviewer
+requires complete native output vectors, exact loaded images, actual selected
+score/mark launches, matched dispatch counts and a closed kernel-time ledger.
+Profiling records cannot supply throughput results.
+
+Plan SHA256 `0533944822e051998624dfaf85a799dff6e4a72edf07b76c7ca076fe29618a4a`.
+Fresh read-only checks confirm R295's release, empty KFD and unchanged model
+metadata. Runtime checks repeat before stage. Actual model performance and
+normal admission remain open; MTP optimization stays paused.
+[Frozen scope and CPU method checks](development/validation/qwen-indexer-carry-model256k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R296 exact carry reaches the shared model owner
 
 The R295-qualified register representation now builds as one owned HIP instance

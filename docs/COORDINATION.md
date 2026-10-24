@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R297 exact indexer model comparison frozen
+
+Only `lie-q2-indexer-carry-model256k-20261024-r297`, plan SHA256
+`0533944822e051998624dfaf85a799dff6e4a72edf07b76c7ca076fe29618a4a`.
+Same qualified binary, private exact carry OFF/ON, unchanged normal reader and
+native decode. Two full process warmups and four original-Qwen Q2 C1 AR ABBA
+walks cover every 2K frontier through 256K with PP2048/TG128; two separate TG1
+traces verify actual dispatch and kernel costs. No MTP or quality claim.
+
+Fresh read-only registry SHA256
+`8203825acca3339afbc8ea907e5705d9c2c2d0ee655aa6ab3a6ca979dbb2ead7`
+still ends at R295 strong `b55ad255` / release `9d754cbf`; KFD is empty and
+boot/model metadata and installed tool hashes match. The live checks repeat
+before stage. Standing owner five-FD/GLM-off waivers apply: `leases=[]`,
+`lease_policy=owner-waived-five-fds`, no lock acquisition or release claim.
+
+Limits: 1500 seconds per throughput walk, 900 seconds per trace, 12000 seconds
+for the admitted window, CPU 100 C. Frozen per-case checks stop at the first
+failure. Collection/hash, independent CPU review, two owned retirement scans,
+strong closure, release receipt and external verification remain mandatory.
+No remote build, installation, model hash/conversion, tuning, server, global
+cache flush or foreign cleanup. This frozen plan is not admission and grants
+no future window. [Exact plan and method checks](development/validation/qwen-indexer-carry-model256k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R295 complete and externally retired
 
 `lie-indexer-float-carry256k-20261024-r295`, frozen plan SHA256

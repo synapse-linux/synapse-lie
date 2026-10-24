@@ -1377,6 +1377,16 @@ No lossy key/query conversion, model speedup or family closure is inferred.
 [Three-arm result and all56rounds](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-FLOAT-CARRY256K.md).
 [Shared C17/HIP integration and private OFF/ON products](validation/qwen-indexer-carry-shared-integration-2026-10-24.json).
 
+R297 freezes the remaining model comparison with the same qualified binary
+OFF/ON and unchanged normal row reader: two full256K warmups, four canonical
+PP2048/TG128 ABBA walks and two separate TG1 full256K traces. All eight synthetic
+CPU parser cases and64 negative controls pass; no model result follows from
+that preparation. Actual loaded images, native output vectors, selected
+score/mark launch geometry and complete kernel delta closure are required.
+The model-measurement/admission checkbox above remains open until this window
+and its independent review and external retirement complete.
+[Frozen scope and method checks](validation/qwen-indexer-carry-model256k-plan-2026-10-24.json).
+
 R236/R238 now close the model numerical/launch evidence in that checklist.
 R236 all six unprofiled walks pass their complete validation, but its candidate
 profile stops at98.125Cagainst frozen98C; actual exit1and79verified artifacts
