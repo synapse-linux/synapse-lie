@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Private exact row-backing qualification
 
+## Current direct-original route (R314/R315)
+
+The qualified `.157` original now has uncompressed ngram extents and the normal
+shared C17 constructor reads it directly, without a duplicate payload. R314
+qualifies the standalone `inplace-storage.py` preparation under its frozen,
+owner-authorized keeper: a private range-only fixture, then exact original
+range `[44806635520,147207127040)`, with complete GGUF SHA256 before/after.
+The preparation tool performs no GPU work or numerical conversion; its bounded
+keeper owns admission, deadline, thermal monitoring and child retirement. It is
+never called by normal model loading. R315 verifies all128 original-model
+frontiers through256K, the direct cold binding, native vectors and images,
+37hashes, exact CPU replay and external closure. Both redundant LIE copies are
+retired afterwards; all small receipts and historical binaries remain.
+[Complete current result](../../../docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-ROW-STORAGE-MODEL256K.md).
+
+The following sections retain the earlier experiment/prototype history. Their
+provisional status statements apply at the named historical checkpoint.
+
+## Historical private descriptor experiment (R304/R305)
+
 This C17 cold-boundary candidate substitutes one already-qualified read-only
 descriptor for the BF16/160 PLE table. The original reader, row ordering,
 encoded bytes, cache budget, worker count and numerical conversion remain the

@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Original ngram delivery qualified without duplicate payloads
+
+The owner-requested in-place alternative is complete. R314 qualifies range-only
+decompression on a private file, then prepares the original ngram range in
+71.419s. The complete147207127040-byte GGUF SHA256 is identical before/after;
+inode, size, mtime and ctime are also unchanged. All15 hashes and independent
+external closure pass. The operation changes filesystem extent layout and
+compression together; no model encoding, GPU kernel or numerical algorithm
+changes. Runtime source access remains read-only.
+
+R315 runs the same normal R310 product directly against the prepared original,
+all128 PP2048/TG128 C1AR frontiers through256K. Model/frozen review0,37 hashes,
+exact independent CPU replay and external closure pass; every physical prefix,
+native output vector and loaded numerical image matches R306. Cold storage
+selected=0/bytes=0/copy=0/verify=0/scratch=0 and unchanged cache inventory prove
+that no backing is used or created. Aggregate PP1261.206/AR26.308; PP1268.656
+at128K and1181.882 at256K. All early/slower points remain. This is one complete
+integration walk, not a new matched non-regression or ABBA claim.
+
+After that proof, both LIE-generated102400491520-byte redundant payloads are
+retired: the normal cache copy and R303 diagnostic copy. The encoded-row cache
+root is empty. Original model, protected historical1570/current binaries,
+receipts, failures, native outputs and hash manifests remain. No new GPU job
+is active or admitted by cleanup.
+[Complete curve](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-ROW-STORAGE-MODEL256K.md),
+[storage proof](development/validation/qwen-inplace-ngram-storage-2026-10-24.json),
+[model and cleanup proof](development/validation/qwen-direct-original-row-storage-model256k-2026-10-24.json).
+
 ## 2026-10-24 — Post8K prefill remedy integrated and qualified
 
 The shared C17 normal bench/server row-storage owner now has complete model

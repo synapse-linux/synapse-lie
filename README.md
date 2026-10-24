@@ -52,19 +52,23 @@ The [complete256K ABBA comparison](docs/benchmarks/models/qwen3.8-flash-next/str
 now reproduces the severe control slowdown and improves PP852.515 to1274.660t/s
 (+49.518%), with AR26.539 to26.569 and identical native outputs/numerical module.
 All128 depth averages improve; both pairs improve at118 depths. Initialization
-requires95.368GiB of extra disk and is reported separately. The shared C17
-normal bench/server owner now automatically creates and reuses the exact
-encoded backing for the measured compressed gfx1151 BF16/160 table. Its64normal
-and64sanitized ownership checks,19main-build tests and both product links pass;
-[Normal automatic creation/reuse](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md) now passes complete original-model
-verification through 256K: all 256 native output vectors match, original model
-and numerical module remain unchanged. Normal full-curve PP is 1209.155
-on first creation and 1322.014 on reuse; AR 25.574/26.618.
-First-load early AR slowdown is retained separately. Creation costs 42.074 s
-copy plus 18.683 s byte comparison and 95.368 GiB disk; reuse has
-zero copy/verification/scratch. The original metadata-checker failure and its
-independent CPU correction remain documented. The cold record exposes storage
-selection, reuse/fallback and initialization costs. No quality/MTP claim follows.
+required95.368GiB of extra disk. The earlier
+[normal creation/reuse qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md)
+and its costs, slower first-load points and corrected metadata-checker failure
+remain retained.
+
+The current [direct-original path through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-ROW-STORAGE-MODEL256K.md)
+uses no extra ngram copy. Owner-authorized offline filesystem preparation
+decompresses only the original ngram range in place; the complete147207127040-byte
+GGUF hash, inode and timestamps remain identical. The same normal shared C17
+bench/server owner detects uncompressed extents and reads the original directly,
+with zero copy/verify/scratch and no changed cache inventory. All128 physical
+prefixes/native output vectors, loaded numerical images,37 artifact hashes,
+exact CPU replay and external closure pass. One complete C1 PP2048/TG128 walk
+measures1261.206 aggregate PP/26.308 AR; PP is1268.656 at128K and1181.882 at256K.
+This is integration qualification, not another matched ABBA speedup. Both
+redundant95.368GiB payloads are retired after qualification; historical/current
+builds and all original receipts remain. No quality/MTP claim follows.
 
 The [private read observer](tools/qualification/read-wait/README.md) now also
 qualifies [255,240 actual prefill read associations through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-QUALIFIED16K.md),

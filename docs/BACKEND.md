@@ -11,6 +11,19 @@ uncompressed backing. Only the reader descriptor/base offset change; numerical
 encoding, row order, GPU kernels, reader pool and row-cache budget are preserved.
 This is weight delivery, independent of KV/prefix RAM and SSD caches.
 
+For the current qualified original on `.157`, the ngram range is uncompressed
+in place and no additional payload is used. An unencoded source bypasses the
+backing owner before any cache-directory lookup or creation; the reader keeps
+its original descriptor and table offset. The expected cold record is
+`status=2 selected=0 reused=0 bytes=0 copy_ns=0 verify_ns=0 scratch_bytes=0`
+with reader/close status0. This is the explicit original route, not an error.
+The model constructor performs no source mutation or filesystem defragmentation.
+The separate offline preparation utility is used only inside an explicitly
+authorized, bounded qualification keeper. Its range-limited filesystem change
+preserves the complete GGUF hash and all logical data; both redundant copies
+are removed only after the full direct-original model walk passes.
+[Direct-original preparation, model proof and cleanup](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-ROW-STORAGE-MODEL256K.md).
+
 The generic `lie_backing_open` owns nonblocking per-key construction, bounded
 scratch, disk/deadline checks, complete source/data byte comparison, unencoded
 extent verification, checked descriptor retirement and atomic publication of
@@ -26,6 +39,8 @@ The private path is `$XDG_CACHE_HOME/synapse-lie/encoded-rows-v1`, or
 `$HOME/.cache/synapse-lie/encoded-rows-v1` when XDG is unset. Existing identity
 entries are reused, never overwritten or implicitly evicted. Preparation costs
 102400491520 bytes of persistent storage and about2MiB scratch for this table.
+These costs apply to an unprepared compressed source, not the qualified
+direct-original route; its encoded-row cache root is now empty.
 Disk capacity or an unavailable/occupied preparation owner gives an explicit
 original-path fallback. Invalid/stale/I/O state fails visibly. Partial readers
 remain caller-owned for checked retirement; close errors are not suppressed.

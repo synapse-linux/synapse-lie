@@ -1,5 +1,62 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R315 direct-original full256K qualification
+
+R314 is fully closed: both CPU commands0,15 saved hashes and independent
+external retirement pass, strong040aa907/releasee258db79. Full147207127040-byte
+GGUF SHA256 `b1b93fa69aca5f187b0fb813aca8f3ec1beb5cf8cf0bd38cf041b93e0b6ccac9`
+is identical before/after; all inode/size/mtime/ctime fields are unchanged.
+The ngram range now has5424 uncompressed extents, with complete coverage.
+
+Frozen run `lie-q2-normal-row-storage-model256k-20261024-r315`, plan SHA256
+`9bca1bc62c45bc70399f59a9fc51cb9a5d1d10d1c92b274371407e9d70bc2673`,
+qualifies one normal-product direct-original256K corpus walk. Same R310 binary,
+input, numerical image and PP2048/TG128/C1AR/chunk2048/capacity262273/YaRN2/
+cache0 geometry as R313. All128 physical prefixes/native vectors and loaded
+images must match. The cold record must show original storage selected, zero
+copy/verification/scratch; persistent backing-directory inventory must not
+change.33 CPU rejection controls and7 real archive refusals pass. Existing
+copies remain until this direct-original path passes; no new copy is permitted.
+
+Fresh boot/registry/KFD/model/backing/resource/thermal gates precede stage.
+One1800s command,2400s whole,CPU100C. Standing original-five-FD/GLM-off waivers
+remain explicit; owned strong closure, collection/review/release and independent
+external verification are mandatory. No original-model write in this window,
+remote build/install, numerical change, MTP, foreign cleanup or future grant.
+
+Completed: all128 model frontiers and frozen review0,37 local hashes, exact CPU
+replay and external retirement pass. Strong closure SHA256
+`2736b4510840c2b5101c7031cb4c0aa4066d995104f3c4eda65892347757089d`,
+release SHA256
+`4b4df2fa8e60a9321f9eff92befab771a7f124d73361b524562180c03aed6697`.
+After review, the owner-requested removal of the normal and R303 redundant
+payloads completes; independent checks confirm both absent, empty row cache,
+unchanged original metadata and no KFD client. All small receipts and protected
+builds remain. No new admission or future grant follows from maintenance.
+
+## 2026-10-24 — R314 owner-requested ngram storage without duplication
+
+The owner requests using the original ngram table without the extra persistent
+copy, after the in-place filesystem alternative was explained. This is a narrow
+exception to original-file storage immutability: only the filesystem extent
+layout of original Qwen Q2 range `[44806635520,147207127040)` may change.
+Logical bytes, file inode, size and mtime must remain identical. No DS4 source,
+build, service, cache, model encoding, numerical kernel or host setting changes.
+
+Frozen CPU-only run `lie-q2-inplace-row-storage-20261024-r314`, plan SHA256
+`1059434bd870ef6f593f757b5809e7611c04714d6ee7e561005dfece114cd947`.
+A 32MiB private compressed file first qualifies range-limited `btrfs filesystem
+defragment --nocomp`; outside regions and complete logical hash must survive.
+The real ngram range is then decompressed in place in 64MiB steps. Complete
+original-GGUF SHA256 before/after and full FIEMAP coverage are required.
+Both prior copies remain until a separately admitted direct-original model
+walk verifies the recovered performance; this window creates no model copy.
+
+Fresh boot/registry/release/KFD/source-reader/disk/thermal checks precede stage.
+CPU100C, preparation2100s, whole2400s; owned retirement, strong/release and
+external checks remain mandatory. Standing original-five-FD and GLM-off waivers
+apply explicitly, with no waived-lock claim. No GPU work or future grant.
+
 ## 2026-10-24 — R306 full256K exact-backing comparison frozen
 
 Run `lie-q2-exact-row-backing-model256k-20261024-r306`, plan SHA256

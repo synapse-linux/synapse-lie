@@ -609,6 +609,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       R313. The matched recovery is R306. First-load disk/time/AR costs and every
       depth remain visible; no MTP/concurrency/HTTP or other-family closure.
       [Normal complete curve and receipts](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md).
+      R314/R315 close the owner's no-duplication refinement in this same item:
+      range-limited in-place filesystem preparation preserves the complete
+      original GGUF hash/inode/timestamps, and all128 direct-original model
+      frontiers,37 hashes, exact CPU replay and external retirement pass.
+      The same normal product uses original storage with zero copied bytes,
+      verification/scratch and unchanged cache inventory. PP1268.656 at128K,
+      1181.882 at256K; every early/slow point remains. Both redundant95.368GiB
+      copies are explicitly retired after qualification, preserving original
+      weights, historical/current binaries and all small receipts. This is
+      integration proof, not another matched ABBA or phase-wide closure.
+      [Direct-original curve and cleanup](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-ROW-STORAGE-MODEL256K.md).
       [Exact preparation and measured costs](validation/qwen-exact-row-backing-export-result-2026-10-24.json).
       R299 independently closes the exact-indexer full256K comparison inside
       P07:512 ABBA points,256 warmups and256 separate profile points;131 hashes

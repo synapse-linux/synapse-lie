@@ -76,7 +76,16 @@ The protected historical1570 reference remains
 `build/refactor-phase4-product-20261015/synapse-lie-bench`, SHA256
 `ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e`.
 No historical binary, model or qualified evidence is removed by this update.
-The new95.368GiB normal encoded-row backing on `.157` is an active immutable
-weight-delivery cache, not an obsolete build. Its identity and normal reuse are
-bound by the model qualification; it is distinct from the private R303 proof
-copy and from request/KV caches. Neither is silently deleted or renamed.
+The initial95.368GiB normal encoded-row backing and separate R303 proof copy
+were retained through the complete creation/reuse qualification. The owner's
+later no-duplication direction is now qualified: R314 prepares the original
+ngram range in place with identical full-GGUF hash, and R315 completes all128
+direct-original frontiers, exact CPU replay and external retirement.
+Only those two now-redundant102400491520-byte LIE-generated payloads are then
+removed, plus the small cache receipt/lock and empty cache entry. Their original
+identities/hashes and the explicit retirement receipt remain in the
+[model and cleanup record](development/validation/qwen-direct-original-row-storage-model256k-2026-10-24.json). No original model,
+historical/current executable, command log, output vector, failure or source
+receipt is removed. The encoded-row cache root is empty; no new payload is
+required for this prepared original. Delayed Btrfs extent reclamation is
+reported separately from deleted logical bytes.
