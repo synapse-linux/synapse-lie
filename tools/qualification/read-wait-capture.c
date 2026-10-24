@@ -34,6 +34,22 @@ enum { PROGRAMS = 4 };
 static const char *const program_names[PROGRAMS] = {
     "read_switch", "read_wakeup", "read_leave", "read_enter"
 };
+#ifdef LIE_RW_FUNCTION_HOOK
+#define READ_BOUNDARY "x86_64-syscall-function"
+#define WAKEUP_BOUNDARY "raw-sched-wakeup"
+#else
+#define READ_BOUNDARY "syscall-tracepoint"
+#define WAKEUP_BOUNDARY "sched-wakeup-tracepoint"
+#endif
+static enum bpf_prog_type program_type(unsigned index) {
+#ifdef LIE_RW_FUNCTION_HOOK
+    if (index >= 2) return BPF_PROG_TYPE_KPROBE;
+    if (index == 1) return BPF_PROG_TYPE_RAW_TRACEPOINT;
+#else
+    (void)index;
+#endif
+    return BPF_PROG_TYPE_TRACEPOINT;
+}
 struct program_sample { uint32_t id; uint64_t misses; bool valid; };
 static struct program_sample program_sample(struct bpf_object *obj, unsigned index,
                                              uint32_t expected_id) {
@@ -44,7 +60,7 @@ static struct program_sample program_sample(struct bpf_object *obj, unsigned ind
     if (p && expected_id &&
         !bpf_prog_get_info_by_fd(bpf_program__fd(p), &info, &size) &&
         size >= offsetof(struct bpf_prog_info, recursion_misses) + sizeof(info.recursion_misses) &&
-        info.id == expected_id && info.type == BPF_PROG_TYPE_TRACEPOINT)
+        info.id == expected_id && info.type == program_type(index))
         s = (struct program_sample){info.id, info.recursion_misses, true};
     return s;
 }
@@ -69,6 +85,43 @@ static bool program_delta(const struct program_sample before[PROGRAMS],
     }
     return true;
 }
+#ifdef LIE_RW_FUNCTION_HOOK
+struct hook_sample { uint32_t link, program; uint64_t misses; bool valid; };
+static struct hook_sample hook_sample(struct bpf_link *link, unsigned index,
+                                      uint32_t expected_link, uint32_t expected_program) {
+    char name[64] = {0};
+    struct bpf_link_info info = {0};
+    info.perf_event.kprobe.func_name = (uint64_t)(uintptr_t)name;
+    info.perf_event.kprobe.name_len = sizeof(name);
+    uint32_t size = sizeof(info);
+    struct hook_sample result = {0};
+    if (link && expected_link && expected_program && (index == 2 || index == 3) &&
+        !bpf_obj_get_info_by_fd(bpf_link__fd(link), &info, &size) &&
+        size >= offsetof(struct bpf_link_info, perf_event.kprobe.missed) + sizeof(info.perf_event.kprobe.missed) &&
+        info.id == expected_link && info.prog_id == expected_program &&
+        info.type == BPF_LINK_TYPE_PERF_EVENT &&
+        info.perf_event.type == (index == 2 ? BPF_PERF_EVENT_KRETPROBE : BPF_PERF_EVENT_KPROBE) &&
+        !info.perf_event.kprobe.offset && memchr(name, '\0', sizeof(name)) &&
+        !strcmp(name, "__x64_sys_pread64"))
+        result = (struct hook_sample){info.id, info.prog_id, info.perf_event.kprobe.missed, true};
+    return result;
+}
+static void print_hook_samples(const struct hook_sample samples[2]) {
+    fputs(",\"hook_stats\":[", stderr);
+    for (unsigned i=0; i<2; ++i)
+        fprintf(stderr, "%s{\"name\":\"%s\",\"link_id\":%u,\"program_id\":%u,"
+            "\"valid\":%s,\"missed\":%" PRIu64 "}", i ? "," : "", program_names[i+2],
+            samples[i].link, samples[i].program, samples[i].valid ? "true" : "false", samples[i].misses);
+    fputc(']', stderr);
+}
+static bool hooks_complete(const struct hook_sample before[2], const struct hook_sample after[2]) {
+    for (unsigned i=0; i<2; ++i)
+        if (!before[i].valid || !after[i].valid || !before[i].link || !before[i].program ||
+            before[i].link != after[i].link || before[i].program != after[i].program ||
+            before[i].misses != after[i].misses) return false;
+    return true;
+}
+#endif
 static volatile sig_atomic_t stopped;
 static void stop(int sig) { stopped = sig; }
 static uint64_t now(void) {
@@ -163,13 +216,38 @@ static int sample(void *opaque, void *data, size_t size) {
     else ++o->wakes;
     return 0;
 }
+#ifdef LIE_RW_FUNCTION_HOOK
+/* A raw tracepoint receives task* in args[0]; the BTF typedef includes the
+ * trace infrastructure's leading void*. Reject a different callback ABI. */
+static bool wakeup_btf_gate(const struct btf *b) {
+    int id = btf__find_by_name_kind(b, "btf_trace_sched_wakeup", BTF_KIND_TYPEDEF);
+    const struct btf_type *t = id > 0 ? btf__type_by_id(b, (uint32_t)id) : NULL;
+    t = t ? btf__type_by_id(b, t->type) : NULL;
+    if (!t || !btf_is_ptr(t)) return false;
+    t = btf__type_by_id(b, t->type);
+    if (!t || !btf_is_func_proto(t) || t->type || btf_vlen(t) != 2) return false;
+    const struct btf_param *p = btf_params(t);
+    const struct btf_type *context = btf__type_by_id(b, p[0].type);
+    const struct btf_type *task = btf__type_by_id(b, p[1].type);
+    if (!context || !btf_is_ptr(context) || context->type || !task || !btf_is_ptr(task)) return false;
+    task = btf__type_by_id(b, task->type);
+    if (!task || !btf_is_struct(task)) return false;
+    const char *name = btf__name_by_offset(b, task->name_off);
+    return name && !strcmp(name, "task_struct");
+}
+#endif
 static bool btf_gate(void) {
     struct btf *b = btf__parse("/sys/kernel/btf/vmlinux", NULL);
     if (libbpf_get_error(b)) return false;
+#ifdef LIE_RW_FUNCTION_HOOK
+    const char *names[] = {"pt_regs", "pt_regs", "pt_regs", "pt_regs", "task_struct", "files_struct", "fdtable", "task_struct"};
+    const char *fields[] = {"di", "dx", "r10", "ax", "files", "fdt", "fd", "pid"};
+#else
     const char *names[] = {"syscall_trace_enter", "syscall_trace_exit", "task_struct", "files_struct", "fdtable"};
     const char *fields[] = {"args", "ret", "files", "fdt", "fd"};
+#endif
     bool good=true;
-    for (unsigned i=0; i<5; ++i) {
+    for (unsigned i=0; i<sizeof(names)/sizeof(*names); ++i) {
         int id=btf__find_by_name_kind(b,names[i],BTF_KIND_STRUCT);
         const struct btf_type *t=id>0 ? btf__type_by_id(b,(uint32_t)id) : NULL;
         bool found=false;
@@ -180,13 +258,23 @@ static bool btf_gate(void) {
         }
         good=good && found;
     }
+#ifdef LIE_RW_FUNCTION_HOOK
+    good = good && btf__find_by_name_kind(b, "__x64_sys_pread64", BTF_KIND_FUNC) > 0 && wakeup_btf_gate(b);
+#endif
     btf__free(b);
     return good;
 }
 static struct bpf_link *attach_syscall(struct bpf_object *obj, const char *name, const char *event) {
     struct bpf_program *p=bpf_object__find_program_by_name(obj,name);
     if (!p) return NULL;
+#ifdef LIE_RW_FUNCTION_HOOK
+    (void)event;
+    struct bpf_kprobe_opts opts = {.sz = sizeof(opts),
+        .retprobe = !strcmp(name, "read_leave"), .attach_mode = PROBE_ATTACH_MODE_LINK};
+    struct bpf_link *l=bpf_program__attach_kprobe_opts(p,"__x64_sys_pread64",&opts);
+#else
     struct bpf_link *l=bpf_program__attach_tracepoint(p,"syscalls",event);
+#endif
     return libbpf_get_error(l) ? NULL : l;
 }
 static bool counts_ok(const struct lie_rw_counts *c, const struct output *o) {
@@ -243,6 +331,14 @@ static bool self_test(void) {
     b[3].misses=5; ok = ok && program_delta(a,b,&misses) && misses==3;
     b[3].misses=1; ok = ok && !program_delta(a,b,&misses);
     b[3]=a[3]; b[2].id=99; ok = ok && !program_delta(a,b,&misses);
+#ifdef LIE_RW_FUNCTION_HOOK
+    struct hook_sample h0[2] = {{1,11,0,true},{2,12,0,true}}, h1[2];
+    memcpy(h1,h0,sizeof(h0)); ok = ok && hooks_complete(h0,h1);
+    h1[0].misses=1; ok = ok && !hooks_complete(h0,h1);
+    h1[0]=h0[0]; h1[1].valid=false; ok = ok && !hooks_complete(h0,h1);
+    h1[1]=h0[1]; h1[0].link=3; ok = ok && !hooks_complete(h0,h1);
+    h1[0]=h0[0]; h1[1].program=13; ok = ok && !hooks_complete(h0,h1);
+#endif
     b[2]=a[2]; b[1].valid=false; ok = ok && !program_delta(a,b,&misses);
     printf("{\"self_test\":%s,\"GPU_used\":false,\"probe_attached\":false}\n", ok ? "true" : "false");
     return ok;
@@ -269,6 +365,9 @@ int main(int argc, char **argv) {
     struct bpf_link_info link_info[4] = {0};
     uint32_t program_ids[4] = {0};
     struct program_sample program_before[PROGRAMS] = {0}, program_after[PROGRAMS] = {0};
+#ifdef LIE_RW_FUNCTION_HOOK
+    struct hook_sample hook_before[2] = {0}, hook_after[2] = {0};
+#endif
     uint64_t recursion_misses = 0;
     bool program_stats_ok = false;
     struct ring_buffer *rb = NULL;
@@ -294,7 +393,11 @@ int main(int argc, char **argv) {
     if (libbpf_get_error(links[0])) { links[0] = NULL; goto cleanup; }
     struct bpf_program *wakeup = bpf_object__find_program_by_name(obj, "read_wakeup");
     if (!wakeup) goto cleanup;
+#ifdef LIE_RW_FUNCTION_HOOK
+    links[1] = bpf_program__attach_raw_tracepoint(wakeup, "sched_wakeup");
+#else
     links[1] = bpf_program__attach_tracepoint(wakeup, "sched", "sched_wakeup");
+#endif
     if (libbpf_get_error(links[1])) { links[1]=NULL; goto cleanup; }
     links[2] = attach_syscall(obj, "read_leave", "sys_exit_pread64");
     links[3] = attach_syscall(obj, "read_enter", "sys_enter_pread64");
@@ -306,6 +409,12 @@ int main(int argc, char **argv) {
         program_ids[i]=link_info[i].prog_id;
         program_before[i]=program_sample(obj, (unsigned)i, program_ids[i]);
         if (!program_before[i].valid) { reason="program_stats_unavailable"; goto cleanup; }
+#ifdef LIE_RW_FUNCTION_HOOK
+        if (i >= 2) {
+            hook_before[i-2]=hook_sample(links[i], (unsigned)i, link_info[i].id, program_ids[i]);
+            if (!hook_before[i-2].valid) { reason="hook_stats_unavailable"; goto cleanup; }
+        }
+#endif
     }
     if (setgroups(0, NULL) || setgid((gid_t)o.gid) || setuid((uid_t)o.uid) ||
         geteuid() != o.uid || getegid() != o.gid || prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)) {
@@ -322,6 +431,12 @@ int main(int argc, char **argv) {
         program_ids[0], program_ids[1], program_ids[2], program_ids[3],
         link_info[0].id, link_info[1].id, link_info[2].id, link_info[3].id);
     print_program_samples(program_before);
+    fprintf(stderr, ",\"read_boundary\":\"%s\"", READ_BOUNDARY);
+    fprintf(stderr, ",\"wakeup_boundary\":\"%s\"", WAKEUP_BOUNDARY);
+#ifdef LIE_RW_FUNCTION_HOOK
+    fputs(",\"ring_notification\":\"periodic-consume\"", stderr);
+    print_hook_samples(hook_before);
+#endif
     fputs("}\n", stderr);
     fflush(stderr);
     reason = "duration"; result = 0;
@@ -331,6 +446,10 @@ int main(int argc, char **argv) {
         if (at - start >= o.seconds * UINT64_C(1000000000)) break;
         int n = ring_buffer__poll(rb, 20);
         if (n < 0 && n != -EINTR) { reason = "capture_error"; result = 1; break; }
+#ifdef LIE_RW_FUNCTION_HOOK
+        /* NO_WAKEUP records need explicit consumption even on epoll timeout. */
+        if (ring_buffer__consume(rb) < 0) { reason = "capture_error"; result = 1; break; }
+#endif
     }
     if (stopped == SIGUSR1) reason = "requested";
     else if (stopped) { reason = "cancelled"; result = 1; }
@@ -340,6 +459,9 @@ int main(int argc, char **argv) {
     for (;;) {
         int n = ring_buffer__poll(rb, 10);
         if (n < 0 && n != -EINTR) { result = 1; break; }
+#ifdef LIE_RW_FUNCTION_HOOK
+        if (ring_buffer__consume(rb) < 0) { result = 1; break; }
+#endif
         if (bpf_map_lookup_elem(count_fd, &zero, &total)) { result = 1; break; }
         uint32_t tid = 0;
         errno = 0;
@@ -352,6 +474,17 @@ int main(int argc, char **argv) {
         }
     }
 cleanup:
+    /* Sample return-instance exhaustion and missed kprobe hits after drain and
+     * before closing the link FD. A matching program recursion count alone
+     * cannot establish that the kernel invoked every return probe. */
+#ifdef LIE_RW_FUNCTION_HOOK
+    for (unsigned i=2; i<4; ++i)
+        hook_after[i-2]=hook_sample(links[i],i,link_info[i].id,program_ids[i]);
+    if (!hooks_complete(hook_before,hook_after)) {
+        if (!result) reason="hook_observation_incomplete";
+        result=1;
+    }
+#endif
     /* Closing every owned link prevents attachment persistence on all exits. */
     bool detached = true;
     for (size_t i = 4; i > 0; --i)
@@ -385,6 +518,11 @@ cleanup:
         total.rejected_device,total.rejected_root,total.rejected_empty,total.rejected_range,total.entry_errors,
         program_stats_ok ? "true" : "false",recursion_misses);
     print_program_samples(program_after);
+    fprintf(stderr, ",\"read_boundary\":\"%s\"", READ_BOUNDARY);
+    fprintf(stderr, ",\"wakeup_boundary\":\"%s\"", WAKEUP_BOUNDARY);
+#ifdef LIE_RW_FUNCTION_HOOK
+    print_hook_samples(hook_after);
+#endif
     fputs("}\n", stderr);
     ring_buffer__free(rb);
     bpf_object__close(obj);

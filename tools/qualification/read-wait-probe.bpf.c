@@ -16,9 +16,20 @@ struct btrfs_root { struct btrfs_key root_key; } CORE;
 struct btrfs_inode { struct btrfs_root *root; struct inode vfs_inode; } CORE;
 struct fdtable { unsigned int max_fds; struct file **fd; } CORE;
 struct files_struct { struct fdtable *fdt; } CORE;
-struct task_struct { struct files_struct *files; } CORE;
+struct task_struct { struct files_struct *files; int pid; } CORE;
 struct syscall_trace_enter { unsigned long args[4]; } CORE;
 struct syscall_trace_exit { long ret; } CORE;
+#ifdef LIE_RW_FUNCTION_HOOK
+/* The x86 syscall wrapper receives its userspace register frame in %rdi.
+ * CO-RE resolves both pt_regs layouts; no hard-coded register offset is used.
+ * ksys_pread64 is not the target: this kernel inlines it into the wrapper. */
+struct pt_regs { unsigned long di, dx, r10, ax; } CORE;
+/* A notification can invoke sched_wakeup while a kprobe owns the global
+ * tracing recursion guard. Poll the ring instead of observing our own wake. */
+#define RW_RING_FLAGS BPF_RB_NO_WAKEUP
+#else
+#define RW_RING_FLAGS 0
+#endif
 struct trace_event_raw_sched_switch { int prev_pid, next_pid; long prev_state; } CORE;
 struct trace_event_raw_sched_wakeup_template { int pid; } CORE;
 
@@ -67,8 +78,13 @@ static __always_inline struct lie_rw_counts *counts(void) {
 } while (0)
 #define REJECT(c, reason) do { INC(c, rejected_##reason); return 0; } while (0)
 
+#ifdef LIE_RW_FUNCTION_HOOK
+SEC("kprobe/__x64_sys_pread64")
+int read_enter(struct pt_regs *ctx) {
+#else
 SEC("tracepoint/syscalls/sys_enter_pread64")
 int read_enter(struct syscall_trace_enter *ctx) {
+#endif
     __u32 zero = 0;
     const volatile struct lie_rw_config *cfg = bpf_map_lookup_elem(&configuration, &zero);
     struct lie_rw_counts *c = counts();
@@ -90,9 +106,18 @@ int read_enter(struct syscall_trace_enter *ctx) {
     ++f->depth;
     if (!cfg->accept_new) REJECT(c, stopping);
     unsigned long fd = 0, arg_count = 0, offset = 0;
+#ifdef LIE_RW_FUNCTION_HOOK
+    unsigned long pointer = 0;
+    READ_ENTRY(c, pointer, ctx->di);
+    struct pt_regs *args = (void *)pointer;
+    READ_ENTRY(c, fd, args->di);
+    READ_ENTRY(c, arg_count, args->dx);
+    READ_ENTRY(c, offset, args->r10);
+#else
     READ_ENTRY(c, fd, ctx->args[0]);
     READ_ENTRY(c, arg_count, ctx->args[2]);
     READ_ENTRY(c, offset, ctx->args[3]);
+#endif
     struct task_struct *task = (void *)bpf_get_current_task();
     struct files_struct *files = 0;
     struct fdtable *fdt = 0;
@@ -145,8 +170,13 @@ int read_enter(struct syscall_trace_enter *ctx) {
     return 0;
 }
 
+#ifdef LIE_RW_FUNCTION_HOOK
+SEC("kretprobe/__x64_sys_pread64")
+int read_leave(struct pt_regs *ctx) {
+#else
 SEC("tracepoint/syscalls/sys_exit_pread64")
 int read_leave(struct syscall_trace_exit *ctx) {
+#endif
     struct lie_rw_counts *c = counts();
     if (!c) return 0;
     __u32 tid = (__u32)bpf_get_current_pid_tgid();
@@ -161,10 +191,14 @@ int read_leave(struct syscall_trace_exit *ctx) {
         e.end_ns = bpf_ktime_get_ns();
         e.exit_cpu = bpf_get_smp_processor_id();
         long result = 0;
+#ifdef LIE_RW_FUNCTION_HOOK
+        if (bpf_core_read(&result, sizeof(result), &ctx->ax)) INC(c, read_errors);
+#else
         if (bpf_core_read(&result, sizeof(result), &ctx->ret)) INC(c, read_errors);
+#endif
         e.result = (__s64)result;
         if (e.end_ns < e.start_ns) INC(c, clock_errors);
-        if (bpf_ringbuf_output(&events, &e, sizeof(e), 0)) INC(c, lost);
+        if (bpf_ringbuf_output(&events, &e, sizeof(e), RW_RING_FLAGS)) INC(c, lost);
         INC(c, completed);
         f->selected_depth = 0;
     }
@@ -196,15 +230,15 @@ static __always_inline void scheduling(void *ctx, __u32 tid, __u32 kind,
         long bytes = bpf_get_stack(ctx, out->addresses, sizeof(out->addresses), 0);
         if (bytes <= 0 || bytes > (long)sizeof(out->addresses) || bytes % (long)sizeof(__u64)) {
             INC(c,stack_errors);
-            bpf_ringbuf_discard(out,0);
+            bpf_ringbuf_discard(out,RW_RING_FLAGS);
             return;
         }
         out->event.stack_depth = bytes / sizeof(__u64);
-        bpf_ringbuf_submit(out,0);
+        bpf_ringbuf_submit(out,RW_RING_FLAGS);
         return;
     } else if (kind == LIE_RW_SWITCH_IN) INC(c,switch_in_events);
     else INC(c,wakes);
-    if (bpf_ringbuf_output(&events,&e,sizeof(e),0)) INC(c,lost);
+    if (bpf_ringbuf_output(&events,&e,sizeof(e),RW_RING_FLAGS)) INC(c,lost);
 }
 
 SEC("tracepoint/sched/sched_switch")
@@ -222,12 +256,24 @@ int read_switch(struct trace_event_raw_sched_switch *ctx) {
     return 0;
 }
 
+#ifdef LIE_RW_FUNCTION_HOOK
+/* Raw wakeup has a per-program recursion guard. A normal perf tracepoint
+ * shares the kprobe guard and loses unrelated interrupt-context wakeups. */
+SEC("raw_tp/sched_wakeup")
+int read_wakeup(struct bpf_raw_tracepoint_args *ctx) {
+#else
 SEC("tracepoint/sched/sched_wakeup")
 int read_wakeup(struct trace_event_raw_sched_wakeup_template *ctx) {
+#endif
     struct lie_rw_counts *c = counts();
     if (!c) return 0;
     int pid = 0;
+#ifdef LIE_RW_FUNCTION_HOOK
+    struct task_struct *task = (void *)ctx->args[0];
+    READ(c, pid, task->pid);
+#else
     READ(c, pid, ctx->pid);
+#endif
     scheduling(ctx,(__u32)pid,LIE_RW_WAKEUP,bpf_ktime_get_ns(),0,c);
     return 0;
 }

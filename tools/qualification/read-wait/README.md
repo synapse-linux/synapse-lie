@@ -22,7 +22,7 @@ and the non-root UID/GID. The helper opens only FD-owned links/maps, drops root
 before readiness and drains in-flight calls before closing links. SIGUSR1 asks
 it to stop accepting new reads and drain. No maps or tracefs settings persist.
 
-The actual `pread64` entry/exit tracepoints delimit reads. Raw scheduler edges
+By default the actual `pread64` entry/exit tracepoints delimit reads. Raw scheduler edges
 are paired offline and intersected with each read interval to derive scheduled
 CPU and off-CPU time. Observer preemption outside the recorded read interval
 remains counted separately; it is never added to an earlier read-end timestamp.
@@ -138,3 +138,36 @@ calls and failed model reviews remain, kernel symbols are still a separate
 attribution limitation, and neither a model performance gain nor complete
 model coverage is established by R288.
 [Exact R288 source, products, checks and closure](../../../docs/development/validation/qwen-read-wait-accounting-2026-10-24.json).
+
+R290 binds that observer to the original model and verifies all eight native
+output witnesses, but fails observer completeness: 1,507 skipped program
+invocations and seven undrained selected reads. Its failed capture and all28
+hashes remain retained. Exact installed-kernel disassembly locates the
+preemptible syscall tracepoint and its per-CPU recursion guard. No model
+algorithm or numerical kernel failed this diagnostic.
+
+`-DLIE_RW_FUNCTION_HOOK=ON` selects the separately qualified x86-64 boundary:
+the actual `__x64_sys_pread64` entry/return, with CO-RE register arguments.
+The installed wrapper inlines the read body; its unused `ksys_pread64` sibling
+is not a substitute. Both owned links must expose matching program/function
+identities and unchanged missed-hit/return-instance counters. Program-recursion
+counters and full independent user/kernel call association remain mandatory.
+
+This mode also uses a raw `sched_wakeup` callback with a per-program guard,
+checking its exact task-pointer BTF signature before attachment. It retains
+the existing switch tracepoint/state encoding. Ring records use `NO_WAKEUP`
+and explicit periodic consumption, avoiding collector wake notifications.
+R291 r1/r2 record every parallel read but fail on1,952/158 missed wakeup
+invocations respectively; neither failed capture is promoted. The raw wakeup
+path in r3 passes all five captures and zero missed/error/loss counters. Its
+32-reader fixture executes8,192 reads per worker, matches262,147 concurrent
+and3 single-reader calls independently, and retains three empty negative
+controls with expected exit1. All34 collected hashes and external retirement
+pass. Twenty CTests pass across both attachment modes and sanitizer builds;
+legacy v3/v4 captures replay exactly and failed R290 remains rejected.
+
+R291 qualifies private CPU files only. Original-model association and causal
+completion/residency attribution remain required. No observer enters the normal
+product or throughput benchmark, and no performance gain follows from these
+instrument tests.
+[Source, products, complete private qualification and failures](../../../docs/development/validation/qwen-read-wait-function-2026-10-24.json).

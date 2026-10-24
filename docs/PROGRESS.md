@@ -1,5 +1,48 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R291 complete private read/wakeup qualification
+
+The actual syscall-function observer plus raw wakeup callback passes five
+private CPU captures. All262,150 selected reads independently match full user
+identity/time brackets; program and kernel-hook missed counters stay unchanged,
+and no recorder errors/loss are observed. Three wrong-device/root/TGID controls
+remain empty with expected exit1. All34 hashes, exact offline replay and two
+external process/group/program/link retirement scans pass; model registry stays
+unchanged. Twenty CTests pass across function/tracepoint and sanitizer builds.
+
+R291 r1/r2 remain failed with1,952/158 skipped wakeup invocations. Exact installed
+kernel/BTF evidence guided the callback change; strict coverage gates were not
+relaxed. R285/R290 failed model reviews remain intact. Normal product, numerical
+precision and defaults are unchanged. Next bind this privately qualified
+observer to the existing original-model executable, then close the actual
+read-completion/history cause and remedy admission. R02 and overall targets
+remain open; MTP stays paused.
+[Qualification, source identities and retained failures](development/validation/qwen-read-wait-function-2026-10-24.json).
+
+## 2026-10-24 — R290 model passes; stricter observer exposes lost invocations
+
+All eight original Qwen Q2 PP2048/TG128 C1 AR frontiers through16K complete
+with exit0 and exact native output witnesses. The actual row worker, its
+pthread_create binding, all79 parent link inputs and whole GPU module verify.
+The collector exits1; the frozen full review does not run. All28 collected
+hashes and independent external process/group/BPF retirement pass.
+
+Counters expose485 skipped read-entry and1022 skipped read-exit invocations,
+with zero scheduler-program misses. Their scope precedes target filters.
+Seven selected frames remain unclosed and46,544 nested-entry errors explain
+why zero ring-buffer loss alone cannot establish observation completeness.
+The original failed capture remains rejected; native read/decode wrappers have
+no errors, but their instrumented durations are not a throughput comparison.
+
+Same-boot kernel disassembly identifies the faultable, preemptible syscall
+tracepoint path and its per-CPU guard. Raw syscall/fentry paths also retain
+per-CPU guards. The actual syscall wrapper inlines the read body, so attaching
+to the separate ksys_pread64 sibling would miss this path. A bounded private
+function-hook alternative is being qualified with additional missed-hit and
+return-instance checks. No numerical/product default changes; R02, later256K
+admission and overall PP/AR targets remain open. MTP remains paused.
+[All8 rows, exact failure and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-MODEL16K.md).
+
 ## 2026-10-24 — Obsolete refactoring executables pruned
 
 Owner-requested cleanup removes 5,009 old linked ELF products from 608

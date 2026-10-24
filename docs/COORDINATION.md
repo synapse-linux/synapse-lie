@@ -1,5 +1,95 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R291 r3 private qualification complete and externally retired
+
+The frozen r3 plan below completes all five private CPU captures with exit0.
+All262,150 target calls independently match; strict loss/recursion/kernel-hook
+gates pass. All34 collected hashes and offline replay pass. Two external scans
+find no owned process/group/program/link or KFD client; boot and registry remain
+unchanged at R290 release `c111ca3b…`. No model/GPU work or future reservation.
+The r1/r2 failures remain retained and the entries below are historical.
+
+## 2026-10-24 — R291 r3 private raw-wakeup qualification frozen
+
+Only `lie-read-wait-function-private-20261024-r291-r3`, plan SHA256
+`86cbd77dd21fd8fe5cde18398ff4a15c51a1953903f43fc0f476e7b376305542`.
+The five bounded CPU-only captures retain the same files, workload, limits,
+miss counters and full independent call association. Only wakeup attachment
+changes to the raw callback with a per-program guard; actual task-pointer BTF
+signature is checked before attachment. Syscall function and switch boundaries
+stay as r2. All 20 local CTests and legacy replays pass, including sanitizers.
+Fresh boot/BTF/registry/KFD/thermal gates repeat before stage; no model/GPU,
+host tuning, remote build, foreign cleanup or future grant.
+
+R291 r2 still failed with 158 skipped wakeup invocations despite all 262,147
+selected reads completing. No missed syscall hook or other observer error was
+recorded. All 20 collected hashes and two external owned process/group/BPF
+retirement scans pass; registry unchanged. No attachment or job remains.
+
+## 2026-10-24 — R291 r2 private qualification frozen after r1 observer failure
+
+Only `lie-read-wait-function-private-20261024-r291-r2`, plan SHA256
+`4c66bc62c5a1125e06cbbf33defa899a8f1aac66485c6941e74aa9db8902dfe6`.
+Same five CPU-only private-file captures and bounds as r1. The only observer
+change disables ring-buffer wakeup notifications and consumes the ring every
+20 ms, preventing collector notifications from recursively invoking the wakeup
+probe. Both missed-hook and program-recursion gates remain strict. The frozen
+local normal/sanitizer checks and legacy replays pass. Fresh boot/registry/BTF,
+KFD and temperature gates repeat before stage; the model registry must remain
+at R290 release `c111ca3b…`. No model/GPU access or future grant.
+
+R291 r1 completed single-reader qualification and recorded all 262,147 parallel
+reads, but failed the strict observer gate with 1,952 skipped wakeup invocations.
+The remaining negative controls did not run. Its failure and all 20 collected
+hashes are retained; two external owned-process/program/link scans are empty,
+KFD is empty, and the registry is unchanged. No r1 job or attachment remains.
+
+## 2026-10-24 — R291 private CPU syscall-function qualification frozen
+
+Only `lie-read-wait-function-private-20261024-r291-r1`, plan SHA256
+`cd1bf8ee7ab094cae7486fcfc1fc2ff9a11a4a67773ced3905bc15027171160b`.
+Five bounded captures on two new private 1 MiB files: single reader, 32 readers
+with 8,192 reads each, and wrong-device/root/TGID controls. The new observer
+uses the actual x86 syscall function, explicit kernel-hook missed-hit counters
+and the unchanged program-recursion/identity gates. Collector <=60s,
+whole <=360s, CPU <=100 C. No model/GPU access, remote build, host tuning or
+foreign cleanup. Source, compiled CPU/sanitizer checks and all stage hashes
+are frozen; live boot/registry/BTF/KFD checks repeat before stage.
+The latest model predecessor is R290 release `c111ca3b…`; the registry must
+remain unchanged. The standing owner five-FD waiver remains explicit. This
+private instrument qualification is not a model-window admission or future grant.
+
+## 2026-10-24 — R290 model completed; observer failed and window retired
+
+All eight original-model frontiers and native output witnesses pass with exit0.
+The observer exits1 with 1,507 pre-filter skipped BPF invocations and seven
+selected frames without completion; full frozen review did not run. The failed
+trace remains unqualified. All28 collected hashes and two external owned
+process/group/BPF scans pass; KFD is empty, model/boot unchanged.
+Strong `2ebc58660cbc2657d0997fa8222a427ebe60a9862640bec6e80fe3d844739e36`;
+release `c111ca3b595a7ff7829d50dd5451aada1f58384ae8f2c7455aac8f31af08dcff`
+at `2026-10-24T04:35:36.670314Z`. No owned GPU job or future reservation remains.
+The frozen entry below is historical. [Failure and separate native audit](development/validation/qwen-read-wait-model-failure-2026-10-24.json).
+
+## 2026-10-24 — R290 v4 model coverage diagnostic frozen
+
+Only `lie-q2-read-wait-model16k-20261024-r290`, plan SHA256
+`482b4bbe5c1d29be467950158e5f93746a974f70e63584518b154c11edb9d791`.
+One original Qwen Q2 PP2048/TG128 C1 AR walk at 2K steps through16K,
+capacity262273, with the privately qualified v4 observer and full row-read
+identity wrapper. The exact row-reader worker and its pthread_create caller
+are verified independently; all79 parent link inputs and GPU module reverify.
+Two masked preflights, collection/review, owned strong closure and external
+process/BPF retirement apply. Model<=600s, whole<=1200s, CPU<=100 C.
+
+Fresh read-only boot/registry/KFD/model/BTF/library/memory checks match R287
+strong `df3d08ff…` and release `564223a7…`; they repeat before stage. Standing
+owner authorization and waivers remain `leases=[]`, `owner-waived-five-fds`.
+No waived lock claim, remote build, installation, model mutation, host tuning,
+foreign cleanup or future reservation. MTP remains paused. This diagnoses
+coverage at the old6K/10K failures; it is not a throughput comparison and
+does not replace R285's failed reviews.
+
 ## 2026-10-24 — R289 saved-data symbol attribution; no model admission
 
 Only installed kernel metadata is read from `.157` on the existing R285 boot.

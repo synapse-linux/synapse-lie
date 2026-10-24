@@ -47,9 +47,41 @@ def v4_accounting(ready, final):
     if (not unsigned(final.get('program_recursion_misses')) or
             final['program_recursion_misses'] != delta or delta):
         raise ValueError('program observation incomplete: recursion misses')
-    return dict(entries=final['entries'], outcomes={k: final[k] for k in OUTCOMES},
+    hook = ready.get('read_boundary', 'syscall-tracepoint')
+    if hook not in ('syscall-tracepoint', 'x86_64-syscall-function') or final.get('read_boundary', 'syscall-tracepoint') != hook:
+        raise ValueError('unknown or mismatched read boundary')
+    wakeup = ready.get('wakeup_boundary', 'sched-wakeup-tracepoint')
+    if (wakeup not in ('sched-wakeup-tracepoint', 'raw-sched-wakeup') or
+            final.get('wakeup_boundary', 'sched-wakeup-tracepoint') != wakeup or
+            (wakeup == 'raw-sched-wakeup' and hook != 'x86_64-syscall-function')):
+        raise ValueError('unknown or mismatched wakeup boundary')
+    if hook == 'x86_64-syscall-function':
+        links = ready.get('link_ids')
+        before_hook, after_hook = ready.get('hook_stats'), final.get('hook_stats')
+        if (not isinstance(links, list) or len(links) != 4 or len(set(links)) != 4 or
+                any(type(i) is not int or not 0 < i < 2**32 for i in links) or
+                not isinstance(before_hook, list) or not isinstance(after_hook, list) or
+                len(before_hook) != 2 or len(after_hook) != 2):
+            raise ValueError('missing syscall hook accounting')
+        for index, (a, b) in enumerate(zip(before_hook, after_hook), 2):
+            if (not isinstance(a, dict) or not isinstance(b, dict) or
+                    any(s.get('name') != PROGRAMS[index] or s.get('link_id') != links[index] or
+                        s.get('program_id') != ids[index] or s.get('valid') is not True or
+                        not unsigned(s.get('missed')) for s in (a, b)) or a['missed'] != b['missed']):
+                raise ValueError('incomplete syscall hook accounting')
+    elif 'hook_stats' in ready or 'hook_stats' in final:
+        raise ValueError('unexpected syscall hook accounting')
+    result = dict(entries=final['entries'], outcomes={k: final[k] for k in OUTCOMES},
                 program_recursion_misses=delta,
                 program_counter_scope='All invocations before target filters; not target-read attribution')
+    if 'read_boundary' in ready:
+        result['read_boundary'] = hook
+    if 'wakeup_boundary' in ready:
+        result['wakeup_boundary'] = wakeup
+    if hook == 'x86_64-syscall-function':
+        result['kernel_hook_misses'] = 0
+        result['hook_counter_scope'] = 'Owned links from before acceptance through stopped, drained capture'
+    return result
 
 
 def union_ns(intervals):

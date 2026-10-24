@@ -129,6 +129,41 @@ class ReadWaitV4(ReadWait):
             with self.assertRaisesRegex(ValueError,'identity'):self.decode()
             self.events[index][key]=old
 
+    def test_function_hook_misses_and_identity(self):
+        self.lifecycle[0]['link_ids'] = [81,82,83,84]
+        stats = [dict(name=rw.PROGRAMS[i], link_id=81+i, program_id=71+i,
+                      valid=True, missed=3) for i in (2,3)]
+        for stage in self.lifecycle:
+            stage.update(read_boundary='x86_64-syscall-function', hook_stats=copy.deepcopy(stats),
+                         wakeup_boundary='raw-sched-wakeup')
+        self.decode()
+        original = copy.deepcopy(self.lifecycle)
+        variants = []
+        for field, value in [('valid',False),('missed',4),('missed',2),('missed',True),
+                             ('link_id',82),('program_id',71),('name','read_switch')]:
+            bad=copy.deepcopy(original);bad[-1]['hook_stats'][0][field]=value;variants.append(bad)
+        for field, value in [('hook_stats',[]),('hook_stats',None),('read_boundary','syscall-tracepoint'),
+                             ('read_boundary','auto'),('wakeup_boundary','auto'),
+                             ('wakeup_boundary','sched-wakeup-tracepoint')]:
+            bad=copy.deepcopy(original);bad[-1][field]=value;variants.append(bad)
+        bad=copy.deepcopy(original);del bad[0]['hook_stats'];variants.append(bad)
+        bad=copy.deepcopy(original);del bad[0]['link_ids'];variants.append(bad)
+        bad=copy.deepcopy(original);bad[0]['link_ids'][2]=81;variants.append(bad)
+        for life in variants:
+            self.lifecycle=life
+            with self.assertRaises(ValueError):self.decode()
+        self.lifecycle=original
+
+    def test_tracepoint_rejects_function_counters(self):
+        for stage in self.lifecycle:
+            stage['read_boundary']='syscall-tracepoint'
+        self.decode()
+        self.lifecycle[-1]['hook_stats']=[]
+        with self.assertRaisesRegex(ValueError,'unexpected syscall hook'):self.decode()
+        del self.lifecycle[-1]['hook_stats']
+        for stage in self.lifecycle:stage['wakeup_boundary']='raw-sched-wakeup'
+        with self.assertRaisesRegex(ValueError,'wakeup boundary'):self.decode()
+
     def test_all_entry_rejections_are_accounted(self):
         f=self.lifecycle[-1]
         for key in rw.OUTCOMES[1:-1]:

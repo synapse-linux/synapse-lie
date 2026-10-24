@@ -1,0 +1,120 @@
+{
+  "schema": "synapse-lie.read-wait-model-binding.v1",
+  "run": "lie-q2-read-wait-model16k-20261024-r290",
+  "plan_sha256": "482b4bbe5c1d29be467950158e5f93746a974f70e63584518b154c11edb9d791",
+  "status": "Static binding and scope checks passed. R290 model completed; collector failed and full observer coverage is not qualified.",
+  "binding_review": {
+    "passed": true,
+    "binary": "build/q2-read-wait-observed-r290-r2/synapse-lie-bench-observed",
+    "binary_sha256": "6981b4ecac433a3af22cb02ef18d71e4e577b21aafd62475d479d7421146a556",
+    "build_receipt_sha256": "56f44cf70ec31dbcc9063b606e8c84cec351b91cb0f3084bc0f3fe5a5c216a60",
+    "actual_worker": {
+      "file": "row_reader.c",
+      "name": "run",
+      "address": 3194848,
+      "bytes": 1273
+    },
+    "creation_function": {
+      "file": "",
+      "name": "lie_row_reader_create",
+      "address": 3197616,
+      "bytes": 1986
+    },
+    "pthread_create_worker_argument_verified": true,
+    "worker_required_wrappers": [
+      "__wrap_lie_weight_decode_f32",
+      "__wrap_pread"
+    ],
+    "rejected_same_name_functions": [
+      {
+        "file": "http_curve.c",
+        "name": "run",
+        "address": 505291,
+        "bytes": 235,
+        "rejected_as_row_worker": true
+      },
+      {
+        "file": "http_bench.c",
+        "name": "run",
+        "address": 524044,
+        "bytes": 2838,
+        "rejected_as_row_worker": true
+      },
+      {
+        "file": "weight_upload.c",
+        "name": "run",
+        "address": 3469988,
+        "bytes": 916,
+        "rejected_as_row_worker": true
+      }
+    ],
+    "original_link_inputs_rehashed": 79,
+    "numerical_module_identical": true,
+    "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+    "evidence_sha256": {
+      "row-worker-exact.isa": "46d8b84a7d4f8e3d61ec70a3391927d96f6c950c53d003ee5c988fc59486a619",
+      "row-reader-create-exact.isa": "1f22c7c9d3c6de3c42b9b4d3d5b898ac36df14559759fb8ce6889d48bcd091a3"
+    },
+    "supersedes": "Initial build receipt concatenated all same-name run functions; this independent audit qualifies only row_reader.c run and its pthread_create caller.",
+    "evidence_level": "Static binding of the actual worker pointer; no model execution or dynamic observer coverage claim.",
+    "GPU_used": false,
+    "model_inference": false,
+    "performance_assessed": false
+  },
+  "scope_fixture": {
+    "passed": true,
+    "GPU_used": false,
+    "model_access": false,
+    "historical_8_output_vectors_passed": true,
+    "rejected_model_controls": 13,
+    "association_boundary_controls": 5,
+    "owned_gate_child_exit": 7,
+    "unchanged_owned_keeper_functions": [
+      "precheck",
+      "thermal",
+      "run_command",
+      "owned_kfd_snapshot",
+      "retire_group",
+      "event",
+      "group_members"
+    ],
+    "new_original_model_processes": 0
+  },
+  "binary": "build/q2-read-wait-observed-r290-r2/synapse-lie-bench-observed",
+  "binary_sha256": "6981b4ecac433a3af22cb02ef18d71e4e577b21aafd62475d479d7421146a556",
+  "parent_binary_sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+  "C17_observer_sources": {
+    "tools/qualification/row-dependency-probe.c": "def57758b4f652b59cd58d05264591de1cd175807402454e959a76665bf0ffb2",
+    "tools/qualification/row-service-probe.c": "f594d0ae127213fac29f7614cb86207b04ec7150fa83b75e226dcb2405fa3f9d"
+  },
+  "dependency_errno_preservation_retained": true,
+  "qualified_private_observer_receipt_sha256": "7d5f485aaf14526622103056e577ffa138d88872e17beb448d227291519f7283",
+  "retained_failures": [
+    "Initial dependency source hash guard stopped before compilation; current R264 errno fix is retained.",
+    "Initial local scope fixture assumed context instead of the canonical walk_point fields; corrected fixture uses eight validated frontiers."
+  ],
+  "reused_numerical_objects": true,
+  "new_full_build": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "CPU_limit_C": 100,
+  "model_commands": 1,
+  "frontiers": 8,
+  "chunk": 2048,
+  "TG": 128,
+  "mode": "ar",
+  "capacity": 262273,
+  "MTP_optimization_paused": true,
+  "performance_assessed": false,
+  "normal_product_changed": false,
+  "artifact_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/build-receipt.json": "56f44cf70ec31dbcc9063b606e8c84cec351b91cb0f3084bc0f3fe5a5c216a60",
+    "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/binding-review.json": "ceb6ad5e56e3f5cc05cbee763de886da3b573cd10c739a0696b523ec5ae12422",
+    "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/scope-fixture.json": "e4856fb8e602977cbcc2c5a060f91fd4054d0bb0f79a695765a8546c483c9cdd",
+    "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/scope-initial-failure.json": "85e7c71ea83a1947e31f9b7350239a090e3c9fcba1865077a0307d4c11d5734c",
+    "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/window-plan.json": "482b4bbe5c1d29be467950158e5f93746a974f70e63584518b154c11edb9d791",
+    "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/audit-binding.py": "7f9645f16dc063c74505e51d7ceaa7739a4ca28c18937c1dd1bc24d349476233",
+    "evidence/q2-ar-prefill-recovery-20261019/r290-read-wait-model16k/freeze-live.json": "7dbf8d1c5134a36ee2558fea3adbdcde953fd58dc7995f14ec51b4ddc0ed035d"
+  },
+  "actual_result": "qwen-read-wait-model-failure-2026-10-24.json"
+}

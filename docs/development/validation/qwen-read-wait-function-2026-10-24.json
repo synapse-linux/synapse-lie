@@ -1,0 +1,614 @@
+{
+  "GPU_used": false,
+  "actual_private_execution": {
+    "GPU_used": false,
+    "actual_exit_code": 0,
+    "argv": [
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=10s",
+      "360s",
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-read-wait-function-private-20261024-r291-r3/fixture.py",
+      "--directory",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-read-wait-function-private-20261024-r291-r3"
+    ],
+    "elapsed_seconds": 18.291287243977422,
+    "keeper_identity": {
+      "group": 49970,
+      "pid": 49973,
+      "start": 21968015
+    },
+    "model_access": false
+  },
+  "captures": [
+    {
+      "actual_exit_code": 0,
+      "entry_accounting": {
+        "entries": 6,
+        "hook_counter_scope": "Owned links from before acceptance through stopped, drained capture",
+        "kernel_hook_misses": 0,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 0,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 1,
+          "rejected_range": 2,
+          "rejected_root": 0,
+          "rejected_stopping": 0,
+          "selected": 3
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0,
+        "read_boundary": "x86_64-syscall-function",
+        "wakeup_boundary": "raw-sched-wakeup"
+      },
+      "exact_replay": true,
+      "independent_identity_matches": 3,
+      "label": "target",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 3,
+      "threads": 1,
+      "waits": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "entry_accounting": {
+        "entries": 262150,
+        "hook_counter_scope": "Owned links from before acceptance through stopped, drained capture",
+        "kernel_hook_misses": 0,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 0,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 1,
+          "rejected_range": 2,
+          "rejected_root": 0,
+          "rejected_stopping": 0,
+          "selected": 262147
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0,
+        "read_boundary": "x86_64-syscall-function",
+        "wakeup_boundary": "raw-sched-wakeup"
+      },
+      "exact_replay": true,
+      "independent_identity_matches": 262147,
+      "label": "parallel",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 262147,
+      "threads": 33,
+      "waits": 161770
+    },
+    {
+      "actual_exit_code": 1,
+      "entry_accounting": {
+        "entries": 6,
+        "hook_counter_scope": "Owned links from before acceptance through stopped, drained capture",
+        "kernel_hook_misses": 0,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 5,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 1,
+          "rejected_range": 0,
+          "rejected_root": 0,
+          "rejected_stopping": 0,
+          "selected": 0
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0,
+        "read_boundary": "x86_64-syscall-function",
+        "wakeup_boundary": "raw-sched-wakeup"
+      },
+      "expected_negative": true,
+      "label": "wrong-device",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 0
+    },
+    {
+      "actual_exit_code": 1,
+      "entry_accounting": {
+        "entries": 6,
+        "hook_counter_scope": "Owned links from before acceptance through stopped, drained capture",
+        "kernel_hook_misses": 0,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 0,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 1,
+          "rejected_range": 0,
+          "rejected_root": 5,
+          "rejected_stopping": 0,
+          "selected": 0
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0,
+        "read_boundary": "x86_64-syscall-function",
+        "wakeup_boundary": "raw-sched-wakeup"
+      },
+      "expected_negative": true,
+      "label": "wrong-root",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 0
+    },
+    {
+      "actual_exit_code": 1,
+      "entry_accounting": {
+        "entries": 0,
+        "hook_counter_scope": "Owned links from before acceptance through stopped, drained capture",
+        "kernel_hook_misses": 0,
+        "outcomes": {
+          "entry_errors": 0,
+          "rejected_device": 0,
+          "rejected_empty": 0,
+          "rejected_fd": 0,
+          "rejected_file": 0,
+          "rejected_inode": 0,
+          "rejected_range": 0,
+          "rejected_root": 0,
+          "rejected_stopping": 0,
+          "selected": 0
+        },
+        "program_counter_scope": "All invocations before target filters; not target-read attribution",
+        "program_recursion_misses": 0,
+        "read_boundary": "x86_64-syscall-function",
+        "wakeup_boundary": "raw-sched-wakeup"
+      },
+      "expected_negative": true,
+      "label": "wrong-tgid",
+      "program_statistics_available_after_privilege_drop": true,
+      "selected": 0
+    }
+  ],
+  "external_verification": {
+    "GPU_used": false,
+    "boot_matches": true,
+    "inventory": {
+      "execution.json": "dd0037e409aab43e27af3bb88431c15387c74f31ff20773880f703147b28f60d",
+      "fixture-result.json": "b78ab7b544db94736ed9bee46c137249617d578b2d84f4d570d514ca90f75c94",
+      "fixture.py": "a952e692d798fab987ed16ffcad2ef427ea5051ea9f942dec36d317b232e6f8c",
+      "fixture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixture.stdout": "c97d6c543da0687e9164a1445e0bc1952a893ee2b2bd77de46b3a2ed740ab112",
+      "parallel-association.json": "f9499edc900b6449eb8d14bc1a771f14c58cab5497d3bfd088518bb28237e99a",
+      "parallel-config.json": "412249ddc9ad4926a888ebfd12d59993d73c7636bb23471d8fb4e02213aa858e",
+      "parallel-lifecycle.json": "b64667be92ab9c75e28345ac46bddc00d56caf3372a414cad541b36e6cc90890",
+      "parallel-review.json": "b370a8cc91167a9235e6feeab1435a8d409bed4bab7fab7e0d595d7aad39ae69",
+      "parallel.capture": "02e0d304fb0892e4fbbea5896092556209e6af4f1f9f075077e727c7fc662548",
+      "parallel.log": "1f0900774bf509f3ee592231f875fd160aadcd7a77b88c75bc2b38d225affc93",
+      "plan.json": "86cbd77dd21fd8fe5cde18398ff4a15c51a1953903f43fc0f476e7b376305542",
+      "private-common.py": "aa84a92b8c38c6cbfe27a31baa653bbec963c09491520938775d11cc29542bee",
+      "read-wait-capture": "5740e67f12bd2e683e921e3f98671036ea6222d6b7a7121214a02078d9d863c9",
+      "read-wait-decode.py": "407efdbe0e008fb1714ce8934b2d274d753475dd96fb80f6f604fd55af70708c",
+      "read-wait-probe.bpf.o": "46514e75a6f15ad3e418a5bfe76b5d5c3ba0e6cd2ed2b09f18bee956805cfdd7",
+      "target-association.json": "0dd1d024e8bf0874c96bff02fb6966f9bcc9d0493b3b182a261b72c765dfdfdc",
+      "target-config.json": "412249ddc9ad4926a888ebfd12d59993d73c7636bb23471d8fb4e02213aa858e",
+      "target-lifecycle.json": "8f1a47098bca37cb2c8a158287a02dd5203db269a33863098788a3dbe765e3a4",
+      "target-review.json": "81d28af60ca2cd6f80d7aac8dd92887ad5197d543f4aab6c034936a8d368c843",
+      "target.capture": "1d82c05171ced91e51e6606330c735fe3721be5b97e46be5a631f0a550f2e01d",
+      "target.log": "65ae2139bc7a828e553889b3c219496d4be0ebe7fe03617fc5bd2d58f59893a6",
+      "wrong-device-config.json": "7bb6ea05d1274e31a549cab5a257cfbd31eb5458817776648d8dcf930ef68e53",
+      "wrong-device-lifecycle.json": "53bf1cee40c35456a891aa9ab24f7f420b8c1ef46be6a309e11c8cf9904e65ce",
+      "wrong-device.capture": "dab788d20ad0aaf1406de2af961358ad69e9e2065148c4b3dffed5b5270e3707",
+      "wrong-device.log": "462199a439341e2cd87c62c1bcf06de5c606b344a915e7ad0a76a6d31bd30924",
+      "wrong-root-config.json": "3fb012e8a39cf219025116ca2ee182650b58a7ef55afb9652cb05a05a10432a7",
+      "wrong-root-lifecycle.json": "dbe915482b28cfee5294773086c58dc1c148047b17483a0d902acdf4002aff32",
+      "wrong-root.capture": "dab788d20ad0aaf1406de2af961358ad69e9e2065148c4b3dffed5b5270e3707",
+      "wrong-root.log": "5bb7b0d8ace53d849b221085bacb611bc185434dcabd1bb486fb3b5f475c1a57",
+      "wrong-tgid-config.json": "2b9325d3dba13aad41edc9096c40fa9dbef03bc030b2e8569c7f84f03d1042cc",
+      "wrong-tgid-lifecycle.json": "260fa6e4634ec5ec071ca7d937a28e8ea74ec1b65f089cfe7238c99015f44db2",
+      "wrong-tgid.capture": "dab788d20ad0aaf1406de2af961358ad69e9e2065148c4b3dffed5b5270e3707",
+      "wrong-tgid.log": "105df703f16a7b7ccec54768bf46f3012510797718d34ec7fa6f98b00406560a"
+    },
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_hashes_verified": 34,
+    "model_access": false,
+    "owned_identities": [
+      {
+        "group": 49976,
+        "pid": 49976,
+        "start": 21968023,
+        "state": "R"
+      },
+      {
+        "group": 49976,
+        "pid": 49978,
+        "start": 21968024,
+        "state": "S"
+      },
+      {
+        "group": 49983,
+        "pid": 49983,
+        "start": 21968046,
+        "state": "R"
+      },
+      {
+        "group": 49983,
+        "pid": 49985,
+        "start": 21968047,
+        "state": "S"
+      },
+      {
+        "group": 50025,
+        "pid": 50025,
+        "start": 21969574,
+        "state": "R"
+      },
+      {
+        "group": 50025,
+        "pid": 50027,
+        "start": 21969575,
+        "state": "S"
+      },
+      {
+        "group": 50031,
+        "pid": 50031,
+        "start": 21969597,
+        "state": "R"
+      },
+      {
+        "group": 50031,
+        "pid": 50033,
+        "start": 21969598,
+        "state": "S"
+      },
+      {
+        "group": 50037,
+        "pid": 50037,
+        "start": 21969618,
+        "state": "R"
+      },
+      {
+        "group": 50037,
+        "pid": 50039,
+        "start": 21969619,
+        "state": "S"
+      },
+      {
+        "group": 49970,
+        "pid": 49973,
+        "start": 21968015
+      }
+    ],
+    "owned_link_ids": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219
+    ],
+    "owned_program_ids": [
+      1029,
+      1030,
+      1028,
+      1027,
+      1039,
+      1040,
+      1038,
+      1037,
+      1049,
+      1050,
+      1048,
+      1047,
+      1059,
+      1060,
+      1058,
+      1057,
+      1069,
+      1070,
+      1068,
+      1067
+    ],
+    "passed": true,
+    "registry_unchanged": true,
+    "scans": [
+      {
+        "KFD": [],
+        "link": [],
+        "owned": [],
+        "prog": []
+      },
+      {
+        "KFD": [],
+        "link": [],
+        "owned": [],
+        "prog": []
+      }
+    ]
+  },
+  "future_grant": false,
+  "historical_R285_reviews_unchanged": true,
+  "historical_R290_review_unchanged": true,
+  "implementation": {
+    "completeness": "Unchanged strict program-recursion gate plus owned kprobe/kretprobe missed counters",
+    "limits": "Counters precede filters; no retrospective claim about which R285/R290 calls were missed",
+    "notifications": "NO_WAKEUP ring records and explicit periodic consume",
+    "switch": "Existing sched_switch tracepoint and state encoding unchanged",
+    "syscall": "Actual __x64_sys_pread64 entry/return, CO-RE register arguments",
+    "wakeup": "Raw sched_wakeup task-pointer callback, verified installed BTF signature"
+  },
+  "independent_identity_matches": 262150,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_checks": {
+    "CTest_passes": 20,
+    "build_modes": [
+      "function",
+      "function-sanitizer",
+      "tracepoint",
+      "tracepoint-sanitizer"
+    ],
+    "decoder_cases": 34,
+    "failed_R290_still_rejected": "incomplete capture or privilege drop",
+    "legacy_v3_v4_replays": [
+      {
+        "exact_replay": true,
+        "hashes": {
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/target-config.json": "47add6e8b906c456bcc28e75fb66f3cbb05961c2ec0ecdfc021abd62b35ae98f",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/target-lifecycle.json": "2233972d0d9b0ea020d9744e3eff00a52857006bc58313b0b03dea418d5e5463",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/target-review.json": "c72067ef7f0ad34473a3c927e399c6c14c1f709c8fe8cce20e1ad96bd51dfb0d",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/target.capture": "585b00e08ddd431a4e03147e485961a60c63c5cd534a8d462cd7b5ef2198b2f5"
+        },
+        "label": "target",
+        "reads": 3
+      },
+      {
+        "exact_replay": true,
+        "hashes": {
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/parallel-config.json": "47add6e8b906c456bcc28e75fb66f3cbb05961c2ec0ecdfc021abd62b35ae98f",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/parallel-lifecycle.json": "1e373cc3fefff30471f4a4e3fab73df36f027a85d0768934df344dfdfb7069c0",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/parallel-review.json": "a6acc285171120c7d5f986d6b078bf9589398b5d9f425699d55d8c07f98fddc7",
+          "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause/lie-read-wait-private-20261024-r283-r5/parallel.capture": "dcfb0b752351123570f45a5465eb7c399dea57eb59de3a731915fc7d7eb05eb2"
+        },
+        "label": "parallel",
+        "reads": 16387
+      },
+      {
+        "exact_replay": true,
+        "hashes": {
+          "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/target-config.json": "2e4d872f42abc03b679a055c008a1481f67eb3623b6c4be269912e6ff0055344",
+          "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/target-lifecycle.json": "2565cd4226060215a7feb4e95472f64b2103f0fe9f1d30f9248438affdb2ccb9",
+          "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/target-review.json": "3691689b9cb7403d6e4aa0be7f4dc0976ce5d12009d1a936e241d19313d1ee37",
+          "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/target.capture": "9cf39fa21ef8360e2773b91b2a7b6a3c35dc0947d2a9f03ccc15098fadcc98be"
+        },
+        "label": "v4-target",
+        "reads": 3
+      },
+      {
+        "exact_replay": true,
+        "hashes": {
+          "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/parallel-config.json": "2e4d872f42abc03b679a055c008a1481f67eb3623b6c4be269912e6ff0055344",
+          "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/parallel-lifecycle.json": "8b3f80b832d7946f6b1207f4cf9731ac12c585099658ff0db937f9a4e20ba7f2",
+          "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/parallel-review.json": "ebb75d2c6fa46a878059e32e7f75e5e8cb90fb9fc451f1976bcac93abbc68c91",
+          "evidence/q2-ar-prefill-recovery-20261019/r288-read-wait-accounting/lie-read-wait-private-20261024-r288-r1/parallel.capture": "0d8858ddcda8989954b02e92bb7920829d5991d8fb8b7a572863c9f20ba2989c"
+        },
+        "label": "v4-parallel",
+        "reads": 16387
+      }
+    ],
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LSan"
+    ],
+    "thermal": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/qualify-local.py",
+        "local-r4"
+      ],
+      "child_exit_code": 0,
+      "elapsed_s": 3.0291471109958366,
+      "exit_code": 0,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 59.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 84.0
+      },
+      "reason": null
+    }
+  },
+  "model_payload_access": false,
+  "next_required": [
+    "Actual original-model read association using the privately qualified observer",
+    "Separate upstream read completion/residency costs from overlapping reader-duration sums",
+    "Admit a bounded lossless remedy across phase/context/history through256K with ordinary AR/resource guards"
+  ],
+  "no_product_change": true,
+  "other_retained_failures": [
+    "initial-parser-test.json: misplaced test loop, corrected before qualification",
+    "local-r1: sandbox prevents LSan inspection; same sanitizer checks pass outside sandbox"
+  ],
+  "performance_claim": false,
+  "plan": {
+    "BTF_sha256": "073c5065c75a58291ee3c7cac6e5f3fcd7086e93cc50b67fadff27ab7d59d008",
+    "CPU_limit_C": 100,
+    "GPU_used": false,
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "bytes_per_file": 1048576,
+    "capture_max_events": 2000000,
+    "collector_seconds": 60,
+    "cookie": 29101,
+    "filemap_device": 34,
+    "future_grant": false,
+    "gid": 1000,
+    "kernel": "7.2.2-1-cachyos",
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "model_access": false,
+    "parallel_deadline_seconds": 50,
+    "parallel_iterations": 8192,
+    "predecessor_release_sha256": "c111ca3b595a7ff7829d50dd5451aada1f58384ae8f2c7455aac8f31af08dcff",
+    "read_boundary": "x86_64-syscall-function",
+    "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+    "registry_sha256": "130b357551c74b3b26611300a8fd7e305303afdc26b7436aea15496e33dc4393",
+    "ring_notification": "periodic-consume",
+    "root_id": 257,
+    "run_id": "lie-read-wait-function-private-20261024-r291-r3",
+    "scope": "CPU-only owned syscall-function observer qualification on two new O_EXCL 1MiB files. Five captures: single, 32 threads with 8192 exact 320-byte reads each, wrong-device/root/TGID controls. Only sched_wakeup uses its raw task-pointer callback with a per-program guard; its exact installed BTF signature is checked before attachment. The switch boundary is unchanged. Event buffers use NO_WAKEUP and explicit periodic consumption; observer-induced notifications are not enabled. Both original program-recursion and kernel-probe missed counters must remain unchanged; every target call matches independent userspace identity and time brackets. Target is the actual x86 syscall wrapper, not unused ksys_pread64. Root dropped before readiness; payloads checked in full; DONTNEED affects only these synthetic files. No model/GPU access, remote build/install/tuning, foreign signals/cleanup or future grant. Retire all owned probes/processes and preserve unchanged model registry",
+    "source_sha256": {
+      "tools/qualification/read-wait-capture.c": "e3246adf9b6335970d25bc145b705608280d457440b14b86c188c8d9ee32aebf",
+      "tools/qualification/read-wait-decode.py": "407efdbe0e008fb1714ce8934b2d274d753475dd96fb80f6f604fd55af70708c",
+      "tools/qualification/read-wait-private-fixture.py": "69244daba80d1bfc520e3d6f3cc03c318db18a3f898a08afe069384e4befd3a4",
+      "tools/qualification/read-wait-probe.bpf.c": "dbc333765c588f15805359afbce9ace757477768b6a0126328e0c8966fc95b1f",
+      "tools/qualification/read-wait-wire.h": "82b5dcc3e4d75282218e6c6d8049f7768d0c73fc652749644becee54a9205e1e",
+      "tools/qualification/read-wait/CMakeLists.txt": "e97b7f55fe2cec187b67cfe40e4724ed6cfc74a7f6e0f153c7231f0f460147ab",
+      "tools/qualification/row-service-probe.c": "f594d0ae127213fac29f7614cb86207b04ec7150fa83b75e226dcb2405fa3f9d",
+      "tools/qualification/row_service_records.py": "e7be11194d043a9e6563a06d07c277778e76e83d7e28444fb5c2dd751c2d8979",
+      "tools/qualification/test-read-wait.py": "9cba33fb1b13e025d358fbf8beaf76d9c0c2d1a9920b1b79761c09c9489958e4",
+      "tools/qualification/test-row-service-records.py": "75149c38c5f611a1d3e64690d84b05e00cf0d9b1c6a8ed8edbe241abe1ae9339"
+    },
+    "staged_sha256": {
+      "fixture.py": "a952e692d798fab987ed16ffcad2ef427ea5051ea9f942dec36d317b232e6f8c",
+      "private-common.py": "aa84a92b8c38c6cbfe27a31baa653bbec963c09491520938775d11cc29542bee",
+      "read-wait-capture": "5740e67f12bd2e683e921e3f98671036ea6222d6b7a7121214a02078d9d863c9",
+      "read-wait-decode.py": "407efdbe0e008fb1714ce8934b2d274d753475dd96fb80f6f604fd55af70708c",
+      "read-wait-probe.bpf.o": "46514e75a6f15ad3e418a5bfe76b5d5c3ba0e6cd2ed2b09f18bee956805cfdd7"
+    },
+    "uid": 1000,
+    "wakeup_boundary": "raw-sched-wakeup",
+    "whole_seconds": 360
+  },
+  "plan_sha256": "86cbd77dd21fd8fe5cde18398ff4a15c51a1953903f43fc0f476e7b376305542",
+  "product_sha256": {
+    "build/q2-read-wait-r291/normal/read-wait-capture": "5740e67f12bd2e683e921e3f98671036ea6222d6b7a7121214a02078d9d863c9",
+    "build/q2-read-wait-r291/normal/read-wait-probe.bpf.o": "46514e75a6f15ad3e418a5bfe76b5d5c3ba0e6cd2ed2b09f18bee956805cfdd7",
+    "build/q2-read-wait-r291/normal/row-service-fixture": "170ba0386b2e02aab50091f171f5992e220b27f13b81b1a88f08d384166a9537",
+    "build/q2-read-wait-r291/sanitizer/read-wait-capture": "84710bb179e4449d8402cb66271396fdf13d36db8050fc9759feaab1fde14bf8",
+    "build/q2-read-wait-r291/sanitizer/read-wait-probe.bpf.o": "be8e21e9f636c44d03485b1795eb0416d6a383daa30be6df727d90915ea2f9f0",
+    "build/q2-read-wait-r291/sanitizer/row-service-fixture": "acb9f2ead2deded83a8bf1cb779d412a0341f938b9bc816027cca440897be6b5",
+    "build/q2-read-wait-r291/tracepoint-sanitizer/read-wait-capture": "5f77d2f2a81464d692b4bf34d556d7ddb90cef15589b6b7783c45c73a36cc024",
+    "build/q2-read-wait-r291/tracepoint-sanitizer/read-wait-probe.bpf.o": "e3f392bb58a3d9745817951d54800f1c0a36165700b7885a895ae614d736a32b",
+    "build/q2-read-wait-r291/tracepoint-sanitizer/row-service-fixture": "1edbbc785aa0dd883d0ecc51c37a788a445021a485fffc4704055bcba13f5c9f",
+    "build/q2-read-wait-r291/tracepoint/read-wait-capture": "91aedb4edc10f4455bdb06f72723fc6777076b22b7c83d9515bb24371d3fa6d2",
+    "build/q2-read-wait-r291/tracepoint/read-wait-probe.bpf.o": "8fcdb2e7d2c82867d841e9b1a1f2fada21af65170a6098dd214646f6588d641f",
+    "build/q2-read-wait-r291/tracepoint/row-service-fixture": "db91e2e8c767538b92c9297e8960f2b203afea8423687639fddb1fab3495467e"
+  },
+  "read_only_kernel_signature_audit": {
+    "BTF_prototypes": {
+      "137381": [
+        "[137381] STRUCT 'task_struct' size=6144 vlen=269"
+      ],
+      "211": [
+        "[211] PTR '(anon)' type_id=137381"
+      ],
+      "6": [
+        "[6] PTR '(anon)' type_id=0"
+      ],
+      "7819": [
+        "[7819] PTR '(anon)' type_id=7820"
+      ],
+      "7820": [
+        "[7820] FUNC_PROTO '(anon)' ret_type_id=0 vlen=2",
+        "\t'(anon)' type_id=6",
+        "\t'(anon)' type_id=211"
+      ],
+      "87739": [
+        "[87739] TYPEDEF 'btf_trace_sched_wakeup' type_id=7819"
+      ],
+      "87740": [
+        "[87740] TYPEDEF 'btf_trace_sched_wakeup_new' type_id=7819"
+      ]
+    },
+    "BTF_sha256": "073c5065c75a58291ee3c7cac6e5f3fcd7086e93cc50b67fadff27ab7d59d008",
+    "boot": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "header_sha256": "0c8509562b24979e268bc63b9a4288053a051f7dbfa077e26bab15e7b9a9cecf",
+    "wakeup_definition": "DEFINE_EVENT(sched_wakeup_template, sched_wakeup,\n\t     TP_PROTO(struct task_struct *p),\n\t     TP_ARGS(p));\n\n/*\n * Tracepoint for waking up a new task:\n */\nDEFINE_EVENT(sched_wakeup_template, sched_wa",
+    "wakeup_template": "DECLARE_EVENT_CLASS(sched_wakeup_template,\n\n\tTP_PROTO(struct task_struct *p),\n\n\tTP_ARGS(__perf_task(p)),\n\n\tTP_STRUCT__entry(\n\t\t__array(\tchar,\tcomm,\tTASK_COMM_LEN\t)\n\t\t__field(\tpid_t,\tpid\t\t\t)\n\t\t__field(\tint,\tprio\t\t\t)\n\t\t__field(\tint,\ttarget_cpu\t\t)\n\t),\n\n\tTP_fast_assign(\n\t\tmemcpy(__entry->comm, p->comm, TASK_COMM_LEN);\n\t\t__entry->pid\t\t= p->pid;\n\t\t__entry->prio\t\t= p->prio; /* XXX SCHED_DEADLINE */\n\t\t__entry->target_cpu\t= task_cpu(p);\n\t),\n\n\tTP_printk(\"comm=%s pid=%d prio=%d target_cpu=%03d\",\n\t\t  __entry->comm, __entry->pid, __entry->prio,\n\t\t  __entry->target_cpu)\n);\n\n/*\n * Tracepoint called when waking a task; this tracepoint is guaranteed to be\n * called from the waking context.\n */\nDEFINE_EVENT(s"
+  },
+  "receipts_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r1/execution.json": "50c2e459194ffbe9aeff47d3ac730ef560f67bd61b4d0d16123fca7c468cf104",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r1/fixture-result.json": "0523030b74b1e376e2a553903b3af08e431d1778ec3ea2e88d6ace93479ea53f",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r1/parallel-lifecycle.json": "5824ab42a9ba32df7eeec60d477eee43bf67826c67b071e0827d33bf38038050",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r2/execution.json": "390dec9620de9d9168a01d47454ae94a3199808d35844f8b98a5bb0cde663d9b",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r2/fixture-result.json": "9bb2fee9a60733f926eae3e69adf2356941d32e6fcae7d5315cbfaf682344b0a",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r2/parallel-lifecycle.json": "7b7d95353bda210efe6c3ac71870aa5327e817c680b6b473c7eea2ce2003e147",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r3/execution.json": "dd0037e409aab43e27af3bb88431c15387c74f31ff20773880f703147b28f60d",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r3/fixture-result.json": "b78ab7b544db94736ed9bee46c137249617d578b2d84f4d570d514ca90f75c94",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/local-r4/result.json": "fe0219fa65800f2fe7df4c86768bd6ab469c924f7f466598281265b555004e4f",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/private-r1-external.json": "f29ddffeb3714877c9c4694561863bd0358daf3dd777f4e0c507e59f4b4ea145",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/private-r2-external.json": "c13cb0429c3511dd9b962b98fadb6736ef9bfe0ffa55204a3b1132ebdd965f64",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/private-r3-external.json": "3d1bf38847d6776667842f33f56a781c8c2cc4307e2f08babd3d1652efba4d6a",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/private-replay.json": "a8c401b4b12d596678f04a3a18484ca183c81ca77dbd19be1a0b259b40afb647",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/scheduler-kernel-audit.json": "9739066b7aa76e98272c7ad19daf5c40fae97835f31e6ab5b939142547485174",
+    "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/thermal-local-r4/result.json": "555265e79f1e48846dda24c930e9e4377bb7059df378ad6b0084ac59333114ad"
+  },
+  "retained_private_failures": [
+    {
+      "actual_exit_code": 1,
+      "collection_hashes_verified": 20,
+      "external_passed": true,
+      "fixture": "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r1/fixture-result.json",
+      "independent_parallel_review_completed": false,
+      "negative_controls_run": false,
+      "other_program_misses": 0,
+      "revision": 1,
+      "selected_reads": 262147,
+      "syscall_link_misses": 0,
+      "wakeup_program_misses": 1952
+    },
+    {
+      "actual_exit_code": 1,
+      "collection_hashes_verified": 20,
+      "external_passed": true,
+      "fixture": "evidence/q2-ar-prefill-recovery-20261019/r291-read-wait-function/lie-read-wait-function-private-20261024-r291-r2/fixture-result.json",
+      "independent_parallel_review_completed": false,
+      "negative_controls_run": false,
+      "other_program_misses": 0,
+      "revision": 2,
+      "selected_reads": 262147,
+      "syscall_link_misses": 0,
+      "wakeup_program_misses": 158
+    }
+  ],
+  "run_id": "lie-read-wait-function-private-20261024-r291-r3",
+  "schema": "synapse-lie.read-wait-function-qualification.v1",
+  "source_note": "Exact installed kernel disassembly and BTF are local evidence; upstream pages explain APIs, not installed-version identity.",
+  "source_sha256": {
+    "tools/qualification/read-wait-capture.c": "e3246adf9b6335970d25bc145b705608280d457440b14b86c188c8d9ee32aebf",
+    "tools/qualification/read-wait-decode.py": "407efdbe0e008fb1714ce8934b2d274d753475dd96fb80f6f604fd55af70708c",
+    "tools/qualification/read-wait-private-fixture.py": "69244daba80d1bfc520e3d6f3cc03c318db18a3f898a08afe069384e4befd3a4",
+    "tools/qualification/read-wait-probe.bpf.c": "dbc333765c588f15805359afbce9ace757477768b6a0126328e0c8966fc95b1f",
+    "tools/qualification/read-wait-wire.h": "82b5dcc3e4d75282218e6c6d8049f7768d0c73fc652749644becee54a9205e1e",
+    "tools/qualification/read-wait/CMakeLists.txt": "e97b7f55fe2cec187b67cfe40e4724ed6cfc74a7f6e0f153c7231f0f460147ab",
+    "tools/qualification/row-service-probe.c": "f594d0ae127213fac29f7614cb86207b04ec7150fa83b75e226dcb2405fa3f9d",
+    "tools/qualification/row_service_records.py": "e7be11194d043a9e6563a06d07c277778e76e83d7e28444fb5c2dd751c2d8979",
+    "tools/qualification/test-read-wait.py": "9cba33fb1b13e025d358fbf8beaf76d9c0c2d1a9920b1b79761c09c9489958e4",
+    "tools/qualification/test-row-service-records.py": "75149c38c5f611a1d3e64690d84b05e00cf0d9b1c6a8ed8edbe241abe1ae9339"
+  },
+  "sources": [
+    "https://docs.kernel.org/bpf/libbpf/program_types.html",
+    "https://raw.githubusercontent.com/torvalds/linux/master/kernel/trace/bpf_trace.c"
+  ],
+  "status": "Private CPU file qualification passed; original-model coverage still required"
+}
