@@ -1390,6 +1390,12 @@ keeps those two contexts incomplete. No full qualification is promoted.
 - [ ] Resolve the13-call capture discrepancy and obtain trustworthy symbols before claiming full model wait-attribution qualification.
 - [ ] Attribute the dominant pre-wakeup suspension to its upstream completion/residency mechanism; preserve initial I/O, compressed-page completion and reclaim as distinct hypotheses.
 
+The saved-data burst audit excludes service-boundary clipping for all13 calls.
+Their missing wrapper FD/offset/CPU identities prevent independent filter
+reconstruction; preserve this observation debt without changing inference or
+the failed reviews. The R287 remedy comparison proceeds without this observer.
+[CPU audit](validation/qwen-read-wait-missing-bursts-2026-10-24.json).
+
 At128K, all wrapper/syscall reads match and the core waits1520.558ms for
 PLE within3029.459ms instrumented prefill. Post-wakeup dispatch is small in
 the matched reader-duration sums; sums overlap across32 readers and are not

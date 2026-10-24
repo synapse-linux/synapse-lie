@@ -58,6 +58,9 @@ A separate strict saved-data replay also exits1:13 wrapper reads at6K/10K
 have no matching selected syscall. Both failures remain; zero recorder error
 counters do not establish complete model coverage. Separate partial analysis
 verifies62 full associations and retains the two incomplete contexts.
+The subsequent CPU-only burst audit excludes service-boundary clipping for
+all13 missing associations. Wrapper FD/offset/CPU identity was not recorded,
+so the capture cause and full qualification remain open; no review is waived.
 
 The same-run8K-to10K prefill increase681.618ms coincides with675.611ms more
 PLE row service and676.206ms more explicit core waiting. At128K, where every

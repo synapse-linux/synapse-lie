@@ -53,6 +53,15 @@ counters did not detect the13 wrapper/syscall discrepancies. That is why
 independent call correspondence remains necessary. The13 wrapper intervals
 sum3.331422ms; they are retained as unknown, not assigned invented stacks.
 
+A separate CPU audit places all13 intervals strictly inside their service
+frames: ten consecutive reads on one thread at6K, and three on another at10K.
+They are not clipped service-boundary records. The old wrapper stores neither
+FD/offset nor CPU identity, so these saved records cannot reconstruct each
+filter decision or identify the missing-capture cause. No record is recovered
+and neither failed review changes. Future observer work needs those identities
+and entry/filter/exit reason counters; it must not waive the discrepancy.
+[Saved burst audit](../../../../../development/validation/qwen-read-wait-missing-bursts-2026-10-24.json).
+
 At128K, the matched32-reader suspension sums are48734.314ms before an
 observed wakeup,24.543ms after it and1.077ms with unknown wakeup. These are
 overlapping thread-duration sums, not elapsed wall time. The measured
