@@ -12060,3 +12060,49 @@ release SHA256
 Two external owned-process/group scans empty, KFD empty, original model/boot
 unchanged and registry tail exact. Leases=[], no waived-lock claim or future
 grant. R320 local GPU-masked model integration does not constitute admission.
+
+## October24 — R321 current-original IQ2 BN64 model screen
+
+Frozen `lie-q2-iq2-narrow-model8k-20261024-r321`, plan SHA256
+`42585dddcadb9cb428bca68417c30f15cf15ed9e2eab7f5d0183b42aebe8c701`.
+R319 strong75f4edb2/release7924321f and current registry/model/KFD are verified
+read-only. R320 corrected shared bench/server model body/ABI/resources match
+R319 exactly; all1237 native functions/32modules and R310 direct-original ngram
+object/cold-owner links stay unchanged. First local product missed a compiler
+macro and failed ISA equality before admission; corrected product and explicit
+compile-time refusal are recorded, with no unqualified GPU run.
+
+Two separate2K/TG1 rocprof traces must prove48native BN64 calls become48new,
+unchanged other prefill/decode counts and geometries, exact physical/output IDs
+and actual HSA-loaded image bytes. Only then two fresh-process8K warmups and
+four unprofiled ABBA C1AR walks, PP2048/TG128/chunk2048/capacity262273/YaRN2/
+RAM0/liveOFF/SSD0, same original snapshots. All26 jobs/slow samples retained;
+profiles are not throughput. Full original physical/native128-ID witnesses,
+zero backing copies and source/cache inventory are mandatory. No normal default
+promotion; long-context128K/256K and task-quality gates remain separate.
+
+41 CPU rejecting scope/command/output/trace/image/stage controls, complete
+14-member actual stage roundtrip and two GPU-masked executable preflights pass.
+Fresh live boot/registry/release/KFD/model/source/memory/thermal gates repeat
+before stage. Eight bounded commands<=240s, whole<=2400s, CPU100C; first failure
+stops. Owned groups, collection/hash/independent review/exact CPU replay,
+strong closure/release and independent external scans remain mandatory.
+Standing owner-waived-five-fds: leases=[], no lock acquisition/held/release/
+reacquisition claim. No remote build/install/tuning, model hash/mutation/copy,
+global cache flush, foreign cleanup, MTP optimization or future grant.
+
+### R321 actual completion/release
+
+All26 original-model jobs/frozen review0;148 artifact hashes, exact independent
+CPU replay and external retirement pass. Native128-ID vectors/physical prefixes,
+48newBN64 actual launches, unchanged other prefill/AR dispatch/geometry and HSA
+images match. Control/candidate PP1658.232/1648.445at2K and1517.414/1506.773at8K;
+all eight paired PP changes regress, BN64 stays OFF. No default promotion.
+Strong SHA256
+`f7f02ee7c1cb8c700296b98e1c6a4d99bedf88cf949dd11e3011092836494a27`;
+release SHA256
+`0905d9ee661a58510c7e9e243b445113542f4c38068090f14e62db62e3e4ccbd`.
+External two owned PID/start/group scans empty, KFD empty, ports free, original
+model/boot/source extents and empty payload-cache inventory unchanged, registry
+release exact. Leases=[], no acquisition/held/release/reacquisition lock claim.
+No owned GPU job/waiter remains, and no new admission or future grant follows.

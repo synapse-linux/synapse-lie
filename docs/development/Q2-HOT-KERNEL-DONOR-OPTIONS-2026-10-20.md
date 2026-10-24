@@ -1671,9 +1671,18 @@ the only active numerical work and normalR223 remains selected.
   sanitizer checks pass; corrected build matches R319 body/ABI/resources and
   retains all 1,237 native function occurrences. Initial missing compile flag
   and ISA refusal are preserved. No default is changed.
-- [ ] Verify actual original-model BN64 launches, physical/output IDs and
-  matched PP2048/TG128 corpus-walk throughput/AR guards on the current direct
-  original source. Positive component timings alone do not close P02.
+- [x] R321 verifies actual original-model BN64 launches, physical/output IDs,
+  HSA images and matched current-original PP2048/TG128 corpus walk through8K:
+  26jobs/148hashes/exact CPU replay/external closure pass. All eight adjacent
+  context/pair PP deltas regress, means -0.590/-0.654/-0.828/-0.701%at2/4/6/8K.
+  BN64 stays OFF. Target diagnostic84.399255->93.588980ms; per-kernel delta
+  closes. Reached grid-Y84..354 differs from uniform synthetic512; no resource
+  cause or general algorithm veto follows. Every slow/warm sample remains.
+  [Whole-model result and48-call ledger](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-MODEL8K.md).
+- [ ] Requalify retained positive wide/context IQ2 envelopes against the repaired
+  current-original cold owner before further admission. Current BN64 numerical
+  correctness and standalone gains do not support its normal model default;
+  broader P02 operand/fragment work remains open. No posthoc context cutoff.
 [BN64 component scope and every sample](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
 [Private narrow preparation](validation/qwen-iq2-narrow-commit-build-2026-10-23.json).
 

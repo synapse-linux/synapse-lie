@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Current-original BN64 model screen closes negative
+
+R321 completes both actual-launch traces, two full-process warmups and four
+ABBA2K..8K walks:26 jobs, frozen review0,148 hashes, exact independent CPU replay
+and external retirement pass. Forty-eight native narrow calls become48new;
+other prefill/decode counts and target geometries stay exact, native output128IDs
+agree and actual loaded HSA bytes match. No default changes.
+
+Control/candidate PP2K1658.232/1648.445(-0.590%),4K1558.732/1548.539(-0.654%),
+6K1536.634/1523.911(-0.828%),8K1517.414/1506.773(-0.701%). All eight adjacent
+context/pair PP deltas are negative, including the smaller changes: BN64 stays
+OFF. AR27.74..27.78 remains an unchanged-dispatch guard. The current native
+reference retains recovered short-prefill speed; the candidate adds no gain.
+
+The diagnostic target84.399255->93.588980ms adds9.189725ms; other kernels
+-2.470177ms, total+6.719548ms, with exact ledger closure. Reached grid-Y84..354
+is different from the uniform standalone fixture512. This explains an evidence
+scope mismatch, not a measured resource cause. Full48call geometry/timing and
+all24 unprofiled observations remain; no synthetic-to-model speedup claim.
+The repaired direct-original cold owner, original metadata and empty payload
+cache remain unchanged. .157 is released. Broader P02 and the retained wide
+variant's requalification on the current original source remain open.
+[Results, every sample and matched-call ledger](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-MODEL8K.md).
+
 ## 2026-10-24 — IQ2 BN64 component qualified; shared model comparison pending
 
 R319 completes the separately prepared BN64 original-IQ2 paired gate/up

@@ -272,9 +272,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       bench/server owner: ten host/sanitizer/source checks and corrected
       qualified body/ABI/resources pass; 1,237 native device bodies unchanged.
       Initial missing compiler definition was rejected before GPU work.
-    - [ ] Qualify reached BN64 launches, outputs and matched current-original
-      model PP2048/TG128/AR performance before any default admission. Broader
-      P02 operand/fragment work and long-context gates remain open.
+    - [x] R321 qualifies reached BN64 launches, outputs and matched current-
+      original PP2048/TG128/AR through8K:26jobs/148hashes/exact CPU replay/
+      external closure. All eight depth/pair PP changes regress, means
+      -0.590/-0.654/-0.828/-0.701%; BN64 stays OFF. Preserve the negative
+      result and standalone positive's narrower scope; no default promotion.
+    - [ ] Requalify retained wide/context IQ2 positives against the repaired
+      original cold owner. Broader P02 operand/fragment work and long-context
+      gates stay open; the short BN64 screen is not128K/256K qualification.
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
   - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
    81->79dynamic barriers at the selected K10240/BK256; original C17 gate,
