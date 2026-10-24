@@ -568,6 +568,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       legacy captures replay exactly. Live target qualification and the
       completion-path remedy remain open; no new proposal family or default.
       [Prepared observer and retained failures](validation/qwen-read-wakeup-preparation-2026-10-24.json).
+      R300live qualification and R301complete32K original-model association now
+      pass:510,369exactprefillreads,all16frontiers,zero lost hooks. Most wakeups
+      are scheduler-forwarded; direct compressed-read release is observed but
+      does not attribute all upstream latency. R303now qualifies one byte-exact
+      private PLEbacking (95.368GiB;69.044s copy,106.289s comparison,46.629s
+      independent hash), with original model and arithmetic unchanged. R304
+      screens same-binary OFF/ON through32K before a longer comparison. The
+      remedy/default checkbox stays open until actual matched recovery passes.
+      [Exact preparation and measured costs](validation/qwen-exact-row-backing-export-result-2026-10-24.json).
       R299 independently closes the exact-indexer full256K comparison inside
       P07:512 ABBA points,256 warmups and256 separate profile points;131 hashes
       and exact CPU replay pass. PP aggregate+0.509% has paired+2.844%/-1.902%,

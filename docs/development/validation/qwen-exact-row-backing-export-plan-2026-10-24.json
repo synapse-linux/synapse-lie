@@ -1,0 +1,95 @@
+{
+  "GPU_used": false,
+  "MTP_optimization_paused": true,
+  "authorization": "Standing owner authorization to resolve the post8K decline and use .157 for necessary tests. Exact original range is read twice and byte-compared with one new O_EXCL derivative; separate complete destination hash. Original-five-FD/GLM-off waivers persist. Fresh live metadata/KFD/registry/thermal/disk guards and automatic owned retirement remain.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "cpu_limit_mc": 100000,
+  "elements": 160,
+  "encoding": "BF16",
+  "export_seconds": 2100,
+  "full_model_hash": false,
+  "future_grant": false,
+  "host_qualification_sha256": "946b16075e51dbce2bba85ccc8497e485038ce123cd130330396f877068ea6a5",
+  "hypothesis": "Test an exact private PLE backing with unencoded filesystem extents to isolate the measured page-read service cost; scheduler-dispatched wake stacks do not establish decompression as the entire cause.",
+  "label": "lie-q2-exact-row-backing-export-20261024-r303",
+  "launcher_sha256": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "export.py": "tools/qualification/row-backing/export.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r303-exact-row-backing-export/review.py"
+  },
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_forward": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "no_foreign_cleanup": true,
+  "no_host_tuning": true,
+  "no_install": true,
+  "no_remote_build": true,
+  "original_table_range_hash_explicit": true,
+  "ports": [],
+  "preparation_contract": {
+    "future_benchmark_token_addresses_not_used": true,
+    "no_NOCOW": true,
+    "original_flags_or_mount_policy_changed": false,
+    "original_range_read_bytes": 204800983040,
+    "partial_failure_file_retained": true,
+    "precision_and_order_identical": true,
+    "private_bytes_written": 102400491520,
+    "private_empty_file_NOCOMP_only": true,
+    "private_full_verification_reads": 2,
+    "source_cache_advice": false
+  },
+  "previous_registry_event": {
+    "at": "2026-10-24T11:25:28.005038+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-read-wakeup-model32k-20261024-r301",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-read-wakeup-model32k-20261024-r301/release.json",
+    "receipt_sha256": "04b29e18a205c50bd0e4bd48ae1df585226175a6d3ad320f5123f98dcb373b4e",
+    "strong_closure_sha256": "7a396b4749da5136deeb15962a71f171f973b7d9e851c16ce2b5bb3f9b7bc5af"
+  },
+  "previous_registry_sha256": "a6e472bef0019cae16cec13d6c0b05755d1d2aa744eceb46dbeca701b546cca8",
+  "private_export_test_sha256": "6e071214dc2dfaa2b6d2158b8da9b4a646edfb3bc4e903233dcb22e87ac97b02",
+  "read_wakeup_diagnostic_sha256": "a5b5d56c90d848bc0a6327242b212b60d4fdbe1d08d515a7167b227383861d3f",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "review_seconds": 800,
+  "runner_source_sha256": "4408a1f5ce51f7929d1548e0e804a0cef53ea2b122f3f87534a0746df8d216d6",
+  "runtime_min_memory_available_kib": 16777216,
+  "schema": "synapse-lie.exact-row-backing-export.v1",
+  "scope_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r303-exact-row-backing-export/collect.py": "b3275985195f458c281573105412619c5c56b674daf3be131bb855f7bc20b6b7",
+    "evidence/q2-ar-prefill-recovery-20261019/r303-exact-row-backing-export/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r303-exact-row-backing-export/external-check.py": "a3cee5f7a49e9108795fd55405856d12ddb952456e90602516af841ee4c74dec",
+    "evidence/q2-ar-prefill-recovery-20261019/r303-exact-row-backing-export/freeze-plan.py": "83fb3cb93007ecf40dba29ecc5ef9692f56200d4ba4e5286e26778dc4d12c8b3",
+    "evidence/q2-ar-prefill-recovery-20261019/r303-exact-row-backing-export/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r303-exact-row-backing-export/review.py": "5bc9a5fea4350c68acfec46dc1639da175fa62cac77070057d29a11d277b60c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r303-exact-row-backing-export/window-runner.py": "4408a1f5ce51f7929d1548e0e804a0cef53ea2b122f3f87534a0746df8d216d6"
+  },
+  "source_commit": "15ff356f694d873293efbcccfa3d7765ad7c8067",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "staged_sha256": {
+    "export.py": "5448e0a8a3d0c61412e46a416326d93d328a904721063cb71224f8bb61aa8a7a",
+    "review.py": "5bc9a5fea4350c68acfec46dc1639da175fa62cac77070057d29a11d277b60c8"
+  },
+  "table_bytes": 102400491520,
+  "table_offset": 44806635520,
+  "table_rows": 320001536,
+  "whole_seconds": 3000
+}

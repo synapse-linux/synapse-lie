@@ -1,5 +1,69 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+
+## 2026-10-24 — R303 exact backing qualifies; R304 matched32K screen frozen
+
+The private102,400,491,520-byte table is fully byte-equal to the original range.
+Two source reads, full destination comparison and an independent complete hash
+agree (`f90a8563...`);1,905allocated extents cover the file without encoding.
+Copy69.044s, comparison106.289s, independent backing hash46.629s;95.368GiB
+additional disk space. No model/GPU inference, original mutation, global cache
+flush, mount/clock/fan tuning or numerical change. Fourteen evidence hashes and
+external retirement pass; strongb122bee8/released6bb7aa1.
+[Preparation cost and exact receipts](development/validation/qwen-exact-row-backing-export-result-2026-10-24.json).
+
+R304 is the short matched performance screen: same captured executable OFF/ON,
+two whole-process warmups then ABBA, all16frontiers2K..32K with PP2048/TG128,
+C1AR, capacity262273/YARN2, RAM0/liveOFF/SSD0 and exact carried-prefix snapshots.
+The shared C17reader/cache/workers/decoder and complete GPUmodule are unchanged.
+Only the cold file binding differs; the inherited read-only descriptor goes to
+both arms.31negative checker/scope controls and full six-case CPUfixture pass.
+Two local draft guard-edit failures were detected before freeze and are retained.
+No performance result or default promotion is implied; R02 remains OPEN.
+
+
+## 2026-10-24 — R301 read wait reproduced; exact backing intervention prepared
+
+R301 finishes one original-model32K diagnostic: all16 frontiers,34 hashes,
+510,369 prefill read identities and an independent chronological replay pass.
+Reader service is961–1173ms; exposed consumer wait944–1157ms. Every frontier
+is retained. Almost all summed reader off-CPU time waits for locked folios;
+most wake stacks show remote scheduler dispatch, and78 events directly show
+`folio_unlock -> end_bbio_data_read -> end_bbio_compressed_read`. The scheduler
+stacks cannot identify the upstream I/O origin. No claim assigns the entire
+latency to decompression, or treats instrumented times as normal throughput.
+Strong7a396b47/release04b29e18 and external retirement pass.
+[Full wake-path report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAKEUP-MODEL32K.md).
+
+R302 prepares a cold C17 binding to a separately byte-verified PLE backing:
+19normal plus19ASan/UBSan tests and6private export/refusal/corruption tests pass.
+An initial fixture double-collected an already joined ticket; its exit8 remains
+retained. Only the fixture changed. Production reader and all numerical kernels
+remain identical. R303 freezes one CPU-only preparation: copy exactly the
+102,400,491,520-byte original PLE range into one new O_EXCL file, with private
+NOCOMP only; complete byte comparison, hashes and unencoded FIEMAP coverage.
+Original file/mount flags and numerical precision remain unchanged. Preparation
+bytes/time/space are explicit. This is a controlled delivery hypothesis, not a
+fix or performance admission. The R02 remedy remains OPEN pending matched runs.
+[Frozen export](development/validation/qwen-exact-row-backing-export-plan-2026-10-24.json).
+
+## 2026-10-24 — R300 live wakeup observer qualified; R301 model scope frozen
+
+Two new private1MiB files qualify the same v5 observer on `.157`: single and
+32-reader positive captures pass, three wrong device/root/TGID controls reject,
+and262,150 complete wrapper identities replay independently. All34 artifacts
+rehash; two external process/group/program/link scans are empty, KFD is empty
+and registry unchanged. No GPU/model payload was used. The original collector
+exit1 is retained: its local path variable was overwritten by code text.
+External-only recovery verifies the existing archive without rerunning a fixture.
+[Private qualification and failure receipt](development/validation/qwen-read-wakeup-private-target-2026-10-24.json).
+
+R301 freezes one unchanged original-model diagnostic through32K to identify
+actual wakeup paths around the8K transition. It retains every frontier/read,
+exact installed-image ranges, ambiguous wake sets and the original output
+witnesses. No performance remedy or causal completion result is claimed yet.
+[Frozen model diagnostic](development/validation/qwen-read-wakeup-model32k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R299 complete indexer comparison; read-service priority remains
 
 All eight commands and frozen review exit0;131 artifact hashes, exact CPU replay

@@ -37,6 +37,13 @@ both paired aggregates positive; 124 of 128 depths improve. At 256K PP is
 candidate has substantial 2K/4K losses, retained with every other sample.
 The complete envelope is measured; history/AR interference assessment and
 normal admission remain open. The selected product above is unchanged.
+A [complete wakeup diagnostic through32K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAKEUP-MODEL32K.md)
+now reproduces roughly one second of exposed row-read service, with510,369
+exact prefill read associations. Most wakeups are scheduler-forwarded; observed
+compressed-read completion stacks do not attribute all latency to decompression.
+A byte-identical private backing is being qualified as a delivery experiment.
+The long-context regression is still open; numerical precision remains unchanged.
+
 The [private read observer](tools/qualification/read-wait/README.md) now also
 qualifies [255,240 actual prefill read associations through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-QUALIFIED16K.md),
 with zero missed hooks or records. This fast execution does not reproduce the
@@ -47,8 +54,12 @@ matching kernel build/BTF identities and explicit symbol bounds; upstream
 completion and the historical capture gaps remain open. The historical slow
 capture and the new fast execution remain distinct diagnostic evidence.
 The [private wakeup-stack extension](tools/qualification/read-wait/README.md)
-passes CPU/sanitizer and historical replay checks. Target attachment and
-upstream completion attribution remain pending; it changes no product default.
+passes CPU/sanitizer and historical replay checks, plus [live private-file
+qualification](docs/development/validation/qwen-read-wakeup-private-target-2026-10-24.json):
+262,150 independently associated reads and all34 hashes pass. The original
+collection-path error remains retained with successful external-only recovery.
+One original-model32K diagnostic is frozen; upstream model completion attribution
+and its remedy remain pending. No product default changes.
 
 The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
 completes 512 points, unchanged independent review/replay, 84 verified hashes

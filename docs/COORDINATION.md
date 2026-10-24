@@ -1,5 +1,57 @@
 # DS4 / synapse-lie coordination
 
+
+## 2026-10-24 — R304 one exact-backing32K ABBA comparison
+
+Frozen plan SHA256 `6063c6f036d108c7c5ceff47b46869ad7b27d228829cdee711dff68127acb922`,
+run `lie-q2-exact-row-backing-model32k-20261024-r304`. R303 strongb122bee8/
+released6bb7aa1 and external check pass. Same saved executable OFF/ON; the
+private verified102.4GBbacking is the sole cold-binding difference. Two full
+process warmups plus fourABBA original-QwenQ2 C1AR corpus walks2K..32K,
+PP2048/chunk2048/TG128/capacity262273/YARN2/RAM0/liveOFF/SSD0, noMTP. No
+profile/hot hooks, model mutation, remote build/install, global cache flush,
+foreign cleanup or future grant. All16frontiers and slow samples are retained.
+Fresh boot/registry/KFD/model/backing metadata/resource/thermal gates precede
+stage. Limits600s per command,4200s whole,CPU100C. Exact collection/review,
+owned strong retirement,release and external checks follow. Standing original-
+five-FD/GLM-off waivers remain leases=[]; no waived lock claims.
+
+
+## 2026-10-24 — R303 exact private PLE export frozen, no GPU inference
+
+Run `lie-q2-exact-row-backing-export-20261024-r303`, frozen SHA256
+`b0be3e11b6d39c858848a50817155fce9b592bed3ac3a08c02ab4e214aa2d56b`.
+Only original range [44806635520,147207127040) is read and copied into a new
+owned `ple-exact.bin`; source is read-only. Complete byte equality, independent
+full backing hash and full unencoded FIEMAP coverage are required. No precision
+conversion, model forward, GPU/client, remote build/install, mount policy change,
+source-cache advice, foreign cleanup or future grant. Only the new empty file's
+NOCOMP flag changes, preserving CoW/checksums. Failure artifacts remain retained.
+
+R301 strong7a396b47/release04b29e18 and two external empty scans are verified.
+Fresh registry/boot/KFD/model metadata/disk/memory checks repeat before stage.
+Export<=2100s, review<=800s, whole<=3000s, CPU<=100C. The standing original-FD
+and GLM-off waivers remain explicit: leases=[], no lock claim. Owned retirement,
+strong/release and external verification are mandatory. No later model window
+is admitted by this CPU preparation.
+
+## 2026-10-24 — R301 one original-model wakeup diagnostic frozen
+
+Plan `422f77ff0504e7b43b55cea2b8ad64a3d9766d32ecf719a3b9a4d6455c263498` binds one normal-reader original-Qwen Q2 process, all16frontiers
+2K..32K with PP2048/chunk2048/TG128/C1AR, capacity262273 and MTPoff. The
+qualified v5 observer records exact read identities and complete wake stacks;
+no numerical module, reader policy, filesystem setting or model byte changes.
+R300 live private qualification and independent262,150-read replay pass;
+its original collection-path error and successful external-only recovery are
+retained, with no fixture rerun. R299 strong/release remains the predecessor.
+
+Fresh boot/BTF/model/registry/KFD/resource checks precede stage. One900s command,
+1800s whole window, CPU100C, exact output witnesses and zero capture-loss gates.
+Owned process/group/BPF closure, immutable collection and external check follow.
+The standing original-five-FD waiver is explicit; no waived locks are claimed.
+No future grant or throughput comparison is inferred.
+[Frozen scope](development/validation/qwen-read-wakeup-model32k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R300 private CPU wakeup qualification frozen
 
 R299 is externally retired: strong
