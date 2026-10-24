@@ -1204,6 +1204,19 @@ broader proposal families:
   R02 service-aware readers, dominant P01 dense paths and P07 long attention
   remain separate existing priorities; no family is closed by this slice.
 
+R324 prepares a separate normalized-row ownership experiment over the selected
+MoE-to-next-injection fusion. The current R322 profile attributes83.213280ms
+to46 actual parent calls. Even streams retain rounded F32 values in registers;
+odd streams still publish through LDS. The locally compiled private candidate
+uses20992 versus41472 LDS bytes,91 versus92 VGPR, zero scratch and the same
+four barriers, but3059 versus2889 static instructions. All21 native HC bodies
+remain exact, and six focused CPU checks pass including sanitizers, full
+coordinate/tail mapping and rejecting reviewer controls. Numerical GPU gates,
+changed-input graph/module binding, component timing and any model admission
+remain pending after R323. This is a data-delivery hypothesis, not an occupancy
+or speed result.
+[Private preparation and remaining gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN-PREPARATION.md).
+
 R222 closes the full128K comparison above. The complete HC target reduces
 10.844884to9.786310s across64separate TG1depths(-9.761%), and all64per-depth
 kernel-delta ledgers close. Large unprofiled PP means are confounded by process/

@@ -1,0 +1,99 @@
+<!-- SPDX-License-Identifier: MIT -->
+# HC normalized-row register delivery preparation — October 24
+
+R324 prepares one private P05 data-delivery experiment while the already
+admitted R323 full256K comparison runs. It executes CPU checks and GPU-masked
+local compilation only. The candidate has not run on the GPU, is not selected
+by the model and has no performance or task-quality result.
+
+The retained R322 current-parent PP2048/TG1 trace records 46
+`HcMoeHalfNextInjectKernel` calls taking 83.213280 ms, 6.7134% of prefill kernel
+time. The complete HC role is 321.647079 ms, 25.950%. These are short-context
+profile costs, separately from unprofiled TG128 throughput. Existing native
+expert-combine/normalization/next-injection fusion is the comparator; reducing
+launch count is not this experiment's mechanism.
+
+## One delivery axis
+
+The native fused kernel materializes 10240 normalized F32 values in LDS after
+retiring the initial 2560-value MoE row. The candidate keeps streams 0 and 2
+in the existing per-thread `v[]` registers and publishes only streams 1 and 3
+to LDS. It preserves the expert FMA chains, residual writes, sum-of-squares
+tree, scales, separate normalization rounding boundaries, F16 publication,
+four-stream dot order, wave reduction and ascending final wave fold.
+
+In particular, the two existing values remain distinct:
+
+```text
+half_input = residual * round_F32(scale * gamma)
+next_input = round_F32(residual * scale) * gamma
+```
+
+For 256 threads, hidden2560 and four streams, the producer owns vector
+`chunk * 256 + thread`. The three injection parts consume dimension
+`4 * (part * 256 + thread)`. The mapping is:
+
+```text
+stream0 -> v[part]
+stream1 -> LDS[dimension]
+stream2 -> v[part + 5]
+stream3 -> LDS[2560 + dimension]
+```
+
+The final part's threads128..255 carry zeros. All four original block barriers
+remain, including the barrier retiring MoE reads before storage reuse, normalized
+row publication and final partial reduction. Exact in-place injection follows
+the existing C17 borrowed-span validator; partial overlap remains rejected.
+
+The logical normalized-row LDS publication and consumer traffic halve from
+40960 to20480 bytes each per token. This is a logical LDS budget, not measured
+DRAM traffic. Register lifetime and the compiled instruction stream can offset
+the saving.
+
+## Actual static and CPU evidence
+
+| gfx1151 kernel property | Selected native | Private candidate |
+| --- | ---: | ---: |
+| Static LDS bytes, including reductions | 41472 | 20992 |
+| VGPR metadata count | 92 | 91 |
+| SGPR metadata count | 38 | 38 |
+| Private segment bytes | 0 | 0 |
+| Static instructions | 2889 | 3059 |
+| Block barriers | 4 | 4 |
+
+LDS falls by20480 bytes; instruction count grows by170. Metadata does not
+establish achieved occupancy, a bandwidth limit or a speedup.
+
+The rebuilt ordinary HC module retains all21 current-product native function
+bodies and resource/argument metadata exactly. The private fixture retains its
+ten common native bodies exactly and adds one distinct kernel. All11 bodies
+and metadata are unchanged by the final executable link.
+
+Six focused CTests pass, including normal and ASan/UBSan/LSan ownership and
+binding fixtures. The independent permutation fixture checks all10240 scalar
+coordinates, all5120 unique odd-stream stores and128 tail threads, rejecting
+ten deliberately wrong stream2 mappings. The existing C17 validator rejects58
+invalid bindings. Reviewer fixtures reject changed graph scope, input seeds,
+timing protocol, missing records and jointly corrupted FP64 witnesses. The
+shared historical reviewer checks also pass. Local CPU peaks stay below98 C;
+GPU visibility is masked throughout.
+
+## Remaining qualification
+
+The built numerical program reuses the existing complete-output harness. Its
+private mode compares the selected fused one-kernel parent against the new
+one-kernel candidate. The prepared protocol requires96 full-array pairs,
+independent FP64 witnesses, two continuations, three changed-input graph
+replays, actual captured function identity, guarded inputs/outputs and all
+declared timing samples. After the measured work, the retained HSA image reader
+must bind the co-resident parent/candidate code image to the audited bytes.
+These are requirements, not completed GPU checks.
+
+The current shared model caller is `Executor::CombinePrepared` through
+`lie_hip_qwen_hc_moe_next_inject`. A successful component still needs a private
+shared-owner composition, actual launch proof and a matched original-model
+comparison before automatic admission. Decode, MTP, other geometries and the
+normal model selector remain outside this private fixture.
+
+Evidence: local `evidence/q2-ar-prefill-recovery-20261019/r324-hc-moe-register-even/`.
+[Source hashes, compiled images and preparation status](../../../../../development/validation/qwen-hc-moe-register-even-preparation-2026-10-24.json).

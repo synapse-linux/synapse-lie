@@ -27906,3 +27906,27 @@ totals; no isolated kernel-speed or256K/live/MTP/quality claim. 68hashes,
 frozen review/exact CPU replay/external closure pass. Broader P01/P02/P05/P07
 optimizations and targets remain open.
 [Current counts and latencies](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-KV-AUTO8K.md).
+
+
+## 2026-10-24 — P05 private HC register-even delivery preparation R324
+
+R324 prepares a distinct data-delivery candidate over the selected fused MoE
+normalization/next-injection kernel. Retained R322 profiling prices the actual
+parent at83.213280ms/46calls,6.7134%of PP2048 kernel time. The candidate keeps
+even streams in existing per-thread F32 registers and stores odd streams in
+LDS, retaining all arithmetic/half-conversion boundaries, alias validation,
+four barriers and dot/reduction order. Static LDS41472->20992bytes, VGPR92->91,
+zero scratch, but instructions2889->3059. No occupancy or speed claim follows.
+
+All21 native module bodies/resources remain exact; the private fixture's10
+common native bodies plus one candidate survive the final link identically.
+Six focused CTests pass, with ASan/UBSan/LSan, exhaustive10240-coordinate and
+128-tail ownership, ten wrong-map controls,58binding refusals and rejecting
+reviewer/FP64 controls. CPU-only masked builds/tests peak83.375C. The prepared
+GPU protocol requires96full-array pairs, independent FP64, three changed-input
+graphs with actual function binding, complete timings and captured HSA bytes.
+Those GPU gates and any shared-model composition remain pending. Current
+product selection and admitted R323 full256K workload stay unchanged; no
+second GPU window, future grant or family-wide completion is claimed.
+[Preparation and remaining work](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN-PREPARATION.md),
+[source/build evidence](development/validation/qwen-hc-moe-register-even-preparation-2026-10-24.json).

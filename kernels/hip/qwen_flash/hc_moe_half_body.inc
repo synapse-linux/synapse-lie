@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared native body; optional next-injection specialization.
+#if defined(LIE_HC_MOE_REGISTER_EVEN_PRIVATE) && !defined(LIE_HC_MOE_NEXT_INJECT)
+#error "Register-even delivery requires the next-injection contract"
+#endif
   constexpr std::uint32_t kStreams = 4;
   constexpr std::uint32_t kMaxChunks = 10;  // 4 x 2560 / 4 / kThreads
   __shared__ float shared[kStreams][kThreads / 32];
@@ -21,7 +24,13 @@
 #if defined(LIE_HC_MOE_NEXT_INJECT)
   // The existing norm-reduction barrier retires every read of the MoE row.
   // Reuse that storage for the full normalized row only after that barrier.
+#if defined(LIE_HC_MOE_REGISTER_EVEN_PRIVATE)
+  // Private hidden2560/256-thread experiment: only streams 1 and 3 need
+  // cross-thread delivery. Streams 0 and 2 retain their values in v[].
+  __shared__ __attribute__((aligned(16))) float moe[5120];
+#else
   __shared__ __attribute__((aligned(16))) float moe[10240];
+#endif
   __shared__ float next_partial[3][4][8];
 #else
   __shared__ __attribute__((aligned(16))) float moe[2560];
@@ -156,7 +165,17 @@
       ni = float4{__fmul_rn(ni.x,gm.x),__fmul_rn(ni.y,gm.y),
                   __fmul_rn(ni.z,gm.z),__fmul_rn(ni.w,gm.w)};
       asm("" : "+v"(ni.x), "+v"(ni.y), "+v"(ni.z), "+v"(ni.w));
+#if defined(LIE_HC_MOE_REGISTER_EVEN_PRIVATE)
+      if (s & 1u) {
+        const unsigned i = e - s * hidden;
+        *reinterpret_cast<float4*>(moe + lie_hmn_odd_offset(s, i)) = ni;
+      }
+      // Both original rounded values are already formed. Only the F32
+      // injection value survives here; the half publication still uses n.
+      v[c] = ni;
+#else
       *reinterpret_cast<float4*>(moe + e) = ni;
+#endif
 #else
       n = DeferredHcNormValue(v[c], sc, gm);
 #endif
@@ -178,10 +197,25 @@
   for (unsigned part = 0; part < 3; ++part) {
     const unsigned i = (part * kThreads + threadIdx.x) * 4;
     float4 norm[4];
+#if defined(LIE_HC_MOE_REGISTER_EVEN_PRIVATE)
+    if (i < hidden) {
+      // hidden/4 == 640: stream2 starts exactly five 256-thread chunks
+      // after stream0. Odd streams have a 128-thread ownership offset.
+      norm[0] = v[lie_hmn_even_chunk(0, part)];
+      norm[1] = Load4(moe + lie_hmn_odd_offset(1, i));
+      norm[2] = v[lie_hmn_even_chunk(2, part)];
+      norm[3] = Load4(moe + lie_hmn_odd_offset(3, i));
+    } else {
+#pragma unroll
+      for (unsigned s = 0; s < 4; ++s)
+        norm[s] = float4{0.0f, 0.0f, 0.0f, 0.0f};
+    }
+#else
 #pragma unroll
     for (unsigned s = 0; s < 4; ++s)
       norm[s] = i < hidden ? Load4(moe + s * hidden + i)
                           : float4{0.0f, 0.0f, 0.0f, 0.0f};
+#endif
 #pragma unroll
     for (unsigned o = 0; o < 4; ++o) {
       const float* w = next_inject_w + std::size_t(o) * hc_dim;

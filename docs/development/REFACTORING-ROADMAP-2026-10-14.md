@@ -459,6 +459,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       All26jobs/83hashes, exact CPU replay and external closure pass. Normal
      46fused/0native-inject/1native-final-combine launches; decode unchanged.
       [Delivery](validation/qwen-hc-moe-next-product-delivery-2026-10-21.json).
+    - [x] R324 prepares a distinct private normalized-row delivery comparison
+      over that selected fused parent. Even streams retain their F32 values
+      in registers; odd streams keep LDS. Six focused CPU tests pass including
+      ASan/UBSan/LSan, complete scalar-coordinate/tail mapping and negative
+      reviewer controls. All21 native HC bodies remain exact; the linked
+      private fixture has the identical audited11 bodies. LDS41472->20992,
+      VGPR92->91, zero scratch, four barriers, instructions2889->3059.
+      [Preparation](validation/qwen-hc-moe-register-even-preparation-2026-10-24.json).
+      - [ ] Actual GPU arrays/FP64, changed-input graphs, loaded-image binding
+        and complete-operator timing after the admitted R323 window releases.
+      - [ ] Shared model caller and matched model performance if the component
+        qualifies; private compilation is not model selection or admission.
     - [ ] Broader HC plan observability and projection/writeback scope; current
       typed HC handoff/static fingerprint and traces do not extend the live
       dense-only observer to every HC operator. Long-context/C2–C8/HTTP and

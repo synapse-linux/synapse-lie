@@ -1,0 +1,113 @@
+{
+  "state": "private_numerical_fixture_prepared_not_admitted",
+  "CPU_preparation_passed": true,
+  "source_base_commit": "c45669046bc2d7718224cac6b718cb301bff8fc5",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "1642b162e73dfe8fcf8963a7fa354aeafbb8dccd65ea679734ddfd9fd7b87eeb",
+    "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+    "tools/qualification/hc-moe-register-even-probe.h": "ad8126f37679f54b878d867b70fd5cf9e3dc4e6757993f84b60cbfa73b912b6e",
+    "tools/qualification/hc-moe-register-even-probe.hip": "d1549f0872052b0063bcae1f897ea0cadeaef655697c32ff1882410fa9d6f6f4",
+    "tools/qualification/hc-moe-register-even-gpu.cpp": "efe8d4eef4cc49dd139287ec9cc39059600d4d12ac785365978c440fa5c589ac",
+    "tools/qualification/hc-moe-next-gpu.cpp": "63cdeac498cfc01498dc0ecfbab249665a9db891cf4cef66bf123c1522c57c85",
+    "tools/qualification/review-hc-moe-register-even.py": "597d572993724e99c215d7a5159cf02499a27cf58c9d0da595ff5a4c7a94fcab",
+    "tools/qualification/test-hc-moe-register-even-map.c": "0d128718f2052fcee3d0567112c81d1075683becf0d26bca99cfa2fb240e8500",
+    "tools/qualification/test-hc-moe-register-even-review.py": "5f3a0318f812a614a84c20b6c8c3c5a8ffc434feaa24212b3bb0e9362308cff9",
+    "tools/qualification/hc_moe_register_even/CMakeLists.txt": "1db5f6cf92c6a2d7d3cba858117a3e10b729c0a5def8e92dd30c9ba902f46c59",
+    "tools/qualification/review-hc-moe-next.py": "bbef12738ebcc474358cda505d7624bba8a0c918bd8d4b124bed34ec5b221641",
+    "include/lie/qwen_hc_moe_next.h": "9f1d324532d92b4692320de7ee84b24864f75fed8c1c3fb2c0bfdb9570d43616",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "source_attribution": {
+    "run": "R322",
+    "phase": "prefill",
+    "PP": 2048,
+    "TG": 1,
+    "kernel": "HcMoeHalfNextInjectKernel",
+    "calls": 46,
+    "kernel_ms": 83.21328,
+    "share_percent": 6.713416591208585
+  },
+  "actual_model_caller": "Shared Qwen Executor::CombinePrepared through lie_hip_qwen_hc_moe_next_inject; private sibling has no model selector",
+  "candidate_axis": "normalized F32 row delivery: even streams in existing registers, odd streams in LDS",
+  "resources": {
+    "native": {
+      "instructions": 2889,
+      ".vgpr_count": 92,
+      ".sgpr_count": 38,
+      ".group_segment_fixed_size": 41472,
+      ".private_segment_fixed_size": 0,
+      "barriers": 4
+    },
+    "candidate": {
+      "instructions": 3059,
+      ".vgpr_count": 91,
+      ".sgpr_count": 38,
+      ".group_segment_fixed_size": 20992,
+      ".private_segment_fixed_size": 0,
+      "barriers": 4
+    }
+  },
+  "native_functions_identical": 21,
+  "private_control_functions_identical": 10,
+  "linked_fixture_functions_identical": 11,
+  "fixture_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-register-even-r324/fixture/lie-hc-moe-register-even-qualify",
+  "fixture_binary_sha256": "b51162493030a44baa27524046098a2b6acf27a57260d101e98e80509c5f141b",
+  "fixture_codeobjects": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r324-hc-moe-register-even/code-fixture/co00.hsaco",
+      "sha256": "357d45c8796cf4efec0f6961ee42a833c6f43f29aaeae0eaa317083bd2b6b869"
+    }
+  ],
+  "CPU_checks": {
+    "focused_ctest_passed": 6,
+    "normal_ASan_UBSan_LSan": true,
+    "scalar_coordinates": 10240,
+    "unique_odd_stores": 5120,
+    "tail_threads": 128,
+    "incorrect_chunk_maps_refused": 10,
+    "invalid_binding_controls": 58,
+    "checks_gpu_used": false
+  },
+  "planned_GPU_checks": {
+    "complete_array_pairs": 96,
+    "changed_input_graphs": 3,
+    "continuations": 2,
+    "rows": [
+      16,
+      17,
+      95,
+      96,
+      127,
+      128,
+      2047,
+      2048,
+      2049
+    ],
+    "used_experts": [
+      1,
+      10,
+      32
+    ],
+    "graph_nodes_per_variant": 1,
+    "graph_function_binding_required": true,
+    "FP64_witness_required": true,
+    "HSA_image_binding_required": true
+  },
+  "GPU_used": false,
+  "launch_verified": false,
+  "numerical_GPU_gate_passed": false,
+  "performance_measured": false,
+  "model_selected": false,
+  "product_default_changed": false,
+  "quality_assessed": false,
+  "no_future_grant": true,
+  "concurrent_GPU_work": "None added; admitted R323 continues unchanged",
+  "evidence_sha256": {
+    "build-receipt.json": "bcdc07a0938bcd87590cf13b3b7e68c3d706a68149c970396f059557c4584e0b",
+    "static-audit.json": "485b54a32d14a3b604884638e9a4985f99f41e38d06c61ab9a917ec35f256601",
+    "fixture-build-receipt.json": "5dd84e82c6bfad37a3950072b6311db6190e1482c0565fd91b5898d2f85146e1",
+    "fixture-binding-audit.json": "fe5f9de53259d246bf8e2d469613fda153d3dfd9a83e88c9e1e16a486aed2e78",
+    "final-map-checks.json": "44708907ab42c80a56778637a86f350f02294679854b830da6dcda8b03b170af"
+  }
+}

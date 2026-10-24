@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Synthetic full-output qualification. No model inference or default selector.
+#if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
+#include "hc-moe-register-even-probe.h"
+#define lie_qualify_hc_moe_next lie_qualify_hc_moe_register_even
+#else
 #include "hc-moe-next-probe.h"
+#endif
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
 #include <zlib.h>
@@ -47,7 +52,11 @@ static uint64_t compare(gzFile f,unsigned test,unsigned n,unsigned slot,const Bu
  require(a==c,"Complete outputs differ");auto bad=c;bad[G*b.width+b.bytes()/2]^=1;require(a!=bad,"Negative bit control failed");return fingerprint(a.data(),a.size());
 }
 int main(int argc,char**argv){
+#if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-moe-register-even\",\"performance_assessed\":false}");return 0;}
+#else
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-moe-next\",\"performance_assessed\":false}");return 0;}
+#endif
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
  gzFile arrays=nullptr;
  try{
@@ -57,17 +66,23 @@ int main(int argc,char**argv){
  for(unsigned n:sizes){
   Device d;const unsigned used=test==0?1:test==1?32:10,seed=139+test*617;bool zero=test==2;
   Buffer expert(d,2,size_t(n)*used*H),weights(d,4,size_t(n)*used),shared(d,4,size_t(n)*H),gate(d,4,size_t(n)*257),gamma(d,4,D),next_w(d,4,4*D);
-  for(size_t i=0;i<expert.count;++i)expert.set(i,zero?0:value(i,0,seed));
-  for(size_t i=0;i<weights.count;++i)weights.set(i,value(i,1,seed)*.25f);
-  for(size_t i=0;i<shared.count;++i)shared.set(i,zero?0:value(i,2,seed)*.25f);
-  for(size_t i=0;i<gate.count;++i)gate.set(i,value(i,3,seed)*16);
-  for(size_t i=0;i<gamma.count;++i)gamma.set(i,1+value(i,4,seed)*.5f);
-  for(size_t i=0;i<next_w.count;++i)next_w.set(i,value(i,5,seed)*.0625f);
+  auto fill_inputs=[&](unsigned input_seed,bool input_zero){
+  for(size_t i=0;i<expert.count;++i)expert.set(i,input_zero?0:value(i,0,input_seed));
+  for(size_t i=0;i<weights.count;++i)weights.set(i,value(i,1,input_seed)*.25f);
+  for(size_t i=0;i<shared.count;++i)shared.set(i,input_zero?0:value(i,2,input_seed)*.25f);
+  for(size_t i=0;i<gate.count;++i)gate.set(i,value(i,3,input_seed)*16);
+  for(size_t i=0;i<gamma.count;++i)gamma.set(i,1+value(i,4,input_seed)*.5f);
+  for(size_t i=0;i<next_w.count;++i)next_w.set(i,value(i,5,input_seed)*.0625f);
+  };
+  fill_inputs(seed,zero);
   for(auto*b:{&expert,&weights,&shared,&gate,&gamma,&next_w})b->upload(d);
   Buffer res0(d,4,size_t(n)*D),res1(d,4,size_t(n)*D),sc0(d,4,size_t(n)*4),sc1(d,4,size_t(n)*4),ha0(d,2,size_t(n)*D),ha1(d,2,size_t(n)*D),in0(d,4,size_t(n)*12),in1(d,4,size_t(n)*12);
   Buffer*outputs[2][4]={{&res0,&sc0,&ha0,&in0},{&res1,&sc1,&ha1,&in1}};
-  for(size_t i=0;i<res0.count;++i){float x=zero?0:value(i,6,seed);res0.set(i,x);res1.set(i,x);}
-  for(size_t i=0;i<in0.count;++i){float x=value(i,7,seed)*8;in0.set(i,x);in1.set(i,x);}
+  auto fill_outputs=[&](unsigned input_seed,bool input_zero){
+  for(size_t i=0;i<res0.count;++i){float x=input_zero?0:value(i,6,input_seed);res0.set(i,x);res1.set(i,x);}
+  for(size_t i=0;i<in0.count;++i){float x=value(i,7,input_seed)*8;in0.set(i,x);in1.set(i,x);}
+  };
+  fill_outputs(seed,zero);
   lie_hmn_binding binding[2]{};
   for(unsigned v=0;v<2;++v){auto&b=binding[v];b.rows=n;b.hidden=H;b.streams=4;b.used=used;b.parts=3;b.gate_stride=257;
    Buffer*list[]={outputs[v][0],&expert,&weights,&shared,&gate,outputs[v][3],&gamma,outputs[v][1],outputs[v][2],&next_w,outputs[v][3]};
@@ -82,10 +97,46 @@ int main(int argc,char**argv){
   std::printf("{\"case\":%u,\"rows\":%u,\"used\":%u,\"seed\":%u,\"zero\":%s,\"continuations\":2,\"array_pairs\":8,\"exact\":true,\"golden\":[[%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu]]}\n",test,n,used,seed,zero?"true":"false",(unsigned long long)golden[0][0],(unsigned long long)golden[0][1],(unsigned long long)golden[0][2],(unsigned long long)golden[0][3],(unsigned long long)golden[1][0],(unsigned long long)golden[1][1],(unsigned long long)golden[1][2],(unsigned long long)golden[1][3]);std::fflush(stdout);
   if(n==2048){
    hipGraph_t graph[2]{};hipGraphExec_t exec[2]{};
-   for(unsigned v=0;v<2;++v){reset(v);hip(hipStreamSynchronize(d.s));hip(hipStreamBeginCapture(d.s,hipStreamCaptureModeGlobal));launch(v);hip(hipStreamEndCapture(d.s,&graph[v]));size_t nodes=0;hip(hipGraphGetNodes(graph[v],nullptr,&nodes));require(nodes==(v?1u:2u),"Captured node count");hip(hipGraphInstantiate(&exec[v],graph[v],nullptr,nullptr,0));std::printf("{\"graph_variant\":%u,\"kernel_nodes\":%zu}\n",v,nodes);}
+   for(unsigned v=0;v<2;++v){reset(v);hip(hipStreamSynchronize(d.s));hip(hipStreamBeginCapture(d.s,hipStreamCaptureModeGlobal));launch(v);hip(hipStreamEndCapture(d.s,&graph[v]));size_t nodes=0;hip(hipGraphGetNodes(graph[v],nullptr,&nodes));
+#if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
+    require(nodes==1,"Captured node count");
+    hipGraphNode_t node{};hip(hipGraphGetNodes(graph[v],&node,&nodes));
+    hipGraphNodeType type{};hip(hipGraphNodeGetType(node,&type));
+    require(type==hipGraphNodeTypeKernel,"Captured node type");
+    hipKernelNodeParams params{};hip(hipGraphKernelNodeGetParams(node,&params));
+    require(params.func==lie_qualify_hc_moe_register_even_kernel(v),"Captured kernel binding");
+    require(params.func!=lie_qualify_hc_moe_register_even_kernel(!v),"Variants share captured function");
+#else
+    require(nodes==(v?1u:2u),"Captured node count");
+#endif
+    hip(hipGraphInstantiate(&exec[v],graph[v],nullptr,nullptr,0));std::printf("{\"graph_variant\":%u,\"kernel_nodes\":%zu}\n",v,nodes);}
+#if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
+   for(unsigned rep=0;rep<3;++rep){
+    const unsigned graph_case=9+rep,graph_seed=139+graph_case*617;
+    fill_inputs(graph_seed,false);fill_outputs(graph_seed,false);
+    for(auto*b:{&expert,&weights,&shared,&gate,&gamma,&next_w})b->upload(d);
+    reset(0);reset(1);
+    for(unsigned pass=0;pass<2;++pass){
+     for(unsigned v=0;v<2;++v)hip(hipGraphLaunch(exec[v],d.s));
+     for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);compare(arrays,graph_case,n,pass*4+slot,*outputs[0][slot],a,b,true);}
+    }
+    for(auto*b:{&expert,&weights,&shared,&gate,&gamma,&next_w})require(b->read(d)==b->host,"Graph input modified");
+    std::printf("{\"case\":%u,\"rows\":%u,\"used\":%u,\"seed\":%u,\"zero\":false,\"continuations\":2,\"array_pairs\":8,\"exact\":true,\"graph_fixture\":true}\n",graph_case,n,used,graph_seed);
+    std::printf("{\"graph_replay\":%u,\"complete_arrays_exact\":true,\"changed_inputs\":true,\"continuations\":2}\n",rep);
+   }
+   fill_inputs(seed,zero);fill_outputs(seed,zero);
+   for(auto*b:{&expert,&weights,&shared,&gate,&gamma,&next_w})b->upload(d);
+#else
    for(unsigned rep=0;rep<3;++rep){for(unsigned v=0;v<2;++v){reset(v);hip(hipGraphLaunch(exec[v],d.s));}for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);require(compare(arrays,test,n,slot,*outputs[0][slot],a,b,false)==golden[0][slot],"Graph output differs");}std::printf("{\"graph_replay\":%u,\"complete_arrays_exact\":true}\n",rep);}
+#endif
    for(unsigned v=0;v<2;++v){hip(hipGraphExecDestroy(exec[v]));hip(hipGraphDestroy(graph[v]));}
-   for(unsigned round=0;round<8;++round){for(unsigned order=0;order<2;++order){unsigned v=(round+order)&1;reset(v);hip(hipEventRecord(d.begin,d.s));for(unsigned rep=0;rep<2;++rep)launch(v);hip(hipEventRecord(d.end,d.s));hip(hipEventSynchronize(d.end));float ms;hip(hipEventElapsedTime(&ms,d.begin,d.end));std::printf("{\"timing_round\":%u,\"warmup\":%s,\"fused\":%s,\"calls\":2,\"milliseconds\":%.9g}\n",round,round<2?"true":"false",v?"true":"false",double(ms));}
+   for(unsigned round=0;round<8;++round){for(unsigned order=0;order<2;++order){unsigned v=(round+order)&1;reset(v);hip(hipEventRecord(d.begin,d.s));for(unsigned rep=0;rep<2;++rep)launch(v);hip(hipEventRecord(d.end,d.s));hip(hipEventSynchronize(d.end));float ms;hip(hipEventElapsedTime(&ms,d.begin,d.end));
+#if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
+    std::printf("{\"timing_round\":%u,\"warmup\":%s,\"register_even\":%s,\"calls\":2,\"milliseconds\":%.9g}\n",round,round<2?"true":"false",v?"true":"false",double(ms));
+#else
+    std::printf("{\"timing_round\":%u,\"warmup\":%s,\"fused\":%s,\"calls\":2,\"milliseconds\":%.9g}\n",round,round<2?"true":"false",v?"true":"false",double(ms));
+#endif
+    }
     for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);require(compare(arrays,test,n,slot,*outputs[0][slot],a,b,false)==golden[1][slot],"Timed output differs");}std::printf("{\"timed_output_round\":%u,\"complete_arrays_exact\":true,\"matches_saved_continuation\":true}\n",round);std::fflush(stdout);}
   }
   // The input-only buffers, including padding, must remain unchanged.
@@ -94,6 +145,10 @@ int main(int argc,char**argv){
   ++test;
  }
  require(gzclose(arrays)==Z_OK,"Archive close");arrays=nullptr;
+#if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
+ std::puts("{\"passed\":true,\"cases\":12,\"array_pairs\":96,\"negative_controls\":96,\"model_inference\":false}");return 0;
+#else
  std::puts("{\"passed\":true,\"cases\":9,\"array_pairs\":72,\"negative_controls\":72,\"model_inference\":false}");return 0;
+#endif
  }catch(const std::exception&e){if(arrays)gzclose(arrays);std::fprintf(stderr,"HC MoE qualification failed: %s\n",e.what());return 1;}
 }
