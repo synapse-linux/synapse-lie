@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R285 diagnostic retry frozen after concurrent qualification
+
+Plan8751e3fa binds the corrected observer to one original-model 128K walk,
+with the same PP2048/TG128, capacity262273 and numerical module as R284.
+The 13 contract negatives, five association boundaries and owned child gate
+pass; seven keeper admission/thermal/retirement functions remain identical
+to the qualified predecessor. Fresh read-only gates pass against the R284
+release. No performance or causal result is claimed before collection and
+review; no production default changes.
+[Frozen scope](development/validation/qwen-read-wait-model128k-r285-plan-2026-10-24.json).
+
 ## 2026-10-24 — R284 stopped on observer error; model window fully released
 
 The reader-wait observer rejected inconsistent timing during the first model

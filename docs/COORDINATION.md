@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R285 frozen with concurrently qualified observer
+
+Only `lie-q2-read-wait-model128k-20261024-r285`, plan SHA256
+`8751e3fac0453b46a5d1b156660ae7c1fa4434b6d867f08ff9fd39e48dd4ed30`.
+The original R242 observer executable and R223 numerical module run one
+PP2048/TG128 C1 AR corpus walk through 128K, capacity 262273. The separate
+read-wait wire-v3 observer passed the 32-reader private fixture. No model,
+numerical kernel, cache policy or host setting changes; MTP stays paused.
+Predecessor is R284 strong6ea54859/release2c827bbf, with verified external
+retirement. Fresh registry, boot, BTF, library, KFD, memory and model metadata
+checks pass and repeat before stage. Whole 2000s, model 1300s, CPU 100 C;
+automatic owned closure and independent external process/BPF checks apply.
+Standing five-FD/GLM-off waivers only: leases=[], no lock claim. Freezing is
+not admission or a future reservation.
+[Frozen scope and local controls](development/validation/qwen-read-wait-model128k-r285-plan-2026-10-24.json).
+
 ## 2026-10-24 — R284 failed observer collection; strong closure verified
 
 R284 plan96ceea30 was admitted, then stopped during the first chunk when the
