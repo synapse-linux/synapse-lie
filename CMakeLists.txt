@@ -1068,6 +1068,9 @@ if(BUILD_TESTING)
   add_executable(test-qwen-iq2-commit tests/test_qwen_iq2_commit.c)
   target_link_libraries(test-qwen-iq2-commit PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-iq2-commit-shared-policy COMMAND test-qwen-iq2-commit)
+  add_executable(test-qwen-iq2-narrow-commit tests/test_qwen_iq2_narrow_commit.c)
+  target_link_libraries(test-qwen-iq2-narrow-commit PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-iq2-narrow-commit-shared-policy COMMAND test-qwen-iq2-narrow-commit)
   add_executable(test-qwen-q2-pair-load tests/test_qwen_q2_pair_load.c)
   target_link_libraries(test-qwen-q2-pair-load PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q2-pair-load-host-gate COMMAND test-qwen-q2-pair-load)
@@ -1954,6 +1957,11 @@ if(BUILD_TESTING)
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_commit_recipe.cmake)
   set_tests_properties(qwen-iq2-commit-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-iq2-narrow-commit-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_narrow_commit_recipe.cmake)
+  set_tests_properties(qwen-iq2-narrow-commit-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference")
   set_tests_properties(qwen-indexer-pair-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")

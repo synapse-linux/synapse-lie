@@ -68,6 +68,9 @@ endforeach()
 add_test(NAME iq2-commit-model-recipe COMMAND ${CMAKE_COMMAND}
   -DREPOSITORY=${LIE_ROOT} -DHC_MOE_SIGNATURE=native
   -P "${LIE_ROOT}/tests/qwen_iq2_commit_recipe.cmake")
+add_test(NAME iq2-narrow-commit-model-recipe COMMAND ${CMAKE_COMMAND}
+  -DREPOSITORY=${LIE_ROOT} -DHC_MOE_SIGNATURE=native
+  -P "${LIE_ROOT}/tests/qwen_iq2_narrow_commit_recipe.cmake")
 foreach(mode IN ITEMS normal sanitized)
   set(test_name "iq2-commit-model-policy-${mode}")
   add_executable(${test_name} "${LIE_ROOT}/tests/test_qwen_iq2_commit.c"
@@ -78,4 +81,13 @@ foreach(mode IN ITEMS normal sanitized)
     target_link_options(${test_name} PRIVATE -fsanitize=address,undefined)
   endif()
   add_test(NAME ${test_name} COMMAND ${test_name})
+  set(narrow_test_name "iq2-narrow-commit-model-policy-${mode}")
+  add_executable(${narrow_test_name} "${LIE_ROOT}/tests/test_qwen_iq2_narrow_commit.c"
+    "${LIE_ROOT}/src/models/qwen_routed.c" "${LIE_ROOT}/src/models/qwen_iq2_commit.c")
+  target_include_directories(${narrow_test_name} PRIVATE "${LIE_ROOT}/include")
+  if(mode STREQUAL "sanitized")
+    target_compile_options(${narrow_test_name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(${narrow_test_name} PRIVATE -fsanitize=address,undefined)
+  endif()
+  add_test(NAME ${narrow_test_name} COMMAND ${narrow_test_name})
 endforeach()

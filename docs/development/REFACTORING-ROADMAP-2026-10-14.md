@@ -264,6 +264,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     no model/default selection. Normal R165 unchanged.
     [GPU record](validation/qwen-iq2-halfwave-2026-10-21.json).
     Wider P02 grouped-vector repeated-expert sharing remains separate/open.
+    - [x] R319 separate BN64 group-owned commit: 30 complete pairs/960 FP64/
+      three graphs/110 refusals, exact loaded images, 29 hashes and independent
+      CPU replay/external closure. Complete uniform/skew latency -0.551/-2.662%,
+      favorable 4/6 and 6/6; all slower samples kept. Component evidence only.
+    - [x] R320 separate private BN64 model selector in the shared C17
+      bench/server owner: ten host/sanitizer/source checks and corrected
+      qualified body/ABI/resources pass; 1,237 native device bodies unchanged.
+      Initial missing compiler definition was rejected before GPU work.
+    - [ ] Qualify reached BN64 launches, outputs and matched current-original
+      model PP2048/TG128/AR performance before any default admission. Broader
+      P02 operand/fragment work and long-context gates remain open.
+      [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
   - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
    81->79dynamic barriers at the selected K10240/BK256; original C17 gate,
     two accumulation chains and F32/half rounding retained. Normal source

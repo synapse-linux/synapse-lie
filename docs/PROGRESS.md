@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — IQ2 BN64 component qualified; shared model comparison pending
+
+R319 completes the separately prepared BN64 original-IQ2 paired gate/up
+component: 30 guarded complete-array pairs, 960 independent FP64 witnesses,
+three changed-input graph replays and 110 binding refusals pass. All 29 saved
+hashes verify, 28 artifacts are local and the full raw-array archive is replayed
+independently on CPU on the target. Actual HSA-loaded native/candidate images
+match; the selected native object also matches current R310. Strong closure,
+release and independent external retirement pass. Complete uniform/skew mean
+latency changes -0.551%/-2.662%; uniform improves 4/6 measured pairs, skew 6/6.
+Every warmup and slower sample stays. This is component timing, not model PP/TG.
+[Component report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
+
+R320 adds a separate private BN64 selector to the shared C17 bench/server
+caller, preserving the old BN128 refusal contract, ordinary-prefill-only
+eligibility and sticky accepted errors. Ten focused normal/sanitizer/source
+checks pass. The first sandboxed LeakSanitizer failure and source-test timeout
+are retained; the complete repeat runs with leak detection enabled outside the
+ptrace sandbox. The first product ISA audit catches a missing direct-commit
+compiler definition before any GPU admission. Corrected CMake and an explicit
+compile-time refusal prevent the unqualified old write path from being selected.
+The corrected linked BN64 body/ABI/resources exactly match R319; all 1,237 native
+device-function occurrences across 32 modules remain exact. Bench/server/captured
+products share the same numerical module. Current R310 direct-original ngram
+object and cold-owner links are retained unchanged. No model/default promotion
+or PP/TG claim: actual model launches, output checks and matched throughput
+remain the next gate. All local GPU visibility is masked, maximum CPU 94.875 C.
+
 ## 2026-10-24 — Original ngram delivery qualified without duplicate payloads
 
 The owner-requested in-place alternative is complete. R314 qualifies range-only

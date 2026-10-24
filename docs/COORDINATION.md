@@ -12016,3 +12016,47 @@ release `fb16018ea39604368e482389146d522142de28079a4546edac4760d64db28bc1`. Two 
 scans empty, KFD empty, unchanged original model/boot, exact release tail and
 empty row-cache inventory. Owner waiver: leases=[], no lock claim/future grant.
 No owned current GPU job/waiter/reservation remains.
+
+
+## October24 — R319 pending BN64 IQ2 component qualification
+
+Frozen `lie-q2-iq2-narrow-commit-20261024-r319`, SHA256 `d2312f46e3bc822f0dfd55f66959b53c4824cf65c1b5053a3e80e15d5b224be0`.
+One synthetic fixed-operand original-IQ2 paired gate/up640x2560 BN64
+fixture, 30 complete array pairs/960 independent FP64 witnesses/three
+changed-input graphs/110 invalid-binding refusals, uniform/skew2048-row
+operator timings with two declared warmups and six alternating AB/BA pairs.
+No original-model inference or PP/TG/quality claim. Actual R310 selected
+routed object is byte-identical to the qualified parent. R255 numerical
+fixture stays exact; a qualification-only link wrapper captures HSA images
+after all timed work, no preload/hot observer. All numerical fatbin bytes
+are unchanged. Two historical C17 source/header versions are recovered from
+d62bf46de at their recorded hashes; later unused context APIs are not falsely
+claimed part of this preserved binary. Current source/numerics elsewhere
+unchanged; model selector/default remain absent.18 CPU actual frozen-scope/
+stage/preflight rejection controls pass with GPU masked, as do exact stage
+roundtrip and plan-only checks. Existing R255 full-array reviewer20 rejecting
+controls and normal/sanitizer qualification are retained.
+
+Fresh read-only .157 predecessor R318 strong668e7651/releasefb16018e, empty
+KFD, original model/boot,16GiB memory/disk floors pass. Repeat live gates
+before stage. One command<=180s,whole<=1200s,CPU100C, review<=600s. Keep
+full raw arrays/hash on target and independently CPU-replay every saved array
+after strong closure; collect metadata/images/witnesses. Owned retirement,
+strong/release and two independent external scans mandatory. Standing owner
+original-FD/GLM-off waivers: leases=[], no held/released/reacquired lock claim.
+No remote build/install/tuning/modelhash/mutation/globalcacheflush/foreign
+cleanup or future grant. Frozen scope is not admission.
+
+### R319 actual completion/release
+
+One synthetic command, frozen independent reviewer and full-array CPU replay
+exit0. Thirty full pairs/960 FP64 witnesses/three graphs/110 refusals and actual
+HSA images pass. All29 saved hashes verify,28 artifacts local; raw arrays are
+retained/replayed on the target. Uniform/skew complete latency -0.551/-2.662%,
+favorable4/6 and6/6. This is not model throughput or quality. Strong SHA256
+`75f4edb2e0daf6824b2df047e3b72d3065676d11f997db69bd5f88b184a7cd65`,
+release SHA256
+`7924321ff3d2798f1e33d0eb7d4ba72d5f87b45aaa61e8f9d1b47d614fae667d`.
+Two external owned-process/group scans empty, KFD empty, original model/boot
+unchanged and registry tail exact. Leases=[], no waived-lock claim or future
+grant. R320 local GPU-masked model integration does not constitute admission.

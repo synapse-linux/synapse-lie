@@ -13,6 +13,9 @@ typedef struct {
     bool enabled, qualified_target, ordinary_prefill;
 } lie_qwen_iq2_commit_request;
 bool lie_qwen_iq2_commit_select(const lie_qwen_iq2_commit_request *);
+/* Separately qualified BN64 component; private model admission remains opt-in.
+ * Keep the established BN128 entry's refusal of BN64 intact. */
+bool lie_qwen_iq2_narrow_commit_select(const lie_qwen_iq2_commit_request *);
 /* Inclusive physical frontier after this chunk, including restored prefix.
  * Eligibility only: this structure never establishes measured admission. */
 typedef struct {
@@ -26,7 +29,11 @@ bool lie_qwen_iq2_commit_context_allowed(
  * execution failure must never retry a different producer. */
 bool lie_qwen_iq2_commit_plan(const lie_qwen_routed_request *,
                              const lie_qwen_routed_bindings *, lie_qwen_routed_plan *);
+bool lie_qwen_iq2_narrow_commit_plan(const lie_qwen_routed_request *,
+                                    const lie_qwen_routed_bindings *, lie_qwen_routed_plan *);
 bool lie_hip_qwen_routed_iq2_direct_commit(const lie_qwen_routed_request *,
+                                         const lie_qwen_routed_bindings *, void *stream);
+bool lie_hip_qwen_routed_iq2_narrow_commit(const lie_qwen_routed_request *,
                                          const lie_qwen_routed_bindings *, void *stream);
 #ifdef __cplusplus
 }

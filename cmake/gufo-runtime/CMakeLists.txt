@@ -200,6 +200,11 @@ option(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC
   "Build the internal exact HC normalized-view model comparison" OFF)
 option(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC
   "Build the internal exact IQ2 direct-group commit comparison" OFF)
+option(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC
+  "Build the separately qualified BN64 IQ2 component for model comparison" OFF)
+if(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC AND NOT LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
+  message(FATAL_ERROR "BN64 IQ2 comparison requires the shared internal IQ2 caller")
+endif()
 option(LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC
   "Qualify the private IQ2 context interval; no normal admission" OFF)
 if(LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC AND NOT LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
@@ -222,6 +227,21 @@ if(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
     "LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC=1"
     "LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC=$<BOOL:${LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC}>")
+  if(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC)
+    target_sources(gufo_qwen38_flash_next PRIVATE
+      "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_narrow_commit.hip")
+    set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_narrow_commit.hip"
+      TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+      "LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1"
+      "LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC=1")
+    set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_narrow_commit.hip"
+      TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS
+      -O3 -ffast-math -fno-finite-math-only)
+    set_property(SOURCE
+      "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+      TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+      "LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC=1")
+  endif()
 endif()
 option(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC
   "Build the internal context-selected exact indexer model comparison" OFF)

@@ -1450,3 +1450,15 @@ transitional numerical port, not an owned C17 executor or quality acceptance.
 HC raw-Q8 injection experiment: `tools/prepare-q2-hc-inject-raw-q8.py` derives a private 1030-file provider from the retained independently fetched Gufo pin f783fedb9bea2ec7de941f6da4e02f4a4596b29e and the measured IQ2 fixed-bound parent. It reuses the original numerical bodies in `experiments/q2-hc-inject-reuse-draft-v3.inc`; their recorded finite injection differences remain. The new allocation identity/capacity policy is first-party C17 MIT. No DS4 or sibling-workspace source/artifacts are imported.
 
 Fixed Q2 down experiment: `tools/prepare-q2-down-fixed-bounds.py` derives the guarded m2560/k640 selector and private constant-bound kernels from the retained official-Gufo provider. Original affine/WMMA/inverse/half arithmetic and literal half-output controls are retained. The source binding pins the donor, standalone draft, integrated source and generator; no sibling workspace or DS4 code is imported.
+
+The private BN64 IQ2 direct-group commit entry in
+`kernels/hip/qwen_flash/iq2_narrow_commit.hip` instantiates the retained
+`routed.hpp` algorithm derived from independently pinned official Gufo
+`f783fedb9bea2ec7de941f6da4e02f4a4596b29e`; the upstream MIT notice is retained.
+R319 qualifies the complete numerical body from the original R255 probe.
+R320 keeps a separate private C17 selector and borrowed-binding entry, with no
+new weight encoding or arithmetic. Corrected product body/ABI/resource equality
+binds that entry to R319; normal defaults remain unchanged pending actual-model
+selection and performance qualification. No sibling DS4/CachyOS source or
+artifacts are imported. Host policy, qualification and orchestration are
+first-party MIT; component evidence does not establish model/task quality.

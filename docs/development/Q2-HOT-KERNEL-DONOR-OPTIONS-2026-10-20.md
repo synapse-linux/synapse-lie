@@ -1660,10 +1660,21 @@ the only active numerical work and normalR223 remains selected.
   default128 qualifier retains the exact R252wide GPU body/ABI. Narrow ISA
   removes8ds_bpermute,1005to976instructions and104to96VGPR,with unchanged
   LDS17536/26SGPR/10barriers/16WMMA/zero scratch. No timing inference.
-- [ ] Qualify BN64 complete GPU arrays/FP64/graphs/nonpadded tails/refusals
-  and complete uniform/skew operator timing against its actual selected parent.
-  This is conditional follow-up within P02,not a new family or a grant to run
-  alongside R253. Shared-model narrow selection remains absent.
+- [x] R319 qualifies BN64 complete GPU arrays/FP64/graphs/nonpadded tails/
+  refusals and complete uniform/skew operator timing against the actual current
+  R310 selected parent: 30 full pairs, 960 FP64, three graph replays, 110 refusals,
+  exact HSA images, 29 artifact hashes, independent full-array CPU replay and
+  external closure. Uniform -0.551% (4/6 favorable); skew -2.662% (6/6).
+  Every warmup/slower pair remains; no model PP/TG claim.
+- [x] R320 builds separate shared C17 BN64 opt-in selection, preserving BN128
+  rejection and native decode/MTP/batch/vision paths. Ten focused host/source/
+  sanitizer checks pass; corrected build matches R319 body/ABI/resources and
+  retains all 1,237 native function occurrences. Initial missing compile flag
+  and ISA refusal are preserved. No default is changed.
+- [ ] Verify actual original-model BN64 launches, physical/output IDs and
+  matched PP2048/TG128 corpus-walk throughput/AR guards on the current direct
+  original source. Positive component timings alone do not close P02.
+[BN64 component scope and every sample](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
 [Private narrow preparation](validation/qwen-iq2-narrow-commit-build-2026-10-23.json).
 
 R253final model result supersedes the active checkpoint above. All64depths and

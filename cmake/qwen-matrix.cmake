@@ -253,5 +253,7 @@ list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_iq2_commit.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_iq2_commit.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_iq2_commit.h
   src/models/qwen_iq2_commit.c kernels/hip/qwen_flash/iq2_direct_commit.hip
+  kernels/hip/qwen_flash/iq2_narrow_commit.hip
   adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json
+  adapters/gufo-state/qwen-iq2-narrow-commit-candidate-edits.json
   third_party/gufo/qwen-iq2-direct-commit.json)
