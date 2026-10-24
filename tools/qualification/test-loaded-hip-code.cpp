@@ -4,7 +4,8 @@
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
-static std::array<std::vector<unsigned char>,2> images;
+static std::array<std::vector<unsigned char>,3> images;
+static unsigned objects=2;
 static unsigned mode=0;
 static unsigned main_calls=0;
 static int main_result=0;
@@ -16,7 +17,7 @@ extern "C" int __real_main(int argc,char** argv) {
 extern "C" hsa_status_t hsa_ven_amd_loader_loaded_code_object_get_info(
     hsa_loaded_code_object_t object,hsa_ven_amd_loader_loaded_code_object_info_t key,
     void*out){
- unsigned i=unsigned(object.handle-1);if(i>1)return HSA_STATUS_ERROR;
+ unsigned i=unsigned(object.handle-1);if(i>=objects)return HSA_STATUS_ERROR;
  switch(key){
  case HSA_VEN_AMD_LOADER_LOADED_CODE_OBJECT_INFO_CODE_OBJECT_STORAGE_TYPE:
   *static_cast<uint32_t*>(out)=HSA_VEN_AMD_LOADER_CODE_OBJECT_STORAGE_TYPE_MEMORY;break;
@@ -29,7 +30,7 @@ extern "C" hsa_status_t hsa_ven_amd_loader_loaded_code_object_get_info(
 }
 extern "C" hsa_status_t hsa_ven_amd_loader_executable_iterate_loaded_code_objects(
     hsa_executable_t e,hsa_status_t(*callback)(hsa_executable_t,hsa_loaded_code_object_t,void*),void*data){
- for(unsigned i=0;i<(mode==1?1u:2u);++i){auto s=callback(e,hsa_loaded_code_object_t{uint64_t(i+1)},data);if(s!=HSA_STATUS_SUCCESS)return s;}
+ for(unsigned i=0;i<(mode==1?1u:objects);++i){auto s=callback(e,hsa_loaded_code_object_t{uint64_t(i+1)},data);if(s!=HSA_STATUS_SUCCESS)return s;}
  return HSA_STATUS_SUCCESS;
 }
 extern "C" hsa_status_t hsa_ven_amd_loader_iterate_executables(
@@ -47,8 +48,8 @@ template<class F>static void reject(F fn){bool failed=false;try{fn();}catch(cons
 int main(){
  char pattern[]="/tmp/lie-loaded-image-test-XXXXXX";const char*tmp=mkdtemp(pattern);assert(tmp);
  const std::filesystem::path root(tmp);
- for(unsigned i=0;i<2;++i){images[i].assign(80,0);std::memcpy(images[i].data(),"\x7f" "ELF",4);images[i][30]=static_cast<unsigned char>(i+1);}
- auto prepare=[&](const char*name){auto p=root/name;assert(std::filesystem::create_directory(p));for(unsigned i=0;i<2;++i)lie::qualify::save_code(p/(i?"expected-candidate.hsaco":"expected-parent.hsaco"),images[i].data(),64);return p;};
+ for(unsigned i=0;i<3;++i){images[i].assign(80,0);std::memcpy(images[i].data(),"\x7f" "ELF",4);images[i][30]=static_cast<unsigned char>(i+1);}
+ auto prepare=[&](const char*name,unsigned targets=2){auto p=root/name;assert(std::filesystem::create_directory(p));for(unsigned i=0;i<targets;++i)lie::qualify::save_code(p/("expected-"+std::string(lie::qualify::image_roles[i])+".hsaco"),images[i].data(),64);return p;};
  auto good=prepare("good");lie::qualify::capture_loaded_images(good);
  assert(lie::qualify::code_input(good/"loaded-parent-storage.hsaco")==images[0]);
  assert(lie::qualify::code_input(good/"loaded-candidate-storage.hsaco")==images[1]);
@@ -77,6 +78,21 @@ int main(){
  assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",(root/"absent").c_str(),1)==0);
  assert(__wrap_main(1,argv)==1 && main_calls==4);
  unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
+ auto triple=prepare("triple",3);objects=3;
+ lie::qualify::capture_loaded_images(triple,true);
+ assert(lie::qualify::code_input(triple/"loaded-carry-storage.hsaco")==images[2]);
+ objects=2;auto absent_carry=prepare("absent-carry",3);
+ reject([&]{lie::qualify::capture_loaded_images(absent_carry,true);});
+ auto missing_input=prepare("missing-carry-input");
+ reject([&]{lie::qualify::capture_loaded_images(missing_input,true);});
+ auto alias=prepare("aliased-carry");
+ lie::qualify::save_code(alias/"expected-carry.hsaco",images[1].data(),64);
+ reject([&]{lie::qualify::capture_loaded_images(alias,true);});
+ // Legacy two-role captures may intentionally bind the same native module.
+ auto same=prepare("legacy-same");
+ std::filesystem::remove(same/"expected-candidate.hsaco");
+ lie::qualify::save_code(same/"expected-candidate.hsaco",images[0].data(),64);
+ lie::qualify::capture_loaded_images(same);
  std::filesystem::remove_all(root);
- std::puts("Mock loader: 2 exact images, 6 negative controls, 4 main-wrapper paths; no GPU execution");return 0;
+ std::puts("Mock loader: exact two/three-image roles, 9 negative controls, 4 main-wrapper paths; no GPU execution");return 0;
 }

@@ -17,12 +17,14 @@
 namespace lie::qualify {
 struct LoadedImages {
  std::filesystem::path root;
- std::array<std::vector<unsigned char>,2> expected;
- std::array<std::size_t,2> stored{};
+ std::array<std::vector<unsigned char>,3> expected;
+ std::array<std::size_t,3> stored{};
  hsa_ven_amd_loader_1_03_pfn_t api{};
  unsigned matched=0,memory_objects=0;
  bool callback_error=false;
+ unsigned targets=2;
 };
+inline constexpr std::array<const char*,3> image_roles={"parent","candidate","carry"};
 inline std::vector<unsigned char> code_input(const std::filesystem::path&p){
  int fd=open(p.c_str(),O_RDONLY|O_CLOEXEC|O_NOFOLLOW);
  if(fd<0)throw std::runtime_error("Cannot read expected code image");
@@ -53,10 +55,10 @@ inline hsa_status_t loaded_object(hsa_executable_t,hsa_loaded_code_object_t obje
   uint64_t base=0,size=0;get(HSA_VEN_AMD_LOADER_LOADED_CODE_OBJECT_INFO_CODE_OBJECT_STORAGE_MEMORY_BASE,&base);get(HSA_VEN_AMD_LOADER_LOADED_CODE_OBJECT_INFO_CODE_OBJECT_STORAGE_MEMORY_SIZE,&size);
   if(!base||size<64||size>64*1024*1024||base>UINT64_MAX-size)throw std::runtime_error("Loaded code memory bound");
   ++c.memory_objects;const auto*ptr=reinterpret_cast<const unsigned char*>(static_cast<uintptr_t>(base));
-  for(unsigned i=0;i<2;++i){
+  for(unsigned i=0;i<c.targets;++i){
    if(c.matched&(1u<<i))continue;
    if(size<c.expected[i].size()||std::memcmp(ptr,c.expected[i].data(),c.expected[i].size()))continue;
-   save_code(c.root/(i?"loaded-candidate-storage.hsaco":"loaded-parent-storage.hsaco"),ptr,size);
+   save_code(c.root/("loaded-"+std::string(image_roles[i])+"-storage.hsaco"),ptr,size);
    c.stored[i]=size;c.matched|=1u<<i;
   }
   return HSA_STATUS_SUCCESS;
@@ -66,17 +68,20 @@ inline hsa_status_t loaded_executable(hsa_executable_t e,void*data){
  auto&c=*static_cast<LoadedImages*>(data);
  return c.api.hsa_ven_amd_loader_executable_iterate_loaded_code_objects(e,loaded_object,data);
 }
-inline void capture_loaded_images(const std::filesystem::path&root){
+inline void capture_loaded_images(const std::filesystem::path&root,bool include_carry=false){
  LoadedImages c{root,{code_input(root/"expected-parent.hsaco"),code_input(root/"expected-candidate.hsaco")}};
+ if(include_carry){c.expected[2]=code_input(root/"expected-carry.hsaco");c.targets=3;}
+ if(include_carry)for(unsigned i=0;i<c.targets;++i)for(unsigned j=0;j<i;++j)
+  if(c.expected[i]==c.expected[j])throw std::runtime_error("Expected carry-study code roles must be distinct");
  auto status=hsa_system_get_major_extension_table(HSA_EXTENSION_AMD_LOADER,1,sizeof(c.api),&c.api);
  if(status!=HSA_STATUS_SUCCESS||!c.api.hsa_ven_amd_loader_iterate_executables||
     !c.api.hsa_ven_amd_loader_executable_iterate_loaded_code_objects||
     !c.api.hsa_ven_amd_loader_loaded_code_object_get_info)
    throw std::runtime_error("Required HSA loader extension unavailable");
  status=c.api.hsa_ven_amd_loader_iterate_executables(loaded_executable,&c);
- const bool passed=status==HSA_STATUS_SUCCESS&&!c.callback_error&&c.matched==3;
+ const bool passed=status==HSA_STATUS_SUCCESS&&!c.callback_error&&c.matched==((1u<<c.targets)-1u);
  std::string report="{\"passed\":"+std::string(passed?"true":"false")+",\"memory_objects_observed\":"+std::to_string(c.memory_objects)+",\"targets\":[";
- for(unsigned i=0;i<2;++i){if(i)report+=",";report+="{\"name\":\""+std::string(i?"candidate":"parent")+"\",\"expected_prefix_bytes\":"+std::to_string(c.expected[i].size())+",\"loaded_storage_bytes\":"+std::to_string(c.stored[i])+"}";}
+ for(unsigned i=0;i<c.targets;++i){if(i)report+=",";report+="{\"name\":\""+std::string(image_roles[i])+"\",\"expected_prefix_bytes\":"+std::to_string(c.expected[i].size())+",\"loaded_storage_bytes\":"+std::to_string(c.stored[i])+"}";}
  report+="]}\n";save_code(root/"loaded-codeobjects.json",report.data(),report.size());
  if(!passed)throw std::runtime_error("Expected loaded native/candidate code images not found");
 }

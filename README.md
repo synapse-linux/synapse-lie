@@ -178,6 +178,10 @@ dispatches. At the observed192K..256K depths attention/indexer is the largest
 numerical stage; indexer score+mark grows117.464to231.386ms from128Kto256K,
 while residual-WMMA attention remains near217ms. R293's separate full256K
 asynchronous-reader comparison remains in progress; no new default is inferred.
+The [next indexer fixture](docs/development/validation/qwen-indexer-float-carry256k-preparation-2026-10-24.json)
+is locally ready through256K with native, paired and exact F32 register-carry
+arms, keeping conversion and query reuse separately measurable. CPU/static and
+sanitizer checks pass; GPU correctness and performance remain pending.
 
 The [service-aware PLE comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md)
 closes512original-model jobs and89verified artifacts through128K. The private

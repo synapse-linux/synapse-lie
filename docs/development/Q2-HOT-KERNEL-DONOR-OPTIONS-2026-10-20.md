@@ -1339,6 +1339,21 @@ linked-body binding and masked fixture preflight pass; full numerical and
 timing qualification remain unrun. No model default or family is closed.
 [Private static preparation](validation/qwen-indexer-float-carry-static-2026-10-22.json).
 
+R294 closes the local qualification-preparation gap for that same R237 axis.
+The old static comparison was correctly paired-versus-carry, but its prepared
+GPU executable compared native-versus-carry; timing that pair alone would mix
+query reuse and conversion. The shared fixture now retains three distinct
+scorers and the same original mark function. It reports native/paired/carry
+comparisons separately, with balanced execution order and full output arrays
+through256K. The native complete image matches the current full numerical
+module; renamed carry instructions/resources match R237 exactly. Ten focused
+CPU/source/sanitizer checks pass. The initial sandbox LSan failure is retained
+and its three tests pass outside ptrace without disabling leak detection.
+No GPU run/default/admission follows from this local preparation; R293 remains
+the only active window. Full numerical/timing qualification and model-envelope
+acceptance above are still open.
+[Three-arm preparation and logical byte accounting](validation/qwen-indexer-float-carry256k-preparation-2026-10-24.json).
+
 R236/R238 now close the model numerical/launch evidence in that checklist.
 R236 all six unprofiled walks pass their complete validation, but its candidate
 profile stops at98.125Cagainst frozen98C; actual exit1and79verified artifacts

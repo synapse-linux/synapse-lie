@@ -39,6 +39,17 @@ add_executable(lie-indexer-pair-qualify ../indexer-query-pair-gpu.cpp ../indexer
   ../indexer-query-pair-plan.c "${LIE_ROOT}/src/models/qwen_indexer_pair.c"
   "${LIE_ROOT}/src/models/qwen_indexer.c"
   "${LIE_ROOT}/src/models/qwen_launch.c")
+if(DEFINED LIE_INDEXER_FLOAT_CARRY_OBJECT)
+  if(NOT IS_ABSOLUTE "${LIE_INDEXER_FLOAT_CARRY_OBJECT}" OR NOT EXISTS "${LIE_INDEXER_FLOAT_CARRY_OBJECT}")
+    message(FATAL_ERROR "Pin an existing isolated float-carry object")
+  endif()
+  # Qualification only: keep both the native and paired controls in this process.
+  # The extra object exports lie_hip_qwen_indexer_float_carry and a distinct
+  # device symbol; no model selector or production kernel changes here.
+  set_source_files_properties("${LIE_INDEXER_FLOAT_CARRY_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+  target_sources(lie-indexer-pair-qualify PRIVATE "${LIE_INDEXER_FLOAT_CARRY_OBJECT}")
+  target_compile_definitions(lie-indexer-pair-qualify PRIVATE LIE_QUALIFY_INDEXER_FLOAT_CARRY=1)
+endif()
 target_include_directories(lie-indexer-pair-qualify PRIVATE "${LIE_ROOT}/include")
 target_link_libraries(lie-indexer-pair-qualify PRIVATE ZLIB::ZLIB "${LIE_HSA_RUNTIME}")
 target_link_options(lie-indexer-pair-qualify PRIVATE -no-pie)
@@ -48,6 +59,8 @@ add_test(NAME indexer_pair_ownership COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../prove-indexer-query-pair.py")
 add_test(NAME indexer_pair_reviewer COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../test-indexer-query-pair-review.py")
+add_test(NAME indexer_float_carry_reviewer COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../test-indexer-float-carry-review.py")
 add_test(NAME indexer_pair_shared_source COMMAND "${CMAKE_COMMAND}"
   "-DREPOSITORY=${LIE_ROOT}" -DHC_MOE_SIGNATURE=native
   -P "${LIE_ROOT}/tests/qwen_indexer_pair_recipe.cmake")

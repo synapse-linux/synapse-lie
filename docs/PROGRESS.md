@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — P07 carry candidate has separate controls through 256K
+
+R294 completes local preparation of the retained R237 exact register-carry
+axis. One synthetic executable contains native, paired-F16-carry and paired-
+F32-carry scorers with the same native mark kernel. The carry comparison now
+isolates conversion from pairing; a gain against the paired control is reported
+separately from a gain against native. The shared fixture covers 24 numerical
+cases, 39 full operand records, three changed-input graph replays and 12 balanced
+measured rounds per depth at 8K,32K,128K,256K. GPU execution remains pending.
+
+The renamed carry kernel's machine instructions/resources match R237 exactly;
+all three linked bodies match their pinned objects. The complete native image
+also matches a byte range in the current selected full GPU module. Ten focused
+CPU checks pass, including ASan/UBSan/LSan. The initial sandbox LSan failures
+remain recorded; only those three tests were replayed outside ptrace, with leak
+checks enabled. Local CPU peaks are 95.125 C for compilation/source tests and
+72.625 C for the replay/static check. Production code/defaults and the active
+R293 scope are unchanged. No numerical GPU, occupancy or throughput claim.
+[Three-arm scope, exact code bindings and checks](development/validation/qwen-indexer-float-carry256k-preparation-2026-10-24.json).
+
 ## 2026-10-24 — P07 long-context cost separated from R02 readiness
 
 Eight saved R267 native regions through256K independently reconcile all13,236
