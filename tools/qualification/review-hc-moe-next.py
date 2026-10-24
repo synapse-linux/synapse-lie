@@ -46,7 +46,7 @@ def fp64(case,rows):
  for t,out in rows.items():
   current=[value(t*12+i,7,seed)*8 for i in range(12)]
   gates=[2/(1+math.exp(-sum(current[s*3:s*3+3])/4)) for s in range(4)]
-  shared_gate=1/(1+math.exp(-value(t*257,3,seed)*16))
+  shared_gate=1/(1+math.exp(-value(t*case.get('gate_stride',257),3,seed)*16))
   wk=[value(t*used+j,1,seed)*.25 for j in range(used)]
   moe=[0. if zero else sum(wk[j]*value((t*used+j)*H+i,0,seed) for j in range(used))+
        shared_gate*value(t*H+i,2,seed)*.25 for i in range(H)]

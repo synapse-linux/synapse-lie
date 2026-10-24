@@ -1214,7 +1214,11 @@ remain exact, and seven focused CPU checks pass including sanitizers, full
 coordinate/tail mapping and rejecting reviewer controls. Numerical GPU gates,
 changed-input graph/module binding, component timing and any model admission
 remain pending after R323. This is a data-delivery hypothesis, not an occupancy
-or speed result.
+or speed result. The prepared fixture now uses actual router513 stride and
+rejects257 substitution, retaining the historical257 default in old fixtures;
+the entire numerical image is unchanged. Global boundary payload is336068608
+bytes/call at2048rows, unchanged by register-even delivery. The vocabulary
+weight-payload proxy is not a measured DRAM ceiling or an HC speed limit.
 [Private preparation and remaining gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN-PREPARATION.md).
 
 R222 closes the full128K comparison above. The complete HC target reduces

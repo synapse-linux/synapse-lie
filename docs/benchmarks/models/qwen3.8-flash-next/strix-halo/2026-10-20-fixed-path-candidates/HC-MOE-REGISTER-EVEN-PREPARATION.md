@@ -86,6 +86,44 @@ timing protocol, missing records and jointly corrupted FP64 witnesses. The
 shared historical reviewer checks also pass. Local CPU peaks stay below98 C;
 GPU visibility is masked throughout.
 
+The new fixture uses the actual original-model router stride513. R322's
+retained tensor descriptor gives `router.stack` width513; the shared model
+caller passes `num_experts + 1`. Every new-mode case records this stride, and
+the frozen preflight identity and independent FP64 checker require it. An
+analytic CPU witness rejects substitution of257 while preserving the historical
+fixture/oracle default257. Only the host fixture/input protocol changes: the
+entire audited GPU image remains byte-identical. The earlier host executable
+is retained separately, and all seven focused CTests pass after this correction.
+
+## Tensor boundary budget
+
+At the actual2048-row, hidden2560, four-stream, ten-expert envelope, logical
+per-row tensor payload is:
+
+| Role | Bytes per row |
+| --- | ---: |
+| Expert F16 output read | 51200 |
+| Shared F32 row read | 10240 |
+| Residual F32 read plus write | 81920 |
+| Normalized F16 output write | 20480 |
+| Router weights, gate, injection read/write and scale output | 156 |
+| Total row-dependent payload | 163996 |
+
+Gamma and next-injection weights add204800 bytes of constant tensor inputs.
+Counting these once at the call boundary gives336068608 bytes; counting their
+per-CTA row references gives755294208 bytes. Cache reuse, repeated scalar loads,
+memory transactions and writeback are not measured here, so neither figure is
+physical DRAM traffic. The private candidate changes none of these global
+tensors; its byte saving is confined to normalized-row LDS delivery.
+
+The same retained trace gives one actual Q8 vocabulary read at K2560/M248320:
+675430400 weight bytes from34-byte Q8_0 blocks, taking3.087321ms. The resulting
+218.776GB/s is a weight-payload/time proxy, not a measured hardware ceiling or
+a limit on HC. Exact symbol plus grid must identify that call: the same generic
+vector symbol appears123times across five output widths. The original name-only
+selector failure is retained. The profiler reports native HC VGPR_Count96 and
+SGPR_Count128, separately from ELF metadata92/38; no occupancy claim follows.
+
 ## Remaining qualification
 
 The built numerical program reuses the existing complete-output harness. Its
@@ -97,7 +135,7 @@ declared timing samples. After the measured work, the retained HSA image reader
 must bind the co-resident parent/candidate code image to the audited bytes.
 These are requirements, not completed GPU checks.
 
-The subsequent R325 local keeper/stage template passes35 rejecting scope,
+The subsequent R325 local keeper/stage template passes36 rejecting scope,
 archive, executable-identity and loaded-image controls, with18 protected keeper
 functions unchanged from the completed R319. Its actual six-member stage
 roundtrip and GPU-masked executable preflight pass. A premature freeze is

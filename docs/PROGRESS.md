@@ -27932,5 +27932,11 @@ graphs with actual function binding, complete timings and captured HSA bytes.
 Those GPU gates and any shared-model composition remain pending. Current
 product selection and admitted R323 full256K workload stay unchanged; no
 second GPU window, future grant or family-wide completion is claimed.
+The host-only fixture is subsequently aligned to the original router513 stride;
+an analytic FP64 witness rejects257 substitution and the old default257 remains
+compatible. All seven CTests pass and the full GPU image stays byte-identical.
+The typed boundary budget is336068608bytes/call with constant weights counted
+once; repeated CTA references and physical DRAM are distinct. No global tensor
+traffic saving, occupancy bound or hardware bandwidth ceiling is claimed.
 [Preparation and remaining work](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN-PREPARATION.md),
 [source/build evidence](development/validation/qwen-hc-moe-register-even-preparation-2026-10-24.json).

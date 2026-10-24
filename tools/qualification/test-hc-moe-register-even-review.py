@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: MIT
 import copy
 import importlib.util
+import math
+import struct
 import unittest
+from unittest import mock
 from pathlib import Path
 
 path = Path(__file__).with_name('review-hc-moe-register-even.py')
@@ -15,7 +18,7 @@ def records():
     for i in list(range(8)) + [9, 10, 11, 8]:
         row = dict(case=i, rows=review.ROWS[i], used=1 if i == 0 else 32 if i == 1 else 10,
                    seed=139 + i * 617, zero=i == 2, continuations=2,
-                   array_pairs=8, exact=True)
+                   array_pairs=8, exact=True, gate_stride=513)
         if i >= 9:
             row['graph_fixture'] = True
         rows.append(row)
@@ -50,6 +53,7 @@ class Review(unittest.TestCase):
             ('case', 9, 'seed', 139),
             ('case', 10, 'rows', 2047),
             ('case', 11, 'graph_fixture', False),
+            ('case', 7, 'gate_stride', 257),
             ('case', 7, 'array_pairs', 4),
             ('timing_round', 0, 'warmup', False),
             ('timing_round', 3, 'calls', 1),
@@ -79,6 +83,33 @@ class Review(unittest.TestCase):
             wrong[slot][at] = value
             with self.assertRaises(AssertionError):
                 review.numeric.fp64(case, {0: wrong})
+
+    def test_fp64_actual_gate_stride(self):
+        # One analytic shared row distinguishes gate513 from gate257.
+        # This is a CPU oracle fixture, not model forward or GPU evidence.
+        def values(index, kind, _seed):
+            if kind == 2:
+                return 1.0
+            if kind == 3:
+                return -0.25 if index == 513 else 0.25 if index == 257 else 0.0
+            return 0.0
+        residual = 0.25 / (1 + math.exp(4))
+        scale = 1 / math.sqrt(residual * residual + 1e-6)
+        half = struct.unpack('<H', struct.pack('<e', residual * scale))[0]
+        row = {0: [residual] * review.numeric.D, 1: [scale] * 4,
+               2: [half] * review.numeric.D, 3: [0.0] * 12}
+        case = dict(seed=0, used=1, zero=False, gate_stride=513)
+        with mock.patch.object(review.numeric, 'value', values):
+            self.assertGreater(review.numeric.fp64(case, {1: row})['witness_values'], 20000)
+            with self.assertRaises(AssertionError):
+                review.numeric.fp64(dict(case, gate_stride=257), {1: row})
+            legacy_residual = 0.25 / (1 + math.exp(-4))
+            legacy_scale = 1 / math.sqrt(legacy_residual * legacy_residual + 1e-6)
+            legacy_half = struct.unpack('<H', struct.pack('<e', legacy_residual * legacy_scale))[0]
+            legacy = {0: [legacy_residual] * review.numeric.D, 1: [legacy_scale] * 4,
+                      2: [legacy_half] * review.numeric.D, 3: [0.0] * 12}
+            historical = dict(seed=0, used=1, zero=False)
+            self.assertGreater(review.numeric.fp64(historical, {1: legacy})['witness_values'], 20000)
 
 
 if __name__ == '__main__':

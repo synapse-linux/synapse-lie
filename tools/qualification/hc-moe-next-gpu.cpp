@@ -19,6 +19,13 @@
 static void require(bool b,const char *s){if(!b)throw std::runtime_error(s);}
 static void hip(hipError_t e){if(e!=hipSuccess)throw std::runtime_error(hipGetErrorString(e));}
 constexpr size_t G=16,H=2560,D=10240;
+#if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
+constexpr unsigned kGateStride=513;  // Actual original-model router width.
+constexpr const char* kGateMetadata=",\"gate_stride\":513";
+#else
+constexpr unsigned kGateStride=257;
+constexpr const char* kGateMetadata="";
+#endif
 static float value(size_t i,unsigned kind,unsigned seed){
  uint32_t x=uint32_t(i)^uint32_t(0x9e3779b9u*(kind+1))^uint32_t(seed*719u);
  x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;x^=x>>16;
@@ -53,7 +60,7 @@ static uint64_t compare(gzFile f,unsigned test,unsigned n,unsigned slot,const Bu
 }
 int main(int argc,char**argv){
 #if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
- if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-moe-register-even\",\"performance_assessed\":false}");return 0;}
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-moe-register-even\",\"gate_stride\":513,\"performance_assessed\":false}");return 0;}
 #else
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-moe-next\",\"performance_assessed\":false}");return 0;}
 #endif
@@ -65,7 +72,7 @@ int main(int argc,char**argv){
  const unsigned sizes[]={16,17,95,96,127,128,2047,2048,2049};
  for(unsigned n:sizes){
   Device d;const unsigned used=test==0?1:test==1?32:10,seed=139+test*617;bool zero=test==2;
-  Buffer expert(d,2,size_t(n)*used*H),weights(d,4,size_t(n)*used),shared(d,4,size_t(n)*H),gate(d,4,size_t(n)*257),gamma(d,4,D),next_w(d,4,4*D);
+  Buffer expert(d,2,size_t(n)*used*H),weights(d,4,size_t(n)*used),shared(d,4,size_t(n)*H),gate(d,4,size_t(n)*kGateStride),gamma(d,4,D),next_w(d,4,4*D);
   auto fill_inputs=[&](unsigned input_seed,bool input_zero){
   for(size_t i=0;i<expert.count;++i)expert.set(i,input_zero?0:value(i,0,input_seed));
   for(size_t i=0;i<weights.count;++i)weights.set(i,value(i,1,input_seed)*.25f);
@@ -84,7 +91,7 @@ int main(int argc,char**argv){
   };
   fill_outputs(seed,zero);
   lie_hmn_binding binding[2]{};
-  for(unsigned v=0;v<2;++v){auto&b=binding[v];b.rows=n;b.hidden=H;b.streams=4;b.used=used;b.parts=3;b.gate_stride=257;
+  for(unsigned v=0;v<2;++v){auto&b=binding[v];b.rows=n;b.hidden=H;b.streams=4;b.used=used;b.parts=3;b.gate_stride=kGateStride;
    Buffer*list[]={outputs[v][0],&expert,&weights,&shared,&gate,outputs[v][3],&gamma,outputs[v][1],outputs[v][2],&next_w,outputs[v][3]};
    for(unsigned i=0;i<LIE_HMN_BUFFERS;++i)b.buffer[i]={list[i]->ptr(),list[i]->bytes()};require(lie_hmn_plan(&b),"Binding refused");}
   auto reset=[&](unsigned v){for(auto*b:outputs[v])b->upload(d);};
@@ -94,7 +101,7 @@ int main(int argc,char**argv){
    std::printf("{\"invalid_bindings_refused\":%u}\n",refused);}
   reset(0);reset(1);uint64_t golden[2][4]{};
   for(unsigned pass=0;pass<2;++pass){launch(0);launch(1);for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);golden[pass][slot]=compare(arrays,test,n,pass*4+slot,*outputs[0][slot],a,b,true);}}
-  std::printf("{\"case\":%u,\"rows\":%u,\"used\":%u,\"seed\":%u,\"zero\":%s,\"continuations\":2,\"array_pairs\":8,\"exact\":true,\"golden\":[[%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu]]}\n",test,n,used,seed,zero?"true":"false",(unsigned long long)golden[0][0],(unsigned long long)golden[0][1],(unsigned long long)golden[0][2],(unsigned long long)golden[0][3],(unsigned long long)golden[1][0],(unsigned long long)golden[1][1],(unsigned long long)golden[1][2],(unsigned long long)golden[1][3]);std::fflush(stdout);
+  std::printf("{\"case\":%u,\"rows\":%u,\"used\":%u,\"seed\":%u,\"zero\":%s,\"continuations\":2,\"array_pairs\":8,\"exact\":true%s,\"golden\":[[%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu]]}\n",test,n,used,seed,zero?"true":"false",kGateMetadata,(unsigned long long)golden[0][0],(unsigned long long)golden[0][1],(unsigned long long)golden[0][2],(unsigned long long)golden[0][3],(unsigned long long)golden[1][0],(unsigned long long)golden[1][1],(unsigned long long)golden[1][2],(unsigned long long)golden[1][3]);std::fflush(stdout);
   if(n==2048){
    hipGraph_t graph[2]{};hipGraphExec_t exec[2]{};
    for(unsigned v=0;v<2;++v){reset(v);hip(hipStreamSynchronize(d.s));hip(hipStreamBeginCapture(d.s,hipStreamCaptureModeGlobal));launch(v);hip(hipStreamEndCapture(d.s,&graph[v]));size_t nodes=0;hip(hipGraphGetNodes(graph[v],nullptr,&nodes));
@@ -121,7 +128,7 @@ int main(int argc,char**argv){
      for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);compare(arrays,graph_case,n,pass*4+slot,*outputs[0][slot],a,b,true);}
     }
     for(auto*b:{&expert,&weights,&shared,&gate,&gamma,&next_w})require(b->read(d)==b->host,"Graph input modified");
-    std::printf("{\"case\":%u,\"rows\":%u,\"used\":%u,\"seed\":%u,\"zero\":false,\"continuations\":2,\"array_pairs\":8,\"exact\":true,\"graph_fixture\":true}\n",graph_case,n,used,graph_seed);
+    std::printf("{\"case\":%u,\"rows\":%u,\"used\":%u,\"seed\":%u,\"zero\":false,\"continuations\":2,\"array_pairs\":8,\"exact\":true,\"graph_fixture\":true,\"gate_stride\":%u}\n",graph_case,n,used,graph_seed,kGateStride);
     std::printf("{\"graph_replay\":%u,\"complete_arrays_exact\":true,\"changed_inputs\":true,\"continuations\":2}\n",rep);
    }
    fill_inputs(seed,zero);fill_outputs(seed,zero);

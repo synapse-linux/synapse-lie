@@ -466,6 +466,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       reviewer controls. All21 native HC bodies remain exact; the linked
       private fixture has the identical audited11 bodies. LDS41472->20992,
       VGPR92->91, zero scratch, four barriers, instruction packets2833->2945.
+      The host fixture now records actual router513 stride with an analytic
+      FP64 wrong-stride refusal; historical257 semantics remain. Entire GPU
+      image unchanged. Global tensor-boundary payload is336068608bytes/call,
+      unchanged by this LDS experiment; physical DRAM/occupancy remain unmeasured.
       [Preparation](validation/qwen-hc-moe-register-even-preparation-2026-10-24.json).
       - [ ] Actual GPU arrays/FP64, changed-input graphs, loaded-image binding
         and complete-operator timing after the admitted R323 window releases.

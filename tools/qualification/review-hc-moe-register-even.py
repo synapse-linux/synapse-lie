@@ -26,6 +26,7 @@ def protocol(records):
         assert case['used'] == (1 if i == 0 else 32 if i == 1 else 10)
         assert case['zero'] == (i == 2)
         assert case['continuations'] == 2 and case['array_pairs'] == 8
+        assert case['gate_stride'] == 513
         assert case['exact'] is True
         assert case.get('graph_fixture', False) == (i >= 9)
     assert [r for r in records if 'invalid_bindings_refused' in r] == [
