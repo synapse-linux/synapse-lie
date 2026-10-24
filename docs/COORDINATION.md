@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R300 private CPU wakeup qualification frozen
+
+R299 is externally retired: strong
+`39a2e3d9d0d06465fa9f9be5a209b2652544ecc9e00279882d4f077ebef7ca49`,
+release `47d9885139236a749aa784e5a60ef5f4af7127a73c8e523d28fe7e893440cc5e`.
+Private plan `6079c94ed933469a4e7735188bb899749bd16e85f8c9d1781463f5e5ed546b4c` qualifies the already CPU-tested v5 observer on two new
+O_EXCL1MiB files, exact single/32-reader bytes and three rejecting controls.
+No GPU or model payload access, host tuning, installation or foreign signals.
+The same four owned hooks retain exact wakeup stacks; root is dropped before
+readiness. Whole command360s, individual captures60s, CPU100C; owned PID/group/
+BPF links and programs receive external retirement checks. The standing original
+five-FD waiver is recorded; no waived FD is claimed acquired. Registry remains
+unchanged. No future grant or model inference is implied.
+[Frozen private scope](development/validation/qwen-read-wakeup-private-target-plan-2026-10-24.json).
+
 ## 2026-10-24 — R299 corrected indexer model comparison frozen
 
 Only `lie-q2-indexer-carry-model256k-20261024-r299`, plan SHA256

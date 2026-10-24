@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R299 complete indexer comparison; read-service priority remains
+
+All eight commands and frozen review exit0;131 artifact hashes, exact CPU replay
+and external retirement pass. The full curve retains512 ABBA points,256 separate
+warmup points and256 diagnostic profile points. PP840.232to844.507t/s is+0.509%,
+with paired aggregates+2.844%/-1.902%;73depths improve and55 regress. AR-0.214%
+includes an early2K..8K-2.437% guard loss. No sample is excluded or used to fit
+a context selector. At128K PP1046.575to941.410(-10.049%) has opposite-sign pairs;
+at256K637.979to662.148(+3.788%) improves in both pairs. The score/mark kernels
+save8.401ms at8K,9.156ms at128K and9.343ms at256K in separate diagnostic traces.
+These kernel gains do not explain the much larger phase-time variation.
+
+The normal default is unchanged. The complete comparison closes within P07;
+admission/AR interference and the causal R02 read-service remedy remain open.
+All commands stay under100C (observed maximum98.125C). Collection uses a
+byte-verified22,975,137-byte zstd archive of999,236,650 bytes without changing
+the frozen workload, original artifacts or reviewer. Strong
+`39a2e3d9d0d06465fa9f9be5a209b2652544ecc9e00279882d4f077ebef7ca49`, release
+`47d9885139236a749aa784e5a60ef5f4af7127a73c8e523d28fe7e893440cc5e`.
+[All128 depths, samples, curves and profile ledger](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-MODEL256K.md).
+
 ## 2026-10-24 — R300 prepares upstream read-wakeup attribution
 
 The existing R02 investigation gains an opt-in private v5 record for the kernel

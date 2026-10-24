@@ -568,6 +568,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       legacy captures replay exactly. Live target qualification and the
       completion-path remedy remain open; no new proposal family or default.
       [Prepared observer and retained failures](validation/qwen-read-wakeup-preparation-2026-10-24.json).
+      R299 independently closes the exact-indexer full256K comparison inside
+      P07:512 ABBA points,256 warmups and256 separate profile points;131 hashes
+      and exact CPU replay pass. PP aggregate+0.509% has paired+2.844%/-1.902%,
+      AR-0.214%; actual selected indexer savings are about8–9ms. Preserve this
+      component gain separately; it does not close the larger read-service
+      variance or normal admission. [Complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-MODEL256K.md).
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
