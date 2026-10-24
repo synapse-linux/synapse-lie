@@ -1371,10 +1371,11 @@ beats native in12/12rounds at each depth: complete score+mark latency changes
 -36.320%at8K,-20.332%at32K,-6.172%at128K,-2.579%at256K. Paired-only remains
 +4.926%/+8.891%slower at128K/256K, so those controls are retained separately.
 - [x] Qualify the exact carry axis with native and paired controls through256K.
-- [ ] Bind that tested carry body to the shared C17 model selector and both clients.
+- [x] R296 binds the tested carry body to the shared C17 selector and both clients; exact instructions/resources, native module preservation, source/binding/sanitizer checks pass.
 - [ ] Measure original-model PP2048/TG128 and actual dispatch through256K before normal admission.
 No lossy key/query conversion, model speedup or family closure is inferred.
 [Three-arm result and all56rounds](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-FLOAT-CARRY256K.md).
+[Shared C17/HIP integration and private OFF/ON products](validation/qwen-indexer-carry-shared-integration-2026-10-24.json).
 
 R236/R238 now close the model numerical/launch evidence in that checklist.
 R236 all six unprofiled walks pass their complete validation, but its candidate

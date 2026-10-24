@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R296 exact carry reaches the shared model owner
+
+The R295-qualified register representation now builds as one owned HIP instance
+behind the existing borrowed-span/phase contract. A shared C17 selector tests
+ordinary PP2048 at physical frontiers 8K through 256K; decode, speculation,
+captured calls and unqualified shapes retain the native path. Both bench and
+server link the same owner, with their actual host call edges checked.
+
+All 32 complete native code-object occurrences remain byte-identical. The one
+new image has the same instructions and ABI/resources as the qualified R295
+body: 164 VGPR, zero LDS/private/spills. Four normal/sanitized CTests, composed
+source isolation, module audit with three rejection controls, and both masked
+client preflights pass. Only four owner/consumer objects were rebuilt; the
+retained link inputs and normal row reader remain unchanged. The qualified
+post-main image capture adds no hot observer. Local CPU peak is 91.75 C.
+
+This closes private shared integration, not actual model dispatch, PP/TG,
+quality or normal-default admission. Those gates remain open in P07; the
+next comparison must retain the normal control and complete 256K envelope.
+[Exact products, caller edges and validation](development/validation/qwen-indexer-carry-shared-integration-2026-10-24.json).
+
 ## 2026-10-24 — R295 exact register carry qualified through 256K
 
 The native/paired/carry fixture, frozen independent review, full saved-array

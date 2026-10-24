@@ -244,6 +244,7 @@ list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_indexer_pair.h)
 # The numerical instance/caller remain diagnostic-only until model admission.
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_indexer_pair.h
   src/models/qwen_indexer_pair.c kernels/hip/qwen_flash/indexer_query_pair.hip
+  kernels/hip/qwen_flash/indexer_float_carry.hip
   adapters/gufo-state/qwen-indexer-pair-candidate-edits.json)
 
 # Component-qualified original IQ2 producer: shared host policy, private selector

@@ -168,6 +168,8 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runt
   "-DLIE_QWEN_Q2_FORMATS=${q2_formats}"
   "-DLIE_QWEN_Q2_OPTIMIZED=${q2_optimized}"
   "-DLIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=${LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC}"
+  "-DLIE_QWEN_INDEXER_PAIR_DIAGNOSTIC=${LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC}"
+  "-DLIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=${LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC}"
   "-DLIE_QWEN_F32_PREFILL_ATTENTION=${f32_prefill}"
   "-DCMAKE_CXX_FLAGS=-include chrono" "-DCMAKE_HIP_FLAGS=-include chrono" "-DGUFO_REVISION=${LIE_GUFO_PIN}")
 run_recorded(build "${CMAKE_COMMAND}" --build "${build}" --target gufo_qwen38_flash_next --parallel 1)

@@ -10,6 +10,12 @@ All26jobs,83hashes, exact native output IDs, actual automatic launch,
 independent replay and external release pass. Both front ends share the same
 caller and numerical module; no new precision conversion or user switch.
 
+The [exact indexer register-carry candidate](docs/development/validation/qwen-indexer-carry-shared-integration-2026-10-24.json)
+now has a shared C17/HIP bench/server binding for ordinary prefill at 8K–256K.
+Its instructions and resources match the numerically qualified component;
+the selected native modules and normal reader remain unchanged. Model launch
+and complete PP2048/TG128 qualification remain pending; this is not a new default.
+
 A [private asynchronous row-batch candidate](tools/qualification/row-async/README.md)
 now completes the [matched original-model curve through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL128K.md).
 Across 256 measured ABBA points, PP is 1108.701 to 1183.555 t/s (+6.752%);

@@ -30,7 +30,7 @@ bool lie_qwen_indexer_pair_plan_make(const lie_qwen_indexer_pair_binding *b,
     return true;
 }
 
-bool lie_qwen_indexer_pair_select(const lie_qwen_indexer_pair_request *r) {
+static bool select_through(const lie_qwen_indexer_pair_request *r, uint32_t maximum) {
     if (!r || !r->enabled || !r->qualified_target ||
         !r->ordinary_prefill || r->captured || r->batch_rows != 2048 ||
         r->rows != 512 || r->first_token >= r->batch_rows ||
@@ -38,5 +38,13 @@ bool lie_qwen_indexer_pair_select(const lie_qwen_indexer_pair_request *r) {
         r->dim != 128 || r->ratio != 4 || r->budget != 512 ||
         r->mask_words != 2050 || r->max_blocks != 65600) return false;
     const uint64_t end=(uint64_t)r->start+r->batch_rows;
-    return end >= 8192 && end <= 32768;
+    return end >= 8192 && end <= maximum;
+}
+
+bool lie_qwen_indexer_pair_select(const lie_qwen_indexer_pair_request *r) {
+    return select_through(r,32768);
+}
+
+bool lie_qwen_indexer_float_carry_select(const lie_qwen_indexer_pair_request *r) {
+    return select_through(r,262144);
 }

@@ -26,12 +26,20 @@ __global__ void IndexerQueryPairScore(const float* __restrict__ q,
   const unsigned final_complete=(*start+first+last+1)/ratio;
   const unsigned b=blockIdx.y*blockDim.x+threadIdx.x;
   if (base>=n || final_complete<=budget || b>=final_complete) return;
+#if defined(LIE_INDEXER_FLOAT_CARRY) && LIE_INDEXER_FLOAT_CARRY
+  // Convert each original F16 value exactly once; retain the native F32 tree.
+  float key[128];
+#pragma unroll
+  for(unsigned i=0;i<128;++i)
+    key[i]=__half2float(blocks[std::size_t{b}*128+i]);
+#else
   // Carry original F16 key bits, as the native compiled mixed-FMA path does.
   // There is no F32 query narrowing; conversion at each use is exact.
   __half key[128];
 #pragma unroll
   for(unsigned i=0;i<128;++i)
     key[i]=blocks[std::size_t{b}*128+i];
+#endif
   // Two explicit instances keep each query address uniform, as in the native
   // scorer. A loop-carried index under divergent continues vectorizes query
   // loads. The key is shared; each query keeps its native causal/F32 tree.
@@ -52,7 +60,11 @@ __global__ void IndexerQueryPairScore(const float* __restrict__ q,
         float dot=0.0F;
 #pragma unroll
         for(unsigned i=0;i<4;++i)
+#if defined(LIE_INDEXER_FLOAT_CARRY) && LIE_INDEXER_FLOAT_CARRY
+          dot=fmaf(query[lane+i*32],key[lane+i*32],dot);
+#else
           dot=fmaf(query[lane+i*32],__half2float(key[lane+i*32]),dot);
+#endif
         partial[lane]=dot;
         if((lane+1)%16==0) __builtin_amdgcn_sched_barrier(0);
       }

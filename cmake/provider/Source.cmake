@@ -313,7 +313,10 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-hc-moe-next-candidate-edits.json)
       list(APPEND manifests qwen-hc-mix-parallel-candidate-edits.json)
       list(APPEND manifests qwen-hc-q8-norm-view-candidate-edits.json)
-      if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC)
+      if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+        message(FATAL_ERROR "Select only one diagnostic indexer instance")
+      endif()
+      if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
         list(APPEND manifests qwen-indexer-pair-candidate-edits.json)
       endif()
       if(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
@@ -327,6 +330,22 @@ function(lie_variant_files state_access kvc out_files out_changed)
           "${LIE_SOURCE_ROOT}/adapters/gufo-state/${edit_manifest}")
       endif()
       file(READ "${LIE_SOURCE_ROOT}/adapters/gufo-state/${edit_manifest}" edits)
+      if(edit_manifest STREQUAL "qwen-indexer-pair-candidate-edits.json" AND
+          LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+        # One borrowed-span/phase/failure recipe serves both exact instances.
+        # Only the selected C17 policy, HIP entry and private switch differ.
+        string(REPLACE "IndexerPairEnabled" "IndexerFloatCarryEnabled" edits "${edits}")
+        string(REPLACE "LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC"
+          "LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC" edits "${edits}")
+        string(REPLACE "LIE_DIAG_INDEXER_QUERY_PAIR"
+          "LIE_DIAG_INDEXER_FLOAT_CARRY" edits "${edits}")
+        string(REPLACE "lie_qwen_indexer_pair_select"
+          "lie_qwen_indexer_float_carry_select" edits "${edits}")
+        string(REPLACE "lie_hip_qwen_indexer_pair"
+          "lie_hip_qwen_indexer_float_carry" edits "${edits}")
+        string(REPLACE "indexer pair binding refused"
+          "indexer float-carry binding refused" edits "${edits}")
+      endif()
       string(JSON edit_pin GET "${edits}" source_pin)
       if(NOT edit_pin STREQUAL LIE_GUFO_PIN)
         message(FATAL_ERROR "State edit pin mismatch")

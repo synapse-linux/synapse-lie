@@ -29,10 +29,15 @@ typedef struct {
     bool enabled, qualified_target, ordinary_prefill, captured;
 } lie_qwen_indexer_pair_request;
 bool lie_qwen_indexer_pair_select(const lie_qwen_indexer_pair_request *);
+/* R295 qualifies the exact register-carry component through 256K. Model
+ * qualification uses the same shared ordinary-prefill shape guard. Neither
+ * diagnostic selector admits decode, speculation or captured model calls. */
+bool lie_qwen_indexer_float_carry_select(const lie_qwen_indexer_pair_request *);
 /* Enqueue only, without allocation, synchronization or last-error query.
  * A refused binding submits nothing. Accepted work must not fall back to
  * another producer after an execution failure. */
 bool lie_hip_qwen_indexer_pair(const lie_qwen_indexer_pair_binding *, void *stream);
+bool lie_hip_qwen_indexer_float_carry(const lie_qwen_indexer_pair_binding *, void *stream);
 #ifdef __cplusplus
 }
 #endif
