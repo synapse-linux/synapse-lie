@@ -1377,6 +1377,29 @@ more prefill, with0.078s decode delta. Capacity, observer and file history
 still confound that historical comparison; Btrfs-only causation is unproven.
 [Scope and source identities](validation/qwen-read-wait-private-2026-10-24.json).
 
+R283's subsequent32-reader qualification corrects observer preemption and
+stack-ID collisions; all five wire-v3 private captures pass, with29 verified
+hashes. R284's first-model observer failure remains retained. R285 then
+completes64 original-model frontiers, but the full frozen review exits1 on
+hidden symbols. Strict offline replay also rejects13 unmatched wrapper reads
+at6K/10K. A separate partial analysis verifies62 complete associations and
+keeps those two contexts incomplete. No full qualification is promoted.
+
+- [x] R285 associates the read/wait records completely at62 frontiers, including8K,16K,32K,64K and128K; retain13 unmatched calls at6K/10K and both failed reviews.
+- [x] Localize the observed8K-to10K step in the same instrumented run: prefill+681.618ms, explicit core wait+676.206ms, PLE service+675.611ms. This is diagnostic timing, not an uninstrumented gain or proof of a compression-only cause.
+- [ ] Resolve the13-call capture discrepancy and obtain trustworthy symbols before claiming full model wait-attribution qualification.
+- [ ] Attribute the dominant pre-wakeup suspension to its upstream completion/residency mechanism; preserve initial I/O, compressed-page completion and reclaim as distinct hypotheses.
+
+At128K, all wrapper/syscall reads match and the core waits1520.558ms for
+PLE within3029.459ms instrumented prefill. Post-wakeup dispatch is small in
+the matched reader-duration sums; sums overlap across32 readers and are not
+wall-time shares. The existing dense/HC/routed/WMMA dispatch audit rules out
+a blanket8K fallback in the saved same-module trace. R02's lossless remedy,
+normal model comparison and P07 long-context specialization remain open.
+All31 R285 hashes and independent external retirement pass; normalR223 stays
+selected. No new model run is needed to reanalyze this saved capture.
+[All64 points, failures and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-MODEL128K.md).
+
 R242 observes callback interval coverage74.170/70.827%of reader-service time,
 but not a pure-codec critical-path fraction. Scheduled callback CPU overlap is
 about1.5CPU-seconds per callback-union second; this is not a verified kernel

@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R285 model completed; partial read-wait evidence, full review failed
+
+The original PP2048/TG128 walk completes all64 frontiers through128K, model
+and observer exit0. The frozen reviewer exits1 on hidden kernel symbols.
+A separate strict saved-data replay also exits1:13 wrapper reads at6K/10K
+have no matching selected syscall. Both failures remain; zero recorder error
+counters do not establish complete model coverage. Separate partial analysis
+verifies62 full associations and retains the two incomplete contexts.
+
+The same-run8K-to10K prefill increase681.618ms coincides with675.611ms more
+PLE row service and676.206ms more explicit core waiting. At128K, where every
+wrapper read matches, core wait is1520.558ms inside3029.459ms instrumented
+prefill. Post-wakeup dispatch accounts for only24.543ms of48759.934ms summed
+reader suspension there; these overlapping sums are not critical-path shares.
+Initial I/O, compressed-page completion, residency and reclaim remain to be
+separated. The partial ftrace address map cannot definitively name intervening
+untraced functions. No Btrfs-only cause or normal throughput is inferred.
+
+The existing same-module dispatch audit still shows specialized dense/HC/
+routed entries and residual WMMA beyond8K. HC8192 is a batch-row condition,
+not a context cutoff. Long-context kernel improvements remain open, but the
+new measured wait step directs the immediate investigation toward PLE service.
+All31 artifact hashes and external process/group/BPF retirement pass;
+strong460f89e4/release334ac7bc are retained. No normal default changes, no
+owned GPU job remains and MTP stays paused. R02 is not closed.
+[All64 diagnostic points, qualification limits and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-MODEL128K.md).
+
 ## 2026-10-24 — R285 diagnostic retry frozen after concurrent qualification
 
 Plan8751e3fa binds the corrected observer to one original-model 128K walk,

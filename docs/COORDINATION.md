@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R285 completed model work; failed review and external release retained
+
+`lie-q2-read-wait-model128k-20261024-r285`, plan SHA256
+`8751e3fac0453b46a5d1b156660ae7c1fa4434b6d867f08ff9fd39e48dd4ed30`,
+completed all64 original-model frontiers and observer collection with exit0.
+Frozen review/driver exit1 is retained; subsequent local analysis does not
+change that outcome. All31 collected artifact hashes verify.
+Strong SHA256
+`460f89e4c7ecc6fa33fba2bd0c7f8d3ac733663971b89554ac77143d18bfcc87`;
+registry release SHA256
+`334ac7bc48f83d9db874aeb3401b49aa5079deb129d9330f0b20643b106f5aee`
+at `2026-10-24T01:02:30.602567+00:00`.
+Independent external process/group/BPF retirement, empty KFD, ports, boot and
+unchanged model metadata pass. No owned GPU job, waiter or reservation remains.
+Only saved-data CPU analysis followed release. The standing five-FD waiver
+remains `owner-waived-five-fds`; no waived lock is claimed. A later model run
+uses its own frozen scope and fresh live admission; no future grant.
+[Outcome and unresolved instrument limitations](development/validation/qwen-read-wait-model128k-r285-2026-10-24.json).
+
 ## 2026-10-24 — R285 frozen with concurrently qualified observer
 
 Only `lie-q2-read-wait-model128k-20261024-r285`, plan SHA256
@@ -80,8 +99,9 @@ it is not a prohibition on preparing or admitting a later window. Likewise,
 or reservation for another run. It does not revoke the owner's standing test
 authorization. Actual admission always requires the fresh checks above.
 
-The latest completed model window is R284, the failed diagnostic and verified
-release recorded above. The preceding successful comparison is R282, plan
+The latest completed model window is R285, with completed model work, failed
+full diagnostic review and verified release recorded above. The preceding
+successful performance comparison is R282, plan
 `69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`.
 R280 passed ordinary execution review after this clarification, then failed
 input validation and closed. R282 passed its fresh live admission at

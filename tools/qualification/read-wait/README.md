@@ -66,3 +66,13 @@ prefill cause.
 
 [Concurrent qualification and evidence](../../../docs/development/validation/qwen-read-wait-concurrent-2026-10-24.json);
 [earlier single-reader qualification](../../../docs/development/validation/qwen-read-wait-private-2026-10-24.json).
+
+R285 completed its model walk and recorder with exit0, but the full frozen
+review remains failed. Hidden kernel symbols blocked the first review; a
+separate strict replay found13 wrapper reads without a selected syscall
+record at6K/10K. Zero recorder errors/loss did not detect this coverage gap.
+Model qualification must independently match wrapper and syscall identities,
+bounds and counts. Do not weaken that gate or treat a partial ftrace function
+map as complete symbols. The saved-data analysis labels62 fully associated
+frontiers and two incomplete frontiers; it is not a full qualification pass.
+[Recorded model coverage and limits](../../../docs/development/validation/qwen-read-wait-model128k-r285-2026-10-24.json).
