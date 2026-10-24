@@ -1,12 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R297 failed qualification and externally retired
+
+`lie-q2-indexer-carry-model256k-20261024-r297` preserves exit1 after its complete
+native warmup: the post-main checker expected an unused candidate code image.
+No candidate, ABBA or profile command ran. All26 retained artifact hashes
+verify; owned process/group scans and independent external KFD/port/model/
+registry checks pass. Strong closure SHA256
+`58278a275263d019f40dd1be730520f8a3fa0605f2d129c9e5935d407d5b3cb0`;
+release SHA256 `19cedb30ef53412d0bf0079247f15050e0a4351cd04bfe5f4e475d9f19edff57`.
+The window remains failed, with no job/reservation/future grant. The owner's
+five-FD waiver was used; no lock acquisition/release is claimed. R298 only
+corrects and tests the host image requirements locally; any corrected model
+comparison needs a fresh frozen plan and live admission.
+[Exact failure and local correction](development/validation/qwen-indexer-image-scope-fix-2026-10-24.json).
+
 ## 2026-10-24 — R297 exact indexer model comparison frozen
 
-Execution update: admitted at `2026-10-24T08:33:20.355549Z`, supervisor
+Initial observation, superseded by the terminal receipt above: admitted at
+`2026-10-24T08:33:20.355549Z`, supervisor
 `52983/start23195994`; both masked preflights exit 0. A read-only process check
-confirms that exact supervisor and its owned KFD child alive, with the first
+confirmed that exact supervisor and its owned KFD child alive, with the first
 control warmup progressing through 68K. Full cases, review and closure are
-pending; partial warmup samples are not an ABBA result. Observation retained
+then pending; partial warmup samples are not an ABBA result. Observation retained
 under `r297-indexer-carry-model256k/admission-status-observed.json`.
 
 Only `lie-q2-indexer-carry-model256k-20261024-r297`, plan SHA256

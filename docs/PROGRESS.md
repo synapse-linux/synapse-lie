@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R297 image-check failure closed; R298 host correction tested
+
+R297's native warmup emits all 128 original-model frontiers through256K and
+the corpus walker completes with exit0. Its post-main qualification wrapper
+then returns1: the OFF arm unnecessarily requires the unloaded carry image.
+The native loaded image matches exactly. The original failed command, frozen
+reviewer and all26 hash-verified artifacts remain unchanged; no candidate,
+ABBA or profile command runs. Saved walk-contract replay passes, but the
+window remains failed and provides no OFF/ON performance comparison.
+
+Strong closure `58278a275263d019f40dd1be730520f8a3fa0605f2d129c9e5935d407d5b3cb0`
+and release `19cedb30ef53412d0bf0079247f15050e0a4351cd04bfe5f4e475d9f19edff57`
+are externally verified. No owned process/group or KFD client remains.
+
+R298 makes required loaded images explicit: native only for OFF, native plus
+carry for ON. It does not preload or execute an unused kernel. Four focused
+host CTests pass, including ASan/UBSan/LSan, absent/wrong images and OFF/ON
+wrapper lifetimes. Both diagnostic clients retain every numerical fatbin byte,
+the same C17 owner and benchmark inputs; only the qualification wrapper is
+relinked. CPU peak91.875C. Actual corrected model selection and the complete
+PP2048/TG128 comparison remain open; normal defaults are unchanged.
+[Failure, correction and exact binding](development/validation/qwen-indexer-image-scope-fix-2026-10-24.json).
+[All128 failed-window native warmup points](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/indexer-carry-r297-failed-native-warmup.csv).
+
 ## 2026-10-24 — R297 exact indexer model comparison frozen
 
 The R296 shared-owner candidate has a frozen same-binary OFF/ON comparison
@@ -22,10 +46,10 @@ metadata. Runtime checks repeat before stage. Actual model performance and
 normal admission remain open; MTP optimization stays paused.
 [Frozen scope and CPU method checks](development/validation/qwen-indexer-carry-model256k-plan-2026-10-24.json).
 
-R297 is now admitted at 08:33:20 UTC, supervisor 52983/start23195994. Both
-masked preflights pass; the first normal-control warmup has reached 68K and
-its exact process identity remains live. The 512 measured ABBA points and
-separate profiles, final review and retirement remain pending. Reporting
+Initial observation, superseded by the terminal failure above: R297 was
+admitted at 08:33:20 UTC, supervisor52983/start23195994. Both masked preflights
+passed and the first warmup was observed live at68K. The planned512 ABBA points
+and separate profiles had not started. Reporting
 helpers are prepared to retain all 128 depths and exclude diagnostic traces
 from throughput; no incomplete result has been published.
 

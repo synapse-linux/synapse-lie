@@ -1387,6 +1387,16 @@ The model-measurement/admission checkbox above remains open until this window
 and its independent review and external retirement complete.
 [Frozen scope and method checks](validation/qwen-indexer-carry-model256k-plan-2026-10-24.json).
 
+R297 subsequently stops after its complete native256K warmup: the post-main
+checker wrongly requires the disabled carry module. The failed exit1 and all26
+verified artifacts remain; external retirement passes. No candidate or ABBA
+result exists. R298 corrects only the host image scope, native for OFF and
+native+carry for ON, with four normal/sanitized CTests and byte-identical whole
+numerical fatbins for both clients. The actual-model comparison checkbox stays
+open. No unused kernel is preloaded to satisfy the checker, no old result is
+converted to PASS, and no phase or context is promoted from this host fix.
+[Failure and correction](validation/qwen-indexer-image-scope-fix-2026-10-24.json).
+
 R236/R238 now close the model numerical/launch evidence in that checklist.
 R236 all six unprofiled walks pass their complete validation, but its candidate
 profile stops at98.125Cagainst frozen98C; actual exit1and79verified artifacts

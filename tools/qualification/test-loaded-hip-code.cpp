@@ -14,6 +14,11 @@ extern "C" int __real_main(int argc,char** argv) {
  assert(argc==1 && argv && argv[0] && std::strcmp(argv[0],"owned-fixture")==0);
  ++main_calls;return main_result;
 }
+#ifdef LIE_QUALIFY_INDEXER_CARRY_WRAPPER
+extern "C" int lie_diag_prefill_run(int argc,char** argv,int(*client)(int,char**)) {
+ return client(argc,argv);
+}
+#endif
 extern "C" hsa_status_t hsa_ven_amd_loader_loaded_code_object_get_info(
     hsa_loaded_code_object_t object,hsa_ven_amd_loader_loaded_code_object_info_t key,
     void*out){
@@ -64,13 +69,27 @@ int main(){
  mode=2;auto invalidbase=prepare("base");reject([&]{lie::qualify::capture_loaded_images(invalidbase);});
  assert(std::filesystem::exists(missing/"loaded-codeobjects.json"));
  assert(std::filesystem::exists(invalidbase/"loaded-codeobjects.json"));
+ // The native-only scope must not require or claim an unused candidate image.
+ mode=1;auto native=prepare("native-only",1);
+ lie::qualify::capture_loaded_images(native,lie::qualify::LoadedImageScope::native_only);
+ assert(lie::qualify::code_input(native/"loaded-parent-storage.hsaco")==images[0]);
+ assert(!std::filesystem::exists(native/"loaded-candidate-storage.hsaco"));
+ auto no_native=prepare("native-missing",1);auto saved_image=images[0];images[0][30]^=1;
+ reject([&]{lie::qualify::capture_loaded_images(no_native,lie::qualify::LoadedImageScope::native_only);});
+ images[0]=saved_image;
+ auto badscope=prepare("bad-scope",1);
+ reject([&]{lie::qualify::capture_loaded_images(badscope,static_cast<lie::qualify::LoadedImageScope>(99));});
  // The wrapper follows the exact original main once, preserves failed exits,
  // leaves capture disabled unless requested, and fails missing image evidence.
  char marker[]="owned-fixture";char* argv[]={marker,nullptr};
  unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
+ unsetenv("LIE_DIAG_INDEXER_FLOAT_CARRY");
  assert(__wrap_main(1,argv)==0 && main_calls==1);
  auto capture=prepare("wrapped");mode=0;
  assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",capture.c_str(),1)==0);
+#ifdef LIE_QUALIFY_INDEXER_CARRY_WRAPPER
+ assert(setenv("LIE_DIAG_INDEXER_FLOAT_CARRY","1",1)==0);
+#endif
  main_result=7;assert(__wrap_main(1,argv)==7 && main_calls==2);
  assert(!std::filesystem::exists(capture/"loaded-codeobjects.json"));
  main_result=0;assert(__wrap_main(1,argv)==0 && main_calls==3);
@@ -78,6 +97,27 @@ int main(){
  assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",(root/"absent").c_str(),1)==0);
  assert(__wrap_main(1,argv)==1 && main_calls==4);
  unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
+#ifdef LIE_QUALIFY_INDEXER_CARRY_WRAPPER
+ unsigned before=main_calls;mode=1;
+ auto off=prepare("wrapped-off",1);
+ assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",off.c_str(),1)==0);
+ assert(setenv("LIE_DIAG_INDEXER_FLOAT_CARRY","0",1)==0);
+ assert(__wrap_main(1,argv)==0 && main_calls==before+1);
+ assert(lie::qualify::code_input(off/"loaded-parent-storage.hsaco")==images[0]);
+ assert(!std::filesystem::exists(off/"loaded-candidate-storage.hsaco"));
+ auto on_missing=prepare("wrapped-on-missing",2);
+ assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",on_missing.c_str(),1)==0);
+ assert(setenv("LIE_DIAG_INDEXER_FLOAT_CARRY","1",1)==0);
+ assert(__wrap_main(1,argv)==1 && main_calls==before+2);
+ assert(!std::filesystem::exists(on_missing/"loaded-candidate-storage.hsaco"));
+ unsetenv("LIE_DIAG_INDEXER_FLOAT_CARRY");
+ assert(__wrap_main(1,argv)==1 && main_calls==before+2);
+ assert(setenv("LIE_DIAG_INDEXER_FLOAT_CARRY","01",1)==0);
+ assert(__wrap_main(1,argv)==1 && main_calls==before+2);
+ unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
+ unsetenv("LIE_DIAG_INDEXER_FLOAT_CARRY");
+ mode=0;
+#endif
  auto triple=prepare("triple",3);objects=3;
  lie::qualify::capture_loaded_images(triple,true);
  assert(lie::qualify::code_input(triple/"loaded-carry-storage.hsaco")==images[2]);
@@ -94,5 +134,5 @@ int main(){
  lie::qualify::save_code(same/"expected-candidate.hsaco",images[0].data(),64);
  lie::qualify::capture_loaded_images(same);
  std::filesystem::remove_all(root);
- std::puts("Mock loader: exact two/three-image roles, 9 negative controls, 4 main-wrapper paths; no GPU execution");return 0;
+ std::puts("Mock loader: exact native-only/two/three-image roles, 11 negative controls, wrapper lifecycle checked; no GPU execution");return 0;
 }
