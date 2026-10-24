@@ -20,13 +20,14 @@ endif()
 set(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC ON)
 lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
-foreach(fragment "LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC"
+foreach(fragment "bool Executor::ForwardBody(Session& session,"
+    "LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC"
     "std::getenv(\"LIE_DIAG_HC_REGISTER_EVEN\")"
     "return p && std::strcmp(p,\"1\")==0;"
     "lie_qwen_hc_moe_register_even_shape(&b)"
     "register_even_scope && register_even_enabled"
     "!session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX"
-    "session.VisionLayout().PrefixLength()==0 && options_.max_batch==1"
+    "session.VisionLayout().PrefixLength()==0);"
     "? lie_hip_qwen_hc_moe_register_even(&b,c.rms_eps,stream_)"
     ": lie_hip_qwen_hc_moe_next_inject(&b,c.rms_eps,stream_)"
     "if (enqueued) {"

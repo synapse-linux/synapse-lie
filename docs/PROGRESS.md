@@ -28021,3 +28021,13 @@ member are exact. Initial log-collision and raw-ELF extractor failures are
 retained; neither launches GPU work. Actual model launches and matched PP/TG
 remain pending; this is a build record, not another performance result.
 [Shared preparation evidence](development/validation/qwen-hc-register-even-model-build-2026-10-25.json).
+
+The final pre-GPU caller audit distinguishes token capacity from sessions:
+`exec.max_batch=m->PrefillCapacity()` is not a concurrency discriminator.
+Remove the initial private `max_batch==1` condition before any staging. Only
+the existing `ForwardBody(Session&,...)` supplies private scope consent;
+other CombinePrepared calls retain false, with explicit MTP/speculation/
+vision/steering/trace exclusions. The final source recipe passes and rebuilt
+bench/server/capture again preserve all1238 functions and exact R325 HC body.
+Earlier private artifacts remain unstarted; no GPU numerical/performance
+result or default promotion is implied by this caller correction.

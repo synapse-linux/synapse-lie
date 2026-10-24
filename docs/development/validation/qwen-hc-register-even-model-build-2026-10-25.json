@@ -20,19 +20,19 @@
   "identical_bench_server_and_captured_HIP": true,
   "binaries": {
     "bench": {
-      "path": "build/q2-hc-register-even-model-r328c/synapse-lie-bench",
-      "sha256": "824a43f30f92c6d007a767020d59e187d4af6e12dafda7521b37624e98795b98"
+      "path": "build/q2-hc-register-even-model-r328d/synapse-lie-bench",
+      "sha256": "d24ebba66b457171c803f139cc51a4e3d6219c923aca8ce30092864a329eb32f"
     },
     "server": {
-      "path": "build/q2-hc-register-even-model-r328c/synapse-lie-server",
-      "sha256": "36d972383b710355e985924b3cf4d63e8bf49dc5b198fc8b0becc83fef96318f"
+      "path": "build/q2-hc-register-even-model-r328d/synapse-lie-server",
+      "sha256": "151acd931a01da19b7ff3d5eb0e648a05b0ccddf2730d7e5c311145e36b5c582"
     },
     "captured": {
-      "path": "build/q2-hc-register-even-model-r328c/synapse-lie-bench-captured",
-      "sha256": "536cb2e4fcfdd69df10e4963c0c845038f81f224bca63b18b5a8726bc04bee9f"
+      "path": "build/q2-hc-register-even-model-r328d/synapse-lie-bench-captured",
+      "sha256": "9cbad4749587b34471b627e0d5d0c4cbe996b83a63cea7b10eccb5476f21b92f"
     }
   },
-  "hip_fatbin_sha256": "5ecc0dd66c2292aea2436677b11e830985b6d05cbd7ad095efa45d67724338be",
+  "hip_fatbin_sha256": "094f3538442a941f07db62647cf47bfa505b810447c8ca924fac77d56278339b",
   "focused_CTests": 10,
   "sanitizers": [
     "ASan",
@@ -50,19 +50,24 @@
     "kernels/hip/qwen_flash/hc_moe_half_body.inc": "1642b162e73dfe8fcf8963a7fa354aeafbb8dccd65ea679734ddfd9fd7b87eeb",
     "tools/qualification/hc-moe-register-even-probe.hip": "4af1ce6058f41ad1cc3fecfabdaa7979de5a4f22fcd085f66a9086253f781733",
     "tests/test_qwen_hc_moe_register_even.c": "b245145ce3245a3f70e69010713963778b2378a4f27eff221f25a3038963ae4c",
-    "tests/qwen_hc_moe_register_even_recipe.cmake": "f5a5623882277662e455713e58d4a35670f5a6a186be2088389c6e6c6418c88d",
+    "tests/qwen_hc_moe_register_even_recipe.cmake": "b080e4875c915381f1f7cd9846c472aa7a6d9ac9fb610e0085d876d8da21f837",
     "cmake/provider/Source.cmake": "121b9fcf1bde42efab6b3369e65befd8537fe1ef4295deacef9284a4879434ff",
     "cmake/gufo-runtime/CMakeLists.txt": "b3e2303fb420a9f33e2b450891ec4e4d640c5571136f01204b2dbc229b5d33ce",
     "cmake/qwen-matrix.cmake": "f0e8d99a94939ef6718f6651dae6a9ca054a8fcce67288a91b7da075adaf4406",
-    "adapters/gufo-state/qwen-hc-moe-register-even-candidate-edits.json": "7617e467545e54e1dec35397762df4ff9d69d751cb12ab5a200b38ebaa33e0cb",
+    "adapters/gufo-state/qwen-hc-moe-register-even-candidate-edits.json": "2653f601ca4b612dc490d180d6354471b056b888c5373d91208c6356bba49a54",
     "tools/qualification/hc_moe_register_even/CMakeLists.txt": "636a88fabe2cda763ee690d17b252697ec63950e9f32ea79728415db4f1edec4"
   },
-  "build_receipt_sha256": "f9c61bb6993921323b0e5bac439212f425a93e829ade343e7df677c3f852a777",
-  "module_audit_sha256": "830d4ad1165a487ed164f2228a1574a7d6c6e6a29c27ea06bc906b93cd74f751",
-  "CPU_checks_sha256": "40a1d841a71b90772f1ba1d91d806a35670753c28a1a36b4b9eadba7b45af380",
+  "build_receipt_sha256": "e8008e2862304baab75ea5a0e8ee6daf2d790e92d80995bb40f615666a570326",
+  "module_audit_sha256": "f2408c579387b58862133e40ee4fc45df90581eb7d8d559c49f752fe225456e7",
+  "CPU_checks_sha256": "2ef27b1538bf75fe5555a0833b729b63df94bcac6cfc1d1ff57a358a2282b9aa",
   "retained_pre_GPU_failures": [
     "model-build-thermal: existing CPU configure log collision, before CMake/GPU",
     "module-audit-thermal: host-fatbin extractor refused raw AMDGPU ELF; direct code-object reader used in r2"
   ],
-  "future_grant": false
+  "future_grant": false,
+  "final_scope_source_finding": "scope-source-finding.json",
+  "final_scope_recipe_passed": true,
+  "scope_capacity_is_not_concurrency": true,
+  "private_scope_supplied_only_by": "ForwardBody(Session&,...)",
+  "earlier_private_builds_not_staged": true
 }

@@ -21,7 +21,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "        prepare_inject ? &deferred_inject : nullptr);",
-      "new": "        prepare_inject ? &deferred_inject : nullptr, nullptr,\n        prefill_phase && !session.mtp_enabled_ && !speculative &&\n        !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n        session.VisionLayout().PrefixLength()==0 && options_.max_batch==1);"
+      "new": "        prepare_inject ? &deferred_inject : nullptr, nullptr,\n        prefill_phase && !session.mtp_enabled_ && !speculative &&\n        !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n        session.VisionLayout().PrefixLength()==0);"
     }
   ]
 }
