@@ -12240,3 +12240,47 @@ KFD empty, boot/model unchanged and exact registry release. Standing original-FD
 waiver, leases=[], no acquired/held/released/reacquired lock claim. No R325 job,
 waiter, reservation or future grant remains. A model comparison requires its
 own fresh admission against this receipt.
+
+## October25 — R327 normal shared IQ2 BN128 delivery frozen
+
+Frozen `lie-q2-iq2-wide-normal8k-20261025-r327`, plan SHA256
+`ecb4c87a3077bb4f495fc359b1849c2a68ed2014acbaaf0d6f4dc8836573fe69`.
+R326 normal bench/server share one C17 policy and exact qualified wide body;
+all1237 native device functions/ABI/resources remain exact, BN64 absent. R323
+already qualifies the identical wide algorithm through256K. This window
+confirms normal automatic delivery with no candidate environment override.
+
+Two separate profiled2K/TG1 launch checks, then two declared full-process8K
+warmups and four ABBA2K/4K/6K/8K walks. Original PP2048/chunk2048/TG128/C1AR/
+capacity262273/YaRN2/RAM0/liveOFF/SSD0, native temporary snapshots retained.
+Forty-three rejecting CPU controls and complete actual stage roundtrip pass;
+both GPU-masked executable preflights pass. All slow samples remain. Native
+output IDs/physical prefixes, exact loaded images and unchanged other dispatch
+are required. No new full256K, MTP or task-quality claim.
+
+Fresh read-only predecessor confirms R325 strong4a76d91d/releasefd44a8ba,
+empty KFD, stable original metadata/boot/source inventory and sufficient RAM.
+Live guards repeat before stage. CPU100C, each command<=240s, whole<=2400s.
+Owned process/group retirement, collection/hash/frozen independent CPU review,
+exact CPU replay, strong closure/release and independent external scans remain
+mandatory. Standing owner-waived-five-fds: leases=[], no waived-lock claim.
+No model payload hash/mutation/copy, remote build/install/tuning/global cache
+flush/foreign cleanup, waiter, reservation or future grant. Frozen is not
+admission; START and terminal receipts record actual runtime state.
+
+### R327 actual automatic-delivery completion/release
+
+Admitted2026-10-24T22:16:28.375520+00:00, supervisor66151/start28134499.
+All eight commands and frozen review exit0,26frontiers;148artifact hashes,
+exact independent CPU replay and independent external retirement pass.
+Automatic candidate has no direct-commit override. Both profiles prove48new
+calls and unchanged other prefill/decode dispatches, native outputs and HSA
+bytes. All four mean PP cells positive, seven adjacent pairs favorable and
+one8K-0.015757% retained. This confirms shared normal wide delivery, not a new
+full256K run, HTTP test, MTP or task-quality assessment.
+Strong `684c456617fb6e23d25fd326df57e34bb350076d776ef4cf18bbed84fcdc3ad9`;
+release `a3b8d39be44bb66643bb92e0dcd5489b71dbd3e268958e53900f811f0fe702fa`.
+Two external owned PID/start/group scans empty, KFD empty, ports free, model/
+boot/source inventory unchanged and exact registry release. Leases=[] under
+the standing waiver; no waived-lock ownership or release claim. No R327 job,
+waiter, reservation or future grant remains.

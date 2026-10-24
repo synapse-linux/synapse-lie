@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.iq2-wide-normal8k-plan.v1",
+  "state": "complete-verified-released",
+  "run": "lie-q2-iq2-wide-normal8k-20261025-r327",
+  "plan_sha256": "ecb4c87a3077bb4f495fc359b1849c2a68ed2014acbaaf0d6f4dc8836573fe69",
+  "source_commit": "677a0345735d58c936a6537c9cc3bd66250f2971",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r327-iq2-wide-normal8k",
+  "automatic_candidate_without_override": true,
+  "cases": [
+    "profile-control-ar",
+    "profile-candidate-ar",
+    "control-warmup",
+    "candidate-warmup",
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "physical_frontiers": [
+    2048,
+    4096,
+    6144,
+    8192
+  ],
+  "new_model_frontiers": 26,
+  "measured_frontiers": 16,
+  "predeclared_warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "PP": 2048,
+  "TG": 128,
+  "profile_TG": 1,
+  "chunk": 2048,
+  "capacity": 262273,
+  "whole_seconds": 2400,
+  "CPU_limit_C": 100,
+  "CPU_negative_controls": 43,
+  "actual_stage_roundtrip": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "GPU_started": true,
+  "quality_assessed": false,
+  "future_grant": false,
+  "actual_admission": {
+    "at": "2026-10-24T22:16:28.375520+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "ecb4c87a3077bb4f495fc359b1849c2a68ed2014acbaaf0d6f4dc8836573fe69",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 66151,
+    "supervisor_start_ticks": 28134499
+  },
+  "artifact_hashes_verified": 148,
+  "strong_sha256": "684c456617fb6e23d25fd326df57e34bb350076d776ef4cf18bbed84fcdc3ad9",
+  "release_sha256": "a3b8d39be44bb66643bb92e0dcd5489b71dbd3e268958e53900f811f0fe702fa",
+  "exact_independent_CPU_replay": true,
+  "external_passed": true
+}

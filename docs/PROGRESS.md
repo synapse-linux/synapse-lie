@@ -27986,3 +27986,20 @@ original row owner/ngram object and every unrelated archive member are exact.
 CPU-only masked preparation peaks94.625C; no new model inference or performance
 claim. Fresh automatic runtime selection and matched guards are the next gate.
 [Build and scope record](development/validation/qwen-iq2-wide-normal-delivery-2026-10-25.json).
+
+## 2026-10-25 — P02 automatic IQ2 delivery confirmed R327
+
+The normal shared-owner product selects BN128 with no candidate environment
+override. Two separate traces prove48 replacement calls, unchanged other
+prefill/decode counts and grids, exact loaded HSA bytes and native output IDs.
+Two declared warmups then four ABBA8K walks complete,26frontiers total.
+PP control->normal2/4/6/8K:1658.612->1667.425,1559.789->1561.978,
+1535.867->1538.060,1519.227->1521.533t/s. All four mean deltas are positive;
+7/8 adjacent pairs favor normal, with8K-0.015757% retained. Ordinary AR stays
+27.75t/s as an unchanged-dispatch guard, not a decode gain. All148hashes,
+frozen review, exact independent CPU replay and external closure pass.
+This closes normal wide delivery on R323's already qualified full256K
+envelope. Bench/server share the same host object and HIP module; HTTP is not
+measured here. BN64 stays off, no fitted context cutoff, no task-quality or
+whole-P02 completion claim. No remaining R327 job or future grant.
+[All24 unprofiled samples and launch ledger](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-NORMAL8K.md).

@@ -1,0 +1,61 @@
+case,phase,family,calls,kernel_ns,share_percent
+profile-control-ar,prefill,routed experts and preparation,288,387151226,31.159537806047304
+profile-control-ar,prefill,HC projection and mixing,292,320874927,25.82534613714272
+profile-control-ar,prefill,Q8-stored SSM input projection/convolution,36,152800011,12.297979186869329
+profile-control-ar,prefill,GDN PLE recurrent state,257,122223325,9.83704056801387
+profile-control-ar,prefill,other dense F16-compute projections,170,106250604,8.551489676164323
+profile-control-ar,prefill,Q8-stored attention projections,12,46987287,3.7817319108272565
+profile-control-ar,prefill,attention and indexer,36,43819566,3.5267805749414958
+profile-control-ar,prefill,Q8 dense projection,72,43029940,3.463228196575431
+profile-control-ar,prefill,Q8 activation quantization,25,5501221,0.44276110268322216
+profile-control-ar,prefill,normalization,6,4662525,0.37525936701835655
+profile-control-ar,prefill,Q8 vocabulary projection,1,3088205,0.2485515581198865
+profile-control-ar,prefill,expert router,48,2914285,0.23455375454524988
+profile-control-ar,prefill,activation and casts,4,1395006,0.11227587381232476
+profile-control-ar,prefill,expert combine and counts,49,801620,0.06451770527541514
+profile-control-ar,prefill,embedding,1,545666,0.043917464842212865
+profile-control-ar,prefill,runtime buffer operations,242,435230,0.03502911712160242
+profile-control-ar,decode,Q8 dense projection,218,14183816,41.50720395196784
+profile-control-ar,decode,HC projection and mixing,290,7023188,20.552501295068485
+profile-control-ar,decode,routed experts and preparation,96,4811641,14.080679298903094
+profile-control-ar,decode,Q8 vocabulary projection,1,2891289,8.461003879850185
+profile-control-ar,decode,small dense projection,84,1824363,5.338775342504718
+profile-control-ar,decode,GDN PLE recurrent state,149,1244971,3.6432554688586873
+profile-control-ar,decode,attention and indexer,96,1083138,3.1696709738850632
+profile-control-ar,decode,Q8 activation quantization,314,420785,1.2313758733847637
+profile-control-ar,decode,expert router,48,277314,0.811525527173788
+profile-control-ar,decode,expert combine and counts,48,151956,0.44468066165869785
+profile-control-ar,decode,activation and casts,109,124599,0.36462374478146364
+profile-control-ar,decode,normalization,18,121198,0.3546711339579277
+profile-control-ar,decode,runtime buffer operations,1,7000,0.02048464444714842
+profile-control-ar,decode,embedding,1,6680,0.01954820355813592
+profile-candidate-ar,prefill,routed experts and preparation,288,383477999,30.981432646831575
+profile-candidate-ar,prefill,HC projection and mixing,292,321398847,25.966018277621778
+profile-candidate-ar,prefill,Q8-stored SSM input projection/convolution,36,153190367,12.376347664612462
+profile-candidate-ar,prefill,GDN PLE recurrent state,257,122288678,9.879780458870794
+profile-candidate-ar,prefill,other dense F16-compute projections,170,104955918,8.479455699891085
+profile-candidate-ar,prefill,Q8-stored attention projections,12,46699777,3.7729048329251196
+profile-candidate-ar,prefill,attention and indexer,36,43831206,3.5411511483306763
+profile-candidate-ar,prefill,Q8 dense projection,72,42486752,3.432531850336052
+profile-candidate-ar,prefill,Q8 activation quantization,25,5560701,0.449252588023098
+profile-candidate-ar,prefill,normalization,6,4658096,0.3763305531550861
+profile-candidate-ar,prefill,Q8 vocabulary projection,1,3081765,0.24897776412164627
+profile-candidate-ar,prefill,expert router,48,3017171,0.24375917357510116
+profile-candidate-ar,prefill,activation and casts,4,1331767,0.10759430715547502
+profile-candidate-ar,prefill,expert combine and counts,49,799501,0.06459219680703114
+profile-candidate-ar,prefill,embedding,1,564066,0.04557125267404897
+profile-candidate-ar,prefill,runtime buffer operations,242,424549,0.0342995850689721
+profile-candidate-ar,decode,Q8 dense projection,218,14200779,41.80607836455114
+profile-candidate-ar,decode,HC projection and mixing,290,7031871,20.701325615687324
+profile-candidate-ar,decode,routed experts and preparation,96,4593209,13.522078992903248
+profile-candidate-ar,decode,Q8 vocabulary projection,1,2918368,8.591466799433919
+profile-candidate-ar,decode,small dense projection,84,1869196,5.502779421798307
+profile-candidate-ar,decode,GDN PLE recurrent state,149,1210329,3.563122066816815
+profile-candidate-ar,decode,attention and indexer,96,1084412,3.192431418829885
+profile-candidate-ar,decode,Q8 activation quantization,314,415150,1.2221719268389013
+profile-candidate-ar,decode,expert router,48,277591,0.8172080629727507
+profile-candidate-ar,decode,expert combine and counts,48,156038,0.4593647190656112
+profile-candidate-ar,decode,activation and casts,109,130034,0.38281080172123255
+profile-candidate-ar,decode,normalization,18,70680,0.20807686809339648
+profile-candidate-ar,decode,embedding,1,7119,0.02095782716407597
+profile-candidate-ar,decode,runtime buffer operations,1,3440,0.010127114123391113

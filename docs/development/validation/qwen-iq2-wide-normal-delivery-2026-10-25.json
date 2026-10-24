@@ -1,10 +1,10 @@
 {
   "schema": "synapse-lie.iq2-wide-normal-delivery.v1",
-  "state": "compiled-body-bound-runtime-confirmation-pending",
+  "state": "compiled-body-bound-runtime-confirmed",
   "passed": true,
   "evidence": "evidence/q2-ar-prefill-recovery-20261019/r326-iq2-wide-normal-delivery",
   "GPU_used": false,
-  "actual_new_product_launch_verified": false,
+  "actual_new_product_launch_verified": true,
   "current_source_policy_automatic": true,
   "prior_model_qualification": "docs/development/validation/qwen-iq2-wide-current256k-2026-10-24.json",
   "shared_bench_server_C17_policy": true,
@@ -42,5 +42,19 @@
   "CPU_peak_C": 94.625,
   "build_receipt_sha256": "3165550b81b94be8323d6087febcaafedda7f4ada4889bbf13f0781cdeed531e",
   "module_audit_sha256": "92fa2d9a2c83505126d74d3a60f9b3a10003bee55351d7458e6d179dcb61ac0b",
-  "future_grant": false
+  "future_grant": false,
+  "GPU_used_during_R326_build": false,
+  "runtime_confirmation": {
+    "run": "lie-q2-iq2-wide-normal8k-20261025-r327",
+    "qualification": "docs/development/validation/qwen-iq2-wide-normal8k-2026-10-25.json",
+    "automatic_without_override": true,
+    "native_output_vectors_exact": true,
+    "actual_HSA_bytes_exact": true,
+    "all_other_dispatches_unchanged": true,
+    "all_four_PP_means_positive": true,
+    "small_negative_pair_retained": true,
+    "artifact_hashes_verified": 148,
+    "server_HTTP_not_measured": true,
+    "normal_delivery_accepted": true
+  }
 }

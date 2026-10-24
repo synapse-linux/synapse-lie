@@ -31,7 +31,7 @@
     "source_inventory_file_key": "src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp"
   },
   "qualification": "docs/development/validation/qwen-iq2-direct-commit-build-2026-10-23.json",
-  "decision": "R323 current direct-original full2K..256K ABBA passes128/128 mean PP cells (+0.309255% overall), native output vectors and exact independent replay. Retain small prefill gain; normal shared bench/server delivery is compiled with R323-exact body, pending fresh runtime delivery confirmation. BN64, decode, MTP, batch, vision and steering remain native.",
+  "decision": "R323 current direct-original full2K..256K ABBA passes128/128 mean PP cells (+0.309255% overall), native output vectors and exact independent replay. Retain small prefill gain; normal shared bench/server delivery is compiled with R323-exact body, R327 confirms automatic delivery with no candidate override, all four PP means favorable, native outputs/unchanged other launches/exact HSA bytes; one tiny negative pair is retained. BN64, decode, MTP, batch, vision and steering remain native.",
   "GPU_qualification": "docs/development/validation/qwen-iq2-direct-commit-2026-10-23.json",
   "measured_component_latency_delta_pct": {
     "6": -3.9133015301819785,
@@ -63,7 +63,8 @@
       262144
     ],
     "fitted_context_cutoff": false,
-    "actual_new_normal_product_launch_verified": false,
-    "BN64_enabled": false
+    "actual_new_normal_product_launch_verified": true,
+    "BN64_enabled": false,
+    "runtime_qualification": "docs/development/validation/qwen-iq2-wide-normal8k-2026-10-25.json"
   }
 }

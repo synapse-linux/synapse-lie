@@ -289,7 +289,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       At256K PP1248.035->1252.845, AR25.414->25.403. Exact native outputs/HSA
       images and original direct storage pass. Preserve the small gain.
       [Full128-cell table](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-CURRENT256K.md).
-      - [ ] Deliver accepted wide ordinary-prefill selection in the normal
+      - [x] Deliver accepted wide ordinary-prefill selection in the normal
         shared bench/server owner; bind the identical qualified numerical
         body and verify normal launch/guards. BN64 remains OFF, no fitted
         context threshold. Broader P02 operand/fragment work remains open.
@@ -297,8 +297,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           through the shared owner. All ten CPU CTests/ASan/UBSan/LSan pass;
           all1237 native bodies/ABI/resources remain exact, added BN128 body
           matches R323, BN64 absent, bench/server/captured HIP bytes identical.
-        - [ ] Confirm automatic selection without candidate environment
+        - [x] Confirm automatic selection without candidate environment
           override in a fresh model launch and matched performance guards.
+          R32726frontiers/148hashes/exact CPU replay/external closure; all four
+          PP means positive, seven favorable pairs and one8K-0.0158% retained.
+          Actual48new launches, other dispatches and native outputs/HSA pass.
+          [Normal delivery](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-NORMAL8K.md).
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
   - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
    81->79dynamic barriers at the selected K10240/BK256; original C17 gate,
