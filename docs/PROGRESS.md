@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R295 exact register carry qualified through 256K
+
+The native/paired/carry fixture, frozen independent review, full saved-array
+CPU replay and external retirement pass. All29collected hashes verify;
+24 numerical cases,3 changed-input graph replays,39 full operand records and
+1008 timed full-array comparisons preserve exact scores and stable masks.
+Complete score+mark milliseconds (native to carry) are0.510461to0.325064at8K,
+0.829490to0.660839at32K,2.448451to2.297333at128Kand4.816492to4.692266at256K.
+All12 measured native/carry rounds improve at each depth. The paired-only
+control remains slower at128K/256K; conversion and query reuse remain separate
+comparisons, with all56 rounds retained. This qualifies the component, not
+model throughput or quality. P07 model integration/admission remains open.
+
+Admission07:36:52UTC, release07:39:13UTC; strong b55ad255 / release9d754cbf.
+The five-FD owner waiver remains explicit. No GPU job or reservation remains.
+[Complete timing and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-FLOAT-CARRY256K.md).
+[Exact review and closure](development/validation/qwen-indexer-float-carry256k-component-2026-10-24.json).
+
 ## 2026-10-24 — R293 complete matched row-batch curve through 256K
 
 All six original-Qwen Q2 walks, frozen review and exact CPU replay exit 0;

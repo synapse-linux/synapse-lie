@@ -1364,6 +1364,18 @@ replay; all 56 timing rounds are retained separately for the three comparisons.
 GPU numerical/timing qualification and model admission remain open.
 [Pending execution method](validation/qwen-indexer-float-carry-window-preparation-2026-10-24.json).
 
+R295 now closes that component gate, after R293 release. All three arms,
+24 numeric cases,3 graph replays,1008 timed full-array comparisons and exact
+CPU replay pass;29artifact hashes and external retirement verify. Exact carry
+beats native in12/12rounds at each depth: complete score+mark latency changes
+-36.320%at8K,-20.332%at32K,-6.172%at128K,-2.579%at256K. Paired-only remains
++4.926%/+8.891%slower at128K/256K, so those controls are retained separately.
+- [x] Qualify the exact carry axis with native and paired controls through256K.
+- [ ] Bind that tested carry body to the shared C17 model selector and both clients.
+- [ ] Measure original-model PP2048/TG128 and actual dispatch through256K before normal admission.
+No lossy key/query conversion, model speedup or family closure is inferred.
+[Three-arm result and all56rounds](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-FLOAT-CARRY256K.md).
+
 R236/R238 now close the model numerical/launch evidence in that checklist.
 R236 all six unprofiled walks pass their complete validation, but its candidate
 profile stops at98.125Cagainst frozen98C; actual exit1and79verified artifacts
@@ -1464,6 +1476,18 @@ This adds kernel worker and ring costs; it is not a free concurrency claim.
 - [x] R287 verifies actual model selection/loaded images and completes canonical PP2048/TG128 C1 AR through128K:384points,256measured/128warmup,103hashes, unchanged review/exact CPUreplay, native output equality and external release. Full-curve PP1108.701→1183.555t/s (+6.752%), both paired aggregates positive; AR27.225017→27.218111 (-0.025367%). All64depths, raw phases, checkpoint and sampled resource costs are retained. [Complete measurement](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL128K.md).
 - [ ] Assess long-context/cache-history interference before normal admission, including the later256K envelope and kernel-worker/resource limits. R287 retains60positive PPdepths and four negatives (2K,116K,122K,124K); the long-band second pair regresses1.191% despite a positive aggregate. Large history changes remain in both arms; no cutoff is fitted and normalR223 is unchanged.
   R293 now completes that same-pair 256K envelope: all six walks, 768 actual points, 103 hashes, unchanged frozen review/exact CPU replay and external retirement pass. PP809.894 to867.703t/s (+7.138%), paired+8.509/+5.737%;124/128 depths improve, none regress in both PP pairs. The four aggregate PP losses at112K/122K/238K/254K remain. AR+0.226% does not erase the first candidate's2K/4K losses. All512 measured and256 separately declared warmup points, phase/snapshot times and sampled resource costs are published. This closes the missing measurement envelope, not the unchecked history/AR assessment or normal admission. [Complete256K measurement](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL256K.md).
+
+The saved R287/R293 history audit verifies identical binaries, numerical images,
+capacity and384 common physical/output vectors. PP over the first128K falls
+19.575%for control and19.674%for candidate between windows; within-window gains
+remain6.752%and6.619%. This rules out a source change between these two runs,
+not a particular storage/clock cause. Snapshot payloads match378/384points:
+R287 stops at128K and captures nothing there, while R293 continues and captures
+4248848476bytes outside PP/TG timing. The initial equality assertion failure is
+retained, with the corrected audit recording all six terminal differences.
+No context cutoff or AR causality follows from these history-sensitive samples.
+[Exact history audit](validation/qwen-row-async-history-audit-2026-10-24.json).
+
 
 These are substeps of R02's existing open remedy, not another family or a closed
 optimization objective. [Qualification and exact source identities](validation/qwen-row-async-batch-2026-10-24.json).

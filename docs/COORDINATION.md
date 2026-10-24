@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R295 complete and externally retired
+
+`lie-indexer-float-carry256k-20261024-r295`, frozen plan SHA256
+`f307489457326f8cdab24a019047974966d955722721e811f54a6cbb3e072c12`,
+completed the one synthetic three-arm fixture and independent review with exit0.
+Full saved-array CPU replay and29artifact hashes verify. Strong closure SHA256
+`b55ad25555d943aa6cbd55846c284e1f0b8b80224af8a53ff18deedfdc579c79`;
+release SHA256
+`9d754cbfb3a535b023e833068c1e01bdaaf93e8979a389dcc70cba6179725558`
+at2026-10-24T07:39:13.524800Z. External owned-process/group/KFD/model checks pass.
+No model inference occurred. The five FDs were owner-waived; no lock
+acquisition/release is claimed. No owned job, reservation or future grant remains.
+[Verified result](development/validation/qwen-indexer-float-carry256k-component-2026-10-24.json).
+
 ## 2026-10-24 — R293 complete and externally retired
 
 The exact R293 scope below completes all six original-model walks, frozen

@@ -182,13 +182,14 @@ dispatches. At the observed192K..256K depths attention/indexer is the largest
 numerical stage; indexer score+mark grows117.464to231.386ms from128Kto256K,
 while residual-WMMA attention remains near217ms. R293's separate full256K
 asynchronous-reader comparison is complete above; no new default is inferred.
-The [next indexer fixture](docs/development/validation/qwen-indexer-float-carry256k-preparation-2026-10-24.json)
-is locally ready through256K with native, paired and exact F32 register-carry
-arms, keeping conversion and query reuse separately measurable. CPU/static and
-sanitizer checks pass; GPU correctness and performance remain pending.
-Its [bounded execution method](docs/development/validation/qwen-indexer-float-carry-window-preparation-2026-10-24.json)
-passes the staged-input checks and 29 rejection controls. R293 closure is
-verified; freezing and admission still require fresh live predecessor checks.
+The [three-arm indexer qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-FLOAT-CARRY256K.md) now passes all
+24 numerical cases, changed-input graph replay and complete saved-array CPU
+review through256K. Exact F32 register carry reduces complete score+mark time
+by36.320%,20.332%,6.172%and2.579%at8K,32K,128Kand256K respectively;
+all12 native/carry rounds at each depth are favorable. Original F16 key values,
+F32 queries, arithmetic order and stable masks are preserved. All29artifact
+hashes and external retirement verify. These are synthetic operator timings;
+shared model selection and original-model PP/TG admission remain pending.
 
 The [service-aware PLE comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md)
 closes512original-model jobs and89verified artifacts through128K. The private
