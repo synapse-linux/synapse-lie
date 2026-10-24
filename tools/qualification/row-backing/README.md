@@ -5,7 +5,12 @@ This C17 cold-boundary candidate substitutes one already-qualified read-only
 descriptor for the BF16/160 PLE table. The original reader, row ordering,
 encoded bytes, cache budget, worker count and numerical conversion remain the
 same. There is no per-read hook and no automatic export or model modification.
-It is not compiled into either normal product and has not run on original weights.
+It is not compiled into either normal product. R304 completed two original-model
+warmups with identical native output vectors through32K, but its frozen checker
+failed before the measured ABBA. R305 completes all96frontiers with the corrected
+checker,103 hashes and identical independent replay. PP1494.596 to1495.291t/s
+is+0.046%; both paths stay fast, so the major historical delay is not reproduced
+and no remedy/default admission follows. Full256K history remains unqualified.
 
 The surrounding frozen qualification must first compare the complete source
 range and backing bytes, bind immutable metadata, and verify the backing's
@@ -21,6 +26,12 @@ backing stat fields, source offset, row count and element count. Each stat tuple
 is device, inode, bytes, mtime seconds/nanoseconds and ctime seconds/nanoseconds.
 Malformed, changed, writable, aliased or incompatible inputs fail before reader
 creation. The inherited FD remains caller-owned; the reader owns its reopened FD.
+
+The cold `LIE_ROW_BACKING_CREATE` record reports **requested** reader options:
+8MiB cache and readers=0 for automatic pool sizing. The existing reader normalizes
+the BF16/160 cache to16,384 power-of-two slots (5MiB payload), with up to32readers.
+These are distinct contracts. The runtime's5,703,936owned bytes include its cache
+metadata and scratch; they are checked independently at every model frontier.
 
 The hypothesis addresses compressed random-read servicing, conditional on the
 R301 wakeup evidence. It does not establish compression as the sole cause of

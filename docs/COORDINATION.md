@@ -1,5 +1,47 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R306 full256K exact-backing comparison frozen
+
+Run `lie-q2-exact-row-backing-model256k-20261024-r306`, plan SHA256
+`8d5a6f690c4efbded04ea0fadb10f20a2d1491f418e95025d7f4b8b8811d32e0`.
+R305 completed all96frontiers and103 verified hashes, exact independent replay
+and external closure: strong910f4f32/releaseffe3c4c6. Its32K control stayed fast;
+the full history is required before a remedy claim. Same saved executable and
+qualified exact backing; no numerical/reader/cache policy change or new build.
+
+Two full-process256K warmups then four ABBA walks cover every2Kfrontier through
+262144 physical tokens, PP2048/TG128/C1AR/capacity262273/YaRN2/RAM0/liveOFF/SSD0.
+No hot observer or MTP. All768frontiers, individual rates, native output vectors,
+loaded images and actual cold bindings are required; warmups remain separate.
+Thirty-one rejecting CPU controls and a complete six-case128frontier fixture
+pass. The fresh live boot/registry/KFD/model/backing/memory/thermal gates repeat
+before stage. Each walk<=1500s, whole<=10000s,CPU100C; owned strong closure,
+collection/review/release and external verification remain mandatory. Standing
+original-five-FD/GLM-off waivers apply explicitly, with no held-lock claim.
+No model mutation, remote build/install, global cache flush, host tuning,
+foreign cleanup, normal promotion or future grant.
+
+## 2026-10-24 — R305 corrects the cold-options reviewer, same saved binary
+
+Run `lie-q2-exact-row-backing-model32k-20261024-r305`, frozen plan SHA256
+`15b66ab221e7757938f994f0735e35686694bed578ab2116aced023f059ef8a9`.
+The R304 model warmups both exited0 with all16 native output vectors identical.
+Its frozen checker wrongly expected normalized5MiB/readers32 in the cold log,
+which correctly reports requested8MiB/readers0. R304 stays failed, with41 verified
+hashes, strong `a2512785079302d356e09a1096e0115f19cb77a67e989570cc93dec528f442c9`,
+release `2e11b0ebe5855606d5f18d90e9f13e01997e68eaaff60eb031a091b4bba8d6a5`,
+and external retirement passed. No ABBA command ran. Corrected CPU replay of
+those exact saved records and31 rejecting controls pass without rewriting them.
+
+R305 keeps the identical model binary, numerical module, two process warmups
+and four ABBA32K corpus walks, PP2048/TG128/C1AR/capacity262273/YaRN2/cache0.
+Only the cold-options checker is corrected; actual runtime memory budgets,
+binding identity, output vectors and loaded numerical image remain mandatory.
+Fresh registry/KFD/boot/model/backing/resource/thermal checks precede stage;
+600s per command,4200s whole,CPU100C. Owned retirement/strong closure/release
+and external verification follow. Standing original-five-FD/GLM-off waivers
+remain explicit, with no held-lock claim and no future grant.
+
 
 ## 2026-10-24 — R304 one exact-backing32K ABBA comparison
 

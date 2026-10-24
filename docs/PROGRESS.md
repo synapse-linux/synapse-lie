@@ -1,5 +1,51 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R306 full256K exact-backing comparison admitted
+
+[Frozen R306 scope](development/validation/qwen-exact-row-backing-model256k-r306-plan-2026-10-24.json),
+SHA8d5a6f69, is admitted after R305 complete review/replay and external release.
+Same saved executable, numerical module and verified102.4GB backing. Two full
+warmups and four ABBA walks retain every2Kpoint through256K, PP2048/TG128/C1AR,
+capacity262273/YaRN2/cache0. Thirty-one CPU rejection controls and a complete
+six-case128frontier fixture pass; no model-default change. The full history is
+necessary because the preceding32K comparison stayed fast in both arms.
+
+Limits1500s/walk,10000s total,CPU100C. Current result is pending; collection,
+independent review, strong owned retirement and external release must complete.
+No throughput gain, slowdown remedy or normal admission is inferred from launch.
+
+## 2026-10-24 — R305 complete32K binding qualification, no slowdown reproduced
+
+All six original-model corpus walks complete:96frontiers,64 measured ABBA
+points and32 separate warmup points. The frozen review, exact independent CPU
+replay,103 artifact hashes and external retirement pass. All physical inputs,
+128 native output IDs per frontier, numerical images and actual backing
+identities agree. Same binary and C17 reader, PP2048/TG128/C1AR/cache0.
+
+PP1494.596 to1495.291t/s is+0.046%, adjacent aggregate pairs+0.082%/+0.011%;
+AR27.700 to27.686 is-0.049%. The control remains1448.444PP at32K, so the large
+historical delay did not recur. This qualifies the exact binding and records
+the small observed difference; it does not close R02. Full256K history remains
+the next boundary. Strong910f4f32/releaseffe3c4c6; no owned job remains.
+[Every measurement](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/EXACT-ROW-BACKING-MODEL32K.md)
+and [exact qualification](development/validation/qwen-exact-row-backing-model32k-r305-result-2026-10-24.json).
+
+## 2026-10-24 — R304 retained checker failure; R305 same-binary repeat
+
+R304 completed both original-model32K warmups (model exit0, all16 native output
+vectors identical). Its frozen checker failed because the cold create log reports
+requested8MiB/readers0, while it expected normalized5MiB/readers32. No ABBA ran.
+The model, C17 reader and GPU module are unchanged. Forty-one artifacts rehash;
+owned retirement and external release checks pass. The failed receipt remains
+unchanged. A corrected CPU replay of both saved walks and31 rejecting controls
+pass. [Failure and correction](development/validation/qwen-exact-row-backing-r304-review-fix-2026-10-24.json).
+
+[R305](development/validation/qwen-exact-row-backing-model32k-r305-plan-2026-10-24.json)
+repeats the complete same-binary warmup/ABBA32K comparison with the corrected
+checker and fresh live admission. Actual reader memory, row binding, native
+outputs and loaded numerical images remain checked. No throughput result,
+default promotion or closure of the post8K decline is claimed yet.
+
 
 ## 2026-10-24 — R303 exact backing qualifies; R304 matched32K screen frozen
 

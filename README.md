@@ -41,7 +41,13 @@ A [complete wakeup diagnostic through32K](docs/benchmarks/models/qwen3.8-flash-n
 now reproduces roughly one second of exposed row-read service, with510,369
 exact prefill read associations. Most wakeups are scheduler-forwarded; observed
 compressed-read completion stacks do not attribute all latency to decompression.
-A byte-identical private backing is being qualified as a delivery experiment.
+A byte-identical private backing has passed full byte comparison and independent
+hashing. The [complete same-binary32K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/EXACT-ROW-BACKING-MODEL32K.md)
+passes all96frontiers,103 hashes, exact CPU replay and external closure. PP is
+1494.596 versus1495.291t/s (+0.046%), AR27.700 versus27.686. Both paths are fast
+in this history, so this result qualifies the binding but does not establish
+the slow-service remedy. Full256K coverage follows before normal admission.
+The original R304 checker failure remains retained.
 The long-context regression is still open; numerical precision remains unchanged.
 
 The [private read observer](tools/qualification/read-wait/README.md) now also
@@ -58,8 +64,8 @@ passes CPU/sanitizer and historical replay checks, plus [live private-file
 qualification](docs/development/validation/qwen-read-wakeup-private-target-2026-10-24.json):
 262,150 independently associated reads and all34 hashes pass. The original
 collection-path error remains retained with successful external-only recovery.
-One original-model32K diagnostic is frozen; upstream model completion attribution
-and its remedy remain pending. No product default changes.
+The complete original-model32K diagnostic is linked above; remaining upstream
+attribution limits and the performance remedy stay explicit. No product default changes.
 
 The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
 completes 512 points, unchanged independent review/replay, 84 verified hashes

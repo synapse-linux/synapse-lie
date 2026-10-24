@@ -574,7 +574,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       does not attribute all upstream latency. R303now qualifies one byte-exact
       private PLEbacking (95.368GiB;69.044s copy,106.289s comparison,46.629s
       independent hash), with original model and arithmetic unchanged. R304
-      screens same-binary OFF/ON through32K before a longer comparison. The
+      completed both32K warmups but stopped before ABBA on a requested-versus-
+      normalized reader-options checker error; the failure remains retained.
+      R305 completes same-binary OFF/ON through32K:96frontiers,103hashes, exact
+      CPU replay and external release pass. PP1494.596 to1495.291(+0.046%)
+      and AR-0.049%; both paths stay fast, so this does not reproduce or resolve
+      the large delay. R306 now runs the complete256K history using the same
+      saved binary and backing; all768points and final release remain pending.
+      Normal integration remains open. The
       remedy/default checkbox stays open until actual matched recovery passes.
       [Exact preparation and measured costs](validation/qwen-exact-row-backing-export-result-2026-10-24.json).
       R299 independently closes the exact-indexer full256K comparison inside
