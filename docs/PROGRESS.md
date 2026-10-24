@@ -28078,3 +28078,23 @@ private OFF and accepted IQ2 wide stays normal ON. No task-quality, active-cache
 MTP, new256K or physical-bandwidth claim. Standing owner-waived-five-fds,
 leases=[]; no remaining GPU job/waiter/reservation/future grant on .157.
 [Every arm, signed contrast and receipt](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-THREE-ARM8K.md).
+
+## 2026-10-25 — P05 HC supported256K envelope R332 in progress
+
+Same saved normal/private-HC-ON products, IQ2 wide automatic in both. R332
+extends the existing comparison through every2K frontier up to256K: two full
+process warmups and four ABBA walks,768model jobs/256warm/512measured, canonical
+PP2048/TG128/chunk2048/C1AR/capacity262273/YaRN2/RAM0/liveOFF/SSD0/noMTP.
+Fifty-five rejecting CPU controls,768complete synthetic records, actual full
+stage roundtrip and both GPU-masked executable preflights pass. No new build,
+model/precision/benchmark change or reused performance observations.
+
+Plan42519ec4 is actually admitted; the same supervisor69193/start28665845 is
+verified live. The first warmup emitted eight frontiers through16K at23:46:12Z;
+none of the six walks is yet complete or finally reviewed. Retain every warm
+and slow sample. Full-context performance/AR guards, collection/hash/frozen
+review/exact CPU replay/strong closure/release/external scans remain pending.
+HC normal promotion remains pending; broader P05 and2300PP/37AR stay open.
+Standing owner-waived-five-fds, leases=[], CPU100C, eachwalk1500s/whole10000s,
+no future grant. Do not restart this live job from an observation timeout.
+[Frozen scope and live checkpoint](development/validation/qwen-hc-register-even-model256k-plan-2026-10-25.json).

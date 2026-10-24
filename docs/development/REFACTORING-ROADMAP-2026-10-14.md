@@ -520,6 +520,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         [Three-arm result](validation/qwen-hc-three-arm8k-2026-10-25.json).
       - [ ] Complete supported-context AR/envelope and normal default delivery
         qualification. Preserve all small gains/losses; HC stays private OFF.
+        R332 plan42519ec4 is admitted: same products, two full256K warmups and
+        four ABBA walks,768jobs. Fifty-five CPU refusals and masked preflights
+        pass; first warmup is live. Full-model final review/replay/retirement
+        and normal delivery are still pending.
     - [ ] Broader HC plan observability and projection/writeback scope; current
       typed HC handoff/static fingerprint and traces do not extend the live
       dense-only observer to every HC operator. Long-context/C2–C8/HTTP and

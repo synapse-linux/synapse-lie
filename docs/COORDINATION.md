@@ -12381,3 +12381,48 @@ unchanged and exact registry release. No server/HTTP work or port-probe claim.
 Leases=[] under the standing original-FD waiver; no waived-lock ownership/
 release/reacquisition claim. No R331 job, waiter, reservation or future grant
 remains. Another window requires fresh live admission against this receipt.
+
+## October25 — R332 HC supported256K envelope frozen
+
+Frozen `lie-q2-hc-register-even-model256k-20261025-r332`, plan SHA256
+`42519ec42bd5886462f803aa97bf8b1da3673e1f3927dc2122044992ded86edc`.
+Same saved R326 normal and R328d private HC-ON products from R329/R331;
+accepted IQ2 wide automatic in both. No build, model/precision/benchmark
+change or reused performance samples. R325 exact numerical/graph and R328
+body/ABI/resource proofs plus R329 actual normal/ON launches are retained.
+No new per-frontier long-context dispatch-count claim follows.
+
+Two full-process256K declared warmups then four ABBA walks retain all128
+frontiers every2K from2K..256K:768model jobs,256warm/512measured. Canonical
+PP2048/chunk2048/TG128/C1AR/capacity262273/YaRN2/RAM0/liveOFF/SSD0/noMTP,
+same physical prefixes/native output128IDs, temporary checkpoints outside
+PP/TG and inside total time. Exact selected HSA bytes are captured after each
+walk. Publish all128cells, both signed pairs, every warm/slow observation
+and fixed descriptive bands; no fitted context cutoff or default promotion.
+
+CPU-only fixtures cover all768 complete synthetic records and55 rejecting
+scope/descriptor/command/storage/output/image/archive controls. Actual full
+stage roundtrip and two GPU-masked executable preflights pass. Final CPU
+source audit removes an obsolete profiler-replay reference before freezing;
+no GPU attempt uses it. Protected live/thermal/retirement/registry functions
+remain identical to R331. Fresh read-only R331 strong4131dfb1/release4fc68785,
+boot/model/source inventory, KFD and memory gates pass and repeat before stage.
+
+CPU100C, each full walk<=1500s, whole<=10000s, bounded owned groups, complete
+collection/hash/frozen independent CPU review/exact CPU replay, strong closure/
+release and two independent external scans. Standing owner-waived-five-fds:
+leases=[], no waived-lock acquisition/holding/release/reacquisition claim.
+No model payload hash/mutation/copy, remote build/install/tuning/global cache
+flush/foreign cleanup, active-cache256K/HTTP/MTP/task-quality qualification,
+waiter/reservation/future grant. Frozen is not admission; actual receipts
+establish START and terminal state.
+
+### R332 actual START checkpoint
+
+Admission2026-10-24T23:45:07.893063+00:00, supervisor69193/start28665845,
+both GPU-masked preflights0. The read-only23:46:12Z observation verifies that
+same live supervisor and eight emitted first-warmup frontiers through16K;
+instant CPU78.375C/GPU52C. No model case has reached its terminal full128-point
+gate yet. The original bounded keeper owns this one window through all six
+walks, collection/review/strong closure/release and external verification.
+No restart, second .157 window, waived-lock claim or future grant.
