@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R287 matched asynchronous row comparison frozen
+
+The R286 candidate now has one bounded model plan: two full128K process
+warmups, then four ABBA walks at identical capacity262273, PP2048/TG128/C1AR.
+The retained normal reader is the control. Shared cold-boundary telemetry and
+the unchanged post-main image witness verify actual selection; no hot probe,
+model conversion, cache-policy change or numerical-module change. MTP stays
+paused. The complete six-case CPU parser fixture and38 corrupt controls pass;
+the first cross-filesystem fixture-link error is retained and corrected.
+Fresh registry/KFD/boot/model checks repeat before stage. This frozen plan
+does not yet establish model selection, a speedup or product admission.
+[Frozen scope and qualifications](development/validation/qwen-row-async-model128k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R286 shared bench/server binding completed
 
 Both private clients select the shared C17 reader; only its row object is

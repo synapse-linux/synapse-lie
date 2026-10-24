@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R287 frozen current-request row-batch comparison
+
+Only `lie-q2-row-async-model128k-20261024-r287`, plan SHA256
+`1e848bac6b859531f95cff6afe289b5c6de480ccc718812e71ecb51ef179a623`.
+Two full128K process warmups then four ABBA original-QwenQ2 corpus walks,
+PP2048/TG128/C1AR at the same262273 capacity. Saved normal-reference and
+private asynchronous-row binaries, two masked preflights, exact numerical
+module witness, collection/review/owned strong closure/release and external
+verification. Each command<=1500s, whole<=10000s, CPU<=100 C. No MTP work,
+remote build/install, model hash/conversion, host tuning or foreign cleanup.
+
+Predecessor remains R285 strong460f89e4/release334ac7bc; read-only registry,
+boot, KFD, model metadata and memory match. They repeat before stage. The
+standing owner authorization covers this test; original-five-FD/GLM-off
+waivers remain `leases=[]`, `owner-waived-five-fds`, without lock claims.
+No conflict or future reservation is inferred from freezing the plan.
+[Frozen scope](development/validation/qwen-row-async-model128k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R286 private CPU file qualification closed
 
 `lie-q2-row-async-private-20261024-r286-r2`, plan SHA256
