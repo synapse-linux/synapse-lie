@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R307 prices cumulative row-address footprint, CPU only
+
+The independent integer index formula matches the complete retained256K
+C17/Python vector hash and all128unique-row counts. At128K the useful unique
+payload is0.562GB, its4KiB logical footprint7.376GB, and its128KiB geometric
+footprint90.961GB. At256K these are1.064/13.524/100.358GB. This is address
+geometry, not physical traffic, actual resident memory or a full extent map;
+no throughput or capacity ceiling is inferred. No GPU/model payload was read.
+An initial attempt stopped because a cleaned historical helper was missing;
+the independent formula rerun passes in7.157s, peak94.375C, under the98Cguard.
+R306 continues separately; normal admission and the slowdown remedy stay open.
+[All addresses summarized](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-WORKING-SET.md).
+
 ## 2026-10-24 — R306 full256K exact-backing comparison admitted
 
 [Frozen R306 scope](development/validation/qwen-exact-row-backing-model256k-r306-plan-2026-10-24.json),

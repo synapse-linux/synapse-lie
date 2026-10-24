@@ -581,6 +581,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       and AR-0.049%; both paths stay fast, so this does not reproduce or resolve
       the large delay. R306 now runs the complete256K history using the same
       saved binary and backing; all768points and final release remain pending.
+      R307 reproduces the complete historical C17/Python ID-vector hash offline:
+      at128K,4KiB versus128KiB geometric footprints are7.376GB versus90.961GB.
+      These are address bins, not observed I/O/residency or a speedup; retain
+      the distinction while R306 measures the actual delivery intervention.
       Normal integration remains open. The
       remedy/default checkbox stays open until actual matched recovery passes.
       [Exact preparation and measured costs](validation/qwen-exact-row-backing-export-result-2026-10-24.json).
