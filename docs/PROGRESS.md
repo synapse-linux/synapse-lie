@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Current-original wide full256K comparison in progress
+
+R323 is frozen and admitted under plan1084dbdc. Same saved R310/R320 binaries,
+BN128 ordinary-prefill only and BN64 OFF. Two full256K process warmups then four
+full ABBA walks cover every2K frontier2K..256K:768 model jobs planned,256warmup/
+512measured. PP2048/TG128/C1AR/chunk2048/capacity262273/YaRN2/cache0 and original
+snapshots stay unchanged. No new build or throughput/profile data substitution.
+
+CPU-only synthetic fixtures cover all six complete128-frontier records and
+46 rejection controls; actual12-member stage roundtrip and two masked preflights
+pass. Those fixtures are not new GPU/model evidence. The actual supervisor is
+live and the first declared warmup has reached76K at the recorded observation.
+No full-curve conclusion, default admission, context cutoff or task-quality claim.
+Collection/hash/review/exact CPU replay/strong closure/release/external checks
+remain pending; original-five-FD/GLM-off standing waivers do not waive them.
+[Exact frozen scope and running-state checkpoint](development/validation/qwen-iq2-wide-current256k-plan-2026-10-24.json).
+
 ## 2026-10-24 — Current-original IQ2 wide first-use envelope rechecked
 
 R322 uses the same corrected saved R320 product with only BN128 enabled;

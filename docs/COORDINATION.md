@@ -12150,3 +12150,33 @@ release SHA256
 Two external owned PID/start/group scans empty, KFD empty, ports free, exact
 registry release and model/boot identity pass. Leases=[], no waived-lock claim,
 no current owned GPU job/waiter/reservation and no future grant.
+
+## October24 — R323 current-original IQ2 wide full256K comparison
+
+Frozen `lie-q2-iq2-wide-current256k-20261024-r323`, plan SHA256
+`1084dbdc24d4c3646c3820e6655a85dfa9b45c05b37006ca69a56ba3433697c5`.
+R322 strong2a75b039/release6efec027, exact registry tail, boot/model/source and
+empty KFD verified read-only. Same saved current-original R310 control and
+corrected R320 candidate, exact R251-qualified BN128 body/ABI/resources,
+BN64 OFF; no new build. R322 already proves48newwide actual2K launches,
+unchanged other prefill/AR counts/grids and exact loaded images. The historical
+initial collapse is not reproduced: retain the small2K/4K/8K positives, both6K
+negatives and all AR guard variations before this full-envelope assessment.
+
+Two fresh-process full256K warmups then four full ABBA corpus walks, every2K
+frontier2K..256K:768jobs (256warmup/512measured). PP2048/TG128/C1AR/chunk2048/
+capacity262273/YaRN2/RAM0/liveOFF/SSD0, original carried snapshots. All128native
+physical/output witnesses per walk, zero payload copying, direct-original cold
+selection, loaded HSA bytes and source/cache inventory required. All slow
+samples remain. No new profiled job or per-frontier kernel-count claim, no
+normal default promotion, guessed context cutoff, MTP or task-quality claim.
+
+46 CPU rejection controls, complete six-case/128-frontier checker fixtures,
+actual12-member stage roundtrip and two masked executable preflights pass.
+Fresh live boot/registry/release/KFD/model/source/memory/CPU100C gates repeat
+before stage. Each walk<=1500s, whole<=10000s, first failure stops. Owned
+process-group retirement, collection/hash/independent review/exact CPU replay,
+strong closure/release and independent external scans remain mandatory.
+Standing owner-waived-five-fds: leases=[], no acquisition/held/release/
+reacquisition lock claim. No remote build/install/tuning/model hash/mutation,
+new weight payload, global cache flush, foreign cleanup or future grant.
