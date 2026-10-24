@@ -4,11 +4,12 @@
 #include <linux/types.h>
 
 /* Private little-endian observation ABI. No file contents are recorded. */
-#define LIE_RW_VERSION 1u
+#define LIE_RW_VERSION 3u
 #define LIE_RW_READ 1u
-#define LIE_RW_OFF_CPU 2u
+#define LIE_RW_SWITCH_OUT 2u
+#define LIE_RW_SWITCH_IN 3u
+#define LIE_RW_WAKEUP 4u
 #define LIE_RW_ACTIVE_MAX 1024u
-#define LIE_RW_STACK_MAX 4096u
 #define LIE_RW_STACK_DEPTH 64u
 #define LIE_RW_RING_BYTES (8u * 1024u * 1024u)
 struct lie_rw_config {
@@ -18,21 +19,28 @@ struct lie_rw_config {
 struct lie_rw_event {
     __u32 version, size, kind, tid;
     __u64 cookie, read_start_ns, start_ns, end_ns, offset, bytes;
-    /* READ: scheduled CPU and cumulative off-CPU; OFF_CPU: wakeup and raw
-     * sched_switch prev_state. A missing wakeup is unclassified, not zero wait. */
+    /* READ: values zero. Scheduler records: timestamp only; SWITCH_OUT value1
+     * is raw prev_state. Intervals are joined offline, never in a preemptible
+     * syscall observer. No contents are recorded. */
     __u64 value0, value1;
     __s64 result;
-    __s32 stack_id;
+    /* SWITCH_OUT carries this many inline PCs; other events use -1. */
+    __s32 stack_depth;
     __u32 tgid;
+};
+struct lie_rw_stack_event {
+    struct lie_rw_event event;
+    __u64 addresses[LIE_RW_STACK_DEPTH];
 };
 struct lie_rw_counts {
     __u64 entries, selected, completed, off_cpu_events;
     __u64 lost, map_errors, read_errors, clock_errors, nested_errors;
-    __u64 switch_errors, stack_errors, wakes;
+    __u64 switch_errors, stack_errors, wakes, switch_in_events;
 };
 #ifndef __BPF__
 _Static_assert(sizeof(struct lie_rw_config) == 56, "read-wait config ABI");
 _Static_assert(sizeof(struct lie_rw_event) == 96, "read-wait event ABI");
-_Static_assert(sizeof(struct lie_rw_counts) == 96, "read-wait counts ABI");
+_Static_assert(sizeof(struct lie_rw_stack_event) == 608, "read-wait stack event ABI");
+_Static_assert(sizeof(struct lie_rw_counts) == 104, "read-wait counts ABI");
 #endif
 #endif

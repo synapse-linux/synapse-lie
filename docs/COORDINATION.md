@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R284 failed observer collection; strong closure verified
+
+R284 plan96ceea30 was admitted, then stopped during the first chunk when the
+observer rejected its timing records. Driver exit1 and27 verified collected
+artifacts are retained; no completed performance curve is claimed.
+Strong SHA256
+`6ea54859107790cca8363cb5640455799cca93a0ac6dbbc630c2322454eb2fb5`;
+registry release SHA256
+`2c827bbf57900e8c0a674a49ab2975c277fa33781eebd9de38db3e1058557777`
+at `2026-10-24T00:30:12.221328+00:00`. Two external own-process/group/BPF scans
+are empty; KFD, boot and unchanged model metadata checks pass. The five-FD
+waiver remains recorded accurately; no waived lock was acquired or released.
+Only private CPU-file observer calibration follows this failure. Any later
+model diagnostic needs its own frozen scope and fresh live admission.
+
 ## 2026-10-24 — frozen R284 reader-wait model diagnostic
 
 The owner-authorized next diagnostic is
@@ -49,7 +64,8 @@ it is not a prohibition on preparing or admitting a later window. Likewise,
 or reservation for another run. It does not revoke the owner's standing test
 authorization. Actual admission always requires the fresh checks above.
 
-The latest completed window is R282, frozen plan SHA256
+The latest completed model window is R284, the failed diagnostic and verified
+release recorded above. The preceding successful comparison is R282, plan
 `69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`.
 R280 passed ordinary execution review after this clarification, then failed
 input validation and closed. R282 passed its fresh live admission at

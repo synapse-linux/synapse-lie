@@ -24,8 +24,6 @@ struct trace_event_raw_sched_wakeup_template { int pid; } CORE;
 
 struct frame {
     __u32 depth, selected_depth;
-    __u64 running_since, off_since, wake_ns, raw_state, off_ns;
-    __s32 stack_id;
     struct lie_rw_event read;
 };
 struct {
@@ -47,12 +45,6 @@ struct {
     __type(key, __u32);
     __type(value, struct frame);
 } frames SEC(".maps");
-struct {
-    __uint(type, BPF_MAP_TYPE_STACK_TRACE);
-    __uint(max_entries, LIE_RW_STACK_MAX);
-    __type(key, __u32);
-    __type(value, __u64[LIE_RW_STACK_DEPTH]);
-} stacks SEC(".maps");
 struct {
     __uint(type, BPF_MAP_TYPE_RINGBUF);
     __uint(max_entries, LIE_RW_RING_BYTES);
@@ -129,24 +121,19 @@ int read_enter(struct syscall_trace_enter *ctx) {
     if (offset > ~(__u64)0 - arg_count || offset < cfg->begin ||
         offset + arg_count > cfg->end) return 0;
     if (f->selected_depth) { INC(c, nested_errors); return 0; }
+    /* Scheduler events use only the active key/config, not mutable read fields.
+     * Publish selection before the read timestamp: any observer preemption is
+     * retained as raw edges and clipped to actual read bounds offline. */
+    f->selected_depth = f->depth;
     __u64 at = bpf_ktime_get_ns();
     f->read = (struct lie_rw_event){
         .version = LIE_RW_VERSION, .size = sizeof(f->read), .kind = LIE_RW_READ,
         .tid = tid, .tgid = id >> 32, .cookie = cfg->cookie,
         .read_start_ns = at, .start_ns = at, .offset = offset,
-        .bytes = arg_count, .stack_id = -1
+        .bytes = arg_count, .stack_depth = -1
     };
-    f->off_ns = f->off_since = f->wake_ns = 0;
-    f->running_since = at;
-    f->selected_depth = f->depth;
     INC(c, selected);
     return 0;
-}
-
-static __always_inline void account(struct frame *f, __u64 at, struct lie_rw_counts *c) {
-    if (!f->running_since || at < f->running_since) { INC(c, clock_errors); return; }
-    f->read.value0 += at - f->running_since;
-    f->running_since = 0;
 }
 
 SEC("tracepoint/syscalls/sys_exit_pread64")
@@ -159,22 +146,54 @@ int read_leave(struct syscall_trace_exit *ctx) {
     if (!f) return 0;
     if (!f->depth) { INC(c, nested_errors); bpf_map_delete_elem(&frames, &tid); return 0; }
     if (f->depth == f->selected_depth) {
-        __u64 at = bpf_ktime_get_ns();
-        account(f, at, c);
-        f->read.end_ns = at;
-        f->read.value1 = f->off_ns;
+        /* This program may itself be preempted after this timestamp. Do not
+         * combine later scheduler updates into an earlier end timestamp. */
+        struct lie_rw_event e = f->read;
+        e.end_ns = bpf_ktime_get_ns();
         long result = 0;
         if (bpf_core_read(&result, sizeof(result), &ctx->ret)) INC(c, read_errors);
-        f->read.result = (__s64)result;
-        if (f->off_since || at < f->read.start_ns ||
-            f->read.value0 + f->off_ns != at - f->read.start_ns) INC(c, clock_errors);
-        if (bpf_ringbuf_output(&events, &f->read, sizeof(f->read), 0)) INC(c, lost);
+        e.result = (__s64)result;
+        if (e.end_ns < e.start_ns) INC(c, clock_errors);
+        if (bpf_ringbuf_output(&events, &e, sizeof(e), 0)) INC(c, lost);
         INC(c, completed);
         f->selected_depth = 0;
     }
     --f->depth;
     if (!f->depth && bpf_map_delete_elem(&frames, &tid)) INC(c, map_errors);
     return 0;
+}
+
+static __always_inline void scheduling(void *ctx, __u32 tid, __u32 kind,
+                                       __u64 at, __u64 state, struct lie_rw_counts *c) {
+    struct frame *f = bpf_map_lookup_elem(&frames, &tid);
+    if (!f || !f->selected_depth) return;
+    __u32 zero = 0;
+    const struct lie_rw_config *cfg = bpf_map_lookup_elem(&configuration, &zero);
+    if (!cfg) { INC(c, map_errors); return; }
+    struct lie_rw_event e = {.version=LIE_RW_VERSION, .size=sizeof(e), .kind=kind,
+        .tid=tid, .tgid=cfg->tgid, .cookie=cfg->cookie, .start_ns=at, .end_ns=at,
+        .value1=state, .stack_depth=-1};
+    if (kind == LIE_RW_SWITCH_OUT) {
+        INC(c,off_cpu_events);
+        /* Carry the complete bounded stack with this event. Stack-map hashes
+         * can collide; reusing their IDs would silently relabel old samples. */
+        struct lie_rw_stack_event *out = bpf_ringbuf_reserve(&events, sizeof(*out), 0);
+        if (!out) { INC(c,lost); return; }
+        out->event = e;
+        out->event.size = sizeof(*out);
+        __builtin_memset(out->addresses, 0, sizeof(out->addresses));
+        long bytes = bpf_get_stack(ctx, out->addresses, sizeof(out->addresses), 0);
+        if (bytes <= 0 || bytes > (long)sizeof(out->addresses) || bytes % (long)sizeof(__u64)) {
+            INC(c,stack_errors);
+            bpf_ringbuf_discard(out,0);
+            return;
+        }
+        out->event.stack_depth = bytes / sizeof(__u64);
+        bpf_ringbuf_submit(out,0);
+        return;
+    } else if (kind == LIE_RW_SWITCH_IN) INC(c,switch_in_events);
+    else INC(c,wakes);
+    if (bpf_ringbuf_output(&events,&e,sizeof(e),0)) INC(c,lost);
 }
 
 SEC("tracepoint/sched/sched_switch")
@@ -187,38 +206,8 @@ int read_switch(struct trace_event_raw_sched_switch *ctx) {
     READ(c, next, ctx->next_pid);
     READ(c, state, ctx->prev_state);
     __u64 at = bpf_ktime_get_ns();
-    __u32 tid = (__u32)prev;
-    struct frame *f = bpf_map_lookup_elem(&frames, &tid);
-    if (f && f->selected_depth) {
-        account(f, at, c);
-        if (f->off_since) INC(c, switch_errors);
-        f->wake_ns = 0;
-        f->off_since = at;
-        f->raw_state = (__u64)state;
-        f->stack_id = bpf_get_stackid(ctx, &stacks, 0);
-        if (f->stack_id < 0) INC(c, stack_errors);
-    }
-    tid = (__u32)next;
-    f = bpf_map_lookup_elem(&frames, &tid);
-    if (f && f->selected_depth) {
-        if (f->running_since || !f->off_since || at < f->off_since) {
-            INC(c, switch_errors); return 0;
-        }
-        struct lie_rw_event e = f->read;
-        e.kind = LIE_RW_OFF_CPU;
-        e.start_ns = f->off_since;
-        e.end_ns = at;
-        e.value0 = f->wake_ns;
-        e.value1 = f->raw_state;
-        e.stack_id = f->stack_id;
-        e.result = 0;
-        if (e.value0 && (e.value0 < e.start_ns || e.value0 > at)) INC(c, clock_errors);
-        if (bpf_ringbuf_output(&events, &e, sizeof(e), 0)) INC(c, lost);
-        INC(c, off_cpu_events);
-        f->off_ns += at - f->off_since;
-        f->off_since = f->wake_ns = 0;
-        f->running_since = at;
-    }
+    scheduling(ctx,(__u32)prev,LIE_RW_SWITCH_OUT,at,(__u64)state,c);
+    scheduling(ctx,(__u32)next,LIE_RW_SWITCH_IN,at,0,c);
     return 0;
 }
 
@@ -228,12 +217,7 @@ int read_wakeup(struct trace_event_raw_sched_wakeup_template *ctx) {
     if (!c) return 0;
     int pid = 0;
     READ(c, pid, ctx->pid);
-    __u32 tid = (__u32)pid;
-    struct frame *f = bpf_map_lookup_elem(&frames, &tid);
-    if (f && f->selected_depth && f->off_since) {
-        __u64 at = bpf_ktime_get_ns();
-        if (!__sync_val_compare_and_swap(&f->wake_ns, 0, at)) INC(c, wakes);
-    }
+    scheduling(ctx,(__u32)pid,LIE_RW_WAKEUP,bpf_ktime_get_ns(),0,c);
     return 0;
 }
 

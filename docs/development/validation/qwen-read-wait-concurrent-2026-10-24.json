@@ -1,0 +1,175 @@
+{
+  "GPU_used": false,
+  "captures": [
+    {
+      "actual_exit_code": 0,
+      "label": "target",
+      "link_ids": [
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "parallel",
+      "link_ids": [
+        116,
+        117,
+        118,
+        119
+      ]
+    },
+    {
+      "actual_exit_code": 1,
+      "label": "wrong-device",
+      "link_ids": [
+        120,
+        121,
+        122,
+        123
+      ]
+    },
+    {
+      "actual_exit_code": 1,
+      "label": "wrong-root",
+      "link_ids": [
+        124,
+        125,
+        126,
+        127
+      ]
+    },
+    {
+      "actual_exit_code": 1,
+      "label": "wrong-tgid",
+      "link_ids": [
+        128,
+        129,
+        130,
+        131
+      ]
+    }
+  ],
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r283-read-wait-cause",
+  "exact_local_replay": true,
+  "external_sha256": "afeccf5dabd3d307f9504bc66e3fb62ff4d8cf8c8bc3e042fd0e9b32b4ca31eb",
+  "inline_stack_depth": 64,
+  "limitations": [
+    "Private CPU reads do not establish model performance or Btrfs causation.",
+    "Raw scheduler edges include observer effects; outside/clipped pairs remain counted.",
+    "CPU/off-CPU sums overlap across readers; stacks describe blocking sites, not every upstream dependency.",
+    "Stack PCs are bounded to64 frames. No stack-ID hashing or replacement is used."
+  ],
+  "local_hashes_verified": 29,
+  "model_access": false,
+  "model_performance_assessed": false,
+  "normal_ctest_passed": true,
+  "passed": true,
+  "private_fixture_sha256": "7290bc45ab862c7b10b6c8486b2a3aaec139af9e940f93bb4294afb55eb5c684",
+  "private_plan_sha256": "9bffa6153f4ffb208694115650bf8ffce087d2894ba4077268d8af5ed8db5c38",
+  "product_default_changed": false,
+  "retained_compile_failure": {
+    "actual_exit_code": 1,
+    "reason": "signed-size comparison rejected by -Werror",
+    "result_sha256": "93023abf5e4c7a8cd8a9ffdf5c0b7b93749325d5e76f0c296eb2cc7b0bb1214f"
+  },
+  "retained_model_failure": {
+    "actual_launch_exit": 1,
+    "artifact_hashes_verified": 27,
+    "external_checker_sha256": "5daaaa2f18de4120804f324e03daeaf296987a63e93cb22cd76608e9b1f955e8",
+    "external_passed": true,
+    "passed": false,
+    "quality_assessed": false,
+    "release_sha256": "2c827bbf57900e8c0a674a49ab2975c277fa33781eebd9de38db3e1058557777",
+    "strong_sha256": "6ea54859107790cca8363cb5640455799cca93a0ac6dbbc630c2322454eb2fb5"
+  },
+  "retained_private_failures": [
+    {
+      "external_passed": true,
+      "plan_sha256": "992cd6181f7b536cb150d6b74e8a56ec4d52e7ee102b77e3e1f1f7fd64807dda",
+      "private_revision": 1,
+      "reason": "vfs_read did not observe pread64",
+      "result_sha256": "82489ef632d9b39fbc6d2c4a07c14a114d5eadd5a00f06bc33cf8df1251f1db3"
+    },
+    {
+      "external_passed": true,
+      "plan_sha256": "08c4131dbece8b9bd857413d3bea6f0c4a3907d1039b8fa32e42a172c400cc32",
+      "private_revision": 3,
+      "reason": "mutable timing included observer preemption after read-end timestamp",
+      "result_sha256": "9d5c260ffb4ae10a46700528673251c6018916d56654e33834a60a249ea02637"
+    },
+    {
+      "external_passed": true,
+      "plan_sha256": "74b2de6cf3243695a395481024eb2d0c94a0668cb53da590d2c78de74c4fad78",
+      "private_revision": 4,
+      "reason": "stack-map collision returned EEXIST; no ID reuse is accepted",
+      "result_sha256": "de24ebaa800d415a992d1b11db7a0df567d6b4fc41296f926dae114a41e88fc6"
+    }
+  ],
+  "reviews": {
+    "parallel": {
+      "clipped_switch_pairs": 0,
+      "failed_or_short_reads": 0,
+      "logical_requested_bytes": 6029312,
+      "model_performance_assessed": false,
+      "note": "Raw scheduler edges are joined offline and clipped to read bounds. Outside observer edges remain counted. Concurrent sums overlap; stacks do not identify every upstream completion dependency.",
+      "off_cpu_interval_union_ns": 45865797,
+      "off_cpu_sum_ns": 318258043,
+      "outside_read_switch_pairs": 201,
+      "physical_IO_bytes_measured": false,
+      "raw_switch_pairs": 10609,
+      "raw_wakeup_events": 9606,
+      "read_cpu_sum_ns": 46541360,
+      "read_interval_union_ns": 51861371,
+      "read_wall_sum_ns": 364799403,
+      "reads": 16387,
+      "schema": "synapse-lie.read-wait-qualification.v3",
+      "thread_count": 33,
+      "valid": true,
+      "wait_events": 10408
+    },
+    "target": {
+      "clipped_switch_pairs": 0,
+      "failed_or_short_reads": 0,
+      "logical_requested_bytes": 786432,
+      "model_performance_assessed": false,
+      "note": "Raw scheduler edges are joined offline and clipped to read bounds. Outside observer edges remain counted. Concurrent sums overlap; stacks do not identify every upstream completion dependency.",
+      "off_cpu_interval_union_ns": 106438,
+      "off_cpu_sum_ns": 106438,
+      "outside_read_switch_pairs": 0,
+      "physical_IO_bytes_measured": false,
+      "raw_switch_pairs": 4,
+      "raw_wakeup_events": 4,
+      "read_cpu_sum_ns": 170875,
+      "read_interval_union_ns": 277313,
+      "read_wall_sum_ns": 277313,
+      "reads": 3,
+      "schema": "synapse-lie.read-wait-qualification.v3",
+      "thread_count": 1,
+      "valid": true,
+      "wait_events": 4
+    }
+  },
+  "sanitizer_exit_code": 0,
+  "sanitizer_peak_C": 93.125,
+  "sanitizer_result_sha256": "f8927a7696a018bd89744250f610424d30b8af02574809a79e9b473fbb3098be",
+  "schema": "synapse-lie.read-wait-concurrent-qualification.v3",
+  "source_sha256": {
+    "tools/qualification/read-wait-capture.c": "11ed5770cde9ce8bcac4b59c931f0aa4093e1da99fa6b6a0a19627223f77f997",
+    "tools/qualification/read-wait-decode.py": "893244de67a98ac4bb4889ff16d8208723767380de4f207464b43947fe645350",
+    "tools/qualification/read-wait-private-fixture.py": "7a289755284e453d2c8300107e28bf1a408cd5be76627262c34d9b8b5a1314d4",
+    "tools/qualification/read-wait-probe.bpf.c": "c42a4e89a36b16b98b02ab2cbe8fca1eee67153d58ba5435ca46abedd2bcad3f",
+    "tools/qualification/read-wait-wire.h": "f02ac29982c8833b1f50d4a3e05ddbe72ce18651fa78e811475e3dca9f727ce1",
+    "tools/qualification/test-read-wait.py": "04e23c8eacf69ec2f07c44b8d6962a0a014849ca8127b8bca95aaaba89d2b695"
+  },
+  "staged_sha256": {
+    "fixture.py": "7a289755284e453d2c8300107e28bf1a408cd5be76627262c34d9b8b5a1314d4",
+    "private-common.py": "aa84a92b8c38c6cbfe27a31baa653bbec963c09491520938775d11cc29542bee",
+    "read-wait-capture": "8505a64c04ed81207f7f4440e1e687fd24c1592a25634c824b1d5dd960d60bae",
+    "read-wait-decode.py": "893244de67a98ac4bb4889ff16d8208723767380de4f207464b43947fe645350",
+    "read-wait-probe.bpf.o": "a196b1f702fd2078d2c9e9ede28ae55cf1f5174d8e3924d272956fe6ef167f38"
+  },
+  "wire_version": 3
+}

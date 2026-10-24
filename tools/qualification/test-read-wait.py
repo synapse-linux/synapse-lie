@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""CPU-only integrity/refusal checks; no probe or model is executed."""
+"""CPU-only raw-boundary integrity and observer-preemption regression tests."""
 import copy
 import importlib.util
 import json
@@ -7,83 +7,92 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
-
-spec = importlib.util.spec_from_file_location("read_wait", Path(__file__).with_name("read-wait-decode.py"))
-rw = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(rw)
-
+spec=importlib.util.spec_from_file_location('read_wait',Path(__file__).with_name('read-wait-decode.py'))
+rw=importlib.util.module_from_spec(spec);spec.loader.exec_module(rw)
 
 class ReadWait(unittest.TestCase):
     def setUp(self):
-        self.config = dict(begin=100,end=200,tgid=41,cookie=11)
-        common = dict(version=1,size=96,tid=42,tgid=41,cookie=11,read_start_ns=10,offset=100,bytes=40)
-        self.events = [dict(common,kind=2,start_ns=12,end_ns=24,value0=20,value1=2,result=0,stack_id=0),
-                       dict(common,kind=1,start_ns=10,end_ns=30,value0=8,value1=12,result=40,stack_id=-1)]
-        self.lifecycle = [dict(ready=True,uid=1000,gid=1000,start_ns=1,attach_mode="LINK"),
-            dict(stack_id=0,addresses=[4096,4128]),
-            dict(exit_code=0,reason="requested",links_closed=True,frames_drained=True,end_ns=40,
-                 samples=2,bytes=200,selected=1,completed=1,read_events=1,off_cpu_events=1,wait_events=1,
-                 **{k:0 for k in rw.ERRORS})]
-
-    def data(self):
-        return b"LIERDW01"+b"".join(rw.WIRE.pack(*(e[k] for k in rw.FIELDS)) for e in self.events)
-
-    def decode(self):
-        return rw.decode(self.data(),self.config,self.lifecycle,[(4096,"wait_for_folio"),(4128,"file_read")])
-
+        self.config=dict(begin=100,end=200,tgid=41,cookie=11)
+        common=dict(version=3,size=96,tid=42,tgid=41,cookie=11,read_start_ns=0,offset=0,bytes=0,value0=0,value1=0,result=0,stack_depth=-1)
+        self.events=[dict(common,kind=2,size=608,start_ns=12,end_ns=12,value1=2,stack_depth=2,addresses=[4096,4128]+[0]*62),
+                     dict(common,kind=4,start_ns=20,end_ns=20),dict(common,kind=3,start_ns=24,end_ns=24),
+                     dict(common,kind=1,read_start_ns=10,start_ns=10,end_ns=30,offset=100,bytes=40,result=40)]
+        self.lifecycle=[dict(ready=True,uid=1000,gid=1000,start_ns=1,attach_mode='LINK'),
+            dict(exit_code=0,reason='requested',links_closed=True,frames_drained=True,end_ns=40,**{k:0 for k in rw.ERRORS})]
+        self.sync_counts()
+    def sync_counts(self):
+        c={k:sum(e['kind']==k for e in self.events) for k in (1,2,3,4)}
+        self.lifecycle[-1].update(samples=len(self.events),bytes=len(self.data()),selected=c[1],completed=c[1],read_events=c[1],
+            off_cpu_events=c[2],switch_out_events=c[2],switch_in_events=c[3],wakes=c[4],wakeup_events=c[4])
+    def data(self):return b'LIERDW03'+b''.join(rw.WIRE.pack(*(e[k] for k in rw.FIELDS))+
+        (rw.STACK.pack(*e['addresses']) if 'addresses' in e else b'') for e in self.events)
+    def decode(self):return rw.decode(self.data(),self.config,self.lifecycle,[(4096,'wait_for_folio'),(4128,'file_read')])
     def test_accounting(self):
-        result=self.decode()
-        self.assertEqual((result["read_cpu_sum_ns"],result["off_cpu_sum_ns"]),(8,12))
-        self.assertEqual(result["stacks"][0]["before_observed_wakeup_ns"],8)
-        self.assertEqual(result["stacks"][0]["after_observed_wakeup_ns"],4)
-        self.assertEqual(result["stacks"][0]["frames"][1]["symbol"],"file_read")
-
+        r=self.decode();self.assertEqual((r['read_cpu_sum_ns'],r['off_cpu_sum_ns']),(8,12))
+        self.assertEqual(r['stacks'][0]['before_observed_wakeup_ns'],8);self.assertEqual(r['stacks'][0]['after_observed_wakeup_ns'],4)
+        self.assertEqual(r['stacks'][0]['frames'][1]['symbol'],'file_read')
     def test_missing_wake_is_unknown(self):
-        self.events[0]["value0"]=0
-        s=self.decode()["stacks"][0]
-        self.assertEqual((s["unknown_wakeup_ns"],s["before_observed_wakeup_ns"],s["after_observed_wakeup_ns"]),(12,0,0))
-
+        self.events.pop(1);self.sync_counts();s=self.decode()['stacks'][0]
+        self.assertEqual((s['unknown_wakeup_ns'],s['before_observed_wakeup_ns'],s['after_observed_wakeup_ns']),(12,0,0))
     def test_event_corruption(self):
-        for i,key,value in [(0,"cookie",12),(0,"tgid",1),(0,"stack_id",1),(0,"value0",25),
-                (0,"start_ns",9),(0,"end_ns",31),(0,"offset",101),(1,"value0",9),
-                (1,"start_ns",11),(1,"result",41),(1,"bytes",101),(1,"kind",3),(1,"size",95),
-                (1,"version",2),(1,"stack_id",0),(1,"end_ns",41),(1,"read_start_ns",9)]:
-            with self.subTest(key=key,index=i):
-                old=self.events[i][key];self.events[i][key]=value
+        for i,k,v in [(0,'cookie',12),(0,'tgid',1),(0,'stack_depth',1),(0,'stack_depth',65),(0,'stack_depth',0),(0,'value0',20),(0,'end_ns',13),
+                      (0,'offset',100),(3,'value0',8),(3,'value1',12),(3,'start_ns',11),(3,'result',41),(3,'bytes',101),
+                      (3,'kind',5),(3,'size',95),(3,'version',1),(3,'stack_depth',0),(3,'end_ns',41),(3,'read_start_ns',9)]:
+            with self.subTest(key=k,index=i):
+                old=self.events[i][k];self.events[i][k]=v
                 with self.assertRaises(ValueError):self.decode()
-                self.events[i][key]=old
-
+                self.events[i][k]=old
     def test_incomplete_lifecycle(self):
-        for k,value in [(k,1) for k in rw.ERRORS]+[("selected",2),("samples",3),("wait_events",2),
-                ("frames_drained",False),("links_closed",False),("exit_code",1),("reason","cancelled"),("bytes",199)]:
+        for k,v in [(k,1) for k in rw.ERRORS]+[('selected',2),('samples',3),('switch_out_events',2),('switch_in_events',2),('wakes',2),
+                      ('frames_drained',False),('links_closed',False),('exit_code',1),('reason','cancelled'),('bytes',199)]:
             with self.subTest(key=k):
-                old=self.lifecycle[-1][k];self.lifecycle[-1][k]=value
+                old=self.lifecycle[-1][k];self.lifecycle[-1][k]=v
                 with self.assertRaises(ValueError):self.decode()
                 self.lifecycle[-1][k]=old
-
-    def test_missing_interval(self):
-        self.events.pop(0)
-        self.lifecycle[-1].update(samples=1,bytes=104,off_cpu_events=0,wait_events=0)
-        with self.assertRaisesRegex(ValueError,"missing off-CPU"):self.decode()
-
+    def test_missing_switch_out(self):
+        self.events.pop(0);self.sync_counts()
+        with self.assertRaisesRegex(ValueError,'without switch-out'):self.decode()
+    def test_missing_switch_in(self):
+        self.events.pop(2);self.sync_counts()
+        with self.assertRaisesRegex(ValueError,'without switch-in'):self.decode()
     def test_overlapping_waits(self):
-        self.events.insert(0,copy.deepcopy(self.events[0]))
-        self.lifecycle[-1].update(samples=3,bytes=296,off_cpu_events=2,wait_events=2)
-        with self.assertRaisesRegex(ValueError,"overlaps"):self.decode()
-
+        self.events.insert(0,copy.deepcopy(self.events[0]));self.sync_counts()
+        with self.assertRaisesRegex(ValueError,'duplicate switch-out'):self.decode()
     def test_parallel_sums_are_not_union(self):
         other=copy.deepcopy(self.events)
-        for e in other:e["tid"]=43
-        self.events+=other
-        self.lifecycle[-1].update(samples=4,bytes=392,selected=2,completed=2,read_events=2,off_cpu_events=2,wait_events=2)
-        r=self.decode()
-        self.assertEqual((r["read_wall_sum_ns"],r["read_interval_union_ns"]),(40,20))
-        self.assertEqual((r["off_cpu_sum_ns"],r["off_cpu_interval_union_ns"]),(24,12))
-
+        for e in other:e['tid']=43
+        self.events+=other;self.sync_counts();r=self.decode()
+        self.assertEqual((r['read_wall_sum_ns'],r['read_interval_union_ns']),(40,20))
+        self.assertEqual((r['off_cpu_sum_ns'],r['off_cpu_interval_union_ns']),(24,12))
+    def test_observer_preemption_after_read_end(self):
+        out=copy.deepcopy(self.events[0]);out.update(start_ns=32,end_ns=32)
+        inn=copy.deepcopy(self.events[2]);inn.update(start_ns=36,end_ns=36)
+        self.events.extend([out,inn]);self.sync_counts();r=self.decode()
+        self.assertEqual((r['read_cpu_sum_ns'],r['off_cpu_sum_ns']),(8,12))
+        self.assertEqual((r['raw_switch_pairs'],r['outside_read_switch_pairs']),(2,1))
+    def test_clipped_boundary_retained(self):
+        self.events[0].update(start_ns=8,end_ns=8);self.events[1].update(start_ns=12,end_ns=12);self.events[2].update(start_ns=14,end_ns=14)
+        r=self.decode();self.assertEqual((r['read_cpu_sum_ns'],r['off_cpu_sum_ns'],r['clipped_switch_pairs']),(16,4,1))
+    def test_record_delivery_order_does_not_change_time(self):
+        a=self.decode();self.events.reverse();self.assertEqual(self.decode(),a)
+    def test_inline_stacks_do_not_alias(self):
+        other=copy.deepcopy(self.events)
+        for e in other:e['tid']=43
+        other[0]['addresses']=[8192,8224]+[0]*62
+        self.events+=other;self.sync_counts();r=self.decode()
+        self.assertEqual(len(r['stacks']),2)
+        self.assertEqual({s['frames'][0]['address'] for s in r['stacks']},{4096,8192})
+    def test_inline_stack_integrity(self):
+        for addresses in ([0,4128]+[0]*62,[4096,4128,8192]+[0]*61):
+            self.events[0]['addresses']=addresses
+            with self.assertRaisesRegex(ValueError,'inline stack'):self.decode()
+        self.events[0]['addresses']=[4096,4128]+[0]*62
+        self.lifecycle.insert(1,dict(stack_id=0,addresses=[4096]))
+        with self.assertRaisesRegex(ValueError,'lifecycle'):self.decode()
     def test_truncated_empty_and_symbols(self):
-        for data in (self.data()[:-1],b"",b"LIERDW01"):
+        for data in (self.data()[:-1],self.data()[:110],b'',b'LIERDW03',b'LIERDW02'+self.data()[8:]):
             with self.assertRaises(ValueError):rw.decode(data,self.config,self.lifecycle)
-        with self.assertRaises(ValueError):rw.symbols("0000000000000000 T hidden")
+        with self.assertRaises(ValueError):rw.symbols('0000000000000000 T hidden')
 
 
 def cli(helper):

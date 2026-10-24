@@ -26,7 +26,7 @@ struct options {
 };
 struct output {
     struct lie_rw_config cfg;
-    uint64_t samples, reads, waits, limit, bytes;
+    uint64_t samples, reads, waits, ins, wakes, limit, bytes;
     bool failed;
 };
 static volatile sig_atomic_t stopped;
@@ -71,31 +71,54 @@ static bool parse(int argc, char **argv, struct options *o) {
 
 static bool valid_event(const struct lie_rw_event *e, size_t size,
                         const struct lie_rw_config *c) {
-    if (size != sizeof(*e) || e->size != sizeof(*e) || e->version != LIE_RW_VERSION ||
-        e->cookie != c->cookie || e->tgid != c->tgid || !e->tid || !e->read_start_ns ||
-        e->start_ns < e->read_start_ns || e->end_ns < e->start_ns || !e->bytes ||
-        e->offset < c->begin || e->offset > UINT64_MAX - e->bytes || e->offset + e->bytes > c->end)
+    size_t expected = e->kind == LIE_RW_SWITCH_OUT ? sizeof(struct lie_rw_stack_event) : sizeof(*e);
+    if (size != expected || e->size != expected || e->version != LIE_RW_VERSION ||
+        e->cookie != c->cookie || e->tgid != c->tgid || !e->tid || !e->start_ns ||
+        e->end_ns < e->start_ns || e->value0)
         return false;
     if (e->kind == LIE_RW_READ)
-        return e->start_ns == e->read_start_ns && e->stack_id == -1 &&
-            e->value0 <= e->end_ns - e->start_ns &&
-            e->value1 == e->end_ns - e->start_ns - e->value0 &&
+        return e->start_ns == e->read_start_ns && e->stack_depth == -1 && !e->value1 &&
+            e->bytes && e->offset >= c->begin && e->offset <= UINT64_MAX-e->bytes &&
+            e->offset+e->bytes <= c->end &&
             (e->result < 0 || (__u64)e->result <= e->bytes);
-    return e->kind == LIE_RW_OFF_CPU && e->stack_id >= 0 && e->stack_id < (int)LIE_RW_STACK_MAX &&
-        !e->result && (!e->value0 || (e->value0 >= e->start_ns && e->value0 <= e->end_ns));
+    if (e->start_ns != e->end_ns || e->read_start_ns || e->offset || e->bytes || e->result)
+        return false;
+    if (e->kind == LIE_RW_SWITCH_OUT)
+        return e->stack_depth > 0 && e->stack_depth <= (int)LIE_RW_STACK_DEPTH;
+    return (e->kind == LIE_RW_SWITCH_IN || e->kind == LIE_RW_WAKEUP) && e->stack_depth == -1 && !e->value1;
 }
 
 static int sample(void *opaque, void *data, size_t size) {
     struct output *o = opaque;
     struct lie_rw_event e;
-    if (size != sizeof(e)) { o->failed = true; return -EINVAL; }
+    if (size < sizeof(e)) { o->failed = true; return -EINVAL; }
     memcpy(&e, data, sizeof(e));
-    if (!valid_event(&e, sizeof(e), &o->cfg) || o->samples >= o->limit ||
-        fwrite(&e, sizeof(e), 1, stdout) != 1) {
+    if (!valid_event(&e, size, &o->cfg)) {
+        fprintf(stderr, "{\"invalid_event\":true,\"kind\":%u,\"tid\":%u,"
+            "\"read_start_ns\":%" PRIu64 ",\"start_ns\":%" PRIu64 ",\"end_ns\":%" PRIu64
+            ",\"value0\":%" PRIu64 ",\"value1\":%" PRIu64 ",\"offset\":%" PRIu64
+            ",\"bytes\":%" PRIu64 ",\"result\":%" PRId64 ",\"stack_depth\":%d}\n",
+            e.kind, e.tid, (uint64_t)e.read_start_ns, (uint64_t)e.start_ns, (uint64_t)e.end_ns,
+            (uint64_t)e.value0, (uint64_t)e.value1, (uint64_t)e.offset, (uint64_t)e.bytes,
+            (int64_t)e.result, e.stack_depth);
         o->failed = true; return -EINVAL;
     }
-    ++o->samples; o->bytes += sizeof(e);
-    if (e.kind == LIE_RW_READ) ++o->reads; else ++o->waits;
+    if (e.kind == LIE_RW_SWITCH_OUT) {
+        __u64 addresses[LIE_RW_STACK_DEPTH];
+        memcpy(addresses, (const char *)data+sizeof(e), sizeof(addresses));
+        for (unsigned i=0; i<LIE_RW_STACK_DEPTH; ++i)
+            if ((i<(unsigned)e.stack_depth) != (addresses[i]!=0)) {
+                o->failed = true; return -EINVAL;
+            }
+    }
+    if (o->samples >= o->limit || fwrite(data, size, 1, stdout) != 1) {
+        o->failed = true; return -EINVAL;
+    }
+    ++o->samples; o->bytes += size;
+    if (e.kind == LIE_RW_READ) ++o->reads;
+    else if (e.kind == LIE_RW_SWITCH_OUT) ++o->waits;
+    else if (e.kind == LIE_RW_SWITCH_IN) ++o->ins;
+    else ++o->wakes;
     return 0;
 }
 static bool btf_gate(void) {
@@ -126,7 +149,8 @@ static struct bpf_link *attach_syscall(struct bpf_object *obj, const char *name,
 }
 static bool counts_ok(const struct lie_rw_counts *c, const struct output *o) {
     return o->reads && c->selected == c->completed && c->completed == o->reads &&
-        c->off_cpu_events == o->waits && o->samples == o->reads + o->waits &&
+        c->off_cpu_events == o->waits && c->switch_in_events == o->ins && c->wakes == o->wakes &&
+        o->waits == o->ins && o->samples == o->reads + o->waits + o->ins + o->wakes &&
         !c->lost && !c->map_errors && !c->read_errors && !c->clock_errors &&
         !c->nested_errors && !c->switch_errors && !c->stack_errors && !o->failed;
 }
@@ -134,47 +158,32 @@ static bool self_test(void) {
     struct lie_rw_config c = {.inode=7, .device=9, .begin=100, .end=200, .cookie=11, .root_id=257, .tgid=41};
     struct lie_rw_event e = {.version=LIE_RW_VERSION, .size=sizeof(e), .kind=LIE_RW_READ,
         .tid=42, .tgid=41, .read_start_ns=10, .start_ns=10, .end_ns=30,
-        .value0=8, .value1=12, .offset=100, .bytes=40, .cookie=11, .result=40, .stack_id=-1};
+        .offset=100, .bytes=40, .cookie=11, .result=40, .stack_depth=-1};
     bool ok = valid_event(&e, sizeof(e), &c);
     struct lie_rw_event bad = e;
 #define BAD(field, value) do { bad = e; bad.field = (value); \
     ok = ok && !valid_event(&bad, sizeof(bad), &c); } while (0)
-    BAD(version, 2); BAD(size, 0); BAD(kind, 0); BAD(start_ns, 31); BAD(value0, 21);
+    BAD(version, 1); BAD(size, 0); BAD(kind, 0); BAD(start_ns, 31); BAD(value0, 21);
     BAD(value1, 11); BAD(tgid, 8); BAD(cookie, 12); BAD(offset, UINT64_MAX);
-    BAD(offset, 200); BAD(offset, 99); BAD(bytes, 0); BAD(tid, 0); BAD(stack_id, 1); BAD(result, 41);
+    BAD(offset, 200); BAD(offset, 99); BAD(bytes, 0); BAD(tid, 0); BAD(stack_depth, 1); BAD(result, 41);
 #undef BAD
-    e.kind=LIE_RW_OFF_CPU; e.start_ns=12; e.end_ns=24; e.value0=20; e.value1=2; e.stack_id=0; e.result=0;
-    ok = ok && valid_event(&e, sizeof(e), &c);
-    e.value0=0; ok = ok && valid_event(&e, sizeof(e), &c); /* unknown wakeup remains valid */
-    e.value0=25; ok = ok && !valid_event(&e, sizeof(e), &c);
-    e.value0=20; e.stack_id=-1; ok = ok && !valid_event(&e, sizeof(e), &c);
-    struct lie_rw_counts totals = {.selected=1, .completed=1, .off_cpu_events=1};
-    struct output o = {.samples=2, .reads=1, .waits=1};
+    e.kind=LIE_RW_SWITCH_OUT; e.start_ns=e.end_ns=12; e.read_start_ns=e.offset=e.bytes=0;
+    e.value1=2; e.stack_depth=2; e.result=0; e.size=sizeof(struct lie_rw_stack_event);
+    ok = ok && valid_event(&e, e.size, &c);
+    e.value0=25; ok = ok && !valid_event(&e, e.size, &c);
+    e.value0=0; e.stack_depth=0; ok = ok && !valid_event(&e, e.size, &c);
+    e.stack_depth=65; ok = ok && !valid_event(&e, e.size, &c);
+    e.kind=LIE_RW_SWITCH_IN; e.value1=0; e.size=sizeof(e); e.stack_depth=-1;
+    ok = ok && valid_event(&e,sizeof(e),&c);
+    e.kind=LIE_RW_WAKEUP; ok = ok && valid_event(&e,sizeof(e),&c);
+    struct lie_rw_counts totals = {.selected=1, .completed=1, .off_cpu_events=1, .switch_in_events=1};
+    struct output o = {.samples=3, .reads=1, .waits=1, .ins=1};
     ok = ok && counts_ok(&totals, &o);
     totals.lost=1; ok = ok && !counts_ok(&totals, &o); totals.lost=0;
     totals.stack_errors=1; ok = ok && !counts_ok(&totals, &o); totals.stack_errors=0;
     totals.selected=2; ok = ok && !counts_ok(&totals, &o);
     printf("{\"self_test\":%s,\"GPU_used\":false,\"probe_attached\":false}\n", ok ? "true" : "false");
     return ok;
-}
-static bool dump_stacks(int fd) {
-    __u32 key=0, next=0;
-    __u64 addresses[LIE_RW_STACK_DEPTH];
-    bool first=true;
-    for (unsigned n=0; n<=LIE_RW_STACK_MAX; ++n) {
-        errno=0;
-        if (bpf_map_get_next_key(fd, first ? NULL : &key, &next)) return errno==ENOENT;
-        if (n==LIE_RW_STACK_MAX || next>=LIE_RW_STACK_MAX || bpf_map_lookup_elem(fd, &next, addresses)) return false;
-        fprintf(stderr, "{\"stack_id\":%u,\"addresses\":[", next);
-        bool comma=false;
-        for (unsigned i=0; i<LIE_RW_STACK_DEPTH && addresses[i]; ++i) {
-            fprintf(stderr, "%s%llu", comma ? "," : "", addresses[i]); comma=true;
-        }
-        fputs("]}\n", stderr);
-        if (!comma) return false;
-        key=next; first=false;
-    }
-    return false;
 }
 int main(int argc, char **argv) {
     if (argc == 2 && !strcmp(argv[1], "--self-test")) return self_test() ? 0 : 1;
@@ -201,7 +210,7 @@ int main(int argc, char **argv) {
     struct output output = {.cfg = o.cfg, .limit = o.max_events};
     struct lie_rw_counts total = {0};
     uint32_t zero = 0;
-    int cfg_fd = -1, count_fd = -1, frames_fd = -1, stack_fd = -1, result = 1;
+    int cfg_fd = -1, count_fd = -1, frames_fd = -1, result = 1;
     bool frames_drained = false;
     const char *reason = "initialization_error";
     uint64_t start = now();
@@ -209,9 +218,8 @@ int main(int argc, char **argv) {
     cfg_fd = bpf_object__find_map_fd_by_name(obj, "configuration");
     count_fd = bpf_object__find_map_fd_by_name(obj, "counters");
     frames_fd = bpf_object__find_map_fd_by_name(obj, "frames");
-    stack_fd = bpf_object__find_map_fd_by_name(obj, "stacks");
     int event_fd = bpf_object__find_map_fd_by_name(obj, "events");
-    if (cfg_fd < 0 || count_fd < 0 || frames_fd < 0 || stack_fd < 0 || event_fd < 0 ||
+    if (cfg_fd < 0 || count_fd < 0 || frames_fd < 0 || event_fd < 0 ||
         bpf_map_update_elem(cfg_fd, &zero, &o.cfg, BPF_ANY)) goto cleanup;
     rb = ring_buffer__new(event_fd, sample, &output, NULL);
     if (!rb) goto cleanup;
@@ -236,7 +244,7 @@ int main(int argc, char **argv) {
         geteuid() != o.uid || getegid() != o.gid || prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)) {
         reason = "credential_drop_failed"; goto cleanup;
     }
-    if (setvbuf(stdout, NULL, _IOFBF, 65536) || fwrite("LIERDW01", 8, 1, stdout) != 1) goto cleanup;
+    if (setvbuf(stdout, NULL, _IOFBF, 65536) || fwrite("LIERDW03", 8, 1, stdout) != 1) goto cleanup;
     output.bytes = 8;
     o.cfg.accept_new = 1;
     if (bpf_map_update_elem(cfg_fd, &zero, &o.cfg, BPF_ANY)) goto cleanup;
@@ -281,15 +289,17 @@ cleanup:
         if (bpf_link__destroy(links[i - 1])) { detached = false; result = 1; }
     if (rb && ring_buffer__consume(rb) < 0) result = 1;
     if (count_fd < 0 || bpf_map_lookup_elem(count_fd, &zero, &total) ||
-        !frames_drained || stack_fd < 0 || !dump_stacks(stack_fd) || !counts_ok(&total, &output) || fflush(stdout) || ferror(stdout)) result = 1;
+        !frames_drained || !counts_ok(&total, &output) || fflush(stdout) || ferror(stdout)) result = 1;
     fprintf(stderr, "{\"exit_code\":%d,\"reason\":\"%s\",\"samples\":%" PRIu64
         ",\"bytes\":%" PRIu64 ",\"entries\":%llu,\"selected\":%llu,\"completed\":%llu,"
         "\"lost\":%llu,\"map_errors\":%llu,\"read_errors\":%llu,\"clock_errors\":%llu,"
-        "\"nested_errors\":%llu,\"off_cpu_events\":%llu,\"switch_errors\":%llu,\"stack_errors\":%llu,\"wakes\":%llu,\"read_events\":%" PRIu64 ",\"wait_events\":%" PRIu64 ","
+        "\"nested_errors\":%llu,\"off_cpu_events\":%llu,\"switch_errors\":%llu,\"stack_errors\":%llu,\"wakes\":%llu,\"read_events\":%" PRIu64 ",\"switch_out_events\":%" PRIu64 ","
+        "\"switch_in_events\":%llu,\"wakeup_events\":%" PRIu64 ","
         "\"links_closed\":%s,\"frames_drained\":%s,\"end_ns\":%" PRIu64 "}\n", result, reason,
         output.samples, output.bytes, total.entries, total.selected, total.completed,
         total.lost, total.map_errors, total.read_errors, total.clock_errors,
         total.nested_errors, total.off_cpu_events, total.switch_errors, total.stack_errors, total.wakes, output.reads, output.waits,
+        total.switch_in_events,output.wakes,
         detached ? "true" : "false", frames_drained ? "true" : "false", now());
     ring_buffer__free(rb);
     bpf_object__close(obj);

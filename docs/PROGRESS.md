@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R284 stopped on observer error; model window fully released
+
+The reader-wait observer rejected inconsistent timing during the first model
+chunk. R284 exits1 and has no completed performance curve. All27 collected
+hashes verify; external process/group/BPF retirement, empty KFD and unchanged
+model metadata pass. Strong6ea54859/release2c827bbf are retained. No numerical
+kernel, normal default or model/cache policy changed.
+
+The prior three-read private calibration did not qualify32 concurrent readers.
+A new private-file32-reader fixture reproduced an observer preemption after
+the read-end timestamp: the old mutable accounting included that later wait.
+Raw scheduler edges now join offline against the actual read interval, with
+outside/clipped observer edges explicitly counted. A further private run found
+stack-map EEXIST collisions; the replacement carries bounded inline stack PCs
+instead of reusing IDs. Both private failures and their external retirement
+checks remain retained. CPU build/CTest and ASan/UBSan/LSan pass. The corrected
+wire-v3 instrument passes all five private captures,29 hashes and exact local
+replay:16387 reads across33 threads,10609 raw switch pairs,201 outside-read
+observer pairs retained. External retirement checks pass; no GPU/model work
+occurs in the private fixture. A new frozen original-model scope is still
+required. These instrument findings do not identify the historical prefill
+cause.
+[Concurrent qualification](development/validation/qwen-read-wait-concurrent-2026-10-24.json).
+
 ## 2026-10-24 — R284 original-model reader-wait diagnostic frozen
 
 Plan96ceea302668d7001f7c6c1978d292e0658006cb9d6725050bf2316bf16e3fe0

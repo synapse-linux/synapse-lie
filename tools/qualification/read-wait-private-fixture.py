@@ -7,8 +7,10 @@ import json
 import os
 import signal
 import subprocess
+import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 
 
@@ -53,7 +55,7 @@ def main():
             record["files"].append(dict(name=name, inode=stat.st_ino, stat_device=stat.st_dev,
                 sha256=hashlib.sha256(payload).hexdigest(), encoded_extents=common.extents(fd, length)))
         assert record["files"][0]["inode"] != record["files"][1]["inode"]
-        for label in ("target", "wrong-device", "wrong-root", "wrong-tgid"):
+        for label in ("target", "parallel", "wrong-device", "wrong-root", "wrong-tgid"):
             config = dict(inode=record["files"][0]["inode"], device=plan["filemap_device"],
                 root_id=plan["root_id"], begin=262144, end=786432, cookie=plan["cookie"], tgid=os.getpid())
             if label == "wrong-device": config["device"] += 1
@@ -62,7 +64,7 @@ def main():
             common.save(directory / (label + "-config.json"), config)
             command = ["sudo", "-n", "--", str(directory / "read-wait-capture"),
                 "--object", str(directory / "read-wait-probe.bpf.o"), "--seconds", "15",
-                "--max-events", "10000", "--uid", str(os.getuid()), "--gid", str(os.getgid())]
+                "--max-events", "200000", "--uid", str(os.getuid()), "--gid", str(os.getgid())]
             for key, value in config.items(): command += ["--" + key.replace("_", "-"), str(value)]
             capture = dict(label=label, argv=command, reads=[])
             record["captures"].append(capture)
@@ -103,6 +105,35 @@ def main():
                         assert actual == payload[offset:offset+262144]
                         capture["reads"].append(dict(label=name, start_ns=start, end_ns=end,
                             inode=record["files"][index]["inode"], offset=offset, bytes=len(actual)))
+                    if label == "parallel":
+                        # Exercise migration/wakeup races with the model's reader
+                        # count, using only this private file and exact payloads.
+                        stop = threading.Event()
+                        def worker(index):
+                            for i in range(512):
+                                if stop.is_set():
+                                    raise RuntimeError("private reader stopped")
+                                offset=262144+((i*811+index*1301) % (524288-320))
+                                if i % 8 == 0:
+                                    os.posix_fadvise(fds[0],262144,524288,os.POSIX_FADV_DONTNEED)
+                                assert os.pread(fds[0],320,offset)==payload[offset:offset+320]
+                            return 512
+                        with ThreadPoolExecutor(max_workers=32) as pool:
+                            futures = [pool.submit(worker, index) for index in range(32)]
+                            pending = set(futures)
+                            deadline = time.monotonic() + 10
+                            try:
+                                while pending:
+                                    common.temperatures()
+                                    assert child.poll() is None, "collector stopped during private reads"
+                                    if time.monotonic() >= deadline:
+                                        raise TimeoutError("private parallel reads")
+                                    done, pending = wait(pending, timeout=.1)
+                                    for future in done:
+                                        future.result()
+                                capture['parallel_reads'] = sum(f.result() for f in futures)
+                            finally:
+                                stop.set()
                 finally:
                     if helper and child.poll() is None:
                         live = common.identity(helper["pid"])
@@ -114,19 +145,19 @@ def main():
             final = lifecycle[-1]
             assert final["links_closed"] and final["frames_drained"]
             assert all(final[k] == 0 for k in decoder.ERRORS)
-            if label == "target":
+            if label in ("target", "parallel"):
                 assert capture["actual_exit_code"] == 0
                 result = decoder.decode((directory / (label + ".capture")).read_bytes(), config, lifecycle, keep_records=True)
-                assert result["reads"] == 3 and result["wait_events"] > 0 and result["failed_or_short_reads"] == 0
+                assert result["reads"] == 3+capture.get('parallel_reads',0) and result["wait_events"] > 0 and result["failed_or_short_reads"] == 0
                 actual = sorted(result["read_records"], key=lambda r: r["start_ns"])
                 expected = [r for r in capture["reads"] if r["label"].startswith("target-")]
-                for got, want in zip(actual, expected):
+                for got, want in zip(actual[:3], expected):
                     assert want["start_ns"] <= got["start_ns"] <= got["end_ns"] <= want["end_ns"]
                     assert got["offset"] == want["offset"] and got["bytes"] == want["bytes"]
-                common.save(directory / "target-review.json", result)
+                common.save(directory / (label+"-review.json"), result)
             else:
                 assert capture["actual_exit_code"] == 1 and final["selected"] == final["completed"] == final["samples"] == 0
-                assert (directory / (label + ".capture")).read_bytes() == b"LIERDW01"
+                assert (directory / (label + ".capture")).read_bytes() == b"LIERDW03"
         record["checks_passed"] = True
     except BaseException as error:
         record.update(checks_passed=False, error=repr(error), traceback=traceback.format_exc())
