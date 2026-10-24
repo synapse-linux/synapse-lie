@@ -37,4 +37,6 @@ add_test(NAME read_wait_decoder COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/../test-read-wait.py")
 add_test(NAME row_service_identity COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/../test-row-service-records.py" $<TARGET_FILE:row-service-fixture>)
-set_tests_properties(read_wait_collector read_wait_cli read_wait_decoder row_service_identity PROPERTIES TIMEOUT 30)
+add_test(NAME kernel_symbol_ranges COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/../test-kernel-symbol-ranges.py")
+set_tests_properties(read_wait_collector read_wait_cli read_wait_decoder row_service_identity kernel_symbol_ranges PROPERTIES TIMEOUT 30)

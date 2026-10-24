@@ -104,6 +104,22 @@ map as complete symbols. The saved-data analysis labels62 fully associated
 frontiers and two incomplete frontiers; it is not a full qualification pass.
 [Recorded model coverage and limits](../../../docs/development/validation/qwen-read-wait-model128k-r285-2026-10-24.json).
 
+R289 separately recovers the saved main-kernel PCs through
+`kernel_symbol_ranges.py`. The installed ELF must match the running/captured
+boot, GNU build ID and BTF. Ftrace addresses only establish relocation against
+the ELF's actual mcount sites; they are never interpolated as function ranges.
+Explicit nonempty ELF ranges include cold `STT_NOTYPE` blocks; labels do not
+truncate their parent, aliases remain visible, and gaps/overlaps are unresolved.
+Module and retired JIT addresses outside these ranges remain unclassified.
+
+All 53,846 kernel relocation witnesses match; independent binutils verifies
+137 ranges. The dominant saved stack is completely resolved to a `PG_locked`
+wait, but the old 13 missing reads/full-review failures and upstream completion
+mechanism remain open. Sixteen adversarial parser tests cover wrong identities,
+relocations, note truncation, explicit boundaries and nearest-name rejection.
+This is local saved-data analysis, not a new model qualification or speed claim.
+[Exact symbol evidence](../../../docs/development/validation/qwen-read-wait-symbols-2026-10-24.json).
+
 R288 qualifies this v4 accounting on the same-boot `.157` kernel, using five
 new private-file captures. The parallel case matches all 16,387 selected reads
 across 33 threads to independently recorded FD/offset/count/result/time brackets;

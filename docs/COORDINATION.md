@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R289 saved-data symbol attribution; no model admission
+
+Only installed kernel metadata is read from `.157` on the existing R285 boot.
+No remote stage, new tracing attachment, model payload, GPU work or host-setting
+change occurs. The first bounded full-kernel transfer times out; its partial
+artifact is retained and the reader is subsequently absent. The smaller
+metadata collection and independent binutils/header checks exit0.
+Local CPU replay rechecks all 31 R285 hashes and qualifies explicit kernel
+symbol ranges. It does not change the old failed reviews, release or registry.
+No owned GPU job, lease operation or future reservation is claimed.
+[Evidence and limits](development/validation/qwen-read-wait-symbols-2026-10-24.json).
+
 ## 2026-10-24 — R288 private CPU observer qualification retired
 
 `lie-read-wait-private-20261024-r288-r1`, frozen plan

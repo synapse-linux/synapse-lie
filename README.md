@@ -21,6 +21,10 @@ external closure pass. Keep the positive result; normal admission and the
 The [private read observer](tools/qualification/read-wait/README.md) now also
 qualifies complete FD/offset/time association on 16,387 concurrent synthetic
 reads; actual-model wait attribution remains open and this is not a speed claim.
+The [saved wait trace now has verified kernel ranges](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-SYMBOLS-128K.md):
+the dominant reader suspension waits for a locked file-cache page. This uses
+matching kernel build/BTF identities and explicit symbol bounds; upstream
+completion and the historical capture gaps remain open. No new model run occurs.
 
 The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
 completes 512 points, unchanged independent review/replay, 84 verified hashes

@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R289 identifies the saved page-lock wait with bounded kernel symbols
+
+The installed kernel ELF matches the running and captured boot through GNU
+build ID and BTF. All 53,846 kernel ftrace/mcount witnesses agree on one
+relocation; 131 reached names/137 ranges also match independent `nm` output.
+Actual symbol sizes recover cold/assembly blocks that the earlier partial
+ftrace map could misname. All 31 original R285 artifact hashes reverify, and
+every saved stack identity is re-extracted from the original capture.
+
+The fully resolved dominant stack waits in `filemap_read.cold` through
+`folio_wait_bit_common`, `io_schedule` and `__schedule`. Instructions and
+matching headers identify `PG_locked`, bit 0. Its 99.996274% share is of
+summed read suspension across overlapping workers, not prefill wall time.
+Forty outside-kernel PCs remain unresolved (9.901 ms summed suspension).
+Physical I/O, codec work and upstream scheduling still need separation.
+
+Sixteen symbol/parser cases and five normal/five sanitizer CTests pass. The
+initial full-kernel metadata transfer timeout is retained; metadata-only
+collection succeeds. No new probe, model, GPU, sysctl or numerical change.
+R285's two failed reviews and 13 missing reads remain failures. Qualified v4
+model association, the lossless remedy/256K admission and overall PP/AR goals
+remain open. [Attribution and all 64 depth rows](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-SYMBOLS-128K.md).
+
 ## 2026-10-24 — R288 observer coverage strengthened and privately qualified
 
 The read observer now reconciles every observed target entry with selection or
