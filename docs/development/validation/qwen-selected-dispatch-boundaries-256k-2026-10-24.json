@@ -1,0 +1,2383 @@
+{
+  "schema": "synapse-lie.native-attention-dispatch-boundaries.v1",
+  "passed": true,
+  "raw_dispatches": 13236,
+  "raw_trace_sha256": "402650eddfbb4131e3f4a59467d8593a4d63b2e6dddd02e30bf10b9c4012fa84",
+  "numerical_module_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "native_indexer_image_sha256": "8fe86b326e21cb4be82ca9882f85fca80a6d22c4cedf3e7e4242bfeee4685836",
+  "source_sha256": {
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+    "kernels/hip/qwen_flash/indexer.hip": "2f76b02845c9ad6a462ae6fe8fe3682dede85dfccfb06f96bea8896bfdcc9d34",
+    "build/q2-hc-q8-norm-default-r223/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "4e6706e2aad6f2af18a33f689f0ebd4fd49666f5b81b9eba4913a01edc80f8b2",
+    "src/models/qwen_attention.c": "b7c28ea52850c37596a5fd90fa385dfbed7bcfc95e266bc4469e7c3b37bdf1f9",
+    "src/models/qwen_indexer_pair.c": "2ed137726e8192d087d2a7edb682ceab4675f90c3535f969d2f3ac0996d70ed9"
+  },
+  "measured_regions": [
+    {
+      "context": 2048,
+      "sparse": false,
+      "late_v": false,
+      "selected": {
+        "score": {
+          "calls": 0,
+          "signature": null,
+          "duration_ns": 0
+        },
+        "mark": {
+          "calls": 0,
+          "signature": null,
+          "duration_ns": 0
+        },
+        "attention": {
+          "calls": 12,
+          "signature": [
+            "154",
+            "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            [
+              32768,
+              12,
+              1
+            ],
+            [
+              128,
+              12,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            240,
+            128,
+            18432,
+            0
+          ],
+          "duration_ns": 43201336
+        }
+      }
+    },
+    {
+      "context": 8192,
+      "sparse": true,
+      "late_v": false,
+      "selected": {
+        "score": {
+          "calls": 48,
+          "signature": [
+            "151",
+            "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              257,
+              1
+            ],
+            [
+              512,
+              257,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            120,
+            128,
+            0,
+            0
+          ],
+          "duration_ns": 21842480
+        },
+        "mark": {
+          "calls": 48,
+          "signature": [
+            "150",
+            "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              1,
+              1
+            ],
+            [
+              512,
+              1,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            48,
+            128,
+            17920,
+            0
+          ],
+          "duration_ns": 2105106
+        },
+        "attention": {
+          "calls": 12,
+          "signature": [
+            "155",
+            "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              2,
+              1
+            ],
+            [
+              512,
+              2,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            232,
+            128,
+            30208,
+            0
+          ],
+          "duration_ns": 126361445
+        }
+      }
+    },
+    {
+      "context": 65536,
+      "sparse": true,
+      "late_v": false,
+      "selected": {
+        "score": {
+          "calls": 48,
+          "signature": [
+            "151",
+            "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              257,
+              1
+            ],
+            [
+              512,
+              257,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            120,
+            128,
+            0,
+            0
+          ],
+          "duration_ns": 51045414
+        },
+        "mark": {
+          "calls": 48,
+          "signature": [
+            "150",
+            "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              1,
+              1
+            ],
+            [
+              512,
+              1,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            48,
+            128,
+            17920,
+            0
+          ],
+          "duration_ns": 12842631
+        },
+        "attention": {
+          "calls": 12,
+          "signature": [
+            "155",
+            "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              2,
+              1
+            ],
+            [
+              512,
+              2,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            232,
+            128,
+            30208,
+            0
+          ],
+          "duration_ns": 196723366
+        }
+      }
+    },
+    {
+      "context": 131072,
+      "sparse": true,
+      "late_v": true,
+      "selected": {
+        "score": {
+          "calls": 48,
+          "signature": [
+            "151",
+            "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              257,
+              1
+            ],
+            [
+              512,
+              257,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            120,
+            128,
+            0,
+            0
+          ],
+          "duration_ns": 85417020
+        },
+        "mark": {
+          "calls": 48,
+          "signature": [
+            "150",
+            "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              1,
+              1
+            ],
+            [
+              512,
+              1,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            48,
+            128,
+            17920,
+            0
+          ],
+          "duration_ns": 32046983
+        },
+        "attention": {
+          "calls": 12,
+          "signature": [
+            "156",
+            "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              2,
+              1
+            ],
+            [
+              512,
+              2,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            224,
+            128,
+            30208,
+            0
+          ],
+          "duration_ns": 217104486
+        }
+      }
+    },
+    {
+      "context": 196608,
+      "sparse": true,
+      "late_v": true,
+      "selected": {
+        "score": {
+          "calls": 48,
+          "signature": [
+            "151",
+            "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              257,
+              1
+            ],
+            [
+              512,
+              257,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            120,
+            128,
+            0,
+            0
+          ],
+          "duration_ns": 118882164
+        },
+        "mark": {
+          "calls": 48,
+          "signature": [
+            "150",
+            "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              1,
+              1
+            ],
+            [
+              512,
+              1,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            48,
+            128,
+            17920,
+            0
+          ],
+          "duration_ns": 51634039
+        },
+        "attention": {
+          "calls": 12,
+          "signature": [
+            "156",
+            "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              2,
+              1
+            ],
+            [
+              512,
+              2,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            224,
+            128,
+            30208,
+            0
+          ],
+          "duration_ns": 217393845
+        }
+      }
+    },
+    {
+      "context": 229376,
+      "sparse": true,
+      "late_v": true,
+      "selected": {
+        "score": {
+          "calls": 48,
+          "signature": [
+            "151",
+            "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              257,
+              1
+            ],
+            [
+              512,
+              257,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            120,
+            128,
+            0,
+            0
+          ],
+          "duration_ns": 135646719
+        },
+        "mark": {
+          "calls": 48,
+          "signature": [
+            "150",
+            "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              1,
+              1
+            ],
+            [
+              512,
+              1,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            48,
+            128,
+            17920,
+            0
+          ],
+          "duration_ns": 63659584
+        },
+        "attention": {
+          "calls": 12,
+          "signature": [
+            "156",
+            "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              2,
+              1
+            ],
+            [
+              512,
+              2,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            224,
+            128,
+            30208,
+            0
+          ],
+          "duration_ns": 218053228
+        }
+      }
+    },
+    {
+      "context": 249856,
+      "sparse": true,
+      "late_v": true,
+      "selected": {
+        "score": {
+          "calls": 48,
+          "signature": [
+            "151",
+            "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              257,
+              1
+            ],
+            [
+              512,
+              257,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            120,
+            128,
+            0,
+            0
+          ],
+          "duration_ns": 145979803
+        },
+        "mark": {
+          "calls": 48,
+          "signature": [
+            "150",
+            "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              1,
+              1
+            ],
+            [
+              512,
+              1,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            48,
+            128,
+            17920,
+            0
+          ],
+          "duration_ns": 72595009
+        },
+        "attention": {
+          "calls": 12,
+          "signature": [
+            "156",
+            "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              2,
+              1
+            ],
+            [
+              512,
+              2,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            224,
+            128,
+            30208,
+            0
+          ],
+          "duration_ns": 219213923
+        }
+      }
+    },
+    {
+      "context": 262144,
+      "sparse": true,
+      "late_v": true,
+      "selected": {
+        "score": {
+          "calls": 48,
+          "signature": [
+            "151",
+            "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              257,
+              1
+            ],
+            [
+              512,
+              257,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            120,
+            128,
+            0,
+            0
+          ],
+          "duration_ns": 151946544
+        },
+        "mark": {
+          "calls": 48,
+          "signature": [
+            "150",
+            "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              1,
+              1
+            ],
+            [
+              512,
+              1,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            48,
+            128,
+            17920,
+            0
+          ],
+          "duration_ns": 79439126
+        },
+        "attention": {
+          "calls": 12,
+          "signature": [
+            "156",
+            "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            [
+              131072,
+              2,
+              1
+            ],
+            [
+              512,
+              2,
+              1
+            ],
+            [
+              256,
+              1,
+              1
+            ],
+            224,
+            128,
+            30208,
+            0
+          ],
+          "duration_ns": 217187274
+        }
+      }
+    }
+  ],
+  "source_derived_frontiers": [
+    {
+      "context": 2048,
+      "indexer_launched": false,
+      "score_complete_blocks_min": 0,
+      "score_complete_blocks_max": 512,
+      "scored_query_rows_per_attention_layer": 0,
+      "window_histogram_rows_per_attention_layer": 0,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 0,
+      "source_launched_score_CTAs": 0,
+      "source_CTAs_with_any_live_key": 0,
+      "source_all_lanes_early_return_CTAs": 0
+    },
+    {
+      "context": 4096,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 512,
+      "score_complete_blocks_max": 1024,
+      "scored_query_rows_per_attention_layer": 2045,
+      "window_histogram_rows_per_attention_layer": 0,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 18849792,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 85872,
+      "source_all_lanes_early_return_CTAs": 6230160
+    },
+    {
+      "context": 6144,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 1024,
+      "score_complete_blocks_max": 1536,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 0,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 31451136,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 135096,
+      "source_all_lanes_early_return_CTAs": 6180936
+    },
+    {
+      "context": 8192,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 1536,
+      "score_complete_blocks_max": 2048,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 0,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 44034048,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 184248,
+      "source_all_lanes_early_return_CTAs": 6131784
+    },
+    {
+      "context": 10240,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 2048,
+      "score_complete_blocks_max": 2560,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 0,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 56616960,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 233400,
+      "source_all_lanes_early_return_CTAs": 6082632
+    },
+    {
+      "context": 12288,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 2560,
+      "score_complete_blocks_max": 3072,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 0,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 69199872,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 282552,
+      "source_all_lanes_early_return_CTAs": 6033480
+    },
+    {
+      "context": 14336,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 3072,
+      "score_complete_blocks_max": 3584,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 0,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 81782784,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 331704,
+      "source_all_lanes_early_return_CTAs": 5984328
+    },
+    {
+      "context": 16384,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 3584,
+      "score_complete_blocks_max": 4096,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 1,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 94365696,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 380856,
+      "source_all_lanes_early_return_CTAs": 5935176
+    },
+    {
+      "context": 18432,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 4096,
+      "score_complete_blocks_max": 4608,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 106948608,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 430008,
+      "source_all_lanes_early_return_CTAs": 5886024
+    },
+    {
+      "context": 20480,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 4608,
+      "score_complete_blocks_max": 5120,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 119531520,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 479160,
+      "source_all_lanes_early_return_CTAs": 5836872
+    },
+    {
+      "context": 22528,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 5120,
+      "score_complete_blocks_max": 5632,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 132114432,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 528312,
+      "source_all_lanes_early_return_CTAs": 5787720
+    },
+    {
+      "context": 24576,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 5632,
+      "score_complete_blocks_max": 6144,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 144697344,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 577464,
+      "source_all_lanes_early_return_CTAs": 5738568
+    },
+    {
+      "context": 26624,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 6144,
+      "score_complete_blocks_max": 6656,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 157280256,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 626616,
+      "source_all_lanes_early_return_CTAs": 5689416
+    },
+    {
+      "context": 28672,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 6656,
+      "score_complete_blocks_max": 7168,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 169863168,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 675768,
+      "source_all_lanes_early_return_CTAs": 5640264
+    },
+    {
+      "context": 30720,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 7168,
+      "score_complete_blocks_max": 7680,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 182446080,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 724920,
+      "source_all_lanes_early_return_CTAs": 5591112
+    },
+    {
+      "context": 32768,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 7680,
+      "score_complete_blocks_max": 8192,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 195028992,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 774072,
+      "source_all_lanes_early_return_CTAs": 5541960
+    },
+    {
+      "context": 34816,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 8192,
+      "score_complete_blocks_max": 8704,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 207611904,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 823224,
+      "source_all_lanes_early_return_CTAs": 5492808
+    },
+    {
+      "context": 36864,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 8704,
+      "score_complete_blocks_max": 9216,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 220194816,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 872376,
+      "source_all_lanes_early_return_CTAs": 5443656
+    },
+    {
+      "context": 38912,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 9216,
+      "score_complete_blocks_max": 9728,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 232777728,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 921528,
+      "source_all_lanes_early_return_CTAs": 5394504
+    },
+    {
+      "context": 40960,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 9728,
+      "score_complete_blocks_max": 10240,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 245360640,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 970680,
+      "source_all_lanes_early_return_CTAs": 5345352
+    },
+    {
+      "context": 43008,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 10240,
+      "score_complete_blocks_max": 10752,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 257943552,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1019832,
+      "source_all_lanes_early_return_CTAs": 5296200
+    },
+    {
+      "context": 45056,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 10752,
+      "score_complete_blocks_max": 11264,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 270526464,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1068984,
+      "source_all_lanes_early_return_CTAs": 5247048
+    },
+    {
+      "context": 47104,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 11264,
+      "score_complete_blocks_max": 11776,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 283109376,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1118136,
+      "source_all_lanes_early_return_CTAs": 5197896
+    },
+    {
+      "context": 49152,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 11776,
+      "score_complete_blocks_max": 12288,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 295692288,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1167288,
+      "source_all_lanes_early_return_CTAs": 5148744
+    },
+    {
+      "context": 51200,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 12288,
+      "score_complete_blocks_max": 12800,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 308275200,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1216440,
+      "source_all_lanes_early_return_CTAs": 5099592
+    },
+    {
+      "context": 53248,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 12800,
+      "score_complete_blocks_max": 13312,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 320858112,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1265592,
+      "source_all_lanes_early_return_CTAs": 5050440
+    },
+    {
+      "context": 55296,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 13312,
+      "score_complete_blocks_max": 13824,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 333441024,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1314744,
+      "source_all_lanes_early_return_CTAs": 5001288
+    },
+    {
+      "context": 57344,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 13824,
+      "score_complete_blocks_max": 14336,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 346023936,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1363896,
+      "source_all_lanes_early_return_CTAs": 4952136
+    },
+    {
+      "context": 59392,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 14336,
+      "score_complete_blocks_max": 14848,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 358606848,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1413048,
+      "source_all_lanes_early_return_CTAs": 4902984
+    },
+    {
+      "context": 61440,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 14848,
+      "score_complete_blocks_max": 15360,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 371189760,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1462200,
+      "source_all_lanes_early_return_CTAs": 4853832
+    },
+    {
+      "context": 63488,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 15360,
+      "score_complete_blocks_max": 15872,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 383772672,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1511352,
+      "source_all_lanes_early_return_CTAs": 4804680
+    },
+    {
+      "context": 65536,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 15872,
+      "score_complete_blocks_max": 16384,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": false,
+      "logical_query_key_pairs_all_12_attention_layers": 396355584,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1560504,
+      "source_all_lanes_early_return_CTAs": 4755528
+    },
+    {
+      "context": 67584,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 16384,
+      "score_complete_blocks_max": 16896,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 408938496,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1609656,
+      "source_all_lanes_early_return_CTAs": 4706376
+    },
+    {
+      "context": 69632,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 16896,
+      "score_complete_blocks_max": 17408,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 421521408,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1658808,
+      "source_all_lanes_early_return_CTAs": 4657224
+    },
+    {
+      "context": 71680,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 17408,
+      "score_complete_blocks_max": 17920,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 434104320,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1707960,
+      "source_all_lanes_early_return_CTAs": 4608072
+    },
+    {
+      "context": 73728,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 17920,
+      "score_complete_blocks_max": 18432,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 446687232,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1757112,
+      "source_all_lanes_early_return_CTAs": 4558920
+    },
+    {
+      "context": 75776,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 18432,
+      "score_complete_blocks_max": 18944,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 459270144,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1806264,
+      "source_all_lanes_early_return_CTAs": 4509768
+    },
+    {
+      "context": 77824,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 18944,
+      "score_complete_blocks_max": 19456,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 471853056,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1855416,
+      "source_all_lanes_early_return_CTAs": 4460616
+    },
+    {
+      "context": 79872,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 19456,
+      "score_complete_blocks_max": 19968,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 484435968,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1904568,
+      "source_all_lanes_early_return_CTAs": 4411464
+    },
+    {
+      "context": 81920,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 19968,
+      "score_complete_blocks_max": 20480,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 497018880,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 1953720,
+      "source_all_lanes_early_return_CTAs": 4362312
+    },
+    {
+      "context": 83968,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 20480,
+      "score_complete_blocks_max": 20992,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 509601792,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2002872,
+      "source_all_lanes_early_return_CTAs": 4313160
+    },
+    {
+      "context": 86016,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 20992,
+      "score_complete_blocks_max": 21504,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 522184704,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2052024,
+      "source_all_lanes_early_return_CTAs": 4264008
+    },
+    {
+      "context": 88064,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 21504,
+      "score_complete_blocks_max": 22016,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 534767616,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2101176,
+      "source_all_lanes_early_return_CTAs": 4214856
+    },
+    {
+      "context": 90112,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 22016,
+      "score_complete_blocks_max": 22528,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 547350528,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2150328,
+      "source_all_lanes_early_return_CTAs": 4165704
+    },
+    {
+      "context": 92160,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 22528,
+      "score_complete_blocks_max": 23040,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 559933440,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2199480,
+      "source_all_lanes_early_return_CTAs": 4116552
+    },
+    {
+      "context": 94208,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 23040,
+      "score_complete_blocks_max": 23552,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 572516352,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2248632,
+      "source_all_lanes_early_return_CTAs": 4067400
+    },
+    {
+      "context": 96256,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 23552,
+      "score_complete_blocks_max": 24064,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 585099264,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2297784,
+      "source_all_lanes_early_return_CTAs": 4018248
+    },
+    {
+      "context": 98304,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 24064,
+      "score_complete_blocks_max": 24576,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 597682176,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2346936,
+      "source_all_lanes_early_return_CTAs": 3969096
+    },
+    {
+      "context": 100352,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 24576,
+      "score_complete_blocks_max": 25088,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 610265088,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2396088,
+      "source_all_lanes_early_return_CTAs": 3919944
+    },
+    {
+      "context": 102400,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 25088,
+      "score_complete_blocks_max": 25600,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 622848000,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2445240,
+      "source_all_lanes_early_return_CTAs": 3870792
+    },
+    {
+      "context": 104448,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 25600,
+      "score_complete_blocks_max": 26112,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 635430912,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2494392,
+      "source_all_lanes_early_return_CTAs": 3821640
+    },
+    {
+      "context": 106496,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 26112,
+      "score_complete_blocks_max": 26624,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 648013824,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2543544,
+      "source_all_lanes_early_return_CTAs": 3772488
+    },
+    {
+      "context": 108544,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 26624,
+      "score_complete_blocks_max": 27136,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 660596736,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2592696,
+      "source_all_lanes_early_return_CTAs": 3723336
+    },
+    {
+      "context": 110592,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 27136,
+      "score_complete_blocks_max": 27648,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 673179648,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2641848,
+      "source_all_lanes_early_return_CTAs": 3674184
+    },
+    {
+      "context": 112640,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 27648,
+      "score_complete_blocks_max": 28160,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 685762560,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2691000,
+      "source_all_lanes_early_return_CTAs": 3625032
+    },
+    {
+      "context": 114688,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 28160,
+      "score_complete_blocks_max": 28672,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 698345472,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2740152,
+      "source_all_lanes_early_return_CTAs": 3575880
+    },
+    {
+      "context": 116736,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 28672,
+      "score_complete_blocks_max": 29184,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 710928384,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2789304,
+      "source_all_lanes_early_return_CTAs": 3526728
+    },
+    {
+      "context": 118784,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 29184,
+      "score_complete_blocks_max": 29696,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 723511296,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2838456,
+      "source_all_lanes_early_return_CTAs": 3477576
+    },
+    {
+      "context": 120832,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 29696,
+      "score_complete_blocks_max": 30208,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 736094208,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2887608,
+      "source_all_lanes_early_return_CTAs": 3428424
+    },
+    {
+      "context": 122880,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 30208,
+      "score_complete_blocks_max": 30720,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 748677120,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2936760,
+      "source_all_lanes_early_return_CTAs": 3379272
+    },
+    {
+      "context": 124928,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 30720,
+      "score_complete_blocks_max": 31232,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 761260032,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 2985912,
+      "source_all_lanes_early_return_CTAs": 3330120
+    },
+    {
+      "context": 126976,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 31232,
+      "score_complete_blocks_max": 31744,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 773842944,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3035064,
+      "source_all_lanes_early_return_CTAs": 3280968
+    },
+    {
+      "context": 129024,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 31744,
+      "score_complete_blocks_max": 32256,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 786425856,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3084216,
+      "source_all_lanes_early_return_CTAs": 3231816
+    },
+    {
+      "context": 131072,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 32256,
+      "score_complete_blocks_max": 32768,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 799008768,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3133368,
+      "source_all_lanes_early_return_CTAs": 3182664
+    },
+    {
+      "context": 133120,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 32768,
+      "score_complete_blocks_max": 33280,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 811591680,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3182520,
+      "source_all_lanes_early_return_CTAs": 3133512
+    },
+    {
+      "context": 135168,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 33280,
+      "score_complete_blocks_max": 33792,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 824174592,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3231672,
+      "source_all_lanes_early_return_CTAs": 3084360
+    },
+    {
+      "context": 137216,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 33792,
+      "score_complete_blocks_max": 34304,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 836757504,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3280824,
+      "source_all_lanes_early_return_CTAs": 3035208
+    },
+    {
+      "context": 139264,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 34304,
+      "score_complete_blocks_max": 34816,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 849340416,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3329976,
+      "source_all_lanes_early_return_CTAs": 2986056
+    },
+    {
+      "context": 141312,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 34816,
+      "score_complete_blocks_max": 35328,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 861923328,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3379128,
+      "source_all_lanes_early_return_CTAs": 2936904
+    },
+    {
+      "context": 143360,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 35328,
+      "score_complete_blocks_max": 35840,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 874506240,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3428280,
+      "source_all_lanes_early_return_CTAs": 2887752
+    },
+    {
+      "context": 145408,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 35840,
+      "score_complete_blocks_max": 36352,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 887089152,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3477432,
+      "source_all_lanes_early_return_CTAs": 2838600
+    },
+    {
+      "context": 147456,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 36352,
+      "score_complete_blocks_max": 36864,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 899672064,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3526584,
+      "source_all_lanes_early_return_CTAs": 2789448
+    },
+    {
+      "context": 149504,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 36864,
+      "score_complete_blocks_max": 37376,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 912254976,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3575736,
+      "source_all_lanes_early_return_CTAs": 2740296
+    },
+    {
+      "context": 151552,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 37376,
+      "score_complete_blocks_max": 37888,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 924837888,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3624888,
+      "source_all_lanes_early_return_CTAs": 2691144
+    },
+    {
+      "context": 153600,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 37888,
+      "score_complete_blocks_max": 38400,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 937420800,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3674040,
+      "source_all_lanes_early_return_CTAs": 2641992
+    },
+    {
+      "context": 155648,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 38400,
+      "score_complete_blocks_max": 38912,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 950003712,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3723192,
+      "source_all_lanes_early_return_CTAs": 2592840
+    },
+    {
+      "context": 157696,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 38912,
+      "score_complete_blocks_max": 39424,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 962586624,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3772344,
+      "source_all_lanes_early_return_CTAs": 2543688
+    },
+    {
+      "context": 159744,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 39424,
+      "score_complete_blocks_max": 39936,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 975169536,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3821496,
+      "source_all_lanes_early_return_CTAs": 2494536
+    },
+    {
+      "context": 161792,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 39936,
+      "score_complete_blocks_max": 40448,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 987752448,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3870648,
+      "source_all_lanes_early_return_CTAs": 2445384
+    },
+    {
+      "context": 163840,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 40448,
+      "score_complete_blocks_max": 40960,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1000335360,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3919800,
+      "source_all_lanes_early_return_CTAs": 2396232
+    },
+    {
+      "context": 165888,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 40960,
+      "score_complete_blocks_max": 41472,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1012918272,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 3968952,
+      "source_all_lanes_early_return_CTAs": 2347080
+    },
+    {
+      "context": 167936,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 41472,
+      "score_complete_blocks_max": 41984,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1025501184,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4018104,
+      "source_all_lanes_early_return_CTAs": 2297928
+    },
+    {
+      "context": 169984,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 41984,
+      "score_complete_blocks_max": 42496,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1038084096,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4067256,
+      "source_all_lanes_early_return_CTAs": 2248776
+    },
+    {
+      "context": 172032,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 42496,
+      "score_complete_blocks_max": 43008,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1050667008,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4116408,
+      "source_all_lanes_early_return_CTAs": 2199624
+    },
+    {
+      "context": 174080,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 43008,
+      "score_complete_blocks_max": 43520,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1063249920,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4165560,
+      "source_all_lanes_early_return_CTAs": 2150472
+    },
+    {
+      "context": 176128,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 43520,
+      "score_complete_blocks_max": 44032,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1075832832,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4214712,
+      "source_all_lanes_early_return_CTAs": 2101320
+    },
+    {
+      "context": 178176,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 44032,
+      "score_complete_blocks_max": 44544,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1088415744,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4263864,
+      "source_all_lanes_early_return_CTAs": 2052168
+    },
+    {
+      "context": 180224,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 44544,
+      "score_complete_blocks_max": 45056,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1100998656,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4313016,
+      "source_all_lanes_early_return_CTAs": 2003016
+    },
+    {
+      "context": 182272,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 45056,
+      "score_complete_blocks_max": 45568,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1113581568,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4362168,
+      "source_all_lanes_early_return_CTAs": 1953864
+    },
+    {
+      "context": 184320,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 45568,
+      "score_complete_blocks_max": 46080,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1126164480,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4411320,
+      "source_all_lanes_early_return_CTAs": 1904712
+    },
+    {
+      "context": 186368,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 46080,
+      "score_complete_blocks_max": 46592,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1138747392,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4460472,
+      "source_all_lanes_early_return_CTAs": 1855560
+    },
+    {
+      "context": 188416,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 46592,
+      "score_complete_blocks_max": 47104,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1151330304,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4509624,
+      "source_all_lanes_early_return_CTAs": 1806408
+    },
+    {
+      "context": 190464,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 47104,
+      "score_complete_blocks_max": 47616,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1163913216,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4558776,
+      "source_all_lanes_early_return_CTAs": 1757256
+    },
+    {
+      "context": 192512,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 47616,
+      "score_complete_blocks_max": 48128,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1176496128,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4607928,
+      "source_all_lanes_early_return_CTAs": 1708104
+    },
+    {
+      "context": 194560,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 48128,
+      "score_complete_blocks_max": 48640,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1189079040,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4657080,
+      "source_all_lanes_early_return_CTAs": 1658952
+    },
+    {
+      "context": 196608,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 48640,
+      "score_complete_blocks_max": 49152,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1201661952,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4706232,
+      "source_all_lanes_early_return_CTAs": 1609800
+    },
+    {
+      "context": 198656,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 49152,
+      "score_complete_blocks_max": 49664,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1214244864,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4755384,
+      "source_all_lanes_early_return_CTAs": 1560648
+    },
+    {
+      "context": 200704,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 49664,
+      "score_complete_blocks_max": 50176,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1226827776,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4804536,
+      "source_all_lanes_early_return_CTAs": 1511496
+    },
+    {
+      "context": 202752,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 50176,
+      "score_complete_blocks_max": 50688,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1239410688,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4853688,
+      "source_all_lanes_early_return_CTAs": 1462344
+    },
+    {
+      "context": 204800,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 50688,
+      "score_complete_blocks_max": 51200,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1251993600,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4902840,
+      "source_all_lanes_early_return_CTAs": 1413192
+    },
+    {
+      "context": 206848,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 51200,
+      "score_complete_blocks_max": 51712,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1264576512,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 4951992,
+      "source_all_lanes_early_return_CTAs": 1364040
+    },
+    {
+      "context": 208896,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 51712,
+      "score_complete_blocks_max": 52224,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1277159424,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5001144,
+      "source_all_lanes_early_return_CTAs": 1314888
+    },
+    {
+      "context": 210944,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 52224,
+      "score_complete_blocks_max": 52736,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1289742336,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5050296,
+      "source_all_lanes_early_return_CTAs": 1265736
+    },
+    {
+      "context": 212992,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 52736,
+      "score_complete_blocks_max": 53248,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1302325248,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5099448,
+      "source_all_lanes_early_return_CTAs": 1216584
+    },
+    {
+      "context": 215040,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 53248,
+      "score_complete_blocks_max": 53760,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1314908160,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5148600,
+      "source_all_lanes_early_return_CTAs": 1167432
+    },
+    {
+      "context": 217088,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 53760,
+      "score_complete_blocks_max": 54272,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1327491072,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5197752,
+      "source_all_lanes_early_return_CTAs": 1118280
+    },
+    {
+      "context": 219136,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 54272,
+      "score_complete_blocks_max": 54784,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1340073984,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5246904,
+      "source_all_lanes_early_return_CTAs": 1069128
+    },
+    {
+      "context": 221184,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 54784,
+      "score_complete_blocks_max": 55296,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1352656896,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5296056,
+      "source_all_lanes_early_return_CTAs": 1019976
+    },
+    {
+      "context": 223232,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 55296,
+      "score_complete_blocks_max": 55808,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1365239808,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5345208,
+      "source_all_lanes_early_return_CTAs": 970824
+    },
+    {
+      "context": 225280,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 55808,
+      "score_complete_blocks_max": 56320,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1377822720,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5394360,
+      "source_all_lanes_early_return_CTAs": 921672
+    },
+    {
+      "context": 227328,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 56320,
+      "score_complete_blocks_max": 56832,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1390405632,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5443512,
+      "source_all_lanes_early_return_CTAs": 872520
+    },
+    {
+      "context": 229376,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 56832,
+      "score_complete_blocks_max": 57344,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1402988544,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5492664,
+      "source_all_lanes_early_return_CTAs": 823368
+    },
+    {
+      "context": 231424,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 57344,
+      "score_complete_blocks_max": 57856,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1415571456,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5541816,
+      "source_all_lanes_early_return_CTAs": 774216
+    },
+    {
+      "context": 233472,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 57856,
+      "score_complete_blocks_max": 58368,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1428154368,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5590968,
+      "source_all_lanes_early_return_CTAs": 725064
+    },
+    {
+      "context": 235520,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 58368,
+      "score_complete_blocks_max": 58880,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1440737280,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5640120,
+      "source_all_lanes_early_return_CTAs": 675912
+    },
+    {
+      "context": 237568,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 58880,
+      "score_complete_blocks_max": 59392,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1453320192,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5689272,
+      "source_all_lanes_early_return_CTAs": 626760
+    },
+    {
+      "context": 239616,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 59392,
+      "score_complete_blocks_max": 59904,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1465903104,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5738424,
+      "source_all_lanes_early_return_CTAs": 577608
+    },
+    {
+      "context": 241664,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 59904,
+      "score_complete_blocks_max": 60416,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1478486016,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5787576,
+      "source_all_lanes_early_return_CTAs": 528456
+    },
+    {
+      "context": 243712,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 60416,
+      "score_complete_blocks_max": 60928,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1491068928,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5836728,
+      "source_all_lanes_early_return_CTAs": 479304
+    },
+    {
+      "context": 245760,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 60928,
+      "score_complete_blocks_max": 61440,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1503651840,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5885880,
+      "source_all_lanes_early_return_CTAs": 430152
+    },
+    {
+      "context": 247808,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 61440,
+      "score_complete_blocks_max": 61952,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1516234752,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5935032,
+      "source_all_lanes_early_return_CTAs": 381000
+    },
+    {
+      "context": 249856,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 61952,
+      "score_complete_blocks_max": 62464,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1528817664,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 5984184,
+      "source_all_lanes_early_return_CTAs": 331848
+    },
+    {
+      "context": 251904,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 62464,
+      "score_complete_blocks_max": 62976,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1541400576,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 6033336,
+      "source_all_lanes_early_return_CTAs": 282696
+    },
+    {
+      "context": 253952,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 62976,
+      "score_complete_blocks_max": 63488,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1553983488,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 6082488,
+      "source_all_lanes_early_return_CTAs": 233544
+    },
+    {
+      "context": 256000,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 63488,
+      "score_complete_blocks_max": 64000,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1566566400,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 6131640,
+      "source_all_lanes_early_return_CTAs": 184392
+    },
+    {
+      "context": 258048,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 64000,
+      "score_complete_blocks_max": 64512,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1579149312,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 6180792,
+      "source_all_lanes_early_return_CTAs": 135240
+    },
+    {
+      "context": 260096,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 64512,
+      "score_complete_blocks_max": 65024,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1591732224,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 6229944,
+      "source_all_lanes_early_return_CTAs": 86088
+    },
+    {
+      "context": 262144,
+      "indexer_launched": true,
+      "score_complete_blocks_min": 65024,
+      "score_complete_blocks_max": 65536,
+      "scored_query_rows_per_attention_layer": 2048,
+      "window_histogram_rows_per_attention_layer": 2048,
+      "late_v_predicate": true,
+      "logical_query_key_pairs_all_12_attention_layers": 1604315136,
+      "source_launched_score_CTAs": 6316032,
+      "source_CTAs_with_any_live_key": 6279096,
+      "source_all_lanes_early_return_CTAs": 36936
+    }
+  ],
+  "negative_controls": [
+    "raw-workitem grid mistaken for CTA grid",
+    "nonintegral workgroup grid",
+    "changed workgroup",
+    "unseen score kernel identity",
+    "changed resource signature",
+    "unexpected scalar attention fallback"
+  ],
+  "new_GPU_run": false,
+  "default_changed": false,
+  "generic_attention_fallback_in_observed_regions": false,
+  "same_native_score_and_mark_symbol_and_grid_all_observed_sparse_regions": true,
+  "unobserved_frontiers_have_no_inferred_timing": true,
+  "internal_histogram_fallback_and_tie_frequency_measured": false,
+  "source_CTAs_are_not_physical_memory_traffic_or_achieved_occupancy": true,
+  "scope": "Eight retained native R267 regions; 128 source-derived geometry rows, not 128 measured regions. R293 throughput remains separate.",
+  "analysis_thermal": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/selected-dispatch-boundaries-256k-20261024/analyze.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 52.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 82.125
+    },
+    "elapsed_s": 1.035627581004519
+  },
+  "analysis_source_sha256": "0528f2f51f1c90f36f8de30c5de0c90361f803e12178063e7a4a5e550cba96a8",
+  "source_geometry_csv": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-DISPATCH-SOURCE-GEOMETRY-256K.csv",
+  "source_geometry_csv_sha256": "367b7b6272baed1e916caa504d36449e9f7eacbb0b914ca7d5d4462c415c6afc"
+}

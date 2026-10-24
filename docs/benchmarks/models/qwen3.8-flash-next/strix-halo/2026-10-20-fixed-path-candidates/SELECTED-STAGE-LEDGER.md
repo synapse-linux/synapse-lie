@@ -160,6 +160,56 @@ are rejected. Full13-family sums close at all eight regions.
 [Every stage row](SELECTED-STAGE-LEDGER-256K.csv).
 [Trace/hash/closure and analysis checks](../../../../../development/validation/qwen-selected-stage-ledger-256k-2026-10-24.json).
 
+## Native dispatch boundaries through256K — October24
+
+The saved native trace does not show a generic fallback after8K. At every
+observed sparse frontier, the same score kernel (trace ID151) and mark kernel
+(ID150) execute48times each. Their workgroups and resource signatures are
+unchanged. All12 attention calls per region remain residual WMMA. Trace IDs
+identify this capture only; the numerical-module hash binds the comparison.
+
+| Prefix | Selected attention | Score calls | Mark calls | Score ms | Mark ms |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 2K | dense WMMA | 0 | 0 | 0.000 | 0.000 |
+| 8K | sparse WMMA | 48 | 48 | 21.842 | 2.105 |
+| 64K | sparse WMMA | 48 | 48 | 51.045 | 12.843 |
+| 128K | sparse WMMA, late V | 48 | 48 | 85.417 | 32.047 |
+| 192K | sparse WMMA, late V | 48 | 48 | 118.882 | 51.634 |
+| 224K | sparse WMMA, late V | 48 | 48 | 135.647 | 63.660 |
+| 244K | sparse WMMA, late V | 48 | 48 | 145.980 | 72.595 |
+| 256K | sparse WMMA, late V | 48 | 48 | 151.947 | 79.439 |
+
+The native C17 route already selects late-V attention when the starting
+position is at least65536. With PP2048 this begins at the66K frontier; the
+64K and128K observations straddle that source predicate. Inside the same mark
+kernel, windowed histogram placement starts at4096 complete pooled blocks:
+only the last row of the16K chunk reaches it, and all rows reach it at18K.
+These are derived source boundaries, not measured branch frequencies. The
+frequency of clipped-window fallback, refinement and partial ties remains
+unobserved. Existing vectorized histograms, bounded LDS candidate refinement
+and the whole-word tie fast path must not be proposed as missing features.
+
+The score launch remains capacity-sized:512 query CTAs by257 key CTAs, with
+256threads per CTA. The raw trace grid is131072 by257 workitems; treating its
+first dimension as CTA count would overstate participation256fold. The mark
+grid has512CTAs. At2K the caller bypasses sparse selection entirely. For
+later chunks, only complete causal keys are scored; inactive key CTAs return.
+A separate prefill-only grid-bound experiment could remove empty CTAs while
+preserving score strides and captured-decode capacity. That is an unmeasured
+axis, not the existing paired/carry comparison and not a claimed long-context
+remedy. The current private paired scorer is qualified only for8K..32K and
+is not selected in this native trace or the R293 pair.
+
+[All128 source-derived geometry rows](SELECTED-DISPATCH-SOURCE-GEOMETRY-256K.csv)
+are labelled separately from the eight measured regions. Logical query/key
+pairs and early-return CTA counts are not physical memory traffic or measured
+occupancy. Six altered-grid/resource/identity/fallback controls reject. All
+13,236 intervals still reconcile to the saved independent review, and the
+entire native indexer image matches the selected numerical module. No GPU
+run, model request, precision change or product-default change occurs.
+
+[Source hashes, actual grid/resource signatures and checks](../../../../../development/validation/qwen-selected-dispatch-boundaries-256k-2026-10-24.json).
+
 ## Qualified resource metadata
 
 These resources are joined by exact observed demangled symbol to the hashed

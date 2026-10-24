@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — P07 dispatch boundaries verified on saved native traces
+
+All 13,236 saved R267 intervals reconcile again to the independent review.
+At the seven observed sparse frontiers from 8K through 256K, indexer score
+and mark retain the same symbols, grids and resource signatures, with 48
+calls each. All attention calls remain residual WMMA: dense at 2K, sparse
+at 8K/64K and sparse late-V at the observed 128K..256K points. There is no
+observed generic fallback after 8K. Source predicates place late-V at a 66K
+PP2048 frontier and windowed mark histograms across the 16K/18K boundary.
+
+The 128-row source geometry census is separate from those eight measured
+regions. It also identifies capacity-sized scoring grids and their inactive
+CTAs; a prefill-only live-grid bound is an unmeasured follow-up, not a gain
+or an explanation of the long-context slowdown. Internal histogram fallback
+and tie frequencies remain unobserved. Six malformed dispatch controls reject;
+CPU peak is 82.125 C. No GPU work, numerical/default change or P07 closure.
+[Dispatch audit and source/trace identities](development/validation/qwen-selected-dispatch-boundaries-256k-2026-10-24.json).
+
 ## 2026-10-24 — Three-arm indexer execution method ready after R293
 
 R295 prepares the bounded execution of the unchanged R294 fixture. The exact
