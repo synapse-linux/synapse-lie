@@ -22,6 +22,13 @@ metadata. Runtime checks repeat before stage. Actual model performance and
 normal admission remain open; MTP optimization stays paused.
 [Frozen scope and CPU method checks](development/validation/qwen-indexer-carry-model256k-plan-2026-10-24.json).
 
+R297 is now admitted at 08:33:20 UTC, supervisor 52983/start23195994. Both
+masked preflights pass; the first normal-control warmup has reached 68K and
+its exact process identity remains live. The 512 measured ABBA points and
+separate profiles, final review and retirement remain pending. Reporting
+helpers are prepared to retain all 128 depths and exclude diagnostic traces
+from throughput; no incomplete result has been published.
+
 ## 2026-10-24 — R296 exact carry reaches the shared model owner
 
 The R295-qualified register representation now builds as one owned HIP instance

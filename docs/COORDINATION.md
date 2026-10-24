@@ -2,6 +2,13 @@
 
 ## 2026-10-24 — R297 exact indexer model comparison frozen
 
+Execution update: admitted at `2026-10-24T08:33:20.355549Z`, supervisor
+`52983/start23195994`; both masked preflights exit 0. A read-only process check
+confirms that exact supervisor and its owned KFD child alive, with the first
+control warmup progressing through 68K. Full cases, review and closure are
+pending; partial warmup samples are not an ABBA result. Observation retained
+under `r297-indexer-carry-model256k/admission-status-observed.json`.
+
 Only `lie-q2-indexer-carry-model256k-20261024-r297`, plan SHA256
 `0533944822e051998624dfaf85a799dff6e4a72edf07b76c7ca076fe29618a4a`.
 Same qualified binary, private exact carry OFF/ON, unchanged normal reader and
