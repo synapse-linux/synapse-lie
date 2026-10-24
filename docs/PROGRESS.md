@@ -105,6 +105,18 @@ dirty source status, all logs and qualification evidence are preserved. This
 does not modify other agents' builds or any remote run.
 [Intermediate cleanup and preservation receipt](development/validation/qwen-retired-q2-intermediates-cleanup-2026-10-24.json).
 
+The next cleanup consolidates 263 inactive generated provider source copies
+from `.deps`: 270,844 files and 5.308 GiB of allocated blocks become a
+35.7 MiB zstd archive, compared byte-for-byte before removal. It preserves
+42 generated copies still referenced by current build metadata or source/audit
+tools, the pristine upstream checkout, all 139 protected product/input hashes,
+and the uncommitted R296 integration. Host process inspections find no users of
+the retired copies. Available filesystem space is 51.23 GiB at completion;
+the observed increase is only 33.1 MiB because allocated file blocks do not
+measure exclusive Btrfs extents. No benchmark result, model, remote run or other
+agent's worktree is removed.
+[Verified provider archive and preservation receipt](development/validation/qwen-generated-provider-cleanup-2026-10-24.json).
+
 ## 2026-10-24 — P07 carry candidate has separate controls through 256K
 
 R294 completes local preparation of the retained R237 exact register-carry
