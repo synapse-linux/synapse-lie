@@ -81,6 +81,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   matched-engine comparisons are **not** measured by this test.
   [Counts, timings and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CACHE-COMPARABILITY.md#r124-cache-enabled-original-model-measurement).
 
+  October24 R318 repeats this cache check on current R310/direct original:
+  ten C1AR jobs/native vectors/68hashes/frozen review/exact CPU replay/external
+  closure pass. AUTO PP1657/1559/1536/1519 at2/4/6/8K; full8K RAM hit0new
+  tokens, total10.075to4.768s,6.472msrestore, automatic budget1090.607MiB.
+  No fixed budget, copy, production change, long-context/cache-MTP/quality
+  extension or isolated kernel-speed admission.
+  [Current cache qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-KV-AUTO8K.md).
+
 - [x] Commit the pending runtime/cache/checkpoint and Qwen integration source:
   `d5c0f406`. Includes live-KV retention independent of serialized RAM snapshots,
   exact physical-prefix matching and the shared-core temporary checkpoint API.

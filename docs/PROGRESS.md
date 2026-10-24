@@ -27794,3 +27794,18 @@ isolated cold-start cause or new kernel gain is claimed. Preserve raw slow
 values and all24 new samples. C1 PP2048/TG128/chunk2048/capacity262273/cache0/
 YaRN2/noMTP, exact native vectors; no new256K or task-quality claim.
 [Report and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DIRECT-ORIGINAL-AA8K.md).
+
+
+## 2026-10-24 — Current-original AUTO KV cache R318
+
+Ten original-model C1ARjobs complete: reference and AUTO incremental2K..8K
+plus two identical8Krequests, all physical prefixes/native128-ID outputs
+verified. Same R310 product/numerical module/original direct storage, no copy
+or production change. AUTO PP2/4/6/8K 1656.989, 1558.751, 1535.642, 1518.860 t/s.
+Full8K RAM hit evaluates zero new tokens (PPN/A), whole job 10.074705 to4.767576s; restore6.472ms.
+Automatic complete-state RAM budget is observed, no fixed budget. Retain
+legacy RAMv1 versus reference-checkpointv2 timing scope and transfer-inclusive
+totals; no isolated kernel-speed or256K/live/MTP/quality claim. 68hashes,
+frozen review/exact CPU replay/external closure pass. Broader P01/P02/P05/P07
+optimizations and targets remain open.
+[Current counts and latencies](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-KV-AUTO8K.md).

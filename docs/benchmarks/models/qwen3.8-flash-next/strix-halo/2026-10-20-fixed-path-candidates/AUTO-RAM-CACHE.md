@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [October24 current-original recheck](CURRENT-KV-AUTO8K.md) verifies
+the same automatic cache behavior on R310 after direct-original storage
+qualification. The historical results below remain unchanged.
+
 # Automatic RAM cache — October21
 
 Complete-state RAM sizing is automatic in the shared C17 core. The original

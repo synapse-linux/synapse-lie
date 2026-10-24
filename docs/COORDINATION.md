@@ -11982,3 +11982,37 @@ Two external owned-PID/start/group scans empty, KFD empty, unchanged original
 model/boot and exact registry release; cache inventory remains empty.
 Leases=[] under owner waiver, no held/released/reacquired lock claim or
 future grant. No current owned .157 workload/waiter/reservation.
+
+
+## October24 — R318 current-product automatic KV cache check
+
+Frozen `lie-q2-kv-auto8k-20261024-r318`, SHA256 `c0509996776a1db4aa78dfe6d06d5572d641c1c70e790e6195ba70308a374220`.
+Three fresh model processes/ten original-Qwen Q2 C1AR jobs: canonical
+PP2048/TG1282K..8K reference, AUTO RAM incremental2K..8K, and one8K
+physical prompt repeated twice in the same process. Same R310 captured
+product/numerical image, context262273/YaRN2/chunk2048/liveOFF/SSD0/noMTP.
+RAM AUTO has no fixed budget; record observed hit/new counts, complete-state
+budget, transfer timing, phase rates and whole-job latency separately.
+Full-hit PP is N/A. Canonical v2 checkpoint and legacy RAM-dependent v1
+contracts are explicit; no matched isolated kernel-speed admission.
+47 CPU negative controls and seven real archive refusals pass, including
+actual command-record constructor. Initial CPU checker fixture failure on
+integer warmup0 versus bool false is retained and corrected before freeze.
+R317 strong26a1a795/release16114e5d, source/model metadata and empty cache
+inventory verified read-only. Repeat live boot/registry/KFD/model/resources/
+CPU100C gates before stage. Each command<=240s,whole<=1200s, first error
+stops; collection/hash/CPU review/replay, owned strong closure/release and
+two external scans follow. Owner-waived-five-fds: leases=[], no lock claim.
+No remote build/install/modelhash/mutation/tuning/globalcacheflush/foreign
+cleanup or future grant. This frozen plan is not admission.
+
+
+### R318 actual completion/release
+
+All three model/wrapper/case-review commands and final frozen review exit0.
+Ten original-Qwen jobs, exact native vectors, 68hashes and independent CPU
+replay pass. Strong `668e765180c48fe9602f6162732570c1954be7e007e6fdb28345cf3fbac046c9`;
+release `fb16018ea39604368e482389146d522142de28079a4546edac4760d64db28bc1`. Two external owned PID/start/group
+scans empty, KFD empty, unchanged original model/boot, exact release tail and
+empty row-cache inventory. Owner waiver: leases=[], no lock claim/future grant.
+No owned current GPU job/waiter/reservation remains.

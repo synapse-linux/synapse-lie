@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Current original-source automatic KV cache](CURRENT-KV-AUTO8K.md):
+October24 repeats10 original-model jobs on the unchanged current product.
+AUTO incremental PP1657/1559/1536/1519 at2/4/6/8K; the repeated full8K hit
+reuses8192tokens, PP N/A, total10.075to4.768s. Observed automatic sizing,
+transfer costs and different phase timers remain explicit; no kernel gain.
+
 [Completed capacity-scoped row comparison](ROW-CAPACITY-ENVELOPE-MODEL128K.md):
 R282 closes all392frontiers/133hashes, frozen review, exact CPU replay and
 external verification. Eligible10K..128K PP gains0.293%with opposing pairs;
