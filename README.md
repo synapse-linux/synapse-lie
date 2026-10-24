@@ -19,12 +19,14 @@ variation. All 103 hashes, exact review/replay, outputs, loaded images and
 external closure pass. Keep the positive result; normal admission and the
 256K envelope remain open, and the selected product above is unchanged.
 The [private read observer](tools/qualification/read-wait/README.md) now also
-qualifies complete FD/offset/time association on 16,387 concurrent synthetic
-reads; actual-model wait attribution remains open and this is not a speed claim.
+qualifies [255,240 actual prefill read associations through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-QUALIFIED16K.md),
+with zero missed hooks or records. This fast execution does not reproduce the
+long service stall; it closes the call-coverage check, not the performance remedy.
 The [saved wait trace now has verified kernel ranges](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-SYMBOLS-128K.md):
 the dominant reader suspension waits for a locked file-cache page. This uses
 matching kernel build/BTF identities and explicit symbol bounds; upstream
-completion and the historical capture gaps remain open. No new model run occurs.
+completion and the historical capture gaps remain open. The historical slow
+capture and the new fast execution remain distinct diagnostic evidence.
 
 The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
 completes 512 points, unchanged independent review/replay, 84 verified hashes

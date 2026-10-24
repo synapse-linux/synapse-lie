@@ -1,0 +1,1852 @@
+{
+  "all_read_off_cpu_sum_ns": 21797361,
+  "artifact_hashes_verified": 34,
+  "captured_reads": 270387,
+  "complete_prefill_identity_association": true,
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/audit-saved.py": "3496a79300e083460be630e6eb9be1f4eb0c9828b3713668f08082b2ea0f19c5",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/collect.py": "9f40785c6ec2853cd8dc133d919f2d012d22785ed2bdbd795758facc927e8ac8",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/external-check.json": "a252969700964bf4e6dc82ff710efc1dfa0895e7a94e650d2b49a32f886f2542",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/external-check.py": "1bdd9cdaa126b6b7d2fa93a3a94e1596ee782a15f1c9a94e950d501747200623",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/lie-q2-read-wait-model16k-20261024-r292/0-read-wait-command.json": "4abf92c7d4f0173b94aee0a842e9d83d0c86edcd4a4918c506fe9d3fbfc57feb",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/lie-q2-read-wait-model16k-20261024-r292/0-read-wait-lifecycle.json": "ec7c2fe6be4b897e5e5445c694d462be8b906debcdf5d8924e8e3c482f22d844",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/lie-q2-read-wait-model16k-20261024-r292/0-read-wait-rows.bin": "6ddd45e98fee16fec5f36f8f9f8b2706858a5f1bf430533566c9361af8fa6aa0",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/lie-q2-read-wait-model16k-20261024-r292/0-read-wait.capture": "9f2c93d0fcecf36339d9be917a569bed74b6a1b41280e468dec04d2a59a4b24b",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/lie-q2-read-wait-model16k-20261024-r292/identity-association.json": "319053719b20950ec797ee544bdd427190bdaff976b4738dfd02258c38943cd6",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/lie-q2-read-wait-model16k-20261024-r292/independent-review.json": "76ec2102f2c1a291a965d5dc2ec11170c9776bc37ae413196f3930e7420edb7a",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/lie-q2-read-wait-model16k-20261024-r292/release.json": "e273d3b8cf78b9d0e9a5462976f024a998cf9fe413989bd6cc2625fbe92e6c9d",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/lie-q2-read-wait-model16k-20261024-r292/strong-closure.json": "49a196b2fd2bbf2988b6601967e22e17c6d33ce0590b89672c288fe8838b1587",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/saved-audit.json": "5b1e49ac2146953dc4508f0057b7d3e27bae96b2c6ae35579e718bb3a7891b63",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/thermal-audit/result.json": "df5ac759db9352ab2df5e64ec11a6734096520e03782a95a5f51d15c9fc2c76b",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/verification.json": "a329aaab83baa7b340744b6a2c8e670e14cae5a359a3f1fa84993bed2281b560",
+    "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/window-plan.json": "e6325a16e8fa479f7cc80ee8beb2ea23b69c765af2cb807e12aeddfacec3adfd"
+  },
+  "external_passed": true,
+  "folio_wait_sum_ns": 0,
+  "frozen_decode_replayed_identically": true,
+  "independent_chronological_join": true,
+  "kernel_identity": {
+    "all_kernel_mcount_witnesses": 53846,
+    "build_id": "8f95df4f779a817611a8b97fb6e508d3238138d4",
+    "explicit_ranges": 139963,
+    "kernel_slide": 929038336,
+    "module_witnesses_not_used": 30334,
+    "no_nearest_symbol_extrapolation": true,
+    "unique_named_relocation_witnesses": 53234
+  },
+  "kernel_metadata_sha256": "e8becd0bdc49a5ca21acaf72cf23aeaabc0387bbe098265c96da879945e0dbba",
+  "limits": [
+    "This capture establishes complete call association for this eight-point execution only.",
+    "No long read-service stall is reproduced; old slow captures remain separate histories with their original qualification limits.",
+    "Summed overlapping read/scheduler intervals are not prefill wall-time fractions.",
+    "No physical I/O, compressed-page residency or causal throughput improvement is inferred.",
+    "Unresolved kernel/module/JIT PCs remain unnamed; zero wake events do not establish an idle scheduler."
+  ],
+  "local_audit": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r292-read-wait-model16k/audit-saved.py"
+    ],
+    "child_exit_code": 0,
+    "elapsed_s": 8.075057905982248,
+    "exit_code": 0,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 33.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 33.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 60.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 90.625
+    },
+    "reason": null
+  },
+  "maximum_cpu_c": 77.75,
+  "minimum_memory_available_kib": 71272960,
+  "native_output_witnesses": 8,
+  "normal_defaults_changed": false,
+  "observed_program_and_hook_misses": 0,
+  "observer_errors": 0,
+  "outside_prefill_reads": 15147,
+  "passed": true,
+  "performance_assessed": false,
+  "plan_sha256": "e6325a16e8fa479f7cc80ee8beb2ea23b69c765af2cb807e12aeddfacec3adfd",
+  "points": [
+    {
+      "BF16_decode": {
+        "calls": 32055,
+        "cpu_bracket_sum_ns": 29348182,
+        "errors": 0,
+        "input_operations": 0,
+        "interval_union_ns": 4437285,
+        "involuntary_switches": 7,
+        "max_ns": 1221769,
+        "median_ns": 100,
+        "p95_ns": 190,
+        "p99_ns": 370,
+        "requested_bytes": 10257600,
+        "returned_bytes": null,
+        "voluntary_switches": 0,
+        "wall_sum_ns": 16591725
+      },
+      "complete_identity_join": true,
+      "consumer_wait_ns": 3691276,
+      "context": 2048,
+      "folio_wait_sum_ns": 0,
+      "off_cpu_interval_union_ns": 4871815,
+      "profiled_prefill_ns": 1230039066,
+      "read_cpu_sum_ns": 53022193,
+      "read_input_operations": 0,
+      "read_interval_union_ns": 13209785,
+      "read_involuntary_switches": 29,
+      "read_off_cpu_sum_ns": 4910734,
+      "read_voluntary_switches": 0,
+      "read_wrapper_cpu_sum_ns": 217457634,
+      "reads": 32055,
+      "requested_bytes": 10257600,
+      "service_ns": 14398211,
+      "service_remainder_ns": 446949,
+      "stacks": {
+        "0": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 4830876,
+          "unknown_wakeup_ns": 4830876
+        },
+        "1": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 38919,
+          "unknown_wakeup_ns": 38919
+        },
+        "2": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 40939,
+          "unknown_wakeup_ns": 40939
+        }
+      }
+    },
+    {
+      "BF16_decode": {
+        "calls": 32099,
+        "cpu_bracket_sum_ns": 32543415,
+        "errors": 0,
+        "input_operations": 0,
+        "interval_union_ns": 4329853,
+        "involuntary_switches": 7,
+        "max_ns": 1372925,
+        "median_ns": 90,
+        "p95_ns": 240,
+        "p99_ns": 1390,
+        "requested_bytes": 10271680,
+        "returned_bytes": null,
+        "voluntary_switches": 0,
+        "wall_sum_ns": 21588060
+      },
+      "complete_identity_join": true,
+      "consumer_wait_ns": 2636113,
+      "context": 4096,
+      "folio_wait_sum_ns": 0,
+      "off_cpu_interval_union_ns": 103096,
+      "profiled_prefill_ns": 1307502476,
+      "read_cpu_sum_ns": 51319555,
+      "read_input_operations": 0,
+      "read_interval_union_ns": 12074829,
+      "read_involuntary_switches": 14,
+      "read_off_cpu_sum_ns": 103096,
+      "read_voluntary_switches": 0,
+      "read_wrapper_cpu_sum_ns": 269327589,
+      "reads": 31991,
+      "requested_bytes": 10237120,
+      "service_ns": 12798333,
+      "service_remainder_ns": 141947,
+      "stacks": {
+        "10": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 47108,
+          "unknown_wakeup_ns": 47108
+        },
+        "9": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 55988,
+          "unknown_wakeup_ns": 55988
+        }
+      }
+    },
+    {
+      "BF16_decode": {
+        "calls": 31919,
+        "cpu_bracket_sum_ns": 15254378,
+        "errors": 0,
+        "input_operations": 0,
+        "interval_union_ns": 2858826,
+        "involuntary_switches": 5,
+        "max_ns": 10410,
+        "median_ns": 90,
+        "p95_ns": 230,
+        "p99_ns": 390,
+        "requested_bytes": 10214080,
+        "returned_bytes": null,
+        "voluntary_switches": 0,
+        "wall_sum_ns": 3489095
+      },
+      "complete_identity_join": true,
+      "consumer_wait_ns": 2865657,
+      "context": 6144,
+      "folio_wait_sum_ns": 0,
+      "off_cpu_interval_union_ns": 82149,
+      "profiled_prefill_ns": 1330166948,
+      "read_cpu_sum_ns": 51256092,
+      "read_input_operations": 0,
+      "read_interval_union_ns": 11973175,
+      "read_involuntary_switches": 19,
+      "read_off_cpu_sum_ns": 82149,
+      "read_voluntary_switches": 0,
+      "read_wrapper_cpu_sum_ns": 260042368,
+      "reads": 31791,
+      "requested_bytes": 10173120,
+      "service_ns": 12255607,
+      "service_remainder_ns": 133837,
+      "stacks": {
+        "13": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 44939,
+          "unknown_wakeup_ns": 44939
+        },
+        "14": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 25250,
+          "unknown_wakeup_ns": 25250
+        },
+        "4": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 11960,
+          "unknown_wakeup_ns": 11960
+        }
+      }
+    },
+    {
+      "BF16_decode": {
+        "calls": 31999,
+        "cpu_bracket_sum_ns": 14940521,
+        "errors": 0,
+        "input_operations": 0,
+        "interval_union_ns": 4019645,
+        "involuntary_switches": 5,
+        "max_ns": 1607539,
+        "median_ns": 90,
+        "p95_ns": 220,
+        "p99_ns": 380,
+        "requested_bytes": 10239680,
+        "returned_bytes": null,
+        "voluntary_switches": 0,
+        "wall_sum_ns": 4976510
+      },
+      "complete_identity_join": true,
+      "consumer_wait_ns": 3144660,
+      "context": 8192,
+      "folio_wait_sum_ns": 0,
+      "off_cpu_interval_union_ns": 1399615,
+      "profiled_prefill_ns": 1345648513,
+      "read_cpu_sum_ns": 50933155,
+      "read_input_operations": 0,
+      "read_interval_union_ns": 11944186,
+      "read_involuntary_switches": 30,
+      "read_off_cpu_sum_ns": 1399615,
+      "read_voluntary_switches": 0,
+      "read_wrapper_cpu_sum_ns": 257523491,
+      "reads": 31890,
+      "requested_bytes": 10204800,
+      "service_ns": 12201338,
+      "service_remainder_ns": 120907,
+      "stacks": {
+        "9": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 1399615,
+          "unknown_wakeup_ns": 1399615
+        }
+      }
+    },
+    {
+      "BF16_decode": {
+        "calls": 31951,
+        "cpu_bracket_sum_ns": 15401665,
+        "errors": 0,
+        "input_operations": 0,
+        "interval_union_ns": 2782335,
+        "involuntary_switches": 5,
+        "max_ns": 6730,
+        "median_ns": 90,
+        "p95_ns": 220,
+        "p99_ns": 370,
+        "requested_bytes": 10224320,
+        "returned_bytes": null,
+        "voluntary_switches": 0,
+        "wall_sum_ns": 3391340
+      },
+      "complete_identity_join": true,
+      "consumer_wait_ns": 2687172,
+      "context": 10240,
+      "folio_wait_sum_ns": 0,
+      "off_cpu_interval_union_ns": 54039,
+      "profiled_prefill_ns": 1354325923,
+      "read_cpu_sum_ns": 51038899,
+      "read_input_operations": 0,
+      "read_interval_union_ns": 11848429,
+      "read_involuntary_switches": 24,
+      "read_off_cpu_sum_ns": 54039,
+      "read_voluntary_switches": 0,
+      "read_wrapper_cpu_sum_ns": 250938149,
+      "reads": 31847,
+      "requested_bytes": 10191040,
+      "service_ns": 12119820,
+      "service_remainder_ns": 124197,
+      "stacks": {
+        "1": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 23680,
+          "unknown_wakeup_ns": 23680
+        },
+        "9": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 30359,
+          "unknown_wakeup_ns": 30359
+        }
+      }
+    },
+    {
+      "BF16_decode": {
+        "calls": 32037,
+        "cpu_bracket_sum_ns": 14620059,
+        "errors": 0,
+        "input_operations": 0,
+        "interval_union_ns": 2680372,
+        "involuntary_switches": 5,
+        "max_ns": 2820,
+        "median_ns": 90,
+        "p95_ns": 210,
+        "p99_ns": 360,
+        "requested_bytes": 10251840,
+        "returned_bytes": null,
+        "voluntary_switches": 0,
+        "wall_sum_ns": 3243874
+      },
+      "complete_identity_join": true,
+      "consumer_wait_ns": 2682031,
+      "context": 12288,
+      "folio_wait_sum_ns": 0,
+      "off_cpu_interval_union_ns": 869318,
+      "profiled_prefill_ns": 1362275031,
+      "read_cpu_sum_ns": 50063875,
+      "read_input_operations": 0,
+      "read_interval_union_ns": 11864367,
+      "read_involuntary_switches": 24,
+      "read_off_cpu_sum_ns": 869318,
+      "read_voluntary_switches": 0,
+      "read_wrapper_cpu_sum_ns": 238728884,
+      "reads": 31940,
+      "requested_bytes": 10220800,
+      "service_ns": 12119020,
+      "service_remainder_ns": 98778,
+      "stacks": {
+        "5": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 2,
+          "off_cpu_ns": 869318,
+          "unknown_wakeup_ns": 869318
+        }
+      }
+    },
+    {
+      "BF16_decode": {
+        "calls": 32102,
+        "cpu_bracket_sum_ns": 14839561,
+        "errors": 0,
+        "input_operations": 0,
+        "interval_union_ns": 2730334,
+        "involuntary_switches": 11,
+        "max_ns": 20830,
+        "median_ns": 90,
+        "p95_ns": 210,
+        "p99_ns": 360,
+        "requested_bytes": 10272640,
+        "returned_bytes": null,
+        "voluntary_switches": 0,
+        "wall_sum_ns": 3290685
+      },
+      "complete_identity_join": true,
+      "consumer_wait_ns": 2833997,
+      "context": 14336,
+      "folio_wait_sum_ns": 0,
+      "off_cpu_interval_union_ns": 2638753,
+      "profiled_prefill_ns": 1366174463,
+      "read_cpu_sum_ns": 49999993,
+      "read_input_operations": 0,
+      "read_interval_union_ns": 11686603,
+      "read_involuntary_switches": 35,
+      "read_off_cpu_sum_ns": 2690221,
+      "read_voluntary_switches": 0,
+      "read_wrapper_cpu_sum_ns": 231562195,
+      "reads": 31995,
+      "requested_bytes": 10238400,
+      "service_ns": 11911805,
+      "service_remainder_ns": 101398,
+      "stacks": {
+        "13": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 13939,
+          "unknown_wakeup_ns": 13939
+        },
+        "14": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 223104,
+          "unknown_wakeup_ns": 223104
+        },
+        "5": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 2,
+          "off_cpu_ns": 2415599,
+          "unknown_wakeup_ns": 2415599
+        },
+        "9": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 37579,
+          "unknown_wakeup_ns": 37579
+        }
+      }
+    },
+    {
+      "BF16_decode": {
+        "calls": 31840,
+        "cpu_bracket_sum_ns": 14230067,
+        "errors": 0,
+        "input_operations": 0,
+        "interval_union_ns": 2656365,
+        "involuntary_switches": 11,
+        "max_ns": 6840,
+        "median_ns": 80,
+        "p95_ns": 220,
+        "p99_ns": 330,
+        "requested_bytes": 10188800,
+        "returned_bytes": null,
+        "voluntary_switches": 0,
+        "wall_sum_ns": 3225320
+      },
+      "complete_identity_join": true,
+      "consumer_wait_ns": 2734581,
+      "context": 16384,
+      "folio_wait_sum_ns": 0,
+      "off_cpu_interval_union_ns": 7744941,
+      "profiled_prefill_ns": 1375683371,
+      "read_cpu_sum_ns": 49170909,
+      "read_input_operations": 0,
+      "read_interval_union_ns": 11732820,
+      "read_involuntary_switches": 47,
+      "read_off_cpu_sum_ns": 9647143,
+      "read_voluntary_switches": 0,
+      "read_wrapper_cpu_sum_ns": 193146928,
+      "reads": 31731,
+      "requested_bytes": 10153920,
+      "service_ns": 11915565,
+      "service_remainder_ns": 122247,
+      "stacks": {
+        "1": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 688212,
+          "unknown_wakeup_ns": 688212
+        },
+        "10": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 401190,
+          "unknown_wakeup_ns": 401190
+        },
+        "2": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 3,
+          "off_cpu_ns": 317372,
+          "unknown_wakeup_ns": 317372
+        },
+        "3": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 12590,
+          "unknown_wakeup_ns": 12590
+        },
+        "30": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 8680,
+          "unknown_wakeup_ns": 8680
+        },
+        "4": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 1,
+          "off_cpu_ns": 19079,
+          "unknown_wakeup_ns": 19079
+        },
+        "5": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 3,
+          "off_cpu_ns": 7667973,
+          "unknown_wakeup_ns": 7667973
+        },
+        "8": {
+          "after_wakeup_ns": 0,
+          "before_wakeup_ns": 0,
+          "count": 2,
+          "off_cpu_ns": 532047,
+          "unknown_wakeup_ns": 532047
+        }
+      }
+    }
+  ],
+  "prefill_identity_matches": 255240,
+  "previous_failed_captures_unchanged": true,
+  "quality_assessed": false,
+  "raw_wakeup_events": 0,
+  "release_sha256": "e273d3b8cf78b9d0e9a5462976f024a998cf9fe413989bd6cc2625fbe92e6c9d",
+  "remote_frozen_review_sha256": "76ec2102f2c1a291a965d5dc2ec11170c9776bc37ae413196f3930e7420edb7a",
+  "resolved_program_counters": 46,
+  "schema": "synapse-lie.read-wait-original-model-audit.v1",
+  "stacks": [
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_notrace"
+        ],
+        [
+          "preempt_schedule_notrace_thunk"
+        ],
+        [
+          "kprobe_ftrace_handler"
+        ],
+        [
+          "UNRESOLVED"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": false,
+      "intervals": 61,
+      "off_cpu_ns": 11541639,
+      "raw_states": {
+        "256": 11541639
+      },
+      "stack_id": 5,
+      "unknown_wakeup_ns": 11541639
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_apic_timer_interrupt"
+        ],
+        [
+          "folio_mark_accessed"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 4830876,
+      "raw_states": {
+        "256": 4830876
+      },
+      "stack_id": 0,
+      "unknown_wakeup_ns": 4830876
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_apic_timer_interrupt"
+        ],
+        [
+          "xas_load"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 5,
+      "off_cpu_ns": 1535531,
+      "raw_states": {
+        "256": 1535531
+      },
+      "stack_id": 9,
+      "unknown_wakeup_ns": 1535531
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "xas_load"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 22,
+      "off_cpu_ns": 917625,
+      "raw_states": {
+        "256": 917625
+      },
+      "stack_id": 1,
+      "unknown_wakeup_ns": 917625
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "xas_load"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 17,
+      "off_cpu_ns": 713570,
+      "raw_states": {
+        "256": 713570
+      },
+      "stack_id": 8,
+      "unknown_wakeup_ns": 713570
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 563456,
+      "raw_states": {
+        "256": 563456
+      },
+      "stack_id": 7,
+      "unknown_wakeup_ns": 563456
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_apic_timer_interrupt"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 3,
+      "off_cpu_ns": 457228,
+      "raw_states": {
+        "256": 457228
+      },
+      "stack_id": 10,
+      "unknown_wakeup_ns": 457228
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_apic_timer_interrupt"
+        ],
+        [
+          "copy_page_to_iter"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 4,
+      "off_cpu_ns": 358311,
+      "raw_states": {
+        "256": 358311
+      },
+      "stack_id": 2,
+      "unknown_wakeup_ns": 358311
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_apic_timer_interrupt"
+        ],
+        [
+          "xas_load"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 2,
+      "off_cpu_ns": 248354,
+      "raw_states": {
+        "256": 248354
+      },
+      "stack_id": 14,
+      "unknown_wakeup_ns": 248354
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 19,
+      "off_cpu_ns": 221833,
+      "raw_states": {
+        "256": 221833
+      },
+      "stack_id": 4,
+      "unknown_wakeup_ns": 221833
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "copy_page_to_iter"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 7,
+      "off_cpu_ns": 76805,
+      "raw_states": {
+        "256": 76805
+      },
+      "stack_id": 11,
+      "unknown_wakeup_ns": 76805
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule"
+        ],
+        [
+          "preempt_schedule_thunk"
+        ],
+        [
+          "fput"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 3,
+      "off_cpu_ns": 70668,
+      "raw_states": {
+        "256": 70668
+      },
+      "stack_id": 13,
+      "unknown_wakeup_ns": 70668
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "fdget"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 4,
+      "off_cpu_ns": 53609,
+      "raw_states": {
+        "256": 53609
+      },
+      "stack_id": 3,
+      "unknown_wakeup_ns": 53609
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 3,
+      "off_cpu_ns": 32079,
+      "raw_states": {
+        "256": 32079
+      },
+      "stack_id": 15,
+      "unknown_wakeup_ns": 32079
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 2,
+      "off_cpu_ns": 21590,
+      "raw_states": {
+        "256": 21590
+      },
+      "stack_id": 30,
+      "unknown_wakeup_ns": 21590
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "xas_load"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 11730,
+      "raw_states": {
+        "256": 11730
+      },
+      "stack_id": 26,
+      "unknown_wakeup_ns": 11730
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 11230,
+      "raw_states": {
+        "256": 11230
+      },
+      "stack_id": 31,
+      "unknown_wakeup_ns": 11230
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 10470,
+      "raw_states": {
+        "256": 10470
+      },
+      "stack_id": 24,
+      "unknown_wakeup_ns": 10470
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "xas_load"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 10210,
+      "raw_states": {
+        "256": 10210
+      },
+      "stack_id": 12,
+      "unknown_wakeup_ns": 10210
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 10180,
+      "raw_states": {
+        "256": 10180
+      },
+      "stack_id": 27,
+      "unknown_wakeup_ns": 10180
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 9960,
+      "raw_states": {
+        "256": 9960
+      },
+      "stack_id": 25,
+      "unknown_wakeup_ns": 9960
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 9939,
+      "raw_states": {
+        "256": 9939
+      },
+      "stack_id": 28,
+      "unknown_wakeup_ns": 9939
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "btrfs_file_read_iter.llvm.13211965102974702481"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 9770,
+      "raw_states": {
+        "256": 9770
+      },
+      "stack_id": 21,
+      "unknown_wakeup_ns": 9770
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 9409,
+      "raw_states": {
+        "256": 9409
+      },
+      "stack_id": 6,
+      "unknown_wakeup_ns": 9409
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 8690,
+      "raw_states": {
+        "256": 8690
+      },
+      "stack_id": 16,
+      "unknown_wakeup_ns": 8690
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "xas_load"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 8520,
+      "raw_states": {
+        "256": 8520
+      },
+      "stack_id": 17,
+      "unknown_wakeup_ns": 8520
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 7670,
+      "raw_states": {
+        "256": 7670
+      },
+      "stack_id": 23,
+      "unknown_wakeup_ns": 7670
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "copy_page_to_iter"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 7570,
+      "raw_states": {
+        "256": 7570
+      },
+      "stack_id": 20,
+      "unknown_wakeup_ns": 7570
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_apic_timer_interrupt"
+        ],
+        [
+          "__rcu_read_unlock"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 7520,
+      "raw_states": {
+        "256": 7520
+      },
+      "stack_id": 29,
+      "unknown_wakeup_ns": 7520
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "folio_mark_accessed"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 7430,
+      "raw_states": {
+        "256": 7430
+      },
+      "stack_id": 18,
+      "unknown_wakeup_ns": 7430
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 7189,
+      "raw_states": {
+        "256": 7189
+      },
+      "stack_id": 19,
+      "unknown_wakeup_ns": 7189
+    },
+    {
+      "after_observed_wakeup_ns": 0,
+      "before_observed_wakeup_ns": 0,
+      "contains_folio_wait": false,
+      "frames": [
+        [
+          "__schedule"
+        ],
+        [
+          "preempt_schedule_irq"
+        ],
+        [
+          "irqentry_exit"
+        ],
+        [
+          "asm_sysvec_reschedule_ipi"
+        ],
+        [
+          "folio_mark_accessed"
+        ],
+        [
+          "filemap_read"
+        ],
+        [
+          "__x64_sys_pread64"
+        ],
+        [
+          "do_syscall_64"
+        ],
+        [
+          "entry_SYSCALL_64"
+        ]
+      ],
+      "fully_resolved": true,
+      "intervals": 1,
+      "off_cpu_ns": 6700,
+      "raw_states": {
+        "256": 6700
+      },
+      "stack_id": 22,
+      "unknown_wakeup_ns": 6700
+    }
+  ],
+  "strong_sha256": "49a196b2fd2bbf2988b6601967e22e17c6d33ce0590b89672c288fe8838b1587",
+  "unchanged_numerical_module_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "unique_program_counters": 47,
+  "unresolved_program_counters": [
+    {
+      "address": 18446744072643780826,
+      "reason": "outside bounded kernel symbols",
+      "resolved": false
+    }
+  ],
+  "usage": {
+    "actual_exit_code": 0,
+    "scope": "Whole child process including model loading; not isolated core CPU cost",
+    "system_cpu_seconds": 35.240432,
+    "user_cpu_seconds": 58.095973,
+    "wall_seconds": 62.773579505010275
+  }
+}

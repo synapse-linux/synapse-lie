@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R292 complete model call coverage; fast service condition
+
+One original Qwen Q2 C1 AR PP2048/TG128 walk completes2K..16K with unchanged
+R290 executable and numerical module. All255,240 prefill reads independently
+match full native identities/time brackets; all270,387 captured reads pass
+strict observation accounting with zero hook/program misses or recorder errors.
+The frozen review,34 hashes, separate chronological CPU join and external
+process/group/BPF retirement pass. Native inputs and eight output vectors agree.
+
+This run does not reproduce the long wait: row service11.912–14.398ms,
+exposed dependency wait2.636–3.691ms. Same-boot bounded symbols show no page-lock
+wait in this capture; one outside-kernel PC remains unnamed. R285/R290 failures
+remain intact. No causal history, physical-I/O or throughput gain is inferred.
+Actual-model observer coverage is complete for this execution; R02 resource/
+history remedy admission and the asynchronous reader's256K envelope stay open.
+NormalR223 is unchanged; MTP remains paused.
+[Complete eight-point timings, audit and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-QUALIFIED16K.md).
+
 ## 2026-10-24 — R291 complete private read/wakeup qualification
 
 The actual syscall-function observer plus raw wakeup callback passes five

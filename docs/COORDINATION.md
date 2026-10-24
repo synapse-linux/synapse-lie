@@ -1,5 +1,39 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R292 completed and externally retired
+
+The frozen R292 scope below completed eight original-model frontiers and its
+independent review with exit0. All34 collected hashes verify. A separate CPU
+audit independently matches255,240 prefill calls and replays the decoder exactly;
+there are no dropped records or program/kernel-hook misses. No long service
+stall occurs in this diagnostic, so no throughput remedy is claimed.
+
+Strong `49a196b2fd2bbf2988b6601967e22e17c6d33ce0590b89672c288fe8838b1587`;
+release `e273d3b8cf78b9d0e9a5462976f024a998cf9fe413989bd6cc2625fbe92e6c9d`
+at2026-10-24T05:14:02.831806Z. Two external scans find no owned process/group,
+BPF program/link or KFD client; model metadata, boot and registry receipts agree.
+The standing owner five-FD waiver is recorded, not a claim of lock acquisition.
+No job, reservation or future grant remains from this window.
+
+## 2026-10-24 — R292 original-model read association frozen
+
+Only `lie-q2-read-wait-model16k-20261024-r292`, plan SHA256
+`e6325a16e8fa479f7cc80ee8beb2ea23b69c765af2cb807e12aeddfacec3adfd`.
+One existing original-Qwen Q2 PP2048/TG128 C1 AR walk, eight frontiers2K..16K,
+capacity262273. Same executable,79 parent link inputs and complete numerical
+GPU module as R290; only the privately qualified R291 external observer changes.
+It checks actual function/raw-wakeup boundaries, full wrapper identities,
+program-recursion and kernel-hook misses. No inference algorithm/cache change.
+The13 corrupted-scope controls and unchanged ownership/thermal/retirement code
+pass locally. Model<=600s, whole<=1200s, CPU<=100 C; masked preflights, collection,
+CPU review, strong closure and external process/group/BPF verification apply.
+
+Fresh read-only boot/BTF, registry R290 release `c111ca3b…`, KFD, modelstat,
+library/memory/disk checks pass and repeat before stage. Standing owner access
+and five-FD waiver remain explicit: `leases=[]`, `owner-waived-five-fds`.
+No remote build/install/model hash/tuning/foreign cleanup or future grant.
+Diagnostic only; MTP stays paused and normal product defaults are unchanged.
+
 ## 2026-10-24 — R291 r3 private qualification complete and externally retired
 
 The frozen r3 plan below completes all five private CPU captures with exit0.
