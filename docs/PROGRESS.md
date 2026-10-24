@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R293 full256K asynchronous-row comparison prepared
+
+The previously qualified R286 control/candidate pair is retained byte-for-byte.
+The R287 comparison now has a frozen extension through256K, with the same
+capacity262273, PP2048/TG128, exact physical prefixes and temporary checkpoints.
+Six complete walks contain768 planned frontiers:256 warmup and512 measured
+ABBA points. No candidate change, new numerical code or performance result is
+claimed by this preparation. The normal product remains unchanged.
+
+All128 expected row-count vectors rederive from the C17/independent-Python
+census; their first64 match R287 exactly. The full input fits the allocation
+including output128. Forty-two corrupted-policy/scope/command/output controls
+and the complete synthetic parser fixture pass in28.3s, local CPU peak95 C.
+The twenty non-scope keeper functions retain identical syntax trees. Fresh
+registry, empty KFD, boot, modelstat and memory checks pass; admission repeats
+them. Full resource/history assessment, measured curve and admission remain open.
+[Exact plan and checks](development/validation/qwen-row-async-model256k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R292 complete model call coverage; fast service condition
 
 One original Qwen Q2 C1 AR PP2048/TG128 walk completes2K..16K with unchanged

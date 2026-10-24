@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-24 — R293 full256K row-batch comparison frozen
+
+Only `lie-q2-row-async-model256k-20261024-r293`, plan SHA256
+`dac1753c2149453f47bcad9142b431e3a5abca32f8753cd9a42682f81725b985`.
+Two complete256K process warmups then four ABBA walks, all128 frontiers,
+PP2048/TG128/C1AR at capacity262273. The R286 control/candidate binaries and
+complete numerical module remain exactly those used in R287. The only scope
+extension is the full physical token vector and context sweep; no new build.
+Forty-two CPU rejection controls and a complete six-case synthetic parser
+fixture pass; all20 non-scope keeper functions remain unchanged.
+
+Current read-only boot/model/KFD/registry checks match R292 strong49a196b2 and
+releasee273d3b8; the same live checks repeat before stage. Each command<=1500s,
+whole<=10000s, CPU<=100 C. Independent review, owned strong closure, release
+and external verification remain mandatory. Owner .157 access for all tests
+and the standing five-FD/GLM-off waivers apply: `leases=[]`, no held-lock claim.
+No remote build/install/model hash/host tuning/foreign cleanup/future grant.
+MTP remains paused and normalR223 remains selected pending the complete result.
+[Frozen scope and CPU qualification](development/validation/qwen-row-async-model256k-plan-2026-10-24.json).
+
 ## 2026-10-24 — R292 completed and externally retired
 
 The frozen R292 scope below completed eight original-model frontiers and its

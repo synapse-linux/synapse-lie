@@ -18,6 +18,9 @@ but four contexts regress and individual runs show substantial history
 variation. All 103 hashes, exact review/replay, outputs, loaded images and
 external closure pass. Keep the positive result; normal admission and the
 256K envelope remain open, and the selected product above is unchanged.
+The [full256K comparison is now frozen](docs/development/validation/qwen-row-async-model256k-plan-2026-10-24.json)
+with the same saved pair and canonical protocol: two full process warmups and
+four ABBA walks. Its512 measured points are pending; preparation is not a gain.
 The [private read observer](tools/qualification/read-wait/README.md) now also
 qualifies [255,240 actual prefill read associations through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READ-WAIT-QUALIFIED16K.md),
 with zero missed hooks or records. This fast execution does not reproduce the
