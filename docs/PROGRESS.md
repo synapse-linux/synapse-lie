@@ -1,5 +1,82 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Post8K prefill remedy integrated and qualified
+
+The shared C17 normal bench/server row-storage owner now has complete model
+creation/reuse proof through256K. R312 creation model0 passes independent saved
+128-frontier CPU review; its frozen metadata-checker1 remains preserved. R313
+reuse model and frozen review0, exact independent CPU replay and external
+retirement pass. All256 output vectors match R306, all physical prefixes and
+loaded numerical images verify, and original GGUF metadata is unchanged.
+Normal PP aggregates1209.155/1322.014t/s; ordinary AR
+25.574/26.618. Every depth and the slower first-load AR
+points remain in the [complete curve](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md).
+
+The matched causal comparison remains R306:+49.518%aggregatePP with stableAR.
+The normal runs establish automatic admission/lifecycle, not another ABBA gain.
+The exact copy requires95.368GiB disk,42.074s copy and
+18.683s full byte comparison at first creation; reuse performs
+neither and keeps the same sealed backing. Numerical algorithms, row reader,
+precision and GPU module are unchanged. No server task-quality/MTP/concurrency
+result is implied. The measured post8K storage-remedy item is closed; other
+kernel families and throughput targets retain their separate status.
+[Full verification](development/validation/qwen-normal-row-storage-model256k-2026-10-24.json).
+
+
+## 2026-10-24 — R313 runs the remaining normal reuse256K walk
+
+Plan5f961f2ba215befec992d092c40e5d1fedac5a8f051681c4b7fefb5621a7724f
+admits one original-model walk against the fully retired R312 receipt. The
+model binary, numerical module, input, capacity, chunk2048/TG128/C1AR and
+row-reader policy are unchanged. The receipt/key inspector now matches actual
+C17 encoding;33CPU rejection controls and a complete12-member stage with7
+refusals pass. Existing backing identity/receipt is pinned before admission.
+The normal cold record verifies selected=1/reused=1 and copy/verify/scratch0.
+Complete128frontier review, collection, exact CPU replay and external retirement
+remain pending; no new matched ABBA speedup is inferred.
+
+
+## 2026-10-24 — R312 model completes; metadata-check failure recovered offline
+
+The first normal-product creation walk completes all128 frontiers through256K,
+model exit0, with identical physical inputs/native output IDs/numerical images.
+Its frozen wrapper exits1 before reuse because the Python inspector used an
+11-byte key prefix instead of the C17 ten-byte prefix and constructed a257-byte
+receipt instead of256. The original failure, missing second walk and actual
+exit codes are retained;29artifacts hash-verify and external retirement passes.
+
+A corrected independent CPU review validates the same saved128 frontiers,
+command contract, actual immutable backing and source identity. Three full
+key/256-byte receipt vectors are checked against the actual C17 implementation;
+no model/source/kernel change or first-walk rerun is made. Creation costs42.074s
+copy and18.683s full byte comparison, with2100768bytes scratch and95.368GiB
+persistent storage. PP is1242.258at128K and1172.040at256K; the full-curve
+aggregate is1209.155PP/25.573825AR. Early first-load AR is slower, including
+22.160at2K, and remains in the complete result; no universal AR non-regression
+claim is inferred. The remaining reuse-only normal walk is prepared as R313.
+
+
+## 2026-10-24 — R312 qualifies the normal automatic remedy through256K
+
+R311 stopped before admission/preflight/model work: the archive receiver still
+required the old nine-file inventory and rejected the two new verification
+files. The frozen failure is retained, with zero model commands, empty KFD,
+unchanged R306 registry tail and no automatic cache entry. No release is claimed
+for that unadmitted attempt.
+
+R312 corrects only that stage inventory and exercises the actual receiver with
+all11 tiny fixture members plus7 rejecting archive cases. The existing complete
+256-frontier synthetic reviewer fixture and31 negative controls also pass;
+local CPU-only qualification peaks95.125C in17.284s with GPU visibility masked.
+The frozen plan8e75694a4a68c261f6adb5739775d350fd513d90e20946149216a923f02809cd
+runs two normal-product original-model256K walks: automatic creation and reuse.
+PP2048/TG128/C1AR, noMTP, unchanged physical input/capacity/cache/GPU arithmetic;
+all256 native output vectors must match the reviewed R306 oracle. Bounds are
+1800s per walk,4800s whole,CPU100C with the standing owner waivers and live
+ownership/registry/KFD/model/retirement checks. This is integration qualification,
+not a new matched ABBA claim. Model completion/review remains pending.
+
+
 ## 2026-10-24 — R310 connects normal bench/server cold storage
 
 NgramTable now calls one C17 storage constructor. Only the admitted file
@@ -13,7 +90,8 @@ link the same new constructor and unchanged GPU module. Provider verification
 now binds21row-owner files; its stale synthetic fixture was updated to include
 the resource-slot/matrix inventories already required by production verification.
 Both initial fixture failures remain retained. No verifier requirement is removed.
-Normal model first-creation/reuse verification remains open for R311.
+Normal model first-creation/reuse verification continues in R312 after the
+retained pre-admission R311 inventory failure.
 [CPU/build proof](development/validation/qwen-shared-row-storage-cpu-2026-10-24.json).
 
 ## 2026-10-24 — R306 full256K read-service recovery measured and closed

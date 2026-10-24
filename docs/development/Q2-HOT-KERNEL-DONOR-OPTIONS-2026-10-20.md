@@ -1887,3 +1887,24 @@ execution comparison. No compression-only cause, whole256Kremedy or achieved
 [Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).
 [Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).
+
+
+### R02 exact cold-storage remedy qualified — October24
+
+R306 reproduces the control read-service decline through256K and the byte-exact
+backing improves matched PP852.515to1274.660t/s(+49.518%), AR essentially
+unchanged, with all768frontiers and native output vectors verified. R312/R313
+now qualify automatic creation and metadata-only reuse in the normal shared
+bench/server C17 owner, all256normal-model frontiers, original numerical images
+and external retirement. The first creation model succeeds while its frozen
+Python metadata checker fails; the exact failure and corrected CPU review are
+retained. The missing reuse walk succeeds under its corrected frozen checker.
+
+This closes the measured post8K read-service remedy. It does not promote the
+older phase-retention/async-reader alternatives or close unrelated P01/P07
+families and concurrency/task/MTP targets. The actual original GGUF/encoded
+BF16 data, precision, row reader/cache/pool and GPU arithmetic are unchanged.
+A source extent check admits only the measured compressed gfx1151 table.
+Preparation consumes95.368GiB persistent disk and is reported separately;
+first-load AR variation is preserved, not discarded as warmup.
+[Complete normal curves and costs](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md).

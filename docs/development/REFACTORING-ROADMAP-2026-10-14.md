@@ -551,7 +551,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       No model/GPU work, production change or performance claim. This closes
       the private fixture only, not original-model overhead/attribution or R02.
       [Qualification](validation/qwen-tracepoint-private-qualification-2026-10-22.json).
-    - [ ] Resolve the exposed dependency/initialization variance before model
+    - [x] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
       PLE-narrowing boundary. R208 measures C17 completion/read/cache counters
       and wait/upload intervals in existing R02/P05 scope. R209 points to the
@@ -585,7 +585,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       All128 averaged PP depths improve;118 improve in both pairs. The
       original fast-history counterexamples and initialization/storage costs
       are retained in the complete report. Automatic normal integration is
-      still a separate open gate.
+      qualified below by R312/R313, separately from this matched comparison.
       R307 reproduces the complete historical C17/Python ID-vector hash offline:
       at128K,4KiB versus128KiB geometric footprints are7.376GB versus90.961GB.
       These are address bins, not observed I/O/residency or a speedup; retain
@@ -599,11 +599,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       target/extent/directory/budget admission:49normal/49sanitizer cases pass.
       R310 now connects the automatic boundary to shared NgramTable loading
       through a C17 storage constructor. CPU ownership qualification and
-      normal bench/server build plus original-model verification are tracked
-      separately; the model verification remains open.
+      normal bench/server builds and original-model creation/reuse are now
+      qualified separately by R312/R313.
       [Cold-load boundary record](validation/qwen-row-backing-owner-cpu-2026-10-24.json).
-      Normal integration remains open. The
-      remedy/default checkbox stays open until actual matched recovery passes.
+      R312/R313 close normal integration: all256 full-depth original-model
+      vectors/inputs and numerical images match; creation/reuse metadata and
+      external retirement pass. R312's frozen metadata-checker1 is preserved
+      and independently corrected on CPU; only the missing reuse walk runs in
+      R313. The matched recovery is R306. First-load disk/time/AR costs and every
+      depth remain visible; no MTP/concurrency/HTTP or other-family closure.
+      [Normal complete curve and receipts](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md).
       [Exact preparation and measured costs](validation/qwen-exact-row-backing-export-result-2026-10-24.json).
       R299 independently closes the exact-indexer full256K comparison inside
       P07:512 ABBA points,256 warmups and256 separate profile points;131 hashes

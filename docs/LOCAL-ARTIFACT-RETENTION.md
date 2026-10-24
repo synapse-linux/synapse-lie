@@ -56,3 +56,27 @@ archive after payload verification.
 [Cleanup receipt](../config/worktree-cleanup-20261007.json),
 [source recovery index](../config/q2-retained-source-index.json),
 [diagnostic recovery index](../config/q2-compacted-diagnostics-index.json).
+
+
+## 2026-10-24 — current refactor worktree row-storage products
+
+This entry applies to `worktrees/refactor-core-integration`, independently of
+its older cleanup history above. Retain the current normal products and their
+build/qualification receipts:
+
+- `build/q2-shared-row-storage-r310/synapse-lie-bench`, SHA256
+  `970a6faf8ccffa6a85040bce4195c9ef24d61bbd74e2761c6140cd6ecff3cc43`.
+- `build/q2-shared-row-storage-r310/synapse-lie-server`, SHA256
+  `89d11a2878df87aea24a8deda9132af5b361ead6cf76b6ee8aa6cf673a2201fe`.
+- The captured benchmark sibling, SHA256
+  `a6d6022c59414568c9cabcb44d3a6eee688661d710fe736adcdaac2ca2e5ca6c`,
+  plus R310 source/object/build receipts and R306/R311/R312/R313 raw outcomes.
+
+The protected historical1570 reference remains
+`build/refactor-phase4-product-20261015/synapse-lie-bench`, SHA256
+`ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e`.
+No historical binary, model or qualified evidence is removed by this update.
+The new95.368GiB normal encoded-row backing on `.157` is an active immutable
+weight-delivery cache, not an obsolete build. Its identity and normal reuse are
+bound by the model qualification; it is distinct from the private R303 proof
+copy and from request/KV caches. Neither is silently deleted or renamed.

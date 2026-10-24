@@ -1,6 +1,42 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Backend evolution — bootstrap, then requirement-driven refactoring
 
+## Shared exact encoded-row storage
+
+`lie_qwen_row_storage_create` is the shared C17 cold-load constructor called by
+NgramTable in both the benchmark and server. For the qualified gfx1151,
+buffered BF16 table with160 elements and320001536 rows, it checks actual source
+extent metadata. An encoded source may use a private LIE-owned, byte-identical
+uncompressed backing. Only the reader descriptor/base offset change; numerical
+encoding, row order, GPU kernels, reader pool and row-cache budget are preserved.
+This is weight delivery, independent of KV/prefix RAM and SSD caches.
+
+The generic `lie_backing_open` owns nonblocking per-key construction, bounded
+scratch, disk/deadline checks, complete source/data byte comparison, unencoded
+extent verification, checked descriptor retirement and atomic publication of
+sealed data plus its receipt. Reuse validates source/backing identities and the
+256-byte receipt without reading or hashing payload. Its key prefix is the
+ten bytes `LIE-ROWS-1`, without a terminating NUL; identities and ranges use
+little-endian64-bit fields. The Qwen boundary supplies
+target geometry, a one-entry table allowance,8GiB free-space floor and900-second
+preparation deadline; it never changes the model, mount, clocks or global cache.
+An individual stalled syscall remains bounded by the outer workload keeper.
+
+The private path is `$XDG_CACHE_HOME/synapse-lie/encoded-rows-v1`, or
+`$HOME/.cache/synapse-lie/encoded-rows-v1` when XDG is unset. Existing identity
+entries are reused, never overwritten or implicitly evicted. Preparation costs
+102400491520 bytes of persistent storage and about2MiB scratch for this table.
+Disk capacity or an unavailable/occupied preparation owner gives an explicit
+original-path fallback. Invalid/stale/I/O state fails visibly. Partial readers
+remain caller-owned for checked retirement; close errors are not suppressed.
+`LIE_QWEN_ROW_STORAGE` is a cold-load record of status, selected/reused storage,
+copy/verify duration, bytes, scratch and reader/close statuses, not a hot observer.
+
+[CPU ownership and actual product links](development/validation/qwen-shared-row-storage-cpu-2026-10-24.json)
+qualify the common boundary. [Matched whole256K intervention](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/EXACT-ROW-BACKING-MODEL256K.md)
+measures recovery separately from [qualified normal creation/reuse](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md). No HTTP/task-quality,
+MTP or other GPU/geometry admission is inferred.
+
 ## GLM53 canonical provider integration
 
 The optional GLM53 provider now links both product clients to the current C17
