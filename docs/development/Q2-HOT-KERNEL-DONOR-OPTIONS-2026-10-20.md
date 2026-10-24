@@ -1230,6 +1230,18 @@ result; shared original-model caller/launch and matched model performance are
 next, with the normal model selector still unchanged.
 [Component measurements and raw timings](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-REGISTER-EVEN.md).
 
+R328/R329 subsequently bind the identical body to one shared model caller.
+All1238 existing device bodies/resources remain exact. Actual46new HC calls,
+all other dispatches/native outputs/HSA images,26frontiers/148hashes, exact CPU
+replay and external closure pass. PP means+0.612/+0.373/+0.334/+0.452%at2/4/6/8K;
+five favorable pairs and three negatives retained. The target diagnostic
+83.039686->76.433652ms is separate from throughput. AR guard means are all
+-0.085..-0.122%, with five negative/three positive adjacent pairs. R330 shows
+the host caller ABI/code differs, so unchanged GPU dispatch cannot establish
+zero CPU cost. Causality is unproven; keep HC private OFF pending balanced
+native/private-OFF/private-ON confirmation and envelope/default admission.
+[Model timings and retained guards](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-MODEL8K.md).
+
 R222 closes the full128K comparison above. The complete HC target reduces
 10.844884to9.786310s across64separate TG1depths(-9.761%), and all64per-depth
 kernel-delta ledgers close. Large unprofiled PP means are confounded by process/

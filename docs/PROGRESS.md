@@ -28031,3 +28031,25 @@ vision/steering/trace exclusions. The final source recipe passes and rebuilt
 bench/server/capture again preserve all1238 functions and exact R325 HC body.
 Earlier private artifacts remain unstarted; no GPU numerical/performance
 result or default promotion is implied by this caller correction.
+
+## 2026-10-25 — P05 HC first shared-model comparison R329 and host audit R330
+
+All eight commands/frozen review pass,26frontiers;148hashes, exact independent
+CPU replay and external closure pass. Actual46 HC calls select the R325-exact
+register-even body, every other prefill/decode count/grid and native output/HSA
+witness match. Accepted IQ2 wide remains automatic in both arms.
+PP2/4/6/8K control1654.971/1559.378/1535.600/1517.596 versus candidate
+1665.092/1565.197/1540.732/1524.450t/s, mean gains+0.612/+0.373/+0.334/+0.452%.
+Five of eight adjacent PP pairs improve; three negatives remain. Actual target
+diagnostic83.039686->76.433652ms; complete kernel-delta ledger closes.
+
+Ordinary AR means regress-0.085..-0.122%, with five negative/three positive
+adjacent pairs retained. Do not dismiss the guard because GPU dispatch is
+unchanged. Read-only R330 host ELF inspection finds CombinePrepared3546->3757
+bytes and ForwardBody5100->5372, with one additional default-false scope
+argument. This proves different host code, not a timing cause or CPU model
+forward. Balanced normal/private-OFF/private-ON observations are the next
+discriminator before normal HC admission. Candidate remains private OFF;
+broader envelope/P05 and2300PP/37AR goals remain open. No new GPU job remains.
+[Model result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-MODEL8K.md),
+[host submission audit](development/validation/qwen-hc-host-submission-audit-2026-10-25.json).

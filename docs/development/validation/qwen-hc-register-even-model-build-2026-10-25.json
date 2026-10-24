@@ -5,8 +5,8 @@
   "evidence": "evidence/q2-ar-prefill-recovery-20261019/r328-hc-register-even-model",
   "parent": "R326 normal IQ2 wide, R327 runtime verified",
   "GPU_used": false,
-  "model_launch_verified": false,
-  "model_performance_assessed": false,
+  "model_launch_verified": true,
+  "model_performance_assessed": true,
   "default_enabled": false,
   "normal_IQ2_wide_enabled": true,
   "source_definition": "kernels/hip/qwen_flash/hc_moe_register_even.hpp",
@@ -69,5 +69,7 @@
   "final_scope_recipe_passed": true,
   "scope_capacity_is_not_concurrency": true,
   "private_scope_supplied_only_by": "ForwardBody(Session&,...)",
-  "earlier_private_builds_not_staged": true
+  "earlier_private_builds_not_staged": true,
+  "runtime_qualification": "docs/development/validation/qwen-hc-register-even-model8k-2026-10-25.json",
+  "ordinary_AR_guard_unresolved": true
 }

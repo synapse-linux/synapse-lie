@@ -504,8 +504,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           native defaults isolate other callers. IQ2 wide stays ON; HC stays
           OFF pending actual launches and matched model PP/TG.
           [Build record](validation/qwen-hc-register-even-model-build-2026-10-25.json).
-      - [ ] Shared model caller and matched model performance if the component
-        qualifies; private compilation is not model selection or admission.
+        - [x] R329 shared model launch and first matched performance:26frontiers/
+          148hashes/exact CPU replay/external closure. All46new HC calls,
+          unchanged other dispatches and native output/HSA checks pass. PP
+          means+0.612/+0.373/+0.334/+0.452%at2/4/6/8K; five favorable pairs,
+          three negatives retained. AR guard-0.085..-0.122% unresolved; native
+          GPU dispatch alone does not prove zero CPU caller cost(R330 audit).
+          [Model result](validation/qwen-hc-register-even-model8k-2026-10-25.json).
+      - [ ] Resolve the ordinary-AR guard with balanced native/private-OFF/
+        private-ON observations; then complete envelope/default admission.
+        Preserve all small gains and losses. HC stays private OFF meanwhile.
     - [ ] Broader HC plan observability and projection/writeback scope; current
       typed HC handoff/static fingerprint and traces do not extend the live
       dense-only observer to every HC operator. Long-context/C2–C8/HTTP and

@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_executed": false,
+  "host_functions": {
+    "normal": {
+      "object": "build/q2-iq2-wide-normal-r326/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/executor.cpp.o",
+      "sha256": "c91bd1d343c5b8f2559922f3cd3a1c56af8ffefd6d9ea6d113855bad707d55c0",
+      "functions": {
+        "CombinePrepared": {
+          "symbol": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor15CombinePreparedEPfPKfjPKNS2_11DeviceMixerEP25lie_qwen_hc_inject_ticketP34lie_qwen_hc_deferred_inject_ticketP19lie_qwen_hqv_ticket",
+          "signature": "gufo::models::qwen38_flash_next::rocm::Executor::CombinePrepared(float*, float const*, unsigned int, gufo::models::qwen38_flash_next::rocm::DeviceMixer const*, lie_qwen_hc_inject_ticket*, lie_qwen_hc_deferred_inject_ticket*, lie_qwen_hqv_ticket*) const",
+          "ELF_function_bytes": 3546,
+          "body_sha256": "01e73ee5ca612807c0b14baaf1b056ad5b808d30b9a490f7ed8ce5ad4755436e",
+          "disassembly": "evidence/q2-ar-prefill-recovery-20261019/r330-hc-host-submission-audit/normal-CombinePrepared.asm",
+          "disassembly_sha256": "78712415a9b15ed8486f6beea80465d746ea333aa554a67ba86ebe35cc73abed"
+        },
+        "ForwardBody": {
+          "symbol": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor11ForwardBodyERNS2_7SessionEjjbbbbbjjjjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "signature": "gufo::models::qwen38_flash_next::rocm::Executor::ForwardBody(gufo::models::qwen38_flash_next::rocm::Session&, unsigned int, unsigned int, bool, bool, bool, bool, bool, unsigned int, unsigned int, unsigned int, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const",
+          "ELF_function_bytes": 5100,
+          "body_sha256": "b7cb1f3a916b72d2f4f4070fead40fb8975b7bcbed26c719510d653e0ba6cb27",
+          "disassembly": "evidence/q2-ar-prefill-recovery-20261019/r330-hc-host-submission-audit/normal-ForwardBody.asm",
+          "disassembly_sha256": "78712415a9b15ed8486f6beea80465d746ea333aa554a67ba86ebe35cc73abed"
+        }
+      }
+    },
+    "private": {
+      "object": "build/q2-hc-register-even-model-r328d/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/executor.cpp.o",
+      "sha256": "7d24fc44ee9533e71f765b874192f097ccf72cc5b27b139bab4f598754f7c19d",
+      "functions": {
+        "CombinePrepared": {
+          "symbol": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor15CombinePreparedEPfPKfjPKNS2_11DeviceMixerEP25lie_qwen_hc_inject_ticketP34lie_qwen_hc_deferred_inject_ticketP19lie_qwen_hqv_ticketb",
+          "signature": "gufo::models::qwen38_flash_next::rocm::Executor::CombinePrepared(float*, float const*, unsigned int, gufo::models::qwen38_flash_next::rocm::DeviceMixer const*, lie_qwen_hc_inject_ticket*, lie_qwen_hc_deferred_inject_ticket*, lie_qwen_hqv_ticket*, bool) const",
+          "ELF_function_bytes": 3757,
+          "body_sha256": "7c8942f6a1a3893976b3f8ed71f32b358635e920c2d5914d00d796cbe3dce1ac",
+          "disassembly": "evidence/q2-ar-prefill-recovery-20261019/r330-hc-host-submission-audit/private-CombinePrepared.asm",
+          "disassembly_sha256": "d4c31e5da7c1b1ffc085a467debb46a096d914139835371f68fb76818975e5c2"
+        },
+        "ForwardBody": {
+          "symbol": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor11ForwardBodyERNS2_7SessionEjjbbbbbjjjjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+          "signature": "gufo::models::qwen38_flash_next::rocm::Executor::ForwardBody(gufo::models::qwen38_flash_next::rocm::Session&, unsigned int, unsigned int, bool, bool, bool, bool, bool, unsigned int, unsigned int, unsigned int, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const",
+          "ELF_function_bytes": 5372,
+          "body_sha256": "dcccb779138579b22ee6a89c2b456f1efc0dd340557d09b2ccd32b05bda91642",
+          "disassembly": "evidence/q2-ar-prefill-recovery-20261019/r330-hc-host-submission-audit/private-ForwardBody.asm",
+          "disassembly_sha256": "d4c31e5da7c1b1ffc085a467debb46a096d914139835371f68fb76818975e5c2"
+        }
+      }
+    }
+  },
+  "all_GPU_body_ABI_resources_match": "R328 static audit and R329 actual dispatch proof",
+  "measured_CPU_cost": null,
+  "causality_established": false,
+  "next_test": "Balanced native/current-private-OFF/current-private-ON observations can distinguish host-route change from kernel delivery and order/system variation. Do not call unchanged GPU dispatch proof of zero CPU cost.",
+  "changed_CombinePrepared_ABI": "One additional default-false scope argument. ForwardBody signature unchanged but host code differs.",
+  "host_function_bytes_identical": false,
+  "executed_decode_CPU_cost_measured": false
+}

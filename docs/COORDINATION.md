@@ -1755,6 +1755,7 @@ The external keeper confirms two empty owned-process/group scans, empty KFD,
 unchanged model metadata and matching release registry tail. No owned GPU job,
 waiter, reservation or future grant remains.
 
+
 The user's standing GLM-off and original-five-FD exceptions were retained;
 fresh registry/KFD/boot/model-stat/memory/thermal checks and bounded owned
 retirement/external verification remained required. Earlier numerical,
@@ -12284,3 +12285,47 @@ Two external owned PID/start/group scans empty, KFD empty, ports free, model/
 boot/source inventory unchanged and exact registry release. Leases=[] under
 the standing waiver; no waived-lock ownership or release claim. No R327 job,
 waiter, reservation or future grant remains.
+
+## October25 — R329 private HC shared-model comparison frozen
+
+Frozen `lie-q2-hc-register-even-model8k-20261025-r329`, plan SHA256
+`9477775276f01b955ce0649872f1418c9541e32713f52fc9aa744c1ab283ac9d`.
+Compare accepted R326 normal IQ2-wide control with the R328 private HC
+register-even instance, with IQ2 wide automatic in both arms. R325 numerical
+qualification and exact R328 body/ABI/resources binding precede this window;
+all1238 parent device functions and unchanged original reader are protected.
+
+Two separate2K/TG1 traces require46 selected HC calls replaced by46 new calls,
+exact target grid and unchanged other prefill/decode dispatches. Selected HSA
+image bytes are captured after main; parent/candidate roles alias the selected
+image within each case. Then two declared process warmups and four ABBA walks
+through2/4/6/8K, canonical PP2048/chunk2048/TG128/C1AR/capacity262273/YaRN2,
+RAM0/liveOFF/SSD0/noMTP; original temporary snapshots remain outside PP/TG.
+All26 frontiers and all slow/warm observations remain. Forty-eight rejecting
+CPU controls, actual stage roundtrip and two masked executable preflights pass.
+
+Fresh read-only predecessor is R327 strong684c4566/releasea3b8d39b; KFD empty,
+original source/model/boot inventory unchanged and sufficient memory. Live
+guards repeat before stage. CPU100C, each command<=240s, whole<=2400s.
+Owned process/group retirement, collection/hash/frozen CPU review, exact CPU
+replay, strong closure/release and independent two external scans are required.
+Standing owner-waived-five-fds: leases=[], no acquired/held/released/reacquired
+waived-lock claim. No remote build/install/tuning/model hash/mutation/payload
+copy/global cache flush/foreign cleanup, future grant or normal HC promotion.
+This is not a new full256K, MTP, HTTP or task-quality qualification.
+
+### R329 actual comparison completion/release
+
+All eight commands and frozen review exit0;26frontiers/148hashes/exact CPU
+replay/independent external retirement pass. All46new HC calls, every other
+prefill/decode dispatch, native output IDs and HSA bytes pass. All four PP
+means positive, five favorable adjacent pairs and three negatives retained.
+AR means-0.085..-0.122% remain unresolved; HC stays private OFF. No task-quality,
+new long-context or default-promotion claim.
+Strong `6ee7c221a4e86baa86e2d1823020afadf80317423d426c757d88c6e0af85b822`;
+release `6eceb3b98311a0239332586bb2b548b23b0c52278a64595f7e9632237616183e`.
+Two independent owned PID/start/group scans empty, KFD empty, ports free,
+boot/model/source inventory unchanged and exact registry release. Leases=[]
+under the standing waiver, no waived-lock claim. No R329 job, waiter,
+reservation or future grant remains. R330 is local GPU-masked host ELF analysis
+only, with no device admission or model execution.
