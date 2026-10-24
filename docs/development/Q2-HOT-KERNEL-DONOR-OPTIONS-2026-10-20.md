@@ -1354,6 +1354,16 @@ the only active window. Full numerical/timing qualification and model-envelope
 acceptance above are still open.
 [Three-arm preparation and logical byte accounting](validation/qwen-indexer-float-carry256k-preparation-2026-10-24.json).
 
+R295's execution method is now locally checked against that unchanged fixture:
+the exact stage bundle, masked identity and staged independent-review imports
+pass with 29 negative controls; 18 non-scope keeper functions remain identical to
+R234. This is an unadmitted scope template. Its freezer requires R293's final
+strong/release/external receipts and exact CPU replay before binding the new
+predecessor. Full arrays remain hash-bound remotely and receive complete CPU
+replay; all 56 timing rounds are retained separately for the three comparisons.
+GPU numerical/timing qualification and model admission remain open.
+[Pending execution method](validation/qwen-indexer-float-carry-window-preparation-2026-10-24.json).
+
 R236/R238 now close the model numerical/launch evidence in that checklist.
 R236 all six unprofiled walks pass their complete validation, but its candidate
 profile stops at98.125Cagainst frozen98C; actual exit1and79verified artifacts

@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — Three-arm indexer execution method ready after R293
+
+R295 prepares the bounded execution of the unchanged R294 fixture. The exact
+stage roundtrip, GPU-masked binary identity and all three staged reviewer
+imports pass with 29 rejection controls. Eighteen non-scope keeper functions
+retain the same executable syntax as the qualified R234 runner. Local CPU
+peak is 77 C; no GPU numerical work, rebuild or production change occurs.
+
+The pending scope has 24 numerical cases and native/paired/carry timing at
+8K,32K,128K,256K, with every balanced round retained. The scope template cannot
+admit: freezing requires R293 strong closure, release, external verification
+and exact saved-review replay, followed by fresh live predecessor checks.
+R293 is still active, so no R295 GPU plan has been frozen or staged. The
+standing five-FD waiver remains explicit. Collection retains the full arrays
+remotely and replays them on CPU, avoiding another large local duplicate.
+[Scope, method checks and pinned scripts](development/validation/qwen-indexer-float-carry-window-preparation-2026-10-24.json).
+
 ## 2026-10-24 — Retired build trees consolidated
 
 The owner-requested cleanup removes 856 inactive build directories and retains

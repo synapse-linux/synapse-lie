@@ -182,6 +182,9 @@ The [next indexer fixture](docs/development/validation/qwen-indexer-float-carry2
 is locally ready through256K with native, paired and exact F32 register-carry
 arms, keeping conversion and query reuse separately measurable. CPU/static and
 sanitizer checks pass; GPU correctness and performance remain pending.
+Its [bounded execution method](docs/development/validation/qwen-indexer-float-carry-window-preparation-2026-10-24.json)
+passes the staged-input checks and 29 rejection controls. Admission waits for
+R293 closure and fresh live predecessor checks; no second GPU scope is active.
 
 The [service-aware PLE comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md)
 closes512original-model jobs and89verified artifacts through128K. The private
