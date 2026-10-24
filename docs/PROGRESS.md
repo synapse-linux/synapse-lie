@@ -34,6 +34,14 @@ remote directory is removed. The initial inventory's FIFO-fixture rejection is
 retained; the corrected archive stores its type without opening the pipe.
 [Archive identity, preservation checks and cleanup receipt](development/validation/qwen-retired-build-archive-2026-10-24.json).
 
+The follow-up also removes 2,403 inactive `.o`/`.a` intermediates from 17
+October-14-or-earlier build directories in the old `q2-prefill-recovery`
+worktree: 1.575 GiB of allocated blocks. All 267 retained ELF files rehash
+unchanged, as do the 137 protected current/reference files. The old worktree's
+dirty source status, all logs and qualification evidence are preserved. This
+does not modify other agents' builds or any remote run.
+[Intermediate cleanup and preservation receipt](development/validation/qwen-retired-q2-intermediates-cleanup-2026-10-24.json).
+
 ## 2026-10-24 — P07 carry candidate has separate controls through 256K
 
 R294 completes local preparation of the retained R237 exact register-carry
