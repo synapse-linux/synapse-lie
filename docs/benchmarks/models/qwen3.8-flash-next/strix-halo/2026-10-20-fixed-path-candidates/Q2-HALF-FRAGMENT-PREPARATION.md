@@ -66,10 +66,27 @@ The post-main capture wrapper is reused and preserves the complete HIP fatbin;
 actual loaded-image proof remains pending. GPU-masked local preparation peaks
 84.625C, below the98C local guard. No .155GPU benchmark or second .157 job runs.
 
+The independent CPU reviewer is now prepared and fault-tested. Six numerical
+helper bodies remain AST-identical to the retained R172 checker: complete
+guarded arrays, original encoded-Q2/F16 reconstruction, independent FP64 and
+the conditioned alternating timing contract. The new orchestration also binds
+the two exact audited function names, grid20x657x1/block256, distinct expected
+code-object hashes and captured loaded storage. It independently checks that
+the three graph replays carry changed input witnesses. A nonzero asymmetric
+encoded oracle passes; equal-but-corrupt outputs, wrong graph/code bindings,
+truncated archives and the other injected failures are rejected. Seventeen
+helper controls and30whole-protocol controls pass, with actual child exits0.
+The protocol fixture uses eight output dimensions only to bound CPU work;
+production numerical validation remains M2560 and has not run. This is checker
+qualification, not device correctness or a measured benefit. Its masked CPU
+run peaks94.25C, below98C. No kernel or qualified product binary is rebuilt.
+
 - [x] Current shape/cost intake, one delivery axis and explicit prior negatives.
 - [x] Private implementation;4096palette patterns/256owners/three map refusals.
 - [x] Six normal/sanitized CPU gates, complete native-body/ABI preservation,
   byte-bounded ISA/resource audit and identical capture-wrapper HIP bytes.
+- [x] Independent full-array/encoded-FP64 reviewer, actual-image/function/grid
+  contract and47rejecting CPU fault controls; GPU evidence remains pending.
 - [ ] Fresh GPU admission after R332 closure; full arrays/FP64/graphs/tails/
   refusals, actual images and complete alternating operator timing.
 - [ ] If useful, shared C17 ordinary-prefill model binding, actual selected

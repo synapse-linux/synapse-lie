@@ -16,8 +16,9 @@ completion. [Frozen live scope](../../../../../development/validation/qwen-hc-re
 [Private Q2 half-wave palette preparation](Q2-HALF-FRAGMENT-PREPARATION.md):
 R333 implements a separate current Q2-down reconstruction path. Six focused
 normal/sanitizer CPU checks and all42native body/ABI/resource comparisons pass.
-Extra exchanges/register costs remain explicit. No GPU result, model caller,
-default promotion or second active .157 window follows.
+The independent array/FP64/image/function reviewer also rejects47CPU injected
+defects. Extra exchanges/register costs remain explicit. No GPU result, model
+caller, default promotion or second active .157 window follows.
 
 [Completed capacity-scoped row comparison](ROW-CAPACITY-ENVELOPE-MODEL128K.md):
 R282 closes all392frontiers/133hashes, frozen review, exact CPU replay and

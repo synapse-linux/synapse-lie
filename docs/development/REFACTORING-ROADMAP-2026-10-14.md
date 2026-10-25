@@ -239,6 +239,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       one private body;2641->2660packets/96->97VGPR/18560LDS/0private.
     - [x] Post-main capture keeps identical HIP bytes; private graph name/
       identity/grid gate compiles without changing numerical bodies.
+    - [x] Independent full-array/encoded-FP64 reviewer with unchanged R172
+      numerical helpers; exact function/grid/loaded-image contract and47CPU
+      fault controls. Synthetic checker fixtures are not GPU qualification.
     - [ ] Fresh GPU full-array/FP64/graph/refusal/image and complete-operator
       timing qualification after R332, with all slow samples retained.
     - [ ] Useful qualified shared C17 ordinary-prefill caller, actual launch,

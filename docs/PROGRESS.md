@@ -28120,3 +28120,13 @@ Full GPU numerical/FP64/graphs/tails/actual-image/operator qualification and
 any actual model binding/PP2048TG128 qualification remain pending. R332 is the
 only active .157 job; no second admission or future grant is created.
 [Implementation, static tradeoff and open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-HALF-FRAGMENT-PREPARATION.md).
+
+R333's independent reviewer preparation also passes:17retained numerical
+helper controls and30whole-protocol fault controls, two actual child exits0.
+Six R172 numerical helper bodies remain AST-identical; the new contract binds
+both exact graph functions/grid and audited loaded-code image roles, and
+independently checks changed graph input witnesses. A nonzero encoded oracle
+passes; equal incorrect outputs and mismatched code/graph evidence fail.
+The CPU protocol fixture's reduced eight-dimensional output is explicitly
+not production GPU numerics. Masked CPU peak94.25C is below98C; no binary
+rebuild, new .157 admission, performance/default claim or family closure.

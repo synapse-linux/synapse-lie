@@ -739,7 +739,9 @@ another paired raw-code fetch. The actual R329 parent costs151.556532ms/48calls.
 Each half-wave reconstructs one K16 palette fragment and exchanges its rounded
 bits. All42parent bodies/ABI/resources stay exact; six normal/sanitizer CPU
 checks pass. Static2641->2660packets,96->97VGPR,38->40SGPR and0private expose
-the exchange/register cost despite v_perm64->32. No GPU result or model caller
+the exchange/register cost despite v_perm64->32. The prepared independent
+array/FP64/function/image reviewer rejects47CPU injected faults and preserves
+all six retained numerical helper bodies. No GPU result or model caller
 exists. Full numerical/image/operator gates await a separate window after
 R332; no future grant or normal selector. The IQ2 R178 negative and historical
 packed-Q2 per-value-FMA mechanism remain recorded as different contracts.

@@ -565,7 +565,8 @@
     "leak_detection_enabled": true,
     "build_exit": 0,
     "static_audit_exit": 0,
-    "capture_build_exit": 0
+    "capture_build_exit": 0,
+    "reviewer_method_exit": 0
   },
   "GPU_gate_pending": {
     "full_guarded_arrays": true,
@@ -591,5 +592,40 @@
     "normal_selector_added": false,
     "GPU_used": false
   },
-  "retained_initial_ISA_rerun_failure": "isa-binding-thermal: new extraction refused existing output directories; isa-binding-verified-thermal uses distinct directories, no deletion or weaker gate."
+  "retained_initial_ISA_rerun_failure": "isa-binding-thermal: new extraction refused existing output directories; isa-binding-verified-thermal uses distinct directories, no deletion or weaker gate.",
+  "independent_reviewer_preparation": {
+    "passed": true,
+    "GPU_used": false,
+    "source_sha256": {
+      "review.py": "7299e542dc9c28e0e9ea709a229040378e5bb6ce155fa889a239cdfe50e66827",
+      "review-contract.json": "b6f83b070a6f20d83c29c4ecf0e96132cfeb35c0a95a396f8bfa332376c5f335",
+      "test-reviewer.py": "8966ed4316a06bb8ac6b489418db905f1c409f8d89da219d8af6ade8078f03b5",
+      "test-reviewer-protocol.py": "9b3118898a0a1b3642df762a5f8e2d85b0872acfb19f18664a43d8d31c84e3bd",
+      "check-reviewers.py": "3b81359f3d2e57c051ecf15bac0780d861aa0d2aa1d288e1ce5a2d2e40974794"
+    },
+    "numerical_helper_bodies_AST_identical": [
+      "chunk_check",
+      "f32",
+      "f16",
+      "bits16",
+      "witness_check",
+      "timing_check"
+    ],
+    "focused_negative_controls": 17,
+    "whole_protocol_negative_controls": 30,
+    "negative_controls_total": 47,
+    "nonzero_asymmetric_encoded_oracle": true,
+    "equal_but_corrupt_array_pair_rejected": true,
+    "exact_graph_symbol_and_grid_bound": true,
+    "audited_expected_and_actual_loaded_image_bound": true,
+    "changed_graph_inputs_independently_checked": true,
+    "synthetic_CPU_output_dimensions": 8,
+    "production_GPU_output_dimensions": 2560,
+    "actual_method_exits": [
+      0,
+      0
+    ],
+    "local_peak_CPU_C": 94.25,
+    "GPU_numerics_and_timing_pending": true
+  }
 }
