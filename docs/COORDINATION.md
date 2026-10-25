@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R366 current two-wave Q8 planar component frozen
+
+One synthetic window, plan
+`1a36e5c4d332478f3cc3421d1dfb788644ce1ebe99e55af40fc367ec0f330445`,
+source9612fe182. Both current64-thread input shapes, original bit-copy pack,
+full encoded operands/output/FP64/changed graphs, actual timing arguments and
+loaded images; three rotating matrices/arm, marked warmups and separate pack
+cost. No model inference/hash/copy/mutation, remote build/install/tuning or
+normal-default change.900s command/1800s whole/CPU100C. R362strong/release and
+current registry/KFD/model-stat/memory/storage verified read-only; runtime
+repeats gates before stage. Five-file stage/masked preflight/29rejecting method
+controls pass. No admission follows this note. Standing leases=[]/owner-waived-
+five-fds; no waived-lock claim or future grant. Full arrays stay hash-bound on
+.157 with identical independent CPU replay; metadata/images collected locally.
+[Exact frozen scope](development/validation/qwen-q8-input-planar-component-plan-2026-10-25.json).
+
 ## 2026-10-25 — R357 HC Q8 supported256K envelope frozen, not admitted
 
 Run `lie-q2-hc-q8-register-even-model256k-20261025-r357`, plan
