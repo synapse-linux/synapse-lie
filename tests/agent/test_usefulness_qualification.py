@@ -143,6 +143,27 @@ try:
             raise AssertionError('Invalid or insufficient native memory admitted')
         except ValueError:
             pass
+    measured = dict(budget, min_available_ram_bytes=90)
+    admitted = driver.headroom(90, 100, 20, measured)
+    assert admitted['min_available_ram_bytes'] == 90
+    assert admitted['container_hard_memory_limit_bytes'] == 100
+    for invalid in (dict(measured, min_available_ram_bytes=101),
+                    dict(measured, min_available_ram_bytes=0),
+                    dict(measured, min_available_ram_bytes=True),
+                    dict(measured, min_available_ram_bytes=90.0),
+                    dict(measured, bounded_job_memory_bytes=-1),
+                    dict(measured, expected_gtt_envelope_bytes=0)):
+        try:
+            driver.headroom(100, 100, 20, invalid)
+            raise AssertionError('Malformed measured memory budget admitted')
+        except ValueError:
+            pass
+    for values in ((89, 100, 20), (90, 100, 21)):
+        try:
+            driver.headroom(*values, measured)
+            raise AssertionError('Measured RAM/GTT boundary violated')
+        except ValueError:
+            pass
     model_stub = output/'not-an-agent.gguf'
     model_stub.write_bytes(b'GGUFnot-a-model')
     try:

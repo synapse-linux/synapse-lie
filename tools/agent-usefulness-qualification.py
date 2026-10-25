@@ -117,11 +117,17 @@ def headroom(available, total, used, budget):
     if (any(type(v) is not int or v < 0 for v in (available, total, used)) or
         used > total or not total):
         raise ValueError('Invalid native model memory observation')
-    if (available < budget['bounded_job_memory_bytes'] or
-        total-used < budget['expected_gtt_envelope_bytes']):
+    limit = budget['bounded_job_memory_bytes']
+    minimum = budget.get('min_available_ram_bytes', limit)
+    gtt = budget['expected_gtt_envelope_bytes']
+    if (any(type(v) is not int or v <= 0 for v in (limit, minimum, gtt)) or
+        minimum > limit):
+        raise ValueError('Invalid native model memory budget')
+    if available < minimum or total-used < gtt:
         raise ValueError('Fresh native model memory admission refused')
     return {'host_available_bytes': available, 'gtt_total_bytes': total,
-            'gtt_used_bytes': used}
+            'gtt_used_bytes': used, 'min_available_ram_bytes': minimum,
+            'container_hard_memory_limit_bytes': limit}
 
 
 def native_headroom(budget):
