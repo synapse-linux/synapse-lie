@@ -198,6 +198,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   - [ ] P01 broader fragment reuse; actual compiler/device LDS envelope for
     a larger K stage remains unverified.64KiB was a design budget,not a
     measured hardware ceiling. Large Q2-down/IQ2/HC mechanisms remain open.
+    - [x] R336 distinct same-CTA eight-wave partition prepared: BM256/BN128/
+      BK2 unchanged, WM8/WN1->WM4/WN2, same global fetch/Q8decode/K16 order.
+      Source compute operand LDS reads-20%, compiled LDS reads232->216,
+      VGPR220->237, zero scratch/spills, native160-byte ABI. All23native GPU
+      functions/metadata and11public host bodies exact;10 CTests including
+      four sanitized C tests and exact-name reviewer controls pass. No GPU run.
+      [Preparation](validation/qwen-ssm-wave-partition-preparation-2026-10-25.json).
+    - [ ] R337 bounded complete-array/FP64/graph/HSA qualification and complete
+      projection+boundary timing; no model integration until a useful result.
+    - [ ] If useful, shared ordinary-prefill caller and model PP/TG qualification;
+      other phases stay native. Larger K stages remain separately unverified.
   No unchanged-product model rerun, MTP resumption or broader phase closure.
   [Result](validation/qwen-ssm-input-late-2026-10-21.json).
   [Feature-reuse result](validation/qwen-ssm-feature-reuse-2026-10-21.json).

@@ -42,9 +42,23 @@ static constexpr bool kRegisterAProbe=true;
 static constexpr bool kRegisterAProbe=false;
 #endif
 
+#if defined(LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC
+#include "ssm-wave-partition-probe.h"
+#include "ssm-wave-partition-symbols.h"
+static constexpr bool kWavePartition=true;
+#else
+static constexpr bool kWavePartition=false;
+#endif
+
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_REGISTER_A_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_A_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_qualify_ssm_wave_partition;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=42;
+static constexpr const char *kVariantField="wave_partition";
+static constexpr const char *kOperator="ssm-wave-partition";
+#elif defined(LIE_QWEN_SSM_REGISTER_A_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_A_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_qualify_ssm_register_a;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
@@ -333,14 +347,24 @@ int main(int argc,char**argv) {
       std::vector<hipGraphNode_t>nodes(nodes_count);
       check(hipGraphGetNodes(owned.graph,nodes.data(),&nodes_count));
       unsigned native_blocks=0,wave16_blocks=0,projections=0;void *projection_functions[2]{};
+      std::string partition_names[2];
       for(auto node:nodes){
         hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));
         require(type==hipGraphNodeTypeKernel,"Unexpected SSM graph node");
         hipKernelNodeParams params{};check(hipGraphKernelNodeGetParams(node,&params));
         require(params.blockDim.y==1&&params.blockDim.z==1,"Unexpected SSM block shape");
-        if((kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
+        if((kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
           require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
           projection_functions[projections++]=params.func;
+#if defined(LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC
+          require(params.sharedMemBytes==0,"Unexpected dynamic SSM LDS");
+          const char *name=hipKernelNameRefByPtr(params.func,owned.stream);
+          require(name,"Captured SSM function name unavailable");
+          const unsigned arm=!std::strcmp(name,LIE_SSM_WAVE_PARTITION_NATIVE_SYMBOL)?0:
+              !std::strcmp(name,LIE_SSM_WAVE_PARTITION_CANDIDATE_SYMBOL)?1:2;
+          require(arm<2 && partition_names[arm].empty(),"Wrong or duplicate SSM projection function");
+          partition_names[arm]=name;
+#endif
         }
         if(kFeatureReuse && params.gridDim.x==16 && params.gridDim.z==1){
           require(projections<2 &&
@@ -365,7 +389,7 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe){
+      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition){
         require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
@@ -383,6 +407,12 @@ int main(int argc,char**argv) {
       }else{
         require(native_blocks==3&&wave16_blocks==1,"SSM native/diagnostic launch ownership mismatch");
         std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":3,\"block512\":1}");
+      }
+      if constexpr(kWavePartition) {
+        require(!partition_names[0].empty() && !partition_names[1].empty(),
+                "Missing SSM partition function binding");
+        std::printf("{\"ssm_wave_partition_binding\":true,\"native\":\"%s\",\"candidate\":\"%s\",\"grid\":[16,64,1],\"threads\":256,\"native_partition\":[8,1],\"candidate_partition\":[4,2]}\n",
+                    partition_names[0].c_str(),partition_names[1].c_str());
       }
       check(hipGraphInstantiate(&owned.replay,owned.graph,nullptr,nullptr,0));
       for(unsigned pass=0;pass<3;++pass){

@@ -28230,3 +28230,31 @@ release2566179506cd2f288ed9ed752a7d7355c94f2e8bdbb26c7f1cb7afc945586bcc.
 External two owned scans/KFD are empty, metadata unchanged, registry matches.
 Leases=[], original-FD waiver, no remaining job/reservation/future grant.
 MTP optimization stays paused. [All samples and complete signed result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md).
+
+
+## 2026-10-25 — R336 same-tile SSM wave partition prepared
+
+Current R335 attribution prices SSM154.465ms/36calls. R336 tests one new
+partition at unchanged BM256/BN128/BK2/256threads/eightwaves: WM8/WN1->4/2.
+Every wave still owns16accumulators, all original global fetches/Q8decodes/
+K16products and convolution/history/tail semantics remain. Source compute
+operand LDS reads fall20%; complete-entry static LDS reads232->216,
+VGPR220->237, LDS49152 unchanged and zero private scratch/spills. Both native
+and candidate retain160kernarg bytes. No dynamic bandwidth/occupancy or speed
+claim. Old retile/wave16/input-late/row-serial/register-A negatives stay separate.
+
+All23native GPU bodies/metadata and11public host entries remain exact; actual
+linked qualifier binds all24bodies. Ten CTests pass with four normal and four
+ASan/UBSan/LSan C tests plus reviewer/stage controls. The shared reviewer
+preserves old schemas and requires exact selected graph function names for
+this instance. A captured build has identical numerical fatbin. Initial
+accepted-shape compiler refusal and short private64-byte ABI confound are
+retained; both corrected before any GPU run. Normal model dispatch unchanged.
+
+The saved R335 AR audit also closes its profiled kernel/union/gap delta: the
+one-step profile is slightly faster but the TG128 means slightly lower. This
+does not identify a cause, prove zero CPU cost or resolve P05's guard; avoid
+pooling those regimes or manufacturing a new AR gain. Next R337 is only a
+bounded synthetic full-array/FP64/changed-input graph/actual-HSA and complete-
+operator timing window. Larger P01/P05 and2300PP/37AR remain open; MTP paused.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE-PARTITION.md).

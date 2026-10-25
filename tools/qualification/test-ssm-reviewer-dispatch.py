@@ -170,6 +170,64 @@ class SchemaDispatch(unittest.TestCase):
         with self.assertRaises(AssertionError):
             review.log_check(logs,False,register_a=True,token_reuse=True)
 
+    def test_wave_partition_binds_exact_functions_and_retains_slow_samples(self):
+        symbols = dict(parent='_Znative', candidate='_Zpartition')
+        logs = [dict(case=i, rows=n, graph=7 <= i < 10, mismatched_values=0,
+                     guards=True, required_stores=True, arrays=2, wave_partition=42)
+                for i, n in enumerate(review.ROWS)]
+        logs.append(dict(dispatch_graph=True, kernel_nodes=4, block256=4,
+                         block512=0, distinct_projection_functions=2))
+        binding = dict(ssm_wave_partition_binding=True, native=symbols['parent'],
+                       candidate=symbols['candidate'], grid=[16,64,1], threads=256,
+                       native_partition=[8,1], candidate_partition=[4,2])
+        logs.append(binding)
+        for i in range(8):
+            logs.append(dict(timing_round=i, warmup=i < 2, first=i % 2, calls=3,
+                             native_ms=12.0, candidate_ms=15.0 if i == 7 else 12.0))
+            logs.append(dict(timing_full_arrays_verified=True, round=i, banks=3,
+                             arms=2, reference_case=10,
+                             deduplicated_to_retained_full_arrays=True))
+        logs.append(dict(complete=True, cases=11, graph_replays=3, refusals=19,
+                         closed=True, archive_closed=True, performance_assessed=True))
+        result = review.log_check(logs, False, wave_partition=True,
+                                  expected_symbols=symbols)
+        self.assertEqual(result['candidate_ms_per_call'], 25/6)
+        for field, value in [('candidate', symbols['parent']), ('native', '_Zwrong'),
+                             ('grid', [8,64,1]), ('threads', 512),
+                             ('candidate_partition', [8,1])]:
+            original = binding[field]
+            binding[field] = value
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                review.log_check(logs, False, wave_partition=True,
+                                 expected_symbols=symbols)
+            binding[field] = original
+        with self.assertRaises(AssertionError):
+            review.log_check(logs, False, wave_partition=True)
+        with self.assertRaises(AssertionError):
+            review.log_check(logs, False, register_a=True)
+
+    def test_wave_partition_schema_reaches_the_existing_array_oracle(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            symbols = dict(parent='_Znative', candidate='_Zpartition')
+            raw = json.dumps(dict(schema='synapse-lie.ssm-wave-partition-component.v1',
+                                  cases=['fixture'], performance_assessed=True,
+                                  array_encoding='interleaved-16k-v1',
+                                  function_symbols=symbols)).encode()
+            (root / 'plan.json').write_bytes(raw)
+            (root / 'fixture.jsonl').write_text('{"entry_probe":true}\n')
+
+            def inspect(logs, group4, **kwargs):
+                self.assertEqual(logs, [{'entry_probe': True}])
+                self.assertFalse(group4)
+                self.assertEqual(kwargs, dict(wave_partition=True,
+                                             expected_symbols=symbols))
+                raise ReachedArrayPhase
+
+            with patch.object(review, 'log_check', side_effect=inspect):
+                with self.assertRaises(ReachedArrayPhase):
+                    review.check(root, hashlib.sha256(raw).hexdigest())
+
 
 if __name__ == '__main__':
     unittest.main()

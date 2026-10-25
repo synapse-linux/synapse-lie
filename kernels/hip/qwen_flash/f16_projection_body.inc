@@ -704,6 +704,7 @@
             if constexpr (kSsmConv) {
               static_assert(kWave16 || (BN == 128 && BK == 2 &&
                              ((BM == 256 && WM == 8 && WN == 1) ||
+                              (BM == 256 && WM == 4 && WN == 2) ||
                               (BM == 128 && WM == 4 && WN == 2))) ||
                             (BM == 256 && BN == 64 && BK == 1 && WM == 8 && WN == 1) ||
                             (BM == 128 && BN == 256 && BK == 2 && WM == 4 && WN == 2));

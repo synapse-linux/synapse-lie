@@ -1,0 +1,130 @@
+{
+  "schema": "synapse-lie.ssm-wave-partition-preparation.v1",
+  "passed": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r336-ssm-wave-partition-preparation",
+  "state": "CPU-static-qualified-no-GPU-run",
+  "GPU_used": false,
+  "model_inference": false,
+  "model_selected": false,
+  "production_default_changed": false,
+  "CPU_CTests": 10,
+  "sanitizer_CTests": 4,
+  "leak_detection_enabled": true,
+  "legacy_review_modes_preserved": true,
+  "new_review_requires_exact_function_names": true,
+  "numerical_body_math_changed": false,
+  "native_template_assertion_extended_only": true,
+  "all23native_GPU_bodies_and_metadata_exact": true,
+  "all11public_host_entries_exact": true,
+  "all24linked_functions_bound": true,
+  "native_candidate_kernel_ABI_equal": true,
+  "descriptor_rows": [
+    1024,
+    8192
+  ],
+  "GPU_rows_qualified": [],
+  "resource_profile": {
+    "parent": {
+      "VGPR": 220,
+      "SGPR": 19,
+      "LDS_bytes": 49152,
+      "private_bytes": 0,
+      "kernarg_bytes": 160,
+      "instruction_packets": 3877,
+      "function_bytes": 21912,
+      "LDS_vector_read_instructions": 232,
+      "WMMA_instructions": 64,
+      "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "function_sha256": "f2f50979e465603dce1a8aa1e5fd9444406d11d28423cbdb4a01d48f2cfde874"
+    },
+    "candidate": {
+      "VGPR": 237,
+      "SGPR": 19,
+      "LDS_bytes": 49152,
+      "private_bytes": 0,
+      "kernarg_bytes": 160,
+      "instruction_packets": 3767,
+      "function_bytes": 21600,
+      "LDS_vector_read_instructions": 216,
+      "WMMA_instructions": 64,
+      "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmWavePartitionKernelILi256ELi128ELi2ELi4ELi2ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "function_sha256": "54b28b6ff327461989b1a8c1b2b62abae292633bfab38e6fde0603bc86c14571"
+    }
+  },
+  "priced_source_cost": {
+    "reached_model_M": 16384,
+    "reached_model_K": 2560,
+    "reached_model_N": 2048,
+    "source_trace": "R335 current normal profile",
+    "trace_calls": 36,
+    "trace_ms": 154.464861,
+    "arithmetic_FLOPs": 171798691840,
+    "unique_Q8_bank_bytes": 44564480,
+    "global_weight_payload": 713031680,
+    "global_input_payload": 671088640,
+    "decoded_K32_blocks": 20971520,
+    "A_LDS_store": 1342177280,
+    "B_LDS_store": 671088640,
+    "native_A_LDS_read": 2684354560,
+    "native_B_LDS_read": 10737418240,
+    "candidate_A_LDS_read": 5368709120,
+    "candidate_B_LDS_read": 5368709120,
+    "operand_LDS_read_delta_percent": -20,
+    "shared_bytes": 49152,
+    "output_tile": [
+      256,
+      128
+    ],
+    "native_wave_partition": [
+      8,
+      1
+    ],
+    "candidate_wave_partition": [
+      4,
+      2
+    ],
+    "WMMA_accumulator_fragments_per_wave": 16,
+    "threads": 256,
+    "wave_size": 32,
+    "K16_products_per_accumulator": 160,
+    "full_FP32_accumulation": true,
+    "physical_DRAM_measured": false,
+    "achieved_occupancy_measured": false
+  },
+  "fixture": "build/q2-ssm-wave-partition-qualify-r336/lie-ssm-wave-partition-qualify",
+  "fixture_sha256": "3e8587b05710dc0d5014551ff4509afb27d393e70fc02fc590616b51b7db5abe",
+  "captured_fixture": "build/q2-ssm-wave-partition-qualify-r336/lie-ssm-wave-partition-qualify-captured",
+  "captured_fixture_sha256": "8ff0fe3a209686841a79a38f3cadf1ba5320ea2130fa89eefa382b1bb08626b3",
+  "HIP_fatbin_identical_with_capture": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "ad85527ffc807f13ef35ff9719216f784153a097eaf37d37c673fbc3ab870a42",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "51986a618c829ca71aa4819c376b3b711ca7484544310f6da5aeaa77359a464b",
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+    "kernels/hip/qwen_flash/q8_layout.hpp": "dc92f2595b83f0bbadabb1ad07764e2a3ea9b118bad936e7b0a19b256f64b8c3",
+    "tools/qualification/ssm-wave-partition-probe.hip": "0d98df25a40f4566136a1ed33a8a18696111573101d0e8f0349a6d275b1a3819",
+    "tools/qualification/ssm-wave-partition-probe.h": "97445bea1651afbc4a526b14cef612001cd48962ea5c46a63003583d2e1b2de0",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tools/qualification/test-ssm-wave-partition-binding.c": "02981da383ad3c3265484ff82b6c2e439e8914475a40f8dd1f0b5c6295ccd9b5",
+    "tools/qualification/ssm_wave_partition/CMakeLists.txt": "4b6bbd36acc2477a129af7b5a91c6926a547689ab3ddc2d811fb046a142dafa3",
+    "tools/qualification/ssm_wave_partition/symbols.h.in": "a4feeeed3cb2c61230839577dd96b6c95ddfb7a41b6ceb1aeebe42eac7ba28c9",
+    "tools/qualification/ssm-wave16-gpu.cpp": "93bea673582752f99e0a594a2290ada8916b3710060692efefb766037b8def8b",
+    "tools/qualification/review-ssm-wave16.py": "6bb1a003375c53d25cfa490cdede85334b890b12e527aff6a284c453abf43b68",
+    "tools/qualification/test-ssm-reviewer-dispatch.py": "2ddf30e6e6871cd499f7127d4a148e041d97d7a098bed69cfba33ce382c16b18",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "src/models/qwen_stage.c": "2eb7759a010bd603873d044ec314d20d75ebb049ba20b2072939e6e8f9dbcfd1"
+  },
+  "proof_hashes": {
+    "design.json": "96883ad75a7ff810f375f70a917e2d7f8cfe566ca6777561dda37a04e8782281",
+    "audit-r3.json": "1b8e3da02340c1a5343700e24d98859298221bcd0c42203eea2414302c79b21e",
+    "build-receipt.json": "d0e8d72c74acfe8e3a56adbc6935cc37ddd99327dd18f7719dea66b9b5c13944",
+    "capture-build.json": "1d2987ff383ee751adf3bf745b625875bb5b2659c6807b5b9dc3cfee42f0421e",
+    "AR-guard-saved-evidence.json": "57e8ce7bb49b1cef28519866711c90957d338b71e5d779f24f57fa7380c0ea1d"
+  },
+  "retained_pre_GPU_corrections": [
+    "First candidate compile failed at existing accepted-geometry static assertion; only the exact new private4x2 case was added.",
+    "First compiled private signature had64kernarg bytes; rejected as an ABI confound before any GPU test. Final candidate preserves the native160-byte signature."
+  ],
+  "pending": "One bounded fresh synthetic full-array/FP64/changed-graph/actual-HSA qualification and complete-operator timing, then an actual shared model caller only if useful. No new model throughput claim.",
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

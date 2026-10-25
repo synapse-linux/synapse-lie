@@ -205,6 +205,12 @@ but increases5.211%at128K. These are synthetic operator measurements, not
 model tokens/s. Favorable contexts are retained; a qualified shared selector
 and actual-model comparison remain pending. The normal product is unchanged.
 
+A [distinct SSM wave-partition qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE-PARTITION.md)
+now preserves the native CTA tile, eight waves, arithmetic and160-byte kernel
+ABI while changing feature/token ownership. Ten CPU/sanitizer controls and
+all native device-body checks pass. GPU numerics/timing and model integration
+remain pending; fewer static LDS reads are not a measured speedup.
+
 The [HC register-even normal delivery build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL.md)
 now shares C17 context/override eligibility with IQ2 and one bench/server
 executor. Thirteen focused CTests, sanitizer checks and actual-policy
