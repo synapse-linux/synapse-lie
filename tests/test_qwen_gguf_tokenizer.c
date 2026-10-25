@@ -27,7 +27,7 @@ static void fixture(const char *path) {
         if(cp<128){v[0]=(char)cp;n=1;}else{v[0]=(char)(0xc0|(cp>>6));v[1]=(char)(0x80|(cp&63));n=2;}
         str(f,v,n);
     }
-    const char *tail[]={"<|im_end|>","<|endoftext|>","<|im_start|>","ab","abc","12","\xc4\xa0""a"};
+    const char *tail[]={"<|im_end|>","<|endoftext|>","<|im_start|>","ab","abc","12",("\xc4\xa0" "a")};
     for(unsigned i=0;i<7;++i)string(f,tail[i]);
     string(f,"tokenizer.ggml.merges");u32(f,9);u32(f,8);u64(f,4);
     string(f,"a b");string(f,"ab c");string(f,"1 2");string(f,"\xc4\xa0 a");
