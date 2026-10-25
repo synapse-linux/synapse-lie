@@ -29,10 +29,11 @@ activation narrowing. Complete GPU arrays/FP64/actual graphs/loaded modules
 and CPU replay pass, but the two-row instance is2.30/2.60%slower at both
 reached shapes and stays unselected. Current model defaults remain unchanged.
 
-The next [SSM direct B-fragment preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-B-PREPARATION.md)
-preserves all native projection entries and existing operand precision. CPU
-mapping, sanitizers and machine-code checks pass; complete GPU numerics and
-timing remain pending. It is private and does not change model defaults.
+The [SSM direct B-fragment qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-B-COMPONENT.md)
+passes complete GPU arrays, FP64 witnesses, actual graph/module binding and
+independent CPU replay. Its complete operator regresses from 4.790 to 10.654 ms
+(+122.414%, all six measured pairs slower), so it stays private and unselected.
+The native cooperative B path and model defaults remain unchanged.
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)
 documents local obsolete-transfer removal and lossless cold storage of old raw

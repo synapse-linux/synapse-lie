@@ -245,8 +245,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     1328Bscratch/481spills rejected before GPU; corrected safe masked-tail
     delivery has0scratch,250VGPR,36864LDS,4322packets versus220/49152/3877.
     Added logical B global requests are an explicit cost, not free reuse.
-    - [ ] Complete qualifier, actual graph/argument/module and numerical GPU
-      gates, then full-operator timing. No model route/default or speed claim.
+    - [x] R379complete qualifier and shared graph contract: four CPU CTests,
+      435C17graph refusals per normal/sanitized mode, two wrapper tests and
+      exact binary/three-role binding. Shared array/FP64/graph oracles intact.
+    - [x] R380actual full operator GPU gate:22exact full-array pairs/44encoded
+      FP64witness pairs/48timed output pairs, three changed-input replays,
+      16actual nodes/all136explicit arguments/13edges and loaded module pass.
+      28hashes/exact CPU replay/external release pass. Complete latency
+      4.790080->10.653824ms(+122.414%),all6measured pairs lose; private and
+      unselected, no model route or unchanged retry. This instance closes,
+      not P01. Keep native cooperative B staging for the current envelope.
+      [Complete result](validation/qwen-ssm-register-b-component-2026-10-25.json).
     [Preparation](validation/qwen-ssm-register-b-preparation-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.

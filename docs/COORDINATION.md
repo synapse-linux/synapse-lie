@@ -1,3 +1,51 @@
+## 2026-10-25 — R380 actual START and verified FINE
+
+`lie-q2-ssm-register-b-20261025-r380`, plan
+`842622f4a42203abe11213ea597b3b02c81e38a29b848cda52af8fc1aa9a1971`,
+admitted20:30:09.583116Z, supervisor88384/start36136329. Masked preflight,
+complete synthetic workload, frozen independent review and launcher0;28hashes,
+unchanged frozen full-array CPU replay and two independent external own PID/
+start/group/KFD scans pass. Boot/model metadata unchanged, registry exact.
+Strong `eb0304889fbb59ec51bcccec8602d507522946bc047b749ad95cffce2219b866`;
+release `5f811e58d13b281d6dc6e9b9a05bcb0dfbdd48de1ef1ba3b5c6ea0ecb0ca2290`
+at20:30:42.766450Z. Complete1,462,789,143-byte GZip retained/hash-verified
+and CPU-replayed on.157;27metadata/images local, no local raw-array copy claim.
+Leases=[]/owner-waived-five-fds, no lock ownership/release/reacquisition claim.
+No model inference/hash/copy/mutation, remote build/install/tuning/cleanup,
+assigned ports/HTTP, waiter, reservation or future grant. Numerics pass, but
+whole operator regresses122.414%in all six measured pairs; stays private and
+unselected. No new GPUjob remains. Any later window requires fresh frozen
+scope/live admission. MTPoptimization remains paused.
+
+## 2026-10-25 — R380 current SSM direct-B synthetic scope frozen
+
+`lie-q2-ssm-register-b-20261025-r380`, plan SHA256
+`842622f4a42203abe11213ea597b3b02c81e38a29b848cda52af8fc1aa9a1971`.
+Fresh read-only boot/registry/KFD/model/resource checks verify the R377
+strong/release predecessor and no conflicting GPU client. One complete
+synthetic native/current SSM versus private direct-B fragment scope, fixed
+M16384/K2560, seven full/tail token shapes and three changed-input graph
+replays; complete22output pairs/44encoded FP64 witnesses. Same F16 input,
+original Q8_0 weights, native K16/convolution/history/tail arithmetic. No new
+quantization, narrowing, weight mirror or model inference.
+
+Two declared warmups then six alternating same-graph HIP-event timing pairs
+of three projection+boundary operators per arm, three distinct weight/output
+allocations and fixed equal payloads. Both actual diagnostic/timing graphs
+bind16nodes/136explicit arguments/13edges; actual loaded complete module
+binding required. Four CPU CTests/ASan/UBSan/LSan, unchanged shared graph/
+array/FP64 oracle functions and two wrapper unit tests pass. Freeze and CPU
+method checks are not GPU qualification.
+
+Whole1800s/fixture900s/review600s/CPU100C; fresh live gates before stage,
+collection/hash, frozen independent review, two owned group scans/strong
+closure, release and external keeper verification. Raw arrays retained and
+hash-verified on.157, unchanged CPU replay there; metadata/images local, no
+local raw-array copy claim. Leases=[]/owner-waived-five-fds, no lock ownership/
+release/reacquisition claim. No model hash/copy/mutation, remote build/install/
+tuning/cleanup, assigned ports/HTTP inference, MTPresumption or future grant.
+Frozen is not admission. Model/default unchanged until later qualification.
+
 ## 2026-10-25 — R377 actual START and verified FINE
 
 Plan `4365cfb51a5e720fbf4d84502e626bf6dcabb88eac08148eb6a5db6544d087dd`,

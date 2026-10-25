@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R379/R380 SSM direct B is exact but slower
+
+The complete current SSM projection-plus-boundary comparison closes with
+22 exact full-array pairs,44 independent encoded FP64 witness pairs, three
+changed-input replays,48 timed output pairs,16 actual graph nodes/all136
+explicit arguments/13 edges and the exact loaded module. Workload/reviewer/
+launcher0;28hashes and unchanged frozen CPU replay pass. External own PID/
+group/KFD/boot/model/registry checks pass; no GPUjob or future grant remains.
+
+Native4.790080ms versus directB10.653824ms per call, +122.414%latency, all six
+measured pairs slower in both order strata. Candidate stays private and
+unselected. No model benchmark, default change or unchanged retry follows.
+This qualifies the negative delivery tradeoff; it does not establish a
+physical traffic, occupancy or hardware-limit cause. Keep the native B LDS
+pipeline. Core/native model selection and MTPpause remain unchanged.
+
+R379also centralizes the existing C17graph definitions without changing them.
+Four CTests with ASan/UBSan/LSan,435refusals per C17mode and two ownership-wrapper
+unit tests pass. Shared full-array/FP64/graph oracle functions remain exact;
+new variant/schema selection cannot silently reuse another operator's case.
+
+[All samples, source and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-B-COMPONENT.md).
+Raw1,462,789,143-byte GZip remains on.157/hash-verified and CPU-replayed;
+27metadata/images local. Leases=[]/owner-waived-five-fds; no lock claim.
+Next audit current routed Q2-down tile occupancy/operand delivery before
+another distinct prefill experiment. Targets2300PP/37AR remain open.
+
 ## 2026-10-25 — R378 SSM direct-B source/CPU/ISA gate
 
 Return to the current12.588%prefill Q8SSM family. One private variant consumes

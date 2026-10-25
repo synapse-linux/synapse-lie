@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # SSM direct B-fragment delivery preparation
 
+The subsequent [complete GPU component](SSM-REGISTER-B-COMPONENT.md) now passes
+numerical/graph/module gates but regresses 122.414% and remains unselected.
+The following retains the original preparation checkpoint.
+
 This is source/CPU/ISA preparation only. No GPU correctness, timing, model
 integration or default change is claimed. The current recovered R374 normal
 profile attributes154.648674 ms / 36 calls (12.588% of prefill kernel time) to the

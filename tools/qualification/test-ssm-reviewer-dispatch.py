@@ -22,12 +22,12 @@ class ReachedArrayPhase(Exception):
 
 class SchemaDispatch(unittest.TestCase):
     @staticmethod
-    def compact_logs():
+    def compact_logs(variant='compact_q8'):
         symbols=dict(parent='_Znative',candidate='_Zcompact',boundary='_Zboundary')
         arms=[[0x100000000*(i+1)for i in range(6)],
               [0x100000000*(i+1)for i in range(4)]+[0x700000000,0x800000000]]
         logs=[dict(case=i,rows=n,graph=7<=i<10,mismatched_values=0,
-                   guards=True,required_stores=True,arrays=2,compact_q8=1)
+                   guards=True,required_stores=True,arrays=2,**{variant:1})
               for i,n in enumerate(review.ROWS)]
         logs.append(dict(dispatch_graph=True,kernel_nodes=4,block256=4,
                          block512=0,distinct_projection_functions=2))
@@ -73,6 +73,35 @@ class SchemaDispatch(unittest.TestCase):
         logs.append(dict(complete=True,cases=11,graph_replays=3,refusals=19,
                          closed=True,archive_closed=True,performance_assessed=True))
         return logs,symbols
+
+    def test_register_B_binds_own_schema_variant_and_actual_graphs(self):
+        logs,symbols=self.compact_logs('register_b')
+        result=review.log_check(logs,False,register_b=True,expected_symbols=symbols)
+        self.assertEqual(result['captured_graph']['timing_argument_values'],102)
+        self.assertEqual(result['candidate_ms_per_call'],25/6)
+        with self.assertRaises(AssertionError):
+            review.log_check(logs,False,compact_q8=True,expected_symbols=symbols)
+        with self.assertRaises(AssertionError):
+            review.log_check(logs,False,compact_q8=True,register_b=True,expected_symbols=symbols)
+        node=next(x for x in logs if x.get('ssm_compact_node')==2)
+        old=node['argument_hex'][1];node['argument_hex'][1]=node['argument_hex'][0]
+        with self.assertRaises(AssertionError):
+            review.log_check(logs,False,register_b=True,expected_symbols=symbols)
+        node['argument_hex'][1]=old
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            raw=json.dumps(dict(schema='synapse-lie.ssm-register-b-component.v1',
+                cases=['fixture'],performance_assessed=True,array_encoding='interleaved-16k-v1',
+                function_symbols=symbols)).encode()
+            (root/'plan.json').write_bytes(raw)
+            (root/'fixture.jsonl').write_text('{"entry_probe":true}\n')
+            def inspect(records,group4,**kwargs):
+                self.assertEqual(records,[dict(entry_probe=True)])
+                self.assertFalse(group4)
+                self.assertEqual(kwargs,dict(register_b=True,expected_symbols=symbols))
+                raise ReachedArrayPhase
+            with patch.object(review,'log_check',side_effect=inspect), self.assertRaises(ReachedArrayPhase):
+                review.check(root,hashlib.sha256(raw).hexdigest())
 
     def test_compact_Q8_requires_actual_ABI_buffers_edges_and_keeps_slow_pair(self):
         logs,symbols=self.compact_logs()
