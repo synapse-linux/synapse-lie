@@ -19,6 +19,13 @@ bench/server build at `build/q2-product-recovery-r372` preserves all1240native
 device bodies/ABI/resources; its model throughput has not yet been measured.
 No performance result above is reassigned to that rebuilt artifact.
 
+The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)
+documents local obsolete-transfer removal and lossless cold storage of old raw
+traces. Summaries, failures and numerical arrays remain online. To replay an
+archived raw trace, restore its original path with the recorded `restore.py`
+command; every compressed payload was decompressed and SHA256-verified before
+its online copy was removed. Current builds and active scopes are excluded.
+
 The [private paired-wave IQ2 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md)
 shares gate/up activation fragments in four waves, preserving the original
 arithmetic and barrier/global-store policy. [Complete component qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md)

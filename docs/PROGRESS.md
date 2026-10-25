@@ -29060,3 +29060,17 @@ CPU build peak77.625C, host source tests92.375C. Actual model launch, matched
 PP2048/TG128, consumer/AR guard and normal admission remain pending. No new
 precision change, active GPU job, family closure or MTP optimization resumption.
 [Preparation](development/validation/qwen-hc-half-only-model-preparation-2026-10-25.json).
+
+## 2026-10-25 — Closed evidence cleanup with exact restoration
+
+Removed43 redundant transfer files only after checking their retained complete
+payloads:1,405,455,309 logical bytes. Cold-stored213 old raw traces/captures
+(16,297,302,978 bytes) in209 independently verified zstd payloads
+(780,039,863 bytes). Every full decompressed SHA256 matches; an actual restore
+command also passes. Summaries, original errors/exits, numerical arrays and
+scripts remain online. All21 current protected build/stage hashes stay exact;
+no product source, model, other worktree or remote cleanup changed. Btrfs
+compression/shared extents mean logical reduction is not physical freed space.
+Observed available space22,032,039,936 to25,608,073,216 bytes includes concurrent
+filesystem activity. Active R374 inputs/workload are untouched.
+[Retention inventory and restoration](development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json).
