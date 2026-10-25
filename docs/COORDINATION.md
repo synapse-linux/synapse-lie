@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R357 HC Q8 supported256K envelope frozen, not admitted
+
+Run `lie-q2-hc-q8-register-even-model256k-20261025-r357`, plan
+`745affc7079da9894e38f52b828aa36db7e93c0195f0c8778229625b53f2c3a3`,
+uses the unchanged saved R353 private executable for both Q8 selector states.
+Two complete256K process warmups precede four ABBA walks:768frontiers,
+512measured/256markedwarm at128depths. PP2048/chunk2048/TG128/C1AR/capacity262273/
+YaRN2/RAM0/liveOFF/SSD0/noMTP; prior MoEHC/IQ2wide automatic in both arms.
+Reuse R354launch/numerical proofs only, never its timing samples. Every new
+physical prefix/native128output vector and post-main whole image must match.
+
+All55CPU refusals, complete staged-file roundtrip and two masked executable
+preflights pass. The fixture's first tarfile hardlink failure is retained;
+actual launcher/receiver unchanged. All22owned runtime/admission/retirement
+functions match R355AST; receiver differs only by the exact unprofiled inventory.
+Read-only registry/KFD/model/storage checks found R355release as predecessor.
+Runtime repeats fresh live gates before stage; this record is not admission.
+Each command1500s, whole10000s, CPU100C, stop first failure. Collection/hash,
+independent frozen review/exact CPU replay/strong closure/release/external
+scans remain mandatory. Standing waived leases[]/owner-waived-five-fds;
+no lock/port-availability/model mutation/build/install/tuning/foreign-cleanup/
+future-grant claim. Normal R334unchanged. No active-RAM256K qualification.
+[Scope](development/validation/qwen-hc-q8-register-even-model256k-plan-2026-10-25.json).
+
 ## 2026-10-25 — R355 complete release, collection and exact independent replay
 
 All22commands and frozen review/driver exit0;85frontiers/357artifact hashes,
