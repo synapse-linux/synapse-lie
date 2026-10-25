@@ -629,13 +629,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         scratch,three barriers; packets2609->2704. Four focused C17 normal/
         ASan-UBSan-LSan checks, five ISA parser tests/three identity refusals
         pass. Normal R334binaries and frozen R349sources remain unchanged.
-      - [ ] Complete selected-view/private producer-down-mixer qualifier,
-        actual half-arena/injection aliases, full GPU arrays/state/scales,
-        FP64 witnesses, changed-input graph/image checks and exact replay.
+      - [x] R351 complete selected-view/private producer-down-mixer qualifier
+        prepared, true half-arena/injection aliases and matched producer host
+        validation/launch. All five numerical images/four reached functions
+        bind; four CTests pass. C17 graph contract5862valid nodes/90refusals per
+        mode,107new/22legacy reader faults; CPU-only failures preserved.
+      - [ ] Execute full GPU arrays/state/scales,960FP64summaries, changed-input
+        graph raw-argument/dependency/image checks and exact CPU replay. The
+        prepared120GPU/15CPU-derived pairs are not executed numerical evidence.
       - [ ] Paired complete-chain timing/retirement; only if useful, actual
         shared model binding/launch and canonical PP2048/TG128 ordinary-AR
         guards before any default. No GPU admission or speed claim yet.
       [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
+      [Complete qualifier](validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
       in registers; odd streams keep LDS. Seven focused CPU tests pass including

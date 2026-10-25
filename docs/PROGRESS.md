@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R351 complete HC Q8 chain qualifier prepared, GPU unrun
+
+The shared numerical fixture now supports selected-view versus private register
+producer, followed by identical production down/SiLU and up/mixer kernels.
+Both producer arms use the same C17 validation and HIP launch path, avoiding an
+unequal extra control-wrapper check. True shared-half and in-place injection
+aliases remain. The compiled binary retains all five complete numerical images
+and all four planned function bodies; normal R334binaries remain exact.
+
+Four focused CTests pass, including normal/ASan-UBSan-LSan C17 graph ownership:
+5862valid nodes/90refusals per mode,107new reader fault controls and22legacy
+reader controls. The prepared GPU contract requires120complete GPU output pairs,
+15separately labelled CPU reconstruction pairs,960FP64summaries, three full
+graphs/five changed-input replays and paired complete-chain timing with every
+warm/slow sample. Actual captured pointer/scalar bytes and all15graph edges
+are retained for independent replay; compilation is not GPU qualification.
+
+The initial expected63-versus-actual60transcript-row assertion and incorrect
+five-role static-helper invocation are preserved as CPU-only failures; corrected
+exact contracts pass without changing numerical objects or the shared helper.
+No GPU plan/admission, speed promotion or MTP work follows yet.
+[Build, source identities and remaining gates](development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
+
 ## 2026-10-25 — R350 private HC Q8 register delivery prepared
 
 Current R335profiles price48normalized-view producer calls at62.584/62.665ms.

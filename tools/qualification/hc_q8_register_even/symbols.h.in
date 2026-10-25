@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: MIT */
+/* Exact names from the frozen selected/private object metadata. */
+#define LIE_HQRE_NATIVE_SYMBOL "@LIE_HQRE_NATIVE_SYMBOL@"
+#define LIE_HQRE_CANDIDATE_SYMBOL "@LIE_HQRE_CANDIDATE_SYMBOL@"
+#define LIE_HQRE_DOWN_SYMBOL "@LIE_HQRE_DOWN_SYMBOL@"
+#define LIE_HQRE_MIX_SYMBOL "@LIE_HQRE_MIX_SYMBOL@"

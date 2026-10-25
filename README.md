@@ -34,7 +34,10 @@ The [private HC Q8 producer preparation](docs/benchmarks/models/qwen3.8-flash-ne
 reuses the existing normalized-row register/LDS permutation in a different
 current-parent producer. All22native HC bodies/ABI/resources remain exact;
 four C17 normal/sanitizer checks and static refusal/parser checks pass.
-The new entry is private. GPU numerics, complete-chain timing and model
+The new entry is private. The [complete-chain qualifier](docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json)
+now builds with all five numerical images intact; four focused CPU/reader/
+sanitizer tests pass. It uses matched producer host launches and records actual
+graph arguments/dependencies. GPU numerics, complete-chain timing and model
 qualification remain pending; no performance gain or default is claimed.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),

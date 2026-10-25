@@ -49,8 +49,8 @@ Remaining gates within this same instance:
 
 - [x] Current-parent cost/caller/type intake and one shared numerical instance.
 - [x] C17 mapping/span/sanitizer controls and exact native ISA/metadata proof.
-- [ ] Complete selected-view versus private producer/down/mixer qualifier,
-  preserving the actual half-arena and injection aliases.
+- [x] R351 complete selected-view versus private producer/down/mixer qualifier,
+  preserving the actual half-arena and injection aliases; CPU/static checks pass.
 - [ ] Full GPU output/state/scale arrays, independent FP64 witnesses, changed-
   input graphs and complete actual loaded-image checks, with exact CPU replay.
 - [ ] Matched complete-chain timing, all warm/slow samples and retirement.
@@ -66,3 +66,47 @@ Provenance: the existing independently pinned MIT Gufo numerical port and its
 notices remain. The new delivery uses the existing LIE integer permutation;
 no additional donor source or model precision conversion is introduced.
 [Source/build/ISA and outstanding gates](../../../../../development/validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
+
+## R351 full-chain qualification program
+
+The shared existing fixture keeps its legacy protocol and adds a private
+build mode. Selected native and private producers precede the same production
+down/SiLU and mixer kernels. Both producer arms use identical C17 validation
+and the same HIP launch, avoiding a duplicate control-wrapper check in only
+one arm. All five complete linked numerical images and four planned entry functions
+match their exact audited objects. The three actual runtime-image roles mean
+producer(native+private), unchanged mixer and unchanged down. No numerical
+object is recompiled or product default changed for this program.
+
+Four focused CTests pass: C17 actual-argument/dependency checks normal and
+ASan/UBSan/LeakSanitizer,107new saved-data refusal controls and22legacy reader
+controls. The C17 fixture accepts5862nodes across every admitted row count
+and rejects90pointer/scalar/geometry/dependency faults per mode. Source
+lifetimes and exact shared-half/injection alias rules stay with their owners.
+
+Prepared GPU assertions, still unexecuted, require120full GPU output pairs
+including scales and the entire shared half arena, plus15explicitly CPU-derived
+normalized-row pairs. Independent FP64 checks require960scale/ordered-partial-dot
+summaries against saved GPU results and immutable synthetic weights. Three
+captured graphs/five changed-input replays retain all18actual nodes,15edges
+and186raw pointer/scalar values; the independent reader checks them against
+frozen exact symbols and borrowed spans. Both omitted F32buffers stay poisoned.
+
+Eight alternating paired rounds include two declared warmups and six measured
+pairs, four complete chains per timing arm. Every timed GPU output is compared
+against a complete retained reference; no sample is dropped. GPU events also
+include any eager host launch gaps, so this is whole-chain component time,
+not isolated producer cost or model PP/TG. Repeated synthetic banks do not
+reproduce the original model's allocation/cache context; useful results still
+need actual shared model admission and canonical throughput guards.
+
+Initial CPU transcript arithmetic expected63rows instead of the actual60;
+that assertion is retained and corrected before any GPU work. A first static
+helper call incorrectly supplied five roles to a one-to-three-role/function
+contract. Its actual exit1 remains. Correct calls now bind the three executed
+images/four functions and separately verify every one of the five embedded
+images; no assertion is relaxed or shared frozen helper changed.
+
+The program is built, GPU-masked and statically verified. Its bounded keeper,
+fresh predecessor freeze, full GPU execution/replay and model gates remain
+open. [Exact program identities and assertions](../../../../../development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
