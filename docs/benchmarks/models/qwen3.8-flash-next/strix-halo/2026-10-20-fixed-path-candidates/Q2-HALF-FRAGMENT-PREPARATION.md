@@ -1,0 +1,80 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Q2-down half-wave palette delivery — R333 CPU preparation
+
+The private implementation compiles and passes six focused CPU tests with
+ASan/UBSan/LSan. It has no GPU numerical or timing result, model caller or
+normal selector. R332 remains the only admitted .157 workload. MTP stays paused.
+
+The R329 current PP2048 diagnostic charges151.556532ms/48calls to the selected
+Q2-down scaled-half kernel. Its C17 launch binds original Q2_K/type10,
+M2560/K640/BM128/BN48/BK2,512experts and256threads in wave32. The stored padded
+row is252bytes,330301440bytes for all512experts. Stored bytes and source-level
+address requests are not measured DRAM traffic, occupancy or bandwidth limits.
+
+The selected parent already builds a four-entry rounded palette per sixteen
+weights. Both half-waves reconstruct both K16 operands. The candidate lets
+each half-wave reconstruct one K16 operand and exchanges the rounded32bit
+words, following the retained wave32 WMMA duplication contract. It uses the
+parent's F32 affine/F16 rounding intrinsics and ordered K16 products. No new
+weight format, precision type, global fetch schedule, barrier or epilogue is
+introduced. Actual device bit equivalence still requires the pending GPU gate.
+
+This adapts the earlier MIT Q2 half-wave mechanism to the current scaled
+palette path. The historical packed-Q2 per-value affine and IQ2 R178 negative
+have different reconstruction contracts; neither is a current typed timing.
+The within-wave IQ2 experiment regressed0.989%/1.310%, so conversion-count
+reduction alone is explicitly insufficient evidence for promotion here.
+
+The CPU proof checks4096packed-code/palette patterns and256lane-word owners,
+and rejects three wrong peer/order maps. It proves coordinate/byte selection,
+not hardware permlane execution or FMA equivalence. The retained C17 gate and
+borrowed binding checks remain shared; no extra core policy or model forward
+is copied. The qualification fixture reuses full arrays, independent FP64,
+nonpadded/tail/unaligned cases, changed-input graphs and refusal checks.
+The new private graph gate requires exactly two distinct numerical function
+names/identities and the C17 plan's exact grid/block, before changed-input
+replays. It compiles; actual execution is pending. Rebuilding that host gate
+preserves both numerical bodies and complete ABI/resources. The first ISA
+rerun refused existing extraction directories; its failure remains, and the
+successful rerun uses separate outputs without deleting previous evidence.
+
+|Static property|Selected native|Private candidate|
+|---|---:|---:|
+|ELF-bounded instruction packets|2641|2660|
+|Function bytes|15056|15016|
+|VGPR|96|97|
+|SGPR|38|40|
+|LDS bytes|18560|18560|
+|Private bytes|0|0|
+|v_perm|64|32|
+|permlanex16|6|22|
+|WMMA packets|12|12|
+|Barrier packets, all static branches|8|8|
+
+The byte-checked disassembly covers the whole ELF function and excludes
+trailing alignment. Static packets are not dynamic counts. Source-addressed
+weight-code/affine LDS bytes per CTA halve163840/81920to81920/40960; broadcast
+and bank transactions are unmeasured. Extra exchanges/selection and register
+costs remain visible. No speedup follows from these competing static changes.
+
+All42physically retained native device bodies and complete ABI/resources are
+identical in the linked qualifier; exactly one private device function is
+added. Its kernel arguments and matrix/barrier counts retain the native
+contract. The normal numerical object is reused, not rebuilt. The new branch
+is private-macro-only and removing it recovers the exact previous source text.
+The post-main capture wrapper is reused and preserves the complete HIP fatbin;
+actual loaded-image proof remains pending. GPU-masked local preparation peaks
+84.625C, below the98C local guard. No .155GPU benchmark or second .157 job runs.
+
+- [x] Current shape/cost intake, one delivery axis and explicit prior negatives.
+- [x] Private implementation;4096palette patterns/256owners/three map refusals.
+- [x] Six normal/sanitized CPU gates, complete native-body/ABI preservation,
+  byte-bounded ISA/resource audit and identical capture-wrapper HIP bytes.
+- [ ] Fresh GPU admission after R332 closure; full arrays/FP64/graphs/tails/
+  refusals, actual images and complete alternating operator timing.
+- [ ] If useful, shared C17 ordinary-prefill model binding, actual selected
+  launches and canonical PP2048/TG128 guards across its supported envelope.
+
+No family completion, model performance, task quality or default promotion.
+[Portable preparation record](../../../../../development/validation/qwen-q2-half-fragment-preparation-2026-10-25.json).
+Evidence: `evidence/q2-ar-prefill-recovery-20261019/r333-q2-half-fragment/`.

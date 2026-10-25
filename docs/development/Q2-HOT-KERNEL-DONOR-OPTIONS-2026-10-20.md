@@ -734,6 +734,17 @@ R170; the later qualification below keeps it separate from this rejected
 raw-code transport.
 [Q2 delivery evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PAIR-LOAD.md).
 
+R333 prepares a separate current scaled-Q2 palette-fragment comparison, not
+another paired raw-code fetch. The actual R329 parent costs151.556532ms/48calls.
+Each half-wave reconstructs one K16 palette fragment and exchanges its rounded
+bits. All42parent bodies/ABI/resources stay exact; six normal/sanitizer CPU
+checks pass. Static2641->2660packets,96->97VGPR,38->40SGPR and0private expose
+the exchange/register cost despite v_perm64->32. No GPU result or model caller
+exists. Full numerical/image/operator gates await a separate window after
+R332; no future grant or normal selector. The IQ2 R178 negative and historical
+packed-Q2 per-value-FMA mechanism remain recorded as different contracts.
+[Preparation and every remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-HALF-FRAGMENT-PREPARATION.md).
+
 
 R171–R174 implement that separate P04 staging-only mechanism.2993CPU liveness
 configurations bind all retained readers/writers and disjoint reached epilogue

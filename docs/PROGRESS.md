@@ -28090,11 +28090,33 @@ stage roundtrip and both GPU-masked executable preflights pass. No new build,
 model/precision/benchmark change or reused performance observations.
 
 Plan42519ec4 is actually admitted; the same supervisor69193/start28665845 is
-verified live. The first warmup emitted eight frontiers through16K at23:46:12Z;
-none of the six walks is yet complete or finally reviewed. Retain every warm
-and slow sample. Full-context performance/AR guards, collection/hash/frozen
+verified live. At00:15:02Z both complete256K warmups pass model/per-case review0;
+the first measured normal walk emits four frontiers through8K. No measured
+walk is yet complete. Retain every warm and slow sample. Full-context
+performance/AR guards, collection/hash/frozen
 review/exact CPU replay/strong closure/release/external scans remain pending.
 HC normal promotion remains pending; broader P05 and2300PP/37AR stay open.
 Standing owner-waived-five-fds, leases=[], CPU100C, eachwalk1500s/whole10000s,
 no future grant. Do not restart this live job from an observation timeout.
 [Frozen scope and live checkpoint](development/validation/qwen-hc-register-even-model256k-plan-2026-10-25.json).
+
+## 2026-10-25 — P03 private Q2 palette-fragment preparation R333
+
+Current Q2-down costs151.556532ms/48calls in the retained R329 PP trace. R333
+prepares a half-wave K16 palette reconstruction/exchange over its exact scaled
+Q2_K M2560/K640/BM128/BN48/BK2 contract, preserving source affine/half types,
+ordered WMMA, original fetch/barrier/output paths and shared C17 bindings.
+The current native product remains physically unchanged and unselected private
+code adds no normal model caller. This is not another losing SSM retile or
+paired raw-code-fetch trial; related IQ2/old-Q2 mechanisms stay distinguished.
+
+Six focused normal/ASan/UBSan/LSan tests pass, including4096palette patterns,
+256lane-word owners and three rejecting maps. All42native bodies/ABI/resources
+remain exact in the linked qualifier. Static v_perm64->32 comes with permlane
+6->22,2641->2660packets,VGPR96->97/SGPR38->40, unchanged18560LDS/0private.
+These are explicit costs, not a speedup. The post-main capture wrapper retains
+identical HIP bytes. Masked local work peaks84.625C; no local GPU run occurs.
+Full GPU numerical/FP64/graphs/tails/actual-image/operator qualification and
+any actual model binding/PP2048TG128 qualification remain pending. R332 is the
+only active .157 job; no second admission or future grant is created.
+[Implementation, static tradeoff and open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-HALF-FRAGMENT-PREPARATION.md).

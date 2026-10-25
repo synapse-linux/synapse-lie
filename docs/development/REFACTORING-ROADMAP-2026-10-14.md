@@ -231,6 +231,20 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     20hashes/full local replay/external retirement pass; R169 pre-stage
     prefix failure preserved. This does not close the larger P03 proposal.
     [Record](validation/qwen-q2-pair-load-2026-10-21.json).
+  - [ ] P03 current scaled-Q2 half-wave palette delivery, R333:
+    - [x] Bind actual151.556532ms/48call parent and distinguish earlier
+      packed-Q2 per-value affine/IQ2 negatives.
+    - [x] Private typed implementation,4096palette/256owner/three rejecting
+      CPU maps; six normal/ASan/UBSan/LSan tests. All42native bodies/ABI exact,
+      one private body;2641->2660packets/96->97VGPR/18560LDS/0private.
+    - [x] Post-main capture keeps identical HIP bytes; private graph name/
+      identity/grid gate compiles without changing numerical bodies.
+    - [ ] Fresh GPU full-array/FP64/graph/refusal/image and complete-operator
+      timing qualification after R332, with all slow samples retained.
+    - [ ] Useful qualified shared C17 ordinary-prefill caller, actual launch,
+      canonical PP2048/TG128 guards and supported envelope/default delivery.
+    No model selector, performance claim, new GPU admission or future grant.
+    [Preparation](validation/qwen-q2-half-fragment-preparation-2026-10-25.json).
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,
     42intact parentGPUbodies and unchanged96VGPR/18560LDS/0private. Both windows

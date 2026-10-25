@@ -6,6 +6,19 @@ AUTO incremental PP1657/1559/1536/1519 at2/4/6/8K; the repeated full8K hit
 reuses8192tokens, PP N/A, total10.075to4.768s. Observed automatic sizing,
 transfer costs and different phase timers remain explicit; no kernel gain.
 
+[Balanced HC three-arm comparison](HC-THREE-ARM8K.md): R331 verifies85frontiers,
+357hashes/replay/external closure. Same-private HC PP+0.166..0.379%; complete
+candidate versus normal+0.010..0.203%, all negative pairs retained. HC remains
+private pending its supported-context envelope. The ongoing R332 covers every
+2K frontier through256K; both full warmups pass and measured ABBA is pending
+completion. [Frozen live scope](../../../../../development/validation/qwen-hc-register-even-model256k-plan-2026-10-25.json).
+
+[Private Q2 half-wave palette preparation](Q2-HALF-FRAGMENT-PREPARATION.md):
+R333 implements a separate current Q2-down reconstruction path. Six focused
+normal/sanitizer CPU checks and all42native body/ABI/resource comparisons pass.
+Extra exchanges/register costs remain explicit. No GPU result, model caller,
+default promotion or second active .157 window follows.
+
 [Completed capacity-scoped row comparison](ROW-CAPACITY-ENVELOPE-MODEL128K.md):
 R282 closes all392frontiers/133hashes, frozen review, exact CPU replay and
 external verification. Eligible10K..128K PP gains0.293%with opposing pairs;

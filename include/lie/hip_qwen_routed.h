@@ -20,6 +20,11 @@ bool lie_hip_qwen_routed_pair_load(const lie_qwen_routed_request *,
 bool lie_hip_qwen_routed_live_act(const lie_qwen_routed_request *,
                                  const lie_qwen_routed_bindings *, void *stream);
 #endif
+#if defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC
+/* Private palette/fragment qualifier; original borrowed Q2 bindings and stream. */
+bool lie_hip_qwen_routed_half_fragment(const lie_qwen_routed_request *,
+                                      const lie_qwen_routed_bindings *, void *stream);
+#endif
 #if defined(LIE_QWEN_IQ2_HALFWAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_HALFWAVE_DIAGNOSTIC
 /* Borrowed original IQ2 pair bindings/stream; no model selector or wait. */
 bool lie_hip_qwen_routed_iq2_halfwave(const lie_qwen_routed_request *,

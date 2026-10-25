@@ -2326,6 +2326,16 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 #pragma unroll
       for (int u = 0; u < kWaveRowTiles; ++u) {
         const int row = (wave_id * 16) + (u * 128) + sub_lane;
+#if defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC
+        static_assert(BM == 128 && BN == 48 && BK == 2 && kQ2 && kScaled &&
+                      !kPair && !kPacked && !kWmmaBanks &&
+                      !kPairedCodeLoad && !kLiveActStores);
+        q2_half_fragment::Decode(
+            s_codes[swizzle(row, 2 * kb + half_id)],
+            reinterpret_cast<const float*>(s_scale) +
+                2 * (((2 * kb + half_id) * BM) + row),
+            half_id, a_lo[u], a_hi[u]);
+#else
         const __half2 sb =
             kQ2 ? __float2half2_rn(0.0F)
                 : __builtin_bit_cast(__half2, s_scale[(kb * BM) + row]);
@@ -2429,6 +2439,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
         }
         __builtin_memcpy(&a_lo[u], &h[0], 32);
         __builtin_memcpy(&a_hi[u], &h[8], 32);
+#endif
       }
 #pragma unroll
       for (int j = 0; j < kTokTiles; ++j) {

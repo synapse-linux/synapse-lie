@@ -242,7 +242,7 @@
   },
   "latest_read_only_observation": {
     "run": "lie-q2-hc-register-even-model256k-20261025-r332",
-    "UTC": "2026-10-24T23:46:12Z",
+    "UTC": "2026-10-25T00:15:02Z",
     "supervisor_live": true,
     "admission": {
       "at": "2026-10-24T23:45:07.893063+00:00",
@@ -256,20 +256,36 @@
       "supervisor_start_ticks": 28665845
     },
     "kfd": [
-      "69213"
+      "69684"
     ],
     "cases": {
       "normal-warmup": {
-        "completed_frontiers": 8,
-        "last_context": 16384
+        "completed_frontiers": 128,
+        "last_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 877.3506504530087
+        }
       },
       "private-on-warmup": {
-        "completed_frontiers": 0,
-        "last_context": null
+        "completed_frontiers": 128,
+        "last_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 875.0726007570047
+        }
       },
       "normal-a": {
-        "completed_frontiers": 0,
-        "last_context": null
+        "completed_frontiers": 4,
+        "last_context": 8192
       },
       "private-on-a": {
         "completed_frontiers": 0,
@@ -285,8 +301,8 @@
       }
     },
     "temperature_C": {
-      "amdgpu/temp1_input": 52.0,
-      "k10temp/temp1_input": 78.375
+      "amdgpu/temp1_input": 60.0,
+      "k10temp/temp1_input": 83.25
     }
   },
   "performance_result_complete": false,
