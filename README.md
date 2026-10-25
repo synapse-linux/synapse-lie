@@ -11,8 +11,11 @@ and staysOFF. Every warm/slow sample remains. No normal model/default change
 or new whole-model throughput follows from this component result.
 The [BN64 shared model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL-PREPARATION.md)
 now passes C17/sanitizer/source and actual whole-image checks with all1239
-native functions preserved. A balanced normal/privateOFF/privateON model
-comparison remains pending; no alternate benchmark or normal default is added.
+native functions preserved. The [balanced model comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL8K.md)
+now verifies87frontiers/390hashes/exact replay/external retirement. All24same-
+private PP pairs regress, means-0.51..-0.69%; BN64 staysOFF. Smaller real tail
+grids and wide-before-tail context differ from the standalone timing envelope;
+the precise internal cause remains open. Selected normal R334 is unchanged.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new

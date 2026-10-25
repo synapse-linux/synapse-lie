@@ -9,6 +9,10 @@ in every measured pair and remains private/OFF. The selected R334/R335 normal
 product is unchanged; no new model token/s, AR improvement or quality result
 is claimed.
 
+Follow-up: the [actual R345 model comparison](IQ2-PAIRED-WAVE-MODEL8K.md)
+regresses in all24 same-private depth/block PP pairs. BN64 remains OFF;
+the standalone positive below is retained without widening its envelope.
+
 ## Matched complete-operator observations
 
 The same binary contains the actual retained native control and one private

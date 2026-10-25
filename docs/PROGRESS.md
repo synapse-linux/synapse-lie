@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R345 paired-wave BN64 fails original-model performance admission
+
+All24 model processes/frozen review pass,87frontiers/390hashes and exact
+unchanged CPU review replay verify. Three fresh traces check48native BN64
+versus48paired calls, all other counts/geometry/native outputs/loaded images.
+Three declared process warmups and18 measured walks cover all six arm
+permutations. Canonical PP2048/TG128/C1AR/2..8K and the retained R334 reference
+are unchanged. No sample, warm point or failed post-release tooling is erased.
+
+Same-private ON/OFF PP changes-0.692/-0.668/-0.595/-0.513%at2/4/6/8K;
+all24depth/block pairs regress. Total/normal changes-0.741/-0.568/-0.610/
+-0.539%, also24negative pairs. BN64 staysOFF, preserving its narrower synthetic
+positive without claiming a model gain. New normal means remain1671.925,
+1569.861,1545.654,1528.362PP; ordinary AR27.789..27.799. No default change.
+
+The diagnostic target83.206592->92.809149ms adds9.602557ms, closing net kernel
++8.906205ms with others-0.696352ms. Real tail grids84..354(mean209.375) differ
+from synthetic512/438 and follow the wide producer. These observations locate
+the regression and establish an envelope mismatch, not an occupancy/cache
+cause. Exact live counts are absent; the existing CPU count-readback/route
+owner can retain them in a separately bounded diagnostic without another
+GPU readback/sync. Broader P02, fixed paths and ordinary-AR targets remain open.
+
+Initial collector1 names obsolete0-profile-private-off-storage.json. Original
+checker/result/exit remain; separate corrected read-only external verification
+checks all24 planned storage snapshots and passes two empty owned process/group
+scans, KFD, model/boot/registry/receipts. Shared helper/three CPU groups reject
+16faults. No model rerun, benchmark patch, remote build or future grant.
+[All model rates, signed pairs, profile closure and preserved failure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL8K.md).
+
 ## 2026-10-25 — R344 paired-wave BN64 reaches the shared model owner
 
 The R342 exact component-positive BN64 body is now privately selectable by

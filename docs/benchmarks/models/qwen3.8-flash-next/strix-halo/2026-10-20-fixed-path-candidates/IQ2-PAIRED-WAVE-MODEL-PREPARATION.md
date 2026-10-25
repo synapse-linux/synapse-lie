@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Private paired-wave IQ2 model delivery — October 25
 
+Follow-up: [R345 model comparison is complete](IQ2-PAIRED-WAVE-MODEL8K.md).
+All24 same-private depth/block PP pairs regress; BN64 remains OFF. All87
+frontiers,390hashes, exact CPU replay and external retirement pass, with the
+initial obsolete post-release storage filename failure preserved and corrected
+separately. The text below retains the original preparation scope.
+
 R344 connects only the [R342-qualified BN64 body](IQ2-PAIRED-WAVE-RESULT.md)
 to the actual R334 shared model owner. The component's small positive result
 is retained for a model comparison. BN128 stays on the accepted native wide

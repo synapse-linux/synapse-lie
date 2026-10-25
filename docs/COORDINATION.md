@@ -1,5 +1,27 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R345 balanced model comparison closed; normal unchanged
+
+Run `lie-q2-iq2-paired-wave-model8k-20261025-r345`, frozen plan
+`d29abfba9dc93eb5f17d0cfea88dd89962377fbcabe941ce9db19d78bc1aec59`,
+finishes all24model processes and frozen review0,87frontiers/390hashes and
+byte-identical independent CPU replay. BN64 regresses all24same-private PP
+pairs and staysOFF. No model rerun or following admission is implied.
+
+Strong `cc37ca8c17e42b807a8c8dbe2fe0220d492acd628f7c86eadabce4818f4286ee`,
+release `66ae0347ad49d9c97f9ca0aa8f33773cedb7ba8d26cbedaa706d136a2b44e8c4`.
+The initial collector exits1 because the frozen external checker hardcodes an
+obsolete first-profile storage filename. Original result/source/exit remain.
+A separate corrected read-only checker passes two owned PID/start/group scans,
+KFD empty, boot/model/registry/receipts unchanged and all24 storage snapshots
+against the frozen expected source. The shared `closed_case_storage.py`
+helper rejects obsolete/missing/reordered cases and changed storage. Do not
+copy a historical case filename into a new post-release checker.
+
+Standing leases=[]/owner-waived-five-fds, with no waived-lock claim or future
+grant. Any next window still requires fresh live checks and independent
+retirement. No remote build, install, tuning, model mutation or foreign cleanup.
+
 ## 2026-10-25 — R342/R343 paired-wave components strongly closed
 
 Both independent numerical/timing windows finish with command/review/driver0,

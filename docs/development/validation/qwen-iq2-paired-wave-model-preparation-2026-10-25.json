@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.qwen-iq2-paired-wave-model-preparation.v1",
-  "status": "CPU-static-shared-model-binding-complete_GPU-model-pending",
+  "status": "preparation-complete_successor-model-comparison-closed-negative",
   "base_commit": "81783ff02e55dc56ad212f2ef3076ca051f59372",
   "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r344-iq2-paired-wave-model",
   "build_receipt_sha256": "0d9767e4fcf31f64a43c5523d9f13c77fe5525e44a3799e69e67299f24f96491",
@@ -65,10 +65,9 @@
     "profile_frontiers": 3
   },
   "remaining": [
-    "Fresh live predecessor/source gates and bounded R345 admission",
-    "Three actual launch/count/geometry/image and87frontier native input/output checks",
-    "Frozen review, exact independent CPU replay and external owned-process retirement",
-    "Assess all3contrasts at each depth; retain small useful gains before any normal admission",
-    "P01/P02/P05, ordinary AR guard and active RAM-cache current-build qualification"
-  ]
+    "No normal admission for this instance; retain narrower component positive and all model negatives",
+    "Broader P02 exact real mixed-map/producer-context diagnosis",
+    "P01/P05 and ordinary AR targets; current-build active RAM-cache qualification"
+  ],
+  "successor_record": "qwen-iq2-paired-wave-model8k-2026-10-25.json"
 }

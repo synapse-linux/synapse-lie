@@ -344,7 +344,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           Actual48new launches, other dispatches and native outputs/HSA pass.
           [Normal delivery](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-NORMAL8K.md).
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
-    - [ ] R341 paired gate/up wave ownership, separate from dead16 pruning:
+    - [x] R341/R344/R345 paired gate/up ownership instance qualified; no
+      normal promotion. This closes the instance, not broader P02:
       - [x] Selected R335 trace/caller intake: F16-input paired IQ2 prefill
         already reuses decoded weights; duplicate gate/up activation delivery
         remains. Grouped Q8_1 vector decode is a different regime and is not
@@ -360,8 +361,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         measured pairs retained. BN64 latency-0.650/-0.049%,4/6favorable per
         cohort; retain for original-model qualification. BN128+1.500/+0.789%,
         0/6per cohort; staysOFF. No model/default or whole-speed claim.
-      - [ ] Decide each useful instance separately, then qualify any model
-        integration at PP2048/TG128. Wider P02 and the R335 AR guard stay open.
+      - [x] R345 ordinary-model admission decision: BN64 staysOFF after all24
+        same-private per-depth/block PP pairs regress; all24 total/normal
+        pairs regress too. Preserve the synthetic positive in its narrower
+        envelope; no arbitrary minimum-gain veto. Wider P02/AR guard stay open.
         - [x] R344 private shared C17 BN64 selector/binding; retain accepted native
           BN128 and direct original row storage. No new precision conversion.
         - [x] Nine focused CTests including three ASan/UBSan/LSan executions,
@@ -369,16 +372,30 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           All1239 original device functions/whole images remain exact; bench,
           server and captured numerical modules match. Added BN64 body/ABI/
           resources/readonly tables match R342; no normal default change.
-        - [ ] Actual reached model launches, full output/native-count/image
-          guards and independent review/replay/retirement in the new window.
-        - [ ] One matched ordinary-model PP2048/TG128 corpus-walk screen at
+        - [x] Actual48 native/paired launches, full output/native-count/image
+          gates,390hashes, exact unchanged frozen CPU replay and external
+          owned retirement pass. Initial collector1 from obsolete storage
+          filename remains; a separate stronger checker verifies all24 cases.
+        - [x] Matched ordinary-model PP2048/TG128 corpus-walk screen at
           2K/4K/6K/8K, all warm/slow samples and separate AR guard retained.
-          Admit any useful reproducible scope; do not dismiss small gains.
-          R345 method has three fresh traces, three declared warm walks and
-          six balanced three-arm permutations;63 CPU rejection controls pass.
+          Three fresh profiles/three warm walks/six balanced three-arm
+          permutations retain87frontiers. Same-private PP-0.692/-0.668/
+          -0.595/-0.513%; total/normal-0.741/-0.568/-0.610/-0.539%.
+          Profile target+9.603ms closes net+8.906ms with other kernels-0.696ms;
+          no cache/occupancy/instruction cause established. Normal unchanged.
+      - [x] Saved-profile scope reconciliation: actual tail grids84..354,
+        mean209.375 versus standalone512/438 descriptors, plus existing wide-
+        before-tail producer context. No live-row histogram is retained.
+      [Original-model result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL8K.md).
       [Shared model preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL-PREPARATION.md).
       [Component results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md).
       [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md).
+    - [ ] P02 model-envelope diagnosis before another IQ2 variant: retain
+      exact per-expert counts/mixed descriptors from the already synchronized
+      CPU `counts_host_` path; reproduce the actual wide-before-tail envelope
+      and attribute the component/model mismatch. No extra readback/sync or
+      diagnostic speed claim. This remains separate from the closed R345
+      negative instance and must not become another blind microvariant.
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
       negative for both instances; wider P02 useful delivery remains open:
       - [x] Reconcile both saved R335 profiles with the actual C17 mixed map

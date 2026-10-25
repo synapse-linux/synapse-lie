@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-[Shared paired-wave BN64 model preparation](IQ2-PAIRED-WAVE-MODEL-PREPARATION.md):
-R344 connects the exact component through C17 phase/shape admission, preserving
-all1239 native functions and normal row storage. Nine focused CTests/three
-sanitizer runs, actual whole images and63 method rejection controls pass.
-R345 model launch/performance and normal admission remain unverified.
+[Paired-wave BN64 original-model result](IQ2-PAIRED-WAVE-MODEL8K.md):
+R345 verifies87frontiers/390hashes/exact frozen CPU replay/external retirement.
+All24same-private PP pairs regress, means-0.51..-0.69%, so BN64 staysOFF.
+The earlier component positives remain scoped to their512/438-descriptor
+fixtures; actual tails contain84..354 and follow the wide producer. The
+internal cause is not established. Normal R334 remains unchanged.
 
 [Paired-wave IQ2 qualification](IQ2-PAIRED-WAVE-RESULT.md): R342/R343 complete
 all arrays/FP64/graphs/images, exact independent replay,28hashes each and external
