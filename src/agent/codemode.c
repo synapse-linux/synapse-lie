@@ -149,7 +149,12 @@ json_object *la_codemode_catalog(la_codemode *c, la_error *e) {
   json_object *schema = la_json(schema_json,sizeof(schema_json)-1,e);
   if (!schema) { json_object_put(fn); json_object_put(item); json_object_put(a); return NULL; }
   json_object_object_add(fn,"name",json_object_new_string("codemode"));
-  json_object_object_add(fn,"description",json_object_new_string("Run bounded JavaScript in QuickJS. Use await tools.NAME({arguments}), ALL_TOOLS, text(value), and return. Every nested call requires the same C authorization. No Node APIs. Do not retry uncertain effects."));
+  json_object_object_add(fn,"description",json_object_new_string(
+    "Run bounded JavaScript in QuickJS. Use await tools.NAME({arguments}), ALL_TOOLS, text(value), and return. "
+    "Nested reads return only when the program executes: never guess file contents when writing the program. "
+    "For a content-dependent edit, return the read result first or derive the edit from its actual content in JavaScript. "
+    "Before apply_patch, check that old_text occurs exactly once in that content; otherwise return the read result without patching. "
+    "Every nested call requires the same C authorization. No Node APIs. Do not retry uncertain effects."));
   json_object_object_add(fn,"parameters",schema); json_object_object_add(item,"type",json_object_new_string("function"));
   json_object_object_add(item,"function",fn); json_object_array_add(a,item); return a;
 }

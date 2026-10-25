@@ -94,6 +94,13 @@ and description, including native result fields. Nested calls return each tool's
 own JSON; the outer codemode `ok/value` envelope does not wrap native results.
 This explicit catalog still contributes to the normal context budget.
 
+Read file contents before constructing a content-dependent patch. A read inside
+the generated program happens at execution time: either return its result to
+the model first or derive the edit from the actual content in JavaScript. Check
+that `old_text` occurs exactly once before calling `apply_patch`; if the structure
+is unexpected, return the read result without attempting a guessed patch. The
+C precondition and unique-match checks remain authoritative.
+
 Pass its absolute path with `lie-agent new --codemode /absolute/codemode.json`
 or `lie-agent run --codemode /absolute/codemode.json`, together with the selected
 backend/model options. A saved session retains the profile path. The component
