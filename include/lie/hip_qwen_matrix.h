@@ -23,6 +23,11 @@ bool lie_hip_qwen_hc_down_half_stage_f16(const void *,const void *,float *,
 bool lie_hip_qwen_hc_down_silu_half(const lie_qwen_hc_down_chain_bindings *,
     void *stream);
 #endif
+#if defined(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC
+/* Private: the caller proves no activated-F32 reader; half remains exact. */
+bool lie_hip_qwen_hc_down_half_only(const lie_qwen_hc_down_chain_bindings *,
+                                  void *stream);
+#endif
 #if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
 /* Same complete HC-down/SiLU/half operator; final shared stage has no reuse. */
 bool lie_hip_qwen_hc_down_silu_half_retired(

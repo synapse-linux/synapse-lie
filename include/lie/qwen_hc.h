@@ -127,6 +127,16 @@ bool lie_qwen_hc_down_half_only_eligible(const lie_qwen_hc_projection_request *,
  bool ordinary_prefill,lie_qwen_hc_epilogue_kind consumer,
  bool activated_f32_observed);
 
+/* Private model-composition scope. Only the direct single-session owner may
+ * supply batched=false. Original batch paths keep the NULL/default scope. */
+typedef struct {
+ uint32_t prefix,rows,capacity;
+ bool prefill,mtp,speculative,batched,vision,steering,observed;
+} lie_qwen_hc_half_only_scope;
+bool lie_qwen_hc_half_only_model_eligible(
+ const lie_qwen_hc_projection_request *,lie_qwen_hc_epilogue_kind,
+ const lie_qwen_hc_half_only_scope *);
+
 #ifdef __cplusplus
 }
 #endif

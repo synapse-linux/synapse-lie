@@ -1760,3 +1760,8 @@ passes complete GPU output/FP64/graph/image checks while preserving original
 arithmetic and the existing half output. It omits only unobserved F32 stores.
 Mean component latency improves0.923%, with an order-dependent sign. Actual
 model composition and admission remain pending; the normal product is unchanged.
+
+The [private HC model route](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-HALF-ONLY-MODEL-PREPARATION.md)
+now shares its exact numerical entry across the model and component qualifier.
+Both clients build with a default-OFF C17 observer/consumer gate. Original-model
+launch and performance acceptance remain pending; the selected product stays.

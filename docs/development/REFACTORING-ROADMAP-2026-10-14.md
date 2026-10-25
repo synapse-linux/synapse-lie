@@ -793,6 +793,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         closure pass. Mean latency-0.923094%,8/12pairs favorable, with order
         strata-2.079071/+0.241173%; retain all pairs and positive signal.
         [Complete result](validation/qwen-hc-down-half-only-component-2026-10-25.json).
+      - [x] R370 shared private caller/C17phase-context-observer consumer gate
+        and bench/server/captured build: seven focused checks with sanitizers,
+        1069349model cases and327775consumer cases per mode. Default generated
+        source exact to R361; all1240native device bodies/ABI/resources and
+        other whole images exact, one R369-identical entry added. New two C17
+        functions isolated; selected native policy objects stay intact after
+        retaining an initially rejected different-optimization attempt.
+        Private override defaultsOFF; no model launch/rate admission yet.
+        [Preparation](validation/qwen-hc-half-only-model-preparation-2026-10-25.json).
       - [ ] Qualify useful actual shared producer/half-consumer composition,
         observer/trace/MTP/batch/Vision/steering fallbacks and canonical model
         PP2048/TG128. Order-sensitive component means no automatic promotion.

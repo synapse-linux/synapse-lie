@@ -319,6 +319,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # R325/R331/R332 exact register-even delivery. One shared source owner;
       # runtime target definitions and C17 phase/context/shape guards select it.
       list(APPEND manifests qwen-hc-moe-register-even-candidate-edits.json)
+      if(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC)
+        list(APPEND manifests qwen-hc-down-half-only-candidate-edits.json)
+      endif()
       if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
         message(FATAL_ERROR "Select only one diagnostic indexer instance")
       endif()

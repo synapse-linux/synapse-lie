@@ -121,4 +121,7 @@ extern "C" bool lie_hip_qwen_hc_down_silu_half(
   return hipGetLastError()==hipSuccess;
 }
 #endif
+#if defined(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC
+#include "hc_down_half_only.hpp"
+#endif
 #endif  // !LIE_QWEN_HC_DOWN_TEMPLATE_ONLY

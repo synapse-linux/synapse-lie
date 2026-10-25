@@ -268,3 +268,12 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/hc_moe_register_even_map.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-hc-moe-register-even-candidate-edits.json)
+
+# Private publication instance shares one body between model and qualifier.
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  kernels/hip/qwen_flash/hc_down_half_only.hpp)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  adapters/gufo-state/qwen-hc-down-half-only-candidate-edits.json
+  third_party/gufo/qwen-hc-down-half-only.json)
+
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_hc_half_only.c)

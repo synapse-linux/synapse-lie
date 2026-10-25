@@ -28963,3 +28963,18 @@ promotion or a model PP/TG claim. Shared actual producer/half-consumer and
 observer fallback/model acceptance remain. No new precision conversion,
 model inference/default change, waived-lock claim or future grant. Normal
 R361stays selected and MTPpaused. [Full results](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-HALF-ONLY-COMPONENT.md).
+
+## 2026-10-25 — R370 private shared HC publication model route built
+
+Seven focused checks and ASan/UBSan/LSan pass. C17 checks1,069,349model scopes
+and327,775consumer cases per mode. Bench/server use one default-OFF caller,
+explicit phase/context/observer/half-consumer selection and sticky enqueue.
+Normal generated source matches R361; all1240native device bodies/ABI/resources
+and other whole images remain exact, with one R369-identical candidate added.
+Initial different-optimization C17 object replacement was rejected before link;
+only two new functions are isolated in qwen_hc_half_only.c. Selected native
+policy objects remain untouched. GPU-masked private builds/help pass; local
+CPU build peak77.625C, host source tests92.375C. Actual model launch, matched
+PP2048/TG128, consumer/AR guard and normal admission remain pending. No new
+precision change, active GPU job, family closure or MTP optimization resumption.
+[Preparation](development/validation/qwen-hc-half-only-model-preparation-2026-10-25.json).

@@ -17,6 +17,7 @@ foreach(mode IN ITEMS normal sanitized)
     endif()
     set(target hc_half_only_${kind}_${mode})
     add_executable(${target} "${source}" "${LIE_ROOT}/src/models/qwen_hc.c"
+      "${LIE_ROOT}/src/models/qwen_hc_half_only.c"
       "${LIE_ROOT}/src/models/qwen_hc_state.c" "${LIE_ROOT}/src/models/qwen_token_ops.c")
     target_include_directories(${target} PRIVATE "${LIE_ROOT}/include")
     target_compile_options(${target} PRIVATE -UNDEBUG -O2 -Wall -Wextra -Werror)
