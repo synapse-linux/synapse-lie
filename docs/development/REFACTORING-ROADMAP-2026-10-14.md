@@ -802,6 +802,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         retaining an initially rejected different-optimization attempt.
         Private override defaultsOFF; no model launch/rate admission yet.
         [Preparation](validation/qwen-hc-half-only-model-preparation-2026-10-25.json).
+      - [x] R372CPU-only artifact recovery after the local build directory
+        was found empty: exact R361captured reference restored; complete
+        provider/core/bench/server build, strict C17/C++20reset and sanitizer
+        checks. Isolate extra experimental template parameters from the generic
+        native ABI: all1240native bodies/ABI/resources and three existing
+        isolated variants are exact. R371draft withdrawn before admission;
+        rebuilt client throughput and the half-only comparison remain open.
+        [Recovery](validation/qwen-clean-build-recovery-2026-10-25.json).
       - [ ] Qualify useful actual shared producer/half-consumer composition,
         observer/trace/MTP/batch/Vision/steering fallbacks and canonical model
         PP2048/TG128. Order-sensitive component means no automatic promotion.

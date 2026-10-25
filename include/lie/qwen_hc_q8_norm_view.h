@@ -49,7 +49,12 @@ static inline bool lie_qwen_hqv_valid(const lie_qwen_hqv_binding *b) {
  * pointer equality alone never permits reading an omitted F32 buffer. */
 typedef struct { lie_qwen_hqv_binding binding; bool live,failed; } lie_qwen_hqv_ticket;
 static inline void lie_qwen_hqv_clear(lie_qwen_hqv_ticket *t) {
-    if (t) *t=(lie_qwen_hqv_ticket){0};
+    if (!t) return;
+#ifdef __cplusplus
+    *t = {};
+#else
+    *t = (lie_qwen_hqv_ticket){0};
+#endif
 }
 static inline void lie_qwen_hqv_fail(lie_qwen_hqv_ticket *t) {
     lie_qwen_hqv_clear(t); if (t) t->failed=true;

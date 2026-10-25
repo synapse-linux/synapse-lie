@@ -1,0 +1,76 @@
+{
+  "schema": "synapse-lie.qwen-clean-build-recovery.v1",
+  "date": "2026-10-25",
+  "CPU_block_complete": true,
+  "GPU_used": false,
+  "original_model_run": false,
+  "performance_assessed": false,
+  "normal_default_algorithm_changed": false,
+  "qualified_R361_captured_reference_recovered_SHA256_exact": {
+    "passed": true,
+    "GPU_used": false,
+    "source_host": "192.168.5.157",
+    "source_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-q8-register-even-normal8k-20261025-r362/qwen-candidate",
+    "local_path": "build/references/R361/synapse-lie-bench-captured",
+    "sha256": "4822c2511b2b94a1c4a8a1eadc89f621f56ffe0911d9762d1b8672fee43d3e35",
+    "bytes": 54652184,
+    "matches_R361_qualified_captured_reference": true,
+    "source_readonly": true,
+    "native_uncaptured_bench_and_server_not_recovered": true
+  },
+  "full_CMake_build_without_historical_object_chain": true,
+  "C17_CXX20_initialization_fix": true,
+  "native_routed_template_ABI_isolated_from_extra_experiment_parameters": true,
+  "initial_unqualified_clean_build_function_mismatches": 15,
+  "native_functions_after_fix": 1240,
+  "all_native_bodies_ABI_resources_exact": true,
+  "shared_bench_server_captured_images": true,
+  "focused_CTests": 3,
+  "C17_and_CXX20_ASan_UBSan_LSan": true,
+  "isolated_variant_body_ABI_resource_comparisons": 3,
+  "peak_local_CPU_C": 93.0,
+  "earlier_failures_preserved": true,
+  "unrecovered_historical_1570_and_uncaptured_R361_not_claimed_restored": true,
+  "products": {
+    "bench": {
+      "path": "build/q2-product-recovery-r372/synapse-lie-bench",
+      "sha256": "c30222cfd3f383a037c26f58d903518d17b45e1f1bcc78949ce0e9267dedcfa8"
+    },
+    "server": {
+      "path": "build/q2-product-recovery-r372/synapse-lie-server",
+      "sha256": "2f98d47c6c9ea7767afcae374454fd1a53bcbc7d53211f68f7ce0ccdb4388e2b"
+    },
+    "bench-captured": {
+      "path": "build/q2-product-recovery-r372/synapse-lie-bench-captured",
+      "sha256": "5afedfea26269b222ccced2e5e53f1766c3359e54a19baf6fa3306f8aa601785"
+    }
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/routed.hpp": "db392f13a7324b63c3fd106bf2be56cc995c9ca913201a095cef286cdd82b0ac",
+    "include/lie/qwen_hc_q8_norm_view.h": "70699efcede894a88ed70ed47a31b4a3a7d0b06d5d8bfeec2d2f1faace1b489d",
+    "CMakeLists.txt": "4a796a01f65af3621fd025dd85bf84725234ad2c6419b26e8efea1f3836d1257",
+    "tests/test_qwen_hqv_clear.c": "1130e7b2229e225477d3ed4921975fa8e654e3482c04035bfd507ce6cb03234d",
+    "tests/test_qwen_hqv_cpp.cpp": "77d6ecd03c12a2e5bb1acc5d41d3d12a2958e3266d045388be5916ee6acbf67f"
+  },
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r372-build-recovery",
+  "receipts": {
+    "reference-recovery.json": "c23c520318fbbc9fed43832105d97a4fa232b942a6aaf830684567e1f5e534fa",
+    "product-receipt.json": "af9bcf02fc46d251ba54ed87f70f73ad3dbb142c66d757ff64ec8950c9c0ed2c",
+    "normal-source-recovery.json": "c7d801cecd3286ecc3a4cc10b0445e80058e63a443601ebfb7c44a2cc3b4216f",
+    "module-native-abi-audit.json": "316b155b3e4c16fb68e19bfcfd6ce1dcef8fc852bc308621334c90e51173c8eb",
+    "sanitizer-result.json": "2299d0e408d04aa00576badddab403ba1a3972ed9e71899c74daa31ff2766d34",
+    "isolated-template-checks.json": "05e9bfdd4bf0a60392ebbdd650fc7d413d5916ebd1a6fc186e7db1ca76d2ad1a",
+    "numeric-sections-recovery-audit.json": "e15f467e6d5879726e8d33140e69c5e04bfade83241741de5716e6d072a49ae2",
+    "strict-final-CTest.log": "044809bde6f91ddc5deb103a4e6b0448e26874f37086ca8a2924816609115889"
+  },
+  "R371_status": "Draft withdrawn before admission: local products disappeared; no R371 GPU work. A new plan must bind recovered artifacts and baseline effects.",
+  "next": "Build private HC half-only candidate over this complete normal build; verify its sole extra numerical body before a fresh matched original-weight comparison.",
+  "targets_remain_open": {
+    "prefill_tok_s": 2300,
+    "ordinary_AR_tok_s": 37
+  },
+  "MTP": "Optimization paused; existing source composition preserved.",
+  "new_full_images_bind_compiler_unit_ID_tables_not_old_module_hashes": true,
+  "all_33_numerical_code_constant_descriptor_and_BSS_sections_exact": true,
+  "only_dynamic_symbol_name_changes_are_compiler_unit_IDs": true
+}

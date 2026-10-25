@@ -12,6 +12,13 @@ MTPoptimization stays paused; cache256K/serving/concurrency/task-quality and
 broader2300PP/37AR gates remain open. Earlier checkpoint paragraphs retain
 their original source/products and decisions; they are not current selection.
 
+[R372 clean-build recovery](docs/development/validation/qwen-clean-build-recovery-2026-10-25.json)
+restores the exact qualified captured reference at
+`build/references/R361/synapse-lie-bench-captured`. The complete replacement
+bench/server build at `build/q2-product-recovery-r372` preserves all1240native
+device bodies/ABI/resources; its model throughput has not yet been measured.
+No performance result above is reassigned to that rebuilt artifact.
+
 The [private paired-wave IQ2 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md)
 shares gate/up activation fragments in four waves, preserving the original
 arithmetic and barrier/global-store policy. [Complete component qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md)

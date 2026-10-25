@@ -986,7 +986,11 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 // SPDX-License-Identifier: MIT
 // Official-Gufo-derived fixed geometry; original arithmetic unchanged.
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false, bool kHalfWaveDecode = false>
+         bool kPacked = false, bool kScaled = false
+#if defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+         , bool kHalfWaveDecode = false
+#endif
+         >
 __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -998,6 +1002,11 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
     const float* __restrict__ swiglu_gate, float* __restrict__ out,
     __half* __restrict__ out_half, std::size_t input_m, std::size_t input_k,
     const void* __restrict__ w_up) {
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+  // Keep the qualified generic entry's ABI. Extra experiment parameters
+  // belong to isolated instances, including the admitted direct-commit body.
+  constexpr bool kHalfWaveDecode = false;
+#endif
   static_assert(kType == WeightType::kIQ2_XXS && kPair && !kPacked && !kScaled);
   static_assert(BM == 128 && (BN == 64 || BN == 128) && BK == 2);
   static_assert(!kHalfWaveDecode || BN == 128);
@@ -1865,8 +1874,11 @@ __global__ void RoutedScatterKernel(const std::int32_t* __restrict__ ids,
 // Existing F32 specializations remain available as literal controls.
 
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false,
-         bool kPairedCodeLoad = false, bool kLiveActStores = false>
+         bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false
+#if defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+         , bool kPairedCodeLoad = false, bool kLiveActStores = false
+#endif
+         >
 __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -1878,6 +1890,10 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     const float* __restrict__ swiglu_gate, float* __restrict__ out,
     __half* __restrict__ out_half, std::size_t m, std::size_t k,
     const void* __restrict__ w_up) {
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+  constexpr bool kPairedCodeLoad = false;
+  constexpr bool kLiveActStores = false;
+#endif
   static_assert(BM == 128 || BM == 256, "eight waves, 16-row tiles");
   static_assert(!kPair || BM == 128);
   static_assert(BN % 16 == 0 && BN / 16 <= 8);

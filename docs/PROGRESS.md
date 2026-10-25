@@ -1,5 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R372 complete build recovery and qualified native ABI
+
+The exact R361captured reference is recovered read-only from its qualified
+remote run and SHA256-verified. A complete local CMake provider/core/bench/server
+build replaces the missing chain of old object directories. Preserved MTP
+source-composition options reproduce the prior executor source; MTP tests
+remain paused. GPU visibility is masked throughout; peak local CPU93C.
+
+Fresh compilation exposes a nonstandard C compound literal in a shared header.
+Use standard C++20value initialization there, retaining C17initialization and
+the same clear/failure contract. Three focused CTests and C17/C++20
+ASan/UBSan/LSan checks pass. The first complete GPU-code audit also rejects
+15changed entries caused by added inactive experimental template parameters.
+Keep those parameters in the existing isolated-template mode; preserve the
+generic entry's qualified ABI without duplicating the numerical body.
+The repeated audit now verifies all1240native device bodies/ABI/resources
+exactly against R361for bench/server/captured clients. All33rebuilt images are
+shared by those clients. Executable/data/constants/descriptors/BSS sections
+are exact; compiler-unit symbol identities change, so full images have new
+hashes and must be bound explicitly in a fresh loaded-image check.
+Three existing isolated variants retain exact bodies/ABI/resources too.
+
+The source-count failure, strict C++build failure, first ISA rejection and
+post-main bridge hash rejection remain recorded. Recovering the bridge from
+its original owned Git snapshot reproduces its exact qualified object SHA;
+no new observer is inserted into PP/TG. R371was never frozen/admitted and is
+withdrawn; a fresh comparison must bind the recovered/rebuilt artifacts and
+separate baseline/code-generation effects from HC publication effects.
+No model inference, throughput result, normal algorithm change, deployment
+or wider roadmap closure is claimed.
+[Recovery identities, gates and remaining measurement](development/validation/qwen-clean-build-recovery-2026-10-25.json).
+
 ## 2026-10-25 — Obsolete build and evidence archives removed
 
 Owner-requested cleanup removes 279 generated archives (11,700,196,353 file
