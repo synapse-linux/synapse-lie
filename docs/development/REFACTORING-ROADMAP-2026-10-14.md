@@ -208,6 +208,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     qualified result may reach the shared ordinary-AR lifetime/caller and
     PP2048/TG128 gate. Native prefill/MTP stay; broader P01remains open.
     [Preparation](validation/qwen-q8-input-planar-preparation-2026-10-25.json).
+    - [x] R365qualifier build and CPU protocol: actual current64-thread control,
+      two linked numerical images, five CTests with ASan/UBSan/LSan;1014C17
+      graph refusals per normal/sanitized test. Complete108record CPU archive,
+      103output pairs/76FP64witnesses and242rejecting reader controls pass.
+      Actual GPU graphs will bind14nodes/49arguments/9edges including timing;
+      3rotating matrices,168timed full arrays and separate pack cost planned.
+      No GPU run, numerical/timing acceptance, model caller or family closure.
+      [Qualifier](validation/qwen-q8-input-planar-qualifier-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.
   Exact11cases/22arrays/44FP64/threegraphs and21hashes/CPUreplay/external pass;

@@ -28873,3 +28873,24 @@ operator qualification are next. Useful results alone may reach the shared
 ordinary-AR model caller. Native prefill/MTP stay; broader P01/P05 and targets
 remain open. GPU-masked CPU build peaks77.000/84.500/79.375C; no .157 run.
 [Preparation and exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-PREPARATION.md).
+
+
+## 2026-10-25 — R365 current Q8 planar qualifier built; GPU gate remains
+
+The current64-thread control and private planar consumer are linked with the
+exact audited vector image and original selected pack image. Actual diagnostic
+and timing graph contracts cover14nodes/49pointers/9edges, including three
+distinct matrices per shape and168timed full-array checks. Complete108record
+archive retains full encoded weights, inputs, code/scale mirrors and103output
+pairs;76independent FP64 witnesses and changed activation replay are required.
+Packing is measured separately from steady state, not hidden as free setup.
+
+All five focused CTests pass: normal/ASan/UBSan/LSan C17bindings and graphs
+(1014graph refusals each), plus full CPU synthetic archive and242reader fault
+controls. Equal wrong results, every graph argument, malformed headers, missing
+closure, bad timing and wrong loaded images fail. Existing exact/FP64 helper
+ASTs are unchanged. Initial link/interpreter/fixture-storage/image-selector
+errors remain; no dependency installation or relaxed numerical gate. Final
+method peak75.75C, GPU masked. No .157 scope frozen or GPU numerical result,
+performance, model mirror/caller/default change. R361remains selected; P01/P05
+and targets stay open. [Protocol and precise remaining boundary](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-QUALIFIER.md).
