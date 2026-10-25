@@ -53,8 +53,13 @@ exact, with one R352-identical producer added.
 now passes26frontiers/148hashes, exact CPU replay and external retirement.
 PP1671.164to1682.429at2K(+0.674%) and1529.532to1539.621at8K(+0.660%);
 all8adjacent PP pairs improve. Keep the positive prefill instance and every
-small negative AR guard(-0.022..-0.165%depth means); normal default stays native
-pending balanced guard/context/default-delivery gates. Broader targets stay open.
+small negative AR guard(-0.022..-0.165%depth means).
+[R355balanced normal/OFF/ON discriminator](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-THREE-ARM8K.md)
+now completes85frontiers/357hashes/exact replay/external retirement. All24
+same-private and24total PP pairs improve; total means+0.532..0.627%. The
+earlier uniform ARnegative sign does not reproduce in balanced order; mixed
+signed guards remain. Keep the prefill instance and proceed to supported-
+context/default delivery; normal R334and broader targets remain unchanged.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new

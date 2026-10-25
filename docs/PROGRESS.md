@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R355 balanced HC Q8 discriminator repeats all prefill gains
+
+Saved normal R334, private-OFF and same-private-ON, canonical PP2048/TG128/C1AR
+2K..8K. Three declared warmups and all six permutations give18measured walks;
+one private-OFFlaunch profile is diagnostic. All85frontiers/357hashes, exact
+unchanged CPU replay and independent external retirement pass. Source/physical
+prefixes/native outputs and full loaded-image checks remain exact; no new build,
+precision, benchmark algorithm or normal-default change.
+
+Same-private PP+0.601/+0.689/+0.573/+0.481%at2/4/6/8K; complete ON/normal
++0.590/+0.627/+0.532/+0.615%. All24same-private and24complete within-block
+PPpairs are favorable. Artifact-only OFF/normalPP has mixed signs. Retain the
+small measured prefill instance. The prior uniform negative AR sign does not
+reproduce: same-private means-0.0219..+0.1013%,13positive/11negative blocks;
+complete-0.0253..+0.0487%,11positive/13negative. R354/R335values stay retained;
+no causal ARgain/zero-cost guarantee or sole CPU/resource cause is claimed.
+
+Stop repeating this short sign discriminator; supported-context qualification
+through256K and normal delivery are next. All native source/binaries remain
+unchanged while independent R356compiler probes run locally GPU-masked. No
+owned GPU job/window remains; no lock/foreign-cleanup/future-grant claim.
+[All84unprofiled samples and72contrasts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-THREE-ARM8K.md).
+
 ## 2026-10-25 — R356 prices the wider-K SSM compiler resource constraint
 
 Selected BM256/BN128/BK2decoded panels need49152LDSbytes; plain BK4needs98304.

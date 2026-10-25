@@ -1,5 +1,45 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R355 complete release, collection and exact independent replay
+
+All22commands and frozen review/driver exit0;85frontiers/357artifact hashes,
+exact unchanged CPU replay and external keeper pass. Two scans find all owned
+PID/start/groups absent, KFD empty, original boot/model/source unchanged and
+exact release tail. No owned GPU job/window remains. Direct bench ports=[];
+no unassigned-port check or held/released/reacquired waived-lock claim.
+
+Strong `648130ccf5738786c6c71c446a43b64cfb4a38d13abcf8b1a1d87b05f68c77fd`;
+release `47fe4e666d519a97020fb7e5df40b42fca2e20e276312dec786e20adcc914fe3`
+at2026-10-25T10:28:48.892712Z. Normal R334unchanged. Standing waived leases[]/
+owner-waived-five-fds and no future grant remain. Independent local GPU-masked
+R356compiler probe does not change any frozen R355source/binary/command.
+The positive prefill instance proceeds to supported-context qualification;
+any next GPU window needs fresh live admission, not this receipt as a grant.
+[Result](development/validation/qwen-hc-q8-three-arm8k-2026-10-25.json).
+
+## 2026-10-25 — R355 balanced HC Q8 guard discriminator frozen
+
+Run `lie-q2-hc-q8-three-arm8k-20261025-r355`, plan
+`2b1ee1bd3c8ae9fc1faef8159cef9a12f8fb3d9ed817f1645ea2f0d4674227ad`,
+uses saved normal R334 and private R353binaries. Normal/native, private-OFF and
+same-private-ON are separate arms. Three marked warmups precede all six
+permutations,18measured walks/72frontiers; one private-OFF2K/TG1profile is
+diagnostic only. Canonical PP2048/TG128/C1AR/chunk2048/capacity262273/YaRN2/
+RAM0/liveOFF/SSD0/noMTP stays. Reuse R354OFF/ON launch evidence only, not its
+timing samples. Every new prefix/output/loaded image is checked independently.
+
+All63CPU refusals, actual receiver/two masked preflights, contrast-decomposition
+fixtures and13AST-identical protected keeper functions pass. Fresh read-only
+predecessor is R354strong/release, KFD empty, unchanged boot/model/source and
+release tail. Runtime repeats live gates before stage; this record alone is
+not admission. Each command240s, whole6000s, CPU100C; stop first failure.
+Strong owned retirement, collection/hash/independent review/replay, release
+and independent external scans remain mandatory. Standing waived leases[]/
+owner-waived-five-fds; no lock claim, build/install/tuning/model mutation/
+foreign cleanup, unassigned port-availability claim or future grant. Normal
+R334unchanged; retain all small signed PP/AR samples without a fitted cutoff.
+[Exact scope](development/validation/qwen-hc-q8-three-arm8k-plan-2026-10-25.json).
+
 ## 2026-10-25 — R354 fully closed, collected and independently replayed
 
 All eight original-model commands, frozen review and driver exit0. All148

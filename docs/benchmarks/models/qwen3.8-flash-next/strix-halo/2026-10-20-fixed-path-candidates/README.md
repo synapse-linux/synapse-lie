@@ -11,6 +11,10 @@ C17/sanitizer/source and full static native/image checks in all three clients.
 148hashes/exact replay/external retirement: PP+0.408..0.674%,8/8positive pairs.
 Small AR guards remain explicit; keep the prefill instance for balanced guard/
 context/default-delivery gates. Normal product remains unchanged.
+[R355balanced discriminator](HC-Q8-THREE-ARM8K.md) now verifies85frontiers,
+357hashes/exact replay/external retirement. All24same-private and24complete
+PP pairs improve. ARmixed signs do not reproduce the prior uniform negative
+delivery sign; retain every guard and qualify context/default next.
 
 [Paired-wave BN64 original-model result](IQ2-PAIRED-WAVE-MODEL8K.md):
 R345 verifies87frontiers/390hashes/exact frozen CPU replay/external retirement.

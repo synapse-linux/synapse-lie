@@ -60,9 +60,9 @@ Simply increasing BK in the selected full decoded layout is not compiler-
 admitted. This is a design constraint, not a performance veto on the wider-K
 algorithm or proof that the previous negative instances exhausted P01.
 
-The running R355original-model comparison retains its exact frozen sources,
-binaries, commands and reviewer. No product default or measured PP/AR changes
-follow from R356. Hardware/actual-SSM numerical/performance gates, broader
+R355, which ran independently during these compilations, retains its exact
+frozen sources, binaries, commands and reviewer. No product default or measured
+PP/AR changes follow from R356. Hardware/actual-SSM numerical/performance gates, broader
 P01/P05 and2300PP/37AR remain open.
 
 [Source, exact commands/metadata/diagnostics and limits](../../../../../development/validation/qwen-ssm-LDS-compiler-envelope-2026-10-25.json).

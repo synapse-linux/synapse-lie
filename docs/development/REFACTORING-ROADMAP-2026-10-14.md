@@ -665,17 +665,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         retirement. PP+0.408..0.674%,8/8adjacent pairs positive. All24unprofiled
         samples retained, including eight warmup frontiers. Source/readers and
         native output IDs exact; every other PP/decode dispatch unchanged.
-      - [ ] Balanced ordinary-AR guard diagnosis:7/8adjacent AR pairs negative,
-        depth means-0.022..-0.165%, despite unchanged decode bodies/counts.
-        Keep the positive prefill instance; no arbitrary microgain veto or
-        unfounded zero-regression/causal-decode claim. Earlier R335guard retained.
-      - [ ] Supported-context envelope and normal-default delivery after guards;
-        normal R334unchanged. Broader P01/P05/current-cache256K stay open.
+      - [x] R355balanced ordinary-AR discriminator:85frontiers,357hashes,
+        exact frozen replay/external retirement; all six arm permutations.
+        Same-private PP+0.481..0.689%,24/24blocks; complete ON/normalPP
+        +0.532..0.627%,24/24blocks. Earlier uniform ARnegative sign does not
+        reproduce: same-private means-0.0219..+0.1013%,13positive/11negative
+        blocks; total means-0.0253..+0.0487%,11positive/13negative. Keep every
+        R354/R335guard; no causal ARgain/zero-cost guarantee or fitted cutoff.
+      - [ ] Supported-context envelope through256K and normal-default delivery;
+        retain ARguards there, stop repeating the same short discriminator.
+        Normal R334unchanged; broader P01/P05/current-cache256K stay open.
       [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
       [Complete qualifier](validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
       [Complete component result](validation/qwen-hc-q8-register-even-component-2026-10-25.json).
       [Shared model preparation](validation/qwen-hc-q8-register-even-model-preparation-2026-10-25.json).
       [Actual model result](validation/qwen-hc-q8-register-even-model8k-2026-10-25.json).
+      [Balanced discriminator](validation/qwen-hc-q8-three-arm8k-2026-10-25.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
       in registers; odd streams keep LDS. Seven focused CPU tests pass including
