@@ -9,16 +9,19 @@ transfer costs and different phase timers remain explicit; no kernel gain.
 [Balanced HC three-arm comparison](HC-THREE-ARM8K.md): R331 verifies85frontiers,
 357hashes/replay/external closure. Same-private HC PP+0.166..0.379%; complete
 candidate versus normal+0.010..0.203%, all negative pairs retained. HC remains
-private pending its supported-context envelope. The ongoing R332 covers every
-2K frontier through256K; both full warmups pass and measured ABBA is pending
-completion. [Frozen live scope](../../../../../development/validation/qwen-hc-register-even-model256k-plan-2026-10-25.json).
+private pending normal delivery. [R332 through256K](HC-REGISTER-EVEN-MODEL256K.md)
+completes768frontiers/114hashes/exact replay/external closure. Full-curve PP
+1356.167to1358.255(+0.154%);117positive/11negative depth means and the opposed
+process-pair signs remain. These depths are not independent repetitions.
+Normal context gating and actual default delivery remain pending.
+[Closed scope](../../../../../development/validation/qwen-hc-register-even-model256k-plan-2026-10-25.json).
 
 [Private Q2 half-wave palette preparation](Q2-HALF-FRAGMENT-PREPARATION.md):
 R333 implements a separate current Q2-down reconstruction path. Six focused
 normal/sanitizer CPU checks and all42native body/ABI/resource comparisons pass.
 The independent array/FP64/image/function reviewer also rejects47CPU injected
 defects. Extra exchanges/register costs remain explicit. No GPU result, model
-caller, default promotion or second active .157 window follows.
+caller or default promotion follows; R332 is now closed and R333 is not admitted.
 
 [Completed capacity-scoped row comparison](ROW-CAPACITY-ENVELOPE-MODEL128K.md):
 R282 closes all392frontiers/133hashes, frozen review, exact CPU replay and

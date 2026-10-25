@@ -3,7 +3,8 @@
 
 The private implementation compiles and passes six focused CPU tests with
 ASan/UBSan/LSan. It has no GPU numerical or timing result, model caller or
-normal selector. R332 remains the only admitted .157 workload. MTP stays paused.
+normal selector. R332 has now completed and released; this private Q2 window
+is not yet frozen or admitted. MTP stays paused.
 
 The R329 current PP2048 diagnostic charges151.556532ms/48calls to the selected
 Q2-down scaled-half kernel. Its C17 launch binds original Q2_K/type10,

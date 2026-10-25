@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.hc-register-even-model256k-plan.v1",
-  "state": "admitted-running",
+  "state": "closed-verified",
   "run": "lie-q2-hc-register-even-model256k-20261025-r332",
   "plan_sha256": "42519ec42bd5886462f803aa97bf8b1da3673e1f3927dc2122044992ded86edc",
   "source_commit": "7ec453f6735574515a4bbd19d3b982e8dc1c124d",
@@ -242,8 +242,8 @@
   },
   "latest_read_only_observation": {
     "run": "lie-q2-hc-register-even-model256k-20261025-r332",
-    "UTC": "2026-10-25T00:15:02Z",
-    "supervisor_live": true,
+    "UTC": "2026-10-25T01:13:23Z",
+    "supervisor_live": false,
     "admission": {
       "at": "2026-10-24T23:45:07.893063+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -255,9 +255,7 @@
       "supervisor_pid": 69193,
       "supervisor_start_ticks": 28665845
     },
-    "kfd": [
-      "69684"
-    ],
+    "kfd": [],
     "cases": {
       "normal-warmup": {
         "completed_frontiers": 128,
@@ -284,27 +282,85 @@
         }
       },
       "normal-a": {
-        "completed_frontiers": 4,
-        "last_context": 8192
+        "completed_frontiers": 128,
+        "last_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 871.9845733799739
+        }
       },
       "private-on-a": {
-        "completed_frontiers": 0,
-        "last_context": null
+        "completed_frontiers": 128,
+        "last_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 871.1009328090004
+        }
       },
       "private-on-b": {
-        "completed_frontiers": 0,
-        "last_context": null
+        "completed_frontiers": 128,
+        "last_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 871.9490317499731
+        }
       },
       "normal-b": {
-        "completed_frontiers": 0,
-        "last_context": null
+        "completed_frontiers": 128,
+        "last_context": 262144,
+        "exit": {
+          "actual_exit_code": 0,
+          "model_exit_code": 0,
+          "model_timed_out": false,
+          "error": null,
+          "independent_case_review_exit": 0,
+          "elapsed_s": 870.9853557830211
+        }
       }
     },
     "temperature_C": {
-      "amdgpu/temp1_input": 60.0,
-      "k10temp/temp1_input": 83.25
+      "amdgpu/temp1_input": 41.0,
+      "k10temp/temp1_input": 42.625
     }
   },
-  "performance_result_complete": false,
-  "frozen_final_review_pending": true
+  "performance_result_complete": true,
+  "frozen_final_review_pending": false,
+  "independent_CPU_replay_passed": true,
+  "retired_and_released": true,
+  "terminal_verification": {
+    "passed": true,
+    "artifact_hashes_verified": 114,
+    "strong_sha256": "61e4457e08d3f6657fc48213cf3c6e05c4468f062ad202af3c69b52da57a8638",
+    "release_sha256": "ef24afe92613f90a9ddf98d02a5d285723755da31faec3108e4305d3f65ed95a",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "eeccab8be28634b05a7d42e8849d3634f9fcce6946185098d564ed9abf2698cf",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 2337228,
+      "archive_sha256": "e0375798a718408546b6fb46bdf651f5666daf080f975e472c37f3626282addb",
+      "transfer_seconds": 52.18627621099586,
+      "extraction_seconds": 0.19113696896238253,
+      "verification_seconds": 5.297336226038169,
+      "frozen_workload_changed": false
+    },
+    "exact_CPU_replay_passed": true,
+    "external_owned_retirement_scans": 2,
+    "release_at": "2026-10-25T01:12:37.987783+00:00",
+    "normal_default_admitted": false,
+    "result": "qwen-hc-register-even-model256k-2026-10-25.json"
+  }
 }

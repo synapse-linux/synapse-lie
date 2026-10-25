@@ -28079,7 +28079,7 @@ MTP, new256K or physical-bandwidth claim. Standing owner-waived-five-fds,
 leases=[]; no remaining GPU job/waiter/reservation/future grant on .157.
 [Every arm, signed contrast and receipt](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-THREE-ARM8K.md).
 
-## 2026-10-25 — P05 HC supported256K envelope R332 in progress
+## 2026-10-25 — P05 HC supported256K measurement R332, now complete
 
 Same saved normal/private-HC-ON products, IQ2 wide automatic in both. R332
 extends the existing comparison through every2K frontier up to256K: two full
@@ -28089,16 +28089,27 @@ Fifty-five rejecting CPU controls,768complete synthetic records, actual full
 stage roundtrip and both GPU-masked executable preflights pass. No new build,
 model/precision/benchmark change or reused performance observations.
 
-Plan42519ec4 is actually admitted; the same supervisor69193/start28665845 is
-verified live. At00:15:02Z both complete256K warmups pass model/per-case review0;
-the first measured normal walk emits four frontiers through8K. No measured
-walk is yet complete. Retain every warm and slow sample. Full-context
-performance/AR guards, collection/hash/frozen
-review/exact CPU replay/strong closure/release/external scans remain pending.
-HC normal promotion remains pending; broader P05 and2300PP/37AR stay open.
+Plan42519ec4's initial00:15:02Z checkpoint verified both warmups and four
+measured frontiers. The completed run now verifies all768frontiers, every
+command/frozen review0,114hashes, exact independent CPU replay and external
+two-scan retirement. Full-curve PP1356.167to1358.255(+0.154%),AR guard26.5853to
+26.5971(+0.045%).117positive/11negative context means remain. The first pair
+improves127depths and the second regresses122; depth cells are not independent
+process repeats.128K loses0.882%,256K gains0.391%. Every small or slower sample
+and all256declared warmup observations are retained.
+
+The useful GPU component and small model mean are retained without a minimum
+percentage veto. HC normal delivery still needs explicit measured-context
+eligibility and actual normal module/launch/model/AR qualification. The private
+recipe has phase/shape guards but no explicit context predicate; do not fit a
+cutoff around128K. Broader P05 and2300PP/37AR stay open.
 Standing owner-waived-five-fds, leases=[], CPU100C, eachwalk1500s/whole10000s,
-no future grant. Do not restart this live job from an observation timeout.
-[Frozen scope and live checkpoint](development/validation/qwen-hc-register-even-model256k-plan-2026-10-25.json).
+no future grant. Supervisor69193/start28665845 is retired; release at01:12:37Z.
+[All128cells/768observations and signed process pairs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-MODEL256K.md).
+[Closed scope and exact receipts](development/validation/qwen-hc-register-even-model256k-plan-2026-10-25.json).
+The generated SVG initially fails the staged whitespace check; its exit2 and
+original bytes are retained. Removing trailing line spaces preserves every
+XML/path/text token and all samples. Frozen workload/review remain unchanged.
 
 ## 2026-10-25 — P03 private Q2 palette-fragment preparation R333
 

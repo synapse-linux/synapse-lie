@@ -12426,3 +12426,20 @@ instant CPU78.375C/GPU52C. No model case has reached its terminal full128-point
 gate yet. The original bounded keeper owns this one window through all six
 walks, collection/review/strong closure/release and external verification.
 No restart, second .157 window, waived-lock claim or future grant.
+
+### R332 verified FINE — October25
+
+All six walks finish128/128frontiers, every command/frozen review exits0;
+768actual points comprise256declared warmups and512measurements. All114hashes
+verify and the independent CPU replay exactly matches. Strong SHA256
+`61e4457e08d3f6657fc48213cf3c6e05c4468f062ad202af3c69b52da57a8638`;
+release SHA256
+`ef24afe92613f90a9ddf98d02a5d285723755da31faec3108e4305d3f65ed95a`.
+External two scans find every owned PID/start/group absent, KFD empty,
+boot/model/source inventory unchanged and the exact registry release at
+2026-10-25T01:12:37.987783+00:00. No server/HTTP or port-probe claim.
+Leases=[] under owner-waived-five-fds; no waived-lock ownership/release/
+reacquisition claim. No R332 job/waiter/reservation or future grant remains.
+The full128cell/768sample report retains all signs and the opposed process
+pairs; this closes measurement, not HC normal default delivery or P05.
+A subsequent window must freeze against this receipt and repeat live gates.

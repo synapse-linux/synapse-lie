@@ -1267,14 +1267,16 @@ Current register-even delivery gates within the existing P05 item:
   blocks retained. R329's uniform negative AR pattern is not reproduced:
   total-0.0377..+0.0322%,12positive/12negative blocks. This is no direct CPU
   timing proof. [All arms and contrasts](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-THREE-ARM8K.md).
-- [ ] Complete the AR guard over the supported context envelope and connect
-  any accepted HC improvement to the normal shared caller. Keep private OFF
-  until those gates; the accepted normal IQ2-wide path stays ON.
-  R332 is admitted under plan42519ec4 with the same normal/private-ON products:
-  two full256K warmups then four ABBA walks, all128frontiers,768model jobs.
-  Fifty-five CPU refusals/full archive/two masked preflights pass; the original
-  supervisor is verified live in its first warmup. Final performance/review/
-  replay/retirement and normal delivery remain pending, not newly completed.
+- [x] Complete the supported-context PP/AR measurement, R332:768frontiers,
+  114hashes, frozen review/exact CPU replay/external retirement pass. PP
+  1356.167to1358.255(+0.154%),AR guard+0.045%.117positive/11negative means;
+  first adjacent pair127/128positive, second122/128negative. Retain the128K
+  loss-0.882% and every raw observation; depths are not independent repeats.
+  [Every context and both process pairs](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-MODEL256K.md).
+- [ ] Connect the useful HC component/small model mean to the normal shared
+  caller with explicit measured-context eligibility, then verify actual
+  normal module/launch/model/AR delivery. No threshold is fitted around a
+  slower cell. Keep private OFF until that gate; normal IQ2 wide remains ON.
 
 R222 closes the full128K comparison above. The complete HC target reduces
 10.844884to9.786310s across64separate TG1depths(-9.761%), and all64per-depth

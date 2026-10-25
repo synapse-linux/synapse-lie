@@ -538,12 +538,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         blocks retained; R329's uniformly negative AR means do not repeat.
         Host-route/code-image difference is not isolated CPU time.
         [Three-arm result](validation/qwen-hc-three-arm8k-2026-10-25.json).
-      - [ ] Complete supported-context AR/envelope and normal default delivery
-        qualification. Preserve all small gains/losses; HC stays private OFF.
-        R332 plan42519ec4 is admitted: same products, two full256K warmups and
-        four ABBA walks,768jobs. Fifty-five CPU refusals and masked preflights
-        pass; first warmup is live. Full-model final review/replay/retirement
-        and normal delivery are still pending.
+      - [x] Complete supported-context PP/AR measurement, R332:768frontiers/
+        114hashes/frozen review/exact CPU replay/external closure pass. All128
+        depth means and512measured/256warm observations remain; full-curve PP
+        1356.167to1358.255(+0.154%),AR guard+0.045%.117positive/11negative means;
+        first pair127positive, second122negative. No independent-repeat or
+        uniform gain claim;128K-0.882% remains.
+        [Complete envelope](validation/qwen-hc-register-even-model256k-2026-10-25.json).
+      - [ ] Normal default delivery and actual launch/model/AR qualification.
+        Preserve the useful component/small mean; add the explicit supported
+        context predicate to the existing phase/shape/borrowed-span/sticky
+        enqueue guards. No fitted cutoff around the128K loss. HC remains
+        private OFF until this delivery gate; broader P05 stays open.
     - [ ] Broader HC plan observability and projection/writeback scope; current
       typed HC handoff/static fingerprint and traces do not extend the live
       dense-only observer to every HC operator. Long-context/C2–C8/HTTP and
