@@ -257,6 +257,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       not P01. Keep native cooperative B staging for the current envelope.
       [Complete result](validation/qwen-ssm-register-b-component-2026-10-25.json).
     [Preparation](validation/qwen-ssm-register-b-preparation-2026-10-25.json).
+  - [x] R381CPU-only real Q2-down envelope intake: all48historical original
+    maps/counts reproduce28,956BN48descriptors,8,077with16padded live rows.
+    Native already skips18,201dead16-row WMMA steps; no new compute saving.
+    Existing BN16is85VGPR/14464LDS versus96/18560nativeBN48, both0scratch.
+    Rebase every eligible old tile index by3 and preserve expert bits:
+    all8,077descriptors/all16row coordinates retain exact original offsets.
+    - [ ] Private C17partition/borrowed-lifetime and actual nativeBN16/BN48
+      caller/graph/module/array gates, full operator timing including metadata
+      costs, then model phase/shape admission if beneficial. No new numerical
+      kernel or weight quantization is needed; BN32 remains deferred.
+    [Source-bound intake](validation/qwen-q2-down-envelope-intake-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.
   Exact11cases/22arrays/44FP64/threegraphs and21hashes/CPUreplay/external pass;

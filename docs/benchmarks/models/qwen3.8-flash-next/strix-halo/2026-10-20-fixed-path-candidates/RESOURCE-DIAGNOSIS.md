@@ -5,6 +5,52 @@ R181 qualifies one specific wave/LDS counter group on the actual gfx1151 host.
 The selected R165 inference binary is unchanged. This diagnostic is not a
 throughput comparison, a measured DRAM ceiling, or an occupancy measurement.
 
+## R381 routed Q2 down: real partial rows and an existing specialization
+
+The retained R347 PP2048 metadata already includes the down map before its
+appended mixed IQ2 spans. CPU reconstruction checks all 48 expert-major maps
+and all counts: 512 experts, 10 used/token, 983,040 assignments. This is a real
+historical workload with invalid performance timing, not current R374 branch
+counters or a newly measured gain. Current Q2 down uses M2560/K640/BM128/BK2,
+BN48; it costs 151.631154 ms (12.343% of current diagnostic prefill kernel time).
+
+| Padded live rows in a BN48 descriptor | Count |
+|---|---:|
+| 16 | 8,077 |
+| 32 | 2,047 |
+| 48 | 18,832 |
+| All descriptors | 28,956 |
+
+Partial descriptors are 34.963%. The native kernel already omits 18,201 dead
+16-row WMMA steps: 68,667 live versus 86,868 nominal steps. This is not a new
+compute optimization. Source-level zero B publications into wholly dead
+fragments total 7,455,129,600 logical bytes across this workload, from a total
+35,581,132,800 B publications. Actual physical traffic and occupancy are
+unmeasured; those logical bytes are not a promised latency saving.
+
+The current module already contains the BN16 specialization: 85 VGPR,
+14,464 LDS bytes, zero scratch, versus BN48's 96 VGPR/18,560 LDS/zero scratch.
+Both preserve the same encoded weights and arithmetic family. Static resource
+sizes alone establish neither a faster kernel nor another resident CTA.
+
+There is a concrete metadata adapter rather than a new numerical kernel:
+for the 8,077 descriptors whose padded remainder is exactly16, multiply the
+old tile index by3 and keep the expert bits. A BN16 consumer then starts at
+`(3 * old_index) *16 == old_index *48`. Every descriptor and all16local row
+coordinates verify exactly, with no index overflow in this captured scope.
+Other descriptors remain nativeBN48. The 32-row case is deferred: BN32 is not
+accepted by the current C17 routed selector and is not silently assumed present.
+
+Next qualify a private C17 partition/rebase over actual current callers,
+borrowed metadata lifetime, numerical arrays and actual graph/module selection.
+Price the extra launch/metadata cost against smaller static B staging. No model
+route/default, GPU scope, speed/quality claim or additional weight quantization
+is admitted by this CPU intake. Gather indices and actual activation/weight
+payloads were not captured; a synthetic replay may match counts/offsets, not
+claim their unknown original locality. MTP optimization stays paused.
+
+[Reconstruction, source binding and exact existing shader resources](../../../../../development/validation/qwen-q2-down-envelope-intake-2026-10-25.json).
+
 ## SSM A-fragment lifetime: lower register count loses
 
 R194 changes only the private SSM loop's visit order and compiler scheduling

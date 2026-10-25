@@ -1,4 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R381 Q2-down metadata identifies an existing native kernel
+
+CPU intake reconstructs all48retained R347maps:28,956down descriptors,
+8,077with only16padded live rows. NativeBN48already skips deadWMMA work;
+that cannot be sold as a new gain. The already compiled nativeBN16 uses
+85VGPR/14464LDS versus96/18560forBN48, both0scratch. Multiplying each
+eligible old tile index by3 preserves its exact token offset under BN16;
+all8,077eligible descriptors and all16local coordinates verify.
+
+[Detailed source/capture limits and next gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md#r381-routed-q2-down-real-partial-rows-and-an-existing-specialization).
+No new numerical kernel, weight format, GPU window, model default or speed
+claim. Next is private C17metadata/caller/lifetime and actual graph/full-output
+qualification before measuring the composed operator. The source capture is
+historical PP2048metadata, not a newly measured current branch distribution.
+MTPpaused; broader2300PP/37AR targets stay open.
+
 ## 2026-10-25 — R379/R380 SSM direct B is exact but slower
 
 The complete current SSM projection-plus-boundary comparison closes with

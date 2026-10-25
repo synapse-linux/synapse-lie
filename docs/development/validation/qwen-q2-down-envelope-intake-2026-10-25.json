@@ -1,0 +1,87 @@
+{
+  "schema": "synapse-lie.q2-down-envelope-intake.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "new_performance_measurement": false,
+  "capture_scope": "Original Qwen Q2 PP2048 C1 at2048prefix; metadata only; timing invalid",
+  "capture_commit": "819bf2358059ffaf510d2e9dcc6b9f535556c7a1",
+  "capture_plan_sha256": "5f218b7144b6c9c44ea7ccf7df6e31bfca5df510d86d7419cfe5fb3256638663",
+  "capture_envelope_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+  "normal_capture_binary_sha256": "513acbd31eba4e5aef44da094ca16210137ec1855369f4b17fd1e74b4e02146f",
+  "actual_ordinal_maps_verified": 48,
+  "route_slots": 983040,
+  "model_experts": 512,
+  "used_per_token": 10,
+  "native_tile_rows": 48,
+  "histogram_padded_live_rows": {
+    "16": 8077,
+    "32": 2047,
+    "48": 18832
+  },
+  "native_descriptors": 28956,
+  "partial_descriptors": 10124,
+  "partial_descriptor_percent": 34.96339273380301,
+  "native_live16_steps": 68667,
+  "nominal_full16_steps": 86868,
+  "already_skipped16_steps": 18201,
+  "no_new_WMMA_saving_claim": true,
+  "current_selected_shapes": {
+    "M": 2560,
+    "K": 640,
+    "BM": 128,
+    "BK": 2
+  },
+  "source_level_B_LDS_publication_bytes": {
+    "native": 35581132800,
+    "wholly_dead16_fragments": 7455129600,
+    "physical_traffic_measured": false
+  },
+  "important_limits": [
+    "R347 is a real historical PP2048 metadata workload, not current R374 branch counters or a new throughput sample.",
+    "Current native Q2 already skips dead16-row WMMA fragments; allocated capacity is not measured waste or occupancy.",
+    "BN32 is not accepted by the current C17 routed plan; a new private width needs an explicit descriptor-stride contract, caller and gates.",
+    "Actual gather indices, activation/weight payloads and cache/transaction state were not captured."
+  ],
+  "model_default_changed": false,
+  "new_GPU_scope_frozen": false,
+  "current_native_variant_resources": [
+    {
+      "BN": 16,
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi16ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "VGPR": 85,
+      "LDS": 14464,
+      "scratch": 0,
+      "kernarg_bytes": 96,
+      "threads": 256
+    },
+    {
+      "BN": 48,
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "VGPR": 96,
+      "LDS": 18560,
+      "scratch": 0,
+      "kernarg_bytes": 96,
+      "threads": 256
+    },
+    {
+      "BN": 64,
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi64ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "VGPR": 104,
+      "LDS": 20608,
+      "scratch": 0,
+      "kernarg_bytes": 96,
+      "threads": 256
+    }
+  ],
+  "tail16_descriptor_rebase_verified": 8077,
+  "tail16_rebase": "new_descriptor = expert | ((3 * old_tile_index) <<16); new BN16 token base exactly equals old BN48 base",
+  "next_hypothesis": "Partition only padded-live16 descriptors and rebase their old stride48 tile index to the existing native BN16 stride. Reuse byte-identical already compiled BN16 and nativeBN48 kernels; no new numerical kernel or weight format. Measure metadata/launch overhead and full outputs before any model default.",
+  "BN32_deferred": true,
+  "static_resource_limits_are_not_measured_occupancy": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/routed.hpp": "db392f13a7324b63c3fd106bf2be56cc995c9ca913201a095cef286cdd82b0ac",
+    "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+    "src/models/qwen_routed.c": "1b033a7b7383314bb51cf545c39dbf59fbedf1930caf796b031665f838d80ac0"
+  }
+}
