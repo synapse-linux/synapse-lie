@@ -61,6 +61,14 @@ static inline bool lie_qwen_hqv_enabled(bool qualified_target,
     return qualified_target && !(diagnostic_override &&
         diagnostic_override[0]=='0' && diagnostic_override[1]=='\0');
 }
+/* Private R352 model qualification: absent/unknown overrides stay native.
+ * This does not grant ISA eligibility; the build must supply the exact target.
+ * The existing ordinary-prefill projection/half-state predicates still apply. */
+static inline bool lie_qwen_hqv_register_even_enabled(
+        bool diagnostic_target,const char *diagnostic_override) {
+    return diagnostic_target && diagnostic_override &&
+        diagnostic_override[0]=='1' && diagnostic_override[1]=='\0';
+}
 /* Model envelope only. Architecture/profile enablement is supplied
  * by the caller, never inferred merely from ISA legality or row capacity. */
 static inline bool lie_qwen_hqv_model_eligible(

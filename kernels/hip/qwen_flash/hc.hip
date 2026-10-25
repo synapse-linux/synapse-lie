@@ -4,6 +4,9 @@
 #include "lie/hip_qwen_activations.h"
 #include "lie/hip_qwen_q8_stage.h"
 #include "hc_deferred.hpp"
+#if defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC
+#include "hc_q8_register_even.hpp"
+#endif
 #if (defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED) || \
     (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
 #include "hc_moe_register_even.hpp"
@@ -185,6 +188,21 @@ extern "C" bool lie_hip_qwen_hc_q8_norm_view_produce(
       f(LIE_QWEN_HQV_NEXT_W),f(LIE_QWEN_HQV_NEXT),f(LIE_QWEN_HQV_SCALES));
   return hipGetLastError()==hipSuccess;
 }
+
+#if defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC
+extern "C" bool lie_hip_qwen_hc_q8_norm_view_register_even_produce(
+    const lie_qwen_hqv_binding* b,float eps,void* stream) {
+  if (!lie_qwen_hqv_valid(b) || !__builtin_isfinite(eps) || eps<=0) return false;
+  const auto f=[&](unsigned i){return static_cast<float*>(b->span[i].data);};
+  hipLaunchKernelGGL(lie::qwen_hip::hc::HcQ8NormViewRegisterEvenProducer,
+      dim3(b->rows),dim3(256),0,static_cast<hipStream_t>(stream),
+      f(LIE_QWEN_HQV_RES),f(LIE_QWEN_HQV_BLOCK),f(LIE_QWEN_HQV_INJECT),3,
+      f(LIE_QWEN_HQV_GAMMA),f(LIE_QWEN_HQV_NORMAL),
+      static_cast<__half*>(b->span[LIE_QWEN_HQV_NORM_HALF].data),2560,eps,
+      f(LIE_QWEN_HQV_NEXT_W),f(LIE_QWEN_HQV_NEXT),f(LIE_QWEN_HQV_SCALES));
+  return hipGetLastError()==hipSuccess;
+}
+#endif
 
 extern "C" bool lie_hip_qwen_hc_combine_f32_half_native(float* res,
     const float* block_out, const float* inject, uint32_t inject_parts,

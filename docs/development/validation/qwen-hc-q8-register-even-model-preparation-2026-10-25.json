@@ -1,0 +1,610 @@
+{
+  "schema": "synapse-lie.hc-q8-register-even-shared-model-preparation.v1",
+  "status": "CPU_static_qualified_shared_private_model_build_GPU_gate_pending",
+  "date": "2026-10-25",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model",
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "normal_default_changed": false,
+  "candidate_enabled_by_default": false,
+  "runtime_selector": "LIE_DIAG_HC_Q8_REGISTER_EVEN=1; exact opt-in in the diagnostic optimized gfx1151 build only",
+  "shared_bench_server_executor": true,
+  "component_result": "docs/development/validation/qwen-hc-q8-register-even-component-2026-10-25.json",
+  "method": {
+    "one_numerical_definition": "kernels/hip/qwen_flash/hc_q8_register_even.hpp",
+    "component_and_model_share_numerical_definition": true,
+    "unchanged_normal_source_composition": true,
+    "canonical_candidate_equals_single_edit_over_actual_R334": true,
+    "ordinary_C1_prefill_only": true,
+    "rows": 2048,
+    "MTP_decode_trace_steering_keep_native": true,
+    "existing_half_stage_and_single_use_ticket_retained": true,
+    "accepted_enqueue_failure_sticky_no_mutated_residual_retry": true,
+    "only_two_model_archive_members_replaced": [
+      "executor.cpp.o",
+      "hc.hip.o"
+    ],
+    "other_original_link_inputs_preserved": true
+  },
+  "CPU_checks": {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "focused_CTests": 3,
+    "normal_and_sanitized_C_tests": 2,
+    "leak_detection_enabled": true,
+    "source_contracts": 1,
+    "unchanged_numerical_body": true,
+    "normal_default_changed": false,
+    "normal_GPU_delivery_pending": true,
+    "source_sha256": {
+      "include/lie/qwen_hc_q8_norm_view.h": "5dea554b1096d55b69d722b1e4b0a8f367174235ea2844b341d05f9a427a72af",
+      "include/lie/hip_qwen_hc.h": "2cf32ec5f8b90933b68c0e02ad324df6125b1377e68facbe6e902e5513e4a276",
+      "kernels/hip/qwen_flash/hc.hip": "cb125ab4a576128a0464c9f91354f9c3c9b73a8bf7ff8544781f8a8d5923a097",
+      "kernels/hip/qwen_flash/hc_q8_register_even.hpp": "66f617a79aedd15f36d59e6ac6d2aebc1b8ce05894ef6d68a16bb810bc48af94",
+      "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "9a5698d23ae2a23f8a9a6e42ccfaeb05883b741ab16044608755b5ce16bcf4d2",
+      "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+      "tools/qualification/hc-q8-register-even-probe.hip": "63334a3a7836170eb50cc46e1484e67a96d2d804af3a7a7f6a5e5dde22757538",
+      "tools/qualification/test-hc-q8-norm-view-binding.c": "93dcb23990e0ceca8a2e636344104df084ef3fe9bde8a0f0d1f26658e2015b08",
+      "tests/qwen_hc_q8_register_even_recipe.cmake": "f99e9acaa2a7f0ee99ff9d2cc242ed0c3f4ee840c5608901ed6425537e9b6dbd",
+      "cmake/provider/Source.cmake": "f06ce0165402f677e6bcfa4ee2c44ebdedada187ab8414bd21d4fb39ea8a4689",
+      "cmake/gufo-runtime/CMakeLists.txt": "4b0571ee5ae808b44a097c01cdb6ffd6a736bacf39606ab9a120960411dff84e",
+      "cmake/qwen-matrix.cmake": "24210136a72f9fc8accf5abeeb142bae404f95b4fcf79bc2b0bd54f234d8c745",
+      "adapters/gufo-state/qwen-hc-q8-register-even-candidate-edits.json": "bb069cc0068c7412ac529a2fdee7f418b7593bdf9c93f75dd7b13ae58bc066e2",
+      "tools/qualification/hc_q8_register_even_model/CMakeLists.txt": "2b8f84c7b9f6e6f469f24625e11fdef3e1cdeb1f2eee5c07ad0d7d119332aaec"
+    }
+  },
+  "initial_CPU_failures": {
+    "GPU_used": false,
+    "actual_driver_exit_code": 1,
+    "failures": [
+      {
+        "test": "native and exact source composition",
+        "cause": "New manifest used abbreviated f783fedb instead of exact 40-character upstream pin; corrected before GPU."
+      },
+      {
+        "test": "legacy grouped profile baseline",
+        "cause": "Existing qwen-iq2-direct-commit-candidate-edits.json has no grouped-signature replacement; fails before applying the new HC Q8 manifest. This is not the selected native model profile; retain as separate legacy composition debt."
+      }
+    ],
+    "qualification_scope": "Actual selected native profile only; do not claim all historical MTP/provider profiles",
+    "failed_source_tests": 3
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-q8-register-even-model-r353/synapse-lie-bench",
+      "sha256": "d6cdd3105abaa7d0332c1c9d07d4a29f38fa675398c173ebd4a6eafe4ec9049a"
+    },
+    "server": {
+      "path": "build/q2-hc-q8-register-even-model-r353/synapse-lie-server",
+      "sha256": "a070b3ce8c7af3b0aabbc74985d7824124cb966470e5621ac50903c500b883fd"
+    },
+    "captured": {
+      "path": "build/q2-hc-q8-register-even-model-r353/synapse-lie-bench-captured",
+      "sha256": "9da37eb4e9349c40fc79f884aeeca61a206c8b558cc17cf1e2beed20c09d8a69"
+    }
+  },
+  "HIP_fatbin_sha256": "edf50eeea26a65004cf4b3000b2d4e82af6ce6e0605733bcca7f28534685a7fc",
+  "module_audit": {
+    "passed": true,
+    "GPU_used": false,
+    "model_launch_verified": false,
+    "normal_default_changed": false,
+    "all_native_device_bodies_ABI_resources_exact": true,
+    "unchanged_images_exact_except_one_HC_module": true,
+    "parent_functions": 1239,
+    "exactly_one_added_function": true,
+    "R352_qualified_producer_body_ABI_resources_exact": true,
+    "identical_bench_server_and_captured_device_bodies": true,
+    "images": {
+      "bench": {
+        "total_images": 33,
+        "parent_functions_preserved": 1239,
+        "unchanged_whole_images": 32,
+        "replaced_HC_native_functions_preserved": 22,
+        "exactly_one_added_function": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+        "candidate_code_sha256": "e08290d18ae53fd17a186b75b365066d376da543d4b9473af207dfdd4528efba",
+        "candidate_metadata": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 40,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 60,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 20992,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 88,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 1024,
+          ".name": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 37,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 73,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "whole_image_binding": {
+          "parent": {
+            "expected_image_sha256": "c7a42ffee411154eecbac335b1700ad48647d81f64cdb835fecfd32e724081fb",
+            "expected_image_bytes": 1004640,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-bench/co04.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_",
+            "function_sha256": "77a7a5e4f82cb08e2d99bdbdbb9812b4a92f38665c131789173adab12e76ad96",
+            "function_bytes": 13392
+          },
+          "candidate": {
+            "expected_image_sha256": "c7a42ffee411154eecbac335b1700ad48647d81f64cdb835fecfd32e724081fb",
+            "expected_image_bytes": 1004640,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-bench/co04.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+            "function_sha256": "e08290d18ae53fd17a186b75b365066d376da543d4b9473af207dfdd4528efba",
+            "function_bytes": 13992
+          },
+          "carry": {
+            "expected_image_sha256": "319c039a24c9a601c520ed92290f7b4786804458c69fa606239972de1e0c6980",
+            "expected_image_bytes": 1587024,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-bench/co01.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_115HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+            "function_sha256": "354ec1c1424c3f912192f538c59530e9746d82c3d13c8d8199558ce3f6031330",
+            "function_bytes": 23300
+          }
+        }
+      },
+      "server": {
+        "total_images": 33,
+        "parent_functions_preserved": 1239,
+        "unchanged_whole_images": 32,
+        "replaced_HC_native_functions_preserved": 22,
+        "exactly_one_added_function": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+        "candidate_code_sha256": "e08290d18ae53fd17a186b75b365066d376da543d4b9473af207dfdd4528efba",
+        "candidate_metadata": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 40,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 60,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 20992,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 88,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 1024,
+          ".name": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 37,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 73,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "whole_image_binding": {
+          "parent": {
+            "expected_image_sha256": "c7a42ffee411154eecbac335b1700ad48647d81f64cdb835fecfd32e724081fb",
+            "expected_image_bytes": 1004640,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-server/co04.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_",
+            "function_sha256": "77a7a5e4f82cb08e2d99bdbdbb9812b4a92f38665c131789173adab12e76ad96",
+            "function_bytes": 13392
+          },
+          "candidate": {
+            "expected_image_sha256": "c7a42ffee411154eecbac335b1700ad48647d81f64cdb835fecfd32e724081fb",
+            "expected_image_bytes": 1004640,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-server/co04.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+            "function_sha256": "e08290d18ae53fd17a186b75b365066d376da543d4b9473af207dfdd4528efba",
+            "function_bytes": 13992
+          },
+          "carry": {
+            "expected_image_sha256": "319c039a24c9a601c520ed92290f7b4786804458c69fa606239972de1e0c6980",
+            "expected_image_bytes": 1587024,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-server/co01.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_115HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+            "function_sha256": "354ec1c1424c3f912192f538c59530e9746d82c3d13c8d8199558ce3f6031330",
+            "function_bytes": 23300
+          }
+        }
+      },
+      "captured": {
+        "total_images": 33,
+        "parent_functions_preserved": 1239,
+        "unchanged_whole_images": 32,
+        "replaced_HC_native_functions_preserved": 22,
+        "exactly_one_added_function": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+        "candidate_code_sha256": "e08290d18ae53fd17a186b75b365066d376da543d4b9473af207dfdd4528efba",
+        "candidate_metadata": {
+          ".args": [
+            {
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 32,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 40,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 60,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 64,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 72,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".address_space": "global",
+              ".offset": 80,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            }
+          ],
+          ".group_segment_fixed_size": 20992,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 88,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 1024,
+          ".name": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 37,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 73,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "whole_image_binding": {
+          "parent": {
+            "expected_image_sha256": "c7a42ffee411154eecbac335b1700ad48647d81f64cdb835fecfd32e724081fb",
+            "expected_image_bytes": 1004640,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-captured/co04.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_",
+            "function_sha256": "77a7a5e4f82cb08e2d99bdbdbb9812b4a92f38665c131789173adab12e76ad96",
+            "function_bytes": 13392
+          },
+          "candidate": {
+            "expected_image_sha256": "c7a42ffee411154eecbac335b1700ad48647d81f64cdb835fecfd32e724081fb",
+            "expected_image_bytes": 1004640,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-captured/co04.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+            "function_sha256": "e08290d18ae53fd17a186b75b365066d376da543d4b9473af207dfdd4528efba",
+            "function_bytes": 13992
+          },
+          "carry": {
+            "expected_image_sha256": "319c039a24c9a601c520ed92290f7b4786804458c69fa606239972de1e0c6980",
+            "expected_image_bytes": 1587024,
+            "embedded_image_paths": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/bound-captured/co01.hsaco"
+            ],
+            "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_115HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+            "function_sha256": "354ec1c1424c3f912192f538c59530e9746d82c3d13c8d8199558ce3f6031330",
+            "function_bytes": 23300
+          }
+        }
+      }
+    },
+    "source_sha256": {
+      "include/lie/qwen_hc_q8_norm_view.h": "5dea554b1096d55b69d722b1e4b0a8f367174235ea2844b341d05f9a427a72af",
+      "include/lie/hip_qwen_hc.h": "2cf32ec5f8b90933b68c0e02ad324df6125b1377e68facbe6e902e5513e4a276",
+      "kernels/hip/qwen_flash/hc.hip": "cb125ab4a576128a0464c9f91354f9c3c9b73a8bf7ff8544781f8a8d5923a097",
+      "kernels/hip/qwen_flash/hc_q8_register_even.hpp": "66f617a79aedd15f36d59e6ac6d2aebc1b8ce05894ef6d68a16bb810bc48af94",
+      "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "9a5698d23ae2a23f8a9a6e42ccfaeb05883b741ab16044608755b5ce16bcf4d2",
+      "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+      "tools/qualification/hc-q8-register-even-probe.hip": "63334a3a7836170eb50cc46e1484e67a96d2d804af3a7a7f6a5e5dde22757538",
+      "tools/qualification/test-hc-q8-norm-view-binding.c": "93dcb23990e0ceca8a2e636344104df084ef3fe9bde8a0f0d1f26658e2015b08",
+      "tests/qwen_hc_q8_register_even_recipe.cmake": "f99e9acaa2a7f0ee99ff9d2cc242ed0c3f4ee840c5608901ed6425537e9b6dbd",
+      "cmake/provider/Source.cmake": "f06ce0165402f677e6bcfa4ee2c44ebdedada187ab8414bd21d4fb39ea8a4689",
+      "cmake/gufo-runtime/CMakeLists.txt": "4b0571ee5ae808b44a097c01cdb6ffd6a736bacf39606ab9a120960411dff84e",
+      "cmake/qwen-matrix.cmake": "24210136a72f9fc8accf5abeeb142bae404f95b4fcf79bc2b0bd54f234d8c745",
+      "adapters/gufo-state/qwen-hc-q8-register-even-candidate-edits.json": "bb069cc0068c7412ac529a2fdee7f418b7593bdf9c93f75dd7b13ae58bc066e2",
+      "tools/qualification/hc_q8_register_even_model/CMakeLists.txt": "2b8f84c7b9f6e6f469f24625e11fdef3e1cdeb1f2eee5c07ad0d7d119332aaec"
+    }
+  },
+  "source_sha256": {
+    "include/lie/qwen_hc_q8_norm_view.h": "5dea554b1096d55b69d722b1e4b0a8f367174235ea2844b341d05f9a427a72af",
+    "include/lie/hip_qwen_hc.h": "2cf32ec5f8b90933b68c0e02ad324df6125b1377e68facbe6e902e5513e4a276",
+    "kernels/hip/qwen_flash/hc.hip": "cb125ab4a576128a0464c9f91354f9c3c9b73a8bf7ff8544781f8a8d5923a097",
+    "kernels/hip/qwen_flash/hc_q8_register_even.hpp": "66f617a79aedd15f36d59e6ac6d2aebc1b8ce05894ef6d68a16bb810bc48af94",
+    "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "9a5698d23ae2a23f8a9a6e42ccfaeb05883b741ab16044608755b5ce16bcf4d2",
+    "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+    "tools/qualification/hc-q8-register-even-probe.hip": "63334a3a7836170eb50cc46e1484e67a96d2d804af3a7a7f6a5e5dde22757538",
+    "tools/qualification/test-hc-q8-norm-view-binding.c": "93dcb23990e0ceca8a2e636344104df084ef3fe9bde8a0f0d1f26658e2015b08",
+    "tests/qwen_hc_q8_register_even_recipe.cmake": "f99e9acaa2a7f0ee99ff9d2cc242ed0c3f4ee840c5608901ed6425537e9b6dbd",
+    "cmake/provider/Source.cmake": "f06ce0165402f677e6bcfa4ee2c44ebdedada187ab8414bd21d4fb39ea8a4689",
+    "cmake/gufo-runtime/CMakeLists.txt": "4b0571ee5ae808b44a097c01cdb6ffd6a736bacf39606ab9a120960411dff84e",
+    "cmake/qwen-matrix.cmake": "24210136a72f9fc8accf5abeeb142bae404f95b4fcf79bc2b0bd54f234d8c745",
+    "adapters/gufo-state/qwen-hc-q8-register-even-candidate-edits.json": "bb069cc0068c7412ac529a2fdee7f418b7593bdf9c93f75dd7b13ae58bc066e2",
+    "tools/qualification/hc_q8_register_even_model/CMakeLists.txt": "2b8f84c7b9f6e6f469f24625e11fdef3e1cdeb1f2eee5c07ad0d7d119332aaec"
+  },
+  "object_sha256": {
+    "executor": "a82eae2d64228a5489c327f65b8d82c184e125fe5e7a3940f2350bbb83d8f205",
+    "hc": "fe57bd5c9038d4f3dafa0a8fb069a9ec455506a275e616ff91df07d0735acf11"
+  },
+  "local_thermal": {
+    "host-corrected-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/build-host.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 89.875
+      },
+      "elapsed_s": 68.89637216099072
+    },
+    "model-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/build-model.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 52.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 81.0
+      },
+      "elapsed_s": 9.126733657962177
+    },
+    "audit-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/audit-modules.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 64.875
+      },
+      "elapsed_s": 1.0480919170076959
+    }
+  },
+  "compiler_warning": {
+    "count": 1,
+    "kind": "Pre-existing HcProjection max_half_cols size_t to uint32_t narrowing conversion; retained, no unrelated arithmetic change."
+  },
+  "remaining": [
+    "Fresh frozen GPU window with live boot/registry/KFD/model/storage/CPU gates and bounded owned retirement under standing waived leases.",
+    "Actual native/private producer dispatch and complete loaded-image checks; normalize one changed family and require other prefill/decode counts and geometry exact.",
+    "Canonical PP2048/TG128 C1 AR corpus-walk with marked warmups, ABBA pairs and original physical/native output IDs, all slow samples retained.",
+    "Independent collection/hash/frozen CPU replay/external closure before model performance publication or normal-default decision.",
+    "Broader P01/P05 and 2300PP/37AR goals, current-build active-cache256K, concurrency and task quality remain open."
+  ]
+}

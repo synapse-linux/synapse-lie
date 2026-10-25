@@ -212,6 +212,18 @@ option(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC
   "Build the internal qualified-component HC publication comparison" OFF)
 option(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC
   "Build the internal exact HC normalized-view model comparison" OFF)
+option(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC
+  "Build the private R352 HC Q8 register-delivery model comparison" OFF)
+if(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "HC Q8 register-delivery comparison requires optimized gfx1151")
+  endif()
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC=1")
+endif()
 option(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC
   "Build the internal exact IQ2 direct-group commit comparison" OFF)
 option(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC

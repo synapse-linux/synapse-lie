@@ -18,6 +18,12 @@ payload read/hash/copy/mutation or foreign cleanup. Positive component latency
 is retained for a separately frozen actual-model gate; it is not admission.
 [Complete numerical/timing result](development/validation/qwen-hc-q8-register-even-component-2026-10-25.json).
 
+R353subsequently prepares the shared private model binding locally with GPU
+visibility masked. Three CTests and complete native-body/ABI/image checks pass
+for bench/server/captured clients. No new remote stage, GPU admission, job,
+lease or reservation occurs; any actual-model comparison still needs a fresh
+frozen predecessor and live checks. The normal R334product is unchanged.
+
 ## 2026-10-25 — R349 complete archive/replay and independent final closure
 
 R349is fully collected: all60artifact hashes and the original2,857,707,802-byte

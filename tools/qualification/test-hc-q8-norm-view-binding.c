@@ -7,7 +7,12 @@ int main(void) {
     for (unsigned i=0;i<sizeof(settings)/sizeof(settings[0]);++i) {
         assert(!lie_qwen_hqv_enabled(false,settings[i]));
         assert(lie_qwen_hqv_enabled(true,settings[i])==(i!=1));
+        assert(!lie_qwen_hqv_register_even_enabled(false,settings[i]));
+        assert(lie_qwen_hqv_register_even_enabled(true,settings[i])==(i==2));
     }
+    const char *invalid_private[]={"true","01","10"," 1","1 ","off","ON","2"};
+    for(unsigned i=0;i<sizeof(invalid_private)/sizeof(invalid_private[0]);++i)
+        assert(!lie_qwen_hqv_register_even_enabled(true,invalid_private[i]));
     lie_hqv_binding b = {.rows=2048};
     for (unsigned i=0; i<LIE_HQV_COUNT; ++i)
         b.span[i]=(lie_hqv_span){(void *)((uintptr_t)0x10000000*(i+1)),0x10000000};

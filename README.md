@@ -45,6 +45,11 @@ graphs/images,35hashes, exact CPU replay and external retirement. Complete
 chain latency3.239573to3.186439ms(-1.640142%),5/6favorable measured pairs,
 retains every warm/slow sample. Keep this positive component for the shared
 model gate; no model PP/TG or normal default change follows yet.
+The [shared private model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL-PREPARATION.md)
+now builds bench/server/captured clients from one executor. C17 lifetime/
+selector tests and complete static binding pass: all1239native functions stay
+exact, with one R352-identical producer added. Actual model launch and
+canonical throughput guards remain pending; normal default stays unchanged.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new

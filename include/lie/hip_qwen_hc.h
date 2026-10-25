@@ -48,6 +48,10 @@ bool lie_hip_qwen_hc_combine_next_inject(float* res, const float* block_out,
  * failure; the owner must never retry the materialized producer on mutated res. */
 bool lie_hip_qwen_hc_q8_norm_view_produce(const lie_qwen_hqv_binding *,float eps,
     void *stream);
+/* R352 exact component, private model comparison only. Same span validation,
+ * enqueue/error semantics and one-use owner as the native normalized view. */
+bool lie_hip_qwen_hc_q8_norm_view_register_even_produce(
+    const lie_qwen_hqv_binding *,float eps,void *stream);
 bool lie_hip_qwen_hc_combine_f32_half_native(float* res,
                       const float* block_out, const float* inject,
                       uint32_t inject_parts, const float* gamma, float* xn,

@@ -647,12 +647,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [x] R352paired complete-chain timing/retirement:3.239573to3.186439ms,
         latency-1.640142%,5/6favorable pairs. All warm/slow samples remain;
         eager launch gaps are included. Retain for the actual model gate.
-      - [ ] Shared private model binding/actual launch and canonical
-        PP2048/TG128 ordinary-AR guards before any default. Component latency
-        is not a model throughput or task-quality claim; normal R334unchanged.
+      - [x] R353shared private model binding: one numerical definition, same
+        bench/server executor, default native and exact opt-in. Three focused
+        CTests with ASan/UBSan/LSan; actual R334single-edit composition, all1239
+        native functions/ABI and32whole images unchanged, one new producer
+        exactly matching R352. Initial CPU failures/legacy grouped debt retained.
+      - [ ] Actual model launch, loaded-image check and canonical PP2048/TG128
+        ordinary-AR guards before any default. Component latency is not model
+        throughput or task-quality evidence; normal R334unchanged.
       [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
       [Complete qualifier](validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
       [Complete component result](validation/qwen-hc-q8-register-even-component-2026-10-25.json).
+      [Shared model preparation](validation/qwen-hc-q8-register-even-model-preparation-2026-10-25.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
       in registers; odd streams keep LDS. Seven focused CPU tests pass including

@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R353 shared HC Q8 model binding ready for GPU gate
+
+The R352-qualified numerical definition is now shared by the probe and private
+model module. One candidate edit selects only the existing ordinary2048-row
+prefill producer, retaining C17 spans, half-stage identity, ticket and sticky
+failure semantics. Diagnostic optimized gfx1151build only, exact internal1
+override, default native; bench/server share the same executor and module.
+
+Three focused CTests pass with ASan/UBSan/LSan. Actual R334single-edit source
+composition matches; only executor/HC archive members change. All1239native
+function bodies/ABI/resources,32unmodified images and22native HC functions
+remain exact. The one added producer matches R352machine bytes/resources.
+Corrected host/build/audit peaks89.875/81/64.875Cunder98C, GPU masked.
+
+Initial abbreviated-pin failure and a pre-existing legacy grouped-profile
+IQ2replacement failure remain. Actual native-profile qualification is not a
+claim that every old provider profile works. A pre-existing narrowing warning
+is retained. No GPU model launch, new throughput or default promotion follows;
+canonical original PP2048/TG128 and actual launch/closure gates remain open.
+[Prepared shared model path and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL-PREPARATION.md).
+
 ## 2026-10-25 — R352 HC Q8 complete chain qualified and retained for model gate
 
 One bounded synthetic GPU command and frozen independent review exit0. All120

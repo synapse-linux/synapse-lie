@@ -226,7 +226,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 # Qualified component and actual adjacent-consumer contract share receipts.
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   include/lie/qwen_hc_moe_next.h kernels/hip/qwen_flash/hc_moe_half_body.inc
-  include/lie/qwen_hc_q8_norm_view.h)
+  include/lie/qwen_hc_q8_norm_view.h
+  kernels/hip/qwen_flash/hc_q8_register_even.hpp)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-hc-moe-next-candidate-edits.json)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
@@ -238,7 +239,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-hc-mix-parallel-candidate-edits.json
   third_party/gufo/qwen-hc-mix-parallel.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
-  adapters/gufo-state/qwen-hc-q8-norm-view-candidate-edits.json)
+  adapters/gufo-state/qwen-hc-q8-norm-view-candidate-edits.json
+  adapters/gufo-state/qwen-hc-q8-register-even-candidate-edits.json)
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_indexer_pair.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_indexer_pair.h)
 # The numerical instance/caller remain diagnostic-only until model admission.

@@ -3,25 +3,8 @@
 // One delivery axis over the current normalized-view producer. Numerical
 // body and producer/consumer permutation are shared with qualified owners.
 #include "../../kernels/hip/qwen_flash/hc.hip"
-#include "../../kernels/hip/qwen_flash/hc_moe_register_even_map.h"
+#include "../../kernels/hip/qwen_flash/hc_q8_register_even.hpp"
 #include "hc-q8-register-even-probe.h"
-
-namespace lie::qwen_hip::hc {
-__global__ void HcQ8NormViewRegisterEvenProducer(
-    float *res, const float *block_out, const float *inject,
-    std::uint32_t inject_parts, const float *gamma, float *xn,
-    __half *norm_half, std::uint32_t hidden, float eps, const float *next_w,
-    float *next_inject, float *norm_scales) {
-  constexpr bool kWaveScale = true, kMaterialize = false;
-#define LIE_HC_NEXT_INJECT 1
-#define LIE_HC_Q8_NORM_VIEW 1
-#define LIE_HC_Q8_REGISTER_EVEN_PRIVATE 1
-#include "../../kernels/hip/qwen_flash/hc_combine_f32_half.inc"
-#undef LIE_HC_Q8_REGISTER_EVEN_PRIVATE
-#undef LIE_HC_Q8_NORM_VIEW
-#undef LIE_HC_NEXT_INJECT
-}
-}  // namespace lie::qwen_hip::hc
 
 extern "C" const void *lie_qualify_hc_q8_register_even_function(bool candidate) {
   using namespace lie::qwen_hip::hc;
