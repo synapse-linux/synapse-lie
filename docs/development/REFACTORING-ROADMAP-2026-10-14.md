@@ -219,6 +219,25 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       3rotating matrices,168timed full arrays and separate pack cost planned.
       No GPU run, numerical/timing acceptance, model caller or family closure.
       [Qualifier](validation/qwen-q8-input-planar-qualifier-2026-10-25.json).
+  - [x] R375current recovered saved-trace attribution closes every phase/
+    union/gap with zero unclassified work. Q8 K2560input is25.566%of current
+    diagnostic decode kernel time; native HC addresses shift5376B across the
+    private build while bodies/ABI/resources remain exact. Placement cause
+    remains unproven; privateOFF's small positive signal stays retained.
+    [Current recovered costs](validation/qwen-recovered-stage-costs-2026-10-25.json).
+  - [x] R376private shared-input two-output Q8 source/C17/ISA/qualifier gate:
+    all96native entries/ABI/resources exact, one added; two normal/sanitized
+    CTests and independent reviewer controls pass. No new quantization,
+    narrowing or mirror;49VGPR/3840LDS/zero scratch versus36VGPR/2560LDS.
+    [Preparation](validation/qwen-q8-k-row-pairs-preparation-2026-10-25.json).
+    - [x] R377actual GPU full operator:103exact pairs/76FP64/168timed arrays,
+      three changed-input replays,14actual graph nodes/all42args/nine edges,
+      loaded full module and27hashes/exact CPU replay/external release pass.
+      M16384latency+2.296%,M13312+2.598%,0/12favorable each; both order
+      strata regress. Retain negative evidence; no model route/default or
+      unchanged rerun. A parallel output-wave reducer would be a distinct
+      hypothesis with new qualification, not a promotion from this instance.
+      [All samples and closure](validation/qwen-q8-k-row-pairs-component-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.
   Exact11cases/22arrays/44FP64/threegraphs and21hashes/CPUreplay/external pass;

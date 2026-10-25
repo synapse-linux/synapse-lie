@@ -1,3 +1,43 @@
+## 2026-10-25 — R377 actual START and verified FINE
+
+Plan `4365cfb51a5e720fbf4d84502e626bf6dcabb88eac08148eb6a5db6544d087dd`,
+run `lie-q2-q8-k-row-pairs-20261025-r377`, admitted19:54:57.044220Z,
+supervisor88158/start35926493. Masked preflight, complete synthetic fixture,
+frozen independent reviewer and foreground launcher all0. Exact unchanged
+CPU replay,27hashes and two independent external owned PID/start/group/KFD
+scans pass. Boot/model metadata unchanged, registry exact; ports=[] with no
+port or HTTP claim. Strong
+`84ea7a7ad7ba6ee65de38e793acb5eb0ff8917c6a7867bb5b0089c729b21c81d`;
+release `9b66c5e462ad53791728c16354e6be8debd1cb8fbde75ba10c2f20cf16509607`
+at19:55:05.836099Z. Complete719534664B GZip retained/hash-verified on.157,
+26metadata/images local; no local raw-array copy claim. Leases=[]/owner-waived-
+five-fds, no lock ownership/release/reacquisition claim. No model inference,
+model payload hash/copy/mutation, remote build/install/tuning/cleanup, waiter,
+reservation or future grant. Candidate numerics pass but both supported shapes
+regress in all12measured pairs; it remains private and unselected. Any later
+window requires fresh frozen scope and live checks.
+
+## 2026-10-25 — R377 original-Q8 shared-input row pairs frozen
+
+`lie-q2-q8-k-row-pairs-20261025-r377`, plan SHA256
+`4365cfb51a5e720fbf4d84502e626bf6dcabb88eac08148eb6a5db6544d087dd`.
+Latest R374 strong/release and current empty KFD/boot/model/registry verified
+read-only before freeze. One bounded synthetic fixture on gfx1151 compares the
+selected two-wave Q8 K2560 native operator against two output rows sharing
+encoded input/scale publication, M16384/M13312. No new quantization or precision
+conversion; no model inference or weight mirror. Complete103output pairs,
+76FP64 witnesses,3changed-input graph replays,14actual graph nodes/42pointer
+arguments,12alternating measured pairs plus2declared warmups per shape. Actual
+loaded full module and all original96native bodies/ABI/resources are bound.
+
+Whole1800s/fixture900s/review600s/CPU100C; fresh live boot/registry/KFD/model/
+memory/storage/thermal admission before stage. Collection/hash/frozen independent
+review, two owned scans and strong closure, release and external keeper checks.
+Leases=[] under standing owner-waived-five-fds; no lock ownership/release/
+reacquisition claim. No model hash/conversion/copy, remote build/install/tuning/
+cleanup, assigned port/HTTP or MTP resumption. No future grant. Frozen is not
+admission; the candidate remains private and unselected until qualified.
+
 ## 2026-10-25 — R374 actual START and verified FINE
 
 Plan `30c64b0a90d1984a8dedaae9f19730ae4bf06f3241e6869b00609bf271e4048a`,

@@ -1,0 +1,96 @@
+{
+  "schema": "synapse-lie.qwen-q8-k-row-pairs-component.v1",
+  "date": "2026-10-25",
+  "run": "lie-q2-q8-k-row-pairs-20261025-r377",
+  "plan_sha256": "4365cfb51a5e720fbf4d84502e626bf6dcabb88eac08148eb6a5db6544d087dd",
+  "component_numerics_passed": true,
+  "exact_native_candidate_bits": true,
+  "FP64_witnesses": 76,
+  "full_output_pairs": 103,
+  "timed_complete_arrays": 168,
+  "actual_graph_nodes": 14,
+  "actual_graph_pointer_arguments": 42,
+  "actual_graph_edges": 9,
+  "changed_input_replays": 3,
+  "invalid_binding_refusals": 21,
+  "loaded_complete_module_verified": true,
+  "unchanged_native_entries": 96,
+  "new_precision_conversion": false,
+  "new_lossy_weight_quantization": false,
+  "additional_weight_mirror_bytes": 0,
+  "model_inference": false,
+  "quality_assessed": false,
+  "selected": false,
+  "performance": [
+    {
+      "m": 16384,
+      "k": 2560,
+      "native_ms": 0.19181164765625,
+      "paired_ms": 0.1962147423611111,
+      "latency_delta_percent": 2.295530411558744,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "native_first_delta_percent": 2.2653803903098346,
+      "candidate_first_delta_percent": 2.3256879445660017
+    },
+    {
+      "m": 13312,
+      "k": 2560,
+      "native_ms": 0.15665331640625,
+      "paired_ms": 0.16072311493055558,
+      "latency_delta_percent": 2.5979651230308765,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "native_first_delta_percent": 2.555360466069967,
+      "candidate_first_delta_percent": 2.6406283501007044
+    }
+  ],
+  "decision": "Both supported shapes regress in all12 measured pairs and both order strata. Retain source and every sample as negative evidence; no shared model caller/default or model benchmark is admitted.",
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 26,
+    "artifact_hashes_verified": 27,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "84ea7a7ad7ba6ee65de38e793acb5eb0ff8917c6a7867bb5b0089c729b21c81d",
+    "release_sha256": "9b66c5e462ad53791728c16354e6be8debd1cb8fbde75ba10c2f20cf16509607",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "admission": {
+    "at": "2026-10-25T19:54:57.044220+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "4365cfb51a5e720fbf4d84502e626bf6dcabb88eac08148eb6a5db6544d087dd",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 88158,
+    "supervisor_start_ticks": 35926493
+  },
+  "release": {
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "passed": true,
+    "plan_sha256": "4365cfb51a5e720fbf4d84502e626bf6dcabb88eac08148eb6a5db6544d087dd",
+    "released_at": "2026-10-25T19:55:05.836099+00:00",
+    "strong_closure_sha256": "84ea7a7ad7ba6ee65de38e793acb5eb0ff8917c6a7867bb5b0089c729b21c81d"
+  },
+  "raw_arrays": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-q8-k-row-pairs-20261025-r377/arrays.bin.gz",
+    "bytes": 719534664,
+    "sha256": "11b35c90c13910e85c1318bc01178a3cf01f6d21b88c780dd548dbdd53ea6714",
+    "retained_remote": true,
+    "collected_locally": false,
+    "unchanged_frozen_CPU_replay": true
+  },
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r377-q8-k-row-pairs-component",
+  "targets_remain_open": {
+    "prefill_tok_s": 2300,
+    "ordinary_AR_tok_s": 37
+  },
+  "MTP": "Optimization paused"
+}

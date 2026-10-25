@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R375/R377 current costs and exact Q8 row-pair qualification
+
+Re-attribution of the current recovered R374normal PP2048/TG1 diagnostic
+closes all phase/kernel unions and gaps, unclassified0. Prefill is31.196%
+routed,25.104%HC,12.588%Q8SSM and9.970%recurrent state. Decode is41.389%
+Q8dense; its selected two-wave K2560input entry alone is25.566%of kernel time.
+The private HC-OFF small positive signal is retained, with exact shader bodies
+but5376Bdifferent entry addresses; no placement/cache cause is established.
+
+R376implements one shared-input two-row variant over that exact native Q8
+control. No weight format/precision change, activation conversion or mirror.
+Two focused CTests including ASan/UBSan/LSan, complete-module/static binding,
+actual graph C17guards and adversarial CPU review pass. Shared qualification
+helpers are extracted with exact original bytes and unchanged legacy mains.
+
+R377actual GPU fixture/frozen review/launcher0:103complete bitwise pairs,
+76FP64witnesses,168timed arrays,14actual nodes/42args/nine edges and exact
+loaded module pass. Both M16384andM13312are slower,0.191812->0.196215ms
+(+2.296%) and0.156653->0.160723ms(+2.598%); all12measured pairs lose in each
+shape. No model route/default or new model PP/TG test. The complete719534664B
+archive remains hash-verified on.157;26metadata/images local,27hashes and
+unchanged frozen CPU replay pass. External own-process/KFD/boot/model/registry
+checks pass, no current GPUjob or future grant; leases=[]/owner-waived-five-fds.
+
+[Complete table, all warm/slow samples and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-ROW-PAIRS-COMPONENT.md).
+Targets2300PP/37ordinaryAR remain open; MTPoptimization stays paused.
+
 
 ## 2026-10-25 — R374 four-arm model comparison closes; half-only stays OFF
 

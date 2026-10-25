@@ -23,6 +23,12 @@ differences do not establish an algorithm speedup. No older result is reassigned
 to this rebuilt artifact. The private half-only publication option staysOFF:
 matched ON/OFF prefill regresses0.101..0.167% across2K..8K.
 
+The [current recovered cost intake and Q8 row-pair experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-ROW-PAIRS-COMPONENT.md)
+retain exact native arithmetic without additional weight quantization or
+activation narrowing. Complete GPU arrays/FP64/actual graphs/loaded modules
+and CPU replay pass, but the two-row instance is2.30/2.60%slower at both
+reached shapes and stays unselected. Current model defaults remain unchanged.
+
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)
 documents local obsolete-transfer removal and lossless cold storage of old raw
 traces. Summaries, failures and numerical arrays remain online. To replay an
