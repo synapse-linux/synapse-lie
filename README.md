@@ -50,6 +50,8 @@ or normal model change; strong/external closure and all28hashes verify.
 The [larger-feature IQ2 gate/up candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-PREPARATION.md)
 is now CPU/static prepared:128output features per eight-wave CTA, original
 encoded weights and numerical expressions, both token widths without spill.
+The [two mixed-route qualifiers](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-QUALIFIER.md)
+now build with nine CPU CTests/sanitizer and whole-image checks passing.
 Actual numerical and mixed-route performance qualification remains pending;
 normal model selection is unchanged.
 Normal model defaults and existing native16 use at other shapes are preserved.

@@ -48,6 +48,12 @@ def metadata(logs, routes, source_sha, symbols, gather=0):
         all_pointers_scalars_and_dependencies_checked=True)
     require(binding==[expected],'Actual graph functions/bindings differ')
     require(binding[0]['all_pointers_scalars_and_dependencies_checked'] is True,'Unchecked graph arguments')
+    cases=case_metadata(logs)
+    require(len(logs)==494,'Unexpected diagnostic records')
+    return cases
+
+
+def case_metadata(logs):
     cases=[row for row in logs if 'case' in row]
     require(len(cases)==435,'Incomplete full-array/reference sequence')
     for i,row in enumerate(cases):
@@ -71,7 +77,6 @@ def metadata(logs, routes, source_sha, symbols, gather=0):
         closed=True,archive_closed=True,profiled=False,
         borrowed_synthetic_bytes_verified=True,model_inference=False),
         'Incomplete diagnostic retirement')
-    require(len(logs)==494,'Unexpected diagnostic records')
     return cases
 
 

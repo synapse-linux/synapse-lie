@@ -573,9 +573,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       BN64candidate159VGPR/26752LDS,BN128232/34944; both zero scratch. No
       GPU numerical/performance result or normal/model admission.
       [Preparation](validation/qwen-iq2-feature-wide-preparation-2026-10-25.json).
-      - [ ] Rejecting full numerical/lifetime/actual graph/module qualifier
-        and fresh measured mixed-route comparison. No standalone-only
-        promotion, new quantization, MTP resumption or inferred speedup.
+      - [x] R388 separate BN64/BN128mixed-route qualifiers over unchanged
+        numerical objects, all three complete images/function bytes bound
+        per binary. Nine CTests including three sanitizer executions pass;
+        156C17graph refusals per mode and full metadata/argument fault checks.
+        Original array/FP64/timing bodies remain exact, old masked identity
+        unchanged. Actual192nodes/2304args/191edges and21ABIrefusals per
+        width are mandatory pending GPU evidence, not CPU inference claims.
+        [Qualifier](validation/qwen-iq2-feature-wide-qualifier-2026-10-25.json).
+      - [ ] Fresh rejecting GPU numeric/lifetime/actual graph/module checks
+        and measured mixed-route comparison, first BN128then BN64. No
+        standalone-only promotion, new quantization or MTP resumption.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.

@@ -1,4 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 UTC — R388 separate-width mixed IQ2 qualifiers built
+
+Both private qualifiers reuse exact R387 numerical objects and change only
+BN64orBN128while carrying the other native width. Each binds all three
+complete numerical images/functions. Original fixture helpers reconstruct
+exactly; array/FP64/timing reader ASTs remain unchanged. The rebuilt previous
+default client still emits byte-identical masked build-info.
+
+Nine CTests pass, including three ASan/UBSan/LSan executions. C17graph checks
+reject156argument/geometry defects per mode; five new reviewer unit methods
+verify both widths' entire metadata sequence and argument/bank/image faults.
+The prepared GPU run must provide435full/reference pairs/1632encoded FP64,
+192actual nodes/all2304args/191edges,21candidate ABIrefusals and all eight
+warm/measured mixed48operator pairs per width. None has run on GPU yet.
+
+[Exact prepared contract and execution gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-QUALIFIER.md).
+Final local CPU peak88Cunder98C; GPUmasked throughout, no remote stage,
+admission, model default or precision change. Fresh bounded BN128comparison
+comes first by current cost; BN64is independent. Normal product and MTPpause
+remain, original precision debt and2300PP/37AR objectives stay open.
+
 ## 2026-10-25 UTC — R387 larger-feature paired IQ2 preparation
 
 The current paired IQ2 gate/up operator costs216.795537ms over96calls,

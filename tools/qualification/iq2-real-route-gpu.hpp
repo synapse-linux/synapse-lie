@@ -9,7 +9,15 @@
 #include <array>
 #include <memory>
 static_assert(TileRows==64);
-#if defined(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
+#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+#include "iq2-feature-wide-graph.h"
+static_assert(LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==64 || LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128);
+#endif
+#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+constexpr const char *RealNative=LIE_IQ2_FEATURE_NATIVE64_SYMBOL;
+constexpr const char *RealCandidate=LIE_IQ2_FEATURE_CANDIDATE_SYMBOL;
+constexpr unsigned RealCandidateThreads=256;
+#elif defined(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
 constexpr const char *RealNative=LIE_IQ2_PAIRED_NATIVE_SYMBOL;
 constexpr const char *RealCandidate=LIE_IQ2_PAIRED_CANDIDATE_SYMBOL;
 constexpr unsigned RealCandidateThreads=128;
@@ -51,9 +59,24 @@ static lie_qwen_routed_request real_request(const RealBank&b,bool wide) {
 static void real_launch(const RealBank&b,const __half*x,unsigned arm,hipStream_t stream) {
  auto wide=real_request(b,true),tail=real_request(b,false);
  auto wb=real_bindings(b,x,arm,true),tb=real_bindings(b,x,arm,false);
+#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+ bool changed_wide=arm!=0 && LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128;
+ bool changed_tail=arm!=0 && LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==64;
+ #if LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128
+ need(changed_wide?lie_hip_qwen_iq2_feature_wide128(&wide,&wb,stream):lie_hip_qwen_routed_iq2_direct_commit(&wide,&wb,stream),"Wide feature route refused");
+ need(!changed_tail && lie_hip_qwen_routed(&tail,&tb,stream),"Native tail refused");
+ #else
+ need(!changed_wide && lie_hip_qwen_routed_iq2_direct_commit(&wide,&wb,stream),"Native wide refused");
+ need(changed_tail?lie_hip_qwen_iq2_feature_wide64(&tail,&tb,stream):lie_hip_qwen_routed(&tail,&tb,stream),"Tail feature route refused");
+ #endif
+#else
  need(lie_hip_qwen_routed_iq2_direct_commit(&wide,&wb,stream),"Native wide refused");
  need(route(arm!=0,&tail,&tb,stream),"Tail refused");
+#endif
 }
+#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+#include "iq2-feature-wide-real-graph.hpp"
+#else
 static void real_graph_binding(Device&d,const std::vector<RealBank>&banks,const __half*x) {
  size_t count=0;ck(hipGraphGetNodes(d.graph,nullptr,&count));need(count==192,"Wrong mixed graph node count");
  size_t roots=0;ck(hipGraphGetRootNodes(d.graph,nullptr,&roots));need(roots==1,"Mixed graph must be ordered");
@@ -77,7 +100,13 @@ static void real_graph_binding(Device&d,const std::vector<RealBank>&banks,const 
  }
  std::printf("{\"binding\":\"iq2-real-mixed-graph-v1\",\"nodes\":192,\"wide\":\"%s\",\"native_tail\":\"%s\",\"candidate_tail\":\"%s\",\"candidate_threads\":%u,\"all_pointers_scalars_and_dependencies_checked\":true}\n",LIE_REAL_WIDE_SYMBOL,RealNative,RealCandidate,RealCandidateThreads);
 }
+#endif
+
 int main(int argc,char**argv) {
+#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){
+  std::printf("{\"synthetic\":true,\"model_inference\":false,\"real_route_records\":48,\"operator\":\"iq2-feature-wide-real\",\"target\":\"gfx1151\",\"candidate_tile_rows\":%u,\"candidate_features\":128,\"native_features\":64,\"threads\":256,\"weight_banks\":48,\"performance_assessed\":false}\n",LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS);return 0;}
+#endif
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
   std::printf("{\"synthetic\":true,\"model_inference\":false,\"real_route_records\":48,\"operator\":\"%s\",\"target\":\"gfx1151\",\"weight_banks\":48,\"encoded_weight_bytes\":%zu,\"performance_assessed\":false}\n",operator_name,48*2*(RealWeightBytes+2*G));return 0;}
  bool profile=argc==4&&!std::strcmp(argv[1],"--profile");
@@ -115,6 +144,9 @@ int main(int argc,char**argv) {
   if(profile){full(0);full(1);ck(hipStreamSynchronize(d.stream));passed=true;}
   else {
    auto verify=[&](unsigned index,int reference,bool changed){auto&b=banks[index];auto a=get(b.result[0],RealValues),c=get(b.result[1],RealValues);need(a==c,"Complete mixed output differs");
+#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+    if(changed)need(a!=b.canonical,"Changed input was ignored");
+#endif
     if(reference>=0){need(a==b.canonical,"Timed mixed arrays differ from reference");const uint64_t header[5]={cases,LIE_IQ2_REAL_SLOTS,G,0,uint64_t(reference)};bytes(out,header,sizeof(header));
      std::printf("{\"case\":%u,\"ordinal\":%u,\"kind\":\"timed_reference\",\"reference\":%d,\"exact_bits\":true}\n",cases,index+1,reference);++cases;return;}
     pair(out,cases,LIE_IQ2_REAL_SLOTS,G,a,c);double peak=0;
@@ -149,6 +181,38 @@ int main(int argc,char**argv) {
     std::printf("{\"timing\":true,\"sample\":%u,\"warmup\":%s,\"order\":\"%s\",\"native_ms\":%.12g,\"candidate_ms\":%.12g,\"repeats\":3,\"conditioning_passes\":2,\"route\":\"eager48wide-before-tail-distinct-banks\",\"reference_first_case\":%u,\"verified_ordinals\":48}\n",sample,sample<2?"true":"false",sample&1?"BA":"AB",a,c,first);}
    witness.flush();need(bool(witness),"Mixed witness write failed");passed=cases==435&&graphs==3&&timings==8;
   }
+#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+  if(!profile){
+   const bool wide=LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128;
+   auto valid=real_request(banks[0],wide);auto original=real_bindings(banks[0],x,1,wide);
+   const auto saved=get(banks[0].result[1],RealValues);unsigned refusals=0;
+   for(unsigned defect=0;defect<21;++defect){
+    auto request=valid;auto binding=original;
+    const lie_qwen_routed_request*rp=&request;const lie_qwen_routed_bindings*bp=&binding;
+    switch(defect){
+     case 0:--request.m;break;case 1:request.k=2304;break;
+     case 2:request.tile_rows=wide?64:128;break;case 3:request.packed=true;break;
+     case 4:request.tiles=0;break;case 5:request.storage_type=10;break;
+     case 6:binding.up=nullptr;break;case 7:binding.weights=nullptr;break;
+     case 8:binding.input=nullptr;break;case 9:binding.output=nullptr;break;
+     case 10:binding.bounds=nullptr;break;case 11:binding.rows_in=nullptr;break;
+     case 12:binding.rows_out=nullptr;break;case 13:binding.tiles=nullptr;break;
+     case 14:request.m=768;break;case 15:request.operation=LIE_QWEN_ROUTED_F16_PAIR;break;
+     case 16:rp=nullptr;break;case 17:bp=nullptr;break;
+     case 18:request.m=0;break;case 19:request.k=0;break;case 20:request.tile_rows=32;break;
+    }
+#if LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==64
+    need(!lie_hip_qwen_iq2_feature_wide64(rp,bp,d.stream),"Invalid feature-wide64binding admitted");
+#else
+    need(!lie_hip_qwen_iq2_feature_wide128(rp,bp,d.stream),"Invalid feature-wide128binding admitted");
+#endif
+    ++refusals;
+   }
+   ck(hipStreamSynchronize(d.stream));need(get(banks[0].result[1],RealValues)==saved,"Refused call wrote output");
+   need(refusals==21,"Missing feature binding refusals");
+   std::printf("{\"device_binding_refusals\":%u,\"output_unchanged\":true}\n",refusals);
+  }
+#endif
   // Exact synthetic borrowed-weight regeneration/readback, outside all timing.
   for(unsigned i=0;i<48;++i){const auto&b=banks[i];for(unsigned u=0;u<2;++u){auto expected=real_weights(i+1,u!=0);need(get(u?b.up:b.gate,expected.size())==expected,"Synthetic encoded bank changed");}
    need(get(b.tiles,b.fixture.map_tiles)==std::vector<int32_t>(b.fixture.map,b.fixture.map+b.fixture.map_tiles),"Mixed descriptors changed");
