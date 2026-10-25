@@ -692,6 +692,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [ ] Supported-context envelope through256K and normal-default delivery;
         retain ARguards there, stop repeating the same short discriminator.
         Normal R334unchanged; broader P01/P05/current-cache256K stay open.
+        - [x] R357same-private OFF/ON full256K qualification:768frontiers,
+          114hashes, exact unchanged frozen CPU replay and current-run external
+          retirement. All128PPmeans positive,126both pairs positive, two small
+          negative pairs retained. Full1362.047to1368.198PP(+0.452%);
+          256K1257.436to1261.427(+0.317%). All native vectors and loaded images
+          match. ARguard+0.159%,219positive/37negative adjacent pairs; no causal
+          decode gain. Frozen collection checker1addressed obsolete R332;
+          only two path constants corrected in a separate current-run checker0,
+          no GPU rerun/reviewer change. Full supported range retained, no fitted
+          cutoff. [Full result](validation/qwen-hc-q8-register-even-model256k-2026-10-25.json).
+        - [ ] Normal shared bench/server default build and actual automatic
+          launch/PP2048/TG128 delivery. The parent checkbox stays open for this
+          remaining acceptance; R357does not change the normal product.
       [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
       [Complete qualifier](validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
       [Complete component result](validation/qwen-hc-q8-register-even-component-2026-10-25.json).

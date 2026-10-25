@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.hc-q8-register-even-model256k-plan.v1",
-  "status": "admitted_full_envelope_in_progress",
+  "status": "completed_full_envelope_review_replay_and_external_passed",
   "date": "2026-10-25",
   "label": "lie-q2-hc-q8-register-even-model256k-20261025-r357",
   "plan_sha256": "745affc7079da9894e38f52b828aa36db7e93c0195f0c8778229625b53f2c3a3",
@@ -106,7 +106,7 @@
   "assigned_ports": [],
   "future_grant": false,
   "normal_default_changed": false,
-  "result_pending": true,
+  "result_pending": false,
   "supervisor_pid": 79644,
   "supervisor_start_ticks": 32643280,
   "admitted_at": "2026-10-25T10:48:20.656797+00:00",
@@ -124,5 +124,11 @@
       "event": "case_complete",
       "index": 1
     }
-  ]
+  ],
+  "result": "docs/development/validation/qwen-hc-q8-register-even-model256k-2026-10-25.json",
+  "strong_sha256": "f44c2ed51a5df4e131ca19ddc8b6698b08124a5fd20c3bd8a3b4c60536c69074",
+  "release_sha256": "4f7fb18950693afbd229f7e64bed6f5ac913de50b88e66db5adb1b45ea16df6b",
+  "artifact_hashes_verified": 114,
+  "frozen_post_collection_checker_exit_code": 1,
+  "corrected_external_actual_exit_code": 0
 }

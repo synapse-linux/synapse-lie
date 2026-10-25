@@ -12924,3 +12924,23 @@ no normal promotion/model inference/quality claim. R334/R335 normal is
 unchanged. Leases=[]/owner-waived-five-fds, no waived-lock ownership/release
 claim. No owned job, waiter, reservation or future grant remains. R339 failed
 packaging attempt and its distinct failure release remain intact.
+
+
+### R357 actual verified FINE — October25
+
+`lie-q2-hc-q8-register-even-model256k-20261025-r357`, plan
+`745affc7079da9894e38f52b828aa36db7e93c0195f0c8778229625b53f2c3a3`,
+admitted2026-10-25T10:48:20.656797Z, supervisor79644/start32643280. All six
+full256K walks/frozen review/launcher0,768frontiers,114hashes and exact unchanged
+CPU replay pass. Released2026-10-25T12:15:37.211857Z. Strong
+`f44c2ed51a5df4e131ca19ddc8b6698b08124a5fd20c3bd8a3b4c60536c69074`,
+release `4f7fb18950693afbd229f7e64bed6f5ac913de50b88e66db5adb1b45ea16df6b`.
+Initial frozen collector1is retained: its external script used old R332base
+and warmup filename. Only those two constants change in a separate current-run
+checker0: actual seven owned PID/start/groups absent in two scans, KFD empty,
+original model/boot/direct-storage metadata unchanged, exact current registry
+tail/strong/release verify. No GPU rerun or frozen reviewer/source change.
+No ports assigned or assessed. Leases=[]/owner-waived-five-fds, no waived-lock
+acquisition/holding/release/reacquisition claim. No owned GPU job/waiter/
+reservation/future grant remains. Any later window needs a fresh frozen plan
+and live gates; none is admitted by this FINE. Normal product remains R334.

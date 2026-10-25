@@ -60,6 +60,15 @@ same-private and24total PP pairs improve; total means+0.532..0.627%. The
 earlier uniform ARnegative sign does not reproduce in balanced order; mixed
 signed guards remain. Keep the prefill instance and proceed to supported-
 context/default delivery; normal R334and broader targets remain unchanged.
+[R357full same-private OFF/ON qualification through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL256K.md)
+now passes768frontiers/114hashes/exact frozen CPU replay and current-run external
+retirement. All128depth means improve PP,126have both pairs positive;
+full-curve1362.047to1368.198t/s(+0.452%),256K1257.436to1261.427(+0.317%).
+Both small negative pairs remain. AR+0.159%is a guard, not a causal decode gain.
+The initial post-collection checker addressed old R332; its exit1is retained,
+then only its two path constants are corrected for the current-run scans.
+No model rerun/reviewer change. Supported-context measurement is closed;
+normal-product delivery remains open, without a fitted context cutoff.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new

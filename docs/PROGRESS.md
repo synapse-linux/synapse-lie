@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R357 complete same-private HC Q8 envelope through256K
+
+Two complete-process warmups and four OFF/ON/ON/OFF original-model walks finish
+all768frontiers, with512measured and256declaredwarm points. Canonical C1 AR
+PP2048/chunk2048/TG128/YaRN2/RAM0/liveOFF/SSD0/capacity262273, identical R353
+private executable, prior MoEHC/IQ2wide automatic in both; only Q8producer
+register delivery changes. All114artifact hashes, native physical/output
+vectors, full loaded images and exact unchanged frozen CPU replay pass.
+
+All128PPdepth means improve,126have both adjacent pairs positive. The remaining
+two negative pairs(-0.0090/-0.0120%)stay. Full-curve PP1362.047to1368.198(+0.452%);
+256K1257.436to1261.427(+0.317%). ARguard+0.159%,219positive/37negative pairs,
+not a causal decode improvement. Retain the whole qualified2K..256K context
+range without a fitted cutoff; normal automatic delivery remains open.
+
+Actual driver/frozen model review exit0. Frozen collector exit1is retained:
+its external checker still addressed predecessor R332and a normal-warmup name.
+A separate checker changes only those two constants, verifies the actual seven
+R357identities/groups in two scans plus empty KFD/model/boot/storage/registry,
+and exits0. No GPU rerun, frozen source edit or reviewer weakening. A separate
+post-retirement publisher corrects inherited old arm labels/provenance and
+preserves every sample; original publisher is not executed. No assigned ports,
+waived-lock ownership, payload copy/hash/mutation, MTP resumption or future grant.
+Normal R334unchanged; broader P01/P02/P05/R02/P07and2300PP/37AR stay open.
+[Full tables/CSV/SVG](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL256K.md).
+
 ## 2026-10-25 — R359 complete compact-Q8 qualifier and rejecting graph oracles
 
 GPU-masked qualifier/capture build and exact module binding pass. All24device
