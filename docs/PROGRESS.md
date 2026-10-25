@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R346 real-route diagnostic prepared without new GPU work
+
+The private C17 linker wrapper calls the original route encoder exactly once
+and retains its already-synchronized host counts/state/maps, bounded48events.
+Four CPU tests pass with ASan/UBSan/LSan and independent/original encoding,
+actual wrapper refusal/pass-through/overflow checks. Local peak81.5Cunder98C.
+Actual `RouteHints` calls the wrapper once; all provider archives, the complete
+GPU fatbin and normal R334 binaries stay exact. No new GPU reads/events/sync,
+model arithmetic, allocation or product default. Real-model capture is still
+pending in a separate frozen PP2048/TG1 window, with no timing claim.
+[Scope, remaining work and receipt](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-ROUTE-CAPTURE.md).
+
 ## 2026-10-25 — R345 paired-wave BN64 fails original-model performance admission
 
 All24 model processes/frozen review pass,87frontiers/390hashes and exact

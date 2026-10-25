@@ -396,6 +396,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       and attribute the component/model mismatch. No extra readback/sync or
       diagnostic speed claim. This remains separate from the closed R345
       negative instance and must not become another blind microvariant.
+      - [x] R346 bounded private C17 metadata wrapper, four CPU/sanitizer tests,
+        original/independent encoding and actual host-call/whole-image proof.
+        Normal R334 remains unchanged; no extra GPU readback/sync.
+      - [ ] Original-model48count/map capture and real wide-before-tail
+        component reproduction; diagnostic timing is not a speed measurement.
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
       negative for both instances; wider P02 useful delivery remains open:
       - [x] Reconcile both saved R335 profiles with the actual C17 mixed map

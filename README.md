@@ -17,6 +17,12 @@ private PP pairs regress, means-0.51..-0.69%; BN64 staysOFF. Smaller real tail
 grids and wide-before-tail context differ from the standalone timing envelope;
 the precise internal cause remains open. Selected normal R334 is unchanged.
 
+The [private route-envelope capture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-ROUTE-CAPTURE.md)
+now passes four CPU/sanitizer/replay checks and actual host-call/whole-GPU-image
+binding. It observes already synchronized C17 counts/maps, adding no GPU
+readback or numerical change. Real-model capture remains pending; diagnostic
+timing cannot support a throughput claim.
+
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new
 [private IQ2 epilogue experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-RESULT.md)
