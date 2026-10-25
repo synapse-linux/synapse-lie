@@ -1,5 +1,39 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R349 GPU workload released; local collection/replay pending
+
+Both original component commands and frozen remote review exit0. Strong
+`98c75262b4189ff138a70054564b527e964df13105ca51bf0ab878d57cc6b627`,
+release `d6793a2739025eb2f80c256a6737f404b11d1f652bf55268961619722bd4deb7`.
+Independent external checks pass two owned PID/start/group scans, KFD empty,
+ports/source/boot unchanged and exact registry tail. No numerical or model
+command is rerun. The existing normal/default/OFF decision is unchanged.
+
+Local metadata verifies59of60artifacts; the2.858GBraw archive/full local replay
+remain pending. Preserve original bounded collector1/tar-15/partial245MB.
+Recovery is read-only source-bound per-range SHA256transport, with durable
+checkpoint and final full original digest. The first terminal partial pass
+keeps859832320verified bytes; the next resumes missing ranges. These CPU-only
+transport processes are not GPU jobs, reservations or admission. No host tuning,
+foreign cleanup or future grant. Standing waived leases remain[] with no lock
+claim. A following GPU window still needs fresh live gates; overall R349local
+qualification is not yet closed.
+
+## 2026-10-25 — R349 real-map synthetic mixed operator frozen
+
+Run `lie-q2-iq2-real-mixed-paired-20261025-r349`, plan
+`6cf13aad2b982db64f541a91e6828889974e52c58ef07d10d13ec9771fb62b93`,
+binds exactly two component processes: full-array/unprofiled comparison and a
+separate attribution trace.48real count/map shapes, explicitly synthetic
+strided input gathers/activations and48distinct weight banks. No model inference
+or payload read/hash/conversion. Three numerical objects/whole images and normal
+R334remain unchanged. Command900/600s, whole2400s, CPU100C; declared GPU weights
+20761807872bytes/output5036372736bytes. Fresh live minimum48GiBavailable, boot/
+registry/KFD/model/source gates, independent review/replay, owned retirement,
+strong closure/release and external checks remain mandatory. Standing waived
+leases[]/owner-waived-five-fds; no lock claim or future grant. This is a frozen
+plan record, not an assertion of GPU admission or any following window.
+
 ## 2026-10-25 — R347 real-route diagnostic strongly closed and externally verified
 
 Run `lie-q2-iq2-real-route-capture-20261025-r347`, plan

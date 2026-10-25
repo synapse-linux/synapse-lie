@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R349 GPU/remote gates pass; full local evidence recovery pending
+
+Both component commands and frozen remote independent review exit0. All51
+unique complete pairs/384exact references,1632FP64witnesses,192graph nodes and
+actual profile grids pass on target. Local metadata/profile-only replay passes,
+59of60saved/pinned hashes verify, and external owned retirement/source/release
+checks pass. Normal R334 and the existing paired-wave OFF decision stay intact.
+
+The2.858GBnumerical archive exceeds the slow Wi-Fi transfer's900s bound. Original
+collector1/tar-15/partial245MB remain. A separate source-bound SHA256range
+receiver passes seven CPU faults and retains859832320bytes across a terminal
+partial pass; the next pass resumes missing blocks only. No GPU rerun, source/
+reviewer assertion change or host tuning. Overall qualification, local complete
+CPU replay and performance publication remain open. Strong98c75262/released6793a27.
+[Completed and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-COMPONENT.md).
+
 ## 2026-10-25 — R348 real48mixed IQ2 component prepared, GPU pending
 
 C17's existing encoder and a qualification-only binding fixture reproduce all

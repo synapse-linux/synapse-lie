@@ -1,0 +1,228 @@
+{
+  "schema": "synapse-lie.iq2-real-mixed-paired-plan.v1",
+  "status": "GPU_and_remote_review_complete_local_verification_pending",
+  "plan_sha256": "6cf13aad2b982db64f541a91e6828889974e52c58ef07d10d13ec9771fb62b93",
+  "plan": {
+    "MTP_optimization_paused": true,
+    "authorization": "Standing owner authorization to resume original Qwen Q2 prefill/ordinaryAR optimization on .157, CPU100C; original five-FD and GLM-off waivers apply with leases=[], no waived-lock ownership/release claim. Bounded groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory; no future grant.",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "build_receipt_sha256": "ff803cc902d74116a69dc420ac74d484f86815d76391b1ad6b48fc13de230f81",
+    "candidate_binary_sha256": "64ad68cd0c05c30d1a8ee7dd08a96f1afcd2fdb98f282ad234e6330af3799e4a",
+    "case_seconds": {
+      "fixture": 900,
+      "profile": 600
+    },
+    "cases": [
+      "fixture",
+      "profile"
+    ],
+    "cpu_limit_mc": 100000,
+    "execute_case_indices": [
+      0,
+      1
+    ],
+    "expected_source_storage": {
+      "cache_inventory": {},
+      "passed": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "persistent_copy_created": false,
+      "source_bytes": 102400491520,
+      "source_offset": 44806635520,
+      "source_stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      },
+      "unencoded_coverage_bytes": 102400491520
+    },
+    "external_checker_sha256": "e228304f2dd8238a3c91fc04d5650a1689a83a9e5fe18864304735b780204100",
+    "fixed_environment": {
+      "LIE_QWEN_AR_Q8_REGISTER_ROWS": "0",
+      "LIE_QWEN_AR_Q8_ROW_WAVES": "0",
+      "LIE_QWEN_AR_Q8_SHARED_INPUT": "0",
+      "LIE_QWEN_MTP_EXACT_DOWN": "1",
+      "LIE_QWEN_MTP_GROUPED_GATE": "1",
+      "LIE_QWEN_MTP_HC_DOWN8": "1",
+      "LIE_QWEN_MTP_HC_PAIR": "1",
+      "LIE_QWEN_MTP_ROUTER_ROWS": "1",
+      "LIE_QWEN_MTP_SHARED_ROWS": "1",
+      "LIE_QWEN_MTP_TOPK_ROWS": "1",
+      "LIE_QWEN_PLE_CACHE64K": "0",
+      "LIE_QWEN_PREFILL_OUTPUT_TILE128": "0",
+      "LIE_QWEN_PREFILL_Q2_STAGE4": "0",
+      "LIE_QWEN_PREFILL_SSM_SCHEDULE": "0",
+      "LIE_QWEN_PREFILL_SSM_TILE128": "0"
+    },
+    "fresh_process_warmups": 0,
+    "future_grant": false,
+    "gather_mode": 0,
+    "installed_files": [
+      {
+        "path": "/opt/rocm/lib/librocprofiler-sdk-roctx.so.1.1.0",
+        "sha256": "20c1ebbf192ca94a8801d8cc2752021e597983d179fa00f512ab8626045c561a"
+      }
+    ],
+    "kernel_names": {
+      "candidate": "void lie::qwen_hip::routed::RoutedIq2PairedWaveKernel<64>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "carry": "void lie::qwen_hip::routed::RoutedIq2DirectCommitKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "parent": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    },
+    "label": "lie-q2-iq2-real-mixed-paired-20261025-r349",
+    "launcher_sha256": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "loaded_module_audit_sha256": "5d5217ae1cb450229d890fa9d56fb82a4d82d3d7aa8fd27208e481622577019a",
+    "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "local_inputs": {
+      "array-oracle.py": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/array-oracle.py",
+      "binding.json": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/binding.json",
+      "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/core-case.py",
+      "created-storage.json": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/created-storage.json",
+      "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/expected-candidate.hsaco",
+      "expected-carry.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/expected-carry.hsaco",
+      "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/expected-parent.hsaco",
+      "fixture": "build/iq2-real-mixed-paired-r348/lie-iq2-paired-wave-qualify",
+      "mixed-review.py": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/mixed-review.py",
+      "oracle-grid.json": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/oracle-grid.json",
+      "real-routes.json": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/real-routes.json",
+      "review.py": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/review.py",
+      "route-review.py": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/route-review.py",
+      "storage-inspect.py": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/storage-inspect.py",
+      "window_progress.py": "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/window_progress.py"
+    },
+    "min_memory_available_kib": 50331648,
+    "model_assets": {
+      "qwen": {
+        "exists": true,
+        "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+        "stat": {
+          "bytes": 147207127040,
+          "ctime_ns": 1790245042601989314,
+          "device": 52,
+          "inode": 3116203,
+          "mtime_ns": 1789830972390000000
+        }
+      }
+    },
+    "model_inference": false,
+    "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+    "new_model_processes": 0,
+    "no_cache_eviction": true,
+    "no_foreign_cleanup": true,
+    "no_install": true,
+    "no_model_hash": true,
+    "no_model_mutation": true,
+    "no_remote_build": true,
+    "no_tuning": true,
+    "normal_cache": {
+      "bytes": 102400491520,
+      "home": "/home/paperboy",
+      "inventory_before": {},
+      "root": "/home/paperboy/.cache/synapse-lie/encoded-rows-v1",
+      "xdg_cache_home": ""
+    },
+    "normal_default_changed": false,
+    "numerical_image_roles": {
+      "candidate": "4ee4a6a45b15f770f39d12b99c0e28a15be1a13e146a3e3509253bd610a361f1",
+      "carry": "dc5dc435e2e84c3a63b9b69981dc6bac7c969b507ee0e7e83d6a17d3b0a2bbfc",
+      "parent": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352"
+    },
+    "observer_optional_after_admission": true,
+    "per_command_seconds": 900,
+    "performance_assessed": true,
+    "ports": [],
+    "previous_registry_event": {
+      "at": "2026-10-25T05:48:12.548990+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-iq2-real-route-capture-20261025-r347",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-iq2-real-route-capture-20261025-r347/release.json",
+      "receipt_sha256": "53bdf5f04c9e9124034f172cd5b1910ed94a9e4eeba6a2da14558ccce7e22de1",
+      "strong_closure_sha256": "8c86a862fa618501c89fdfdbf9ef0d28c234a1a269876e76d82f77c2b30c4087"
+    },
+    "previous_registry_sha256": "0fde5d7b913077d50bc98a3d0c2d028fb41564e87f4392dbf5f5dd597a232c20",
+    "previous_release_sha256": "53bdf5f04c9e9124034f172cd5b1910ed94a9e4eeba6a2da14558ccce7e22de1",
+    "previous_strong_sha256": "8c86a862fa618501c89fdfdbf9ef0d28c234a1a269876e76d82f77c2b30c4087",
+    "profiler_path": "/opt/rocm/bin/rocprofv3",
+    "profiler_sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+    "qualification": {
+      "CPU_method_rejections": 31,
+      "CPU_reader_fault_controls": 33,
+      "limits": "Actual count/map/offset/order envelope only. Unknown real gather locality/model allocation/cache context. No quality/default/occupancy/bandwidth or AR/MTP/cache gain claim.",
+      "method_fixture_sha256": "f0b0e69e07867cd976cf5b3befde745157eeb6d971b64bc766220bed7cb0b5ab",
+      "numerics": "435complete pairs:51unique/384explicit references;1632encoded FP64 witnesses,192node borrowed graph,3changed representative graph outputs. Native/wide/paired complete images exact.",
+      "scope": "Two synthetic component processes: complete-array/unprofiled comparison then separate attribution.48real routes and distinct synthetic banks; strided gather only. No model inference or C1 throughput.",
+      "timing": "8ordered pairs,2warm/6measured;2conditioning passes and3full48mixed passes/arm. All samples retained."
+    },
+    "quality_assessed": false,
+    "real_route_data_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+    "real_route_events": 48,
+    "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+    "reuse_previous_measurements": false,
+    "runner_source_sha256": "54dbbb504321c451e023fecd5a3c1005371cbefda746e5a586bdc774ce9f3574",
+    "runtime_min_memory_available_kib": 16777216,
+    "schema": "synapse-lie.iq2-real-mixed-paired.v1",
+    "scope_source_sha256": {
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/array-oracle.py": "29d43aea38dacc3f2e8d5b220debbcb799cf9cdc895d6d0250363651c28ae6b2",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/collect.py": "5a7b2ae1d39cb00a39895ff7e894262505307b93ef1aafe5ca013ed90039152b",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/core-case.py": "67a6d8f1a4e072ab5ddca0426ffdc2444aaf02714ba9d832bdb14c42265f4ef3",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/external-check.py": "e228304f2dd8238a3c91fc04d5650a1689a83a9e5fe18864304735b780204100",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/freeze-plan.py": "27d10eb2e30c7a81a6df8e91a6a3df9cb4f179acfef67ffccbf66b66a5c1e9fa",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/mixed-review.py": "333596a6ba0de637aed256ba8b96d50a93970bd3bfe5a1741507131bc19dc3cb",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/review.py": "90ac00b2a24d300d76b32a2a110612df1280f84de3eb8cde6de6e449f29cc49a",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/route-review.py": "0d39ea6719dbd347fbdf8c5ce4bad0752eda305a4f092d79463dd12f8c4cb538",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/test-method.py": "9937ce77d47a0c77661c1a58ac5884b564c246c69f6140af81277f7489c631f3",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/window-runner.py": "54dbbb504321c451e023fecd5a3c1005371cbefda746e5a586bdc774ce9f3574",
+      "evidence/q2-ar-prefill-recovery-20261019/r349-iq2-real-mixed-paired/window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+    },
+    "source_commit": "89f9ad568ee71b7edebb5862c6b058b6c7698666",
+    "source_has_frozen_uncommitted_qualification_updates": false,
+    "source_sha256": {
+      "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+      "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+      "tools/qualification/iq2-halfwave-gpu.cpp": "d1130a743749ae9422ddb833df79845dfe77f250f0c8d8c5332d88e65e3fe581",
+      "tools/qualification/iq2-real-route-fixture.c": "56a24858ee4042bf310b7e9f51d066da94ad748b229c1a0ca4449c8c0c8dd7a1",
+      "tools/qualification/iq2-real-route-fixture.h": "a2ebd1d085b02380a953476f491a82ab54985c3e233870826f453dd528999415",
+      "tools/qualification/iq2-real-route-gpu.hpp": "8ec7c579a8b10a7aa8c3fd7b0780d2d28c660d16ff14497fcb68eb8005321d9b",
+      "tools/qualification/iq2_live_epilogue/CMakeLists.txt": "5142ea5090192d8b3b1b7e08b9fc35a740e1804c11b7719d12dc51f299847962",
+      "tools/qualification/iq2_real_route_host/CMakeLists.txt": "502840a4678c14ae698e3c8280dd87c132a0f008c0d6484b513c37c58c70dbb2",
+      "tools/qualification/review-iq2-real-route.py": "333596a6ba0de637aed256ba8b96d50a93970bd3bfe5a1741507131bc19dc3cb",
+      "tools/qualification/test-iq2-real-route-fixture.c": "96ef7c8480af9d5872f954b4b8fa5779cce6f46dab7fa3a873f870a9e4fb7315",
+      "tools/qualification/test-iq2-real-route-review.py": "2c1d414e4685787ae9e5bc069317f86e7cb8fea2838c9241859e5b2f5a1273b0"
+    },
+    "staged_sha256": {
+      "array-oracle.py": "29d43aea38dacc3f2e8d5b220debbcb799cf9cdc895d6d0250363651c28ae6b2",
+      "binding.json": "5d5217ae1cb450229d890fa9d56fb82a4d82d3d7aa8fd27208e481622577019a",
+      "core-case.py": "67a6d8f1a4e072ab5ddca0426ffdc2444aaf02714ba9d832bdb14c42265f4ef3",
+      "created-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "expected-candidate.hsaco": "4ee4a6a45b15f770f39d12b99c0e28a15be1a13e146a3e3509253bd610a361f1",
+      "expected-carry.hsaco": "dc5dc435e2e84c3a63b9b69981dc6bac7c969b507ee0e7e83d6a17d3b0a2bbfc",
+      "expected-parent.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+      "fixture": "64ad68cd0c05c30d1a8ee7dd08a96f1afcd2fdb98f282ad234e6330af3799e4a",
+      "mixed-review.py": "333596a6ba0de637aed256ba8b96d50a93970bd3bfe5a1741507131bc19dc3cb",
+      "oracle-grid.json": "7a62debcb315b24c8b153d812336066928d1e288eabb6b8c66d338cc740aea61",
+      "real-routes.json": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+      "review.py": "90ac00b2a24d300d76b32a2a110612df1280f84de3eb8cde6de6e449f29cc49a",
+      "route-review.py": "0d39ea6719dbd347fbdf8c5ce4bad0752eda305a4f092d79463dd12f8c4cb538",
+      "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+    },
+    "symbols": {
+      "candidate": "_ZN3lie8qwen_hip6routed25RoutedIq2PairedWaveKernelILi64EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+      "carry": "_ZN3lie8qwen_hip6routed27RoutedIq2DirectCommitKernelILNS1_10WeightTypeE16ELi128ELi128ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "parent": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+    },
+    "synthetic_GPU_output_bytes": 5036372736,
+    "synthetic_weight_banks": 48,
+    "synthetic_weight_bytes": 20761807872,
+    "whole_seconds": 2400
+  },
+  "progress_record": "qwen-iq2-real-mixed-paired-progress-2026-10-25.json"
+}

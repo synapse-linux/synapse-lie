@@ -411,6 +411,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           complete numerical images stay byte-identical; normal unchanged.
         - [ ] R349 full mixed numerical/timing/profile/replay/retirement,
           retaining distinct synthetic banks and unknown real gather locality.
+          - [x] Both GPU commands/frozen remote reviewer0,51unique full pairs,
+            384exact references/1632FP64,192node bindings/profile; external
+            retirement. Local metadata/profile and59of60hashes verify.
+          - [ ] Finish raw archive/resumable SHA256collection and exact full
+            local CPU replay; initial bounded transfer failure remains.
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
       negative for both instances; wider P02 useful delivery remains open:
       - [x] Reconcile both saved R335 profiles with the actual C17 mixed map

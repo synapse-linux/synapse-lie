@@ -25,9 +25,13 @@ retained paired projection ownership; its R345model negative is preserved.
 - [x] Three focused CPU tests, ASan/UBSan/LSan and independent metadata/profile
   reader fault controls. Local peak77.875Cunder98C, GPU masked, nice10/j2.
 - [x] Final executable/static three-image binding and normal-product identity.
-- [ ] One bounded synthetic qualification command, full arrays before timing.
-- [ ] Separate single-pass attribution trace, actual96kernel sequences per arm.
-- [ ] Frozen independent CPU review/replay, collection and external retirement.
+- [x] One bounded synthetic qualification command exits0, full arrays before
+  timing, with original frozen remote review0; local complete replay pending.
+- [x] Separate single-pass attribution trace exits0, actual96kernel sequences
+  per arm. Frozen profile/graph metadata checks also replay locally.
+- [x] Original frozen remote CPU review0 and independent external retirement.
+- [ ] Complete large-archive collection and exact frozen full local CPU replay;
+  no overall qualification or performance publication before these finish.
 
 The planned comparison runs native wide128 immediately before native or
 paired tail64 for each actual route ordinal.48distinct synthetic encoded
@@ -57,3 +61,49 @@ strong closure/release are required. Standing waived leases remain[]; no lock
 or future-grant claim. No model inference/hash/conversion, remote build/install/
 tuning, deployment or foreign cleanup.
 [Preparation record](../../../../../development/validation/qwen-iq2-real-mixed-preparation-2026-10-25.json).
+
+## R349 execution and pending collection
+
+Both original frozen component commands and the remote independent reviewer
+exit0.48base full-array pairs, three representative changed-input graph pairs,
+384exact timed references,1632encoded FP64 witnesses, all192borrowed graph
+nodes and actual trace geometry pass on the target. The three loaded numerical
+images remain exact. Local frozen metadata/profile checks reproduce the saved
+result, but do not substitute for the full numerical archive/local replay.
+The192nonoperator trace dispatches are runtime `__amd_rocclr_copyBuffer` calls;
+these remain separate from the192matrix dispatches in the operator ledger.
+
+Metadata transport verifies59of60saved/pinned artifact hashes. The remaining
+`arrays.bin.gz` is2857707802bytes. The first bounded whole-archive collector
+exits1after900seconds; its tar child is terminated(-15)at the declared deadline.
+The245153792-byte partial archive and all original scripts/logs remain. This is
+an evidence-transfer failure after GPU/review success, not a numerical failure.
+
+A separate read-only range receiver checks source inode/size/timestamps/strong
+receipt, every1MiB frame SHA256, resumable checkpoint bytes and the final full
+original file SHA256. Seven CPU refusal/recovery controls pass. The first
+bounded range pass ends partial(exit3), retaining859832320verified bytes; a
+second pass resumes only missing ranges. The Wi-Fi path has measured high TCP
+retransmission/reordering and inflated RTT. Per-connection probes do not prove
+a QoS fix; no host network/driver/power setting is changed. No GPU job or
+numerical command is rerun for this transport recovery.
+
+Overall qualification and new performance publication remain pending the full
+local archive/hash and exact frozen CPU replay. Paired-wave remainsOFF under
+its existing R345model decision; normal R334 stays unchanged. This update does
+not reclassify the earlier model regression or admit another GPU window.
+[Exact pending/completed gates](../../../../../development/validation/qwen-iq2-real-mixed-paired-progress-2026-10-25.json).
+
+Strong `98c75262b4189ff138a70054564b527e964df13105ca51bf0ab878d57cc6b627`;
+release `d6793a2739025eb2f80c256a6737f404b11d1f652bf55268961619722bd4deb7`.
+Independent external verification passes two owned PID/start/group scans,
+KFD empty, free ports, immutable source/boot and exact release. Waived leases
+remain[]/owner-waived-five-fds with no lock claim or future grant.
+
+The [shared resumable receiver](../../../../../../tools/qualification/evidence_ranges.py)
+and [CPU fault/restart tests](../../../../../../tools/qualification/test-evidence-ranges.py)
+retain the active experiment receiver/protocol byte-for-byte except explicit
+experiment-directory injection/CLI. Original active transport scripts remain
+untouched; this extraction does not modify frozen benchmark/reviewer assertions.
+The selected normal binaries and the protected historical1570build are rehashed
+unchanged while the remaining local raw archive/replay stays pending.

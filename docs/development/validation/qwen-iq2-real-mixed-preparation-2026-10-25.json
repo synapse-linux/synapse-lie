@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.iq2-real-mixed-component-preparation.v1",
-  "status": "CPU_and_static_complete_GPU_pending",
+  "status": "preparation_followed_by_R349_GPU_and_remote_review_pass_local_collection_pending",
   "passed": true,
   "GPU_used": false,
   "model_inference": false,
@@ -122,5 +122,6 @@
     "complete_images": 3
   },
   "qualification_limits": "No original-model data/throughput/quality or real gather-locality claim; native already skips dead WMMA tiles. Product/default stays unchanged until independent GPU and model gates.",
-  "next": "Freeze bounded R349 native/paired component plus separate attribution trace after fresh live .157 gates. Broader P01/P02/P05 and current active-cache qualification remain open."
+  "next": "Freeze bounded R349 native/paired component plus separate attribution trace after fresh live .157 gates. Broader P01/P02/P05 and current active-cache qualification remain open.",
+  "successor_progress": "qwen-iq2-real-mixed-paired-progress-2026-10-25.json"
 }
