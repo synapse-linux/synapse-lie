@@ -922,7 +922,7 @@
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r366-q8-input-planar-component",
   "public_sha256": {
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-COMPONENT.md": "71b5584546a30f0063f72d5ba4317d2664db5d710b5a3f3a39fc7d6a8d8203e7",
-    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-COMPONENT.csv": "aa5df8cbccae5a8b62c905bf105a45ebb30bbc052330802d75133e0a8b8c4a0a",
-    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-PACKING.csv": "b022c9a4485c9301bef0806111d97a8e8c393f12040f89987ecc2ca6b2e26585"
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-COMPONENT.csv": "62885cbb93608a2ab46af60f4e37c0d8ad5c49778065e84ee29461fddd972eb1",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-PACKING.csv": "4c8ec93021d15a51587b8b403feaf84c2e5a0cbfd293a794d0471930e01bfcbd"
   }
 }
