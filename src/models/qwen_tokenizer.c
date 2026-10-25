@@ -315,7 +315,7 @@ lie_status lie_qwen_tokenize(const lie_qwen_tokenizer *t, const char *text, size
     if (status!=LIE_OK) return fail(e,status,reason);
     *required=used;
     if (used>capacity) status=LIE_BUFFER_SMALL;
-    else if (used) memcpy(out,ids,used*sizeof(*ids));
+    else if (used && out) memcpy(out,ids,used*sizeof(*ids));
     free(ids);
     return status==LIE_OK ? status :
         fail(e,status,status==LIE_BUFFER_SMALL ? "Qwen token buffer is too small" :

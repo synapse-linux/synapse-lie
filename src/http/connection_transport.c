@@ -135,7 +135,20 @@ static void route(connection *c) {
   char *query = strchr(c->url, '?');
   if (query) *query++ = 0;
   if (c->management) lie_http_route_actuator(c, query);
-  else lie_http_route_openai(c, query);
+  else if (!strcmp(c->url, "/health/ready")) {
+    if (c->parser.method != HTTP_GET) {
+      lie_http_error_response(c, 405, "method_not_allowed");
+      return;
+    }
+    if (query) {
+      lie_http_error_response(c, 400, "invalid_query");
+      return;
+    }
+    bool ready = lie_http_backend_ready(c->owner);
+    lie_http_respond(c, ready ? 200 : 503, "application/json",
+                     ready ? "{\"status\":\"UP\"}"
+                           : "{\"status\":\"OUT_OF_SERVICE\"}");
+  } else lie_http_route_openai(c, query);
 }
 static int on_url(llhttp_t *p, const char *data, size_t n) {
     connection *c = p->data;
@@ -254,8 +267,17 @@ int lie_http_transport_listen(server *s, const char *host, int port, bool manage
     listener *l=management?&s->management:&s->api;
     l->owner = s; l->management = management;
     int rc = uv_tcp_init(&s->loop, &l->tcp); if (rc) return rc;
-    l->tcp.data = l; struct sockaddr_in address;
-    rc = uv_ip4_addr(host, port, &address); if (rc) return rc;
+    l->tcp.data = l; struct sockaddr_storage address = {0};
+    if (strchr(host, ':')) {
+        struct sockaddr_in6 ipv6;
+        rc = uv_ip6_addr(host, port, &ipv6); if (rc) return rc;
+        memcpy(&address, &ipv6, sizeof(ipv6));
+    } else {
+        struct sockaddr_in ipv4;
+        rc = uv_ip4_addr(host, port, &ipv4); if (rc) return rc;
+        memcpy(&address, &ipv4, sizeof(ipv4));
+    }
+    /* IPv6 wildcard accepts IPv4-mapped addresses: publication requires ::. */
     rc = uv_tcp_bind(&l->tcp, (const struct sockaddr *)&address, 0); if (rc) return rc;
     return uv_listen((uv_stream_t *)&l->tcp, MAX_CONNECTIONS, accepted);
 }

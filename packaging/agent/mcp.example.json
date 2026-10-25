@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "timeout_ms": 5000,
+  "servers": [{
+    "id": "docs",
+    "transport": "http",
+    "protocol": "auto",
+    "url": "http://127.0.0.1:8001/mcp",
+    "tools": [{"name": "search", "effect": "read"}]
+  }]
+}

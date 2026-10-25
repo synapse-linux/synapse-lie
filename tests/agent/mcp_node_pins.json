@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "scope": "Optional read-only upstream MCP 2026 qualification; no SDK dependency in the C product",
+  "implementation": "typescript",
+  "sdk": "2.3.1",
+  "protocol": "2026-07-28",
+  "node": "22.23.0",
+  "packages": [
+    {
+      "name": "@modelcontextprotocol/server",
+      "version": "2.3.1",
+      "url": "https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.3.1.tgz",
+      "integrity": "sha512-e59MfWuSssj6DoQ96JCTqdW1AXT5/XtnTl0WWd6MU1Ka434fFUGGosCLJbGNySDhHGvxQWoRWK137FXYFkYNWw==",
+      "archive_sha256": "96bc3fe00cbc9a72093a3f91c531387a5f988ea34d09e6c34a9a6b77dd0dc518",
+      "payload_manifest_sha256": "7a40daf266520caf5874dcee38d3edea99a5d53384a2a857001b56e6ba0de395"
+    },
+    {
+      "name": "@modelcontextprotocol/core",
+      "version": "2.3.1",
+      "url": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.3.1.tgz",
+      "integrity": "sha512-laVmIhPGpWi7rG9q+0UigblRN0Hws/Yjlb6qLFtVqryXVLkc4h+yN8z731POD2LnAGQlFe7/tXhUm7Bi0YB91g==",
+      "archive_sha256": "a48f246b7ba4f428ba6a96249fd0de3dd3b1e396cd8918630c2d4294b7d1db56",
+      "payload_manifest_sha256": "c3f5c456ce1527278c482a0e92917c60513de95a4e17e1d2356aa70966e16b9d"
+    },
+    {
+      "name": "zod",
+      "version": "4.4.3",
+      "url": "https://registry.npmjs.org/zod/-/zod-4.4.3.tgz",
+      "integrity": "sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==",
+      "archive_sha256": "ee38f17f533fd500610685a483ae2f413c26f4eb33a51684314563c8d60f279c",
+      "payload_manifest_sha256": "25bd34ae10cbeb71f7c19d8aa7a3d55a5baf6afd6a73dcbf95f772f9bc8407af"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.5",
+      "url": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+      "archive_sha256": "d85045d4300d7d57c891336b95df532e73f34c22ffcd222452b6d08b9d127d5d",
+      "payload_manifest_sha256": "0be432b979c58e8ec1a092219600d08afd0ddee5c7614d9b624bd6fb564878e7"
+    }
+  ]
+}

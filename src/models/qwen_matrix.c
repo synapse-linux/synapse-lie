@@ -19,13 +19,19 @@ static uint32_t storage_block(uint32_t type) {
 lie_status lie_qwen_bind_output(const lie_gguf_catalog *catalog,
                                lie_qwen_output_binding *out, lie_error *error) {
     if (!out || !catalog) return invalid(error, "Invalid Qwen output binding input");
+    return lie_qwen_bind_output_tensors(
+        lie_gguf_tensor_find(catalog, "token_embd.weight"),
+        lie_gguf_tensor_find(catalog, "output.weight"), out, error);
+}
+
+lie_status lie_qwen_bind_output_tensors(const lie_gguf_tensor *embedding,
+    const lie_gguf_tensor *output, lie_qwen_output_binding *out, lie_error *error) {
+    if (!out) return invalid(error, "Invalid Qwen output binding input");
     *out = (lie_qwen_output_binding){0};
-    const lie_gguf_tensor *embedding = lie_gguf_tensor_find(catalog, "token_embd.weight");
     if (!embedding || embedding->rank != 2 || !embedding->ne[0] ||
         !embedding->ne[1] || embedding->ne[0] > UINT32_MAX ||
         embedding->ne[1] > UINT32_MAX)
         return invalid(error, "Invalid Qwen token embedding shape");
-    const lie_gguf_tensor *output = lie_gguf_tensor_find(catalog, "output.weight");
     const bool tied = output == NULL;
     if (tied) output = embedding;
     const uint32_t block = storage_block(output->type);

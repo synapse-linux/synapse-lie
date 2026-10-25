@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "closed_incomplete_native_model_task_HTTP_not_run",
+  "target": "pop@192.168.5.161",
+  "target_boot_id": "0fccad29-5679-40b2-9e03-e952bbb5809e",
+  "candidate_head": "b8af328a0ab3d3d125f5b07b40719fb6fb26bbfb",
+  "candidate_working_sources_sha256": "029d088ab7013fc46b4b334c40b581dd6b85ed6e7389a977f24704ba052c40e3",
+  "source_commit_or_publication": false,
+  "model_plan": "config/models-161.plan.json",
+  "model": "Qwen3.8 Flash Next UD-Q4_K_XL",
+  "model_revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+  "weight_bytes": 111334654784,
+  "upstream_provider_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "hip_target": "gfx1150",
+  "modes": [
+    "native_in_process",
+    "served_http"
+  ],
+  "sequential_model_owners": true,
+  "task": {
+    "source": "int answer(void) { return 41; }\n",
+    "expected": "int answer(void) { return 42; }\n",
+    "steps": [
+      "read file through C tool",
+      "apply hash-preconditioned patch",
+      "compile C17 fixture",
+      "run owned assertion check",
+      "complete model response"
+    ],
+    "validation": "Exact final source, actual compiler/test exits and durable tool results; no automatic effect replay"
+  },
+  "initial_profile": {
+    "context_tokens": 8192,
+    "max_output_tokens": 1024,
+    "max_model_requests": 8,
+    "mtp": false,
+    "vision": false,
+    "model_forward_on_cpu": false
+  },
+  "resource_policy": {
+    "window_timeout_seconds": 3600,
+    "cpu_limit_c": 85,
+    "gpu_limit_c": 85,
+    "compile_jobs": 2,
+    "memory_admission": "Freeze measured job budget and admit only against fresh available memory/target limits before launch; no setting changes"
+  },
+  "lease_order": [
+    "/home/pop/workspace/synapse-lie/campaign.lock",
+    "/run/lock/synapse-lie-laya-npu-161-fixedshape-session-r3.lock"
+  ],
+  "service": {
+    "name": "llama-router.service",
+    "initial_state": "active/running",
+    "observed_pid": 1978,
+    "stop_authorized": true,
+    "restore_original_state_on_all_exits": true,
+    "authorization": "Autorizzo stop temporaneo e ripristino",
+    "maximum_window_seconds": 3600,
+    "restored_active_pid": 426374
+  },
+  "preconditions": [
+    "Explicit owner permission for temporary llama-router stop/restore",
+    "Both existing leases acquired EX|NB with unchanged FD/path identities; no wait/retry into foreign windows",
+    "Fresh boot/model-stat/resource/temperature/client checks inside the lease",
+    "Verify/freeze official provider sources, toolchain, build and runtime binary identities",
+    "Record actual child exits and retire all owned GPU work before service restoration and lease release"
+  ],
+  "gpu_run": true,
+  "model_hash_or_conversion": false,
+  "system_installation": false,
+  "release_complete": false,
+  "source_inventory": {
+    "archive": "evidence/agent-release-20261024/target-161-build-and-fix-evidence-r1-r6.tar.gz",
+    "member": "gpu-source-r1/CURRENT-SOURCE-r4.json",
+    "files": 9655
+  },
+  "source_files": 9655,
+  "source_capsule_all_file_extensions": true,
+  "image": "sha256:89c6f9da64694da226948bca7b50d5e4e38caab9e138cb5cbe8678b7778cbe7e",
+  "runner_sha256": "fce6923fbe0aa1e1b03f8f6ca3a6095c67e437f47d568da63683c6f63c576bd7",
+  "task_driver_sha256": "fcb101539194cc26dd648d1f1e0e3a5293d5df9b46500f5d6dd449f5db2af2eb",
+  "source_inventory_files": 9655,
+  "source_inventory_sha256": "b96a10796b1f4f5d01da39715efa9db9e47010209d3ed435a18d7dc1cbd1b330",
+  "remote_window_root": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/gpu-window-r12",
+  "memory_envelope": {
+    "weight_bytes": 111334654784,
+    "additional_workspace_and_host_bytes": 8589934592,
+    "expected_GTT_envelope_bytes": 103079215104,
+    "historical_sampled_whole_device_GTT_bytes": 88802295808,
+    "new_candidate_measured_peak": false
+  },
+  "temporary_build_headers": {
+    "sqlite": "3.50.2",
+    "yaml": "0.2.5",
+    "zstd": "1.5.7",
+    "runtime_installation": false
+  },
+  "window_started_at": "2026-10-25T02:34:04.388417+00:00",
+  "admission_pid": 404588,
+  "lease_file_creation": "Canonical auxiliary NPU lock is created with O_CREAT/NOFOLLOW only when absent, matching the existing pilot runner; original campaign lock is never replaced.",
+  "original_authorization_deadline": "2026-10-25T03:34:04Z",
+  "current_attempt": null,
+  "actual_GPU_trial_source_sha256": "b96a10796b1f4f5d01da39715efa9db9e47010209d3ed435a18d7dc1cbd1b330",
+  "prepared_candidate_source_sha256": "2e37fc2e34b14a1a1f58e5530eedaaef1147c0c3bbd2cbb7748a4e8e59dfbcc6",
+  "original_weight_task_complete": false,
+  "HTTP_model_task_executed": false,
+  "original_window_closed": true,
+  "followup_requires_new_owner_window": true,
+  "audit": "docs/development/validation/agent-target161-native-build-audit-2026-10-25.json"
+}

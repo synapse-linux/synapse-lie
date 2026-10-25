@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "node": "/absolute/node-22.23.0/bin/node",
+  "runner": "/absolute/version-prefix/share/lie-agent/extensions/runner.mjs",
+  "plugins": ["/absolute/version-prefix/share/lie-agent/extensions/compiled/examples/text-statistics/manifest.json"],
+  "timeout_ms": 5000
+}

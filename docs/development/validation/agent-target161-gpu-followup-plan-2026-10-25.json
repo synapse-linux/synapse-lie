@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "executed_failed_closed",
+  "target": "pop@192.168.5.161",
+  "candidate_head": "b8af328a0ab3d3d125f5b07b40719fb6fb26bbfb",
+  "candidate_dirty_source_sha256": "0d2733cb457492a26ced6ef80ac91f42999871a1e418a7441e9eddaaad8cba5d",
+  "source_inventory_archive": "evidence/agent-release-20261024/target-161-usefulness-driver-evidence.tar.gz",
+  "source_inventory_member": "gpu-source-r1/CURRENT-SOURCE-r14.json",
+  "image": "sha256:89c6f9da64694da226948bca7b50d5e4e38caab9e138cb5cbe8678b7778cbe7e",
+  "existing_provider_receipt_sha256": "1d605aaf016760261e161ef3cbe0b14107e66aa1462dd98913f441eeb1e8bc43",
+  "existing_provider_libraries": {
+    "libgufo_core.a": "9d41eaa7b78afc01699d994023eafd378ef008cf01b59026bcd950646b385bb6",
+    "src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a": "6af6c5725e0ec1f4d5707672cd0ed3461f54430998ecbfaae8ea9031443d66e3",
+    "src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a": "f25587a542fd72b9c8cbb556cd0bd8f8a31064b401a344cff2c0f3d50b8c110a"
+  },
+  "existing_provider_build": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/gpu-source-r1/build/agent161-provider-r3",
+  "prepared_CPU_binaries": {
+    "release": "5d0b4bec63aba223b3e75a161ad320423ee89fce231c124dfdb56b87227ad377",
+    "asan": "b15227f367a412842f8758851e1de1d4c3373c084396959266e24cb92f68e866"
+  },
+  "authorization": {
+    "stop_restore_authorized": true,
+    "maximum_window_seconds": 900,
+    "previous_60_minute_grant_expired": true,
+    "no_standing_future_grant": true,
+    "owner_reply": "autorizzazioni approvate",
+    "approved_at": "2026-10-25T11:12:24.134380+00:00",
+    "grant_closed_and_expired": true
+  },
+  "service": "llama-router.service",
+  "lease_order": [
+    "/home/pop/workspace/synapse-lie/campaign.lock",
+    "/run/lock/synapse-lie-laya-npu-161-fixedshape-session-r3.lock"
+  ],
+  "steps": [
+    "Fresh exclusive nonblocking leases; verify boot, current clients, model stat witnesses, resources and source/provider hashes",
+    "Record original service state and arm restoration before temporary stop",
+    "Device-free incremental build of lie-agent/child/server with the new C policy; verify binaries and unchanged numerical archives",
+    "Sequential native and HTTP original-weight controlled C17 fixture suites, two tasks with individual tools and codemode; one model owner at a time",
+    "Verify actual read, hash-preconditioned patch, separate successful C17 compiler/test executions and final response; preserve failures without effect replay",
+    "Retire all owned work, verify original file identities, restore original service state and release leases on every exit"
+  ],
+  "profile": {
+    "model": "Qwen3.8 Flash Next UD-Q4_K_XL",
+    "revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+    "context": 8192,
+    "chunk": 2048,
+    "max_tokens_per_request": 1024,
+    "max_active_models": 1,
+    "MTP": false,
+    "vision": false,
+    "CPU_model_forward": false,
+    "max_model_requests_per_case": 8,
+    "cases_per_backend": 4,
+    "max_model_requests_per_backend": 32
+  },
+  "resource_policy": {
+    "CPU_and_GPU_limit_c": 85,
+    "build_jobs": 2,
+    "native_task_timeout_s": 330,
+    "HTTP_task_timeout_s": 330,
+    "cleanup_reserve_s": 90,
+    "fresh_RAM_and_GTT_admission_each_phase": true,
+    "fresh_RAM_and_GTT_admission_each_native_case": true
+  },
+  "system_installation_or_deployment": false,
+  "dependency_installation": false,
+  "model_file_hash_or_conversion": false,
+  "publication": false,
+  "release_complete": false,
+  "prepared_runner": {
+    "review": "evidence/agent-release-20261024/target-161-gpu-followup-prepared/PREPARED.json",
+    "files": {
+      "window.py": "ff1a73ffc99f079cae1c149cd38910387932ee4490f7be2e78b5395914f670aa",
+      "runtime-resume.py": "ffc714afe0e370e9da7383c3a26ca2454908099e066f88ac2de37b143f9cb5ca",
+      "model-task-suite.py": "879ade5590398b6ca925add7c086735a66345ea35c9ef0adf18c86f72ce56965",
+      "launch.py": "6d88adc540f508487d9220494170d2c90b9e13bdd70a7af92c2785e954c30250"
+    },
+    "launched": true,
+    "fresh_AUTHORIZATION_json_required": false,
+    "launcher": "evidence/agent-release-20261024/target-161-gpu-followup-prepared/launch.py",
+    "authorization_record_generated": true
+  },
+  "source_inventory_member_note": "Final qualification runner fixtures; production C unchanged from r9/r8",
+  "task_suite": {
+    "tool": "tools/agent-usefulness-qualification.py",
+    "fixtures": "tests/agent/usefulness_cases.json",
+    "cases": [
+      "clamp-lower-bound",
+      "sum-final-element"
+    ],
+    "arms": [
+      "individual",
+      "codemode"
+    ],
+    "backends": [
+      "native",
+      "http"
+    ],
+    "real_model_cases": 8,
+    "CPU_driver_test_only_until_authorized": false,
+    "pure_model_compute_or_transport_time_isolated": false
+  },
+  "execution_audit": "docs/development/validation/agent-target161-approved-followup-audit-2026-10-25.json",
+  "execution_note": "Three retained attempts under the same original900second deadline; first75second timeout, second120second/eight-request budget failure, third120second HTTP timeout with CPU-qualified r15 directed prompt. Service restored each time; grant expired."
+}

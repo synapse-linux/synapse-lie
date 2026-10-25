@@ -20,6 +20,13 @@ def main():
                              extra_metadata=[('tokenizer.ggml.eos_token_id', 4,
                                               struct.pack('<I', 259))]))
     subprocess.run([str(unit), str(good), 'accept'], check=True)
+    metadata_only = directory / 'qwen35-metadata-only.gguf'
+    metadata_only.write_bytes(fixture(tokens, [], ['a b', 'ab c'], pre='qwen35',
+        include_types=False, metadata_only=True, extra_metadata=[
+            ('tokenizer.ggml.eos_token_id', 4, struct.pack('<I', 259)),
+            ('split.no', 2, struct.pack('<H', 0)),
+            ('split.count', 2, struct.pack('<H', 4))]))
+    subprocess.run([str(unit), str(metadata_only), 'accept'], check=True)
     for name, bad_tokens, pre in [
         ('duplicate', tokens + ['a'], 'qwen35'),
         ('missing-byte', tokens[:42] + ['xx'] + tokens[43:], 'qwen35'),

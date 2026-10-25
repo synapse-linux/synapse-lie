@@ -19,6 +19,11 @@ typedef enum {
 } lie_qwen_output_route;
 lie_status lie_qwen_bind_output(const lie_gguf_catalog *,
                                lie_qwen_output_binding *, lie_error *);
+/* A split model can place these descriptors in different admitted catalogs.
+ * Borrowed for this call only; NULL output denotes tied embeddings after the
+ * caller has checked the complete tensor directory. No payload is accessed. */
+lie_status lie_qwen_bind_output_tensors(const lie_gguf_tensor *embedding,
+    const lie_gguf_tensor *output, lie_qwen_output_binding *, lie_error *);
 /* Ordinary one-logit-row C1 path: the provider forces head phase out of the
  * prefill matrix policy, so Q6_K has no small-matrix GPU launcher yet. */
 lie_status lie_qwen_output_c1_route(const lie_qwen_output_binding *,

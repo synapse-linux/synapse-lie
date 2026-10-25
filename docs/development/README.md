@@ -6,6 +6,15 @@ Implementation planning and validation, separate from user benchmarks.
 [Backend roadmap](../BACKEND.md) · [Coordination](../COORDINATION.md) ·
 [Progress](../PROGRESS.md) · [Reactive inference](../INFERENCE-REACTIVE.md)
 
+- [lie-agent connections: C function table, native/server inference, mDNS discovery and reactive SSE/gRPC events](SYNAPSE-LIE-AGENT-INFERENCE.md).
+- [lie-agent implementation plan: first deployable alpha, persistent tmux sessions, MCP client and release gates](SYNAPSE-LIE-AGENT-PLAN.md).
+- [LIE optional mDNS publisher, public readiness and finite agent discovery](../MDNS-DISCOVERY.md).
+- [lie-agent trusted TypeScript SDK and runner component: build, protocol and qualification](../../agent-extensions/README.md).
+- [lie-agent pinned codemode/QuickJS worker component and C-runner qualification](../../agent-codemode/README.md).
+- [lie-agent declared MCP schema/credential contract audit and concrete remaining faults](validation/agent-mcp-contract-audit-2026-10-24.json).
+- [lie-agent C MCP live catalogs, freshness and product qualification](../reference/AGENT.md#mcp-live-catalogs-and-freshness).
+- [lie-agent actual upstream MCP SDK interoperability matrix and dependency pins](../reference/AGENT.md#upstream-mcp-sdk-interoperability-qualification).
+
 - [Reactive completion plan: source gaps, ordered slices and acceptance gates](../INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026).
 
 - [MTP development: usage, shared-core contract and remaining gates](MTP.md).

@@ -1,0 +1,975 @@
+{
+  "schema": 1,
+  "date": "2026-10-25",
+  "product": "lie-agent",
+  "version_candidate": "0.1.0-alpha.1",
+  "source18_independent_review": {
+    "schema": 1,
+    "scope": "Independent local C17 oracle and journal/stream replay of original-weight source18 matrix from its exact archives",
+    "archive": {
+      "archive": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/contract-qualification-evidence.tar.gz",
+      "bytes": 24536040,
+      "sha256": "dd66a6942cf01cac24b759663b1fdf95045a5ad87befc37074fe3ac1c4071121",
+      "files": 428,
+      "source_digest": "338af81ad943f71bdd679923567b4a9023eadbc0566a95d059dedcb11c9879c9",
+      "last_window_state": "PASSED",
+      "last_window_exit": 0,
+      "service": {
+        "MainPID": "514232",
+        "ActiveState": "active",
+        "SubState": "running"
+      }
+    },
+    "cases": [
+      {
+        "backend": "native",
+        "case": "clamp-lower-bound",
+        "arm": "individual",
+        "passed": true,
+        "model_requests": 5,
+        "tokens": {
+          "prompt_tokens": 10968,
+          "completion_tokens": 591,
+          "reasoning_tokens": 86,
+          "cached_tokens": 8824,
+          "prompt_plus_completion": 11559,
+          "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+        },
+        "reasoning_tokens_from_raw": 86,
+        "timing": {
+          "process_wall_ms": 79454.001624,
+          "backend_path_observed_ms": 78864.735721,
+          "root_tool_path_observed_ms": 106.248887,
+          "other_observed_wall_ms": 483.0170159999923,
+          "backend_spans": 5,
+          "root_tool_spans": 4,
+          "complete": true,
+          "pure_model_compute_ms": null,
+          "transport_only_ms": null,
+          "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+        },
+        "journal_effects": 4,
+        "nested_edges": 0,
+        "independent_local_C17_compile_exit": 0,
+        "independent_local_test_exit": 0
+      },
+      {
+        "backend": "native",
+        "case": "clamp-lower-bound",
+        "arm": "codemode",
+        "passed": true,
+        "model_requests": 3,
+        "tokens": {
+          "prompt_tokens": 7504,
+          "completion_tokens": 746,
+          "reasoning_tokens": 187,
+          "cached_tokens": 4860,
+          "prompt_plus_completion": 8250,
+          "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+        },
+        "reasoning_tokens_from_raw": 187,
+        "timing": {
+          "process_wall_ms": 95613.859497,
+          "backend_path_observed_ms": 94824.849758,
+          "root_tool_path_observed_ms": 280.289105,
+          "other_observed_wall_ms": 508.720634000001,
+          "backend_spans": 3,
+          "root_tool_spans": 2,
+          "complete": true,
+          "pure_model_compute_ms": null,
+          "transport_only_ms": null,
+          "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+        },
+        "journal_effects": 6,
+        "nested_edges": 4,
+        "independent_local_C17_compile_exit": 0,
+        "independent_local_test_exit": 0
+      },
+      {
+        "backend": "native",
+        "case": "sum-final-element",
+        "arm": "codemode",
+        "passed": true,
+        "model_requests": 4,
+        "tokens": {
+          "prompt_tokens": 11445,
+          "completion_tokens": 917,
+          "reasoning_tokens": 307,
+          "cached_tokens": 8558,
+          "prompt_plus_completion": 12362,
+          "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+        },
+        "reasoning_tokens_from_raw": 307,
+        "timing": {
+          "process_wall_ms": 113535.252483,
+          "backend_path_observed_ms": 112604.784734,
+          "root_tool_path_observed_ms": 363.223064,
+          "other_observed_wall_ms": 567.2446850000031,
+          "backend_spans": 4,
+          "root_tool_spans": 3,
+          "complete": true,
+          "pure_model_compute_ms": null,
+          "transport_only_ms": null,
+          "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+        },
+        "journal_effects": 7,
+        "nested_edges": 4,
+        "independent_local_C17_compile_exit": 0,
+        "independent_local_test_exit": 0
+      },
+      {
+        "backend": "native",
+        "case": "sum-final-element",
+        "arm": "individual",
+        "passed": true,
+        "model_requests": 5,
+        "tokens": {
+          "prompt_tokens": 11481,
+          "completion_tokens": 711,
+          "reasoning_tokens": 219,
+          "cached_tokens": 9316,
+          "prompt_plus_completion": 12192,
+          "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+        },
+        "reasoning_tokens_from_raw": 219,
+        "timing": {
+          "process_wall_ms": 106253.645485,
+          "backend_path_observed_ms": 105647.46450999999,
+          "root_tool_path_observed_ms": 107.986797,
+          "other_observed_wall_ms": 498.1941780000102,
+          "backend_spans": 5,
+          "root_tool_spans": 4,
+          "complete": true,
+          "pure_model_compute_ms": null,
+          "transport_only_ms": null,
+          "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+        },
+        "journal_effects": 4,
+        "nested_edges": 0,
+        "independent_local_C17_compile_exit": 0,
+        "independent_local_test_exit": 0
+      },
+      {
+        "backend": "http",
+        "case": "clamp-lower-bound",
+        "arm": "individual",
+        "passed": true,
+        "model_requests": 5,
+        "tokens": {
+          "prompt_tokens": 10974,
+          "completion_tokens": 478,
+          "reasoning_tokens": null,
+          "cached_tokens": null,
+          "prompt_plus_completion": 11452,
+          "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+        },
+        "reasoning_tokens_from_raw": 67,
+        "timing": {
+          "process_wall_ms": 76862.404179,
+          "backend_path_observed_ms": 76494.525933,
+          "root_tool_path_observed_ms": 97.177302,
+          "other_observed_wall_ms": 270.7009440000075,
+          "backend_spans": 5,
+          "root_tool_spans": 4,
+          "complete": true,
+          "pure_model_compute_ms": null,
+          "transport_only_ms": null,
+          "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+        },
+        "journal_effects": 4,
+        "nested_edges": 0,
+        "independent_local_C17_compile_exit": 0,
+        "independent_local_test_exit": 0
+      },
+      {
+        "backend": "http",
+        "case": "clamp-lower-bound",
+        "arm": "codemode",
+        "passed": true,
+        "model_requests": 3,
+        "tokens": {
+          "prompt_tokens": 7886,
+          "completion_tokens": 850,
+          "reasoning_tokens": null,
+          "cached_tokens": null,
+          "prompt_plus_completion": 8736,
+          "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+        },
+        "reasoning_tokens_from_raw": 288,
+        "timing": {
+          "process_wall_ms": 104768.216328,
+          "backend_path_observed_ms": 103780.12508299999,
+          "root_tool_path_observed_ms": 289.097197,
+          "other_observed_wall_ms": 698.9940480000032,
+          "backend_spans": 3,
+          "root_tool_spans": 2,
+          "complete": true,
+          "pure_model_compute_ms": null,
+          "transport_only_ms": null,
+          "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+        },
+        "journal_effects": 6,
+        "nested_edges": 4,
+        "independent_local_C17_compile_exit": 0,
+        "independent_local_test_exit": 0
+      },
+      {
+        "backend": "http",
+        "case": "sum-final-element",
+        "arm": "codemode",
+        "passed": true,
+        "model_requests": 3,
+        "tokens": {
+          "prompt_tokens": 7662,
+          "completion_tokens": 888,
+          "reasoning_tokens": null,
+          "cached_tokens": null,
+          "prompt_plus_completion": 8550,
+          "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+        },
+        "reasoning_tokens_from_raw": 245,
+        "timing": {
+          "process_wall_ms": 107265.373938,
+          "backend_path_observed_ms": 106658.120016,
+          "root_tool_path_observed_ms": 290.475738,
+          "other_observed_wall_ms": 316.77818400000353,
+          "backend_spans": 3,
+          "root_tool_spans": 2,
+          "complete": true,
+          "pure_model_compute_ms": null,
+          "transport_only_ms": null,
+          "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+        },
+        "journal_effects": 6,
+        "nested_edges": 4,
+        "independent_local_C17_compile_exit": 0,
+        "independent_local_test_exit": 0
+      },
+      {
+        "backend": "http",
+        "case": "sum-final-element",
+        "arm": "individual",
+        "passed": true,
+        "model_requests": 5,
+        "tokens": {
+          "prompt_tokens": 11742,
+          "completion_tokens": 798,
+          "reasoning_tokens": null,
+          "cached_tokens": null,
+          "prompt_plus_completion": 12540,
+          "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+        },
+        "reasoning_tokens_from_raw": 289,
+        "timing": {
+          "process_wall_ms": 110151.499084,
+          "backend_path_observed_ms": 109733.64544399998,
+          "root_tool_path_observed_ms": 114.402923,
+          "other_observed_wall_ms": 303.45071700001574,
+          "backend_spans": 5,
+          "root_tool_spans": 4,
+          "complete": true,
+          "pure_model_compute_ms": null,
+          "transport_only_ms": null,
+          "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+        },
+        "journal_effects": 4,
+        "nested_edges": 0,
+        "independent_local_C17_compile_exit": 0,
+        "independent_local_test_exit": 0
+      }
+    ],
+    "full_G09_matrix_complete": true,
+    "release_complete": false,
+    "model_tmux_pilot": {
+      "scope": "One original-weight native C17 task in tmux after actual Linux PTY closure; no physical VT or last-live-SSH claim",
+      "admission": {
+        "target": "pop@192.168.5.161",
+        "nonce": "de27824dafdb413e92ffa717745b4f9b",
+        "window_deadline_epoch": 1792943342.1707447,
+        "qualification_profile": {
+          "model_id": "agent161-qwen",
+          "context": 8192,
+          "chunk": 2048,
+          "max_tokens": 1024,
+          "max_requests_per_case": 8,
+          "cases_per_backend": 1,
+          "MTP": false,
+          "vision": false,
+          "native_cache": "existing default, fresh model owner per case",
+          "HTTP_live_cache": "off",
+          "HTTP_RAM_cache_mb": 0
+        },
+        "models_before": [
+          {
+            "path": "/home/pop/workspace/synapse-lie/models/qwen38-flash-next-ud-38bb39ee/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+            "bytes": 10946624,
+            "device": 66308,
+            "inode": 106208485,
+            "mtime_ns": 1790931367673069984,
+            "ctime_ns": 1790931367683069853
+          },
+          {
+            "path": "/home/pop/workspace/synapse-lie/models/qwen38-flash-next-ud-38bb39ee/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf",
+            "bytes": 49859583136,
+            "device": 66308,
+            "inode": 106208488,
+            "mtime_ns": 1790937784808778309,
+            "ctime_ns": 1790937784821778100
+          },
+          {
+            "path": "/home/pop/workspace/synapse-lie/models/qwen38-flash-next-ud-38bb39ee/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf",
+            "bytes": 49376141504,
+            "device": 66308,
+            "inode": 106208496,
+            "mtime_ns": 1790938850707596045,
+            "ctime_ns": 1790938850734595610
+          },
+          {
+            "path": "/home/pop/workspace/synapse-lie/models/qwen38-flash-next-ud-38bb39ee/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf",
+            "bytes": 12087983520,
+            "device": 66308,
+            "inode": 106208547,
+            "mtime_ns": 1790939114356256438,
+            "ctime_ns": 1790939114403255588
+          }
+        ],
+        "model_source_receipt_sha256": "1da4904abb2278498b08329038558e8fe20cf95611c64ffa62af00aee457745b",
+        "native_model_memory_before_case": {
+          "host_available_bytes": 120162283520,
+          "gtt_total_bytes": 120259084288,
+          "gtt_used_bytes": 14401536
+        }
+      },
+      "passed": true,
+      "real_model": true,
+      "CPU_model_forward": false,
+      "created": {
+        "schema": 1,
+        "session": "3841d978211b30db2deec08be1521b5a",
+        "nonce": "e5b2983d324d9d03ef8a940eb03d48e3",
+        "pid": 12,
+        "state": "idle",
+        "busy": false,
+        "needs_reconciliation": false,
+        "updated_ms": 1792942713639,
+        "observed_ms": 1792942713690,
+        "live_verified": true,
+        "owner_present": true,
+        "id": "3841d978211b30db2deec08be1521b5a",
+        "name": "original-weight-persistence",
+        "clients": 0
+      },
+      "attached": {
+        "id": "3841d978211b30db2deec08be1521b5a",
+        "workspace": "cea73039039c6d6f5c953acd03aa5789",
+        "name": "original-weight-persistence",
+        "cwd": "/work/model-tmux-pilot/project",
+        "created_ms": 1792942713483,
+        "state": "running",
+        "live_verified": true,
+        "owner_present": true,
+        "pid": 12,
+        "nonce": "e5b2983d324d9d03ef8a940eb03d48e3",
+        "updated_ms": 1792942713752,
+        "needs_reconciliation": false,
+        "native": {
+          "synthetic": false,
+          "lease_held": true,
+          "operations": 1,
+          "state": "loading",
+          "retirement_blocked": false,
+          "retained_sequences": 0,
+          "model_retained": false,
+          "model_retired": false
+        },
+        "clients": 1
+      },
+      "first_attach_exit": 1,
+      "detached_epoch_ms": 1792942714165,
+      "detached_monotonic_ns": 132948177378509,
+      "completed_after_detach": {
+        "id": "3841d978211b30db2deec08be1521b5a",
+        "workspace": "cea73039039c6d6f5c953acd03aa5789",
+        "name": "original-weight-persistence",
+        "cwd": "/work/model-tmux-pilot/project",
+        "created_ms": 1792942713483,
+        "state": "idle",
+        "live_verified": true,
+        "owner_present": true,
+        "pid": 12,
+        "nonce": "e5b2983d324d9d03ef8a940eb03d48e3",
+        "updated_ms": 1792942793674,
+        "needs_reconciliation": false,
+        "native": {
+          "synthetic": false,
+          "lease_held": true,
+          "operations": 5,
+          "state": "ready",
+          "retirement_blocked": false,
+          "retained_sequences": 0,
+          "model_retained": false,
+          "model_retired": false
+        },
+        "clients": 0
+      },
+      "journal": {
+        "path": "/work/model-tmux-pilot/state/sessions/3841d978211b30db2deec08be1521b5a/journal.sqlite",
+        "effects": [
+          {
+            "operation": "808d00b11a69a36dfafce4ac5ffbac91",
+            "state": "completed",
+            "intent": {
+              "name": "read_file",
+              "arguments": {
+                "path": "clamp.c"
+              },
+              "call_id": "call-lie-1d4c8a7a94e8f57dc608c565ff59faec-1-0",
+              "instructions_sha256": "8d9aab2a3e36938d0281ea1278e1075d4212d0dc27fa3812dcbe8c66d273b711"
+            },
+            "result": {
+              "path": "clamp.c",
+              "content": "// SPDX-License-Identifier: MIT\nint clamp(int value, int lower, int upper) {\n    if (value < lower) return upper;\n    if (value > upper) return upper;\n    return value;\n}\n",
+              "sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e"
+            }
+          },
+          {
+            "operation": "e29d032e85eb1b37e02c55fb1b21de6f",
+            "state": "completed",
+            "intent": {
+              "name": "apply_patch",
+              "arguments": {
+                "path": "clamp.c",
+                "expected_sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e",
+                "old_text": "    if (value < lower) return upper;",
+                "new_text": "    if (value < lower) return lower;"
+              },
+              "call_id": "call-lie-1d4c8a7a94e8f57dc608c565ff59faec-2-0",
+              "instructions_sha256": "8d9aab2a3e36938d0281ea1278e1075d4212d0dc27fa3812dcbe8c66d273b711"
+            },
+            "result": {
+              "path": "clamp.c",
+              "sha256": "251df77539fe92d95cc0ccc181bdac62d94bd71919400d23d909158375039968",
+              "bytes": 171
+            }
+          },
+          {
+            "operation": "d45cc609a1230de5ecba4301161cce0b",
+            "state": "completed",
+            "intent": {
+              "name": "run_command",
+              "arguments": {
+                "argv": [
+                  "/usr/bin/cc",
+                  "-std=c17",
+                  "-Wall",
+                  "-Wextra",
+                  "-Werror",
+                  "clamp.c",
+                  "check.c",
+                  "-o",
+                  "fixture-check"
+                ],
+                "timeout_ms": 10000
+              },
+              "call_id": "call-lie-1d4c8a7a94e8f57dc608c565ff59faec-3-0",
+              "instructions_sha256": "8d9aab2a3e36938d0281ea1278e1075d4212d0dc27fa3812dcbe8c66d273b711"
+            },
+            "result": {
+              "output": "",
+              "encoding": "utf8",
+              "exit_code": 0,
+              "truncated": false,
+              "timed_out": false,
+              "cancelled": false
+            }
+          },
+          {
+            "operation": "013037507bae4fcf14531aef42a69356",
+            "state": "completed",
+            "intent": {
+              "name": "run_command",
+              "arguments": {
+                "argv": [
+                  "./fixture-check"
+                ],
+                "timeout_ms": 10000
+              },
+              "call_id": "call-lie-1d4c8a7a94e8f57dc608c565ff59faec-4-0",
+              "instructions_sha256": "8d9aab2a3e36938d0281ea1278e1075d4212d0dc27fa3812dcbe8c66d273b711"
+            },
+            "result": {
+              "output": "",
+              "encoding": "utf8",
+              "exit_code": 0,
+              "truncated": false,
+              "timed_out": false,
+              "cancelled": false
+            }
+          }
+        ],
+        "edges": [],
+        "nested_journal_timeline": []
+      },
+      "run_finished": [
+        [
+          1792942793664,
+          {
+            "status": "completed",
+            "token_reservations": 25971,
+            "model_requests": 5,
+            "exit_code": 0
+          }
+        ]
+      ],
+      "independent_oracle": {
+        "argv": [
+          "/usr/bin/cc",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "clamp.c",
+          "check.c",
+          "-o",
+          "oracle-check"
+        ],
+        "compiler_exit": 0,
+        "compiler_stdout": "",
+        "compiler_stderr": "",
+        "test_exit": 0
+      },
+      "reattached": {
+        "id": "3841d978211b30db2deec08be1521b5a",
+        "workspace": "cea73039039c6d6f5c953acd03aa5789",
+        "name": "original-weight-persistence",
+        "cwd": "/work/model-tmux-pilot/project",
+        "created_ms": 1792942713483,
+        "state": "idle",
+        "live_verified": true,
+        "owner_present": true,
+        "pid": 12,
+        "nonce": "e5b2983d324d9d03ef8a940eb03d48e3",
+        "updated_ms": 1792942793674,
+        "needs_reconciliation": false,
+        "native": {
+          "synthetic": false,
+          "lease_held": true,
+          "operations": 5,
+          "state": "ready",
+          "retirement_blocked": false,
+          "retained_sequences": 0,
+          "model_retained": false,
+          "model_retired": false
+        },
+        "clients": 1
+      },
+      "second_attach_exit": 1,
+      "retired": {
+        "id": "3841d978211b30db2deec08be1521b5a",
+        "workspace": "cea73039039c6d6f5c953acd03aa5789",
+        "name": "original-weight-persistence",
+        "cwd": "/work/model-tmux-pilot/project",
+        "created_ms": 1792942713483,
+        "state": "stopped",
+        "live_verified": false,
+        "owner_present": false,
+        "updated_ms": 1792942794668,
+        "needs_reconciliation": false,
+        "clients": 0
+      },
+      "native_retirement": {
+        "synthetic": false,
+        "lease_held": false,
+        "operations": 5,
+        "state": "stopped",
+        "retirement_blocked": false,
+        "retained_sequences": 0,
+        "model_retained": false,
+        "model_retired": true,
+        "process_exit_code": 0
+      },
+      "raw_commands_count": 281,
+      "raw_pilot_canonical_sha256": "5b3b6a9e88e2d4244767f65b0058da6909952b5697b82b1e1dfe22714548a130",
+      "raw_evidence": "evidence/agent-release-20261024/target-161-contract-qualification-evidence.tar.gz"
+    },
+    "source_digest": "338af81ad943f71bdd679923567b4a9023eadbc0566a95d059dedcb11c9879c9",
+    "agent_sha256": "cbceb71311ae361e009d316484415b5958dd65a90f31b2fa0bc14a3886e34f4b",
+    "model_profile": {
+      "model_id": "agent161-qwen",
+      "context": 8192,
+      "chunk": 2048,
+      "max_tokens": 1024,
+      "max_requests_per_case": 8,
+      "cases_per_backend": 4,
+      "MTP": false,
+      "vision": false,
+      "native_cache": "existing default, fresh model owner per case",
+      "HTTP_live_cache": "off",
+      "HTTP_RAM_cache_mb": 0
+    },
+    "source_manifest": "CURRENT-SOURCE-r18.json",
+    "artifact_source_manifest": "CURRENT-SOURCE-r18.json",
+    "G02": true,
+    "quality_scope": "Two controlled C17 tasks only; no broad coding ranking or general cost saving",
+    "numerical_or_throughput_gain_claimed": false,
+    "CPU_model_forward": false
+  },
+  "tmux_pilot": {
+    "scope": "One original-weight native C17 task in tmux after actual Linux PTY closure; no physical VT or last-live-SSH claim",
+    "admission": {
+      "target": "pop@192.168.5.161",
+      "nonce": "de27824dafdb413e92ffa717745b4f9b",
+      "window_deadline_epoch": 1792943342.1707447,
+      "qualification_profile": {
+        "model_id": "agent161-qwen",
+        "context": 8192,
+        "chunk": 2048,
+        "max_tokens": 1024,
+        "max_requests_per_case": 8,
+        "cases_per_backend": 1,
+        "MTP": false,
+        "vision": false,
+        "native_cache": "existing default, fresh model owner per case",
+        "HTTP_live_cache": "off",
+        "HTTP_RAM_cache_mb": 0
+      },
+      "models_before": [
+        {
+          "path": "/home/pop/workspace/synapse-lie/models/qwen38-flash-next-ud-38bb39ee/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+          "bytes": 10946624,
+          "device": 66308,
+          "inode": 106208485,
+          "mtime_ns": 1790931367673069984,
+          "ctime_ns": 1790931367683069853
+        },
+        {
+          "path": "/home/pop/workspace/synapse-lie/models/qwen38-flash-next-ud-38bb39ee/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf",
+          "bytes": 49859583136,
+          "device": 66308,
+          "inode": 106208488,
+          "mtime_ns": 1790937784808778309,
+          "ctime_ns": 1790937784821778100
+        },
+        {
+          "path": "/home/pop/workspace/synapse-lie/models/qwen38-flash-next-ud-38bb39ee/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf",
+          "bytes": 49376141504,
+          "device": 66308,
+          "inode": 106208496,
+          "mtime_ns": 1790938850707596045,
+          "ctime_ns": 1790938850734595610
+        },
+        {
+          "path": "/home/pop/workspace/synapse-lie/models/qwen38-flash-next-ud-38bb39ee/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf",
+          "bytes": 12087983520,
+          "device": 66308,
+          "inode": 106208547,
+          "mtime_ns": 1790939114356256438,
+          "ctime_ns": 1790939114403255588
+        }
+      ],
+      "model_source_receipt_sha256": "1da4904abb2278498b08329038558e8fe20cf95611c64ffa62af00aee457745b",
+      "native_model_memory_before_case": {
+        "host_available_bytes": 120162283520,
+        "gtt_total_bytes": 120259084288,
+        "gtt_used_bytes": 14401536
+      }
+    },
+    "passed": true,
+    "real_model": true,
+    "CPU_model_forward": false,
+    "created": {
+      "schema": 1,
+      "session": "3841d978211b30db2deec08be1521b5a",
+      "nonce": "e5b2983d324d9d03ef8a940eb03d48e3",
+      "pid": 12,
+      "state": "idle",
+      "busy": false,
+      "needs_reconciliation": false,
+      "updated_ms": 1792942713639,
+      "observed_ms": 1792942713690,
+      "live_verified": true,
+      "owner_present": true,
+      "id": "3841d978211b30db2deec08be1521b5a",
+      "name": "original-weight-persistence",
+      "clients": 0
+    },
+    "attached": {
+      "id": "3841d978211b30db2deec08be1521b5a",
+      "workspace": "cea73039039c6d6f5c953acd03aa5789",
+      "name": "original-weight-persistence",
+      "cwd": "/work/model-tmux-pilot/project",
+      "created_ms": 1792942713483,
+      "state": "running",
+      "live_verified": true,
+      "owner_present": true,
+      "pid": 12,
+      "nonce": "e5b2983d324d9d03ef8a940eb03d48e3",
+      "updated_ms": 1792942713752,
+      "needs_reconciliation": false,
+      "native": {
+        "synthetic": false,
+        "lease_held": true,
+        "operations": 1,
+        "state": "loading",
+        "retirement_blocked": false,
+        "retained_sequences": 0,
+        "model_retained": false,
+        "model_retired": false
+      },
+      "clients": 1
+    },
+    "first_attach_exit": 1,
+    "detached_epoch_ms": 1792942714165,
+    "detached_monotonic_ns": 132948177378509,
+    "completed_after_detach": {
+      "id": "3841d978211b30db2deec08be1521b5a",
+      "workspace": "cea73039039c6d6f5c953acd03aa5789",
+      "name": "original-weight-persistence",
+      "cwd": "/work/model-tmux-pilot/project",
+      "created_ms": 1792942713483,
+      "state": "idle",
+      "live_verified": true,
+      "owner_present": true,
+      "pid": 12,
+      "nonce": "e5b2983d324d9d03ef8a940eb03d48e3",
+      "updated_ms": 1792942793674,
+      "needs_reconciliation": false,
+      "native": {
+        "synthetic": false,
+        "lease_held": true,
+        "operations": 5,
+        "state": "ready",
+        "retirement_blocked": false,
+        "retained_sequences": 0,
+        "model_retained": false,
+        "model_retired": false
+      },
+      "clients": 0
+    },
+    "journal": {
+      "path": "/work/model-tmux-pilot/state/sessions/3841d978211b30db2deec08be1521b5a/journal.sqlite",
+      "effects": [
+        {
+          "operation": "808d00b11a69a36dfafce4ac5ffbac91",
+          "state": "completed",
+          "intent": {
+            "name": "read_file",
+            "arguments": {
+              "path": "clamp.c"
+            },
+            "call_id": "call-lie-1d4c8a7a94e8f57dc608c565ff59faec-1-0",
+            "instructions_sha256": "8d9aab2a3e36938d0281ea1278e1075d4212d0dc27fa3812dcbe8c66d273b711"
+          },
+          "result": {
+            "path": "clamp.c",
+            "content": "// SPDX-License-Identifier: MIT\nint clamp(int value, int lower, int upper) {\n    if (value < lower) return upper;\n    if (value > upper) return upper;\n    return value;\n}\n",
+            "sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e"
+          }
+        },
+        {
+          "operation": "e29d032e85eb1b37e02c55fb1b21de6f",
+          "state": "completed",
+          "intent": {
+            "name": "apply_patch",
+            "arguments": {
+              "path": "clamp.c",
+              "expected_sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e",
+              "old_text": "    if (value < lower) return upper;",
+              "new_text": "    if (value < lower) return lower;"
+            },
+            "call_id": "call-lie-1d4c8a7a94e8f57dc608c565ff59faec-2-0",
+            "instructions_sha256": "8d9aab2a3e36938d0281ea1278e1075d4212d0dc27fa3812dcbe8c66d273b711"
+          },
+          "result": {
+            "path": "clamp.c",
+            "sha256": "251df77539fe92d95cc0ccc181bdac62d94bd71919400d23d909158375039968",
+            "bytes": 171
+          }
+        },
+        {
+          "operation": "d45cc609a1230de5ecba4301161cce0b",
+          "state": "completed",
+          "intent": {
+            "name": "run_command",
+            "arguments": {
+              "argv": [
+                "/usr/bin/cc",
+                "-std=c17",
+                "-Wall",
+                "-Wextra",
+                "-Werror",
+                "clamp.c",
+                "check.c",
+                "-o",
+                "fixture-check"
+              ],
+              "timeout_ms": 10000
+            },
+            "call_id": "call-lie-1d4c8a7a94e8f57dc608c565ff59faec-3-0",
+            "instructions_sha256": "8d9aab2a3e36938d0281ea1278e1075d4212d0dc27fa3812dcbe8c66d273b711"
+          },
+          "result": {
+            "output": "",
+            "encoding": "utf8",
+            "exit_code": 0,
+            "truncated": false,
+            "timed_out": false,
+            "cancelled": false
+          }
+        },
+        {
+          "operation": "013037507bae4fcf14531aef42a69356",
+          "state": "completed",
+          "intent": {
+            "name": "run_command",
+            "arguments": {
+              "argv": [
+                "./fixture-check"
+              ],
+              "timeout_ms": 10000
+            },
+            "call_id": "call-lie-1d4c8a7a94e8f57dc608c565ff59faec-4-0",
+            "instructions_sha256": "8d9aab2a3e36938d0281ea1278e1075d4212d0dc27fa3812dcbe8c66d273b711"
+          },
+          "result": {
+            "output": "",
+            "encoding": "utf8",
+            "exit_code": 0,
+            "truncated": false,
+            "timed_out": false,
+            "cancelled": false
+          }
+        }
+      ],
+      "edges": [],
+      "nested_journal_timeline": []
+    },
+    "run_finished": [
+      [
+        1792942793664,
+        {
+          "status": "completed",
+          "token_reservations": 25971,
+          "model_requests": 5,
+          "exit_code": 0
+        }
+      ]
+    ],
+    "independent_oracle": {
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "clamp.c",
+        "check.c",
+        "-o",
+        "oracle-check"
+      ],
+      "compiler_exit": 0,
+      "compiler_stdout": "",
+      "compiler_stderr": "",
+      "test_exit": 0
+    },
+    "reattached": {
+      "id": "3841d978211b30db2deec08be1521b5a",
+      "workspace": "cea73039039c6d6f5c953acd03aa5789",
+      "name": "original-weight-persistence",
+      "cwd": "/work/model-tmux-pilot/project",
+      "created_ms": 1792942713483,
+      "state": "idle",
+      "live_verified": true,
+      "owner_present": true,
+      "pid": 12,
+      "nonce": "e5b2983d324d9d03ef8a940eb03d48e3",
+      "updated_ms": 1792942793674,
+      "needs_reconciliation": false,
+      "native": {
+        "synthetic": false,
+        "lease_held": true,
+        "operations": 5,
+        "state": "ready",
+        "retirement_blocked": false,
+        "retained_sequences": 0,
+        "model_retained": false,
+        "model_retired": false
+      },
+      "clients": 1
+    },
+    "second_attach_exit": 1,
+    "retired": {
+      "id": "3841d978211b30db2deec08be1521b5a",
+      "workspace": "cea73039039c6d6f5c953acd03aa5789",
+      "name": "original-weight-persistence",
+      "cwd": "/work/model-tmux-pilot/project",
+      "created_ms": 1792942713483,
+      "state": "stopped",
+      "live_verified": false,
+      "owner_present": false,
+      "updated_ms": 1792942794668,
+      "needs_reconciliation": false,
+      "clients": 0
+    },
+    "native_retirement": {
+      "synthetic": false,
+      "lease_held": false,
+      "operations": 5,
+      "state": "stopped",
+      "retirement_blocked": false,
+      "retained_sequences": 0,
+      "model_retained": false,
+      "model_retired": true,
+      "process_exit_code": 0
+    },
+    "raw_commands_count": 281,
+    "raw_pilot_canonical_sha256": "5b3b6a9e88e2d4244767f65b0058da6909952b5697b82b1e1dfe22714548a130",
+    "raw_evidence": "evidence/agent-release-20261024/target-161-contract-qualification-evidence.tar.gz"
+  },
+  "CPU_packages_passed": true,
+  "full_native_archive_consumer_passed": true,
+  "gates": {
+    "G01": "passed_current_CPU_candidate",
+    "G02": "passed_source18_original_weight_native_and_HTTP",
+    "G03": "passed_current_CPU_candidate",
+    "G04": "passed_current_CPU_candidate",
+    "G05": "passed_current_finite_CPU_scope",
+    "G06": "passed_current_finite_LAN_scope",
+    "G07": "passed_owned_terminal_scope_owner_clarified",
+    "G08": "final_alpha1_artifact_assembly_in_progress",
+    "G09": "passed_source18_eight_strict_cases_independently_replayed"
+  },
+  "support": {
+    "architecture": "Linux x86_64",
+    "GPU": "gfx1150",
+    "full_runtime_image": "sha256:89c6f9da64694da226948bca7b50d5e4e38caab9e138cb5cbe8678b7778cbe7e",
+    "model": "Qwen3.8-Flash-Next UD-Q4_K_XL original four shards",
+    "tmux": [
+      "3.2 target",
+      "3.8 CPU fixtures"
+    ],
+    "Node": "22.23.0",
+    "mDNS_SDK": "ABI1 pin40b26675136eaea382c990edda7616b7bea33a63",
+    "unmodified_Pop_OS_full_archive": "unsupported: ICU77 absent"
+  },
+  "owner_terminal_scope": {
+    "quote": "non c'\u00e8 bisogno che chiudi le altre attivit\u00f2",
+    "other_activities_preserved": [
+      "herdr",
+      "rsync"
+    ],
+    "owned_PTY_or_SSH_only": true,
+    "last_global_SSH_or_physical_VT_qualified": false
+  },
+  "limits": [
+    "Two controlled tasks do not establish a general coding ranking",
+    "Observed codemode requests/tokens decrease with wall time increase; no general speed or cost saving",
+    "Private tmpfs ENOSPC is not physical persistent-media power-loss coverage",
+    "Rollback uses a real earlier development checkpoint, not a published version",
+    "Exact token preflight and model-assisted compaction quality are not qualified",
+    "Final alpha1 archive qualification/assembly remains in progress"
+  ],
+  "failures_preserved": true,
+  "system_installed_or_published": false,
+  "release_complete": false
+}

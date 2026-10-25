@@ -207,12 +207,12 @@ static lie_status parse(reader *r) {
     uint64_t version = number(r, 4), nt = number(r, 8), nm = number(r, 8);
     if (r->status != LIE_OK) return r->status;
     if (version != 3) return fail(r->error, LIE_UNSUPPORTED, "Only GGUFv3 is supported");
-    if (!nt || nt > 16384 || nm > 8192) return fail(r->error, LIE_RESOURCE_LIMIT, "GGUF catalog count exceeds limits");
+    if (nt > 16384 || nm > 8192) return fail(r->error, LIE_RESOURCE_LIMIT, "GGUF catalog count exceeds limits");
     c->info.tensor_count = (uint32_t)nt;
     c->info.metadata_count = (uint32_t)nm;
-    c->tensors = calloc((size_t)nt, sizeof(*c->tensors));
+    c->tensors = nt ? calloc((size_t)nt, sizeof(*c->tensors)) : NULL;
     c->meta = calloc((size_t)nm + 1, sizeof(*c->meta));
-    if (!c->tensors || !c->meta) return fail(r->error, LIE_RESOURCE_LIMIT, "Cannot allocate GGUF index");
+    if ((nt && !c->tensors) || !c->meta) return fail(r->error, LIE_RESOURCE_LIMIT, "Cannot allocate GGUF index");
     for (uint32_t i = 0; i < nm; ++i) {
         metadata *m = &c->meta[i];
         if (!name(r, m->name)) return r->status;
@@ -244,6 +244,10 @@ static lie_status parse(reader *r) {
     c->info.catalog_bytes = r->pos;
     c->info.data_offset = (r->pos + alignment - 1) & ~(alignment - 1);
     if (c->info.data_offset > c->info.file_bytes) return fail(r->error, LIE_INVALID, "GGUF data offset exceeds file size");
+    /* A vocabulary-only file or the first split shard can have no tensors.
+     * Catalog admission still validates every metadata field and alignment;
+     * model admission must resolve the actual tensors from its other shards. */
+    if (!nt) return LIE_OK;
     qsort(c->tensors, (size_t)nt, sizeof(*c->tensors), compare_tensor);
     for (uint32_t i = 1; i < nt; ++i)
         if (!strcmp(c->tensors[i-1].name, c->tensors[i].name)) return fail(r->error, LIE_INVALID, "Duplicate GGUF tensor name");
@@ -428,6 +432,7 @@ lie_status lie_gguf_payload_open(const lie_gguf_catalog *c,lie_gguf_payload **ou
     if (!out) return fail(e,LIE_INVALID,"Missing GGUF mapping output");
     *out=NULL;
     if (!c || c->fd<0) return fail(e,LIE_UNSUPPORTED,"Only file catalogs can map weights");
+    if (!c->info.tensor_count) return fail(e,LIE_INVALID,"GGUF catalog contains no tensor payload");
     lie_status s=lie_gguf_catalog_check_identity(c,e); if(s!=LIE_OK) return s;
     if(c->info.file_bytes>SIZE_MAX) return fail(e,LIE_RESOURCE_LIMIT,"GGUF mapping exceeds address space");
     lie_gguf_payload *p=calloc(1,sizeof(*p));

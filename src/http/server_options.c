@@ -22,6 +22,8 @@ int lie_http_server_options_parse(int argc, char **argv,
   int port = 19879, management_port = 19880;
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
   const char *debug_request_dir = NULL;
+  const char *service_instance = NULL;
+  bool advertise_api = false;
   bool debug_timings=false;
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
   bool config_check=false, embedded_mtp=false;
@@ -79,8 +81,9 @@ int lie_http_server_options_parse(int argc, char **argv,
     }
     if (!strcmp(key, "--help")) {
       puts(
-          "Usage: synapse-lie-server [--host IPv4] [--port N] "
-          "[--management-host IPv4] [--management-port N]\n  [--model "
+          "Usage: synapse-lie-server [--host IPv4|IPv6] [--port N] "
+          "[--management-host IPv4|IPv6] [--management-port N] "
+          "[--advertise-api [--service-instance NAME]]\n  [--model "
           "FIRST-SHARD.gguf] [--mtp] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
           "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
@@ -149,6 +152,11 @@ int lie_http_server_options_parse(int argc, char **argv,
     if(!strcmp(key,"--debug-loops")){debug_loops=true;continue;}
     if(!strcmp(key,"--diagnostics")){diagnostics=true;continue;}
     if(!strcmp(key,"--debug-pipeline")){diagnostics=true;debug_pipeline=true;debug_timings=true;continue;}
+    if (!strcmp(key, "--advertise-api")) {
+      if (advertise_api) return 2;
+      advertise_api = true;
+      continue;
+    }
     if (!strcmp(key, "--debug-request-dir")) {
       if (i + 1 == argc || argv[i + 1][0] != '/')
         return 2;
@@ -167,6 +175,10 @@ int lie_http_server_options_parse(int argc, char **argv,
       management_port = port_number(argv[++i]);
     else if (!strcmp(key, "--host"))
       host = argv[++i];
+    else if (!strcmp(key, "--service-instance")) {
+      if (service_instance) return 2;
+      service_instance = argv[++i];
+    }
     else if (!strcmp(key, "--management-host"))
       management_host = argv[++i];
     else if (!strcmp(key, "--max-output-tokens")) {
@@ -301,9 +313,29 @@ int lie_http_server_options_parse(int argc, char **argv,
     return 2;
   }
   if (port < 0 || management_port < 0 ||
-      (port == management_port && !strcmp(host, management_host))) {
+      (port == management_port &&
+       (!strcmp(host, management_host) || !strcmp(host, "::") ||
+        !strcmp(management_host, "::")))) {
     fputs("Invalid listener configuration\n", stderr);
     return 2;
+  }
+  if (advertise_api && strcmp(host, "::")) {
+    fputs("API mDNS publication requires --host :: for a dual-stack listener\n", stderr);
+    return 2;
+  }
+  if (!advertise_api && service_instance) {
+    fputs("--service-instance requires --advertise-api\n", stderr);
+    return 2;
+  }
+  if (service_instance) {
+    bool valid = *service_instance && strlen(service_instance) <= 63 &&
+                 lie_utf8_valid(service_instance, strlen(service_instance), false);
+    for (const unsigned char *p = (const unsigned char *)service_instance; *p; ++p)
+      if (*p < 0x20 || *p == 0x7f) valid = false;
+    if (!valid) {
+      fputs("Invalid mDNS service instance; expected a UTF-8 label of 1..63 bytes without control characters\n", stderr);
+      return 2;
+    }
   }
   if (core_problem != LIE_CORE_OPTIONS_OK ||
       !lie_loop_options_valid(&loop_options) || timeout_ms < 100 ||
@@ -328,6 +360,8 @@ int lie_http_server_options_parse(int argc, char **argv,
       .management_host = management_host,
       .model_id = model_id,
       .debug_request_dir = debug_request_dir,
+      .service_instance = service_instance,
+      .advertise_api = advertise_api,
       .debug_timings = debug_timings,
       .diagnostics = diagnostics,
       .debug_pipeline = debug_pipeline,

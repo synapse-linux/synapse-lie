@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "scope": "Optional read-only upstream server qualification; no SDK dependency in the C product",
+  "sdk": "1.26.0",
+  "protocol": "2025-11-25",
+  "distributions": [
+    {
+      "name": "mcp",
+      "version": "1.26.0",
+      "url": "https://files.pythonhosted.org/packages/fd/d9/eaa1f80170d2b7c5ba23f3b59f766f3a0bb41155fbc32a69adfa1adaaef9/mcp-1.26.0-py3-none-any.whl",
+      "wheel_sha256": "904a21c33c25aa98ddbeb47273033c435e595bbacfdb177f4bd87f6dceebe1ca",
+      "payload_manifest_sha256": "e9ebc9ac2489be5924ceb89a42ae55c409ba57b5b4a41fff2efea49363c77c93"
+    },
+    {
+      "name": "httpx-sse",
+      "version": "0.4.3",
+      "url": "https://files.pythonhosted.org/packages/d2/fd/6668e5aec43ab844de6fc74927e155a3b37bf40d7c3790e49fc0406b6578/httpx_sse-0.4.3-py3-none-any.whl",
+      "wheel_sha256": "0ac1c9fe3c0afad2e0ebb25a934a59f4c7823b60792691f779fad2c5568830fc",
+      "payload_manifest_sha256": "979695f5f96667e5c1d6a93ae53695e16026dd68a417094461d91c2a9a4f1bcf"
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.13.0",
+      "url": "https://files.pythonhosted.org/packages/a3/5e/ecf12fdb62546d64385c158514e9b2b671f7832108ef2ecd2020ce0af2d1/pyjwt-2.13.0-py3-none-any.whl",
+      "wheel_sha256": "66adcc2aff09b3f1bbd95fc1e1577df8ac8723c978552fd43304c8a290ac5728",
+      "payload_manifest_sha256": "272e413c062cd658b55a6ea36fbfef86167e8e546b4d626be5bb4721dd76e1e5"
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.3.2",
+      "url": "https://files.pythonhosted.org/packages/61/28/8cb142d3fe80c4a2d8af54ca0b003f47ce0ba920974e7990fa6e016402d1/sse_starlette-3.3.2-py3-none-any.whl",
+      "wheel_sha256": "5c3ea3dad425c601236726af2f27689b74494643f57017cafcb6f8c9acfbb862",
+      "payload_manifest_sha256": "66a24a423f8f1366af02069eee98cc36075858f9736170e7bf69803795667553"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.27",
+      "url": "https://files.pythonhosted.org/packages/99/78/4126abcbdbd3c559d43e0db7f7b9173fc6befe45d39a2856cc0b8ec2a5a6/python_multipart-0.0.27-py3-none-any.whl",
+      "wheel_sha256": "6fccfad17a27334bd0193681b369f476eda3409f17381a2d65aa7df3f7275645",
+      "payload_manifest_sha256": "02b90571882be58553897e798dda107cb2f1f961cd55ceeb9b4629fe9f8bffd7"
+    }
+  ],
+  "modern_unqualified_source": {
+    "name": "mcp",
+    "version": "2.3.0",
+    "url": "https://files.pythonhosted.org/packages/9d/8d/e0d339616f4810e9051d4aba6887afab289ab1f81875fe908b606cdfd0e3/mcp-2.3.0.tar.gz",
+    "sdist_sha256": "8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8",
+    "requires": [
+      "anyio>=4.10; python_version >= \"3.14\"",
+      "anyio>=4.9; python_version < \"3.14\"",
+      "httpx2>=2.10.0",
+      "jsonschema>=4.20.0",
+      "mcp-types==2.3.0",
+      "opentelemetry-api>=1.28.0",
+      "pydantic>=2.12.0",
+      "pyjwt[crypto]>=2.10.1",
+      "python-multipart>=0.0.9",
+      "pywin32>=311; sys_platform == \"win32\"",
+      "sse-starlette>=3.0.0",
+      "starlette>=0.27; python_version < \"3.14\"",
+      "starlette>=0.48.0; python_version >= \"3.14\"",
+      "typing-extensions>=4.13.0",
+      "typing-inspection>=0.4.1",
+      "uvicorn>=0.31.1; sys_platform != \"emscripten\"",
+      "python-dotenv>=1.0.0; extra == \"cli\"",
+      "typer>=0.16.0; extra == \"cli\"",
+      "rich>=13.9.4; extra == \"rich\""
+    ],
+    "reason": "Declared mcp-types/opentelemetry-api absent and httpx2 2.3.0 does not satisfy >=2.10.0; no installation authorized."
+  }
+}

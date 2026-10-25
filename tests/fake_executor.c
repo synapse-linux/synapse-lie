@@ -118,8 +118,8 @@ static const char *tool_outputs[]={
     "Tool result received.",
     "<tool_call>\n<function=read>\n<parameter=path>\nlie-pi-fixture.txt\n</parameter>\n</function>\n</tool_call>",
     "CPU fixture tool result received.",
-    "Reading.\n<tool_call><function=read><parameter=path>  caffè 🙂.txt  </parameter><parameter=offset>3</parameter><parameter=options>{\"raw\":true}</parameter></function></tool_call>"
-    "<tool_call><function=read><parameter=path>  caffè 🙂.txt  </parameter><parameter=offset>3</parameter><parameter=options>{\"raw\":true}</parameter></function></tool_call>",
+    ("Reading.\n<tool_call><function=read><parameter=path>  caffè 🙂.txt  </parameter><parameter=offset>3</parameter><parameter=options>{\"raw\":true}</parameter></function></tool_call>"
+     "<tool_call><function=read><parameter=path>  caffè 🙂.txt  </parameter><parameter=offset>3</parameter><parameter=options>{\"raw\":true}</parameter></function></tool_call>"),
     "Reading.\n<tool_call>{\"name\":\"read\",\"arguments\":{\"path\":\"  caffè 🙂.txt  \",\"offset\":3,\"options\":{\"raw\":true}}}</tool_call>"
 };
 enum { BAD_POSITION=20, BAD_EMITTED, BAD_STOP, NO_PROGRESS, BAD_EOS_POSITION,

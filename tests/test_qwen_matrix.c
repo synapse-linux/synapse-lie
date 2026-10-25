@@ -41,6 +41,38 @@ static int check(uint32_t type, uint64_t k, uint64_t m, int separate,
     lie_gguf_catalog_close(&catalog);
     return 0;
 }
+static int split_output(void) {
+    buffer a={0}, b={0};
+    buffer *parts[]={&a,&b};
+    for (unsigned i=0;i<2;++i) {
+        memcpy(parts[i]->bytes,"GGUF",4); parts[i]->count=4;
+        number(parts[i],3,4); number(parts[i],1,8); number(parts[i],0,8);
+    }
+    tensor(&a,"token_embd.weight",256,256,LIE_GGUF_F32,0);
+    tensor(&b,"output.weight",256,256,LIE_GGUF_Q8_0,0);
+    lie_gguf_catalog *embedding=NULL,*head=NULL;
+    lie_error error={{0}}; lie_qwen_output_binding out={0};
+    CHECK(lie_gguf_catalog_parse(a.bytes,a.count,400000,&embedding,&error)==LIE_OK);
+    CHECK(lie_gguf_catalog_parse(b.bytes,b.count,400000,&head,&error)==LIE_OK);
+    const lie_gguf_tensor *input=lie_gguf_tensor_find(embedding,"token_embd.weight");
+    const lie_gguf_tensor *output=lie_gguf_tensor_find(head,"output.weight");
+    CHECK(lie_qwen_bind_output_tensors(input,output,&out,&error)==LIE_OK);
+    CHECK(out.k==256 && out.m==256 && out.storage_type==LIE_GGUF_Q8_0 && !out.tied_embedding);
+    lie_gguf_tensor bad=*output; bad.ne[1]=128;
+    CHECK(lie_qwen_bind_output_tensors(input,&bad,&out,&error)==LIE_INVALID);
+    CHECK(!out.k && !out.m);
+    bad=*output; bad.type=LIE_GGUF_Q4_K;
+    CHECK(lie_qwen_bind_output_tensors(input,&bad,&out,&error)==LIE_INVALID);
+    CHECK(lie_qwen_bind_output_tensors(NULL,output,&out,&error)==LIE_INVALID);
+    CHECK(!out.k && !out.m);
+    CHECK(lie_qwen_bind_output_tensors(input,output,NULL,&error)==LIE_INVALID);
+    CHECK(lie_qwen_bind_output_tensors(input,NULL,&out,&error)==LIE_OK && out.tied_embedding);
+    CHECK(lie_qwen_bind_output_tensors(input,output,&out,&error)==LIE_OK);
+    lie_gguf_catalog_close(&embedding); lie_gguf_catalog_close(&head);
+    lie_qwen_output_route route=0;
+    CHECK(lie_qwen_output_c1_route(&out,&route,&error)==LIE_OK && route==LIE_QWEN_OUTPUT_Q8_VEC);
+    return 0;
+}
 static int dense_routes(void) {
     CHECK(!lie_qwen_matrix_rows(false,8)&&lie_qwen_matrix_rows(false,9));
     CHECK(lie_qwen_matrix_rows(true,1));
@@ -155,6 +187,7 @@ static int planar_observation(void) {
     return 0;
 }
 int main(void) {
+    CHECK(!split_output());
     CHECK(!dense_routes());
     CHECK(!observed_routes());
     CHECK(!planar_observation());

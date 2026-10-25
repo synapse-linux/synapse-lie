@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "date": "2026-10-25T03:56:31.521394+00:00",
+  "status": "closed_with_native_inference_partial_task_failed_followup_CPU_candidate_ready",
+  "classification": "progress",
+  "release_complete": false,
+  "target": "pop@192.168.5.161",
+  "candidate_head": "b8af328a0ab3d3d125f5b07b40719fb6fb26bbfb",
+  "dirty_source_snapshot_sha256": "574acaccd1c3669aaaee6df7762574dd8d4b54e97bf709a823a35a00648f9269",
+  "source_files": 9655,
+  "source_sha256": {
+    "src/models/qwen_tokenizer.c": "c13194749a700e4b67c54161005b44c3ac4f48f51c47aaca58e2dbf08557e9e0",
+    "src/gguf.c": "5a698144f93ea7296d851bfa02bbb24a53bd7d802dfe0a164c2793637a537d22",
+    "include/lie/gguf.h": "cf5b31bb94fb867627aff7f23c1a2204813a37db2340bd4ca4564d21b0af78b8",
+    "src/agent/CMakeLists.txt": "a31ae0be3dccd2383c35f22e72f8f86cd5a5e9485cf1a9797ef5c70d2637e18c",
+    "tests/test_qwen_tokenizer.c": "994eff1fbe1a3d9441b91460749d1f97764070aeb7c62e307856901a194947e3",
+    "tests/gguf.c": "763073eb41635aac8427d5e511c52da96e656cb83018c38219c492dbb3601a99",
+    "tests/glm53_tokenizer_test.py": "746c18d5ae4d5066da907efd301009f90c0225061d9541a99932a0ed7c9b64a5",
+    "tests/qwen_tokenizer_test.py": "de24927f80051cb2d9c8ea396e87d3ed75cda0cdd69f3a2e6c528c466757bf38",
+    "CMakeLists.txt": "37054ad781119b9f3db13bdabbb3ff3658cea6c319f433ca576d00baf21ad50a",
+    "adapters/gufo.cpp": "ecfa1bf04e9bf7133b610382e04060852f3941460b1930bce23d2fb776f230c0",
+    "include/lie/qwen_matrix.h": "a8c6c4a03ef916d7872e8761ef36dda8eecfd9a4a77d25eafc6b8a997dfbce6d",
+    "src/models/qwen_matrix.c": "ead540038064c1ebbc75f31f3219bdc77dd736b78c183cc1e397b90f6d5550fe",
+    "tests/test_qwen_matrix.c": "0f12ec2d346dbb24bc73b3db5d6ccd650cc5206d0a3af8f7e3f055dfbe48994e"
+  },
+  "source_corrections": {
+    "count_only_tokenizer": "Explicit destination guard preserves existing NULL/zero-capacity size queries and resolves GCC15 -Werror=nonnull inlining diagnosis. Direct count-only and invalid-destination checks added.",
+    "static_provider_link": "Place lie_runtime/lie_core before provider archives so their separate C binding member resolves lie_backend_open_batch. Actual corrected native executable links.",
+    "metadata_only_gguf": "Accept zero-tensor metadata/vocabulary catalogs without zero-sized tensor indexes/sorts; preserve bounded metadata/alignment checks; refuse tensor payload mapping from such a catalog. New malformed/truncated, file identity and actual tokenizer cases pass.",
+    "multi_shard_output_binding": "The adapter projects embedding/output descriptors from the already-admitted complete upstream tensor directory into lie_qwen_bind_output_tensors. C retains storage/shape/tied checks; tokenizer reads first-shard metadata separately. No upstream type escapes the adapter and no weight/kernel conversion is introduced.",
+    "always_present_system_policy": "System role is now emitted even without project documents. It explicitly requests one tool call per assistant response and workspace-relative file paths. File-tool descriptions state the relative-path contract. Five existing context/compaction/HTTP loop cases pass Release and Clang sanitizer on this new candidate."
+  },
+  "gguf_reference": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
+  "actual_model_header": {
+    "scope": "24 bytes only, no payload/hash",
+    "magic": "GGUF",
+    "version": 3,
+    "tensors": 0,
+    "metadata": 67
+  },
+  "focused_CPU_qualification": {
+    "normal_GCC_Release_tests": 4,
+    "Clang_ASan_UBSan_leak_tests": 4,
+    "tests": [
+      "c17-qwen-tokenizer",
+      "c17-gguf-catalog",
+      "c17-gguf-borrowed-tensor-name-lookup",
+      "qwen-output-and-dense-route-contract"
+    ],
+    "receipt": "evidence/agent-release-20261024/target-161-split-binding-fix-check-01.json",
+    "full_agent_suites_repeated_for_these_changes": false
+  },
+  "closed_attempts": [
+    {
+      "attempt": 1,
+      "state": "FAILED",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": null,
+      "service_after": null,
+      "window_started_at": null,
+      "authorization_first_window_started_at": null,
+      "window_deadline_epoch": null,
+      "elapsed_seconds": null,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [
+        "GPU client remains before restoration"
+      ],
+      "ended_at": "2026-10-25T02:32:54.230831+00:00"
+    },
+    {
+      "attempt": 2,
+      "state": "FAILED",
+      "error": "RuntimeError('build child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": {
+        "MainPID": "1978",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "409696",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "authorization_first_window_started_at": null,
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 274.4124680870009,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T02:38:38.800875+00:00"
+    },
+    {
+      "attempt": 3,
+      "state": "FAILED",
+      "error": "RuntimeError('runtime-resume child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": {
+        "MainPID": "409696",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "410998",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T02:40:49.946010+00:00",
+      "authorization_first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 29.31352749800135,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T02:41:19.259528+00:00"
+    },
+    {
+      "attempt": 4,
+      "state": "FAILED",
+      "error": "RuntimeError('runtime-resume child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": {
+        "MainPID": "410998",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "413404",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T02:46:12.700317+00:00",
+      "authorization_first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 29.080027912001242,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T02:46:41.780336+00:00"
+    },
+    {
+      "attempt": 5,
+      "state": "FAILED",
+      "error": "RuntimeError('native child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": true,
+      "service_before": {
+        "MainPID": "413404",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "414059",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T02:50:18.824748+00:00",
+      "authorization_first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 21.760385831003077,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T02:50:40.585124+00:00"
+    },
+    {
+      "attempt": 6,
+      "state": "FAILED",
+      "error": "RuntimeError('runtime-resume child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": {
+        "MainPID": "414059",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "415051",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T02:59:25.989777+00:00",
+      "authorization_first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 18.751524032995803,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T02:59:44.741291+00:00"
+    },
+    {
+      "attempt": 7,
+      "state": "FAILED",
+      "error": "RuntimeError('native child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": true,
+      "service_before": {
+        "MainPID": "415051",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "420033",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T03:02:36.130720+00:00",
+      "authorization_first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 277.5295166040014,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T03:07:13.660227+00:00"
+    },
+    {
+      "attempt": 8,
+      "state": "FAILED",
+      "error": "RuntimeError('provider-rebuild child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": {
+        "MainPID": "420033",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "420885",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T03:14:45.815307+00:00",
+      "authorization_first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 3.074842139001703,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T03:14:48.890139+00:00"
+    },
+    {
+      "attempt": 9,
+      "state": "FAILED",
+      "error": "RuntimeError('provider-rebuild child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": {
+        "MainPID": "420885",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "425474",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T03:17:58.382758+00:00",
+      "authorization_first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 271.6782397439965,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T03:22:30.060988+00:00"
+    },
+    {
+      "attempt": 10,
+      "state": "FAILED",
+      "error": "RuntimeError('native child failed 1')",
+      "exit_code": 1,
+      "gpu_model_attempted": true,
+      "service_before": {
+        "MainPID": "425474",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": {
+        "MainPID": "426374",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "window_started_at": "2026-10-25T03:26:17.217124+00:00",
+      "authorization_first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+      "window_deadline_epoch": 1792899244.3884416,
+      "elapsed_seconds": 42.225166295989766,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T03:26:59.442281+00:00"
+    },
+    {
+      "attempt": 11,
+      "state": "FAILED",
+      "error": "AssertionError()",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": {
+        "MainPID": "426374",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": null,
+      "window_started_at": null,
+      "authorization_first_window_started_at": null,
+      "window_deadline_epoch": null,
+      "elapsed_seconds": null,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T03:29:54.102761+00:00"
+    },
+    {
+      "attempt": 12,
+      "state": "FAILED",
+      "error": "AssertionError()",
+      "exit_code": 1,
+      "gpu_model_attempted": false,
+      "service_before": {
+        "MainPID": "426374",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "service_after": null,
+      "window_started_at": null,
+      "authorization_first_window_started_at": null,
+      "window_deadline_epoch": null,
+      "elapsed_seconds": null,
+      "model_stat_unchanged": true,
+      "cleanup_failures": [],
+      "ended_at": "2026-10-25T03:32:36.694918+00:00"
+    }
+  ],
+  "first_attempt_cleanup_note": "Attempt1 never stopped the service or started its bounded window. Its reported remaining KFD client is the untouched original llama service, not failed retirement of owned GPU work. Later runners check this only after a service stop.",
+  "fixture_failures": {
+    "target-161-tokenizer-fix-check-01": "Command exited0 but Docker stdin was not open, so no test driver executed; it is not a qualification witness.",
+    "target-161-gguf-fix-check-01": "Qwen and catalog cases pass; existing name-lookup fixture cannot create /tmp file in read-only root, CTest8/driver1. Private64MiB tmpfs correction gives full clean3+3 matrix.",
+    "target-161-collect-build-attempts-01": "Collector failed1 on an incorrect report path; partial archive retained. Corrected snapshot collector succeeds.",
+    "target-161-gpu-window-r8": "Private build driver used an existing provider label; refusal preserved old outputs; corrected label used in attempt9.",
+    "target-161-gpu-window-r9": "Selected owned reader returns optional descriptors; adapter was written for pristine pointer return. Explicit owned locals now support either and compile/link successfully.",
+    "target-161-gpu-window-r11-r12": "Minimum remaining-time admission refused before service stop; no model task or HTTP test executed.",
+    "target-161-system-policy-check-01": "Four cases pass; HTTP fixture inherited the source checkout AGENTS.md from its temporary directory and exhausted context before reaching its approval check. An isolated test workspace fixes environment; clean matrices retained.",
+    "initial_closure_timing_field": "Initial ended_before_deadline measured postflight clock after expiry, rather than workload end. Original false value is preserved; corrected separate fields verify all workload/service restoration ends precede the deadline."
+  },
+  "local_evidence": {
+    "complete_GPU_and_build_archive": "evidence/agent-release-20261024/target-161-final-evidence.tar.gz",
+    "archive_sha256": "6ce75b48f04ebd09dafd674bb73bd53a6f528fd3990f87e3057799b85d412c73",
+    "policy_followup_archive": "evidence/agent-release-20261024/target-161-policy-followup-evidence.tar.gz",
+    "policy_archive_sha256": "1ba81534aaf73684ad3104a552544f0a4bbad1a2ae607c3876883db6217de32a",
+    "historical_initial_snapshot": "evidence/agent-release-20261024/target-161-build-and-fix-evidence-r1-r6.tar.gz",
+    "original_failures_preserved": true
+  },
+  "authorization": {
+    "quote": "Autorizzo stop temporaneo e ripristino",
+    "service": "llama-router.service",
+    "first_window_started_at": "2026-10-25T02:34:04.388417+00:00",
+    "unchanged_deadline": "2026-10-25T03:34:04.388441+00:00",
+    "maximum_seconds": 3600,
+    "future_standing_grant": false
+  },
+  "original_weight_qualification": {
+    "real_native_GPU_generation_seen": true,
+    "native_model_requests": 2,
+    "native_tool_proposals_seen": true,
+    "actual_file_read_executed": false,
+    "mutation_executed": false,
+    "completed_C_task": false,
+    "failure_chain": [
+      "read_file proposed an absolute path; core preflight rejected it as instruction_scope_unavailable before execution",
+      "second model response exceeded parallel_tool_calls=false cardinality; backend returned too_many_tool_calls before tool dispatch"
+    ],
+    "usage": [
+      {
+        "prompt_tokens": 1546,
+        "completion_tokens": 63,
+        "reasoning_tokens": 12,
+        "cached_tokens": 0,
+        "live_cached_tokens": 0,
+        "ssd_cached_tokens": 0,
+        "count_provenance": "lie_core_observation",
+        "purpose": "agent"
+      },
+      {
+        "prompt_tokens": 1684,
+        "completion_tokens": 91,
+        "reasoning_tokens": 23,
+        "cached_tokens": 1609,
+        "live_cached_tokens": 1609,
+        "ssd_cached_tokens": 0,
+        "count_provenance": "lie_core_observation",
+        "purpose": "agent"
+      }
+    ],
+    "effect_rows": [
+      {
+        "operation": "604989d949560c820e0fbda980f011e4",
+        "state": "completed",
+        "arguments": {
+          "name": "read_file",
+          "arguments": {
+            "path": "/work/native-task/project/answer.c"
+          },
+          "call_id": "call-lie-c7dc029d327e863a5da4666a3941e83d-1-0",
+          "instructions_sha256": "0eac8c190566f730ee699e50407337845efb514892d254306ca79d60210a0e76"
+        },
+        "result": {
+          "source": "core_preflight",
+          "error": "instruction_scope_unavailable",
+          "message": "Invalid instruction scope path",
+          "execution_started": false,
+          "operation": "604989d949560c820e0fbda980f011e4"
+        }
+      }
+    ],
+    "journal_integrity": "ok",
+    "observed_GTT_peak_bytes": 85536272384,
+    "sampled_CPU_peak_c": 56.75,
+    "sampled_GPU_peak_c": 57.0,
+    "scope_of_resource_observations": "Two-request8K native attempt only; no sustained-cost, numerical-parity or performance-gain claim",
+    "HTTP_model_task_executed": false,
+    "G02_complete": false,
+    "current_CPU_policy_fix_original_weight_tested": false
+  },
+  "current_attempt": null,
+  "actual_GPU_trial_source_sha256": "b96a10796b1f4f5d01da39715efa9db9e47010209d3ed435a18d7dc1cbd1b330",
+  "prepared_candidate_source_sha256": "2e37fc2e34b14a1a1f58e5530eedaaef1147c0c3bbd2cbb7748a4e8e59dfbcc6",
+  "prepared_candidate_policy_source_sha256": {
+    "src/agent/context.c": "8b24084cce8e20a204209a31da1d9b9fe85e0763572130d62002ffdd539d7e96",
+    "src/agent/tools.c": "8fe97b5b7a680d97f9dd911d7f48b7183878eff7b332a585f6f873f4e7fe8d70",
+    "tests/agent/test_context.c": "fd09c0cffb1c6caffa8dee8992b5e121465b55dfb7e44c275f4610c77a6f44ad"
+  },
+  "closure": {
+    "service_current": {
+      "MainPID": "426374",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "leases": [
+      {
+        "path": "/home/pop/workspace/synapse-lie/campaign.lock",
+        "device": 66308,
+        "inode": 105946405,
+        "exclusive_nonblocking_acquired": true
+      },
+      {
+        "path": "/run/lock/synapse-lie-laya-npu-161-fixedshape-session-r3.lock",
+        "device": 31,
+        "inode": 7,
+        "exclusive_nonblocking_acquired": true
+      }
+    ],
+    "owned_supervisors_live": [],
+    "owned_containers_absent": true,
+    "original_model_stat_identities_unchanged": true,
+    "kernel_kfd_pids": [
+      426374
+    ],
+    "all_attempts_ended_before_deadline": true,
+    "all_stopped_service_windows_restored_before_deadline": true,
+    "timing_note": "The initial ended_before_deadline field measured postflight observation time, not workload end; original report preserved. Last admitted work and service restoration completed at03:26:59 UTC; later preflights never stopped the service.",
+    "future_gpu_reservation_or_grant": false
+  },
+  "actual_native_binaries": {
+    "src/agent/lie-agent": "7a1d577d6e5db0696d28acc12e0fd722715514a8f454200ade084c7b765e35fe",
+    "src/agent/lie-agent-child": "59f907b54d18b08c56237d542d0032d148a309bb0de67af1ed0209208f266ae7",
+    "synapse-lie-server": "8856d1283205a97dd09b95e98f5b58f74a1f2336785503ede55a1434cae5b890",
+    "lie-hip-probe": "4dfbda268220d88c9a818966abdfde055d417e1417c705930d3b5c6419c1e2ad"
+  },
+  "prepared_CPU_binaries": {
+    "release": "5d0b4bec63aba223b3e75a161ad320423ee89fce231c124dfdb56b87227ad377",
+    "asan": "b15227f367a412842f8758851e1de1d4c3373c084396959266e24cb92f68e866"
+  },
+  "provider_receipt_sha256": "1d605aaf016760261e161ef3cbe0b14107e66aa1462dd98913f441eeb1e8bc43",
+  "prepared_policy_qualification": {
+    "normal_tests": 5,
+    "Clang_ASan_UBSan_leak_tests": 5,
+    "tests": [
+      "agent-http-loop",
+      "agent-context-store",
+      "agent-context-cli",
+      "agent-compact-store",
+      "agent-compact-cli"
+    ],
+    "receipt": "evidence/agent-release-20261024/target-161-system-policy-check-03.json",
+    "provider_GPU_link_or_model_run": false
+  }
+}

@@ -23,6 +23,9 @@ int main(int argc, char **argv) {
     for (unsigned i=0;i<32;++i) ids[i]=-99;
     CHECK(lie_qwen_tokenize(t,"abc<|im_start|>abc",18,1,ids,0,&n,&e)==LIE_BUFFER_SMALL);
     CHECK(n==3 && ids[0]==-99);
+    CHECK(lie_qwen_tokenize(t,"abc<|im_start|>abc",18,1,NULL,0,&n,&e)==LIE_BUFFER_SMALL);
+    CHECK(n==3 && ids[0]==-99);
+    CHECK(lie_qwen_tokenize(t,"abc",3,1,NULL,1,&n,&e)==LIE_INVALID && n==0);
     CHECK(lie_qwen_tokenize(t,"abc<|im_start|>abc",18,1,ids,32,&n,&e)==LIE_OK);
     CHECK(n==3 && ids[0]==257 && ids[1]==258 && ids[2]==257);
     int32_t *owned=NULL;size_t owned_count=99;

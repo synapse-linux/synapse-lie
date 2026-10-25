@@ -1,0 +1,555 @@
+{
+  "schema": 1,
+  "classification": "reviewed_upstream_notice_inventory",
+  "scope": "Notice texts/source credits for unchanged pinned codemode and QuickJS-WASI payloads, including bundled add-ons and source-recipe toolchain attributions. No upstream implementation is copied into first-party runtime source.",
+  "pins": {
+    "pi": {
+      "repository": "earendil-works/pi",
+      "commit": "4a080252f06caf63a525d7873c5d94d3c23887e0",
+      "tag": "v1.4.0",
+      "gitlinks": {}
+    },
+    "quickjs-wasi": {
+      "repository": "vercel-labs/quickjs-wasi",
+      "commit": "5a7a0eeda87c99542f8cf3095b6d61ecfa755977",
+      "tag": "quickjs-wasi%403.6.2",
+      "gitlinks": {
+        "quickjs-ng": "6d46d07d04041b40f4f49eaa7fdebe44c314c699"
+      }
+    },
+    "wasi-sdk": {
+      "repository": "WebAssembly/wasi-sdk",
+      "commit": "249054e5427023344c1906afde0e9073714d1930",
+      "tag": "wasi-sdk-32",
+      "gitlinks": {
+        "src/config": "f992bcc08219edb283d2ab31dd3871a4a0e8220e",
+        "src/llvm-project": "4434dabb69916856b824f68a64b029c67175e532",
+        "src/wasi-libc": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6"
+      }
+    },
+    "ada": {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "gitlinks": {}
+    },
+    "idna": {
+      "repository": "ada-url/idna",
+      "commit": "b3bc444391dcee20ca38bf940d33201bffbfc3e1",
+      "source_table_comparisons": {
+        "mapping_tables.cpp": {
+          "comparison": "Original table text after removing local includes and whitespace; no compiler or generator execution",
+          "normalized_sha256": "16bcc1aeeaaf7477a4f155b9793773531a20d6d53084bf6aac3bd953eb49de2f"
+        },
+        "normalization_tables.cpp": {
+          "comparison": "Original table text after removing local includes and whitespace; no compiler or generator execution",
+          "normalized_sha256": "98dcfe29550aa0929a38d6d79ca436d8ea5f48ed06f38aef70db4daff6d4fbae"
+        }
+      }
+    },
+    "uni-algo": {
+      "repository": "uni-algo/uni-algo",
+      "commit": "c612968c5ed3ace39bde4c894c24286c5f2c7fe2",
+      "scope": "Normalization source/data reference explicitly cited by the included IDNA tables"
+    }
+  },
+  "license_files": [
+    {
+      "repository": "earendil-works/pi",
+      "commit": "4a080252f06caf63a525d7873c5d94d3c23887e0",
+      "path": "LICENSE",
+      "category": "license",
+      "git_blob": "b0a8e9b81083294360c69b4ec45d3d39a2b28197",
+      "sha256": "0457f5bcec3b3b211605dfb5d1a49042fd638f3686a410fe099c24a25af13c48",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/4a080252f06caf63a525d7873c5d94d3c23887e0/LICENSE",
+      "file": "licenses/earendil-works/pi/LICENSE",
+      "bytes": 1069
+    },
+    {
+      "repository": "vercel-labs/quickjs-wasi",
+      "commit": "5a7a0eeda87c99542f8cf3095b6d61ecfa755977",
+      "path": "LICENSE",
+      "category": "license",
+      "git_blob": "5a2e99d85ea824ef2f9ac1d9db263eda70f712b4",
+      "sha256": "f7735da3b2531ddf451937117343cfadb853fd8054b499e7a70695dc57ffd184",
+      "url": "https://raw.githubusercontent.com/vercel-labs/quickjs-wasi/5a7a0eeda87c99542f8cf3095b6d61ecfa755977/LICENSE",
+      "file": "licenses/vercel-labs/quickjs-wasi/LICENSE",
+      "bytes": 1069
+    },
+    {
+      "repository": "vercel-labs/quickjs-wasi",
+      "commit": "5a7a0eeda87c99542f8cf3095b6d61ecfa755977",
+      "path": "extensions/crypto/mbedtls/LICENSE",
+      "category": "license",
+      "git_blob": "776ac77eaf5a0da545f95ad7386b9954378fa8ae",
+      "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
+      "url": "https://raw.githubusercontent.com/vercel-labs/quickjs-wasi/5a7a0eeda87c99542f8cf3095b6d61ecfa755977/extensions/crypto/mbedtls/LICENSE",
+      "file": "licenses/vercel-labs/quickjs-wasi/extensions/crypto/mbedtls/LICENSE",
+      "bytes": 29852
+    },
+    {
+      "repository": "quickjs-ng/quickjs",
+      "commit": "6d46d07d04041b40f4f49eaa7fdebe44c314c699",
+      "path": "LICENSE",
+      "category": "license",
+      "git_blob": "fae657320cdf957cab10654ac39990fdb20e97ef",
+      "sha256": "96f73f9d2a16c21a36b418f06073be26e7d6d5e7c1bc99756b21a4f2c74ef171",
+      "url": "https://raw.githubusercontent.com/quickjs-ng/quickjs/6d46d07d04041b40f4f49eaa7fdebe44c314c699/LICENSE",
+      "file": "licenses/quickjs-ng/quickjs/LICENSE",
+      "bytes": 1212
+    },
+    {
+      "repository": "WebAssembly/wasi-sdk",
+      "commit": "249054e5427023344c1906afde0e9073714d1930",
+      "path": "LICENSE",
+      "category": "license",
+      "git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-sdk/249054e5427023344c1906afde0e9073714d1930/LICENSE",
+      "file": "licenses/WebAssembly/wasi-sdk/LICENSE",
+      "bytes": 12243
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "LICENSE",
+      "category": "license",
+      "git_blob": "d3e737899d93ea0794d8dd67eac9f6020bb105bf",
+      "sha256": "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/LICENSE",
+      "file": "licenses/WebAssembly/wasi-libc/LICENSE",
+      "bytes": 910
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "LICENSE-APACHE",
+      "category": "license",
+      "git_blob": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/LICENSE-APACHE",
+      "file": "licenses/WebAssembly/wasi-libc/LICENSE-APACHE",
+      "bytes": 10847
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "LICENSE-APACHE-LLVM",
+      "category": "license",
+      "git_blob": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465",
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/LICENSE-APACHE-LLVM",
+      "file": "licenses/WebAssembly/wasi-libc/LICENSE-APACHE-LLVM",
+      "bytes": 12243
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "LICENSE-MIT",
+      "category": "license",
+      "git_blob": "31aa79387f27e730e33d871925e152e35e428031",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/LICENSE-MIT",
+      "file": "licenses/WebAssembly/wasi-libc/LICENSE-MIT",
+      "bytes": 1023
+    },
+    {
+      "repository": "llvm/llvm-project",
+      "commit": "4434dabb69916856b824f68a64b029c67175e532",
+      "path": "compiler-rt/LICENSE.TXT",
+      "category": "license",
+      "git_blob": "5a79a1b9d5cb0af9a779751f07033e44ca3b14d8",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/4434dabb69916856b824f68a64b029c67175e532/compiler-rt/LICENSE.TXT",
+      "file": "licenses/llvm/llvm-project/compiler-rt/LICENSE.TXT",
+      "bytes": 16708
+    },
+    {
+      "repository": "llvm/llvm-project",
+      "commit": "4434dabb69916856b824f68a64b029c67175e532",
+      "path": "libcxx/LICENSE.TXT",
+      "category": "license",
+      "git_blob": "e159d283443f92ac78b964d2bccebe8f95d5d445",
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/4434dabb69916856b824f68a64b029c67175e532/libcxx/LICENSE.TXT",
+      "file": "licenses/llvm/llvm-project/libcxx/LICENSE.TXT",
+      "bytes": 16703
+    },
+    {
+      "repository": "llvm/llvm-project",
+      "commit": "4434dabb69916856b824f68a64b029c67175e532",
+      "path": "libcxxabi/LICENSE.TXT",
+      "category": "license",
+      "git_blob": "b75c0441bcd5be32b5a07e2a1ffc7e67b6d99f16",
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/4434dabb69916856b824f68a64b029c67175e532/libcxxabi/LICENSE.TXT",
+      "file": "licenses/llvm/llvm-project/libcxxabi/LICENSE.TXT",
+      "bytes": 16706
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "libc-bottom-half/cloudlibc/LICENSE",
+      "category": "license",
+      "git_blob": "dd33b05122987dfa57c8170e5e2d9459420eef9e",
+      "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/libc-bottom-half/cloudlibc/LICENSE",
+      "file": "licenses/WebAssembly/wasi-libc/libc-bottom-half/cloudlibc/LICENSE",
+      "bytes": 1292
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "libc-top-half/musl/COPYRIGHT",
+      "category": "license",
+      "git_blob": "c1628e9ac84f927fe791124ec172fb61c760bb9b",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/libc-top-half/musl/COPYRIGHT",
+      "file": "licenses/WebAssembly/wasi-libc/libc-top-half/musl/COPYRIGHT",
+      "bytes": 6204
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "fts/musl-fts/COPYING",
+      "category": "license",
+      "git_blob": "f06eb044ea895d23f0c02b9f0b2dc271c2ee34c1",
+      "sha256": "55af87e4017668f54467a3380e7ebbac5e672d8c763bfe95e6fc882a6fdc4046",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/fts/musl-fts/COPYING",
+      "file": "licenses/WebAssembly/wasi-libc/fts/musl-fts/COPYING",
+      "bytes": 1514
+    },
+    {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "path": "LICENSE-MIT",
+      "category": "license",
+      "git_blob": "bd2abacfc1dd51abee6d41399ed228d7945dbea3",
+      "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160",
+      "url": "https://raw.githubusercontent.com/ada-url/ada/3c84d730f6c6395355d94c620e96e886e7026474/LICENSE-MIT",
+      "file": "licenses/ada-url/ada/LICENSE-MIT",
+      "bytes": 1071
+    },
+    {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "path": "LICENSE-APACHE",
+      "category": "license",
+      "git_blob": "1204b0aabba61db2b8aa888827cd13e05e3066d3",
+      "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f",
+      "url": "https://raw.githubusercontent.com/ada-url/ada/3c84d730f6c6395355d94c620e96e886e7026474/LICENSE-APACHE",
+      "file": "licenses/ada-url/ada/LICENSE-APACHE",
+      "bytes": 11342
+    },
+    {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+      "category": "license",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "file": "licenses/CC0-1.0.txt",
+      "bytes": 7048
+    },
+    {
+      "repository": "ada-url/idna",
+      "commit": "b3bc444391dcee20ca38bf940d33201bffbfc3e1",
+      "path": "LICENSE-MIT",
+      "category": "license",
+      "url": "https://raw.githubusercontent.com/ada-url/idna/b3bc444391dcee20ca38bf940d33201bffbfc3e1/LICENSE-MIT",
+      "git_blob": "9f3e50e0db785693274444db7bdcf525733d5981",
+      "sha256": "f37a56d90faa0f1660d9fef3ec0515b654011ad6d364d5a32e51d1459f317487",
+      "file": "licenses/ada-url/idna/LICENSE-MIT",
+      "bytes": 1051
+    },
+    {
+      "repository": "ada-url/idna",
+      "commit": "b3bc444391dcee20ca38bf940d33201bffbfc3e1",
+      "path": "LICENSE-APACHE",
+      "category": "license",
+      "url": "https://raw.githubusercontent.com/ada-url/idna/b3bc444391dcee20ca38bf940d33201bffbfc3e1/LICENSE-APACHE",
+      "git_blob": "c7bce3d4756bb4218942e7ec6124d0eb46e01bd4",
+      "sha256": "c6f56543363f266501b0abda0149b9cd2639a4bbd35c631f16074e3548c3d50e",
+      "file": "licenses/ada-url/idna/LICENSE-APACHE",
+      "bytes": 11309
+    },
+    {
+      "repository": "uni-algo/uni-algo",
+      "commit": "c612968c5ed3ace39bde4c894c24286c5f2c7fe2",
+      "path": "LICENSE.md",
+      "category": "license",
+      "url": "https://raw.githubusercontent.com/uni-algo/uni-algo/c612968c5ed3ace39bde4c894c24286c5f2c7fe2/LICENSE.md",
+      "git_blob": "02cf5f254486e50695a5922ac4bee3530719fe4c",
+      "sha256": "c55648b02873556d6ab2de14938998101fda3a0f293337542af9196435def318",
+      "file": "licenses/uni-algo/uni-algo/LICENSE.md",
+      "bytes": 2208
+    },
+    {
+      "category": "license",
+      "url": "https://www.unicode.org/license.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "file": "licenses/Unicode-License.txt",
+      "bytes": 1995
+    },
+    {
+      "repository": "quickjs-ng/quickjs",
+      "commit": "6d46d07d04041b40f4f49eaa7fdebe44c314c699",
+      "path": "dtoa.c",
+      "git_blob": "a89e824f9263ab9d1c47b22d955f48d950719d96",
+      "url": "https://raw.githubusercontent.com/quickjs-ng/quickjs/6d46d07d04041b40f4f49eaa7fdebe44c314c699/dtoa.c",
+      "category": "source_license_notice",
+      "source_sha256": "a8d2cf2d04db406e0c16acdd95ab0e709d309902865722f41dac07a1ba5676af",
+      "extraction": "first_comment",
+      "file": "credits/QuickJS-dtoa.txt",
+      "bytes": 1168,
+      "sha256": "450801b4e1613417b2e97da12c2c16cd219b092abcae2b4460445946c816a215"
+    },
+    {
+      "repository": "quickjs-ng/quickjs",
+      "commit": "6d46d07d04041b40f4f49eaa7fdebe44c314c699",
+      "path": "libunicode.c",
+      "git_blob": "6d539331e995f81310fefdcde0ac758b7b3b71ce",
+      "url": "https://raw.githubusercontent.com/quickjs-ng/quickjs/6d46d07d04041b40f4f49eaa7fdebe44c314c699/libunicode.c",
+      "category": "source_license_notice",
+      "source_sha256": "d755606498ff707dc3a93826713c749f77b9222d8a6b066621d72a308460bf2d",
+      "extraction": "first_comment",
+      "file": "credits/QuickJS-libunicode.txt",
+      "bytes": 1149,
+      "sha256": "2482d28b35648f52415f2b479fe63cd3d0643c81c57dfd847a570a331a927b21"
+    },
+    {
+      "repository": "quickjs-ng/quickjs",
+      "commit": "6d46d07d04041b40f4f49eaa7fdebe44c314c699",
+      "path": "libregexp.c",
+      "git_blob": "49c474c468918e29977bc5acfdc891f1ccf2ab1b",
+      "url": "https://raw.githubusercontent.com/quickjs-ng/quickjs/6d46d07d04041b40f4f49eaa7fdebe44c314c699/libregexp.c",
+      "category": "source_license_notice",
+      "source_sha256": "af13e996abb1767fe0cdfda123c45b811d53688d403a2ac47142e97bf79f1fae",
+      "extraction": "first_comment",
+      "file": "credits/QuickJS-libregexp.txt",
+      "bytes": 1157,
+      "sha256": "bc5974fe7de8f9f529e0f9b2857edeee3d045d169cb7fb46868f46e66e2e67f8"
+    },
+    {
+      "repository": "vercel-labs/quickjs-wasi",
+      "commit": "5a7a0eeda87c99542f8cf3095b6d61ecfa755977",
+      "path": "extensions/crypto/mbedtls/tf-psa-crypto/drivers/everest/library/Hacl_Curve25519_joined.c",
+      "git_blob": "17869e4d446c3e2b930d43a5c307a576cf994ac4",
+      "url": "https://raw.githubusercontent.com/vercel-labs/quickjs-wasi/5a7a0eeda87c99542f8cf3095b6d61ecfa755977/extensions/crypto/mbedtls/tf-psa-crypto/drivers/everest/library/Hacl_Curve25519_joined.c",
+      "category": "source_license_notice",
+      "source_sha256": "4c81628a52ad2fd4d2434d763691bbd42c863c17d8f285deb77d66c946edf262",
+      "extraction": "first_comment",
+      "file": "credits/MbedTLS-Everest.txt",
+      "bytes": 772,
+      "sha256": "52c49219748499a9a56e0d8d10a73a2d7741f5ecf5c88bdff30593599d6dfbb6"
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "dlmalloc/src/malloc.c",
+      "git_blob": "cce5cf1c93cc1f3500e52a17c85fc38760c97cc4",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/dlmalloc/src/malloc.c",
+      "category": "source_license_notice",
+      "source_sha256": "9e7ce51d813331ae87ef235f6ca2d5ce2167692e30bb51a173513e3754a67f8f",
+      "extraction": "first_10_lines",
+      "file": "credits/dlmalloc.txt",
+      "bytes": 477,
+      "sha256": "c9c0f4879df94f00413079bdd2d4730a292d6dd0e0886dc0cedc6559d3a36e35"
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "emmalloc/emmalloc.c",
+      "git_blob": "e97ef44dc058772c640a2be5889513dce73ef592",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/emmalloc/emmalloc.c",
+      "category": "source_license_notice",
+      "source_sha256": "c5b52c424c9101ba9b2d1338997e1758c9fdf369ab0450d9b72e9544fe482166",
+      "extraction": "first_6_lines",
+      "file": "credits/emmalloc.txt",
+      "bytes": 260,
+      "sha256": "37dd8253d6f7051a15a798cdf052d306e1fda986a449b035930607d1569a0373"
+    },
+    {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "path": "include/ada/expected.h",
+      "git_blob": "1b54b76e4c1551b6defb71c6b94e7c128b226f98",
+      "url": "https://raw.githubusercontent.com/ada-url/ada/3c84d730f6c6395355d94c620e96e886e7026474/include/ada/expected.h",
+      "category": "source_license_notice",
+      "source_sha256": "0a06835aef55a8669b0684c4c40a5e9e518081e7119b18982b5d35ae9428df88",
+      "extraction": "first_19_lines",
+      "file": "credits/tl-expected.txt",
+      "bytes": 722,
+      "sha256": "128e0f1092b5d2bbd02168e7c62c75b59828e8d55d59c16be654a3a199edcc55"
+    }
+  ],
+  "source_references": [
+    {
+      "repository": "vercel-labs/quickjs-wasi",
+      "commit": "5a7a0eeda87c99542f8cf3095b6d61ecfa755977",
+      "path": "extensions/url/ada/ada.h",
+      "category": "source_header",
+      "git_blob": "1210d7ddb7a1237e8f8e4f6a923567e712c9eb83",
+      "sha256": "c369f52ccd4a17233c7b5308e46816b0c4ee4ec1824db5ded65fbf3e3d9ffc81",
+      "url": "https://raw.githubusercontent.com/vercel-labs/quickjs-wasi/5a7a0eeda87c99542f8cf3095b6d61ecfa755977/extensions/url/ada/ada.h"
+    },
+    {
+      "repository": "vercel-labs/quickjs-wasi",
+      "commit": "5a7a0eeda87c99542f8cf3095b6d61ecfa755977",
+      "path": "extensions/url/ada/ada.cpp",
+      "category": "source_header",
+      "git_blob": "6c2db6f9e30a5c58c4e869589c7fe4a6a90eeb96",
+      "sha256": "cd7f8433f5f0807c2ee418dcb314047dc757add4db9a38e6904e4c15cc15a8cd",
+      "url": "https://raw.githubusercontent.com/vercel-labs/quickjs-wasi/5a7a0eeda87c99542f8cf3095b6d61ecfa755977/extensions/url/ada/ada.cpp"
+    },
+    {
+      "repository": "quickjs-ng/quickjs",
+      "commit": "6d46d07d04041b40f4f49eaa7fdebe44c314c699",
+      "path": "dtoa.c",
+      "category": "source_header",
+      "git_blob": "a89e824f9263ab9d1c47b22d955f48d950719d96",
+      "sha256": "a8d2cf2d04db406e0c16acdd95ab0e709d309902865722f41dac07a1ba5676af",
+      "url": "https://raw.githubusercontent.com/quickjs-ng/quickjs/6d46d07d04041b40f4f49eaa7fdebe44c314c699/dtoa.c"
+    },
+    {
+      "repository": "quickjs-ng/quickjs",
+      "commit": "6d46d07d04041b40f4f49eaa7fdebe44c314c699",
+      "path": "libunicode.c",
+      "category": "source_header",
+      "git_blob": "6d539331e995f81310fefdcde0ac758b7b3b71ce",
+      "sha256": "d755606498ff707dc3a93826713c749f77b9222d8a6b066621d72a308460bf2d",
+      "url": "https://raw.githubusercontent.com/quickjs-ng/quickjs/6d46d07d04041b40f4f49eaa7fdebe44c314c699/libunicode.c"
+    },
+    {
+      "repository": "quickjs-ng/quickjs",
+      "commit": "6d46d07d04041b40f4f49eaa7fdebe44c314c699",
+      "path": "libregexp.c",
+      "category": "source_header",
+      "git_blob": "49c474c468918e29977bc5acfdc891f1ccf2ab1b",
+      "sha256": "af13e996abb1767fe0cdfda123c45b811d53688d403a2ac47142e97bf79f1fae",
+      "url": "https://raw.githubusercontent.com/quickjs-ng/quickjs/6d46d07d04041b40f4f49eaa7fdebe44c314c699/libregexp.c"
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "dlmalloc/src/malloc.c",
+      "category": "source_header",
+      "git_blob": "cce5cf1c93cc1f3500e52a17c85fc38760c97cc4",
+      "sha256": "9e7ce51d813331ae87ef235f6ca2d5ce2167692e30bb51a173513e3754a67f8f",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/dlmalloc/src/malloc.c"
+    },
+    {
+      "repository": "WebAssembly/wasi-libc",
+      "commit": "2fc32bc81b9f07f8d9525edea59bfbaf760c06d6",
+      "path": "emmalloc/emmalloc.c",
+      "category": "source_header",
+      "git_blob": "e97ef44dc058772c640a2be5889513dce73ef592",
+      "sha256": "c5b52c424c9101ba9b2d1338997e1758c9fdf369ab0450d9b72e9544fe482166",
+      "url": "https://raw.githubusercontent.com/WebAssembly/wasi-libc/2fc32bc81b9f07f8d9525edea59bfbaf760c06d6/emmalloc/emmalloc.c"
+    },
+    {
+      "repository": "vercel-labs/quickjs-wasi",
+      "commit": "5a7a0eeda87c99542f8cf3095b6d61ecfa755977",
+      "path": "extensions/crypto/mbedtls/tf-psa-crypto/drivers/everest/library/Hacl_Curve25519_joined.c",
+      "category": "source_header",
+      "git_blob": "17869e4d446c3e2b930d43a5c307a576cf994ac4",
+      "sha256": "4c81628a52ad2fd4d2434d763691bbd42c863c17d8f285deb77d66c946edf262",
+      "url": "https://raw.githubusercontent.com/vercel-labs/quickjs-wasi/5a7a0eeda87c99542f8cf3095b6d61ecfa755977/extensions/crypto/mbedtls/tf-psa-crypto/drivers/everest/library/Hacl_Curve25519_joined.c"
+    },
+    {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "path": "include/ada/expected.h",
+      "category": "source_header",
+      "git_blob": "1b54b76e4c1551b6defb71c6b94e7c128b226f98",
+      "sha256": "0a06835aef55a8669b0684c4c40a5e9e518081e7119b18982b5d35ae9428df88",
+      "url": "https://raw.githubusercontent.com/ada-url/ada/3c84d730f6c6395355d94c620e96e886e7026474/include/ada/expected.h"
+    },
+    {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "path": "src/unicode.cpp",
+      "category": "source_header",
+      "git_blob": "e1f887be5eb568a8235edff3b992241083a7cf1c",
+      "sha256": "03ac36bec071540aa5653c7ef2e89d768510f669d3274353313d36f05e030cbf",
+      "url": "https://raw.githubusercontent.com/ada-url/ada/3c84d730f6c6395355d94c620e96e886e7026474/src/unicode.cpp"
+    },
+    {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/ada-url/ada/3c84d730f6c6395355d94c620e96e886e7026474/README.md",
+      "category": "source_header",
+      "git_blob": "1f15b425ececbc05ab6ccdaa1087ac9cd999c81d",
+      "sha256": "58c4d5d0977784191f7e3cf9a3651eda26bb4e170c25c7ee4126e3d07ec3752d"
+    },
+    {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "path": "src/ada_idna.cpp",
+      "url": "https://raw.githubusercontent.com/ada-url/ada/3c84d730f6c6395355d94c620e96e886e7026474/src/ada_idna.cpp",
+      "category": "source_header",
+      "git_blob": "ba65f929c897d6b615b99de163018a59f36841de",
+      "sha256": "5ce54bf15240c8d1d9050b97c7f56e0bfbd479a8692cce41cdac80d83ec78621"
+    },
+    {
+      "repository": "ada-url/ada",
+      "commit": "3c84d730f6c6395355d94c620e96e886e7026474",
+      "path": "include/ada/ada_idna.h",
+      "url": "https://raw.githubusercontent.com/ada-url/ada/3c84d730f6c6395355d94c620e96e886e7026474/include/ada/ada_idna.h",
+      "category": "source_header",
+      "git_blob": "910dd27578c469338aba78e14939a94d2b214a9c",
+      "sha256": "90ec5e79ca4acef2b99e9a74faf77514eed99395f74bef55522b539f36f844b0"
+    },
+    {
+      "repository": "ada-url/idna",
+      "commit": "b3bc444391dcee20ca38bf940d33201bffbfc3e1",
+      "path": "README.md",
+      "category": "source_header",
+      "url": "https://raw.githubusercontent.com/ada-url/idna/b3bc444391dcee20ca38bf940d33201bffbfc3e1/README.md",
+      "git_blob": "8832fbef61155a135643bebf807d01122d570e1d",
+      "sha256": "5ebaea09beee41eab6f6b944fc1f0fccb0ee25718dd3e77261763edf1de540ef"
+    },
+    {
+      "repository": "ada-url/idna",
+      "commit": "b3bc444391dcee20ca38bf940d33201bffbfc3e1",
+      "path": "src/mapping_tables.cpp",
+      "category": "source_header",
+      "url": "https://raw.githubusercontent.com/ada-url/idna/b3bc444391dcee20ca38bf940d33201bffbfc3e1/src/mapping_tables.cpp",
+      "git_blob": "1620ca68722e825535046231469cbc727aebd741",
+      "sha256": "deb225fb9027d731991a849f73b54ccd457737edee1dd5992a19cad8b9efca3b"
+    },
+    {
+      "repository": "ada-url/idna",
+      "commit": "b3bc444391dcee20ca38bf940d33201bffbfc3e1",
+      "path": "src/normalization_tables.cpp",
+      "category": "source_header",
+      "url": "https://raw.githubusercontent.com/ada-url/idna/b3bc444391dcee20ca38bf940d33201bffbfc3e1/src/normalization_tables.cpp",
+      "git_blob": "9eee29efed387d75837117c2baf3089354639faf",
+      "sha256": "86d6b47cd9f115b585c15fb00f8799f8b05beec24cb9dada22b5866246603694"
+    }
+  ],
+  "existing_npm_payloads_unchanged": true,
+  "quickjs_wasi_npm_LICENSE_equals_pinned_upstream": true,
+  "wasi_sdk_selection": "Source-recipe inference from required SDK major32; not a compiled-binary build attestation or a WASM rebuild.",
+  "redistribution_notice_coverage_complete": true,
+  "remaining_work": [
+    "Final target/external Node runtime provenance and complete optional-runtime software inventory"
+  ],
+  "dependency_installation_or_upstream_build_performed": false,
+  "payload_pins": {
+    "@earendil-works/pi-codemode": "497845355c494b11b779923c988f88412074182bbd59c7f704d8af40b3a46ada",
+    "quickjs-wasi": "f1f4349f19a2d849e33ea0ae9bec2e7062b8839f4eceb17c9051ddbaa2720982"
+  },
+  "license_choices": {
+    "first_party_host_and_setup": "MIT",
+    "pi_codemode": "MIT",
+    "quickjs_wasi": "MIT",
+    "quickjs_ng": "MIT",
+    "ada_and_idna": "MIT (upstream Apache alternative also retained)",
+    "uni_algo": "MIT (upstream public-domain alternative also retained)",
+    "tl_expected_and_dlmalloc": "CC0-1.0",
+    "mbedtls_and_everest": "Apache-2.0 (original dual-license text retained unchanged)",
+    "wasi_libc": "Original Apache/MIT/BSD/CC0 constituent texts retained",
+    "llvm": "Apache-2.0 WITH LLVM-exception and original alternative notices",
+    "unicode_data": "Unicode-3.0"
+  },
+  "prior_collection_sha256": "8f62f0b17a9179ded1bec1ec9eed818e6652543a8b800796a2160dcc5704ca1b",
+  "provenance_limit": "Published WASM build was not reproduced or attested; source-recipe toolchain selection is an explicitly labeled inference."
+}

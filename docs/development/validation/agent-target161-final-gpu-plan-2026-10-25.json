@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "status": "first_attempt_terminal_failed_mixed_strategy_followup_prepared",
+  "target": "pop@192.168.5.161",
+  "service": "llama-router.service",
+  "maximum_window_seconds": 1800,
+  "previous_15minute_window_closed_and_expired": true,
+  "authorization_granted": true,
+  "reason": "Observed75/120second task deadlines and an eight-request budget failure after extra tools. Directed prompt is CPU-qualified; retain eight-request cap and expected patch/test oracle; allow180seconds per complete task. No success inferred from partial actions.",
+  "source_manifest": "CURRENT-SOURCE-r16.json",
+  "source_manifest_sha256": "f7fe5156056d122e743a05d84567db93ef48bbb792be50b57cb4b2e3aeb17155",
+  "source_digest": "a769d7a2eadc32a8a42ef4078caf872e73f27b9dae870d26728825e83e859924",
+  "prepared_review": "evidence/agent-release-20261024/target-161-final-gpu-prepared/PREPARED.json",
+  "prepared_runner_hashes": {
+    "window.py": "8065e170c5d0303ac7619301e94c40396502015ae46c01ee769e375b1f8dd07f",
+    "runtime-resume.py": "172c8da673fb44ff953be18a6a4bc63edd1f7710cdfe05ed7515ac618a19d4e3",
+    "model-task-suite.py": "6fd7815f8d2678e5a37874a8451dd1c2c5a9e452fb11bec5a657e389948ab203",
+    "launch.py": "8cc87329275ce436624d1c4f3d1af0071a7f83fd31669647bcc5794d66051fc7"
+  },
+  "lease_order": [
+    "/home/pop/workspace/synapse-lie/campaign.lock",
+    "/run/lock/synapse-lie-laya-npu-161-fixedshape-session-r3.lock"
+  ],
+  "build": "Same imported provider-r3 archives; enable qualified shared SDK in native C runtime; max150seconds,2jobs, no numerical rebuild; privately stage three component archives and verify installed ELF identity. Original-weight cases execute the extracted artifact.",
+  "cases": {
+    "tasks": [
+      "clamp-lower-bound",
+      "sum-final-element"
+    ],
+    "strategies": [
+      "individual",
+      "codemode"
+    ],
+    "backends": [
+      "native",
+      "http"
+    ],
+    "real_model_cases": 8,
+    "max_model_requests_per_case": 8,
+    "case_timeout_s": 180,
+    "automatic_retries": 0,
+    "expected_patch_and_independent_compiler_test_required": true
+  },
+  "profile": {
+    "model": "agent161-qwen",
+    "revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+    "context": 8192,
+    "chunk": 2048,
+    "max_tokens": 1024,
+    "MTP": false,
+    "vision": false,
+    "CPU_model_forward": false,
+    "max_active_models": 1,
+    "HTTP_live_cache": "off",
+    "HTTP_RAM_cache_mb": 0
+  },
+  "limits": {
+    "CPU_GPU_c": 85,
+    "cleanup_reserve_s": 90,
+    "build_s": 150,
+    "native_phase_max_s": 735,
+    "HTTP_phase_max_s": 855,
+    "fresh_RAM_GTT_admission": true
+  },
+  "on_failure": "Fail first case, preserve raw journals and actual command exits, retire owned work, restore original service and release both leases",
+  "system_installation_dependency_installation_model_hash_conversion_publication": false,
+  "release_complete": false,
+  "owner_authorization": {
+    "accepted": true,
+    "owner_reply": "autorizzo tutti i test necessari sulla .161",
+    "approved_at": "2026-10-25T12:29:06.923509+00:00",
+    "scope": "Lease-owned device-free SDK/native link and three private component archives, unchanged provider archives; eight original-weight cases from identical installed agent ELF, native then HTTP, individual/codemode;180seconds each; restoration and resource retirement; no system installation/publication",
+    "maximum_window_seconds": 1800,
+    "target": "pop@192.168.5.161",
+    "service": "llama-router.service",
+    "supersedes_expired_grant": true
+  },
+  "launched": true,
+  "launch_receipt": "evidence/agent-release-20261024/target-161-final-gpu-prepared/LAUNCH-RECEIPT.json",
+  "first_attempt_result": "gpu-task-30m-r1/result.json",
+  "followup_review": "evidence/agent-release-20261024/target-161-final-gpu-prepared/strict-strategy-r2/PREPARED.json",
+  "followup_source_manifest": "CURRENT-SOURCE-r17.json",
+  "followup_source_digest": "675544fb4c806a90c86fb62c40baf0d17e8f5bb16d89f49f39df40c45c3aca14",
+  "followup_scope": "Explicit broad owner grant covers necessary bounded follow-up after preserved mixed-strategy failure; new maximum1800second window, fresh leases, reuse exact source16 archive binaries, source17 prompt only, eight strict strategy cases, named service stop/restore. No dependency installation/publication."
+}

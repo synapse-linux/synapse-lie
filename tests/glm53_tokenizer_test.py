@@ -22,7 +22,7 @@ def alphabet():
     return dict(zip(bs,map(chr,cs)))
 
 
-def fixture(tokens,types,merges,pre='glm4',include_types=True,extra_metadata=()):
+def fixture(tokens,types,merges,pre='glm4',include_types=True,extra_metadata=(),metadata_only=False):
     entries=[('tokenizer.ggml.model',8,string('gpt2')),
              ('tokenizer.ggml.pre',8,string(pre)),
              ('tokenizer.ggml.tokens',9,struct.pack('<IQ',8,len(tokens))+b''.join(map(string,tokens))),
@@ -30,10 +30,13 @@ def fixture(tokens,types,merges,pre='glm4',include_types=True,extra_metadata=())
     if include_types:
         entries.append(('tokenizer.ggml.token_type',9,struct.pack('<IQ',5,len(types))+struct.pack('<'+'i'*len(types),*types)))
     entries.extend(extra_metadata)
-    b=bytearray(struct.pack('<4sIQQ',b'GGUF',3,1,len(entries)))
+    b=bytearray(struct.pack('<4sIQQ',b'GGUF',3,0 if metadata_only else 1,len(entries)))
     for name,kind,val in entries: b+=string(name)+struct.pack('<I',kind)+val
-    b+=string('fixture')+struct.pack('<IQIQ',1,1,0,0)
-    b+=bytes((-len(b))%32)+bytes(4)
+    if not metadata_only:
+        b+=string('fixture')+struct.pack('<IQIQ',1,1,0,0)
+    b+=bytes((-len(b))%32)
+    if not metadata_only:
+        b+=bytes(4)
     return b
 
 

@@ -1,0 +1,23 @@
+{
+  "protocol": 1,
+  "api": 1,
+  "node": "22.23.0",
+  "packages": [
+    {
+      "name": "@earendil-works/pi-codemode",
+      "version": "1.4.0",
+      "archive_url": "https://registry.npmjs.org/@earendil-works/pi-codemode/-/pi-codemode-1.4.0.tgz",
+      "integrity": "sha512-23CNAXpS9DuLzPMyYuvrXVVio46x4YhffCgCqaWmF7F5H8PooqjrQvX4ucF6M0BhUd+x2tV6r1J0dv8cCME4Cg==",
+      "archive_sha256": "497845355c494b11b779923c988f88412074182bbd59c7f704d8af40b3a46ada",
+      "payload_manifest_sha256": "9b8ad59855f67951cb5f9feb7709c734124d1973ac5e8949cd41f9069aac8a5a"
+    },
+    {
+      "name": "quickjs-wasi",
+      "version": "3.6.2",
+      "archive_url": "https://registry.npmjs.org/quickjs-wasi/-/quickjs-wasi-3.6.2.tgz",
+      "integrity": "sha512-FCqGtGOrMgzUiIrMNMA2YnsOxCNwo31dzqXvclXUC6xeT35NJLKXQJsvbeCTjvoFAwZgEAPg8U6+KAPDGXn8Mg==",
+      "archive_sha256": "f1f4349f19a2d849e33ea0ae9bec2e7062b8839f4eceb17c9051ddbaa2720982",
+      "payload_manifest_sha256": "7559bd9e304550dad7718ab5c0a0795f947d5b9d4cdf2cf4326bd234bb9a1fa7"
+    }
+  ]
+}

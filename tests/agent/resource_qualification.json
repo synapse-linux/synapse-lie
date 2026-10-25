@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "scope": "Finite persistent-owner CPU resource qualification; no real model or useful-task cost claim",
+  "cycles": 128,
+  "warmup": 16,
+  "sample_every": 4,
+  "automatic_compaction": true,
+  "context_tokens": 262144,
+  "run_budget_tokens": 1048576,
+  "owner_rss_limit_bytes": 268435456,
+  "descendant_rss_sum_limit_bytes": 2147483648,
+  "idle_fd_growth_limit": 8,
+  "idle_process_growth_limit": 0,
+  "cancel_timeout_ms": 3000,
+  "stop_timeout_ms": 5000,
+  "routes": ["read", "command", "plugin", "mcp-stdio", "mcp-http", "codemode"],
+  "backends": ["http", "native-fixture"]
+}

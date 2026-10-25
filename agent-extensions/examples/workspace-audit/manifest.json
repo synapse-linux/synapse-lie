@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "workspace-audit",
+  "version": "0.1.0",
+  "api": 1,
+  "entry": "./plugin.js",
+  "dependencies": {}
+}

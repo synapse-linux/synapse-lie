@@ -1,0 +1,167 @@
+.\" SPDX-License-Identifier: MIT
+.TH LIE-AGENT 1 "2026-10-25" "0.1.0-alpha.1" "Synapse LIE"
+.SH NAME
+lie-agent \- C17 terminal agent with persistent project sessions
+.SH SYNOPSIS
+.B lie-agent
+.RI [ options ]
+.br
+.B lie-agent new
+.RI [ options ]
+.br
+.B lie-agent
+.RI { sessions | attach | resume | stop | observer }
+.RI [ ID ]
+.RI [ options ]
+.br
+.B lie-agent run
+.RI [ options ]
+.SH DESCRIPTION
+Starting in a project displays its sessions and verified work state. The
+managed tmux owner continues after the terminal closes. Return to the same
+project and run lie-agent to select and attach again. Changing directory alone
+does not launch the agent. A foreground run lasts only as long as its owner.
+.PP
+This is a development candidate. Model, platform, runtime and packaging release
+qualification remains incomplete. HTTP and direct LIE use one tool/effect
+contract; direct mode requires a separately linked, qualified model provider.
+.SH COMMANDS
+.TP
+.B new
+Create a persistent session; --detach starts without attaching.
+.TP
+.B sessions
+List project sessions. --jsonl emits machine-readable records.
+.TP
+.BI attach " ID"
+Attach to a live owner. Additional clients observe unless --take-control is
+explicitly selected.
+.TP
+.BI resume " ID"
+Start a stopped session from durable history with one writer. Uncertain effects
+require reconciliation; completed commands are not replayed automatically.
+.TP
+.BI stop " ID"
+Request cancellation and retirement. Exit4 means retirement remains pending.
+Repeat explicitly to retry retained native shutdown; stale identities refuse.
+.TP
+.B run
+Run noninteractively in the foreground. --prompt supplies input; --session ID
+continues history. SIGINT/SIGTERM requests cancellation; retained native close
+requires a further signal for explicit retry.
+.TP
+.B tools
+List native tool contracts.
+.TP
+.B discover
+Perform a finite optional mDNS scan. --peer probes readiness and model metadata.
+Discovery is not authentication or evidence of real model serving.
+.TP
+.BI observer " ID"
+Locate the explicitly enabled authenticated loopback SSE observer. Output
+contains URLs and a private authorization-file path, never the token value.
+.TP
+.B mcp-catalog --mcp FILE
+Inspect explicitly configured MCP tools, resources and prompts without a model.
+.TP
+.BI effects " ID"
+Inspect effects; --operation ID selects one.
+.TP
+.BI reconcile " ID --report FILE"
+Apply an explicit bounded operator report, without replaying the effect.
+.TP
+.BI artifacts " ID"
+Inspect stored results. --prune removes only settled orphan objects offline.
+.TP
+.BI artifact " ID --sha256 HASH"
+Read a verified range with --offset and --limit.
+.TP
+.BI remove " ID"
+Remove an ownerless settled session. No conversation archive is created.
+.TP
+.B removals
+Inspect interrupted removals.
+.TP
+.B retention
+Preview project policy; --days N and --keep N configure it, --apply applies it.
+.TP
+.B storage
+Inspect reservations; --quota-bytes N sets the workspace quota. --adopt
+explicitly accounts supported ownerless draft state.
+.SH OPTIONS
+.TP
+.BI --backend " http|native"
+Select inference mode. --endpoint is the complete HTTP Chat Completions URL;
+--model is the provider identifier. --model-path is an absolute native path.
+.TP
+.BI --workspace " PATH"
+Select the project directory. --state-dir selects private absolute state storage.
+.TP
+.BI --api-key-env " NAME"
+Read a named credential variable. Manual HTTP defaults to LIE_API_KEY.
+Discovered peers send no ambient key without this explicit binding.
+.TP
+.B --allow-write, --allow-command
+Authorize the corresponding native effects for this run. Project instructions,
+plugins and MCP hints grant no authorization.
+.TP
+.BI --context " N"
+Declared context tokens, default 8192. --chunk sets native prefill, default 2048.
+.TP
+.BI --max-turns " N"
+Model request budget, default 32. --max-tokens defaults to 2048 per response;
+--max-total-tokens defaults to 262144 estimated prompt/output reservations.
+.TP
+.B --auto-compact
+Opt into model-assisted context compaction. --compact performs only explicit
+compaction of an existing foreground --session.
+.TP
+.BI --plugins " FILE"
+Load an explicit trusted plugin profile with compiled entries and pinned Node.
+--codemode loads an explicit codemode runtime profile. Neither downloads code.
+.TP
+.BI --mcp " FILE"
+Load explicit MCP server and effect policy. --mcp-context selects resources or
+prompts as labelled data for a new request. This agent is not an MCP server.
+.TP
+.BI --peer " PREFIX"
+Select a discovered endpoint for a new HTTP session/run with explicit --model.
+--window-ms sets the finite scan; --probe-timeout-ms bounds the metadata GETs.
+.TP
+.B --observe
+Enable private loopback observation for new/run. --observer-port 0 chooses an
+ephemeral port; --observer-port N requires --observe. The saved configuration
+is restored on resume with a new epoch and credential.
+.TP
+.B --jsonl
+Emit locale-neutral versioned JSONL. Human CLI text is deterministic US English.
+.TP
+.B --version, --help
+Display the development version or complete option summary.
+.SH ENVIRONMENT
+.B LIE_AGENT_TMUX
+selects tmux>=3.2. Optional plugins/codemode require externally provisioned
+Node 22.23.0. The base binary does not require Node for native tools or HTTP.
+.PP
+.B LIE_AGENT_BACKEND
+and
+.B LIE_AGENT_MODEL_PATH
+provide backend defaults. Credential values are not saved in journal profiles.
+.SH FILES
+Default state is $XDG_STATE_HOME/synapse/lie-agent or
+$HOME/.local/state/synapse/lie-agent. Git worktrees have separate identities.
+The journal is schema 3, project index 1 and quota 1. Upgrade rollback requires
+format compatibility or a complete offline backup; switching binaries does
+not downgrade storage.
+.PP
+The adjacent lie-agent-child executable is required for managed tool/runner
+processes. Keep it with lie-agent. share/lie-agent/build.json identifies build
+features; share/doc/lie-agent contains installation/recovery notes and licenses.
+.SH EXIT STATUS
+0 completion;1 failure;2 invalid input;3 approval, reconciliation, context or
+storage decision;4 persistent retirement pending;130 cancellation. Logical run
+completion or HTTP EOF does not by itself prove native model retirement.
+.SH SEE ALSO
+.BR tmux (1),
+.BR git (1),
+.BR rg (1)

@@ -8,7 +8,10 @@ extern "C" {
 #endif
 /* Immutable, bounded GGUFv3 catalog. No tensor payload reads, mmap, GPU
  * registration, conversion or full-model hash. Returned views are borrowed
- * until close. No global state; independent catalogs may be read concurrently. */
+ * until close. Metadata-only catalogs with zero tensors are valid, including
+ * the first split shard; they cannot open a tensor payload mapping. Catalog
+ * admission alone does not establish a complete executable model.
+ * No global state; independent catalogs may be read concurrently. */
 #define LIE_GGUF_HEADER_LIMIT (32u * 1024u * 1024u)
 typedef struct lie_gguf_catalog lie_gguf_catalog;
 typedef struct {
