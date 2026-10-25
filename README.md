@@ -9,6 +9,10 @@ retirement for both widths. BN64 latency improves0.650/0.049% across the two
 synthetic cohorts and is retained for a model test; BN128 regresses1.500/0.789%
 and staysOFF. Every warm/slow sample remains. No normal model/default change
 or new whole-model throughput follows from this component result.
+The [BN64 shared model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL-PREPARATION.md)
+now passes C17/sanitizer/source and actual whole-image checks with all1239
+native functions preserved. A balanced normal/privateOFF/privateON model
+comparison remains pending; no alternate benchmark or normal default is added.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new

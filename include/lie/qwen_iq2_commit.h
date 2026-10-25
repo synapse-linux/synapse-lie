@@ -20,6 +20,12 @@ bool lie_qwen_iq2_commit_select(const lie_qwen_iq2_commit_request *);
 /* Separately qualified BN64 component; private model admission remains opt-in.
  * Keep the established BN128 entry's refusal of BN64 intact. */
 bool lie_qwen_iq2_narrow_commit_select(const lie_qwen_iq2_commit_request *);
+/* Separately qualified paired-wave BN64 component. Capability only: a private
+ * model comparison still must establish performance admission. Same ordinary
+ * prefill/shape contract; native BN128 is selected independently. */
+bool lie_qwen_iq2_paired_wave_select(const lie_qwen_iq2_commit_request *);
+bool lie_hip_qwen_iq2_paired_wave64(const lie_qwen_routed_request *,
+                                  const lie_qwen_routed_bindings *, void *stream);
 /* Inclusive physical frontier after this chunk, including restored prefix.
  * Eligibility only: this structure never establishes measured admission. */
 typedef lie_kernel_context_scope lie_qwen_iq2_commit_context_scope;

@@ -216,6 +216,13 @@ option(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC
   "Build the internal exact IQ2 direct-group commit comparison" OFF)
 option(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC
   "Build the separately qualified BN64 IQ2 component for model comparison" OFF)
+option(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
+  "Build the separately qualified paired-wave BN64 model comparison" OFF)
+if(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC AND
+   (NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+    LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC))
+  message(FATAL_ERROR "Paired-wave comparison requires optimized gfx1151 and a single BN64 producer")
+endif()
 if(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC AND NOT LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC)
   message(FATAL_ERROR "BN64 IQ2 comparison requires the shared internal IQ2 caller")
 endif()
@@ -259,6 +266,21 @@ if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
       "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
       TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
       "LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC=1")
+  endif()
+  if(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC)
+    target_sources(gufo_qwen38_flash_next PRIVATE
+      "${LIE_ROOT}/tools/qualification/iq2-paired-wave-probe.hip")
+    set_property(SOURCE "${LIE_ROOT}/tools/qualification/iq2-paired-wave-probe.hip"
+      TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+      "LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC=1"
+      "LIE_IQ2_PAIRED_WAVE_TILE_ROWS=64")
+    set_property(SOURCE "${LIE_ROOT}/tools/qualification/iq2-paired-wave-probe.hip"
+      TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS
+      -O3 -ffast-math -fno-finite-math-only)
+    set_property(SOURCE
+      "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+      TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+      "LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC=1")
   endif()
 endif()
 option(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC

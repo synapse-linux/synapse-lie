@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private R342-qualified paired-wave BN64 model caller. Shared C17 admission and original lifetime/error rules; keep the accepted native BN128 path independent. Apply only to optimized gfx1151 diagnostic builds after the established direct-commit recipe.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool MatrixRows(std::uint32_t rows) {",
+      "new": "bool Iq2PairedWaveEnabled() {\n#if defined(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC\n  static const bool enabled=lie_qwen_iq2_commit_enabled(false,\n      std::getenv(\"LIE_DIAG_IQ2_PAIRED_WAVE\"));\n  return enabled;\n#else\n  return false;\n#endif\n}\nbool MatrixRows(std::uint32_t rows) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (lie_qwen_iq2_commit_select(&choice)) {",
+      "new": "      lie_qwen_iq2_commit_request paired_choice=choice;\n      paired_choice.enabled=Iq2PairedWaveEnabled();\n      const bool paired=lie_qwen_iq2_paired_wave_select(&paired_choice);\n      if (lie_qwen_iq2_commit_select(&choice) || paired) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        return lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_);",
+      "new": "        return paired\n          ? lie_hip_qwen_iq2_paired_wave64(&request,&binding,stream_)\n          : lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_);"
+    }
+  ]
+}

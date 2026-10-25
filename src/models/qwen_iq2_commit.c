@@ -20,6 +20,9 @@ bool lie_qwen_iq2_commit_select(const lie_qwen_iq2_commit_request *r) {
 bool lie_qwen_iq2_narrow_commit_select(const lie_qwen_iq2_commit_request *r) {
     return select_width(r, 64);
 }
+bool lie_qwen_iq2_paired_wave_select(const lie_qwen_iq2_commit_request *r) {
+    return select_width(r, 64);
+}
 bool lie_qwen_iq2_commit_context_allowed(
     const lie_qwen_iq2_commit_context_scope *s, uint32_t prefix,
     uint32_t rows, uint32_t capacity) {

@@ -256,6 +256,9 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_iq2_commit.h
   kernels/hip/qwen_flash/iq2_narrow_commit.hip
   adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json
   adapters/gufo-state/qwen-iq2-narrow-commit-candidate-edits.json
+  adapters/gufo-state/qwen-iq2-paired-wave-candidate-edits.json
+  tools/qualification/iq2-paired-wave-probe.h
+  tools/qualification/iq2-paired-wave-probe.hip
   third_party/gufo/qwen-iq2-direct-commit.json)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/hc_moe_register_even.hpp

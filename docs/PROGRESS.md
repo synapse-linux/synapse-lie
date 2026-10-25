@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R344 paired-wave BN64 reaches the shared model owner
+
+The R342 exact component-positive BN64 body is now privately selectable by
+shared C17 ordinary-prefill/shape admission. The existing native BN128, HC,
+direct-original reader, batch/session lifetime, precision and K order stay
+unchanged. Nine focused CTests, including three ASan/UBSan/LSan executions,
+source composition and explicit competing-producer refusal pass. The actual
+model archives replace only executor/C17 policy and add one qualified body;
+all other members are identical. All1239 original functions/whole images and
+the added body's exact R342 instructions/ABI/resources/readonly tables verify.
+Bench/server/captured share identical numerical images. Normal remains R334.
+
+R345 local method preparation passes63 negative controls and actual masked
+executable/archive tests. Three fresh diagnostic traces, three warm walks and
+six three-arm permutations will separate normal/privateOFF/privateON, with
+canonical PP2048/TG128/2..8K, same native checkpoints/physical IDs and all
+warm/slow samples kept. No GPU model launch, new timing or normal admission
+is established by this preparation. [Shared delivery and pending gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL-PREPARATION.md).
+
 ## 2026-10-25 — Paired-wave IQ2: retain BN64 for model qualification
 
 R342 BN64 and R343 BN128 both pass30complete native/candidate pairs/960FP64/

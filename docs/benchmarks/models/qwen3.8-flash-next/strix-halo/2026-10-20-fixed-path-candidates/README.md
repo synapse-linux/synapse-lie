@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Shared paired-wave BN64 model preparation](IQ2-PAIRED-WAVE-MODEL-PREPARATION.md):
+R344 connects the exact component through C17 phase/shape admission, preserving
+all1239 native functions and normal row storage. Nine focused CTests/three
+sanitizer runs, actual whole images and63 method rejection controls pass.
+R345 model launch/performance and normal admission remain unverified.
+
 [Paired-wave IQ2 qualification](IQ2-PAIRED-WAVE-RESULT.md): R342/R343 complete
 all arrays/FP64/graphs/images, exact independent replay,28hashes each and external
 retirement. BN64 component latency-0.650/-0.049% is retained for a model test;

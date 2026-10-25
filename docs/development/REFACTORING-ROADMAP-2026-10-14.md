@@ -362,13 +362,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         0/6per cohort; staysOFF. No model/default or whole-speed claim.
       - [ ] Decide each useful instance separately, then qualify any model
         integration at PP2048/TG128. Wider P02 and the R335 AR guard stay open.
-        - [ ] Private shared C17 BN64 selector/binding; retain accepted native
+        - [x] R344 private shared C17 BN64 selector/binding; retain accepted native
           BN128 and direct original row storage. No new precision conversion.
-        - [ ] Verify original numerical control bodies/modules, C17/ASan/
-          UBSan/LSan lifetime/refusal guards and actual reached model launches.
+        - [x] Nine focused CTests including three ASan/UBSan/LSan executions,
+          source composition and borrowed refusal/sticky-failure contracts.
+          All1239 original device functions/whole images remain exact; bench,
+          server and captured numerical modules match. Added BN64 body/ABI/
+          resources/readonly tables match R342; no normal default change.
+        - [ ] Actual reached model launches, full output/native-count/image
+          guards and independent review/replay/retirement in the new window.
         - [ ] One matched ordinary-model PP2048/TG128 corpus-walk screen at
           2K/4K/6K/8K, all warm/slow samples and separate AR guard retained.
           Admit any useful reproducible scope; do not dismiss small gains.
+          R345 method has three fresh traces, three declared warm walks and
+          six balanced three-arm permutations;63 CPU rejection controls pass.
+      [Shared model preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL-PREPARATION.md).
       [Component results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md).
       [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md).
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
