@@ -1,5 +1,35 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R347 real-route diagnostic strongly closed and externally verified
+
+Run `lie-q2-iq2-real-route-capture-20261025-r347`, plan
+`5f218b7144b6c9c44ea7ccf7df6e31bfca5df510d86d7419cfe5fb3256638663`,
+completes one original PP2048/TG1 request, frozen review0,35hashes, byte-identical
+independent CPU replay and48original C17 map replays. No throughput/quality or
+normal-default change. All48wide/tail grids/order match saved normal scope.
+Strong `8c86a862fa618501c89fdfdbf9ef0d28c234a1a269876e76d82f77c2b30c4087`;
+release `53bdf5f04c9e9124034f172cd5b1910ed94a9e4eeba6a2da14558ccce7e22de1`
+at2026-10-25T05:48:12.548939Z. Independent two scans confirm owned PID/start/
+groups absent, KFD empty, ports free, model/boot/source storage unchanged and
+exact registry tail. No owned GPU job/window remains at those checks.
+Standing waived leases remain[]/owner-waived-five-fds; no lock claim, remote
+build/install/tuning/model mutation, foreign cleanup or future grant. Any next
+window still requires fresh live checks; this receipt is not future admission.
+
+## 2026-10-25 — R347 single host-route diagnostic frozen
+
+Plan `5f218b7144b6c9c44ea7ccf7df6e31bfca5df510d86d7419cfe5fb3256638663`
+binds one original Qwen Q2 C1 PP2048/TG1 request, cap262273/YaRN2/chunk2048/
+RAM0/liveOFF/SSD0/noMTP, to the current R345release and unchanged source storage.
+The private C17 wrapper retains already-synchronized expert counts/maps only;
+complete GPU image and normal archives are exact. No performance claim.
+CPU method passes42rejection controls, actual archive roundtrip and masked
+preflight. Command240s/whole900s/CPU100C, fresh live gates before stage,
+independent review/replay, owned strong closure, release and external scans.
+Standing leases=[]/owner-waived-five-fds, no waived-lock or future-grant claim.
+No remote build/install/tuning/model mutation or foreign cleanup. This frozen
+record is not evidence of admission; actual keeper receipts remain authoritative.
+
 ## 2026-10-25 — R345 balanced model comparison closed; normal unchanged
 
 Run `lie-q2-iq2-paired-wave-model8k-20261025-r345`, frozen plan

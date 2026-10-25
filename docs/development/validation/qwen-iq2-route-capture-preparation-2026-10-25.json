@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.iq2-route-capture-preparation.v1",
-  "status": "CPU_and_binary_preparation_passed_GPU_capture_pending",
+  "status": "preparation_followed_by_verified_R347_real_capture",
   "passed": true,
   "scope": "Private C17 metadata-only linker wrapper over selected R334; no native provider archive/source/numerical change.",
   "build": {
@@ -165,5 +165,6 @@
   "quality_assessed": false,
   "no_new_GPU_readback_or_sync": true,
   "expected_next": "One separately frozen C1 PP2048/TG1 diagnostic; exact48records, independent Python encoding and original C17 replay; match saved normal48tail grids.",
-  "previous_goal_turn_classification": "no_progress: answered cache question from existing evidence without new qualification or implementation"
+  "previous_goal_turn_classification": "no_progress: answered cache question from existing evidence without new qualification or implementation",
+  "successor_result": "qwen-iq2-real-route-capture-2026-10-25.json"
 }

@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R347 real mixed IQ2 envelope captured and independently replayed
+
+One original Qwen Q2 C1 PP2048/TG1 request completes0, case/review0. All48
+already-synchronized host maps verify,35artifact hashes and byte-identical
+frozen-review replay pass; the original C17 encoder reproduces all48maps too.
+Native first output and whole loaded images pass. Every wide/tail descriptor
+count and all48wide-before-tail sequences match the saved R345normal trace.
+
+Real tails total10050descriptors, mean13.405useful rows;7205(71.692%)have1..16.
+782(7.781%)carry nonzero local offsets;848321routed rows belong to the preceding
+wide spans and134719to tails. Earlier512/438standalone cohorts averaged40/
+35.33rows, so they did not reproduce this real work. Native compute already
+skips dead WMMA tiles; capacity waste is not a new compute saving or hardware
+occupancy metric. Shape/offset/bank/order reproduction remains open before
+another IQ2 variant, while broader fixed paths/ordinary AR remain open.
+
+No extra GPU readback/sync/weight or activation capture, product kernel/default
+change, speed or quality claim. The metadata diagnostic has invalid performance
+timing. External two-scan owned retirement, KFD/ports, unchanged boot/model/
+source storage and exact release pass. Strong8c86a862/release53bdf5f0;leases[]
+under the standing owner waiver, no future grant. Normal R334 stays exact.
+[All48maps, histograms and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-ROUTE-CAPTURE.md).
+
 ## 2026-10-25 — R346 real-route diagnostic prepared without new GPU work
 
 The private C17 linker wrapper calls the original route encoder exactly once

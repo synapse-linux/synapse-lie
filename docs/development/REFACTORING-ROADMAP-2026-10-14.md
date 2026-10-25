@@ -399,8 +399,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [x] R346 bounded private C17 metadata wrapper, four CPU/sanitizer tests,
         original/independent encoding and actual host-call/whole-image proof.
         Normal R334 remains unchanged; no extra GPU readback/sync.
-      - [ ] Original-model48count/map capture and real wide-before-tail
-        component reproduction; diagnostic timing is not a speed measurement.
+      - [x] R347 original-model48count/map capture,35hashes/exact frozen review
+        and48original C17 CPU replays, external strong retirement/release.
+        All48wide/tail grids and ordering match R345normal;71.692%of tails
+        have1..16useful rows, mean13.405. Normal R334 stays unchanged.
+      - [ ] Reproduce the actual wide-before-tail component envelope with
+        retained counts/offsets/banks. Native already skips dead WMMA tiles;
+        no inferred occupancy/cache cause, fitted threshold or speed claim.
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
       negative for both instances; wider P02 useful delivery remains open:
       - [x] Reconcile both saved R335 profiles with the actual C17 mixed map

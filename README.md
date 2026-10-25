@@ -18,10 +18,11 @@ grids and wide-before-tail context differ from the standalone timing envelope;
 the precise internal cause remains open. Selected normal R334 is unchanged.
 
 The [private route-envelope capture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-ROUTE-CAPTURE.md)
-now passes four CPU/sanitizer/replay checks and actual host-call/whole-GPU-image
-binding. It observes already synchronized C17 counts/maps, adding no GPU
-readback or numerical change. Real-model capture remains pending; diagnostic
-timing cannot support a throughput claim.
+now verifies48original-model maps,35hashes, exact frozen review and48C17CPU
+replays, actual native images/output and external retirement. It observes
+already synchronized counts/maps without another GPU readback.71.692%of real
+tail descriptors have only1..16useful rows, unlike the earlier synthetic load.
+Actual mixed-operator reproduction remains open; no new throughput is claimed.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new
