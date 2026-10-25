@@ -1,0 +1,44 @@
+{
+  "schema": "synapse-lie.qwen-hc-half-only-recovered-preparation.v1",
+  "date": "2026-10-25",
+  "preparation_complete": true,
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "private_default_OFF": true,
+  "products": {
+    "bench": {
+      "path": "build/q2-hc-half-only-recovered-r373/synapse-lie-bench",
+      "sha256": "81aec28a05d81f65c8034b2a033b59bb579cfbe0fd6c53ec07231b628b2be6a9"
+    },
+    "server": {
+      "path": "build/q2-hc-half-only-recovered-r373/synapse-lie-server",
+      "sha256": "cc8ee95dce3b19eca3abcffead0d598207986ee7b1affe77d70fbba28ba40c61"
+    },
+    "bench-captured": {
+      "path": "build/q2-hc-half-only-recovered-r373/synapse-lie-bench-captured",
+      "sha256": "63b3ed755c9ac5faeb3c7c7d0613c58962c219adf35510c0efd6f596cdf169aa"
+    }
+  },
+  "source_commit": "0b870fc373b4783c8296907a64151d140db1ebf0",
+  "source_overlay_exact_to_R370": true,
+  "C17_scope_and_oracle_sources_exact_to_prior_qualified_tests": {
+    "include/lie/qwen_hc.h": "120b243c9a70345032eebee2e86ece9bfa925a78ac736910be5ae012c576b5d5",
+    "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+    "src/models/qwen_hc_half_only.c": "fdaf9960575bf7f8253d70cb652c1e1c0cabd8815f8b17d0a6eb1d8fba8ff685",
+    "tools/qualification/test-hc-half-only-model.c": "2e6c8b129730f4388ebcccfeddf9d6f1a1e29cd2deecd72c2d14d75276e328f0"
+  },
+  "recovered_native_C17_core_shared": true,
+  "all1240native_device_bodies_ABI_resources_exact": true,
+  "other32whole_images_unchanged": true,
+  "sole_extra_HC_shader_exact_to_R369": true,
+  "candidate_executable_constants_descriptors_BSS_exact_to_R369": true,
+  "same_images_in_bench_server_captured": true,
+  "source_recipe": "adapters/gufo-state/qwen-hc-down-half-only-candidate-edits.json",
+  "peak_local_CPU_C": 80.375,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r373-hc-half-only-recovered-preparation",
+  "next": "Freeze a fresh matched comparison including exact R361 historical reference, recovered normal, recovered privateOFF and privateON. Attribute rebuilt baseline and diagnostic-control effects separately from half-only publication. Canonical PP2048/chunk2048/TG128 corpus walk; no MTP, no cached throughput claim.",
+  "GPU_plan_frozen": false,
+  "GPU_admission": false
+}

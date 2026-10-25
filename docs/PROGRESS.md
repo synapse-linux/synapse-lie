@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R373 HC half-only candidate recovered over one complete core
+
+Bench/server/captured clients now use the same recovered C17core and differ
+from the recovered normal provider only in its executor and HC-down archive
+members. The private caller source is exact to R370; relevant C17scope/oracle
+sources retain their qualified hashes. All1240native device bodies/ABI/resources
+and32other whole images remain exact. The sole added shader, its constants,
+descriptors and BSS match the R369qualified numerical image. Masked client
+checks pass at local peak80.375C; no GPU/model inference or rate is claimed.
+
+The fresh performance scope must include the exact R361reference, recovered
+normal, privateOFF and privateON, separating rebuilt-baseline/diagnostic costs
+from the publication change. Keep canonical PP2048/chunk2048/TG128corpus walks,
+all slow samples, native-output and ARguards. No model plan/admission yet;
+normal selection and MTPpause remain. Current products/dependencies are listed
+in `build/KEEP-CURRENT.json` for subsequent owner-requested cleanup.
+[Recovered candidate and precise remaining gate](development/validation/qwen-hc-half-only-recovered-preparation-2026-10-25.json).
+
 ## 2026-10-25 — R372 complete build recovery and qualified native ABI
 
 The exact R361captured reference is recovered read-only from its qualified

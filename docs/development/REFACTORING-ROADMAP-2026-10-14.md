@@ -810,6 +810,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         isolated variants are exact. R371draft withdrawn before admission;
         rebuilt client throughput and the half-only comparison remain open.
         [Recovery](validation/qwen-clean-build-recovery-2026-10-25.json).
+      - [x] R373candidate recovered on that complete C17core: all1240native
+        device bodies/ABI/resources and32other images exact; sole extra HC
+        body/constants/descriptors exact to R369, shared bench/server/captured
+        products. Model measurement stays open and must separate old R361,
+        recovered normal, privateOFF and privateON; no performance promotion.
+        [Recovered candidate](validation/qwen-hc-half-only-recovered-preparation-2026-10-25.json).
       - [ ] Qualify useful actual shared producer/half-consumer composition,
         observer/trace/MTP/batch/Vision/steering fallbacks and canonical model
         PP2048/TG128. Order-sensitive component means no automatic promotion.
