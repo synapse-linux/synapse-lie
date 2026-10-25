@@ -1,0 +1,326 @@
+{
+  "schema": "synapse-lie.hc-q8-register-even-component-qualified.v1",
+  "status": "component_numerically_qualified_positive_retained_for_model_gate",
+  "date": "2026-10-25",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r352-hc-q8-register-even-component",
+  "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
+  "source_commit": "e688b12e9a8f18f3e5ac715fab827b2aec8148bb",
+  "model_inference": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "model_launch_verified": false,
+  "MTP_optimization_paused": true,
+  "method": {
+    "original_weight_inference": false,
+    "actual_chain": [
+      "normalized-view producer",
+      "unchanged down/SiLU",
+      "unchanged up/mixer"
+    ],
+    "axis": "Even normalized streams stay in existing producer registers; odd streams retain LDS",
+    "rows": [
+      96,
+      97,
+      127,
+      128,
+      257,
+      1024,
+      2047,
+      2048,
+      2049
+    ],
+    "shared_half_arena": true,
+    "in_place_injection": true,
+    "producer_host_validation_and_launch_matched": true,
+    "timing_scope": "GPU events around four eager complete chains per arm, includes host launch gaps",
+    "measured_pairs": 6,
+    "declared_warm_pairs": 2,
+    "all_five_embedded_numerical_images_verified": true,
+    "three_executed_images_and_four_graph_functions_verified": true,
+    "graph_raw_argument_values": 186,
+    "graph_nodes": 18,
+    "graph_edges": 15,
+    "graph_replays": 5,
+    "source_storage_unchanged": true
+  },
+  "numerics": {
+    "full_array_pairs": 135,
+    "GPU_full_array_pairs": 120,
+    "CPU_normalized_reconstruction_pairs": 15,
+    "full_array_bytes_compared": 2483784768,
+    "timed_logical_array_checks": 72,
+    "timed_GPU_array_checks": 64,
+    "independent_F32_samples": 462900,
+    "FP64_summaries": 960,
+    "captured_graphs": {
+      "graphs": 3,
+      "captured_nodes": 18,
+      "captured_edges": 15,
+      "raw_argument_values_checked": 186,
+      "shared_half_arena": true,
+      "in_place_injection": true
+    },
+    "both_F32_materializations_elided": true,
+    "complete_loaded_images": [
+      "producer_native_and_private",
+      "unchanged_mixer",
+      "unchanged_down"
+    ],
+    "model_selected": false,
+    "quality_assessed": false,
+    "model_throughput_claim": false
+  },
+  "timing": {
+    "pairs": [
+      {
+        "timing_trial": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 4,
+        "parent_ms": 12.944066,
+        "candidate_ms": 12.2928829,
+        "full_array_pairs": 9,
+        "matches_retained_reference": true
+      },
+      {
+        "timing_trial": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 4,
+        "parent_ms": 12.7193117,
+        "candidate_ms": 12.3192024,
+        "full_array_pairs": 9,
+        "matches_retained_reference": true
+      },
+      {
+        "timing_trial": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 4,
+        "parent_ms": 13.0023441,
+        "candidate_ms": 12.4212799,
+        "full_array_pairs": 9,
+        "matches_retained_reference": true
+      },
+      {
+        "timing_trial": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 4,
+        "parent_ms": 13.0944223,
+        "candidate_ms": 12.6199741,
+        "full_array_pairs": 9,
+        "matches_retained_reference": true
+      },
+      {
+        "timing_trial": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 4,
+        "parent_ms": 12.8973665,
+        "candidate_ms": 13.4272137,
+        "full_array_pairs": 9,
+        "matches_retained_reference": true
+      },
+      {
+        "timing_trial": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 4,
+        "parent_ms": 12.9225473,
+        "candidate_ms": 12.3771811,
+        "full_array_pairs": 9,
+        "matches_retained_reference": true
+      },
+      {
+        "timing_trial": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 4,
+        "parent_ms": 12.7684011,
+        "candidate_ms": 12.5643959,
+        "full_array_pairs": 9,
+        "matches_retained_reference": true
+      },
+      {
+        "timing_trial": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 4,
+        "parent_ms": 13.0646629,
+        "candidate_ms": 13.0644932,
+        "full_array_pairs": 9,
+        "matches_retained_reference": true
+      }
+    ],
+    "parent_ms": 3.239572675,
+    "candidate_ms": 3.1864390791666666,
+    "latency_delta_pct": -1.6401421163775298,
+    "speed_delta_pct": 1.6674913442007222,
+    "improving_pairs": 5
+  },
+  "resources": {
+    "case-0-fixture": {
+      "scope": "Whole-command sampled observations, not timing-arm-aligned clocks",
+      "samples": 19,
+      "CPU_peak_C": 71.625,
+      "GPU_peak_C": 41.0,
+      "GPU_clock_min_MHz": 605.0,
+      "GPU_clock_max_MHz": 1328.0,
+      "memory_available_min_KiB": 125878864
+    },
+    "independent-review": {
+      "scope": "Whole-command sampled observations, not timing-arm-aligned clocks",
+      "samples": 53,
+      "CPU_peak_C": 78.75,
+      "GPU_peak_C": 38.0,
+      "GPU_clock_min_MHz": 604.0,
+      "GPU_clock_max_MHz": 844.0,
+      "memory_available_min_KiB": 127386096
+    }
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 35,
+    "strong_sha256": "3912281d107ce02618381e5ae20c823e7e6e20b300609ca2c45daacce349fb78",
+    "release_sha256": "a1c1bf7317ff5c8bd96977e8f3777a061f0c6f0dc1260efb0b61c2644cc03225",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "model_inference": false,
+    "external_checker_sha256": "516cd67028344830ca2543c512636397226e915b9809a74edcfd2b113b98815c",
+    "collection_transport": {
+      "method": "Metadata archive and resumable SHA256 evidence ranges",
+      "numerical_archive_bytes": 1315157722,
+      "numerical_archive_sha256": "b71e479f7de603d9369380073c10d28bad7e465de15affe004ce1508f6727b79",
+      "whole_numerical_archive_verified": true,
+      "workload_and_frozen_reviewer_unchanged": true,
+      "range_passes": [
+        {
+          "passed": true,
+          "complete": true,
+          "bytes_verified": 1315157722,
+          "total_bytes": 1315157722,
+          "new_bytes": 1315157722,
+          "seconds": 308.671074857004,
+          "workers": [
+            {
+              "worker": 0,
+              "actual_exit_code": 0,
+              "frames": 157,
+              "error": null
+            },
+            {
+              "worker": 1,
+              "actual_exit_code": 0,
+              "frames": 157,
+              "error": null
+            },
+            {
+              "worker": 2,
+              "actual_exit_code": 0,
+              "frames": 157,
+              "error": null
+            },
+            {
+              "worker": 3,
+              "actual_exit_code": 0,
+              "frames": 157,
+              "error": null
+            },
+            {
+              "worker": 4,
+              "actual_exit_code": 0,
+              "frames": 157,
+              "error": null
+            },
+            {
+              "worker": 5,
+              "actual_exit_code": 0,
+              "frames": 157,
+              "error": null
+            },
+            {
+              "worker": 6,
+              "actual_exit_code": 0,
+              "frames": 157,
+              "error": null
+            },
+            {
+              "worker": 7,
+              "actual_exit_code": 0,
+              "frames": 156,
+              "error": null
+            }
+          ],
+          "whole_sha256": "b71e479f7de603d9369380073c10d28bad7e465de15affe004ce1508f6727b79",
+          "expected_sha256": "b71e479f7de603d9369380073c10d28bad7e465de15affe004ce1508f6727b79",
+          "GPU_used": false,
+          "workload_rerun": false
+        }
+      ]
+    },
+    "local_exact_CPU_replay_pending": false,
+    "full_array_CPU_replay": true,
+    "independent_replay_passed": true,
+    "qualification_complete": true,
+    "qualification_scope": "Synthetic full HC producer/down/mixer component only",
+    "replay_sha256": "6f930247e85134cf4c3cab9b29341e6cc643408075b92963115c4f736e2a1ea1"
+  },
+  "exact_local_CPU_replay": {
+    "passed": true,
+    "GPU_used": false,
+    "saved_review_exactly_reproduced": true,
+    "frozen_reviewer_changed": false,
+    "artifact_hashes_verified": 35,
+    "reviewer_sha256": "4fb16c95b87c8a48211e6134732969a3893098114eadee3a7390e42914fbff6b",
+    "numeric_reviewer_sha256": "ba67dd4a1d3cdc4761e13e4d5fe15e4550100ac6d3abb9a806521cfa725483d0",
+    "strong_sha256": "3912281d107ce02618381e5ae20c823e7e6e20b300609ca2c45daacce349fb78",
+    "release_sha256": "a1c1bf7317ff5c8bd96977e8f3777a061f0c6f0dc1260efb0b61c2644cc03225",
+    "complete_array_gate_reexecuted": true,
+    "GPU_output_pairs_reexecuted": 120,
+    "CPU_reconstruction_pairs_reexecuted": 15,
+    "encoded_FP64_gate_reexecuted": true,
+    "graph_arguments_dependencies_and_image_gates_reexecuted": true,
+    "read_only_path_mapping": "Remote logical paths and gzip reads map only to verified collected files and the pinned local executable; frozen assertions and bytes unchanged."
+  },
+  "local_CPU_replay": {
+    "elapsed_s": 27.428312099014875,
+    "peak_C": 95.0,
+    "GPU_visibility_masked": true
+  },
+  "normal_R334_binaries_preserved": {
+    "bench": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-bench",
+      "sha256": "513acbd31eba4e5aef44da094ca16210137ec1855369f4b17fd1e74b4e02146f"
+    },
+    "server": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-server",
+      "sha256": "853da691696d229200cfcc1fa22cacccf9f15ec6125579d6a6f6ab38b1d8f4fa"
+    },
+    "captured": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-bench-captured",
+      "sha256": "d00465dc0838a4cc42a113ff89a9c9483e692cea8b64c793cb0b1a81b96d77ed"
+    }
+  },
+  "historical1570_preserved": {
+    "path": "build/refactor-phase4-product-20261015/synapse-lie-bench",
+    "sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e"
+  },
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "future_grant": false,
+  "limits": [
+    "This is complete synthetic component latency, not model PP/TG or task quality.",
+    "Five of six measured pairs improve; the slower pair and nearly tied pair remain. No sample is discarded.",
+    "GPU events include eager host gaps. No isolated producer saving or kernel-delta closure is claimed without a separate device trace.",
+    "Repeated synthetic banks do not reproduce original-model allocation, context or cache state.",
+    "Static LDS reduction is not proof of achieved occupancy, bandwidth or physical traffic.",
+    "The positive component is retained for a shared private ordinary-prefill model selector; no automatic product default follows.",
+    "Canonical PP2048/TG128 model throughput, ordinary AR guards, current-build active RAM cache256K and broader P01/P05 targets remain open."
+  ],
+  "public_artifact_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-TIMINGS.csv": "e0b2d860ee1afa72effc77b8a84b0853c4f99fa492da3d3e4f86c1ab45daef3d",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-ARRAY-HASHES.csv": "656f419dbb13961eab83ec6ba1623c9a60586818a0e8ab9b7cb45a057d8fdafc"
+  }
+}

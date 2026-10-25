@@ -640,14 +640,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         validation/launch. All five numerical images/four reached functions
         bind; four CTests pass. C17 graph contract5862valid nodes/90refusals per
         mode,107new/22legacy reader faults; CPU-only failures preserved.
-      - [ ] Execute full GPU arrays/state/scales,960FP64summaries, changed-input
-        graph raw-argument/dependency/image checks and exact CPU replay. The
-        prepared120GPU/15CPU-derived pairs are not executed numerical evidence.
-      - [ ] Paired complete-chain timing/retirement; only if useful, actual
-        shared model binding/launch and canonical PP2048/TG128 ordinary-AR
-        guards before any default. No GPU admission or speed claim yet.
+      - [x] R352executes120full GPU output pairs plus15explicit CPU-derived
+        reconstructions,960FP64summaries, captured raw arguments/dependencies/
+        loaded images. All35hashes, exact unchanged CPU replay and external
+        retirement pass; both omitted F32 buffers remain poisoned.
+      - [x] R352paired complete-chain timing/retirement:3.239573to3.186439ms,
+        latency-1.640142%,5/6favorable pairs. All warm/slow samples remain;
+        eager launch gaps are included. Retain for the actual model gate.
+      - [ ] Shared private model binding/actual launch and canonical
+        PP2048/TG128 ordinary-AR guards before any default. Component latency
+        is not a model throughput or task-quality claim; normal R334unchanged.
       [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
       [Complete qualifier](validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
+      [Complete component result](validation/qwen-hc-q8-register-even-component-2026-10-25.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
       in registers; odd streams keep LDS. Seven focused CPU tests pass including

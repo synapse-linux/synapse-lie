@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R352 HC Q8 complete chain qualified and retained for model gate
+
+One bounded synthetic GPU command and frozen independent review exit0. All120
+GPU output pairs and15separate CPU-normalized reconstructions are exact;
+960FP64summaries, three graphs/five changed-input replays,18actual nodes,
+15edges/186raw arguments and complete loaded numerical images pass. All35
+artifact hashes and full1.315GBarchiveSHAverify. Unchanged GPU-masked CPU
+replay exactly reproduces every frozen assertion,27.428s/peak95Cunder98C.
+Independent external retirement/source/release checks pass again.
+
+Complete producer/down/mixer mean3.239573to3.186439ms(-1.640142%),5/6measured
+pairs favorable; both warm pairs, the slow pair and nearly tied pair remain.
+Events include eager host gaps, so no isolated producer or model PP/TG gain is
+claimed. Retain the positive instance for a shared ordinary-prefill model
+binding and canonical guards. Normal R334/protected1570binaries stay exact;
+no default, decode/MTP or model-quality change. P01/P05/2300PP/37AR remain open.
+[All samples, scope and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-COMPONENT.md).
+
 ## 2026-10-25 — R349 full local replay closes the mixed IQ2 instance negatively
 
 The2.858GBarchive completes its fifth resumable pass0 with the exact original

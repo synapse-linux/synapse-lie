@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[HC Q8 producer register delivery](HC-Q8-REGISTER-EVEN-COMPONENT.md): R352
+completes full GPU arrays/FP64/graphs/images,35hashes, exact frozen CPU replay
+and external retirement. Complete producer/down/mixer latency3.239573to
+3.186439ms(-1.640142%),5/6favorable pairs; all warm/slow pairs remain. Retain
+the candidate for a private shared model comparison, with normal R334unchanged.
+
 [Paired-wave BN64 original-model result](IQ2-PAIRED-WAVE-MODEL8K.md):
 R345 verifies87frontiers/390hashes/exact frozen CPU replay/external retirement.
 All24same-private PP pairs regress, means-0.51..-0.69%, so BN64 staysOFF.

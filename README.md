@@ -39,8 +39,12 @@ four C17 normal/sanitizer checks and static refusal/parser checks pass.
 The new entry is private. The [complete-chain qualifier](docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json)
 now builds with all five numerical images intact; four focused CPU/reader/
 sanitizer tests pass. It uses matched producer host launches and records actual
-graph arguments/dependencies. GPU numerics, complete-chain timing and model
-qualification remain pending; no performance gain or default is claimed.
+graph arguments/dependencies. [R352 complete component qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-COMPONENT.md)
+now verifies120GPU output pairs/15CPU reconstructions,960FP64summaries,
+graphs/images,35hashes, exact CPU replay and external retirement. Complete
+chain latency3.239573to3.186439ms(-1.640142%),5/6favorable measured pairs,
+retains every warm/slow sample. Keep this positive component for the shared
+model gate; no model PP/TG or normal default change follows yet.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new

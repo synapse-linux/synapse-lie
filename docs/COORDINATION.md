@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R352 synthetic HC Q8 window fully closed and locally replayed
+
+Run `lie-q2-hc-q8-register-even-20261025-r352`, frozen plan
+`5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3`,
+completes its one synthetic command, remote reviewer and driver exit0. All35
+artifact hashes/full1.315GBarchiveSHAand exact unchanged local CPU replay pass.
+Independent external verification passes two empty owned PID/start/group
+scans, KFD/ports clear, unchanged boot/model/source storage and exact release
+tail. No owned GPU job/window remains. No original-model inference is run.
+
+Strong `3912281d107ce02618381e5ae20c823e7e6e20b300609ca2c45daacce349fb78`;
+release `a1c1bf7317ff5c8bd96977e8f3777a061f0c6f0dc1260efb0b61c2644cc03225`.
+Standing `leases=[]`, `owner-waived-five-fds`; no acquired/held/released/
+reacquired lock claim or future grant. No remote build/install/tuning/model
+payload read/hash/copy/mutation or foreign cleanup. Positive component latency
+is retained for a separately frozen actual-model gate; it is not admission.
+[Complete numerical/timing result](development/validation/qwen-hc-q8-register-even-component-2026-10-25.json).
+
 ## 2026-10-25 — R349 complete archive/replay and independent final closure
 
 R349is fully collected: all60artifact hashes and the original2,857,707,802-byte

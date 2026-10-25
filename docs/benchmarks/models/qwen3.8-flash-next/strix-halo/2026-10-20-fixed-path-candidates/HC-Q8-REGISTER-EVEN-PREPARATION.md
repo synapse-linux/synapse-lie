@@ -51,16 +51,18 @@ Remaining gates within this same instance:
 - [x] C17 mapping/span/sanitizer controls and exact native ISA/metadata proof.
 - [x] R351 complete selected-view versus private producer/down/mixer qualifier,
   preserving the actual half-arena and injection aliases; CPU/static checks pass.
-- [ ] Full GPU output/state/scale arrays, independent FP64 witnesses, changed-
-  input graphs and complete actual loaded-image checks, with exact CPU replay.
-- [ ] Matched complete-chain timing, all warm/slow samples and retirement.
+- [x] R352 full GPU output/state/scale arrays, independent FP64 witnesses,
+  changed-input graph/loaded-image checks, all35hashes and exact CPU replay.
+- [x] R352 complete-chain timing and independent retirement:3.239573to3.186439ms,
+  latency-1.640142%,5/6favorable pairs; both warm pairs and the slow pair remain.
 - [ ] If useful, shared model binding, actual launch and canonical
   PP2048/TG128 corpus-walk plus ordinary-AR guards before normal admission.
 
-No GPU plan is admitted. This does not close P05, resume MTP, qualify cache256K
-or promote the candidate. No remote build/install/tuning/model payload reads.
-The ongoing R349frozen IQ2 source/reviewer and its retained failures are
-untouched; its large evidence transfer is a separate pending gate.
+R352is complete and released; the candidate is retained for the model gate.
+This does not close P05, resume MTP, qualify cache256K or promote a default.
+No remote build/install/tuning/model payload reads. R349's separate numerical
+archive/replay is also closed; its frozen sources and all failures remain.
+[Complete R352 numerical/timing/closure result](HC-Q8-REGISTER-EVEN-COMPONENT.md).
 
 Provenance: the existing independently pinned MIT Gufo numerical port and its
 notices remain. The new delivery uses the existing LIE integer permutation;
@@ -107,6 +109,6 @@ contract. Its actual exit1 remains. Correct calls now bind the three executed
 images/four functions and separately verify every one of the five embedded
 images; no assertion is relaxed or shared frozen helper changed.
 
-The program is built, GPU-masked and statically verified. Its bounded keeper,
-fresh predecessor freeze, full GPU execution/replay and model gates remain
-open. [Exact program identities and assertions](../../../../../development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
+The preparation above records the pre-run state. R352now closes the bounded
+GPU execution/replay/retirement gates; actual model selection and throughput
+remain open. [Exact program identities and assertions](../../../../../development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
