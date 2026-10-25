@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R361 normal HC Q8 source/build, GPU delivery pending
+
+R352/R355/R357-qualified producer now compiles as the automatic optimized
+gfx1151default in one bench/server executor. C17 reuses kernel-plan exact
+override/overflow-safe context helpers for2K..256K/PP2048. Existing shape,
+borrowed-span, one-use/sticky enqueue and default-false other-call isolation
+remain. MTP/decode/batch/vision/steering/tracing/unsupported context retain
+native behavior. Numerical body and original formats are unchanged.
+
+Three focused CTests pass, including ASan/UBSan/LSan/detect_leaks=1,128frontiers
+and malformed context/span/lifetime controls. Actual normal bench/server/
+captured builds share the fatbin; only executor/hc archive members change.
+All1239prior device bodies/full ABI/resources and32whole images are exact,
+with one R352-identical producer added. Local GPU-masked build peak81.625C,
+CPUtests88.75C, under98C; no GPU launch or performance claim yet. R334remains
+selected until no-override automatic launch/8KPP2048/TG128/replay/release gate.
+
+Local storage follow-up verifies all six R357raw JSONL members against their
+saved strong hashes inside collected.tar.zst, then retires only those redundant
+local materializations. Complete archive/remote originals, receipts/failures,
+all reference binaries and source remain. Restore named members before another
+unchanged local replay; no new GPU work or claim of deleted qualified evidence.
+[Normal preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL-BUILD.md).
+
 ## 2026-10-25 — R360 compact-Q8 SSM is exact but slower
 
 One complete synthetic original-Q8 SSM projection+native convolution window

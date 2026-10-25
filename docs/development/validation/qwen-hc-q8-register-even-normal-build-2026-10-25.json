@@ -1,0 +1,75 @@
+{
+  "schema": "synapse-lie.hc-q8-register-even-normal-build.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "normal_delivery_verification_pending": true,
+  "normal_default_compiled_ON": true,
+  "phase": "ordinary-prefill-only",
+  "context_frontier": [
+    2048,
+    262144
+  ],
+  "full_context_qualification": "docs/development/validation/qwen-hc-q8-register-even-model256k-2026-10-25.json",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-q8-register-even-normal-r361/synapse-lie-bench",
+      "sha256": "413ea523df0638e1475bed145648e97e3095f3a2d20e49a93ff8cb90125c61b1"
+    },
+    "server": {
+      "path": "build/q2-hc-q8-register-even-normal-r361/synapse-lie-server",
+      "sha256": "0cfc98de65ed269cc78e1e76fd01088688848f70099b2515883f4bf580fc0047"
+    },
+    "captured": {
+      "path": "build/q2-hc-q8-register-even-normal-r361/synapse-lie-bench-captured",
+      "sha256": "4822c2511b2b94a1c4a8a1eadc89f621f56ffe0911d9762d1b8672fee43d3e35"
+    }
+  },
+  "hip_fatbin_sha256": "fb388667b23f686627b28be37b20ea896f073893e6be96b71ec017b2e9e4787f",
+  "identical_bench_server_and_captured_HIP_fatbin": true,
+  "all1239_native_bodies_ABI_resources_exact": true,
+  "R352_qualified_producer_body_ABI_resources_exact": true,
+  "one_existing_HC_module_extended_one_producer": true,
+  "all_other_archive_members_identical": true,
+  "changed_archive_members": [
+    "executor.cpp.o",
+    "hc.hip.o"
+  ],
+  "source_sha256": {
+    "include/lie/qwen_hc_q8_norm_view.h": "086e96f1b513d6ea56b8a0c4f943a6284f75c60f49e209e12893d1e26f6c74a3",
+    "include/lie/hip_qwen_hc.h": "2cf32ec5f8b90933b68c0e02ad324df6125b1377e68facbe6e902e5513e4a276",
+    "kernels/hip/qwen_flash/hc.hip": "ea7c11a0b5ab8ec58bcf26f1b8069d7e2bf3fb6c5a726421b6836515fcbb8586",
+    "kernels/hip/qwen_flash/hc_q8_register_even.hpp": "66f617a79aedd15f36d59e6ac6d2aebc1b8ce05894ef6d68a16bb810bc48af94",
+    "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "9a5698d23ae2a23f8a9a6e42ccfaeb05883b741ab16044608755b5ce16bcf4d2",
+    "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+    "tools/qualification/hc-q8-register-even-probe.hip": "63334a3a7836170eb50cc46e1484e67a96d2d804af3a7a7f6a5e5dde22757538",
+    "tools/qualification/test-hc-q8-norm-view-binding.c": "6b74f087fcdac09dcbf2ee37e67b131d0bddfcc98b2a2f3bf2f307f1cf2e2a0b",
+    "tests/qwen_hc_q8_register_even_recipe.cmake": "456134197b367b704834f4c1001dac09a5ab94bb196ba0a026b9d6c5af898ebe",
+    "cmake/provider/Source.cmake": "ffd4b65f31d25969d85573e027c4f653915e1579dece297453eeda05ad7df9fc",
+    "cmake/gufo-runtime/CMakeLists.txt": "89c8862562fc1b628ee12a4fac58dbe5c36e8d8c6048b0de1930340cec78abc3",
+    "cmake/qwen-matrix.cmake": "24210136a72f9fc8accf5abeeb142bae404f95b4fcf79bc2b0bd54f234d8c745",
+    "adapters/gufo-state/qwen-hc-q8-register-even-candidate-edits.json": "da152b97d073500ea2e4bce2f1faaf0f05a7dd436b895c25fd9e306c7eb1dc6c",
+    "tools/qualification/hc_q8_register_even_model/CMakeLists.txt": "2b8f84c7b9f6e6f469f24625e11fdef3e1cdeb1f2eee5c07ad0d7d119332aaec"
+  },
+  "source_parent_commit": "6bd27f682a87a8d48a56b02d5f78dd8281fde762",
+  "source_changed_at_build": true,
+  "CPU_CTests": 3,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "all128_context_frontiers_checked": true,
+  "native_MTP_decode_vision_batch_and_unsupported_context_fallbacks_preserved": true,
+  "borrowed_spans_and_sticky_enqueue_contracts_preserved": true,
+  "build_thermal_peak_C": 81.625,
+  "CPU_test_thermal_peak_C": 88.75,
+  "numerical_body_changed": false,
+  "actual_build_receipt_sha256": "4e4aff7715a662ead1c9729f705841940e8edef9903c44132bf3770156ce6fc5",
+  "actual_module_audit_sha256": "616dec0a5669e29e8c7a00aab79b7a7cddc9622631ac31e2bed386d35f9d75fb",
+  "delivery_image_binding_sha256": "8521cdfea2d81d945a5a5babff8e93c50d7895ce63cf35a268ebb5f092ecec2c",
+  "normal_product_selection_unchanged_until_GPU_gate": true,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "remaining": [
+    "Actual automatic no-override normal GPU launch and full loaded images",
+    "Canonical PP2048/TG128 ABBA2K..8K delivery and ordinaryAR guards",
+    "Hash collection/exact frozen CPU replay/owned release/external verification"
+  ]
+}

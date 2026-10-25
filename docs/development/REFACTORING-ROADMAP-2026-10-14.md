@@ -712,6 +712,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         - [ ] Normal shared bench/server default build and actual automatic
           launch/PP2048/TG128 delivery. The parent checkbox stays open for this
           remaining acceptance; R357does not change the normal product.
+          - [x] R361normal target default/C17shared interval and exact override,
+            scope-default-false isolation, borrowed span/sticky enqueue guards.
+            Three focused CTests with ASan/UBSan/LSan/all128frontiers pass.
+            Actual bench/server/captured builds replace only executor/hc members;
+            all1239native device bodies/ABI/resources and32whole images exact,
+            one R352-identical producer added. No numerical body change.
+            [Normal build](validation/qwen-hc-q8-register-even-normal-build-2026-10-25.json).
+          - [ ] Actual no-override normal launch/full-image and canonical8K
+            PP2048/TG128 delivery, with every ordinaryARguard and CPUreplay/
+            external retirement. Selected product stays R334until that gate.
       [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
       [Complete qualifier](validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
       [Complete component result](validation/qwen-hc-q8-register-even-component-2026-10-25.json).

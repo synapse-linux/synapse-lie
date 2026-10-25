@@ -4,7 +4,8 @@
 #include "lie/hip_qwen_activations.h"
 #include "lie/hip_qwen_q8_stage.h"
 #include "hc_deferred.hpp"
-#if defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC
+#if (defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED) || \
+    (defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC)
 #include "hc_q8_register_even.hpp"
 #endif
 #if (defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED) || \
@@ -189,7 +190,8 @@ extern "C" bool lie_hip_qwen_hc_q8_norm_view_produce(
   return hipGetLastError()==hipSuccess;
 }
 
-#if defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC
+#if (defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED) || \
+    (defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC)
 extern "C" bool lie_hip_qwen_hc_q8_norm_view_register_even_produce(
     const lie_qwen_hqv_binding* b,float eps,void* stream) {
   if (!lie_qwen_hqv_valid(b) || !__builtin_isfinite(eps) || eps<=0) return false;

@@ -7,12 +7,29 @@ int main(void) {
     for (unsigned i=0;i<sizeof(settings)/sizeof(settings[0]);++i) {
         assert(!lie_qwen_hqv_enabled(false,settings[i]));
         assert(lie_qwen_hqv_enabled(true,settings[i])==(i!=1));
-        assert(!lie_qwen_hqv_register_even_enabled(false,settings[i]));
-        assert(lie_qwen_hqv_register_even_enabled(true,settings[i])==(i==2));
+        assert(lie_qwen_hqv_register_even_enabled(false,settings[i])==(i==2));
+        assert(lie_qwen_hqv_register_even_enabled(true,settings[i])==(i==0||i==2));
     }
     const char *invalid_private[]={"true","01","10"," 1","1 ","off","ON","2"};
     for(unsigned i=0;i<sizeof(invalid_private)/sizeof(invalid_private[0]);++i)
         assert(!lie_qwen_hqv_register_even_enabled(true,invalid_private[i]));
+    assert(!lie_qwen_hqv_register_even_enabled(true,"1x"));
+    unsigned context_checks=0;
+    for(uint32_t prefix=0;prefix<262144;prefix+=2048) {
+        assert(lie_qwen_hqv_register_even_context_allowed(prefix,2048,262273));
+        ++context_checks;
+    }
+    assert(lie_qwen_hqv_register_even_context_allowed(260096,2048,262144));
+    assert(!lie_qwen_hqv_register_even_context_allowed(260096,2048,262143));
+    assert(!lie_qwen_hqv_register_even_context_allowed(260097,2048,262273));
+    assert(!lie_qwen_hqv_register_even_context_allowed(262144,2048,264192));
+    assert(!lie_qwen_hqv_register_even_context_allowed(UINT32_MAX,2048,UINT32_MAX));
+    assert(!lie_qwen_hqv_register_even_context_allowed(UINT32_MAX-1024,2048,UINT32_MAX));
+    assert(!lie_qwen_hqv_register_even_context_allowed(2048,2048,0));
+    assert(!lie_qwen_hqv_register_even_context_allowed(8192,2048,4096));
+    const uint32_t bad_rows[]={0,1,2,4,8,16,128,2047,2049,4096,UINT32_MAX};
+    for(unsigned i=0;i<sizeof(bad_rows)/sizeof(bad_rows[0]);++i)
+        assert(!lie_qwen_hqv_register_even_context_allowed(8192,bad_rows[i],262273));
     lie_hqv_binding b = {.rows=2048};
     for (unsigned i=0; i<LIE_HQV_COUNT; ++i)
         b.span[i]=(lie_hqv_span){(void *)((uintptr_t)0x10000000*(i+1)),0x10000000};
@@ -73,5 +90,5 @@ int main(void) {
     q.xn_half=true;assert(!lie_qwen_hqv_model_eligible(&q,true,false,false));q.xn_half=false;
     q.max_half_cols=2560;assert(!lie_qwen_hqv_model_eligible(&q,true,false,false));q.max_half_cols=10240;
     q.down.storage_type=LIE_GGUF_Q8_0;assert(!lie_qwen_hqv_model_eligible(&q,true,false,false));
-    printf("HC Q8 norm view: %u malformed spans refused, all admitted row counts checked\n",refused);
+    printf("HC Q8 norm view: %u malformed spans refused, %u context frontiers and all admitted row counts checked\n",refused,context_checks);
 }

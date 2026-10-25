@@ -1,12 +1,17 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Private shared R352 exact normalized-view producer delivery comparison; ordinary-prefill owner and native default unchanged",
+  "purpose": "Shared ordinary PP2048 HC Q8 register delivery over R352/R353 exact numerical body and R355/R357 model envelope. C17 owns exact internal override/context/binding eligibility; one bench/server caller preserves native phase/shape/context fallbacks and sticky enqueue.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "        if (!lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_) ||\n            !lie_qwen_hqv_publish(q8_view,&binding)) {",
-      "new": "#if defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC\n        static const bool q8_register_even_enabled = lie_qwen_hqv_register_even_enabled(\n            true,std::getenv(\"LIE_DIAG_HC_Q8_REGISTER_EVEN\"));\n        const bool enqueued = q8_register_even_enabled\n            ? lie_hip_qwen_hc_q8_norm_view_register_even_produce(&binding,c.rms_eps,stream_)\n            : lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_);\n#else\n        const bool enqueued = lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_);\n#endif\n        if (!enqueued || !lie_qwen_hqv_publish(q8_view,&binding)) {"
+      "new": "#if (defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED) || (defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC)\n        static const bool q8_register_even_enabled = [] {\n#if defined(LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED\n          constexpr bool qualified_default = true;\n#else\n          constexpr bool qualified_default = false;\n#endif\n          return lie_qwen_hqv_register_even_enabled(qualified_default,\n              std::getenv(\"LIE_DIAG_HC_Q8_REGISTER_EVEN\"));\n        }();\n        const bool enqueued = register_even_scope && q8_register_even_enabled\n            ? lie_hip_qwen_hc_q8_norm_view_register_even_produce(&binding,c.rms_eps,stream_)\n            : lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_);\n#else\n        const bool enqueued = lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_);\n#endif\n        if (!enqueued || !lie_qwen_hqv_publish(q8_view,&binding)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                    nullptr,allow_q8_view?&q8_norm_view:nullptr);",
+      "new": "                    nullptr,allow_q8_view?&q8_norm_view:nullptr,\n                    allow_q8_view && session.VisionLayout().PrefixLength()==0 &&\n                    lie_qwen_hqv_register_even_context_allowed(start_pos,n,session.max_context_));"
     }
   ]
 }

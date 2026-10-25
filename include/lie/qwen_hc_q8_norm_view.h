@@ -4,6 +4,7 @@
 #include "lie/qwen_hc.h"
 #include "lie/qwen_stage.h"
 #include "lie/gguf.h"
+#include "lie/kernel_plan.h"
 /* Complete borrowed producer/down/mix contract on one ordered GPU stream.
  * Pointer/extent validation does not enqueue, allocate or select a model path.
  * Eligibility and the one-use handoff below belong to the shared C17 owner. */
@@ -61,13 +62,18 @@ static inline bool lie_qwen_hqv_enabled(bool qualified_target,
     return qualified_target && !(diagnostic_override &&
         diagnostic_override[0]=='0' && diagnostic_override[1]=='\0');
 }
-/* Private R352 model qualification: absent/unknown overrides stay native.
- * This does not grant ISA eligibility; the build must supply the exact target.
- * The existing ordinary-prefill projection/half-state predicates still apply. */
+/* R352/R355/R357 qualify the exact producer and its complete 2K..256K model
+ * envelope. Normal builds supply the target/profile default; internal exact
+ * overrides follow the same C17 policy as other admitted numerical variants.
+ * This never substitutes for phase, context or borrowed-span eligibility. */
 static inline bool lie_qwen_hqv_register_even_enabled(
-        bool diagnostic_target,const char *diagnostic_override) {
-    return diagnostic_target && diagnostic_override &&
-        diagnostic_override[0]=='1' && diagnostic_override[1]=='\0';
+        bool qualified_default,const char *diagnostic_override) {
+    return lie_kernel_variant_enabled(qualified_default,diagnostic_override);
+}
+static inline bool lie_qwen_hqv_register_even_context_allowed(
+        uint32_t prefix,uint32_t rows,uint32_t capacity) {
+    const lie_kernel_context_scope scope={2048,262144};
+    return rows==2048 && lie_kernel_context_allowed(&scope,prefix,rows,capacity);
 }
 /* Model envelope only. Architecture/profile enablement is supplied
  * by the caller, never inferred merely from ISA legality or row capacity. */

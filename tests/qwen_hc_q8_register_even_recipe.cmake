@@ -11,19 +11,22 @@ string(JSON parent_code GET "${parent_changed}" "${executor}")
 set(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC ON)
 lie_variant_files(ON ON selected selected_changed)
 string(JSON candidate_code GET "${selected_changed}" "${executor}")
-file(READ "${REPOSITORY}/adapters/gufo-state/qwen-hc-q8-register-even-candidate-edits.json" edit)
-string(JSON old GET "${edit}" edits 0 old)
-string(JSON new GET "${edit}" edits 0 new)
-string(REPLACE "${old}" "${new}" expected "${parent_code}")
-if(expected STREQUAL parent_code OR NOT expected STREQUAL candidate_code)
-  message(FATAL_ERROR "Private HC Q8 source differs beyond its one producer choice")
+if(NOT parent_code STREQUAL candidate_code)
+  message(FATAL_ERROR "Diagnostic flag created a second HC Q8 source owner")
 endif()
 foreach(fragment
     "produce_half && q8_view && next && n_tokens==2048"
     "lie_qwen_hqv_model_eligible(&request,true,false,false)"
     "lie_qwen_hqv_valid(&binding)"
     "lie_qwen_hqv_register_even_enabled("
-    "true,std::getenv(\"LIE_DIAG_HC_Q8_REGISTER_EVEN\")"
+    "LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED"
+    "constexpr bool qualified_default = true;"
+    "constexpr bool qualified_default = false;"
+    "lie_qwen_hqv_register_even_enabled(qualified_default,"
+    "std::getenv(\"LIE_DIAG_HC_Q8_REGISTER_EVEN\")"
+    "register_even_scope && q8_register_even_enabled"
+    "allow_q8_view && session.VisionLayout().PrefixLength()==0 &&"
+    "lie_qwen_hqv_register_even_context_allowed(start_pos,n,session.max_context_)"
     "? lie_hip_qwen_hc_q8_norm_view_register_even_produce(&binding,c.rms_eps,stream_)"
     ": lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_)"
     "if (!enqueued || !lie_qwen_hqv_publish(q8_view,&binding))"
@@ -62,10 +65,12 @@ foreach(fragment
     "option(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC"
     "register-delivery model comparison\" OFF)"
     "HC Q8 register-delivery comparison requires optimized gfx1151"
-    "\"LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC=1\"")
+    "LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL \"gfx1151\""
+    "LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED=$<AND:$<BOOL:"
+    "LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC=$<BOOL:")
   string(FIND "${runtime}" "${fragment}" at)
   if(at LESS 0)
     message(FATAL_ERROR "Private HC Q8 target/default gate lost ${fragment}")
   endif()
 endforeach()
-message(STATUS "Private HC Q8 shared owner, exact single producer choice, native default and ordinary-prefill isolation PASS; NOT-INFERENCE")
+message(STATUS "HC Q8 shared target/context default, native fallbacks, borrowed spans and sticky enqueue PASS; NOT-INFERENCE")

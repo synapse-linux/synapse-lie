@@ -313,9 +313,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-hc-moe-next-candidate-edits.json)
       list(APPEND manifests qwen-hc-mix-parallel-candidate-edits.json)
       list(APPEND manifests qwen-hc-q8-norm-view-candidate-edits.json)
-      if(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC)
-        list(APPEND manifests qwen-hc-q8-register-even-candidate-edits.json)
-      endif()
+      # One normal/diagnostic source owner; the qualified runtime target and
+      # shared C17 phase/context/binding gates choose the R352/R357 producer.
+      list(APPEND manifests qwen-hc-q8-register-even-candidate-edits.json)
       # R325/R331/R332 exact register-even delivery. One shared source owner;
       # runtime target definitions and C17 phase/context/shape guards select it.
       list(APPEND manifests qwen-hc-moe-register-even-candidate-edits.json)

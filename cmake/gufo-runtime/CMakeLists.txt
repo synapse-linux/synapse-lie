@@ -214,7 +214,10 @@ option(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC
   "Build the internal exact HC normalized-view model comparison" OFF)
 option(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC
   "Build the private R352 HC Q8 register-delivery model comparison" OFF)
-if(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC)
+# R352/R355/R357 bind the exact Q8 producer to ordinary PP2048 through256K.
+# Both products use this executor; C17 retains phase/context/span eligibility.
+if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
+    LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "HC Q8 register-delivery comparison requires optimized gfx1151")
   endif()
@@ -222,7 +225,8 @@ if(LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC)
     "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
     "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-    "LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC=1")
+    "LIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
+    "LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC=$<BOOL:${LIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC}>")
 endif()
 option(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC
   "Build the internal exact IQ2 direct-group commit comparison" OFF)
