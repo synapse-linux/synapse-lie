@@ -1,0 +1,158 @@
+{
+  "schema": "synapse-lie.qwen-iq2-paired-wave-preparation.v1",
+  "status": "CPU-static-complete_GPU-qualification-pending",
+  "base_commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3",
+  "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r341-iq2-paired-wave-preparation",
+  "build_receipt_sha256": "7c4ab41cfa07347466cd97b3d4f816e7a5dc9c70aabab6364cc6f05b0047633f",
+  "audit_sha256": "99c35f88ea2c56eb850398931e60762e615a36388fb696629cb22de47ca85a3d",
+  "CPU_CTests": 12,
+  "sanitizer_CTests": 4,
+  "leak_detection_enabled": true,
+  "original_array_FP64_helpers_exact": [
+    "f32",
+    "h16",
+    "round16",
+    "result32",
+    "chunk_check",
+    "decode",
+    "witness_check",
+    "timing_check"
+  ],
+  "selected_control_functions_per_qualifier": 43,
+  "private_candidate_functions_per_qualifier": 1,
+  "numerical_images_per_qualifier": 3,
+  "selected_normal_changed": false,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "model_inference": false,
+  "quality_assessed": false,
+  "resources": {
+    "64": {
+      "parent": {
+        "threads": 256,
+        "VGPR": 104,
+        "SGPR": 26,
+        "LDS": 17536,
+        "scratch": 0,
+        "static_instruction_packets": 1005,
+        "static_barriers": 10,
+        "function_sha256": "dfdba7875bf38d37826822ca7d55296dca654a04a94e2789cabd33647142e917"
+      },
+      "candidate": {
+        "threads": 128,
+        "VGPR": 173,
+        "SGPR": 30,
+        "LDS": 17536,
+        "scratch": 0,
+        "static_instruction_packets": 1555,
+        "static_barriers": 10,
+        "function_sha256": "0348a5f4446479b1542bc862784d396c4dec5cf8ef934c1ff5f10112abae0580"
+      }
+    },
+    "128": {
+      "parent": {
+        "threads": 256,
+        "VGPR": 142,
+        "SGPR": 34,
+        "LDS": 25728,
+        "scratch": 0,
+        "static_instruction_packets": 1662,
+        "static_barriers": 18,
+        "function_sha256": "5dcc65f4f7e790211211a620490c0bc51f0fb2199aace7ff139f2c3f09d084ca"
+      },
+      "candidate": {
+        "threads": 128,
+        "VGPR": 252,
+        "SGPR": 44,
+        "LDS": 25728,
+        "scratch": 0,
+        "static_instruction_packets": 2586,
+        "static_barriers": 18,
+        "function_sha256": "680ef736bc865e3b7deb2f0768f176ca49c76e4b64ba089ed9212e281f6a40f1"
+      }
+    }
+  },
+  "qualification_preparation": {
+    "64": {
+      "capture_receipt_sha256": "70673bf23e1801f84cd92372fb3c95e8dc403ea546f88bcc5b65cd6df434ab46",
+      "fixture": "build/q2-iq2-paired-wave64-qualify-r341/lie-iq2-paired-wave-qualify-captured",
+      "fixture_sha256": "a47f449a1cd62aced41530a73f8c2b62e2c539ab7f8e7468fc183521f61e1b18",
+      "method_rejections": 29,
+      "adapter_rejections": 12,
+      "whole_image_rejections": 8,
+      "GPU_used": false
+    },
+    "128": {
+      "capture_receipt_sha256": "5fe372c750dbbcd0d97d062f95dd4195765271cb66a5b2423610a12d41b8a6d8",
+      "fixture": "build/q2-iq2-paired-wave128-qualify-r341/lie-iq2-paired-wave-qualify-captured",
+      "fixture_sha256": "75a5ad61173c4c6e39b3919747d5740b2515606b277426b96ff4f09698adaf27",
+      "method_rejections": 29,
+      "adapter_rejections": 12,
+      "whole_image_rejections": 8,
+      "GPU_used": false
+    }
+  },
+  "selected_normal_build": {
+    "binaries": {
+      "bench": {
+        "path": "build/q2-hc-register-even-normal-r334/synapse-lie-bench",
+        "sha256": "513acbd31eba4e5aef44da094ca16210137ec1855369f4b17fd1e74b4e02146f"
+      },
+      "server": {
+        "path": "build/q2-hc-register-even-normal-r334/synapse-lie-server",
+        "sha256": "853da691696d229200cfcc1fa22cacccf9f15ec6125579d6a6f6ab38b1d8f4fa"
+      },
+      "captured": {
+        "path": "build/q2-hc-register-even-normal-r334/synapse-lie-bench-captured",
+        "sha256": "d00465dc0838a4cc42a113ff89a9c9483e692cea8b64c793cb0b1a81b96d77ed"
+      }
+    },
+    "hip_fatbin_sha256": "a2b56bb530c954250b8c111013c99086ea0a54aa7fbe52d9a5b91f8fb0d9d956",
+    "source_commit": "103450d62d5677a113cafb1507e96cd343907ffa",
+    "qualification": "docs/development/validation/qwen-hc-register-even-normal8k-2026-10-25.json",
+    "ordinary_AR_guard_resolved": false,
+    "HC_supported_context": [
+      2048,
+      262144
+    ],
+    "normal_GPU_delivery_measured_through": 8192,
+    "full_256K_HC_envelope_evidence": "R332 private same numerical body",
+    "HTTP_qualification_new": false
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/routed.hpp": "af5d72fc7251bcdf1344f33a9a52462815ab3b59591037f8a550729ac384c231",
+    "kernels/hip/qwen_flash/routed.hip": "85b2a2ffe2248fc8b8942804fd81fe3cb19fc4726cd1f4d16ff815bbd85aebf4",
+    "kernels/hip/qwen_flash/iq2_direct_commit.hip": "7bf0d1f05690dc7885dfbc8cf4cf716a24c8650b74d9e52bbf7a6377d605d1f8",
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+    "tools/qualification/iq2-paired-wave-probe.h": "54f92bd265111e2c12cc950c14447914b5813be6dd2c261aa94e7c72bd8002c9",
+    "tools/qualification/iq2-paired-wave-probe.hip": "0c71567cf5feaf70bbc2041700a45c39f042adaf4598cd325374ade1077299be",
+    "tools/qualification/test-iq2-paired-wave.c": "72d0daeb69a169b58897a94e5c04e0362408b60dcdebd06e3fd555b1dadc6d11",
+    "tools/qualification/iq2-halfwave-gpu.cpp": "e567f5648e32a013f1b8be0c17cde1c8c2c2b4f6f7aacc283c88f86462f473fe",
+    "tools/qualification/review-iq2-halfwave.py": "29d43aea38dacc3f2e8d5b220debbcb799cf9cdc895d6d0250363651c28ae6b2",
+    "tools/qualification/test-iq2-paired-wave-review.py": "28f27150e4f26102d03c2ba6ec4eb648368ead3f7363ace4504523d2a686677d",
+    "tools/qualification/test-iq2-live-epilogue-review.py": "c1f53913da297a8238795f22203a2c28350c936167339a21e82e77ebbd5154c1",
+    "tools/qualification/iq2_live_epilogue/CMakeLists.txt": "ffaf5dedb612ae12473f950a0e082b219d22ad4d043a249d309aa1ff82e5f084",
+    "tools/qualification/iq2_live_epilogue/symbols.h.in": "afbf9f85357c9a0e68944d9a36920232a398c728395df39f44f26c748868b9a9",
+    "src/models/qwen_routed.c": "1b033a7b7383314bb51cf545c39dbf59fbedf1930caf796b031665f838d80ac0",
+    "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+    "src/models/qwen_iq2_commit.c": "e10d23fdbb2c1795df75267da8035c1279d0baea49dbc435558a1063494ed481",
+    "include/lie/qwen_routed.h": "30a15ebb3ae99b6d51f87400bd05c4ed31059c4318ea6c0ac51d398248693283",
+    "include/lie/qwen_iq2_commit.h": "5126a77f526208c2125c703052f6748ec4bfc41b187f050bda34010a6f563a1b",
+    "tools/qualification/hip_codeobjects.py": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9",
+    "tools/qualification/amdgpu_function_isa.py": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d"
+  },
+  "initial_audit_parse_failure_retained": true,
+  "remaining": [
+    "GPU exact complete arrays/FP64/changed-input graphs/invalid bindings/loaded code objects for each width",
+    "Independent exact CPU replay and external owned-group retirement",
+    "Matched operator timing with all warm and slow samples",
+    "Original-model PP2048/TG128 qualification and automatic normal integration only for useful qualified instances"
+  ],
+  "broader_scope_open": [
+    "P01",
+    "P02",
+    "P05",
+    "R335 ordinary AR guard",
+    "R334 automatic RAM-cache qualification"
+  ]
+}

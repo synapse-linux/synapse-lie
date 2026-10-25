@@ -43,7 +43,20 @@ static void pair(gzFile f,unsigned trial,unsigned slots,unsigned offset,const st
  uint64_t h[4]={trial,slots,offset,a.size()};bytes(f,h,sizeof(h));for(size_t off=0;off<a.size()*4;off+=16384){size_t n=std::min<size_t>(16384,a.size()*4-off);bytes(f,reinterpret_cast<const unsigned char*>(a.data())+off,n);bytes(f,reinterpret_cast<const unsigned char*>(b.data())+off,n);}
 }
 constexpr unsigned M=640,K=2560,G=16,Experts=512,XRows=2048,RowBytes=660,Poison=0x7fc1aa55U;
+#if defined(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
 #if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
+#error "One IQ2 numerical hypothesis per fixture"
+#endif
+#include "iq2-paired-wave-probe.h"
+#include "iq2-paired-wave-symbols.h"
+static constexpr unsigned TileRows=LIE_IQ2_PAIRED_WAVE_TILE_ROWS;
+static_assert(TileRows==64 || TileRows==128);
+static constexpr const char*operator_name=TileRows==64?"iq2-paired-wave64":"iq2-paired-wave128";
+static bool route(bool candidate,const lie_qwen_routed_request*r,const lie_qwen_routed_bindings*b,void*s){
+ if(candidate)return TileRows==64?lie_hip_qwen_iq2_paired_wave64(r,b,s):lie_hip_qwen_iq2_paired_wave128(r,b,s);
+ return TileRows==64?lie_hip_qwen_routed(r,b,s):lie_hip_qwen_routed_iq2_direct_commit(r,b,s);
+}
+#elif defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
 #include "iq2-live-epilogue-probe.h"
 #include "iq2-live-epilogue-symbols.h"
 static constexpr unsigned TileRows = LIE_IQ2_LIVE_EPILOGUE_TILE_ROWS;
@@ -68,13 +81,18 @@ static constexpr unsigned TileRows = 128;
 static constexpr const char *operator_name = "iq2-halfwave";
 static bool route(bool candidate,const lie_qwen_routed_request*r,const lie_qwen_routed_bindings*b,void*s){return candidate?lie_hip_qwen_routed_iq2_halfwave(r,b,s):lie_hip_qwen_routed(r,b,s);}
 #endif
+#if (defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) || (defined(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC)
+#define LIE_IQ2_WIDTH_CONTROLLED_FIXTURE 1
+#else
+#define LIE_IQ2_WIDTH_CONTROLLED_FIXTURE 0
+#endif
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"timing_repeats\":64,\"performance_assessed\":false}\n",operator_name);return 0;}
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;gzFile out=gzdopen(fd,"wb1");if(!out){close(fd);return 2;}
  std::ofstream witness(std::string(argv[2])+".witness.jsonl");witness<<std::setprecision(17);
  bool passed=false,all_closed=true;unsigned cases=0,graphs=0,refusals=0,timings=0;Device weights;
  try{
-#if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
+#if LIE_IQ2_WIDTH_CONTROLLED_FIXTURE
   hipDeviceProp_t properties{};ck(hipGetDeviceProperties(&properties,0));
   need(!std::strncmp(properties.gcnArchName,"gfx1151",7)&&properties.warpSize==32,"Unexpected IQ2 qualification target");
 #endif
@@ -87,7 +105,7 @@ int main(int argc,char**argv){
   auto*gate=weights.take<unsigned char>(wg.size());auto*up=weights.take<unsigned char>(wu.size());put(gate,wg);put(up,wu);
   std::vector<std::vector<unsigned>>patterns={{0,1},{15,16,17},{31,32,33},{63,64,65},{127,128,129},{1,129,3,64,0}};
   patterns.push_back(std::vector<unsigned>(Experts,40));std::vector<unsigned>skew(Experts);const unsigned bands[]={0,1,15,17,33,49,97};for(unsigned e=0;e<Experts;++e)skew[e]=bands[e%7];patterns.push_back(skew);
-#if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
+#if LIE_IQ2_WIDTH_CONTROLLED_FIXTURE
   // Timed descriptor domains must be selectable by the real mixed encoder.
   // Keep the original full-array sizes; numerical corner cases stay unchanged.
   if constexpr(TileRows==128){
@@ -102,7 +120,7 @@ int main(int argc,char**argv){
   patterns.push_back({1,17,49});patterns.push_back({47,49});patterns.push_back({15,31});
   for(unsigned index=0;index<patterns.size();++index){
    const auto&counts=patterns[index];const unsigned slots=std::accumulate(counts.begin(),counts.end(),0u),offset=G+(index==9?2:0);
-#if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
+#if LIE_IQ2_WIDTH_CONTROLLED_FIXTURE
    if(index==6||index==7){
     need(slots==(index==6?20480u:15476u),"Wrong timed IQ2 distribution size");
     for(unsigned c:counts)need(TileRows==64?c<=64u:((c+63u)/64u)%2u==0,"Unselected timed IQ2 descriptor domain");
@@ -147,8 +165,18 @@ int main(int argc,char**argv){
      size_t node_count=0;ck(hipGraphGetNodes(d.graph,nullptr,&node_count));need(node_count==2,"Graph does not contain exactly two kernels");std::vector<hipGraphNode_t>nodes(node_count);ck(hipGraphGetNodes(d.graph,nodes.data(),&node_count));void*functions[2]{};
 #if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
      unsigned observed_arms=0;
+#elif defined(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
+     unsigned observed_arms=0;
 #endif
-     for(size_t j=0;j<node_count;++j){hipGraphNodeType type;ck(hipGraphNodeGetType(nodes[j],&type));need(type==hipGraphNodeTypeKernel,"Unexpected graph node type");hipKernelNodeParams node{};ck(hipGraphKernelNodeGetParams(nodes[j],&node));need(node.func&&node.gridDim.x==10&&node.gridDim.y==tiles.size()&&node.gridDim.z==1&&node.blockDim.x==256&&node.blockDim.y==1&&node.blockDim.z==1,"Wrong graph kernel geometry");functions[j]=node.func;
+     for(size_t j=0;j<node_count;++j){hipGraphNodeType type;ck(hipGraphNodeGetType(nodes[j],&type));need(type==hipGraphNodeTypeKernel,"Unexpected graph node type");hipKernelNodeParams node{};ck(hipGraphKernelNodeGetParams(nodes[j],&node));need(node.func&&node.gridDim.x==10&&node.gridDim.y==tiles.size()&&node.gridDim.z==1&&node.blockDim.y==1&&node.blockDim.z==1,"Wrong graph kernel geometry");functions[j]=node.func;
+#if defined(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
+      const char*name=hipKernelNameRefByPtr(node.func,d.stream);need(name,"Missing IQ2 graph symbol");
+      const unsigned arm=!std::strcmp(name,LIE_IQ2_PAIRED_NATIVE_SYMBOL)?1:!std::strcmp(name,LIE_IQ2_PAIRED_CANDIDATE_SYMBOL)?2:0;
+      need(arm&&!(observed_arms&arm),"Wrong or duplicate IQ2 paired-wave graph symbol");
+      need(node.blockDim.x==(arm==1?256u:128u),"Wrong IQ2 paired-wave workgroup");observed_arms|=arm;
+#else
+      need(node.blockDim.x==256,"Wrong original IQ2 workgroup");
+#endif
 #if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
       const char*name=hipKernelNameRefByPtr(node.func,d.stream);need(name,"Missing IQ2 graph symbol");
       const unsigned arm=!std::strcmp(name,LIE_IQ2_LIVE_NATIVE_SYMBOL)?1:!std::strcmp(name,LIE_IQ2_LIVE_CANDIDATE_SYMBOL)?2:0;
@@ -158,6 +186,9 @@ int main(int argc,char**argv){
 #if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
      need(observed_arms==3,"Missing IQ2 live epilogue arm");
      std::printf("{\"binding\":\"iq2-live-epilogue-graph-v1\",\"tile_rows\":%u,\"native\":\"%s\",\"candidate\":\"%s\",\"grid\":[10,%zu,1],\"threads\":256}\n",TileRows,LIE_IQ2_LIVE_NATIVE_SYMBOL,LIE_IQ2_LIVE_CANDIDATE_SYMBOL,tiles.size());
+#elif defined(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC) && LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
+     need(observed_arms==3,"Missing IQ2 paired-wave arm");
+     std::printf("{\"binding\":\"iq2-paired-wave-graph-v1\",\"tile_rows\":%u,\"native\":\"%s\",\"candidate\":\"%s\",\"grid\":[10,%zu,1],\"native_threads\":256,\"candidate_threads\":128}\n",TileRows,LIE_IQ2_PAIRED_NATIVE_SYMBOL,LIE_IQ2_PAIRED_CANDIDATE_SYMBOL,tiles.size());
 #endif
      need(functions[0]!=functions[1],"Graph selected the same kernel in both arms");
      ck(hipGraphInstantiate(&d.replay,d.graph,nullptr,nullptr,0));for(unsigned q=0;q<3;++q){for(size_t k=G;k<hx.size()-G;++k)hx[k]=half_bits(float(int(word(seed)%129)-64)/32.f);put(x,hx);blank();ck(hipGraphLaunch(d.replay,d.stream));ck(hipStreamSynchronize(d.stream));verify(true);}}

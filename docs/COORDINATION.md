@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R341 paired-wave preparation, no GPU admission
+
+R341 uses saved selected R335 profiles and local masked builds/tests only.
+The R342/R343 synthetic methods are prepared but not admitted or staged.
+Latest owned completed GPU window is R340: strong
+`cd11b96505400689e13448678031b0753966322115354659a7d2d95c211498dd`,
+release `9dc79419b1e1b2bd42bf98f94ae0c29c067252b0b76238aa09ddbfd1cb9b9232`.
+This is historical closure, not a live-freedom assertion. New windows require
+fresh boot/registry/KFD/model-stat/resource gates, bounded owned groups,
+frozen full-array/image review/replay, strong closure and independent external
+retirement. Standing owner-waived-five-fds remains leases=[]; no waived lock
+acquisition/hold/release/reacquisition or future grant is claimed.
+
 ## 2026-10-25 — R338 local IQ2 preparation only
 
 No R338 GPU window is frozen, admitted or staged. This block uses saved R335

@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R341 exact paired-wave IQ2 preparation
+
+The new private P02 axis co-locates gate/up in four wave32 groups, sharing B
+fragments and F32 epilogue products while preserving K16 order, per-width
+commit, all CTA barriers and coalesced float2 stores. The selected prefill
+already reuses decoded weights; the existing grouped Q8_1 vector path is a
+different regime and has not been relabelled an F16-input prefill adaptation.
+R335 paired IQ2 costs217.370701ms across96 calls in the retained PP2048 trace.
+
+Both private widths compile with no reported spills. VGPR104->173 at BN64,
+142->252 at BN128, with half as many threads; ABI96/LDS/barrier counts remain
+exact. Twelve CTests including four ASan/UBSan/LSan executions pass, along with
+logical coordinate proofs and final whole-image/function binding. All43
+selected native bodies remain exact, plus one private body per qualifier.
+Eight image rejection controls per width catch stale containers even when
+reached instructions match. All build/host work is GPU-masked and thermally
+bounded; the local initial audit parse failure remains retained.
+
+GPU full-array/FP64/graph/image qualification and repeated component timing
+remain pending. No original-model work, normal/default change, speedup,
+occupancy or achieved-bandwidth claim. Broader P02/P01/P05 and the R335 small
+ordinary-AR guard remain open. [Preparation and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md).
+
 ## 2026-10-25 — Both IQ2 dead-epilogue instances qualify exact but slower
 
 R339b BN64 and R340 BN128 complete separate frozen synthetic windows. Each

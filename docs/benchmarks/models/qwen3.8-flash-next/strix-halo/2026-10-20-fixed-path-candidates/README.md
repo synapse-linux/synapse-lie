@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Private paired-wave IQ2 preparation](IQ2-PAIRED-WAVE-PREPARATION.md):
+R341 retains the selected controls and tests four wave32 groups owning both
+gate/up projections. Logical activation LDS requests halve; CPU/sanitizer,
+full-function and final whole-image binding pass. More per-wave registers and
+instructions remain a risk. GPU numerical/timing evidence is pending; no
+model/default change or measured gain follows from preparation.
+
 [Current original-source automatic KV cache](CURRENT-KV-AUTO8K.md):
 October24 repeats10 original-model jobs on the unchanged current product.
 AUTO incremental PP1657/1559/1536/1519 at2/4/6/8K; the repeated full8K hit

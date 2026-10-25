@@ -344,6 +344,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           Actual48new launches, other dispatches and native outputs/HSA pass.
           [Normal delivery](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-NORMAL8K.md).
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
+    - [ ] R341 paired gate/up wave ownership, separate from dead16 pruning:
+      - [x] Selected R335 trace/caller intake: F16-input paired IQ2 prefill
+        already reuses decoded weights; duplicate gate/up activation delivery
+        remains. Grouped Q8_1 vector decode is a different regime and is not
+        imported as a changed-arithmetic substitute.
+      - [x] Four-wave private probes preserve the original per-output K16
+        arithmetic, both widths' commit layout, all CTA barriers and coalesced
+        float2 stores. Twelve CPU CTests/four sanitizer executions, actual
+        control images/bodies, no-spill full-function audit and stale whole-
+        image rejection controls pass. No normal/default change or speed claim.
+      - [ ] Separate complete numerical/image/replay and measured operator
+        comparisons for BN64 and BN128; preserve every warm/slow sample.
+      - [ ] Decide each useful instance separately, then qualify any model
+        integration at PP2048/TG128. Wider P02 and the R335 AR guard stay open.
+      [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md).
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
       negative for both instances; wider P02 useful delivery remains open:
       - [x] Reconcile both saved R335 profiles with the actual C17 mixed map
