@@ -119,6 +119,13 @@ bool lie_qwen_hc_down_chain_plan_make(const lie_qwen_hc_down_chain_bindings *,
  * row count alone never admits decode, MTP or batched-session calls. */
 bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *,
  bool ordinary_prefill);
+/* Unselected half-publication candidate. The owner must supply qualified
+ * ordinary-prefill semantics and report every activated-F32 observer. Only
+ * resolved epilogues that consume the existing half low-rank rows qualify.
+ * This does not allocate, enqueue, publish or enable a model route. */
+bool lie_qwen_hc_down_half_only_eligible(const lie_qwen_hc_projection_request *,
+ bool ordinary_prefill,lie_qwen_hc_epilogue_kind consumer,
+ bool activated_f32_observed);
 
 #ifdef __cplusplus
 }

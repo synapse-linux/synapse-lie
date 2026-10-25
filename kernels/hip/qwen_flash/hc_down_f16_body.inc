@@ -138,7 +138,9 @@
           // Otherwise fast-math forms a mixed F16 FMA directly from the
           // numerator/reciprocal and bypasses this F32 rounding boundary.
           asm volatile("" : "+v"(value));
+#if !defined(LIE_HC_DOWN_HALF_ONLY) || !LIE_HC_DOWN_HALF_ONLY
           D[(size_t)t * M + m] = value;
+#endif
           H[(size_t)t * M + m] = __float2half_rn(value);
 #else
           D[(size_t)t * M + m] = acc[i][j][e] + high[i][j][e];

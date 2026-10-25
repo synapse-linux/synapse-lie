@@ -771,6 +771,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       [Shared model preparation](validation/qwen-hc-q8-register-even-model-preparation-2026-10-25.json).
       [Actual model result](validation/qwen-hc-q8-register-even-model8k-2026-10-25.json).
       [Balanced discriminator](validation/qwen-hc-q8-three-arm8k-2026-10-25.json).
+    - [x] R367 private HC-down half-only publication source/consumer/ISA gate:
+      omit only unobserved activated-F32 stores, keeping original arithmetic,
+      RN half output and all native bodies/ABI/resources. Four CTests with
+      ASan/UBSan/LSan pass; actual13-reference reader map and three rejecting
+      mutations pass. Static674->647packets,138VGPR/50688LDS/0scratch unchanged.
+      Logical251658240B/chunk of F32 publication is not measured DRAM or speed.
+      No model route/default or precision change.
+      - [ ] Complete independent numerical GPU/poison/output/FP64 and actual
+        graph/image qualification, balanced timings, then useful shared model
+        caller/observer fallbacks and canonical PP2048/TG128 acceptance.
+      [Preparation](validation/qwen-hc-down-half-only-preparation-2026-10-25.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
       in registers; odd streams keep LDS. Seven focused CPU tests pass including

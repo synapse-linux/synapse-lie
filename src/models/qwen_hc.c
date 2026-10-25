@@ -194,3 +194,13 @@ bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *r,
    r->max_half_cols>=r->hc_dim&&
    lie_qwen_hc_projection_route_make(r,&route)&&route.fused_raw_projection;
 }
+
+bool lie_qwen_hc_down_half_only_eligible(const lie_qwen_hc_projection_request *r,
+ bool ordinary_prefill,lie_qwen_hc_epilogue_kind consumer,
+ bool activated_f32_observed) {
+ return !activated_f32_observed&&
+   lie_qwen_hc_down_chain_eligible(r,ordinary_prefill)&&
+   (consumer==LIE_QWEN_HC_EPILOGUE_RAW_Q8||
+    consumer==LIE_QWEN_HC_EPILOGUE_RAW_F16||
+    consumer==LIE_QWEN_HC_EPILOGUE_DEFERRED);
+}

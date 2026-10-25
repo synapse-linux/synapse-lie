@@ -1754,3 +1754,8 @@ now covers48unprofiled core jobs. It retains a positive6K prefill result but
 mixed other contexts, so the larger shared capacity remains private OFF.
 Prefill and ordinary decode are evaluated independently; accepted HC remains
 prefill-only with its native decode fallback.
+
+The private [HC publication experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-HALF-ONLY-PREPARATION.md)
+has CPU/source/ISA evidence only. It preserves original arithmetic and the
+existing half output while omitting unobserved F32 stores. GPU correctness,
+timings and model admission remain pending; the normal product is unchanged.

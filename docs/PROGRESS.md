@@ -28920,3 +28920,17 @@ Strong c03e61c340a48a0e49cfe32b4e186c6acba006bd012c742830719a2e68a6367f;
 release0f7e1023d01d7c60db54f1ade06a9bf1f71ec5de42110baec5ef69c0298a2ff1.
 Leases=[]/owner-waived-five-fds; no waived-lock or port claim. No remaining
 job/waiter/reservation/future grant. [All pairs, preparation costs and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-COMPONENT.md).
+
+## 2026-10-25 — R367 private HC F32 publication omission prepared
+
+Source/CPU/ISA preparation closes for one P05 mechanism: retain original
+HC-down/SiLU F32 arithmetic and RN half publication, omit only the redundant
+F32 store when the resolved consumer reads half and no observer needs F32.
+Four focused CTests pass with ASan/UBSan/LSan;327775 policy cases per mode,
+eight resolved consumer states and13-reference actual selected reader map.
+Both original numerical functions/ABI/resources and host exports remain exact.
+Candidate static674->647packets,138VGPR/50688LDS/0scratch; no performance claim.
+Initial linker and consumer-slicer failures remain. Full GPU numerical/poison/
+FP64, actual graph/image, balanced timing and shared model caller gates remain.
+The selected normal R361 product is unchanged; no GPU run or new family closed.
+[Preparation](development/validation/qwen-hc-down-half-only-preparation-2026-10-25.json).
