@@ -1045,11 +1045,11 @@ The minimum tmux 3.2 is also qualified across 25 existing session fixtures in
 normal and Clang sanitizer shared-core builds; the
 [compatibility audit](docs/development/validation/agent-tmux-minimum-audit-2026-10-25.json)
 retains the diagnostic-fixture failures and corrected owner-loss proof.
-The versioned `0.1.0-alpha.1` full-provider/SDK candidate passes eight original-weight task cases:
+The prepared develop/agent `0.1.0-alpha.1` full-provider/SDK candidate passes eight original-weight task cases:
 two controlled C17 fixtures with individual tools and codemode, through native
 and HTTP backends. Independent replay verifies exact patches, compiler/test
 results, final responses, usage and journals. Codemode uses fewer requests and
-tokens here; wall time varies by backend. These two fixtures do not establish
+tokens here but higher observed wall time in the source8 run. These two fixtures do not establish
 a broad coding or performance ranking. A real-model tmux pilot continues after closing
 the owned terminal and reattaches with the same PID/nonce. Six additional
 TERM=linux PTY scenarios pass normally and with Clang ASan/UBSan. Other SSH
@@ -1064,7 +1064,7 @@ readiness refusal, timeout and withdrawal pass on target Wi-Fi with an external
 observer. The complete installed component archives pass recovery and optional
 runtime checks in the recorded immutable runtime image. The full native archive
 requires ICU77, absent on the unmodified Pop!_OS host. The [alpha1 candidate and support matrix](docs/guides/LIE-AGENT-ALPHA1.md)
-records exact artifacts and acceptance. Only the recorded
+records exact artifacts and the [prepared integration audit](docs/development/validation/agent-alpha1-integration-audit-2026-10-25.json). The final three archives are reproduced locally byte for byte; the actual develop merge still requires owner approval. Only the recorded
 Linux x86_64/gfx1150/image/model combination has original-weight qualification;
 HTTP-only historical archives have a separate native-host scope. See the
 [installation and support limits](packaging/agent/INSTALL.md). No system

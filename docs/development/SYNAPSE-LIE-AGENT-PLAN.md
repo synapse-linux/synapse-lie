@@ -1,7 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Piano di sviluppo e prima distribuzione di lie-agent
 
-## Stato corrente — 25 ottobre, qualificazione source18
+## Stato corrente — 25 ottobre, composizione alpha1 qualificata
+
+La composizione preparata con develop è congelata in source8, albero
+`f7236a64e53f2211b2ff40c9bf22a4534fbe2c51`. Passano tutti gli otto casi
+rigorosi con modello reale, diretti e HTTP, tool singoli e CodeMode, più il
+replay indipendente con otto compilazioni/test C locali. Gli archivi candidati
+e quelli finali passano installazione/recovery; sei scenari PTY Linux passano
+con gli agenti nativo e sanitizer. I tre pacchetti finali sono riprodotti
+localmente byte per byte, mantenendo i binari qualificati.
+
+La policy C opzionale del gateway conserva schemi/descrizioni annidati e
+permessi; la guida richiede di osservare il contenuto prima di costruire patch.
+Le qualifiche mirate dei tre incrementi coprono dieci, tre e due casi, con
+sovrapposizioni, normalmente e con ASan/UBSan; il driver sintetico passa in
+entrambe le modalità. I fallimenti r7/r8/r9 restano conservati, con oracoli e
+limiti invariati. Il servizio è ripristinato, i lease liberi e i modelli invariati.
+
+L'[audit di integrazione](validation/agent-alpha1-integration-audit-2026-10-25.json)
+identifica gli artefatti e le prove riutilizzate per G01–G09. LA11 è completa
+nel perimetro dichiarato; LA12 conserva il pilot privato. Il runtime completo
+richiede l'immagine qualificata: l'host Pop!_OS non ha ICU77. Merge effettivo,
+pubblicazione e installazione di sistema restano transizioni separate, soggette
+alle autorizzazioni della policy. Le precedenti qualifiche source18/source20
+qui sotto restano riferite ai rispettivi artefatti storici.
+
+### Qualifica precedente della prima alpha
 
 La revisione indipendente dell’archivio source18 conferma G02 e G09: otto
 compiti original-weight, due fixture C17 × due strategie × diretto/HTTP,

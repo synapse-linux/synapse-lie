@@ -1,5 +1,69 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 25 — prepared alpha1 integration artifacts qualified
+
+Source8 passes all eight unchanged strict original-weight cases on the exact
+installed native/SDK archives: two C17 fixtures, individual and codemode, native
+and HTTP. Independent replay verifies archive/ELF/source hashes, raw streams,
+usage/timings, exact patches, known journal effects and eight local C17 builds
+and tests. The GPU window retires in891.44seconds with no cleanup failure,
+unchanged model stats, free canonical leases and the named service restored.
+
+Exact candidate and final promoted package consumers pass. Six actual TERM=linux
+PTY cases pass with current native and Clang sanitizer agents. Local offline
+assembly reproduces all three final target archives byte for byte, preserving
+qualified executable hashes. Earlier source20 artifacts and every failed trial
+remain intact; the corrected offline driver failure is also retained.
+
+The [integration audit](development/validation/agent-alpha1-integration-audit-2026-10-25.json)
+and [support matrix](guides/LIE-AGENT-ALPHA1.md) bind G01–G09 acceptance to the
+prepared tree, exact artifacts and bounded support scope. The full archive is
+qualified inside the pinned runtime image; host Pop!_OS lacks ICU77. CodeMode
+uses fewer requests/tokens but higher observed wall time in these two fixtures;
+no broad coding, cost or inference-throughput gain is claimed. Runtime commit
+`18c6cd290761b4fa5d1edb407cfe02f4578f74a8` and prepared tree
+`f7236a64e53f2211b2ff40c9bf22a4534fbe2c51` are frozen; these final acceptance
+pages are a documentation-only delta. Actual develop merge awaits owner
+approval under workspace policy. No tag, push, publication or system install.
+
+
+## October 25 — prepared integration and codemode catalog correction
+
+The prepared develop/agent composition is frozen as source8, tree
+`f7236a64e53f2211b2ff40c9bf22a4534fbe2c51`, with feature runtime commit
+`18c6cd290761b4fa5d1edb407cfe02f4578f74a8`. No branch merge has occurred.
+The unchanged core delta has 19 distinct normal cases and a clean 19-case
+Clang sanitizer suite. Optional `root_tools=codemode` is enforced by C before
+effects and after hook rewrites; its ten focused cases pass normally and under
+ASan/UBSan. The default mixed catalog and complete nested native/TS/MCP registry
+remain available.
+
+Original-weight r7 failed the strict strategy oracle because a successful C
+task used mixed roots. R8 enforces the selected root but reaches the unchanged
+180-second case deadline: all four C effects complete, while guessed native
+`ok/value` wrappers cause extra model requests. Sole-root metadata had hidden
+the native result descriptions. The gateway now preserves the complete nested
+schemas/descriptions as budgeted metadata, including the existing direct JSON
+result contracts. Three affected product cases and the synthetic C/QuickJS
+task driver pass freshly in normal and Clang sanitizer builds. Execution,
+results, real task prompts/oracles, request limits and deadlines are unchanged.
+
+R9 passes all four native cases and two HTTP cases. The next HTTP codemode
+case eventually produces the correct patch/compiler/test and agent exit0, but
+the strict journal oracle rejects a guessed unmatched patch and a repeated
+read. The C unique-match precondition refuses the first patch without mutation.
+Gateway guidance now explains that reads inside generated code happen at
+runtime: return the observed content first or derive edits from it, checking
+unique old_text before dispatch. Two affected CLI/native cases and both synthetic
+task suites pass normally and under Clang ASan/UBSan; the strict task/oracles
+and all limits remain unchanged.
+
+All three failed windows retain their raw evidence, restore the named service,
+release canonical leases and preserve model stat witnesses. The independently
+compared 33 GPU sections and dedicated numerical objects are unchanged.
+Source8 original-weight native/HTTP qualification subsequently passes above; the earlier
+source20 private candidate remains a separate qualified historical artifact.
+
 
 ## October 25 — alpha1 exact artifacts qualified, publication pending
 
