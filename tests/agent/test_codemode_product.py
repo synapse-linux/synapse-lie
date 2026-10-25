@@ -163,6 +163,8 @@ export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compi
             assert len(product.requests) == 2 and len(product.case.calls()) == 1
             assert {'read_file',plugin_alias,mcp_echo,'codemode'} <= {
                 tool['function']['name'] for tool in product.requests[0]['tools']}
+            nested_contracts = [tool['function'] for tool in product.requests[0]['tools']
+                                if tool['function']['name'] != 'codemode']
             product.run('--session',identifier,profiles=False)
             assert len(product.requests) == 3 and len(product.case.calls()) == 1
             assert len(product.rows(identifier)[0]) == 4
@@ -179,6 +181,13 @@ export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compi
                 identifier = product.session(product.run('--prompt','Use the selected root tool projection'))
                 exposed = {tool['function']['name'] for tool in product.requests[0]['tools']}
                 assert (exposed == {'codemode'}) == (selection == 'codemode'), exposed
+                if selection == 'codemode':
+                    description = product.requests[0]['tools'][0]['function']['description']
+                    metadata = json.loads(description.split('Nested tool contracts (metadata, not additional root tools):\n',1)[1])
+                    assert metadata == nested_contracts
+                    native_docs = {tool['name']:tool['description'] for tool in metadata}
+                    assert 'No ok flag' in native_docs['apply_patch']
+                    assert 'exit_code===0' in native_docs['run_command']
                 rows,edges,_ = product.rows(identifier)
                 assert len(rows) == 4 and len(edges) == 3 and all(row[1] == 'completed' for row in rows)
                 assert {row[2]['name'] for row in rows[1:]} == {'read_file',plugin_alias,mcp_echo}

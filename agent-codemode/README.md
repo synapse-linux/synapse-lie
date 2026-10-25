@@ -89,6 +89,10 @@ catalog through the same C authorization and effect graph. Direct root calls
 outside this selection are refused before preparation or execution. Omitting
 the field, or selecting `"root_tools": "all"`, exposes the mixed catalog. The
 profile hash includes this selection; changing it requires a new invocation.
+The sole gateway description preserves every nested tool's full argument schema
+and description, including native result fields. Nested calls return each tool's
+own JSON; the outer codemode `ok/value` envelope does not wrap native results.
+This explicit catalog still contributes to the normal context budget.
 
 Pass its absolute path with `lie-agent new --codemode /absolute/codemode.json`
 or `lie-agent run --codemode /absolute/codemode.json`, together with the selected

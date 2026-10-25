@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "registry.h"
+#include <stdlib.h>
 #include <string.h>
 bool la_registry_ready(const la_registry *r) {
   return la_extensions_ready(r->extensions) && la_mcp_registry_ready(r->mcp) && la_codemode_ready(r->codemode);
@@ -25,7 +26,36 @@ int la_registry_root_validate(void *opaque, const char *name, json_object *args,
 json_object *la_registry_root_catalog(la_registry *r, la_error *e) {
   json_object *all = la_registry_catalog(r,e);
   if (!all || !la_codemode_root_only(r->codemode)) return all;
-  json_object_put(all); return la_codemode_catalog(r->codemode,e);
+  json_object *roots = la_codemode_catalog(r->codemode,e), *nested = json_object_new_array();
+  if (!roots || !nested) goto bad;
+  for (size_t i = 0; i < json_object_array_length(all); ++i) {
+    json_object *fn = NULL;
+    json_object_object_get_ex(json_object_array_get_idx(all,i),"function",&fn);
+    if (strcmp(la_string(fn,"name"),"codemode")) json_object_array_add(nested,json_object_get(fn));
+  }
+  json_object *fn = NULL;
+  json_object_object_get_ex(json_object_array_get_idx(roots,0),"function",&fn);
+  const char *description = la_string(fn,"description");
+  static const char note[] = " Nested calls return the called tool's own JSON unchanged. "
+    "The outer codemode ok/value envelope does not wrap nested native results. "
+    "Use each tool's documented result fields and errors. "
+    "Nested tool contracts (metadata, not additional root tools):\n";
+  size_t bytes = 0, prefix = strlen(description)+sizeof(note)-1;
+  const char *wire = json_object_to_json_string_length(nested,JSON_C_TO_STRING_PLAIN,&bytes);
+  if (!wire || prefix > LA_MESSAGE_LIMIT || bytes > LA_MESSAGE_LIMIT-prefix) goto bad;
+  char *text = malloc(prefix+bytes+1);
+  if (!text) goto bad;
+  memcpy(text,description,strlen(description));
+  memcpy(text+strlen(description),note,sizeof(note)-1);
+  memcpy(text+prefix,wire,bytes+1);
+  json_object *documented = json_object_new_string_len(text,(int)(prefix+bytes)); free(text);
+  if (!documented) goto bad;
+  json_object_object_add(fn,"description",documented);
+  json_object_put(nested); json_object_put(all); return roots;
+bad:
+  json_object_put(nested); json_object_put(roots); json_object_put(all);
+  if (!*e->text) la_fail(e,"Cannot project bounded codemode tool documentation");
+  return NULL;
 }
 json_object *la_registry_catalog(la_registry *r, la_error *e) {
   if (!la_registry_ready(r)) { la_fail(e, "Tool registry is unavailable"); return NULL; }

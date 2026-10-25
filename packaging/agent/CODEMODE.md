@@ -39,6 +39,8 @@ The generated profile exposes all root tools. To select codemode as the sole
 model-facing tool, add `"root_tools": "codemode"` to the private `codemode.json`
 before starting a new invocation. Nested SDK calls keep the native, plugin and
 MCP catalog and require their existing C authorizations.
+The gateway description includes their full schemas and descriptions; native
+results keep their direct JSON fields without a generic `ok/value` wrapper.
 
 All package paths in the private profile are canonical absolute paths to that
 version. The distributed archive contains only relative payload roots and no

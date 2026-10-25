@@ -17,7 +17,9 @@ registration, execution and retirement interface. The explicit --codemode profil
 requires schema/node/host/runtime_manifest/timeout_ms and permits the optional
 root_tools string: all (default) or codemode. The latter advertises and accepts
 only codemode at the model root; nested native, plugin and MCP calls retain the
-complete registry and its authorization checks. This selection is covered by
+complete registry and its authorization checks. The gateway description includes
+the complete nested schemas/descriptions as metadata, counted in the context
+budget; native results retain their direct JSON fields. This selection is covered by
 the profile's contract hash. Schema is integer 1,
 timeout is integer 1000..65000 ms, and configuration files use bounded regular
 canonical absolute paths. See the [runtime guide](../../agent-codemode/README.md)
