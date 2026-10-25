@@ -1,3 +1,27 @@
+## 2026-10-26 — R389 actual verified IQ2 BN128 FINE
+
+Run `lie-q2-iq2-feature-wide128-20261026-r389`, plan
+`8bcaae73853d2d38bbecab323dac459354e73903d1ad46e24a7013fa6848024b`.
+Fresh boot/registry/KFD/model/RAM/storage/thermal checks pass before stage.
+Admitted 2026-10-25T23:35:46.347661Z, supervisor 90764/start 37251604.
+Masked preflight, fixture, frozen review and foreground driver exit 0; unchanged
+frozen full-array CPU replay, 35 artifact hashes and external checker pass.
+Released 2026-10-25T23:38:22.581441Z. Strong
+`fb6480ccececd5a45413cee46135d56c4b62d692e309489b142bbd5c1ff1585e`;
+release `a88a1e62e9a131873c4a98c3251af021b74c143b8836fb5e7818aeaeb52040bf`.
+Two independent own PID/start/group scans absent, KFD empty, registry release
+exact, boot/model metadata unchanged. Raw 2,857,707,802-byte GZip remains
+remote/hash-verified/replayed; 34 metadata/image artifacts collected locally.
+Initial metadata SSH timeout at 120 s/exit 1 and partial archive retained; only
+collection retried with 600 s timeout, no GPU workload or frozen checker change.
+
+Leases=[]/owner-waived-five-fds; no lock acquisition/holding/release or
+reacquisition claim. No model inference/hash/mutation, remote build/install/
+tuning, assigned ports/HTTP, foreign cleanup, owned job, waiter, reservation
+or future grant remains. BN128 mixed operator improves 2.585% in 6/6 pairs;
+retain privately for model qualification. BN64 requires fresh separate scope;
+any later GPU window requires fresh live admission. MTP remains paused.
+
 ## 2026-10-25 — R386 actual verified Q8 FINE
 
 `lie-q2-q8-k-parallel-pairs-20261025-r386`, plan

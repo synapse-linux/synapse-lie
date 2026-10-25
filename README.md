@@ -52,8 +52,12 @@ is now CPU/static prepared:128output features per eight-wave CTA, original
 encoded weights and numerical expressions, both token widths without spill.
 The [two mixed-route qualifiers](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-QUALIFIER.md)
 now build with nine CPU CTests/sanitizer and whole-image checks passing.
-Actual numerical and mixed-route performance qualification remains pending;
-normal model selection is unchanged.
+[BN128 mixed-route GPU qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE128-COMPONENT.md)
+now passes 435 complete/reference pairs, 1632 FP64 witnesses, actual graph/module
+checks, all 35 hashes and exact independent CPU replay. Complete 48-operator
+latency falls from 227.435 to 221.556 ms (-2.585%), all six measured pairs favorable.
+Retain BN128 for model qualification; BN64 needs an independent comparison.
+Normal model selection is unchanged; no model PP/TG or quality gain is claimed.
 Normal model defaults and existing native16 use at other shapes are preserved.
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)

@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R389 wider-feature IQ2 BN128 component improves
+
+The complete 48-operator wide-before-tail replay changes only BN128 feature
+ownership from 64 to 128 per eight-wave CTA; BN64 stays native. Latency falls
+from 227.435308 to 221.556152 ms (-2.584979%), all six measured pairs and both order strata
+favorable. Retain for model qualification, without normal-default promotion
+or a model PP/TG claim. No new quantization or activation narrowing occurs.
+
+435 full/reference pairs, 1632 encoded FP64 witnesses, 192 actual nodes/all 2304
+arguments/191 edges, 21 ABI refusals and all three complete loaded images pass.
+35 artifact hashes and the unchanged frozen full-array CPU replay verify.
+Masked preflight/workload/review/driver/final collection/external checks exit 0.
+The first metadata transfer times out after 120 s, exit 1; partial archive is
+preserved and only collection is retried. No GPU/reviewer rerun or alteration.
+Raw 2,857,707,802-byte archive remains hash-verified on .157; 34 metadata/images
+local. Strong fb6480cc/release a88a1e62, released 23:38:22.581441Z October 25;
+two independent owned PID/start/group/KFD scans clear, boot/model unchanged.
+Fixture/review CPU 75.125/83.625 C, below 100 C. Leases=[]/owner-waived-five-fds;
+no lock ownership/release/reacquisition or future-grant claim.
+
+[Every timing sample, numerical scope and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE128-COMPONENT.md).
+Next qualify already-built BN64 independently, then shared C17 prefill/model
+binding for accepted widths and canonical PP2048/TG128 corpus-walk measurement.
+Original F32-to-F16 precision debt and 2300 PP/37 AR remain open; MTP paused.
+
 ## 2026-10-25 UTC — R388 separate-width mixed IQ2 qualifiers built
 
 Both private qualifiers reuse exact R387 numerical objects and change only

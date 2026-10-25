@@ -1,0 +1,2 @@
+candidate_tile_rows,native_features_per_CTA,candidate_features_per_CTA,native_mixed48_ms,candidate_mixed48_ms,latency_delta_percent,favorable_pairs,measured_pairs,AB_delta_percent,BA_delta_percent
+128,64,128,227.43530777783334,221.556151889,-2.5849794151470484,6,6,-2.5510090443762845,-2.6188749973187986
