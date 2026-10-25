@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Gufo contributors; Synapse adaptations.
+// Shared exact R161/R165 two-wave Q8 product/FMA/reduction body.
+// Includer binds only original AoS versus bit-identical planar weight loads.
+#ifndef LIE_QWEN_Q8_K_PLANAR
+#error "Bind LIE_QWEN_Q8_K_PLANAR explicitly to 0 or 1"
+#endif
+
+  constexpr int steps=10,producers=2,local_steps=steps/producers;
+  constexpr int vdr=VDR_Q8_0_Q8_1_MMVQ;
+  static_assert(vdr==2 && QI8_0==8);
+  constexpr int blocks=2560/QK8_0,blocks_per_iter=vdr*32/QI8_0;
+#if LIE_QWEN_Q8_K_PLANAR
+  const auto *row_codes=codes+static_cast<size_t>(blockIdx.x)*blocks*8;
+  const auto *row_scales=scale_bits+static_cast<size_t>(blockIdx.x)*blocks;
+#endif
+  const int lane=threadIdx.x&31,wave=threadIdx.x>>5;
+  const int kqs=vdr*(lane%(QI8_0/vdr));
+  __shared__ float products[steps][32];
+  __shared__ float scales[steps][32];
+  int v[local_steps][vdr],u[local_steps][vdr];
+  half dw[local_steps],dx[local_steps];
+#pragma unroll
+  for(int j=0;j<local_steps;++j){
+    const int step=wave+j*producers;
+    const int kb=lane/(QI8_0/vdr)+step*blocks_per_iter;
+#if LIE_QWEN_Q8_K_PLANAR
+    const auto *w_codes=row_codes+static_cast<uint32_t>(kb)*8U;
+#else
+    const auto* w=weights+blockIdx.x*blocks+kb;
+#endif
+    const auto* x=input+kb;
+#pragma unroll
+    for(int i=0;i<vdr;++i){
+#if LIE_QWEN_Q8_K_PLANAR
+      v[j][i]=w_codes[kqs+i];
+#else
+      v[j][i]=get_int_b2(w->qs,kqs+i);
+#endif
+      u[j][i]=get_int_b4(x->qs,kqs+i);
+    }
+#if LIE_QWEN_Q8_K_PLANAR
+    dw[j]=__ushort_as_half(row_scales[static_cast<uint32_t>(kb)]);
+#else
+    dw[j]=w->d;
+#endif
+    dx[j]=__low2half(x->ds);
+  }
+#pragma unroll
+  for(int j=0;j<local_steps;++j){
+    int dot=0;
+#pragma unroll
+    for(int i=0;i<vdr;++i)dot=ggml_hip_dp4a(v[j][i],u[j][i],dot);
+    const int step=wave+j*producers;
+    products[step][lane]=Q8Materialize(__half2float(dw[j])*static_cast<float>(dot));
+    scales[step][lane]=__half2float(dx[j]);
+  }
+  __syncthreads();
+  if(wave==0){
+    float sum=0.0f;
+#pragma unroll
+    for(int step=0;step<steps;++step)
+      sum=Q8Materialize(__builtin_fmaf(products[step][lane],scales[step][lane],sum));
+    sum=native_q8::warp_reduce_sum<32>(sum);
+    if(lane==0)output[blockIdx.x]=sum;
+  }

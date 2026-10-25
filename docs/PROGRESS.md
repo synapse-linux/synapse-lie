@@ -28850,3 +28850,26 @@ waiver, no remaining job/waiter/reservation/future grant. The stale local
 CURRENT.json pointer through R272 is corrected to the verified R335 selected
 normal/R337latest release; historical records remain, not a new code result.
 [All timing pairs and proof](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE-PARTITION-RESULT.md).
+
+
+## 2026-10-25 — R364 current two-wave Q8 planar preparation, not yet qualified
+
+R363 identifies48current ordinary-AR input calls at8.800645ms. One private
+lossless code/scale-plane instance now shares the exact original two-wave
+products/FMA/reduction body. Both focused C17 tests pass normal and ASan/UBSan/
+LSan:92bad bindings,1280word owners and65536CPUscale patterns each. Actual
+selected image and96native device bodies/ABI/resources plus12public host
+entries remain exact; exactly one private function is added. No model caller,
+mirror allocation or normal numerical/default change.
+
+The ISA audit corrects the initial assumption: native already emits64-bit
+code loads. Initial245/218packet address forms remain; the prepared row-base
+instance uses207versus175native packets,36VGPRboth,SGPR11to15,2560LDS and
+zero private/scratch. Alignment/coalescing is a hypothesis, not a speed claim.
+The48proposed mirrors cost2038824960additional bytes and must pay for packing
+and residency. GPU full pack/output/FP64, changed graphs including actual
+timing argument/bank/dependency checks, loaded images and rotating-matrix
+operator qualification are next. Useful results alone may reach the shared
+ordinary-AR model caller. Native prefill/MTP stay; broader P01/P05 and targets
+remain open. GPU-masked CPU build peaks77.000/84.500/79.375C; no .157 run.
+[Preparation and exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-PREPARATION.md).

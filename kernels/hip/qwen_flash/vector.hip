@@ -187,44 +187,9 @@ void mul_mat_vec_q8_fixed_k(const void* __restrict__ weights,
 __launch_bounds__(64, 1) static __global__
 void mul_mat_vec_q8_k_cooperative(const block_q8_0* __restrict__ weights,
     const block_q8_1* __restrict__ input,float* __restrict__ output) {
-  constexpr int steps=10,producers=2,local_steps=steps/producers;
-  constexpr int vdr=VDR_Q8_0_Q8_1_MMVQ;
-  static_assert(vdr==2 && QI8_0==8);
-  constexpr int blocks=2560/QK8_0,blocks_per_iter=vdr*32/QI8_0;
-  const int lane=threadIdx.x&31,wave=threadIdx.x>>5;
-  const int kqs=vdr*(lane%(QI8_0/vdr));
-  __shared__ float products[steps][32];
-  __shared__ float scales[steps][32];
-  int v[local_steps][vdr],u[local_steps][vdr];
-  half dw[local_steps],dx[local_steps];
-#pragma unroll
-  for(int j=0;j<local_steps;++j){
-    const int step=wave+j*producers;
-    const int kb=lane/(QI8_0/vdr)+step*blocks_per_iter;
-    const auto* w=weights+blockIdx.x*blocks+kb;
-    const auto* x=input+kb;
-#pragma unroll
-    for(int i=0;i<vdr;++i){v[j][i]=get_int_b2(w->qs,kqs+i);u[j][i]=get_int_b4(x->qs,kqs+i);}
-    dw[j]=w->d;dx[j]=__low2half(x->ds);
-  }
-#pragma unroll
-  for(int j=0;j<local_steps;++j){
-    int dot=0;
-#pragma unroll
-    for(int i=0;i<vdr;++i)dot=ggml_hip_dp4a(v[j][i],u[j][i],dot);
-    const int step=wave+j*producers;
-    products[step][lane]=Q8Materialize(__half2float(dw[j])*static_cast<float>(dot));
-    scales[step][lane]=__half2float(dx[j]);
-  }
-  __syncthreads();
-  if(wave==0){
-    float sum=0.0f;
-#pragma unroll
-    for(int step=0;step<steps;++step)
-      sum=Q8Materialize(__builtin_fmaf(products[step][lane],scales[step][lane],sum));
-    sum=native_q8::warp_reduce_sum<32>(sum);
-    if(lane==0)output[blockIdx.x]=sum;
-  }
+#define LIE_QWEN_Q8_K_PLANAR 0
+#include "q8_k_cooperative_body.inc"
+#undef LIE_QWEN_Q8_K_PLANAR
 }
 #endif
 

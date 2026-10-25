@@ -195,6 +195,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   exact two-wave input consumer, retaining all arithmetic and charging mirror
   preparation/residency. No variant or family admission follows attribution.
   [Current attribution](validation/qwen-current-normal-stage-costs-2026-10-25.json).
+  - [x] R364private current two-wave Q8 input planar preparation: shared original
+    arithmetic,92 C17refusals/1280word owners/65536CPUscale patterns per normal/
+    ASan/UBSan/LSan test. Actual selected vector image and all96native device
+    bodies/ABI/resources plus12host entries exact; one private entry added.
+    Native code already emits64-bit code loads. Final planar instance has207
+    versus175static packets,36VGPRunchanged,SGPR11->15,2560LDS/0scratch;
+    earlier245/218packet address forms remain. No GPU result/default claim.
+  - [ ] Qualify full GPU packing/output/FP64/changed-input and actual timing
+    graph/image contracts, then rotating-matrix operator timing and separately
+    priced packing. Prospective48tensor mirrors add2038824960B. Only a useful
+    qualified result may reach the shared ordinary-AR lifetime/caller and
+    PP2048/TG128 gate. Native prefill/MTP stay; broader P01remains open.
+    [Preparation](validation/qwen-q8-input-planar-preparation-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.
   Exact11cases/22arrays/44FP64/threegraphs and21hashes/CPUreplay/external pass;

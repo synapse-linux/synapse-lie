@@ -34,7 +34,8 @@ int lie_hip_qwen_q8_vector_lookahead(const void *weights,const void *input,
 int lie_hip_qwen_q8_vector_fixed_k(const void *weights,const void *input,
     float *output,const lie_qwen_dense_request *,void *stream);
 #endif
-/* Diagnostic K cooperation, exact product/FMA/reduction order; no model route. */
+/* Qualified singleton AR input route, exact product/FMA/reduction order.
+ * The shared caller supplies ordinary non-MTP semantics and native fallbacks. */
 #if (defined(LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) && LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) || \
     (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)
 int lie_hip_qwen_q8_vector_k_cooperative(const void *weights,const void *input,
