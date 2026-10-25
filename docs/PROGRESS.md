@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — Obsolete build and evidence archives removed
+
+Owner-requested cleanup removes 279 generated archives (11,700,196,353 file
+bytes): redundant transport copies, three previously retired build archives
+and three superseded incomplete transfers. Complete extracted payloads are
+SHA256-checked before removal; 14,761 retained files pass the final identity
+check. Benchmark results, failure/exit records and current qualification
+payloads remain. Observed available disk space rises from 3.76 GB to 21.37 GB;
+concurrent activity and Btrfs accounting prevent attributing that entire
+difference to this cleanup. No other worktree, model or GPU is modified.
+
+The local `build/` directory was already empty before cleanup, including the
+historical approximately1570 PP executable and local R361/R370 products.
+Their preexisting absence is recorded, not attributed to these removals.
+Recover/rebuild and hash-verify the required binaries and link dependencies
+before freezing/admitting R371; no R371 GPU work has started. Accepted source,
+algorithms and recorded performance results are unchanged.
+[Cleanup inventory and preservation checks](development/validation/qwen-obsolete-build-evidence-cleanup-2026-10-25.json).
+
 ## 2026-10-25 — R363 current R361normal stage attribution
 
 CPU-only replay of hash-bound R362PP2048/TG1traces classifies every dispatch
