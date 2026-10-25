@@ -549,7 +549,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         first pair127positive, second122negative. No independent-repeat or
         uniform gain claim;128K-0.882% remains.
         [Complete envelope](validation/qwen-hc-register-even-model256k-2026-10-25.json).
-      - [ ] Normal default delivery and actual launch/model/AR qualification.
+      - [x] Normal default delivery and actual launch/model PP/AR measurement.
         - [x] R334 normal shared bench/server build: C17 overflow-safe context
           eligibility/override helpers shared with IQ2; full2K..256K range,
           existing phase/shape/borrowed-span/sticky guards, native fallbacks.
@@ -559,10 +559,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           retained; no timing-neutrality claim. Default compiled ON, not yet
           admitted by an actual normal GPU launch. No fitted128K cutoff.
           [Normal build](validation/qwen-hc-register-even-normal-build-2026-10-25.json).
-        - [ ] R335 actual automatic launch with no HC override, original-model
-          IDs/HSA, complete8K warmup/ABBA PP/TG, frozen review/replay/closure.
-        Broader P05 remains open; normal runtime delivery is unverified until
-        this gate, separately from R332's private full256K measurements.
+        - [x] R335 actual automatic launch with no HC override:46selected HC
+          prefill calls, no AR replacements,26exact original-model frontiers/
+          native IDs/images,148hashes/frozen review/exact replay/external closure.
+          PP+0.341..0.501%,8/8pairs; full2K..256K predicate stays as R332.
+          [Normal delivery](validation/qwen-hc-register-even-normal8k-2026-10-25.json).
+        - [ ] Investigate R335's small negative ordinary-AR guard: means
+          -0.136..-0.219%,7/8pairs negative, despite native dispatch. Its warmup
+          and diagnostic signs differ; R331/R332 mixed signs remain. No causal
+          or zero-overhead claim. Retain this in P05, not a fitted cutoff or
+          separate untracked roadmap. The exact useful prefill default stays.
+        Broader P05 remains open, including this guard and live observability.
     - [ ] Broader HC plan observability and projection/writeback scope; current
       typed HC handoff/static fingerprint and traces do not extend the live
       dense-only observer to every HC operator. Long-context/C2–C8/HTTP and

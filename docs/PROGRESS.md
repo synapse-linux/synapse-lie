@@ -28198,3 +28198,35 @@ canonical8K warmup/ABBA PP2048/TG128 gate. No GPU work, delivery admission or
 new performance result is claimed in this preparation. Larger P05 and target
 work remains; no new algorithm, MTP optimization or deployment.
 [Normal preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL.md).
+
+
+## 2026-10-25 — R335 actual normal HC delivery; signed AR guard retained
+
+The R334 normal shared bench/server default now passes its fresh original-model
+GPU gate without any HC environment override. All46 new HC prefill calls are
+observed, no new HC in ordinary decode, and every other prefill/decode dispatch
+count/grid stays exact. All26 native output vectors/physical prefixes and loaded
+HSA images agree. Two full8K warmups plus four ABBA walks retain all24 unprofiled
+points; separate diagnostic profiles never become throughput samples. All148
+hashes, frozen independent review, identical CPU replay and external closure pass.
+
+PP control/normal at2/4/6/8K is1662.733/1671.058,1562.815/1570.474,
+1538.372/1546.072,1522.928/1528.118tok/s(+0.341..0.501%),8/8pairs favorable.
+The useful exact ordinary-prefill default is retained in the full R332
+2K..256K envelope, with native other-phase fallbacks and no fitted context
+cutoff. Actual diagnostic HC83.0->76.6ms, per-kernel delta ledger exact.
+AR means27.751/27.713,27.786/27.725,27.778/27.728,27.778/27.740 retain
+-0.136..-0.219%;7/8measured pairs negative. This is an unresolved guard,
+not a demonstrated causal CPU penalty or zero-cost claim from native dispatch.
+Warmup/profile signs differ and R331/R332 mixed observations remain. P05 tracks
+the guard explicitly; no AR gain or whole-phase/target completion is claimed.
+
+Fresh role-aware attribution classifies every dispatch. Current selected SSM
+input projection/convolution154.465ms/36calls and scaled-Q2down152.040ms/48calls
+are the two largest individual prefill kernels; prior negative SSM/Q2 instances
+are not a permanent algorithm veto. No bandwidth/occupancy ceiling is inferred.
+Strong a891bde63c326b860e417d2c641f5297fcc0cf872a896634d7f5635c374c8823;
+release2566179506cd2f288ed9ed752a7d7355c94f2e8bdbb26c7f1cb7afc945586bcc.
+External two owned scans/KFD are empty, metadata unchanged, registry matches.
+Leases=[], original-FD waiver, no remaining job/reservation/future grant.
+MTP optimization stays paused. [All samples and complete signed result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md).

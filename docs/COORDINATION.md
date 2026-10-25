@@ -12495,3 +12495,45 @@ Complete uniform/skew operator means+0.297%/+0.159% latency, with order
 interaction, so the exact private instance gains no normal model selector.
 No R333 job/waiter/reservation remains. Future admission needs a fresh plan
 against this release and all live gates; broader P03 stays open.
+
+
+## October25 — R335 shared normal HC delivery scope frozen
+
+Frozen `lie-q2-hc-register-even-normal8k-20261025-r335`, plan SHA256
+`3f24ce06d2bdec54111f6827c9034d3e301ccc0bd7b5976258ca5b51a2ad2284`,
+source103450d62, against latest R333 stronga2588923/release594136a6.
+R334 shared C17 selector/build and all1238 native GPU bodies/ABI/resources
+plus exact R325 HC numerical body pass. Thirteen normal/sanitizer CTests,
+2,537,825 actual-policy comparisons,20 overrides and48 frozen command/launch/
+image/archive refusals pass. Both stage binaries pass masked preflight locally.
+One native versus normal-auto comparison: two separate diagnostic2K/TG1
+profiles prove46HC replacements and unchanged other prefill/decode launches,
+then two full8K warmups and four ABBA walks. PP2048/chunk2048/TG128/C1AR,
+capacity262273/YaRN2/RAM0/liveOFF/SSD0/noMTP; no HC environment override in
+any case. All26 original-model frontiers/native IDs/images retained; profiling
+is not throughput. No new mathematical kernel or full256K rerun. Bound240s
+per case/2400s whole,CPU100C. Standing owner-waived-five-fds: leases=[], no
+waived-lock ownership/release/reacquisition claim. Fresh boot/registry/KFD/
+model/source/memory/thermal gates before stage, owned groups/frozen independent
+review/strong closure/release/two external scans and exact CPU replay mandatory.
+No remote build/install/tuning/cleanup/model hash/mutation or future grant.
+Frozen scope is not admission; actual admission.json establishes START.
+
+
+### R335 verified START and FINE — October25
+
+Actual admission2026-10-25T02:03:17.016021+00:00, supervisor70915/start29495745,
+both masked preflights0. All eight frozen commands/final independent review0;
+26original-model frontiers and native output/HSA checks,148hashes and exact
+masked CPU replay pass. Strong SHA256
+`a891bde63c326b860e417d2c641f5297fcc0cf872a896634d7f5635c374c8823`;
+release SHA256
+`2566179506cd2f288ed9ed752a7d7355c94f2e8bdbb26c7f1cb7afc945586bcc`.
+Release2026-10-25T02:07:24.603236+00:00. Independent external two scans find
+all owned PID/start/groups absent, KFD empty, ports free, boot/model/source
+metadata/inventory unchanged and registry tail exactly this release. No server
+or HTTP inference claim. Standing owner-waived-five-fds:leases=[], no waived
+lock acquisition/holding/release/reacquisition claim. No R335 job/waiter/
+reservation/future grant remains. Exact PPdefault retained, while the small
+negative ordinary-AR timing guard remains explicitly open in P05. Any later
+window needs its own frozen plan against this receipt and fresh live gates.
