@@ -2100,6 +2100,26 @@ contributions, events and hooks. Runtime and transport remain under evaluation;
 no runner, SDK, plugin compatibility or performance result is implemented by
 this documentation update.
 
+## October22 — shared tool constraints qualified; .156 r10 operational
+
+Feature branch feature/tool-constrained-decoding starts from develop@b8af328a0.
+Optional non-strict tools now request syntax constraints; strict schema policy
+is separate. Native C17 schema/composition/vocabulary/request-state binding is
+connected to CUDA BF16 masking before GPU sampling, including mixed cohorts and
+forced-token refusal. Nine focused ASan/UBSan CTests pass, including HTTP and
+the opt-in capability preserving legacy optional tools on unbound providers.
+Production units compile with the actual CUDA SDK. Full1161-value GPU masking,
+sampling and pending-transfer abort pass, as do four original-Qwen-Q2 tool
+turns (optional/required/strict/thinking), with independently parsed arguments.
+Literal native closing tags inside parameters are handled without premature
+stream closure; focused core/HTTP sanitizer tests pass. The .156 r10 server is
+operational: exact binary, lease, original-model HTTP/raw witnesses and real Pi
+thinking/read/edit/read pass. Existing numerical objects, cache identity v4,
+256K/chunk2048 and80GiB SSD quota are preserved. No cache cleanup or throughput
+claim; HIP GPU qualification is handed to its owner after develop integration.
+[Implementation and remaining gates](development/TOOL-CONSTRAINED-DECODING.md).
+
+
 ## October 22 — offline Gemma4 and Qwen3.6 recipes retained on develop
 
 The offline conversion wrappers and guides are imported from
