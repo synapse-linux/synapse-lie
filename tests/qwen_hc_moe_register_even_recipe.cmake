@@ -14,20 +14,28 @@ set(LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE ON)
 set(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC OFF)
 lie_variant_files(ON ON parent parent_changed)
 string(JSON native_code GET "${parent_changed}" "${executor}")
-if(native_code MATCHES "LIE_DIAG_HC_REGISTER_EVEN|lie_hip_qwen_hc_moe_register_even")
-  message(FATAL_ERROR "Normal source acquired unqualified HC model delivery")
+string(FIND "${native_code}" "LIE_QWEN_HC_REGISTER_EVEN_ENABLED" admitted_default)
+if(admitted_default LESS 0)
+  message(FATAL_ERROR "Normal optimized source lost the target-scoped HC caller")
 endif()
 set(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC ON)
 lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
+if(NOT code STREQUAL native_code)
+  message(FATAL_ERROR "Diagnostic flag created a second HC source owner")
+endif()
 foreach(fragment "bool Executor::ForwardBody(Session& session,"
+    "LIE_QWEN_HC_REGISTER_EVEN_ENABLED"
     "LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC"
     "std::getenv(\"LIE_DIAG_HC_REGISTER_EVEN\")"
-    "return p && std::strcmp(p,\"1\")==0;"
+    "constexpr bool qualified_default = true;"
+    "constexpr bool qualified_default = false;"
+    "lie_qwen_hc_moe_register_even_enabled(qualified_default,"
     "lie_qwen_hc_moe_register_even_shape(&b)"
     "register_even_scope && register_even_enabled"
     "!session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX"
-    "session.VisionLayout().PrefixLength()==0);"
+    "session.VisionLayout().PrefixLength()==0 &&"
+    "lie_qwen_hc_moe_register_even_context_allowed(start_pos,n,session.max_context_)"
     "? lie_hip_qwen_hc_moe_register_even(&b,c.rms_eps,stream_)"
     ": lie_hip_qwen_hc_moe_next_inject(&b,c.rms_eps,stream_)"
     "if (enqueued) {"
@@ -75,10 +83,12 @@ endif()
 file(READ "${REPOSITORY}/cmake/gufo-runtime/CMakeLists.txt" runtime)
 foreach(fragment "option(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC"
     "delivery model comparison\" OFF)"
+    "LIE_QWEN_HC_REGISTER_EVEN_ENABLED=$<AND:$<BOOL:"
+    "LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL \"gfx1151\""
     "HC register-even model qualification requires optimized gfx1151")
   string(FIND "${runtime}" "${fragment}" at)
   if(at LESS 0)
     message(FATAL_ERROR "Private HC build isolation lost ${fragment}")
   endif()
 endforeach()
-message(STATUS "HC shared ordinary-prefill private delivery, native defaults, binding and sticky enqueue PASS; NOT-INFERENCE")
+message(STATUS "HC shared ordinary-prefill target/context delivery, native fallbacks, binding and sticky enqueue PASS; NOT-INFERENCE")

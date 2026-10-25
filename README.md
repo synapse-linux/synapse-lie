@@ -205,6 +205,13 @@ but increases5.211%at128K. These are synthetic operator measurements, not
 model tokens/s. Favorable contexts are retained; a qualified shared selector
 and actual-model comparison remain pending. The normal product is unchanged.
 
+The [HC register-even normal delivery build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL.md)
+now shares C17 context/override eligibility with IQ2 and one bench/server
+executor. Thirteen focused CTests, sanitizer checks and actual-policy
+comparisons pass; prior GPU bodies and the qualified numerical body are exact.
+Actual normal-default GPU launch and matched PP/TG remain pending; this build
+record is not another throughput result or complete HC-observer claim.
+
 The [full128K HC view confirmation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-128K.md)
 passes512jobs,83hashes, independent replay and external closure. The complete
 HC target improves at all64depths (−9.761%aggregate GPU latency), with exact

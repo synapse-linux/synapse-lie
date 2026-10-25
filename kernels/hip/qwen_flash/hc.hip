@@ -4,7 +4,8 @@
 #include "lie/hip_qwen_activations.h"
 #include "lie/hip_qwen_q8_stage.h"
 #include "hc_deferred.hpp"
-#if defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC
+#if (defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED) || \
+    (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
 #include "hc_moe_register_even.hpp"
 #endif
 using namespace lie::qwen_hip::hc;
@@ -446,7 +447,8 @@ extern "C" bool lie_hip_qwen_hc_moe_next_inject(
   return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeHalfNextInjectKernel);
 }
 
-#if defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC
+#if (defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED) || \
+    (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
 extern "C" bool lie_hip_qwen_hc_moe_register_even(
     const lie_qwen_hc_moe_next_binding *b, float eps, void *stream_handle) {
   if (!lie_qwen_hc_moe_register_even_shape(b)) return false;

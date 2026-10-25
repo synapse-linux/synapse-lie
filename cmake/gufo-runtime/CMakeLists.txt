@@ -187,7 +187,8 @@ option(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
   "Build the internal original-product Q8 K-cooperation comparison" OFF)
 option(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC
   "Build the private R325 HC normalized-row delivery model comparison" OFF)
-if(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
+if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
+    LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "HC register-even model qualification requires optimized gfx1151")
   endif()
@@ -195,7 +196,8 @@ if(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
     "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
     "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-    "LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC=1")
+    "LIE_QWEN_HC_REGISTER_EVEN_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
+    "LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC=$<BOOL:${LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC}>")
 endif()
 # R197/R199/R200 qualify the deferred MoE-to-next-injection handoff only
 # for gfx1151 ordinary2048-row prefill. The shared owner enforces the row,

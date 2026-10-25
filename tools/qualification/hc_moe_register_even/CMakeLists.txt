@@ -33,11 +33,15 @@ add_test(NAME hc_original_review COMMAND "${Python3_EXECUTABLE}"
 add_test(NAME hc_register_even_ISA_parser COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_LIST_DIR}/../test-amdgpu-function-isa.py")
 foreach(mode IN ITEMS normal sanitized)
-  foreach(kind IN ITEMS map binding model_policy)
+  foreach(kind IN ITEMS map binding model_policy iq2_scope)
     if(kind STREQUAL "map")
       set(test_source ../test-hc-moe-register-even-map.c)
     elseif(kind STREQUAL "model_policy")
       set(test_source "${LIE_ROOT}/tests/test_qwen_hc_moe_register_even.c")
+    elseif(kind STREQUAL "iq2_scope")
+      set(test_source "${LIE_ROOT}/tests/test_qwen_iq2_commit.c"
+        "${LIE_ROOT}/src/models/qwen_iq2_commit.c"
+        "${LIE_ROOT}/src/models/qwen_routed.c")
     else()
       set(test_source ../test-hc-moe-next-binding.c)
     endif()
@@ -58,3 +62,8 @@ add_test(NAME hc_register_even_model_recipe COMMAND "${CMAKE_COMMAND}"
   -DOUTPUT_HEADER=${CMAKE_CURRENT_BINARY_DIR}/model-executor.hpp
   -P "${LIE_ROOT}/tests/qwen_hc_moe_register_even_recipe.cmake")
 set_tests_properties(hc_register_even_model_recipe PROPERTIES TIMEOUT 180)
+add_test(NAME hc_register_even_iq2_recipe COMMAND "${CMAKE_COMMAND}"
+  -DREPOSITORY=${LIE_ROOT}
+  -DHC_MOE_SIGNATURE=native
+  -P "${LIE_ROOT}/tests/qwen_iq2_commit_recipe.cmake")
+set_tests_properties(hc_register_even_iq2_recipe PROPERTIES TIMEOUT 180)

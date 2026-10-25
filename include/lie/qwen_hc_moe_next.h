@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "lie/kernel_plan.h"
 
 /* Borrowed device spans. Shape and alias validation precedes every enqueue.
  * The wider envelope is for numerical qualification; the model selector is
@@ -45,7 +46,7 @@ static inline bool lie_qwen_hc_moe_next_rows(uint32_t rows, bool ordinary_prefil
                                             bool adjacent, bool steering) {
   return rows == 2048 && ordinary_prefill && adjacent && !steering;
 }
-/* Additional private model envelope for R325 delivery. This shape predicate
+/* Exact R325/R332 model envelope. This shape predicate
  * is not a borrowed-span validator or GPU admission. The caller keeps the
  * existing ordinary-prefill/adjacent/no-steering/no-MTP phase contract, and
  * the numerical entry validates every span before enqueueing. */
@@ -53,5 +54,17 @@ static inline bool lie_qwen_hc_moe_register_even_shape(
     const lie_qwen_hc_moe_next_binding *b) {
   return b && b->rows == 2048 && b->hidden == 2560 && b->streams == 4 &&
          b->used == 10 && b->parts == 3 && b->gate_stride == 513;
+}
+static inline bool lie_qwen_hc_moe_register_even_enabled(
+    bool qualified_default, const char *override) {
+  return lie_kernel_variant_enabled(qualified_default, override);
+}
+/* R332's complete 2K..256K physical-frontier envelope; not a fitted cutoff.
+ * The caller separately supplies ordinary-prefill/no-MTP/no-steering semantics.
+ * Context eligibility never substitutes for the borrowed-span validation. */
+static inline bool lie_qwen_hc_moe_register_even_context_allowed(
+    uint32_t prefix, uint32_t rows, uint32_t capacity) {
+  const lie_kernel_context_scope scope = {2048, 262144};
+  return rows == 2048 && lie_kernel_context_allowed(&scope, prefix, rows, capacity);
 }
 #endif

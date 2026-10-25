@@ -28174,3 +28174,27 @@ R333 strongly closes/releases and two external scans find owned PID/start/
 groups absent, KFD empty and model/boot unchanged; no port-probe claim.
 Leases=[] under the standing original-FD waiver, no remaining job/waiter/
 reservation or future grant. [All numerical/timing evidence and signs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-HALF-FRAGMENT.md).
+
+
+## 2026-10-25 — R334 normal HC delivery built; GPU gate pending
+
+The shared bench/server executor now compiles automatic ordinary-PP2048 HC
+register-even selection only on optimized gfx1151, with the complete R332
+physical2K..256K envelope and native phase/shape/context fallbacks. C17 owns
+one context/override helper shared with IQ2; the existing numerical body,
+borrowed spans, adjacent handoff and sticky enqueue contract are preserved.
+All13 focused CTests pass including ASan/UBSan/LSan. A differential harness
+links actual retained/new policy objects:2,537,825 contexts and20 overrides
+agree. Six function bodies and all seven layouts match; the79-byte context
+wrapper differs, so no CPU timing neutrality is claimed. Initial strict-byte
+refusal and corrected local compiler-argv failure remain as evidence.
+
+Both clients and the captured bench have identical GPU images, all1238
+pre-existing bodies/ABI/resources exact and the added HC body R325-exact.
+Only four objects change; all other archive members, including original row
+I/O, are preserved. Static selection/fingerprint is recorded, not a complete
+live HC observer. R335 still needs actual normal launch/IDs/images and the
+canonical8K warmup/ABBA PP2048/TG128 gate. No GPU work, delivery admission or
+new performance result is claimed in this preparation. Larger P05 and target
+work remains; no new algorithm, MTP optimization or deployment.
+[Normal preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL.md).

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_iq2_commit.h"
 bool lie_qwen_iq2_commit_enabled(bool qualified_default, const char *override) {
-    return override ? override[0] == '1' && override[1] == '\0' : qualified_default;
+    return lie_kernel_variant_enabled(qualified_default, override);
 }
 static bool shape(const lie_qwen_routed_request *r, lie_qwen_routed_plan *p,
                   uint32_t tile_rows) {
@@ -23,11 +23,7 @@ bool lie_qwen_iq2_narrow_commit_select(const lie_qwen_iq2_commit_request *r) {
 bool lie_qwen_iq2_commit_context_allowed(
     const lie_qwen_iq2_commit_context_scope *s, uint32_t prefix,
     uint32_t rows, uint32_t capacity) {
-    if (!s || !s->minimum_tokens || s->minimum_tokens > s->maximum_tokens ||
-        !rows || !capacity || prefix > capacity || rows > capacity - prefix)
-        return false;
-    const uint32_t frontier = prefix + rows;
-    return frontier >= s->minimum_tokens && frontier <= s->maximum_tokens;
+    return lie_kernel_context_allowed(s, prefix, rows, capacity);
 }
 static bool plan_width(const lie_qwen_routed_request *r,
                        const lie_qwen_routed_bindings *b,

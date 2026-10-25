@@ -7,6 +7,8 @@
 #include <stdio.h>
 #include <string.h>
 int main(void) {
+    _Static_assert(sizeof(lie_qwen_iq2_commit_context_scope)==2*sizeof(uint32_t),
+                   "IQ2 context scope layout remains unchanged");
     assert(lie_qwen_iq2_commit_enabled(true,NULL));
     assert(!lie_qwen_iq2_commit_enabled(false,NULL));
     for (unsigned target=0;target<2;++target) {

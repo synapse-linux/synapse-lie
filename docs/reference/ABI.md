@@ -4703,3 +4703,13 @@ in the shared preparation owner. Unscoped public submission remains native;
 no public ABI changes. Both private clients are statically linked,while actual
 GPU/performance selection and normal admission remain unqualified.
 [Contract and remaining binding](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-REQUEST-RETENTION.md).
+
+
+## Shared kernel eligibility helpers — R334
+
+`lie_kernel_context_scope` and static inline overflow-safe context/override
+helpers are shared by HC and the existing IQ2 policy. Kernel-plan ABI remains2;
+no plan-entry/info layout, existing IQ2 external signature or borrowed GPU-span
+contract changes. IQ2's existing context-scope type aliases the same two uint32
+fields. Normal/sanitized boundary tests and actual old/new object differential
+checks pass. This is selector reuse, not a complete live HC plan observer.

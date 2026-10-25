@@ -7,6 +7,27 @@
 #include <stdio.h>
 
 int main(void) {
+  assert(lie_qwen_hc_moe_register_even_enabled(true,NULL));
+  assert(!lie_qwen_hc_moe_register_even_enabled(false,NULL));
+  for(unsigned d=0;d<2;++d) {
+    assert(lie_qwen_hc_moe_register_even_enabled(d,"1"));
+    const char *invalid[]={"","0","true","01","10"," 1","1 ","off"};
+    for(unsigned i=0;i<sizeof(invalid)/sizeof(invalid[0]);++i)
+      assert(!lie_qwen_hc_moe_register_even_enabled(d,invalid[i]));
+  }
+  for(uint32_t prefix=0;prefix<262144;prefix+=2048)
+    assert(lie_qwen_hc_moe_register_even_context_allowed(prefix,2048,262273));
+  assert(lie_qwen_hc_moe_register_even_context_allowed(260096,2048,262144));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(260096,2048,262143));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(260097,2048,262273));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(262144,2048,264192));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(UINT32_MAX,2048,UINT32_MAX));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(UINT32_MAX-1024,2048,UINT32_MAX));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(2048,2048,0));
+  assert(!lie_qwen_hc_moe_register_even_context_allowed(8192,2048,4096));
+  const uint32_t rows[]={0,1,2,4,8,16,128,2047,2049,4096};
+  for(unsigned i=0;i<sizeof(rows)/sizeof(rows[0]);++i)
+    assert(!lie_qwen_hc_moe_register_even_context_allowed(8192,rows[i],262273));
   lie_qwen_hc_moe_next_binding b={.rows=2048,.hidden=2560,.streams=4,
                                 .used=10,.parts=3,.gate_stride=513};
   assert(lie_qwen_hc_moe_register_even_shape(&b));
@@ -33,5 +54,5 @@ int main(void) {
   b.buffer[LIE_QWEN_HMN_NEXT].data=(char*)b.buffer[LIE_QWEN_HMN_INJECT].data+16;
   assert(lie_qwen_hc_moe_register_even_shape(&b));
   assert(!lie_qwen_hc_moe_next_plan(&b)); /* Partial overlap never enqueues. */
-  puts("HC private model shape and borrowed-binding isolation pass; no GPU work");
+  puts("HC model context/shape and borrowed-binding isolation pass; no GPU work");
 }

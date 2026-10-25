@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_IQ2_COMMIT_H
 #define LIE_QWEN_IQ2_COMMIT_H
 #include "lie/qwen_routed.h"
+#include "lie/kernel_plan.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -21,9 +22,7 @@ bool lie_qwen_iq2_commit_select(const lie_qwen_iq2_commit_request *);
 bool lie_qwen_iq2_narrow_commit_select(const lie_qwen_iq2_commit_request *);
 /* Inclusive physical frontier after this chunk, including restored prefix.
  * Eligibility only: this structure never establishes measured admission. */
-typedef struct {
-    uint32_t minimum_tokens, maximum_tokens;
-} lie_qwen_iq2_commit_context_scope;
+typedef lie_kernel_context_scope lie_qwen_iq2_commit_context_scope;
 bool lie_qwen_iq2_commit_context_allowed(
     const lie_qwen_iq2_commit_context_scope *, uint32_t prefix_tokens,
     uint32_t chunk_tokens, uint32_t context_capacity);

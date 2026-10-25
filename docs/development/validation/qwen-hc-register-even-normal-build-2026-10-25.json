@@ -1,0 +1,111 @@
+{
+  "schema": "synapse-lie.hc-register-even-normal-build.v1",
+  "passed": true,
+  "state": "CPU-qualified-normal-shared-build-GPU-delivery-pending",
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "default_compiled_ON": true,
+  "delivery_admitted": false,
+  "normal_IQ2_wide_ON": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r334-hc-register-even-normal",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-bench",
+      "sha256": "513acbd31eba4e5aef44da094ca16210137ec1855369f4b17fd1e74b4e02146f"
+    },
+    "server": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-server",
+      "sha256": "853da691696d229200cfcc1fa22cacccf9f15ec6125579d6a6f6ab38b1d8f4fa"
+    },
+    "captured": {
+      "path": "build/q2-hc-register-even-normal-r334/synapse-lie-bench-captured",
+      "sha256": "d00465dc0838a4cc42a113ff89a9c9483e692cea8b64c793cb0b1a81b96d77ed"
+    }
+  },
+  "hip_fatbin_sha256": "a2b56bb530c954250b8c111013c99086ea0a54aa7fbe52d9a5b91f8fb0d9d956",
+  "identical_bench_server_and_captured_device_bodies": true,
+  "all_1238_prior_GPU_functions_body_ABI_resources_exact": true,
+  "R325_numerical_body_exact": true,
+  "ordinary_HC_21_functions_exact": true,
+  "relocated_fixture_11_functions_exact": true,
+  "source_sha256": {
+    "include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "include/lie/qwen_hc_moe_next.h": "5032110fea86b238c7e5070caa645fa6a4fa3a9d428f6821c20b5a486b42095a",
+    "include/lie/qwen_iq2_commit.h": "5126a77f526208c2125c703052f6748ec4bfc41b187f050bda34010a6f563a1b",
+    "src/models/qwen_iq2_commit.c": "e10d23fdbb2c1795df75267da8035c1279d0baea49dbc435558a1063494ed481",
+    "include/lie/hip_qwen_hc.h": "e640d773a91879b4cd575379bf21e4cc47191045699a47380ef8ce8073c25ace",
+    "kernels/hip/qwen_flash/hc.hip": "99d8f54a4362c6c9fd4a3867e886b343de7f6efea9e728cd5af0ad0344f02b24",
+    "kernels/hip/qwen_flash/hc_moe_register_even.hpp": "5b3503ef2ecf2545d1808d00a8c554ea929ebfccb54e0ff0340374623d6a8a09",
+    "kernels/hip/qwen_flash/hc_moe_register_even_map.h": "0e36ceb05cab3eae4851d6862375d3602a8c077d50809cb0d4ea9402451bb9c6",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "1642b162e73dfe8fcf8963a7fa354aeafbb8dccd65ea679734ddfd9fd7b87eeb",
+    "tests/test_qwen_hc_moe_register_even.c": "948939c4a735628fa59e1dd7d473bc5e98604eadab4fc0972fb92dc21c01c798",
+    "tests/test_qwen_iq2_commit.c": "26a38554d6a47be3bc3f5038a920fef0eb90939ef4e2eb86bcebd33a9fbd1fb7",
+    "tests/qwen_hc_moe_register_even_recipe.cmake": "3e6b0e4f561e15a008d0edc206bfcfbd598f6fe565d86bd6add557d09256eedd",
+    "cmake/provider/Source.cmake": "54eaa4c1a78800766f66106c5825727bcf41eb8220775341db70886a0f0fa132",
+    "cmake/gufo-runtime/CMakeLists.txt": "2970e2a801b7c06ffd3a41eb29fa7e6e16a0d9ab9cce5d57cbbf566352678b64",
+    "cmake/qwen-matrix.cmake": "f0e8d99a94939ef6718f6651dae6a9ca054a8fcce67288a91b7da075adaf4406",
+    "adapters/gufo-state/qwen-hc-moe-register-even-candidate-edits.json": "f068f9918c76d1028db7af28ed7f276c83ae3c24ae980d0470b30e903d74a8c4",
+    "tools/qualification/hc_moe_register_even/CMakeLists.txt": "20766402a8bb7b0fcf708ba868ffb0dca2f34fcfe6b70fe886bb40f5e4145a0c"
+  },
+  "focused_CTests": 13,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "C17_differential": {
+    "passed": true,
+    "context_checks": 2537825,
+    "override_checks": 20,
+    "GPU_used": false,
+    "ABI_version": 2,
+    "all_function_layouts_identical": true,
+    "six_function_bodies_identical": true,
+    "context_function_bytes_identical": false,
+    "context_function_size": 79,
+    "retained_raw_layout_mismatch": true,
+    "scope": "Existing C17 context expression is extracted once; compiler allocates registers differently in the 79-byte context wrapper. All seven function layouts and six other bodies are exact. Differential results cover both actual compiled policy objects; no timing neutrality claim.",
+    "old_object_sha256": "74b4104c11dbe4643e64aaf5f62bf48453670e21fe050ec74902061042cfef46",
+    "new_object_sha256": "5122f6669c5ec5f3daa20eac0b83a8ac7225ac1ea4fc8d510187e647df79ec1e"
+  },
+  "static_selection": {
+    "role": "HC MoE normalized row and next injection",
+    "phase": "ordinary-prefill",
+    "target": "gfx1151",
+    "rows": 2048,
+    "hidden": 2560,
+    "streams": 4,
+    "used": 10,
+    "parts": 3,
+    "router_stride": 513,
+    "minimum_context": 2048,
+    "maximum_context": 262144,
+    "selected_variant": "hc.moe.register-even",
+    "fallback_reason": "native on unqualified phase/target/shape/context; invalid borrowed spans refuse before enqueue",
+    "requested": true,
+    "compiled": true,
+    "launch_verified": false,
+    "numerical_body_sha256": "5b3503ef2ecf2545d1808d00a8c554ea929ebfccb54e0ff0340374623d6a8a09",
+    "selector_sha256": "5032110fea86b238c7e5070caa645fa6a4fa3a9d428f6821c20b5a486b42095a"
+  },
+  "static_fingerprint_sha256": "a54dab3024e78557972f4947b1ca597b8fefdbff98dae87b0b7a8c8889f1f1b9",
+  "shared_plan_ABI_unchanged": 2,
+  "live_HC_observer_complete": false,
+  "native_fallback_outside_qualified_envelope": true,
+  "context_cutoffs_fitted_to_samples": false,
+  "numerical_algorithm_changed": false,
+  "records": {
+    "build-receipt.json": "b30721c8386cc1a1f33576df67f538d918c7b160267091a35b8eef8ea49f9872",
+    "CPU-checks.json": "810275115b817dfba1997352aa1a92d5648c8d5a0280dfcf339a46116348739c",
+    "loaded-module-audit.json": "4c53f17e7bbbb4f14624ba9e6a5a7b8722ea1a55464b2e08e98ac6e53d7f846c",
+    "C17-policy-neutrality.json": "8518ef767affb5d89906e0e321bd6d29042967538137236d299a4bda126f635c",
+    "static-selection.json": "402546e542115d7569ceb420f3dcd9addc821ddec8415a88f26de2c6682b6413"
+  },
+  "retained_pre_GPU_failures": [
+    "Auto-review timeout before process creation; initial-permission-timeout.json",
+    "Relocated-probe compiler argv construction: two input sources, exit1; normal four objects already compiled, corrected continuation uses the retained successful objects. No GPU work.",
+    "Initial strict C17 object text equality fails for the 79-byte context wrapper; same layouts, six exact other bodies, 2,537,825 differential inputs and 20 exact override comparisons pass. No CPU timing-neutrality claim."
+  ],
+  "qualification_pending": "R335 fresh native/normal-auto profiles plus complete8K warmup and ABBA; separate full256K unchanged-body evidence remains R332",
+  "future_grant": false
+}

@@ -550,10 +550,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         uniform gain claim;128K-0.882% remains.
         [Complete envelope](validation/qwen-hc-register-even-model256k-2026-10-25.json).
       - [ ] Normal default delivery and actual launch/model/AR qualification.
-        Preserve the useful component/small mean; add the explicit supported
-        context predicate to the existing phase/shape/borrowed-span/sticky
-        enqueue guards. No fitted cutoff around the128K loss. HC remains
-        private OFF until this delivery gate; broader P05 stays open.
+        - [x] R334 normal shared bench/server build: C17 overflow-safe context
+          eligibility/override helpers shared with IQ2; full2K..256K range,
+          existing phase/shape/borrowed-span/sticky guards, native fallbacks.
+          Thirteen CTests including ASan/UBSan/LSan and2,537,825 actual-policy
+          comparisons pass; all1238 prior GPU functions and R325 body exact.
+          Initial compiler-script failure and nonidentical79-byte CPU wrapper
+          retained; no timing-neutrality claim. Default compiled ON, not yet
+          admitted by an actual normal GPU launch. No fitted128K cutoff.
+          [Normal build](validation/qwen-hc-register-even-normal-build-2026-10-25.json).
+        - [ ] R335 actual automatic launch with no HC override, original-model
+          IDs/HSA, complete8K warmup/ABBA PP/TG, frozen review/replay/closure.
+        Broader P05 remains open; normal runtime delivery is unverified until
+        this gate, separately from R332's private full256K measurements.
     - [ ] Broader HC plan observability and projection/writeback scope; current
       typed HC handoff/static fingerprint and traces do not extend the live
       dense-only observer to every HC operator. Long-context/C2–C8/HTTP and
