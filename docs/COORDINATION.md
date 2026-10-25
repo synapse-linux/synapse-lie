@@ -1,3 +1,19 @@
+
+## 2026-10-25 — R369 HC half-only publication component frozen
+
+One synthetic gfx1151 complete-operator comparison, plan
+`f8dd7696488a4f6fa847e1b871b8ec6cc3862ddd15a36670e76aff3211eaf477`: two native/private entries in the same exact full module,
+15cases/60full typed records/216encodedFP64witnesses, three changed-input
+replays, three distinct timing banks, two declared warmups plus12balanced
+measured pairs. Actual diagnostic and timed graphs bind eight kernel nodes,
+all80explicit arguments and five dependency edges. Parent activated-F32/RNhalf
+is the reference; the entire candidate F32 allocation must stay untouched.
+No model inference, new precision conversion, build/install/tuning/mutation,
+normal-default change or future grant.900s command/1800s whole/CPU100C.
+R366strong/release/exact replay verified, fresh boot/registry/KFD/model/memory/
+storage gates pass.29rejecting CPU stage/scope controls pass for this exact
+plan. Standing leases=[]/owner-waived-five-fds; no waived-lock claim.
+[Exact frozen scope](development/validation/qwen-hc-down-half-only-component-plan-2026-10-25.json).
 # DS4 / synapse-lie coordination
 
 ## 2026-10-25 — R366 fully released, collected and independently replayed
