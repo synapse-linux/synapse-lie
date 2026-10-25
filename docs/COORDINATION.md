@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R338 local IQ2 preparation only
+
+No R338 GPU window is frozen, admitted or staged. This block uses saved R335
+traces and local GPU-masked builds/CPU sanitizer tests only, nice10/j2 and a
+98C local guard. It neither reserves .157 nor claims current remote freedom.
+Last owned GPU receipt remains the fully closed R337 SSM negative:
+strong `2adf0d2eac3953f34e219364705ec370311cc15cca1a127bf9dfc1b595520825`,
+release `7e9ab9c6052d3acf7bb3f30c109ea07a547079e7a1f439364cba353caabe9b5c`.
+Private BN64/BN128 IQ2 epilogue qualifiers are compiled and statically bound;
+full GPU arrays/images/timing and any normal admission remain pending.
+Future qualification must use a fresh registry/boot/KFD/model/resource gate,
+bounded owned groups, frozen review/replay and independent retirement. The
+standing owner waiver remains leases=[]/owner-waived-five-fds, never a claim
+to acquire, hold, release or reacquire the waived locks. No future grant.
+
 ## 2026-10-24 — R315 direct-original full256K qualification
 
 R314 is fully closed: both CPU commands0,15 saved hashes and independent

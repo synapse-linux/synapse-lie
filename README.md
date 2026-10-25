@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
+over the accepted IQ2 wide path and direct original row reader. The new
+[private IQ2 epilogue preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-PREPARATION.md)
+identifies residual dead-tile LDS/barrier work and passes CPU/static gates.
+It has no GPU numerical/performance result or normal selector yet. The small
+ordinary-AR timing guard from R335 remains open.
+
 The [normal automatic HC view](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-NORMAL.md)
 is admitted for qualified gfx1151 ordinary C1 PP2048. Against the unchanged
 original build, normal PP improves1633.644to1658.307t/s at2K(+1.510%) and

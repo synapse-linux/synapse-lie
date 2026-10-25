@@ -344,6 +344,28 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           Actual48new launches, other dispatches and native outputs/HSA pass.
           [Normal delivery](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-NORMAL8K.md).
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
+    - [ ] R338 separate dead16 IQ2 epilogue liveness candidate; wider P02
+      useful delivery remains open:
+      - [x] Reconcile both saved R335 profiles with the actual C17 mixed map
+        and existing activation/WMMA skips. At least12,332 dead token tiles,
+        246,640 logical CTA barriers and1,010,237,440logical LDS-store bytes
+        remain across48layers; bounds, not counters or a speed claim.
+      - [x] Private BN64/native-commit and BN128/accepted-commit probes skip
+        only CTA-uniform dead epilogues. All43 normal HEAD bodies/metadata
+        remain exact; both linked qualifiers retain all44 bodies and three
+        complete images. Actual selected controls are pinned; preexisting
+        BN64 template/PC-relative table relocation difference is resolved,
+        not silently called byte-identical. Normal archive stays unchanged.
+      - [x] Ten focused CPU CTests including four ASan/UBSan/LSan executions;
+        exhaustive0..8192row store domains, real mixed-map/timing-domain
+        checks, three reviewer groups/22bad graph-count controls pass.
+        Full-array oracle reused; extra registers/no spills are recorded.
+      - [ ] Freeze the independent image/array method, then fresh bounded
+        BN64/BN128 GPU numerical and complete-operator timing qualification.
+      - [ ] For each useful width, shared caller/actual model launch and
+        canonical PP2048/TG128 guards before normal admission. No R338 GPU
+        window or speedup is claimed; R335 small AR guard remains open.
+      [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-PREPARATION.md).
   - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
    81->79dynamic barriers at the selected K10240/BK256; original C17 gate,
     two accumulation chains and F32/half rounding retained. Normal source

@@ -1643,6 +1643,14 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
     float* scratch = base + wave_id * plane;
 #pragma unroll
     for (int j = 0; j < kTokTiles; ++j) {
+#if defined(LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC) && LIE_QWEN_IQ2_LIVE_EPILOGUE_DIAGNOSTIC
+      // Private exact-shape probe only. Bounds and tile descriptors are CTA-
+      // uniform, so every thread skips the same wholly dead 16-token tile.
+      // The final compute-stage barrier and both barriers of every live
+      // epilogue tile remain. No lane in a dead tile has a valid output.
+      if (j >= live_tok_tiles)
+        continue;
+#endif
 #pragma unroll
       for (int l = 0; l < 8; ++l) {
         scratch[sub_lane * stride + 2 * l + half_id] = acc[0][j][l];

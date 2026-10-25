@@ -68,7 +68,25 @@ def timing_check(rows):
   result[str(pattern)]={'native_ms':a,'candidate_ms':b,'latency_delta_pct':100*(b/a-1),'favorable_pairs':sum(x['candidate_ms']<x['native_ms']for x in values[2:]),'samples':values}
  return result
 
-def check(root,expected_sha,*,schema="synapse-lie.iq2-halfwave.v1"):
+def live_epilogue_records(logs,binding):
+ assert set(binding)=={'tile_rows','native_symbol','candidate_symbol'}
+ bn=binding['tile_rows'];assert bn in (64,128)
+ assert all(isinstance(binding[k],str)and binding[k].startswith('_Z')for k in ('native_symbol','candidate_symbol'))
+ assert binding['native_symbol']!=binding['candidate_symbol']
+ records=[x for x in logs if x.get('binding')=='iq2-live-epilogue-graph-v1']
+ assert records==[dict(binding='iq2-live-epilogue-graph-v1',tile_rows=bn,
+  native=binding['native_symbol'],candidate=binding['candidate_symbol'],grid=[10,3,1],threads=256)],'Wrong IQ2 graph function/geometry'
+ distributions=[x for x in logs if 'distribution'in x]
+ if bn==64:
+  expected=[[40]*512,[[0,1,15,33,49,57,57][e%7]for e in range(512)]]
+ else:
+  expected=[[80]*256+[0]*256,[65]*64+[97]*64+[113]*41+[475]+[0]*342]
+ assert distributions==[dict(distribution=6+i,tile_rows=bn,counts=c)for i,c in enumerate(expected)],'Wrong timed IQ2 counts'
+ assert [sum(c)for c in expected]==[20480,15476]
+ assert all(c<=64 if bn==64 else ((c+63)//64)%2==0 for counts in expected for c in counts)
+ return dict(tile_rows=bn,graph_functions_and_grid_exact=True,timed_counts_and_mixed_width_domain_exact=True)
+
+def check(root,expected_sha,*,schema="synapse-lie.iq2-halfwave.v1",live_epilogue=False):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha;p=json.loads(raw)
  assert p['schema']==schema and p['cases']==['fixture']
  assert p['array_encoding']=='iq2-f32-interleaved-ref-v1' and p['performance_assessed']
@@ -76,7 +94,10 @@ def check(root,expected_sha,*,schema="synapse-lie.iq2-halfwave.v1"):
  assert len(grid)==256 and all(isinstance(x,int)and 0<=x<1<<64 and all((x>>(8*j))&255 in [8,25,43]for j in range(8))for x in grid)
  assert json.loads((root/'fixture-exit.json').read_text())['actual_exit_code']==0
  logs=[json.loads(x)for x in(root/'fixture.jsonl').read_text().splitlines()]
- assert len(logs)==50 and logs[-1]==dict(complete=True,cases=30,graph_replays=3,refusals=110,closed=True,archive_closed=True,performance_assessed=True)
+ assert len(logs)==(53 if live_epilogue else 50) and logs[-1]==dict(complete=True,cases=30,graph_replays=3,refusals=110,closed=True,archive_closed=True,performance_assessed=True)
+ if live_epilogue:
+  binding=live_epilogue_records(logs,p['iq2_live_epilogue'])
+  assert schema=='synapse-lie.iq2-live-epilogue%d.v1'%binding['tile_rows']
  cases=[x for x in logs if 'case'in x and not x.get('timing')and not x.get('descriptor')];assert len(cases)==30
  for i,x in enumerate(cases):
   assert (x['case'],x['slots'],x['offset'],x['pattern'],x['values'])==(i,SLOTS[i],18 if i==28 else 16,PATTERNS[i],(SLOTS[i]+13)*M+2*G+2)
@@ -119,7 +140,9 @@ def check(root,expected_sha,*,schema="synapse-lie.iq2-halfwave.v1"):
  # Timing is interpreted only after every complete numerical record passed.
  timing=timing_check([x for x in logs if x.get('timing')])
  for x in arrays:x.pop('witness_cells')
- return dict(cases=30,full_array_pairs=30,unique_archived_full_pairs=14,explicit_exact_full_array_references=16,fp64_witnesses=960,graph_replays=3,refusals=110,complete_compared_bytes_per_arm=logical_bytes,unique_archived_bytes_per_arm=full_bytes,arrays=arrays,timing=timing,guards=True,required_stores=True,complete_zero_input_checked=True,model_inference=False,quality_assessed=False)
+ result=dict(cases=30,full_array_pairs=30,unique_archived_full_pairs=14,explicit_exact_full_array_references=16,fp64_witnesses=960,graph_replays=3,refusals=110,complete_compared_bytes_per_arm=logical_bytes,unique_archived_bytes_per_arm=full_bytes,arrays=arrays,timing=timing,guards=True,required_stores=True,complete_zero_input_checked=True,model_inference=False,quality_assessed=False)
+ if live_epilogue:result['live_epilogue_binding']=binding
+ return result
 
 if __name__=='__main__':
  root=Path(sys.argv[1]);expected=sys.argv[2];out=dict(passed=False,plan_sha256=expected,model_inference=False,quality_assessed=False,performance_assessed=True)

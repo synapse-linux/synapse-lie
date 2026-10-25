@@ -1,5 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — IQ2 dead-tile epilogue preparation, no GPU admission
+
+R338 audits both hash-verified R335 PP2048 traces against the actual C17 mixed
+map and selected IQ2 bodies. Activation stores and WMMA already skip dead16
+tiles; the paired epilogue still scatters their LDS state and visits two CTA
+barriers. The conservative bound across48layers is12,332dead fragments,
+246,640logical CTA barriers and1,010,237,440logical LDS-store bytes. Exact
+expert histograms, physical traffic, occupancy and speedup remain unmeasured.
+
+Private BN64/native-commit and BN128/accepted-commit probes omit only those
+CTA-uniform dead epilogues. No normal selector or arithmetic/precision change.
+All43 normal HEAD bodies/metadata are exact; each linked qualifier contains
+all44 expected device bodies and three exact complete numerical images.
+Actual selected parent objects remain controls. The initial BN64 rebuild
+refusal is resolved to preexisting default-false template suffixes and two
+PC-relative pointers to identical read-only tables; no raw-byte identity or
+CPU/performance-neutrality claim replaces the failure. Initial fixture
+missing-declaration failure is retained and corrected before GPU work.
+
+Ten CPU CTest executions pass, including four ASan/UBSan/LSan with leak
+detection. Exhaustive raw/padded0..8192row domains, the real mixed encoder,
+width-valid timing cohorts and22bad graph/count controls pass. Extra VGPR
+104->107 and142->149/no spills are measured statically, not a speed claim.
+The existing full-array/encoded-FP64 oracle is reused; fresh independent
+image/array GPU qualification, timing and any model admission remain open.
+No GPU stage/job/window is started in this block. R334/R335 normal stays
+selected; the prior small AR guard remains open.
+[Evidence and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-PREPARATION.md).
+
 ## 2026-10-24 — Current-original wide full256K comparison in progress
 
 R323 is frozen and admitted under plan1084dbdc. Same saved R310/R320 binaries,
