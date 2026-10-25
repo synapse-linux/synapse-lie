@@ -6,7 +6,14 @@
   constexpr std::uint32_t kMaxChunks = 10;  // 4 x 2560 / 4 / kThreads
   __shared__ float shared[kStreams][kThreads / 32];
 #if LIE_HC_NEXT_INJECT
+#if defined(LIE_HC_Q8_REGISTER_EVEN_PRIVATE) && LIE_HC_Q8_REGISTER_EVEN_PRIVATE
+  static_assert(kThreads == 256 && kMaxChunks == 10);
+  // Private hidden2560/four-stream instance. Even streams stay with their
+  // original float4 producer; odd streams retain cross-wave LDS publication.
+  __shared__ float norm_row[5120];
+#else
   __shared__ float norm_row[10240];
+#endif
   __shared__ float next_partial[3][kStreams][kThreads / 32];
 #endif
   const std::uint32_t t = blockIdx.x;
@@ -117,7 +124,14 @@
       *reinterpret_cast<float4*>(out) = n;
 #endif
 #if LIE_HC_NEXT_INJECT
+#if defined(LIE_HC_Q8_REGISTER_EVEN_PRIVATE) && LIE_HC_Q8_REGISTER_EVEN_PRIVATE
+      if (s & 1u)
+        *reinterpret_cast<float4*>(norm_row + lie_hmn_odd_offset(s, e % hidden)) = n;
+      else
+        v[c] = n;
+#else
       *reinterpret_cast<float4*>(norm_row + e) = n;
+#endif
 #endif
       __half* half = norm_half + (static_cast<std::size_t>(t) * hc_dim) + e;
       *reinterpret_cast<__half2*>(half) = __floats2half2_rn(n.x, n.y);
@@ -136,10 +150,19 @@
         float dot = 0.0F;
         if (i < hidden) {
           const float* weights = next_w + o * hc_dim;
+#if defined(LIE_HC_Q8_REGISTER_EVEN_PRIVATE) && LIE_HC_Q8_REGISTER_EVEN_PRIVATE
+          const float4 v0 = v[lie_hmn_even_chunk(0, part)];
+          const float4 v1 = *reinterpret_cast<const float4*>(
+              norm_row + lie_hmn_odd_offset(1, i));
+          const float4 v2 = v[lie_hmn_even_chunk(2, part)];
+          const float4 v3 = *reinterpret_cast<const float4*>(
+              norm_row + lie_hmn_odd_offset(3, i));
+#else
           const float4 v0 = *reinterpret_cast<const float4*>(norm_row + i);
           const float4 v1 = *reinterpret_cast<const float4*>(norm_row + hidden + i);
           const float4 v2 = *reinterpret_cast<const float4*>(norm_row + 2 * hidden + i);
           const float4 v3 = *reinterpret_cast<const float4*>(norm_row + 3 * hidden + i);
+#endif
           const float4 q0 = *reinterpret_cast<const float4*>(weights + i);
           const float4 q1 = *reinterpret_cast<const float4*>(weights + hidden + i);
           const float4 q2 = *reinterpret_cast<const float4*>(weights + 2 * hidden + i);

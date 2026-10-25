@@ -620,6 +620,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       All26jobs/83hashes, exact CPU replay and external closure pass. Normal
      46fused/0native-inject/1native-final-combine launches; decode unchanged.
       [Delivery](validation/qwen-hc-moe-next-product-delivery-2026-10-21.json).
+    - [ ] P05 current Q8 normalized-view producer register delivery; R350
+      is a separate instance from the already delivered MoE producer below:
+      - [x] Retained current-parent48call cost62.584/62.665ms, actual caller/
+        dtype/shape, shared numerical body and existing integer permutation.
+      - [x] Private object and normal recompile preserve all22native HC
+        function bodies/ABI/resources. LDS41472->20992,VGPR73unchanged,zero
+        scratch,three barriers; packets2609->2704. Four focused C17 normal/
+        ASan-UBSan-LSan checks, five ISA parser tests/three identity refusals
+        pass. Normal R334binaries and frozen R349sources remain unchanged.
+      - [ ] Complete selected-view/private producer-down-mixer qualifier,
+        actual half-arena/injection aliases, full GPU arrays/state/scales,
+        FP64 witnesses, changed-input graph/image checks and exact replay.
+      - [ ] Paired complete-chain timing/retirement; only if useful, actual
+        shared model binding/launch and canonical PP2048/TG128 ordinary-AR
+        guards before any default. No GPU admission or speed claim yet.
+      [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
       in registers; odd streams keep LDS. Seven focused CPU tests pass including

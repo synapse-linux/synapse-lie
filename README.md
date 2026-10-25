@@ -30,6 +30,13 @@ unchanged numerical objects and verified external retirement. Full local
 archive/replay remains pending a resumable transfer; normal R334 and the
 existing paired-wave OFF decision stay unchanged. No new throughput is claimed.
 
+The [private HC Q8 producer preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-PREPARATION.md)
+reuses the existing normalized-row register/LDS permutation in a different
+current-parent producer. All22native HC bodies/ABI/resources remain exact;
+four C17 normal/sanitizer checks and static refusal/parser checks pass.
+The new entry is private. GPU numerics, complete-chain timing and model
+qualification remain pending; no performance gain or default is claimed.
+
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new
 [private IQ2 epilogue experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-RESULT.md)

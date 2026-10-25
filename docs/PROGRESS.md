@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R350 private HC Q8 register delivery prepared
+
+Current R335profiles price48normalized-view producer calls at62.584/62.665ms.
+One private instance shares the existing numerical body and R325integer
+permutation: normalized even streams stay in producer registers, odd streams
+retain LDS. All three CTA barriers and F32/F16/dot/reduction order remain.
+Native22function bodies/ABI/resources are exact in both recompilation and the
+private object. LDS41472->20992bytes,VGPR73unchanged,zero scratch; instruction
+packets2609->2704. No speed or occupancy claim follows.
+
+Four C17 normal/ASan-UBSan-LSan checks cover the full permutation and actual
+borrowed-span owner,184malformed spans per mode, ten wrong mappings and tails;
+five ISA parser tests/three identity refusals pass. Local build peak81Cunder98C,
+GPU masked. Normal R334binaries and all frozen R349sources stay unchanged.
+Full GPU arrays/FP64/graphs, complete-chain timing/replay and later model
+admission remain open; no GPU plan is frozen or admitted for this instance.
+[Exact scope and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-PREPARATION.md).
+
 ## 2026-10-25 — R349 GPU/remote gates pass; full local evidence recovery pending
 
 Both component commands and frozen remote independent review exit0. All51
