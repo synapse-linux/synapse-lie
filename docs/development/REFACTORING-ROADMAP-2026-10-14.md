@@ -778,6 +778,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       mutations pass. Static674->647packets,138VGPR/50688LDS/0scratch unchanged.
       Logical251658240B/chunk of F32 publication is not measured DRAM or speed.
       No model route/default or precision change.
+      - [x] R368 complete qualifier built and CPU method checked: seven
+        focused CTests with ASan/UBSan/LSan;8097row ABI geometries/34refusals
+        per mode,219reader defect controls and full60-record CPU archive.
+        Both linked numerical images exact to R367;17legacy host functions
+        and original full-publication oracle stay exact. Three actual graphs,
+        eight nodes/all80explicit arguments/five edges/three timing banks
+        are required; GPU correctness and timings remain pending.
+        [Qualifier](validation/qwen-hc-down-half-only-qualifier-2026-10-25.json).
       - [ ] Complete independent numerical GPU/poison/output/FP64 and actual
         graph/image qualification, balanced timings, then useful shared model
         caller/observer fallbacks and canonical PP2048/TG128 acceptance.

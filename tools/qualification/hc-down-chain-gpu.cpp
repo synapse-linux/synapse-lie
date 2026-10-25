@@ -2,6 +2,9 @@
 // Fixed F16 HC operands; exact parent comparison, not model inference.
 #include "lie/hip_qwen_matrix.h"
 #include "lie/hip_qwen_activations.h"
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+#include "hc-down-half-only-probe.h"
+#endif
 #if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
 #include "hc-down-tile-probe.h"
 #endif
@@ -33,6 +36,9 @@ struct Owned {
   if(stream&&hipStreamDestroy(stream)!=hipSuccess)ok=false;
   for(auto p:buffers)if(hipFree(p)!=hipSuccess)ok=false;return ok;}
 };
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+#include "hc-down-half-only-graph.hpp"
+#endif
 static uint32_t rng(uint32_t&x){x^=x<<13;x^=x>>17;x^=x<<5;return x;}
 template<class T>static void put(T*d,const std::vector<T>&v){check(hipMemcpy(d,v.data(),v.size()*sizeof(T),hipMemcpyHostToDevice));}
 template<class T>static std::vector<T>get(const T*d,size_t n){std::vector<T>v(n);check(hipMemcpy(v.data(),d,n*sizeof(T),hipMemcpyDeviceToHost));return v;}
@@ -43,7 +49,12 @@ static void record(gzFile f,unsigned id,unsigned n,unsigned kind,unsigned ref,
     const std::vector<uint16_t>&w,const std::vector<uint16_t>&x,
     const std::vector<float>&a,const std::vector<float>&b,
     const std::vector<uint16_t>&ah,const std::vector<uint16_t>&bh){
- uint64_t h[8]={id,n,kind,ref,kind==2?0:w.size(),kind==2?0:x.size(),a.size(),1};bytes(f,h,sizeof(h));
+ #if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+ constexpr unsigned flags=2;
+#else
+ constexpr unsigned flags=1;
+#endif
+ uint64_t h[8]={id,n,kind,ref,kind==2?0:w.size(),kind==2?0:x.size(),a.size(),flags};bytes(f,h,sizeof(h));
  if(kind!=2){bytes(f,w.data(),w.size()*2);bytes(f,x.data(),x.size()*2);}
  bytes(f,a.data(),a.size()*4);bytes(f,b.data(),b.size()*4);
  bytes(f,ah.data(),ah.size()*2);bytes(f,bh.data(),bh.size()*2);
@@ -51,7 +62,9 @@ static void record(gzFile f,unsigned id,unsigned n,unsigned kind,unsigned ref,
 static bool equal(const std::vector<float>&a,const std::vector<float>&b){return a.size()==b.size()&&!std::memcmp(a.data(),b.data(),a.size()*4);}
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
-#if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-half-only\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
+#elif defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-tile32x64\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
 #elif defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-stage128\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
@@ -69,7 +82,12 @@ int main(int argc,char**argv){
  try{
   hipDeviceProp_t device{};check(hipGetDeviceProperties(&device,0));
   require(!std::strncmp(device.gcnArchName,"gfx1151",7)&&device.warpSize==32,"Unexpected target");
-  bytes(archive,"LIEHCX01",8);check(hipStreamCreateWithFlags(&own.stream,hipStreamNonBlocking));
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+  bytes(archive,"LIEHCH01",8);
+#else
+  bytes(archive,"LIEHCX01",8);
+#endif
+  check(hipStreamCreateWithFlags(&own.stream,hipStreamNonBlocking));
   auto*w=own.take<uint16_t>(size_t(M)*K+2*G);auto*x=own.take<uint16_t>(size_t(MaxN)*K+2*G);
   auto*a=own.take<float>(size_t(MaxN)*M+2*G);auto*b=own.take<float>(size_t(MaxN)*M+2*G);
   auto*ah=own.take<uint16_t>(size_t(MaxN)*M+2*G);auto*bh=own.take<uint16_t>(size_t(MaxN)*M+2*G);
@@ -86,7 +104,10 @@ int main(int argc,char**argv){
      size_t(n)*K*2,size_t(n)*M*4,size_t(n)*M*2,n,M,K,4};
   };
   auto run=[&](const uint16_t*ww,const uint16_t*xx,float*yy,uint16_t*hh,unsigned n,bool fused){
-#if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+   auto b=binding(ww,xx,yy,hh,n);
+   require(fused?lie_qualify_hc_down_half_only(&b,own.stream):lie_hip_qwen_hc_down_silu_half(&b,own.stream),"Half-only comparison refused");
+#elif defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
    auto b=binding(ww,xx,yy,hh,n);
    require(fused ? lie_qualify_hc_down_tile32x64(&b,own.stream)
                  : lie_hip_qwen_hc_down_silu_half(&b,own.stream),
@@ -118,7 +139,11 @@ int main(int argc,char**argv){
    auto hav=get(ah,blank_half.size()),hbv=get(bh,blank_half.size());
    // Preserve the complete failing case too, before any exactness assertion.
    record(archive,records++,n,0,0,hw,hx,av,bv,hav,hbv);
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+   require(equal(bv,blank),"Half-only candidate wrote activated F32");
+#else
    require(equal(av,bv),"Complete parent/candidate F32 arrays differ");
+#endif
    if(hav!=hbv)for(size_t i=0,shown=0;i<hav.size()&&shown<8;++i)if(hav[i]!=hbv[i]){
      std::fprintf(stderr,"Half difference index=%zu parent=0x%04x candidate=0x%04x\n",i,unsigned(hav[i]),unsigned(hbv[i]));++shown;
    }
@@ -134,13 +159,16 @@ int main(int argc,char**argv){
   prepare(2048,0,salt++);hipGraph_t g=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));launch(2048);
   check(hipStreamEndCapture(own.stream,&g));own.graphs.push_back(g);
   size_t nodes_count=0;check(hipGraphGetNodes(g,nullptr,&nodes_count));
-#if (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC)
+#if (defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) || (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC)
   constexpr unsigned parent_kernels=1;
 #else
   constexpr unsigned parent_kernels=3;
 #endif
   require(nodes_count==parent_kernels+1,"Wrong complete comparison graph");
   std::vector<hipGraphNode_t> nodes(nodes_count);check(hipGraphGetNodes(g,nodes.data(),&nodes_count));
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+  hc_half_graph_check(g,own.stream,"changed",{binding(w+G,x+G,a+G,ah+G,2048),binding(w+G,x+G,b+G,bh+G,2048)});
+#else
   unsigned projections=0,elementwise=0;void* functions[2]{};
 #if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
   unsigned native_grid=0,candidate_grid=0;
@@ -158,6 +186,7 @@ int main(int argc,char**argv){
   for(auto node:nodes){hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));require(type==hipGraphNodeTypeKernel,"Nonkernel node");hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(node,&p));require(p.blockDim.x==256&&p.blockDim.y==1&&p.blockDim.z==1,"Wrong block");if(p.gridDim.x==5&&p.gridDim.y==64&&p.gridDim.z==1){require(projections<2,"Extra projection");functions[projections++]=p.func;}else{require(p.gridDim.x==2560&&p.gridDim.y==1&&p.gridDim.z==1,"Wrong elementwise grid");++elementwise;}}
 #endif
   require(projections==2&&elementwise==parent_kernels-1&&functions[0]!=functions[1],"Wrong chain entries");
+#endif
   std::printf("{\"dispatch_graph\":true,\"parent_kernels\":%u,\"candidate_kernels\":1,\"distinct_projection_functions\":2}\n",parent_kernels);
   hipGraphExec_t e=nullptr;check(hipGraphInstantiate(&e,g,nullptr,nullptr,0));own.execs.push_back(e);
   for(unsigned replay=0;replay<3;++replay){
@@ -165,7 +194,9 @@ int main(int argc,char**argv){
    poison();check(hipGraphLaunch(e,own.stream));check(hipStreamSynchronize(own.stream));verify(2048,true);++graphs;
   }
   auto refuse=[&](lie_qwen_hc_down_chain_bindings v){
-#if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+   require(!lie_qualify_hc_down_half_only(&v,own.stream),"Invalid half-only binding admitted");
+#elif defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
    require(!lie_qualify_hc_down_tile32x64(&v,own.stream),"Invalid tile binding admitted");
 #elif defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
    require(!lie_qualify_hc_down_stage128(&v,own.stream),"Invalid stage binding admitted");
@@ -193,7 +224,12 @@ int main(int argc,char**argv){
    put(bw[bank],hw);put(bx[bank],hx);put(ba[bank],blank);put(bb[bank],blank);
    bha[bank]=own.take<uint16_t>(blank_half.size());bhb[bank]=own.take<uint16_t>(blank_half.size());put(bha[bank],blank_half);put(bhb[bank],blank_half);
    run(bw[bank]+G,bx[bank]+G,ba[bank]+G,bha[bank]+G,2048,false);run(bw[bank]+G,bx[bank]+G,bb[bank]+G,bhb[bank]+G,2048,true);check(hipStreamSynchronize(own.stream));
-   reference[bank]=get(ba[bank],blank.size());auto out=get(bb[bank],blank.size());require(equal(reference[bank],out),"Timing reference differs");
+   reference[bank]=get(ba[bank],blank.size());auto out=get(bb[bank],blank.size());
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+   require(equal(out,blank),"Half-only timing reference wrote F32");
+#else
+   require(equal(reference[bank],out),"Timing reference differs");
+#endif
    reference_half[bank]=get(bha[bank],blank_half.size());auto hout=get(bhb[bank],blank_half.size());require(hout==reference_half[bank],"Half timing reference differs");
    refids[bank]=records;record(archive,records++,2048,1,bank,hw,hx,reference[bank],out,reference_half[bank],hout);
   }
@@ -201,7 +237,14 @@ int main(int argc,char**argv){
   for(unsigned mode=0;mode<2;++mode){
    hipGraph_t graph=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));
    for(unsigned bank=0;bank<3;++bank)run(bw[bank]+G,bx[bank]+G,(mode?bb[bank]:ba[bank])+G,(mode?bhb[bank]:bha[bank])+G,2048,mode!=0);
-   check(hipStreamEndCapture(own.stream,&graph));own.graphs.push_back(graph);hipGraphExec_t exec=nullptr;check(hipGraphInstantiate(&exec,graph,nullptr,nullptr,0));own.execs.push_back(exec);chain[mode]=exec;
+   check(hipStreamEndCapture(own.stream,&graph));own.graphs.push_back(graph);
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+   std::vector<lie_qwen_hc_down_chain_bindings>bindings;
+   for(unsigned bank=0;bank<3;++bank)bindings.push_back(binding(bw[bank]+G,bx[bank]+G,(mode?bb[bank]:ba[bank])+G,(mode?bhb[bank]:bha[bank])+G,2048));
+   const std::string label="timing-"+std::to_string(mode);
+   hc_half_graph_check(graph,own.stream,label.c_str(),bindings,int(mode));
+#endif
+   hipGraphExec_t exec=nullptr;check(hipGraphInstantiate(&exec,graph,nullptr,nullptr,0));own.execs.push_back(exec);chain[mode]=exec;
   }
   hipEvent_t begin=nullptr,end=nullptr;check(hipEventCreate(&begin));check(hipEventCreate(&end));own.events.push_back(begin);own.events.push_back(end);
   for(unsigned round=0;round<14;++round){float ms[2]{};
@@ -210,7 +253,12 @@ int main(int argc,char**argv){
     check(hipEventRecord(end,own.stream));check(hipEventSynchronize(end));check(hipEventElapsedTime(&ms[mode],begin,end));
    }
    for(unsigned bank=0;bank<3;++bank){auto av=get(ba[bank],blank.size()),bv=get(bb[bank],blank.size());
-    require(equal(reference[bank],av)&&equal(reference[bank],bv),"Timed complete arrays differ");auto hav=get(bha[bank],blank_half.size()),hbv=get(bhb[bank],blank_half.size());require(hav==reference_half[bank]&&hbv==reference_half[bank],"Timed half arrays differ");
+#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+    require(equal(reference[bank],av)&&equal(blank,bv),"Timed parent changed or half-only F32 publication");
+#else
+    require(equal(reference[bank],av)&&equal(reference[bank],bv),"Timed complete arrays differ");
+#endif
+    auto hav=get(bha[bank],blank_half.size()),hbv=get(bhb[bank],blank_half.size());require(hav==reference_half[bank]&&hbv==reference_half[bank],"Timed half arrays differ");
     record(archive,records++,2048,2,refids[bank],{}, {},av,bv,hav,hbv);timed+=4;
    }
    std::printf("{\"timing_round\":%u,\"warmup\":%s,\"first\":%u,\"calls\":48,\"parent_ms\":%.9g,\"fused_ms\":%.9g}\n",round,round<2?"true":"false",round%2,ms[0],ms[1]);

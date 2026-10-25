@@ -95,3 +95,134 @@ def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',pa
  measured=rows[2:];parent=sum(v['parent_ms'] for v in measured)/(12*48);candidate=sum(v['fused_ms'] for v in measured)/(12*48)
  timing={'pairs':rows,'parent_ms_per_call':parent,'fused_ms_per_call':candidate,'latency_delta_percent':(candidate/parent-1)*100,'improving_pairs':sum(v['fused_ms']<v['parent_ms'] for v in measured),'measured_pairs':12,'model_throughput_claim':False}
  return {'passed':True,'exact_bits':True,'full_array_pairs':120,'encoded_operand_cases':18,'half_round_checked_values':sum(case_rows)*M+3*2048*M,'negative_controls':rejections,'fp64_witnesses':fp64,'fp64_max_abs':maxerror,'timed_complete_arrays':timed,'compared_parent_bytes':compared,'guards':True,'timing':timing,'model_inference':False,'quality_assessed':False}
+
+# Half-only publication is a distinct protocol: the F32 parent remains the
+# independent numerical reference and the entire candidate F32 allocation must
+# stay untouched. Legacy full-publication schemas/check() above remain strict.
+HALF_NAMES=[
+ '_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff',
+ '_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownSiluHalfOnlyKernelEPKtS4_PfiiiiiP6__halff']
+
+def half_only_arrays(a,b,h,hb,n,round_check=True):
+ exact(a,a,n)
+ assert len(b)==COUNT*4 and b==CANARY*COUNT,'Candidate activated-F32 write'
+ half_exact(a,a,h,hb,n,round_check)
+
+
+def half_graph_check(logs):
+ all_nodes=[];all_banks=[];edges=0
+ for label,size,mode in [('changed',2,None),('timing-0',3,0),('timing-1',3,1)]:
+  banks=[v for v in logs if v.get('graph_bank')==label]
+  nodes=[v for v in logs if v.get('graph_node')==label]
+  links=[v for v in logs if v.get('graph_edge')==label]
+  assert len(banks)==len(nodes)==size and len(links)==size-1,'Graph counts'
+  assert sorted(v['bank'] for v in banks)==list(range(size))
+  assert sorted(v['bank'] for v in nodes)==list(range(size))
+  lookup={v['bank']:v for v in banks}
+  for v in banks:
+   assert set(v)=={'graph_bank','bank','rows','weights','input','activated','half','weight_bytes','input_bytes','activated_bytes','half_bytes'}
+   assert v['rows']==2048
+   assert [v[k] for k in ('weight_bytes','input_bytes','activated_bytes','half_bytes')]==[M*K*2,2048*K*2,2048*M*4,2048*M*2]
+   spans=sorted([(v['weights'],v['weights']+v['weight_bytes']),(v['input'],v['input']+v['input_bytes']),(v['activated'],v['activated']+v['activated_bytes']),(v['half'],v['half']+v['half_bytes'])])
+   assert all(a>0 and b>a and b<=2**64 for a,b in spans)
+   assert all(spans[i][1]<=spans[i+1][0] for i in range(3)),'Aliased graph span'
+   assert all(v[k]%16==0 for k in ('weights','input','activated','half')),'Graph alignment'
+  for v in nodes:
+   b=lookup[v['bank']];arm=v['bank'] if mode is None else mode
+   assert v==dict(graph_node=label,bank=v['bank'],arm=arm,symbol=HALF_NAMES[arm],grid=[5,64,1],block=[256,1,1],dynamic_lds=0,
+     arguments=[b['weights'],b['input'],b['activated'],320,10240,2048,10240,10240,b['half'],1048576000]),'Graph explicit ABI/function'
+  assert sorted((v['from'],v['to']) for v in links)==[(i,i+1) for i in range(size-1)],'Graph dependency'
+  assert all(set(v)=={'graph_edge','from','to'} for v in links)
+  if mode is not None:
+   for k,sizekey in [('weights','weight_bytes'),('input','input_bytes'),('activated','activated_bytes'),('half','half_bytes')]:
+    spans=sorted((v[k],v[k]+v[sizekey]) for v in banks)
+    assert all(spans[i][1]<=spans[i+1][0] for i in range(size-1)),'Repeated timing bank'
+  all_nodes+=nodes;all_banks+=banks;edges+=len(links)
+ # Same immutable operands, separate destinations between the two arms.
+ changed=[v for v in all_banks if v['graph_bank']=='changed']
+ assert changed[0]['weights']==changed[1]['weights'] and changed[0]['input']==changed[1]['input']
+ assert changed[0]['activated']!=changed[1]['activated'] and changed[0]['half']!=changed[1]['half']
+ by={(v['graph_bank'],v['bank']):v for v in all_banks}
+ for bank in range(3):
+  a,b=by['timing-0',bank],by['timing-1',bank]
+  assert a['weights']==b['weights'] and a['input']==b['input']
+  assert a['activated']!=b['activated'] and a['half']!=b['half']
+ # Every output bank is disjoint from every other output and every input;
+ # the only repeated spans are the explicitly shared W/X of matched arms.
+ spans=[]
+ for v in all_banks:
+  group='changed' if v['graph_bank']=='changed' else 'timing'
+  for role,sizekey in [('weights','weight_bytes'),('input','input_bytes'),('activated','activated_bytes'),('half','half_bytes')]:
+   key=(group,role,0 if group=='changed' else v['bank'])
+   if role in ('activated','half'):key+=(v['graph_bank'],v['bank'])
+   spans.append((v[role],v[role]+v[sizekey],key))
+ for i,(a,b,key) in enumerate(spans):
+  for c,d,other in spans[i+1:]:
+   assert b<=c or d<=a or (a==c and b==d and key==other),'Cross-bank graph alias'
+ assert len(all_nodes)==8 and edges==5
+ return dict(actual_graphs=3,kernel_nodes=8,explicit_arguments=80,dependency_edges=5,distinct_timing_banks=3)
+
+
+def check_half_only(root,expected_sha):
+ raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
+ p=json.loads(raw);assert p['schema']=='synapse-lie.hc-down-half-only-component.v1'
+ assert p['cases']==['fixture'] and p['performance_assessed'] and p['array_encoding']=='hc-half-only-typed-v1'
+ assert json.loads((root/'fixture-exit.json').read_text())['actual_exit_code']==0
+ logs=[json.loads(v) for v in (root/'fixture.jsonl').read_text().splitlines()]
+ graph=half_graph_check(logs)
+ base=[v for v in logs if not any(k in v for k in ('graph_bank','graph_node','graph_edge'))]
+ case_rows,rows=log_check(base,1);assert len(logs)==52
+ refs={};normal=timed=rejections=fp64=compared=0;maxerror=0
+ graph_previous=None;timing_operand_hashes={}
+ def take(f,n):
+  v=f.read(n);assert len(v)==n,'Short half-only archive';return v
+ with gzip.open(root/'arrays.bin.gz','rb') as f:
+  assert take(f,8)==b'LIEHCH01'
+  for ident in range(60):
+   i,n,kind,ref,nw,nx,count,flags=struct.unpack('<8Q',take(f,64))
+   assert i==ident and flags==2 and count==COUNT and kind in [0,1,2]
+   expected_kind=0 if ident<15 else (1 if ident<18 else 2)
+   expected_ref=0 if ident<15 else (ident-15 if ident<18 else 15+(ident-18)%3)
+   assert kind==expected_kind and ref==expected_ref,'Half-only record order/reference'
+   if kind==2:
+    assert nw==nx==0 and ref in refs and n==2048
+    w=x=None
+   else:
+    assert nw==M*K+2*G and nx==n*K+2*G
+    w=take(f,nw*2);x=take(f,nx*2)
+   a=take(f,count*4);b=take(f,count*4);h=take(f,count*2);hb=take(f,count*2)
+   half_only_arrays(a,b,h,hb,n,kind!=2);compared+=len(a)+len(b)+len(h)+len(hb)
+   if ident==10:
+    assert kind==0 and n==96 and w==bytes(len(w)) and x==bytes(len(x)),'Wrong zero fixture'
+    zero_pair(a,h,n)
+   if kind==2:
+    assert (a,h)==refs[ref],'Timed arrays differ from independent reference';timed+=4
+   else:
+    maxerror=max(maxerror,witness(w,x,a,n));fp64+=12
+    for which in ('F32 candidate','half candidate'):
+     bad=bytearray(b if which=='F32 candidate' else hb)
+     bad[G*(4 if which=='F32 candidate' else 2)]^=1
+     try:half_only_arrays(a,bad if which=='F32 candidate' else b,h,hb if which=='F32 candidate' else bad,n,False)
+     except AssertionError:rejections+=1
+     else:raise AssertionError('Accepted injected '+which+' defect')
+    if kind==1:
+     assert n==2048 and ref in [0,1,2]
+     timing_operand_hashes[ref]=hashlib.sha256(w+x).hexdigest();refs[ident]=(a,h)
+    else:
+     assert n==case_rows[normal]
+     if normal>=12:
+      if graph_previous is not None:
+       oldw,oldx,olda=graph_previous
+       assert w==oldw and x!=oldx and a!=olda,'Graph ignored changed encoded input'
+      graph_previous=(w,x,a)
+     normal+=1
+  assert not f.read(1),'Trailing half-only archive'
+ assert normal==15 and len(refs)==3 and timed==168 and rejections==36 and fp64==216
+ assert len(set(timing_operand_hashes.values()))==3,'Repeated timing operand content'
+ measured=rows[2:];parent=sum(v['parent_ms'] for v in measured)/(12*48);candidate=sum(v['fused_ms'] for v in measured)/(12*48)
+ return {'passed':True,'half_exact_bits':True,'candidate_F32_entirely_untouched':True,'complete_records':60,'encoded_operand_cases':18,
+  'half_round_checked_values':sum(case_rows)*M+3*2048*M,'negative_controls':rejections,'fp64_witnesses':fp64,'fp64_max_abs':maxerror,
+  'timed_complete_arrays':timed,'full_array_bytes_checked':compared,'guards':True,'graph':graph,
+  'timing':{'pairs':rows,'parent_ms_per_call':parent,'candidate_ms_per_call':candidate,'latency_delta_percent':(candidate/parent-1)*100,
+    'improving_pairs':sum(v['fused_ms']<v['parent_ms'] for v in measured),'measured_pairs':12,'model_throughput_claim':False},
+  'model_inference':False,'quality_assessed':False}

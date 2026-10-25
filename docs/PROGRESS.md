@@ -28934,3 +28934,18 @@ Initial linker and consumer-slicer failures remain. Full GPU numerical/poison/
 FP64, actual graph/image, balanced timing and shared model caller gates remain.
 The selected normal R361 product is unchanged; no GPU run or new family closed.
 [Preparation](development/validation/qwen-hc-down-half-only-preparation-2026-10-25.json).
+
+## 2026-10-25 — R368 HC half-only qualifier ready, GPU gate pending
+
+The shared HC fixture adds a distinct half-only archive/schema without relaxing
+legacy full-F32 publication. Seven focused CPU CTests pass with ASan/UBSan/LSan;
+8097 graph row geometries/34 rejecting ABI cases per mode,219 reader controls
+and a complete60-record CPU archive pass. Changed graph input/output and three
+distinct timing operand contents are required independently. Every actual graph
+will bind its function, ten explicit arguments, geometry, full three-bank timing
+chain and dependencies.17 legacy host function bodies and legacy review source
+remain exact; both linked numerical images match R367. Initial HSA include-path
+compile failure is retained and corrected. Final CPU-only reader peak93.125C;
+no local GPU activity, model admission or throughput claim. Actual numerical,
+loaded-image and balanced timing qualification remain pending in existing P05.
+[Qualifier and current source hashes](development/validation/qwen-hc-down-half-only-qualifier-2026-10-25.json).
