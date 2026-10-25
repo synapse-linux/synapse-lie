@@ -138,7 +138,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   ordinary-AR selection and exact unchanged HIP fatbin,40hashes and release.
   MTP/speculative calls retain native selection. This supersedes R101 only
   for the qualified HC envelope; GDN8 remains OFF. MTP prefill work stays open.
-- [ ] Remaining fixed-path ideas need separate designs/qualification: larger
+  - [ ] Remaining fixed-path ideas need separate designs/qualification: larger
   Q8/F16 projections, HC projection/writeback and deferred-Q8 norm, GDN full
   epilogue ownership, BF16 PLE readiness. They are not completed by this batch.
   The [proposal reconciliation](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#proposal-reconciliation-including-unimplemented-mechanisms--october21)
@@ -185,6 +185,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   - [ ] Larger dense/expert/HC-projection work and2300PP/37AR objectives.
   No MTP optimization resumption or whole-phase closure.
   [Product record](validation/qwen-hc-down-chain-product-2026-10-21.json).
+  R363re-attributes the selected R361normal product from saved R362traces,
+  without another GPU window. Routed31.227%/HC25.223%/Q8SSM12.526%of prefill;
+  Q8dense41.329%of one diagnostic decode step, with its two-wave input kernel
+  alone8.800645ms. Every role/phase total closes; full tables and mean/p95
+  remain. Unique-weight requested rates231.668/236.545GB/sare not measured
+  DRAM ceilings; input/cache/state and remaining operators are unpriced.
+  The next existing P01intake is lossless code/scale-plane delivery to this
+  exact two-wave input consumer, retaining all arithmetic and charging mirror
+  preparation/residency. No variant or family admission follows attribution.
+  [Current attribution](validation/qwen-current-normal-stage-costs-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.
   Exact11cases/22arrays/44FP64/threegraphs and21hashes/CPUreplay/external pass;

@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R363 current R361normal stage attribution
+
+CPU-only replay of hash-bound R362PP2048/TG1traces classifies every dispatch
+and closes each kernel sum/union/span/overlap/gap to the frozen reviewer.
+Selected prefill:routed382.130ms(31.227%),HC308.658(25.223%),Q8SSM153.280
+(12.526%),GDN122.621(10.020%). Decode:Q8dense14.211ms(41.329%),HC7.088
+(20.613%),routed4.855(14.119%),vocabulary2.855(8.304%). Single cooperative
+Q8input kernel8.800645msis the largest decode entry. Per-role mean/p95,
+dispatches/token and all exact names/geometries are retained. Initial GPUwork
+before prefill stays separately charged, not silently dropped.
+
+Three independent48-call layer families confirm one diagnostic decode step.
+Actual cooperative grids show36M16384/12M13312,K2560,Q8_0:2,038,824,960unique
+logical weight bytes/step,231.668requestedGB/s. Existing planar vocabulary
+675,430,400bytes/2.855403msgives236.545requestedGB/s. These are not DRAM
+counters, sustainable peaks or limits; remaining operators/input/cache/state
+traffic is unpriced. Do not use the proxy to exclude layout/instruction work.
+TG1diagnostic gaps are not steady-state reactive scheduling measurements.
+
+Next existing P01dense-Q8 axis: inspect lossless separated code/scale loads
+for the CURRENT two-wave input consumer. Native dot/product/FMA/reduction
+order, two-wave ownership and prefill/MTP fallbacks must stay. Existing planar
+vocabulary/scalar SSM are different callers; packing/resident duplication
+must be budgeted and independently gated before any model integration.
+No new GPU run/default/admission or wider-family closure.
+[Current tables and byte-accounting limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-NORMAL-STAGE-COSTS.md).
 ## 2026-10-25 — R362 normal automatic HC Q8 delivery accepted
 
 R334normal versus R361normal, no HCoverride: two separate2K/TG1launch traces,
