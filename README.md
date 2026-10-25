@@ -32,6 +32,15 @@ replay and verified external retirement. Complete48operator latency rises
 the existing paired-wave OFF decision stay unchanged. Every failed/partial
 transport is retained. No new model throughput or quality is claimed.
 
+The [compact original-Q8 SSM component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-COMPACT-Q8-RESULT.md)
+now passes11cases/22full-array pairs/44FP64witnesses, diagnostic and actual
+timing graph bindings, loaded images,27hashes, exact saved-array CPU replay
+and external retirement. Despite smaller LDS49152to36864bytes/zero scratch,
+complete projection+convolution latency4.768297to5.083800ms(+6.617%),0/6pairs
+favorable. This exact private instance stays unselected; no model benchmark
+or default change follows. All eight warm/measured pairs remain; broader
+operand reuse/larger-K work and P01remain open.
+
 The [private HC Q8 producer preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-PREPARATION.md)
 reuses the existing normalized-row register/LDS permutation in a different
 current-parent producer. All22native HC bodies/ABI/resources remain exact;

@@ -79,14 +79,18 @@
     "evidence/q2-ar-prefill-recovery-20261019/r360-ssm-compact-q8-component/test-adapter.py": "a153c2d2967817285275bab001183fd3ff84b3895c67c5733351ec4d5941920d",
     "evidence/q2-ar-prefill-recovery-20261019/r360-ssm-compact-q8-component/test-method.py": "760a86fbbe8b06267f2681604a1895436b9900d3bb5537f796f80fab5420e28d"
   },
-  "status": "frozen_not_admitted",
+  "status": "completed_numerics_exact_component_slower_unselected",
   "plan_sha256": "397fb55222b876ac5a6db6c71c99d8ddf20da59143effc3993f2bfad8baa4987",
   "evidence": "evidence/q2-ar-prefill-recovery-20261019/r360-ssm-compact-q8-component",
-  "GPU_started": false,
-  "numerics_pending": true,
-  "performance_pending": true,
+  "GPU_started": true,
+  "numerics_pending": false,
+  "performance_pending": false,
   "raw_arrays_retained_remote": true,
   "raw_arrays_collected_locally": false,
   "normal_default_changed": false,
-  "future_grant": false
+  "future_grant": false,
+  "result": "docs/development/validation/qwen-ssm-compact-q8-component-2026-10-25.json",
+  "strong_sha256": "92f22822689f0a789de309572fed2da7d9e3c4ec46db7be45971da58e145d5c8",
+  "release_sha256": "ea8e4d8e4f1ca129cddd4691859fff84ff1273235dc312adc6df849d7c237f42",
+  "artifact_hashes_verified": 27
 }

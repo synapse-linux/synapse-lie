@@ -12970,3 +12970,22 @@ verification. No model inference, model payload hash/copy/mutation, remote
 build/install/tuning/cleanup, port/HTTP inference or MTPresumption.
 Leases=[]/owner-waived-five-fds, no waived-lock ownership/holding/release/
 reacquisition claim. Frozen is not admission and confers no future grant.
+
+
+### R360 actual START and verified FINE — October25
+
+Admission2026-10-25T12:23:44.363845Z, supervisor81325/start33219357; plan
+`397fb55222b876ac5a6db6c71c99d8ddf20da59143effc3993f2bfad8baa4987`.
+One complete SSM compact-Q8 synthetic fixture/frozen review/launcher0,
+27hashes/exact saved-array CPUreplay/external0. Released12:24:17.546903Z. Strong
+`92f22822689f0a789de309572fed2da7d9e3c4ec46db7be45971da58e145d5c8`,
+release `ea8e4d8e4f1ca129cddd4691859fff84ff1273235dc312adc6df849d7c237f42`.
+Two independent external owned PID/start/group scans empty, KFD empty, original
+model/boot metadata unchanged, registry exact. Full1,462,789,143byte GZip
+retained/hashverified on.157, exact frozen CPU replay with GPUvisibility masked
+and all artifact hashes checked before/after.26metadata/images collected locally.
+No model inference, assigned ports/HTTP, payload mutation/hash, build/install/
+tuning/cleanup, waiter/reservation or future grant. Leases=[]/owner-waived-five-
+fds, no waived-lock ownership/release/reacquisition claim. Exact component is
+numerically qualified but slower(+6.617%,0/6favorable), stays unselected; no
+new model test follows. Any later window needs a fresh plan/live admission.

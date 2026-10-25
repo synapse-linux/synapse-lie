@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R360 compact-Q8 SSM is exact but slower
+
+One complete synthetic original-Q8 SSM projection+native convolution window
+closes with fixture/frozen review/driver/collection/exact CPUreplay/external0.
+All11cases/22full-array pairs/44encoded FP64witnesses/3changed-input graphs,
+22one-bit refusals/19invalid bindings and48timed complete-array checks pass.
+Actual diagnostic4nodes/34arguments/3edges and timing12nodes/102arguments/
+10edges bind functions, raw arguments, banks and geometry. Actual co-resident
+HSA matches all audited bodies/ABI/resources, including23unchanged natives.
+
+Complete-operator latency4.768297to5.083800ms(+6.616690%),0/6favorable pairs.
+Both declared warmups and every slow sample remain. The exact compact BK2
+instance stays private/unselected; no model performance run or automatic
+selector is justified by this negative. Compiled LDS49152to36864/VGPR220to215/
+zero private bytes and scratch do not establish faster occupancy or dynamic
+traffic. Reconstruction/bank costs are hypotheses, not isolated causal results.
+
+All27artifact hashes verify;26metadata/image artifacts collected locally.
+Full1,462,789,143-byte GZip remains hash-verified on.157with exact frozen
+CPU-only replay and before/after inventory checks; no local raw-array copy.
+Owned retirement/two external scans/KFD/model/boot/registry pass, CPUpeak78.5C
+under100C. No assigned ports, model inference/hash/mutation, remote build,
+install/tuning/cleanup, waived-lock ownership or future grant. MTPpaused,
+normal R334unchanged. Broader P01and2300PP/37AR remain open; next finish the
+already positive HC Q8normal-product delivery rather than repeat this instance.
+[All timing samples and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-COMPACT-Q8-RESULT.md).
+
 ## 2026-10-25 — R357 complete same-private HC Q8 envelope through256K
 
 Two complete-process warmups and four OFF/ON/ON/OFF original-model walks finish

@@ -220,9 +220,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Boundary304byte metadata includes hidden HIP launch fields; explicit
       seven-argument contract checked separately. Initial reader failure stays.
       [Qualifier](validation/qwen-ssm-compact-q8-qualifier-2026-10-25.json).
-    - [ ] R358/R359full GPU QKV/conv arrays/FP64/tails/changed graphs and
-      complete-operator timing, then exact saved-array CPU replay/retirement.
-      Compact conversion/bank costs may outweigh LDS; no speed/model admission.
+    - [x] R360full GPU qualification of the R358/R359compact-Q8 instance:
+      11cases/22exact QKV/conv pairs/44FP64/3changed graphs, diagnostic and
+      actual timing graph arguments/banks/edges,48timed full-array comparisons.
+      All27hashes/exact complete saved-array CPU replay/external retirement
+      pass. Latency4.768297to5.083800ms(+6.617%),0/6favorable measured pairs;
+      all eight warm/measured pairs retained. Exact instance stays private/
+      unselected; no original-model performance window for this negative.
+      Lower LDS/VGPR metadata is not a causal occupancy/speed explanation.
+      Broader reuse/wider-K remains open, normal R334unchanged.
+      [Complete result](validation/qwen-ssm-compact-q8-component-2026-10-25.json).
     - [x] R336 distinct same-CTA eight-wave partition prepared: BM256/BN128/
       BK2 unchanged, WM8/WN1->WM4/WN2, same global fetch/Q8decode/K16 order.
       Source compute operand LDS reads-20%, compiled LDS reads232->216,
