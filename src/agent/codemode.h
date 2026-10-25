@@ -6,6 +6,7 @@ typedef struct la_codemode la_codemode;
 int la_codemode_open(la_codemode **, const char *profile, const char *workspace,
                        int guard_fd, la_tick, void *, la_error *);
 bool la_codemode_ready(const la_codemode *);
+bool la_codemode_root_only(const la_codemode *);
 unsigned la_codemode_timeout(const la_codemode *);
 int la_codemode_validate(la_codemode *, json_object *, la_error *);
 json_object *la_codemode_catalog(la_codemode *, la_error *);

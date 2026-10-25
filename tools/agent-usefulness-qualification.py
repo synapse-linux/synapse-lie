@@ -371,6 +371,15 @@ def run_suite(args, classification, admit):
               'planned_cases': len(items)*2*args.trials,
               'passed': False, 'automatic_retries': 0, 'full_G09_matrix_complete': False}
     save(output/'report.json', report)
+    # Select the comparison strategy in C while preserving the caller's profile.
+    selected_profile = output/'codemode-root-only.json'
+    profile = load(args.codemode_profile, 65536)
+    profile['root_tools'] = 'codemode'
+    save(selected_profile, profile)
+    report['input_codemode_profile_sha256'] = report['codemode_profile_sha256']
+    report['codemode_profile_sha256'] = sha(selected_profile.read_bytes())
+    report['codemode_root_tools'] = 'codemode'
+    save(output/'report.json', report)
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(('LIE_AGENT_', 'NODE_'))}
     env.update(LC_ALL='C', GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_NOSYSTEM='1',
@@ -414,7 +423,7 @@ def run_suite(args, classification, admit):
                     else:
                         argv += ['--endpoint', args.endpoint]
                     if arm == 'codemode':
-                        argv += ['--codemode', args.codemode_profile]
+                        argv += ['--codemode', str(selected_profile.resolve())]
                     row = {'case': item['id'], 'arm': arm, 'trial': trial,
                            'argv': argv, 'admission': admitted, 'passed': False}
                     report['cases'].append(row)

@@ -109,6 +109,9 @@ try:
     admit = lambda _: (time.time()+60, {'synthetic_fixture_only': True})
     report = driver.run_suite(args, 'synthetic-controller-fixture', admit)
     assert report['passed'] and report['metrics_complete'], report
+    assert report['codemode_root_tools'] == 'codemode'
+    assert json.loads((Path(args.output)/'codemode-root-only.json').read_text())['root_tools'] == 'codemode'
+    assert 'root_tools' not in json.loads(profile.read_text())
     assert len(report['cases']) == 4 and report['not_attempted_cases'] == 0
     assert not report['real_model'] and not report['quality_preserved_for_observed_real_tasks']
     assert not report['original_weight_task_scope_complete'] and not report['full_G09_matrix_complete']

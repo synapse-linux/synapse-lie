@@ -13,7 +13,7 @@
 
 struct la_codemode {
   la_runner *runner;
-  bool ready;
+  bool ready, root_only;
   unsigned timeout;
   char profile[LA_PATH_LIMIT], host[LA_PATH_LIMIT], pins[LA_PATH_LIMIT], manifest[LA_PATH_LIMIT];
   char hashes[4][65], generation[65];
@@ -66,6 +66,7 @@ static bool current(la_codemode *c, la_error *e) {
   return true;
 }
 bool la_codemode_ready(const la_codemode *c) { return !c || c->ready; }
+bool la_codemode_root_only(const la_codemode *c) { return c && c->root_only; }
 unsigned la_codemode_timeout(const la_codemode *c) { return c ? c->timeout : 65000; }
 int la_codemode_open(la_codemode **out, const char *path, const char *workspace,
                        int guard_fd, la_tick tick, void *context, la_error *e) {
@@ -74,13 +75,22 @@ int la_codemode_open(la_codemode **out, const char *path, const char *workspace,
   la_codemode *c = calloc(1,sizeof(*c)); if (!c) { la_fail(e, "Cannot allocate codemode owner"); return -1; }
   *out = c;
   json_object *profile = file(path,65536,c->hashes[0],true,e);
-  const char *const keys[] = {"schema","node","host","runtime_manifest","timeout_ms"};
+  if (!json_object_is_type(profile,json_type_object)) goto bad;
+  const char *const keys[] = {"schema","node","host","runtime_manifest","timeout_ms","root_tools"};
+  json_object *root_tools = NULL;
+  bool selected_roots = json_object_is_type(profile,json_type_object) &&
+                        json_object_object_get_ex(profile,"root_tools",&root_tools);
+  const char *roots = la_string(profile,"root_tools");
   const char *node = la_string(profile,"node"), *host = la_string(profile,"host"), *manifest = la_string(profile,"runtime_manifest");
-  if (!exact(profile,keys,5) || !json_object_is_type(get(profile,"schema"),json_type_int) || json_object_get_int64(get(profile,"schema")) != 1 ||
+  if (!exact(profile,keys,selected_roots ? 6 : 5) ||
+      (selected_roots && (!roots || json_object_get_string_len(root_tools) != (int)strlen(roots) ||
+                         (strcmp(roots,"all") && strcmp(roots,"codemode")))) ||
+      !json_object_is_type(get(profile,"schema"),json_type_int) || json_object_get_int64(get(profile,"schema")) != 1 ||
       !node || node[0] != '/' || strlen(node) >= LA_PATH_LIMIT || !host || strlen(host) >= LA_PATH_LIMIT || !manifest || strlen(manifest) >= LA_PATH_LIMIT ||
       !json_object_is_type(get(profile,"timeout_ms"),json_type_int) || json_object_get_int64(get(profile,"timeout_ms")) < 1000 ||
       json_object_get_int64(get(profile,"timeout_ms")) > 65000) goto bad;
   strcpy(c->profile,path); strcpy(c->host,host); strcpy(c->manifest,manifest);
+  c->root_only = roots && !strcmp(roots,"codemode");
   strcpy(c->pins,host); char *slash = strrchr(c->pins,'/');
   if (!slash) goto bad;
   *slash = 0; char directory[LA_PATH_LIMIT]; strcpy(directory,c->pins);

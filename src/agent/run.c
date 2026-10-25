@@ -429,7 +429,7 @@ static int pending(run_context *r, la_error *e) {
       if (rc) break;
       continue;
     }
-    if (la_registry_validate(&r->registry, name, args, &effect, e)) { json_object_put(intent); rc = 1; break; }
+    if (la_registry_root_validate(&r->registry, name, args, &effect, e)) { json_object_put(intent); rc = 1; break; }
     bool allowed = effect == LA_EFFECT_READ || (effect == LA_EFFECT_COMMAND ? r->options->allow_command : r->options->allow_write);
     if (!allowed) {
       if (set_state(r, "waiting_approval", e)) { json_object_put(intent); rc = 1; break; }
@@ -526,13 +526,17 @@ static json_object *prepare_turn(run_context *r, json_object *message, la_error 
     json_object *args = raw ? la_json(raw, strlen(raw), e) : NULL;
     const char *name = la_string(fn, "name"), *call_id = la_string(call, "id");
     la_effect_class effect;
-    int rc = args && call_id ? la_registry_validate(&r->registry, name, args, &effect, e) : -1;
+    int rc = args && call_id ? la_registry_root_validate(&r->registry, name, args, &effect, e) : -1;
     if (rc) { json_object_put(args); json_object_put(intents); return NULL; }
     json_object *proposal = json_object_new_object();
     json_object_object_add(proposal, "name", json_object_new_string(name));
     json_object_object_add(proposal, "arguments", args);
     json_object *intent = la_extensions_before_tool(r->options->extensions, r->store, r->run, proposal, tick, r, e);
     if (!intent) { json_object_put(proposal); json_object_put(intents); return NULL; }
+    if (la_codemode_root_only(r->options->codemode) &&
+        la_registry_root_validate(&r->registry, la_string(intent,"name"), object_field(intent,"arguments"), &effect, e)) {
+      json_object_put(proposal); json_object_put(intent); json_object_put(intents); return NULL;
+    }
     /* The original proposal remains in the atomically stored assistant turn;
      * avoid duplicating multi-megabyte argument strings in every intent. */
     json_object_put(proposal);
@@ -780,7 +784,7 @@ int la_run(la_store *store, const la_run_options *options, la_error *e) {
       if (rc == 3) r.context_refused = true;
       break;
     }
-    json_object *catalog = la_registry_catalog(&r.registry, e);
+    json_object *catalog = la_registry_root_catalog(&r.registry, e);
     if (!catalog || !json_object_array_length(history)) {
       json_object_put(history); json_object_put(catalog); json_object_put(instructions);
       la_fail(e, "A nonempty conversation and valid tool catalog are required"); rc = 1; break;

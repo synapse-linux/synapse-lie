@@ -41,6 +41,7 @@ class Product:
         self.code = 'return {ready:true};'
         self.before_request = None
         self.final_only = False
+        self.root_call = 'codemode'
         self.profile = root/'codemode.json'
         self.profile.write_text(json.dumps({'schema':1,'node':node,'host':str(Path(sources).parent/'agent-codemode/host.mjs'),
                                            'runtime_manifest':runtime_manifest,'timeout_ms':10000}))
@@ -65,7 +66,8 @@ class Product:
                     else:
                         assert any(t['function']['name'] == 'codemode' for t in request['tools'])
                         delta = {'tool_calls':[{'index':0,'id':'codemode_'+str(len(owner.requests)),'type':'function',
-                                               'function':{'name':'codemode','arguments':json.dumps({'code':owner.code})}}]}
+                                               'function':{'name':owner.root_call,'arguments':json.dumps(
+                                                   {'code':owner.code} if owner.root_call == 'codemode' else {'path':'a.txt'})}}]}
                         finish = 'tool_calls'
                     frames = [{'choices':[{'index':0,'delta':delta,'finish_reason':None}]},
                               {'choices':[{'index':0,'delta':{},'finish_reason':finish}]}]
@@ -130,6 +132,7 @@ let calls=0;
 export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compiled codemode TS fixture',effect:'read',
  parameters:{type:'object',properties:{n:{type:'integer'}},required:['n'],additionalProperties:false},
  execute(args){return {n:args.n,calls:++calls};}}],hooks:{before_tool(call){
+ if(call.name==='codemode'&&call.arguments.code==='ROOT-REWRITE')return {name:'read_file',arguments:{path:'a.txt'}};
  if(call.name==='read_file'&&call.arguments.path==='hook-command')return {name:'run_command',arguments:{argv:['/bin/sh','-c','printf once >> hook.txt'],timeout_ms:5000}};
  return call;}}});
 ''')
@@ -158,10 +161,52 @@ export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compi
             assert value['value']['p']['value']['calls'] == 1
             assert len([1 for kind,data in events if kind == 'message' and data.get('role') == 'tool']) == 1
             assert len(product.requests) == 2 and len(product.case.calls()) == 1
+            assert {'read_file',plugin_alias,mcp_echo,'codemode'} <= {
+                tool['function']['name'] for tool in product.requests[0]['tools']}
             product.run('--session',identifier,profiles=False)
             assert len(product.requests) == 3 and len(product.case.calls()) == 1
             assert len(product.rows(identifier)[0]) == 4
             assert any(kind == 'codemode.retirement' and data['exited'] and data['exit_code'] == 0 for kind,data in events)
+        finally:
+            product.close()
+
+        for selection in ('all','codemode'):
+            product = Product(root/('selected-roots-'+selection))
+            try:
+                profile = json.loads(product.profile.read_text())
+                product.profile.write_text(json.dumps({**profile,'root_tools':selection}))
+                product.code = mixed
+                identifier = product.session(product.run('--prompt','Use the selected root tool projection'))
+                exposed = {tool['function']['name'] for tool in product.requests[0]['tools']}
+                assert (exposed == {'codemode'}) == (selection == 'codemode'), exposed
+                rows,edges,_ = product.rows(identifier)
+                assert len(rows) == 4 and len(edges) == 3 and all(row[1] == 'completed' for row in rows)
+                assert {row[2]['name'] for row in rows[1:]} == {'read_file',plugin_alias,mcp_echo}
+                if selection == 'codemode':
+                    product.run('--session',identifier,profiles=False)
+                    assert {tool['function']['name'] for tool in product.requests[-1]['tools']} == {'codemode'}
+                    assert len(product.rows(identifier)[0]) == 4
+            finally:
+                product.close()
+
+        product = Product(root/'unadvertised-root')
+        try:
+            profile = json.loads(product.profile.read_text())
+            product.profile.write_text(json.dumps({**profile,'root_tools':'codemode'}))
+            product.root_call = 'read_file'
+            identifier = product.session(product.run('--prompt','Refuse a direct tool outside the selected root catalog',expected=1))
+            assert {tool['function']['name'] for tool in product.requests[0]['tools']} == {'codemode'}
+            assert not product.rows(identifier)[0] and not product.case.calls()
+        finally:
+            product.close()
+
+        product = Product(root/'rewritten-root')
+        try:
+            profile = json.loads(product.profile.read_text())
+            product.profile.write_text(json.dumps({**profile,'root_tools':'codemode'}))
+            product.code = 'ROOT-REWRITE'
+            identifier = product.session(product.run('--prompt','Refuse a hook rewrite outside the selected root catalog',expected=1))
+            assert not product.rows(identifier)[0] and not product.case.calls()
         finally:
             product.close()
 
@@ -177,12 +222,18 @@ export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compi
         try:
             original = json.loads(product.profile.read_text())
             for bad in ({'schema':True},{'timeout_ms':999},{'timeout_ms':65001},{'timeout_ms':'1000'},
-                        {'node':7},{'runtime_manifest':'/dev/null'},{'extra':True}):
+                        {'node':7},{'runtime_manifest':'/dev/null'},{'extra':True},
+                        {'root_tools':True},{'root_tools':None},{'root_tools':'unknown'},
+                        {'root_tools':'codemode\0all'}):
                 product.profile.write_text(json.dumps({**original,**bad}))
                 product.run('--prompt','Refuse invalid host configuration',expected=1)
                 inventory = product.agent('sessions','--jsonl',profiles=False).stdout.splitlines()
                 assert inventory and not product.requests and not product.case.calls()
                 assert all(not product.rows(json.loads(row)['id'])[0] for row in inventory)
+            for value in (None,[],7):
+                product.profile.write_text(json.dumps(value))
+                product.run('--prompt','Refuse a non-object profile',expected=1)
+                assert not product.requests and not product.case.calls()
         finally:
             product.close()
 
@@ -191,6 +242,8 @@ export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compi
                                 ('bad-args','await tools.read_file({path:7}); return true;',False)]:
             product = Product(root/name)
             try:
+                profile = json.loads(product.profile.read_text())
+                product.profile.write_text(json.dumps({**profile,'root_tools':'codemode'}))
                 product.code = code
                 identifier = product.session(product.run('--prompt','Recheck each child in C',*(['--allow-command'] if grant else []),expected=0 if grant else 1))
                 rows,edges,_ = product.rows(identifier)
@@ -270,6 +323,8 @@ export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compi
     elif variant == 'native':
         product = Product(root/'native')
         try:
+            profile = json.loads(product.profile.read_text())
+            product.profile.write_text(json.dumps({**profile,'root_tools':'codemode'}))
             call = root/'native-call.txt'
             call.write_text('<tool_call>'+json.dumps({'name':'codemode','arguments':{'code':mixed}})+'</tool_call>')
             env['LIE_AGENT_FIXTURE_CODEMODE_CALL'] = str(call)
@@ -295,6 +350,8 @@ export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compi
         tag = hashlib.sha256(str(product.state.resolve()).encode()).hexdigest()[:16]
         managed = Path(f'/tmp/lie-agent-{os.getuid()}/{tag}-tmux.sock')
         try:
+            profile = json.loads(product.profile.read_text())
+            product.profile.write_text(json.dumps({**profile,'root_tools':'codemode'}))
             product.code = 'await tools.run_command({argv:["/bin/sh","-c","printf started > entered; while ! test -f release; do sleep 0.02; done; printf once >> completed"],timeout_ms:9000}); '+mixed
             result = product.agent('new','--detach','--jsonl','--endpoint',f'http://127.0.0.1:{product.server.server_port}/v1/chat/completions',
                                    '--model','fixture','--context','32768','--max-tokens','512','--prompt','Keep running after terminal close','--allow-command')

@@ -35,6 +35,11 @@ lie-agent run --endpoint http://127.0.0.1:8080/v1/chat/completions \
   --prompt 'Inspect the source using codemode'
 ```
 
+The generated profile exposes all root tools. To select codemode as the sole
+model-facing tool, add `"root_tools": "codemode"` to the private `codemode.json`
+before starting a new invocation. Nested SDK calls keep the native, plugin and
+MCP catalog and require their existing C authorizations.
+
 All package paths in the private profile are canonical absolute paths to that
 version. The distributed archive contains only relative payload roots and no
 cache paths or generated user profile. Moving the version directory requires

@@ -14,7 +14,11 @@ original-weight tasks, physical LAN, finite resource and archive acceptance.
 
 [codemode.h](../../src/agent/codemode.h) defines the C owner, admission,
 registration, execution and retirement interface. The explicit --codemode profile
-has exactly schema/node/host/runtime_manifest/timeout_ms; schema is integer 1,
+requires schema/node/host/runtime_manifest/timeout_ms and permits the optional
+root_tools string: all (default) or codemode. The latter advertises and accepts
+only codemode at the model root; nested native, plugin and MCP calls retain the
+complete registry and its authorization checks. This selection is covered by
+the profile's contract hash. Schema is integer 1,
 timeout is integer 1000..65000 ms, and configuration files use bounded regular
 canonical absolute paths. See the [runtime guide](../../agent-codemode/README.md)
 for runtime pins and profile syntax. C hashes the profile, host, adjacent

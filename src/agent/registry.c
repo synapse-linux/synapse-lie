@@ -15,6 +15,18 @@ int la_registry_validate(void *opaque, const char *name, json_object *args, la_e
   return la_mcp_registry_has(r->mcp, name) ? la_mcp_registry_validate(r->mcp, name, args, effect, e) :
     la_extensions_validate(r->extensions, name, args, effect, e);
 }
+int la_registry_root_validate(void *opaque, const char *name, json_object *args, la_effect_class *effect, la_error *e) {
+  la_registry *r = opaque;
+  if (!name || (la_codemode_root_only(r->codemode) && strcmp(name,"codemode"))) {
+    la_fail(e,"Selected codemode profile permits only codemode as a root tool"); return -1;
+  }
+  return la_registry_validate(opaque,name,args,effect,e);
+}
+json_object *la_registry_root_catalog(la_registry *r, la_error *e) {
+  json_object *all = la_registry_catalog(r,e);
+  if (!all || !la_codemode_root_only(r->codemode)) return all;
+  json_object_put(all); return la_codemode_catalog(r->codemode,e);
+}
 json_object *la_registry_catalog(la_registry *r, la_error *e) {
   if (!la_registry_ready(r)) { la_fail(e, "Tool registry is unavailable"); return NULL; }
   json_object *all = la_extensions_catalog(r->extensions, e), *mcp = la_mcp_registry_catalog(r->mcp, e);

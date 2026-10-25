@@ -58,7 +58,9 @@ async function loadRuntime() {
   if (!profilePath) throw new Error('Use an absolute codemode profile');
   const profileBytes = await boundedFile(profilePath, 65536);
   const profile = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(profileBytes));
-  if (!(shape(profile, ['schema', 'runtime_manifest']) || shape(profile, ['schema', 'node', 'host', 'runtime_manifest', 'timeout_ms'])) ||
+  if (!(shape(profile, ['schema', 'runtime_manifest']) || shape(profile, ['schema', 'node', 'host', 'runtime_manifest', 'timeout_ms']) ||
+        (shape(profile, ['schema', 'node', 'host', 'runtime_manifest', 'timeout_ms', 'root_tools']) &&
+         ['all', 'codemode'].includes(profile.root_tools))) ||
       profile.schema !== 1 || typeof profile.runtime_manifest !== 'string')
     throw new Error('Unsupported codemode host profile');
   const manifestBytes = await boundedFile(profile.runtime_manifest, 65536);

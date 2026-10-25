@@ -70,7 +70,7 @@ real-model acceptance. Longer endurance and broader model-quality studies remain
 ## Protocol and lifetime
 
 The host uses protocol 1 on the C supervisor's fd 3, separate from diagnostics.
-The product profile contains exactly these five fields, with canonical absolute
+The product profile requires these five fields, with canonical absolute
 paths to already available files:
 
 ```json
@@ -82,6 +82,13 @@ paths to already available files:
   "timeout_ms": 10000
 }
 ```
+
+The optional `"root_tools": "codemode"` field selects codemode as the sole
+model-facing tool. Its JavaScript can call the full native, plugin and MCP
+catalog through the same C authorization and effect graph. Direct root calls
+outside this selection are refused before preparation or execution. Omitting
+the field, or selecting `"root_tools": "all"`, exposes the mixed catalog. The
+profile hash includes this selection; changing it requires a new invocation.
 
 Pass its absolute path with `lie-agent new --codemode /absolute/codemode.json`
 or `lie-agent run --codemode /absolute/codemode.json`, together with the selected
