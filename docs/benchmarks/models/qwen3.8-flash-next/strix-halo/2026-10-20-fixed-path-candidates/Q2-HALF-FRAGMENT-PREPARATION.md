@@ -81,12 +81,24 @@ production numerical validation remains M2560 and has not run. This is checker
 qualification, not device correctness or a measured benefit. Its masked CPU
 run peaks94.25C, below98C. No kernel or qualified product binary is rebuilt.
 
+The local single-fixture method is also ready. The actual five-file stage
+roundtrip and GPU-masked binary identity check pass, along with29scope/archive
+refusals. Live boot/receipt/KFD/model/memory/thermal and owned-group functions
+remain unchanged from the retained synthetic keeper. The proposed bounds are
+900seconds for one fixture,1800seconds for the whole scope and100C on .157;
+its CPU-only preparation peaks65.5C. There is no frozen plan or admission:
+freezing first requires R332's verified release and exact independent replay.
+All arrays remain hash-bound on .157 with full CPU replay; metadata and actual
+loaded code images are collected, without a second local raw-array copy.
+
 - [x] Current shape/cost intake, one delivery axis and explicit prior negatives.
 - [x] Private implementation;4096palette patterns/256owners/three map refusals.
 - [x] Six normal/sanitized CPU gates, complete native-body/ABI preservation,
   byte-bounded ISA/resource audit and identical capture-wrapper HIP bytes.
 - [x] Independent full-array/encoded-FP64 reviewer, actual-image/function/grid
   contract and47rejecting CPU fault controls; GPU evidence remains pending.
+- [x] Bounded local method, real five-file stage/masked preflight and29guard
+  refusals; no frozen plan before verified R332 retirement and release.
 - [ ] Fresh GPU admission after R332 closure; full arrays/FP64/graphs/tails/
   refusals, actual images and complete alternating operator timing.
 - [ ] If useful, shared C17 ordinary-prefill model binding, actual selected

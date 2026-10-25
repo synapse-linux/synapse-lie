@@ -242,6 +242,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     - [x] Independent full-array/encoded-FP64 reviewer with unchanged R172
       numerical helpers; exact function/grid/loaded-image contract and47CPU
       fault controls. Synthetic checker fixtures are not GPU qualification.
+    - [x] Local bounded single-fixture method, actual five-file stage/masked
+      preflight and29scope/archive refusals. Freeze requires verified R332
+      release and exact CPU replay; no new admission or local raw-array copy.
     - [ ] Fresh GPU full-array/FP64/graph/refusal/image and complete-operator
       timing qualification after R332, with all slow samples retained.
     - [ ] Useful qualified shared C17 ordinary-prefill caller, actual launch,

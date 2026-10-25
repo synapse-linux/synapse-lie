@@ -28130,3 +28130,11 @@ passes; equal incorrect outputs and mismatched code/graph evidence fail.
 The CPU protocol fixture's reduced eight-dimensional output is explicitly
 not production GPU numerics. Masked CPU peak94.25C is below98C; no binary
 rebuild, new .157 admission, performance/default claim or family closure.
+
+The R333 local single-fixture method passes its actual five-file stage,
+GPU-masked preflight and29scope/archive refusals. Protected live/thermal/
+ownership/retirement functions are unchanged from R325's synthetic keeper.
+Limits are900seconds/fixture,1800seconds/whole and100C on .157; local CPU
+preparation peaks65.5C. No plan is frozen: R332's verified final release and
+exact CPU replay are prerequisites. Full arrays will stay hash-bound on .157
+with CPU replay, collecting metadata/images without another raw-array copy.
