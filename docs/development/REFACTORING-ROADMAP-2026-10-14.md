@@ -202,12 +202,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     Native code already emits64-bit code loads. Final planar instance has207
     versus175static packets,36VGPRunchanged,SGPR11->15,2560LDS/0scratch;
     earlier245/218packet address forms remain. No GPU result/default claim.
-  - [ ] Qualify full GPU packing/output/FP64/changed-input and actual timing
-    graph/image contracts, then rotating-matrix operator timing and separately
-    priced packing. Prospective48tensor mirrors add2038824960B. Only a useful
-    qualified result may reach the shared ordinary-AR lifetime/caller and
-    PP2048/TG128 gate. Native prefill/MTP stay; broader P01remains open.
+  - [x] R366full GPU packing/output/FP64/changed-input and actual timing graph/
+    image qualification complete:103exact output pairs/76FP64/168timed arrays,
+    26hashes/exact CPU replay/external closure. M16384latency-0.154926%(7/12),
+    order strata-0.343992/+0.034501%;M13312+1.348659%,all12slower. Combined
+    route stays private/unselected; M16384small signal and all pairs retained.
+    Prospective48mirrors add2038824960B; no model mirror/caller or new PP/TG
+    claim. This closes the instance, not P01; native prefill/MTP stay.
     [Preparation](validation/qwen-q8-input-planar-preparation-2026-10-25.json).
+    [Complete result](validation/qwen-q8-input-planar-component-2026-10-25.json).
     - [x] R365qualifier build and CPU protocol: actual current64-thread control,
       two linked numerical images, five CTests with ASan/UBSan/LSan;1014C17
       graph refusals per normal/sanitized test. Complete108record CPU archive,

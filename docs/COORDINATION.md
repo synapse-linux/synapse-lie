@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R366 fully released, collected and independently replayed
+
+The frozen synthetic Q8 input scope closes with fixture/review/launcher0,
+26hashes and identical saved full-array CPU replay;25metadata/image artifacts
+local,1,421,487,454-byte raw gzip retained on.157. No original-model inference.
+Strong `c03e61c340a48a0e49cfe32b4e186c6acba006bd012c742830719a2e68a6367f`,
+release `0f7e1023d01d7c60db54f1ade06a9bf1f71ec5de42110baec5ef69c0298a2ff1`
+at2026-10-25T15:27:34.616665Z. Supervisor83681/start34320443 and all owned
+PID/groups retired; two external KFD/boot/model/registry checks pass. No port
+claim, held/released/reacquired waived-lock claim, remaining job/waiter/
+reservation or future grant. Normal R361remains selected. M13312regresses;
+M16384small/order-dependent signal retained without model admission.
+[Result and every pair](development/validation/qwen-q8-input-planar-component-2026-10-25.json).
+
 ## 2026-10-25 — R366 current two-wave Q8 planar component frozen
 
 One synthetic window, plan

@@ -28894,3 +28894,29 @@ errors remain; no dependency installation or relaxed numerical gate. Final
 method peak75.75C, GPU masked. No .157 scope frozen or GPU numerical result,
 performance, model mirror/caller/default change. R361remains selected; P01/P05
 and targets stay open. [Protocol and precise remaining boundary](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-QUALIFIER.md).
+
+
+## 2026-10-25 — R366 Q8 input planar GPU screening complete, not promoted
+
+Both current64-thread consumers pass103full bit-identical output pairs,
+76encoded FP64 witnesses, five bit-exact pack cases including65536scale
+patterns, three independently changed graph inputs and168timed full arrays.
+Actual diagnostic/timing graphs cover14nodes/49pointers/9edges and all3banks;
+whole loaded HSA images match.26hashes, unchanged full saved-array CPU replay
+and two external retirement scans pass. Raw1.421GBgzip stays hash-bound on
+.157,25metadata/image artifacts local, no second raw copy. All native bodies
+remain exact; no model inference, mirror/caller/default or precision change.
+
+M16384native0.191998068to0.191700613ms(-0.154926%,7/12favorable),with order
+strata-0.343992/+0.034501%. Keep this small signal, not a magnitude veto,
+but it is order-dependent. M13312native0.156584849to0.158696644ms(+1.348659%),
+all12pairs slower. Combined48tensor route remains private; no whole-model
+TG/PP gain or isolated-shape promotion.17pack observations mean0.512846/
+0.431345ms; all mirrors would add2038824960B. Normal R361and its HC gains
+remain. This resolves one instance; P01/P05, dominant prefill families and
+2300PP/37AR remain open. MTP stays paused.
+
+Strong c03e61c340a48a0e49cfe32b4e186c6acba006bd012c742830719a2e68a6367f;
+release0f7e1023d01d7c60db54f1ade06a9bf1f71ec5de42110baec5ef69c0298a2ff1.
+Leases=[]/owner-waived-five-fds; no waived-lock or port claim. No remaining
+job/waiter/reservation/future grant. [All pairs, preparation costs and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-INPUT-PLANAR-COMPONENT.md).
