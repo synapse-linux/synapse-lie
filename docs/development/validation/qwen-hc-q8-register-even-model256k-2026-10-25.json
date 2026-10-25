@@ -4400,6 +4400,17 @@
     ".md": "fecbc8e917304c7a9c75a651dbcac27da89ec18e6ca34cb53c35bad315f5fc49",
     ".csv": "6b2858755d704fe9e766ed4259f02c6a5af3f57d8b9ad68a03e2ffe32bc14123",
     "-SAMPLES.csv": "628db8e8fbd6b57e97a8cd59e3b32c5182e03319e3f3443f5f211f9bbfc71583",
-    ".svg": "9996c9cc70d7d954540255a134fd95ef0c8a79573ebe88082e70b52232215733"
+    ".svg": "0c5e87b3fede527b2742e409408be9719467b1b112ea24de8d774cdc293054db"
+  },
+  "publication_formatting": {
+    "passed": true,
+    "only_trailing_whitespace_removed": true,
+    "all_nonwhitespace_tokens_identical": true,
+    "before_sha256": "9996c9cc70d7d954540255a134fd95ef0c8a79573ebe88082e70b52232215733",
+    "after_sha256": "0c5e87b3fede527b2742e409408be9719467b1b112ea24de8d774cdc293054db",
+    "initial_git_diff_check_exit": 2,
+    "initial_commit_retained": "267d1a917",
+    "raw_matplotlib_SVG_retained": true,
+    "GPU_used": false
   }
 }
