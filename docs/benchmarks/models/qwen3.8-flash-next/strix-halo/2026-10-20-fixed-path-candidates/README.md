@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Complete compact-Q8 qualifier](SSM-COMPACT-Q8-QUALIFIER.md): R359passes
+C17/ASan/UBSan/LSan and independent Python refusal tests, exact static image/
+function/ABI binding. Full numerical GPU and complete-operator timing remain.
+
 [SSM compact original-Q8 preparation](SSM-COMPACT-Q8-PREPARATION.md): R358
 emits36KiBLDS/215VGPR/zero private scratch, preserving all23native device
 functions and11public host functions. This is compiler/ISA preparation only;

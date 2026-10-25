@@ -68,35 +68,113 @@ def timing_check(t):
    latency_delta_pct=(candidate/native-1)*100,improving_pairs=sum(x['candidate_ms']<x['native_ms'] for x in t[2:]),
    model_throughput_claim=False)
 
-def log_check(logs,group4,input_late=False,feature_reuse=False,stage=False,row_serial=False,token_reuse=False,register_a=False,wave_partition=False,expected_symbols=None):
- assert sum(bool(x) for x in (group4,input_late,feature_reuse,stage,row_serial,token_reuse,register_a,wave_partition))<=1,'Ambiguous SSM variant'
+def compact_bindings(record,key,field,symbols,count):
+ assert set(record)=={key,'native','candidate','boundary',field,'rows'}
+ assert type(record['rows'])is int and record['rows']==2048
+ assert record['native']==symbols['parent']and record['candidate']==symbols['candidate']and record['boundary']==symbols['boundary']
+ bindings=record[field]
+ assert type(bindings)is list and len(bindings)==count and all(type(x)is list and len(x)==6 for x in bindings)
+ return bindings
+
+def compact_spans(bindings,spans):
+ sizes=[M*80*34,2048*2560*2,C*4*4,C*3*4,2048*M*4,2048*C*4]
+ for values in bindings:
+  for slot,(pointer,size)in enumerate(zip(values,sizes)):
+   assert type(pointer)is int and 0<pointer<2**64 and pointer+size<2**64
+   assert pointer%(2 if slot==0 else 16)==0
+   same=[s for s in spans if s[0]==pointer and s[1]==pointer+size]
+   if same:
+    assert slot<4 and same==[(pointer,pointer+size,slot)],'Aliased graph buffers'
+    continue
+   assert all(pointer>=end or start>=pointer+size for start,end,_ in spans),'Overlapping graph buffers'
+   spans.append((pointer,pointer+size,slot))
+
+def compact_nodes(records,key,bindings,symbols,timing_arm=None):
+ assert len(records)==len(bindings)*2 and {x[key]for x in records}==set(range(len(bindings)*2))
+ for node in records:
+  assert set(node)=={key,'name','grid','block','dynamic_lds','argument_hex'}|({'arm'}if timing_arm is not None else set())
+  identity=node[key];assert type(identity)is int
+  chain,stage=divmod(identity,2);arm=chain if timing_arm is None else timing_arm
+  if timing_arm is not None:assert type(node['arm'])is int and node['arm']==timing_arm
+  w,x,c,h,q,v=bindings[chain]
+  assert node['name']==symbols['boundary'if stage else'candidate'if arm else'parent']
+  assert all(type(values)is list and len(values)==3 and all(type(x)is int for x in values)for values in [node['grid'],node['block']])
+  assert node['grid']==([40,64,3]if stage else[16,64,1])and node['block']==[256,1,1]
+  assert node['dynamic_lds']==0 and type(node['dynamic_lds'])is int
+  if stage:expected=[struct.pack('<Q',p)for p in [q,c,h,v]]+[struct.pack('<I',p)for p in [2048,C,M]]
+  else:
+   expected=[struct.pack('<Q',p)for p in [w,x,q,2048,M,2560]]
+   expected+=[struct.pack('<Q',p)for p in ([c,v]if arm else[0,0,0,c,v])]
+   if not arm:expected.append(bytes(72))
+  assert type(node['argument_hex'])is list and len(node['argument_hex'])==len(expected)
+  assert all(type(a)is str and bytes.fromhex(a)==b for a,b in zip(node['argument_hex'],expected)),'Graph argument differs'
+
+def compact_edges(records,key,nodes,timing_arm=None):
+ assert len(records)==nodes-1
+ assert all(set(x)=={key,'from','to'}|({'arm'}if timing_arm is not None else set())and x[key]is True and
+            type(x['from'])is int and type(x['to'])is int for x in records)
+ if timing_arm is not None:assert all(type(x['arm'])is int and x['arm']==timing_arm for x in records)
+ assert {(x['from'],x['to'])for x in records}=={(i,i+1)for i in range(nodes-1)}
+
+def compact_graph_check(logs,symbols):
+ assert symbols and set(symbols)=={'parent','candidate','boundary'}
+ assert all(type(x)is str and x.startswith('_Z')for x in symbols.values())and len(set(symbols.values()))==3
+ records=[x for x in logs if 'ssm_compact_binding'in x];assert len(records)==1 and records[0]['ssm_compact_binding']is True
+ arms=compact_bindings(records[0],'ssm_compact_binding','arms',symbols,2)
+ assert arms[0][:4]==arms[1][:4]
+ spans=[];compact_spans(arms,spans)
+ compact_nodes([x for x in logs if 'ssm_compact_node'in x],'ssm_compact_node',arms,symbols)
+ compact_edges([x for x in logs if 'ssm_compact_edge'in x],'ssm_compact_edge',4)
+ timed=[x for x in logs if 'ssm_compact_timing_binding'in x]
+ assert len(timed)==2 and {x['ssm_compact_timing_binding']for x in timed}=={0,1}
+ banks={}
+ for record in timed:
+  arm=record['ssm_compact_timing_binding'];assert type(arm)is int
+  banks[arm]=compact_bindings(record,'ssm_compact_timing_binding','banks',symbols,3)
+  assert all(b[1:4]==arms[0][1:4]for b in banks[arm])
+  assert len({arms[0][0]}|{b[0]for b in banks[arm]})==4
+  compact_spans(banks[arm],spans)
+  compact_nodes([x for x in logs if 'ssm_compact_timing_node'in x and x['arm']==arm],
+                'ssm_compact_timing_node',banks[arm],symbols,arm)
+  compact_edges([x for x in logs if 'ssm_compact_timing_edge'in x and x['arm']==arm],
+                'ssm_compact_timing_edge',6,arm)
+ assert [b[0]for b in banks[0]]==[b[0]for b in banks[1]]
+ assert len([x for x in logs if 'ssm_compact_timing_node'in x])==12
+ assert len([x for x in logs if 'ssm_compact_timing_edge'in x])==10
+ return dict(nodes=4,argument_values=34,dependency_edges=3,exact_function_symbols=True,
+             timing_nodes=12,timing_argument_values=102,timing_edges=10)
+
+def log_check(logs,group4,input_late=False,feature_reuse=False,stage=False,row_serial=False,token_reuse=False,register_a=False,wave_partition=False,expected_symbols=None,compact_q8=False):
+ assert sum(bool(x) for x in (group4,input_late,feature_reuse,stage,row_serial,token_reuse,register_a,wave_partition,compact_q8))<=1,'Ambiguous SSM variant'
  assert logs[-1]==dict(complete=True,cases=11,graph_replays=3,refusals=22 if stage else 19,closed=True,archive_closed=True,performance_assessed=not stage)
  cases=[x for x in logs if 'case' in x]
  assert len(cases)==11
  for i,row in enumerate(cases):
-  assert row==dict(case=i,rows=ROWS[i],graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2,**({'wave_partition':42} if wave_partition else {'register_a':1} if register_a else {'token_tile':256} if token_reuse else {'a_row_serial':1} if row_serial else {'stage_marks':3} if stage else {'feature_tile':512} if feature_reuse else {'input_late':1} if input_late else {'row_group':4} if group4 else {'wave_variant':1}))
+  assert row==dict(case=i,rows=ROWS[i],graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2,**({'compact_q8':1} if compact_q8 else {'wave_partition':42} if wave_partition else {'register_a':1} if register_a else {'token_tile':256} if token_reuse else {'a_row_serial':1} if row_serial else {'stage_marks':3} if stage else {'feature_tile':512} if feature_reuse else {'input_late':1} if input_late else {'row_group':4} if group4 else {'wave_variant':1}))
  timing=timing_check([x for x in logs if 'timing_round' in x])
  timed=[x for x in logs if 'timing_full_arrays_verified' in x]
  assert len(timed)==8
  for i,x in enumerate(timed):assert x==dict(timing_full_arrays_verified=True,round=i,banks=3,arms=2,reference_case=10,deduplicated_to_retained_full_arrays=True)
  assert [x for x in logs if 'dispatch_graph' in x]==[
-   dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_x=8,candidate_grid_y=64) if token_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_y=32) if feature_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=4,block512=0,distinct_projection_functions=2) if group4 or input_late or stage or row_serial or register_a or wave_partition else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1)]
+   dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_x=8,candidate_grid_y=64) if token_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_y=32) if feature_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=4,block512=0,distinct_projection_functions=2) if group4 or input_late or stage or row_serial or register_a or wave_partition or compact_q8 else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1)]
  if wave_partition:
   assert expected_symbols and set(expected_symbols)=={'parent','candidate'}
   assert [x for x in logs if 'ssm_wave_partition_binding'in x]==[dict(ssm_wave_partition_binding=True,native=expected_symbols['parent'],candidate=expected_symbols['candidate'],grid=[16,64,1],threads=256,native_partition=[8,1],candidate_partition=[4,2])]
  else:assert not any('ssm_wave_partition_binding'in x for x in logs)
- assert len(logs)==(30 if wave_partition else 29)
+ if compact_q8:timing['captured_graph']=compact_graph_check(logs,expected_symbols)
+ else:assert not any(any(k.startswith('ssm_compact_')for k in x)for x in logs)
+ assert len(logs)==(61 if compact_q8 else 30 if wave_partition else 29)
  return timing
 
 def check(root,expected_sha):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1','synapse-lie.ssm-feature-reuse-component.v1','synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2','synapse-lie.ssm-row-serial-component.v1','synapse-lie.ssm-token-reuse-component.v1','synapse-lie.ssm-register-a-component.v1','synapse-lie.ssm-wave-partition-component.v1') and p['cases']==['fixture']
+ p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1','synapse-lie.ssm-feature-reuse-component.v1','synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2','synapse-lie.ssm-row-serial-component.v1','synapse-lie.ssm-token-reuse-component.v1','synapse-lie.ssm-register-a-component.v1','synapse-lie.ssm-wave-partition-component.v1','synapse-lie.ssm-compact-q8-component.v1') and p['cases']==['fixture']
  stage=p['schema'] in ('synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2')
  assert p['performance_assessed'] is (not stage)
  group4=p['schema']=='synapse-lie.ssm-group4-component.v1'
  assert p['array_encoding']=='interleaved-16k-v1'
  logs=[json.loads(s)for s in(root/'fixture.jsonl').read_text().splitlines()]
- timing=log_check(logs,False,wave_partition=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-wave-partition-component.v1'else log_check(logs,group4,
+ timing=log_check(logs,False,compact_q8=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-compact-q8-component.v1'else log_check(logs,False,wave_partition=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-wave-partition-component.v1'else log_check(logs,group4,
    p['schema']=='synapse-lie.ssm-input-late-component.v1',
    p['schema']=='synapse-lie.ssm-feature-reuse-component.v1',stage,
    p['schema']=='synapse-lie.ssm-row-serial-component.v1',

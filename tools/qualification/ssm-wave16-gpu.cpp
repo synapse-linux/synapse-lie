@@ -49,10 +49,25 @@ static constexpr bool kWavePartition=true;
 #else
 static constexpr bool kWavePartition=false;
 #endif
+#if defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC
+#include "ssm-compact-q8-probe.h"
+#include "ssm-compact-q8-graph.h"
+#include "ssm-compact-q8-symbols.h"
+static constexpr bool kCompactQ8=true;
+static_assert(!kWavePartition && !kRegisterAProbe && !kTokenReuse && !kStage && !kRowSerial);
+#else
+static constexpr bool kCompactQ8=false;
+#endif
 
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_qualify_ssm_compact_q8;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=1;
+static constexpr const char *kVariantField="compact_q8";
+static constexpr const char *kOperator="ssm-compact-q8";
+#elif defined(LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_qualify_ssm_wave_partition;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=42;
@@ -113,6 +128,86 @@ static void check(hipError_t error) {
 static void require(bool value,const char*message) {
   if(!value)throw std::runtime_error(message);
 }
+#if defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC
+static void compact_graph(hipGraph_t graph,hipStream_t stream,
+                          const lie_scm_binding *bindings,unsigned chains,
+                          int timing_arm=-1) {
+  const bool timed=timing_arm>=0;
+  require(bindings && (timed ? chains==3 && timing_arm<2 : chains==2),
+          "Invalid compact SSM graph scope");
+  const unsigned expected_nodes=chains*2;
+  std::size_t count=0;check(hipGraphGetNodes(graph,nullptr,&count));
+  require(count==expected_nodes,"Compact SSM graph node count differs");
+  std::vector<hipGraphNode_t>nodes(count);check(hipGraphGetNodes(graph,nodes.data(),&count));
+  const char *names[2][2]={{LIE_SCM_NATIVE_SYMBOL,LIE_SCM_BOUNDARY_SYMBOL},
+                         {LIE_SCM_CANDIDATE_SYMBOL,LIE_SCM_BOUNDARY_SYMBOL}};
+  unsigned node_ids[6]{},seen=0;
+  if(timed)std::printf("{\"ssm_compact_timing_binding\":%d,",timing_arm);
+  else std::fputs("{\"ssm_compact_binding\":true,",stdout);
+  std::printf("\"native\":\"%s\",\"candidate\":\"%s\",\"boundary\":\"%s\",\"%s\":[",
+      names[0][0],names[1][0],names[0][1],timed?"banks":"arms");
+  for(unsigned chain=0;chain<chains;++chain) {
+    const auto &b=bindings[chain];
+    require(lie_scm_valid(&b),"Invalid compact SSM graph binding");
+    const void *ptrs[]={b.weights,b.input,b.conv,b.history,b.qkv,b.convolved};
+    std::printf("%s[",chain?",":"");
+    for(unsigned slot=0;slot<6;++slot)std::printf("%s%llu",slot?",":"",
+        static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(ptrs[slot])));
+    std::fputc(']',stdout);
+  }
+  std::puts("],\"rows\":2048}");
+  for(std::size_t index=0;index<nodes.size();++index) {
+    hipGraphNodeType type{};check(hipGraphNodeGetType(nodes[index],&type));
+    require(type==hipGraphNodeTypeKernel,"Non-kernel compact SSM graph node");
+    hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(nodes[index],&p));
+    const char *name=hipKernelNameRefByPtr(p.func,stream);
+    require(name,"Compact SSM graph function name unavailable");
+    const uint32_t grid[]={p.gridDim.x,p.gridDim.y,p.gridDim.z};
+    const uint32_t block[]={p.blockDim.x,p.blockDim.y,p.blockDim.z};
+    bool matched=false;
+    for(unsigned chain=0;chain<chains&&!matched;++chain)for(unsigned stage=0;stage<2;++stage) {
+      const unsigned arm=timed?static_cast<unsigned>(timing_arm):chain;
+      const unsigned id=chain*2+stage;
+      const size_t nargs=stage?7:arm?8:12;
+      if(!(seen&(1u<<id))&&!std::strcmp(name,names[arm][stage])&&
+          lie_scm_graph_node(&bindings[chain],arm,stage,p.kernelParams,nargs,grid,block,p.sharedMemBytes)) {
+        seen|=1u<<id;node_ids[index]=id;matched=true;
+        std::printf("{\"%s\":%u,",timed?"ssm_compact_timing_node":"ssm_compact_node",id);
+        if(timed)std::printf("\"arm\":%u,",arm);
+        std::printf("\"name\":\"%s\",\"grid\":[%u,%u,%u],\"block\":[%u,%u,%u],\"dynamic_lds\":%zu,\"argument_hex\":[",
+            name,grid[0],grid[1],grid[2],block[0],block[1],block[2],static_cast<size_t>(p.sharedMemBytes));
+        for(size_t arg=0;arg<nargs;++arg) {
+          const size_t bytes=stage&&arg>=4?4:!stage&&!arm&&arg==11?72:8;
+          std::printf("%s\"",arg?",":"");
+          const auto *raw=static_cast<const unsigned char*>(p.kernelParams[arg]);
+          for(size_t byte=0;byte<bytes;++byte)std::printf("%02x",raw[byte]);
+          std::fputc('"',stdout);
+        }
+        std::puts("]}");break;
+      }
+    }
+    require(matched,"Wrong compact SSM graph function/arguments/geometry");
+  }
+  require(seen==(1u<<expected_nodes)-1u,"Missing compact SSM graph node");
+  size_t edge_count=0;check(hipGraphGetEdges(graph,nullptr,nullptr,&edge_count));
+  require(edge_count==expected_nodes-1,"Compact SSM dependency count differs");
+  std::vector<hipGraphNode_t>from(edge_count),to(edge_count);
+  check(hipGraphGetEdges(graph,from.data(),to.data(),&edge_count));
+  unsigned edges[5][2]{};
+  for(size_t i=0;i<edge_count;++i)for(unsigned side=0;side<2;++side) {
+    const auto which=side?to[i]:from[i];
+    const auto at=std::find(nodes.begin(),nodes.end(),which);
+    require(at!=nodes.end(),"Compact SSM edge has unknown node");
+    edges[i][side]=node_ids[at-nodes.begin()];
+  }
+  require(lie_scm_graph_chain(edges,edge_count,expected_nodes),"Compact SSM dependency order differs");
+  for(size_t i=0;i<edge_count;++i) {
+    std::printf("{\"%s\":true,",timed?"ssm_compact_timing_edge":"ssm_compact_edge");
+    if(timed)std::printf("\"arm\":%d,",timing_arm);
+    std::printf("\"from\":%u,\"to\":%u}\n",edges[i][0],edges[i][1]);
+  }
+}
+#endif
 struct Device {
   std::vector<void*> buffers;
   std::vector<hipEvent_t> events;
@@ -353,7 +448,7 @@ int main(int argc,char**argv) {
         require(type==hipGraphNodeTypeKernel,"Unexpected SSM graph node");
         hipKernelNodeParams params{};check(hipGraphKernelNodeGetParams(node,&params));
         require(params.blockDim.y==1&&params.blockDim.z==1,"Unexpected SSM block shape");
-        if((kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
+        if((kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
           require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
           projection_functions[projections++]=params.func;
 #if defined(LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC
@@ -389,7 +484,7 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition){
+      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8){
         require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
@@ -414,6 +509,12 @@ int main(int argc,char**argv) {
         std::printf("{\"ssm_wave_partition_binding\":true,\"native\":\"%s\",\"candidate\":\"%s\",\"grid\":[16,64,1],\"threads\":256,\"native_partition\":[8,1],\"candidate_partition\":[4,2]}\n",
                     partition_names[0].c_str(),partition_names[1].c_str());
       }
+#if defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC
+      const lie_scm_binding graph_bindings[2]={
+        {weights+G*4,input+G,conv+G,history+G,qa+G,va+G,2048},
+        {weights+G*4,input+G,conv+G,history+G,qb+G,vb+G,2048}};
+      compact_graph(owned.graph,owned.stream,graph_bindings,2);
+#endif
       check(hipGraphInstantiate(&owned.replay,owned.graph,nullptr,nullptr,0));
       for(unsigned pass=0;pass<3;++pass){
         for(std::size_t i=G;i<hx.size()-G;++i)
@@ -484,6 +585,13 @@ int main(int argc,char**argv) {
           bank_q[arm][bank]+G,bank_v[arm][bank]+G,2048,M,K,C,4,owned.stream),"Timing candidate refused");
       }
       check(hipStreamEndCapture(owned.stream,&timing_graphs[arm]));
+#if defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC
+      lie_scm_binding timing_bindings[banks];
+      for(unsigned bank=0;bank<banks;++bank)
+        timing_bindings[bank]={bank_w[bank],input+G,conv+G,history+G,
+                              bank_q[arm][bank]+G,bank_v[arm][bank]+G,2048};
+      compact_graph(timing_graphs[arm],owned.stream,timing_bindings,banks,static_cast<int>(arm));
+#endif
       check(hipGraphInstantiate(&timing_replays[arm],timing_graphs[arm],nullptr,nullptr,0));
     }
     hipEvent_t begin=nullptr,end=nullptr;check(hipEventCreate(&begin));check(hipEventCreate(&end));

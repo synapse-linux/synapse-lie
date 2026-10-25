@@ -213,9 +213,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       CTA barriers and convolution stay native; reconstruction moves to the
       consumer. Three80-byte private-array attempts are retained. No GPU run.
       [Preparation](validation/qwen-ssm-compact-q8-preparation-2026-10-25.json).
-    - [ ] R358complete rejecting fixed-operand qualifier, full GPU QKV/conv
-      arrays/FP64/tails/changed graphs and complete-operator timing. Compact
-      conversion/bank costs may outweigh smaller LDS; no speed/model admission.
+    - [x] R359complete qualifier built:4CTests/19Python cases,435C17graph
+      refusals each normal/sanitized with LSan enabled. Exact24device bodies/
+      ABI/resources and whole-image bindings. Diagnostic4nodes/34args/3edges
+      plus timing12nodes/102args/10edges, all three weight/output banks.
+      Boundary304byte metadata includes hidden HIP launch fields; explicit
+      seven-argument contract checked separately. Initial reader failure stays.
+      [Qualifier](validation/qwen-ssm-compact-q8-qualifier-2026-10-25.json).
+    - [ ] R358/R359full GPU QKV/conv arrays/FP64/tails/changed graphs and
+      complete-operator timing, then exact saved-array CPU replay/retirement.
+      Compact conversion/bank costs may outweigh LDS; no speed/model admission.
     - [x] R336 distinct same-CTA eight-wave partition prepared: BM256/BN128/
       BK2 unchanged, WM8/WN1->WM4/WN2, same global fetch/Q8decode/K16 order.
       Source compute operand LDS reads-20%, compiled LDS reads232->216,

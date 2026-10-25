@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R359 complete compact-Q8 qualifier and rejecting graph oracles
+
+GPU-masked qualifier/capture build and exact module binding pass. All24device
+bodies/full ABI/resources remain tied to R358; no normal/model dispatch change.
+C17/Python check diagnostic AND timing graph functions/arguments/banks/edges:
+4nodes/34args/3edges plus12nodes/102args/10edges. Wrong/aliased pointers, argument
+widths, missing fields, changed shapes/functions and dependency chains refuse.
+Four CTests pass:19Python cases and435C17refusals each normal/ASan/UBSan/LSan;
+leak detection stays enabled. Full raw arrays/FP64/changed-input GPU graphs
+and matched complete-operator timing remain unrun and required.
+
+Boundary kernarg metadata is304bytes with seven explicit arguments; initial
+CPU checker mistook HIP-hidden fields for explicit values and exited1before
+compilation/stage. Failure and complete metadata remain. Existing Device.event
+exception-cleanup nodiscard warning stays; no retirement behavior is changed.
+No GPU numerical/performance claim or future grant. R357continues its existing
+long-context window; its frozen sources/binaries are verified unchanged.
+[Qualifier scope](development/validation/qwen-ssm-compact-q8-qualifier-2026-10-25.json).
+
 ## 2026-10-25 — R358 compact original-Q8 SSM compiler preparation
 
 One private BK2operand-delivery instance preserves the native algorithm and

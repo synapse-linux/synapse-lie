@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.hc-q8-register-even-model256k-plan.v1",
-  "status": "frozen_admission_not_claimed",
+  "status": "admitted_full_envelope_in_progress",
   "date": "2026-10-25",
   "label": "lie-q2-hc-q8-register-even-model256k-20261025-r357",
   "plan_sha256": "745affc7079da9894e38f52b828aa36db7e93c0195f0c8778229625b53f2c3a3",
@@ -106,5 +106,23 @@
   "assigned_ports": [],
   "future_grant": false,
   "normal_default_changed": false,
-  "result_pending": true
+  "result_pending": true,
+  "supervisor_pid": 79644,
+  "supervisor_start_ticks": 32643280,
+  "admitted_at": "2026-10-25T10:48:20.656797+00:00",
+  "last_observed_at": "2026-10-25T11:25:57.639689+00:00",
+  "observed_completed_cases": [
+    {
+      "actual_exit_code": 0,
+      "case": "private-off-warmup",
+      "event": "case_complete",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "private-on-warmup",
+      "event": "case_complete",
+      "index": 1
+    }
+  ]
 }

@@ -1,0 +1,66 @@
+{
+  "schema": "synapse-lie.ssm-compact-q8-qualifier.v1",
+  "date": "2026-10-25",
+  "status": "CPU_oracles_and_exact_static_module_binding_pass_GPU_pending",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r359-ssm-compact-q8-qualifier",
+  "binary_path": "build/q2-ssm-compact-q8-qualifier-r359/lie-ssm-compact-q8-qualify-captured",
+  "binary_sha256": "05774647f587cc64243c82286fd933934fa729e8a9fd9fe2301fb382975e7b39",
+  "hip_fatbin_sha256": "fa042c76c401c85fe6ee42446cfb5d4d0fdd89550aa428401d78016c425385f0",
+  "whole_image_sha256": "a08a2ba7f7243992c9007779026650b8264696709740525e3b6e3498d1a631b7",
+  "all24_device_bodies_ABI_resources_exact": true,
+  "source_sha256": {
+    "tools/qualification/ssm-wave16-gpu.cpp": "69af579592d3178b339537d5ad1996fe633add3b3881acc196167382ec9ee394",
+    "tools/qualification/review-ssm-wave16.py": "6ccd2051e2628415b3ed9d5b5f91ec81a33dbf9eea1cf7581d988cd52247dbf5",
+    "tools/qualification/test-ssm-reviewer-dispatch.py": "4219585ab7f3060d9455622886eece203d5d32884e807bcb4d996ec58beeb8ad",
+    "tools/qualification/ssm-compact-q8-graph.h": "db01d68e717dc29526affce477ececcfbe06a962e86d55336cee7e5f7383dcd8",
+    "tools/qualification/test-ssm-compact-q8-graph.c": "36a7069453d39a02c1dd4cf60c1d6d47abd2ad5269ac57819e844fca79be1b5c",
+    "tools/qualification/ssm_compact_q8/CMakeLists.txt": "cf52919366a3b67ca00103a045a65d21e22df3ea5118a3cd441314821c431a9e",
+    "tools/qualification/ssm_compact_q8/symbols.h.in": "7fd3693883fa6fe78d4b27d48fec0279d14f345aae5b377c1eb7dafa2e9a4e82"
+  },
+  "CPU_checks": {
+    "CTest_passed": 4,
+    "Python_unittest_cases": 19,
+    "C17_graph_refusals_each_mode": 435,
+    "ASan": true,
+    "UBSan": true,
+    "LSan": true,
+    "ASAN_OPTIONS": "detect_leaks=1"
+  },
+  "actual_graph_contract": {
+    "diagnostic_nodes": 4,
+    "diagnostic_explicit_argument_values": 34,
+    "diagnostic_edges": 3,
+    "timing_nodes": 12,
+    "timing_explicit_argument_values": 102,
+    "timing_edges": 10
+  },
+  "ABI": {
+    "native_bytes": 160,
+    "candidate_bytes": 64,
+    "boundary_full_kernarg_bytes": 304,
+    "boundary_explicit_argument_count": 7,
+    "boundary_explicit_semantic_bytes": 44,
+    "HIP_hidden_parameters_preserved": true
+  },
+  "scope": "Full QKV/convolution arrays and FP64 oracle, changed-input graph replays, exact function/argument/dependency checks on diagnostic AND timing graphs; no GPU numerical evidence yet",
+  "module_audit_sha256": "ee970277f7cfda7a4c7eff98d26ece44d0aa341c44fb4ef90f8e3513ff9c7fe5",
+  "build_receipt_sha256": "fa103a4124510da800484eb63a036707c5962529f2212287158990e060674f5d",
+  "capture_receipt_sha256": "35015fb2128c033c96e7149cab52c39d5cb44749b5560afa21765254bc71a6b0",
+  "preexisting_warning_retained": "Existing Device.event exception cleanup ignores hipEventDestroy return; actual warning remains. No cleanup/retirement behavior changed.",
+  "initial_CPU_ABI_reader_failure_retained": true,
+  "frozen_R357_sources_and_staged_inputs_unchanged": true,
+  "remaining": [
+    "Freeze one synthetic component window only after R357 complete review/hash/replay/strong closure/release/external verification",
+    "Run all11newGPU cases/22full-array pairs/44FP64 witnesses/3changed-input graphs with actual loaded image and diagnostic+timing argument/dependency proof",
+    "Retain all2warm+6measured alternating complete-operator timing pairs and48timed full-array comparisons",
+    "Replay the unchanged frozen reviewer on saved hash-verified complete arrays before deciding any model integration"
+  ],
+  "future_grant": false
+}
