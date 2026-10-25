@@ -1,11 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-[Private paired-wave IQ2 preparation](IQ2-PAIRED-WAVE-PREPARATION.md):
-R341 retains the selected controls and tests four wave32 groups owning both
-gate/up projections. Logical activation LDS requests halve; CPU/sanitizer,
-full-function and final whole-image binding pass. More per-wave registers and
-instructions remain a risk. GPU numerical/timing evidence is pending; no
-model/default change or measured gain follows from preparation.
+[Paired-wave IQ2 qualification](IQ2-PAIRED-WAVE-RESULT.md): R342/R343 complete
+all arrays/FP64/graphs/images, exact independent replay,28hashes each and external
+retirement. BN64 component latency-0.650/-0.049% is retained for a model test;
+BN128+1.500/+0.789% staysOFF. All32warm/measured pairs remain. No new model
+throughput or normal default; broader P02 and the R335 AR guard stay open.
 
 [Current original-source automatic KV cache](CURRENT-KV-AUTO8K.md):
 October24 repeats10 original-model jobs on the unchanged current product.

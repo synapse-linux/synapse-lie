@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R342/R343 paired-wave components strongly closed
+
+Both independent numerical/timing windows finish with command/review/driver0,
+28hashes each, exact CPU full-array replay and two independent external owned
+retirement scans. KFD empty, boot/model metadata unchanged and registry release
+exact at those checks. No model inference, foreign cleanup or future grant.
+The R334 normal product is unchanged. BN64 is retained for a separately scoped
+model test; BN128 staysOFF. No following model window has been admitted.
+
+Latest owned closure R343, plan
+`4b5ab11d31812b6f3e91025ae40869247fd8a5d1f3877d5b7d576916de68f37a`:
+strong `751327754da614eb0c73c49089a1a403c859569dc35eee5b70c5c82088e642d6`,
+release `ea966ec240b44ea116d03d29d340fd60fe30c0b9b4a5fc88eecbee3d64a54e46`.
+Standing waived leases remain[]/owner-waived-five-fds, with no lock claim.
+Any following window needs fresh live registry/boot/KFD/model/resource checks,
+bounded owned groups, frozen review/replay and independent external retirement.
+
 ## 2026-10-25 — R341 paired-wave preparation, no GPU admission
 
 R341 uses saved selected R335 profiles and local masked builds/tests only.

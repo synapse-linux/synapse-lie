@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.qwen-iq2-paired-wave-preparation.v1",
-  "status": "CPU-static-complete_GPU-qualification-pending",
+  "status": "CPU-static-complete_successor-GPU-component-comparisons-closed",
   "base_commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3",
   "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r341-iq2-paired-wave-preparation",
   "build_receipt_sha256": "7c4ab41cfa07347466cd97b3d4f816e7a5dc9c70aabab6364cc6f05b0047633f",
@@ -143,10 +143,9 @@
   },
   "initial_audit_parse_failure_retained": true,
   "remaining": [
-    "GPU exact complete arrays/FP64/changed-input graphs/invalid bindings/loaded code objects for each width",
-    "Independent exact CPU replay and external owned-group retirement",
-    "Matched operator timing with all warm and slow samples",
-    "Original-model PP2048/TG128 qualification and automatic normal integration only for useful qualified instances"
+    "BN64 shared private model binding, lifetime/refusal/full-module/reached-launch checks",
+    "One matched original-model PP2048/TG128 corpus-walk screen through8K, including AR guard",
+    "Any normal automatic phase/shape admission requires model evidence; BN128 private component remainsOFF"
   ],
   "broader_scope_open": [
     "P01",
@@ -154,5 +153,6 @@
     "P05",
     "R335 ordinary AR guard",
     "R334 automatic RAM-cache qualification"
-  ]
+  ],
+  "successor_record": "qwen-iq2-paired-wave-qualification-2026-10-25.json"
 }

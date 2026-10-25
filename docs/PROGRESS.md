@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — Paired-wave IQ2: retain BN64 for model qualification
+
+R342 BN64 and R343 BN128 both pass30complete native/candidate pairs/960FP64/
+three changed-input graphs/110invalid GPU refusals, exact graph functions and
+workgroups, actual loaded complete images,28hashes per window, identical
+independent masked-CPU replay and two external retirement scans. All fixture,
+review and driver exits0; no model inference, payload copy/hash/mutation,
+remote build, tuning, foreign cleanup, MTP or quality assessment.
+
+Whole eager projection/SwiGLU wall latency, six measured AB/BA pairs/cohort:
+BN64 uniform5.540621->5.504599ms(-0.650%),nonuniform4.689850->4.687538(-0.049%),
+4/6favorable each. Retain the small component positive for original-model
+testing, not a normal admission or causal model-speed claim. BN128
+3.868018->3.926025(+1.500%),3.180379->3.205473(+0.789%),0/6each, staysOFF.
+All32warm/measured pairs and their overlapping ranges remain. Static resource
+increases do not by themselves establish the slowdown cause.
+
+Preparation committed99175394b. Next gate is shared C17/private BN64 model
+delivery with accepted native BN128 and original row storage unchanged,
+actual launch/module/refusal proof, then one PP2048/TG128 corpus-walk screen
+through8K with AR reported separately. R334/R335 normal remains unchanged;
+broader P01/P02/P05, AR guard and current-build active RAM cache remain open.
+[Complete result, samples and closure receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md).
+
 ## 2026-10-25 — R341 exact paired-wave IQ2 preparation
 
 The new private P02 axis co-locates gate/up in four wave32 groups, sharing B

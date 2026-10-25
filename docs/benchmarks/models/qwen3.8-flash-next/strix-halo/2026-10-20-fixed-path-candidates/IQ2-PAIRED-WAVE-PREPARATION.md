@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # IQ2 paired-wave prefill preparation — October 25
 
+Follow-up: [R342/R343 component qualification is complete](IQ2-PAIRED-WAVE-RESULT.md).
+BN64 is retained as a small positive component candidate for model testing;
+BN128 stays OFF. The text below preserves the pre-run preparation scope.
+
 R341 prepares a separate P02 operand-delivery experiment. The selected
 R334/R335 normal product is unchanged. No GPU numerical result or speedup is
 claimed by this preparation; the bounded successor comparisons are pending.

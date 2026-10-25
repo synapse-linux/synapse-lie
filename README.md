@@ -3,9 +3,12 @@
 
 The [private paired-wave IQ2 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md)
 shares gate/up activation fragments in four waves, preserving the original
-arithmetic and barrier/global-store policy. CPU/sanitizer and actual linked
-image checks pass; GPU numerics/timing and any normal admission remain pending.
-This preparation changes no selected model kernel or performance claim.
+arithmetic and barrier/global-store policy. [Complete component qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md)
+now passes GPU arrays/FP64/graphs/images, exact independent replay and external
+retirement for both widths. BN64 latency improves0.650/0.049% across the two
+synthetic cohorts and is retained for a model test; BN128 regresses1.500/0.789%
+and staysOFF. Every warm/slow sample remains. No normal model/default change
+or new whole-model throughput follows from this component result.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new

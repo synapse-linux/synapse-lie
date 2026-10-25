@@ -1,0 +1,79 @@
+{
+  "schema": "synapse-lie.qwen-iq2-paired-wave-plan.v1",
+  "run": "lie-q2-iq2-paired-wave64-20261025-r342",
+  "status": "closed-verified",
+  "plan_sha256": "8b8ad3db12a275a89be2f81403f9e46151c0529bf613c65f86cae0882837ac86",
+  "source_commit": "99175394b58bbacff9afddafa797f3a6aa8e84c2",
+  "predecessor": {
+    "at": "2026-10-25T03:42:59.838062+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-iq2-live-epilogue128-20261025-r340",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-iq2-live-epilogue128-20261025-r340/release.json",
+    "receipt_sha256": "9dc79419b1e1b2bd42bf98f94ae0c29c067252b0b76238aa09ddbfd1cb9b9232",
+    "strong_closure_sha256": "cd11b96505400689e13448678031b0753966322115354659a7d2d95c211498dd"
+  },
+  "operation_contract": {
+    "candidate_threads": 128,
+    "k": 2560,
+    "m": 640,
+    "native_threads": 256,
+    "packed": false,
+    "pair": true,
+    "storage_type": 16,
+    "tile_rows": 64,
+    "wave_size": 32
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 64,
+    "conditioning_calls_per_arm": 2,
+    "discard_slow_samples": false,
+    "measured_pairs_per_distribution": 6,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds_per_distribution": 8,
+    "rows": 2048,
+    "timing_scope": "Complete projection/SwiGLU eager stream-sync wall mean; strict per-width mixed descriptor domain; full arrays/FP64/graph/image capture outside timers; synthetic component is not model throughput"
+  },
+  "numerical_contract": "30complete native/candidate pairs,14unique arrays+16exact references,960encoded FP64 witnesses,3changed-input graphs+base witness,110invalid GPU refusals,nonpadded tails/8byte output alignment/fullzero output; exact full graph symbols/counts and actual loaded images. No model input read.",
+  "build_proof_sha256": "7c4ab41cfa07347466cd97b3d4f816e7a5dc9c70aabab6364cc6f05b0047633f",
+  "ISA_binding_sha256": "99c35f88ea2c56eb850398931e60762e615a36388fb696629cb22de47ca85a3d",
+  "staged_sha256": {
+    "core-case.py": "b035fb366c02ef1dcc337341fa3b890d4997f43e4ab38bbf4d982bc544935762",
+    "expected-candidate.hsaco": "4ee4a6a45b15f770f39d12b99c0e28a15be1a13e146a3e3509253bd610a361f1",
+    "expected-parent.hsaco": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+    "fixture": "a47f449a1cd62aced41530a73f8c2b62e2c539ab7f8e7468fc183521f61e1b18",
+    "oracle-grid.json": "7a62debcb315b24c8b153d812336066928d1e288eabb6b8c66d338cc740aea61",
+    "review.py": "440baf40d9e680020ec7870615be1cf2c43c79dcb684ceaf0380132bf5523daf"
+  },
+  "whole_seconds": 1800,
+  "case_seconds": {
+    "fixture": 900
+  },
+  "cpu_limit_mc": 100000,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "future_grant": false,
+  "model_selected": false,
+  "performance_assessed": true,
+  "quality_assessed": false,
+  "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r342-iq2-paired-wave64",
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 27,
+    "artifact_hashes_verified": 28,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "ec730c9e2418c673beb537cd5aaf65bd7fd00f7f7ec5d4a6241cd06c6f833b86",
+    "release_sha256": "d923567d7c4fa9d4ab09857b975ea18c237b3efe280a24df4dda9a5b636d50a9",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "decision": "retain-positive-component-candidate_model-qualification-required"
+}

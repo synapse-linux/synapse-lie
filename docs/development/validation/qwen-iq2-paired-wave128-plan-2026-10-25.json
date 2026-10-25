@@ -1,0 +1,79 @@
+{
+  "source_commit": "99175394b58bbacff9afddafa797f3a6aa8e84c2",
+  "previous_registry_event": {
+    "at": "2026-10-25T04:32:03.051780+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-iq2-paired-wave64-20261025-r342",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-iq2-paired-wave64-20261025-r342/release.json",
+    "receipt_sha256": "d923567d7c4fa9d4ab09857b975ea18c237b3efe280a24df4dda9a5b636d50a9",
+    "strong_closure_sha256": "ec730c9e2418c673beb537cd5aaf65bd7fd00f7f7ec5d4a6241cd06c6f833b86"
+  },
+  "operation_contract": {
+    "candidate_threads": 128,
+    "k": 2560,
+    "m": 640,
+    "native_threads": 256,
+    "packed": false,
+    "pair": true,
+    "storage_type": 16,
+    "tile_rows": 128,
+    "wave_size": 32
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 64,
+    "conditioning_calls_per_arm": 2,
+    "discard_slow_samples": false,
+    "measured_pairs_per_distribution": 6,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds_per_distribution": 8,
+    "rows": 2048,
+    "timing_scope": "Complete projection/SwiGLU eager stream-sync wall mean; strict per-width mixed descriptor domain; full arrays/FP64/graph/image capture outside timers; synthetic component is not model throughput"
+  },
+  "numerical_contract": "30complete native/candidate pairs,14unique arrays+16exact references,960encoded FP64 witnesses,3changed-input graphs+base witness,110invalid GPU refusals,nonpadded tails/8byte output alignment/fullzero output; exact full graph symbols/counts and actual loaded images. No model input read.",
+  "build_proof_sha256": "7c4ab41cfa07347466cd97b3d4f816e7a5dc9c70aabab6364cc6f05b0047633f",
+  "ISA_binding_sha256": "99c35f88ea2c56eb850398931e60762e615a36388fb696629cb22de47ca85a3d",
+  "staged_sha256": {
+    "core-case.py": "b035fb366c02ef1dcc337341fa3b890d4997f43e4ab38bbf4d982bc544935762",
+    "expected-candidate.hsaco": "0e3656f9b4a41d9639ce6684a48f25cd6b5b9f5099bd30c85538409bf61c286f",
+    "expected-parent.hsaco": "dc5dc435e2e84c3a63b9b69981dc6bac7c969b507ee0e7e83d6a17d3b0a2bbfc",
+    "fixture": "75a5ad61173c4c6e39b3919747d5740b2515606b277426b96ff4f09698adaf27",
+    "oracle-grid.json": "7a62debcb315b24c8b153d812336066928d1e288eabb6b8c66d338cc740aea61",
+    "review.py": "440baf40d9e680020ec7870615be1cf2c43c79dcb684ceaf0380132bf5523daf"
+  },
+  "whole_seconds": 1800,
+  "case_seconds": {
+    "fixture": 900
+  },
+  "cpu_limit_mc": 100000,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "future_grant": false,
+  "model_selected": false,
+  "performance_assessed": true,
+  "quality_assessed": false,
+  "schema": "synapse-lie.qwen-iq2-paired-wave-plan.v1",
+  "run": "lie-q2-iq2-paired-wave128-20261025-r343",
+  "status": "closed-verified",
+  "plan_sha256": "4b5ab11d31812b6f3e91025ae40869247fd8a5d1f3877d5b7d576916de68f37a",
+  "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r343-iq2-paired-wave128",
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 27,
+    "artifact_hashes_verified": 28,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "751327754da614eb0c73c49089a1a403c859569dc35eee5b70c5c82088e642d6",
+    "release_sha256": "ea966ec240b44ea116d03d29d340fd60fe30c0b9b4a5fc88eecbee3d64a54e46",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "decision": "private-OFF-negative"
+}

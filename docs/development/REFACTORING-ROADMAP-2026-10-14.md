@@ -354,10 +354,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         float2 stores. Twelve CPU CTests/four sanitizer executions, actual
         control images/bodies, no-spill full-function audit and stale whole-
         image rejection controls pass. No normal/default change or speed claim.
-      - [ ] Separate complete numerical/image/replay and measured operator
-        comparisons for BN64 and BN128; preserve every warm/slow sample.
+      - [x] R342/R343 separate complete numerical/image/replay/operator
+        comparisons: per width30full pairs/960FP64/three changed-input graphs/
+        110refusals,28hashes/exact CPU replay/external retirement. All32warm/
+        measured pairs retained. BN64 latency-0.650/-0.049%,4/6favorable per
+        cohort; retain for original-model qualification. BN128+1.500/+0.789%,
+        0/6per cohort; staysOFF. No model/default or whole-speed claim.
       - [ ] Decide each useful instance separately, then qualify any model
         integration at PP2048/TG128. Wider P02 and the R335 AR guard stay open.
+        - [ ] Private shared C17 BN64 selector/binding; retain accepted native
+          BN128 and direct original row storage. No new precision conversion.
+        - [ ] Verify original numerical control bodies/modules, C17/ASan/
+          UBSan/LSan lifetime/refusal guards and actual reached model launches.
+        - [ ] One matched ordinary-model PP2048/TG128 corpus-walk screen at
+          2K/4K/6K/8K, all warm/slow samples and separate AR guard retained.
+          Admit any useful reproducible scope; do not dismiss small gains.
+      [Component results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md).
       [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md).
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
       negative for both instances; wider P02 useful delivery remains open:
