@@ -280,10 +280,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       nodes / 3,492 args / 286 edges and separate full/prepared timing routes.
       This is CPU/build preparation, not GPU or numerical/cost acceptance.
       [Qualifier](validation/qwen-q2-native-tail16-qualifier-2026-10-25.json).
-    - [ ] Actual nativeBN16/BN48caller/graph/module/full-array/FP64 and GPU
-      borrowed-lifetime gates, full operator timing including metadata costs,
-      then model phase/shape admission if beneficial. No numerical kernel or
-      weight quantization added; BN32 remains deferred.
+    - [x] R384 actual native16/native48 GPU gate:106full pairs/3392encoded
+      FP64witnesses/1536timed references,291actual nodes/3492args/286edges,
+      whole loaded module and31hashes/exact frozen CPU replay/external closure.
+      Both synthetic layouts and full/prepared timing routes regress
+      +5.825..+7.524%latency;all24measured pairs and all order strata lose.
+      Keep native48policy; helper unselected, no model test or unchanged retry.
+      Existing native16other-shape selection remains; no extra quantization.
+      This closes this instance, not P01; BN32 remains deferred.
+      [All samples/result](validation/qwen-q2-native-tail16-component-2026-10-25.json).
     [Source-bound intake](validation/qwen-q2-down-envelope-intake-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.

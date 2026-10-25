@@ -1,3 +1,56 @@
+## 2026-10-25 — R384 actual FINE and verified external release
+
+`lie-q2-native-tail16-20261025-r384`, plan
+`fbf9685519108eee6333a785efd8b33048788f9ef44114bbdf0314576274df4f`, admitted2026-10-25T21:57:08.927854+00:00,
+supervisor89175/start36659786.
+Masked preflight/workload/frozen review/foreground driver exit0;31hashes,
+unchanged frozen full-array CPU replay and two independent external owned
+PID/start/group/KFD scans pass. Boot/model metadata unchanged, registry exact.
+Strong `ed83c4072e9125a8f6b77391e94e781a00b4e284788d7b93583f8a62baf07e0b`;
+release `29f8fcf049ea998e816c7c7ef7318b96657bfc061fe08666c0b9e753b752d3e3`
+at2026-10-25T22:00:41.936599+00:00. Complete11116053543B GZip
+retained/hash-verified/replayed on.157;30metadata/images local, no local raw
+copy claim. Leases=[]/owner-waived-five-fds, no lock ownership/release claim.
+No model inference/hash/mutation, remote build/install/tuning, HTTP, foreign
+cleanup, owned GPU job, waiter, reservation or future grant. Observation syntax
+error and initial SSH255collection timeout retained; only collection retried,
+never the GPU workload. Native16 partition regresses5.825..7.524%in all24
+measured pairs and stays unselected. Next scope needs fresh admission; MTPpaused.
+
+## 2026-10-25 — R384 original native16 Q2 synthetic scope frozen
+
+Run `lie-q2-native-tail16-20261025-r384`, plan SHA256
+`fbf9685519108eee6333a785efd8b33048788f9ef44114bbdf0314576274df4f`.
+Fresh read-only boot/registry/KFD/model/resource checks bind the verified R380
+strong/release predecessor. Nine exact staged inputs, masked build-info and
+33 rejecting CPU method controls pass. Frozen is not GPU admission.
+
+One bounded synthetic original-native48 versus native48/native16 composition:
+48 historical PP2048 maps, 48 distinct encoded Q2 weight banks, two synthetic
+slot layouts, seven corner cases, three changed-input graph replays. Required
+106 full output pairs / 3,392 encoded FP64 witnesses, 291 actual graph nodes /
+3,492 explicit arguments / 286 edges, full loaded-module identity and 1,536
+timed complete-array references. The original numerical object/module is
+unchanged; no new kernel, weight conversion or quantization is introduced.
+All slot maps are used identically for down input and output.
+
+Thirty-two declared timing pairs keep every warm and slow sample. Report the
+common map-preparation/full-upload/eager path with the extra partition and
+dispatch separately from the prepared graph path that excludes those costs.
+Each layout/route has two warm and six measured alternating pairs, three
+complete 48-operator passes per arm. Three host workspaces retain asynchronous
+upload inputs until their consumers finish. No model PP/TG or quality claim.
+
+Whole1,800s / fixture900s / review600s / CPU100C. Admission RAM floor48GiB,
+runtime16GiB; admission storage24GiB, monitored runtime4GiB. Leases=[] and
+`owner-waived-five-fds`; no acquired/released/reacquired-lock claim. Fresh live
+checks before stage and GPU, collection/hash, frozen independent review,
+owned process/group strong retirement, release and two external scans remain
+mandatory. Complete arrays remain hash-verified/replayed on.157; metadata
+collected locally. No model inference/hash/mutation, remote build/install,
+tuning, service/HTTP, foreign cleanup, waiter, reservation or future grant.
+MTP optimization stays paused and normal model defaults stay unchanged.
+
 ## 2026-10-25 — R380 actual START and verified FINE
 
 `lie-q2-ssm-register-b-20261025-r380`, plan

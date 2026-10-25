@@ -35,17 +35,12 @@ independent CPU replay. Its complete operator regresses from 4.790 to 10.654 ms
 (+122.414%, all six measured pairs slower), so it stays private and unselected.
 The native cooperative B path and model defaults remain unchanged.
 
-The [native16 Q2 metadata preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-NATIVE-TAIL16-PREPARATION.md)
-reuses an existing numerical kernel for partial tiles. Shared C17 metadata,
-original captured maps and sanitizer checks pass; actual GPU arrays, lifetime
-and complete operator cost remain pending. No weight precision or model
-default changes, and no new performance claim follows from these CPU tests.
-
-The [native16 qualifier build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-NATIVE-TAIL16-QUALIFIER.md)
-now binds both existing numerical entries and their complete original module.
-CPU graph/argument, encoded-value and reviewer controls pass. Actual GPU output,
-lifetime and separate full/prepared operator costs remain pending; the model
-still selects its qualified native path.
+The [native16 Q2 component qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-NATIVE-TAIL16-COMPONENT.md)
+preserves complete parent outputs without new precision conversions, but the partitioned native
+kernel composition regresses5.825..7.524%across both synthetic slot layouts and
+full/prepared timing routes. All24measured pairs lose; it stays unselected.
+Actual graphs/modules,31hashes, frozen CPU replay and external closure pass.
+Normal model defaults and existing native16 use at other shapes are preserved.
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)
 documents local obsolete-transfer removal and lossless cold storage of old raw

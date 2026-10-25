@@ -1,4 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R384 native16 composition is exact but slower
+
+The complete original Q2 down comparison passes106full output pairs,
+3392encoded FP64 witnesses,1536timed complete-array references,291actual
+nodes/all3492arguments/286edges and loaded native module binding. Both
+synthetic slot layouts and both full/prepared timing routes regress
+5.825..7.524%latency;all24measured pairs and every order stratum lose.
+Prepared graph also loses, so host partitioning alone is not the full cause.
+No single hardware/cache/occupancy cause is established. Keep native48;
+native16partition stays unselected, no model benchmark or unchanged retry.
+
+[Every sample and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-NATIVE-TAIL16-COMPONENT.md).
+Workload/reviewer/keeper/driver0,31hashes and exact frozen full-array CPU
+replay pass; two independent external own PID/start/group/KFD scans clear,
+boot/model unchanged, registry release exact. Raw11,116,053,543B GZip remains
+remote/hash-verified;30metadata/images local. Leases=[]/owner-waived-five-fds.
+Initial observer syntax error and SSH255collection timeout preserved; only
+collection retried, never GPU work. No job/waiter/reservation/future grant.
+Normal defaults/other-shape native16stay; MTPpaused,2300PP/37AR still open.
+
 ## 2026-10-25 — R383 original Q2 native16 qualifier builds; GPU gates next
 
 The private qualifier links the unchanged recovered routed object and complete

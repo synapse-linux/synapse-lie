@@ -49,6 +49,14 @@ is admitted by this CPU intake. Gather indices and actual activation/weight
 payloads were not captured; a synthetic replay may match counts/offsets, not
 claim their unknown original locality. MTP optimization stays paused.
 
+R382/R383 implement and qualify the metadata/caller contract. Actual R384
+full GPU qualification is bitwise exact, but the native16 partition regresses
+5.825..7.524%across two synthetic slot layouts and full/prepared timing routes;
+all24measured pairs lose. Even prepared graphs regress, so extra host metadata
+work cannot explain the entire effect. The native48 policy stays selected;
+smaller static native16 resources establish no latency or occupancy benefit.
+[Complete numerical/cost/closure result](Q2-NATIVE-TAIL16-COMPONENT.md).
+
 [Reconstruction, source binding and exact existing shader resources](../../../../../development/validation/qwen-q2-down-envelope-intake-2026-10-25.json).
 
 ## SSM A-fragment lifetime: lower register count loses
