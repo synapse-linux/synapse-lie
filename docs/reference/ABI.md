@@ -1,5 +1,27 @@
 # Experimental transitional execution ABI 6
 
+## Internal routed native16 metadata adapter — October 25, 2026
+
+`lie_qwen_route_tail16_prepare` is an additive internal C17 host contract,
+registered in the shared matrix library. It changes no existing request,
+session, checkpoint, KV, metrics or public execution ABI layout. It is not a
+normal model/phase selector and submits no GPU work.
+
+The source is a canonical expert-major stride48 down prefix followed by an
+opaque appended map. Success writes stable native48 then rebased native16
+subsets, preserving the appended map at its original offset. A native16 tail
+has exactly16padded remaining rows and uses old tile index times3. Because
+the original device decodes signedint32 descriptors, a rebased index over32767
+stays native48. Counts conserve tokens timesused; expert, row, capacity,
+alignment, source order and integer limits are validated before writes.
+
+All host spans, including request/result, are caller-owned and disjoint.
+No allocation, readback, wait, conversion or retained pointer occurs. Failure
+leaves destination/result unchanged; success leaves extra capacity unchanged.
+Asynchronous uploads/graphs must retain the resulting workspace through their
+last consumer. That GPU lifetime and numerical/cost admission remain unverified.
+[Preparation and limits](../development/validation/qwen-q2-native-tail16-preparation-2026-10-25.json).
+
 ## Prospective encoded-row capacity admission — October 23, 2026
 
 The private C17model-owner profile may be built for exactly context capacity

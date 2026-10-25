@@ -263,10 +263,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     Existing BN16is85VGPR/14464LDS versus96/18560nativeBN48, both0scratch.
     Rebase every eligible old tile index by3 and preserve expert bits:
     all8,077descriptors/all16row coordinates retain exact original offsets.
-    - [ ] Private C17partition/borrowed-lifetime and actual nativeBN16/BN48
-      caller/graph/module/array gates, full operator timing including metadata
-      costs, then model phase/shape admission if beneficial. No new numerical
-      kernel or weight quantization is needed; BN32 remains deferred.
+    - [x] R382shared C17stable partition/rebase:281boundary cases,
+      2916400row coordinates/43refusals per normal/sanitized test; all48real
+      maps/two synthetic gather modes preserve1966080assignments, appended
+      maps and exact expert-local offsets. Signed-shift overflow keeps native48.
+      Four broken implementations rejected; three canonical core CTests pass.
+      No allocation or retained pointers; GPU workspace lifetime still open.
+      [Preparation](validation/qwen-q2-native-tail16-preparation-2026-10-25.json).
+    - [ ] Actual nativeBN16/BN48caller/graph/module/full-array/FP64 and GPU
+      borrowed-lifetime gates, full operator timing including metadata costs,
+      then model phase/shape admission if beneficial. No numerical kernel or
+      weight quantization added; BN32 remains deferred.
     [Source-bound intake](validation/qwen-q2-down-envelope-intake-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.

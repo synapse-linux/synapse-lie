@@ -1,4 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R382 native16 metadata adapter, shared C17 core
+
+The new stable partition/rebase preserves all48captured original down maps:
+20,879native48 plus8,077native16 descriptors, unchanged appended IQ2 map,
+1,966,080assignments across two explicitly synthetic gather layouts. No weight,
+activation or numerical shader changes. A signed device-index fallback is
+required above32767; both overflow boundaries are tested instead of wrapping.
+
+Two standalone normal/ASan/UBSan/LSan CTests pass:281boundary cases,
+2,916,400row coordinates and43refusals per test. Four deliberately broken
+implementations fail. Three canonical core CTests, including10,872unchanged
+host launch comparisons, pass; the additive helper is in sharedlie_qwen_matrix.
+Local guarded build peak76.25C. No model product rebuild/default or GPU use.
+
+[Exact contracts, source evidence and remaining GPU/cost gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-NATIVE-TAIL16-PREPARATION.md).
+Next bind actual original native16/native48 launches/graphs/images and full
+GPU output/FP64/lifetime checks, then measure the composed operator including
+metadata/transfer/extra dispatch. No PP/TG gain or precision restoration is
+claimed. MTPpaused;2300PP/37AR goals and broader model qualification stay open.
+
 ## 2026-10-25 — R381 Q2-down metadata identifies an existing native kernel
 
 CPU intake reconstructs all48retained R347maps:28,956down descriptors,
