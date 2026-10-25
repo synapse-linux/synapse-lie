@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Parallel output owners for the selected Q8 input operator
 
+Subsequent [R386 complete GPU qualification](Q8-K-PARALLEL-PAIRS-COMPONENT.md)
+passes the numerical/module gates but regresses both shapes1.477/1.939%in
+all24measured pairs. The candidate stays private/unselected. The following
+records R385's preparation and its then-pending target checks.
+
 R385 prepares a distinct private ordinary-decode candidate for the reached
 Q8_0 shapes K2560/M16384 and K2560/M13312. It is built and statically checked,
 not GPU-qualified, measured or selected by the normal model. Prefill and MTP

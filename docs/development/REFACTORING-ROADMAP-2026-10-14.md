@@ -247,9 +247,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     pass, original array/FP64/timing/loaded checkers unchanged. Frozen binary
     and complete embedded images bound; no actual GPU result/default change.
     [Preparation](validation/qwen-q8-k-parallel-pairs-preparation-2026-10-25.json).
-    - [ ] Actual complete-operator GPU outputs/FP64,64-vs128thread timing
-      graphs, loaded HSA images, all pairs/order strata, frozen CPU replay,
-      strong/external retirement; then model/session admission if beneficial.
+    - [x] R386 actual complete-operator GPU gate:103exact pairs/76FP64/
+      168timed complete arrays,64-vs128thread timing graphs,14nodes/42args/
+      nine edges and full loaded image pass. All28hashes, frozen CPU replay
+      and independent external retirement verify. M16384+1.477%latency,
+      M13312+1.939%,0/12favorable each and both order strata lose. No model
+      integration/default, benchmark or unchanged retry follows this instance.
+      [All samples and closure](validation/qwen-q8-k-parallel-pairs-component-2026-10-25.json).
   - [x] R378private current SSM direct-B fragment delivery: existing F16
     activation words bypass B LDS; native A/K16/convolution/tail/history and
     all23native bodies/ABI/resources stay exact. Two C17normal/sanitized

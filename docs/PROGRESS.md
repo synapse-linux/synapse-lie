@@ -1,4 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R386 parallel-output Q8 is exact but slower
+
+The complete actual Q8 comparison passes103bitwise output pairs,76encoded
+FP64 witnesses,168timed arrays, three changed-input replays,21refusals and
+five actual graphs/14nodes/all42args/nine edges. Native64/candidate128thread
+geometry and full loaded HSA images verify. Both shapes regress in all24
+measured pairs: M16384native0.191601to0.194432ms(+1.477%),M13312native0.156579
+to0.159615ms(+1.939%); both order strata lose. Keep the native default.
+
+[Every warm/slow sample and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-PARALLEL-PAIRS-COMPONENT.md).
+Workload/frozen review/driver/collection/exact CPU replay/external check0,
+all28hashes verify; raw719,534,664-byte archive remains remote,27metadata/
+images local. Strong710ddce4/release66b9f930, released22:41:18.701442Z;
+two independent owned PID/start/group/KFD scans clear, boot/model unchanged,
+registry exact. Initial read-only local summary field error1is retained;
+no workload or checker rerun/change. Leases=[]/owner-waived-five-fds, no lock
+claim. No owned GPU job/waiter/reservation/future grant, new precision change
+or model default. Resume largest-prefill routed gate/up reuse intake under
+existing P01/P02;2300PP/37AR and original precision gates open,MTPpaused.
+
 ## 2026-10-25 — R385 distinct parallel-output Q8 qualifier prepared
 
 The current native K2560two-wave AR entry accounts for8.796816ms/48calls

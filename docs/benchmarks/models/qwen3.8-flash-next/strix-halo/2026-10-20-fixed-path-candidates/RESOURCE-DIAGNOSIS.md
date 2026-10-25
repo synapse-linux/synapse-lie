@@ -673,3 +673,12 @@ This adds no weight conversion, activation narrowing or normal-model default.
 The original F32-to-F16 precision boundary above remains unresolved. Actual
 complete operator output/timing/module checks are required before admission;
 no result is inferred from register count or historical sequential timings.
+
+R386 now completes that [GPU comparison](Q8-K-PARALLEL-PAIRS-COMPONENT.md):
+all103full bitwise pairs/76encoded FP64 witnesses/168timed arrays and actual
+64-vs128thread graph/module gates pass. Both shapes lose1.477/1.939%latency,
+all24pairs and both order strata. Sharing scale publication and reducing
+register count did not produce a speedup here; no single hardware cause is
+established. Keep native, no unchanged retry/model test. Frozen CPU replay,
+all28hashes and independent external release pass. Existing original-precision
+and broader dominant-prefill gates remain open.

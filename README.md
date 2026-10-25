@@ -40,11 +40,12 @@ preserves complete parent outputs without new precision conversions, but the par
 kernel composition regresses5.825..7.524%across both synthetic slot layouts and
 full/prepared timing routes. All24measured pairs lose; it stays unselected.
 Actual graphs/modules,31hashes, frozen CPU replay and external closure pass.
-The distinct [parallel-output Q8 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-PARALLEL-PAIRS-PREPARATION.md)
+The distinct [parallel-output Q8 comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-PARALLEL-PAIRS-COMPONENT.md)
 keeps two native waves per output row and uses two independent reducers in
-one128-thread CTA. C17/sanitizer/reviewer/ISA and complete embedded-image
-checks pass; actual GPU numerical and timing qualification remains pending.
-It adds no weight or activation narrowing and changes no normal defaults.
+one128-thread CTA. Actual complete outputs, FP64 witnesses, graphs, loaded
+images and independent CPU replay pass. It regresses1.477/1.939%latency in
+all24measured pairs and stays unselected. No new weight/activation narrowing
+or normal model change; strong/external closure and all28hashes verify.
 Normal model defaults and existing native16 use at other shapes are preserved.
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)

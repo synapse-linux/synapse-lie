@@ -1,3 +1,24 @@
+## 2026-10-25 — R386 actual verified Q8 FINE
+
+`lie-q2-q8-k-parallel-pairs-20261025-r386`, plan
+`f3fef2d4d8a2c81bf327673bfd5092d1f4a9afa443c9c67a23767bd6245a3ef1`.
+Fresh live boot/registry/KFD/model/resources passed before stage and workload.
+Admitted22:41:09.912203Z,supervisor89972/start36923943; fixture/frozen review/
+driver0. Exact independent frozen CPU replay and all28hashes verify. Released
+2026-10-25T22:41:18.701442Z. Strong
+`710ddce4fa1a973fd6e2bfeafd7afb1233f22111f3faecc3732b8301dc0224ae`,
+release `66b9f930df6933d23af7dd23a6e771d65263686f471603b71502f873b7b18ecf`.
+Two independent external own PID/start/group scans empty, KFD empty,
+original model/boot metadata unchanged, registry exact. Raw719,534,664-byte
+GZip retained/hash-verified on.157,27metadata/images local; no local raw copy.
+
+Leases=[]/owner-waived-five-fds; no waived-lock acquisition/holding/release/
+reacquisition claim. No model inference/hash/mutation, remote build/install/
+tuning, assigned ports/HTTP, foreign cleanup, remaining owned job, waiter,
+reservation or future grant. Local observation field error1retained; no GPU
+or reviewer restart/change. Both shapes1.477/1.939%slower in all24pairs;
+private candidate stays unselected. Any later window needs fresh admission.
+
 ## 2026-10-25 — R385 Q8 parallel preparation is local only
 
 R385 builds the private two-row/four-wave Q8 component with GPU visibility

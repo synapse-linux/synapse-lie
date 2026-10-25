@@ -1,0 +1,127 @@
+{
+  "schema": "synapse-lie.qwen-q8-k-parallel-pairs-component.v1",
+  "run": "lie-q2-q8-k-parallel-pairs-20261025-r386",
+  "plan_sha256": "f3fef2d4d8a2c81bf327673bfd5092d1f4a9afa443c9c67a23767bd6245a3ef1",
+  "source_commit": "af4c7afc5",
+  "component_numerics_passed": true,
+  "exact_native_candidate_bits": true,
+  "full_output_pairs": 103,
+  "FP64_witnesses": 76,
+  "timed_complete_arrays": 168,
+  "actual_graph_contract": {
+    "graphs": 5,
+    "nodes": 14,
+    "edges": 9,
+    "explicit_pointer_arguments": 42,
+    "native_rows_per_CTA": 1,
+    "candidate_rows_per_CTA": 2,
+    "native_threads": 64,
+    "candidate_threads": 128
+  },
+  "changed_input_replays": 3,
+  "invalid_binding_refusals": 21,
+  "complete_loaded_module_verified": true,
+  "unchanged_native_entries": 96,
+  "selected": false,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "additional_weight_mirror_bytes": 0,
+  "normal_model_default_changed": false,
+  "model_inference": false,
+  "task_quality_assessed": false,
+  "performance": [
+    {
+      "m": 16384,
+      "k": 2560,
+      "native_ms": 0.19160141710069445,
+      "parallel_ms": 0.1944317322048611,
+      "latency_delta_percent": 1.4771890244836827,
+      "favorable_pairs": 0,
+      "measured_pairs": 12,
+      "native_first_delta_percent": 1.4480874578084002,
+      "candidate_first_delta_percent": 1.5062999812568867
+    },
+    {
+      "m": 13312,
+      "k": 2560,
+      "native_ms": 0.15657915173611112,
+      "parallel_ms": 0.1596154355034722,
+      "latency_delta_percent": 1.939136681796727,
+      "favorable_pairs": 0,
+      "measured_pairs": 12,
+      "native_first_delta_percent": 1.9329223247914307,
+      "candidate_first_delta_percent": 1.9453512559200359
+    }
+  ],
+  "decision": "Both supported shapes regress in all12measured pairs and both order strata. Keep the current native one-row/two-wave entry. This parallel-output instance stays private; no model test or unchanged retry.",
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 27,
+    "artifact_hashes_verified": 28,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "710ddce4fa1a973fd6e2bfeafd7afb1233f22111f3faecc3732b8301dc0224ae",
+    "release_sha256": "66b9f930df6933d23af7dd23a6e771d65263686f471603b71502f873b7b18ecf",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "admission": {
+    "at": "2026-10-25T22:41:09.912203+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "f3fef2d4d8a2c81bf327673bfd5092d1f4a9afa443c9c67a23767bd6245a3ef1",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 89972,
+    "supervisor_start_ticks": 36923943
+  },
+  "release": {
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "passed": true,
+    "plan_sha256": "f3fef2d4d8a2c81bf327673bfd5092d1f4a9afa443c9c67a23767bd6245a3ef1",
+    "released_at": "2026-10-25T22:41:18.701442+00:00",
+    "strong_closure_sha256": "710ddce4fa1a973fd6e2bfeafd7afb1233f22111f3faecc3732b8301dc0224ae"
+  },
+  "observations": {
+    "case-0-fixture.observations.json": {
+      "count": 13,
+      "CPU_peak_C": 72.5,
+      "minimum_memory_available_kib": 127057420,
+      "minimum_storage_free_bytes": 497405337600
+    },
+    "independent-review.observations.json": {
+      "count": 3,
+      "CPU_peak_C": 68.125,
+      "minimum_memory_available_kib": 127614920,
+      "minimum_storage_free_bytes": 497405337600
+    }
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "raw_arrays": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-q8-k-parallel-pairs-20261025-r386/arrays.bin.gz",
+    "bytes": 719534664,
+    "sha256": "11b35c90c13910e85c1318bc01178a3cf01f6d21b88c780dd548dbdd53ea6714",
+    "retained_remote": true,
+    "collected_locally": false,
+    "unchanged_frozen_CPU_replay": true
+  },
+  "local_observer_failure_retained": {
+    "actual_exit_code": 1,
+    "GPU_rerun": false,
+    "workload_affected": false,
+    "reason": "Read-only local summary requested a non-existent observation key 'thermal'; actual frozen records are preserved unchanged."
+  },
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r386-q8-k-parallel-pairs-component",
+  "targets_remain_open": {
+    "prefill_tok_s": 2300,
+    "ordinary_AR_tok_s": 37
+  },
+  "MTP": "Optimization paused"
+}
