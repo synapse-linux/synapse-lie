@@ -16,8 +16,12 @@ their original source/products and decisions; they are not current selection.
 restores the exact qualified captured reference at
 `build/references/R361/synapse-lie-bench-captured`. The complete replacement
 bench/server build at `build/q2-product-recovery-r372` preserves all1240native
-device bodies/ABI/resources; its model throughput has not yet been measured.
-No performance result above is reassigned to that rebuilt artifact.
+device bodies/ABI/resources. Its [fresh four-arm model check](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-HALF-ONLY-FOUR-ARM8K.md)
+now measures1679.308PP at2K and1534.949at8K, versus the same-run exact R361
+reference1679.104/1533.808. All native outputs pass; small mixed-pair rebuild
+differences do not establish an algorithm speedup. No older result is reassigned
+to this rebuilt artifact. The private half-only publication option staysOFF:
+matched ON/OFF prefill regresses0.101..0.167% across2K..8K.
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)
 documents local obsolete-transfer removal and lossless cold storage of old raw

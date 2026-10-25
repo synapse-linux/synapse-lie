@@ -1,3 +1,20 @@
+## 2026-10-25 — R374 actual START and verified FINE
+
+Plan `30c64b0a90d1984a8dedaae9f19730ae4bf06f3241e6869b00609bf271e4048a`,
+admitted18:52:15.590498Z, supervisor85389/start35549325; released19:15:11.282922Z.
+Three masked preflights,39original-model processes, frozen review and foreground
+driver exit0.619artifacts/exact unchanged CPU replay pass. Strong
+`f61f21d3ead8bd9e688287130c27c3713b7cfa4819df77a1dbc03c03feb404e5`;
+release `3b043c3394609558cc6813f6e583373545112d255ac36d1180648ea65e84ff1d`.
+The first collector exits1at an obsolete external-check storage filename;
+original failure/checker retained. Separate corrected checker derives the same
+witness from frozen cases[0], then passes all original assertions, two empty
+owned process/group/KFD scans, exact registry/receipts and unchanged model/boot/
+storage. No benchmark/reviewer/input/receipt changed, no inference rerun.
+Leases=[]/owner-waived-five-fds; no waived-lock ownership/release/reacquisition,
+assigned-port claim, remaining owned GPUjob/waiter/reservation or future grant.
+Half-only remainsOFF after matched model regression. Later work needs fresh
+scope/live gates. [Complete outcome](development/validation/qwen-hc-half-only-four-arm8k-2026-10-25.json).
 
 ## 2026-10-25 — R374 four-arm recovered HC comparison frozen
 

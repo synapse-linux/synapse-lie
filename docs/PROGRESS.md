@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R374 four-arm model comparison closes; half-only stays OFF
+
+All39processes/frozen review/driver0;147frontiers include128measured,16warm
+and3diagnostic.619hashes and unchanged exact CPU replay pass. Recovered normal
+PP2K/4K/6K/8K1679.308/1578.281/1552.734/1534.949 matches same-run exact R361
+1679.104/1576.636/1551.923/1533.808; mixed pairs, no rebuild algorithm gain.
+Same-private half-only ON/OFF loses0.1014..0.1670%PP at every depth,5/32pairs
+favorable; staysOFF. PrivateOFF separately retains+0.1519..0.2763% over rebuilt
+normal,30/32pairs favorable; all native device bodies are exact, so that positive
+build-context signal has no established microarchitectural cause. Preserve it.
+All outputs/actual96calls/images/geometry pass. Diagnostic per-kernel/gap/span
+deltas close exactly; HC-down+3.279079ms in the delivery trace is separate from
+unprofiled throughput and not an explanation of hardware behavior.
+
+Original collection1 remains: the external checker used the old first-case
+filename. A separately hashed post-release checker derives it from the frozen
+case list; all original assertions pass, with two empty owned PID/group/KFD
+scans, unchanged boot/model/storage and exact registry/strong/release. No
+workload/reviewer/input/receipt edits or model retry. Strongf61f21d3, release
+3b043c33; leases=[]/owner-waived-five-fds, no remaining owned work/future grant.
+MTPpaused; broader P01/P05/cache/serving and2300PP/37AR remain open.
+[Complete tables, all samples and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-HALF-ONLY-FOUR-ARM8K.md).
+
 ## 2026-10-25 — R374 matched four-arm model scope frozen
 
 Exact R361reference, recovered normal, privateOFF and privateON separate

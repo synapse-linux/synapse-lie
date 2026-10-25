@@ -816,6 +816,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         products. Model measurement stays open and must separate old R361,
         recovered normal, privateOFF and privateON; no performance promotion.
         [Recovered candidate](validation/qwen-hc-half-only-recovered-preparation-2026-10-25.json).
+      - [x] R374actual matched four-arm C1AR model gate:147frontiers,
+        619hashes, exact unchanged CPU replay and external retirement pass.
+        Recovered normal matches the exact R361reference. Half-only ON loses
+        0.1014..0.1670%PP through8K,5/32positive pairs; staysOFF. Initial
+        external-check filename failure remains; a separate corrected
+        post-release checker passes every original assertion, no model retry.
+        [All rates, samples and closure](validation/qwen-hc-half-only-four-arm8k-2026-10-25.json).
+      - [ ] Reconcile retained privateOFF build-context signal over rebuilt
+        normal:+0.1519..0.2763%PP,30/32favorable pairs, while all native device
+        bodies/ABI/resources are exact. Do not attribute it to disabled
+        half-only arithmetic, discard its small gain, or invent a context cutoff.
       - [ ] Qualify useful actual shared producer/half-consumer composition,
         observer/trace/MTP/batch/Vision/steering fallbacks and canonical model
         PP2048/TG128. Order-sensitive component means no automatic promotion.
