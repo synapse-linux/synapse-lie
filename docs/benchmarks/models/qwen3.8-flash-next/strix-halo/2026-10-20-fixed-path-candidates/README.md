@@ -16,12 +16,11 @@ process-pair signs remain. These depths are not independent repetitions.
 Normal context gating and actual default delivery remain pending.
 [Closed scope](../../../../../development/validation/qwen-hc-register-even-model256k-plan-2026-10-25.json).
 
-[Private Q2 half-wave palette preparation](Q2-HALF-FRAGMENT-PREPARATION.md):
-R333 implements a separate current Q2-down reconstruction path. Six focused
-normal/sanitizer CPU checks and all42native body/ABI/resource comparisons pass.
-The independent array/FP64/image/function reviewer also rejects47CPU injected
-defects. Extra exchanges/register costs remain explicit. No GPU result, model
-caller or default promotion follows; R332 is now closed and R333 is not admitted.
+[Q2 half-wave palette qualification](Q2-HALF-FRAGMENT.md): R333 passes33full
+bit-identical arrays/1056FP64/three changed-input graphs, actual function/image
+binding,27hashes/exact CPU replay/external closure. Complete uniform/skew
+operator latency+0.297%/+0.159%, with order interaction; instance stays private.
+No original-model run or default follows. Broader P03 remains open.
 
 [Completed capacity-scoped row comparison](ROW-CAPACITY-ENVELOPE-MODEL128K.md):
 R282 closes all392frontiers/133hashes, frozen review, exact CPU replay and

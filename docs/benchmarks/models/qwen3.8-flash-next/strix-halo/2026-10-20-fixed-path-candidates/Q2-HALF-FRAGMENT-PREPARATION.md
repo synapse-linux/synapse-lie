@@ -2,9 +2,11 @@
 # Q2-down half-wave palette delivery — R333 CPU preparation
 
 The private implementation compiles and passes six focused CPU tests with
-ASan/UBSan/LSan. It has no GPU numerical or timing result, model caller or
-normal selector. R332 has now completed and released; this private Q2 window
-is not yet frozen or admitted. MTP stays paused.
+ASan/UBSan/LSan. This document retains its preparation; the later
+[R333 GPU result](Q2-HALF-FRAGMENT.md) passes full numerical/image gates but
+observes+0.297%/+0.159% complete uniform/skew latency with order interaction.
+It stays private without a model caller or normal selector. The window has
+strongly closed and released; MTP stays paused.
 
 The R329 current PP2048 diagnostic charges151.556532ms/48calls to the selected
 Q2-down scaled-half kernel. Its C17 launch binds original Q2_K/type10,
@@ -18,7 +20,8 @@ each half-wave reconstruct one K16 operand and exchanges the rounded32bit
 words, following the retained wave32 WMMA duplication contract. It uses the
 parent's F32 affine/F16 rounding intrinsics and ordered K16 products. No new
 weight format, precision type, global fetch schedule, barrier or epilogue is
-introduced. Actual device bit equivalence still requires the pending GPU gate.
+introduced. The later full GPU bit-equivalence gate passes; that alone does
+not establish a performance benefit.
 
 This adapts the earlier MIT Q2 half-wave mechanism to the current scaled
 palette path. The historical packed-Q2 per-value affine and IQ2 R178 negative
@@ -64,7 +67,8 @@ added. Its kernel arguments and matrix/barrier counts retain the native
 contract. The normal numerical object is reused, not rebuilt. The new branch
 is private-macro-only and removing it recovers the exact previous source text.
 The post-main capture wrapper is reused and preserves the complete HIP fatbin;
-actual loaded-image proof remains pending. GPU-masked local preparation peaks
+the later GPU scope also verifies both actual loaded images. The build alone
+did not establish that runtime binding. GPU-masked local preparation peaks
 84.625C, below the98C local guard. No .155GPU benchmark or second .157 job runs.
 
 The independent CPU reviewer is now prepared and fault-tested. Six numerical
@@ -100,10 +104,13 @@ loaded code images are collected, without a second local raw-array copy.
   contract and47rejecting CPU fault controls; GPU evidence remains pending.
 - [x] Bounded local method, real five-file stage/masked preflight and29guard
   refusals; no frozen plan before verified R332 retirement and release.
-- [ ] Fresh GPU admission after R332 closure; full arrays/FP64/graphs/tails/
-  refusals, actual images and complete alternating operator timing.
-- [ ] If useful, shared C17 ordinary-prefill model binding, actual selected
-  launches and canonical PP2048/TG128 guards across its supported envelope.
+- [x] Fresh GPU admission after R332 closure;33full arrays/1056FP64/three
+  changed-input graphs/112refusals, actual images and complete alternating
+  operator timing.27hashes/exact CPU replay/external closure pass.
+- [x] Resolve this instance's admission: no demonstrated mean benefit in
+  either distribution, so retain the exact numerical prototype unselected.
+- [ ] Broader P03 useful shared model delivery and PP2048/TG128 envelope;
+  this private negative/neutral timing does not close that family objective.
 
 No family completion, model performance, task quality or default promotion.
 [Portable preparation record](../../../../../development/validation/qwen-q2-half-fragment-preparation-2026-10-25.json).

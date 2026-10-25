@@ -12443,3 +12443,55 @@ reacquisition claim. No R332 job/waiter/reservation or future grant remains.
 The full128cell/768sample report retains all signs and the opposed process
 pairs; this closes measurement, not HC normal default delivery or P05.
 A subsequent window must freeze against this receipt and repeat live gates.
+
+## October25 — R333 private Q2 palette-fragment synthetic scope frozen
+
+Frozen `lie-q2-half-fragment-20261025-r333`, plan SHA256
+`6f1c5bdb359fceeb553eba626f0fb10ede9ecd8270be197e1444f7068429d9af`,
+against R332 strong61e4457e/releaseef24afe9,114hashes/exact CPU replay/external
+retirement verified. One prebuilt synthetic gfx1151Q2_K M2560/K640/BM128/
+BN48/BK2half-wave palette exchange instance; no model inference or payload
+hash/copy. Six normal/sanitizer C17 checks,42native body/ABI/resource proofs,
+47reviewer fault controls and29actual frozen scope/archive refusals pass.
+Actual five-file stage and GPU-masked binary identity roundtrip pass locally.
+One fixture only:33full array pairs,1056encoded FP64 witnesses, three changed
+input graph replays,112refusals, nonpadded/zero/unaligned cases, exact captured
+function/grid and actual HSA images. Complete uniform/skew operator timing
+retains two declared warmups plus six alternating pairs each; eight calls
+per arm and two conditioning calls. All slow samples retained; no model PP/TG
+claim. Bound900seconds/fixture,1800seconds/whole,CPU100C. Full arrays retained
+hash-bound on .157 with independent masked CPU replay; metadata/images locally
+collected. Standing owner-waived-five-fds,leases=[], no lock ownership claim.
+Fresh boot/registry/release+strong/KFD/model-stat/memory/thermal gates before
+stage; owned groups/strong/release/two external scans remain mandatory. No
+remote build/install/tuning/cleanup, model mutation, MTP work or future grant.
+Frozen is not GPU admission; actual admission.json establishes START.
+
+### R333 actual START checkpoint
+
+Admission2026-10-25T01:26:30.689480+00:00, supervisor70586/start29276039,
+GPU-masked preflight0, plan6f1c5bdb. At01:27:09Z the exact supervisor remains
+live; the one fixture has emitted55records and exited0, with its full gzip
+arrays retained. KFD is empty while independent CPU review continues. This
+is not final qualification, performance admission, release or a future grant.
+The existing bounded keeper owns review, strong closure and release; external
+verification and exact saved-array replay follow.
+
+### R333 verified FINE — October25
+
+Fixture/keeper/frozen review exits0;33full array pairs/1056encoded FP64
+witnesses/three changed-input graphs/112refusals and actual two-function/grid/
+HSA-image binding pass. All27artifact hashes verify,26metadata artifacts are
+collected locally, complete arrays retained and independently CPU-replayed
+on .157 without a second local raw-array copy. Strong SHA256
+`a2588923bfdd655a40482dfae465b9b234155ac79362354ecd2b672a46c77a37`;
+release SHA256
+`594136a684bb3d84b2773a8ca9a4779b22603186174186a83776f2669dfa55eb`.
+Two external owned PID/start/group scans and KFD are empty, boot/model metadata
+unchanged, exact registry release at2026-10-25T01:27:22.184086+00:00.
+No server/HTTP or port-probe claim. Leases=[] under owner-waived-five-fds;
+no waived-lock ownership/release/reacquisition claim or future grant.
+Complete uniform/skew operator means+0.297%/+0.159% latency, with order
+interaction, so the exact private instance gains no normal model selector.
+No R333 job/waiter/reservation remains. Future admission needs a fresh plan
+against this release and all live gates; broader P03 stays open.

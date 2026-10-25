@@ -741,11 +741,15 @@ bits. All42parent bodies/ABI/resources stay exact; six normal/sanitizer CPU
 checks pass. Static2641->2660packets,96->97VGPR,38->40SGPR and0private expose
 the exchange/register cost despite v_perm64->32. The prepared independent
 array/FP64/function/image reviewer rejects47CPU injected faults and preserves
-all six retained numerical helper bodies. No GPU result or model caller
-exists. Full numerical/image/operator gates await a separate window after
-R332; no future grant or normal selector. The IQ2 R178 negative and historical
-packed-Q2 per-value-FMA mechanism remain recorded as different contracts.
-[Preparation and every remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-HALF-FRAGMENT-PREPARATION.md).
+all six retained numerical helper bodies. The later R333 scope passes33full
+bit-identical arrays/1056FP64/three changed-input graphs/112refusals and actual
+function/grid/HSA-image checks,27hashes/exact CPU replay/external closure.
+Complete operator latency+0.297%uniform/+0.159%skew with order interaction;
+source-level reconstruction reduction is not a measured speedup. This exact
+instance stays private without a model caller, not a broader P03 veto. The
+IQ2 R178 negative and historical packed-Q2 per-value-FMA mechanism remain
+recorded as different contracts.
+[Preparation and complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-HALF-FRAGMENT.md).
 
 
 R171–R174 implement that separate P04 staging-only mechanism.2993CPU liveness

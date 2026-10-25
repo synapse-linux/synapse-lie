@@ -28149,3 +28149,28 @@ Limits are900seconds/fixture,1800seconds/whole and100C on .157; local CPU
 preparation peaks65.5C. No plan is frozen: R332's verified final release and
 exact CPU replay are prerequisites. Full arrays will stay hash-bound on .157
 with CPU replay, collecting metadata/images without another raw-array copy.
+
+
+## 2026-10-25 — P03 R333 GPU screening complete, instance unselected
+
+The private scaled-Q2 half-wave palette candidate passes33full bit-identical
+native/candidate arrays,1,903,382,658bytes per arm,1056independent encoded FP64
+witnesses, three changed-input graph replays,112refusals and nonpadded/zero/
+unaligned cases. Both actual function names/grid20x657x1/block256 and complete
+captured HSA images match the audited bodies. All42native device bodies/ABI/
+resources remain exact.27hashes/exact masked CPU replay/external closure pass;
+full2.038GBgzip arrays stay hash-bound on .157,26metadata artifacts locally,
+without a second local raw-array copy.
+
+Complete operator native/candidate latency is2.930339/2.939030ms uniform
+(+0.297%,2/6favorable) and2.922321/2.926977ms skew(+0.159%,3/6favorable).
+Every warm/slow pair and order interaction remains. Fewer source reconstruction
+operations are not a demonstrated speedup; this exact instance stays private
+without an original-model run or normal selector. This resolves its screening,
+not broader P03 or2300PP/37AR. HC normal delivery/context gating also remains
+open after R332's small positive full-curve mean. MTP optimization stays paused.
+
+R333 strongly closes/releases and two external scans find owned PID/start/
+groups absent, KFD empty and model/boot unchanged; no port-probe claim.
+Leases=[] under the standing original-FD waiver, no remaining job/waiter/
+reservation or future grant. [All numerical/timing evidence and signs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-HALF-FRAGMENT.md).
