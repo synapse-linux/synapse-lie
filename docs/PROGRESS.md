@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R358 compact original-Q8 SSM compiler preparation
+
+One private BK2operand-delivery instance preserves the native algorithm and
+shared numerical body. Original code/scale bits stay compact in LDS; the same
+half reconstruction occurs at fragment consumption. Actual compiler metadata
+moves49152to36864LDSbytes and220to215VGPRs with zero private bytes and zero
+scratch packets. WMMA packets remain64; full instruction packets3877to3975.
+No timing or occupancy inference follows. All23existing device bodies and
+complete ABI/resources, plus11public host bodies, remain exact.
+
+Three prior compiled array forms retained80private bytes and real scratch
+instructions despite a zero VGPR-spill counter; every failure/source/ISA stays.
+Distinct scalar raw-lookahead members remove that private traffic. Same parent
+C++20/O3/gfx1151options, local GPU-masked compilation below98C. Probe only:
+not registered in a model, not launched; full rejecting qualifier/GPU arrays/
+FP64/tails/changed graphs and matched timing remain. No default/precision/MTP
+change or broader P01closure. [Preparation](development/validation/qwen-ssm-compact-q8-preparation-2026-10-25.json).
+
+Independent R357saved-artifact256K qualification is admitted and active under
+plan745affc7079da9894e38f52b828aa36db7e93c0195f0c8778229625b53f2c3a3.
+First128frontier warmup/case review exits0; second full warmup is running.
+No measured long-context comparison is complete. Every frozen R357source,
+staged input and binary remains unchanged by this separate compile-only work.
+
 ## 2026-10-25 — R355 balanced HC Q8 discriminator repeats all prefill gains
 
 Saved normal R334, private-OFF and same-private-ON, canonical PP2048/TG128/C1AR

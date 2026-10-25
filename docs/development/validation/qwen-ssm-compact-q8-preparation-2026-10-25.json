@@ -1,0 +1,106 @@
+{
+  "schema": "synapse-lie.ssm-compact-q8-preparation.v1",
+  "date": "2026-10-25",
+  "status": "compiled_resource_preparation_only_no_GPU_gate",
+  "passed": true,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "numerical_qualification_passed": false,
+  "model_launch_verified": false,
+  "production_default_changed": false,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r358-ssm-compact-q8-preparation",
+  "reference": "R335 reached original-Q8_0 SSM M16384/K2560/N2048,36calls around154ms in separate retained profile",
+  "hypothesis": "Retain raw Q8 code/scale in shared memory, decode with the original CodesToHalves at fragment consumption; reduce LDS without changing K width, fetch ownership, arithmetic, B staging or convolution.",
+  "cost": {
+    "M": 16384,
+    "K": 2560,
+    "N": 2048,
+    "BM": 256,
+    "BN": 128,
+    "BK": 2,
+    "threads": 256,
+    "native_decoded_A_bytes": 32768,
+    "compact_Q8_codes_bytes": 16384,
+    "compact_scale_bytes": 1024,
+    "unchanged_B_bytes": 16384,
+    "compute_panel_bytes": 33792,
+    "epilogue_shared_bytes": 36864,
+    "native_LDS_bytes": 49152,
+    "candidate_LDS_bytes": 36864,
+    "K_stages": 40,
+    "K_loop_source_CTA_barriers": 80,
+    "original_Q8_global_payload_unchanged": true,
+    "decode_duplicated_across_lane_halves": true
+  },
+  "actual_resources": {
+    "parent": {
+      "LDS_bytes": 49152,
+      "VGPRs": 220,
+      "private_bytes": 0,
+      "VGPR_spill_counter": 0,
+      "wavefront_size": 32,
+      "instruction_packets": 3877,
+      "WMMA_packets": 64,
+      "scratch_packets": 0
+    },
+    "candidate": {
+      "LDS_bytes": 36864,
+      "VGPRs": 215,
+      "private_bytes": 0,
+      "VGPR_spill_counter": 0,
+      "wavefront_size": 32,
+      "instruction_packets": 3975,
+      "WMMA_packets": 64,
+      "scratch_packets": 0
+    }
+  },
+  "all_existing_23_device_bodies_ABI_resources_exact": true,
+  "all_existing_11_public_host_functions_exact": true,
+  "unregistered_private_kernel_added": true,
+  "actual_parent_compiler_options_reused": true,
+  "compiler_target": "gfx1151",
+  "CXX_standard": 20,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "11ca707fb01d9a39948ec4cfa8249099d11e9efd48465df0f9a07fc8c5411620",
+    "tools/qualification/ssm-compact-q8-probe.hip": "36668fcb64ab8b82fad96b65b1f41fecdd14c5d05f69ff341b56876a1bf5e8cc",
+    "tools/qualification/ssm-compact-q8-probe.h": "8a808cdb44b84e01ac25b37708c6d4adf496061df8764e3b8508a4f15c6faafa",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98"
+  },
+  "compiled_source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "11ca707fb01d9a39948ec4cfa8249099d11e9efd48465df0f9a07fc8c5411620",
+    "tools/qualification/ssm-compact-q8-probe.hip": "f8af3cca241c2a0397d8ae94158e7c61dcc4110c16ecbcdb0f709bd731deb818",
+    "tools/qualification/ssm-compact-q8-probe.h": "8a808cdb44b84e01ac25b37708c6d4adf496061df8764e3b8508a4f15c6faafa",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98"
+  },
+  "post_compile_source_change": "Provenance comment only in probe; exact compiled source retained and mathematical body unchanged",
+  "final_change": "Four scalar vector members for raw lookahead eliminate the addressable array; final private metadata and actual scratch instructions are both zero.",
+  "remaining": [
+    "Build the complete rejecting fixed-operand qualifier and verify full QKV/convolution arrays,FP64 witnesses,tails,changed-input graph replay and actual launch/image arguments",
+    "Matched complete-operator timing only after numerical gate; no resource-only speed claim",
+    "Any actual model integration must use shared C17 caller and measure canonical PP2048/TG128 with AR guard"
+  ],
+  "frozen_R357_sources_and_staged_inputs_unchanged": true,
+  "future_grant": false,
+  "initial_resource_audit_failures_retained": [
+    {
+      "attempt": "initial",
+      "compiler_exit": 0,
+      "audit_exit": 1,
+      "private_bytes": 80,
+      "VGPR_spill_counter": 0,
+      "actual_scratch_instructions": true
+    },
+    {
+      "attempt": "static-index-attempt",
+      "compiler_exit": 0,
+      "audit_exit": 1,
+      "private_bytes": 80
+    },
+    {
+      "attempt": "static-block-attempt",
+      "compiler_exit": 0,
+      "audit_exit": 1,
+      "private_bytes": 80
+    }
+  ]
+}

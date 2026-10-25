@@ -1,6 +1,18 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_COMPACT_A) && LIE_QWEN_SSM_COMPACT_A
+  // Private qualification only: retain original Q8 codes/scales in LDS and
+  // reconstruct the identical half operands at the matrix-fragment consumer.
+  // Global fetch ownership, K order, B staging and the epilogue stay native.
+  constexpr bool kCompactA = true;
+  static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue &&
+    LIE_QWEN_SSM_PLANAR==0);
+#else
+  constexpr bool kCompactA = false;
+#endif
 #if defined(LIE_QWEN_SSM_REGISTER_A) && LIE_QWEN_SSM_REGISTER_A
   constexpr bool kRegisterA = true;
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
@@ -10,6 +22,7 @@
 #else
   constexpr bool kRegisterA = false;
 #endif
+  static_assert(!kCompactA || !kRegisterA);
 #if defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
     kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
@@ -72,7 +85,9 @@
                 !kHalfWeights && !kHcUpChains && BM == 256 && BN == 64 &&
                 BK == 1 && WM == 8 && WN == 1 && kRowGroup == 1));
   constexpr int kSsmScratchSlices = kSsmScratchReuse ? 4 : 8;
-  constexpr int kLdsChunks = BK * ((kRegisterA ? 0 : BM) + BN) * 4;
+  constexpr int kAChunks = BK * (kRegisterA ? 0 : BM) * (kCompactA ? 2 : 4);
+  constexpr int kAScaleChunks = kCompactA ? (BK * BM * sizeof(std::uint16_t) + 15) / 16 : 0;
+  constexpr int kLdsChunks = kAChunks + kAScaleChunks + BK * BN * 4;
   constexpr int kTransposeChunks = 8 * 16 * 36 * sizeof(float) / sizeof(uint4);
   constexpr int kComputeStorage =
       kLdsChunks < kTransposeChunks ? kTransposeChunks : kLdsChunks;
@@ -93,8 +108,11 @@
   static_assert(kLdsStorage * 16 >= 8 * 512 * 4, "epilogue transposes 16 KB");
   __shared__ __attribute__((aligned(16))) uint4 s_lds[kLdsStorage];
   auto* s_a = reinterpret_cast<uint4(*)[BM][4]>(s_lds);
-  auto* s_b = reinterpret_cast<uint4(*)[BN][4]>(s_lds + (kRegisterA ? 0 : BK * BM * 4));
+  auto* s_b = reinterpret_cast<uint4(*)[BN][4]>(s_lds + kAChunks + kAScaleChunks);
+  auto* s_codes = reinterpret_cast<uint4(*)[BM][2]>(s_lds);
+  auto* s_scales = reinterpret_cast<std::uint16_t*>(s_lds + kAChunks);
   const auto swizzle = [](int row, int c) { return c ^ ((row >> 1) & 3); };
+  const auto code_swizzle = [](int row, int c) { return c ^ ((row >> 1) & 1); };
 
   const int num_kb = static_cast<int>(k / 32);
   const int m_i = static_cast<int>(m);
@@ -146,12 +164,27 @@
   uint4 a_codes[kAPer][2];
   uint4 a_half[kStoredHalf ? kAPer : 1][4];
   std::uint32_t a_d[kAPer];
+  // The compact instance owns exactly two original blocks per thread. Scalar
+  // vector members avoid an addressable lookahead array across the K loop.
+  uint4 compact_a00, compact_a01, compact_a10, compact_a11;
+  std::uint32_t compact_d0, compact_d1;
   uint4 b_data[kBPer][4];
   // Register-A owns one complete feature row, both K32 blocks, per thread.
   // It retires these exact decoded values after the matrix loop's K64 stage.
   uint4 current_a[kRegisterA ? BK : 1][4];
 
   const auto fetch_stage = [&](int kb0) {
+    if constexpr (kCompactA) {
+      static_assert(kAPer == 2 && BK == 2 && kBlockThreads == 256);
+      const auto* blk0 = a_ptr[0] + static_cast<std::size_t>(kb0 + tid % 2) * 34;
+      const auto* blk1 = a_ptr[1] + static_cast<std::size_t>(kb0 + tid % 2) * 34;
+      compact_d0 = *reinterpret_cast<const std::uint16_t*>(blk0);
+      compact_d1 = *reinterpret_cast<const std::uint16_t*>(blk1);
+      __builtin_memcpy(&compact_a00, blk0 + 2, 16);
+      __builtin_memcpy(&compact_a01, blk0 + 18, 16);
+      __builtin_memcpy(&compact_a10, blk1 + 2, 16);
+      __builtin_memcpy(&compact_a11, blk1 + 18, 16);
+    } else {
 #pragma unroll
     for (int p = 0; p < kAPer; ++p) {
       const int kb = kb0 + (kRegisterA ? p : ((p * kBlockThreads) + tid) % BK);
@@ -192,6 +225,7 @@
       }
 #endif
     }
+    }
 #if !defined(LIE_QWEN_SSM_INPUT_LATE) || !LIE_QWEN_SSM_INPUT_LATE
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
@@ -215,6 +249,17 @@
   const __half2 magic = __floats2half2_rn(-1152.0F, -1152.0F);
   const __half2 zero2 = __floats2half2_rn(0.0F, 0.0F);
   const auto commit_stage = [&](int kb0) {
+    if constexpr (kCompactA) {
+      const int row0 = tid / 2;
+      const int row1 = row0 + 128;
+      const int kk = tid % 2;
+      s_codes[kk][row0][code_swizzle(row0, 0)] = compact_a00;
+      s_codes[kk][row0][code_swizzle(row0, 1)] = compact_a01;
+      s_codes[kk][row1][code_swizzle(row1, 0)] = compact_a10;
+      s_codes[kk][row1][code_swizzle(row1, 1)] = compact_a11;
+      s_scales[kk * BM + row0] = static_cast<std::uint16_t>(compact_d0);
+      s_scales[kk * BM + row1] = static_cast<std::uint16_t>(compact_d1);
+    } else {
 #pragma unroll
     for (int p = 0; p < kAPer; ++p) {
       const int idx = (p * kBlockThreads) + tid;
@@ -249,6 +294,7 @@
           else s_a[kk][row][swizzle(row, c)] = v;
         }
       }
+    }
     }
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
@@ -340,6 +386,23 @@
 #pragma unroll
       for (int i = 0; i < kWaveRowTiles; ++i) {
         const int row = (((wave_row * kWaveRowTiles) + i) * 16) + sub_lane;
+        if constexpr (kCompactA) {
+          const uint4 codes0 = s_codes[kb][row][code_swizzle(row, 0)];
+          const uint4 codes1 = s_codes[kb][row][code_swizzle(row, 1)];
+          const std::uint32_t words[8] = {
+              codes0.x, codes0.y, codes0.z, codes0.w,
+              codes1.x, codes1.y, codes1.z, codes1.w};
+          const __half2 scale2 = __half2half2(
+              __builtin_bit_cast(__half, s_scales[kb * BM + row]));
+          __half2 h[16];
+#pragma unroll
+          for (int q = 0; q < 8; ++q)
+            CodesToHalves(words[q] ^ 0x80808080U, magic, scale2, zero2,
+                          h[2 * q], h[2 * q + 1]);
+          __builtin_memcpy(&a_lo[i], &h[0], 32);
+          __builtin_memcpy(&a_hi[i], &h[8], 32);
+          continue;
+        }
         uint4 c[4];
 #pragma unroll
         for (int q = 0; q < (kHcUpChains ? 2 : 4); ++q) {

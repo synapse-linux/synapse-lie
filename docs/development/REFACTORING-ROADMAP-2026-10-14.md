@@ -206,6 +206,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Initial DS-mnemonic checker failure retained; actual volatile FLAT/shared-
       aperture lowering is checked explicitly. Source/model defaults unchanged.
       [Compiler resource scope](validation/qwen-ssm-LDS-compiler-envelope-2026-10-25.json).
+    - [x] R358private compact-Q8 LDS source and compiler preparation at native
+      BM256/BN128/BK2:49152->36864LDSbytes,220->215VGPRs, zero private bytes
+      AND zero scratch packets. All23native device bodies/ABI/resources and
+      11public host bodies exact. Global code/scale loads, K16 order, B staging,
+      CTA barriers and convolution stay native; reconstruction moves to the
+      consumer. Three80-byte private-array attempts are retained. No GPU run.
+      [Preparation](validation/qwen-ssm-compact-q8-preparation-2026-10-25.json).
+    - [ ] R358complete rejecting fixed-operand qualifier, full GPU QKV/conv
+      arrays/FP64/tails/changed graphs and complete-operator timing. Compact
+      conversion/bank costs may outweigh smaller LDS; no speed/model admission.
     - [x] R336 distinct same-CTA eight-wave partition prepared: BM256/BN128/
       BK2 unchanged, WM8/WN1->WM4/WN2, same global fetch/Q8decode/K16 order.
       Source compute operand LDS reads-20%, compiled LDS reads232->216,

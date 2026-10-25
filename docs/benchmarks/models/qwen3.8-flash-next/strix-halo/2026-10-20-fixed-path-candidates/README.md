@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[SSM compact original-Q8 preparation](SSM-COMPACT-Q8-PREPARATION.md): R358
+emits36KiBLDS/215VGPR/zero private scratch, preserving all23native device
+functions and11public host functions. This is compiler/ISA preparation only;
+full numerical GPU and complete-operator timing gates remain open.
+
 [HC Q8 producer register delivery](HC-Q8-REGISTER-EVEN-COMPONENT.md): R352
 completes full GPU arrays/FP64/graphs/images,35hashes, exact frozen CPU replay
 and external retirement. Complete producer/down/mixer latency3.239573to
