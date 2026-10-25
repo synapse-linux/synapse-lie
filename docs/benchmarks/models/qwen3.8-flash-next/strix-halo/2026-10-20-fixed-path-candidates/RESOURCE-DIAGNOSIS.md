@@ -682,3 +682,16 @@ register count did not produce a speedup here; no single hardware cause is
 established. Keep native, no unchanged retry/model test. Frozen CPU replay,
 all28hashes and independent external release pass. Existing original-precision
 and broader dominant-prefill gates remain open.
+
+### R387 paired IQ2 feature-width preparation
+
+Current recovered gate/up sums134.282113mswide plus82.513424mstail,17.6471%
+of prefill kernel time. The R349real-count negative replay is already complete;
+its stale checklist leaf is corrected, while unknown original gather/cache/
+allocation context remains open. No unchanged four-wave retry is prepared.
+The distinct eight-wave128-feature candidate halves source activation requests
+per128outputs but raises per-CTA VGPR/LDS; BN64uses159/26752,BN128232/34944,
+both zero scratch. Original table bytes and numerical expressions stay.
+[Preparation](IQ2-FEATURE-WIDE-PREPARATION.md) passes CPU/static gates only;
+actual complete GPU arrays/FP64/graphs/modules and mixed-route timing remain
+pending. Normal model defaults and original-precision debt are unchanged.

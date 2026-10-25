@@ -46,6 +46,12 @@ one128-thread CTA. Actual complete outputs, FP64 witnesses, graphs, loaded
 images and independent CPU replay pass. It regresses1.477/1.939%latency in
 all24measured pairs and stays unselected. No new weight/activation narrowing
 or normal model change; strong/external closure and all28hashes verify.
+
+The [larger-feature IQ2 gate/up candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-PREPARATION.md)
+is now CPU/static prepared:128output features per eight-wave CTA, original
+encoded weights and numerical expressions, both token widths without spill.
+Actual numerical and mixed-route performance qualification remains pending;
+normal model selection is unchanged.
 Normal model defaults and existing native16 use at other shapes are preserved.
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)

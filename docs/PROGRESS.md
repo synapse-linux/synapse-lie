@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 UTC — R387 larger-feature paired IQ2 preparation
+
+The current paired IQ2 gate/up operator costs216.795537ms over96calls,
+17.6471%of the recovered PP2048diagnostic kernel sum. R349's actual-count
+wide-before-tail replay is already complete and negative; its stale roadmap
+leaf is reconciled without a rerun. Current native function/table bytes
+match those controls; the original gather/cache/allocation cause stays open.
+
+A distinct private instance keeps eight waves but covers128output features
+per CTA instead of64, with5rather than10X blocks. It reuses one activation
+publication across twice the features. Original encoded weights, K16order,
+F16operands/F32accumulation/SwiGLU and coalesced output remain. The old private
+and new numerical bodies share one source; exact reconstruction and compiled
+old function/ABI/resource equality pass. IQ2 tables match in all8images.
+
+Four normal/ASan/UBSan/LSan CTests pass. BN64candidate159VGPR/26752LDS,
+BN128232/34944; both zero scratch, native controls unchanged. These static
+tradeoffs imply no speedup. GPUmasked local compilation peak81.25Cunder98C.
+[Exact prepared scope and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-PREPARATION.md).
+Full rejecting numerical/lifetime/actual graph/module qualification and a
+fresh mixed48route comparison remain pending. No GPU stage/run, model default,
+new quantization, MTP resumption or target closure. Latest release stays R386.
+
 ## 2026-10-25 — R386 parallel-output Q8 is exact but slower
 
 The complete actual Q8 comparison passes103bitwise output pairs,76encoded

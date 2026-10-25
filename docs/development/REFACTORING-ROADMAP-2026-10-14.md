@@ -556,9 +556,26 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         and48original C17 CPU replays, external strong retirement/release.
         All48wide/tail grids and ordering match R345normal;71.692%of tails
         have1..16useful rows, mean13.405. Normal R334 stays unchanged.
-      - [ ] Reproduce the actual wide-before-tail component envelope with
-        retained counts/offsets/banks. Native already skips dead WMMA tiles;
-        no inferred occupancy/cache cause, fitted threshold or speed claim.
+      - [x] R348/R349 reproduce the retained48wide-before-tail count/map/
+        offset envelope with distinct synthetic banks:435complete/reference
+        pairs/1632FP64,60hashes/exact CPU replay/external closure pass. All six
+        pairs regress,227.511to234.814ms/pass(+3.210%). This leaf was stale;
+        no new GPU run is needed to establish the saved result. Current
+        native function/table bytes match those controls. Unknown original
+        gather locality, allocation/cache context and the hardware cause
+        remain outside this reproduction. No unchanged paired-wave retry.
+        [Complete saved result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-COMPONENT.md).
+    - [x] R387 distinct128-feature/eight-wave paired gate/up source and
+      compiler preparation. Same actual M640/K2560 and original numerical
+      expressions; native64features/CTA remains selected. Shared body
+      extraction preserves both previous private functions/ABI/resources;
+      IQ2 tables exact in all8images. Four normal/sanitized CTests pass.
+      BN64candidate159VGPR/26752LDS,BN128232/34944; both zero scratch. No
+      GPU numerical/performance result or normal/model admission.
+      [Preparation](validation/qwen-iq2-feature-wide-preparation-2026-10-25.json).
+      - [ ] Rejecting full numerical/lifetime/actual graph/module qualifier
+        and fresh measured mixed-route comparison. No standalone-only
+        promotion, new quantization, MTP resumption or inferred speedup.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.
