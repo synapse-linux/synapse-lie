@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R354 actual HC Q8 model comparison complete, prefill gain retained
+
+Same private binary OFF/ON, canonical PP2048/TG128/C1AR/chunk2048, capacity
+262273/YaRN2/RAM0/liveOFF/SSD0/noMTP. Two diagnostic profiles, two marked full-
+process warmups and four ABBA walks complete26frontiers; all148hashes, frozen
+review/exact CPU replay and external retirement pass. Native physical/output
+IDs match. Actual48producer calls switch as planned; all other PP/decode
+counts/geometry and complete loaded HC images match. No normal default change.
+
+PP2/4/6/8K1671.164/1573.153/1547.331/1529.532to1682.429/1580.853/1553.647/
+1539.621t/s(+0.674/+0.489/+0.408/+0.660%),8/8adjacent pairs positive, observed
+PP ranges disjoint at every frontier. Keep the small positive prefill instance.
+AR means-0.022..-0.165%,7/8adjacent pairs negative, remain an open guard despite
+unchanged decode dispatch; retain earlier R335guard and do not infer a cause.
+
+Separate profile target-7.766500ms plus other+11.635051ms closes to kernels
++3.868551ms; gap+1.037485ms closes span+4.906036ms. This single profile pair
+does not explain the unprofiled throughput by itself. CPU/GPU whole-command
+peaks84.875/77C. Standing waived leases[] and fresh owned retirement apply;
+no owned GPU job/window remains. Direct-bench ports=[] is not evidence that
+unassigned8000/19880are free; the earlier R352prose claim is corrected without
+changing frozen artifacts. Balanced AR/context/default gates and P01/P05/
+2300PP/37AR stay open; MTP remains paused.
+[Complete timings, samples and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL8K.md).
+
 ## 2026-10-25 — R353 shared HC Q8 model binding ready for GPU gate
 
 The R352-qualified numerical definition is now shared by the probe and private

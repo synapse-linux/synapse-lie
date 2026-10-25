@@ -70,7 +70,7 @@ the saved review exactly. It takes27.428s and peaks95C under its98C guard.
 Transport is separate from GPU performance; no inference command is rerun.
 
 External retirement verifies two empty owned PID/start/group scans, empty KFD,
-free ports8000/19880, unchanged boot/original-model metadata/source storage,
+unchanged boot/original-model metadata/source storage,
 empty encoded-weight cache inventory and the exact released registry tail.
 Standing `leases=[]` / `owner-waived-five-fds` apply. No acquired, held, released
 or reacquired lock claim, remote build, installation, model payload read/hash/
@@ -78,18 +78,23 @@ conversion, host tuning, foreign cleanup or future grant. No owned GPU job
 remains. The R334bench/server/captured binaries and protected historical1570
 bench are rehashed unchanged.
 
+Reporting correction: the frozen synthetic scope assigns `ports=[]`, and its
+external receipt contains `ports_free={}`. The earlier8000/19880availability
+statement was unsupported and is withdrawn; it was not a port check. No frozen
+artifact, reviewer or numerical/timing result is changed by this correction.
+
 Plan `5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3`.
 Strong `3912281d107ce02618381e5ae20c823e7e6e20b300609ca2c45daacce349fb78`.
 Release `a1c1bf7317ff5c8bd96977e8f3777a061f0c6f0dc1260efb0b61c2644cc03225`.
 
 ## Remaining gate in this instance
 
-Prepare a private shared ordinary-prefill model selector, preserving all native
-fallbacks and exact qualified producer code. Confirm actual launch and whole
-loaded images, then compare the canonical PP2048/TG128 corpus walk and ordinary
-AR guards before a normal default. Decode/MTP stay native. The component gain
-does not close P05, the broader fixed-path targets, current-build active-cache
-256K or task quality.
+R353now prepares the private shared selector, and
+[R354](HC-Q8-REGISTER-EVEN-MODEL8K.md) verifies actual launch/whole images and the
+canonical PP2048/TG128 walk: PP+0.408..0.674%,8/8adjacent pairs positive.
+All small negative ordinary-AR guards remain. Balanced guard diagnosis,
+supported-context qualification and normal delivery stay open. Decode/MTP
+remain native; P05, current-build active-cache256K and task quality are not closed.
 
 [Structured complete result and sampled resources](../../../../../development/validation/qwen-hc-q8-register-even-component-2026-10-25.json).
 Local evidence: `evidence/q2-ar-prefill-recovery-20261019/r352-hc-q8-register-even-component/`.

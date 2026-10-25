@@ -62,5 +62,12 @@ slow sample, ordinary AR guard, actual exit and independent replay/closure
 before reporting model gains or selecting a normal default. Current-build
 active-cache256K and broader P01/P05 targets remain separate open gates.
 
+Subsequent [R354](HC-Q8-REGISTER-EVEN-MODEL8K.md) now completes this short model
+comparison: actual48call/whole-image gates,26frontiers,148hashes, exact replay
+and external retirement pass. All8PP pairs improve(+0.408..0.674%depth means).
+The small negative AR guards are preserved for balanced diagnosis; supported
+context and normal-default delivery remain open. The preparation identities
+above remain historical CPU/static evidence, not a substituted model result.
+
 [Exact source, binaries, CPU failures and complete static binding](../../../../../development/validation/qwen-hc-q8-register-even-model-preparation-2026-10-25.json).
 Local evidence: `evidence/q2-ar-prefill-recovery-20261019/r353-hc-q8-register-even-model/`.

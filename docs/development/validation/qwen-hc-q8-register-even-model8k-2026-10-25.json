@@ -1,0 +1,313 @@
+{
+  "schema": "synapse-lie.hc-q8-register-even-model8k-qualified.v1",
+  "status": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
+  "passed": true,
+  "date": "2026-10-25",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r354-hc-q8-register-even-model8k",
+  "plan_sha256": "873f188c1c4b96b08bf13501f8eb88cfae8769519852a24987efcb391032c5df",
+  "source_commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac",
+  "same_binary_OFF_ON": true,
+  "binary_sha256": "9da37eb4e9349c40fc79f884aeeca61a206c8b558cc17cf1e2beed20c09d8a69",
+  "original_model_frontiers": 26,
+  "measured_frontiers": 16,
+  "marked_warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "comparisons": [
+    {
+      "context": 2048,
+      "control_PP": 1671.1637215935943,
+      "candidate_PP": 1682.4294913752317,
+      "PP_delta_percent": 0.6741272345772709,
+      "control_AR": 27.75652425838951,
+      "candidate_AR": 27.73117499356755,
+      "AR_guard_delta_percent": -0.0913272302611845,
+      "control_PP_samples": [
+        1669.759141312273,
+        1672.5706668946939
+      ],
+      "candidate_PP_samples": [
+        1682.3743447704367,
+        1682.4846415954498
+      ],
+      "control_AR_samples": [
+        27.77635634323662,
+        27.73672047322028
+      ],
+      "candidate_AR_samples": [
+        27.733598576545667,
+        27.728751834136432
+      ],
+      "adjacent_PP_delta_percent": [
+        0.7555103694925291,
+        0.5927387641660786
+      ],
+      "adjacent_AR_delta_percent": [
+        -0.15393583723721793,
+        -0.028729564807572494
+      ]
+    },
+    {
+      "context": 4096,
+      "control_PP": 1573.1533442298885,
+      "candidate_PP": 1580.8531384342932,
+      "PP_delta_percent": 0.4894496924058078,
+      "control_AR": 27.771581219610876,
+      "candidate_AR": 27.725659875965885,
+      "AR_guard_delta_percent": -0.1653537235847602,
+      "control_PP_samples": [
+        1570.663566788281,
+        1575.6510276724134
+      ],
+      "candidate_PP_samples": [
+        1582.858249855382,
+        1578.853100601135
+      ],
+      "control_AR_samples": [
+        27.779502108383042,
+        27.7636648465852
+      ],
+      "candidate_AR_samples": [
+        27.723815933073077,
+        27.727504064160534
+      ],
+      "adjacent_PP_delta_percent": [
+        0.7764032556021316,
+        0.20322221561026588
+      ],
+      "adjacent_AR_delta_percent": [
+        -0.20045778751794918,
+        -0.13024498971760945
+      ]
+    },
+    {
+      "context": 6144,
+      "control_PP": 1547.3307688030825,
+      "candidate_PP": 1553.6467990611566,
+      "PP_delta_percent": 0.4081887586944166,
+      "control_AR": 27.777212944307706,
+      "candidate_AR": 27.732774370021648,
+      "AR_guard_delta_percent": -0.15998212050704064,
+      "control_PP_samples": [
+        1546.9847702846698,
+        1547.6769221281338
+      ],
+      "candidate_PP_samples": [
+        1553.6213830773447,
+        1553.672215876552
+      ],
+      "control_AR_samples": [
+        27.773524866374004,
+        27.780902001859612
+      ],
+      "candidate_AR_samples": [
+        27.753001670994355,
+        27.712576532220474
+      ],
+      "adjacent_PP_delta_percent": [
+        0.4290031110942172,
+        0.3873737252716891
+      ],
+      "adjacent_AR_delta_percent": [
+        -0.07389481701869371,
+        -0.24594402886761735
+      ]
+    },
+    {
+      "context": 8192,
+      "control_PP": 1529.532391021338,
+      "candidate_PP": 1539.621005968496,
+      "PP_delta_percent": 0.6595881856690466,
+      "control_AR": 27.751630105168843,
+      "candidate_AR": 27.745571524587287,
+      "AR_guard_delta_percent": -0.0218314403824027,
+      "control_PP_samples": [
+        1530.891761703625,
+        1528.1754323309406
+      ],
+      "candidate_PP_samples": [
+        1541.828853529649,
+        1537.419472494113
+      ],
+      "control_AR_samples": [
+        27.7466531442341,
+        27.75660885187457
+      ],
+      "candidate_AR_samples": [
+        27.731210455559285,
+        27.75994747555953
+      ],
+      "adjacent_PP_delta_percent": [
+        0.7144261991359091,
+        0.6049070000472723
+      ],
+      "adjacent_AR_delta_percent": [
+        -0.05565604108912492,
+        0.01202821174148827
+      ]
+    }
+  ],
+  "favorable_adjacent_PP_pairs": 8,
+  "total_adjacent_PP_pairs": 8,
+  "negative_adjacent_AR_guard_pairs": 7,
+  "all_physical_prefixes_and_native_output_IDs_exact": true,
+  "actual_48_producer_launches_verified": true,
+  "all_other_prefill_and_decode_counts_and_geometry_unchanged": true,
+  "complete_loaded_HC_images_verified": true,
+  "assigned_ports": [],
+  "unassigned_port_availability_checked": false,
+  "profile": {
+    "target_delta_ns": -7766500,
+    "other_delta_ns": 11635051,
+    "total_kernel_delta_ns": 3868551,
+    "overlap_delta_ns": 0,
+    "gap_delta_ns": 1037485,
+    "span_delta_ns": 4906036,
+    "exact_per_kernel_and_span_closure": true
+  },
+  "launch_attribution": {
+    "passed": true,
+    "trace_only": true,
+    "call_occurrences": 48,
+    "geometry_preserved": true,
+    "minimum_grid_y": 1,
+    "maximum_grid_y": 1,
+    "grid_y_histogram": {
+      "1": 48
+    },
+    "target_native_ns": 62754006,
+    "target_candidate_ns": 54987506,
+    "target_delta_ns": -7766500,
+    "synthetic_rows": 2048,
+    "model_rows": 2048,
+    "limits": "Model HC rows/grid match the2048-row component, but actual operands/cache residency differ. This is one diagnostic pair, not a physical bandwidth/occupancy verdict or throughput sample."
+  },
+  "resources": {
+    "profile-control-ar": {
+      "scope": "Whole-command sampled observations, not PP/TG-window-aligned clocks",
+      "samples": 28,
+      "CPU_peak_C": 84.875,
+      "GPU_peak_C": 66.0,
+      "GPU_clock_min_MHz": 609.0,
+      "GPU_clock_max_MHz": 2408.0,
+      "memory_available_min_KiB": 71732312
+    },
+    "profile-candidate-ar": {
+      "scope": "Whole-command sampled observations, not PP/TG-window-aligned clocks",
+      "samples": 27,
+      "CPU_peak_C": 79.625,
+      "GPU_peak_C": 70.0,
+      "GPU_clock_min_MHz": 1391.0,
+      "GPU_clock_max_MHz": 2335.0,
+      "memory_available_min_KiB": 72016036
+    },
+    "control-warmup": {
+      "scope": "Whole-command sampled observations, not PP/TG-window-aligned clocks",
+      "samples": 72,
+      "CPU_peak_C": 77.5,
+      "GPU_peak_C": 74.0,
+      "GPU_clock_min_MHz": 1394.0,
+      "GPU_clock_max_MHz": 2899.0,
+      "memory_available_min_KiB": 71483724
+    },
+    "candidate-warmup": {
+      "scope": "Whole-command sampled observations, not PP/TG-window-aligned clocks",
+      "samples": 72,
+      "CPU_peak_C": 79.0,
+      "GPU_peak_C": 76.0,
+      "GPU_clock_min_MHz": 1376.0,
+      "GPU_clock_max_MHz": 2898.0,
+      "memory_available_min_KiB": 71465584
+    },
+    "control-a": {
+      "scope": "Whole-command sampled observations, not PP/TG-window-aligned clocks",
+      "samples": 72,
+      "CPU_peak_C": 80.5,
+      "GPU_peak_C": 76.0,
+      "GPU_clock_min_MHz": 1409.0,
+      "GPU_clock_max_MHz": 2899.0,
+      "memory_available_min_KiB": 71462856
+    },
+    "candidate-a": {
+      "scope": "Whole-command sampled observations, not PP/TG-window-aligned clocks",
+      "samples": 72,
+      "CPU_peak_C": 79.875,
+      "GPU_peak_C": 76.0,
+      "GPU_clock_min_MHz": 1370.0,
+      "GPU_clock_max_MHz": 2898.0,
+      "memory_available_min_KiB": 71494060
+    },
+    "candidate-b": {
+      "scope": "Whole-command sampled observations, not PP/TG-window-aligned clocks",
+      "samples": 76,
+      "CPU_peak_C": 81.125,
+      "GPU_peak_C": 76.0,
+      "GPU_clock_min_MHz": 1185.0,
+      "GPU_clock_max_MHz": 2899.0,
+      "memory_available_min_KiB": 71472468
+    },
+    "control-b": {
+      "scope": "Whole-command sampled observations, not PP/TG-window-aligned clocks",
+      "samples": 74,
+      "CPU_peak_C": 80.0,
+      "GPU_peak_C": 77.0,
+      "GPU_clock_min_MHz": 1260.0,
+      "GPU_clock_max_MHz": 2898.0,
+      "memory_available_min_KiB": 71484912
+    }
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 148,
+    "strong_sha256": "30a5301a73b241f36414a4616470be0b538f9f3fdaff87022a1eda4c63bad74a",
+    "release_sha256": "18735b29faf3c7f31d1e842bc374ff463236afcee408b944c8d6c0a3798decd7",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "79c8dfc4b09036bfc98b48df6484854d87b9593675c3a36227bbcd3459c658ba",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 1069151,
+      "archive_sha256": "088bfbbcec826cb01ab590feed07ab84a4eb94bba16f0f2dd7f67fa3afaca402",
+      "transfer_seconds": 5.542483976983931,
+      "extraction_seconds": 0.022054676024708897,
+      "verification_seconds": 3.8592251939699054,
+      "frozen_workload_changed": false
+    }
+  },
+  "exact_independent_CPU_replay": {
+    "passed": true,
+    "saved_review_exactly_reproduced": true,
+    "frozen_reviewer_changed": false,
+    "plan_sha256": "873f188c1c4b96b08bf13501f8eb88cfae8769519852a24987efcb391032c5df",
+    "strong_sha256": "30a5301a73b241f36414a4616470be0b538f9f3fdaff87022a1eda4c63bad74a",
+    "reviewer_sha256": "63354ce54bf055fe47f642a45349f74690bae257261e4e39ff3a762beb8a5027",
+    "actual_CPU_replay": true,
+    "new_GPU_work": false,
+    "read_only_path_mapping": "Remote logical names map only to hash-verified collected files and pinned local binaries; no frozen assertions or artifact bytes changed",
+    "artifact_hashes_verified": 148,
+    "saved_artifact_hashes_reverified_after_replay": true,
+    "final_progress_journal_verified": true
+  },
+  "normal_default_changed": false,
+  "model_quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "no_model_payload_copy": true,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "future_grant": false,
+  "decision": "Retain the measured positive prefill instance. Ordinary-AR guard remains open for balanced discrimination despite unchanged decode bodies/counts; preserve every signed/warm result. Supported-context and normal-default delivery remain separate gates, without an arbitrary microgain veto.",
+  "limits": [
+    "Rates aggregate two equal-token measured requests per arm; depth points are not independent repetitions.",
+    "Both marked warmups and every slow/negative sample remain; diagnostic profile timings do not replace unprofiled throughput.",
+    "The single profile pair closes its own kernel/overlap/gap/span delta, not every unprofiled latency cause.",
+    "Decode dispatch is unchanged; small AR differences are guard observations, not a causal decode optimization.",
+    "The prepared private variant still requires a normal-default delivery decision and any wider context/cache/serving gates.",
+    "No new256K, active-cache256K, concurrency, MTP or Terminal Bench/task-quality qualification follows.",
+    "Broader P01/P05 and2300PP/37AR objectives remain open."
+  ],
+  "public_artifact_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL8K.csv": "fc325ea9431eaf182fde950a0be63ee358f759c455a464896683ab121774765f",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL8K-LAUNCHES.csv": "23bd0c45e210626235e026c0c4bd453142da88a9875e0fbe7c8da16f694b942f",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL8K-PROFILE.csv": "bcd7b790776a35c084cb765ba2681db220e035f1d813e43aaa3706371f883a38"
+  }
+}

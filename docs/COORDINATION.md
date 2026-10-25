@@ -1,5 +1,45 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R354 fully closed, collected and independently replayed
+
+All eight original-model commands, frozen review and driver exit0. All148
+collected/pinned hashes, exact unchanged CPU replay and external keeper pass.
+Two external scans find all owned PID/start/groups absent, KFD empty, original
+source/model/boot unchanged and the exact registry release. No owned GPU
+job/window remains. This direct bench scope assigns ports=[]; no unassigned
+port-availability claim is made. Standing waived leases[]/owner-waived-five-fds
+remain, with no acquired/held/released/reacquired lock claim or future grant.
+
+Strong `30a5301a73b241f36414a4616470be0b538f9f3fdaff87022a1eda4c63bad74a`;
+release `18735b29faf3c7f31d1e842bc374ff463236afcee408b944c8d6c0a3798decd7`
+at2026-10-25T09:57:25.051544Z. PP improves0.408..0.674%,8/8pairs; small AR
+guards remain. Candidate retained, normal R334unchanged. A following window
+needs fresh admission; no build/install/tuning/model mutation/foreign cleanup.
+[Complete result](development/validation/qwen-hc-q8-register-even-model8k-2026-10-25.json).
+
+## 2026-10-25 — R354 same-binary HC Q8 original-model comparison frozen
+
+Run `lie-q2-hc-q8-register-even-model8k-20261025-r354`, plan
+`873f188c1c4b96b08bf13501f8eb88cfae8769519852a24987efcb391032c5df`,
+binds two separate2K/TG1launch profiles, two marked fresh-process warmups and
+four ABBA2K..8Kwalks. Same private captured binary in both arms, only HC Q8
+register delivery OFF/ON; canonical PP2048/TG128/C1AR/chunk2048/capacity262273/
+YaRN2/RAM0/liveOFF/SSD0/noMTP. All outputs and counts must match native.
+R353static native/function/image checks and R352full numerical replay pass.
+The actual method passes48CPU refusals, complete archive roundtrip/two masked
+preflights and13AST-identical protected keeper functions. Initial fixture
+hardlink serialization failure remains; the actual receiver still rejects it.
+
+Fresh read-only lookup confirms R352strong/release, unchanged boot/model/source
+storage, KFD empty,122GiBavailable and CPU37.875C. Runtime must repeat exact
+live gates before stage; this frozen-plan record alone is not admission.
+Each model command240s, whole2400s, CPU100C; stop first failure. Collection/
+hash, independent review/replay, owned retirement/strong closure/release and
+external two scans remain mandatory. Standing waived leases[]/owner-waived-
+five-fds; no acquired/held/released/reacquired lock claim, remote build/install/
+tuning/model mutation/foreign cleanup or future grant. Normal R334unchanged.
+[Frozen scope](development/validation/qwen-hc-q8-register-even-model8k-plan-2026-10-25.json).
+
 ## 2026-10-25 — R352 synthetic HC Q8 window fully closed and locally replayed
 
 Run `lie-q2-hc-q8-register-even-20261025-r352`, frozen plan
@@ -7,7 +47,7 @@ Run `lie-q2-hc-q8-register-even-20261025-r352`, frozen plan
 completes its one synthetic command, remote reviewer and driver exit0. All35
 artifact hashes/full1.315GBarchiveSHAand exact unchanged local CPU replay pass.
 Independent external verification passes two empty owned PID/start/group
-scans, KFD/ports clear, unchanged boot/model/source storage and exact release
+scans, KFD clear, unchanged boot/model/source storage and exact release
 tail. No owned GPU job/window remains. No original-model inference is run.
 
 Strong `3912281d107ce02618381e5ae20c823e7e6e20b300609ca2c45daacce349fb78`;
@@ -23,6 +63,10 @@ visibility masked. Three CTests and complete native-body/ABI/image checks pass
 for bench/server/captured clients. No new remote stage, GPU admission, job,
 lease or reservation occurs; any actual-model comparison still needs a fresh
 frozen predecessor and live checks. The normal R334product is unchanged.
+
+R352reporting correction: its frozen ports=[] and external ports_free={} do
+not establish8000/19880availability. That earlier prose claim is withdrawn;
+the actual frozen review, receipts and numerical/timing result stay unchanged.
 
 ## 2026-10-25 — R349 complete archive/replay and independent final closure
 

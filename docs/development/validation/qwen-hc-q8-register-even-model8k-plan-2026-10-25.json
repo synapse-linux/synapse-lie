@@ -1,0 +1,61 @@
+{
+  "schema": "synapse-lie.hc-q8-register-even-model8k-frozen-plan.v1",
+  "status": "complete_collected_exactly_replayed_external_release_verified",
+  "date": "2026-10-25",
+  "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
+  "plan_sha256": "873f188c1c4b96b08bf13501f8eb88cfae8769519852a24987efcb391032c5df",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r354-hc-q8-register-even-model8k",
+  "source_commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac",
+  "same_binary_OFF_ON": true,
+  "binary_sha256": "9da37eb4e9349c40fc79f884aeeca61a206c8b558cc17cf1e2beed20c09d8a69",
+  "cases": [
+    "profile-control-ar",
+    "profile-candidate-ar",
+    "control-warmup",
+    "candidate-warmup",
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "scope": {
+    "CPU_rejection_controls": 48,
+    "launch": "48native HC Q8 producer calls become48register-delivery calls; all other prefill/decode counts and target geometry must remain exact. Complete loaded HC images bind after main in every case; two generic roles alias the same producer image.",
+    "limits": "Component latency is not model throughput. No cache256K/MTP/concurrency/task-quality claim or unmeasured bandwidth/occupancy ceiling;2300PP/37AR remain open.",
+    "method_fixture_sha256": "a24673a649a14948ef342ef94617dc921083d028176d51a60f14dc8b41689349",
+    "numerics": "R352120completeGPU output pairs/15CPUreconstructions/960FP64/3graphs with5changed-input replays and exact frozen CPU replay; R353machine bytes and complete ABI/resources match in model. All1239nativefunctions unchanged; native128output IDs at every actual frontier.",
+    "promotion": "Diagnostic model comparison only. Retain every favorable/unfavorable/warm sample and ordinary AR guard before any normal-default decision.",
+    "scope": "Eight model processes:two diagnostic profile frontiers,eight marked warmup frontiers,sixteen measured frontiers. Canonical PP2048/TG128/C1AR/chunk2048/capacity262273/YaRN2/RAM0/liveOFF/SSD0/noMTP; checkpoint transfers outside PP/TG retained in totals.",
+    "source_of_method": "Retained full R335 command/archive/launch reviewer, revised for same-private-binary HC Q8 OFF/ON; protected keeper unchanged; historical and initial CPU fixture failures retained."
+  },
+  "CPU_method": {
+    "negative_controls": 48,
+    "complete_archive_roundtrip": true,
+    "masked_build_info_checks": 2,
+    "protected_keeper_functions_AST_identical": 13,
+    "initial_fixture_tar_hardlink_failure_retained": true
+  },
+  "command_seconds": 240,
+  "whole_seconds": 2400,
+  "CPU_limit_C": 100,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "future_grant": false,
+  "normal_default_changed": false,
+  "result_pending": false,
+  "admission_observed": {
+    "at": "2026-10-25T09:53:13.211522+00:00",
+    "supervisor_pid": 77282,
+    "supervisor_start_ticks": 32299045,
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "plan_sha256": "873f188c1c4b96b08bf13501f8eb88cfae8769519852a24987efcb391032c5df",
+    "lease_policy": "owner-waived-five-fds"
+  },
+  "result_record": "docs/development/validation/qwen-hc-q8-register-even-model8k-2026-10-25.json",
+  "strong_sha256": "30a5301a73b241f36414a4616470be0b538f9f3fdaff87022a1eda4c63bad74a",
+  "release_sha256": "18735b29faf3c7f31d1e842bc374ff463236afcee408b944c8d6c0a3798decd7",
+  "artifact_hashes_verified": 148
+}

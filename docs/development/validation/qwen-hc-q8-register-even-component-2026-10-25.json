@@ -322,5 +322,8 @@
   "public_artifact_sha256": {
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-TIMINGS.csv": "e0b2d860ee1afa72effc77b8a84b0853c4f99fa492da3d3e4f86c1ab45daef3d",
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-ARRAY-HASHES.csv": "656f419dbb13961eab83ec6ba1623c9a60586818a0e8ab9b7cb45a057d8fdafc"
-  }
+  },
+  "assigned_ports": [],
+  "unassigned_port_availability_checked": false,
+  "reporting_correction": "Earlier prose8000/19880availability claim withdrawn: frozen ports=[] and external ports_free={}; actual frozen artifacts and numerical/timing claims unchanged."
 }

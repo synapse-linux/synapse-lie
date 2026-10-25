@@ -48,8 +48,13 @@ model gate; no model PP/TG or normal default change follows yet.
 The [shared private model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL-PREPARATION.md)
 now builds bench/server/captured clients from one executor. C17 lifetime/
 selector tests and complete static binding pass: all1239native functions stay
-exact, with one R352-identical producer added. Actual model launch and
-canonical throughput guards remain pending; normal default stays unchanged.
+exact, with one R352-identical producer added.
+[R354actual model comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-MODEL8K.md)
+now passes26frontiers/148hashes, exact CPU replay and external retirement.
+PP1671.164to1682.429at2K(+0.674%) and1529.532to1539.621at8K(+0.660%);
+all8adjacent PP pairs improve. Keep the positive prefill instance and every
+small negative AR guard(-0.022..-0.165%depth means); normal default stays native
+pending balanced guard/context/default-delivery gates. Broader targets stay open.
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new

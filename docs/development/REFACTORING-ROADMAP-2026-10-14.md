@@ -652,13 +652,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         CTests with ASan/UBSan/LSan; actual R334single-edit composition, all1239
         native functions/ABI and32whole images unchanged, one new producer
         exactly matching R352. Initial CPU failures/legacy grouped debt retained.
-      - [ ] Actual model launch, loaded-image check and canonical PP2048/TG128
-        ordinary-AR guards before any default. Component latency is not model
-        throughput or task-quality evidence; normal R334unchanged.
+      - [x] R354actual48call launch/whole-image and canonical PP2048/TG128
+        model comparison:26frontiers,148hashes, exact CPU replay/external
+        retirement. PP+0.408..0.674%,8/8adjacent pairs positive. All24unprofiled
+        samples retained, including eight warmup frontiers. Source/readers and
+        native output IDs exact; every other PP/decode dispatch unchanged.
+      - [ ] Balanced ordinary-AR guard diagnosis:7/8adjacent AR pairs negative,
+        depth means-0.022..-0.165%, despite unchanged decode bodies/counts.
+        Keep the positive prefill instance; no arbitrary microgain veto or
+        unfounded zero-regression/causal-decode claim. Earlier R335guard retained.
+      - [ ] Supported-context envelope and normal-default delivery after guards;
+        normal R334unchanged. Broader P01/P05/current-cache256K stay open.
       [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
       [Complete qualifier](validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
       [Complete component result](validation/qwen-hc-q8-register-even-component-2026-10-25.json).
       [Shared model preparation](validation/qwen-hc-q8-register-even-model-preparation-2026-10-25.json).
+      [Actual model result](validation/qwen-hc-q8-register-even-model8k-2026-10-25.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
       in registers; odd streams keep LDS. Seven focused CPU tests pass including

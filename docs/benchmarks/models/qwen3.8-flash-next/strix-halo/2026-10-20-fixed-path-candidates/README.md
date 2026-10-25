@@ -6,8 +6,11 @@ and external retirement. Complete producer/down/mixer latency3.239573to
 3.186439ms(-1.640142%),5/6favorable pairs; all warm/slow pairs remain. Retain
 the candidate for a private shared model comparison, with normal R334unchanged.
 [R353shared model binding](HC-Q8-REGISTER-EVEN-MODEL-PREPARATION.md) now passes
-C17/sanitizer/source and full static native/image checks in all three clients;
-actual GPU model launch and canonical throughput remain pending.
+C17/sanitizer/source and full static native/image checks in all three clients.
+[R354model result](HC-Q8-REGISTER-EVEN-MODEL8K.md) now verifies26frontiers,
+148hashes/exact replay/external retirement: PP+0.408..0.674%,8/8positive pairs.
+Small AR guards remain explicit; keep the prefill instance for balanced guard/
+context/default-delivery gates. Normal product remains unchanged.
 
 [Paired-wave BN64 original-model result](IQ2-PAIRED-WAVE-MODEL8K.md):
 R345 verifies87frontiers/390hashes/exact frozen CPU replay/external retirement.
