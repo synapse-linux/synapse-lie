@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.hc-q8-register-even-normal8k-plan.v1",
-  "status": "frozen_not_admitted",
+  "status": "completed_automatic_normal_delivery_accepted",
   "date": "2026-10-25",
   "label": "lie-q2-hc-q8-register-even-normal8k-20261025-r362",
   "plan_sha256": "b005b15ad63616f787fcd45328626d43e2ffd51a7ca269546fd42a5be02724ca",
@@ -56,12 +56,18 @@
   "CPU_limit_C": 100,
   "lease_policy": "owner-waived-five-fds",
   "leases": [],
-  "normal_GPU_delivery_pending": true,
+  "normal_GPU_delivery_pending": false,
   "new_model_processes": 8,
   "warmup_frontiers": 8,
   "measured_frontiers": 16,
   "diagnostic_frontiers": 2,
-  "result_pending": true,
+  "result_pending": false,
   "MTP_optimization_paused": true,
-  "future_grant": false
+  "future_grant": false,
+  "result": "docs/development/validation/qwen-hc-q8-register-even-normal8k-2026-10-25.json",
+  "strong_sha256": "dbd6260b140f9aeabc2b898978049a10f4ae4985a64f1beb612461cd3eac765d",
+  "release_sha256": "376bb3ed08299c642920ffffa1eb79507227a55fffcf2c8637ed40e0b4d18ec7",
+  "artifact_hashes_verified": 148,
+  "initial_collection_timeout_preserved": true,
+  "selected_normal_build": "build/q2-hc-q8-register-even-normal-r361"
 }

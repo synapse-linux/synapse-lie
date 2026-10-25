@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+Current Qwen Halo qualification selects the [R361/R362normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
+Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;
+normal delivery improves1671.201to1681.606PP at2K and1528.822to1537.336at8K,
+all8adjacent pairs favorable. ARguards have mixed signs around27.7t/s.
+Actual48producer replacements, native outputs/other dispatches,148hashes,
+exact frozen CPUreplay and external retirement pass. Shared bench/server
+build: `build/q2-hc-q8-register-even-normal-r361`. No HCoverride is needed.
+MTPoptimization stays paused; cache256K/serving/concurrency/task-quality and
+broader2300PP/37AR gates remain open. Earlier checkpoint paragraphs retain
+their original source/products and decisions; they are not current selection.
+
 The [private paired-wave IQ2 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md)
 shares gate/up activation fragments in four waves, preserving the original
 arithmetic and barrier/global-store policy. [Complete component qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md)
@@ -79,7 +90,7 @@ then only its two path constants are corrected for the current-run scans.
 No model rerun/reviewer change. Supported-context measurement is closed;
 normal-product delivery remains open, without a fitted context cutoff.
 
-Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
+The earlier [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md) remains the retained control,
 over the accepted IQ2 wide path and direct original row reader. The new
 [private IQ2 epilogue experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-RESULT.md)
 now passes full GPU numerical/image checks, independent replay and retirement

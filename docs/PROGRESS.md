@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R362 normal automatic HC Q8 delivery accepted
+
+R334normal versus R361normal, no HCoverride: two separate2K/TG1launch traces,
+two marked8K warmups and four canonical2K..8K ABBA walks. All26frontiers,
+148hashes, exact physical/native outputs, frozen review and unchanged CPU
+replay pass. Actual48native Q8producers become48register-delivery producers;
+all other prefill/decode counts/geometry and full loaded-image checks pass.
+Target sum62.739909to54.823324ms(-12.618%)in the diagnostic pair; complete
+kernel/overlap/gap/span ledger closes. It is not a throughput/occupancy claim.
+
+Normal PP1671.201to1681.606at2K(+0.623%),1569.983to1573.997at4K(+0.256%),
+1545.372to1555.452at6K(+0.652%),1528.822to1537.336at8K(+0.557%). All8adjacent
+PPpairs improve. ARmeans-0.0529..+0.0611%,five negative/three positive pairs,
+around27.7t/s. Keep every sign and prior guard; no causal ARgain, equivalence
+or zero-overhead guarantee. The normal product becomes R361for ordinary
+gfx1151PP2048over the full R3572K..256Kqualified envelope, no fitted cutoff.
+New normal GPUdelivery is measured through8K; private full256Kevidence stays
+separate. MTP/decode/batch/vision/steering/trace/unsupported fallbacks remain;
+no new qualification of those routes or wider P05closure is claimed.
+
+First collector exits1on SSHConnectTimeout before any archive byte. Empty
+archive/stderr/exit remain; read-only reconnect sees unchanged boot/empty KFD,
+unchanged collector retry0, no model rerun. Owned strong closure/release/two
+external scans/model/boot/storage/registry pass; no ports assigned or assessed.
+Leases=[]/owner-waived-five-fds, no waived-lock ownership/release/reacquisition
+claim or future grant. Historical1570/R334/R353products remain. CPU/sanitizer/
+module gates are in R361; no deployment/merge/push. Broader P01/P02/P05/R02/P07,
+cache256K/serving/task gates and2300PP/37AR remain open; MTPpaused.
+[Every sample/launch/ledger](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
+
 ## 2026-10-25 — R361 normal HC Q8 source/build, GPU delivery pending
 
 R352/R355/R357-qualified producer now compiles as the automatic optimized

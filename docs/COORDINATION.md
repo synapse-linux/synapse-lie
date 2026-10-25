@@ -13016,3 +13016,25 @@ required. No model hash/copy/mutation, remote build/install/tuning/cleanup,
 server/assigned ports/MTPresumption or future grant. Leases=[] under the
 owner-waived-five-fds policy; no waived-lock ownership/release/reacquisition
 claim. Frozen is not admission. R334remains selected until this delivery gate.
+
+
+### R362 actual START and verified FINE — October25
+
+`lie-q2-hc-q8-register-even-normal8k-20261025-r362`, plan
+`b005b15ad63616f787fcd45328626d43e2ffd51a7ca269546fd42a5be02724ca`,
+admitted12:54:16.874844Z,supervisor81736/start33402212. Two masked preflights/
+eight original-model processes/frozen review/launcher0;26frontiers,148hashes
+and exact unchanged frozen CPUreplay pass. Released12:58:27.602096Z. Strong
+`dbd6260b140f9aeabc2b898978049a10f4ae4985a64f1beb612461cd3eac765d`,
+release `376bb3ed08299c642920ffffa1eb79507227a55fffcf2c8637ed40e0b4d18ec7`.
+First collection1on SSHtimeout before archive bytes is retained. Same-boot/
+empty-KFD reconnect and unchanged collector retry0; no model restart. Two
+independent external scans verify own PID/start/groups absent, KFD empty,
+model/boot/direct-storage metadata and current registry/receipts exact.
+No assigned ports/HTTP, model hash/mutation/copy, remote build/install/tuning/
+cleanup, waived-lock ownership/release/reacquisition claim or future grant.
+Leases=[]/owner-waived-five-fds. Actual automatic48producer replacements and
+normal PP+0.256..0.652%,8/8favorable pairs qualify R361ordinary-prefill default
+over R357full2K..256Kenvelope. Mixed ARguards retained, no causal decode gain.
+No owned GPUjob/waiter/reservation remains; later windows need fresh frozen
+plans/live checks. No deployment or implicit future window.

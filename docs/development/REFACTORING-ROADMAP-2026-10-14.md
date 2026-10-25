@@ -658,7 +658,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       All26jobs/83hashes, exact CPU replay and external closure pass. Normal
      46fused/0native-inject/1native-final-combine launches; decode unchanged.
       [Delivery](validation/qwen-hc-moe-next-product-delivery-2026-10-21.json).
-    - [ ] P05 current Q8 normalized-view producer register delivery; R350
+    - [x] P05 current Q8 normalized-view producer register delivery; R350
       is a separate instance from the already delivered MoE producer below:
       - [x] Retained current-parent48call cost62.584/62.665ms, actual caller/
         dtype/shape, shared numerical body and existing integer permutation.
@@ -696,9 +696,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         reproduce: same-private means-0.0219..+0.1013%,13positive/11negative
         blocks; total means-0.0253..+0.0487%,11positive/13negative. Keep every
         R354/R335guard; no causal ARgain/zero-cost guarantee or fitted cutoff.
-      - [ ] Supported-context envelope through256K and normal-default delivery;
+      - [x] Supported-context envelope through256K and normal-default delivery;
         retain ARguards there, stop repeating the same short discriminator.
-        Normal R334unchanged; broader P01/P05/current-cache256K stay open.
+        R334remains a retained control; R361/R362normal delivery closes below.
+        Broader P01/P05/current-cache256K stay open.
         - [x] R357same-private OFF/ON full256K qualification:768frontiers,
           114hashes, exact unchanged frozen CPU replay and current-run external
           retirement. All128PPmeans positive,126both pairs positive, two small
@@ -709,9 +710,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           only two path constants corrected in a separate current-run checker0,
           no GPU rerun/reviewer change. Full supported range retained, no fitted
           cutoff. [Full result](validation/qwen-hc-q8-register-even-model256k-2026-10-25.json).
-        - [ ] Normal shared bench/server default build and actual automatic
-          launch/PP2048/TG128 delivery. The parent checkbox stays open for this
-          remaining acceptance; R357does not change the normal product.
+        - [x] Normal shared bench/server default build and actual automatic
+          launch/PP2048/TG128 delivery. R357closes the full-context private
+          envelope and R361/R362close actual normal-product delivery.
           - [x] R361normal target default/C17shared interval and exact override,
             scope-default-false isolation, borrowed span/sticky enqueue guards.
             Three focused CTests with ASan/UBSan/LSan/all128frontiers pass.
@@ -719,9 +720,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             all1239native device bodies/ABI/resources and32whole images exact,
             one R352-identical producer added. No numerical body change.
             [Normal build](validation/qwen-hc-q8-register-even-normal-build-2026-10-25.json).
-          - [ ] Actual no-override normal launch/full-image and canonical8K
-            PP2048/TG128 delivery, with every ordinaryARguard and CPUreplay/
-            external retirement. Selected product stays R334until that gate.
+          - [x] R362actual no-override normal48producer replacements and all
+            other PP/decode counts/geometry/native outputs/full images exact.
+            All26frontiers/148hashes/frozen review/exact CPUreplay/external
+            retirement pass. Normal PP+0.623/+0.256/+0.652/+0.557%at2/4/6/8K,
+            all8adjacent pairs favorable. ARmeans-0.0529..+0.0611%,five
+            negative/three positive pairs retained, no causal ARgain/equivalence
+            claim. First SSHcollection timeout/empty archive retained; same-boot
+            reconnect/unchanged collector retry0, no model rerun. Select R361
+            automatic ordinary PP2048over the retained full2K..256Kenvelope.
+            Broader P05/live observability/cache/serving/task gates stay open.
+            [Normal delivery](validation/qwen-hc-q8-register-even-normal8k-2026-10-25.json).
       [Preparation](validation/qwen-hc-q8-register-even-preparation-2026-10-25.json).
       [Complete qualifier](validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json).
       [Complete component result](validation/qwen-hc-q8-register-even-component-2026-10-25.json).
