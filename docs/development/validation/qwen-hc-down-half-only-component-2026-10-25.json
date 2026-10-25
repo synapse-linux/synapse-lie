@@ -1,0 +1,244 @@
+{
+  "schema": "synapse-lie.hc-down-half-only-component-result.v1",
+  "experiment": "R369",
+  "passed": true,
+  "plan_sha256": "f8dd7696488a4f6fa847e1b871b8ec6cc3862ddd15a36670e76aff3211eaf477",
+  "source_commit": "0330739e04e4ddac2d411a614f0c173e2f13b6cc",
+  "normal_default_changed": false,
+  "model_inference": false,
+  "quality_assessed": false,
+  "automatic_promotion": false,
+  "decision": "Retain small positive component signal with order dependence; qualify actual shared producer/half-consumer route before model or automatic-selection claims.",
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 25,
+    "artifact_hashes_verified": 26,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "476ac9ac8339600b4ee4450e0845112391cd1e58358d9eedef0aea3ee6820826",
+    "release_sha256": "f452988479f6805ea1cabef883380ecd85fac7c33e0c43f7583aaab4e4a6cde2",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 26.416089605016168,
+    "identity": {
+      "pid": 1337702,
+      "start_ticks": 34728856
+    },
+    "heartbeats": 2,
+    "future_grant": false
+  },
+  "admission": {
+    "at": "2026-10-25T16:28:18.598487+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "f8dd7696488a4f6fa847e1b871b8ec6cc3862ddd15a36670e76aff3211eaf477",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 84115,
+    "supervisor_start_ticks": 34685946
+  },
+  "release": {
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "passed": true,
+    "plan_sha256": "f8dd7696488a4f6fa847e1b871b8ec6cc3862ddd15a36670e76aff3211eaf477",
+    "released_at": "2026-10-25T16:28:32.961067+00:00",
+    "strong_closure_sha256": "476ac9ac8339600b4ee4450e0845112391cd1e58358d9eedef0aea3ee6820826"
+  },
+  "review": {
+    "passed": true,
+    "plan_sha256": "f8dd7696488a4f6fa847e1b871b8ec6cc3862ddd15a36670e76aff3211eaf477",
+    "half_exact_bits": true,
+    "candidate_F32_entirely_untouched": true,
+    "complete_records": 60,
+    "encoded_operand_cases": 18,
+    "half_round_checked_values": 6788800,
+    "negative_controls": 36,
+    "fp64_witnesses": 216,
+    "fp64_max_abs": 7.971531938366638e-05,
+    "timed_complete_arrays": 168,
+    "full_array_bytes_checked": 472112640,
+    "guards": true,
+    "graph": {
+      "actual_graphs": 3,
+      "kernel_nodes": 8,
+      "explicit_arguments": 80,
+      "dependency_edges": 5,
+      "distinct_timing_banks": 3
+    },
+    "timing": {
+      "pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 36.6931267,
+          "fused_ms": 34.9071007
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 35.5866127,
+          "fused_ms": 35.9674721
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 35.5421257,
+          "fused_ms": 34.8626213
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 35.2770081,
+          "fused_ms": 36.1243896
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 36.2689056,
+          "fused_ms": 35.227211
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 35.2697678,
+          "fused_ms": 35.7797966
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.9879761,
+          "fused_ms": 35.090416
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 35.6101608,
+          "fused_ms": 34.960537
+        },
+        {
+          "timing_round": 8,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 36.5400543,
+          "fused_ms": 35.7512016
+        },
+        {
+          "timing_round": 9,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 36.7740936,
+          "fused_ms": 36.2676659
+        },
+        {
+          "timing_round": 10,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 36.7261734,
+          "fused_ms": 35.6912003
+        },
+        {
+          "timing_round": 11,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 36.5455742,
+          "fused_ms": 36.1355476
+        },
+        {
+          "timing_round": 12,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 36.8756866,
+          "fused_ms": 35.8079147
+        },
+        {
+          "timing_round": 13,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 35.9198303,
+          "fused_ms": 36.6479759
+        }
+      ],
+      "parent_ms_per_call": 0.7505856883680555,
+      "candidate_ms_per_call": 0.7436570789930556,
+      "latency_delta_percent": -0.9230937229917524,
+      "improving_pairs": 8,
+      "measured_pairs": 12,
+      "model_throughput_claim": false
+    },
+    "model_inference": false,
+    "quality_assessed": false,
+    "actual_loaded_codeobjects": {
+      "parent": {
+        "expected_codeobject_sha256": "4d4619f631a9fc9c9726d7f03f027b3a37ab2dfbca94e81e886cc5211d73130c",
+        "expected_codeobject_bytes": 73920,
+        "actual_storage_sha256": "4d4619f631a9fc9c9726d7f03f027b3a37ab2dfbca94e81e886cc5211d73130c",
+        "actual_storage_bytes": 73920,
+        "actual_storage_suffix_bytes": 0
+      },
+      "candidate": {
+        "expected_codeobject_sha256": "4d4619f631a9fc9c9726d7f03f027b3a37ab2dfbca94e81e886cc5211d73130c",
+        "expected_codeobject_bytes": 73920,
+        "actual_storage_sha256": "4d4619f631a9fc9c9726d7f03f027b3a37ab2dfbca94e81e886cc5211d73130c",
+        "actual_storage_bytes": 73920,
+        "actual_storage_suffix_bytes": 0
+      }
+    },
+    "changed_graph_inputs_independently_checked": true
+  },
+  "order_strata": {
+    "0": {
+      "native_ms_per_call": 0.7532670892361111,
+      "candidate_ms_per_call": 0.7376061281249999,
+      "latency_delta_percent": -2.0790714654735476,
+      "improving_pairs": 5,
+      "pairs": 6
+    },
+    "1": {
+      "native_ms_per_call": 0.7479042874999999,
+      "candidate_ms_per_call": 0.7497080298611111,
+      "latency_delta_percent": 0.2411728868596974,
+      "improving_pairs": 3,
+      "pairs": 6
+    }
+  },
+  "raw_arrays_retained_remote": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-down-half-only-20261025-r369/arrays.bin.gz",
+    "bytes": 858512086,
+    "locally_copied": false
+  },
+  "report_sha256": "b06114dce15496dafb1b16e11b0aeeb8d2e9dd818c83433937d677d5dbc2e25d",
+  "all_pairs_csv_sha256": "116d8f1ad998be2cf23a5b40a8a3fb3a8a1d1bcba1f31571757cb8a442799cda",
+  "future_grant": false
+}

@@ -28949,3 +28949,17 @@ compile failure is retained and corrected. Final CPU-only reader peak93.125C;
 no local GPU activity, model admission or throughput claim. Actual numerical,
 loaded-image and balanced timing qualification remain pending in existing P05.
 [Qualifier and current source hashes](development/validation/qwen-hc-down-half-only-qualifier-2026-10-25.json).
+
+## 2026-10-25 — R369 HC publication component closes; order-dependent signal retained
+
+All60typed records pass: complete identical half outputs, candidate F32 entirely
+untouched,216encodedFP64,6,788,800independent RNhalf checks,168timed arrays,
+actual diagnostic/timing functions/all80args/five edges/three distinct banks,
+and exact loaded module. Workload/frozen reviewer/driver0;26hashes and unchanged
+independent CPU replay/rehashed raw archive/external release pass. Latency
+0.750586to0.743657ms(-0.923094%),8/12favorable; order strata-2.079071%and
++0.241173%. All warm/slow pairs stay; retain positive signal without automatic
+promotion or a model PP/TG claim. Shared actual producer/half-consumer and
+observer fallback/model acceptance remain. No new precision conversion,
+model inference/default change, waived-lock claim or future grant. Normal
+R361stays selected and MTPpaused. [Full results](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-HALF-ONLY-COMPONENT.md).

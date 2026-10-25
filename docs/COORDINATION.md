@@ -1,4 +1,15 @@
 
+## 2026-10-25 — R369 fully closed and independently replayed
+
+Strong `476ac9ac8339600b4ee4450e0845112391cd1e58358d9eedef0aea3ee6820826`; release
+`f452988479f6805ea1cabef883380ecd85fac7c33e0c43f7583aaab4e4a6cde2` at2026-10-25T16:28:32.961067+00:00.
+Supervisor84115/start34685946 and all owned groups
+retired. Workload/review/launcher0;26hashes, full unchanged CPU replay and two
+external scans pass. No current .157job/waiter/reservation, waived-lock claim,
+assigned-port availability claim or future grant. Normal R361unchanged;
+small order-dependent component signal retained privately.
+[Result](development/validation/qwen-hc-down-half-only-component-2026-10-25.json).
+
 ## 2026-10-25 — R369 HC half-only publication component frozen
 
 One synthetic gfx1151 complete-operator comparison, plan

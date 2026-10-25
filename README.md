@@ -1755,7 +1755,8 @@ mixed other contexts, so the larger shared capacity remains private OFF.
 Prefill and ordinary decode are evaluated independently; accepted HC remains
 prefill-only with its native decode fallback.
 
-The private [HC publication experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-HALF-ONLY-PREPARATION.md)
-has CPU/source/ISA evidence only. It preserves original arithmetic and the
-existing half output while omitting unobserved F32 stores. GPU correctness,
-timings and model admission remain pending; the normal product is unchanged.
+The private [HC publication experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-HALF-ONLY-COMPONENT.md)
+passes complete GPU output/FP64/graph/image checks while preserving original
+arithmetic and the existing half output. It omits only unobserved F32 stores.
+Mean component latency improves0.923%, with an order-dependent sign. Actual
+model composition and admission remain pending; the normal product is unchanged.

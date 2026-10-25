@@ -786,9 +786,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         eight nodes/all80explicit arguments/five edges/three timing banks
         are required; GPU correctness and timings remain pending.
         [Qualifier](validation/qwen-hc-down-half-only-qualifier-2026-10-25.json).
-      - [ ] Complete independent numerical GPU/poison/output/FP64 and actual
-        graph/image qualification, balanced timings, then useful shared model
-        caller/observer fallbacks and canonical PP2048/TG128 acceptance.
+      - [x] R369 full GPU component qualification:60complete typed records,
+        identical half outputs/entire candidate F32 poison,216encodedFP64,
+        6788800RNhalf checks/168timed arrays, actual graphs/all80args/five
+        edges and exact loaded image.26hashes/exact frozen CPU replay/external
+        closure pass. Mean latency-0.923094%,8/12pairs favorable, with order
+        strata-2.079071/+0.241173%; retain all pairs and positive signal.
+        [Complete result](validation/qwen-hc-down-half-only-component-2026-10-25.json).
+      - [ ] Qualify useful actual shared producer/half-consumer composition,
+        observer/trace/MTP/batch/Vision/steering fallbacks and canonical model
+        PP2048/TG128. Order-sensitive component means no automatic promotion.
       [Preparation](validation/qwen-hc-down-half-only-preparation-2026-10-25.json).
     - [x] R324 prepares a distinct private normalized-row delivery comparison
       over that selected fused parent. Even streams retain their F32 values
