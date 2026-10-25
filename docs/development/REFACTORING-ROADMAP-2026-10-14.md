@@ -238,6 +238,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       unchanged rerun. A parallel output-wave reducer would be a distinct
       hypothesis with new qualification, not a promotion from this instance.
       [All samples and closure](validation/qwen-q8-k-row-pairs-component-2026-10-25.json).
+  - [x] R378private current SSM direct-B fragment delivery: existing F16
+    activation words bypass B LDS; native A/K16/convolution/tail/history and
+    all23native bodies/ABI/resources stay exact. Two C17normal/sanitized
+    CTests compare25067520coordinates/898560zero-tail cases each. Initial
+    1328Bscratch/481spills rejected before GPU; corrected safe masked-tail
+    delivery has0scratch,250VGPR,36864LDS,4322packets versus220/49152/3877.
+    Added logical B global requests are an explicit cost, not free reuse.
+    - [ ] Complete qualifier, actual graph/argument/module and numerical GPU
+      gates, then full-operator timing. No model route/default or speed claim.
+    [Preparation](validation/qwen-ssm-register-b-preparation-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.
   Exact11cases/22arrays/44FP64/threegraphs and21hashes/CPUreplay/external pass;

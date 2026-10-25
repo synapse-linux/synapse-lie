@@ -1,4 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R378 SSM direct-B source/CPU/ISA gate
+
+Return to the current12.588%prefill Q8SSM family. One private variant consumes
+existing F16 B fragments directly from global input instead of staging B in
+LDS. Native encoded A reconstruction, ordered K16 WMMA, convolution/history,
+tails/guards and boundary launch are retained. No new quantization or narrowing.
+Two focused C17normal/sanitized CTests compare25.068Mcoordinates/898560zero-tail
+cases each. All23native device bodies/ABI/resources and public host entries
+remain exact. The initial1328Bscratch/481spill instance is retained and never
+run. Corrected safe input offset plus zero-bit selection emits no spills,
+250VGPR/36864LDS/4322packets versus220/49152/3877native. Input logical global
+requests rise16xperCTA; actual traffic/occupancy or speed is unmeasured.
+
+[Preparation and precise remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-B-PREPARATION.md).
+GPU qualifier/graph/image/numerical/timing remain open, normal model unchanged.
+No R378admission or GPUjob; latest R377release remains complete. Targets and
+MTPpause unchanged.
+
 ## 2026-10-25 — R375/R377 current costs and exact Q8 row-pair qualification
 
 Re-attribution of the current recovered R374normal PP2048/TG1 diagnostic

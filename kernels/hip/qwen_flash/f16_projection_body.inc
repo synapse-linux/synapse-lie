@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_REGISTER_B) && LIE_QWEN_SSM_REGISTER_B
+  constexpr bool kRegisterB = true;
+  static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue &&
+    LIE_QWEN_SSM_PLANAR==0);
+#else
+  constexpr bool kRegisterB = false;
+#endif
 #if defined(LIE_QWEN_SSM_COMPACT_A) && LIE_QWEN_SSM_COMPACT_A
   // Private qualification only: retain original Q8 codes/scales in LDS and
   // reconstruct the identical half operands at the matrix-fragment consumer.
@@ -87,7 +96,7 @@
   constexpr int kSsmScratchSlices = kSsmScratchReuse ? 4 : 8;
   constexpr int kAChunks = BK * (kRegisterA ? 0 : BM) * (kCompactA ? 2 : 4);
   constexpr int kAScaleChunks = kCompactA ? (BK * BM * sizeof(std::uint16_t) + 15) / 16 : 0;
-  constexpr int kLdsChunks = kAChunks + kAScaleChunks + BK * BN * 4;
+  constexpr int kLdsChunks = kAChunks + kAScaleChunks + (kRegisterB ? 0 : BK * BN * 4);
   constexpr int kTransposeChunks = 8 * 16 * 36 * sizeof(float) / sizeof(uint4);
   constexpr int kComputeStorage =
       kLdsChunks < kTransposeChunks ? kTransposeChunks : kLdsChunks;
@@ -226,7 +235,8 @@
 #endif
     }
     }
-#if !defined(LIE_QWEN_SSM_INPUT_LATE) || !LIE_QWEN_SSM_INPUT_LATE
+#if (!defined(LIE_QWEN_SSM_INPUT_LATE) || !LIE_QWEN_SSM_INPUT_LATE) && \
+    (!defined(LIE_QWEN_SSM_REGISTER_B) || !LIE_QWEN_SSM_REGISTER_B)
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
       const int kb = kb0 + (((p * kBlockThreads) + tid) % BK);
@@ -296,6 +306,7 @@
       }
     }
     }
+#if !defined(LIE_QWEN_SSM_REGISTER_B) || !LIE_QWEN_SSM_REGISTER_B
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
       const int idx = (p * kBlockThreads) + tid;
@@ -317,6 +328,7 @@
 #endif
       }
     }
+#endif
   };
 
   v8f acc[kWaveRowTiles][kWaveTokTiles];
@@ -425,10 +437,27 @@
 #pragma unroll
       for (int j = 0; j < kWaveTokTiles; ++j) {
         const int t = (((wave_tok * kWaveTokTiles) + j) * 16) + sub_lane;
+#if defined(LIE_QWEN_SSM_REGISTER_B) && LIE_QWEN_SSM_REGISTER_B
+        // An inactive token reads the valid first input vector, then selects
+        // all-zero operand bits. The source offset stays in bounds without
+        // placing the full live accumulator set across a divergent load path.
+        std::uint64_t input_offset = 0;
+        const bool input_live = lie_ssm_register_b_offset(t_block, j, sub_lane,
+            kb0, kb, batch, &input_offset);
+#endif
         uint4 c[4];
 #pragma unroll
         for (int q = 0; q < (kHcUpChains ? 2 : 4); ++q) {
+#if defined(LIE_QWEN_SSM_REGISTER_B) && LIE_QWEN_SSM_REGISTER_B
+          // Same existing F16 values, now delivered at the actual B-fragment
+          // consumer. Both lane halves execute each read; inactive token rows
+          // are zeroed exactly as in the native cooperative B staging.
+          uint4 raw = reinterpret_cast<const uint4*>(x + input_offset)[q];
+          asm volatile("" : "+v"(raw.x), "+v"(raw.y), "+v"(raw.z), "+v"(raw.w));
+          c[q] = input_live ? raw : make_uint4(0u,0u,0u,0u);
+#else
           c[q] = s_b[kb][t][swizzle(t, q + (kHcUpChains ? chain * 2 : 0))];
+#endif
         }
         v16h b_lo;
         v16h b_hi;
@@ -443,6 +472,11 @@
           else if constexpr (!kHcUpChains)
             acc[i][j] = Wmma(a_hi[i], b_hi, acc[i][j]);
         }
+#if defined(LIE_QWEN_SSM_REGISTER_B) && LIE_QWEN_SSM_REGISTER_B
+        // Bound the direct B-fragment lifetime. This compiler anchor adds no
+        // device or CTA barrier and preserves every accumulator's K16 order.
+        __builtin_amdgcn_sched_barrier(0);
+#endif
 #if (defined(LIE_QWEN_SSM_FEATURE_REUSE) && LIE_QWEN_SSM_FEATURE_REUSE) || \
     (defined(LIE_QWEN_SSM_TOKEN_REUSE) && LIE_QWEN_SSM_TOKEN_REUSE)
         // Bound B-fragment lifetime across useful-output tiles. This is a
