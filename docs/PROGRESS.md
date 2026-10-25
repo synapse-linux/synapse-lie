@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R356 prices the wider-K SSM compiler resource constraint
+
+Selected BM256/BN128/BK2decoded panels need49152LDSbytes; plain BK4needs98304.
+Source K-loop barriers80to40is arithmetic, not timing or reduced global traffic.
+A separate initialized volatile resource probe reuses actual parent HIP flags
+and gfx1151:49152/65536emit exact group metadata,98304returns compiler exit1
+(`local memory exceeds limit65536`). No original BK4SSM is compiled, kernel
+loaded/launched, model inferred or physical ceiling/occupancy claim made.
+
+Initial reader exit1required DS names, while actual volatile lowering uses
+FLAT through explicit shared aperture. Corrected reader verifies that real
+path plus exact LDS/barrier, without changing source/allocation; raw failure
+remains. Corrected driver0retains the expected96KiBcompiler refusal. CPU peak
+70.875Cunder98C, GPU masked. Current R355source/binaries/reviewer untouched.
+P01needs an exact compact operand/ownership design before a useful wider stage,
+not another unchanged failed tile. Hardware and numerical/performance gates
+remain open. [Compiler evidence and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COMPILER-ENVELOPE.md).
+
 ## 2026-10-25 — R354 actual HC Q8 model comparison complete, prefill gain retained
 
 Same private binary OFF/ON, canonical PP2048/TG128/C1AR/chunk2048, capacity

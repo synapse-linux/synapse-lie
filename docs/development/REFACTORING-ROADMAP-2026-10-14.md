@@ -195,9 +195,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     compiler images measured in R157–R160. Exact full arrays/FP64/graphs pass;
     anchored+32.406%,unfenced+65.024%,both0/6favorable pairs. Both excluded;
     21hashes/full CPU replay/external retirement pass per window.
-  - [ ] P01 broader fragment reuse; actual compiler/device LDS envelope for
-    a larger K stage remains unverified.64KiB was a design budget,not a
-    measured hardware ceiling. Large Q2-down/IQ2/HC mechanisms remain open.
+  - [ ] P01 broader fragment reuse and an actual wider-K SSM implementation/
+    device qualification remain open.64KiB is not a measured hardware ceiling.
+    Large Q2-down/IQ2/HC mechanisms remain open.
+    - [x] R356compile-only resource probe, with parent flags/gfx1151:49152and
+      65536bytes emit exact LDS metadata;98304bytes exits1with an explicit
+      compiler65536limit. This constrains the plain BM256/BN128/BK4decoded
+      layout, not the physical GPU or the algorithm. No original SSM is
+      compiled/executed; a compact operand/lifetime design still needs gates.
+      Initial DS-mnemonic checker failure retained; actual volatile FLAT/shared-
+      aperture lowering is checked explicitly. Source/model defaults unchanged.
+      [Compiler resource scope](validation/qwen-ssm-LDS-compiler-envelope-2026-10-25.json).
     - [x] R336 distinct same-CTA eight-wave partition prepared: BM256/BN128/
       BK2 unchanged, WM8/WN1->WM4/WN2, same global fetch/Q8decode/K16 order.
       Source compute operand LDS reads-20%, compiled LDS reads232->216,
