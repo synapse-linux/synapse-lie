@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R374 matched four-arm model scope frozen
+
+Exact R361reference, recovered normal, privateOFF and privateON separate
+rebuild, diagnostic-codegen and publication costs. All80CPU rejection
+controls, actual17-file staging roundtrip, three masked preflights and rate/
+trace-decomposition fixtures pass. Three diagnostic traces, four declared
+8Kwarmups and32measured canonical PP2048/TG128walks cover147frontiers.
+Two complete Williams squares balance positions and directed within-block
+adjacency; retain every slow/negative observation. Frozen keeper live gates,
+ownership/thermal/group retirement are preserved. No GPU admission/result,
+normal promotion or MTPoptimization change yet.
+[Exact scope and limits](development/validation/qwen-hc-half-only-four-arm-plan-2026-10-25.json).
+
 ## 2026-10-25 — R373 HC half-only candidate recovered over one complete core
 
 Bench/server/captured clients now use the same recovered C17core and differ

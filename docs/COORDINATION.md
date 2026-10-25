@@ -1,4 +1,29 @@
 
+## 2026-10-25 — R374 four-arm recovered HC comparison frozen
+
+Plan `30c64b0a90d1984a8dedaae9f19730ae4bf06f3241e6869b00609bf271e4048a`,
+run `lie-q2-hc-half-only-four-arm8k-20261025-r374`: exact R361reference,
+recovered normal R372, recovered private R373OFF and same R373ON. Three
+fresh2K/TG1traces, four8Kprocess warmups and32measured8Kwalks in two complete
+Williams squares:147frontiers,128measured. Canonical shared-core
+PP2048/chunk2048/TG128/C1AR/capacity262273/YaRN2/RAM0/liveOFF/SSD0/noMTP.
+Native vectors, direct original extents, unchanged persistent inventory,
+actual target/count/geometry and per-case full loaded HC images must pass;
+diagnostic kernel/union/gap/span deltas close separately from throughput.
+
+All80CPU rejection controls, complete17-file receiver roundtrip, three
+masked executable preflights and balanced-rate/trace-ledger fixtures pass.
+Workload/thermal/owned-group/retirement/precheck functions are unchanged.
+6000s admitted-window bound,240s/case,CPU100C; stop first failure. Fresh
+boot/registry/KFD/model-stat/storage/memory/CPU gates repeat before stage.
+R369strong/release are the read-only verified predecessor. Standing owner
+five-FD/peer waivers apply as leases=[]/owner-waived-five-fds; no held,
+released or reacquired waived-lock claim. Collection/hash/independent review,
+owned retirement/strong closure, release and two external scans follow.
+No model hash/copy/mutation, remote build/install/tuning/foreign cleanup,
+normal promotion or future grant. This note is not admission.
+[Frozen scope](development/validation/qwen-hc-half-only-four-arm-plan-2026-10-25.json).
+
 ## 2026-10-25 — R369 fully closed and independently replayed
 
 Strong `476ac9ac8339600b4ee4450e0845112391cd1e58358d9eedef0aea3ee6820826`; release
