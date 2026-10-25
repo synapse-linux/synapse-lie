@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R385 distinct parallel-output Q8 qualifier prepared
+
+The current native K2560two-wave AR entry accounts for8.796816ms/48calls
+in the recovered diagnostic. A new private128-thread CTA retains two waves
+per output row and gives both rows independent reducers. It shares input
+scale publication but repeats input-code reads. It adds no quantization,
+activation narrowing or model mirror. The slower R377sequential reducer
+instance stays unselected and is not rerun by this preparation.
+
+Normal/ASan/UBSan/LSan CTests pass6850coordinate/span/graph checks each;
+four original and five new reviewer unit cases pass. Array/oracle/timing/
+loaded-image checker ASTs are unchanged. All96native device bodies/ABI/
+resources remain exact; one private35VGPR/10SGPR/3840LDS/0scratch entry is
+added. One barrier and214static packets do not prove a speedup. Final
+qualifier and both complete numerical images are frozen and hash-bound;
+the rebuilt old fixture retains byte-identical masked build-info.
+
+[Prepared scope and remaining GPU gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-PARALLEL-PAIRS-PREPARATION.md).
+GPU was masked throughout. Build/test peaks93.75/92.25C stay below98C.
+Actual103full GPU pairs/76FP64/168timed arrays/5graphs14nodes42args9edges,
+same-module HSA capture, independent frozen replay and strong/external
+closure remain pending. No remote stage, GPU admission, model change or
+performance/quality claim. Original F32-to-F16 precision debt stays open;
+normal defaults unchanged, MTPpaused and2300PP/37AR objectives still open.
+
 ## 2026-10-25 — R384 native16 composition is exact but slower
 
 The complete original Q2 down comparison passes106full output pairs,

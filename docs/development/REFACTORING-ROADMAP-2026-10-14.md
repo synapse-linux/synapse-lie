@@ -238,6 +238,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       unchanged rerun. A parallel output-wave reducer would be a distinct
       hypothesis with new qualification, not a promotion from this instance.
       [All samples and closure](validation/qwen-q8-k-row-pairs-component-2026-10-25.json).
+  - [x] R385 distinct parallel-output Q8 source/C17/ISA/qualifier preparation:
+    two native waves per row, two independent reducers per128-thread CTA.
+    Exact original codes/scales/arithmetic; shared scale publication, repeated
+    input-code reads, no extra narrowing or mirror. All96native functions/
+    ABI/resources exact, one35VGPR/10SGPR/3840LDS/0scratch entry. Two normal/
+    sanitized CTests pass6850checks each; four old/five new reviewer cases
+    pass, original array/FP64/timing/loaded checkers unchanged. Frozen binary
+    and complete embedded images bound; no actual GPU result/default change.
+    [Preparation](validation/qwen-q8-k-parallel-pairs-preparation-2026-10-25.json).
+    - [ ] Actual complete-operator GPU outputs/FP64,64-vs128thread timing
+      graphs, loaded HSA images, all pairs/order strata, frozen CPU replay,
+      strong/external retirement; then model/session admission if beneficial.
   - [x] R378private current SSM direct-B fragment delivery: existing F16
     activation words bypass B LDS; native A/K16/convolution/tail/history and
     all23native bodies/ABI/resources stay exact. Two C17normal/sanitized

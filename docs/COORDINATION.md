@@ -1,3 +1,16 @@
+## 2026-10-25 — R385 Q8 parallel preparation is local only
+
+R385 builds the private two-row/four-wave Q8 component with GPU visibility
+masked. No remote stage, GPU workload or admission is created. Its frozen
+qualifier SHA256 is `ad1871938440a3fe89f8d26cdf8b13d0aa348defaf4c084517038bfbec3ffdbc`.
+The next actual GPU comparison requires its own frozen scope and fresh live
+boot/registry/KFD/model/memory/storage/thermal checks, owned retirement,
+strong closure, release and independent external verification. Five-FD and
+repetitive peer-declaration waivers remain owner-authorized; record leases=[]
+without any acquired/released/reacquired-lock claim. No future grant.
+The latest verified release below remains R384; this entry does not assert
+that the remote machine is currently free. MTP optimization remains paused.
+
 ## 2026-10-25 — R384 actual FINE and verified external release
 
 `lie-q2-native-tail16-20261025-r384`, plan

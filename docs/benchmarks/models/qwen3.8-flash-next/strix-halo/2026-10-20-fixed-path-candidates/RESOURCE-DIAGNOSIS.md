@@ -656,3 +656,20 @@ integer loop. Local builds, reader rejection controls and CPU ownership tests
 with ASan/UBSan/leak detection pass. A new SSH check still fails before stage;
 the target clock, marker overhead and all device outputs remain unmeasured.
 [R186 preparation](../../../../../development/validation/qwen-ssm-clock-preparation-2026-10-21.json).
+
+### R385 parallel output owners remain a measured hypothesis
+
+The next distinct Q8 decode instance gives two native waves to each row in
+one four-wave CTA. Its two independent reducers replace the earlier private
+sequential two-row reducer. The current native parent remains the same.
+Shared scale publication saves logical requests, but input-code reads repeat
+for both rows; no physical bandwidth or occupancy benefit is assumed.
+The actual compiled entry uses35VGPR/10SGPR/3840LDS/zero scratch and214packets,
+versus native36/11/2560/zero and175packets for one row. All96native bodies/
+ABI/resources remain exact. CPU coordinate/span/graph/reviewer gates pass.
+
+[Preparation and exact remaining GPU gates](Q8-K-PARALLEL-PAIRS-PREPARATION.md).
+This adds no weight conversion, activation narrowing or normal-model default.
+The original F32-to-F16 precision boundary above remains unresolved. Actual
+complete operator output/timing/module checks are required before admission;
+no result is inferred from register count or historical sequential timings.

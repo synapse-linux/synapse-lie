@@ -2,6 +2,12 @@
 // Complete selected two-wave operator versus shared-input output-row pairs.
 #include "lie/hip_qwen_vector.h"
 #include "q8-k-row-pairs-probe.h"
+#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+#include "q8-k-parallel-pairs-probe.h"
+#ifndef LIE_Q8_K_PARALLEL_PAIR_SYMBOL
+#error "The independently audited parallel entry symbol is required"
+#endif
+#endif
 #include "q8-qualification-common.hpp"
 #include <array>
 #include <string>
@@ -11,7 +17,28 @@
 static constexpr unsigned G=16,K=2560,MaxM=16384,Stride=80;
 static constexpr const char *Names[]={
  "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+ LIE_Q8_K_PARALLEL_PAIR_SYMBOL};
+#else
  "_ZN3lie8qwen_hip6vectorL26mul_mat_vec_q8_k_row_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"};
+#endif
+static int candidate_submit(const lie_q8_k_row_pairs_binding *io,
+ const lie_qwen_dense_request *r,void *stream) {
+#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+ return lie_qualify_q8_k_parallel_pairs(io,r,stream);
+#else
+ return lie_qualify_q8_k_row_pairs(io,r,stream);
+#endif
+}
+static bool candidate_graph_check(const lie_q8_k_row_pairs_binding *io,
+ const lie_qwen_dense_request *r,unsigned arm,void *const *args,size_t count,
+ const uint32_t grid[3],const uint32_t block[3],size_t lds) {
+#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+ return lie_q8_k_parallel_pairs_graph_node(io,r,arm,args,count,grid,block,lds);
+#else
+ return lie_q8_k_row_pairs_graph_node(io,r,arm,args,count,grid,block,lds);
+#endif
+}
 struct Binding {lie_q8_k_row_pairs_binding io;lie_qwen_dense_request request;};
 static void bytes(gzFile f,const void*p,size_t n){require(gzwrite(f,p,unsigned(n))==int(n),"Archive write failed");}
 static void record(gzFile f,uint64_t id,unsigned m,unsigned kind,unsigned ref,
@@ -35,7 +62,7 @@ static void graph_check(hipGraph_t graph,hipStream_t stream,const char*label,
   hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(nodes[i],&p));const char*name=hipKernelNameRefByPtr(p.func,stream);require(name,"Missing graph symbol");
   uint32_t grid[]={p.gridDim.x,p.gridDim.y,p.gridDim.z},block[]={p.blockDim.x,p.blockDim.y,p.blockDim.z};bool found=false;
   for(unsigned bank=0;bank<count;++bank){const unsigned arm=timing_arm<0?bank:unsigned(timing_arm);
-   if(!(seen&(1u<<bank))&&!std::strcmp(name,Names[arm])&&lie_q8_k_row_pairs_graph_node(&bindings[bank].io,&bindings[bank].request,arm,p.kernelParams,3,grid,block,p.sharedMemBytes)){
+   if(!(seen&(1u<<bank))&&!std::strcmp(name,Names[arm])&&candidate_graph_check(&bindings[bank].io,&bindings[bank].request,arm,p.kernelParams,3,grid,block,p.sharedMemBytes)){
     ids[i]=bank;seen|=1u<<bank;found=true;
     std::printf("{\"graph_node\":\"%s\",\"bank\":%u,\"arm\":%u,\"symbol\":\"%s\",\"grid\":[%u,%u,%u],\"block\":[%u,%u,%u],\"dynamic_lds\":%zu,\"arguments\":[",label,bank,arm,name,grid[0],grid[1],grid[2],block[0],block[1],block[2],size_t(p.sharedMemBytes));
     for(unsigned j=0;j<3;++j){uintptr_t v;std::memcpy(&v,p.kernelParams[j],sizeof(v));std::printf("%s%llu",j?",":"",(unsigned long long)v);}std::puts("]}");break;
@@ -48,7 +75,13 @@ static void graph_check(hipGraph_t graph,hipStream_t stream,const char*label,
  require(edges==(1u<<(count-1))-1,"Missing graph dependency");
 }
 int main(int argc,char**argv){
- if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-k-row-pairs\",\"threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":2}");return 0;}
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){
+#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-k-parallel-pairs\",\"native_threads\":64,\"candidate_threads\":128,\"native_output_rows\":1,\"candidate_output_rows\":2}");
+#else
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-k-row-pairs\",\"threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":2}");
+#endif
+  return 0;}
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
  int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;gzFile archive=gzdopen(fd,"wb1");if(!archive){close(fd);return 2;}
  Owned own;unsigned records=0,cases=0,graphs=0,timed=0,refusals=0;bool complete=false;
@@ -65,7 +98,7 @@ int main(int argc,char**argv){
    put(w,hw);put(x,hx);
   };
   auto binding=[&](const Weight*ww,const Input*xx,float*yy,unsigned m){return Binding{{ww,xx,yy,size_t(m)*Stride*sizeof(Weight),Stride*sizeof(Input),size_t(m)*4},{LIE_GGUF_Q8_0,K,m,1,false,0}};};
-  auto run=[&](const Binding&v,unsigned arm){int rc=arm?lie_qualify_q8_k_row_pairs(&v.io,&v.request,own.stream):lie_hip_qwen_q8_vector_k_cooperative(v.io.weights,v.io.input,v.io.output,&v.request,own.stream);require(rc==0,"Consumer refused");};
+  auto run=[&](const Binding&v,unsigned arm){int rc=arm?candidate_submit(&v.io,&v.request,own.stream):lie_hip_qwen_q8_vector_k_cooperative(v.io.weights,v.io.input,v.io.output,&v.request,own.stream);require(rc==0,"Consumer refused");};
   auto launch=[&](unsigned m){run(binding(w+G,x+G,a+G,m),0);run(binding(w+G,x+G,b+G,m),1);};
   auto verify=[&](unsigned m,bool changed){
    auto av=get(a,blank.size()),bv=get(b,blank.size());require(!diff(av,bv),"Complete output differs");
@@ -104,7 +137,7 @@ int main(int argc,char**argv){
   Binding valid=binding(w+G,x+G,b+G,MaxM);put(b,blank);
   for(unsigned defect=0;defect<21;++defect){auto q=valid.io;auto req=valid.request;const lie_qwen_dense_request*rp=&req;
    switch(defect){case 0:q.weights=nullptr;break;case 1:q.input=nullptr;break;case 2:q.output=nullptr;break;case 3:rp=nullptr;break;case 4:q.weights=static_cast<const char*>(q.weights)+1;break;case 5:q.input=static_cast<const char*>(q.input)+2;break;case 6:q.output=reinterpret_cast<float*>(reinterpret_cast<char*>(q.output)+1);break;case 7:--q.weight_bytes;break;case 8:--q.input_bytes;break;case 9:--q.output_bytes;break;case 10:q.output=const_cast<float*>(static_cast<const float*>(q.weights));break;case 11:q.output=const_cast<float*>(static_cast<const float*>(q.input));break;case 12:req.prefill=true;break;case 13:req.rows=0;break;case 14:req.rows=2;break;case 15:req.m=0;break;case 16:req.m=1;break;case 17:req.m=13311;break;case 18:req.m=16383;break;case 19:req.k=2592;break;case 20:req.storage_type=LIE_GGUF_F16;break;}
-   require(lie_qualify_q8_k_row_pairs(&q,rp,own.stream)==-1,"Invalid binding admitted");++refusals;
+   require(candidate_submit(&q,rp,own.stream)==-1,"Invalid binding admitted");++refusals;
   }
   check(hipStreamSynchronize(own.stream));require(unchanged(b,blank),"Rejected binding wrote output");complete=true;
  }catch(const std::exception&e){std::fprintf(stderr,"Q8 row pairs: %s\n",e.what());}
