@@ -406,6 +406,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [ ] Reproduce the actual wide-before-tail component envelope with
         retained counts/offsets/banks. Native already skips dead WMMA tiles;
         no inferred occupancy/cache cause, fitted threshold or speed claim.
+        - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
+          reader tests; old default qualifier preserved. Native/paired/wide
+          complete numerical images stay byte-identical; normal unchanged.
+        - [ ] R349 full mixed numerical/timing/profile/replay/retirement,
+          retaining distinct synthetic banks and unknown real gather locality.
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
       negative for both instances; wider P02 useful delivery remains open:
       - [x] Reconcile both saved R335 profiles with the actual C17 mixed map

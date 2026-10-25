@@ -24,6 +24,11 @@ already synchronized counts/maps without another GPU readback.71.692%of real
 tail descriptors have only1..16useful rows, unlike the earlier synthetic load.
 Actual mixed-operator reproduction remains open; no new throughput is claimed.
 
+The [real-map mixed component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-COMPONENT.md)
+now prepares all48wide-before-tail shapes with unchanged numerical objects and
+three CPU/sanitizer/reader tests. Full GPU numerical/timing/attribution and
+retirement remain pending; no new model/default or throughput is claimed.
+
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new
 [private IQ2 epilogue experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-RESULT.md)

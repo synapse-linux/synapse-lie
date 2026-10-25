@@ -13,6 +13,8 @@ set(CMAKE_HIP_STANDARD 20)
 set(CMAKE_HIP_STANDARD_REQUIRED ON)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 option(LIE_IQ2_PAIRED_WAVE "Build the separate same-wave paired-projection probe" OFF)
+set(LIE_REAL_ROUTE_HEADER "" CACHE FILEPATH "Validated private real48route data header")
+set(LIE_REAL_WIDE_SYMBOL "" CACHE STRING "Audited selected native wide kernel symbol")
 if(LIE_IQ2_PAIRED_WAVE)
   set(iq2_tag iq2-paired-wave)
   set(iq2_definition LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC=1)
@@ -52,6 +54,20 @@ target_compile_definitions(${qualifier} PRIVATE
   ${iq2_definition} ${iq2_tile_definition}=${LIE_IQ2_TILE_ROWS})
 target_include_directories(${qualifier} PRIVATE
   "${LIE_ROOT}/include" "${CMAKE_CURRENT_BINARY_DIR}")
+if(LIE_REAL_ROUTE_HEADER)
+  if(NOT LIE_IQ2_TILE_ROWS STREQUAL "64" OR
+     NOT IS_ABSOLUTE "${LIE_REAL_ROUTE_HEADER}" OR NOT EXISTS "${LIE_REAL_ROUTE_HEADER}" OR
+     NOT LIE_REAL_WIDE_SYMBOL MATCHES "^_Z[A-Za-z0-9_]+$")
+    message(FATAL_ERROR "Real-route qualification requires audited BN64/data/wide symbol")
+  endif()
+  configure_file("${LIE_REAL_ROUTE_HEADER}" iq2-real-route-data.h COPYONLY)
+  target_sources(${qualifier} PRIVATE ../iq2-real-route-fixture.c
+    "${LIE_ROOT}/src/models/qwen_route.c")
+  target_compile_definitions(${qualifier} PRIVATE LIE_IQ2_REAL_ROUTE_ENVELOPE=1
+    LIE_REAL_WIDE_SYMBOL="${LIE_REAL_WIDE_SYMBOL}")
+  target_include_directories(${qualifier} PRIVATE /opt/rocm/include)
+  target_link_libraries(${qualifier} PRIVATE /opt/rocm/lib/libhsa-runtime64.so)
+endif()
 target_link_libraries(${qualifier} PRIVATE ZLIB::ZLIB)
 target_link_options(${qualifier} PRIVATE -no-pie)
 enable_testing()

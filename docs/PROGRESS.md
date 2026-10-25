@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R348 real48mixed IQ2 component prepared, GPU pending
+
+C17's existing encoder and a qualification-only binding fixture reproduce all
+48real maps/offsets and wide-before-tail shapes; two explicit synthetic valid
+input permutations retain top10uniqueness. Three focused tests include ASan/
+UBSan/LSan and33reader fault controls. The final private executable preserves
+all three native/wide/paired numerical images and normal R334 artifacts.
+Original qualifier default source remains exact; a CPU-test whitespace syntax
+error is retained and corrected before any GPU work. Local peak77.875Cunder98C.
+No new kernel/precision/product default, performance or quality claim.
+[Full mixed component method and pending checks](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-COMPONENT.md).
+
 ## 2026-10-25 — R347 real mixed IQ2 envelope captured and independently replayed
 
 One original Qwen Q2 C1 PP2048/TG1 request completes0, case/review0. All48

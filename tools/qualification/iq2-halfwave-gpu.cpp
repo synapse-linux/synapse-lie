@@ -86,6 +86,9 @@ static bool route(bool candidate,const lie_qwen_routed_request*r,const lie_qwen_
 #else
 #define LIE_IQ2_WIDTH_CONTROLLED_FIXTURE 0
 #endif
+#if defined(LIE_IQ2_REAL_ROUTE_ENVELOPE) && LIE_IQ2_REAL_ROUTE_ENVELOPE
+#include "iq2-real-route-gpu.hpp"
+#else
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"timing_repeats\":64,\"performance_assessed\":false}\n",operator_name);return 0;}
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;gzFile out=gzdopen(fd,"wb1");if(!out){close(fd);return 2;}
@@ -205,3 +208,4 @@ int main(int argc,char**argv){
  }catch(const std::exception&e){std::fprintf(stderr,"%s fixture: %s\n",operator_name,e.what());}
  all_closed=weights.close()&&all_closed;const bool archive=gzclose(out)==Z_OK;std::printf("{\"complete\":%s,\"cases\":%u,\"graph_replays\":%u,\"refusals\":%u,\"closed\":%s,\"archive_closed\":%s,\"performance_assessed\":true}\n",passed?"true":"false",cases,graphs,refusals,all_closed?"true":"false",archive?"true":"false");return passed&&all_closed&&archive?0:1;
 }
+#endif
