@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "date": "2026-10-25T02:26:56.309677+00:00",
+  "classification": "progress",
+  "release_complete": false,
+  "target": "pop@192.168.5.161",
+  "target_boot_id": "0fccad29-5679-40b2-9e03-e952bbb5809e",
+  "scope": "Actual Pop!_OS x86_64 CPU target qualification of exact retained archives; no original-weight inference",
+  "production_C_changed": false,
+  "source_changes": {
+    "tests/agent/test_package.py": "Archive-only consumer mode no longer requires producer cmake DESTDIR installation. Default producer component checks retained.",
+    "tools/agent-storage-enospc-qualification.py": "Bounded private tmpfs ENOSPC under unprivileged user/mount namespaces, actual fsync/dispatched/unknown/reconciliation/no-replay; explicit SQLite connection closure and unmount result.",
+    "tests/agent/ssh_fixture.py": "Actual owned SSH PTY close/reconnect fixture with same owner PID/nonce and one durable effect."
+  },
+  "source_sha256": {
+    "tests/agent/test_package.py": "1b8e3f01a4970a888e0c65a4fbc30c77e2938d4631c41e6d24e9e2d3c6096b4f",
+    "tests/agent/ssh_fixture.py": "8ff2317fd81638ddbff36530058d732ed07b25108e0ccb9d4d7e5395dc07f40e",
+    "tools/agent-storage-enospc-qualification.py": "9f9e28991d067216a0d7546105574750a1ea84a1355d487d996f448d9f4ff94b"
+  },
+  "qualification": {
+    "base_existing_checks": {
+      "normal": 7,
+      "asan_ubsan_leaks": 7
+    },
+    "enospc": {
+      "normal": true,
+      "asan_ubsan_leaks": true,
+      "actual_errno": 28,
+      "volume": "private 32 MiB tmpfs",
+      "durable_effect_count": 1,
+      "explicit_reconciliation": true,
+      "automatic_replay": false,
+      "unmounted": true,
+      "persistent_disk_or_power_loss_qualified": false
+    },
+    "ssh": {
+      "normal": true,
+      "asan_ubsan_leaks": true,
+      "actual_local_SSH_PTY_closed": true,
+      "same_remote_owner": true,
+      "effect_after_disconnect_before_reconnect": true,
+      "last_live_ssh_shell_closed": false,
+      "foreign_session_untouched": true
+    },
+    "retained_packages": {
+      "normal_all_three_components": true,
+      "asan_all_three_components": true,
+      "real_typescript_and_quickjs_wasm": true,
+      "real_previous_development_checkpoint": true,
+      "target_producer_build_qualified": false
+    },
+    "mcp_modern": {
+      "official_sdk": "@modelcontextprotocol/server/core 2.3.1",
+      "unchanged_payload_files": 877,
+      "protocol": "2026-07-28",
+      "normal_cli_and_tmux": true,
+      "asan_cli_and_tmux": true,
+      "stdio_http_sse": true,
+      "global_installation": false,
+      "older_python_sdk_target_run": false
+    }
+  },
+  "temporary_target_dependencies": {
+    "node": "22.23.0",
+    "node_sha256": "b587d8a062552ab52ecae2a7b0bcd079351d1dc61cf2555fd5994f558274ae58",
+    "node_provenance": "Existing development runtime with original LICENSE, byte-verified private copy; no independent official binary attestation",
+    "tmux": "3.2 compiled natively with existing compiler and private upstream libevent2.1.12/static core plus recorded unchanged container ncurses headers; no installation",
+    "tmux_binary_sha256": "906b167c1b988e0459181f10d10f531a907be95c295438be1e57fc49cadd84a1"
+  },
+  "known_failed_attempts": {
+    "target-161-cpu-base-01": "Archive-consumer fixture incorrectly required absent cmake; corrected archive-mode guard.",
+    "target-161-enospc-01": "Both product cases pass; fixture leaked SQLite handles and private unmount failed. Explicit closing corrected; failed exit retained.",
+    "target-161-tmux-build-01": "Private libevent partial build missed generated event-config.h; explicit header target fixes build.",
+    "target-161-ssh-release-01": "Bootstrap omitted --jsonl; owned session cleaned; corrected later attempt."
+  },
+  "receipts": {
+    "target-161-cpu-base-02": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-cpu-base-02.json",
+      "receipt_sha256": "40694fe58f522ab6a98df5244382e66b0166c922428e25e7e238fd03e82e38ab",
+      "log_sha256": "6f28a4ee2e701109729afbab24ba685dd3c680202ce448b82ea3f30a2ebe8e33"
+    },
+    "target-161-enospc-02": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-enospc-02.json",
+      "receipt_sha256": "26ac6d1a40c6e349519b8d69572f769b770f15d0c13777cc58d256f8621df386",
+      "log_sha256": "f3d8053caaf6f40c178d5bf9a4fec4ab424af3a641cf8d8ad34b4c7c37031255"
+    },
+    "target-161-tmux-build-02": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-tmux-build-02.json",
+      "receipt_sha256": "8a95e0f15aa937e7157771c53db0eaace46355cd5887d780a7e0c127de311b71",
+      "log_sha256": "256f7c60e13d7f57f9937d45e35862777b8edebc90f49022e7051990bcd7a03a"
+    },
+    "target-161-ssh-release-02": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-ssh-release-02.json",
+      "receipt_sha256": "5547fbd491d886d4eb9b335e95cf17d8dfcc9176457504a8030bd95fd2411461",
+      "log_sha256": "56ccef03708a183d53c50003ef079246ffa01b0e9afb975f76eb7eb8526be578"
+    },
+    "target-161-ssh-asan-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-ssh-asan-01.json",
+      "receipt_sha256": "e8ff28bcb4507a9199f06d9358eda7e7182197531545bfd17dce642d5352f1a9",
+      "log_sha256": "56ccef03708a183d53c50003ef079246ffa01b0e9afb975f76eb7eb8526be578"
+    },
+    "target-161-retained-complete-release-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-retained-complete-release-01.json",
+      "receipt_sha256": "35d8981e8c8d85c4651501d7d072ecde0f11f8281830453d54bcd54ddd37d488",
+      "log_sha256": "bb72a2754185bf3cf3edecbec33f544edbb4d9baa0fd496b8fe942c8439719b8"
+    },
+    "target-161-retained-complete-asan-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-retained-complete-asan-01.json",
+      "receipt_sha256": "7957f7602ecead61ad789d0cf4693883783a833eed2c0eee668cc8980ca9ef02",
+      "log_sha256": "87b3638b0e20a5920f62326a87d134f9bfc93bcf2187337f01b458a7f1968761"
+    },
+    "target-161-mcp-node-release-cli-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-mcp-node-release-cli-01.json",
+      "receipt_sha256": "210b270ae36ccfd64e7064767028dd85496c625eb5f4b391c9314324dd220c9b",
+      "log_sha256": "0804104964095e21a3b51ecd1bcc9c1ac7f9ae1a3020446a6548fcbb5122478c"
+    },
+    "target-161-mcp-node-release-tmux-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-mcp-node-release-tmux-01.json",
+      "receipt_sha256": "3d768480aad271328f06e4f2b1867fffc1708e3e483c7de18766c16c23361bfa",
+      "log_sha256": "e05d3d39b7b2493bfa48802335f1887959544bedb1d93fbb09772e02ddc3d6f8"
+    },
+    "target-161-mcp-node-asan-cli-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-mcp-node-asan-cli-01.json",
+      "receipt_sha256": "abd5662df8f79885450da25bb4305f38e592ed333266b13bdc071564ec7bf89d",
+      "log_sha256": "09312585521937eeb487281090a03eb40fe550136745fcd69ae95d92e31e581c"
+    },
+    "target-161-mcp-node-asan-tmux-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-mcp-node-asan-tmux-01.json",
+      "receipt_sha256": "506da043874faf8f4fbe7a7c6ff0eea2bcd13cc0eba12a8fcb23dedb7ba46eb7",
+      "log_sha256": "058bbe4a4e78b2b72eea055880e4ac720e53c6b611b93d6942f9d03ef235212c"
+    },
+    "target-161-postflight-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-postflight-01.json",
+      "receipt_sha256": "b2be888db180ecd81f8d3fa5bd30f9ed16f5f285b00fdf885ef9a3de69b35394",
+      "log_sha256": "874eac7cfb786785d1515054979d792c2556076b28f976220690bf6aba6dd482"
+    },
+    "target-161-final-postflight-01": {
+      "exit_code": 0,
+      "receipt": "evidence/agent-release-20261024/target-161-final-postflight-01.json",
+      "receipt_sha256": "38c76fde69e0a376fe5e5663df14a3c00a7cc5a7800eef61bc8eea4bf32d7266",
+      "log_sha256": "d104c279d633bc7716d054fc43d9d11f05a32b904559112755e205d12700f0a2"
+    },
+    "target-161-cpu-base-01": {
+      "exit_code": 1,
+      "receipt": "evidence/agent-release-20261024/target-161-cpu-base-01.json",
+      "receipt_sha256": "209aa6a9583c0ef80d4511998357258919b00d56853b332bba6db0060b370a33",
+      "log_sha256": "ffd9371694a099c5bb9384baf4f10b43868a0ea566a368ca02b574c2dcbdb53c"
+    },
+    "target-161-enospc-01": {
+      "exit_code": 1,
+      "receipt": "evidence/agent-release-20261024/target-161-enospc-01.json",
+      "receipt_sha256": "d29a8107566ac29bfda93678f8be8a5076e84d18aeb51429964194adcda9c856",
+      "log_sha256": "8b89299fa8b626ba732b57ae3f36952c20efba23f09398e762455d871c24bc83"
+    },
+    "target-161-tmux-build-01": {
+      "exit_code": 1,
+      "receipt": "evidence/agent-release-20261024/target-161-tmux-build-01.json",
+      "receipt_sha256": "6711c473664f495aecf6b9bc5a4d48d7da137f49def4636152713492f1484d88",
+      "log_sha256": "d1465a0f5f3bd90021e2dd70b58c9ad83234c13b3ba130c5bd7205214bc0f96c"
+    },
+    "target-161-ssh-release-01": {
+      "exit_code": 1,
+      "receipt": "evidence/agent-release-20261024/target-161-ssh-release-01.json",
+      "receipt_sha256": "1245b1882ab080642a5d95abbdd772c02d8dcb5dc3217c80409fb306d63fd915",
+      "log_sha256": "5df0d2e9ea477a95dbeb580011f43974b07c1d763b2d50aed0bedac9e25b3f67"
+    }
+  },
+  "cleanup": {
+    "owned_qualification_processes_absent": true,
+    "writer_leases_reacquired": true,
+    "upstream_payload_hashes_unchanged": true,
+    "llama_router_active_pid": 1978
+  },
+  "remaining": [
+    "real native/HTTP model task and resource cost",
+    "physical LAN discovery and withdrawal",
+    "physical console and last-live-SSH-shell logout",
+    "persistent storage target fault coverage",
+    "final frozen candidate/install/pilot and release acceptance"
+  ],
+  "original_release_gates": "All G01-G09 remain open; this increment is component evidence only"
+}

@@ -1,0 +1,732 @@
+{
+  "schema": 1,
+  "date": "2026-10-25T20:46:59.936063+00:00",
+  "version": "0.1.0-alpha.1",
+  "state": "qualified_prepared_integration_pending_owner_merge_and_publication",
+  "runtime_feature_commit": "18c6cd290761b4fa5d1edb407cfe02f4578f74a8",
+  "develop_head": "98c3a6f409f7f4a01d1b70cd8df07802fb20f181",
+  "qualified_prepared_tree": "f7236a64e53f2211b2ff40c9bf22a4534fbe2c51",
+  "source_manifest": "CURRENT-SOURCE-integration-r8.json",
+  "source_digest": "c9d836484ce5cef0ae641f4d5a0f65e4686c7bb5cf28c8d953e6f0592079dc22",
+  "release": {
+    "schema": 1,
+    "product": "lie-agent",
+    "version": "0.1.0-alpha.1",
+    "qualification_sha256": "3638ab0053d0f5d6069416bb3a842a44124b1698a4806a6358d2a5e9b9f410fc",
+    "artifacts": [
+      {
+        "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-lie-agent-base.tar.gz",
+        "bytes": 13762152,
+        "sha256": "9c46b7daf359cc2fced7a04b63b9790042e8fb6e02e92162712c9712591cba91"
+      },
+      {
+        "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-lie-agent-codemode.tar.gz",
+        "bytes": 699694,
+        "sha256": "05732c46d4a5a74e3d2dfb1df8090abb61c1c9eab23a85dde8697d9f2de026ce"
+      },
+      {
+        "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-lie-agent-extensions.tar.gz",
+        "bytes": 8030,
+        "sha256": "a3c466fc1b561f4cb06730984e9973fdb6a105bd4dcf3a979899d061e5abb42c"
+      }
+    ],
+    "binaries": {
+      "bin/lie-agent": "fd919ccdc72a1923d1de5eca93d10c3db5b2f9afdbaf7e20eab21a866ce18de9",
+      "bin/lie-agent-child": "59f907b54d18b08c56237d542d0032d148a309bb0de67af1ed0209208f266ae7"
+    },
+    "binary_bytes_unchanged": true,
+    "installed_or_published": false
+  },
+  "release_directory": "evidence/agent-release-20261024/release-0.1.0-alpha.1-integration",
+  "gates": {
+    "G01": true,
+    "G02": true,
+    "G03": true,
+    "G04": true,
+    "G05": true,
+    "G06": true,
+    "G07": true,
+    "G08": true,
+    "G09": true
+  },
+  "gate_evidence": {
+    "G01": "Unchanged source20 parser/lifetime baseline; prepared shared-core delta covers19 distinct normal cases and clean19 Clang sanitizer; C root-policy delta covers10 normal (8+2 retained) and clean10 sanitizer; metadata delta3 and read-guidance delta2 freshly pass normally and with sanitizer. Counts overlap and are not summed into a new full-suite claim.",
+    "G02": "Eight unchanged strict original-weight C17 task cases on exact installed ELF: two fixtures, individual/codemode, native/HTTP; raw streams and journals independently replayed.",
+    "G03": "Retained unchanged crash/SQLite/schema/concurrent-writer and uncertain-effect contracts, supplemented by current exact candidate/promoted installation/recovery consumers; no automatic replay of uncertain commands.",
+    "G04": "Retained upstream MCP/TypeScript interoperability; current C root projection refuses direct/hook-rewritten roots, preserves full nested schemas/descriptions and permissions, and passes synthetic C/QuickJS driver oracles in both modes.",
+    "G05": "Retained finite resource, real private tmpfs ENOSPC and phase-stop qualification. Current one-window guards, fresh sanitizer checks, complete container retirement and unchanged model stats; no untested allocation/fit/performance guarantee.",
+    "G06": "Retained physical Wi-Fi discovery/readiness/timeout/withdrawal qualification; discovery implementation unchanged by this integration.",
+    "G07": "Six fresh actual TERM=linux PTY scenarios on current native and sanitizer agents, plus retained25 minimum-tmux cases and source18 real-model owned-terminal/SSH pilot. Other SSH sessions remain active; no last-global-SSH or physical-VT claim.",
+    "G08": "Exact three-component native/SDK candidate consumer and final promoted consumer pass in pinned runtime image. Local offline assembly reproduces target-promoted archives byte for byte, preserving qualified ELF bytes. Host Pop!_OS lacks ICU77.",
+    "G09": "Eight strict cases pass in source8; independent replay validates final bytes, compiler/test exits, known effects, selected root strategy, usage and monotonic timings. Two controlled C17 fixtures only; all prior failures retained; no broad coding/cost/speed ranking."
+  },
+  "original_weight_cases": [
+    {
+      "backend": "native",
+      "case": "clamp-lower-bound",
+      "arm": "individual",
+      "passed": true,
+      "model_requests": 5,
+      "tokens": {
+        "prompt_tokens": 11315,
+        "completion_tokens": 538,
+        "reasoning_tokens": 153,
+        "cached_tokens": 0,
+        "prompt_plus_completion": 11853,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "reasoning_tokens_from_raw": 153,
+      "timing": {
+        "process_wall_ms": 100811.958268,
+        "backend_path_observed_ms": 100215.61523699999,
+        "root_tool_path_observed_ms": 94.24965300000001,
+        "other_observed_wall_ms": 502.0933780000112,
+        "backend_spans": 5,
+        "root_tool_spans": 4,
+        "complete": true,
+        "pure_model_compute_ms": null,
+        "transport_only_ms": null,
+        "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+      },
+      "journal_effects": 4,
+      "nested_edges": 0,
+      "independent_local_C17_compile_exit": 0,
+      "independent_local_test_exit": 0
+    },
+    {
+      "backend": "native",
+      "case": "clamp-lower-bound",
+      "arm": "codemode",
+      "passed": true,
+      "model_requests": 3,
+      "tokens": {
+        "prompt_tokens": 7397,
+        "completion_tokens": 669,
+        "reasoning_tokens": 105,
+        "cached_tokens": 0,
+        "prompt_plus_completion": 8066,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "reasoning_tokens_from_raw": 105,
+      "timing": {
+        "process_wall_ms": 102185.383169,
+        "backend_path_observed_ms": 101342.617969,
+        "root_tool_path_observed_ms": 291.95671,
+        "other_observed_wall_ms": 550.8084899999944,
+        "backend_spans": 3,
+        "root_tool_spans": 2,
+        "complete": true,
+        "pure_model_compute_ms": null,
+        "transport_only_ms": null,
+        "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+      },
+      "journal_effects": 6,
+      "nested_edges": 4,
+      "independent_local_C17_compile_exit": 0,
+      "independent_local_test_exit": 0
+    },
+    {
+      "backend": "native",
+      "case": "sum-final-element",
+      "arm": "codemode",
+      "passed": true,
+      "model_requests": 3,
+      "tokens": {
+        "prompt_tokens": 7850,
+        "completion_tokens": 954,
+        "reasoning_tokens": 350,
+        "cached_tokens": 0,
+        "prompt_plus_completion": 8804,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "reasoning_tokens_from_raw": 350,
+      "timing": {
+        "process_wall_ms": 130225.131748,
+        "backend_path_observed_ms": 129402.054412,
+        "root_tool_path_observed_ms": 287.482627,
+        "other_observed_wall_ms": 535.5947090000021,
+        "backend_spans": 3,
+        "root_tool_spans": 2,
+        "complete": true,
+        "pure_model_compute_ms": null,
+        "transport_only_ms": null,
+        "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+      },
+      "journal_effects": 6,
+      "nested_edges": 4,
+      "independent_local_C17_compile_exit": 0,
+      "independent_local_test_exit": 0
+    },
+    {
+      "backend": "native",
+      "case": "sum-final-element",
+      "arm": "individual",
+      "passed": true,
+      "model_requests": 5,
+      "tokens": {
+        "prompt_tokens": 11537,
+        "completion_tokens": 612,
+        "reasoning_tokens": 153,
+        "cached_tokens": 0,
+        "prompt_plus_completion": 12149,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "reasoning_tokens_from_raw": 153,
+      "timing": {
+        "process_wall_ms": 108912.217986,
+        "backend_path_observed_ms": 107969.13075099999,
+        "root_tool_path_observed_ms": 105.01252400000001,
+        "other_observed_wall_ms": 838.0747110000136,
+        "backend_spans": 5,
+        "root_tool_spans": 4,
+        "complete": true,
+        "pure_model_compute_ms": null,
+        "transport_only_ms": null,
+        "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+      },
+      "journal_effects": 4,
+      "nested_edges": 0,
+      "independent_local_C17_compile_exit": 0,
+      "independent_local_test_exit": 0
+    },
+    {
+      "backend": "http",
+      "case": "clamp-lower-bound",
+      "arm": "individual",
+      "passed": true,
+      "model_requests": 5,
+      "tokens": {
+        "prompt_tokens": 11213,
+        "completion_tokens": 416,
+        "reasoning_tokens": null,
+        "cached_tokens": null,
+        "prompt_plus_completion": 11629,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "reasoning_tokens_from_raw": 73,
+      "timing": {
+        "process_wall_ms": 73401.682182,
+        "backend_path_observed_ms": 73025.56021,
+        "root_tool_path_observed_ms": 105.998558,
+        "other_observed_wall_ms": 270.1234140000081,
+        "backend_spans": 5,
+        "root_tool_spans": 4,
+        "complete": true,
+        "pure_model_compute_ms": null,
+        "transport_only_ms": null,
+        "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+      },
+      "journal_effects": 4,
+      "nested_edges": 0,
+      "independent_local_C17_compile_exit": 0,
+      "independent_local_test_exit": 0
+    },
+    {
+      "backend": "http",
+      "case": "clamp-lower-bound",
+      "arm": "codemode",
+      "passed": true,
+      "model_requests": 3,
+      "tokens": {
+        "prompt_tokens": 7433,
+        "completion_tokens": 710,
+        "reasoning_tokens": null,
+        "cached_tokens": null,
+        "prompt_plus_completion": 8143,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "reasoning_tokens_from_raw": 115,
+      "timing": {
+        "process_wall_ms": 90562.900601,
+        "backend_path_observed_ms": 89836.921789,
+        "root_tool_path_observed_ms": 291.399358,
+        "other_observed_wall_ms": 434.5794540000012,
+        "backend_spans": 3,
+        "root_tool_spans": 2,
+        "complete": true,
+        "pure_model_compute_ms": null,
+        "transport_only_ms": null,
+        "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+      },
+      "journal_effects": 6,
+      "nested_edges": 4,
+      "independent_local_C17_compile_exit": 0,
+      "independent_local_test_exit": 0
+    },
+    {
+      "backend": "http",
+      "case": "sum-final-element",
+      "arm": "codemode",
+      "passed": true,
+      "model_requests": 3,
+      "tokens": {
+        "prompt_tokens": 8422,
+        "completion_tokens": 1331,
+        "reasoning_tokens": null,
+        "cached_tokens": null,
+        "prompt_plus_completion": 9753,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "reasoning_tokens_from_raw": 648,
+      "timing": {
+        "process_wall_ms": 152328.867904,
+        "backend_path_observed_ms": 151583.546555,
+        "root_tool_path_observed_ms": 433.217226,
+        "other_observed_wall_ms": 312.1041230000053,
+        "backend_spans": 3,
+        "root_tool_spans": 2,
+        "complete": true,
+        "pure_model_compute_ms": null,
+        "transport_only_ms": null,
+        "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+      },
+      "journal_effects": 7,
+      "nested_edges": 5,
+      "independent_local_C17_compile_exit": 0,
+      "independent_local_test_exit": 0
+    },
+    {
+      "backend": "http",
+      "case": "sum-final-element",
+      "arm": "individual",
+      "passed": true,
+      "model_requests": 5,
+      "tokens": {
+        "prompt_tokens": 11617,
+        "completion_tokens": 564,
+        "reasoning_tokens": null,
+        "cached_tokens": null,
+        "prompt_plus_completion": 12181,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "reasoning_tokens_from_raw": 150,
+      "timing": {
+        "process_wall_ms": 88929.518945,
+        "backend_path_observed_ms": 88325.527904,
+        "root_tool_path_observed_ms": 319.561335,
+        "other_observed_wall_ms": 284.42970600000115,
+        "backend_spans": 5,
+        "root_tool_spans": 4,
+        "complete": true,
+        "pure_model_compute_ms": null,
+        "transport_only_ms": null,
+        "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+      },
+      "journal_effects": 4,
+      "nested_edges": 0,
+      "independent_local_C17_compile_exit": 0,
+      "independent_local_test_exit": 0
+    }
+  ],
+  "observed_two_task_totals": [
+    {
+      "backend": "native",
+      "strategy": "individual",
+      "tasks": 2,
+      "model_requests": 10,
+      "prompt_plus_completion_tokens": 24002,
+      "observed_process_wall_seconds": 209.724
+    },
+    {
+      "backend": "native",
+      "strategy": "codemode",
+      "tasks": 2,
+      "model_requests": 6,
+      "prompt_plus_completion_tokens": 16870,
+      "observed_process_wall_seconds": 232.411
+    },
+    {
+      "backend": "http",
+      "strategy": "individual",
+      "tasks": 2,
+      "model_requests": 10,
+      "prompt_plus_completion_tokens": 23810,
+      "observed_process_wall_seconds": 162.331
+    },
+    {
+      "backend": "http",
+      "strategy": "codemode",
+      "tasks": 2,
+      "model_requests": 6,
+      "prompt_plus_completion_tokens": 17896,
+      "observed_process_wall_seconds": 242.892
+    }
+  ],
+  "timing_scope": "Observed process/backend/tool spans; no isolated model compute or transport timing. CodeMode uses fewer requests/tokens but higher wall time in this run.",
+  "support": {
+    "architecture": "Linux x86_64",
+    "image": "sha256:89c6f9da64694da226948bca7b50d5e4e38caab9e138cb5cbe8678b7778cbe7e",
+    "GPU": "gfx1150",
+    "model_id": "agent161-qwen",
+    "tmux": "3.2 target; 3.8 CPU fixtures",
+    "Node": "22.23.0",
+    "features": {
+      "native_core": true,
+      "gufo_runtime": true,
+      "mdns": true,
+      "sanitizers": false
+    },
+    "build_dependencies": {
+      "json-c": "0.18",
+      "sqlite3": "3.50.2",
+      "libcurl": "8.15.0",
+      "openssl_crypto": "3.5.8"
+    },
+    "unmodified_Pop_OS_full_archive_supported": false,
+    "host_dependency_gap": "ICU77 absent"
+  },
+  "terminal_scope": {
+    "owner_quote": "non c'\u00e8 bisogno che chiudi le altre attivit\u00f2",
+    "other_activities_preserved": true,
+    "owned_terminal_SSH_and_linux_PTY_qualified": true,
+    "physical_VT_or_last_global_SSH_qualified": false,
+    "real_model_pilot_source_manifest": "CURRENT-SOURCE-r18.json",
+    "final_version_delta": "Prepared develop composition adds C grammar/tool integration and optional C-enforced codemode root projection. Current10 normal/Clang sanitizer root-policy cases plus3 normal/sanitizer nested-contract and2 read-before-edit cases, six actual TERM=linux PTY scenarios, full archive consumer and eight strict native/HTTP original-weight tasks pass. Original source18 model/tmux pilot is historical mechanism evidence; no new last-global-SSH or physical-VT claim."
+  },
+  "storage_scope": "SQLite recovery/crash/schema/concurrency, real private tmpfs ENOSPC and distinct prior development-binary rollback; no physical persistent-media power-loss or published-version downgrade claim",
+  "provider_review": {
+    "GPU_sections_compared": 33,
+    "all_GPU_sections_and_dedicated_model_objects_unchanged": true,
+    "section_review_sha256": "55564588941cad06fc3752930841c55bdef0499c835ebb5f8b79921fc3efd0aa",
+    "new_provider_receipt_sha256": "cd2d796f4b19bf1e98617c20fd33ad3087d14a98fb2eadefa7b03e59b25c0105",
+    "agent_and_host_rebuilt": true,
+    "numerical_or_throughput_gain_claimed": false
+  },
+  "baseline_feature_audit": {
+    "path": "docs/development/validation/agent-alpha1-candidate-audit-2026-10-25.json",
+    "sha256": "7f6461dec42d95e69c23dc5e5465c197ef34396287432c11d5949199740b71c0",
+    "source20_artifacts_preserved": true
+  },
+  "evidence": {
+    "qualified_capsule": {
+      "archive": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/integration-alpha1-qualified-evidence-r10.tar.gz",
+      "bytes": 16525448,
+      "sha256": "a2fc4a0c82b430e2aebda0f9274efbd39c23016ada4dbe188bc8a4f409507e12",
+      "files": 269,
+      "last_window_state": "PASSED",
+      "last_window_exit": 0,
+      "source_manifest": "CURRENT-SOURCE-integration-r8.json",
+      "source_digest": "c9d836484ce5cef0ae641f4d5a0f65e4686c7bb5cf28c8d953e6f0592079dc22",
+      "service": {
+        "MainPID": "589204",
+        "ActiveState": "active",
+        "SubState": "running"
+      }
+    },
+    "promoted_capsule": {
+      "archive": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/integration-alpha1-promoted-evidence-r10.tar.gz",
+      "bytes": 14310320,
+      "sha256": "98f08270273795e8456dbbf4065255decdd04b8d3a24b23cfe36964460cb3e66",
+      "files": 14,
+      "release": {
+        "schema": 1,
+        "product": "lie-agent",
+        "version": "0.1.0-alpha.1",
+        "qualification_sha256": "3638ab0053d0f5d6069416bb3a842a44124b1698a4806a6358d2a5e9b9f410fc",
+        "artifacts": [
+          {
+            "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-lie-agent-base.tar.gz",
+            "bytes": 13762152,
+            "sha256": "9c46b7daf359cc2fced7a04b63b9790042e8fb6e02e92162712c9712591cba91"
+          },
+          {
+            "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-lie-agent-codemode.tar.gz",
+            "bytes": 699694,
+            "sha256": "05732c46d4a5a74e3d2dfb1df8090abb61c1c9eab23a85dde8697d9f2de026ce"
+          },
+          {
+            "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-lie-agent-extensions.tar.gz",
+            "bytes": 8030,
+            "sha256": "a3c466fc1b561f4cb06730984e9973fdb6a105bd4dcf3a979899d061e5abb42c"
+          }
+        ],
+        "binaries": {
+          "bin/lie-agent": "fd919ccdc72a1923d1de5eca93d10c3db5b2f9afdbaf7e20eab21a866ce18de9",
+          "bin/lie-agent-child": "59f907b54d18b08c56237d542d0032d148a309bb0de67af1ed0209208f266ae7"
+        },
+        "binary_bytes_unchanged": true,
+        "installed_or_published": false
+      },
+      "promoted_consumer_passed": true,
+      "source_manifest": "CURRENT-SOURCE-integration-r8.json"
+    },
+    "independent_review": "evidence/agent-release-20261024/integration-alpha1-independent-task-review-r10.json",
+    "local_reproduction": "evidence/agent-release-20261024/integration-alpha1-promoted-local-reproduction-r10.json",
+    "full_consumer_source_attribution": {
+      "schema": 1,
+      "original_wrapper_supervisor_manifest_label": "CURRENT-SOURCE-integration-r3.json",
+      "wrapper_label_is_historical_and_not_used_as_source_identity": true,
+      "actual_driver_source_manifest": "CURRENT-SOURCE-integration-r8.json",
+      "actual_driver_source_digest": "c9d836484ce5cef0ae641f4d5a0f65e4686c7bb5cf28c8d953e6f0592079dc22",
+      "actual_installed_agent_sha256": "fd919ccdc72a1923d1de5eca93d10c3db5b2f9afdbaf7e20eab21a866ce18de9",
+      "matched_current_GPU_window_ELF": true,
+      "actual_commands_passed": 8,
+      "source_of_truth": "Immutable raw driver result, installed archive/ELF hashes and independently verified source8 capsule; original supervisor label is preserved"
+    }
+  },
+  "retained_failures": {
+    "r7": "Strict mixed-root strategy failure despite correct task.",
+    "r8": "Fixed180second case deadline after hidden native return contracts caused extra calls.",
+    "r9": "Guessed patch refused by C without mutation; eventual correct task still fails strict no-error/no-reread oracle.",
+    "offline_promotion_r1": "Driver used container /source paths relative to host prefix; stopped before commands or artifact creation. Corrected evidence paths and fresh r2 pass without source/oracle/binary changes."
+  },
+  "external_postflight": [
+    {
+      "utc": 1792960583.6744251,
+      "leases": [
+        {
+          "path": "/home/pop/workspace/synapse-lie/campaign.lock",
+          "free": true,
+          "device": 66308,
+          "inode": 105946405
+        },
+        {
+          "path": "/run/lock/synapse-lie-laya-npu-161-fixedshape-session-r3.lock",
+          "free": true,
+          "device": 31,
+          "inode": 7
+        }
+      ],
+      "owned_supervisors": [],
+      "owned_containers": [],
+      "service": {
+        "MainPID": "589204",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "model_stats_unchanged": true,
+      "gpu": {
+        "at": "2026-10-25T20:36:23.674440+00:00",
+        "kfd": [
+          {
+            "pid": 589204,
+            "start_ticks": 15065762,
+            "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/llama-router.service\n",
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ]
+          }
+        ],
+        "dri": [
+          {
+            "pid": 589204,
+            "start_ticks": 15065762,
+            "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/llama-router.service\n",
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ]
+          }
+        ],
+        "denied_fd": 374,
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "value_c": 37.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon3/temp2_input",
+            "value_c": 35.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon3/temp3_input",
+            "value_c": 37.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon4/temp1_input",
+            "value_c": 35.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon4/temp2_input",
+            "value_c": 35.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon4/temp3_input",
+            "value_c": 35.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon5/temp1_input",
+            "value_c": 40.0,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon6/temp1_input",
+            "value_c": 41.375,
+            "limit_c": 85,
+            "guarded": true
+          }
+        ],
+        "memory": {
+          "MemTotal": 132542644224,
+          "MemAvailable": 120108556288,
+          "SwapTotal": 21474828288,
+          "SwapFree": 21474828288
+        },
+        "kernel_kfd": [
+          589204
+        ],
+        "gpu": {
+          "gpu_busy_percent": 0,
+          "mem_info_gtt_total": 120259084288,
+          "mem_info_gtt_used": 18636800,
+          "mem_info_vram_total": 2147483648,
+          "mem_info_vram_used": 151191552
+        }
+      }
+    },
+    {
+      "utc": 1792960584.046251,
+      "leases": [
+        {
+          "path": "/home/pop/workspace/synapse-lie/campaign.lock",
+          "free": true,
+          "device": 66308,
+          "inode": 105946405
+        },
+        {
+          "path": "/run/lock/synapse-lie-laya-npu-161-fixedshape-session-r3.lock",
+          "free": true,
+          "device": 31,
+          "inode": 7
+        }
+      ],
+      "owned_supervisors": [],
+      "owned_containers": [],
+      "service": {
+        "MainPID": "589204",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "model_stats_unchanged": true,
+      "gpu": {
+        "at": "2026-10-25T20:36:24.046259+00:00",
+        "kfd": [
+          {
+            "pid": 589204,
+            "start_ticks": 15065762,
+            "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/llama-router.service\n",
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ]
+          }
+        ],
+        "dri": [
+          {
+            "pid": 589204,
+            "start_ticks": 15065762,
+            "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/llama-router.service\n",
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ]
+          }
+        ],
+        "denied_fd": 374,
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "value_c": 37.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon3/temp2_input",
+            "value_c": 35.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon3/temp3_input",
+            "value_c": 37.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon4/temp1_input",
+            "value_c": 35.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon4/temp2_input",
+            "value_c": 36.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon4/temp3_input",
+            "value_c": 35.85,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon5/temp1_input",
+            "value_c": 40.0,
+            "limit_c": 85,
+            "guarded": true
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon6/temp1_input",
+            "value_c": 41.375,
+            "limit_c": 85,
+            "guarded": true
+          }
+        ],
+        "memory": {
+          "MemTotal": 132542644224,
+          "MemAvailable": 120107622400,
+          "SwapTotal": 21474828288,
+          "SwapFree": 21474828288
+        },
+        "kernel_kfd": [
+          589204
+        ],
+        "gpu": {
+          "gpu_busy_percent": 0,
+          "mem_info_gtt_total": 120259084288,
+          "mem_info_gtt_used": 18636800,
+          "mem_info_vram_total": 2147483648,
+          "mem_info_vram_used": 151191552
+        }
+      }
+    }
+  ],
+  "actual_branch_merge": false,
+  "tag_push_publication_or_system_installation": false,
+  "remaining_release_transitions": [
+    "Explicit owner authorization for integration into develop under workspace AGENTS.md; exact composed tree is already qualified.",
+    "Separate authorization for any release-history/tag/publication/system installation transition."
+  ],
+  "release_complete": false
+}

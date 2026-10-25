@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "license": "MIT",
+  "scope": "Controlled C17 patch-and-test fixtures; no general coding benchmark claim",
+  "cases": [
+    {
+      "id": "clamp-lower-bound",
+      "target": "clamp.c",
+      "source": "// SPDX-License-Identifier: MIT\nint clamp(int value, int lower, int upper) {\n    if (value < lower) return upper;\n    if (value > upper) return upper;\n    return value;\n}\n",
+      "old_text": "if (value < lower) return upper;",
+      "new_text": "if (value < lower) return lower;",
+      "test": "// SPDX-License-Identifier: MIT\nint clamp(int, int, int);\nint main(void) {\n    return clamp(-4, -2, 3) == -2 && clamp(0, -2, 3) == 0 &&\n           clamp(9, -2, 3) == 3 && clamp(2, 2, 2) == 2 ? 0 : 1;\n}\n",
+      "task": "Fix the lower-bound branch: clamp must return lower below the interval, upper above it, and the input inside it. Preserve all other source bytes."
+    },
+    {
+      "id": "sum-final-element",
+      "target": "sum.c",
+      "source": "// SPDX-License-Identifier: MIT\n#include <stddef.h>\nint sum(const int *values, size_t count) {\n    int result = 0;\n    for (size_t i = 0; i + 1 < count; ++i) result += values[i];\n    return result;\n}\n",
+      "old_text": "i + 1 < count",
+      "new_text": "i < count",
+      "test": "// SPDX-License-Identifier: MIT\n#include <stddef.h>\nint sum(const int *, size_t);\nint main(void) {\n    const int one[] = {7}, several[] = {2, -5, 4, 8};\n    return sum(NULL, 0) == 0 && sum(one, 1) == 7 &&\n           sum(several, 4) == 9 && sum(several, 3) == 1 ? 0 : 1;\n}\n",
+      "task": "Fix the loop bound so sum includes every element, including the final one. An empty array must return zero without dereferencing its pointer. Preserve all other source bytes."
+    }
+  ]
+}

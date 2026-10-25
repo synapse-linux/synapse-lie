@@ -52,6 +52,42 @@ int main(void) {
     lie_gguf_payload *payload=NULL;
     CHECK(lie_gguf_payload_open(c,&payload,NULL)==LIE_UNSUPPORTED && !payload);
     lie_gguf_catalog_close(&c); lie_gguf_catalog_close(&c);
+    /* The first original split shard can carry vocabulary/metadata only. */
+    buffer meta_only=base(0,1);
+    string(&meta_only,"general.architecture"); put(&meta_only,8,4); string(&meta_only,"qwen35moe");
+    uint64_t meta_file=(meta_only.len+31)/32*32;
+    CHECK(parse(&meta_only,meta_file,&c)==LIE_OK);
+    CHECK(lie_gguf_catalog_info(c)->tensor_count==0);
+    CHECK(lie_gguf_catalog_info(c)->payload_bytes==0);
+    CHECK(!lie_gguf_tensor_at(c,0) && !lie_gguf_tensor_find(c,"weight"));
+    CHECK(lie_gguf_metadata(c,"general.architecture",&v));
+    CHECK(lie_gguf_string_equal(&v,"qwen35moe"));
+    lie_gguf_catalog_close(&c);
+    for (size_t n=0;n<meta_only.len;++n) {
+        CHECK(lie_gguf_catalog_parse(meta_only.bytes,n,meta_file,&c,NULL)!=LIE_OK);
+        CHECK(!c);
+    }
+    refused(&meta_only,meta_file-1);
+    buffer empty=base(0,0);
+    CHECK(parse(&empty,32,&c)==LIE_OK);
+    CHECK(!lie_gguf_tensor_at(c,0) && !lie_gguf_tensor_find(c,"weight"));
+    CHECK(!lie_gguf_metadata(c,"missing",&v));
+    lie_gguf_catalog_close(&c);
+    buffer bad_meta=base(0,2);
+    for (int i=0;i<2;++i) { string(&bad_meta,"duplicate"); put(&bad_meta,4,4); put(&bad_meta,0,4); }
+    refused(&bad_meta,1024);
+    bad_meta=base(0,1); string(&bad_meta,"general.alignment"); put(&bad_meta,4,4); put(&bad_meta,3,4);
+    refused(&bad_meta,1024);
+    bad_meta=base(0,8193); refused(&bad_meta,1024);
+    char meta_path[]="gguf-metadata-fixture-XXXXXX";
+    int meta_fd=mkstemp(meta_path); CHECK(meta_fd>=0);
+    while (meta_only.len<meta_file) put(&meta_only,0,1);
+    CHECK(write(meta_fd,meta_only.bytes,meta_only.len)==(ssize_t)meta_only.len);
+    CHECK(lie_gguf_catalog_open(meta_path,&c,NULL)==LIE_OK);
+    CHECK(lie_gguf_catalog_check_identity(c,NULL)==LIE_OK);
+    CHECK(lie_gguf_payload_open(c,&payload,NULL)==LIE_INVALID && !payload);
+    lie_gguf_catalog_close(&c);
+    CHECK(close(meta_fd)==0 && unlink(meta_path)==0);
     for (size_t n=0; n<header; ++n) {
         lie_error e;
         CHECK(lie_gguf_catalog_parse(b.bytes,n,file,&c,&e)!=LIE_OK); CHECK(!c);

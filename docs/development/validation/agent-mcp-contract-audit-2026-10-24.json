@@ -1,0 +1,907 @@
+{
+  "schema": 1,
+  "classification": "progress",
+  "scope": "Existing declared alpha MCP contracts; no new OAuth/full-schema requirement added",
+  "baseline_checkpoint": "mcp-node-checkpoint-01.json",
+  "baseline_checks": {
+    "normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 73,
+      "receipt": "mcp-node-qualified-suites-agent-01.json"
+    },
+    "asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 73,
+      "receipt": "mcp-node-qualified-suites-agent-asan-01.json"
+    },
+    "shared-core-normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-cpu",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 90,
+      "receipt": "mcp-node-qualified-suites-agent-native-cpu-01.json"
+    },
+    "shared-core-asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 90,
+      "receipt": "mcp-node-qualified-suites-agent-native-asan-01.json"
+    }
+  },
+  "requirements": [
+    {
+      "id": "mcp-declared-schema",
+      "scope": "Documented C JSON Schema 2020-12 subset, bounded values, lossless published parameters, unsupported contract refusal and post-hook core validation",
+      "implementation": "qualified_declared_subset",
+      "tests": [
+        "agent-schema",
+        "agent-mcp-http",
+        "agent-mcp-registry-cli",
+        "agent-mcp-registry-sdk",
+        "agent-callback-sdk-cli"
+      ],
+      "sources": [
+        "src/agent/schema.c",
+        "src/agent/mcp_registry.c",
+        "src/agent/mcp_headers.c",
+        "src/agent/registry.c",
+        "tests/agent/test_schema.c",
+        "tests/agent/test_mcp_registry.py",
+        "tests/agent/test_mcp_sdk.py"
+      ],
+      "open": "No arbitrary JSON Schema dialect or OAuth extension is required by this alpha scope.",
+      "source_sha256": {
+        "src/agent/schema.c": "de5b1d8e717c23576ee14959692d0241c4d24d60319b597c216a6607f808fee2",
+        "src/agent/mcp_registry.c": "bb709a0c9748aae6af02aaaa913783eb3a09b44625dafa571b374f36cc4ec979",
+        "src/agent/mcp_headers.c": "664711b37b706edef4dde4df4eca1cfcf3e5e72102c266db16997497a0e6a69b",
+        "src/agent/registry.c": "81f45c0722cb77423f74089b2c34d0b5d9115d6a53589c704a1fd634743a2f09",
+        "tests/agent/test_schema.c": "8dd3ee71d431a51e606e8867aec80fe7f62fbdc9abb1d4e255234f34adbaa3ee",
+        "tests/agent/test_mcp_registry.py": "95c01499d6ac6bc3ddefaeb6e486103297afdeb29d0012577a78a30a3305ecec",
+        "tests/agent/test_mcp_sdk.py": "38667eebf458216cb98a1af2cc4da0939795780cb2305a0e05fb23c257afe999"
+      }
+    },
+    {
+      "id": "mcp-configured-credentials",
+      "scope": "Configured named bearer/private CA, no prompt/journal secret transfer, immutable active map, idle nonce IPC, opaque authentication epoch on explicit reopen",
+      "implementation": "qualified_configured_credential_product_subset",
+      "tests": [
+        "agent-mcp-http",
+        "agent-mcp-registry-cli",
+        "agent-mcp-registry-tmux",
+        "agent-mcp-cache",
+        "agent-mcp-auth-cli",
+        "agent-mcp-auth-native",
+        "agent-mcp-auth-tmux"
+      ],
+      "sources": [
+        "src/agent/mcp_http.c",
+        "src/agent/mcp_registry.c",
+        "src/agent/session_cli.c",
+        "src/agent/session_owner.c",
+        "tests/agent/test_mcp_http.py",
+        "tests/agent/test_mcp_registry.py",
+        "tests/agent/test_mcp_cache.py",
+        "tests/agent/test_mcp_auth_product.py",
+        "tests/agent/native_fixture.c",
+        "src/agent/CMakeLists.txt"
+      ],
+      "open": "Sustained cost and final target inventory remain separate. Interactive OAuth stays outside the alpha scope.",
+      "source_sha256": {
+        "src/agent/mcp_http.c": "a7be6e79fcf75b7dd4ee173ea08fc8fd44c491ad799cf3a466bd0d216602cfe4",
+        "src/agent/mcp_registry.c": "bb709a0c9748aae6af02aaaa913783eb3a09b44625dafa571b374f36cc4ec979",
+        "src/agent/session_cli.c": "2be3b1c1614a1dcb94adab866871aee0b63720ece56c48ad77af1441d719f7ec",
+        "src/agent/session_owner.c": "2ce912f160dd810d26dbfd3d340bd9a5d7489d138655207ea92c77e4b39e065d",
+        "tests/agent/test_mcp_http.py": "971fd4f4c6286cb840a4d9faaf87ff59d2a2c3d61d6b0c60b928eeb5f82fa075",
+        "tests/agent/test_mcp_registry.py": "95c01499d6ac6bc3ddefaeb6e486103297afdeb29d0012577a78a30a3305ecec",
+        "tests/agent/test_mcp_cache.py": "a8328fc65ca4111d1082cc2fda5c406088ea12eba341c77deadff32a49f83710",
+        "tests/agent/test_mcp_auth_product.py": "05d398d7c011b58ce6cbb8d07f7f75c93868a6fb25289617863ecc6d8602a833",
+        "tests/agent/native_fixture.c": "a4c8ad4c0bb0c31e2836d54c7c1f6a1f7e73777ddc7663ff3805490458ad49ed",
+        "src/agent/CMakeLists.txt": "60e9483fc43ca5c19cd2c0a6e90fa91e01efefd6dccd961e050d7a211a3fc8d8"
+      },
+      "product_fault_qualification": {
+        "protocols": [
+          "2025-11-25",
+          "2026-07-28"
+        ],
+        "statuses": [
+          401,
+          403
+        ],
+        "scope": "Owned HTTP loopback product peers with real live watches and an applied held mutation; HTTP inference is synthetic and native executor is synthetic",
+        "poisoned_ordinary_exchange_retires_local_watch_before_return": true,
+        "durable_unknown_survives_credential_reopen": true,
+        "operator_reconciliation_separate_from_reopen_and_new_request": true,
+        "mutation_applied_once_then_fresh_read_with_new_epoch": true,
+        "tmux_closed_pty_same_owner_pid_nonce": true,
+        "no_credential_or_reflected_denial_text_in_cli_diagnostics_or_state": true,
+        "denial_success_body_refused": true,
+        "upstream_authentication_matrix_or_sustained_cost_qualified": false
+      }
+    },
+    {
+      "id": "mcp-interoperability-cost",
+      "scope": "Both declared protocol revisions and transports against upstream runtime, actual configured authentication and sustained serving overhead",
+      "implementation": "qualified_interoperability_sustained_cost_open",
+      "tests": [
+        "agent-mcp-upstream-cli",
+        "agent-mcp-upstream-native",
+        "agent-mcp-upstream-tmux",
+        "agent-mcp-node-upstream-cli",
+        "agent-mcp-node-upstream-native",
+        "agent-mcp-node-upstream-tmux"
+      ],
+      "sources": [
+        "tests/agent/mcp_upstream_pins.json",
+        "tests/agent/test_mcp_upstream.py",
+        "tools/agent-mcp-node-qualification.py",
+        "tests/agent/mcp_node_environment.mjs",
+        "tests/agent/mcp_node_server.mjs",
+        "tests/agent/mcp_node_pins.json",
+        "src/agent/CMakeLists.txt"
+      ],
+      "open": "Both upstream protocol/transport matrices are qualified. Sustained connection/accounting cost, real-model/target qualification and full release gates remain open.",
+      "source_sha256": {
+        "tests/agent/mcp_upstream_pins.json": "55acc6bcf70b155f36083816f168eaea3d2601b2175782925d51ac0057f4fb6b",
+        "tests/agent/test_mcp_upstream.py": "09ca4ee460a402903615b491111b793dfc59d2c6a25803b9219aeeff7793c17c",
+        "tools/agent-mcp-node-qualification.py": "522af80c8b5b58e82276eb21a291a76701b30ac8978acb35b24986eea2fa6691",
+        "tests/agent/mcp_node_environment.mjs": "bca39244f2aee860c2bd288c12a40e4878cfc78b6813c0bd00dccb44f18f27b8",
+        "tests/agent/mcp_node_server.mjs": "7b867f2a0cba951e42c71127ba24b69ea53b2ce5224b789d07f4880f85e4b8de",
+        "tests/agent/mcp_node_pins.json": "4428c4284922c31c0e621fc5d186bcac06c5a2ae86ec49eaa34cfb5b0aefedea",
+        "src/agent/CMakeLists.txt": "60e9483fc43ca5c19cd2c0a6e90fa91e01efefd6dccd961e050d7a211a3fc8d8"
+      },
+      "upstream_audit": "docs/development/validation/agent-mcp-upstream-audit-2026-10-25.json"
+    }
+  ],
+  "full_mcp_gate_complete": false,
+  "release_complete": false,
+  "prior_baseline": {
+    "checkpoint": "mcp-discovery-checkpoint-01.json",
+    "checks": {
+      "normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 55,
+        "receipt": "mcp-discovery-qualified-suites-agent-01.json"
+      },
+      "asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 55,
+        "receipt": "mcp-discovery-qualified-suites-agent-asan-01.json"
+      },
+      "shared-core-normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-cpu",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 68,
+        "receipt": "mcp-discovery-qualified-suites-agent-native-cpu-01.json"
+      },
+      "shared-core-asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 68,
+        "receipt": "mcp-discovery-qualified-suites-agent-native-asan-01.json"
+      }
+    }
+  },
+  "revalidation_after_codemode_integration": {
+    "changed_sources": {
+      "src/agent/registry.c": {
+        "previous": "5b10934342856bd25931f2a57deeb2f5086bfb9eeee67fc8bd61d62b0d4a111c",
+        "current": "81f45c0722cb77423f74089b2c34d0b5d9115d6a53589c704a1fd634743a2f09"
+      },
+      "src/agent/session_owner.c": {
+        "previous": "ca285e0471283f9b1ee0c5761eb158ec864fe0e53a2f4fb066015d85ef6967d1",
+        "current": "d6e9fd5d001cad0464bfee295fb5ebc101b12ff01de24a5af1b6ae7e8413198a"
+      }
+    },
+    "reason": "The C registry gains an explicit codemode provider and the persistent owner gains its lifecycle. Declared MCP schema and configured-credential contracts remain unchanged; their full agent suites were rerun in standalone/shared-core and normal/sanitizer compositions.",
+    "remaining_auth_fault": null,
+    "full_mcp_gate_complete": false,
+    "auth_fault_qualified_by": "mcp-auth-checkpoint-01.json"
+  },
+  "prior_baselines": [
+    {
+      "checkpoint": "codemode-product-checkpoint-01.json",
+      "checks": {
+        "normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 58,
+          "receipt": "codemode-product-qualified-suites-agent-01.json"
+        },
+        "asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-asan",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 58,
+          "receipt": "codemode-product-qualified-suites-agent-asan-01.json"
+        },
+        "shared-core-normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-cpu",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 72,
+          "receipt": "codemode-product-qualified-suites-agent-native-cpu-02.json"
+        },
+        "shared-core-asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 72,
+          "receipt": "codemode-product-qualified-suites-agent-native-asan-02.json"
+        }
+      }
+    },
+    {
+      "checkpoint": "mcp-auth-checkpoint-01.json",
+      "checks": {
+        "normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 60,
+          "receipt": "mcp-auth-qualified-suites-agent-01.json"
+        },
+        "asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 60,
+          "receipt": "mcp-auth-qualified-suites-agent-asan-01.json"
+        },
+        "shared-core-normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-cpu",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 75,
+          "receipt": "mcp-auth-qualified-suites-agent-native-cpu-01.json"
+        },
+        "shared-core-asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 75,
+          "receipt": "mcp-auth-qualified-suites-agent-native-asan-01.json"
+        }
+      }
+    },
+    {
+      "checkpoint": "codemode-owner-loss-checkpoint-01.json",
+      "checks": {
+        "normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 60,
+          "receipt": "codemode-owner-loss-qualified-suites-agent-01.json"
+        },
+        "asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 60,
+          "receipt": "codemode-owner-loss-qualified-suites-agent-asan-01.json"
+        },
+        "shared-core-normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-cpu",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 75,
+          "receipt": "codemode-owner-loss-qualified-suites-agent-native-cpu-01.json"
+        },
+        "shared-core-asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 75,
+          "receipt": "codemode-owner-loss-qualified-suites-agent-native-asan-01.json"
+        }
+      }
+    },
+    {
+      "checkpoint": "discovery-checkpoint-01.json",
+      "checks": {
+        "normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 63,
+          "receipt": "discovery-qualified-suites-agent-01.json"
+        },
+        "asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 63,
+          "receipt": "discovery-qualified-suites-agent-asan-01.json"
+        },
+        "shared-core-normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-cpu",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 78,
+          "receipt": "discovery-qualified-suites-agent-native-cpu-01.json"
+        },
+        "shared-core-asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 78,
+          "receipt": "discovery-qualified-suites-agent-native-asan-01.json"
+        }
+      }
+    },
+    {
+      "checkpoint": "discovery-connect-checkpoint-01.json",
+      "checks": {
+        "normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 66,
+          "receipt": "discovery-connect-qualified-suites-agent-01.json"
+        },
+        "asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 66,
+          "receipt": "discovery-connect-qualified-suites-agent-asan-01.json"
+        },
+        "shared-core-normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-cpu",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 81,
+          "receipt": "discovery-connect-qualified-suites-agent-native-cpu-01.json"
+        },
+        "shared-core-asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 81,
+          "receipt": "discovery-connect-qualified-suites-agent-native-asan-02.json"
+        }
+      }
+    },
+    {
+      "checkpoint": "observer-checkpoint-01.json",
+      "checks": {
+        "normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 69,
+          "receipt": "observer-qualified-suites-agent-01.json"
+        },
+        "asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 69,
+          "receipt": "observer-qualified-suites-agent-asan-01.json"
+        },
+        "shared-core-normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-cpu",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 85,
+          "receipt": "observer-qualified-suites-agent-native-cpu-01.json"
+        },
+        "shared-core-asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 85,
+          "receipt": "observer-qualified-suites-agent-native-asan-01.json"
+        }
+      }
+    },
+    {
+      "checkpoint": "package-checkpoint-01.json",
+      "checks": {
+        "normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 70,
+          "receipt": "package-qualified-suites-agent-01.json"
+        },
+        "asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 70,
+          "receipt": "package-qualified-suites-agent-asan-01.json"
+        },
+        "shared-core-normal": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-cpu",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 86,
+          "receipt": "package-qualified-suites-agent-native-cpu-01.json"
+        },
+        "shared-core-asan": {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/agent-native-asan",
+            "-R",
+            "^agent-",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "tests": 86,
+          "receipt": "package-qualified-suites-agent-native-asan-01.json"
+        }
+      }
+    }
+  ],
+  "credential_rejection_qualification": {
+    "changed_sources": {
+      "tests/agent/test_mcp_registry.py": {
+        "previous": "e94d67d0b4ff07562a1bd6b02bcc11c4bbb93e8607b5fdb86a8d09e7bec6b90f",
+        "current": "95c01499d6ac6bc3ddefaeb6e486103297afdeb29d0012577a78a30a3305ecec"
+      },
+      "src/agent/mcp_http.c": {
+        "previous": "0478d3752beb63ba20ea612bf3adfc5fd257a78e346ecb0effa49760e66984f8",
+        "current": "a7be6e79fcf75b7dd4ee173ea08fc8fd44c491ad799cf3a466bd0d216602cfe4"
+      }
+    },
+    "full_mcp_gate_complete": false,
+    "reproduced_failure": "mcp-auth-reproduce-agent-02.json",
+    "fixture_status_projection_failure": "mcp-auth-reproduce-agent-01.json"
+  },
+  "revalidation_after_codemode_owner_loss": {
+    "changed_sources": {
+      "tests/agent/native_fixture.c": {
+        "previous": "108fd47af1d269b6b27d4df56fdbd66593b60d66b7b20041c33640492c906e18",
+        "current": "a4c8ad4c0bb0c31e2836d54c7c1f6a1f7e73777ddc7663ff3805490458ad49ed"
+      }
+    },
+    "reason": "The private native executor selects the newest explicit codemode fixture marker. MCP product/auth/interoperability fixtures pass again in all four current agent compositions.",
+    "full_mcp_gate_complete": false
+  },
+  "revalidation_after_finite_discovery": {
+    "changed_sources": {
+      "src/agent/CMakeLists.txt": {
+        "previous": "917034a2ecd8e4105261eb13f09eb25943e1f72448495f5a6e34c78b6cb53389",
+        "current": "54f2059971fc6f83184cca5d514fc976213494b5b635f07259a1477cca8c16d3"
+      }
+    },
+    "scope": "Optional finite LIE discovery is independent of MCP. The actual current standalone/shared-core and normal/sanitizer MCP agent suites pass unchanged.",
+    "full_mcp_gate_complete": false
+  },
+  "revalidation_after_discovery_selection": {
+    "changed_sources": {
+      "src/agent/session_cli.c": {
+        "previous": "2552644df5f66ff301d1c613c7ee36b1f0edda5cb644a4e28c1c44cd676ecd30",
+        "current": "8d3503881bb3b6c3fbd21b6ad192d3d1d50784b91ea5404c5191a5acf5fe89d9"
+      },
+      "src/agent/session_owner.c": {
+        "previous": "d6e9fd5d001cad0464bfee295fb5ebc101b12ff01de24a5af1b6ae7e8413198a",
+        "current": "2eec31b938834effea5b2862a8c09f3d578cd8e693bb05edb1949db11e1a7dbc"
+      },
+      "tests/agent/test_mcp_auth_product.py": {
+        "previous": "ffcee93c9aafc47772b0a72a567c8b30be2a6cf17b6bf1b6e5912ae7a5814d93",
+        "current": "05d398d7c011b58ce6cbb8d07f7f75c93868a6fb25289617863ecc6d8602a833"
+      },
+      "src/agent/CMakeLists.txt": {
+        "previous": "54f2059971fc6f83184cca5d514fc976213494b5b635f07259a1477cca8c16d3",
+        "current": "e0114530d3087cbb9db0446f24daacb7443877b4197dedbe0c8d69609085d3c4"
+      }
+    },
+    "scope": "Selected-endpoint configuration is independent of MCP; existing manual/native/codemode product and interoperability suites pass. Auth rejection fixture now waits for its applied effect before release.",
+    "subsequent_auth_family_checks": {
+      "agent": "discovery-connect-auth-focused-agent-01.json",
+      "agent-asan": "discovery-connect-auth-focused-agent-asan-01.json",
+      "agent-native-cpu": "discovery-connect-auth-focused-agent-native-cpu-01.json",
+      "agent-native-asan": "discovery-connect-auth-focused-agent-native-asan-01.json"
+    },
+    "full_mcp_gate_complete": false
+  },
+  "revalidation_after_local_observation": {
+    "changed_sources": {
+      "src/agent/session_cli.c": {
+        "previous": "8d3503881bb3b6c3fbd21b6ad192d3d1d50784b91ea5404c5191a5acf5fe89d9",
+        "current": "2be3b1c1614a1dcb94adab866871aee0b63720ece56c48ad77af1441d719f7ec"
+      },
+      "src/agent/session_owner.c": {
+        "previous": "2eec31b938834effea5b2862a8c09f3d578cd8e693bb05edb1949db11e1a7dbc",
+        "current": "2ce912f160dd810d26dbfd3d340bd9a5d7489d138655207ea92c77e4b39e065d"
+      },
+      "src/agent/CMakeLists.txt": {
+        "previous": "e0114530d3087cbb9db0446f24daacb7443877b4197dedbe0c8d69609085d3c4",
+        "current": "43a118cbb3c0881e4679479d7b48d2ff94038dbe3177c0eb1e603f45e53f3f83"
+      }
+    },
+    "scope": "Optional read-only observer shares owner polling and verified control IPC. Complete current suites requalify MCP/codemode credentials, lifecycle and upstream 2025 product behavior.",
+    "full_mcp_gate_complete": false
+  },
+  "revalidation_after_package_install": {
+    "changed_sources": {
+      "src/agent/CMakeLists.txt": {
+        "previous": "43a118cbb3c0881e4679479d7b48d2ff94038dbe3177c0eb1e603f45e53f3f83",
+        "current": "ffebc1687feffa76bae603ddffd3661e0db95a1949990ce4dcff714655f57272"
+      }
+    },
+    "scope": "Packaging/test definitions and foreground invalid-profile stderr only; current full normal/sanitizer suites preserve MCP product contracts.",
+    "full_mcp_gate_complete": false
+  },
+  "revalidation_after_codemode_package": {
+    "changed_sources": {
+      "src/agent/CMakeLists.txt": {
+        "previous": "ffebc1687feffa76bae603ddffd3661e0db95a1949990ce4dcff714655f57272",
+        "current": "4c6ace7ef32f4d3226736a185b89576ce149c1c4ca6ef7e8451b70f6381d3e21"
+      }
+    },
+    "scope": "No MCP C source changed; full current product/interoperability suites pass.",
+    "full_mcp_gate_complete": false
+  },
+  "current_candidate_qualification": {
+    "checkpoint": "resources-checkpoint-01.json",
+    "checks": {
+      "normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 74,
+        "receipt": "resources-qualified-suites-agent-01.json"
+      },
+      "asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 74,
+        "receipt": "resources-qualified-suites-agent-asan-01.json"
+      },
+      "shared-core-normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-cpu",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 91,
+        "receipt": "resources-qualified-suites-agent-native-cpu-01.json"
+      },
+      "shared-core-asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 91,
+        "receipt": "resources-qualified-suites-agent-native-asan-01.json"
+      },
+      "shared-core-release-mdns-off": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-resource-release",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 87,
+        "receipt": "resources-qualified-suites-agent-resource-release-01.json"
+      }
+    },
+    "resource_audit": "docs/development/validation/agent-resource-qualification-audit-2026-10-25.json",
+    "package_audit": "docs/development/validation/agent-resource-package-audit-2026-10-25.json",
+    "C_context_sources_changed_and_requalified": true,
+    "source_sha256": {
+      "src/agent/agent.h": "5d41d35cf19ffab312565744c6b095b33c62f03e4729ff5cf3314790820efbbf",
+      "src/agent/artifact.c": "b952c11d56be16264b2257bda61ddd8fd81a89552fce1f3fc69af0e323c86f48",
+      "src/agent/artifact.h": "5ce7df8a1068ba4675aaa09933c37f27b5254d7ff4bc40c4060686073006fc8a",
+      "src/agent/backend_host.c": "a324358532d357f2280d722dd766bb386721c1a963eec27199f9caf918a86063",
+      "src/agent/backend_host.h": "528034e8ff235dc3483fac3257ac9eee13923b61ca96f650d731145e5c8dc181",
+      "src/agent/child.c": "8899133af9925adc9c33e78c5a2511d993129d099228251d47793ef153bf11c9",
+      "src/agent/child.h": "78cad0a0758b50d2ef7907118317599582a83e569bb5bb6941e27aba9f98fc27",
+      "src/agent/child_main.c": "1e968980abdbefbcfa57a7d25256da43564a5900ea22aa1225f0a7bed0f1838c",
+      "src/agent/codemode.c": "c3ec4b1dfe75a4fd27173b12ac35a26a62229be4b1c1ff4ab0547249fe8f8bb1",
+      "src/agent/codemode.h": "f38b5e97979907e5f384960bfe60f978bcfb3c4e2267a5d176ff36561e10a93a",
+      "src/agent/compact.c": "8e1a668fd8a5a4ecb51b416b7ad3282a2db84f806b8dd9762eafd34496ddf484",
+      "src/agent/compact.h": "9e1621ed1c9e1f6cf5ab2c2f8510c6699037282bcc582b29459cdee183c97c0d",
+      "src/agent/context.c": "22e36f6c6af086a46112829f6586d49fdd6771d914e993e16c51a54630d122a3",
+      "src/agent/context.h": "3228cfeb31f14c48e1a62cd2f51aff655f44a01bc33b8b9c024cec4517bc446b",
+      "src/agent/control.c": "e70625bac3c31fdca6213845b43965989affbcd1ac54a37406e50e6b7c58ccf5",
+      "src/agent/control.h": "9e06104733a1f6f0235236de69d2e616abc881f700a3e8981afaf8effe71ecd8",
+      "src/agent/discovery.c": "bde7b7062f6ba7b707a768720a5883144e7ef4e7d197d0e42ed911faafa1bca4",
+      "src/agent/discovery.h": "0aa6243884895f55380b374b8b9be9c470319f8b381736a0586b5e348fed6001",
+      "src/agent/discovery_mdns.c": "17393cb3b56a82e8cefc911259087725611cf3c830351ee20fb67f7e3216c9cb",
+      "src/agent/discovery_probe.c": "ea04a51555b4b4d9b20633bff19f4781f6c2b453d276d9d11be6caff6f1744b5",
+      "src/agent/discovery_selection.c": "cb79a7cb57385f346b8cc3e7f9edd34e8c987d724fcfda3fef5135ef45cb1499",
+      "src/agent/extensions.c": "86a7ba9661a5cba5e75e3bb60a9c512b0121e848a3295ba3eec4c19e611045a9",
+      "src/agent/extensions.h": "3f773be45667706f6fcb9645934f15877014c5591b8275210cdfc27b2d86cc59",
+      "src/agent/http_backend.c": "b5068d2b4111186fabc0fc63509607e9f9a980ee0ba6833d37c7da2a2ebe4359",
+      "src/agent/http_backend.h": "82b90bd3a9ae808c368d2ccfef264d22fe363172abb190f8e997a0f44e85c43a",
+      "src/agent/lifecycle.c": "1ce58504f2efbcb492a79377eb555abcdf8dc6fcab9aa8dd9cfebe02bd2c2c7d",
+      "src/agent/lifecycle.h": "c82554a4c9b22a25902f73ca05689ccada14057a230471c1e4ebe3bf894f5e06",
+      "src/agent/main.c": "036e4b77c5e45f146dbf1132697bed97fdb37161a59c1681cdf4cd9d4a742fa0",
+      "src/agent/mcp.c": "a34c38204a77cc5642a73f45b6657e3ca245620086ff9fa46978e30618c47092",
+      "src/agent/mcp.h": "d6d8b96200d4ae135c8fd49c87fe6fa36c939f9a5b2b01898be195a18f186ae2",
+      "src/agent/mcp_context.c": "dab61e6e69212d633c3cdc1e90520864d0191c247762def4810e6c391087c29c",
+      "src/agent/mcp_context.h": "eeb78dfcd711ea9b50253cd804be29d4a98575ca19ff4027b9b61fef677455c3",
+      "src/agent/mcp_data.c": "a6c7f12bbc735f8048a73f1717b84eb614a2f5bc9a7ea3f97cfc0c26ee87087f",
+      "src/agent/mcp_data.h": "8d24438e73a26d6d6b6f79c8b0538a46d1067433f790d38d40ff5744f5a2df0a",
+      "src/agent/mcp_headers.c": "664711b37b706edef4dde4df4eca1cfcf3e5e72102c266db16997497a0e6a69b",
+      "src/agent/mcp_headers.h": "17492eb17f0361b106fa2eeb16fb065b7d0b57315e16887c8abe9ffbfc3aa6ab",
+      "src/agent/mcp_http.c": "a7be6e79fcf75b7dd4ee173ea08fc8fd44c491ad799cf3a466bd0d216602cfe4",
+      "src/agent/mcp_internal.h": "4f23ae4df97e5b859f429e5022b689ba86b1478cbeca27da1c8f66f757d8dc64",
+      "src/agent/mcp_registry.c": "bb709a0c9748aae6af02aaaa913783eb3a09b44625dafa571b374f36cc4ec979",
+      "src/agent/mcp_registry.h": "ce3b1047f163fb15bdde2e7e16bfc83e426ff57edd145049f31e0201dda6ccbf",
+      "src/agent/mcp_stdio.c": "39c4b32410f0980da095def6cea1c60ec6a3380d38423880786fdfe8e16ae869",
+      "src/agent/mcp_subscription.c": "3b6f7027a9eaf8d3e0640ecf7fe6e5ec8860d5a88e667db33a1548c2ff65a462",
+      "src/agent/mcp_subscription.h": "0a18685e9a9e4836873295a5c2f7d017f46ba1440dc28f068478c55feb2c5a80",
+      "src/agent/native_backend.c": "8edffa5e10890b41b6a249348d1d4e5c077dfaf5c7edea1defeafc9ddc8adc62",
+      "src/agent/native_backend.h": "472e8a7071f1a6641044d303198e99fda9c5c79010dc75a2261aaf80a5f1418c",
+      "src/agent/observation.c": "2eda37cee277189f1e73258720c716cb9d166d9c04d5d7f47f49e44d28b9c064",
+      "src/agent/observation.h": "adcaf658d70760ddd3bceb12f95c7a084e136a6a7513e8a746f03296f3c3ff98",
+      "src/agent/observer.c": "2e914dc1b2abfa7623b12653100578fdd845ca5de55662e427794078c47b8d46",
+      "src/agent/observer.h": "5619f66bcf3e61d352538ef17c41134d4a22ca8d1769ced9976ab21ccc2fbbf4",
+      "src/agent/process.c": "f4d27bdbb92120d81034cb06b6687e62088e3d633be6f81fb3103ac30f8a6471",
+      "src/agent/process.h": "1eb6333b0c5a78dd443a2b1a1c1949aa494122622786b242d4e8ded686fd8f8b",
+      "src/agent/quota.c": "5a96d4a46f5df50573c2ffe54420b6571deb23a2bf8cefcff4ce08d7b5e089b7",
+      "src/agent/quota.h": "aee162bc8e5171807ec7977c2960ebfbfd07e6a753b0bfcdee5a3228e4983a56",
+      "src/agent/reconcile.c": "8cb1011501c0ac61ec517491d763cf15e1bf0c603822a12ce0421e3961dca8c1",
+      "src/agent/reconcile.h": "b7bdebccbbd535bb7f74b1571da4355e36d8ecc24dc22b59aa940e0aa510807d",
+      "src/agent/registry.c": "81f45c0722cb77423f74089b2c34d0b5d9115d6a53589c704a1fd634743a2f09",
+      "src/agent/registry.h": "df4151616234733600c0ecc9dc8c72d733b2af1ec069b28349423ac56820eff3",
+      "src/agent/run.c": "9e8d487a106c621739b7dadd4969818a764c4d46a430da9dfad7a8bd0f66d817",
+      "src/agent/run.h": "c343a5f91f5ac94d8e00add075caf31075e9496a68fd17d1373e58ba95d7c499",
+      "src/agent/runner.c": "0ee5c583351222188abb505de78ea033f4ba547b8ad1bf03089270fb6e51bd26",
+      "src/agent/runner.h": "a40d64c0d6b7ecd469f2dc920a0ae41f6427433b0767c9a9028c46cc23c26611",
+      "src/agent/schema.c": "de5b1d8e717c23576ee14959692d0241c4d24d60319b597c216a6607f808fee2",
+      "src/agent/schema.h": "9dde95ec4e19bb7dbc91deacc70cd5308f23ac1d46eca4998e2fc1ea884faaa0",
+      "src/agent/session.h": "c20af69124b29f889e899edd9b226ce18d9a82c55ba204e461389916a970a158",
+      "src/agent/session_cli.c": "2be3b1c1614a1dcb94adab866871aee0b63720ece56c48ad77af1441d719f7ec",
+      "src/agent/session_owner.c": "2ce912f160dd810d26dbfd3d340bd9a5d7489d138655207ea92c77e4b39e065d",
+      "src/agent/storage.c": "df214fe02b9c60ca19a4b150a944907b18b0f631ece113a547180e0fe5ce2ed5",
+      "src/agent/storage.h": "9031ad44a469c140c1d43ca32380b10e73b513dbad16e32c6ee276a150404cb4",
+      "src/agent/store.c": "b2bf0c9689417874708f3800ca2a7e99bb059252704bcb7c4a6f4ded8ed1e81c",
+      "src/agent/store.h": "444d7b346822ef70167bcb851daef43641d39a509ccd0d15b4ff134f9901ae96",
+      "src/agent/tmux.c": "29c7db8e8289e5c83f2a49285314c83472e2dcefd3701c9db3bd132c4c4306bc",
+      "src/agent/tmux.h": "2139f48ee6e7f8832a8e88bb51a95d9f83ab5736c4fd7b22eb6b6ee45f557e67",
+      "src/agent/tools.c": "c786169586adae80bd6f62d8ccce003d0130b58fe2531f10e6ef23367e8a7005",
+      "src/agent/tools.h": "c84e071ac906c5045486ee2e628e6f066682e8b480fb30798ff15f6e6d7ee2b0",
+      "src/agent/util.c": "d114818b633b83237ef9b24f70c04d01fea0a7e8a7a667bec6dffec1e91d8a95"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@synapse-lie/agent-codemode",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "22.23.0"
+  },
+  "dependencies": {
+    "@earendil-works/pi-codemode": "1.4.0",
+    "quickjs-wasi": "3.6.2"
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "phase": "LA10",
+  "classification": "implementation_criteria_qualified",
+  "plan_row": "| LA10 | Publisher/browser mDNS, directory dei server ed eventi osservabili SSE | LA04, LA06; branch publisher | Fixture di scansione e client lenti; selezione endpoint e verifiche applicative; LAN e ritiro dell'annuncio qualificati separatamente. |",
+  "plan_phase_row_sha256": "fccd139a4b66ec34bfce0c31f3eb174fe1000f8ac2a9216a6baa363e5dd5f1e8",
+  "head": "b8af328a0ab3d3d125f5b07b40719fb6fb26bbfb",
+  "scope": "C17 implementation; actual private loopback sockets/SQLite/owned tmux processes, controlled SDK observations and synthetic model peers. No physical Avahi/LAN or real-model inference qualification.",
+  "criteria": [
+    {
+      "id": "LA10-scan-publisher",
+      "status": "qualified_cpu_contracts",
+      "evidence": [
+        "discovery-connect-checkpoint-01.json",
+        "publisher-checkpoint-02.json"
+      ],
+      "sdk_pin": "40b26675136eaea382c990edda7616b7bea33a63",
+      "sdk_source_imported": false,
+      "publisher_qualification": {
+        "adapted_from": "feature/mdns-publisher@b748950f32d79792c28eb912b9a186691d4a73f4",
+        "sdk_pin": "40b26675136eaea382c990edda7616b7bea33a63",
+        "sdk_implementation_imported": false,
+        "header_and_runtime_abi_major": 1,
+        "build_opt_in": "LIE_MDNS",
+        "runtime_opt_in": "--host :: --advertise-api",
+        "upstream_types_private_to_adapter": true,
+        "asynchronous_timer_close_owned": true,
+        "both_listeners_before_publication": true,
+        "runtime_sdk_failure_withdraws_publication": true,
+        "shared_core_public_readiness_route": "/health/ready",
+        "targeted_checks": {
+          "agent": {
+            "receipt": "publisher-final-focused-agent-01.json",
+            "exit_code": 0,
+            "tests": 3
+          },
+          "agent-asan": {
+            "receipt": "publisher-final-focused-agent-asan-01.json",
+            "exit_code": 0,
+            "tests": 3
+          },
+          "agent-native-cpu": {
+            "receipt": "publisher-final-focused-agent-native-cpu-01.json",
+            "exit_code": 0,
+            "tests": 8
+          },
+          "agent-native-asan": {
+            "receipt": "publisher-final-focused-agent-native-asan-01.json",
+            "exit_code": 0,
+            "tests": 8
+          }
+        },
+        "product_binary_checks": [
+          {
+            "build": "agent-native-cpu",
+            "sdk_enabled": true,
+            "binary_sha256": "9a602deb1466e7ab9633a9332a9ab65db7aa9d95394e45cae6100d405855d4d3",
+            "refusal_exit_code": 2,
+            "private_ipv6_server_exit_code": 0
+          },
+          {
+            "build": "agent-native-asan",
+            "sdk_enabled": true,
+            "binary_sha256": "01b5e6fc47e7a35b4a3240ed9e6cdfdc724c658b245a3594a94057c585c9d45f",
+            "refusal_exit_code": 2,
+            "private_ipv6_server_exit_code": 0
+          },
+          {
+            "build": "agent-publisher-off",
+            "sdk_enabled": false,
+            "binary_sha256": "bfd9068505383e2e38e6517bd65ce0d57b60d5b23a68bf531fbd292928d91929",
+            "refusal_exit_code": 2,
+            "private_ipv6_server_exit_code": 0
+          },
+          {
+            "build": "agent-publisher-off-asan",
+            "sdk_enabled": false,
+            "binary_sha256": "20661a9de751ceb2e2a57b18290a956ee54e339db96948df9e458a47cf81261f",
+            "refusal_exit_code": 2,
+            "private_ipv6_server_exit_code": 0
+          }
+        ],
+        "product_binary_receipt": "publisher-product-binaries-02.json",
+        "fixture_wildcard_bind_substituted_with_ipv6_loopback": true,
+        "physical_lan_qualified": false,
+        "inference_qualified": false,
+        "corrected_records_leak_bytes": 48,
+        "leak_reproduction": "publisher-startup-reproduce-02.json",
+        "source_sha256": {
+          "CMakeLists.txt": "7c49bd2f2e5c14851d79a2ff481e2bac91ac602f2c06131af82987171b5ce3e8",
+          "src/mdns_publisher.c": "a755a19230febb55586ea2210db8357c4d4c6523859d3cbc4fc8b4e1bb22f62d",
+          "src/mdns_publisher.h": "6a63039c16304cec6c36002c01d9fddf5ee6c14a8c44539b4d1eda7ff2aa7741",
+          "src/server.c": "7e49920d7628e9141908f6a0aceb4150367a542eba68f3b1513e61820b1921ca",
+          "src/http/server_internal.h": "b021680fef4b2c87afdcf6dbb6f54c8d8d45f51d328a862dc274d527aecabe0c",
+          "src/http/server_options.c": "dc51a3b279ac1faace717c89351d69a8fcae6b9ab7fe246c9c4def217aff0b27",
+          "src/http/server_options.h": "9427514b5fb9eb3c2a7cca822762ecf3535d07838effe994032f43d04b418ef4",
+          "src/http/connection_transport.c": "792954315d42702fd0736a964ea13c77c65cde9a4b62a8fc3e8a1c772c495b88",
+          "src/agent/discovery_mdns.c": "17393cb3b56a82e8cefc911259087725611cf3c830351ee20fb67f7e3216c9cb",
+          "tests/fake_mdns.c": "616b554941e1535fe44faf3c70f4cc062abb0f2efbb8019857d0ec5c87f597ec",
+          "tests/test_mdns_publisher.py": "c3a4927a70faeac818595bed9896d7ca7689c25ff5a9be4c00f5e6e19ad1cba1",
+          "tests/test_http_write_lifetime.c": "61b849ca40fbd0d34a45afe707beeb2714a1c3b8cf755d28905aafc11d5865fb",
+          "tests/fake_executor.c": "74c8e61edf4f5c197648118b9a94ea87160e4f336e88fc14cbff7672bee6d9cf",
+          "tests/agent/discovery_fixture.c": "b1e6bc2c92f6e486dbe97ea67a5cf1b32d2214cdf55c04cc964324c8381680b4"
+        }
+      }
+    },
+    {
+      "id": "LA10-selection-checks",
+      "status": "qualified_cpu_product",
+      "tests": [
+        "agent-discovery-selection",
+        "agent-discovery-connect",
+        "agent-discovery-connect-native",
+        "agent-discovery-connect-tmux"
+      ],
+      "readiness_and_exact_model_before_dispatch": true,
+      "credential_binding_and_no_rescan_resume": true
+    },
+    {
+      "id": "LA10-observation-slow-clients",
+      "status": "qualified_cpu_product",
+      "tests": [
+        "agent-observer-component",
+        "agent-observer-cli",
+        "agent-observer-native",
+        "agent-observer-tmux"
+      ],
+      "authenticated_committed_snapshot_and_epoch_cursor": true,
+      "uncommitted_writer_work_invisible": true,
+      "readonly_transaction_released_before_output": true,
+      "journal_mode": "DELETE, unchanged",
+      "bounded_serialized_replay_bytes": 8388608,
+      "bounded_replay_records": 4096,
+      "projection_bytes": 32768,
+      "frame_bytes": 65536,
+      "clients": 8,
+      "source_batch_records": 32,
+      "stall_ms": 5000,
+      "actual_heartbeat_ms": 15000,
+      "fixed_metadata_sqlite_and_client_memory_additional": true,
+      "oversized_payload_range_reconstruction": true,
+      "disconnect_does_not_cancel_held_run": true,
+      "tmux_detach_and_owner_crash_replacement": true,
+      "disabled_default_and_bind_refusal_before_model_requests": true,
+      "native_retirement_blocked_observation_and_actual_exit": 1,
+      "independent_rotated_bearer_and_private_header_file": true,
+      "crash_header_cleanup": "Best effort, at most 4096 directory entries scanned; no all-fault cleanup claim"
+    },
+    {
+      "id": "LA10-physical-lan",
+      "status": "open_in_LA11_G06",
+      "physical_avahi_lan_or_remote_withdrawal_qualified": false
+    }
+  ],
+  "source_sha256": {
+    "src/agent/CMakeLists.txt": "4c6ace7ef32f4d3226736a185b89576ce149c1c4ca6ef7e8451b70f6381d3e21",
+    "src/agent/discovery.c": "bde7b7062f6ba7b707a768720a5883144e7ef4e7d197d0e42ed911faafa1bca4",
+    "src/agent/discovery.h": "0aa6243884895f55380b374b8b9be9c470319f8b381736a0586b5e348fed6001",
+    "src/agent/discovery_mdns.c": "17393cb3b56a82e8cefc911259087725611cf3c830351ee20fb67f7e3216c9cb",
+    "src/agent/discovery_selection.c": "cb79a7cb57385f346b8cc3e7f9edd34e8c987d724fcfda3fef5135ef45cb1499",
+    "src/agent/main.c": "036e4b77c5e45f146dbf1132697bed97fdb37161a59c1681cdf4cd9d4a742fa0",
+    "src/agent/observation.c": "2eda37cee277189f1e73258720c716cb9d166d9c04d5d7f47f49e44d28b9c064",
+    "src/agent/observation.h": "adcaf658d70760ddd3bceb12f95c7a084e136a6a7513e8a746f03296f3c3ff98",
+    "src/agent/observer.c": "2e914dc1b2abfa7623b12653100578fdd845ca5de55662e427794078c47b8d46",
+    "src/agent/observer.h": "5619f66bcf3e61d352538ef17c41134d4a22ca8d1769ced9976ab21ccc2fbbf4",
+    "src/agent/run.h": "c343a5f91f5ac94d8e00add075caf31075e9496a68fd17d1373e58ba95d7c499",
+    "src/agent/session_cli.c": "2be3b1c1614a1dcb94adab866871aee0b63720ece56c48ad77af1441d719f7ec",
+    "src/agent/session_owner.c": "2ce912f160dd810d26dbfd3d340bd9a5d7489d138655207ea92c77e4b39e065d",
+    "tests/agent/observer_fixture.c": "51a8606db46b464e90c99320f3d81f70f45aa5d70783c067a9247bd8b5e6fb2f",
+    "tests/agent/test_discovery.c": "46e5395489307575987fde4920c8bdb240dafe6648996e6266697c07bdff929d",
+    "tests/agent/test_discovery_connect.py": "ebfc0b13354eb56f90acbde18988aac01740aa50b1f0167adb7b0b21606e5c87",
+    "tests/agent/test_discovery_selection.c": "ed060a2b38e5af0231330176549f5455ccf6a664b306782f8d17fff64d7e7611",
+    "tests/agent/test_observer.py": "38ec67ddad12d3cdcc0b2242b994dee84fe69ae5c6be031265485efdc5e8c3d2",
+    "tests/agent/test_observer_product.py": "5f3057818b1f0edddd17792ec68bbfce09709a3ad1c305ec603b1cd6d3831f2a"
+  },
+  "checks": {
+    "normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 71,
+      "receipt": "codemode-package-qualified-suites-agent-01.json"
+    },
+    "asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 71,
+      "receipt": "codemode-package-qualified-suites-agent-asan-01.json"
+    },
+    "shared-core-normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-cpu",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 87,
+      "receipt": "codemode-package-qualified-suites-agent-native-cpu-01.json"
+    },
+    "shared-core-asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 87,
+      "receipt": "codemode-package-qualified-suites-agent-native-asan-01.json"
+    }
+  },
+  "preserved_initial_failure_exits": {
+    "observer-build-agent-01": 1,
+    "observer-component-agent-01": 8,
+    "observer-product-native-02": 8
+  },
+  "installation_or_publication_performed": false,
+  "full_release_gates_complete": false,
+  "release_complete": false,
+  "prior_checks": [
+    {
+      "normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 69,
+        "receipt": "observer-qualified-suites-agent-01.json"
+      },
+      "asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 69,
+        "receipt": "observer-qualified-suites-agent-asan-01.json"
+      },
+      "shared-core-normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-cpu",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 85,
+        "receipt": "observer-qualified-suites-agent-native-cpu-01.json"
+      },
+      "shared-core-asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 85,
+        "receipt": "observer-qualified-suites-agent-native-asan-01.json"
+      }
+    },
+    {
+      "normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 70,
+        "receipt": "package-qualified-suites-agent-01.json"
+      },
+      "asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 70,
+        "receipt": "package-qualified-suites-agent-asan-01.json"
+      },
+      "shared-core-normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-cpu",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 86,
+        "receipt": "package-qualified-suites-agent-native-cpu-01.json"
+      },
+      "shared-core-asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 86,
+        "receipt": "package-qualified-suites-agent-native-asan-01.json"
+      }
+    }
+  ],
+  "revalidation_after_package_install": {
+    "changed_sources": {
+      "src/agent/CMakeLists.txt": {
+        "previous": "43a118cbb3c0881e4679479d7b48d2ff94038dbe3177c0eb1e603f45e53f3f83",
+        "current": "ffebc1687feffa76bae603ddffd3661e0db95a1949990ce4dcff714655f57272"
+      },
+      "src/agent/main.c": {
+        "previous": "ceb9de42bf28f97caa81996e874e5adf206c078b4cf19aa197c8ecfae4a10ee3",
+        "current": "036e4b77c5e45f146dbf1132697bed97fdb37161a59c1681cdf4cd9d4a742fa0"
+      }
+    },
+    "observation_discovery_sources_changed": false,
+    "current_full_suites_pass": true
+  },
+  "revalidation_after_codemode_package": {
+    "changed_sources": {
+      "src/agent/CMakeLists.txt": {
+        "previous": "ffebc1687feffa76bae603ddffd3661e0db95a1949990ce4dcff714655f57272",
+        "current": "4c6ace7ef32f4d3226736a185b89576ce149c1c4ca6ef7e8451b70f6381d3e21"
+      }
+    },
+    "full_current_suites_pass": true
+  },
+  "current_candidate_qualification": {
+    "checkpoint": "resources-checkpoint-01.json",
+    "checks": {
+      "normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 74,
+        "receipt": "resources-qualified-suites-agent-01.json"
+      },
+      "asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 74,
+        "receipt": "resources-qualified-suites-agent-asan-01.json"
+      },
+      "shared-core-normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-cpu",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 91,
+        "receipt": "resources-qualified-suites-agent-native-cpu-01.json"
+      },
+      "shared-core-asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 91,
+        "receipt": "resources-qualified-suites-agent-native-asan-01.json"
+      },
+      "shared-core-release-mdns-off": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-resource-release",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 87,
+        "receipt": "resources-qualified-suites-agent-resource-release-01.json"
+      }
+    },
+    "resource_audit": "docs/development/validation/agent-resource-qualification-audit-2026-10-25.json",
+    "package_audit": "docs/development/validation/agent-resource-package-audit-2026-10-25.json",
+    "C_context_sources_changed_and_requalified": true,
+    "source_sha256": {
+      "src/agent/agent.h": "5d41d35cf19ffab312565744c6b095b33c62f03e4729ff5cf3314790820efbbf",
+      "src/agent/artifact.c": "b952c11d56be16264b2257bda61ddd8fd81a89552fce1f3fc69af0e323c86f48",
+      "src/agent/artifact.h": "5ce7df8a1068ba4675aaa09933c37f27b5254d7ff4bc40c4060686073006fc8a",
+      "src/agent/backend_host.c": "a324358532d357f2280d722dd766bb386721c1a963eec27199f9caf918a86063",
+      "src/agent/backend_host.h": "528034e8ff235dc3483fac3257ac9eee13923b61ca96f650d731145e5c8dc181",
+      "src/agent/child.c": "8899133af9925adc9c33e78c5a2511d993129d099228251d47793ef153bf11c9",
+      "src/agent/child.h": "78cad0a0758b50d2ef7907118317599582a83e569bb5bb6941e27aba9f98fc27",
+      "src/agent/child_main.c": "1e968980abdbefbcfa57a7d25256da43564a5900ea22aa1225f0a7bed0f1838c",
+      "src/agent/codemode.c": "c3ec4b1dfe75a4fd27173b12ac35a26a62229be4b1c1ff4ab0547249fe8f8bb1",
+      "src/agent/codemode.h": "f38b5e97979907e5f384960bfe60f978bcfb3c4e2267a5d176ff36561e10a93a",
+      "src/agent/compact.c": "8e1a668fd8a5a4ecb51b416b7ad3282a2db84f806b8dd9762eafd34496ddf484",
+      "src/agent/compact.h": "9e1621ed1c9e1f6cf5ab2c2f8510c6699037282bcc582b29459cdee183c97c0d",
+      "src/agent/context.c": "22e36f6c6af086a46112829f6586d49fdd6771d914e993e16c51a54630d122a3",
+      "src/agent/context.h": "3228cfeb31f14c48e1a62cd2f51aff655f44a01bc33b8b9c024cec4517bc446b",
+      "src/agent/control.c": "e70625bac3c31fdca6213845b43965989affbcd1ac54a37406e50e6b7c58ccf5",
+      "src/agent/control.h": "9e06104733a1f6f0235236de69d2e616abc881f700a3e8981afaf8effe71ecd8",
+      "src/agent/discovery.c": "bde7b7062f6ba7b707a768720a5883144e7ef4e7d197d0e42ed911faafa1bca4",
+      "src/agent/discovery.h": "0aa6243884895f55380b374b8b9be9c470319f8b381736a0586b5e348fed6001",
+      "src/agent/discovery_mdns.c": "17393cb3b56a82e8cefc911259087725611cf3c830351ee20fb67f7e3216c9cb",
+      "src/agent/discovery_probe.c": "ea04a51555b4b4d9b20633bff19f4781f6c2b453d276d9d11be6caff6f1744b5",
+      "src/agent/discovery_selection.c": "cb79a7cb57385f346b8cc3e7f9edd34e8c987d724fcfda3fef5135ef45cb1499",
+      "src/agent/extensions.c": "86a7ba9661a5cba5e75e3bb60a9c512b0121e848a3295ba3eec4c19e611045a9",
+      "src/agent/extensions.h": "3f773be45667706f6fcb9645934f15877014c5591b8275210cdfc27b2d86cc59",
+      "src/agent/http_backend.c": "b5068d2b4111186fabc0fc63509607e9f9a980ee0ba6833d37c7da2a2ebe4359",
+      "src/agent/http_backend.h": "82b90bd3a9ae808c368d2ccfef264d22fe363172abb190f8e997a0f44e85c43a",
+      "src/agent/lifecycle.c": "1ce58504f2efbcb492a79377eb555abcdf8dc6fcab9aa8dd9cfebe02bd2c2c7d",
+      "src/agent/lifecycle.h": "c82554a4c9b22a25902f73ca05689ccada14057a230471c1e4ebe3bf894f5e06",
+      "src/agent/main.c": "036e4b77c5e45f146dbf1132697bed97fdb37161a59c1681cdf4cd9d4a742fa0",
+      "src/agent/mcp.c": "a34c38204a77cc5642a73f45b6657e3ca245620086ff9fa46978e30618c47092",
+      "src/agent/mcp.h": "d6d8b96200d4ae135c8fd49c87fe6fa36c939f9a5b2b01898be195a18f186ae2",
+      "src/agent/mcp_context.c": "dab61e6e69212d633c3cdc1e90520864d0191c247762def4810e6c391087c29c",
+      "src/agent/mcp_context.h": "eeb78dfcd711ea9b50253cd804be29d4a98575ca19ff4027b9b61fef677455c3",
+      "src/agent/mcp_data.c": "a6c7f12bbc735f8048a73f1717b84eb614a2f5bc9a7ea3f97cfc0c26ee87087f",
+      "src/agent/mcp_data.h": "8d24438e73a26d6d6b6f79c8b0538a46d1067433f790d38d40ff5744f5a2df0a",
+      "src/agent/mcp_headers.c": "664711b37b706edef4dde4df4eca1cfcf3e5e72102c266db16997497a0e6a69b",
+      "src/agent/mcp_headers.h": "17492eb17f0361b106fa2eeb16fb065b7d0b57315e16887c8abe9ffbfc3aa6ab",
+      "src/agent/mcp_http.c": "a7be6e79fcf75b7dd4ee173ea08fc8fd44c491ad799cf3a466bd0d216602cfe4",
+      "src/agent/mcp_internal.h": "4f23ae4df97e5b859f429e5022b689ba86b1478cbeca27da1c8f66f757d8dc64",
+      "src/agent/mcp_registry.c": "bb709a0c9748aae6af02aaaa913783eb3a09b44625dafa571b374f36cc4ec979",
+      "src/agent/mcp_registry.h": "ce3b1047f163fb15bdde2e7e16bfc83e426ff57edd145049f31e0201dda6ccbf",
+      "src/agent/mcp_stdio.c": "39c4b32410f0980da095def6cea1c60ec6a3380d38423880786fdfe8e16ae869",
+      "src/agent/mcp_subscription.c": "3b6f7027a9eaf8d3e0640ecf7fe6e5ec8860d5a88e667db33a1548c2ff65a462",
+      "src/agent/mcp_subscription.h": "0a18685e9a9e4836873295a5c2f7d017f46ba1440dc28f068478c55feb2c5a80",
+      "src/agent/native_backend.c": "8edffa5e10890b41b6a249348d1d4e5c077dfaf5c7edea1defeafc9ddc8adc62",
+      "src/agent/native_backend.h": "472e8a7071f1a6641044d303198e99fda9c5c79010dc75a2261aaf80a5f1418c",
+      "src/agent/observation.c": "2eda37cee277189f1e73258720c716cb9d166d9c04d5d7f47f49e44d28b9c064",
+      "src/agent/observation.h": "adcaf658d70760ddd3bceb12f95c7a084e136a6a7513e8a746f03296f3c3ff98",
+      "src/agent/observer.c": "2e914dc1b2abfa7623b12653100578fdd845ca5de55662e427794078c47b8d46",
+      "src/agent/observer.h": "5619f66bcf3e61d352538ef17c41134d4a22ca8d1769ced9976ab21ccc2fbbf4",
+      "src/agent/process.c": "f4d27bdbb92120d81034cb06b6687e62088e3d633be6f81fb3103ac30f8a6471",
+      "src/agent/process.h": "1eb6333b0c5a78dd443a2b1a1c1949aa494122622786b242d4e8ded686fd8f8b",
+      "src/agent/quota.c": "5a96d4a46f5df50573c2ffe54420b6571deb23a2bf8cefcff4ce08d7b5e089b7",
+      "src/agent/quota.h": "aee162bc8e5171807ec7977c2960ebfbfd07e6a753b0bfcdee5a3228e4983a56",
+      "src/agent/reconcile.c": "8cb1011501c0ac61ec517491d763cf15e1bf0c603822a12ce0421e3961dca8c1",
+      "src/agent/reconcile.h": "b7bdebccbbd535bb7f74b1571da4355e36d8ecc24dc22b59aa940e0aa510807d",
+      "src/agent/registry.c": "81f45c0722cb77423f74089b2c34d0b5d9115d6a53589c704a1fd634743a2f09",
+      "src/agent/registry.h": "df4151616234733600c0ecc9dc8c72d733b2af1ec069b28349423ac56820eff3",
+      "src/agent/run.c": "9e8d487a106c621739b7dadd4969818a764c4d46a430da9dfad7a8bd0f66d817",
+      "src/agent/run.h": "c343a5f91f5ac94d8e00add075caf31075e9496a68fd17d1373e58ba95d7c499",
+      "src/agent/runner.c": "0ee5c583351222188abb505de78ea033f4ba547b8ad1bf03089270fb6e51bd26",
+      "src/agent/runner.h": "a40d64c0d6b7ecd469f2dc920a0ae41f6427433b0767c9a9028c46cc23c26611",
+      "src/agent/schema.c": "de5b1d8e717c23576ee14959692d0241c4d24d60319b597c216a6607f808fee2",
+      "src/agent/schema.h": "9dde95ec4e19bb7dbc91deacc70cd5308f23ac1d46eca4998e2fc1ea884faaa0",
+      "src/agent/session.h": "c20af69124b29f889e899edd9b226ce18d9a82c55ba204e461389916a970a158",
+      "src/agent/session_cli.c": "2be3b1c1614a1dcb94adab866871aee0b63720ece56c48ad77af1441d719f7ec",
+      "src/agent/session_owner.c": "2ce912f160dd810d26dbfd3d340bd9a5d7489d138655207ea92c77e4b39e065d",
+      "src/agent/storage.c": "df214fe02b9c60ca19a4b150a944907b18b0f631ece113a547180e0fe5ce2ed5",
+      "src/agent/storage.h": "9031ad44a469c140c1d43ca32380b10e73b513dbad16e32c6ee276a150404cb4",
+      "src/agent/store.c": "b2bf0c9689417874708f3800ca2a7e99bb059252704bcb7c4a6f4ded8ed1e81c",
+      "src/agent/store.h": "444d7b346822ef70167bcb851daef43641d39a509ccd0d15b4ff134f9901ae96",
+      "src/agent/tmux.c": "29c7db8e8289e5c83f2a49285314c83472e2dcefd3701c9db3bd132c4c4306bc",
+      "src/agent/tmux.h": "2139f48ee6e7f8832a8e88bb51a95d9f83ab5736c4fd7b22eb6b6ee45f557e67",
+      "src/agent/tools.c": "c786169586adae80bd6f62d8ccce003d0130b58fe2531f10e6ef23367e8a7005",
+      "src/agent/tools.h": "c84e071ac906c5045486ee2e628e6f066682e8b480fb30798ff15f6e6d7ee2b0",
+      "src/agent/util.c": "d114818b633b83237ef9b24f70c04d01fea0a7e8a7a667bec6dffec1e91d8a95"
+    }
+  }
+}

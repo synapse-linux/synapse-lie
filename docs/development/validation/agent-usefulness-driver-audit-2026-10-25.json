@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "date": "2026-10-25T05:31:59.688345+00:00",
+  "classification": "progress",
+  "scope": "G09 driver qualification only; eight synthetic model-controlled C/QuickJS tasks across normal and Clang sanitizer, not original-weight evidence",
+  "tool": "tools/agent-usefulness-qualification.py",
+  "test": "tests/agent/test_usefulness_qualification.py",
+  "fixtures": "tests/agent/usefulness_cases.json",
+  "source_manifest": "gpu-source-r1/CURRENT-SOURCE-r14.json",
+  "source_digest": "0d2733cb457492a26ced6ef80ac91f42999871a1e418a7441e9eddaaad8cba5d",
+  "source_sha256": {
+    "tools/agent-usefulness-qualification.py": "636e97a2a2d34f335485db0bd2f663d5f3f046c38ea1a35cdd4102f33ffe89c4",
+    "tests/agent/test_usefulness_qualification.py": "1cd4bbcb3e47b647a2960841ffecf447a83cac82b0daa6adeec67846ba773fc5",
+    "tests/agent/usefulness_cases.json": "52b99de7b4f472e363ea050ae81ba4721440d2ec4e21554a92fc4e5948feaf49"
+  },
+  "production_C_and_compiled_inputs_unchanged_from_r9": 2727,
+  "production_qualification_inherited": "docs/development/validation/agent-target161-current-cpu-audit-2026-10-25.json",
+  "checks": {
+    "release": {
+      "task_cases": 4,
+      "binary_sha256": "9b794a97a885c25ef7fba1044cf3593797212e285758f9cbb603cfa5b6d50270",
+      "actual_C_tools_compiler_and_independent_test": true,
+      "actual_QuickJS_nested_C_tools": true,
+      "metrics_plumbing_complete": true,
+      "synthetic_request_count": 15,
+      "negative_false_completion_rejected": true,
+      "no_retries": true,
+      "pure_model_compute_ms": null,
+      "transport_only_ms": null,
+      "original_weight_task_scope_complete": false
+    },
+    "asan": {
+      "task_cases": 4,
+      "binary_sha256": "b4223064843eb62a574068f75241652668e620ffc128795425781028dc4df4ff",
+      "actual_C_tools_compiler_and_independent_test": true,
+      "actual_QuickJS_nested_C_tools": true,
+      "metrics_plumbing_complete": true,
+      "synthetic_request_count": 15,
+      "negative_false_completion_rejected": true,
+      "no_retries": true,
+      "pure_model_compute_ms": null,
+      "transport_only_ms": null,
+      "original_weight_task_scope_complete": false
+    }
+  },
+  "driver_controls": {
+    "same_two_C17_tasks_each_strategy": true,
+    "order_alternates_by_case_and_trial": true,
+    "original_source_test_fails_expected_patch_test_passes": true,
+    "actual_original_read_SHA_precondition_patch_compiler_and_test_effects_required": true,
+    "immutable_test_and_project_guidance_checked": true,
+    "independent_verifier_after_model_run": true,
+    "evidence_overwrite_refused": true,
+    "failed_case_stops_suite_without_replay": true,
+    "negative_tokens_refused_missing_counts_unknown": true,
+    "bounded_JSON_and_non_ELF_agent_refusal_before_hash": true,
+    "native_memory_guard_tested_with_fixture_values": true,
+    "live_native_memory_guard_exercised": false,
+    "expired_admission_refused_before_model_request": true,
+    "launcher_missing_and_old60minute_receipts_refused_without_network": true
+  },
+  "measurement_contract": {
+    "model_request_count": "Actual run.finished.model_requests correlated with backend.closed spans and usage events",
+    "tokens": "Provider observations; synthetic fixtures remain explicitly synthetic; missing fields are not zero; reasoning/cache counts not added twice",
+    "backend_path": "Monotonic stream receipt interval context.budget to backend.closed; includes transport/protocol/journalling",
+    "root_tool_path": "Monotonic receipt tool.started to tool.finished; nested codemode work is not added again",
+    "other_wall": "Remaining process wall includes startup/context/journal/shutdown; not pure C overhead",
+    "nested_timing": "Raw journal events retained with their own at_ms clock; not mixed into monotonic totals",
+    "pure_model_compute_ms": null,
+    "transport_only_ms": null,
+    "synthetic_counts_are_not_a_savings_comparison": true,
+    "numerical_PP_TG_or_broad_coding_quality_claim": false
+  },
+  "failures_and_exclusions": {
+    "r1": "Peer failed before a response; no peer audit was retained in that first driver version. Actual failure trace retained.",
+    "r2": "Peer selected scoped project guidance instead of the task; regex match returned None. Fixture corrected.",
+    "r4": "Declared r13 metadata but staging had failed; actual runner hash was the prior source. Excluded from final qualification despite exit0.",
+    "r3_and_r5": "Valid earlier driver versions; final qualification uses only r6 and its preflight source checks."
+  },
+  "failed_staging_and_receipts_preserved": [
+    "target-161-usefulness-driver-check-01.json",
+    "target-161-usefulness-driver-check-02.json",
+    "target-161-usefulness-bounded-stage-01.json",
+    "target-161-usefulness-driver-check-04.json"
+  ],
+  "qualifying_receipt": "evidence/agent-release-20261024/target-161-usefulness-driver-check-06.json",
+  "launch_guard_receipt": "evidence/agent-release-20261024/target-161-followup-launch-guard-check-01.json",
+  "archive": {
+    "local_path": "evidence/agent-release-20261024/target-161-usefulness-driver-evidence.tar.gz",
+    "archive": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/usefulness-driver-evidence.tar.gz",
+    "archive_sha256": "b1cd42b21f51b579a98f978ef4ea9dd1d479c5bc2dee4ca7b8dd8e92ce7b5474",
+    "archive_bytes": 1061191,
+    "archive_files": 562
+  },
+  "prepared_original_weight_followup": {
+    "plan": "docs/development/validation/agent-target161-gpu-followup-plan-2026-10-25.json",
+    "source_digest": "0d2733cb457492a26ced6ef80ac91f42999871a1e418a7441e9eddaaad8cba5d",
+    "maximum_seconds": 900,
+    "case_matrix": {
+      "tool": "tools/agent-usefulness-qualification.py",
+      "fixtures": "tests/agent/usefulness_cases.json",
+      "cases": [
+        "clamp-lower-bound",
+        "sum-final-element"
+      ],
+      "arms": [
+        "individual",
+        "codemode"
+      ],
+      "backends": [
+        "native",
+        "http"
+      ],
+      "real_model_cases": 8,
+      "CPU_driver_test_only_until_authorized": true,
+      "pure_model_compute_or_transport_time_isolated": false
+    },
+    "launch_approved": false,
+    "launcher_started": false,
+    "source_dependent_production_GPU_build_done": false,
+    "system_installation": false
+  },
+  "cleanup": {
+    "service": "MainPID=426374\nActiveState=active\nSubState=running\n",
+    "owned_test_containers": [],
+    "future_GPU_directory_exists": false
+  },
+  "remaining_gates": [
+    "G02",
+    "G06",
+    "G07",
+    "G08",
+    "G09"
+  ],
+  "G09_real_model_qualification_complete": false,
+  "release_complete": false
+}

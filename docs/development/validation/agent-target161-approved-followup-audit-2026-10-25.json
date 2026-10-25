@@ -1,0 +1,1187 @@
+{
+  "schema": 1,
+  "date": "2026-10-25T11:43:03.835751+00:00",
+  "classification": "progress",
+  "source_manifest": "CURRENT-SOURCE-r15.json",
+  "source_digest": "fd5b6901f90b297450dfc98c0d23068205b930d3c00a18e7ee11e541ab2bf216",
+  "changed_since_previous_qualified_inventory": [
+    "tools/agent-usefulness-qualification.py"
+  ],
+  "production_C_or_numerical_provider_changed": false,
+  "authorization": {
+    "owner_reply": "autorizzazioni approvate",
+    "GPU_maximum_seconds": 900,
+    "absolute_GPU_deadline_UTC": "2026-10-25T11:28:28.961175Z",
+    "last_GPU_work_and_service_restoration_UTC": "2026-10-25T11:23:49.269505+00:00",
+    "grant_closed_and_expired": true,
+    "SDK_export_scope": {
+      "files": 28,
+      "bytes": 113062,
+      "pin": "40b26675136eaea382c990edda7616b7bea33a63",
+      "completed": true,
+      "Git_history_or_credentials": false
+    }
+  },
+  "GPU": {
+    "attempts": 3,
+    "qualified_complete_task_cases": 0,
+    "release_complete": false,
+    "real_original_weight_requests": true,
+    "CPU_model_forward": false,
+    "live_native_RAM_GTT_guard_exercised": true,
+    "build_incremental_C_only": true,
+    "numerical_archives_unchanged": true,
+    "model_stat_witnesses_unchanged": true,
+    "model_hash_or_conversion": false,
+    "attempts_detail": [
+      {
+        "root": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/gpu-followup-15m-r1",
+        "state": "FAILED",
+        "exit_code": 1,
+        "error": "RuntimeError('native child failed 1')",
+        "source_manifest_sha256": "61ad47b8352802893827a5dda46af5c9c67d908393bb36c2b1bc97e66922ceec",
+        "original_window_started_at": "2026-10-25T11:13:28.961155+00:00",
+        "absolute_deadline_epoch": 1792927708.9611747,
+        "ended_at": "2026-10-25T11:14:49.581831+00:00",
+        "elapsed_from_original_start_s": 80.62068660098885,
+        "service_before": {
+          "MainPID": "426374",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "service_after": {
+          "MainPID": "467023",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "model_stat_unchanged": true,
+        "cleanup_failures": [],
+        "cases": [
+          {
+            "backend": "native",
+            "case": "clamp-lower-bound",
+            "arm": "individual",
+            "passed": false,
+            "error": "Owned agent task deadline",
+            "finished": null,
+            "timing": null,
+            "tokens": null,
+            "tools": [
+              "list_files",
+              "read_file",
+              "read_file",
+              "apply_patch",
+              "read_file",
+              "run_command"
+            ],
+            "observed_events": [
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 58,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 1654,
+                  "completion_tokens": 69,
+                  "reasoning_tokens": 44,
+                  "cached_tokens": 0,
+                  "live_cached_tokens": 0,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 61,
+                "type": "tool.started",
+                "data": {
+                  "name": "list_files",
+                  "arguments": {
+                    "path": "."
+                  },
+                  "call_id": "call-lie-f4252ccd9739b0b71ce5d1d3dbbb4bc9-1-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 63,
+                "type": "tool.finished",
+                "data": {
+                  "entries": [
+                    "clamp.c",
+                    "AGENTS.md",
+                    "check.c"
+                  ],
+                  "truncated": false
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 93,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 1757,
+                  "completion_tokens": 46,
+                  "reasoning_tokens": 20,
+                  "cached_tokens": 1723,
+                  "live_cached_tokens": 1723,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 96,
+                "type": "tool.started",
+                "data": {
+                  "name": "read_file",
+                  "arguments": {
+                    "path": "clamp.c"
+                  },
+                  "call_id": "call-lie-f4252ccd9739b0b71ce5d1d3dbbb4bc9-2-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 98,
+                "type": "tool.finished",
+                "data": {
+                  "path": "clamp.c",
+                  "content": "// SPDX-License-Identifier: MIT\nint clamp(int value, int lower, int upper) {\n    if (value < lower) return upper;\n    if (value > upper) return upper;\n    return value;\n}\n",
+                  "sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 157,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 1938,
+                  "completion_tokens": 75,
+                  "reasoning_tokens": 49,
+                  "cached_tokens": 1803,
+                  "live_cached_tokens": 1803,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 160,
+                "type": "tool.started",
+                "data": {
+                  "name": "read_file",
+                  "arguments": {
+                    "path": "check.c"
+                  },
+                  "call_id": "call-lie-f4252ccd9739b0b71ce5d1d3dbbb4bc9-3-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 162,
+                "type": "tool.finished",
+                "data": {
+                  "path": "check.c",
+                  "content": "// SPDX-License-Identifier: MIT\nint clamp(int, int, int);\nint main(void) {\n    return clamp(-4, -2, 3) == -2 && clamp(0, -2, 3) == 0 &&\n           clamp(9, -2, 3) == 3 && clamp(2, 2, 2) == 2 ? 0 : 1;\n}\n",
+                  "sha256": "1104cb26e2020f6d0f153d1a0e0c8d2958336e07165792dff7fc2bba467164ff"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 285,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2194,
+                  "completion_tokens": 172,
+                  "reasoning_tokens": 32,
+                  "cached_tokens": 2013,
+                  "live_cached_tokens": 2013,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 288,
+                "type": "tool.started",
+                "data": {
+                  "name": "apply_patch",
+                  "arguments": {
+                    "path": "clamp.c",
+                    "expected_sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e",
+                    "old_text": "    if (value < lower) return upper;",
+                    "new_text": "    if (value < lower) return lower;"
+                  },
+                  "call_id": "call-lie-f4252ccd9739b0b71ce5d1d3dbbb4bc9-4-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 290,
+                "type": "tool.finished",
+                "data": {
+                  "path": "clamp.c",
+                  "sha256": "251df77539fe92d95cc0ccc181bdac62d94bd71919400d23d909158375039968",
+                  "bytes": 171
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 314,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2456,
+                  "completion_tokens": 40,
+                  "reasoning_tokens": 14,
+                  "cached_tokens": 2366,
+                  "live_cached_tokens": 2366,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 317,
+                "type": "tool.started",
+                "data": {
+                  "name": "read_file",
+                  "arguments": {
+                    "path": "clamp.c"
+                  },
+                  "call_id": "call-lie-f4252ccd9739b0b71ce5d1d3dbbb4bc9-5-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 319,
+                "type": "tool.finished",
+                "data": {
+                  "path": "clamp.c",
+                  "content": "// SPDX-License-Identifier: MIT\nint clamp(int value, int lower, int upper) {\n    if (value < lower) return lower;\n    if (value > upper) return upper;\n    return value;\n}\n",
+                  "sha256": "251df77539fe92d95cc0ccc181bdac62d94bd71919400d23d909158375039968"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 378,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2632,
+                  "completion_tokens": 89,
+                  "reasoning_tokens": 8,
+                  "cached_tokens": 2496,
+                  "live_cached_tokens": 2496,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 381,
+                "type": "tool.started",
+                "data": {
+                  "name": "run_command",
+                  "arguments": {
+                    "argv": [
+                      "/usr/bin/cc",
+                      "-std=c17",
+                      "-Wall",
+                      "-Wextra",
+                      "-Werror",
+                      "clamp.c",
+                      "check.c",
+                      "-o",
+                      "fixture-check"
+                    ],
+                    "timeout_ms": 10000
+                  },
+                  "call_id": "call-lie-f4252ccd9739b0b71ce5d1d3dbbb4bc9-6-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "e82dfcf20022d3709e1bda9bf5266c72",
+                "run": "8e25e97ce41a8256c6a60fe01b7b3756",
+                "sequence": 383,
+                "type": "tool.finished",
+                "data": {
+                  "output": "",
+                  "encoding": "utf8",
+                  "exit_code": 0,
+                  "truncated": false,
+                  "timed_out": false,
+                  "cancelled": false
+                }
+              }
+            ],
+            "usage_complete_for_task": false,
+            "agent_exit_code": null,
+            "native_memory_guard_exercised": true
+          }
+        ]
+      },
+      {
+        "root": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/gpu-followup-15m-r2",
+        "state": "FAILED",
+        "exit_code": 1,
+        "error": "RuntimeError('native child failed 1')",
+        "source_manifest_sha256": "61ad47b8352802893827a5dda46af5c9c67d908393bb36c2b1bc97e66922ceec",
+        "original_window_started_at": "2026-10-25T11:13:28.961155+00:00",
+        "absolute_deadline_epoch": 1792927708.9611747,
+        "ended_at": "2026-10-25T11:18:48.316469+00:00",
+        "elapsed_from_original_start_s": 319.35529612495156,
+        "service_before": {
+          "MainPID": "467023",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "service_after": {
+          "MainPID": "468398",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "model_stat_unchanged": true,
+        "cleanup_failures": [],
+        "cases": [
+          {
+            "backend": "native",
+            "case": "clamp-lower-bound",
+            "arm": "individual",
+            "passed": false,
+            "error": "Agent did not finish the controlled task",
+            "finished": [
+              {
+                "status": "failed",
+                "token_reservations": 43614,
+                "model_requests": 8,
+                "exit_code": 1,
+                "message": "Model request budget exhausted"
+              }
+            ],
+            "timing": {
+              "process_wall_ms": 98204.116655,
+              "backend_path_observed_ms": 97392.613239,
+              "root_tool_path_observed_ms": 148.85655699999998,
+              "other_observed_wall_ms": 662.6468590000069,
+              "backend_spans": 8,
+              "root_tool_spans": 8,
+              "complete": true,
+              "pure_model_compute_ms": null,
+              "transport_only_ms": null,
+              "definition": "Monotonic stream observation: context.budget to backend.closed; tool.started to tool.finished. Backend includes transport/protocol/journal work. Root codemode includes nested tools and runner overhead; nested spans are never added again. Other wall includes startup, context work, journalling and shutdown."
+            },
+            "tokens": {
+              "prompt_tokens": 18269,
+              "completion_tokens": 612,
+              "reasoning_tokens": 225,
+              "cached_tokens": 15951,
+              "prompt_plus_completion": 18881,
+              "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+            },
+            "tools": [
+              "list_files",
+              "read_file",
+              "read_file",
+              "apply_patch",
+              "read_file",
+              "run_command",
+              "run_command",
+              "git_status"
+            ],
+            "observed_events": [
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 58,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 1654,
+                  "completion_tokens": 69,
+                  "reasoning_tokens": 44,
+                  "cached_tokens": 0,
+                  "live_cached_tokens": 0,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 61,
+                "type": "tool.started",
+                "data": {
+                  "name": "list_files",
+                  "arguments": {
+                    "path": "."
+                  },
+                  "call_id": "call-lie-f0b1ed50c2159c637feb0b068e90341f-1-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 63,
+                "type": "tool.finished",
+                "data": {
+                  "entries": [
+                    "clamp.c",
+                    "AGENTS.md",
+                    "check.c"
+                  ],
+                  "truncated": false
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 93,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 1757,
+                  "completion_tokens": 46,
+                  "reasoning_tokens": 20,
+                  "cached_tokens": 1723,
+                  "live_cached_tokens": 1723,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 96,
+                "type": "tool.started",
+                "data": {
+                  "name": "read_file",
+                  "arguments": {
+                    "path": "clamp.c"
+                  },
+                  "call_id": "call-lie-f0b1ed50c2159c637feb0b068e90341f-2-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 98,
+                "type": "tool.finished",
+                "data": {
+                  "path": "clamp.c",
+                  "content": "// SPDX-License-Identifier: MIT\nint clamp(int value, int lower, int upper) {\n    if (value < lower) return upper;\n    if (value > upper) return upper;\n    return value;\n}\n",
+                  "sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 157,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 1938,
+                  "completion_tokens": 75,
+                  "reasoning_tokens": 49,
+                  "cached_tokens": 1803,
+                  "live_cached_tokens": 1803,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 160,
+                "type": "tool.started",
+                "data": {
+                  "name": "read_file",
+                  "arguments": {
+                    "path": "check.c"
+                  },
+                  "call_id": "call-lie-f0b1ed50c2159c637feb0b068e90341f-3-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 162,
+                "type": "tool.finished",
+                "data": {
+                  "path": "check.c",
+                  "content": "// SPDX-License-Identifier: MIT\nint clamp(int, int, int);\nint main(void) {\n    return clamp(-4, -2, 3) == -2 && clamp(0, -2, 3) == 0 &&\n           clamp(9, -2, 3) == 3 && clamp(2, 2, 2) == 2 ? 0 : 1;\n}\n",
+                  "sha256": "1104cb26e2020f6d0f153d1a0e0c8d2958336e07165792dff7fc2bba467164ff"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 285,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2194,
+                  "completion_tokens": 172,
+                  "reasoning_tokens": 32,
+                  "cached_tokens": 2013,
+                  "live_cached_tokens": 2013,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 288,
+                "type": "tool.started",
+                "data": {
+                  "name": "apply_patch",
+                  "arguments": {
+                    "path": "clamp.c",
+                    "expected_sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e",
+                    "old_text": "    if (value < lower) return upper;",
+                    "new_text": "    if (value < lower) return lower;"
+                  },
+                  "call_id": "call-lie-f0b1ed50c2159c637feb0b068e90341f-4-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 290,
+                "type": "tool.finished",
+                "data": {
+                  "path": "clamp.c",
+                  "sha256": "251df77539fe92d95cc0ccc181bdac62d94bd71919400d23d909158375039968",
+                  "bytes": 171
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 314,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2456,
+                  "completion_tokens": 40,
+                  "reasoning_tokens": 14,
+                  "cached_tokens": 2366,
+                  "live_cached_tokens": 2366,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 317,
+                "type": "tool.started",
+                "data": {
+                  "name": "read_file",
+                  "arguments": {
+                    "path": "clamp.c"
+                  },
+                  "call_id": "call-lie-f0b1ed50c2159c637feb0b068e90341f-5-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 319,
+                "type": "tool.finished",
+                "data": {
+                  "path": "clamp.c",
+                  "content": "// SPDX-License-Identifier: MIT\nint clamp(int value, int lower, int upper) {\n    if (value < lower) return lower;\n    if (value > upper) return upper;\n    return value;\n}\n",
+                  "sha256": "251df77539fe92d95cc0ccc181bdac62d94bd71919400d23d909158375039968"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 378,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2632,
+                  "completion_tokens": 89,
+                  "reasoning_tokens": 8,
+                  "cached_tokens": 2496,
+                  "live_cached_tokens": 2496,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 381,
+                "type": "tool.started",
+                "data": {
+                  "name": "run_command",
+                  "arguments": {
+                    "argv": [
+                      "/usr/bin/cc",
+                      "-std=c17",
+                      "-Wall",
+                      "-Wextra",
+                      "-Werror",
+                      "clamp.c",
+                      "check.c",
+                      "-o",
+                      "fixture-check"
+                    ],
+                    "timeout_ms": 10000
+                  },
+                  "call_id": "call-lie-f0b1ed50c2159c637feb0b068e90341f-6-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 383,
+                "type": "tool.finished",
+                "data": {
+                  "output": "",
+                  "encoding": "utf8",
+                  "exit_code": 0,
+                  "truncated": false,
+                  "timed_out": false,
+                  "cancelled": false
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 417,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2765,
+                  "completion_tokens": 64,
+                  "reasoning_tokens": 16,
+                  "cached_tokens": 2721,
+                  "live_cached_tokens": 2721,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 420,
+                "type": "tool.started",
+                "data": {
+                  "name": "run_command",
+                  "arguments": {
+                    "argv": [
+                      "./fixture-check"
+                    ],
+                    "timeout_ms": 10000
+                  },
+                  "call_id": "call-lie-f0b1ed50c2159c637feb0b068e90341f-7-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 422,
+                "type": "tool.finished",
+                "data": {
+                  "output": "",
+                  "encoding": "utf8",
+                  "exit_code": 0,
+                  "truncated": false,
+                  "timed_out": false,
+                  "cancelled": false
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 470,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2873,
+                  "completion_tokens": 57,
+                  "reasoning_tokens": 42,
+                  "cached_tokens": 2829,
+                  "live_cached_tokens": 2829,
+                  "ssd_cached_tokens": 0,
+                  "count_provenance": "lie_core_observation",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 473,
+                "type": "tool.started",
+                "data": {
+                  "name": "git_status",
+                  "arguments": {},
+                  "call_id": "call-lie-f0b1ed50c2159c637feb0b068e90341f-8-0",
+                  "instructions_sha256": "f96d922006d92b81867c3089eddb7ff5532bad431559883565feb0d40675868e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 475,
+                "type": "tool.finished",
+                "data": {
+                  "output": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n",
+                  "encoding": "utf8",
+                  "exit_code": 128,
+                  "truncated": false,
+                  "timed_out": false,
+                  "cancelled": false
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": "8ecf4cc1f342fb735444487c25988c9c",
+                "sequence": 476,
+                "type": "run.finished",
+                "data": {
+                  "status": "failed",
+                  "token_reservations": 43614,
+                  "model_requests": 8,
+                  "exit_code": 1,
+                  "message": "Model request budget exhausted"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": null,
+                "sequence": 478,
+                "type": "native.retirement",
+                "data": {
+                  "synthetic": false,
+                  "lease_held": true,
+                  "operations": 8,
+                  "state": "stopping",
+                  "retirement_blocked": false,
+                  "retained_sequences": 0,
+                  "model_retained": false,
+                  "model_retired": false
+                }
+              },
+              {
+                "schema": 1,
+                "session": "5211ec138077f1d3181b1b36639de72a",
+                "run": null,
+                "sequence": 479,
+                "type": "native.retirement",
+                "data": {
+                  "synthetic": false,
+                  "lease_held": false,
+                  "operations": 8,
+                  "state": "stopped",
+                  "retirement_blocked": false,
+                  "retained_sequences": 0,
+                  "model_retained": false,
+                  "model_retired": true,
+                  "process_exit_code": 1
+                }
+              }
+            ],
+            "usage_complete_for_task": true,
+            "agent_exit_code": 1,
+            "native_memory_guard_exercised": true
+          }
+        ]
+      },
+      {
+        "root": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/gpu-followup-15m-r3",
+        "state": "FAILED",
+        "exit_code": 1,
+        "error": "RuntimeError('http child failed 1')",
+        "source_manifest_sha256": "3180d4237987d092cd9a5c5a0b15c14b2c9576ffcdc3de1f1b8fc5d0a8dfec89",
+        "original_window_started_at": "2026-10-25T11:13:28.961155+00:00",
+        "absolute_deadline_epoch": 1792927708.9611747,
+        "ended_at": "2026-10-25T11:23:49.269505+00:00",
+        "elapsed_from_original_start_s": 620.3083307732304,
+        "service_before": {
+          "MainPID": "468398",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "service_after": {
+          "MainPID": "470746",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "model_stat_unchanged": true,
+        "cleanup_failures": [],
+        "cases": [
+          {
+            "backend": "http",
+            "case": "clamp-lower-bound",
+            "arm": "individual",
+            "passed": false,
+            "error": "Owned agent task deadline",
+            "finished": null,
+            "timing": null,
+            "tokens": null,
+            "tools": [
+              "read_file",
+              "apply_patch",
+              "run_command"
+            ],
+            "observed_events": [
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 28,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 1710,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 13
+                  },
+                  "completion_tokens": 39,
+                  "total_tokens": 1749,
+                  "count_provenance": "remote_provider_report",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 31,
+                "type": "tool.started",
+                "data": {
+                  "name": "read_file",
+                  "arguments": {
+                    "path": "clamp.c"
+                  },
+                  "call_id": "call-lie-baf4cffde09c3c80e17e205e83e067c2-1-0",
+                  "instructions_sha256": "e654d5f647e34bfbf22bed945991b93803af0042309f31a4b22a99483fea14b8"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 33,
+                "type": "tool.finished",
+                "data": {
+                  "path": "clamp.c",
+                  "content": "// SPDX-License-Identifier: MIT\nint clamp(int value, int lower, int upper) {\n    if (value < lower) return upper;\n    if (value > upper) return upper;\n    return value;\n}\n",
+                  "sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 141,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 1884,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 17
+                  },
+                  "completion_tokens": 157,
+                  "total_tokens": 2041,
+                  "count_provenance": "remote_provider_report",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 144,
+                "type": "tool.started",
+                "data": {
+                  "name": "apply_patch",
+                  "arguments": {
+                    "path": "clamp.c",
+                    "expected_sha256": "cb9c8e6d04c45f740188fc0f2453f7dd8f1ebf2bb63ed7f49138bbc117bbd40e",
+                    "old_text": "    if (value < lower) return upper;",
+                    "new_text": "    if (value < lower) return lower;"
+                  },
+                  "call_id": "call-lie-baf4cffde09c3c80e17e205e83e067c2-2-0",
+                  "instructions_sha256": "e654d5f647e34bfbf22bed945991b93803af0042309f31a4b22a99483fea14b8"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 146,
+                "type": "tool.finished",
+                "data": {
+                  "path": "clamp.c",
+                  "sha256": "251df77539fe92d95cc0ccc181bdac62d94bd71919400d23d909158375039968",
+                  "bytes": 171
+                }
+              },
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 888,
+                "type": "usage.observed",
+                "data": {
+                  "prompt_tokens": 2131,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 691
+                  },
+                  "completion_tokens": 772,
+                  "total_tokens": 2903,
+                  "count_provenance": "remote_provider_report",
+                  "purpose": "agent"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 891,
+                "type": "tool.started",
+                "data": {
+                  "name": "run_command",
+                  "arguments": {
+                    "argv": [
+                      "/usr/bin/cc",
+                      "-std=c17",
+                      "-Wall",
+                      "-Wextra",
+                      "-Werror",
+                      "clamp.c",
+                      "check.c",
+                      "-o",
+                      "fixture-check"
+                    ],
+                    "timeout_ms": 10000
+                  },
+                  "call_id": "call-lie-baf4cffde09c3c80e17e205e83e067c2-3-0",
+                  "instructions_sha256": "e654d5f647e34bfbf22bed945991b93803af0042309f31a4b22a99483fea14b8"
+                }
+              },
+              {
+                "schema": 1,
+                "session": "943294d6821cc28cd3acec64ce79cf1e",
+                "run": "9000738ed3f3609b662dba565d35a6e4",
+                "sequence": 893,
+                "type": "tool.finished",
+                "data": {
+                  "output": "",
+                  "encoding": "utf8",
+                  "exit_code": 0,
+                  "truncated": false,
+                  "timed_out": false,
+                  "cancelled": false
+                }
+              }
+            ],
+            "usage_complete_for_task": false,
+            "agent_exit_code": null,
+            "native_memory_guard_exercised": false
+          }
+        ]
+      }
+    ],
+    "native_partial_result": "Actual original read, SHA-preconditioned expected patch, compiler0 and test0; extra reads/Git consume eight-request budget, final response absent. Whole task fails.",
+    "HTTP_partial_result": "Directed prompt reads, patches and compiles0;120second deadline interrupts test call arguments. Test/final response not qualified.",
+    "native_failed_case_metrics": {
+      "process_wall_ms": 98204.116655,
+      "backend_path_observed_ms": 97392.613239,
+      "root_tool_path_observed_ms": 148.85655699999998,
+      "other_observed_wall_ms": 662.6468590000069,
+      "model_requests": 8,
+      "tokens": {
+        "prompt_tokens": 18269,
+        "completion_tokens": 612,
+        "reasoning_tokens": 225,
+        "cached_tokens": 15951,
+        "prompt_plus_completion": 18881,
+        "definition": "Reasoning/cache counts are reported separately, never added again to prompt/completion counts."
+      },
+      "successful_task_or_codemode_savings_claim": false,
+      "pure_model_compute_ms": null,
+      "transport_only_ms": null
+    },
+    "prompt_correction": {
+      "description": "Direct the fixture to read/patch/compile/test/final only; unchanged eight-request cap, oracle and effect requirements",
+      "qualified_CPU_cases_normal": 4,
+      "qualified_CPU_cases_Clang_ASan_UBSan_leaks": 4,
+      "receipt": "evidence/agent-release-20261024/target-161-usefulness-prompt-cpu-check-01.json",
+      "scope": "Synthetic peer, actual C tools and QuickJS; not real-model acceptance"
+    }
+  },
+  "G06": {
+    "status": "passed_current_finite_LAN_scope",
+    "normal_focused_CTest": 6,
+    "Clang_ASan_UBSan_leak_focused_CTest": 6,
+    "normal_SDK_linkage": "Shared ABI1, SDK source unchanged, GCC15",
+    "sanitizer_SDK_linkage": "Same SDK source instrumented static archive; Clang runtime resolved by executable",
+    "physical_target_interface": "wlp194s0,ifindex4,192.168.5.161",
+    "external_observer_interface": "wlan0; resolved target IPv4 and IPv6 link-local",
+    "instance": "LIE-Agent-161-c9dafad3-20261025-r2",
+    "port": 49269,
+    "type": "_synapse-lie._tcp",
+    "TXT": [
+      "api=1",
+      "protocol=http"
+    ],
+    "actual_C_agent_discovery": true,
+    "external_observer_resolved_and_then_absent": true,
+    "no_model_probe": {
+      "ready": false,
+      "models": [],
+      "readiness_status": 503,
+      "model_catalog_valid": true,
+      "credentials_sent": false
+    },
+    "owned_server_paused_timeout_ms": 100,
+    "timeout_reason": "deadline_elapsed",
+    "owned_server_exit_code": 0,
+    "fresh_scan_after_withdrawal_has_no_peers": true,
+    "stale_scope": "Real withdrawal and fresh scan absence; multi-generation stale eviction covered by focused C fixture, not relabelled as physical timing.",
+    "inference_identity_or_broad_network_claim": false
+  },
+  "failures_preserved": {
+    "readiness_01_02": "Preflight compared inventory-file SHA with files_digest; corrected before any service stop; readiness03 passes.",
+    "GPU_r1": "75second task deadline",
+    "GPU_r2": "Eight-request budget exhausted after successful patch/compiler/test and extra Git inspection",
+    "GPU_r3": "120second HTTP task deadline",
+    "mdns_build_r1": "Official Avahi0.8 Latin1 comment fails Clang invalid-utf8 Werror; only this diagnostic downgraded, warning retained.",
+    "mdns_build_r2": "Clang instrumented shared SDK plus no-undefined lacks executable sanitizer runtime; switched test composition to instrumented static SDK.",
+    "mdns_build_r3_r4": "Private pkg-config colon-library names and CMake cached flags fail link; normal library names and fresh cache correct composition.",
+    "mdns_LAN_r1": "Pilot expected catalog without object=list; corrected pilot also uses existing selected probe field. Production source unchanged.",
+    "last_SSH_initial_probe": "Target loginctl lacks --json=short; corrected no-legend/repeated-property probe retained."
+  },
+  "cleanup": {
+    "external_scans": 2,
+    "both_canonical_leases_free": true,
+    "owned_supervisors_absent": true,
+    "owned_running_containers": [],
+    "service": {
+      "MainPID": "470746",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "models_unchanged_all_attempts": true
+  },
+  "last_SSH": {
+    "receipt": "evidence/agent-release-20261024/target-161-last-ssh-preflight-03.json",
+    "other_live_session": "624",
+    "leader": 465514,
+    "ownership_established": false,
+    "session_signalled_or_closed": false,
+    "G07_complete": false
+  },
+  "evidence_archive": {
+    "path": "evidence/agent-release-20261024/target-161-approved-followup-evidence.tar.gz",
+    "archive": "/tmp/lie-agent-alpha-161-c9dafad3d0f348da/approved-followup-evidence.tar.gz",
+    "bytes": 1187616,
+    "sha256": "d3ae32b16624448d637286816df43a221f47a0f4f4241ef014ea8c236e8b926a",
+    "files": 353,
+    "GPU_attempts": 3,
+    "GPU_qualified_cases": 0,
+    "mdns_LAN_passed": true,
+    "mdns_asan_passed": true,
+    "service": {
+      "MainPID": "470746",
+      "ActiveState": "active",
+      "SubState": "running"
+    }
+  },
+  "next_original_weight_plan": "docs/development/validation/agent-target161-final-gpu-plan-2026-10-25.json",
+  "next_plan_owner_authorization_pending": true,
+  "remaining_gates": [
+    "G02",
+    "G07",
+    "G08",
+    "G09"
+  ],
+  "release_complete": false,
+  "deployment_merge_commit_push_or_publication": false,
+  "reproducibility_helpers": "evidence/agent-release-20261024/approved-followup-helpers",
+  "SDK_dependency_notices": "evidence/agent-release-20261024/target-161-mdns-dependency-notices",
+  "G08_remaining": "Qualify complete native/provider+SDK package and its linked-component license/provenance inventory; current qualified archives are CPU-only."
+}

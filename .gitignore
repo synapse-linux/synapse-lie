@@ -19,3 +19,8 @@ matplotlib-cache/
 !/evidence/glm53-kyojin-chunk-128k-155-20261010-r1-4096/
 !/evidence/glm53-hc-apply-prefill-current-r1/
 !/evidence/glm53-hc-apply-prefill-core2k-157-20261012-r1/
+
+# Local behavioral research is excluded from product publication.
+/data/research/
+/docs/development/SYNAPSE-LIE-AGENT-HARNESS-REVIEW.md
+/docs/development/SYNAPSE-LIE-AGENT-DS4-REVIEW.md

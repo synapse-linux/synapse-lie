@@ -10,6 +10,8 @@
 typedef struct {
   int port, management_port, timeout_ms;
   const char *host, *management_host, *model_id, *debug_request_dir;
+  const char *service_instance;
+  bool advertise_api;
   bool debug_timings, diagnostics, debug_pipeline, debug_loops;
   bool debug_completions;
   lie_loop_options loop_options;

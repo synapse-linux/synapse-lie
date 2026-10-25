@@ -1,6 +1,103 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The optional agent discovery and server publication compositions consume the independent first-party
+MIT libsynapse-mdns SDK, API/ABI 1, at the existing source pin
+40b26675136eaea382c990edda7616b7bea33a63 (0.1.0-alpha.1 candidate). It includes
+the public header and links the library; no SDK implementation is vendored.
+Its inherited Continuity copyright and provenance remain in the SDK source.
+Avahi retains its upstream licensing as the SDK's external C dependency.
+Local normal/sanitizer qualification builds stay under /tmp with no install or
+daemon contact. The sanitizer diagnostic DSO allows consumer-supplied sanitizer
+symbols; it is not a release SDK hardening/ISA qualification. Redistribution
+must retain the SDK/Avahi notices and identify the actual packaged artifacts.
+
+The server publisher/listener adaptation and its fixtures reuse first-party MIT
+source from `feature/mdns-publisher@b748950f32d79792c28eb912b9a186691d4a73f4`.
+SDK types remain private to the adapter. See the
+[publication contract and qualification](../docs/MDNS-DISCOVERY.md).
+
+The lie-agent trusted extension component uses the already present Node 22.23.0
+runtime for local CPU qualification. Its first-party SDK, runner, reference
+plugin and C supervisor are MIT with SPDX markers. The development package lock
+pins the Apache-2.0 TypeScript 5.9.3 compiler from the official
+[npm archive](https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz),
+SHA256 `10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3`.
+The verified archive and retained upstream license are in a private /tmp
+qualification directory, not vendored or installed. The runner has no third-party
+runtime package dependencies. The [Node process](https://nodejs.org/download/release/v22.23.0/docs/api/child_process.html)
+and [ESM](https://nodejs.org/download/release/v22.23.0/docs/api/esm.html)
+contracts are upstream references. Runtime redistribution/provenance, final
+release pins and complete lifecycle/cost qualification remain open. See the
+[component record](../agent-extensions/README.md); this adds no DS4 or sibling
+workspace code/artifact.
+
+The product plugin registry and bounded schema validator are independently
+authored first-party MIT C17. The schema profile follows selected
+[JSON Schema 2020-12 validation semantics](https://json-schema.org/draft/2020-12/json-schema-validation)
+without importing a validator or test-suite source. Unsupported vocabulary is
+refused explicitly; this is not a full-dialect conformance claim. The two
+first-party TypeScript examples compile against the same SDK. Actual product
+HTTP/native-fixture/tmux tests still provide CPU evidence only; nested SDK and
+hook/contribution dispatch are now integrated through the C journal/policy.
+
+The first-party C17 MCP stdio and Streamable HTTP components are independently authored from the
+[2025 lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)
+and [2026 stdio](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio)
+and [HTTP specifications](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http).
+No upstream SDK, generated schema or server source is imported into the C
+implementation. Python supplies test peers, including independent CPU oracles
+and the optional upstream qualification below. HTTP reuses the existing
+libcurl and OpenSSL Crypto dependencies. The TLS fixture invokes the existing
+OpenSSL CLI to generate temporary certificates; it installs no dependency or CA
+and changes no system trust. The independently authored C17 product registry
+now joins native/TypeScript/MCP tools, explicit profiles and the existing effect
+journal. Its independent CPU HTTP/1.1 oracle reproduced an internal libcurl
+POST resend; fresh/non-reusable connections prevent that path without copying
+upstream implementation code. Resource/template/prompt catalogs and explicit
+context selection use independently authored C17 descriptor, base64 and role
+validation, bounded protocol calls and atomic first-party SQLite provenance.
+The raw notification stream component is independently authored from the
+[2026 subscription specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions),
+with separate C transport state, bounded correlation/filter checks and owned
+Python peers. It imports no upstream implementation and installs no dependency.
+First-party C17 now integrates those streams with owner/run pumping and atomic
+catalog candidates, local TTL freshness and pinned proposal checks. The CPU
+oracles are composed from first-party fixtures; no upstream server, SDK, parser
+or generated schema code is imported into the C implementation. Optional
+qualification now imports unmodified MCP Python SDK 1.26.0 code from existing
+verified cache payloads, with owned domain handlers, not mock transport replies.
+Its MIT license and all dependency notices remain in their original payloads.
+The pinned [qualification manifest](../tests/agent/mcp_upstream_pins.json) and
+[verification tool](../tools/agent-mcp-qualification.py) bind official archive
+hashes and payload inventories. Other reused test payloads are httpx-sse 0.4.3
+(MIT), PyJWT 2.13.0 (MIT), sse-starlette 3.3.2 (BSD-3-Clause) and
+python-multipart 0.0.27 (Apache-2.0). No package is installed, modified, copied
+into first-party runtime source or made a production dependency.
+
+Python 3.14/system dependency versions are recorded separately. Acquired MIT
+SDK 2.3.0 source retains its license and is explicitly unqualified because its
+declared dependency requirements are unmet. Separately, the official TypeScript
+server/core SDK 2.3.1 now qualifies MCP 2026 stdio and HTTP JSON/SSE from existing
+unchanged npm cache files. The [test pins](../tests/agent/mcp_node_pins.json) and
+[read-only verifier](../tools/agent-mcp-node-qualification.py) bind the official
+archive SHA256/SHA512 and full file inventories: 85 server files, 21 core files,
+718 zod 4.4.3 files and 53 semver 7.8.5 files. Server/core retain Apache-2.0, zod MIT and
+semver ISC notices in their original payloads; no upstream implementation is
+copied into first-party source or distributed in the agent packages. Before
+import, every file is checked, declared dependencies are resolved from the real
+importer and verified semver checks their ranges and the existing Node 22.23.0.
+The owned handlers use upstream serveStdio/createMcpHandler; first-party HTTP
+glue only bridges Node sockets to standard Request/Response streams. No protocol
+reply oracle replaces the SDK. Independent C protocol/schema/fault oracles
+remain separate from this interoperability evidence. Sustained cost and the
+full MCP release gate remain open; see the
+[stdio](../docs/reference/AGENT.md#mcp-stdio-client-component) and
+[HTTP](../docs/reference/AGENT.md#mcp-streamable-http-client-component) and
+[notification contracts](../docs/reference/AGENT.md#mcp-notification-stream-component).
+The actual upstream evidence has its own
+[interoperability scope](../docs/reference/AGENT.md#upstream-mcp-sdk-interoperability-qualification).
+
 October 13 direct DS4 native decode import: the independently fetched MIT
 [`ds4-spark-top5`](ds4-spark-top5/README.md) snapshot pins
 `matrixfede/ds4@spark-top5-experts@31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e`
@@ -235,7 +332,9 @@ quality/fault/resources and matched performance remain open.
 | libuv | 1.52.1 | MIT and component notices; event loop/network lifecycle |
 | llhttp | 9.3.1 | MIT; HTTP/1 parser |
 | json-c | 0.19 | MIT; JSON serialization/parsing |
-| libcurl | 8.21.0 | curl license; native HTTP benchmark clients, monitor and upstream image helpers |
+| libcurl | 8.21.0 historical baseline; agent CPU build 8.22.0 | curl license; native HTTP benchmark clients, monitor, upstream image helpers and agent transport |
+| SQLite | agent CPU build 3.53.4; minimum 3.35 | System library for the agent journal/index; upstream [public-domain dedication](https://sqlite.org/copyright.html), retained independently from first-party MIT |
+| tmux | 3.8 locally built for agent CPU qualification; runtime minimum 3.2 | External executable, ISC and retained upstream per-file notices; [official source release](https://github.com/tmux/tmux/releases/tag/3.8); no package installation or source import into the product |
 | Ryu | 4c0618b0e44f7ef027ebae05d2cc7812048f7c8f | Bundled C binary64 conversion; BSL-1.0 selected, upstream dual notices/licenses retained in [ryu-NOTICE](ryu-NOTICE) |
 | Gufo | f783fedb9bea2ec7de941f6da4e02f4a4596b29e | MIT + upstream component notices; opt-in HIP-linked transitional Model/Session adapter; bounded original-weight smoke passed, numerical qualification open |
 | ROCm / HIP | 7.2.53211 compiler/runtime observed locally | AMD/upstream component licenses; hipBLAS, hipBLASLt, rocBLAS, hipCUB/rocPRIM; already installed |
@@ -246,8 +345,8 @@ Build receipts record compiler/pkg-config versions. A distributable package will
 need its normal dependency-license audit; this increment installs/publishes none.
 CMake verifies the provider sources and archives. HTTP benchmark clients and
 CSV/JSON/SVG/PNG exports are first-party C17 code; PNG encoding links libpng.
-Python is used only by explicitly selected legacy test oracles and historical
-development/qualification scripts, outside the normal build and runtime.
+Python drives explicitly selected legacy test oracles, agent-only CPU fixtures
+and development/qualification scripts; it is not part of the agent runtime.
 Terminal Bench Mini is an optional external evaluation harness under Apache-2.0,
 independently fetched at `07034484346dc724d0e2c47c821fd196add1d6fb` in a private
 source directory, with its license and notice retained. It and Harbor are not
@@ -1024,6 +1123,36 @@ transitional numerical port, not an owned C17 executor or quality acceptance.
 HC raw-Q8 injection experiment: `tools/prepare-q2-hc-inject-raw-q8.py` derives a private 1030-file provider from the retained independently fetched Gufo pin f783fedb9bea2ec7de941f6da4e02f4a4596b29e and the measured IQ2 fixed-bound parent. It reuses the original numerical bodies in `experiments/q2-hc-inject-reuse-draft-v3.inc`; their recorded finite injection differences remain. The new allocation identity/capacity policy is first-party C17 MIT. No DS4 or sibling-workspace source/artifacts are imported.
 
 Fixed Q2 down experiment: `tools/prepare-q2-down-fixed-bounds.py` derives the guarded m2560/k640 selector and private constant-bound kernels from the retained official-Gufo provider. Original affine/WMMA/inverse/half arithmetic and literal half-output controls are retained. The source binding pins the donor, standalone draft, integrated source and generator; no sibling workspace or DS4 code is imported.
+
+## Optional codemode component qualification
+
+The first-party agent-codemode host uses already available, unmodified
+@earendil-works/pi-codemode 1.4.0 and quickjs-wasi 3.6.2 runtime payloads with
+pinned Node 22.23.0. It imports the standalone library, not the Pi agent loop.
+The verification tool checks official npm archive SHA512 integrity and every
+existing payload file without extracting, installing or modifying them.
+Archive SHA256 and file-inventory pins live in agent-codemode/runtime.json and
+the exact dependency lock. The 66/25-file qualification inventories and actual
+runtime receipts remain local evidence, not vendored third-party code.
+
+Both manifests declare MIT; the QuickJS-WASI package includes its license.
+The Pi codemode archive omits its monorepo license file. Full redistribution
+notices/provenance, including the compiled WASM runtime's constituents, remain
+a packaging gate. No claim is made that all aggregate binary components have
+only the first-party MIT license. No source/package installation or payload
+redistribution occurs in this qualification. The host, pin verifier and tests
+are first-party MIT; see agent-codemode/README.md for the exact component scope.
+
+The [notice source collection](agent-codemode-notices/README.md) now records
+immutable upstream commits and original license texts for the matching Pi,
+QuickJS-WASI, QuickJS-NG, WASI/LLVM and Ada sources. The Pi monorepo license is
+recovered independently; the Vercel license matches the existing npm payload.
+The IDNA tables match the recorded historical source; original Unicode/CC0
+texts, normalization references and source-specific credits complete the reviewed
+notice set for the pinned payloads. The optional codemode package stages unchanged
+runtime bytes outside the source tree and installs that notice set with them.
+This does not attest a rebuilt WASM binary or close the final target/external
+Node software inventory and deployment gates.
 
 Phase-E GPU resource ownership derives only the recorded caller edits and the
 typed-allocation reference fixture from independently fetched MIT Gufo

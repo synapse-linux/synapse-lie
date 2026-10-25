@@ -1027,6 +1027,199 @@ See [commands and measurement scopes](docs/guides/BENCHMARKS.md).
 
 ## Documentation and support
 
+The [inference contracts](docs/development/SYNAPSE-LIE-AGENT-INFERENCE.md)
+describe native LIE and server connections through a C function table, shared
+agent/tool ownership, finite mDNS discovery and reactive observation. Advanced
+gRPC control and watch discovery remain later roadmap items. The
+[implementation and distribution plan](docs/development/SYNAPSE-LIE-AGENT-PLAN.md)
+records the first alpha, its acceptance and subsequent phases. Starting in the
+same project shows sessions and current activity; reattachment keeps the live
+process, while the journal supports crash recovery. Serving lie-agent over MCP
+is outside the current scope.
+
+The [lie-agent terminal CLI](docs/guides/LIE-AGENT.md) now implements the
+HTTP agent loop in C17, with native tools, explicit effect policy, durable
+conversation recovery, JSONL and persistent tmux sessions. Starting in the same
+project displays live and historical sessions, with verified process state and
+separate terminal attachment. Seventy-four CPU fixtures pass normally and under
+ASan/UBSan, including real tmux/PTYS, personal tmux nesting, resize and command
+completion after terminal closure. Concurrent first attachments elect one input
+client; managed session navigation preserves observer roles and explicit takeover.
+The minimum tmux 3.2 is also qualified across 25 existing session fixtures in
+normal and Clang sanitizer shared-core builds; the
+[compatibility audit](docs/development/validation/agent-tmux-minimum-audit-2026-10-25.json)
+retains the diagnostic-fixture failures and corrected owner-loss proof.
+The prepared develop/agent `0.1.0-alpha.1` full-provider/SDK candidate passes eight original-weight task cases:
+two controlled C17 fixtures with individual tools and codemode, through native
+and HTTP backends. Independent replay verifies exact patches, compiler/test
+results, final responses, usage and journals. Codemode uses fewer requests and
+tokens here but higher observed wall time in the source8 run. These two fixtures do not establish
+a broad coding or performance ranking. A real-model tmux pilot continues after closing
+the owned terminal and reattaches with the same PID/nonce. Six additional
+TERM=linux PTY scenarios pass normally and with Clang ASan/UBSan. Other SSH
+activities remain running by owner direction; physical VT and last-global-SSH
+logout are outside the qualified scope.
+
+Private tmpfs ENOSPC, crash recovery and development-checkpoint rollback retain
+uncertain effects without automatic replay. The current CPU qualification
+includes 84 normal and 84 Clang ASan/UBSan/leak cases through retained aggregates
+and focused reruns, plus focused checks of later changes. Physical mDNS discovery,
+readiness refusal, timeout and withdrawal pass on target Wi-Fi with an external
+observer. The complete installed component archives pass recovery and optional
+runtime checks in the recorded immutable runtime image. The full native archive
+requires ICU77, absent on the unmodified Pop!_OS host. The [alpha1 candidate and support matrix](docs/guides/LIE-AGENT-ALPHA1.md)
+records exact artifacts and the [prepared integration audit](docs/development/validation/agent-alpha1-integration-audit-2026-10-25.json). The final three archives are reproduced locally byte for byte; the actual develop merge still requires owner approval. Only the recorded
+Linux x86_64/gfx1150/image/model combination has original-weight qualification;
+HTTP-only historical archives have a separate native-host scope. See the
+[installation and support limits](packaging/agent/INSTALL.md). No system
+installation or publication follows implicitly from private qualification.
+
+Operator reports settle interrupted effects
+atomically without replay, with read-only inspection and CLI/tmux recovery.
+Inherited/scoped project guidance is journalled with source hashes and checked
+again before native tool dispatch. Estimated context and run reservations stop
+over-budget requests before submission. Model-assisted compaction preserves
+originals and tool bundles, with atomic projection recovery and shared budgets.
+Large captured tool results use durable session artifacts, verified range reads
+and explicit orphan cleanup. Explicit session removal and configurable retention
+remove ownerless, settled data without archiving it; interrupted removal is
+recoverable. A shared workspace quota now reserves journal/artifact capacity
+before managed writes and model/tool admission, with storage inspection,
+explicit draft-state adoption and charged incomplete-creation cleanup.
+Repeated refused terminal continuations preserve journal bytes and reservations;
+the prepared command executes once after space is restored and continuation is explicit.
+Exact token preflight, physical storage faults and real-model summary quality
+remain separate qualifications.
+The optional shared-core composition adds
+seventeen native fixtures for the direct C adapter, model host, compaction, artifacts,
+plugins and the same journal/tool loop: ninety-one tests passed at the earlier
+SDK-enabled source snapshot. These
+counts include configured upstream SDK qualification. The CLI selects native
+mode explicitly, retains its owner across messages and keeps ownership/control
+alive if model retirement blocks until explicit retry. These tests use synthetic
+output; production without a linked provider refuses native mode. Real model
+and GPU-provider qualification, extensions and the full release remain open.
+
+The [trusted TypeScript SDK/runner component](agent-extensions/README.md) adds
+strict compilation, a reference plugin and a C-owned Node process with bounded
+IPC, stable registrations, nested-call scope and actual exit reporting. Its two
+fixtures are included in those counts with pinned tools configured. The CLI now
+loads explicit trusted profiles with C schema/registration checks, before_tool
+policy and top-level journalling, including persistent module state in tmux.
+The first-party C17 lie-agent-child helper supervises managed plugin/tool trees
+and retains their session writer lease through retirement after an owner crash.
+Its CPU fault fixture covers busy JavaScript, TERM-ignoring escaped children,
+competing resume refusal and journal recovery without replay. The build and
+install target keep the helper beside lie-agent.
+Journal schema 3 now owns parent/child effect relationships, root latch
+retention, artifact/result/audit transactions and bottom-up reconciliation.
+Its CPU component fixture verifies actual crash rollback, draft migration and
+rejection by an older binary. Product SDK dispatch now uses that C journal and
+policy for native and plugin children, including same-instance calls. Shared
+deadlines/call limits, scoped guidance, artifact ranges and core uncertainty
+propagation are qualified with CPU fixtures and persistent tmux. All four hooks,
+prompt/context contributions and session observations now have bounded C data
+paths. Post-tool views preserve observed results and publish after complete
+tool bundles, with crash/rollback/resume checks. A typed callback-group journal
+component preserves completed tool observations and never fabricates model
+tool replies, including recovery and operator resolution. The product dispatcher
+now connects hook/contribution SDK calls to those groups, with common policy,
+budgets, deadlines and bottom-up recovery. SDK observation views reach the next
+request and remain separate from original results. Full lifecycle/cost
+qualification and complete packaging remain open.
+
+The C MCP components now negotiate both planned protocol profiles over stdio
+and Streamable HTTP. CPU fixtures qualify bounded JSON/SSE, verified TLS,
+mirrored headers, legacy sessions and profile-specific cancellation. Stdio also
+qualifies actual owned-process retirement and writer-lease preservation after
+owner death; HTTP closure proves local transport retirement only. The development
+--mcp profile now connects explicitly allowed tools to the common C registry,
+post-hook policy and effect journal, including TypeScript SDK children. Catalog
+changes invalidate old preparations; interrupted calls retain uncertainty without
+replay. A reproduced libcurl resend is prevented with fresh HTTP/1.1 connections.
+Real tmux tests retain the owner and refresh private credentials across attaches.
+MCP data catalogs and explicit resource/prompt selection now add labelled context
+with atomic provenance, validated roles/payloads and no automatic refetch on resume.
+The mcp-catalog command needs no model; persistent terminal selection keeps the
+same owner. The raw C notification API additionally supports one stream beside
+an ordinary RPC, with bounded idle/overlapping delivery and explicit shutdown.
+The product pumps those notifications after detach and publishes catalog refreshes
+atomically at safe access boundaries, preserving the peer and rejecting superseded
+preparations. TTL checks add no idle reads. Actual upstream Python SDK 1.26.0
+servers now qualify the 2025 profile over stdio and Streamable HTTP JSON/SSE,
+including persistent sessions and lost-result recovery. Those runs repaired
+requested-shutdown classification and legacy progress correlation. The SDK is
+used only by optional tests, with verified existing payloads and no installation.
+Explicit resource reads now use a bounded private owner cache with access-time
+TTL checks, notification/tool invalidation and journalled source provenance.
+Prompts and tools always send their own requests. Modern discovery now refreshes
+on metadata access after expiry and publishes capabilities with the catalogs.
+Capability withdrawal removes registrations and updates notification filters on
+the same peer; legacy initialization remains fixed for its connection. Product
+HTTP401/403 fixtures now qualify live-watch retirement, durable uncertainty and
+explicit credential/reconciliation recovery without replay, including same-owner
+tmux and synthetic direct-core paths. Actual official TypeScript SDK 2.3.1
+servers now qualify the 2026 profile on stdio and HTTP JSON/SSE, including
+explicit/auto negotiation, selected context, strict HTTP headers, credential
+refusal and lost-result recovery. Notifications arrive after terminal closure
+and during a held tool call without changing the owner. All SDK payloads are
+verified against official archives; no SDK becomes a C product dependency.
+Sustained cost and real-model/target qualification remain first-release work.
+
+A finite Release campaign now completes 1,728 work cycles across HTTP and
+synthetic native owners, native tools, scoped command approvals, trusted hooks/SDK,
+actual MCP2026 and QuickJS codemode. Idle process identities and FD counts remain
+stable; cancellation and real owner/child retirement are measured separately.
+It exposed a growing before_request payload exceeding the runner frame limit.
+C now returns recoverable needs_context before that hook dispatch, retaining the
+runner; opt-in compaction batches ordered source fragments while preserving the
+journal and shared request/token budgets. Real-model usefulness/cost, physical
+target qualification and release gates remain open.
+
+The optional [codemode host](agent-codemode/README.md) runs actual Pi codemode
+1.4.0 and QuickJS-WASI 3.6.2 through the C-owned runner. An explicit --codemode
+profile connects it to the common registry, policy, effect journal and persistent
+tmux owner. Mixed native/TypeScript/MCP scripts use bounded fresh workers and
+retain uncertain effects without automatic replay. Payload pins, heap/time/call/
+output limits and actual worker retirement remain enforced. Resource/cost,
+real-model usefulness and packaging qualification remain open.
+
+Codemode owner-loss tests now verify the actual writer lease across stopped
+Node/command trees, root SIGKILL, descendant retirement and journal recovery.
+The real tmux path preserves actual orphan-group exit signals, creates a new
+owner nonce after crash and executes a fresh read after explicit reconciliation
+without duplicating the interrupted command.
+
+The optional [finite discovery commands](docs/guides/LIE-AGENT.md#finite-lie-discovery)
+now provide a C17 bounded mDNS directory and explicit metadata-only peer probe,
+without transferring credentials or inferring identity, connection state or
+model serving from an announcement. The [opt-in server publisher](docs/MDNS-DISCOVERY.md)
+is now adapted to the current listener/shutdown lifecycle, with IPv6 and a public
+readiness route. The launcher now accepts an explicit peer for a new session,
+verifies readiness/model metadata and persists the selected numeric endpoint.
+Attach/resume keeps it without rescanning. Physical LAN remains first-release work.
+
+[Authenticated local SSE observation](docs/guides/LIE-AGENT.md#authenticated-local-sse-observation)
+is now available with --observe, disabled by default and bound to loopback.
+The existing C owner serves committed snapshots and bounded cursor replay with
+an independent private credential. Slow clients resynchronize or disconnect
+without retaining model events. Foreground, tmux continuity, owner replacement
+and blocked synthetic native retirement pass normal and sanitizer fixtures.
+Real-model, physical environment, sustained resource and package qualifications
+remain open before the first release.
+
+The [development archives](docs/guides/LIE-AGENT.md#development-archives-and-isolated-install)
+now package the base executable/helper, manual, examples, metadata and notices,
+with a separate compiled TypeScript component. Private extraction/DESTDIR tests
+exercise actual tools and tmux. Release/sanitizer witnesses also execute the
+installed plugin and verify replacement/return to an older same-schema
+development checkpoint without effect replay. A third codemode component now
+contains unchanged qualified Pi/QuickJS-WASI payloads, reviewed notices and an
+explicit private-profile utility without cache paths. Actual extracted-runtime
+tests combine C/TypeScript tools, reject modified payloads and preserve tmux
+profiles across prefixes without replay. Final external/target runtime inventory,
+published-version migrations and target installation remain release work.
+
 [Documentation](docs/README.md) includes user guides, API/core references and the
 development roadmap. Report problems or request features in
 [GitHub issues](https://github.com/synapse-linux/synapse-lie/issues), including

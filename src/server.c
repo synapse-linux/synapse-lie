@@ -22,6 +22,7 @@
 #include "http/stored_lifecycle.h"
 #include "http/actuator_api.h"
 #include "http/telemetry.h"
+#include "mdns_publisher.h"
 #include <json-c/json.h>
 #include <fcntl.h>
 #include <llhttp.h>
@@ -90,12 +91,30 @@ static void close_handle(uv_handle_t *handle, void *data) {
   if (!uv_is_closing(handle))
     uv_close(handle, NULL);
 }
+static bool default_mdns_instance(char *out, size_t capacity) {
+  char hostname[256] = {0};
+  if (capacity < 64 || gethostname(hostname, sizeof(hostname) - 1) ||
+      !hostname[0])
+    return false;
+  static const char prefix[] = "LIE-API-";
+  size_t used = sizeof(prefix) - 1;
+  memcpy(out, prefix, used);
+  for (const unsigned char *p = (const unsigned char *)hostname;
+       *p && used < 63; ++p) {
+    bool valid = (*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z') ||
+                 (*p >= '0' && *p <= '9') || *p == '-';
+    out[used++] = valid ? (char)*p : '-';
+  }
+  out[used] = 0;
+  return true;
+}
 static void shutdown_server(uv_signal_t *signal, int number) {
   (void)number;
   server *s = signal->data;
   if (s->stopping)
     return;
   s->stopping = true;
+  lie_mdns_publisher_stop(&s->mdns);
   if (s->worker)
     lie_worker_stop(s->worker);
   for (connection *c = s->connections; c; c = c->next)
@@ -108,6 +127,15 @@ int main(int argc, char **argv) {
   int cli_result = lie_http_server_options_parse(argc, argv, &parsed);
   if (cli_result >= 0)
     return cli_result;
+  if (parsed.advertise_api) {
+    lie_mdns_support support = lie_mdns_publisher_check();
+    if (support != LIE_MDNS_AVAILABLE) {
+      fputs(support == LIE_MDNS_DISABLED ?
+            "API mDNS publication is not configured in this build\n" :
+            "libsynapse-mdns API major mismatch; refusing publication\n", stderr);
+      return 2;
+    }
+  }
   const char *host = parsed.host, *management_host = parsed.management_host;
   const char *model_id = parsed.model_id;
   int port = parsed.port, management_port = parsed.management_port;
@@ -163,8 +191,27 @@ int main(int argc, char **argv) {
   if (!rc)
     rc = lie_http_transport_listen(&s, management_host, management_port,
                         true);
+  bool mdns_start_failed = false;
+  if (!rc && parsed.advertise_api) {
+    char default_instance[64];
+    const char *instance = parsed.service_instance;
+    if (!instance) {
+      if (!default_mdns_instance(default_instance, sizeof(default_instance)))
+        mdns_start_failed = true;
+      else
+        instance = default_instance;
+    }
+    if (!mdns_start_failed &&
+        lie_mdns_publisher_start(&s.mdns, &s.loop, (uint16_t)port, instance))
+      mdns_start_failed = true;
+    if (mdns_start_failed) rc = UV_EINVAL;
+  }
   if (rc) {
-    fprintf(stderr, "Listener startup failed: %s\n", uv_strerror(rc));
+    if (mdns_start_failed)
+      fputs("API mDNS publisher startup failed; no fallback was selected\n", stderr);
+    else
+      fprintf(stderr, "Listener startup failed: %s\n", uv_strerror(rc));
+    lie_mdns_publisher_stop(&s.mdns);
     uv_walk(&s.loop, close_handle, NULL);
     uv_run(&s.loop, UV_RUN_DEFAULT);
     uv_loop_close(&s.loop);
@@ -203,6 +250,7 @@ int main(int argc, char **argv) {
     }
     if (rc) {
       fprintf(stderr, "Worker startup failed: %s\n", uv_strerror(rc));
+      lie_mdns_publisher_stop(&s.mdns);
       if (s.worker)
         lie_worker_stop(s.worker);
       uv_walk(&s.loop, close_handle, NULL);
@@ -223,16 +271,21 @@ int main(int argc, char **argv) {
         if(info.state==LIE_STOPPED)lie_worker_destroy(s.worker);
       }
       uv_loop_close(&s.loop);
+      lie_records_destroy(s.records);
       lie_metrics_destroy(s.metrics);
       if (s.debug_request_fd >= 0)
         close(s.debug_request_fd);
       return 1;
     }
   }
-  printf("API http://%s:%d management http://%s:%d backend=%s\n", host, port,
-         management_host, management_port,
+  printf("API http://%s%s%s:%d management http://%s%s%s:%d backend=%s\n",
+         strchr(host, ':') ? "[" : "", host, strchr(host, ':') ? "]" : "", port,
+         strchr(management_host, ':') ? "[" : "", management_host,
+         strchr(management_host, ':') ? "]" : "", management_port,
          s.worker ? lie_backend_name() : "unavailable");
   fflush(stdout);
+  uv_run(&s.loop, UV_RUN_DEFAULT);
+  lie_mdns_publisher_stop(&s.mdns);
   uv_run(&s.loop, UV_RUN_DEFAULT);
   rc = uv_loop_close(&s.loop);
   lie_records_destroy(s.records);

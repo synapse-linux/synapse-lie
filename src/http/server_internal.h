@@ -11,6 +11,7 @@
 #include <uv.h>
 typedef struct server server;
 typedef struct connection connection;
+typedef struct lie_mdns_publisher lie_mdns_publisher;
 typedef struct {
   uv_poll_t poll;
   connection *parent;
@@ -49,6 +50,7 @@ struct server {
   connection *connections;
   size_t active;
   bool stopping;
+  lie_mdns_publisher *mdns;
   lie_metrics *metrics;
   lie_http_telemetry_state telemetry;
   uint64_t started;

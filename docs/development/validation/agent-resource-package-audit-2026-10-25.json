@@ -1,0 +1,1882 @@
+{
+  "schema": 1,
+  "classification": "progress",
+  "scope": "Updated exact development archives with the C context fix; private-prefix CPU product qualification only",
+  "checks": {
+    "normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 74,
+      "receipt": "resources-qualified-suites-agent-01.json"
+    },
+    "asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 74,
+      "receipt": "resources-qualified-suites-agent-asan-01.json"
+    },
+    "shared-core-normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-cpu",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 91,
+      "receipt": "resources-qualified-suites-agent-native-cpu-01.json"
+    },
+    "shared-core-asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 91,
+      "receipt": "resources-qualified-suites-agent-native-asan-01.json"
+    },
+    "shared-core-release-mdns-off": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-resource-release",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 87,
+      "receipt": "resources-qualified-suites-agent-resource-release-01.json"
+    }
+  },
+  "artifacts": {
+    "release": [
+      {
+        "path": "evidence/agent-release-20261024/packages-resource-qualified/release/lie-agent-0.1.0-alpha.1-dev-Linux-x86_64-lie-agent-base.tar.gz",
+        "sha256": "4da4eb0201aec291da6e0ab4d23892381576df88d917368e87531955cafa26ee",
+        "bytes": 331086,
+        "files": {
+          "bin/lie-agent": {
+            "sha256": "37aaf05744cb637a89a3ddbfd81ac1b51a1a8fa4d38c3a2465d1215e630dda83",
+            "bytes": 664856,
+            "mode": "0o755"
+          },
+          "bin/lie-agent-child": {
+            "sha256": "2c0adfd2eea6a57ce1e163503bd77d1df2b0859d72b07cb909fd6f9a841177c6",
+            "bytes": 17440,
+            "mode": "0o755"
+          },
+          "share/doc/lie-agent/CODEMODE.md": {
+            "sha256": "9429b426872bacf1e0c6d090b5aa8410d00d226c7b01c04be2300b0869bef2d8",
+            "bytes": 2647,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/INSTALL.md": {
+            "sha256": "a762358d65f59a8a5c303e0bc1d622bc27f617249c1aeb3cb8c66035ba3881c3",
+            "bytes": 5054,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/NOTICES.md": {
+            "sha256": "6b829041d2691d19cde8e1abb845cdbbd6455dbfd92db380d729ce55e578a142",
+            "bytes": 2172,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/USAGE.md": {
+            "sha256": "1e54a77fda953e634dda204f13ad72a426ddeedd360b0860ba265b71c662b762",
+            "bytes": 5211,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/licenses/LICENSE": {
+            "sha256": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+            "bytes": 1081,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/licenses/Ryu-BSL-1.0.txt": {
+            "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+            "bytes": 1338,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/licenses/ryu-source.json": {
+            "sha256": "739d0c0b49d81aaa93dd38df38c95421f521b2a3ecaee76ae6f99b353ed2135e",
+            "bytes": 1929,
+            "mode": "0o644"
+          },
+          "share/lie-agent/build.json": {
+            "sha256": "00e443063f250e44ef2751964ad765c6568c5c53ca1a6e9022b27fd75c02da52",
+            "bytes": 1192,
+            "mode": "0o644"
+          },
+          "share/lie-agent/examples/mcp.example.json": {
+            "sha256": "8baa041243bb72c9a0cac7824c12806def5730cb21ee830b0628d4bce1515638",
+            "bytes": 221,
+            "mode": "0o644"
+          },
+          "share/man/man1/lie-agent.1": {
+            "sha256": "48e09011ca790338579aa9102e8d3c4d58c17f2ce46f5ca5cd9316fd98e0f429",
+            "bytes": 6221,
+            "mode": "0o644"
+          }
+        }
+      },
+      {
+        "path": "evidence/agent-release-20261024/packages-resource-qualified/release/lie-agent-0.1.0-alpha.1-dev-Linux-x86_64-lie-agent-codemode.tar.gz",
+        "sha256": "e47a875ad2227880555651f84b363fcb75d028f711db55cc450718a0170e0f65",
+        "bytes": 710862,
+        "files": {
+          "share/doc/lie-agent/CODEMODE.md": {
+            "sha256": "9429b426872bacf1e0c6d090b5aa8410d00d226c7b01c04be2300b0869bef2d8",
+            "bytes": 2647,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/LICENSE": {
+            "sha256": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+            "bytes": 1081,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/configure.mjs": {
+            "sha256": "50a179e83d53c9de8d7bea9a17a3d8c6571f6cee342f713b383a2ca52707bf94",
+            "bytes": 5947,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/host.mjs": {
+            "sha256": "35e658414a6644b5b279433b08aa22d354b42ba7f80794e8b9f89e524e55a570",
+            "bytes": 15956,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/README.md": {
+            "sha256": "a35fa2e14830f52a507aff3eeb867f6b8032f967d7636ae83d1b635da3a9a048",
+            "bytes": 23582,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/cloudflare.d.ts": {
+            "sha256": "c457da9317dc6a30e052571cd86e80f2e3b072ab9a71556ba24682aa28977c73",
+            "bytes": 3285,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/cloudflare.d.ts.map": {
+            "sha256": "ea1bcb486d9e9387386723a7599945a1d98caf27b04e70d525e0a191ec246dcb",
+            "bytes": 869,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/cloudflare.js": {
+            "sha256": "db734638eff2e3ac65a60725d57e4ddc9298f424a847724db7d112ea76d698ad",
+            "bytes": 3565,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/cloudflare.js.map": {
+            "sha256": "632adb41a0f7d5336e723727bd221a80e73670109deaed0623b0783745ede9cb",
+            "bytes": 5001,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/declarations.d.ts": {
+            "sha256": "a90f724577db6abcb17e91285abed3902c440f78750b9f73d3a2c6d32285718f",
+            "bytes": 2405,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/declarations.d.ts.map": {
+            "sha256": "0a32293a997f56419901dafda27de633827e1f92fb6bd36ce3027c0deeb20b9d",
+            "bytes": 1021,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/declarations.js": {
+            "sha256": "00ab54f850a7412d029f8d9699fcb51b1346f3cb2c58e47b63f9189292ec260c",
+            "bytes": 14293,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/declarations.js.map": {
+            "sha256": "fc492811764851c89b82eda710bff2f1309e2fec65c3565f9419c00ab9519a7b",
+            "bytes": 30062,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/identifier.d.ts": {
+            "sha256": "827b8c88db988e412e8d44b10745161b6ffc7be53d6ec8fd9d0d8ef7a4e1ee3b",
+            "bytes": 294,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/identifier.d.ts.map": {
+            "sha256": "e4af7296cc84e0d788cf3ce782277a977d9694b275a93d9ea4bded9b782c9abe",
+            "bytes": 180,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/identifier.js": {
+            "sha256": "079ed84f0ff010a0208aa0d94ccdd18cc60ba93aa54c3dbd9995ec80b32eaa1b",
+            "bytes": 524,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/identifier.js.map": {
+            "sha256": "6982999376292f81b62aa1954eeb1c42a6ab488919a2b34867326841dfee61e8",
+            "bytes": 1048,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/index.d.ts": {
+            "sha256": "7cd900f99e16066d80d2d72a6a377d2465c06ab0faca445fc6ab5b1d88065cb2",
+            "bytes": 1600,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/index.d.ts.map": {
+            "sha256": "833374b16df32ee7b13751c4ef6d1ce62afb251ebb980b664beaf681284b243a",
+            "bytes": 1153,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/index.js": {
+            "sha256": "ae755805c5022213d9a43d3b9a8da39d04ab0f4278e6053b888682675a281ce2",
+            "bytes": 836,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/index.js.map": {
+            "sha256": "f265e1af227eea3b8283a1685f64feeffc44c8d635c634b61cae5351f411d562",
+            "bytes": 2440,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/portable.d.ts": {
+            "sha256": "63a29db9d78d239787bf59670a467b89d5e5db66589527bafb373b78e006701d",
+            "bytes": 1587,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/portable.d.ts.map": {
+            "sha256": "cb29d6b9c61666a603516bbca13c28ecac1a613783acf8e8dc179aa556343522",
+            "bytes": 924,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/portable.js": {
+            "sha256": "72f8c7384c4c768a9f0dee5479d86d529a062f0c89152d9264de83fc6098b3b1",
+            "bytes": 806,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/portable.js.map": {
+            "sha256": "df0d42f98b2fb0bd8ffe7d14a03d72b3262a01628f5d52e777d1befcbe0bdaca",
+            "bytes": 2123,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/execution.d.ts": {
+            "sha256": "86ef26d368c9f24e5ecf4b89773d27cdd29baf95e9ea4577d0a3daf961e35e9a",
+            "bytes": 3750,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/execution.d.ts.map": {
+            "sha256": "4257a462dcf791c13d3e2eac68567cbcc4cb6db739cbd27c41f85b518709096d",
+            "bytes": 1532,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/execution.js": {
+            "sha256": "38d8b4965c7a3ffc8526aa83c03224ae18c06fe7359dde4171563bbb9af99ac9",
+            "bytes": 20815,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/execution.js.map": {
+            "sha256": "a4fe53c02366c476f4653b77a14e8fe52de68fe8300df0bfcbec6a639ea5f7a6",
+            "bytes": 41508,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/host.d.ts": {
+            "sha256": "abc52ac30956b906e605e4ea49431b442462bbd01202152ed68fb015f8f25ccb",
+            "bytes": 688,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/host.d.ts.map": {
+            "sha256": "339c88d52aff43c7d8470b6395126af20a35bde07a9c86a2be5710fc6585b6d4",
+            "bytes": 290,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/host.js": {
+            "sha256": "74715f56e02642913caf8247abd9cf0c559f9ed1a5e7be210e43c104e8e70da4",
+            "bytes": 3898,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/host.js.map": {
+            "sha256": "967c8fda65c1bb4c1934fb59e7dd6f655cca9b9e7e69dbe649f2d591aff9191c",
+            "bytes": 6746,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/inline.d.ts": {
+            "sha256": "0dc34642adf2da83bfa311692dcedc1fa7ef2dc54f98e08a582d61fa903525df",
+            "bytes": 4024,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/inline.d.ts.map": {
+            "sha256": "1bd288732858222a818e1db19b499498f31cca25a9c9ed1a18a7d94ac92af917",
+            "bytes": 734,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/inline.js": {
+            "sha256": "bc76a3002e61f4c751c464e505df9ba1599f06f28e66643c3c2566c3a450f7ec",
+            "bytes": 3223,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/inline.js.map": {
+            "sha256": "e21ff8335602f28d4c612b546b27d4a5b5c3ff5d6241e2282129c7fa035c3712",
+            "bytes": 7990,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/prelude-source.d.ts": {
+            "sha256": "db71be2531092bf42c8cfd71fa6bf38b0bdc9975da2dec53f73174c382c5e40c",
+            "bytes": 2792,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/prelude-source.d.ts.map": {
+            "sha256": "2b8cd3d7356f1790d4b05b08a3c6793697a813c78eec3960ae49c343737c5492",
+            "bytes": 358,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/prelude-source.js": {
+            "sha256": "2fc2886529c0a7e8a7c9ac16b7c96fb2bbf8d2dce562801c5a09d723a57ea6ca",
+            "bytes": 19936,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/prelude-source.js.map": {
+            "sha256": "eac707a54334d0f1a5a174a99a6d3384085f509e976f580c57028e45cc31a174",
+            "bytes": 23064,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/protocol.d.ts": {
+            "sha256": "b307b7a71b011e44306255e3d6b0962cb9b9f11ff03a2ffadbae1ed65a2444de",
+            "bytes": 3811,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/protocol.d.ts.map": {
+            "sha256": "f5f8ada299ac8b396ad3369300b866c456918b5fede9fd0f45a5a31e11db6c8b",
+            "bytes": 2035,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/protocol.js": {
+            "sha256": "7adbeb01f54eb65a6bec783b5ea8a1ad2bd803b1df79769ce7aa2360b620cb6b",
+            "bytes": 492,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/protocol.js.map": {
+            "sha256": "4845813c77453768262bef3e40d83243e90ea16867cc53b8ab3909417d0ef3b5",
+            "bytes": 4687,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/remote.d.ts": {
+            "sha256": "fc5e11ebb49d161b5c9b75648ce10387f6b0dc88474963cd1049fc535293f3f7",
+            "bytes": 6006,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/remote.d.ts.map": {
+            "sha256": "a6853b9ed11ef2347ddd016b55aa56b27bd67c40b83e12b14a9e9973b3c7c38c",
+            "bytes": 1438,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/remote.js": {
+            "sha256": "10fcb47ff77992d7fbbba8c5fddbba0c8ac556e8cdc0088751abbb16fe531055",
+            "bytes": 7346,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/remote.js.map": {
+            "sha256": "13d0ce8059dd204a723bd83d4f9ed28d883b5f1a682232609045a2218a133645",
+            "bytes": 18393,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/vm.d.ts": {
+            "sha256": "aeda524b2394743bc62418a4aca304f539a435d18cace78c2fa0bde7055d3777",
+            "bytes": 1174,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/vm.d.ts.map": {
+            "sha256": "50d98942028602fcc75ecfd2148d2001f25ca84700db3d62964a272fbcdb03ef",
+            "bytes": 653,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/vm.js": {
+            "sha256": "279c77a80ac3d6bc1f883b02a28d892608ff43cc0b7e91dbfa3aece218c7c47b",
+            "bytes": 14179,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/vm.js.map": {
+            "sha256": "62e0e63348f1d6a46f918ceb720c8d1c85cce6b1e329825684150fc55f07db10",
+            "bytes": 25361,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/worker.d.ts": {
+            "sha256": "14e7397ad7aab084b1c5b23b9f101c079611e43e872d5b4250f2be5499a6a273",
+            "bytes": 47,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/worker.d.ts.map": {
+            "sha256": "eec41970f9f3c7bf1777f505a2191cf9c3dfd8b3dd8fc0a3fd9d413d623e67b4",
+            "bytes": 117,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/worker.js": {
+            "sha256": "22f72950eaaa7e7e3a816db5ce1203f2a685de0328ea097278fd74b11263d813",
+            "bytes": 1537,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/worker.js.map": {
+            "sha256": "7eaf9b007b94ce5deeca6bd47d02dda15ba9c81b09a4a50a17ef5beb65f74c0c",
+            "bytes": 2744,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/source.d.ts": {
+            "sha256": "6343b69e5d7b72d2ce9f686f00879cc8c40c3e2a9afb9132a661a2ee3dcf9f16",
+            "bytes": 1468,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/source.d.ts.map": {
+            "sha256": "4d5b7f4f74ada393851846e4b72a35870408920d1d8897311fb290219c0767b8",
+            "bytes": 549,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/source.js": {
+            "sha256": "d663e1052d683a6a698cce4a53cd9d829577c112e8080ee011ad1aad34be82b9",
+            "bytes": 4299,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/source.js.map": {
+            "sha256": "a352899aef82832a306338508dad18e89d0955e0ce974ff2fae224248338f579",
+            "bytes": 8091,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/types.d.ts": {
+            "sha256": "988afeebcfd64ed6815c102dbd4e50ffe1d1c08dd32f80ba334701ff0403edc7",
+            "bytes": 11172,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/types.d.ts.map": {
+            "sha256": "82f6ab0a338ba7ff7b4db4cce1fb82da423ce762faecd1e12bba4053be23bce1",
+            "bytes": 4089,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/types.js": {
+            "sha256": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+            "bytes": 44,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/types.js.map": {
+            "sha256": "c2a35a0e59dc5a0754bed0a0b9953b543b2a96ba823261427553c1765bc877af",
+            "bytes": 11294,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/wasm.d.ts": {
+            "sha256": "924c7461a3083b77e561b07404f6be5a8324562187596391695d7ff1f2af3c6c",
+            "bytes": 623,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/wasm.d.ts.map": {
+            "sha256": "ebbc7be62a77326d5f87704998113e3e6f46b6c7e266fccbabb96a4e2c882791",
+            "bytes": 239,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/wasm.js": {
+            "sha256": "69aec098994dd4f9f3d249e0e88e6d0cd89e88872b9446164963bf6e924228b2",
+            "bytes": 925,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/wasm.js.map": {
+            "sha256": "2a06e54fbf701030433515b71c3508ecf1117fdbcb2ed8204c01d5fd701cc776",
+            "bytes": 2190,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/package.json": {
+            "sha256": "fd9ffde93569732ab626529ca689a0e8ee5c549d449a6ce8e9f0748ab8df3242",
+            "bytes": 1690,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/LICENSE": {
+            "sha256": "f7735da3b2531ddf451937117343cfadb853fd8054b499e7a70695dc57ffd184",
+            "bytes": 1069,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/README.md": {
+            "sha256": "f280aa4a7d6117052947c703abff446cbfde099bc4b0f662f5d8d35102a975f0",
+            "bytes": 33298,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/extensions.d.ts": {
+            "sha256": "e5017edccc3535664ee6b890c96f428b468a6025c14f0fd2cc6094845398157e",
+            "bytes": 5164,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/extensions.d.ts.map": {
+            "sha256": "83949d14632d3f763c8f580a0106ad261c1199e9655e4951fc64a1c3343e4b85",
+            "bytes": 2036,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/extensions.js": {
+            "sha256": "9662299693f6ddd8d56d6e2f91b4bd2202e2cfebe06e834bf9a2b16fa15c4e08",
+            "bytes": 15720,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/extensions.js.map": {
+            "sha256": "14d01bca3e08f6a43734b808a11bb8652455e5d433688dee1744e56c0d6c20e6",
+            "bytes": 11916,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/index.d.ts": {
+            "sha256": "b2f6b9a04be9c0b529b88d9014da6e777fa24f6c72b2a3863d3d47852100f5bf",
+            "bytes": 52531,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/index.d.ts.map": {
+            "sha256": "396672e5281ca35eec854c83a62dc6ede24867dcbd4a61dffefd7e282b42daac",
+            "bytes": 17922,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/index.js": {
+            "sha256": "91fcfc11e7f7372f3aee8d4373c0d4f969baac5cd12648663971550054217ae8",
+            "bytes": 115939,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/index.js.map": {
+            "sha256": "3655fff2da52209c152eae63eb06591b579685cac5fa8a218a269b0f6e208632",
+            "bytes": 77284,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/version.d.ts": {
+            "sha256": "1c1b3a5e43ea1ab5f4dd7221b87590638fc7ba9866d4a6a02d1b844a611ef4ec",
+            "bytes": 77,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/version.d.ts.map": {
+            "sha256": "46ea570882aef0f1600f261a2ec101de075cf346a2f610ae76c74ec3a8050f84",
+            "bytes": 137,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/version.js": {
+            "sha256": "14dd0021bd1ba1f786a9833abd01b89c90a4175959d3b37b4d3bb62027a0b38d",
+            "bytes": 131,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/version.js.map": {
+            "sha256": "ae1b8e97880771e406064f971eaa84901afab7923fe2d19109d3413ea824f1b0",
+            "bytes": 158,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/wasi-shim.d.ts": {
+            "sha256": "75e42326606a0983a70649e0b537546c2ec4b4e31b2ff4c02e0fa4e90997df56",
+            "bytes": 2502,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/wasi-shim.d.ts.map": {
+            "sha256": "dd3ddec7e6047c6fc3a8a6717510b4d66bb8115a9d5c8e95c9dad48653fd15c5",
+            "bytes": 612,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/wasi-shim.js": {
+            "sha256": "79af15cf5158d181d11021158abb22541fd6d35beca569652317859819960eac",
+            "bytes": 4033,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/wasi-shim.js.map": {
+            "sha256": "0c24d6daf884794e5a91d0acbd816d6521a4bb5d8075a439421335c67d219c8c",
+            "bytes": 3277,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/crypto/crypto.so": {
+            "sha256": "fa26b6fafda251c3b1442dcc4c876b3ac73689639519f4ddfc2c410ebdb5b7c2",
+            "bytes": 120228,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/encoding/encoding.so": {
+            "sha256": "d501aa2a8410ee07c196103f0d169b226ec61c922883713510fd723fe14036c3",
+            "bytes": 7715,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/headers/headers.so": {
+            "sha256": "42c847104d6aa8d4666fa41bb74d324c2ee9a4d15c2492fca013b1631232b011",
+            "bytes": 8896,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/structured-clone/structured-clone.so": {
+            "sha256": "0ac5a36c0545c659ba6f9f8de5af11862df84546d151d0f15ec5184c95fd6cb3",
+            "bytes": 6007,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/url/url.so": {
+            "sha256": "af780a79f1fb131b5e6fa1d6fedc481e265420cf2f254fe966255230f4c1bc62",
+            "bytes": 397332,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/package.json": {
+            "sha256": "efa1d0d3b440dd7a31f55690d414f9c7f59e6a15395075efee884454c86715c2",
+            "bytes": 2730,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/quickjs.wasm": {
+            "sha256": "d4c9375f2b1ca4dc95f72c8aa2982a7a9951ac8011490d79c6582df732b4bbd9",
+            "bytes": 637405,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/README.md": {
+            "sha256": "441872a179212e93f19e9654d5468050b1010ca51189018d4438aa2405b2808a",
+            "bytes": 1928,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/MbedTLS-Everest.txt": {
+            "sha256": "52c49219748499a9a56e0d8d10a73a2d7741f5ecf5c88bdff30593599d6dfbb6",
+            "bytes": 772,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/QuickJS-dtoa.txt": {
+            "sha256": "450801b4e1613417b2e97da12c2c16cd219b092abcae2b4460445946c816a215",
+            "bytes": 1168,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/QuickJS-libregexp.txt": {
+            "sha256": "bc5974fe7de8f9f529e0f9b2857edeee3d045d169cb7fb46868f46e66e2e67f8",
+            "bytes": 1157,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/QuickJS-libunicode.txt": {
+            "sha256": "2482d28b35648f52415f2b479fe63cd3d0643c81c57dfd847a570a331a927b21",
+            "bytes": 1149,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/dlmalloc.txt": {
+            "sha256": "c9c0f4879df94f00413079bdd2d4730a292d6dd0e0886dc0cedc6559d3a36e35",
+            "bytes": 477,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/emmalloc.txt": {
+            "sha256": "37dd8253d6f7051a15a798cdf052d306e1fda986a449b035930607d1569a0373",
+            "bytes": 260,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/tl-expected.txt": {
+            "sha256": "128e0f1092b5d2bbd02168e7c62c75b59828e8d55d59c16be654a3a199edcc55",
+            "bytes": 722,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/CC0-1.0.txt": {
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "bytes": 7048,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/Unicode-License.txt": {
+            "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+            "bytes": 1995,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/LICENSE": {
+            "sha256": "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a",
+            "bytes": 910,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/LICENSE-APACHE": {
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "bytes": 10847,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/LICENSE-APACHE-LLVM": {
+            "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+            "bytes": 12243,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/LICENSE-MIT": {
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+            "bytes": 1023,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/fts/musl-fts/COPYING": {
+            "sha256": "55af87e4017668f54467a3380e7ebbac5e672d8c763bfe95e6fc882a6fdc4046",
+            "bytes": 1514,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/libc-bottom-half/cloudlibc/LICENSE": {
+            "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0",
+            "bytes": 1292,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/libc-top-half/musl/COPYRIGHT": {
+            "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+            "bytes": 6204,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-sdk/LICENSE": {
+            "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+            "bytes": 12243,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/ada-url/ada/LICENSE-APACHE": {
+            "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f",
+            "bytes": 11342,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/ada-url/ada/LICENSE-MIT": {
+            "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160",
+            "bytes": 1071,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/ada-url/idna/LICENSE-APACHE": {
+            "sha256": "c6f56543363f266501b0abda0149b9cd2639a4bbd35c631f16074e3548c3d50e",
+            "bytes": 11309,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/ada-url/idna/LICENSE-MIT": {
+            "sha256": "f37a56d90faa0f1660d9fef3ec0515b654011ad6d364d5a32e51d1459f317487",
+            "bytes": 1051,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/earendil-works/pi/LICENSE": {
+            "sha256": "0457f5bcec3b3b211605dfb5d1a49042fd638f3686a410fe099c24a25af13c48",
+            "bytes": 1069,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/llvm/llvm-project/compiler-rt/LICENSE.TXT": {
+            "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+            "bytes": 16708,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/llvm/llvm-project/libcxx/LICENSE.TXT": {
+            "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+            "bytes": 16703,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/llvm/llvm-project/libcxxabi/LICENSE.TXT": {
+            "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+            "bytes": 16706,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/quickjs-ng/quickjs/LICENSE": {
+            "sha256": "96f73f9d2a16c21a36b418f06073be26e7d6d5e7c1bc99756b21a4f2c74ef171",
+            "bytes": 1212,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/uni-algo/uni-algo/LICENSE.md": {
+            "sha256": "c55648b02873556d6ab2de14938998101fda3a0f293337542af9196435def318",
+            "bytes": 2208,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/vercel-labs/quickjs-wasi/LICENSE": {
+            "sha256": "f7735da3b2531ddf451937117343cfadb853fd8054b499e7a70695dc57ffd184",
+            "bytes": 1069,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/vercel-labs/quickjs-wasi/extensions/crypto/mbedtls/LICENSE": {
+            "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
+            "bytes": 29852,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/sources.json": {
+            "sha256": "4c9fdbc5271f315773f426019cd392ec74fe94be621bb956982a4e8fce28236c",
+            "bytes": 27157,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/package-lock.json": {
+            "sha256": "0e22bb4cfdc41877b72a7e43113c1bc172adac7ddf0361ebd8f0cd6f4f495abe",
+            "bytes": 1172,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/package.json": {
+            "sha256": "db6d9b6c0878d47ce6b2ad8029949c66d5d9d1d11bc73be5fe93d80edf0b2287",
+            "bytes": 276,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/payloads.json": {
+            "sha256": "0c570c03135b555b2c82424c5e5df20875a2322c12cd22ec5574feba9be84df2",
+            "bytes": 9529,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/runtime.json": {
+            "sha256": "b9bb87309533e559274abf997fe02293cfe06db1540fba7316ecd264184fd4e7",
+            "bytes": 1038,
+            "mode": "0o644"
+          }
+        }
+      },
+      {
+        "path": "evidence/agent-release-20261024/packages-resource-qualified/release/lie-agent-0.1.0-alpha.1-dev-Linux-x86_64-lie-agent-extensions.tar.gz",
+        "sha256": "799e54b03b3fdd3a1c2f6df5dbf6fb0fd1cd954bddbf26f48683acadcbc53e37",
+        "bytes": 8007,
+        "files": {
+          "share/doc/lie-agent/licenses/LICENSE": {
+            "sha256": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+            "bytes": 1081,
+            "mode": "0o644"
+          },
+          "share/lie-agent/examples/plugins.example.json": {
+            "sha256": "616cb067cc6279d6868f765831bf542bdb2672ca3523ef988a82029fa37b1236",
+            "bytes": 281,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/text-statistics/manifest.json": {
+            "sha256": "6ac5ad53792f01e4cefa358ba7fa87d7d097db541082edfbc0ac2f98383f1207",
+            "bytes": 127,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/text-statistics/plugin.d.ts": {
+            "sha256": "94d14cb4eb9ec3b6708e63a4ebf59ab5bd492e36aec0d2a476153285d66a2ce5",
+            "bytes": 86,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/text-statistics/plugin.js": {
+            "sha256": "b37cffc6702cc9461470fe13e43bccbd1a4851053d9d66b00f441a5fa03ee9ee",
+            "bytes": 989,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/workspace-audit/manifest.json": {
+            "sha256": "acf2e881c396e424396326ee75ea8ab3c43b3441ddbce1ba2210144c84b516a3",
+            "bytes": 127,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/workspace-audit/plugin.d.ts": {
+            "sha256": "94d14cb4eb9ec3b6708e63a4ebf59ab5bd492e36aec0d2a476153285d66a2ce5",
+            "bytes": 86,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/workspace-audit/plugin.js": {
+            "sha256": "82e89e9529f52fcf8af22221e7ac1019e749b1b7a831f4392042d5be8dd1ad86",
+            "bytes": 1413,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/package.json": {
+            "sha256": "433302a8d682ca116f1e3593ee802878857cfe287da70c4d91d01ea4dc69abaf",
+            "bytes": 34,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/sdk/index.d.ts": {
+            "sha256": "e5f695ce5850f6c2dd8b9488c10b09f3af95a2340d2026c7dcfd982b728a1a1c",
+            "bytes": 2517,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/sdk/index.js": {
+            "sha256": "6bd1d2c45d19aad95ac9c3ba511786d9fad5cf5f1b04e91d89c787b919b7f5b5",
+            "bytes": 75,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/package-lock.json": {
+            "sha256": "51adcc59e01ee9cc1626e11e495e113459a3e2fbd6d3dcff554fa2dd9a51a553",
+            "bytes": 779,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/package.json": {
+            "sha256": "85bb1735cd2a88392cd71ea107665fc38e2e64700c6fe00d37efd28237ab8ac0",
+            "bytes": 223,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/runner.mjs": {
+            "sha256": "d85f784ed0ee07fca117fe2824cdbac647a7b618e6fddb327f7d143bb0afea3e",
+            "bytes": 13932,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/runtime.json": {
+            "sha256": "a5e355aa9274044631fcc84596c6b574120936e4f365c03a44d24a8e250afdae",
+            "bytes": 78,
+            "mode": "0o644"
+          }
+        }
+      }
+    ],
+    "asan": [
+      {
+        "path": "evidence/agent-release-20261024/packages-resource-qualified/asan/lie-agent-0.1.0-alpha.1-dev-Linux-x86_64-lie-agent-base.tar.gz",
+        "sha256": "62a86c8871ff1704a183f5a09244ccb75e06c7e1278dd29f6a4c0a8224531c28",
+        "bytes": 2326140,
+        "files": {
+          "bin/lie-agent": {
+            "sha256": "806f9cf531277e581138c80769ffb96f9a7dea5aee4137c74faf489b2606c073",
+            "bytes": 5063080,
+            "mode": "0o755"
+          },
+          "bin/lie-agent-child": {
+            "sha256": "2450938d2e539e3e4ad53f0ad46f57fbe1ca2f5374a35d0c5836f9a8847f9b3d",
+            "bytes": 2544848,
+            "mode": "0o755"
+          },
+          "share/doc/lie-agent/CODEMODE.md": {
+            "sha256": "9429b426872bacf1e0c6d090b5aa8410d00d226c7b01c04be2300b0869bef2d8",
+            "bytes": 2647,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/INSTALL.md": {
+            "sha256": "a762358d65f59a8a5c303e0bc1d622bc27f617249c1aeb3cb8c66035ba3881c3",
+            "bytes": 5054,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/NOTICES.md": {
+            "sha256": "6b829041d2691d19cde8e1abb845cdbbd6455dbfd92db380d729ce55e578a142",
+            "bytes": 2172,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/USAGE.md": {
+            "sha256": "1e54a77fda953e634dda204f13ad72a426ddeedd360b0860ba265b71c662b762",
+            "bytes": 5211,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/licenses/LICENSE": {
+            "sha256": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+            "bytes": 1081,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/licenses/Ryu-BSL-1.0.txt": {
+            "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+            "bytes": 1338,
+            "mode": "0o644"
+          },
+          "share/doc/lie-agent/licenses/ryu-source.json": {
+            "sha256": "739d0c0b49d81aaa93dd38df38c95421f521b2a3ecaee76ae6f99b353ed2135e",
+            "bytes": 1929,
+            "mode": "0o644"
+          },
+          "share/lie-agent/build.json": {
+            "sha256": "fee622eab41ca7fe1c6608f0295d698bb7363d6b42ce8ee13456225b3bc4945f",
+            "bytes": 1193,
+            "mode": "0o644"
+          },
+          "share/lie-agent/examples/mcp.example.json": {
+            "sha256": "8baa041243bb72c9a0cac7824c12806def5730cb21ee830b0628d4bce1515638",
+            "bytes": 221,
+            "mode": "0o644"
+          },
+          "share/man/man1/lie-agent.1": {
+            "sha256": "48e09011ca790338579aa9102e8d3c4d58c17f2ce46f5ca5cd9316fd98e0f429",
+            "bytes": 6221,
+            "mode": "0o644"
+          }
+        }
+      },
+      {
+        "path": "evidence/agent-release-20261024/packages-resource-qualified/asan/lie-agent-0.1.0-alpha.1-dev-Linux-x86_64-lie-agent-codemode.tar.gz",
+        "sha256": "e47a875ad2227880555651f84b363fcb75d028f711db55cc450718a0170e0f65",
+        "bytes": 710862,
+        "files": {
+          "share/doc/lie-agent/CODEMODE.md": {
+            "sha256": "9429b426872bacf1e0c6d090b5aa8410d00d226c7b01c04be2300b0869bef2d8",
+            "bytes": 2647,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/LICENSE": {
+            "sha256": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+            "bytes": 1081,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/configure.mjs": {
+            "sha256": "50a179e83d53c9de8d7bea9a17a3d8c6571f6cee342f713b383a2ca52707bf94",
+            "bytes": 5947,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/host.mjs": {
+            "sha256": "35e658414a6644b5b279433b08aa22d354b42ba7f80794e8b9f89e524e55a570",
+            "bytes": 15956,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/README.md": {
+            "sha256": "a35fa2e14830f52a507aff3eeb867f6b8032f967d7636ae83d1b635da3a9a048",
+            "bytes": 23582,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/cloudflare.d.ts": {
+            "sha256": "c457da9317dc6a30e052571cd86e80f2e3b072ab9a71556ba24682aa28977c73",
+            "bytes": 3285,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/cloudflare.d.ts.map": {
+            "sha256": "ea1bcb486d9e9387386723a7599945a1d98caf27b04e70d525e0a191ec246dcb",
+            "bytes": 869,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/cloudflare.js": {
+            "sha256": "db734638eff2e3ac65a60725d57e4ddc9298f424a847724db7d112ea76d698ad",
+            "bytes": 3565,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/cloudflare.js.map": {
+            "sha256": "632adb41a0f7d5336e723727bd221a80e73670109deaed0623b0783745ede9cb",
+            "bytes": 5001,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/declarations.d.ts": {
+            "sha256": "a90f724577db6abcb17e91285abed3902c440f78750b9f73d3a2c6d32285718f",
+            "bytes": 2405,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/declarations.d.ts.map": {
+            "sha256": "0a32293a997f56419901dafda27de633827e1f92fb6bd36ce3027c0deeb20b9d",
+            "bytes": 1021,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/declarations.js": {
+            "sha256": "00ab54f850a7412d029f8d9699fcb51b1346f3cb2c58e47b63f9189292ec260c",
+            "bytes": 14293,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/declarations.js.map": {
+            "sha256": "fc492811764851c89b82eda710bff2f1309e2fec65c3565f9419c00ab9519a7b",
+            "bytes": 30062,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/identifier.d.ts": {
+            "sha256": "827b8c88db988e412e8d44b10745161b6ffc7be53d6ec8fd9d0d8ef7a4e1ee3b",
+            "bytes": 294,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/identifier.d.ts.map": {
+            "sha256": "e4af7296cc84e0d788cf3ce782277a977d9694b275a93d9ea4bded9b782c9abe",
+            "bytes": 180,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/identifier.js": {
+            "sha256": "079ed84f0ff010a0208aa0d94ccdd18cc60ba93aa54c3dbd9995ec80b32eaa1b",
+            "bytes": 524,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/identifier.js.map": {
+            "sha256": "6982999376292f81b62aa1954eeb1c42a6ab488919a2b34867326841dfee61e8",
+            "bytes": 1048,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/index.d.ts": {
+            "sha256": "7cd900f99e16066d80d2d72a6a377d2465c06ab0faca445fc6ab5b1d88065cb2",
+            "bytes": 1600,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/index.d.ts.map": {
+            "sha256": "833374b16df32ee7b13751c4ef6d1ce62afb251ebb980b664beaf681284b243a",
+            "bytes": 1153,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/index.js": {
+            "sha256": "ae755805c5022213d9a43d3b9a8da39d04ab0f4278e6053b888682675a281ce2",
+            "bytes": 836,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/index.js.map": {
+            "sha256": "f265e1af227eea3b8283a1685f64feeffc44c8d635c634b61cae5351f411d562",
+            "bytes": 2440,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/portable.d.ts": {
+            "sha256": "63a29db9d78d239787bf59670a467b89d5e5db66589527bafb373b78e006701d",
+            "bytes": 1587,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/portable.d.ts.map": {
+            "sha256": "cb29d6b9c61666a603516bbca13c28ecac1a613783acf8e8dc179aa556343522",
+            "bytes": 924,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/portable.js": {
+            "sha256": "72f8c7384c4c768a9f0dee5479d86d529a062f0c89152d9264de83fc6098b3b1",
+            "bytes": 806,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/portable.js.map": {
+            "sha256": "df0d42f98b2fb0bd8ffe7d14a03d72b3262a01628f5d52e777d1befcbe0bdaca",
+            "bytes": 2123,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/execution.d.ts": {
+            "sha256": "86ef26d368c9f24e5ecf4b89773d27cdd29baf95e9ea4577d0a3daf961e35e9a",
+            "bytes": 3750,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/execution.d.ts.map": {
+            "sha256": "4257a462dcf791c13d3e2eac68567cbcc4cb6db739cbd27c41f85b518709096d",
+            "bytes": 1532,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/execution.js": {
+            "sha256": "38d8b4965c7a3ffc8526aa83c03224ae18c06fe7359dde4171563bbb9af99ac9",
+            "bytes": 20815,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/execution.js.map": {
+            "sha256": "a4fe53c02366c476f4653b77a14e8fe52de68fe8300df0bfcbec6a639ea5f7a6",
+            "bytes": 41508,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/host.d.ts": {
+            "sha256": "abc52ac30956b906e605e4ea49431b442462bbd01202152ed68fb015f8f25ccb",
+            "bytes": 688,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/host.d.ts.map": {
+            "sha256": "339c88d52aff43c7d8470b6395126af20a35bde07a9c86a2be5710fc6585b6d4",
+            "bytes": 290,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/host.js": {
+            "sha256": "74715f56e02642913caf8247abd9cf0c559f9ed1a5e7be210e43c104e8e70da4",
+            "bytes": 3898,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/host.js.map": {
+            "sha256": "967c8fda65c1bb4c1934fb59e7dd6f655cca9b9e7e69dbe649f2d591aff9191c",
+            "bytes": 6746,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/inline.d.ts": {
+            "sha256": "0dc34642adf2da83bfa311692dcedc1fa7ef2dc54f98e08a582d61fa903525df",
+            "bytes": 4024,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/inline.d.ts.map": {
+            "sha256": "1bd288732858222a818e1db19b499498f31cca25a9c9ed1a18a7d94ac92af917",
+            "bytes": 734,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/inline.js": {
+            "sha256": "bc76a3002e61f4c751c464e505df9ba1599f06f28e66643c3c2566c3a450f7ec",
+            "bytes": 3223,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/inline.js.map": {
+            "sha256": "e21ff8335602f28d4c612b546b27d4a5b5c3ff5d6241e2282129c7fa035c3712",
+            "bytes": 7990,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/prelude-source.d.ts": {
+            "sha256": "db71be2531092bf42c8cfd71fa6bf38b0bdc9975da2dec53f73174c382c5e40c",
+            "bytes": 2792,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/prelude-source.d.ts.map": {
+            "sha256": "2b8cd3d7356f1790d4b05b08a3c6793697a813c78eec3960ae49c343737c5492",
+            "bytes": 358,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/prelude-source.js": {
+            "sha256": "2fc2886529c0a7e8a7c9ac16b7c96fb2bbf8d2dce562801c5a09d723a57ea6ca",
+            "bytes": 19936,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/prelude-source.js.map": {
+            "sha256": "eac707a54334d0f1a5a174a99a6d3384085f509e976f580c57028e45cc31a174",
+            "bytes": 23064,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/protocol.d.ts": {
+            "sha256": "b307b7a71b011e44306255e3d6b0962cb9b9f11ff03a2ffadbae1ed65a2444de",
+            "bytes": 3811,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/protocol.d.ts.map": {
+            "sha256": "f5f8ada299ac8b396ad3369300b866c456918b5fede9fd0f45a5a31e11db6c8b",
+            "bytes": 2035,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/protocol.js": {
+            "sha256": "7adbeb01f54eb65a6bec783b5ea8a1ad2bd803b1df79769ce7aa2360b620cb6b",
+            "bytes": 492,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/protocol.js.map": {
+            "sha256": "4845813c77453768262bef3e40d83243e90ea16867cc53b8ab3909417d0ef3b5",
+            "bytes": 4687,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/remote.d.ts": {
+            "sha256": "fc5e11ebb49d161b5c9b75648ce10387f6b0dc88474963cd1049fc535293f3f7",
+            "bytes": 6006,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/remote.d.ts.map": {
+            "sha256": "a6853b9ed11ef2347ddd016b55aa56b27bd67c40b83e12b14a9e9973b3c7c38c",
+            "bytes": 1438,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/remote.js": {
+            "sha256": "10fcb47ff77992d7fbbba8c5fddbba0c8ac556e8cdc0088751abbb16fe531055",
+            "bytes": 7346,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/remote.js.map": {
+            "sha256": "13d0ce8059dd204a723bd83d4f9ed28d883b5f1a682232609045a2218a133645",
+            "bytes": 18393,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/vm.d.ts": {
+            "sha256": "aeda524b2394743bc62418a4aca304f539a435d18cace78c2fa0bde7055d3777",
+            "bytes": 1174,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/vm.d.ts.map": {
+            "sha256": "50d98942028602fcc75ecfd2148d2001f25ca84700db3d62964a272fbcdb03ef",
+            "bytes": 653,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/vm.js": {
+            "sha256": "279c77a80ac3d6bc1f883b02a28d892608ff43cc0b7e91dbfa3aece218c7c47b",
+            "bytes": 14179,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/vm.js.map": {
+            "sha256": "62e0e63348f1d6a46f918ceb720c8d1c85cce6b1e329825684150fc55f07db10",
+            "bytes": 25361,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/worker.d.ts": {
+            "sha256": "14e7397ad7aab084b1c5b23b9f101c079611e43e872d5b4250f2be5499a6a273",
+            "bytes": 47,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/worker.d.ts.map": {
+            "sha256": "eec41970f9f3c7bf1777f505a2191cf9c3dfd8b3dd8fc0a3fd9d413d623e67b4",
+            "bytes": 117,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/worker.js": {
+            "sha256": "22f72950eaaa7e7e3a816db5ce1203f2a685de0328ea097278fd74b11263d813",
+            "bytes": 1537,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/runtime/worker.js.map": {
+            "sha256": "7eaf9b007b94ce5deeca6bd47d02dda15ba9c81b09a4a50a17ef5beb65f74c0c",
+            "bytes": 2744,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/source.d.ts": {
+            "sha256": "6343b69e5d7b72d2ce9f686f00879cc8c40c3e2a9afb9132a661a2ee3dcf9f16",
+            "bytes": 1468,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/source.d.ts.map": {
+            "sha256": "4d5b7f4f74ada393851846e4b72a35870408920d1d8897311fb290219c0767b8",
+            "bytes": 549,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/source.js": {
+            "sha256": "d663e1052d683a6a698cce4a53cd9d829577c112e8080ee011ad1aad34be82b9",
+            "bytes": 4299,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/source.js.map": {
+            "sha256": "a352899aef82832a306338508dad18e89d0955e0ce974ff2fae224248338f579",
+            "bytes": 8091,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/types.d.ts": {
+            "sha256": "988afeebcfd64ed6815c102dbd4e50ffe1d1c08dd32f80ba334701ff0403edc7",
+            "bytes": 11172,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/types.d.ts.map": {
+            "sha256": "82f6ab0a338ba7ff7b4db4cce1fb82da423ce762faecd1e12bba4053be23bce1",
+            "bytes": 4089,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/types.js": {
+            "sha256": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+            "bytes": 44,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/types.js.map": {
+            "sha256": "c2a35a0e59dc5a0754bed0a0b9953b543b2a96ba823261427553c1765bc877af",
+            "bytes": 11294,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/wasm.d.ts": {
+            "sha256": "924c7461a3083b77e561b07404f6be5a8324562187596391695d7ff1f2af3c6c",
+            "bytes": 623,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/wasm.d.ts.map": {
+            "sha256": "ebbc7be62a77326d5f87704998113e3e6f46b6c7e266fccbabb96a4e2c882791",
+            "bytes": 239,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/wasm.js": {
+            "sha256": "69aec098994dd4f9f3d249e0e88e6d0cd89e88872b9446164963bf6e924228b2",
+            "bytes": 925,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/dist/wasm.js.map": {
+            "sha256": "2a06e54fbf701030433515b71c3508ecf1117fdbcb2ed8204c01d5fd701cc776",
+            "bytes": 2190,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/@earendil-works/pi-codemode/package.json": {
+            "sha256": "fd9ffde93569732ab626529ca689a0e8ee5c549d449a6ce8e9f0748ab8df3242",
+            "bytes": 1690,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/LICENSE": {
+            "sha256": "f7735da3b2531ddf451937117343cfadb853fd8054b499e7a70695dc57ffd184",
+            "bytes": 1069,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/README.md": {
+            "sha256": "f280aa4a7d6117052947c703abff446cbfde099bc4b0f662f5d8d35102a975f0",
+            "bytes": 33298,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/extensions.d.ts": {
+            "sha256": "e5017edccc3535664ee6b890c96f428b468a6025c14f0fd2cc6094845398157e",
+            "bytes": 5164,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/extensions.d.ts.map": {
+            "sha256": "83949d14632d3f763c8f580a0106ad261c1199e9655e4951fc64a1c3343e4b85",
+            "bytes": 2036,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/extensions.js": {
+            "sha256": "9662299693f6ddd8d56d6e2f91b4bd2202e2cfebe06e834bf9a2b16fa15c4e08",
+            "bytes": 15720,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/extensions.js.map": {
+            "sha256": "14d01bca3e08f6a43734b808a11bb8652455e5d433688dee1744e56c0d6c20e6",
+            "bytes": 11916,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/index.d.ts": {
+            "sha256": "b2f6b9a04be9c0b529b88d9014da6e777fa24f6c72b2a3863d3d47852100f5bf",
+            "bytes": 52531,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/index.d.ts.map": {
+            "sha256": "396672e5281ca35eec854c83a62dc6ede24867dcbd4a61dffefd7e282b42daac",
+            "bytes": 17922,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/index.js": {
+            "sha256": "91fcfc11e7f7372f3aee8d4373c0d4f969baac5cd12648663971550054217ae8",
+            "bytes": 115939,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/index.js.map": {
+            "sha256": "3655fff2da52209c152eae63eb06591b579685cac5fa8a218a269b0f6e208632",
+            "bytes": 77284,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/version.d.ts": {
+            "sha256": "1c1b3a5e43ea1ab5f4dd7221b87590638fc7ba9866d4a6a02d1b844a611ef4ec",
+            "bytes": 77,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/version.d.ts.map": {
+            "sha256": "46ea570882aef0f1600f261a2ec101de075cf346a2f610ae76c74ec3a8050f84",
+            "bytes": 137,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/version.js": {
+            "sha256": "14dd0021bd1ba1f786a9833abd01b89c90a4175959d3b37b4d3bb62027a0b38d",
+            "bytes": 131,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/version.js.map": {
+            "sha256": "ae1b8e97880771e406064f971eaa84901afab7923fe2d19109d3413ea824f1b0",
+            "bytes": 158,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/wasi-shim.d.ts": {
+            "sha256": "75e42326606a0983a70649e0b537546c2ec4b4e31b2ff4c02e0fa4e90997df56",
+            "bytes": 2502,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/wasi-shim.d.ts.map": {
+            "sha256": "dd3ddec7e6047c6fc3a8a6717510b4d66bb8115a9d5c8e95c9dad48653fd15c5",
+            "bytes": 612,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/wasi-shim.js": {
+            "sha256": "79af15cf5158d181d11021158abb22541fd6d35beca569652317859819960eac",
+            "bytes": 4033,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/dist/wasi-shim.js.map": {
+            "sha256": "0c24d6daf884794e5a91d0acbd816d6521a4bb5d8075a439421335c67d219c8c",
+            "bytes": 3277,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/crypto/crypto.so": {
+            "sha256": "fa26b6fafda251c3b1442dcc4c876b3ac73689639519f4ddfc2c410ebdb5b7c2",
+            "bytes": 120228,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/encoding/encoding.so": {
+            "sha256": "d501aa2a8410ee07c196103f0d169b226ec61c922883713510fd723fe14036c3",
+            "bytes": 7715,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/headers/headers.so": {
+            "sha256": "42c847104d6aa8d4666fa41bb74d324c2ee9a4d15c2492fca013b1631232b011",
+            "bytes": 8896,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/structured-clone/structured-clone.so": {
+            "sha256": "0ac5a36c0545c659ba6f9f8de5af11862df84546d151d0f15ec5184c95fd6cb3",
+            "bytes": 6007,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/extensions/url/url.so": {
+            "sha256": "af780a79f1fb131b5e6fa1d6fedc481e265420cf2f254fe966255230f4c1bc62",
+            "bytes": 397332,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/package.json": {
+            "sha256": "efa1d0d3b440dd7a31f55690d414f9c7f59e6a15395075efee884454c86715c2",
+            "bytes": 2730,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/node_modules/quickjs-wasi/quickjs.wasm": {
+            "sha256": "d4c9375f2b1ca4dc95f72c8aa2982a7a9951ac8011490d79c6582df732b4bbd9",
+            "bytes": 637405,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/README.md": {
+            "sha256": "441872a179212e93f19e9654d5468050b1010ca51189018d4438aa2405b2808a",
+            "bytes": 1928,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/MbedTLS-Everest.txt": {
+            "sha256": "52c49219748499a9a56e0d8d10a73a2d7741f5ecf5c88bdff30593599d6dfbb6",
+            "bytes": 772,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/QuickJS-dtoa.txt": {
+            "sha256": "450801b4e1613417b2e97da12c2c16cd219b092abcae2b4460445946c816a215",
+            "bytes": 1168,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/QuickJS-libregexp.txt": {
+            "sha256": "bc5974fe7de8f9f529e0f9b2857edeee3d045d169cb7fb46868f46e66e2e67f8",
+            "bytes": 1157,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/QuickJS-libunicode.txt": {
+            "sha256": "2482d28b35648f52415f2b479fe63cd3d0643c81c57dfd847a570a331a927b21",
+            "bytes": 1149,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/dlmalloc.txt": {
+            "sha256": "c9c0f4879df94f00413079bdd2d4730a292d6dd0e0886dc0cedc6559d3a36e35",
+            "bytes": 477,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/emmalloc.txt": {
+            "sha256": "37dd8253d6f7051a15a798cdf052d306e1fda986a449b035930607d1569a0373",
+            "bytes": 260,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/credits/tl-expected.txt": {
+            "sha256": "128e0f1092b5d2bbd02168e7c62c75b59828e8d55d59c16be654a3a199edcc55",
+            "bytes": 722,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/CC0-1.0.txt": {
+            "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+            "bytes": 7048,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/Unicode-License.txt": {
+            "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+            "bytes": 1995,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/LICENSE": {
+            "sha256": "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a",
+            "bytes": 910,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/LICENSE-APACHE": {
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "bytes": 10847,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/LICENSE-APACHE-LLVM": {
+            "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+            "bytes": 12243,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/LICENSE-MIT": {
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+            "bytes": 1023,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/fts/musl-fts/COPYING": {
+            "sha256": "55af87e4017668f54467a3380e7ebbac5e672d8c763bfe95e6fc882a6fdc4046",
+            "bytes": 1514,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/libc-bottom-half/cloudlibc/LICENSE": {
+            "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0",
+            "bytes": 1292,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-libc/libc-top-half/musl/COPYRIGHT": {
+            "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+            "bytes": 6204,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/WebAssembly/wasi-sdk/LICENSE": {
+            "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+            "bytes": 12243,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/ada-url/ada/LICENSE-APACHE": {
+            "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f",
+            "bytes": 11342,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/ada-url/ada/LICENSE-MIT": {
+            "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160",
+            "bytes": 1071,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/ada-url/idna/LICENSE-APACHE": {
+            "sha256": "c6f56543363f266501b0abda0149b9cd2639a4bbd35c631f16074e3548c3d50e",
+            "bytes": 11309,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/ada-url/idna/LICENSE-MIT": {
+            "sha256": "f37a56d90faa0f1660d9fef3ec0515b654011ad6d364d5a32e51d1459f317487",
+            "bytes": 1051,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/earendil-works/pi/LICENSE": {
+            "sha256": "0457f5bcec3b3b211605dfb5d1a49042fd638f3686a410fe099c24a25af13c48",
+            "bytes": 1069,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/llvm/llvm-project/compiler-rt/LICENSE.TXT": {
+            "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+            "bytes": 16708,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/llvm/llvm-project/libcxx/LICENSE.TXT": {
+            "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+            "bytes": 16703,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/llvm/llvm-project/libcxxabi/LICENSE.TXT": {
+            "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+            "bytes": 16706,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/quickjs-ng/quickjs/LICENSE": {
+            "sha256": "96f73f9d2a16c21a36b418f06073be26e7d6d5e7c1bc99756b21a4f2c74ef171",
+            "bytes": 1212,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/uni-algo/uni-algo/LICENSE.md": {
+            "sha256": "c55648b02873556d6ab2de14938998101fda3a0f293337542af9196435def318",
+            "bytes": 2208,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/vercel-labs/quickjs-wasi/LICENSE": {
+            "sha256": "f7735da3b2531ddf451937117343cfadb853fd8054b499e7a70695dc57ffd184",
+            "bytes": 1069,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/licenses/vercel-labs/quickjs-wasi/extensions/crypto/mbedtls/LICENSE": {
+            "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
+            "bytes": 29852,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/notices/sources.json": {
+            "sha256": "4c9fdbc5271f315773f426019cd392ec74fe94be621bb956982a4e8fce28236c",
+            "bytes": 27157,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/package-lock.json": {
+            "sha256": "0e22bb4cfdc41877b72a7e43113c1bc172adac7ddf0361ebd8f0cd6f4f495abe",
+            "bytes": 1172,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/package.json": {
+            "sha256": "db6d9b6c0878d47ce6b2ad8029949c66d5d9d1d11bc73be5fe93d80edf0b2287",
+            "bytes": 276,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/payloads.json": {
+            "sha256": "0c570c03135b555b2c82424c5e5df20875a2322c12cd22ec5574feba9be84df2",
+            "bytes": 9529,
+            "mode": "0o644"
+          },
+          "share/lie-agent/codemode/runtime.json": {
+            "sha256": "b9bb87309533e559274abf997fe02293cfe06db1540fba7316ecd264184fd4e7",
+            "bytes": 1038,
+            "mode": "0o644"
+          }
+        }
+      },
+      {
+        "path": "evidence/agent-release-20261024/packages-resource-qualified/asan/lie-agent-0.1.0-alpha.1-dev-Linux-x86_64-lie-agent-extensions.tar.gz",
+        "sha256": "31968c0844466462e6dc48ad3660739023d7d6cf9286d8ce51a9929a431480ed",
+        "bytes": 8006,
+        "files": {
+          "share/doc/lie-agent/licenses/LICENSE": {
+            "sha256": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+            "bytes": 1081,
+            "mode": "0o644"
+          },
+          "share/lie-agent/examples/plugins.example.json": {
+            "sha256": "616cb067cc6279d6868f765831bf542bdb2672ca3523ef988a82029fa37b1236",
+            "bytes": 281,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/text-statistics/manifest.json": {
+            "sha256": "6ac5ad53792f01e4cefa358ba7fa87d7d097db541082edfbc0ac2f98383f1207",
+            "bytes": 127,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/text-statistics/plugin.d.ts": {
+            "sha256": "94d14cb4eb9ec3b6708e63a4ebf59ab5bd492e36aec0d2a476153285d66a2ce5",
+            "bytes": 86,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/text-statistics/plugin.js": {
+            "sha256": "b37cffc6702cc9461470fe13e43bccbd1a4851053d9d66b00f441a5fa03ee9ee",
+            "bytes": 989,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/workspace-audit/manifest.json": {
+            "sha256": "acf2e881c396e424396326ee75ea8ab3c43b3441ddbce1ba2210144c84b516a3",
+            "bytes": 127,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/workspace-audit/plugin.d.ts": {
+            "sha256": "94d14cb4eb9ec3b6708e63a4ebf59ab5bd492e36aec0d2a476153285d66a2ce5",
+            "bytes": 86,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/examples/workspace-audit/plugin.js": {
+            "sha256": "82e89e9529f52fcf8af22221e7ac1019e749b1b7a831f4392042d5be8dd1ad86",
+            "bytes": 1413,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/package.json": {
+            "sha256": "433302a8d682ca116f1e3593ee802878857cfe287da70c4d91d01ea4dc69abaf",
+            "bytes": 34,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/sdk/index.d.ts": {
+            "sha256": "e5f695ce5850f6c2dd8b9488c10b09f3af95a2340d2026c7dcfd982b728a1a1c",
+            "bytes": 2517,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/compiled/sdk/index.js": {
+            "sha256": "6bd1d2c45d19aad95ac9c3ba511786d9fad5cf5f1b04e91d89c787b919b7f5b5",
+            "bytes": 75,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/package-lock.json": {
+            "sha256": "51adcc59e01ee9cc1626e11e495e113459a3e2fbd6d3dcff554fa2dd9a51a553",
+            "bytes": 779,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/package.json": {
+            "sha256": "85bb1735cd2a88392cd71ea107665fc38e2e64700c6fe00d37efd28237ab8ac0",
+            "bytes": 223,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/runner.mjs": {
+            "sha256": "d85f784ed0ee07fca117fe2824cdbac647a7b618e6fddb327f7d143bb0afea3e",
+            "bytes": 13932,
+            "mode": "0o644"
+          },
+          "share/lie-agent/extensions/runtime.json": {
+            "sha256": "a5e355aa9274044631fcc84596c6b574120936e4f365c03a44d24a8e250afdae",
+            "bytes": 78,
+            "mode": "0o644"
+          }
+        }
+      }
+    ]
+  },
+  "retained_product_checks": {
+    "release": {
+      "scope": "Installed CPU products and same-schema development replacement; NOT release downgrade or real inference",
+      "version": "0.1.0-alpha.1-dev",
+      "features": {
+        "native_core": false,
+        "mdns": false,
+        "sanitizers": false
+      },
+      "base_archive_sha256": "4da4eb0201aec291da6e0ab4d23892381576df88d917368e87531955cafa26ee",
+      "previous_binary_sha256": "d762859a0d000cb439e6dffc921c0343feca61b617f1937a8139a5d4177d2c22",
+      "candidate_binary_sha256": "37aaf05744cb637a89a3ddbfd81ac1b51a1a8fa4d38c3a2465d1215e630dda83",
+      "actual_previous_checkpoint": true,
+      "extension_component_executed": true,
+      "codemode_component_executed": true,
+      "tmux_continuation": true,
+      "receipt": "resources-package-retained-product-release-01.json"
+    },
+    "asan": {
+      "scope": "Installed CPU products and same-schema development replacement; NOT release downgrade or real inference",
+      "version": "0.1.0-alpha.1-dev",
+      "features": {
+        "native_core": false,
+        "mdns": false,
+        "sanitizers": true
+      },
+      "base_archive_sha256": "62a86c8871ff1704a183f5a09244ccb75e06c7e1278dd29f6a4c0a8224531c28",
+      "previous_binary_sha256": "88121a2aec8c870c35bc66d961377f0b30ffc36e80ffe42c206e4315e3f0a7f9",
+      "candidate_binary_sha256": "806f9cf531277e581138c80769ffb96f9a7dea5aee4137c74faf489b2606c073",
+      "actual_previous_checkpoint": true,
+      "extension_component_executed": true,
+      "codemode_component_executed": true,
+      "tmux_continuation": true,
+      "receipt": "resources-package-retained-product-asan-01.json"
+    }
+  },
+  "source_sha256": {
+    "src/agent/CMakeLists.txt": "6fedecba8fa382f7f7a9adae6ee7088cf432ed6615bf6c72b4aff6ed40ebd7dd",
+    "src/agent/agent.h": "5d41d35cf19ffab312565744c6b095b33c62f03e4729ff5cf3314790820efbbf",
+    "src/agent/artifact.c": "b952c11d56be16264b2257bda61ddd8fd81a89552fce1f3fc69af0e323c86f48",
+    "src/agent/artifact.h": "5ce7df8a1068ba4675aaa09933c37f27b5254d7ff4bc40c4060686073006fc8a",
+    "src/agent/backend_host.c": "a324358532d357f2280d722dd766bb386721c1a963eec27199f9caf918a86063",
+    "src/agent/backend_host.h": "528034e8ff235dc3483fac3257ac9eee13923b61ca96f650d731145e5c8dc181",
+    "src/agent/child.c": "8899133af9925adc9c33e78c5a2511d993129d099228251d47793ef153bf11c9",
+    "src/agent/child.h": "78cad0a0758b50d2ef7907118317599582a83e569bb5bb6941e27aba9f98fc27",
+    "src/agent/child_main.c": "1e968980abdbefbcfa57a7d25256da43564a5900ea22aa1225f0a7bed0f1838c",
+    "src/agent/codemode.c": "c3ec4b1dfe75a4fd27173b12ac35a26a62229be4b1c1ff4ab0547249fe8f8bb1",
+    "src/agent/codemode.h": "f38b5e97979907e5f384960bfe60f978bcfb3c4e2267a5d176ff36561e10a93a",
+    "src/agent/compact.c": "8e1a668fd8a5a4ecb51b416b7ad3282a2db84f806b8dd9762eafd34496ddf484",
+    "src/agent/compact.h": "9e1621ed1c9e1f6cf5ab2c2f8510c6699037282bcc582b29459cdee183c97c0d",
+    "src/agent/context.c": "22e36f6c6af086a46112829f6586d49fdd6771d914e993e16c51a54630d122a3",
+    "src/agent/context.h": "3228cfeb31f14c48e1a62cd2f51aff655f44a01bc33b8b9c024cec4517bc446b",
+    "src/agent/control.c": "e70625bac3c31fdca6213845b43965989affbcd1ac54a37406e50e6b7c58ccf5",
+    "src/agent/control.h": "9e06104733a1f6f0235236de69d2e616abc881f700a3e8981afaf8effe71ecd8",
+    "src/agent/discovery.c": "bde7b7062f6ba7b707a768720a5883144e7ef4e7d197d0e42ed911faafa1bca4",
+    "src/agent/discovery.h": "0aa6243884895f55380b374b8b9be9c470319f8b381736a0586b5e348fed6001",
+    "src/agent/discovery_mdns.c": "17393cb3b56a82e8cefc911259087725611cf3c830351ee20fb67f7e3216c9cb",
+    "src/agent/discovery_probe.c": "ea04a51555b4b4d9b20633bff19f4781f6c2b453d276d9d11be6caff6f1744b5",
+    "src/agent/discovery_selection.c": "cb79a7cb57385f346b8cc3e7f9edd34e8c987d724fcfda3fef5135ef45cb1499",
+    "src/agent/extensions.c": "86a7ba9661a5cba5e75e3bb60a9c512b0121e848a3295ba3eec4c19e611045a9",
+    "src/agent/extensions.h": "3f773be45667706f6fcb9645934f15877014c5591b8275210cdfc27b2d86cc59",
+    "src/agent/http_backend.c": "b5068d2b4111186fabc0fc63509607e9f9a980ee0ba6833d37c7da2a2ebe4359",
+    "src/agent/http_backend.h": "82b90bd3a9ae808c368d2ccfef264d22fe363172abb190f8e997a0f44e85c43a",
+    "src/agent/lifecycle.c": "1ce58504f2efbcb492a79377eb555abcdf8dc6fcab9aa8dd9cfebe02bd2c2c7d",
+    "src/agent/lifecycle.h": "c82554a4c9b22a25902f73ca05689ccada14057a230471c1e4ebe3bf894f5e06",
+    "src/agent/main.c": "036e4b77c5e45f146dbf1132697bed97fdb37161a59c1681cdf4cd9d4a742fa0",
+    "src/agent/mcp.c": "a34c38204a77cc5642a73f45b6657e3ca245620086ff9fa46978e30618c47092",
+    "src/agent/mcp.h": "d6d8b96200d4ae135c8fd49c87fe6fa36c939f9a5b2b01898be195a18f186ae2",
+    "src/agent/mcp_context.c": "dab61e6e69212d633c3cdc1e90520864d0191c247762def4810e6c391087c29c",
+    "src/agent/mcp_context.h": "eeb78dfcd711ea9b50253cd804be29d4a98575ca19ff4027b9b61fef677455c3",
+    "src/agent/mcp_data.c": "a6c7f12bbc735f8048a73f1717b84eb614a2f5bc9a7ea3f97cfc0c26ee87087f",
+    "src/agent/mcp_data.h": "8d24438e73a26d6d6b6f79c8b0538a46d1067433f790d38d40ff5744f5a2df0a",
+    "src/agent/mcp_headers.c": "664711b37b706edef4dde4df4eca1cfcf3e5e72102c266db16997497a0e6a69b",
+    "src/agent/mcp_headers.h": "17492eb17f0361b106fa2eeb16fb065b7d0b57315e16887c8abe9ffbfc3aa6ab",
+    "src/agent/mcp_http.c": "a7be6e79fcf75b7dd4ee173ea08fc8fd44c491ad799cf3a466bd0d216602cfe4",
+    "src/agent/mcp_internal.h": "4f23ae4df97e5b859f429e5022b689ba86b1478cbeca27da1c8f66f757d8dc64",
+    "src/agent/mcp_registry.c": "bb709a0c9748aae6af02aaaa913783eb3a09b44625dafa571b374f36cc4ec979",
+    "src/agent/mcp_registry.h": "ce3b1047f163fb15bdde2e7e16bfc83e426ff57edd145049f31e0201dda6ccbf",
+    "src/agent/mcp_stdio.c": "39c4b32410f0980da095def6cea1c60ec6a3380d38423880786fdfe8e16ae869",
+    "src/agent/mcp_subscription.c": "3b6f7027a9eaf8d3e0640ecf7fe6e5ec8860d5a88e667db33a1548c2ff65a462",
+    "src/agent/mcp_subscription.h": "0a18685e9a9e4836873295a5c2f7d017f46ba1440dc28f068478c55feb2c5a80",
+    "src/agent/native_backend.c": "8edffa5e10890b41b6a249348d1d4e5c077dfaf5c7edea1defeafc9ddc8adc62",
+    "src/agent/native_backend.h": "472e8a7071f1a6641044d303198e99fda9c5c79010dc75a2261aaf80a5f1418c",
+    "src/agent/observation.c": "2eda37cee277189f1e73258720c716cb9d166d9c04d5d7f47f49e44d28b9c064",
+    "src/agent/observation.h": "adcaf658d70760ddd3bceb12f95c7a084e136a6a7513e8a746f03296f3c3ff98",
+    "src/agent/observer.c": "2e914dc1b2abfa7623b12653100578fdd845ca5de55662e427794078c47b8d46",
+    "src/agent/observer.h": "5619f66bcf3e61d352538ef17c41134d4a22ca8d1769ced9976ab21ccc2fbbf4",
+    "src/agent/process.c": "f4d27bdbb92120d81034cb06b6687e62088e3d633be6f81fb3103ac30f8a6471",
+    "src/agent/process.h": "1eb6333b0c5a78dd443a2b1a1c1949aa494122622786b242d4e8ded686fd8f8b",
+    "src/agent/quota.c": "5a96d4a46f5df50573c2ffe54420b6571deb23a2bf8cefcff4ce08d7b5e089b7",
+    "src/agent/quota.h": "aee162bc8e5171807ec7977c2960ebfbfd07e6a753b0bfcdee5a3228e4983a56",
+    "src/agent/reconcile.c": "8cb1011501c0ac61ec517491d763cf15e1bf0c603822a12ce0421e3961dca8c1",
+    "src/agent/reconcile.h": "b7bdebccbbd535bb7f74b1571da4355e36d8ecc24dc22b59aa940e0aa510807d",
+    "src/agent/registry.c": "81f45c0722cb77423f74089b2c34d0b5d9115d6a53589c704a1fd634743a2f09",
+    "src/agent/registry.h": "df4151616234733600c0ecc9dc8c72d733b2af1ec069b28349423ac56820eff3",
+    "src/agent/run.c": "9e8d487a106c621739b7dadd4969818a764c4d46a430da9dfad7a8bd0f66d817",
+    "src/agent/run.h": "c343a5f91f5ac94d8e00add075caf31075e9496a68fd17d1373e58ba95d7c499",
+    "src/agent/runner.c": "0ee5c583351222188abb505de78ea033f4ba547b8ad1bf03089270fb6e51bd26",
+    "src/agent/runner.h": "a40d64c0d6b7ecd469f2dc920a0ae41f6427433b0767c9a9028c46cc23c26611",
+    "src/agent/schema.c": "de5b1d8e717c23576ee14959692d0241c4d24d60319b597c216a6607f808fee2",
+    "src/agent/schema.h": "9dde95ec4e19bb7dbc91deacc70cd5308f23ac1d46eca4998e2fc1ea884faaa0",
+    "src/agent/session.h": "c20af69124b29f889e899edd9b226ce18d9a82c55ba204e461389916a970a158",
+    "src/agent/session_cli.c": "2be3b1c1614a1dcb94adab866871aee0b63720ece56c48ad77af1441d719f7ec",
+    "src/agent/session_owner.c": "2ce912f160dd810d26dbfd3d340bd9a5d7489d138655207ea92c77e4b39e065d",
+    "src/agent/storage.c": "df214fe02b9c60ca19a4b150a944907b18b0f631ece113a547180e0fe5ce2ed5",
+    "src/agent/storage.h": "9031ad44a469c140c1d43ca32380b10e73b513dbad16e32c6ee276a150404cb4",
+    "src/agent/store.c": "b2bf0c9689417874708f3800ca2a7e99bb059252704bcb7c4a6f4ded8ed1e81c",
+    "src/agent/store.h": "444d7b346822ef70167bcb851daef43641d39a509ccd0d15b4ff134f9901ae96",
+    "src/agent/tmux.c": "29c7db8e8289e5c83f2a49285314c83472e2dcefd3701c9db3bd132c4c4306bc",
+    "src/agent/tmux.h": "2139f48ee6e7f8832a8e88bb51a95d9f83ab5736c4fd7b22eb6b6ee45f557e67",
+    "src/agent/tools.c": "c786169586adae80bd6f62d8ccce003d0130b58fe2531f10e6ef23367e8a7005",
+    "src/agent/tools.h": "c84e071ac906c5045486ee2e628e6f066682e8b480fb30798ff15f6e6d7ee2b0",
+    "src/agent/util.c": "d114818b633b83237ef9b24f70c04d01fea0a7e8a7a667bec6dffec1e91d8a95",
+    "tests/agent/codemode_lifetime_fixture.py": "78cf650ea53672977943d6a8f588a1e8d7352aaefc5b395ab4696273476f0307",
+    "tests/agent/discovery_fixture.c": "7b2642c4f7cb181a763aa474529d5cde717fd54707c2498f2ea05e0cdf07b5a6",
+    "tests/agent/mcp_live_fixture.py": "5b562e95661ddbe89a655dab821cfdd381ef959c950f1b9d57c989188e387b39",
+    "tests/agent/mcp_node_pins.json": "4428c4284922c31c0e621fc5d186bcac06c5a2ae86ec49eaa34cfb5b0aefedea",
+    "tests/agent/mcp_stdio_fixture.py": "2e1c7c6097fc4cc897f192cfd0c9384b7ba8ccac27684efe390cb1a9023f2994",
+    "tests/agent/mcp_subscription_fixture.py": "6a219783bfe810da508dd2abc90c0085afecd24201884c85dab9906651427717",
+    "tests/agent/mcp_tool_fixture.py": "0888c339cf4ac781e97cbc8038ed50b89c934d5a0582c554ef9cf1cd6990e63d",
+    "tests/agent/mcp_upstream_environment.py": "3ec2c931fe1ee3963c755a2d792a1099d9c96f15e0fabdfde097bdbba278e956",
+    "tests/agent/mcp_upstream_server.py": "66a6af1316f309478722038303a771fb909226d4fce90f4e54d7d881afc414aa",
+    "tests/agent/native_fixture.c": "a4c8ad4c0bb0c31e2836d54c7c1f6a1f7e73777ddc7663ff3805490458ad49ed",
+    "tests/agent/observer_fixture.c": "51a8606db46b464e90c99320f3d81f70f45aa5d70783c067a9247bd8b5e6fb2f",
+    "tests/agent/resource_qualification.json": "7430d41da67d29c87f350071077b60a320a6a5b12ed5e75c44dc2cf437937439",
+    "tests/agent/test_artifact.c": "84ddea3336c86d6f39780a95588d2ec666e3ef8c50ef61ff4e44e575684c46b5",
+    "tests/agent/test_artifact_cli.py": "d5c94fcbfede98bc4f8d85ebd8842127961884a929d6a9668da0e083ae45e539",
+    "tests/agent/test_artifact_native.py": "d3019f3f85389090c13f7dc41ac824a0221096775d62fc7a265480c8ad1f49e9",
+    "tests/agent/test_callback_groups.c": "4e7aac79452eb433cc7ed2e4b971e7e7fc029330b9b7c2d34f057a336bafe731",
+    "tests/agent/test_callback_sdk.py": "4c6b8ba95ec3b8300d45e7a54fe259af019d62fffdfe2952fc0e0f455af56139",
+    "tests/agent/test_callbacks.py": "a81010f9a6dc074188dfad4c36441c014e355d3cd51a676e49e6924f0c73875b",
+    "tests/agent/test_child_lifetime.py": "323e5c0d72f3e3f1191a2f6e7e117d5ab28ccdae6ffb494819920d07c5fabab4",
+    "tests/agent/test_codemode_product.py": "ace1a73df311e7319e5586a94547dfdd739c27061586b0d9fad683c06b0057d5",
+    "tests/agent/test_codemode_runner.py": "967cc7e26165f989c752c4b09156f0fa815bbf736673158e64d966513337d8fe",
+    "tests/agent/test_codemode_staging.py": "800365d49ccc6e6302a37270fddc244cdc89ede1ee1defbe44eb78ed3b4e661b",
+    "tests/agent/test_compact.c": "8c51ce5d52965ff05b4cd8631ac8e9be910bd5d75c8a656a04d8f597c12e17d9",
+    "tests/agent/test_compact_cli.py": "67fbf333ac08bb8e1d5428d7b4287be1967fc6e73e1b8e54ef781cf8c34decfe",
+    "tests/agent/test_compact_native.py": "76e4fb8057abf3372aae8b0b3e207fda552db2d0ae11ffecb193dc6581f24a2a",
+    "tests/agent/test_context.c": "ba0b13f2e8ad0c4404bfc0dab489f16ba5204f419df62ec9c8f7cbb403f7424c",
+    "tests/agent/test_context_cli.py": "7793014044c5ff4ac61118f37b761617b6c342550ab92018026db7e777dcc106",
+    "tests/agent/test_discovery.c": "46e5395489307575987fde4920c8bdb240dafe6648996e6266697c07bdff929d",
+    "tests/agent/test_discovery_cli.py": "c60d0d0eaa5bf90c126b30b7388cb8e8938324303926be3dc7e0ac8c143da47b",
+    "tests/agent/test_discovery_connect.py": "ebfc0b13354eb56f90acbde18988aac01740aa50b1f0167adb7b0b21606e5c87",
+    "tests/agent/test_discovery_selection.c": "ed060a2b38e5af0231330176549f5455ccf6a664b306782f8d17fff64d7e7611",
+    "tests/agent/test_effect_graph.c": "b93f13da19b6250722eea578b383766ca909df205fb933a1f5b211fcfceeb7bb",
+    "tests/agent/test_extension_context.py": "6c9a2c83a730d044776f2a05dd95c1a4adf6523af6707dec5f007e84c21e3ea3",
+    "tests/agent/test_extensions.py": "fe9907443ca8e79594ee72a17b9b9f3628d8affc251a256531e30f418db41c53",
+    "tests/agent/test_http.c": "b6177191f3e7a7716b0d435d4ff86cdc0ac3fa6483a7a755a9903d9b2cb09f10",
+    "tests/agent/test_http.py": "556e24e0b23f1ceab49d535266b1c8d05b33f1626e923daab080ee855f6ee53f",
+    "tests/agent/test_lifecycle.c": "317aae3aaf59b0b0b805f5c736a3f4c30a70b670f70156d85642091dfbc574ba",
+    "tests/agent/test_lifecycle_cli.py": "698a785d25fc1f4187af0af00c71c807ee68670a8a15d8256289cc1bce22f492",
+    "tests/agent/test_mcp.c": "3522bd91e44e894f215afe4e8e4d7ddebfa6edaaea0910dec6fd32b9dcce1710",
+    "tests/agent/test_mcp_auth_product.py": "05d398d7c011b58ce6cbb8d07f7f75c93868a6fb25289617863ecc6d8602a833",
+    "tests/agent/test_mcp_cache.py": "a8328fc65ca4111d1082cc2fda5c406088ea12eba341c77deadff32a49f83710",
+    "tests/agent/test_mcp_context.py": "5896aaf14d063a19a5f0faccba4ebb8d956a17086f5e8061191d789ef11f0e08",
+    "tests/agent/test_mcp_discovery.py": "e98faa1b4af868d76ff4d71b8ca01aed66a4eb7e30f5e240a77aa28f26434cde",
+    "tests/agent/test_mcp_http.py": "971fd4f4c6286cb840a4d9faaf87ff59d2a2c3d61d6b0c60b928eeb5f82fa075",
+    "tests/agent/test_mcp_live.c": "fa79565d65c49ffcc14fb35da86a2cb9f8b091d42de6b912a90e70ae382657e9",
+    "tests/agent/test_mcp_live.py": "c24f44d31c6924b1cc3d82704d7c4b1b67cce6e1c92676a01bda188f08972c70",
+    "tests/agent/test_mcp_live_product.py": "66b912c781688102447fecc00f6a7dfd4e7633cbc80a1f0cab10059f2d20fe1d",
+    "tests/agent/test_mcp_registry.py": "95c01499d6ac6bc3ddefaeb6e486103297afdeb29d0012577a78a30a3305ecec",
+    "tests/agent/test_mcp_sdk.py": "38667eebf458216cb98a1af2cc4da0939795780cb2305a0e05fb23c257afe999",
+    "tests/agent/test_mcp_stdio.py": "74be6071df2dcd111281e940ebc9bb512c5b9698aca328774871917aff169bf8",
+    "tests/agent/test_mcp_subscription.py": "9049ed7a5ec5b121385fd0988c296f7301c21f51205a038b177bd3196fb28bb9",
+    "tests/agent/test_mcp_upstream.py": "09ca4ee460a402903615b491111b793dfc59d2c6a25803b9219aeeff7793c17c",
+    "tests/agent/test_native.c": "3a4386245ac918f408b61112cfc335f9b39d35d39b1e5e9a3347d4c2ae948877",
+    "tests/agent/test_native_cli.py": "3c89e08d7bc54129216c5a2584fa8f91400fca3823090400bd971d01545c9ca9",
+    "tests/agent/test_observer.py": "38ec67ddad12d3cdcc0b2242b994dee84fe69ae5c6be031265485efdc5e8c3d2",
+    "tests/agent/test_observer_product.py": "5f3057818b1f0edddd17792ec68bbfce09709a3ad1c305ec603b1cd6d3831f2a",
+    "tests/agent/test_package.py": "a43eba01dad94c9026cb73694a045a21fbadff9754c2d6f3ebee689441d9e0db",
+    "tests/agent/test_plugin_runner.py": "f2f176ccba1427a86de19301ca06cc11b03454a83b3a33e34c84ed66a28c18db",
+    "tests/agent/test_quota.c": "52a0cfae2330329afb326922caf65ef680e5336d6f340c00dac89bb86f77d5f0",
+    "tests/agent/test_reconcile.c": "a876d2a20bbc02c84cdc3247910eac141648462103372298fa4c92cb9deb186e",
+    "tests/agent/test_reconcile_cli.py": "3f90a2a8fc38dcb0b78df3371a4360a458eccdf39bbe7aa92c14bf373b14fe61",
+    "tests/agent/test_run.py": "d4d1e71570f381016a4c10e7e1cd84e10134fe7b6ccfdf795f923d5167e15599",
+    "tests/agent/test_runner.c": "3885eb5e023b8ac59ddcf2ad408df3bcbf5ba961925aeb37f861a9a4fa68a283",
+    "tests/agent/test_runner.py": "05167b47fd0517a216300026349243a2b0c49149623398b27433af7e6d1db984",
+    "tests/agent/test_schema.c": "8dd3ee71d431a51e606e8867aec80fe7f62fbdc9abb1d4e255234f34adbaa3ee",
+    "tests/agent/test_sdk_dispatch.py": "9cd366af4a9101247596ded5b8608421cc26323591a14703d1e6b2676e25b595",
+    "tests/agent/test_storage.c": "945b5f74aa166ad4e4861d62898062ff71dd476f8f5acd6827f9fc514c6861e4",
+    "tests/agent/test_storage_cli.py": "06e15af835cf852c0dab439a2a3fedf49c6339b3cef9ef52f1e392534f3bd5c4",
+    "tests/agent/test_store.c": "ed8124d1fb129016695c77d9ffe85901cfb9187ca42eed1d2f70ea41e53dd2fd",
+    "tests/agent/test_tmux.py": "7f82503962c1d66b502860ebb65131d3a740e94a5061e01063c6fafbeac44fc2",
+    "tests/agent/test_tmux_environment.py": "cb9b1d646b7b2f4d747125bea083c334efa3b6495da327e0a8ae16fbbf5718ab",
+    "tests/agent/test_tmux_input.py": "67aeeaf52e941b6d14420a8c87c8fa7da7e474ff04935af0a27a41a24eabefe5",
+    "tests/agent/test_tools.c": "bffbe3bbe136985063b6cf85991e8239fc976b5793580e29c13f16b1724e2582",
+    "tools/agent-resource-qualification.py": "1b93a1314c451bd23dae06927d75b37a82e284142de93bd55c9d95022c90904e",
+    "tools/agent-stop-qualification.py": "dab5ba651f59a1bd77243d7afb1738d09c4bc7cd870d2a7d5094d4ac55785110"
+  },
+  "full_G08_complete": false,
+  "release_complete": false,
+  "system_installation_or_publication": false
+}

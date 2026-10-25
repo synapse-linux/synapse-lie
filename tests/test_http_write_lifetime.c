@@ -40,6 +40,7 @@ int __wrap_uv_write(uv_write_t *w, uv_stream_t *stream, const uv_buf_t b[],
  * The write, close, event-loan and request-retirement implementations are real. */
 void lie_http_route_openai(connection *c, char *q) {(void)c;(void)q;abort();}
 void lie_http_route_actuator(connection *c, char *q) {(void)c;(void)q;abort();}
+bool lie_http_backend_ready(server *s) {(void)s;abort();}
 char *lie_http_decorate_wire(connection *c, char *s, bool stream) {
   (void)c;(void)stream;return s;
 }

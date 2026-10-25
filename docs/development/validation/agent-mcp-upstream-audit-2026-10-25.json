@@ -1,0 +1,1135 @@
+{
+  "schema": 1,
+  "classification": "progress",
+  "scope": "Existing LA08 implementation criteria; test-only upstream SDKs, CPU product fixtures",
+  "contract": {
+    "path": "docs/development/SYNAPSE-LIE-AGENT-PLAN.md",
+    "phase": "LA08",
+    "criteria": "Both protocol revisions and transports; actual upstream server per transport; configured credentials and lifecycle"
+  },
+  "checks": {
+    "normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 73,
+      "receipt": "mcp-node-qualified-suites-agent-01.json"
+    },
+    "asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 73,
+      "receipt": "mcp-node-qualified-suites-agent-asan-01.json"
+    },
+    "shared-core-normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-cpu",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 90,
+      "receipt": "mcp-node-qualified-suites-agent-native-cpu-01.json"
+    },
+    "shared-core-asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 90,
+      "receipt": "mcp-node-qualified-suites-agent-native-asan-01.json"
+    }
+  },
+  "prior_checks": {
+    "normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 71,
+      "receipt": "codemode-package-qualified-suites-agent-01.json"
+    },
+    "asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 71,
+      "receipt": "codemode-package-qualified-suites-agent-asan-01.json"
+    },
+    "shared-core-normal": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-cpu",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 87,
+      "receipt": "codemode-package-qualified-suites-agent-native-cpu-01.json"
+    },
+    "shared-core-asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "tests": 87,
+      "receipt": "codemode-package-qualified-suites-agent-native-asan-01.json"
+    }
+  },
+  "matrix": [
+    {
+      "protocol": "2025-11-25",
+      "sdk": "MCP Python SDK1.26.0",
+      "pin_file": "tests/agent/mcp_upstream_pins.json",
+      "transports": [
+        "stdio",
+        "streamable-http-json",
+        "streamable-http-sse"
+      ]
+    },
+    {
+      "protocol": "2026-07-28",
+      "sdk": "Official MCP TypeScript SDK2.3.1",
+      "pin_file": "tests/agent/mcp_node_pins.json",
+      "transports": [
+        "stdio",
+        "streamable-http-json",
+        "streamable-http-sse"
+      ]
+    }
+  ],
+  "implementation_criteria": {
+    "explicit_auto_negotiation_both_revisions": true,
+    "catalogs_resources_templates_prompts_and_selected_context": true,
+    "tools_through_common_C_policy_and_durable_result": true,
+    "upstream_generates_wire_codecs_rpc_envelopes_and_notification_streams": true,
+    "owned_domain_handlers_and_protocol_neutral_HTTP_socket_glue_only": true,
+    "2026_strict_headers_complete_result_and_actual_JSON_SSE_MIME": true,
+    "fixed_bearer_and_actual_401_403_before_model_or_tool_dispatch": true,
+    "explicit_corrected_connection_one_call_without_credential_persistence": true,
+    "actual_exit23_after_fsynced_mutation_unknown_without_replay": true,
+    "detached_idle_notifications_same_LIE_pid_nonce": true,
+    "2026_subscription_interleaved_with_held_call_after_PTY_close": true,
+    "2026_HTTP_fresh_SDK_instance_per_exchange_stdio_persistent_instance": true,
+    "synthetic_native_common_loop_resource_ingestion": true
+  },
+  "package_verification": {
+    "recorded_existing_payloads": [
+      {
+        "name": "@modelcontextprotocol/server",
+        "version": "2.3.1",
+        "files": 85,
+        "archive_sha256": "96bc3fe00cbc9a72093a3f91c531387a5f988ea34d09e6c34a9a6b77dd0dc518",
+        "integrity": "sha512-e59MfWuSssj6DoQ96JCTqdW1AXT5/XtnTl0WWd6MU1Ka434fFUGGosCLJbGNySDhHGvxQWoRWK137FXYFkYNWw==",
+        "payload_manifest_sha256": "7a40daf266520caf5874dcee38d3edea99a5d53384a2a857001b56e6ba0de395"
+      },
+      {
+        "name": "@modelcontextprotocol/core",
+        "version": "2.3.1",
+        "files": 21,
+        "archive_sha256": "a48f246b7ba4f428ba6a96249fd0de3dd3b1e396cd8918630c2d4294b7d1db56",
+        "integrity": "sha512-laVmIhPGpWi7rG9q+0UigblRN0Hws/Yjlb6qLFtVqryXVLkc4h+yN8z731POD2LnAGQlFe7/tXhUm7Bi0YB91g==",
+        "payload_manifest_sha256": "c3f5c456ce1527278c482a0e92917c60513de95a4e17e1d2356aa70966e16b9d"
+      },
+      {
+        "name": "zod",
+        "version": "4.4.3",
+        "files": 718,
+        "archive_sha256": "ee38f17f533fd500610685a483ae2f413c26f4eb33a51684314563c8d60f279c",
+        "integrity": "sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==",
+        "payload_manifest_sha256": "25bd34ae10cbeb71f7c19d8aa7a3d55a5baf6afd6a73dcbf95f772f9bc8407af"
+      },
+      {
+        "name": "semver",
+        "version": "7.8.5",
+        "files": 53,
+        "archive_sha256": "d85045d4300d7d57c891336b95df532e73f34c22ffcd222452b6d08b9d127d5d",
+        "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
+        "payload_manifest_sha256": "0be432b979c58e8ec1a092219600d08afd0ddee5c7614d9b624bd6fb564878e7"
+      }
+    ],
+    "total_files": 877,
+    "before_import_and_after_suites": true,
+    "actual_dependency_resolution_and_semver_ranges": true,
+    "reference_download_receipt": "mcp-node-official-payloads-01.json",
+    "after_suites_receipt": "mcp-node-payloads-after-suites-01.json",
+    "dependency_installation": false,
+    "cache_modified": false,
+    "production_SDK_dependency_added": false
+  },
+  "LA08_implementation_criteria_complete": true,
+  "C_runtime_source_changed": false,
+  "C_runtime_source_sha256": {
+    "include/lie/agent/backend.h": "472c434dfc53c5ced647b54dc73a4eb7c1dfada8b0c2feb428b0ee260593c036",
+    "src/agent/agent.h": "5d41d35cf19ffab312565744c6b095b33c62f03e4729ff5cf3314790820efbbf",
+    "src/agent/artifact.c": "b952c11d56be16264b2257bda61ddd8fd81a89552fce1f3fc69af0e323c86f48",
+    "src/agent/artifact.h": "5ce7df8a1068ba4675aaa09933c37f27b5254d7ff4bc40c4060686073006fc8a",
+    "src/agent/backend_host.c": "a324358532d357f2280d722dd766bb386721c1a963eec27199f9caf918a86063",
+    "src/agent/backend_host.h": "528034e8ff235dc3483fac3257ac9eee13923b61ca96f650d731145e5c8dc181",
+    "src/agent/child.c": "8899133af9925adc9c33e78c5a2511d993129d099228251d47793ef153bf11c9",
+    "src/agent/child.h": "78cad0a0758b50d2ef7907118317599582a83e569bb5bb6941e27aba9f98fc27",
+    "src/agent/child_main.c": "1e968980abdbefbcfa57a7d25256da43564a5900ea22aa1225f0a7bed0f1838c",
+    "src/agent/codemode.c": "c3ec4b1dfe75a4fd27173b12ac35a26a62229be4b1c1ff4ab0547249fe8f8bb1",
+    "src/agent/codemode.h": "f38b5e97979907e5f384960bfe60f978bcfb3c4e2267a5d176ff36561e10a93a",
+    "src/agent/compact.c": "d00a84290e975cbaed8610d9dc8e427dbf03e6e6fd3ce86ca922dca33eb9a16f",
+    "src/agent/compact.h": "9e1621ed1c9e1f6cf5ab2c2f8510c6699037282bcc582b29459cdee183c97c0d",
+    "src/agent/context.c": "22e36f6c6af086a46112829f6586d49fdd6771d914e993e16c51a54630d122a3",
+    "src/agent/context.h": "3228cfeb31f14c48e1a62cd2f51aff655f44a01bc33b8b9c024cec4517bc446b",
+    "src/agent/control.c": "e70625bac3c31fdca6213845b43965989affbcd1ac54a37406e50e6b7c58ccf5",
+    "src/agent/control.h": "9e06104733a1f6f0235236de69d2e616abc881f700a3e8981afaf8effe71ecd8",
+    "src/agent/discovery.c": "bde7b7062f6ba7b707a768720a5883144e7ef4e7d197d0e42ed911faafa1bca4",
+    "src/agent/discovery.h": "0aa6243884895f55380b374b8b9be9c470319f8b381736a0586b5e348fed6001",
+    "src/agent/discovery_mdns.c": "17393cb3b56a82e8cefc911259087725611cf3c830351ee20fb67f7e3216c9cb",
+    "src/agent/discovery_probe.c": "ea04a51555b4b4d9b20633bff19f4781f6c2b453d276d9d11be6caff6f1744b5",
+    "src/agent/discovery_selection.c": "cb79a7cb57385f346b8cc3e7f9edd34e8c987d724fcfda3fef5135ef45cb1499",
+    "src/agent/extensions.c": "60343e8abc2410b5be1cf3556246c4ec19e5599da142af4fcbb827f6458a64ad",
+    "src/agent/extensions.h": "3e00645f97c1479d6a2c8d42b52fa72e17f8c4184ee493e5b8993c633ef5c591",
+    "src/agent/http_backend.c": "b5068d2b4111186fabc0fc63509607e9f9a980ee0ba6833d37c7da2a2ebe4359",
+    "src/agent/http_backend.h": "82b90bd3a9ae808c368d2ccfef264d22fe363172abb190f8e997a0f44e85c43a",
+    "src/agent/lifecycle.c": "1ce58504f2efbcb492a79377eb555abcdf8dc6fcab9aa8dd9cfebe02bd2c2c7d",
+    "src/agent/lifecycle.h": "c82554a4c9b22a25902f73ca05689ccada14057a230471c1e4ebe3bf894f5e06",
+    "src/agent/main.c": "036e4b77c5e45f146dbf1132697bed97fdb37161a59c1681cdf4cd9d4a742fa0",
+    "src/agent/mcp.c": "a34c38204a77cc5642a73f45b6657e3ca245620086ff9fa46978e30618c47092",
+    "src/agent/mcp.h": "d6d8b96200d4ae135c8fd49c87fe6fa36c939f9a5b2b01898be195a18f186ae2",
+    "src/agent/mcp_context.c": "dab61e6e69212d633c3cdc1e90520864d0191c247762def4810e6c391087c29c",
+    "src/agent/mcp_context.h": "eeb78dfcd711ea9b50253cd804be29d4a98575ca19ff4027b9b61fef677455c3",
+    "src/agent/mcp_data.c": "a6c7f12bbc735f8048a73f1717b84eb614a2f5bc9a7ea3f97cfc0c26ee87087f",
+    "src/agent/mcp_data.h": "8d24438e73a26d6d6b6f79c8b0538a46d1067433f790d38d40ff5744f5a2df0a",
+    "src/agent/mcp_headers.c": "664711b37b706edef4dde4df4eca1cfcf3e5e72102c266db16997497a0e6a69b",
+    "src/agent/mcp_headers.h": "17492eb17f0361b106fa2eeb16fb065b7d0b57315e16887c8abe9ffbfc3aa6ab",
+    "src/agent/mcp_http.c": "a7be6e79fcf75b7dd4ee173ea08fc8fd44c491ad799cf3a466bd0d216602cfe4",
+    "src/agent/mcp_internal.h": "4f23ae4df97e5b859f429e5022b689ba86b1478cbeca27da1c8f66f757d8dc64",
+    "src/agent/mcp_registry.c": "bb709a0c9748aae6af02aaaa913783eb3a09b44625dafa571b374f36cc4ec979",
+    "src/agent/mcp_registry.h": "ce3b1047f163fb15bdde2e7e16bfc83e426ff57edd145049f31e0201dda6ccbf",
+    "src/agent/mcp_stdio.c": "39c4b32410f0980da095def6cea1c60ec6a3380d38423880786fdfe8e16ae869",
+    "src/agent/mcp_subscription.c": "3b6f7027a9eaf8d3e0640ecf7fe6e5ec8860d5a88e667db33a1548c2ff65a462",
+    "src/agent/mcp_subscription.h": "0a18685e9a9e4836873295a5c2f7d017f46ba1440dc28f068478c55feb2c5a80",
+    "src/agent/native_backend.c": "8edffa5e10890b41b6a249348d1d4e5c077dfaf5c7edea1defeafc9ddc8adc62",
+    "src/agent/native_backend.h": "472e8a7071f1a6641044d303198e99fda9c5c79010dc75a2261aaf80a5f1418c",
+    "src/agent/observation.c": "2eda37cee277189f1e73258720c716cb9d166d9c04d5d7f47f49e44d28b9c064",
+    "src/agent/observation.h": "adcaf658d70760ddd3bceb12f95c7a084e136a6a7513e8a746f03296f3c3ff98",
+    "src/agent/observer.c": "2e914dc1b2abfa7623b12653100578fdd845ca5de55662e427794078c47b8d46",
+    "src/agent/observer.h": "5619f66bcf3e61d352538ef17c41134d4a22ca8d1769ced9976ab21ccc2fbbf4",
+    "src/agent/process.c": "f4d27bdbb92120d81034cb06b6687e62088e3d633be6f81fb3103ac30f8a6471",
+    "src/agent/process.h": "1eb6333b0c5a78dd443a2b1a1c1949aa494122622786b242d4e8ded686fd8f8b",
+    "src/agent/quota.c": "5a96d4a46f5df50573c2ffe54420b6571deb23a2bf8cefcff4ce08d7b5e089b7",
+    "src/agent/quota.h": "aee162bc8e5171807ec7977c2960ebfbfd07e6a753b0bfcdee5a3228e4983a56",
+    "src/agent/reconcile.c": "8cb1011501c0ac61ec517491d763cf15e1bf0c603822a12ce0421e3961dca8c1",
+    "src/agent/reconcile.h": "b7bdebccbbd535bb7f74b1571da4355e36d8ecc24dc22b59aa940e0aa510807d",
+    "src/agent/registry.c": "81f45c0722cb77423f74089b2c34d0b5d9115d6a53589c704a1fd634743a2f09",
+    "src/agent/registry.h": "df4151616234733600c0ecc9dc8c72d733b2af1ec069b28349423ac56820eff3",
+    "src/agent/run.c": "89d140ac2317327ed886dd2eb37c258d710daa118b3e80c6e9288815ddeb666f",
+    "src/agent/run.h": "c343a5f91f5ac94d8e00add075caf31075e9496a68fd17d1373e58ba95d7c499",
+    "src/agent/runner.c": "aad6def6ab463c6ab12b0374ffd98920661db140e6f05fa75d0dabb0b2628aca",
+    "src/agent/runner.h": "101521dec03f607c9273ba7c75715a71e5a2fa6ac306577721e330c08d94a51d",
+    "src/agent/schema.c": "de5b1d8e717c23576ee14959692d0241c4d24d60319b597c216a6607f808fee2",
+    "src/agent/schema.h": "9dde95ec4e19bb7dbc91deacc70cd5308f23ac1d46eca4998e2fc1ea884faaa0",
+    "src/agent/session.h": "c20af69124b29f889e899edd9b226ce18d9a82c55ba204e461389916a970a158",
+    "src/agent/session_cli.c": "2be3b1c1614a1dcb94adab866871aee0b63720ece56c48ad77af1441d719f7ec",
+    "src/agent/session_owner.c": "2ce912f160dd810d26dbfd3d340bd9a5d7489d138655207ea92c77e4b39e065d",
+    "src/agent/storage.c": "df214fe02b9c60ca19a4b150a944907b18b0f631ece113a547180e0fe5ce2ed5",
+    "src/agent/storage.h": "9031ad44a469c140c1d43ca32380b10e73b513dbad16e32c6ee276a150404cb4",
+    "src/agent/store.c": "b2bf0c9689417874708f3800ca2a7e99bb059252704bcb7c4a6f4ded8ed1e81c",
+    "src/agent/store.h": "444d7b346822ef70167bcb851daef43641d39a509ccd0d15b4ff134f9901ae96",
+    "src/agent/tmux.c": "29c7db8e8289e5c83f2a49285314c83472e2dcefd3701c9db3bd132c4c4306bc",
+    "src/agent/tmux.h": "2139f48ee6e7f8832a8e88bb51a95d9f83ab5736c4fd7b22eb6b6ee45f557e67",
+    "src/agent/tools.c": "c786169586adae80bd6f62d8ccce003d0130b58fe2531f10e6ef23367e8a7005",
+    "src/agent/tools.h": "c84e071ac906c5045486ee2e628e6f066682e8b480fb30798ff15f6e6d7ee2b0",
+    "src/agent/util.c": "d114818b633b83237ef9b24f70c04d01fea0a7e8a7a667bec6dffec1e91d8a95"
+  },
+  "qualification_source_sha256": {
+    "tools/agent-mcp-node-qualification.py": "522af80c8b5b58e82276eb21a291a76701b30ac8978acb35b24986eea2fa6691",
+    "tests/agent/mcp_node_environment.mjs": "bca39244f2aee860c2bd288c12a40e4878cfc78b6813c0bd00dccb44f18f27b8",
+    "tests/agent/mcp_node_server.mjs": "7b867f2a0cba951e42c71127ba24b69ea53b2ce5224b789d07f4880f85e4b8de",
+    "tests/agent/mcp_node_pins.json": "4428c4284922c31c0e621fc5d186bcac06c5a2ae86ec49eaa34cfb5b0aefedea",
+    "tests/agent/test_mcp_upstream.py": "09ca4ee460a402903615b491111b793dfc59d2c6a25803b9219aeeff7793c17c",
+    "src/agent/CMakeLists.txt": "60e9483fc43ca5c19cd2c0a6e90fa91e01efefd6dccd961e050d7a211a3fc8d8"
+  },
+  "full_MCP_release_gate_complete": false,
+  "release_complete": false,
+  "still_open": [
+    "Sustained CPU/memory/connection/accounting cost and target inventory",
+    "Real native/HTTP model qualification, useful tasks and model/token/compaction cost",
+    "All original release gates G01-G09, physical storage/LAN/TTY/SSH, minimum tmux and install/rollback/pilot"
+  ],
+  "unqualified_Python_2026_composition": "Python SDK2.3.0 prerequisites remain unmet; separate TypeScript SDK2.3.1 supplies the qualified modern matrix",
+  "detailed_reports": {
+    "agent": [
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "cli",
+        "retirements": [
+          {
+            "pid": 1263849,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1263934,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264389,
+            "mode": "http-json",
+            "exit_code": 23
+          },
+          {
+            "pid": 1264725,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264900,
+            "mode": "http-sse",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264981,
+            "mode": "http-sse",
+            "exit_code": -15
+          },
+          {
+            "pid": 1265792,
+            "mode": "http-sse",
+            "exit_code": 23
+          },
+          {
+            "pid": 1265948,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "cli",
+        "retirements": [
+          {
+            "pid": 1266562,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267023,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267467,
+            "mode": "http-json",
+            "exit_code": 23
+          },
+          {
+            "pid": 1267548,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267689,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267840,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268241,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268329,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268433,
+            "mode": "http-sse",
+            "exit_code": 23
+          },
+          {
+            "pid": 1268517,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268841,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1269603,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "tmux",
+        "retirements": [
+          {
+            "pid": 1303239,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "tmux",
+        "retirements": [
+          {
+            "pid": 1304439,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      }
+    ],
+    "agent-asan": [
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "cli",
+        "retirements": [
+          {
+            "pid": 1263964,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264701,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264825,
+            "mode": "http-json",
+            "exit_code": 23
+          },
+          {
+            "pid": 1264911,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1265293,
+            "mode": "http-sse",
+            "exit_code": -15
+          },
+          {
+            "pid": 1265810,
+            "mode": "http-sse",
+            "exit_code": -15
+          },
+          {
+            "pid": 1265965,
+            "mode": "http-sse",
+            "exit_code": 23
+          },
+          {
+            "pid": 1266045,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "cli",
+        "retirements": [
+          {
+            "pid": 1267681,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267833,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268239,
+            "mode": "http-json",
+            "exit_code": 23
+          },
+          {
+            "pid": 1268273,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268331,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268505,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268938,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1269696,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1270131,
+            "mode": "http-sse",
+            "exit_code": 23
+          },
+          {
+            "pid": 1270190,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1270580,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1271129,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "tmux",
+        "retirements": [
+          {
+            "pid": 1305374,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "tmux",
+        "retirements": [
+          {
+            "pid": 1306473,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      }
+    ],
+    "agent-native-cpu": [
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "cli",
+        "retirements": [
+          {
+            "pid": 1263851,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1263940,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264462,
+            "mode": "http-json",
+            "exit_code": 23
+          },
+          {
+            "pid": 1264732,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264902,
+            "mode": "http-sse",
+            "exit_code": -15
+          },
+          {
+            "pid": 1265063,
+            "mode": "http-sse",
+            "exit_code": -15
+          },
+          {
+            "pid": 1265806,
+            "mode": "http-sse",
+            "exit_code": 23
+          },
+          {
+            "pid": 1265951,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "cli",
+        "retirements": [
+          {
+            "pid": 1266678,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267228,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267560,
+            "mode": "http-json",
+            "exit_code": 23
+          },
+          {
+            "pid": 1267627,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267728,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1267897,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268281,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268374,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268533,
+            "mode": "http-sse",
+            "exit_code": 23
+          },
+          {
+            "pid": 1268674,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1269087,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1269774,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "native",
+        "retirements": [
+          {
+            "pid": 1304947,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "native",
+        "retirements": [
+          {
+            "pid": 1305442,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "tmux",
+        "retirements": [
+          {
+            "pid": 1309782,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "tmux",
+        "retirements": [
+          {
+            "pid": 1310904,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      }
+    ],
+    "agent-native-asan": [
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "cli",
+        "retirements": [
+          {
+            "pid": 1264676,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264818,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1264915,
+            "mode": "http-json",
+            "exit_code": 23
+          },
+          {
+            "pid": 1265230,
+            "mode": "http-json",
+            "exit_code": -15
+          },
+          {
+            "pid": 1265808,
+            "mode": "http-sse",
+            "exit_code": -15
+          },
+          {
+            "pid": 1265962,
+            "mode": "http-sse",
+            "exit_code": -15
+          },
+          {
+            "pid": 1266081,
+            "mode": "http-sse",
+            "exit_code": 23
+          },
+          {
+            "pid": 1266519,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "cli",
+        "retirements": [
+          {
+            "pid": 1268253,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268343,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268478,
+            "mode": "http-json",
+            "exit_code": 23
+          },
+          {
+            "pid": 1268547,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1268853,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1269626,
+            "mode": "http-json",
+            "exit_code": 0
+          },
+          {
+            "pid": 1270121,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1270569,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1271097,
+            "mode": "http-sse",
+            "exit_code": 23
+          },
+          {
+            "pid": 1271831,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1272466,
+            "mode": "http-sse",
+            "exit_code": 0
+          },
+          {
+            "pid": 1272953,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "native",
+        "retirements": [
+          {
+            "pid": 1307780,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "native",
+        "retirements": [
+          {
+            "pid": 1308245,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "1.26.0",
+        "implementation": "python",
+        "protocol": "2025-11-25",
+        "variant": "tmux",
+        "retirements": [
+          {
+            "pid": 1313083,
+            "mode": "http-sse",
+            "exit_code": -15
+          }
+        ],
+        "modern_2026_qualified": false,
+        "dependency_installation": false
+      },
+      {
+        "qualification": "Actual unmodified upstream MCP SDK transport/protocol, owned domain handlers",
+        "sdk": "2.3.1",
+        "implementation": "typescript",
+        "protocol": "2026-07-28",
+        "variant": "tmux",
+        "retirements": [
+          {
+            "pid": 1314536,
+            "mode": "http-sse",
+            "exit_code": 0
+          }
+        ],
+        "modern_2026_qualified": true,
+        "dependency_installation": false
+      }
+    ]
+  },
+  "current_candidate_qualification": {
+    "checkpoint": "resources-checkpoint-01.json",
+    "checks": {
+      "normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 74,
+        "receipt": "resources-qualified-suites-agent-01.json"
+      },
+      "asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 74,
+        "receipt": "resources-qualified-suites-agent-asan-01.json"
+      },
+      "shared-core-normal": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-cpu",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 91,
+        "receipt": "resources-qualified-suites-agent-native-cpu-01.json"
+      },
+      "shared-core-asan": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-native-asan",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 91,
+        "receipt": "resources-qualified-suites-agent-native-asan-01.json"
+      },
+      "shared-core-release-mdns-off": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/agent-resource-release",
+          "-R",
+          "^agent-",
+          "--output-on-failure"
+        ],
+        "exit_code": 0,
+        "tests": 87,
+        "receipt": "resources-qualified-suites-agent-resource-release-01.json"
+      }
+    },
+    "resource_audit": "docs/development/validation/agent-resource-qualification-audit-2026-10-25.json",
+    "package_audit": "docs/development/validation/agent-resource-package-audit-2026-10-25.json",
+    "C_context_sources_changed_and_requalified": true,
+    "source_sha256": {
+      "src/agent/agent.h": "5d41d35cf19ffab312565744c6b095b33c62f03e4729ff5cf3314790820efbbf",
+      "src/agent/artifact.c": "b952c11d56be16264b2257bda61ddd8fd81a89552fce1f3fc69af0e323c86f48",
+      "src/agent/artifact.h": "5ce7df8a1068ba4675aaa09933c37f27b5254d7ff4bc40c4060686073006fc8a",
+      "src/agent/backend_host.c": "a324358532d357f2280d722dd766bb386721c1a963eec27199f9caf918a86063",
+      "src/agent/backend_host.h": "528034e8ff235dc3483fac3257ac9eee13923b61ca96f650d731145e5c8dc181",
+      "src/agent/child.c": "8899133af9925adc9c33e78c5a2511d993129d099228251d47793ef153bf11c9",
+      "src/agent/child.h": "78cad0a0758b50d2ef7907118317599582a83e569bb5bb6941e27aba9f98fc27",
+      "src/agent/child_main.c": "1e968980abdbefbcfa57a7d25256da43564a5900ea22aa1225f0a7bed0f1838c",
+      "src/agent/codemode.c": "c3ec4b1dfe75a4fd27173b12ac35a26a62229be4b1c1ff4ab0547249fe8f8bb1",
+      "src/agent/codemode.h": "f38b5e97979907e5f384960bfe60f978bcfb3c4e2267a5d176ff36561e10a93a",
+      "src/agent/compact.c": "8e1a668fd8a5a4ecb51b416b7ad3282a2db84f806b8dd9762eafd34496ddf484",
+      "src/agent/compact.h": "9e1621ed1c9e1f6cf5ab2c2f8510c6699037282bcc582b29459cdee183c97c0d",
+      "src/agent/context.c": "22e36f6c6af086a46112829f6586d49fdd6771d914e993e16c51a54630d122a3",
+      "src/agent/context.h": "3228cfeb31f14c48e1a62cd2f51aff655f44a01bc33b8b9c024cec4517bc446b",
+      "src/agent/control.c": "e70625bac3c31fdca6213845b43965989affbcd1ac54a37406e50e6b7c58ccf5",
+      "src/agent/control.h": "9e06104733a1f6f0235236de69d2e616abc881f700a3e8981afaf8effe71ecd8",
+      "src/agent/discovery.c": "bde7b7062f6ba7b707a768720a5883144e7ef4e7d197d0e42ed911faafa1bca4",
+      "src/agent/discovery.h": "0aa6243884895f55380b374b8b9be9c470319f8b381736a0586b5e348fed6001",
+      "src/agent/discovery_mdns.c": "17393cb3b56a82e8cefc911259087725611cf3c830351ee20fb67f7e3216c9cb",
+      "src/agent/discovery_probe.c": "ea04a51555b4b4d9b20633bff19f4781f6c2b453d276d9d11be6caff6f1744b5",
+      "src/agent/discovery_selection.c": "cb79a7cb57385f346b8cc3e7f9edd34e8c987d724fcfda3fef5135ef45cb1499",
+      "src/agent/extensions.c": "86a7ba9661a5cba5e75e3bb60a9c512b0121e848a3295ba3eec4c19e611045a9",
+      "src/agent/extensions.h": "3f773be45667706f6fcb9645934f15877014c5591b8275210cdfc27b2d86cc59",
+      "src/agent/http_backend.c": "b5068d2b4111186fabc0fc63509607e9f9a980ee0ba6833d37c7da2a2ebe4359",
+      "src/agent/http_backend.h": "82b90bd3a9ae808c368d2ccfef264d22fe363172abb190f8e997a0f44e85c43a",
+      "src/agent/lifecycle.c": "1ce58504f2efbcb492a79377eb555abcdf8dc6fcab9aa8dd9cfebe02bd2c2c7d",
+      "src/agent/lifecycle.h": "c82554a4c9b22a25902f73ca05689ccada14057a230471c1e4ebe3bf894f5e06",
+      "src/agent/main.c": "036e4b77c5e45f146dbf1132697bed97fdb37161a59c1681cdf4cd9d4a742fa0",
+      "src/agent/mcp.c": "a34c38204a77cc5642a73f45b6657e3ca245620086ff9fa46978e30618c47092",
+      "src/agent/mcp.h": "d6d8b96200d4ae135c8fd49c87fe6fa36c939f9a5b2b01898be195a18f186ae2",
+      "src/agent/mcp_context.c": "dab61e6e69212d633c3cdc1e90520864d0191c247762def4810e6c391087c29c",
+      "src/agent/mcp_context.h": "eeb78dfcd711ea9b50253cd804be29d4a98575ca19ff4027b9b61fef677455c3",
+      "src/agent/mcp_data.c": "a6c7f12bbc735f8048a73f1717b84eb614a2f5bc9a7ea3f97cfc0c26ee87087f",
+      "src/agent/mcp_data.h": "8d24438e73a26d6d6b6f79c8b0538a46d1067433f790d38d40ff5744f5a2df0a",
+      "src/agent/mcp_headers.c": "664711b37b706edef4dde4df4eca1cfcf3e5e72102c266db16997497a0e6a69b",
+      "src/agent/mcp_headers.h": "17492eb17f0361b106fa2eeb16fb065b7d0b57315e16887c8abe9ffbfc3aa6ab",
+      "src/agent/mcp_http.c": "a7be6e79fcf75b7dd4ee173ea08fc8fd44c491ad799cf3a466bd0d216602cfe4",
+      "src/agent/mcp_internal.h": "4f23ae4df97e5b859f429e5022b689ba86b1478cbeca27da1c8f66f757d8dc64",
+      "src/agent/mcp_registry.c": "bb709a0c9748aae6af02aaaa913783eb3a09b44625dafa571b374f36cc4ec979",
+      "src/agent/mcp_registry.h": "ce3b1047f163fb15bdde2e7e16bfc83e426ff57edd145049f31e0201dda6ccbf",
+      "src/agent/mcp_stdio.c": "39c4b32410f0980da095def6cea1c60ec6a3380d38423880786fdfe8e16ae869",
+      "src/agent/mcp_subscription.c": "3b6f7027a9eaf8d3e0640ecf7fe6e5ec8860d5a88e667db33a1548c2ff65a462",
+      "src/agent/mcp_subscription.h": "0a18685e9a9e4836873295a5c2f7d017f46ba1440dc28f068478c55feb2c5a80",
+      "src/agent/native_backend.c": "8edffa5e10890b41b6a249348d1d4e5c077dfaf5c7edea1defeafc9ddc8adc62",
+      "src/agent/native_backend.h": "472e8a7071f1a6641044d303198e99fda9c5c79010dc75a2261aaf80a5f1418c",
+      "src/agent/observation.c": "2eda37cee277189f1e73258720c716cb9d166d9c04d5d7f47f49e44d28b9c064",
+      "src/agent/observation.h": "adcaf658d70760ddd3bceb12f95c7a084e136a6a7513e8a746f03296f3c3ff98",
+      "src/agent/observer.c": "2e914dc1b2abfa7623b12653100578fdd845ca5de55662e427794078c47b8d46",
+      "src/agent/observer.h": "5619f66bcf3e61d352538ef17c41134d4a22ca8d1769ced9976ab21ccc2fbbf4",
+      "src/agent/process.c": "f4d27bdbb92120d81034cb06b6687e62088e3d633be6f81fb3103ac30f8a6471",
+      "src/agent/process.h": "1eb6333b0c5a78dd443a2b1a1c1949aa494122622786b242d4e8ded686fd8f8b",
+      "src/agent/quota.c": "5a96d4a46f5df50573c2ffe54420b6571deb23a2bf8cefcff4ce08d7b5e089b7",
+      "src/agent/quota.h": "aee162bc8e5171807ec7977c2960ebfbfd07e6a753b0bfcdee5a3228e4983a56",
+      "src/agent/reconcile.c": "8cb1011501c0ac61ec517491d763cf15e1bf0c603822a12ce0421e3961dca8c1",
+      "src/agent/reconcile.h": "b7bdebccbbd535bb7f74b1571da4355e36d8ecc24dc22b59aa940e0aa510807d",
+      "src/agent/registry.c": "81f45c0722cb77423f74089b2c34d0b5d9115d6a53589c704a1fd634743a2f09",
+      "src/agent/registry.h": "df4151616234733600c0ecc9dc8c72d733b2af1ec069b28349423ac56820eff3",
+      "src/agent/run.c": "9e8d487a106c621739b7dadd4969818a764c4d46a430da9dfad7a8bd0f66d817",
+      "src/agent/run.h": "c343a5f91f5ac94d8e00add075caf31075e9496a68fd17d1373e58ba95d7c499",
+      "src/agent/runner.c": "0ee5c583351222188abb505de78ea033f4ba547b8ad1bf03089270fb6e51bd26",
+      "src/agent/runner.h": "a40d64c0d6b7ecd469f2dc920a0ae41f6427433b0767c9a9028c46cc23c26611",
+      "src/agent/schema.c": "de5b1d8e717c23576ee14959692d0241c4d24d60319b597c216a6607f808fee2",
+      "src/agent/schema.h": "9dde95ec4e19bb7dbc91deacc70cd5308f23ac1d46eca4998e2fc1ea884faaa0",
+      "src/agent/session.h": "c20af69124b29f889e899edd9b226ce18d9a82c55ba204e461389916a970a158",
+      "src/agent/session_cli.c": "2be3b1c1614a1dcb94adab866871aee0b63720ece56c48ad77af1441d719f7ec",
+      "src/agent/session_owner.c": "2ce912f160dd810d26dbfd3d340bd9a5d7489d138655207ea92c77e4b39e065d",
+      "src/agent/storage.c": "df214fe02b9c60ca19a4b150a944907b18b0f631ece113a547180e0fe5ce2ed5",
+      "src/agent/storage.h": "9031ad44a469c140c1d43ca32380b10e73b513dbad16e32c6ee276a150404cb4",
+      "src/agent/store.c": "b2bf0c9689417874708f3800ca2a7e99bb059252704bcb7c4a6f4ded8ed1e81c",
+      "src/agent/store.h": "444d7b346822ef70167bcb851daef43641d39a509ccd0d15b4ff134f9901ae96",
+      "src/agent/tmux.c": "29c7db8e8289e5c83f2a49285314c83472e2dcefd3701c9db3bd132c4c4306bc",
+      "src/agent/tmux.h": "2139f48ee6e7f8832a8e88bb51a95d9f83ab5736c4fd7b22eb6b6ee45f557e67",
+      "src/agent/tools.c": "c786169586adae80bd6f62d8ccce003d0130b58fe2531f10e6ef23367e8a7005",
+      "src/agent/tools.h": "c84e071ac906c5045486ee2e628e6f066682e8b480fb30798ff15f6e6d7ee2b0",
+      "src/agent/util.c": "d114818b633b83237ef9b24f70c04d01fea0a7e8a7a667bec6dffec1e91d8a95"
+    }
+  }
+}

@@ -9,6 +9,13 @@ project(synapse_lie VERSION 0.1.0 LANGUAGES C)
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
+option(LIE_AGENT_ONLY "Build the C17 lie-agent without local inference providers" OFF)
+option(LIE_BUILD_AGENT "Build lie-agent alongside the shared LIE core and protocol libraries" OFF)
+if(LIE_AGENT_ONLY)
+  include(CTest)
+  add_subdirectory(src/agent)
+  return()
+endif()
 option(LIE_LEGACY_PYTHON_TESTS "Run optional historical Python test oracles" OFF)
 option(LIE_VISION "Build explicit multimodal prompt admission" ON)
 option(LIE_MTP "Build explicit MTP admission and verified output bursts" ON)
@@ -1872,6 +1879,10 @@ if(BUILD_TESTING)
   add_test(NAME qwen4exp-expert-pack-lossless-cpu COMMAND test-qwen4exp-expert-pack)
 endif()
 if(BUILD_TESTING)
+  add_executable(test-gguf-catalog tests/gguf.c)
+  target_link_libraries(test-gguf-catalog PRIVATE lie_gguf)
+  add_test(NAME c17-gguf-catalog COMMAND test-gguf-catalog)
+  set_tests_properties(c17-gguf-catalog PROPERTIES TIMEOUT 30)
   add_executable(test-gguf-name-lookup tests/test_gguf_name_lookup.c)
   target_compile_options(test-gguf-name-lookup PRIVATE -UNDEBUG)
   target_link_libraries(test-gguf-name-lookup PRIVATE lie_gguf)
@@ -3782,6 +3793,9 @@ if(BUILD_TESTING)
   set_tests_properties(cuda-bench-report-cpu PROPERTIES TIMEOUT 60)
 endif()
 if(LIE_CORE_ONLY)
+  if(LIE_BUILD_AGENT)
+    message(FATAL_ERROR "LIE_BUILD_AGENT requires the protocol libraries; use a separate non-CORE_ONLY build")
+  endif()
   lie_enable_test_assertions()
   if(LIE_GUFO_RUNTIME OR LIE_GUFO_HEADER_CHECK OR LIE_GLM53_RUNTIME)
     message(FATAL_ERROR "CORE_ONLY excludes optional provider build checks")
@@ -3800,6 +3814,15 @@ pkg_check_modules(JSON REQUIRED IMPORTED_TARGET json-c)
 pkg_check_modules(HTTP REQUIRED IMPORTED_TARGET libllhttp)
 pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl)
 pkg_check_modules(YAML REQUIRED IMPORTED_TARGET yaml-0.1)
+option(LIE_MDNS "Enable explicit LIE API publication through libsynapse-mdns ABI 1" OFF)
+add_library(lie_mdns_publication STATIC src/mdns_publisher.c)
+target_link_libraries(lie_mdns_publication PUBLIC lie_uv)
+target_compile_definitions(lie_mdns_publication PRIVATE LIE_HAS_MDNS=$<BOOL:${LIE_MDNS}>)
+target_compile_options(lie_mdns_publication PRIVATE -Wall -Wextra -Wpedantic -Werror)
+if(LIE_MDNS)
+  pkg_check_modules(SERVER_MDNS REQUIRED IMPORTED_TARGET "synapse-mdns>=0.1.0-alpha.1")
+  target_link_libraries(lie_mdns_publication PRIVATE PkgConfig::SERVER_MDNS)
+endif()
 add_library(lie_model_config STATIC
   src/config/yaml.c
   src/config/load.c
@@ -3885,7 +3908,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/telemetry_bridge.c
   src/http/url.c)
 add_executable(synapse-lie-server ${LIE_SERVER_HTTP_SOURCES})
-target_link_libraries(synapse-lie-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
+target_link_libraries(synapse-lie-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP lie_mdns_publication)
 if(LIE_GUFO_RUNTIME)
   enable_language(CXX)
   include(cmake/provider/Verify.cmake)
@@ -4249,7 +4272,25 @@ if(BUILD_TESTING)
   # The fixture is a different binary. It cannot be selected in the server.
   add_executable(test-synthetic-server ${LIE_SERVER_HTTP_SOURCES} tests/fake_executor.c tests/server_poll_fault.c)
   target_link_options(test-synthetic-server PRIVATE -Wl,--wrap=uv_poll_start)
-  target_link_libraries(test-synthetic-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
+  target_link_libraries(test-synthetic-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP lie_mdns_publication)
+  if(LIE_MDNS)
+    add_executable(test-mdns-server ${LIE_SERVER_HTTP_SOURCES}
+      tests/fake_executor.c tests/fake_mdns.c tests/server_poll_fault.c)
+    target_include_directories(test-mdns-server PRIVATE ${SERVER_MDNS_INCLUDE_DIRS})
+    target_link_libraries(test-mdns-server PRIVATE lie_metrics lie_runtime lie_uv
+      lie_model_config lie_kernel_plan_json PkgConfig::HTTP lie_mdns_publication)
+    target_compile_options(test-mdns-server PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    target_link_options(test-mdns-server PRIVATE
+      -Wl,--wrap=synapse_mdns_api_major
+      -Wl,--wrap=synapse_mdns_publish_start
+      -Wl,--wrap=synapse_mdns_publish_iterate
+      -Wl,--wrap=synapse_mdns_publish_state
+      -Wl,--wrap=synapse_mdns_publish_stop
+      -Wl,--wrap=uv_poll_start
+      -Wl,--wrap=uv_timer_init
+      -Wl,--wrap=uv_timer_start
+      -Wl,--wrap=uv_tcp_bind)
+  endif()
   add_executable(test-http-write-lifetime tests/test_http_write_lifetime.c
     tests/fake_executor.c src/http/connection_transport.c
     src/http/request_lifecycle.c src/http/event_delivery.c src/http/response.c)
@@ -4260,6 +4301,17 @@ if(BUILD_TESTING)
   set_tests_properties(http-write-lifetime PROPERTIES TIMEOUT 30)
   find_package(Python3 QUIET COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
+    if(LIE_MDNS)
+      set(mdns_discovery_test_arguments)
+      if(LIE_BUILD_AGENT AND LIE_AGENT_MDNS)
+        list(APPEND mdns_discovery_test_arguments $<TARGET_FILE:test-agent-discovery-cli>)
+      endif()
+      add_test(NAME mdns-publisher-lifecycle COMMAND ${Python3_EXECUTABLE} -B
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_mdns_publisher.py $<TARGET_FILE:test-mdns-server>
+        ${mdns_discovery_test_arguments})
+      set_tests_properties(mdns-publisher-lifecycle PROPERTIES TIMEOUT 45
+        ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:symbolize=0;UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1")
+    endif()
     add_test(NAME http-protocol-routes COMMAND ${Python3_EXECUTABLE} -B
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_http_routes.py $<TARGET_FILE:test-synthetic-server>)
     set_tests_properties(http-protocol-routes PROPERTIES TIMEOUT 15)
@@ -4269,7 +4321,7 @@ if(BUILD_TESTING)
     set_tests_properties(model-config-frontend-parity PROPERTIES TIMEOUT 15)
   endif()
   add_executable(test-ssd-http-server ${LIE_SERVER_HTTP_SOURCES} tests/fake_executor.c tests/ssd_read_gate.c)
-  target_link_libraries(test-ssd-http-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
+  target_link_libraries(test-ssd-http-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP lie_mdns_publication)
   target_link_options(test-ssd-http-server PRIVATE -Wl,--wrap=pread)
   add_executable(test-flow tests/test_flow.c)
   target_link_libraries(test-flow PRIVATE lie_flow)
@@ -4511,6 +4563,10 @@ if(BUILD_TESTING AND CMAKE_CXX_COMPILER_LOADED)
   target_compile_options(test-gufo-grammar-cache PRIVATE -UNDEBUG)
   add_test(NAME private-grammar-cache-glue COMMAND test-gufo-grammar-cache)
   set_tests_properties(private-grammar-cache-glue PROPERTIES TIMEOUT 30)
+endif()
+
+if(LIE_BUILD_AGENT)
+  add_subdirectory(src/agent)
 endif()
 
 lie_enable_test_assertions()

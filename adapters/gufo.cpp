@@ -584,7 +584,26 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         lie_gguf_catalog *native_catalog=nullptr;
         auto native_status=lie_gguf_catalog_open(path,&native_catalog,e);
         if(native_status!=LIE_OK)return native_status;
-        native_status=lie_qwen_bind_output(native_catalog,&r->output_binding,e);
+        // The metadata-only first shard is not the complete tensor directory.
+        // Project the admitted multi-shard reader's descriptors into C; the
+        // shared C binder retains all output type/shape and tied-weight checks.
+        const auto descriptor=[](const gufo::core::GgufTensorInfo *tensor,
+                                  lie_gguf_tensor &out)->const lie_gguf_tensor * {
+            if(!tensor)return nullptr;
+            out={};out.type=static_cast<std::uint32_t>(tensor->type);
+            out.rank=tensor->dimensions.size()<=4?
+                static_cast<std::uint32_t>(tensor->dimensions.size()):5u;
+            for(std::size_t i=0;i<tensor->dimensions.size()&&i<4;++i)
+                out.ne[i]=tensor->dimensions[i];
+            return &out;
+        };
+        lie_gguf_tensor embedding_descriptor{},output_descriptor{};
+        const auto embedding_info=metadata->FindTensor("token_embd.weight");
+        const auto output_info=metadata->FindTensor("output.weight");
+        native_status=lie_qwen_bind_output_tensors(
+            descriptor(embedding_info?&*embedding_info:nullptr,embedding_descriptor),
+            descriptor(output_info?&*output_info:nullptr,output_descriptor),
+            &r->output_binding,e);
 #if LIE_C17_QWEN_TOKENIZER
         if(native_status==LIE_OK)native_status=lie_qwen_tokenizer_open(native_catalog,&r->tokenizer,e);
 #endif
