@@ -12944,3 +12944,29 @@ No ports assigned or assessed. Leases=[]/owner-waived-five-fds, no waived-lock
 acquisition/holding/release/reacquisition claim. No owned GPU job/waiter/
 reservation/future grant remains. Any later window needs a fresh frozen plan
 and live gates; none is admitted by this FINE. Normal product remains R334.
+
+
+### R360 compact original-Q8 SSM component frozen — October25
+
+`lie-q2-ssm-compact-q8-20261025-r360`, plan SHA256
+`397fb55222b876ac5a6db6c71c99d8ddf20da59143effc3993f2bfad8baa4987`, against verified R357strongf44c2ed5/
+release4f7fb189. One prebuilt synthetic complete original-Q8 SSM projection/
+convolution comparison, compact raw codes/half scales in LDS; same native
+BM256/BN128/BK2/WM8/WN1, global fetch/K16arithmetic/conv preserved. Compiler
+LDS49152to36864/VGPR220to215/zero scratch; no speed inference. R359CPUoracles
+and exact whole-image/function ABI/resources pass. Five-file stage/masked
+preflight and29scope/archive/identity refusals plus12adapter refusals pass.
+
+One fixture,11cases/22full-array pairs/44FP64/3changed-input graphs, diagnostic
+4nodes34arguments3edges and both timing graphs12nodes102arguments10edges.
+Eight alternating complete-operator timing pairs(two declared warmups),
+48timed complete-array checks/three distinct weight/output banks. Post-main
+HSA capture, frozen independent review, collection/hash and exact CPUreplay
+of complete remote arrays required. Large GZip remains hash-verified on.157;
+metadata/images collected locally, no local raw-array copy claimed.
+Whole1800s/fixture900s/CPU100C; fresh registry/boot/KFD/model/memory/thermal
+gates before stage, two owned retirement scans/strong closure/release/external
+verification. No model inference, model payload hash/copy/mutation, remote
+build/install/tuning/cleanup, port/HTTP inference or MTPresumption.
+Leases=[]/owner-waived-five-fds, no waived-lock ownership/holding/release/
+reacquisition claim. Frozen is not admission and confers no future grant.
