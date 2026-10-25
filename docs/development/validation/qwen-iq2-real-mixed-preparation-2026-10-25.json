@@ -123,5 +123,6 @@
   },
   "qualification_limits": "No original-model data/throughput/quality or real gather-locality claim; native already skips dead WMMA tiles. Product/default stays unchanged until independent GPU and model gates.",
   "next": "Freeze bounded R349 native/paired component plus separate attribution trace after fresh live .157 gates. Broader P01/P02/P05 and current active-cache qualification remain open.",
-  "successor_progress": "qwen-iq2-real-mixed-paired-progress-2026-10-25.json"
+  "successor_progress": "qwen-iq2-real-mixed-paired-progress-2026-10-25.json",
+  "qualification_follow_up": "R349qualified negatively, all60hashes/full archive/exact local replay/external release pass; see qwen-iq2-real-mixed-paired-2026-10-25.json. Original CPU preparation and GPU-source identities remain unchanged."
 }

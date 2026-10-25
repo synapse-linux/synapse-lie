@@ -26,9 +26,11 @@ Actual mixed-operator reproduction remains open; no new throughput is claimed.
 
 The [real-map mixed component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-COMPONENT.md)
 now completes both GPU component commands and frozen remote review0, with
-unchanged numerical objects and verified external retirement. Full local
-archive/replay remains pending a resumable transfer; normal R334 and the
-existing paired-wave OFF decision stay unchanged. No new throughput is claimed.
+unchanged numerical objects, all60local artifact hashes, exact complete CPU
+replay and verified external retirement. Complete48operator latency rises
+227.511to234.814ms(+3.210%),all six measured pairs slower; normal R334 and
+the existing paired-wave OFF decision stay unchanged. Every failed/partial
+transport is retained. No new model throughput or quality is claimed.
 
 The [private HC Q8 producer preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-PREPARATION.md)
 reuses the existing normalized-row register/LDS permutation in a different

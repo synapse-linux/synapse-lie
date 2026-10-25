@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## 2026-10-25 — R349 complete archive/replay and independent final closure
+
+R349is fully collected: all60artifact hashes and the original2,857,707,802-byte
+numerical gzipSHA256match. Exact local GPU-masked CPU replay matches the frozen
+remote reviewer, including every full array/reference, encoded FP64witness and
+profile/graph gate. The unchanged external checker again verifies two empty
+owned PID/start/group scans, KFD/ports, original source/boot and release tail.
+Original collector1/tar-15and four bounded partial range exits3 remain; pass5
+completes0. No workload rerun, remote build, model mutation or host tuning.
+
+Strong `98c75262b4189ff138a70054564b527e964df13105ca51bf0ab878d57cc6b627`;
+release `d6793a2739025eb2f80c256a6737f404b11d1f652bf55268961619722bd4deb7`.
+Standing `leases=[]`, `owner-waived-five-fds`; no acquired/held/released/
+reacquired lock claim or future grant. No GPU job remains owned. The private
+R351HC qualifier is CPU/static preparation only; any GPU window needs its own
+fresh predecessor/live gates and bounded retirement.
+[Final record](development/validation/qwen-iq2-real-mixed-paired-2026-10-25.json).
+
 ## 2026-10-25 — R349 GPU workload released; local collection/replay pending
 
 Both original component commands and frozen remote review exit0. Strong

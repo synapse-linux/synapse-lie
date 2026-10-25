@@ -409,13 +409,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.
-        - [ ] R349 full mixed numerical/timing/profile/replay/retirement,
+        - [x] R349 full mixed numerical/timing/profile/replay/retirement,
           retaining distinct synthetic banks and unknown real gather locality.
           - [x] Both GPU commands/frozen remote reviewer0,51unique full pairs,
-            384exact references/1632FP64,192node bindings/profile; external
-            retirement. Local metadata/profile and59of60hashes verify.
-          - [ ] Finish raw archive/resumable SHA256collection and exact full
-            local CPU replay; initial bounded transfer failure remains.
+            384exact references/1632FP64,192node bindings/profile and exact
+            full local CPU replay; external retirement reverified.
+          - [x] Raw2.858GBarchive/final originalSHA256,all60hashes; fifth range
+            pass0. Initial collector1/tar-15and four partial exits3 remain;
+            no workload rerun or modified frozen assertion.
+          - [x] Full48operator latency227.511->234.814ms(+3.210%),0/6favorable
+            pairs. Separate profile signed kernel/gap deltas close exactly;
+            no unique internal resource cause or new model gain claimed.
+            NormalR334 unchanged,pairedOFF; return to fixed HC/dense priority.
+          [Qualified negative](validation/qwen-iq2-real-mixed-paired-2026-10-25.json).
     - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
       negative for both instances; wider P02 useful delivery remains open:
       - [x] Reconcile both saved R335 profiles with the actual C17 mixed map

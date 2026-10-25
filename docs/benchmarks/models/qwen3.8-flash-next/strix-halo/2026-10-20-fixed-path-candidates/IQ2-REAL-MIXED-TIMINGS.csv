@@ -1,0 +1,9 @@
+timing,sample,warmup,order,native_ms,candidate_ms,repeats,conditioning_passes,route,reference_first_case,verified_ordinals
+True,0,True,AB,226.105039,233.859962333,3,2,eager48wide-before-tail-distinct-banks,51,48
+True,1,True,BA,226.867536,233.984639333,3,2,eager48wide-before-tail-distinct-banks,99,48
+True,2,False,AB,226.918381333,234.385385667,3,2,eager48wide-before-tail-distinct-banks,147,48
+True,3,False,BA,227.307631333,234.512388667,3,2,eager48wide-before-tail-distinct-banks,195,48
+True,4,False,AB,227.435404667,234.854203667,3,2,eager48wide-before-tail-distinct-banks,243,48
+True,5,False,BA,227.699488333,234.799081667,3,2,eager48wide-before-tail-distinct-banks,291,48
+True,6,False,AB,227.683058333,235.247263667,3,2,eager48wide-before-tail-distinct-banks,339,48
+True,7,False,BA,228.02245,235.088241,3,2,eager48wide-before-tail-distinct-banks,387,48

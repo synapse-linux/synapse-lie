@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — R349 full local replay closes the mixed IQ2 instance negatively
+
+The2.858GBarchive completes its fifth resumable pass0 with the exact original
+SHA256. All60artifact hashes verify; full GPU-masked CPU replay reexecutes435
+logical full pairs(51unique/384exact references),1632encoded FP64witnesses and
+the graph/profile gates, exactly reproducing the unchanged remote review.
+Local peak95.125Cunder98C; external two-scan retirement/release/source gates
+pass again. Initial collector1/tar-15and four partial range exits3 remain.
+No GPU workload or frozen reviewer assertion is rerun/changed for transport.
+
+Complete48operator unprofiled latency227.511069->234.814427ms(+3.210111%),
+0/6favorable measured pairs; both warm pairs and all slow samples remain.
+The separate one-pass profile closes wide-2.079663ms/tail+4.403045ms to
+kernel+2.323382ms, then gap-1.324646ms to span+0.998736ms. Different conditioning
+prevents assigning the unprofiled/model delta to one resource cause. Paired
+staysOFF; normalR334/protected1570build unchanged. Broader P01/P02/P05and
+2300PP/37AR remain open; the next private HC qualifier has no GPU admission.
+[All samples, hashes, scope and final receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-COMPONENT.md).
+
 ## 2026-10-25 — R351 complete HC Q8 chain qualifier prepared, GPU unrun
 
 The shared numerical fixture now supports selected-view versus private register
