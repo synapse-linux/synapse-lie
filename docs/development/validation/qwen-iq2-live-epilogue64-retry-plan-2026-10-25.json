@@ -1,0 +1,103 @@
+{
+  "schema": "synapse-lie.iq2-live-epilogue64-corrected-plan.v1",
+  "run": "lie-q2-iq2-live-epilogue64-20261025-r339b",
+  "plan_sha256": "1f751d5ab9ee588f8007bee78913695af9e3ef3da711aa6fded5af2f410cd7fc",
+  "status": "closed-verified-negative",
+  "previous_failed_attempt": {
+    "failure": "Expected-image packaging error after completed numerical phase; no timing admission",
+    "plan_sha256": "f659d6f25c514e821218a0574ab8c4663a2b4320fea3c2f1e0449cad69e261d6",
+    "release_sha256": "8b580fc5465af177e21ddf8be0ff09a5efc89385151b0a847aede156d581aaa9",
+    "run": "lie-q2-iq2-live-epilogue64-20261025-r339",
+    "strong_sha256": "16a260ba43b4fa831768be17f159b2879b01e183e996b2cdcadd3d7815136d48"
+  },
+  "role_image_binding_sha256": "3cf6e237d9847c4296cfc3f1c634e8dac12890652aa1ff45b0e36272d5c4817b",
+  "complete_image_negative_controls": 8,
+  "method_negative_controls": 29,
+  "adapter_negative_controls": 12,
+  "normal_kernel_or_product_changed": false,
+  "future_grant": false,
+  "closure": {
+    "run": "lie-q2-iq2-live-epilogue64-20261025-r339b",
+    "plan_sha256": "1f751d5ab9ee588f8007bee78913695af9e3ef3da711aa6fded5af2f410cd7fc",
+    "tile_rows": 64,
+    "verification": {
+      "passed": true,
+      "local_artifact_hashes_verified": 27,
+      "artifact_hashes_verified": 28,
+      "raw_arrays_retained_remote": true,
+      "raw_arrays_collected_locally": false,
+      "full_array_CPU_replay": true,
+      "actual_launch_exit": 0,
+      "external_passed": true,
+      "strong_sha256": "9dd1481e361105dd479449c0757ddb0d531bfc998003d8e19d62cd1caa2a4524",
+      "release_sha256": "fb322057d89b945b0e73fde04c5efa139611c9177c3e58abeaebadef24d51c71",
+      "quality_assessed": false,
+      "performance_assessed": true,
+      "error": null
+    },
+    "admission": {
+      "at": "2026-10-25T03:37:15.588704+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "1f751d5ab9ee588f8007bee78913695af9e3ef3da711aa6fded5af2f410cd7fc",
+      "preflight_exits": {
+        "fixture": 0
+      },
+      "supervisor_pid": 72193,
+      "supervisor_start_ticks": 30060483
+    },
+    "released_at": "2026-10-25T03:37:38.180144+00:00",
+    "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r339b-iq2-live-epilogue64",
+    "review_sha256": "f43e9daf491dc83ce9b609a6846173d4ec2013ca2258bed5cf04316346d57dd1",
+    "independent_replay_sha256": "5eb6a81bd54b879c71314cb2231b9f41e79341b1f973a452bb12f56ab238383f",
+    "external_check_sha256": "31ad1130bd401d42c5e6b6d91a2697f244ef561f59a0fb93ea6d87f68632bc3c",
+    "timing": {
+      "6": {
+        "native_ms": 5.589698018231666,
+        "candidate_ms": 5.638051135416667,
+        "latency_delta_pct": 0.8650398827859673,
+        "favorable_pairs": 1
+      },
+      "7": {
+        "native_ms": 4.674324265626667,
+        "candidate_ms": 4.721463609376666,
+        "latency_delta_pct": 1.0084739755144012,
+        "favorable_pairs": 0
+      }
+    },
+    "qualified_counts": {
+      "cases": 30,
+      "full_array_pairs": 30,
+      "unique_archived_full_pairs": 14,
+      "explicit_exact_full_array_references": 16,
+      "fp64_witnesses": 960,
+      "graph_replays": 3,
+      "refusals": 110,
+      "complete_compared_bytes_per_arm": 832828400,
+      "unique_archived_bytes_per_arm": 95914864
+    },
+    "actual_loaded_codeobjects": {
+      "parent": {
+        "expected_codeobject_sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+        "expected_codeobject_bytes": 2173352,
+        "actual_storage_sha256": "ea5deeb0b23791ad2db19f1f39c7eaa363d602a978e86821acc9a76f120a5352",
+        "actual_storage_bytes": 2173352,
+        "actual_storage_suffix_bytes": 0
+      },
+      "candidate": {
+        "expected_codeobject_sha256": "b785de57495974018920b6095389b6ba9d843baf3a7a4a2439c866543bd3c93d",
+        "expected_codeobject_bytes": 93720,
+        "actual_storage_sha256": "b785de57495974018920b6095389b6ba9d843baf3a7a4a2439c866543bd3c93d",
+        "actual_storage_bytes": 93720,
+        "actual_storage_suffix_bytes": 0
+      }
+    },
+    "exact_captured_projection_symbols": true,
+    "graph_changed_inputs_independently_checked": true,
+    "method_rejections": 29,
+    "adapter_rejections": 12,
+    "whole_image_rejections": 8,
+    "normal_admission": false,
+    "decision": "Private/OFF; complete operator regresses in both measured cohorts"
+  },
+  "qualification_result_record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json"
+}

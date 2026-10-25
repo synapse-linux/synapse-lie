@@ -344,8 +344,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           Actual48new launches, other dispatches and native outputs/HSA pass.
           [Normal delivery](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WIDE-NORMAL8K.md).
       [BN64 evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-NARROW-COMMIT.md).
-    - [ ] R338 separate dead16 IQ2 epilogue liveness candidate; wider P02
-      useful delivery remains open:
+    - [x] R338/R339b/R340 separate dead16 IQ2 epilogue experiment resolves
+      negative for both instances; wider P02 useful delivery remains open:
       - [x] Reconcile both saved R335 profiles with the actual C17 mixed map
         and existing activation/WMMA skips. At least12,332 dead token tiles,
         246,640 logical CTA barriers and1,010,237,440logical LDS-store bytes
@@ -360,12 +360,20 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         exhaustive0..8192row store domains, real mixed-map/timing-domain
         checks, three reviewer groups/22bad graph-count controls pass.
         Full-array oracle reused; extra registers/no spills are recorded.
-      - [ ] Freeze the independent image/array method, then fresh bounded
-        BN64/BN128 GPU numerical and complete-operator timing qualification.
-      - [ ] For each useful width, shared caller/actual model launch and
-        canonical PP2048/TG128 guards before normal admission. No R338 GPU
-        window or speedup is claimed; R335 small AR guard remains open.
-      [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-PREPARATION.md).
+      - [x] Fresh separate BN64/BN128 windows each pass30full pairs/960FP64/
+        three changed-input graphs/110refusals/exact loaded images,28hashes,
+        independent CPU replay and external retirement. Both complete-
+        operator cohorts regress: BN64+0.865/+1.008%,BN128+1.639/+1.569%.
+        Retain all32qualified warm/measured pairs, including one narrow gain.
+      - [x] Initial R339 post-main expected-image packaging failure and16raw
+        samples retained. Fresh R339b corrects role image selection; reusable
+        whole-image/function gate rejects eight faults per width before
+        stage. No numerical source change or altered historical exit code.
+      - [x] Admission decision: both exact instances stay private/OFF; no
+        new model selector or unjustified model screen. This does not close
+        broader P02 operand work or its eventual PP2048/TG128 admission
+        gates. R334/R335 normal and the small AR guard remain unchanged.
+      [Full result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-RESULT.md).
   - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
    81->79dynamic barriers at the selected K10240/BK256; original C17 gate,
     two accumulation chains and F32/half rounding retained. Normal source

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Bounded AMDGPU ELF extraction for qualification, never an ISA/performance claim."""
 from pathlib import Path
+import hashlib
 import struct
 import subprocess
 import tempfile
@@ -72,3 +73,41 @@ def extract_codeobjects(binary, destination):
             stream.write(data[start:start + size])
         output.append(path)
     return output
+
+
+def verify_expected_codeobjects(binary, destination, roles):
+    """Bind complete expected images AND reached function bytes to the binary.
+
+    Equal function/ABI metadata does not imply equal code-object files: a later
+    header rebuild can change debug data while preserving every instruction.
+    The post-main HSA capture compares whole images, so catch a stale role file
+    before staging. This is a static gate, not proof of a runtime launch/load.
+    """
+    from amdgpu_function_isa import function_extent
+
+    if not isinstance(roles, dict) or not 1 <= len(roles) <= 3:
+        raise ValueError('Expected one to three numerical image roles')
+    actual = extract_codeobjects(binary, destination)
+    images = [(path, path.read_bytes()) for path in actual]
+    result = {}
+    for role, contract in roles.items():
+        if (not isinstance(role, str) or not role or not isinstance(contract, dict) or
+                set(contract) != {'path', 'symbol', 'function_sha256'}):
+            raise ValueError('Invalid numerical role contract')
+        expected = Path(contract['path'])
+        raw = expected.read_bytes()
+        matches = [path for path, body in images if body == raw]
+        if not matches:
+            raise ValueError('Expected complete image is absent from binary: ' + role)
+        _, size, body = function_extent(expected, contract['symbol'])
+        if hashlib.sha256(body).hexdigest() != contract['function_sha256']:
+            raise ValueError('Expected reached function differs: ' + role)
+        result[role] = {
+            'expected_image_sha256': hashlib.sha256(raw).hexdigest(),
+            'expected_image_bytes': len(raw),
+            'embedded_image_paths': [str(path) for path in matches],
+            'reached_symbol': contract['symbol'],
+            'function_sha256': contract['function_sha256'],
+            'function_bytes': size,
+        }
+    return result

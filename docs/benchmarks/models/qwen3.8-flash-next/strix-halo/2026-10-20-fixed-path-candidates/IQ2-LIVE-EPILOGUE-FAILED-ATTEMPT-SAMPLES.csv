@@ -1,0 +1,17 @@
+run,tile_rows,pattern,sample,warmup,order,native_ms,candidate_ms,qualified,reason
+lie-q2-iq2-live-epilogue64-20261025-r339,64,6,0,True,AB,5.5571134375,5.594800125,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,6,1,True,BA,5.5611663125,5.6205624375,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,6,2,False,AB,5.58385526563,5.69033157812,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,6,3,False,BA,5.56152223438,5.61649785938,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,6,4,False,AB,5.60093342188,5.6094750625,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,6,5,False,BA,5.58290575,5.64993934375,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,6,6,False,AB,5.58757189063,5.62067040625,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,6,7,False,BA,5.57457503125,5.63647970312,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,7,0,True,AB,4.79674159375,4.73084109375,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,7,1,True,BA,4.70271964063,4.75070573437,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,7,2,False,AB,4.74463496875,4.73979742188,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,7,3,False,BA,4.71030020312,4.856931125,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,7,4,False,AB,4.7113895625,4.74129801563,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,7,5,False,BA,4.71157079687,4.755465625,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,7,6,False,AB,4.732171375,4.74473495312,False,Post-main expected candidate image capture failed
+lie-q2-iq2-live-epilogue64-20261025-r339,64,7,7,False,BA,4.71689098438,4.7489928125,False,Post-main expected candidate image capture failed

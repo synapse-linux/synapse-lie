@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-25 — Both IQ2 dead-epilogue instances qualify exact but slower
+
+R339b BN64 and R340 BN128 complete separate frozen synthetic windows. Each
+passes30complete pairs/960encoded FP64 witnesses/three changed-input graphs/
+110refusals, exact graph functions and actual loaded images,28hashes, full
+independent masked-CPU replay and two external retirement scans. No model
+inference, MTP, quality assessment or normal default change. Leases remain
+owner-waived-five-fds/[], with no waived-lock ownership claim.
+
+Complete eager-stream-synchronized projection/SwiGLU latency regresses:
+BN64 uniform5.589698->5.638051ms(+0.865%),nonuniform4.674324->4.721464(+1.008%);
+BN128 uniform3.869922->3.933353(+1.639%),nonuniform3.193644->3.243764(+1.569%).
+The32qualified warm/measured pairs include the one favorable narrow pair;
+all other measured pairs are slower. Per-width distributions differ; these
+are component latencies, not model tok/s or a cross-width comparison. Both
+private instances stayOFF; no new model screen is justified by these results.
+Broader P02 and the R335 small AR guard remain open. Extra static registers/
+instructions do not identify the slowdown cause without dynamic evidence.
+
+Initial R339 retains actual exit1: numerical main reports completion but
+post-main HSA capture rejects a stale expected candidate image. Its16raw
+timing rows are preserved separately and never substituted into the qualified
+comparison. `.text`/`.rodata` match while symbol/string/hash/dynamic sections
+differ. The new reusable static gate verifies complete expected files in the
+actual linked executable plus reached function bytes; eight deliberate faults
+per width are rejected, including this same-instruction/wrong-image case.
+The original five-test ELF ISA regression also passes. This fixes qualification
+packaging, not numerical code or normal runtime. Corrected R339b is a fresh
+scope after independently verified failed-window retirement.
+[Results, all samples and proof identities](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-RESULT.md).
+
 ## 2026-10-25 — IQ2 dead-tile epilogue preparation, no GPU admission
 
 R338 audits both hash-verified R335 PP2048 traces against the actual C17 mixed

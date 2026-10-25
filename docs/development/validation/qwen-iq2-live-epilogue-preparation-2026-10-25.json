@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.qwen-iq2-live-epilogue-preparation.v1",
-  "status": "CPU-static-preparation-closed_GPU-qualification-pending",
+  "status": "CPU-static-preparation-closed_successor-GPU-comparisons-closed-negative",
   "base_commit": "32da9e8b16d2f31083e2b8fce719b1ba851964af",
   "selected_product": "R334 normal; actual canonical delivery R335; unchanged",
   "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r338-iq2-live-epilogue-preparation",
@@ -1220,5 +1220,11 @@
   },
   "no_GPU_window_frozen": true,
   "no_new_GPU_admission_or_stage": true,
-  "no_future_grant": true
+  "no_future_grant": true,
+  "GPU_followup": {
+    "status": "closed-both-private-instances-negative",
+    "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
+    "expected_role_image_binding_corrected_after_R339": true,
+    "initial_static_receipt_preserved": true
+  }
 }

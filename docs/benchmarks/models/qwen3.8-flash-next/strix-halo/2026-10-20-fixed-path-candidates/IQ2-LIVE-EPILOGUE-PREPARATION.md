@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # IQ2 dead-tile epilogue preparation — October 25
 
+Follow-up: [R339b/R340 GPU qualification is complete](IQ2-LIVE-EPILOGUE-RESULT.md).
+Both exact instances are slower and remain OFF. The text below preserves the
+pre-run preparation scope; the later result also records the initial stale
+expected-image failure and the added complete-image binding gate.
+
 R338 is a CPU/static preparation, with GPU visibility masked. It does not
 change the selected R334 normal product or establish a speedup. R335 remains
 the latest matched model measurement of that product. No R338 GPU window
@@ -102,15 +107,15 @@ Do not transfer the historical wider kernel's all-40-row timing to selected
 BN128 model work. Both new qualifiers require exact full graph symbols and
 count records; compilation does not prove these runtime checks have passed.
 
-Remaining gates are explicit:
+The preparation declared these gates; the follow-up resolves them as follows:
 
-- Freeze the independent whole-image/full-array review and bounded GPU method
-  against the latest verified release; no earlier admission is reused.
-- Run full-array/FP64, changed-input graph, tail/guard/refusal and actual-loaded
-  image checks separately for BN64 and BN128, retaining all warm/slow samples.
-- Only a useful qualified component can proceed to shared caller integration
-  and canonical PP2048/TG128 model comparisons. Decide each width separately;
-  no whole-model gain or automatic default follows from a component result.
-- Keep the R335 small ordinary-AR timing guard and broader P02 work open.
+- [x] Independent review and bounded methods are frozen against each verified
+  predecessor; corrected R339b and separate R340 receive fresh admissions.
+- [x] Both widths pass full-array/FP64/changed-input graph/tail/guard/refusal
+  and actual-loaded-image gates, exact replay and retirement. All samples stay.
+- [x] Each width regresses complete-operator timing and remains private/OFF.
+  There is no new model selector, whole-model benchmark or automatic admission.
+- [ ] Broader P02 operand work and the prior R335 small ordinary-AR guard remain
+  open; these two negative instances do not resolve those requirements.
 
 [Typed preparation record](../../../../../development/validation/qwen-iq2-live-epilogue-preparation-2026-10-25.json).

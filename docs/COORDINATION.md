@@ -12598,3 +12598,63 @@ Leases=[], owner-waived-five-fds, no waived-lock ownership/release/reacquisition
 claim. No R337 job/waiter/reservation/future grant remains. Exact numeric
 instance is slower14.129%, stays private; no inference window follows from
 this result. A later window needs its own frozen plan and fresh live gates.
+
+## October25 — R339 IQ2 BN64 dead-epilogue qualification frozen
+
+One private synthetic fixed-operand IQ2 BN64/native-commit comparison, run
+`lie-q2-iq2-live-epilogue64-20261025-r339`, plan SHA256
+`f659d6f25c514e821218a0574ab8c4663a2b4320fea3c2f1e0449cad69e261d6`. Last verified R337 strong/release and
+empty KFD/model/boot/resource checks precede this scope. One fixture900s,
+whole1800s,CPU100C; complete arrays/FP64/graphs/refusals, actual loaded images,
+independent review/replay, strong closure and two external scans required.
+Twenty-nine method/archive controls and twelve adapter refusals pass locally.
+Leases=[]/owner-waived-five-fds; no waived-lock ownership/release claim.
+No model inference/hash/change, remote build/install/tuning/cleanup or future
+grant. BN128 has a local template only and needs a fresh successor freeze.
+
+### R339 failure retained; corrected R339b frozen — October25
+
+R339 completed its numerical main but returned1 during post-main HSA capture: the
+expected candidate image used a pre-header-rebuild file. It is not qualified
+performance evidence. Independent failure retirement passes, strong
+`16a260ba43b4fa831768be17f159b2879b01e183e996b2cdcadd3d7815136d48`,
+release `8b580fc5465af177e21ddf8be0ff09a5efc89385151b0a847aede156d581aaa9`.
+The exact failed attempt and22artifact hashes remain. No kernel/arithmetic
+change is needed. Whole-image/function binding now rejects eight deliberate
+artifact faults before stage. New run `lie-q2-iq2-live-epilogue64-20261025-r339b`, plan
+`1f751d5ab9ee588f8007bee78913695af9e3ef3da711aa6fded5af2f410cd7fc`, is independently frozen against that failed-but-retired
+receipt with the same900s/1800s/CPU100C bounds and no model inference or future
+grant. Original leases remain waived; no waived-lock ownership claim.
+
+## October25 — R340 separate BN128 dead-epilogue qualification frozen
+
+R339b is fully reviewed/replayed and externally retired: strong
+`9dd1481e361105dd479449c0757ddb0d531bfc998003d8e19d62cd1caa2a4524`,
+release `fb322057d89b945b0e73fde04c5efa139611c9177c3e58abeaebadef24d51c71`,
+28hashes. BN64 is numerically exact but slower in both retained cohorts; no
+normal admission. Independently frozen BN128 run `lie-q2-iq2-live-epilogue128-20261025-r340`,
+plan `e2a668dc842e94d3afa24e82704a3920de87ef85b18fb1c5f7f7bf3e73ff1bdb`, repeats the fresh predecessor/boot/KFD/model/resource
+gates and corrected whole-image binding. One900s synthetic fixture,1800s
+whole,CPU100C,complete arrays/FP64/graphs and external retirement required.
+No model inference/build/install/tuning/cleanup or future grant; leases=[]
+under the standing original-FD waiver, with no waived-lock ownership claim.
+
+### R339b/R340 actual START and verified FINE — October25
+
+BN64 `lie-q2-iq2-live-epilogue64-20261025-r339b`: admitted2026-10-25T03:37:15.588704+00:00,supervisor72193/start30060483,
+fixture/review/launcher0,28hashes and exact independent CPU array replay pass.
+Released2026-10-25T03:37:38.180144+00:00. Strong
+`9dd1481e361105dd479449c0757ddb0d531bfc998003d8e19d62cd1caa2a4524`,
+release `fb322057d89b945b0e73fde04c5efa139611c9177c3e58abeaebadef24d51c71`.
+BN128 `lie-q2-iq2-live-epilogue128-20261025-r340`: admitted2026-10-25T03:42:40.761421+00:00,supervisor72344/start30092188,
+fixture/review/launcher0,28hashes and exact independent CPU array replay pass.
+Released2026-10-25T03:42:59.838020+00:00. Strong
+`cd11b96505400689e13448678031b0753966322115354659a7d2d95c211498dd`,
+release `9dc79419b1e1b2bd42bf98f94ae0c29c067252b0b76238aa09ddbfd1cb9b9232`.
+Two independent external scans per window find owned PID/start/groups absent,
+KFD empty, original model/boot unchanged and exact registry tail. Ports/HTTP
+are outside scope. Both private instances are numerically exact but slower;
+no normal promotion/model inference/quality claim. R334/R335 normal is
+unchanged. Leases=[]/owner-waived-five-fds, no waived-lock ownership/release
+claim. No owned job, waiter, reservation or future grant remains. R339 failed
+packaging attempt and its distinct failure release remain intact.

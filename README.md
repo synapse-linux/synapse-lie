@@ -3,10 +3,13 @@
 
 Current selected Qwen qualification is the [R334/R335 normal HC delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL8K.md),
 over the accepted IQ2 wide path and direct original row reader. The new
-[private IQ2 epilogue preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-PREPARATION.md)
-identifies residual dead-tile LDS/barrier work and passes CPU/static gates.
-It has no GPU numerical/performance result or normal selector yet. The small
-ordinary-AR timing guard from R335 remains open.
+[private IQ2 epilogue experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-LIVE-EPILOGUE-RESULT.md)
+now passes full GPU numerical/image checks, independent replay and retirement
+for both widths. Complete-operator latency regresses 0.865/1.008% for BN64 and
+1.639/1.569% for BN128 across the two component cohorts, so both remain OFF.
+All warm/slow samples and the initial image-packaging failure are retained;
+whole expected-image binding now catches that fault before stage. The normal
+build and the small ordinary-AR timing guard from R335 remain unchanged.
 
 The [normal automatic HC view](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-NORMAL.md)
 is admitted for qualified gfx1151 ordinary C1 PP2048. Against the unchanged
