@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # SSM fixed-tile wave partition — R336 preparation
 
+**R337 result:** full GPU numerical/graph/image gates now pass, but complete
+operator4.782103->5.457763ms(+14.129%),all six measured pairs slower. This
+exact instance stays private; the native model is unchanged.
+[All measured and warm samples, replay and closure](SSM-WAVE-PARTITION-RESULT.md).
+The sections below retain the earlier CPU preparation and its corrections.
+
 This private instance changes only wave ownership within the reached original
 Q8_0 SSM projection: BM256/BN128/BK2,256threads/eight wave32, from WM8/WN1 to
 WM4/WN2. The R335 selected-model trace attributes154.465ms/36calls to this
@@ -57,7 +63,7 @@ both wave partitions. Compilation and CPU fixtures do not qualify numerics.
 Two pre-GPU corrections remain: the first compiler refusal at the existing
 shape assertion, and the initial short64-byte private kernel signature.
 The final signature is native160bytes, so timing cannot silently include a
-kernel-ABI specialization. No GPU window has run for this instance. Next is
+kernel-ABI specialization. At preparation, no GPU window had run. R337 now resolves the next
 one bounded synthetic full-output/FP64/changed-input graph and actual-loaded-
 image qualification, with complete projection plus boundary timing. Any
 useful result then needs a shared model caller and canonical PP/TG delivery.

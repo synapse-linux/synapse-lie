@@ -126,5 +126,7 @@
   ],
   "pending": "One bounded fresh synthetic full-array/FP64/changed-graph/actual-HSA qualification and complete-operator timing, then an actual shared model caller only if useful. No new model throughput claim.",
   "MTP_optimization_paused": true,
-  "future_grant": false
+  "future_grant": false,
+  "later_GPU_qualification": "docs/development/validation/qwen-ssm-wave-partition-2026-10-25.json",
+  "later_GPU_instance_decision": "Exact outputs, slower14.129%; stays private. This record preserves historical CPU preparation, not a pending GPU assertion."
 }

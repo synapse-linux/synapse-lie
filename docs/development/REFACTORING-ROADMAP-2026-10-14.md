@@ -205,10 +205,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       functions/metadata and11public host bodies exact;10 CTests including
       four sanitized C tests and exact-name reviewer controls pass. No GPU run.
       [Preparation](validation/qwen-ssm-wave-partition-preparation-2026-10-25.json).
-    - [ ] R337 bounded complete-array/FP64/graph/HSA qualification and complete
-      projection+boundary timing; no model integration until a useful result.
-    - [ ] If useful, shared ordinary-prefill caller and model PP/TG qualification;
-      other phases stay native. Larger K stages remain separately unverified.
+    - [x] R337 complete GPU qualification:11cases/22exact full arrays/
+      44FP64witnesses/3changed graphs/19refusals/48timed full-array checks,
+      exact captured functions and actual co-resident HSA images.27hashes/
+      identical full-array CPU replay/external closure pass. Latency
+      4.782103->5.457763ms(+14.129%),0/6pairs favorable: exact4x2instance
+      remains private/unselected, no model performance window.
+      [Result](validation/qwen-ssm-wave-partition-2026-10-25.json).
+    - [ ] Broader useful P01 shared prefill caller/model PP/TG; this exact4x2
+      screening closes negatively. Larger K stages remain separately unverified.
   No unchanged-product model rerun, MTP resumption or broader phase closure.
   [Result](validation/qwen-ssm-input-late-2026-10-21.json).
   [Feature-reuse result](validation/qwen-ssm-feature-reuse-2026-10-21.json).

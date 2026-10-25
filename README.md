@@ -208,8 +208,10 @@ and actual-model comparison remain pending. The normal product is unchanged.
 A [distinct SSM wave-partition qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE-PARTITION.md)
 now preserves the native CTA tile, eight waves, arithmetic and160-byte kernel
 ABI while changing feature/token ownership. Ten CPU/sanitizer controls and
-all native device-body checks pass. GPU numerics/timing and model integration
-remain pending; fewer static LDS reads are not a measured speedup.
+all native device-body checks pass. [GPU qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE-PARTITION-RESULT.md)
+now passes exact arrays/FP64/graphs/images,27hashes and CPU replay/external
+closure, but complete latency increases14.129%,0/6favorable. This instance
+stays private; fewer static LDS reads do not establish a speedup.
 
 The [HC register-even normal delivery build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EVEN-NORMAL.md)
 now shares C17 context/override eligibility with IQ2 and one bench/server

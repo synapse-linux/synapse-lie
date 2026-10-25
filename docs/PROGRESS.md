@@ -28258,3 +28258,35 @@ pooling those regimes or manufacturing a new AR gain. Next R337 is only a
 bounded synthetic full-array/FP64/changed-input graph/actual-HSA and complete-
 operator timing window. Larger P01/P05 and2300PP/37AR remain open; MTP paused.
 [Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE-PARTITION.md).
+
+
+## 2026-10-25 — R337 same-tile SSM partition correct but slower
+
+All11GPUcases/22bit-identical full-array pairs(2,400,316,160bytes per arm),
+44encoded FP64 witnesses,22one-bit rejection controls,19invalid bindings,
+three independently changed-input graph replays and48timed full-output
+checks pass. Both exact projection symbols/grid16x64/block256 and actual
+co-resident HSA bytes match their audited image. All27hashes, identical
+GPU-masked full-array CPU replay and external retirement pass.26metadata/
+image artifacts are local;1,462,789,143-byte gzip remains hash-bound/replayed
+on.157 without a duplicate local raw archive.
+
+The complete projection plus original convolution boundary costs4.782103ms
+native versus5.457763ms4x2partition(+14.129%),all six measured pairs slower.
+Both declared warmup pairs and every slow sample remain. Same native160-byte
+ABI and same-process3bank graph timing avoid the earlier short-signature
+confound. Fewer logical/static LDS reads are not a measured bandwidth or speed
+benefit; register increase does not establish a causal occupancy explanation.
+The exact instance remains private/unselected with no model performance run;
+normal R334/R335 remains selected. Broader P01/P02/P05 and2300PP/37AR stay
+open; MTP optimization stays paused. Next price actual routed IQ2 full/tail
+capacity and useful rows from the saved current trace before a new mechanism.
+
+R337 strong2adf0d2eac3953f34e219364705ec370311cc15cca1a127bf9dfc1b595520825;
+release7e9ab9c6052d3acf7bb3f30c109ea07a547079e7a1f439364cba353caabe9b5c.
+Two external owned scans/KFD empty, boot/model metadata unchanged, registry
+release exact. No port/HTTP/model-inference claim. Leases=[], original-FD
+waiver, no remaining job/waiter/reservation/future grant. The stale local
+CURRENT.json pointer through R272 is corrected to the verified R335 selected
+normal/R337latest release; historical records remain, not a new code result.
+[All timing pairs and proof](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE-PARTITION-RESULT.md).

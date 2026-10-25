@@ -12537,3 +12537,49 @@ lock acquisition/holding/release/reacquisition claim. No R335 job/waiter/
 reservation/future grant remains. Exact PPdefault retained, while the small
 negative ordinary-AR timing guard remains explicitly open in P05. Any later
 window needs its own frozen plan against this receipt and fresh live gates.
+
+
+## October25 — R337 SSM fixed-tile wave partition frozen
+
+Frozen `lie-q2-ssm-wave-partition-20261025-r337`, plan SHA256
+`ff864350988a4beabbe1feee0ad6434f159e5eebcf3eba8cb7cf03c7f2369aa6`, source9858fbb33,
+against R335 stronga891bde6/release25661795,148hashes/exact CPU replay/external
+retirement verified. One prebuilt synthetic original-Q8_0 M16384/K2560/N2048
+SSM projection+convolution boundary comparison, BM256/BN128/BK2/eightwaves:
+WM8/WN1->WM4/WN2 only, same160kernarg bytes and original ordered arithmetic.
+All23native bodies/metadata and11host entries exact, zero scratch/spills;
+10normal/sanitizer CTests and41scope/archive/image/changed-input CPU refusals
+pass. Actual frozen five-file stage/masked preflight roundtrip passes. No GPU
+numerical or performance claim yet. First metadata-only unadmitted draft
+794e8318 is retained/withdrawn; no stage or ownership occurred under it.
+
+One fixture:11cases/22complete array pairs/44encoded FP64witnesses,3changed
+input graphs and exact native/candidate function names/grid16x64/block256;
+48timed full-array checks,8alternating timing pairs(two declared warmups),
+3weight/output banks per arm. Post-main actual HSA capture uses the audited
+co-resident native/candidate image; all slow samples remain. No model inference,
+payload hash/copy, remote build/install/tuning/cleanup or MTP optimization.
+Whole1800seconds/fixture900seconds/CPU100C; fresh boot/registry/KFD/model-stat/
+memory/thermal checks before stage. Owned groups/frozen independent review/
+strong closure/release/two external scans mandatory. Full arrays retained/hash-
+verified on.157 with exact independent CPU replay; metadata/images collected.
+Standing owner-waived-five-fds:leases=[], no waived-lock ownership/release/
+reacquisition claim or future grant. Frozen is not actual admission.
+
+
+### R337 actual START and verified FINE — October25
+
+Admission2026-10-25T02:37:42.855984+00:00, supervisor71677/start29701791,
+masked fixture preflight0. Fixture/frozen review/launcher0.27hashes including
+full remote array archive, exact independent CPU replay and actual HSA/graph
+function gates pass. Strong SHA256
+`2adf0d2eac3953f34e219364705ec370311cc15cca1a127bf9dfc1b595520825`;
+release SHA256
+`7e9ab9c6052d3acf7bb3f30c109ea07a547079e7a1f439364cba353caabe9b5c`,
+at2026-10-25T02:38:16.040123+00:00. Independent external two scans find all
+owned PID/start/groups absent and KFD empty, boot/model metadata unchanged,
+registry tail exactly this release. No ports/HTTP/model-inference scope.
+Leases=[], owner-waived-five-fds, no waived-lock ownership/release/reacquisition
+claim. No R337 job/waiter/reservation/future grant remains. Exact numeric
+instance is slower14.129%, stays private; no inference window follows from
+this result. A later window needs its own frozen plan and fresh live gates.
