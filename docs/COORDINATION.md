@@ -12989,3 +12989,30 @@ tuning/cleanup, waiter/reservation or future grant. Leases=[]/owner-waived-five-
 fds, no waived-lock ownership/release/reacquisition claim. Exact component is
 numerically qualified but slower(+6.617%,0/6favorable), stays unselected; no
 new model test follows. Any later window needs a fresh plan/live admission.
+
+
+### R362 normal HC Q8 automatic delivery frozen — October25
+
+`lie-q2-hc-q8-register-even-normal8k-20261025-r362`, plan SHA256
+`b005b15ad63616f787fcd45328626d43e2ffd51a7ca269546fd42a5be02724ca`, source27d5f287d,
+against R360strong92f22822/releaseea8e4d8e. Retained R334normal control versus
+R361normal automatic Q8-register producer, with no HCoverride. Same direct
+original Qwen Q2/capacity262273/YaRN2/C1AR/PP2048/chunk2048/TG128/RAM0/
+liveOFF/SSD0. Prior IQ2wide/MoEHC defaults unchanged. Two separate diagnostic
+2K/TG1traces verify48native-to-register calls and unchanged other PP/decode
+counts/geometry. Two marked whole-process8K warmups then four ABBA2K..8K
+walks:26frontiers,16measured/8warm/2diagnostic, all signed samples retained.
+Full R3572K..256Kenvelope and R352numeric gate reused, no old timings.
+
+Source/default build and exact function/ABI/resource/whole-image bindings pass.
+CPU-only method uses synthetic traces/records, actual full stage roundtrip
+and two masked preflights;51bad command/scope/archive/image controls refuse.
+Reached trace-helper ASTs and current-run external checker route explicitly
+checked; protected keeper lifetime/thermal/KFD/process functions unchanged.
+This is not numerical or performance evidence. Whole2400s/each240s/CPU100C,
+fresh boot/registry/KFD/model/stat/thermal gates before stage, frozen review/
+collection/hash/exact CPUreplay/owned strong closure/release/external scans
+required. No model hash/copy/mutation, remote build/install/tuning/cleanup,
+server/assigned ports/MTPresumption or future grant. Leases=[] under the
+owner-waived-five-fds policy; no waived-lock ownership/release/reacquisition
+claim. Frozen is not admission. R334remains selected until this delivery gate.
