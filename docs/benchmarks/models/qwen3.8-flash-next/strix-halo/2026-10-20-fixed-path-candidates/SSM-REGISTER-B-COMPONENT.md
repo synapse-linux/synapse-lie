@@ -37,7 +37,7 @@ control and private entry co-reside in one complete audited module.
 
 The source byte budget deliberately charges B global requests growing from
 16,384 cooperative bytes to262,144 lane-logical bytes per K64 CTA, while removing
-16,384 B of B LDS writes and262,144 B of lane-logical LDS reads. LDS falls49,152 to 
+16,384 B of B LDS writes and 262,144 B of lane-logical LDS reads. LDS falls 49,152 to
 36,864 B but VGPR rises220 to 250. Both have zero scratch/spills, equal WMMA and
 CTA-barrier counts. This result rejects that concrete transport/scheduling
 tradeoff. It does not measure occupancy, physical DRAM traffic, an effective
@@ -52,7 +52,7 @@ none is silently repeated or assigned these numbers.
 
 ## Shared qualification and actual numerical result
 
-R379 extracts the existing graph C17definitions into one shared header, retaining
+R379 extracts the existing C17 graph definitions into one shared header, retaining
 all function definitions exactly and leaving a compatibility include. Four
 focused CTests pass, including 435 malformed-binding/ABI/alias/edge refusals per
 normal/sanitized mode, with ASan/UBSan/LSan enabled. Two wrapper tests reject
