@@ -1,4 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-25 — R383 original Q2 native16 qualifier builds; GPU gates next
+
+The private qualifier links the unchanged recovered routed object and complete
+native module. It preserves both selected numerical bodies and their96-byte/
+12-argument ABI. The actual down caller uses routed slots for input and output;
+the prompt-token gather map is not substituted. Three host workspaces per bank
+retain all asynchronous upload sources through their three-pass consumers.
+
+Three focused CPU CTests pass, including normal/ASan/UBSan/LSan graph contracts
+with68refusals each and five independent reviewer tests. All63,488finite and
+2,048nonfinite F16 patterns are checked. Original scalar FP64 oracle body and
+expanded old Q2 client remain exact. Initial CTest8/Python-without-NumPy is
+preserved; the existing system interpreter resolves it without installation.
+Final masked preflight0; observed final-check peak89.75C under98C guard.
+
+[Complete prepared scope and source identities](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-NATIVE-TAIL16-QUALIFIER.md).
+Actual106full GPU pairs/3392FP64witnesses/291nodes/3492args/286edges,
+two separate timing routes and strong/external closure remain pending. Fresh
+read-only.157metadata shows R380release/KFDempty/resources sufficient, not
+admission or reservation. No new numerical kernel, quantization, model default,
+quality or speed claim. MTPpaused;2300PP/37AR goals remain open.
+
 ## 2026-10-25 — R382 native16 metadata adapter, shared C17 core
 
 The new stable partition/rebase preserves all48captured original down maps:

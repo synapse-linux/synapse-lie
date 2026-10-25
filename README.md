@@ -41,6 +41,12 @@ original captured maps and sanitizer checks pass; actual GPU arrays, lifetime
 and complete operator cost remain pending. No weight precision or model
 default changes, and no new performance claim follows from these CPU tests.
 
+The [native16 qualifier build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-NATIVE-TAIL16-QUALIFIER.md)
+now binds both existing numerical entries and their complete original module.
+CPU graph/argument, encoded-value and reviewer controls pass. Actual GPU output,
+lifetime and separate full/prepared operator costs remain pending; the model
+still selects its qualified native path.
+
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)
 documents local obsolete-transfer removal and lossless cold storage of old raw
 traces. Summaries, failures and numerical arrays remain online. To replay an

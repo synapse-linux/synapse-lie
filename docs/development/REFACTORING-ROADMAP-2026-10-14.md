@@ -270,6 +270,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Four broken implementations rejected; three canonical core CTests pass.
       No allocation or retained pointers; GPU workspace lifetime still open.
       [Preparation](validation/qwen-q2-native-tail16-preparation-2026-10-25.json).
+    - [x] R383 private qualifier and original object/image/function binding.
+      No numerical shader rebuilt or added. Three CPU CTests pass, including
+      normal/sanitized 68-refusal graph contracts and five reviewer tests;
+      all 63,488 finite / 2,048 nonfinite F16 patterns checked. Original scalar
+      FP64 oracle body and composed old Q2 client stay exact. First CTest8
+      (wrong Python interpreter without NumPy) preserved; no installation.
+      Prepared scope requires 106 full pairs / 3,392 FP64 witnesses, 291 actual
+      nodes / 3,492 args / 286 edges and separate full/prepared timing routes.
+      This is CPU/build preparation, not GPU or numerical/cost acceptance.
+      [Qualifier](validation/qwen-q2-native-tail16-qualifier-2026-10-25.json).
     - [ ] Actual nativeBN16/BN48caller/graph/module/full-array/FP64 and GPU
       borrowed-lifetime gates, full operator timing including metadata costs,
       then model phase/shape admission if beneficial. No numerical kernel or

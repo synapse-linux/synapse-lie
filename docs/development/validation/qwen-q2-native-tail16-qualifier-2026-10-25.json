@@ -1,0 +1,162 @@
+{
+  "schema": "synapse-lie.q2-native-tail16-qualifier.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "model_default_changed": false,
+  "new_quantization": false,
+  "new_numerical_kernel": false,
+  "binary": "build/q2-native-tail16-qualifier-r383/lie-q2-native-tail16-qualify",
+  "binary_sha256": "6e686fb1d1e26357f0a4c95a30373f6d988e7c6c4cd944883c9747de9ce89a5d",
+  "source_sha256": {
+    "tools/qualification/q2-native-tail16-gpu.cpp": "cdb3619606fe57154236479cf8f6a06ee75d44fb30c086277aac263f14c1c81f",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-native-tail16-binding.h": "78e72965768ec17721b255d26771755e894951e0061be706626e37b4c9fcf5f5",
+    "tools/qualification/q2-wave-gpu.cpp": "5033ce5134dabfd30e1163af910171f59899719749807d6d78d9a0f71fb4d9af",
+    "tools/qualification/q2_native_tail16/CMakeLists.txt": "2701af2f7c4f3eeaed9e82acf6715f3e93577378908180e1b2fbb1857ab6dd35",
+    "tools/qualification/q2_native_tail16/symbols.h.in": "af8a36f5a8c052f8d2222c10fe8ce3693a6b9928a6eaba527eb3e230c721a172",
+    "tools/qualification/test-q2-native-tail16-binding.c": "2f4bc4714d592aa4bf6df211f5712fe9967a522f8c6efc80765ffc2a1c2d9b2e",
+    "tools/qualification/test-q2-native-tail16-review.py": "862f849c85fbec04217ca14d4d6ddfdc1223e59902574c3d608f1a695a3ca515",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/review-q2-native-tail16.py": "56ab5df13e0260463be56ea55b2af647bc66d34dcb2c96e6cf9eec79490970b3",
+    "tools/qualification/iq2-real-route-fixture.c": "56a24858ee4042bf310b7e9f51d066da94ad748b229c1a0ca4449c8c0c8dd7a1",
+    "tools/qualification/iq2-real-route-fixture.h": "a2ebd1d085b02380a953476f491a82ab54985c3e233870826f453dd528999415",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/review-q8-k-row-pairs.py": "b96fc8a336b7e2d77c551b9ccc5d455cf87ae5acc293366202e344660ea00ac6",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "include/lie/qwen_route_tail16.h": "0f91ad23145f073a88488f7ba9412f009e8dd07c2b673ff1eb35a0ad9e4268c2",
+    "src/models/qwen_route_tail16.c": "1bf28f54945d63bca028c44eba5975410c240e89951d4d8097c044a8dc80e34d",
+    "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+    "src/models/qwen_routed.c": "1b033a7b7383314bb51cf545c39dbf59fbedf1930caf796b031665f838d80ac0",
+    "include/lie/qwen_routed.h": "30a15ebb3ae99b6d51f87400bd05c4ed31059c4318ea6c0ac51d398248693283",
+    "include/lie/hip_qwen_routed.h": "296f180d5d2e7bf8ec2c64cc6b8e91d4baccd0064695c0244545575d25107d3d"
+  },
+  "parent_archive_sha256": "653b88ec44b63fe547c16706d4b3517471f8441eea9cc9aab2a0c0ee4cd423a9",
+  "parent_object_sha256": "be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c",
+  "exact_original_module_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+  "numerical_roles": {
+    "native16": {
+      "expected_image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "expected_image_bytes": 2173616,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi16ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "function_sha256": "4c8b8303a44d6d74b89f6c53b4715f7b754746456d8f3dfb07f83e71b511884b",
+      "function_bytes": 7348
+    },
+    "native48": {
+      "expected_image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "expected_image_bytes": 2173616,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "function_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+      "function_bytes": 15056
+    }
+  },
+  "selected_variant_resources": [
+    {
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi16ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "VGPR": 85,
+      "LDS": 14464,
+      "scratch": 0,
+      "arguments": 12,
+      "kernarg_bytes": 96
+    },
+    {
+      "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "VGPR": 96,
+      "LDS": 18560,
+      "scratch": 0,
+      "arguments": 12,
+      "kernarg_bytes": 96
+    }
+  ],
+  "checks": {
+    "CPU_CTests": 3,
+    "ASan_UBSan_LSan": true,
+    "graph_refusals_per_C17_test": 68,
+    "reviewer_unit_tests": 5,
+    "finite_half_patterns": 63488,
+    "nonfinite_half_patterns_rejected": 2048,
+    "original_Q2_client_composed_source_exact": true,
+    "original_scalar_FP64_oracle_body_AST_exact": true,
+    "observed_final_check_peak_C": 89.75,
+    "local_CPU_limit_C": 98,
+    "initial_CTest_exit8_preserved": true,
+    "Python3_NumPy_dependency_explicit": true,
+    "no_installation": true
+  },
+  "planned_GPU_contract": {
+    "captured_routes": 48,
+    "slot_layouts": 2,
+    "distinct_weight_banks": 48,
+    "corner_cases": 7,
+    "changed_graph_replays": 3,
+    "full_array_pairs": 106,
+    "FP64_witnesses": 3392,
+    "timed_complete_array_references": 1536,
+    "actual_graphs": 5,
+    "actual_graph_nodes": 291,
+    "actual_graph_edges": 286,
+    "actual_explicit_arguments": 3492,
+    "invalid_device_binding_refusals": 11,
+    "timing_pairs": 32,
+    "predeclared_warm_pairs_per_group": 2,
+    "measured_pairs_per_group": 6,
+    "passes_per_arm": 3,
+    "operators_per_pass": 48,
+    "timing_routes": [
+      "prepare_upload_eager_wall",
+      "prepared_graph_wall"
+    ],
+    "timing_routes_are_separate": true,
+    "no_speed_measurement_yet": true,
+    "borrowed_workspace_retained_until_stream_completion": true
+  },
+  "caller_contract": "Q2 scaled-half down reads the same routed slot map for input and output; original prompt-token gather is not substituted",
+  "lifetime_contract": "Three host map workspaces per bank remain alive across each three-pass asynchronous timing arm; no map workspace is rewritten before its consumer completes",
+  "GPU_scope_frozen": false,
+  "GPU_admission": false,
+  "resource_snapshot": {
+    "point_in_time_no_conflict": true,
+    "not_admission_or_reservation": true,
+    "memory_available_kib": 127887024,
+    "disk_free_bytes": 508531924992,
+    "memory_meets_prospective_48GiB_floor": true,
+    "disk_meets_prospective_24GiB_floor": true
+  },
+  "artifacts": {
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/build.json": "029aa3c338283fb0af5072122fed8fefa140fc841b9a0190b1eaea098353d7f6",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/commands.json": "9927d4af62f558d4da224bbd333a45e62f50cf5bc8eca586b37f98d42c81aa9d",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/configure.log": "06cc17d4c679115cabcc7a9f46b6e5b46c372eced3331b913a0b14f5ee1b19e8",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/build.log": "6f38c3bfa192f7f9571e0ac5122eafc61a49fce0b053a7d484366a0e0146c62e",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/masked-info.log": "ca49f89c0722353bb5fde7a3fe8a8bd9eb12b9f24c48a659fb13963e04bd6232",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/CPU-tests.log": "8f4baca46c5588e645f9dfed53825f60ab25a786245cd5b319ba288524d9efa3",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/initial-CPU-review-failure.json": "c0220078bab9932f94e89fb7ca15c5a4bfbac27013c0900fc6c74d3586204fac",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/resume-configure.log": "93838ca373253739695ebfaecdb200b098ab699c2eda14287a889ce5ae197127",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/resume-build.log": "43906eb8d9ef5de8f09bb82245ea8ba5881d0c8b2ea5b8118ebd9ed7b3e9a76f",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/resume-CPU-tests.log": "9f3fc4cbc96b8a8a2f5bde77a6accc11467be3de21b0fa100fba8f41a4c8fb37",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/final-masked-info.log": "ca49f89c0722353bb5fde7a3fe8a8bd9eb12b9f24c48a659fb13963e04bd6232",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/final-CPU-tests.log": "9ffc62d3bd7226f96a6e9ea4e3977f35c198052f0f5ad09c0e50a592221c3dcf",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/final-checks.json": "6d53058388190c3a0d0ef17ee582de32be356c060f4bae634b17c2d99602d521",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/function-symbols.json": "41c8e4122cbf89cbcf3bf0114b6564a6255ea4e9b3be31b9c516f5ff30740d1a",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/read-only-resource-check.json": "023f82337fa27535f4fec48fe524c0c8eb2b37a4f6242531db3d8298cdd96f6f",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/prospective-resources.json": "15e05e94d7297f912abbd0f52882857ec64d8e59b90fac998e68a2daaf800ff3",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/build.py": "82f123822fb5336ef8e91b71d0621052a54a3680797e66a8bfdc53755ac15487",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/publish.py": "abf03d9bc957e279a51e826f4b5341ba7f9d44d6a01bcd3072a1389a5c2e1ee2",
+    "evidence/q2-ar-prefill-recovery-20261019/r383-q2-native-tail16-qualifier/read-only-resource-check.py": "57d1a017e13df50a32e4ea90fab7744be06b21ca35a477d8bed08ee928e1c610"
+  },
+  "remaining": [
+    "Freeze one bounded fresh .157 synthetic scope and pass current live ownership/resource gates",
+    "Execute full arrays/FP64/changed-input/actual graphs/module/borrowed lifetime gates",
+    "Frozen independent review and hash verification; full operator and prepared graph costs reported separately",
+    "Strong owned closure/release and two external retirement checks",
+    "Only qualified phase/shape positives proceed to shared model PP/AR confirmation; normal defaults unchanged"
+  ]
+}
