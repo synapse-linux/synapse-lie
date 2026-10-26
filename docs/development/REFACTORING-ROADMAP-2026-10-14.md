@@ -993,6 +993,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         checks pass. Initial stale-inventory checker failure is retained.
         R406 remains selected; no model launch or throughput claim.
         [Preparation](validation/qwen-hc-moe-rounded-sums-model-preparation-2026-10-26.json).
+      - [x] R416 full256K model scope frozen against R414 release. Six
+        separate traces, two process warmups, four ABBA walks, same PP2048/TG128
+        and cache/checkpoint geometry;774frontiers/768full output vectors.
+        232 CPU method and39 trace refusals, three saved model
+        profiles and complete stage roundtrip pass. Actual model result pending.
+        [Scope](validation/qwen-hc-moe-rounded-sums-model256k-plan-2026-10-26.json).
       - [ ] Verify no-override actual model selection, complete outputs and
         matched PP2048/TG128 guards before accepting the candidate model build.
   - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):

@@ -42,6 +42,9 @@ bench and server. Only the HC object changes; all 23 parent HC functions and
 All 13 CPU checks pass, including ASan/UBSan/LeakSanitizer and shared caller
 composition. Actual model launch and matched throughput remain pending;
 the retained R406 reference and MTP pause are unchanged.
+The [R416 full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K-PLAN.md)
+is now frozen after CPU method and fresh read-only live checks. Actual model
+launch, full output review and throughput remain pending.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.

@@ -1,3 +1,17 @@
+## 2026-10-26 — R416 shared HC model comparison frozen, not admitted
+
+Run `lie-q2-hc-moe-rounded-sums-model256k-20261026-r416`, plan
+`5d209cc3ea39291816eabd281308d2cb09a359d9323ef9e859ca0b395914becc`. R414 strong/release are independently verified;
+fresh read-only boot/registry/KFD/model-stat/storage/resource/thermal gates pass.
+Two masked identities, six profiles, two process warmups and four full256K
+ABBA walks; per-command300/900/1500s, whole13000s, CPU100C. Runtime repeats
+live gates before stage, retains owned scope through collection/review/strong
+closure and release, then external two-scan verification. Leases=[] and
+owner-waived-five-fds; no waived-lock operation, new model hash/copy/mutation,
+remote build/install/tuning/foreign cleanup, service change or future grant.
+Freezing alone is not admission.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K-PLAN.md).
+
 ## 2026-10-26 — R414 synthetic HC qualification closed and independently verified
 
 Run `lie-q2-hc-moe-rounded-sums-20261026-r414`, plan

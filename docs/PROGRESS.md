@@ -1,4 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R416 shared HC full256K model comparison frozen
+
+Selected R406 versus R415 normal HC candidate, no HC/indexer override.
+Same PP2048/chunk2048/TG128/C1 AR/noMTP, capacity262273/YaRN2, RAM0/liveOFF/SSD0
+and checkpoint protocol. Six independent8K/16K/256K traces, two full process
+warmups and four full ABBA walks retain774frontiers/768full output vectors.
+232 CPU method refusals,39 trace refusals, three
+hash-bound actual reference traces, complete archive and masked identities
+pass. Fresh read-only R414/live gates pass; plan `5d209cc3ea39291816eabd281308d2cb09a359d9323ef9e859ca0b395914becc`.
+Actual new model launch, parity and throughput remain pending. R406 stays
+selected, MTPpaused, no precision reduction or deployment.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K-PLAN.md).
+
 ## 2026-10-26 — R415 connects the qualified HC function to the shared model
 
 The existing validated HIP entry now references the R414 fixed-width function.
