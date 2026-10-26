@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R415 connects the qualified HC function to the shared model
+
+The existing validated HIP entry now references the R414 fixed-width function.
+No model selector, phase/context guard, borrowed-span contract, algorithm or
+precision changes. Only `hc.hip.o` is replaced in the candidate model archive;
+the composed executor/header and every other archive member remain exact.
+Bench, server and capture qualifier contain identical GPU images. All 23
+parent HC functions and 34 other GPU images are unchanged; the new function's
+bytes and ABI/resource metadata equal the GPU-qualified R414 component.
+
+All 13 focused CPU checks pass, including eight normal/sanitized C executions,
+ASan/UBSan/LeakSanitizer and two canonical caller-composition contracts.
+Masked identities pass. Local CPU peak was 94 C under the 98 C guard.
+An initial checker used the private fixture's 11-function count for the
+23-function production image. Its exit1 is retained; the corrected inventory
+check passes on the same built artifacts without changing numerical code.
+
+This is prepared shared model delivery, not a new PP/TG result or runtime
+launch proof. R406 remains selected; actual automatic launch, complete-output
+comparison and matched PP2048/TG128 corpus-walk qualification are next.
+MTP remains paused. No remote GPU work, model access or deployment occurred.
+[Preparation and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL-PREPARATION.md).
+
 ## 2026-10-26 — R414 qualifies fixed-width HC with preserved rounding
 
 The R413 correction passes all96 complete parent-array pairs,32 timed-array

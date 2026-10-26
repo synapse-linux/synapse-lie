@@ -1,0 +1,318 @@
+{
+  "schema": "lie.qwen.hc-rounded-model-preparation.v1",
+  "state": "CPU_PREPARED_MODEL_GPU_PENDING",
+  "source_base_commit": "8607060ca26ee742364c6e384e4d4f3560a02842",
+  "passed": true,
+  "source_sha256": {
+    "adapters/gufo-state/qwen-hc-moe-register-even-candidate-edits.json": "f068f9918c76d1028db7af28ed7f276c83ae3c24ae980d0470b30e903d74a8c4",
+    "cmake/gufo-runtime/CMakeLists.txt": "97937bfda21d6a125bdd24656bfcf7665f5467fa129123d49f9daecf4d1c8d59",
+    "cmake/provider/Source.cmake": "94d194396f3c5c33bd6f7d006b40012805aacd29c49e7d48723f58dd6ef311b4",
+    "include/lie/hip_qwen_hc.h": "2cf32ec5f8b90933b68c0e02ad324df6125b1377e68facbe6e902e5513e4a276",
+    "include/lie/qwen_hc_moe_next.h": "5032110fea86b238c7e5070caa645fa6a4fa3a9d428f6821c20b5a486b42095a",
+    "kernels/hip/qwen_flash/hc.hip": "91e5628a85dde9c36797ee36a18bc17ccd85cc459f4dc9519161d39fd8fa8bfa",
+    "kernels/hip/qwen_flash/hc_moe_fixed_width.hpp": "ec1be641cbd66fc986d9d0973067dc20ad4d44e13dfc1f050c415277acd0cfa7",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "96abd27a33748d4b9e6c42e1736e4e1e18e96754328c6f579f74e6b8e4e03574",
+    "kernels/hip/qwen_flash/hc_moe_register_even.hpp": "5b3503ef2ecf2545d1808d00a8c554ea929ebfccb54e0ff0340374623d6a8a09",
+    "tests/qwen_hc_moe_register_even_recipe.cmake": "3e6b0e4f561e15a008d0edc206bfcfbd598f6fe565d86bd6add557d09256eedd",
+    "tests/test_qwen_hc_moe_register_even.c": "948939c4a735628fa59e1dd7d473bc5e98604eadab4fc0972fb92dc21c01c798",
+    "tools/qualification/amdgpu_function_isa.py": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d",
+    "tools/qualification/hc-moe-fixed-width-probe.h": "610cdb5b33646c055d672421d787fe25bf17198172999392592256d29ad441ff",
+    "tools/qualification/hc-moe-fixed-width-probe.hip": "cd8c3047d6f1b4ebd70fc8af25b8fb83fd026b272764dd5e23b059e2fff54bb6"
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-moe-rounded-sums-model-r415/synapse-lie-bench",
+      "sha256": "c58a7294897cb7a0180783a1fd0b6893cd3a8b117aac7b76b390fd17159b1ece"
+    },
+    "server": {
+      "path": "build/q2-hc-moe-rounded-sums-model-r415/synapse-lie-server",
+      "sha256": "f70914c0befbcf6069fa29b0252606cfa2b24b927d0c9be4eb05268b24b90f0a"
+    },
+    "captured": {
+      "path": "build/q2-hc-moe-rounded-sums-model-r415/synapse-lie-bench-captured",
+      "sha256": "f8e4d7c58ea389d045043f337ce7a9984a923281388f179c71d5f16357ec2c39"
+    }
+  },
+  "component_qualification": {
+    "path": "docs/development/validation/qwen-hc-moe-rounded-sums-2026-10-26.json",
+    "sha256": "42a01d0fab503e9ef3f36653310a9761ca7da0e89ae1264767734a0ae5cba35a"
+  },
+  "measured_component_latency_delta_percent": -4.698630117011115,
+  "same_shared_bench_server_owner": true,
+  "compiled_host_entry_points_to_candidate": true,
+  "no_new_user_option": true,
+  "model_selector_unchanged": true,
+  "model_launch_verified": false,
+  "normal_selected_build": "build/q2-indexer-carry-normal-r406",
+  "normal_model_promoted": false,
+  "GPU_used": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "new_precision_reduction": false,
+  "model_file_access": false,
+  "MTP_optimization_paused": true,
+  "exact_supported_envelope": {
+    "target": "gfx1151",
+    "phase": "ordinary-prefill",
+    "rows": 2048,
+    "hidden": 2560,
+    "streams": 4,
+    "used": 10,
+    "parts": 3,
+    "gate_stride": 513,
+    "min_context": 2048,
+    "max_context": 262144
+  },
+  "preserved_fallbacks": [
+    "decode",
+    "MTP",
+    "batch",
+    "vision-prefix",
+    "steering",
+    "nonadjacent/PLE",
+    "unsupported shape/context/target"
+  ],
+  "archive_changed_members": [
+    "hc.hip.o"
+  ],
+  "unchanged_archive_members": 45,
+  "GPU_images": 35,
+  "unchanged_GPU_images": 34,
+  "unchanged_native_HC_functions": [
+    "_ZN3lie8qwen_hip2hc19HcMixEpilogueKernelEPKfS3_S3_PfS4_jj",
+    "_ZN3lie8qwen_hip2hc25HcCombineNextInjectKernelEPfPKfS4_jS4_S2_P6__halfjfS4_S2_",
+    "_ZN3lie8qwen_hip2hc21HcCombineMoeF32KernelEPfPKfS4_S4_S4_jjS4_jS4_S2_jf",
+    "_ZN3lie8qwen_hip2hc25HcCombineMoeF32HalfKernelEPfPKfS4_S4_S4_jjS4_jS4_S2_jfP6__half",
+    "_ZN3lie8qwen_hip2hc21HcCombineMoeF16KernelEPfPK6__halfPKfS7_S7_jjS7_jS7_PS3_Pvjf",
+    "_ZN3lie8qwen_hip2hc30HcCombineMoeDeferredNormKernelEPfPKfS4_S4_S4_jjS4_jS4_S2_jfP6__half",
+    "_ZN3lie8qwen_hip2hc23ReconstructHcNormKernelEPKfS3_S3_Pfm",
+    "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+    "_ZN3lie8qwen_hip2hc34HcCombineMoeHalfDeferredNormKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_",
+    "_ZN3lie8qwen_hip2hc25HcMoeHalfNextInjectKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    "_ZN3lie8qwen_hip2hc32HcQ8NormViewRegisterEvenProducerEPfPKfS4_jS4_S2_P6__halfjfS4_S2_S2_",
+    "_ZN3lie8qwen_hip2hc27HcMoeHalfRegisterEvenKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    "_ZN3lie8qwen_hip6hc_mix23HcMixEpilogueVec4KernelIfLb1EEEvPKT_PKfS7_PfS8_j",
+    "_ZN3lie8qwen_hip6hc_mix22HcMixEpilogueF16KernelILb1EEEvPK6__halfPKfS7_PfPS3_PvS8_j",
+    "_ZN3lie8qwen_hip6hc_mix23HcMixEpilogueVec4KernelI6__halfLb1EEEvPKT_PKfS8_PfS9_j",
+    "_ZN3lie8qwen_hip2hc19HcCombineVec4KernelIfEEvPfPKfS5_jS5_PT_Pvjf",
+    "_ZN3lie8qwen_hip2hc15HcCombineKernelIfEEvPfPKfS5_jS5_PT_Pvjjf",
+    "_ZN3lie8qwen_hip2hc22HcCombineF32HalfKernelILb1EEEvPfPKfS5_jS5_S3_P6__halfjf",
+    "_ZN3lie8qwen_hip2hc22HcCombineF32HalfKernelILb0EEEvPfPKfS5_jS5_S3_P6__halfjf",
+    "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_",
+    "_ZN3lie8qwen_hip2hc19HcCombineVec4KernelI6__halfEEvPfPKfS6_jS6_PT_Pvjf",
+    "_ZN3lie8qwen_hip2hc15HcCombineKernelI6__halfEEvPfPKfS6_jS6_PT_Pvjjf",
+    "_ZN3lie8qwen_hip2hc26HcInjectDeferredNormKernelIfLb0EEEvPKT_PKfS7_PfS8_jS7_S7_"
+  ],
+  "candidate_function_and_metadata_exact_R414": true,
+  "native_HC_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/parent-code-rechecked/co04.hsaco",
+    "sha256": "e8f12e2058eb136fc5e399abb762b585e9e70f4352c3ce8aa17aa3610f2bdcf8"
+  },
+  "candidate_HC_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/candidate-code-rechecked/co04.hsaco",
+    "sha256": "8ee620e9b97b3f2cddc829c8fd249e0ed10755993a77e26f0d92dddb800d5f38"
+  },
+  "candidate_resources": {
+    ".args": [
+      {
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 24,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 32,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 40,
+        ".size": 4,
+        ".value_kind": "by_value"
+      },
+      {
+        ".offset": 44,
+        ".size": 4,
+        ".value_kind": "by_value"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 48,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 56,
+        ".size": 4,
+        ".value_kind": "by_value"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 64,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 72,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 80,
+        ".size": 4,
+        ".value_kind": "by_value"
+      },
+      {
+        ".offset": 84,
+        ".size": 4,
+        ".value_kind": "by_value"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 88,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 96,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 104,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      }
+    ],
+    ".group_segment_fixed_size": 20992,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 112,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 1024,
+    ".name": "_ZN3lie8qwen_hip2hc25HcMoeHalfFixedWidthKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 30,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfFixedWidthKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 109,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "hip_fatbin_sha256": "8ccd83f81258b4e8944e1198b2ce88933f20765e6bb902c4236860ecd25c16a1",
+  "unchanged_composed_executor": true,
+  "focused_CTests": 13,
+  "normal_and_sanitized_C_tests": 8,
+  "ASan_UBSan_LSan": true,
+  "thermal": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/prepare.py",
+      "--resume-built"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 54.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 94.0
+    },
+    "elapsed_s": 119.50880359200528
+  },
+  "initial_checker_failure": {
+    "actual_exit_code": 1,
+    "cause": "Checker copied the 11-function private-fixture count into the 23-function production HC image; all 23 native bytes and metadata had compared equal before the stale count assertion",
+    "private_native_functions": 11,
+    "production_native_functions": 23,
+    "production_candidate_functions": 24,
+    "numerical_code_changed_for_checker_repair": false,
+    "initial_preparation_sha256": "958facc0a8e6a24520bd46ba6326627b21b5edbafd34d47cb0954707d7acaa86",
+    "thermal_result": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/prepare.py"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 80.0
+      },
+      "elapsed_s": 7.138319745004992
+    }
+  },
+  "remaining": [
+    "Freeze fresh model window",
+    "Verify actual no-override GPU launch and loaded image",
+    "Complete-output parity and matched PP2048/TG128 comparison",
+    "Decide model delivery"
+  ],
+  "future_grant": false,
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/build-receipt.json": "f87398655f5e322744cb23ea38d27ed3deb403d497ffd08b9b773fde6038f5a2",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/build-thermal/result.json": "944d6f194b336c917a5eceda6c51ff383502433c0766a5a708a97909ffb9d0dd",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/commands.json": "0e9401d815d9523aa5a36ef8a3bd4d096cac640fb990925c6278e1f88b078884",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/compile-hc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/compile-host.log": "8ceab2bc4966e080f5e72556f37276bfd2b361b9c48c356ae672ca86652b6549",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/configure-host.log": "72e951f88cf88710b0e1d5f5d6fbb637d05f6ed094f52c93c74e7c54d016df35",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/copy-model-archive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/focused-tests.log": "6ef43ebbb2f9fe18411d4e8a751e154a5eb7372d8acc1e17babdb2892c971e01",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/host-binding.log": "f4ebce9aa00cb67661977609a930e60a3530325a477f5dd97b09da4e7e3d4195",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/initial-audit-failure.json": "8ebc6291d2b2d9f2d534b43383d7fbb1feb35dd579fcbf1a204c29eff96663d7",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/intake.json": "312954eab41c77b639060f77932c96981e1095ddf754bb48d47bad3f31fd8bf1",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/link-bench.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/link-captured.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/link-server.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/masked-bench.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/masked-captured.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/masked-server.log": "5953deb74624e84cca31a0ac31cfebe232ccc01def86f1b100ab5dbb752333b3",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/prepare-initial.py": "958facc0a8e6a24520bd46ba6326627b21b5edbafd34d47cb0954707d7acaa86",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/prepare.py": "74240c9515aef8fe966fe85ec06022f83b03e01cd9813e804cc46ecafb472c4d",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/replace-hc-only.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/resume-thermal/result.json": "8b179a4c9927ad1551991de1f86539c0fb181b7cb9a98fd35db5b1183037f86a"
+  },
+  "analysis_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r415-hc-moe-rounded-sums-model-preparation/publish.py": "aa6e0d41f663d83f4fa06076ef1ddc034c88b8d1669b6e48be112fc90f7b526f"
+  }
+}

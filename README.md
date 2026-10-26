@@ -35,6 +35,14 @@ All28 hashes, exact frozen CPU replay and external closure pass. Accept for
 shared model-delivery preparation; actual model launch and PP/TG remain pending.
 R406 remains the selected normal build.
 
+The [R415 shared model preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL-PREPARATION.md)
+now connects that qualified function through the existing HIP entry used by
+bench and server. Only the HC object changes; all 23 parent HC functions and
+34 other GPU images remain identical. The new function matches R414 exactly.
+All 13 CPU checks pass, including ASan/UBSan/LeakSanitizer and shared caller
+composition. Actual model launch and matched throughput remain pending;
+the retained R406 reference and MTP pause are unchanged.
+
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.
 PP2048/chunk2048/TG128/C1AR measures1677.477to1685.263PP at2K and1535.085to

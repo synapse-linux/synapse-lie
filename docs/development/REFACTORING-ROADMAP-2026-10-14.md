@@ -986,8 +986,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         CPU replay and external closure pass. Accept model-delivery preparation;
         component timing is not model PP/TG or original task-quality evidence.
         [All samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS.md).
-      - [ ] If qualified positive, connect through the shared model owner and
-        verify no-override actual selection plus matched PP2048/TG128 guards.
+      - [x] R415 connects the qualified function through the existing shared
+        bench/server HIP entry. Only the HC archive member changes; all 23
+        parent HC functions and 34 other GPU images remain exact. Candidate
+        bytes/metadata match R414; all 13 focused CPU/sanitizer/composition
+        checks pass. Initial stale-inventory checker failure is retained.
+        R406 remains selected; no model launch or throughput claim.
+        [Preparation](validation/qwen-hc-moe-rounded-sums-model-preparation-2026-10-26.json).
+      - [ ] Verify no-override actual model selection, complete outputs and
+        matched PP2048/TG128 guards before accepting the candidate model build.
   - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):
     72exact full-array pairs,553392 FP64 witnesses,32timed checks and3graph
     replays pass. Complete chain2.217024->1.909842ms (-13.856%),6/6favorable;
