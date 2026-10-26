@@ -652,6 +652,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             processes/774frontiers, 138CPUrefusals, archive roundtrip and
             protected21owner functions checked. No model result yet.
             [Frozen protocol](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-PLAN.md).
+          - [x] R396 failure localized and preserved: actual256Kmodel0,
+            frozen geometry review1on inherited160limit,101hashes/external
+            retirement pass; no ABBA samples. Original C17route proves315,
+            normal/sanitizer map tests and separate real256Kpostmortem pass.
+            R397method retains source-derived bound, accepts315/rejects316,
+            141refusals and original keeper invariants. No new numerical
+            or default change; complete curve/eligibility still open.
+            [Failure/newplan](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R397-PLAN.md).
           - [ ] Fresh same-binary OFF/ON full2K..256K curve with ordinary
             PP2048/TG128, actual late dispatch, complete output/control guards,
             retained raw cells and independent closure; decide eligibility.

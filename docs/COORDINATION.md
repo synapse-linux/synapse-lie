@@ -1,3 +1,21 @@
+## 2026-10-26 — R396 failed qualification retired; R397 replacement frozen
+
+R396admitted04:57:45.635424Z, supervisor97247/start39182119; model256K0,
+case4frozen review1, driver1. No warmups/ABBA ran. Failed strong
+`34077e3d271f5350ed54111669990579f90e9baeb97d24f88c1a9741fae63546`, release
+`4a69a640945858700eb76c843da79f8d54ecb4c9abe68e15402cafb74278fa75` at05:02:27.461366Z.
+101hashes verify; independent external0/two empty own PID/group scans, KFDempty,
+original boot/model/storage unchanged, exact registrytail. No owner work remains.
+
+R397plan `63b523e7a7a6c6723548960d3c2fcbd7d2a1016ffff8b76ae9ba75d969e15735` freezes the same12process/774frontier
+original-model scope, correcting only the invalid160gridYchecker bound to
+source-proven315. No GPUadmission here. Whole13000s, walks1500s, longprofile900s,
+shortprofile300s,CPU100C. Fresh boot/registry/KFD/model-stat/storage/RAM/thermal
+gates and owned retirement/strong/release/external checks remain mandatory.
+Standing leases=[]/owner-waived-five-fds; no waived-lock ownership/release claim.
+No remote build/install/tuning/model mutation/hash/copy/foreigncleanup/futuregrant.
+[Failure and method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R397-PLAN.md).
+
 ## 2026-10-26 — R396 full256K late-only scope frozen, not admitted
 
 Run `lie-q2-iq2-feature-context256k-20261026-r396`, plan

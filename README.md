@@ -16,8 +16,10 @@ The [private late-context qualifier preparation](docs/development/validation/qwe
 keeps the accepted early producer in both comparison arms and changes only
 eligibility after8K. All15CPU tests and exact1241-function GPU image checks
 pass; no numerical object, normal default or model performance result changes.
-The [full2K..256K same-binary late-only method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-PLAN.md) is now frozen;
-actual inference, complete results and the wider eligibility decision remain pending.
+The [R397 full2K..256K same-binary late-only method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R397-PLAN.md) replaces a
+failed geometry checker: R396model256K exits0, review1on staleY160limit; the
+original C17route proves315. Failure/hash/retirement evidence is retained.
+Actual complete results and the wider eligibility decision remain pending.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

@@ -1,4 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R396 checker failure diagnosed; R397 full256K comparison frozen
+
+R396model256K exits0; frozen review1rejects valid gridY162under old160bound.
+No ABBA/warmup samples ran. All101hashes and two external retirement scans pass;
+actual failed strong/release remain preserved. Original C17routing demonstrates
+a tight315bound (all2049counts, actual315map, normal/ASan/UBSan/LSan); separate
+hash-bound actual256Kpostmortem passes with that sole predicate correction.
+R396is still failed; its frozen checker is unchanged.
+
+R397same binary/scope freezes only the new run/predecessor/checker. All
+141CPUrefusals, valid315/invalid316and real saved256Ktrace checks,
+archive roundtrip/21owner invariants pass, CPUpeak95.375C. No new kernel,
+precision, default or performance claim. Actual fullcurve/eligibility remains
+open. [Failure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R396-FAILURE.md);
+[new frozen plan](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R397-PLAN.md).
+
 ## 2026-10-26 — R396 same-binary late-only full256K method frozen
 
 One exact private executable compares only extension above8K; accepted early
