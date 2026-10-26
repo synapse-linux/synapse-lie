@@ -1,3 +1,22 @@
+## 2026-10-26 — R411 failed fixture strongly retired; R413 remains CPU-only
+
+Run `lie-q2-hc-moe-runtime-norm-20261026-r411`, plan
+`ef8eed8d32177b8a3d5ef6ff9e8fedc055ff0219928f7d2f27bf9e1ccae14af1`,
+exits1 at its first scale mismatch before timings. Strong
+`fa27915b74cf28c153a0e379313e021fd12de6daf67f5b7c253bd7ae3730ceef`;
+release `05fbd81ad6e4516edd33663b3dc44df3f7ee83be1666d272ba000d610aa1711f`
+at15:38:56.515848UTC. All20 hashes and two independent external scans verify
+owned identities/groups absent, empty KFD, unchanged boot/model and matching
+registry release. Workload passed=false remains retained. No port-availability
+claim for the empty port scope; no remaining owned GPU window.
+
+R412 CPU diagnosis and R413 GPU-masked compilation introduce no new admission.
+Any new component run must bind this failed-but-retired predecessor, its own
+frozen inputs and fresh live checks. Leases=[]/owner-waived-five-fds; no waived
+lock acquisition/release, model mutation, remote build/install/tuning/service
+or future-grant claim.
+[Failure receipt](development/validation/qwen-hc-moe-runtime-norm-r411-failure-2026-10-26.json).
+
 ## 2026-10-26 — R411 corrected HC synthetic scope frozen against R409 retirement
 
 Run `lie-q2-hc-moe-runtime-norm-20261026-r411`, plan

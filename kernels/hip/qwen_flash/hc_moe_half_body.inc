@@ -109,13 +109,21 @@
                     r.w + b.w * ws};
       *reinterpret_cast<float4*>(dst + e) = v[c];
       // Retain the measured F32 sum-of-squares contraction order.
-      const float sq = __fmaf_rn(
+      float sq = __fmaf_rn(
           v[c].x, v[c].x,
           __fmaf_rn(v[c].z, v[c].z,
                     __fmaf_rn(v[c].y, v[c].y, __fmul_rn(v[c].w, v[c].w))));
+#if defined(LIE_HC_MOE_RUNTIME_NORM_WIDTH)
+      // Fixed indexing exposes the final streams to fast-math reassociation.
+      // Preserve the native square-sum rounding before adding the next chunk.
+      asm("" : "+v"(sq));
+#endif
 #pragma unroll
       for (std::uint32_t k = 0; k < kStreams; ++k) {
         ss[k] += (k == s) ? sq : 0.0F;
+#if defined(LIE_HC_MOE_RUNTIME_NORM_WIDTH)
+        asm("" : "+v"(ss[k]));
+#endif
       }
     }
   }

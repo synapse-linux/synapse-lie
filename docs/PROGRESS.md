@@ -1,4 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R411 failure localized; R413 rounding correction CPU-prepared
+
+R411 exits1 before timing at the same first scale mismatch as R409. Both
+partial archives are identical. All20 hashes and two external owned-retirement,
+KFD, boot/model-stat and registry checks pass; workload passed=false remains
+preserved. R406 remains the selected normal build and its R407 rates remain
+the latest qualified model measurements. No model/GPU work remains active.
+
+R412 reads only the saved synthetic outputs and exact R410 machine code.
+All163840 first-case residuals match. One of64 scales differs by one ULP at
+row4/stream3. Two tail chunks fuse their square sums into the running stream
+accumulator, dropping the native intermediate F32 rounding. CPU reconstruction
+reproduces that first difference, but matches only58/64 scales overall and
+does not establish complete GPU reciprocal-square-root equivalence.
+
+R413 adds private register constraints at the square-sum and stream-accumulator
+boundaries. Exact ISA now separates both previously fused tail sums and adds.
+All11 native functions/metadata and the112-byte ABI remain exact. Candidate
+static packets2107 versus2945 native; VGPR109/91, SGPR30/38, LDS20992 bytes,
+zero scratch and four barriers. Increased registers are retained as a risk;
+static instruction reduction is not measured performance.
+
+All eight CPU checks, including ASan/UBSan/LSan, and masked build-info pass;
+local CPU peak90.625C, GPU visibility masked. The initial report publisher
+joined a repository-relative path incorrectly and exited1 before writing;
+that failure is retained and the corrected publication passes. No numerical
+reviewer, assertion or tolerance was changed. Next is a new frozen component
+scope against R411 release, then complete arrays/FP64/graphs before timings.
+Model delivery remains conditional on qualified benefit. Broader P05, original
+quality and2300PP/37AR remain open; MTP stays paused.
+[Failure and diagnosis](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-RUNTIME-NORM-R411-FAILURE.md).
+[Prepared correction](development/validation/qwen-hc-moe-rounded-sums-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R411 corrected HC component window frozen
 
 R410's private binary is bound to a fresh R411 scope after R409's independently

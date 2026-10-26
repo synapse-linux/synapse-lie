@@ -966,7 +966,20 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         retirement and fresh live lookup;49 CPU method controls pass.
         No admission or numerical success implied.
         [Scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-RUNTIME-NORM-COMPONENT-PLAN.md).
-      - [ ] Execute corrected component window: complete
+      - [x] R411 executed and strongly closed as numerical failure before
+        timing;20 hashes and two external scans pass. R412 localizes one ULP
+        at row4/stream3 to lost intermediate rounding in the fixed-width tail.
+        All163840 first-case residuals match; the bounded CPU reconstruction
+        explains the first mismatch but is not a complete GPU oracle.
+        [Failure and diagnosis](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-RUNTIME-NORM-R411-FAILURE.md).
+      - [x] R413 private rounding anchors compiled and audited:11 native
+        functions/metadata exact, ABI unchanged, eight CPU/sanitizer checks
+        and masked identity pass. Candidate2107 packets/VGPR109/zero scratch;
+        separate square-sum rounding restored in both previously fused tails.
+        No model selection or GPU-performance claim.
+        [Preparation](validation/qwen-hc-moe-rounded-sums-preparation-2026-10-26.json).
+      - [ ] Freeze and execute the rounded-sum component against R411 release:
+        fresh live gates, unchanged complete
         arrays/FP64, tails/in-place injection,34 invalid bindings, three
         changed-input graphs, matched timings and all slow/order samples.
       - [ ] If qualified positive, connect through the shared model owner and

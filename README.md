@@ -19,9 +19,15 @@ selected. All20 artifact hashes and independent retirement checks pass;
 the failed workload and its exit1 remain preserved. R406 stays selected.
 A corrected private candidate must retain the runtime normalization divisor
 and pass the unchanged complete-array gate before any speed claim.
-The [R410 correction](docs/development/validation/qwen-hc-moe-runtime-norm-preparation-2026-10-26.json)
-is now privately built: runtime normalization is restored, eleven native
-functions remain exact and eight CPU/sanitizer checks pass. GPU parity and
+The [R411 retry and R412 diagnosis](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-RUNTIME-NORM-R411-FAILURE.md)
+show that restoring the runtime divisor alone is insufficient. The saved
+first-case residuals match, but one scale differs by one ULP. Exact device
+code and a bounded CPU reconstruction identify lost intermediate F32 rounding
+in two tail chunks. The failed GPU workload is strongly closed; all20 hashes
+and independent retirement checks pass. No timing result is claimed.
+The [R413 private correction](docs/development/validation/qwen-hc-moe-rounded-sums-preparation-2026-10-26.json)
+anchors those rounding boundaries. Eleven native functions remain identical;
+eight CPU/sanitizer checks and masked identity pass. Full GPU parity and
 component timing remain pending; the normal model selector is unchanged.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
