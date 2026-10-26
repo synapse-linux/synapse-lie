@@ -7,6 +7,14 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Integrate the private lie-agent 0.1.0-alpha.1: C17 core, HTTP/direct LIE
+  inference, tmux project sessions, durable effects/recovery, trusted TypeScript
+  plugins, MCP client, CodeMode, finite mDNS discovery and authenticated local
+  SSE. The [support matrix](docs/guides/LIE-AGENT-ALPHA1.md) declares the exact
+  qualified runtime/model and pending distribution; no stable release is declared.
+- Organize lie-agent documentation into task guides, contract references and
+  dated qualification history; preserve former section links.
+
 - Prepare one known prompt chunk ahead through the shared C17 owner. Reuse exact
   physical-token/history plans, prioritize current peer demands and retire
   cancelled reads safely. Preparation ABI 3 adds the optional lookahead callback;
