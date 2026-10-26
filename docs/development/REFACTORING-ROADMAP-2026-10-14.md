@@ -1448,14 +1448,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         other archive members remain exact. Initial unsupported gfx1100
         audit failure is retained; no GPU/model launch is claimed.
         [Preparation receipt](validation/qwen-indexer-carry-normal-preparation-2026-10-26.json).
-      - [ ] Qualify automatic carry delivery: verify actual no-override
-        launches, native fallback and matched PP2048/TG128 performance on
-        the prepared shared bench/server build. R393 remains selected
-        until that delivery gate. Broader P07 and2300PP/37AR remain open.
-        R407 is frozen with175 scope/record refusals,31 trace refusals,
-        unchanged owner/closure paths and full archive/publication checks.
-        Six traces/two warmups/four256K ABBA walks; no GPU result at freeze.
-        [Frozen normal-delivery scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K-PLAN.md).
+      - [x] R407 automatic carry delivery through256K: actual no-override
+        launches, native fallback,774 frontiers/768 complete output vectors,
+        210 hashes, exact frozen CPU replay and external two scans pass.
+        PP2048/TG128 gains0.647% over the selected8K..256K envelope; all125
+        cells favor the candidate in both pairs (+0.755/+0.538% aggregate).
+        Unchanged early PP moves+0.010% with opposite pair signs; AR remains
+        a guard. Select shared normal R406, retain R393. Complete contrary
+        256K-profile span and all slow samples stay visible. The external
+        checker stale-directory correction is separate;148 frozen pins and
+        the original numerical reviewer remain exact. No new precision
+        reduction, HTTP/concurrency or task-quality claim. Broader P07 and
+        2300PP/37AR remain open.
+        [Full normal-delivery result and decision](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K.md).
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

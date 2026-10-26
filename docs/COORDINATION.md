@@ -1,3 +1,20 @@
+## 2026-10-26 — R407 automatic indexer comparison closed and verified
+
+Run `lie-q2-indexer-carry-normal256k-20261026-r407`, plan
+`49dfc7ba717e4efe8c6dbbbc71467b495941ac29e4531df862727fe8930ca9a8`,
+completed all12 commands and frozen review with exit0. Strong
+`95741e44e30d47ddd32cb4f1659ef8500843e77c268c26758a861bea0a6b5c8f`;
+release `0f846cf852697ec5b77759c53af454eacfc4f0975ff19c1b799412845a56431b`
+at15:04:22.725765UTC. All210 hashes, exact frozen CPU replay and two external
+owned-process/group, KFD, registry, model-stat/backing scans pass. No remaining
+owned GPU scope. The post-release checker directory was corrected separately
+from the frozen helper; its original R403 binding remains preserved and all
+148 frozen source pins are unchanged. No port-availability claim for the
+empty port scope. Leases=[]/owner-waived-five-fds; no waived-lock operation,
+remote build/model hash/mutation/tuning, service change or future grant.
+Any next scope binds this release and fresh live gates.
+[Full result and exact binding correction](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K.md).
+
 ## 2026-10-26 — R407 automatic indexer comparison frozen, not admitted
 
 Run `lie-q2-indexer-carry-normal256k-20261026-r407`, plan

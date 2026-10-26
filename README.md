@@ -2,7 +2,18 @@
 # Synapse LIE
 
 Current Qwen Halo qualification selects the shared normal build
-`build/q2-iq2-feature-normal-r393`. Its [fresh normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
+`build/q2-indexer-carry-normal-r406`. Its [R407 automatic-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K.md)
+preserves early IQ2/native-late dispatch and adds qualified indexer carry at
+8K..256K. PP2048/chunk2048/TG128/C1 AR measures1693.402PP/27.792AR at2K,
+1369.171/26.619 at128K and1268.716/25.434 at256K. Selected-range PP gains
+0.647%, with both pairs favorable in all125 cells. All774 frontiers,768 full
+output vectors,210 hashes, exact frozen CPU replay and external closure pass.
+The contrary256K whole-profile span is retained separately. Decode dispatch
+is unchanged; no causal AR gain is claimed. Original precision/task quality,
+serving/concurrency and2300PP/37AR remain open. MTP remains paused.
+The shared bench/server code is qualified; no service deployment is implied.
+
+The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.
 PP2048/chunk2048/TG128/C1AR measures1677.477to1685.263PP at2K and1535.085to
 1538.908at8K. All52frontiers/full unprofiled output vectors and actual selected
@@ -25,7 +36,7 @@ all124 PP cells and both pairs per cell favor the extension: observed gains
 0.418..0.997%, including1354.747to1368.249PP at128K and1257.556to1266.322
 at256K. All774frontiers/full output vectors,214hashes, exact CPU replay and
 external closure pass. Retain this positive candidate for shared normal
-delivery; that delivery is still pending and R393 remains selected. Early
+delivery; that delivery was pending and R393 stayed selected at that checkpoint. Early
 same-path drift and the contrary256Kprofile timing remain explicit, so the
 whole throughput difference is not attributed solely to IQ2. No context cells
 or slow samples are dropped, and no new precision reduction is introduced.
@@ -43,12 +54,12 @@ at 2K, 1361.905 / 26.600 at 128K and 1262.599 / 25.414 at 256K.
 R398 improves whole-curve aggregate PP by 0.125%, but its two paired changes
 are +0.338% and -0.087%; 8 of 124 late cells are negative, including -1.013%
 at 60K. The unchanged early-path guard moves -0.386%. Retain the candidate
-and all samples without promoting normal delivery: R393 remains selected.
+and all samples without promoting R398 normal delivery: R393 stayed selected then.
 This decision uses the contradictory pairs and regressions, not a minimum
 gain cutoff. The older R397 gains remain separate evidence.
 The [current stage and logical-weight intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md)
 keeps shortHC/Q8SSM separate from late attention/indexer work. Retained exact
-indexer carry still needs current normal-delivery qualification; no new gain
+indexer carry needed current normal-delivery qualification; no new gain
 or default follows from that source audit. Original HC weights are F16; Q8
 SSM/attention stacks retain original code/scale rows. The four matrix families
 are priced from tensor shapes, not kernel names. The [current Q8 source/ISA audit](docs/development/validation/qwen-current-q8-specialization-2026-10-26.json)
@@ -106,8 +117,8 @@ extension remains available. Fifteen CPU/source checks, including five
 sanitizer tests, and all three masked products pass. Only the normal C17
 policy function changes; every GPU image is identical to R400. The initial
 CTest-summary parser failure and successful resume are both retained.
-R393 remains the selected runtime. A fresh carry OFF/ON comparison on this
-qualified base is still required; no new throughput gain is claimed.
+R393 was the selected runtime at that preparation checkpoint. A fresh carry
+OFF/ON comparison on this qualified base was still required then.
 The [R403 frozen qualified-base comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-QUALIFIED256K-PLAN.md)
 now binds the R402 executable to the completed R399 release and its control
 output vectors. The CPU method passes 143 scope/record refusals, 31 trace
@@ -120,16 +131,16 @@ external closure. Carry improves every selected 8K..256K cell in both pairs:
 125/125 cells, 250/250 paired observations, +0.563% equal-token aggregate PP.
 At8K PP1542.215 becomes1554.001; at256K1260.857 becomes1267.787. Unchanged
 2K..6K and AR guards remain separate, as do contrary whole-profile spans.
-Accept shared automatic-delivery preparation; R393 remains selected until
-that no-override route and native fallback are verified. No historical
+R403 accepted shared automatic-delivery preparation and retained R393 until
+the no-override route and native fallback could be verified. No historical
 R299/R397 time is reused as a new measurement or new decode gain.
 The [R406 shared automatic-delivery preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL-PREPARATION.md)
 now builds normal bench/server with the accepted 8K..256K carry selector.
 All 42 CPU checks, including 21 ASan/UBSan/LSan executions, pass. Only the
 shared host executor changes; all 35 GPU images match R402 exactly. Other
-targets and unsupported request shapes retain native fallback. Actual GPU
-launches without a diagnostic override and matched performance remain
-unverified; R393 stays the selected runtime until that delivery check.
+targets and unsupported request shapes retain native fallback. R407 now
+verifies actual GPU launches without a diagnostic override and matched
+performance; the current normal reference is R406 as recorded above.
 The [R407 frozen comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K-PLAN.md)
 now covers automatic launches and complete PP2048/TG128 warmup/ABBA walks
 through256K against the retained qualified control. Its CPU method passes175

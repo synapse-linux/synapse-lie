@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R407 qualifies automatic carry; R406 becomes the normal reference
+
+All12 bounded processes,774 frontiers and768 full native output vectors pass.
+The candidate uses no indexer override; actual carry/native/mark launches and
+whole loaded images verify the shared automatic guard. Selected8K..256K
+equal-token PP improves1363.436to1372.251 (+0.647%), pairs+0.755/+0.538%,
+with both pairs positive in all125 selected cells. Whole-curve PP gains0.634%;
+unchanged2K..6K moves+0.010% with opposite pair signs. AR remains an unchanged
+dispatch guard. The current reference is `build/q2-indexer-carry-normal-r406`;
+R393 stays retained. Bench/server share the qualified code; HTTP/concurrency
+qualification and service deployment are not claimed.
+
+All210 artifact hashes, the unchanged frozen CPU reviewer and two external
+retirement/KFD/registry/model-stat scans pass. The frozen external checker
+contained an obsolete R403 directory. It was detected before collection and
+retained unchanged; separate post-release copies correct only that binding
+and add exact R407 plan/label assertions. All148 frozen source pins remain
+unchanged. Workload/reviewer/launcher exit0 and all failure history are preserved.
+
+The independent256K profile has a contrary+2999.282ms whole-span delta:
+score+mark-778.852ms, other kernels+3779.603ms, overlap-0.009810ms and
+gap-1.479ms. The complete signed ledger closes; no noise subtraction or common
+cause is invented. CPU/GPU peaks97.875/86.000C. No new precision reduction,
+MTP resumption or completed2300PP/37AR claim. The next candidate remains HC
+fixed width; broader P05/P07 and original precision/task quality remain open.
+[All128 cells, every sample and delivery decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K.md).
+
 ## 2026-10-26 — Current Q8 specialization audit preserves the work order
 
 CPU inspection binds the complete current projection image to both retained
