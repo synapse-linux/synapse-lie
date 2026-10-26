@@ -1,4 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R399 normal full-context delivery comparison frozen
+
+Normal R393 versus shared-normal R398, with no feature/context override.
+The full2K..256K PP2048/TG128 corpus protocol retains all128depths, two
+fullwarmups/fourABBA walks and six separate launch/attribution traces.
+143rejecting CPU controls, both masked preflights,14-file roundtrip and
+exact21owner helpers plus R394main/stage pass. No GPU result is claimed.
+[Frozen normal-delivery scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT-NORMAL256K-PLAN.md).
+
 ## 2026-10-26 — R398 shared normal full-context selector prepared
 
 The retained R397 late-context candidate is now wired into the normal shared

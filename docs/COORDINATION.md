@@ -1,3 +1,13 @@
+## 2026-10-26 — R399 frozen normal delivery scope, not admission
+
+Run `lie-q2-iq2-feature-context-normal256k-20261026-r399`, plan `2d43259c4cbc50b48e37a0edde380853e6aeb743efad532b245b3e0caf5a4ffd`.
+Prior R397strong/release are verified; fresh live gates repeat before stage.
+Twelve bounded model processes, whole13000s/CPU100C, collection/review/
+owned strong closure/release and independent two-scan verification.
+Leases=[]/owner-waived-five-fds; no waived-lock or future-grant claim.
+No remote build/install/tuning/model hash/mutation/foreign cleanup.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT-NORMAL256K-PLAN.md).
+
 ## 2026-10-26 — R398 normal full-context source/build remains local
 
 The shared normal C17 selector now carries the retained R397 physical2K..256K

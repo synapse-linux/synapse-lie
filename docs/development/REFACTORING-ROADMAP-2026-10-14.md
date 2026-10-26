@@ -686,6 +686,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               Inherited style exits1/1 and HC warning retained. GPUmasked,
               no inference or new performance result.
               [Prepared normal extension](validation/qwen-iq2-feature-context-normal-preparation-2026-10-26.json).
+            - [x] R399 full-context no-override method frozen: two normal
+              binaries,12processes/774frontiers, all128prior control vectors,
+              143CPUrefusals,14-file roundtrip and exact owner paths.
+              No admission, completed inference or performance claim.
+              [Frozen delivery protocol](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT-NORMAL256K-PLAN.md).
             - [ ] Fresh normal no-override original-model comparison against
               retained R393: actual chunk/loaded-image selection, full128-depth
               PP2048/TG128/AR guards and external strong closure. Publish all

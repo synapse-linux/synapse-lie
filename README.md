@@ -36,6 +36,9 @@ executor and context policy were rebuilt. All15 focused CPU/source checks,
 including five sanitizer executions, pass. Actual no-override model delivery
 and its matched full-context performance comparison remain pending; this local
 preparation does not replace the qualified runtime reference or add a speed claim.
+The [R399 normal-build comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT-NORMAL256K-PLAN.md)
+is frozen with143rejecting CPU controls and the complete2K..256K protocol;
+GPU admission, completed measurements and runtime selection remain separate.
 The [current stage and logical-weight intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md)
 keeps shortHC/Q8SSM separate from late attention/indexer work. Retained exact
 indexer carry still needs current normal-delivery qualification; no new gain
