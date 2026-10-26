@@ -59,9 +59,11 @@ VGPR143 versus138, LDS34816 versus50688,
 zero spills. Actual GPU numerics, launch selection and operator timing remain
 pending. No normal dispatch changes; requested bytes are not measured DRAM.
 The [R405 component method](docs/development/validation/qwen-hc-down-tokens-method-2026-10-26.json)
-now prepares both reference comparisons, with unchanged numerical images,
-post-measurement loaded-module capture and 51 CPU rejection checks. It is
-not frozen or admitted: R403 closure and fresh live checks remain prerequisites.
+prepares both reference comparisons, with unchanged numerical images,
+post-measurement loaded-module capture and 51 CPU rejection checks. Its
+[bounded GPU scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-TOKENS-COMPONENT-PLAN.md)
+is now frozen against the independently verified R403 release. Runtime gates
+still precede staging; preparation is not numerical or speed evidence.
 The [R400 current indexer preparation](docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json)
 now links the retained carry kernel into the current bench/server composition.
 Eight CPU tests, including four sanitizer checks, and complete native-image /
@@ -90,8 +92,15 @@ output vectors. The CPU method passes 143 scope/record refusals, 31 trace
 controls and complete publication checks. It preserves early IQ2 and native
 late fallback in both carry arms. Paired 8K/16K/256K traces and complete
 PP2048/TG128 warmup/ABBA walks retain every depth and score plus mark cost.
-The plan is frozen; runtime admission and performance qualification remain
-separate. No historical R299/R397 time is reused as a new measurement.
+The [completed R403 result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-QUALIFIED256K.md)
+now verifies all 12 commands, 774 frontiers, 210 hashes, exact CPU replay and
+external closure. Carry improves every selected 8K..256K cell in both pairs:
+125/125 cells, 250/250 paired observations, +0.563% equal-token aggregate PP.
+At8K PP1542.215 becomes1554.001; at256K1260.857 becomes1267.787. Unchanged
+2K..6K and AR guards remain separate, as do contrary whole-profile spans.
+Accept shared automatic-delivery preparation; R393 remains selected until
+that no-override route and native fallback are verified. No historical
+R299/R397 time is reused as a new measurement or new decode gain.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

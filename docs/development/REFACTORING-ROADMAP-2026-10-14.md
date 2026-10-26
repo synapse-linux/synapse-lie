@@ -907,9 +907,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     - [x] R405 two-reference CPU method: unchanged numerical images with
       post-main module observation; eleven staged files/two masked identities,
       51 rejecting controls, actual nonzero-child-exit preservation, eighteen
-      unchanged ownership helpers and exact retirement/finally block. No GPU
-      work or frozen plan; wait for verified R403 closure and fresh live gates.
+      unchanged ownership helpers and exact retirement/finally block. R403 is
+      now independently closed; R405 is frozen against that receipt and fresh
+      boot/registry/KFD/model/resource checks, without a GPU result at freeze.
       [Method](validation/qwen-hc-down-tokens-method-2026-10-26.json).
+      [Frozen scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-TOKENS-COMPONENT-PLAN.md).
     - [ ] R404 GPU full-array/FP64/tail/changed-input graph and module/ABI
       qualification, then complete-operator timings versus both native and
       matched BK128 controls. Only a qualified improvement advances to shared
@@ -1395,11 +1397,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         IQ2/native late fallback. Full score+mark and signed span accounting;
         no reused historical timings or admission claimed at freeze.
         [Method](validation/qwen-indexer-carry-qualified256k-method-2026-10-26.json).
-      - [ ] Complete the matched qualified-base carry comparison through 256K
-        with actual selected images, full output/AR guards and every
-        PP2048/TG128 sample; decide normal delivery separately. R399 is closed
-        without promotion. Historical R299 timing is not reassigned to R402.
-        Same P07 item; no new model result or broader family closure.
+      - [x] R403 matched qualified-base carry comparison through256K:
+        12 commands/774 frontiers/768 output vectors, 210 hashes, exact frozen
+        CPU replay and external closure pass. Every selected8K..256K cell
+        improves in both pairs (250/250); aggregate PP+0.563%, pairs
+        +0.624/+0.502%. Full score+mark and signed profile spans retained,
+        including contrary whole-span changes at8K/256K. No new precision
+        reduction; unchanged AR is a guard. Accept normal-delivery preparation.
+        [All samples and decision](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-QUALIFIED256K.md).
+      - [ ] Deliver the qualified carry envelope through the shared automatic
+        bench/server selector; verify actual no-override launches, native
+        fallback and matched PP2048/TG128 performance. R393 remains selected
+        until that delivery gate. Broader P07 and2300PP/37AR remain open.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

@@ -1,3 +1,24 @@
+## 2026-10-26 — R403 closed; R405 component scope frozen
+
+R403 is independently closed: strong
+`8673d4ae94235c6f16150a94e5464ffce893cc5ff0dd1be46d941f4e21ec9521`,
+release `8efb9059712186e7cef56390135be2f49891035590268f90be58b72f63b841ad`
+at11:50:46.940573UTC. All12 commands/review0,210 hashes, exact frozen CPU
+replay and two external retirement/KFD/registry/model checks pass.
+
+Run `lie-q2-hc-down-tokens-20261026-r405`, plan
+`e6640a5718b9160287109a81298e7b50c2d7a2b3a08a7ee03a0948e99b2898b9`,
+is frozen against this release and fresh read-only boot/registry/KFD/model/
+RAM/storage/CPU gates. Two masked identities and two synthetic HC fixtures
+only;900s per fixture,2400s whole,CPU100C. No original-model inference.
+Actual whole-image/arrays/review, owned strong closure/release and independent
+two-scan verification remain mandatory. Raw arrays stay remotely retained
+and are hash-verified and CPU-replayed; their local copies are not claimed.
+Leases=[]/owner-waived-five-fds; no waived-lock operation or future grant.
+No model hash/copy/mutation, remote build/install/tuning, foreign cleanup,
+service change or MTP resumption. Freezing is not GPU admission.
+[Exact R405 scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-TOKENS-COMPONENT-PLAN.md).
+
 ## 2026-10-26 — R403 carry scope frozen against verified R399 release
 
 Run `lie-q2-indexer-carry-qualified256k-20261026-r403`, plan `428b64972ef3106caf9196af135f1db40bb00f6cc7ee91a3c55e4dc4506de794`.

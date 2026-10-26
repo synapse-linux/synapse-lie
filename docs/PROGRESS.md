@@ -1,4 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R403 carry curve passes; automatic delivery is next
+
+All12 commands and frozen review exit0. Collection verifies210 hashes; the
+unchanged CPU reviewer reproduces the saved result exactly. Independent
+external scans confirm owned retirement, empty KFD and unchanged original
+model/registry state. All774 frontiers and768 complete output vectors pass;
+no warmup, slow observation or negative guard is removed.
+
+Every125 selected8K..256K cell improves in both ABBA pairs. Equal-token PP
+is1364.233 versus1371.913 (+0.563%), paired+0.624/+0.502%. At8K the rates are
+1542.215/1554.001, at128K1360.820/1368.777, at256K1260.857/1267.787. The
+unchanged2K..6K aggregate moves-0.058%; unchanged AR+0.018% has mixed pairs.
+Those are guards, not isolated speedups. Separate complete-prefill profiles
+save9.002/44.818/717.763ms in score+mark at8K/16K/256K, but unrelated kernels
+offset the target at8K and256K. Full signed span closure is retained; no common
+cause or measured DRAM limit is inferred.
+
+Accept the predeclared carry envelope for shared automatic-delivery preparation.
+Normal/default delivery is still unverified; R393 remains selected. Original
+precision/task quality, broader P07 and2300PP/37AR stay open; MTP stays paused.
+Strong8673d4ae94235c6f16150a94e5464ffce893cc5ff0dd1be46d941f4e21ec9521,
+release8efb9059712186e7cef56390135be2f49891035590268f90be58b72f63b841ad
+at11:50:46.940573UTC. CPU/GPU peaks96.125/85C; leases=[] with owner waiver.
+[Complete measurements and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-QUALIFIED256K.md).
+
+The separate R405 HC two-reference component scope is now frozen against
+that verified release, plan e6640a5718b9160287109a81298e7b50c2d7a2b3a08a7ee03a0948e99b2898b9.
+Two prebuilt synthetic fixtures,900s each/2400s whole/CPU100C, retain full
+arrays/FP64/graph/module gates and all timing pairs. Fresh live gates precede
+stage; there is no new HC speed or model claim at freeze.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-TOKENS-COMPONENT-PLAN.md).
+
 ## 2026-10-26 — R405 HC two-reference component method prepared
 
 The R404 numerical objects are linked unchanged into two private fixtures
