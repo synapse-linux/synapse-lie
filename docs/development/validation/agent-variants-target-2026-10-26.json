@@ -3,7 +3,7 @@
   "date": "2026-10-26",
   "product": "lie-agent",
   "version": "0.1.0-alpha.1",
-  "status": "qualified_private_variants_delivery_prepared_not_activated",
+  "status": "qualified_private_alpha_installed",
   "runtime_source_commit": "20c48f921959e8dd998f96d417883e1590866bbd",
   "runtime_source_digest": "f70929c25640aa41d8a3161d8cfb8dda44044dba6e3ae599f9751af73a8734a6",
   "source_delta": "Build-specific qualification fixtures and apply_patch result guidance/UTF-8 regression. Later patch-policy and documentation changes do not alter packaged runtime inputs.",
@@ -231,7 +231,8 @@
       "Host openssl versus image libcrypto mismatch; matched-host wrapper fixed test CLI only",
       "Missing explicit native Zstd header and HIP compiler configuration",
       "Native fixture endpoint composition, extension-context CLI path, notices negative fixture and obsolete resource-driver runtime flag"
-    ]
+    ],
+    "sanitizer_scope": "C agent/core fixture composition with synthetic executors; the external Gufo/HIP numerical provider is not sanitizer-instrumented."
   },
   "GPU_windows": [
     {
@@ -401,20 +402,61 @@
     "compressor_sha256": "9b64150b28505a33d6bc3ecf709c279f6de97a1c184dbda65d06ee4537f6d286"
   },
   "private_delivery": {
-    "state": "PREPARED_NOT_INSTALLED",
-    "files": 463,
-    "regular_bytes": 189816572,
+    "state": "QUALIFIED_PRIVATE_INSTALLATION",
     "review_sha256": "4c761b1c734ac437e622f2dbc47ed2bc41a09db06509a5f8678875cf87a11c47",
     "prefix": "/home/pop/.local/opt/lie-agent/0.1.0-alpha.1-build-backend",
-    "read_only_apply_check": "READY_NOT_APPLIED",
     "GPU_model_start_on_install": false,
     "service_mutation": false,
-    "publication": false
+    "publication": false,
+    "owner_reply": "Autorizzo l\u2019installazione privata",
+    "original_reviewed_files": 463,
+    "installed_inventory_entries": 468,
+    "installed_regular_bytes": 189842628,
+    "generated_profiles": 4,
+    "additional_private_terminal_helper": 1,
+    "final_inventory_sha256": "0e00a6b83bb98c5e68110be348323b176362ad8d7039d55bab29fcf87241ef43",
+    "postflight_sha256": "cd912ad286ec969c111aeb61ff8a9261dac9d4228ad4288990573d620d3b7f61",
+    "owned_SSH_pilot_sha256": "20ef1ca5421d120b26f980425951319efdaa06c22e03a2f2bc6a216f41251ba3",
+    "active_test_sessions": 0,
+    "pending_terminal_tickets": 0,
+    "service_PID_unchanged": 667840,
+    "launchers": {
+      "lie-agent": "f6d44631e23317cedf5ea026fd01b4a19ef721cd7ea5ed0b77b0ac0edd95f613",
+      "lie-agent-remote": "f6d44631e23317cedf5ea026fd01b4a19ef721cd7ea5ed0b77b0ac0edd95f613",
+      "lie-agent-native": "1c0aa4d57ae5bb32092524faee19749ac3e057090057879ece1dac33042b231b"
+    },
+    "container_names": {
+      "remote": "synapse-lie-agent-alpha1-remote",
+      "native": "synapse-lie-agent-alpha1-native"
+    },
+    "historical_read_only_apply_check": "READY_NOT_APPLIED",
+    "terminal_repair": {
+      "source_files": {
+        "packaging/agent/private/client-owner.py": "a09418902410d6ff3af6aa356faeb3d901060f047bf0d836dd2c8a08d645c29e",
+        "packaging/agent/private/launch.sh.in": "9e243a2347e0b382708d005a6e5e0c3651ee4f64132b88019bfbaa09b0ada1e8"
+      },
+      "ticket_ownership_unit_cases": 9,
+      "target_postflight": "Both variant identities/runtimes/notices; idle REMOTE terminal loss/client0/same-owner reattach; owned SSH closed twice and same-folder selector; no inference performed.",
+      "mechanism": "HUP/EXIT cleanup signals only the admitted nonce/start-time/executable-verified terminal client via pidfd; durable C/tmux owner is untouched.",
+      "retained_failures": [
+        "Original Docker exec left the internal terminal client attached after host PTY loss",
+        "First correction lost tty stdin in POSIX asynchronous execution; descriptor saved before background launch",
+        "First owned SSH fixture lacked explicit TERM=linux; second repeated removal of already removed sessions; corrected fixture passed."
+      ],
+      "addenda_sha256": {
+        "INSTALL-ADDENDUM.json": "98da78277b43f82534e40df347dd1a0ab19b9d1e3c4ba0c8fe1a853e33bc6cc8",
+        "INSTALL-ADDENDUM-r2.json": "a22748d4fd4746ebb7615ce00ba0e66fd4185f79e0b03ead49c3a94cdbc1ec43"
+      },
+      "portable_archives_and_C_ELF_unchanged": true,
+      "private_runtime_dependency": "Python3 already present in the pinned image; excluded from portable agent archives",
+      "limits": "Host wrapper SIGKILL and host power loss are outside HUP/EXIT cleanup qualification."
+    },
+    "original_reviewed_regular_bytes": 189816572
   },
   "retained_gates": "Unchanged G03 recovery, G04 actual upstream MCP, G05 finite resources/ENOSPC and G06 physical mDNS acceptance retain their bounded historical scope from agent-alpha1-integration-audit-2026-10-25.json. New artifacts have their own CPU, model, tmux and package acceptance above.",
   "roadmap": {
     "LA11": "Controlled target qualification complete",
-    "LA12": "Private artifacts/consumer complete; operational installation awaiting its own authorized transition",
+    "LA12": "Private alpha installed under explicit owner authorization; current model/terminal pilots, private postflight and support matrix complete. Public source/tag/package publication remains a separate unauthorized transition.",
     "LA13": "Separate feature/agent-remote-control@8cfcb3e0a: read-only C17 HTTP/2/protobuf-c capability probe;31 normal and31 Clang ASan/UBSan cases; excluded from alpha",
     "LA14-LA16": "Not implemented by this acceptance"
   },

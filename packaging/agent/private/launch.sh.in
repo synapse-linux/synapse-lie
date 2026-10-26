@@ -1,0 +1,65 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+container_id='@CONTAINER_ID@'
+project='@PROJECT@'
+prefix='@PREFIX@'
+variant='@VARIANT@'
+state='@STATE@/'"$variant"
+working=$(pwd -P)
+case "$working" in
+  "$project"|"$project"/*) ;;
+  *) case "${1-}" in --help|--version|--build-info|help) working=$project ;; *) printf '%s\n' 'Run this private alpha inside the configured project.' >&2; exit 2 ;; esac ;;
+esac
+label=$(docker inspect --format '{{index .Config.Labels "synapse-lie.private-alpha"}}' "$container_id")
+[ "$label" = "$prefix" ] || { printf '%s\n' 'Private runtime ownership does not match.' >&2; exit 1; }
+running=$(docker inspect --format '{{.State.Running}}' "$container_id")
+if [ "$running" != true ]; then docker start "$container_id" >/dev/null; fi
+case "${1-}" in
+  --help|--version|--build-info|tools|help) ;;
+  *) set -- "$@" --state-dir "$state" ;;
+esac
+interactive=false
+if [ -t 0 ] && [ -t 1 ]; then
+  interactive=true
+  umask 077
+  mkdir -p "$state/clients"
+  ticket=$(mktemp "$state/clients/terminal.XXXXXXXXXXXX")
+  nonce=$(cat /proc/sys/kernel/random/uuid)
+  printf '{"state":"pending","nonce":"%s"}\n' "$nonce" > "$ticket"
+  helper="$prefix/runtime/libexec/lie-agent-client-owner.py"
+  set -- "$container_id" /usr/bin/python3 "$helper" start "$ticket" "$nonce" "$prefix/$variant/bin/lie-agent" "$prefix/$variant/bin/lie-agent" "$@"
+else
+  set -- "$container_id" "$prefix/$variant/bin/lie-agent" "$@"
+fi
+set -- --workdir "$working" --env-file "$state/runtime.env" "$@"
+for env_key in TERM LIE_API_KEY LIE_AGENT_ENDPOINT LIE_AGENT_MODEL LIE_AGENT_MODEL_PATH LIE_AGENT_BACKEND; do
+  if printenv "$env_key" >/dev/null; then set -- --env "$env_key" "$@"; fi
+done
+if [ "$interactive" = false ]; then exec docker exec -i "$@"; fi
+retired=false
+cleanup() {
+  if [ "$retired" = true ]; then return; fi
+  retired=true
+  trap '' HUP INT TERM
+  docker exec "$container_id" /usr/bin/python3 "$helper" retire "$ticket" "$nonce" "$prefix/$variant/bin/lie-agent" "$prefix/runtime/bin/tmux" || {
+    printf '%s\n' 'Terminal client retirement needs inspection; the session owner was not stopped.' >&2
+    return 4
+  }
+}
+trap 'cleanup' EXIT
+trap 'cleanup; exit 129' HUP
+trap 'cleanup; exit 130' INT
+trap 'cleanup; exit 143' TERM
+# Preserve stdin explicitly: a POSIX shell otherwise gives a background command
+# /dev/null. The host shell owns HUP/EXIT and retires only this terminal group.
+exec 3<&0
+docker exec -i -t "$@" <&3 &
+client=$!
+set +e
+wait "$client"
+result=$?
+set -e
+cleanup || result=4
+trap - EXIT HUP INT TERM
+exit "$result"
