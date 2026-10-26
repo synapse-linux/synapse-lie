@@ -846,6 +846,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           pairs. Not selected. R193's missing private row-bound/fault and
           R194's normal/ASan/UBSan correction are preserved. No model speedup
           or resource-cause closure. [Result](validation/qwen-ssm-row-serial-qualification-2026-10-21.json).
+  - [x] P05 CPU logical-price intake for current HC/Q8 families: original
+    stored formats/shapes and actual calls resolve HC down/up as F16, distinct
+    from Q8 SSM/attention stacks. Retained R396 qualification remains failed;
+    these are diagnostic durations and logical bytes, not throughput or DRAM.
+    A 64x64/BK128 HC-down tile is only an unbuilt source hypothesis; preserve
+    previous negative geometries and require native/matched-BK128 controls.
+    Finish R397 before implementation. Original precision and broader P05
+    remain open. [Pricing](validation/qwen-current-fixed-path-pricing-2026-10-26.json).
   - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):
     72exact full-array pairs,553392 FP64 witnesses,32timed checks and3graph
     replays pass. Complete chain2.217024->1.909842ms (-13.856%),6/6favorable;

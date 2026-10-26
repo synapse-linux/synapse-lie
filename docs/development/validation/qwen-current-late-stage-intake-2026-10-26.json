@@ -20,7 +20,7 @@
     "R396frozen qualification failed on inheritedY160bound; remains failed. Separate postmortem validates actual256Ktrace under source-derived315bound.",
     "Single traces with instrumentation, full-prefix sequential chunk state. Not unprofiled TG128walk/snapshot latency.",
     "No fresh256KONtrace in R396 and no256Ktiming comparison; do not infer a new late speed effect.",
-    "Logical weight traffic and memory bandwidth are not priced by this duration-only intake."
+    "The original extraction is duration-only. The companion logical-price receipt covers four prefill matrix families; physical DRAM traffic and a measured hardware ceiling remain unpriced."
   ],
   "classifier_source_sha256": {
     "evidence/q2-ar-prefill-recovery-20261019/r253-iq2-commit-model128k/families.py": "72732d98ffbfd0163819578479e98065a450f7faf71d1840e7eae2816c217814",
@@ -54,8 +54,9 @@
   "published_sha256": {
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.csv": "491eaa45c8fbb6519a12d86fa478ffd74922464487b9ff114c4f200f11268344",
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-KERNEL-INTAKE.csv": "484c30ef726c04c87d280177f492fa72a154ced0df4f827c198a5e70f984afa1",
-    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md": "b94a31d8c04ecda4953146fcfa0cc30df96834b90583cf8a9bf911a32f2ca0dc"
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md": "ea4d3d4386e218b6532950a11ffa4ae926be6b16c4f45d86cf372cb20bf7e9fe"
   },
   "all_other_detailed_statistics_retained_locally": true,
-  "next_distinct_work": "Finish lateIQ2decision, then current matched normal-delivery qualification of retained exactF32carry; separately rank late mask and attention, shortHC/Q8SSM; no new optimization selected."
+  "next_distinct_work": "Finish lateIQ2decision, then current matched normal-delivery qualification of retained exactF32carry; separately rank late mask and attention, shortHC/Q8SSM; no new optimization selected.",
+  "companion_logical_pricing": "docs/development/validation/qwen-current-fixed-path-pricing-2026-10-26.json"
 }

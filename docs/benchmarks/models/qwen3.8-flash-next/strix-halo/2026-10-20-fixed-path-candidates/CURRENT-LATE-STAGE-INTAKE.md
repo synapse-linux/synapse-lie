@@ -44,8 +44,89 @@ calls over48layers. At2K, Q8dense owns41.57%(14.130ms), HC20.71%(7.042ms).
 At256K, Q8dense is38.01%(14.167ms), HC18.92%(7.052ms), attention/indexer
 10.88%(4.055ms). Kernel sum/span are33.994/43.034ms at2K and37.277/56.659ms
 at256K. Instrumented first-step gaps are not steady TG128host scheduling costs
-or a causal decode gain. Logical/physical traffic and a hardware ceiling
-remain unpriced here; no throughput is derived from these single-step times.
+or a causal decode gain. The four prefill matrix families below now have a
+logical stored-weight budget. Physical traffic, the remaining families and a
+hardware ceiling remain unpriced; no throughput is derived from these times.
+
+## Original stored formats and logical matrix work
+
+The retained original tensor catalog is independently hash-checked against its
+saved verification record. Current C17 storage/shape guards and actual R396
+launch counts are cross-checked against it. This is a historical metadata
+catalog, not a fresh read or hash of the current model file. No model payload
+is read and no GPU work is started by this analysis.
+
+| Prefill family | Original storage | Tensors | Calls per 2048-token chunk | Unique stored weight bytes | GEMM-only useful FMAs | Observed kernel ms |
+|---|---|---:|---:|---:|---:|---:|
+| HC down | F16 | 96 | 96 | 629,145,600 | 644,245,094,400 | 87.242 |
+| HC up/mix | F16 | 96 | 96 | 629,145,600 | 644,245,094,400 | 86.255 |
+| SSM input QKV/gate | Q8_0 | 72 | 36 | 1,604,321,280 | 3,092,376,453,120 | 153.776 |
+| Attention input QKV | Q8_0 | 36 | 12 | 434,503,680 | 837,518,622,720 | 47.398 |
+
+HC down has stored dimensions `[10240,320]`; HC up has `[320,10240]`.
+Their F16 format is checked in the original descriptors and the current HC
+binding. The name `HcQ8NormViewMix` describes its activation/view publication;
+it does not make these HC weights Q8. The remaining 134.662 ms of the HC family
+belongs to combine, normalization and preparation, not those two matrix rows.
+
+Each of the 36 SSM stacks combines `[2560,10240]` and `[2560,6144]`, giving
+M=16384, K=2560. Each of the 12 attention stacks combines `[2560,12288]` with
+two `[2560,512]` tensors, giving M=13312, K=2560. The current loader copies
+their original Q8_0 code/scale rows without requantization. Q8_0 storage is
+34 bytes per 32 weights; F16 is two bytes per value. Useful matrix FMAs are
+`sum(original matrix elements) * 2048`; convolution and fused epilogue work are
+excluded from that count.
+
+Unique stored bytes are not requested load bytes or physical DRAM traffic.
+Prefill reuses weights over token tiles; cache reuse, activation conversion,
+epilogues and transactions need separate accounting. These prices establish
+the actual formats and sizes, not achieved bandwidth or a performance ceiling.
+
+### HC-down wider-token hypothesis, not an admitted variant
+
+At M=320, K=10240 and 2048 tokens, the current 64-feature/32-token, BK256,
+one-buffer tile requests 629,145,600 operand-vector bytes per operator from
+the source load loops. A 64-feature/64-token, BK128, one-buffer tile would
+request 419,430,400 bytes: one third fewer requested bytes. Unique weights and
+inputs stay unchanged. This is neither a DRAM saving nor a measured speedup.
+
+| Source-derived property | Native 64x32/BK256 | Matched 64x32/BK128 control | Proposed 64x64/BK128 |
+|---|---:|---:|---:|
+| CTAs per operator | 320 | 320 | 160 |
+| K stages per CTA | 40 | 80 | 80 |
+| Barriers per CTA | 81 | 161 | 161 |
+| Total CTA barrier instances | 25,920 | 51,520 | 25,760 |
+| Source static LDS bytes | 50,688 | 26,112 | 34,816 |
+| F32 accumulator values per thread, per chain | 8 | 8 | 16 |
+
+All three keep 256 threads/eight waves. Larger accumulator state can raise
+register use or spills; fewer CTAs can reduce latency hiding. Source LDS and
+barrier counts establish neither occupancy nor synchronization latency. Actual
+ISA/resources, complete outputs and full-operator timing are still required.
+
+The retained [32x64/BK256 trial](HC-DOWN-BALANCED-TILE.md) was 9.576% slower;
+the [64x32/BK128 trial](HC-DOWN-STAGE128.md) was 22.279% slower, each with zero
+favorable pairs out of twelve. The wider proposal is distinct from both, but
+BK128 alone is already negative evidence. Any future comparison needs the
+actual native operator and a matched BK128 control, not a comparison only
+against the slower intermediate variant.
+
+No candidate is built, selected or admitted here. Finish R397 first. Any later
+HC variant must retain original F16 operands, both ordered K16/F32 chains,
+F32 rounding before SiLU and half publication, masks/tails and sticky failures.
+Compile/ISA checks, asymmetric full F32/F16 arrays, FP64 witnesses, changed-input
+graphs, guards and deliberately wrong-output refusals precede operator timing.
+
+No further precision reduction is proposed. The pre-existing loader F32-to-F16
+conversion of router/SSM alpha/beta weights remains a separate open debt:
+the [original-value CPU audit](../../../../../development/validation/qwen-original-stack-precision-2026-10-21.json)
+finds 24,873 changed values, including 734 becoming zero, among 71,884,800.
+Device conversion and task-quality impact remain unqualified. Exact parity
+with that parent does not establish original-value fidelity. BF16 represents
+all audited weights exactly, but a BF16 activation/arithmetic path has not been
+qualified by that storage result.
+
+[Logical pricing, source hashes and unbuilt hypothesis record](../../../../../development/validation/qwen-current-fixed-path-pricing-2026-10-26.json).
 
 ## Retained positive indexer work still needs normal delivery
 

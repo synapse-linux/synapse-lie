@@ -1,4 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — Original-format HC/Q8 logical pricing, no new GPU work
+
+CPU analysis binds the retained verified tensor catalog to current C17
+shape/storage guards and actual R396 calls. HC down/up each contain 600 MiB
+of original F16 weights across 96 tensors, costing 87.242/86.255 diagnostic ms
+per 2048-token chunk. Q8 SSM/attention input stacks contain 1530/414.375 MiB,
+costing 153.776/47.398 ms. HC's remaining 134.662 ms is separately retained.
+Kernel names do not determine stored formats. No new model read/hash occurs.
+
+A source-priced 64x64/BK128 HC-down token tile requests one third fewer operand
+vector bytes than native 64x32/BK256, with larger accumulator state and twice
+the barriers per CTA. It remains unbuilt, unselected and unmeasured. Preserve
+the negative 32x64/BK256 and 64x32/BK128 scopes and require a matched control.
+These are requested-byte counts, not physical bandwidth or an acceleration.
+Current R397 finishes before another implementation/window. Original F32-to-F16
+precision debt remains open; no further narrowing or MTP change is proposed.
+Pricing exits 0 in 1.028 s, CPU peak 89.625 C. [Analysis and invariants](development/validation/qwen-current-fixed-path-pricing-2026-10-26.json).
+
 ## 2026-10-26 — CPU stage intake identifies distinct short/late work
 
 The hash-bound R396diagnostic traces are re-attributed on CPU without GPU work
