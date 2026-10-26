@@ -1,3 +1,19 @@
+## 2026-10-26 — R409 failed fixture strongly retired and released
+
+Run `lie-q2-hc-moe-fixed-width-20261026-r409`, plan
+`93b2427d3dfa3009cd9f2c9477ef96e4aee7db410f950b62b7b3b48ed1cf136e`,
+stopped at the first normalization-scale mismatch, fixture/driver exit1.
+No timings or model inference. Strong
+`0039d746a502149346fe1b34acf85766895e1b3b3ac9d00d32a9c240b5b73c93`;
+release `d1e43fedbf3a064c1e095c0d2a2ecbede850b4071630b71936a66c85d7681e45`
+at15:17:30.774750UTC. All20 hashes verify; two external scans confirm owned
+identities/groups absent, emptyKFD, unchanged boot/model and exact registry
+release. Workload passed=false is preserved; external retirement passes.
+No remaining owned scope. Leases=[]/owner-waived-five-fds; no waived-lock
+operation, model mutation, remote build/tuning/service or future-grant claim.
+A retry requires new source/binary pins, frozen scope and fresh live gates.
+[Failure receipt](development/validation/qwen-hc-moe-fixed-width-r409-failure-2026-10-26.json).
+
 ## 2026-10-26 — R409 HC fixed-width component frozen against R407 release
 
 Run `lie-q2-hc-moe-fixed-width-20261026-r409`, plan

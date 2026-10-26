@@ -950,7 +950,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         fresh boot/registry/KFD/model-stat/resource/thermal checks. One saved
         fixture180s, whole1200s/100C. No model/default or GPU-admission claim.
         [Exact plan](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-COMPONENT-PLAN.md).
-      - [ ] Fresh bounded component window after R407 closure: complete
+      - [x] R409 executed and closed as numerical failure: case0/rows16
+        normalization scale differs before timing;34 invalid bindings refused.
+        All20 hashes/external retirement pass; workload exit1 and passed=false
+        remain preserved. No model/default change or HC speed claim.
+        [Failure](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md).
+      - [ ] Correct private normalization-divisor propagation, re-audit all
+        native code and use a fresh bounded component window: complete
         arrays/FP64, tails/in-place injection,34 invalid bindings, three
         changed-input graphs, matched timings and all slow/order samples.
       - [ ] If qualified positive, connect through the shared model owner and

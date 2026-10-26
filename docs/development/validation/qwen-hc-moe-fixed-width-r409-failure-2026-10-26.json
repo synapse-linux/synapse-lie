@@ -1,0 +1,150 @@
+{
+  "schema": "synapse-lie.hc-moe-fixed-width-failure.v1",
+  "workload_passed": false,
+  "retirement_verified": true,
+  "numerical_gate_passed": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "model_inference": false,
+  "selected": false,
+  "model_default_changed": false,
+  "plan_sha256": "93b2427d3dfa3009cd9f2c9477ef96e4aee7db410f950b62b7b3b48ed1cf136e",
+  "label": "lie-q2-hc-moe-fixed-width-20261026-r409",
+  "actual_driver": {
+    "actual_child_exit_code": 1,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 3.002156570997613,
+    "identity": {
+      "pid": 2831630,
+      "start_ticks": 4932778
+    },
+    "heartbeats": 1,
+    "future_grant": false
+  },
+  "verification": {
+    "passed": false,
+    "local_artifact_hashes_verified": 19,
+    "artifact_hashes_verified": 20,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": false,
+    "actual_launch_exit": 1,
+    "external_passed": true,
+    "strong_sha256": "0039d746a502149346fe1b34acf85766895e1b3b3ac9d00d32a9c240b5b73c93",
+    "release_sha256": "d1e43fedbf3a064c1e095c0d2a2ecbede850b4071630b71936a66c85d7681e45",
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "error": "RuntimeError('case 0/fixture exited 1')"
+  },
+  "fixture_error": "Mismatch case=0 rows=16 slot=1 element=35 byte=140 control=160 candidate=161\nHC MoE qualification failed: Complete outputs differ\n",
+  "fixture_records": [
+    {
+      "invalid_bindings_refused": 34
+    }
+  ],
+  "independent_review_ran": false,
+  "full_array_CPU_replay": false,
+  "external": {
+    "boot_matches": true,
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "ports_free": {},
+    "receipts_match": true,
+    "registry_tail": {
+      "at": "2026-10-26T15:17:30.774800+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-hc-moe-fixed-width-20261026-r409",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-moe-fixed-width-20261026-r409/release.json",
+      "receipt_sha256": "d1e43fedbf3a064c1e095c0d2a2ecbede850b4071630b71936a66c85d7681e45",
+      "strong_closure_sha256": "0039d746a502149346fe1b34acf85766895e1b3b3ac9d00d32a9c240b5b73c93"
+    },
+    "release_sha256": "d1e43fedbf3a064c1e095c0d2a2ecbede850b4071630b71936a66c85d7681e45",
+    "scans": [
+      {
+        "groups": {
+          "106243": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "106243": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "raw_arrays": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-moe-fixed-width-20261026-r409/arrays.bin.gz",
+    "bytes": 703606,
+    "sha256": "8e6270b7a88d9786b0592f2930c000557a8c7954384def251d656d355d4fa397"
+  },
+  "raw_arrays_collected_locally": false,
+  "artifact_hashes": {
+    "admission.json": "e3dbe07d8387aea1144e7575b78a1b255a31ba728dca54aa6d25d103e392f71d",
+    "arrays.bin.gz": "8e6270b7a88d9786b0592f2930c000557a8c7954384def251d656d355d4fa397",
+    "case-0-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.observations.json": "240e2f7693a2b5b0550c4ebb0156a25b897d66efd12c053297b3a8d44971f7a4",
+    "case-0-fixture.usage.json": "76bf011675fa54ebf9b33e7a56027b03d6ab3885744cc265864754be76c187d0",
+    "core-case.py": "5dbee668aba2b0c35b2efb1f2df0beba93d706ad559f5889253e3e2f922b4461",
+    "expected-shared.hsaco": "815b85db5a45f67e259c09f4f1d815ad60932ebc9db356a103f6359d860b8e0a",
+    "fixture": "c9eb40c12a5f9cc71c4e1b57883b051b83559ee1e5c2a343fad41a01f92f591c",
+    "fixture-exit.json": "e29b68e0895c7d0fd7aedf2d91d24c7c930043b987a51a44deb9ab21000eb68d",
+    "fixture-preflight.log": "3a1b18a79479faf0b7e33ca20b0dcef9bd64f70db6e10bb169d22cf2cff3bcea",
+    "fixture.jsonl": "1f97667dd931b81a6e6ec2edef13dc52653fe7067af068a1508d95217ffa2865",
+    "fixture.stderr": "86b13d877f5709010328b251f78afe1e6651d0e90f558a76f7beb576b35038c1",
+    "loaded-images/expected-candidate.hsaco": "815b85db5a45f67e259c09f4f1d815ad60932ebc9db356a103f6359d860b8e0a",
+    "loaded-images/expected-parent.hsaco": "815b85db5a45f67e259c09f4f1d815ad60932ebc9db356a103f6359d860b8e0a",
+    "plan.json": "93b2427d3dfa3009cd9f2c9477ef96e4aee7db410f950b62b7b3b48ed1cf136e",
+    "review-hc-moe-fixed-width.py": "b3b240f171aeb54a65aa1dfa83691b648d0f3d80d3bb98208d7894f6c200f12e",
+    "review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "review.py": "8349cfeb148ab1abfc5a28fb44a458fcf42ee3481f2ba6de6b6f3f2a491a2d9d"
+  },
+  "source_commit": "320d9d6d90416b86d6f9d81d6b24aeb18dd801c2",
+  "source_sha256": {
+    "include/lie/qwen_hc_moe_next.h": "5032110fea86b238c7e5070caa645fa6a4fa3a9d428f6821c20b5a486b42095a",
+    "kernels/hip/qwen_flash/hc.hip": "ea7c11a0b5ab8ec58bcf26f1b8069d7e2bf3fb6c5a726421b6836515fcbb8586",
+    "kernels/hip/qwen_flash/hc_moe_fixed_width.hpp": "093d1d28869e12fd5d96ec17afb68729f6da3a6c9d1b8992a6adc2c46b009ff0",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "1642b162e73dfe8fcf8963a7fa354aeafbb8dccd65ea679734ddfd9fd7b87eeb",
+    "kernels/hip/qwen_flash/hc_moe_register_even.hpp": "5b3503ef2ecf2545d1808d00a8c554ea929ebfccb54e0ff0340374623d6a8a09",
+    "tools/qualification/amdgpu_function_isa.py": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/hc-moe-fixed-width-gpu.cpp": "5aa0b9c3d04002ce02e51316c69eec70777aa63670288bae23fa659dda13b0c0",
+    "tools/qualification/hc-moe-fixed-width-probe.h": "610cdb5b33646c055d672421d787fe25bf17198172999392592256d29ad441ff",
+    "tools/qualification/hc-moe-fixed-width-probe.hip": "cd8c3047d6f1b4ebd70fc8af25b8fb83fd026b272764dd5e23b059e2fff54bb6",
+    "tools/qualification/hc-moe-next-gpu.cpp": "7e1282ca899ce1a8ee5054a779fe4b3669c385a8963493597b96c71a8da9eaf4",
+    "tools/qualification/hc_moe_fixed_width/CMakeLists.txt": "9b40f3d71a3398d2a36f9215c9892df0bfbe775f452a1103d73f0751e3440dc3",
+    "tools/qualification/review-hc-moe-fixed-width.py": "b3b240f171aeb54a65aa1dfa83691b648d0f3d80d3bb98208d7894f6c200f12e",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "tools/qualification/test-hc-moe-fixed-width-review.py": "1992ca9b09d88bdd0835206abdbcc1903d43a0c4a5fce4ea72cd843b0ccdc877"
+  },
+  "staged_sha256": {
+    "core-case.py": "5dbee668aba2b0c35b2efb1f2df0beba93d706ad559f5889253e3e2f922b4461",
+    "expected-shared.hsaco": "815b85db5a45f67e259c09f4f1d815ad60932ebc9db356a103f6359d860b8e0a",
+    "fixture": "c9eb40c12a5f9cc71c4e1b57883b051b83559ee1e5c2a343fad41a01f92f591c",
+    "review-hc-moe-fixed-width.py": "b3b240f171aeb54a65aa1dfa83691b648d0f3d80d3bb98208d7894f6c200f12e",
+    "review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "review.py": "8349cfeb148ab1abfc5a28fb44a458fcf42ee3481f2ba6de6b6f3f2a491a2d9d"
+  },
+  "scope": "First normalization-scale mismatch; no timings or completed numerical qualification.",
+  "hypothesis_not_causal_proof": "Constant normalization reciprocal versus original runtime divisor; preserve runtime divisor in a separate candidate.",
+  "next_action": "Correct only the private normalization divisor and re-audit unchanged native function before a fresh complete-array window.",
+  "normal_selected_reference": "build/q2-indexer-carry-normal-r406",
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md",
+  "report_sha256": "f59fd2ea43e674d28762e671979df71ba9db268be352db4bd37e871207ed9e26",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r409-hc-moe-fixed-width-component",
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false
+}

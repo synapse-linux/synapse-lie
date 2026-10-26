@@ -1,4 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R409 normalization mismatch retained; selected R406 unchanged
+
+The fixed-width synthetic fixture exits1 at case0/rows16, normalization-scale
+element35. Its first unequal byte is160 versus161; no ULP distance or causal
+proof follows from that byte alone. The34 invalid bindings were refused, but
+the complete-array gate stops before graph qualification and timing rounds.
+No model inference or candidate performance result is claimed.
+
+All20 artifact hashes and two independent retirement/KFD/registry/model-stat
+scans pass. Strong/release preserve passed=false for the workload failure;
+the external retirement check itself passes. No owned GPU work remains.
+The next private correction separates constant integer indexing from the
+original runtime normalization divisor. All native machine code and full
+numerical arrays must be checked; tolerances remain unchanged. Broader P05
+and2300PP/37AR remain open; R406 is the selected model build.
+[Failure and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md).
+
 ## 2026-10-26 — R409 HC fixed-width scope frozen after R407 closure
 
 The previously prepared component method is now frozen against R407's verified

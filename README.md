@@ -13,6 +13,13 @@ is unchanged; no causal AR gain is claimed. Original precision/task quality,
 serving/concurrency and2300PP/37AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
 
+The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
+stops at its first normalization-scale mismatch, before timings. It is not
+selected. All20 artifact hashes and independent retirement checks pass;
+the failed workload and its exit1 remain preserved. R406 stays selected.
+A corrected private candidate must retain the runtime normalization divisor
+and pass the unchanged complete-array gate before any speed claim.
+
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.
 PP2048/chunk2048/TG128/C1AR measures1677.477to1685.263PP at2K and1535.085to
