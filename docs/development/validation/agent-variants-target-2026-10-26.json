@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "date": "2026-10-26",
+  "product": "lie-agent",
+  "version": "0.1.0-alpha.1",
+  "status": "qualified_private_variants_delivery_prepared_not_activated",
+  "runtime_source_commit": "20c48f921959e8dd998f96d417883e1590866bbd",
+  "runtime_source_digest": "f70929c25640aa41d8a3161d8cfb8dda44044dba6e3ae599f9751af73a8734a6",
+  "source_delta": "Build-specific qualification fixtures and apply_patch result guidance/UTF-8 regression. Later patch-policy and documentation changes do not alter packaged runtime inputs.",
+  "target": {
+    "OS_arch": "Linux x86_64",
+    "GPU": "gfx1150",
+    "image": "sha256:89c6f9da64694da226948bca7b50d5e4e38caab9e138cb5cbe8678b7778cbe7e",
+    "external_provider_receipt_sha256": "cd2d796f4b19bf1e98617c20fd33ad3087d14a98fb2eadefa7b03e59b25c0105",
+    "numerical_provider_rebuilt": false,
+    "model_hash_or_conversion": false,
+    "model": "original Qwen3.8-Flash-Next UD-Q4_K_XL",
+    "profile": {
+      "context": 8192,
+      "chunk": 2048,
+      "max_output": 1024,
+      "max_model_requests_per_case": 8,
+      "deadline_seconds_per_case": 180,
+      "concurrency": 1,
+      "MTP": false,
+      "vision": false,
+      "HTTP_live_cache": "off",
+      "HTTP_RAM_cache_mb": 0
+    }
+  },
+  "acceptance": {
+    "schema": 1,
+    "source_commit": "20c48f921959e8dd998f96d417883e1590866bbd",
+    "source_digest": "f70929c25640aa41d8a3161d8cfb8dda44044dba6e3ae599f9751af73a8734a6",
+    "policy": "final",
+    "owner_reply": "Valuta correttezza finale e costo",
+    "decision_date": "2026-10-26",
+    "prior_reports_unchanged": true,
+    "model_or_effects_rerun": false,
+    "qualification_driver_sha256": "fede7d5537c3b8549312622815093f34bf400bc8d61208b0c459c1de588e9668",
+    "cases": [
+      {
+        "case": "clamp-lower-bound",
+        "arm": "individual",
+        "final_source_exact": true,
+        "immutable_inputs_preserved": true,
+        "patch_lineage_verified": true,
+        "successful_patches": 1,
+        "strict_single_patch": true,
+        "original_strict_result": true,
+        "original_error": null,
+        "agent_completed": true,
+        "model_requests": 5,
+        "prompt_plus_completion_tokens": 11854,
+        "independent_compiler_exit": 0,
+        "independent_test_exit": 0,
+        "effects": 4,
+        "backend": "http",
+        "accepted": true,
+        "original_report_sha256": "a0632527563e02090469afd87efc7394c3d86ff58e8a31a757f882d7fa53ec4f"
+      },
+      {
+        "case": "clamp-lower-bound",
+        "arm": "codemode",
+        "final_source_exact": true,
+        "immutable_inputs_preserved": true,
+        "patch_lineage_verified": true,
+        "successful_patches": 1,
+        "strict_single_patch": true,
+        "original_strict_result": true,
+        "original_error": null,
+        "agent_completed": true,
+        "model_requests": 3,
+        "prompt_plus_completion_tokens": 8254,
+        "independent_compiler_exit": 0,
+        "independent_test_exit": 0,
+        "effects": 6,
+        "backend": "http",
+        "accepted": true,
+        "original_report_sha256": "a0632527563e02090469afd87efc7394c3d86ff58e8a31a757f882d7fa53ec4f"
+      },
+      {
+        "case": "sum-final-element",
+        "arm": "codemode",
+        "final_source_exact": true,
+        "immutable_inputs_preserved": true,
+        "patch_lineage_verified": true,
+        "successful_patches": 1,
+        "strict_single_patch": true,
+        "original_strict_result": true,
+        "original_error": null,
+        "agent_completed": true,
+        "model_requests": 3,
+        "prompt_plus_completion_tokens": 8699,
+        "independent_compiler_exit": 0,
+        "independent_test_exit": 0,
+        "effects": 6,
+        "backend": "http",
+        "accepted": true,
+        "original_report_sha256": "a0632527563e02090469afd87efc7394c3d86ff58e8a31a757f882d7fa53ec4f"
+      },
+      {
+        "case": "sum-final-element",
+        "arm": "individual",
+        "final_source_exact": true,
+        "immutable_inputs_preserved": true,
+        "patch_lineage_verified": true,
+        "successful_patches": 2,
+        "strict_single_patch": false,
+        "original_strict_result": false,
+        "original_error": "Expected exactly one successful patch",
+        "agent_completed": true,
+        "model_requests": 6,
+        "prompt_plus_completion_tokens": 17477,
+        "independent_compiler_exit": 0,
+        "independent_test_exit": 0,
+        "effects": 5,
+        "backend": "http",
+        "accepted": true,
+        "original_report_sha256": "a0632527563e02090469afd87efc7394c3d86ff58e8a31a757f882d7fa53ec4f"
+      },
+      {
+        "case": "clamp-lower-bound",
+        "arm": "individual",
+        "final_source_exact": true,
+        "immutable_inputs_preserved": true,
+        "patch_lineage_verified": true,
+        "successful_patches": 1,
+        "strict_single_patch": true,
+        "original_strict_result": true,
+        "original_error": null,
+        "agent_completed": true,
+        "model_requests": 5,
+        "prompt_plus_completion_tokens": 11860,
+        "independent_compiler_exit": 0,
+        "independent_test_exit": 0,
+        "effects": 4,
+        "backend": "native",
+        "accepted": true,
+        "original_report_sha256": "945083dc97fbbb3554efbd18c1f5e6c58d25de4f6d9155e0aac2557057da0167"
+      },
+      {
+        "case": "clamp-lower-bound",
+        "arm": "codemode",
+        "final_source_exact": true,
+        "immutable_inputs_preserved": true,
+        "patch_lineage_verified": true,
+        "successful_patches": 1,
+        "strict_single_patch": true,
+        "original_strict_result": true,
+        "original_error": null,
+        "agent_completed": true,
+        "model_requests": 3,
+        "prompt_plus_completion_tokens": 8214,
+        "independent_compiler_exit": 0,
+        "independent_test_exit": 0,
+        "effects": 7,
+        "backend": "native",
+        "accepted": true,
+        "original_report_sha256": "945083dc97fbbb3554efbd18c1f5e6c58d25de4f6d9155e0aac2557057da0167"
+      },
+      {
+        "case": "sum-final-element",
+        "arm": "codemode",
+        "final_source_exact": true,
+        "immutable_inputs_preserved": true,
+        "patch_lineage_verified": true,
+        "successful_patches": 1,
+        "strict_single_patch": true,
+        "original_strict_result": true,
+        "original_error": null,
+        "agent_completed": true,
+        "model_requests": 3,
+        "prompt_plus_completion_tokens": 9109,
+        "independent_compiler_exit": 0,
+        "independent_test_exit": 0,
+        "effects": 7,
+        "backend": "native",
+        "accepted": true,
+        "original_report_sha256": "945083dc97fbbb3554efbd18c1f5e6c58d25de4f6d9155e0aac2557057da0167"
+      },
+      {
+        "case": "sum-final-element",
+        "arm": "individual",
+        "final_source_exact": true,
+        "immutable_inputs_preserved": true,
+        "patch_lineage_verified": true,
+        "successful_patches": 1,
+        "strict_single_patch": true,
+        "original_strict_result": true,
+        "original_error": null,
+        "agent_completed": true,
+        "model_requests": 5,
+        "prompt_plus_completion_tokens": 12500,
+        "independent_compiler_exit": 0,
+        "independent_test_exit": 0,
+        "effects": 4,
+        "backend": "native",
+        "accepted": true,
+        "original_report_sha256": "945083dc97fbbb3554efbd18c1f5e6c58d25de4f6d9155e0aac2557057da0167"
+      }
+    ],
+    "accepted_cases": 8,
+    "strict_single_patch_cases": 7,
+    "successful_patches": 9,
+    "model_requests": 33,
+    "prompt_plus_completion_tokens": 87967
+  },
+  "CPU": {
+    "normal_distinct_passes": {
+      "REMOTE": 73,
+      "NATIVE": 89
+    },
+    "normal_coverage": "Retained distinct passes plus corrected fixture reruns; not a newly claimed single full normal suite run.",
+    "full_Clang_ASan_UBSan_native_composition_baseline_cases": 89,
+    "focused_final_delta_passes": {
+      "REMOTE": 4,
+      "NATIVE": 6,
+      "Clang_ASan_UBSan": 6
+    },
+    "qualification_driver": {
+      "patch_policy_unit_cases": 4,
+      "synthetic_HTTP_normal_cases": 4,
+      "synthetic_HTTP_Clang_ASan_UBSan_cases": 4,
+      "negative_false_completion_and_expired_admission": true,
+      "local_first_synthetic_attempt": "Failed before any HTTP request: inherited large parent instructions exceeded declared context; rerun in isolated /tmp passed.",
+      "model_inference": false
+    },
+    "retained_failures": [
+      "Missing openssl CLI in fixture image",
+      "Host openssl versus image libcrypto mismatch; matched-host wrapper fixed test CLI only",
+      "Missing explicit native Zstd header and HIP compiler configuration",
+      "Native fixture endpoint composition, extension-context CLI path, notices negative fixture and obsolete resource-driver runtime flag"
+    ]
+  },
+  "GPU_windows": [
+    {
+      "state": "FAILED",
+      "source_commit": "e136130b5ef4aaeaf41224ba68a53460b2ee3b9f",
+      "exit_code": 1,
+      "elapsed_seconds": 394.294548742997,
+      "ended_at": "2026-10-26T05:16:40.476556+00:00",
+      "cleanup_failures": [],
+      "model_stat_unchanged": true,
+      "service_restore_required": false,
+      "result_sha256": "3c2cae31b7dbba4f7150f08aedd3f233b88574f9980c9ca6861f339491809df5"
+    },
+    {
+      "state": "FAILED",
+      "source_commit": "20c48f921959e8dd998f96d417883e1590866bbd",
+      "exit_code": 1,
+      "elapsed_seconds": 471.86480863700854,
+      "ended_at": "2026-10-26T05:36:21.294724+00:00",
+      "cleanup_failures": [],
+      "model_stat_unchanged": true,
+      "service_restore_required": false,
+      "result_sha256": "e3e4aa88acc9122f71646f6b92161d671a285896c187581c2ac8fa73456b8235"
+    },
+    {
+      "state": "SCOPED_TESTS_PASSED",
+      "source_commit": "20c48f921959e8dd998f96d417883e1590866bbd",
+      "exit_code": 0,
+      "elapsed_seconds": 528.1414727450174,
+      "ended_at": "2026-10-26T05:50:22.163629+00:00",
+      "cleanup_failures": [],
+      "model_stat_unchanged": true,
+      "service_restore_required": false,
+      "result_sha256": "a8d8e1b35edef5782d0f0c5ea2ba6858bb0fed95cc4501d34002d65086d4d324"
+    }
+  ],
+  "independent_replays": {
+    "http": {
+      "sha256": "102003865e4e73fbc59e15f619f00da1c1c90199a32f92bace4387ddebf0fbb1",
+      "functional_cases": 4,
+      "strict_single_patch_cases": 3,
+      "model_or_effects_rerun": false
+    },
+    "native": {
+      "sha256": "155e6bc393afa9647842533743ef878df5c73f4348f5ef49f1669e17a8346269",
+      "functional_cases": 4,
+      "strict_single_patch_cases": 4,
+      "model_or_effects_rerun": false
+    }
+  },
+  "real_model_tmux_pilots": {
+    "native": true,
+    "http": true,
+    "tmux": "3.2",
+    "TERM": "linux",
+    "scope": "Owned PTY detach, generation continues with no clients, same PID/nonce reattach, owner stop and retirement; no physical VT or last-global-SSH claim."
+  },
+  "external_postflight": {
+    "state": "PASSED",
+    "sha256": "6bd33ad8ad78772fc5ee7e48d1bfc26ba1df38d9fe51ca88756272d481761f36",
+    "owned_GPU_supervisors_absent": true,
+    "canonical_leases_released_inodes_preserved": true,
+    "service_restored": true,
+    "models_stat_unchanged": true,
+    "future_reservation": false
+  },
+  "artifacts": {
+    "remote": {
+      "schema": 1,
+      "product": "lie-agent",
+      "version": "0.1.0-alpha.1",
+      "qualification_sha256": "1a49c2513aa414cc95e5cdf5c68cda54fb7087eda36b6580799ba4e4c99a373b",
+      "artifacts": [
+        {
+          "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-REMOTE-lie-agent-base.tar.gz",
+          "bytes": 287863,
+          "sha256": "da0965916e1551560b88f6c79de2b3534733ede803d67c0050f69914bb72f374"
+        },
+        {
+          "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-REMOTE-lie-agent-codemode.tar.gz",
+          "bytes": 699691,
+          "sha256": "19f406133587a2418585b899e88630b2e64fd459c100ec1401fb7c44fb5462fa"
+        },
+        {
+          "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-REMOTE-lie-agent-extensions.tar.gz",
+          "bytes": 8003,
+          "sha256": "de62919f1f915158b7b753a35b43085813bd749b55c71046a2e24a7acace1125"
+        }
+      ],
+      "binaries": {
+        "bin/lie-agent": "5cdc8738bc99f396520311d005daa03f7f62f239fa9652626b24b1a36e77b6d4",
+        "bin/lie-agent-child": "59f907b54d18b08c56237d542d0032d148a309bb0de67af1ed0209208f266ae7"
+      },
+      "binary_bytes_unchanged": true,
+      "installed_or_published": false
+    },
+    "native": {
+      "schema": 1,
+      "product": "lie-agent",
+      "version": "0.1.0-alpha.1",
+      "qualification_sha256": "4c360ac19877f7e2c8bb8f978df8e6a35d9bfa2b359e80c987c23f6bebb023c9",
+      "artifacts": [
+        {
+          "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-NATIVE-lie-agent-base.tar.gz",
+          "bytes": 13732166,
+          "sha256": "9a8c43b9e80bc90689437484164385a5ef92a81066215a3b129374c0dd78af47"
+        },
+        {
+          "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-NATIVE-lie-agent-codemode.tar.gz",
+          "bytes": 699694,
+          "sha256": "e616afec8b92676d3f4698dc2cc2747bdb8fc2b84f00fd0b7e890775bf567ff2"
+        },
+        {
+          "file": "lie-agent-0.1.0-alpha.1-Linux-x86_64-NATIVE-lie-agent-extensions.tar.gz",
+          "bytes": 8006,
+          "sha256": "885ea266f061b43e9b7e3b9e90dbaedb33de94924c4eeef7536e2c24b5a1ef8f"
+        }
+      ],
+      "binaries": {
+        "bin/lie-agent": "ee263a5ca805c4408de04d66d92a412a7ccb135b6feddcdf9d9dd3d6bd56e43f",
+        "bin/lie-agent-child": "59f907b54d18b08c56237d542d0032d148a309bb0de67af1ed0209208f266ae7"
+      },
+      "binary_bytes_unchanged": true,
+      "installed_or_published": false
+    }
+  },
+  "promoted_consumer": {
+    "state": "PASSED",
+    "sha256": "152155b93bcbe74b9086212e74dc80114941ba4baa96832fae8cc3f72448dab0",
+    "checks": "Both exact variant archive sets: ELF hashes, metadata, qualification record, notices, ldd, CodeMode relocation; native HTTP refusal; REMOTE complete synthetic HTTP/tool/plugin/CodeMode/tmux archive consumer.",
+    "retained_fixture_failures": [
+      "First native refusal check omitted --prompt",
+      "Second expected exit1 instead of documented CLI validation exit2"
+    ],
+    "owned_container_removed": true,
+    "devices": false
+  },
+  "local_reproduction": {
+    "compressor_runtime": "1.3",
+    "compressor_provenance": "target-compressor/PROVENANCE.json",
+    "state": "PASSED",
+    "runtime_source_commit": "20c48f921959e8dd998f96d417883e1590866bbd",
+    "model_or_build_rerun": false,
+    "variants": {
+      "remote": {
+        "archives": 3,
+        "byte_identical": true,
+        "binaries": {
+          "bin/lie-agent": "5cdc8738bc99f396520311d005daa03f7f62f239fa9652626b24b1a36e77b6d4",
+          "bin/lie-agent-child": "59f907b54d18b08c56237d542d0032d148a309bb0de67af1ed0209208f266ae7"
+        },
+        "qualification_sha256": "1a49c2513aa414cc95e5cdf5c68cda54fb7087eda36b6580799ba4e4c99a373b"
+      },
+      "native": {
+        "archives": 3,
+        "byte_identical": true,
+        "binaries": {
+          "bin/lie-agent": "ee263a5ca805c4408de04d66d92a412a7ccb135b6feddcdf9d9dd3d6bd56e43f",
+          "bin/lie-agent-child": "59f907b54d18b08c56237d542d0032d148a309bb0de67af1ed0209208f266ae7"
+        },
+        "qualification_sha256": "4c360ac19877f7e2c8bb8f978df8e6a35d9bfa2b359e80c987c23f6bebb023c9"
+      }
+    },
+    "exit_code": 0,
+    "archives": 6,
+    "retained_initial_failure": "Uncompressed tar bytes matched; host zlib-ng gzip differed. Repeating offline with the target zlib1.3 library yields all six archives byte for byte; no runtime binary or qualified artifact was altered.",
+    "compressor_sha256": "9b64150b28505a33d6bc3ecf709c279f6de97a1c184dbda65d06ee4537f6d286"
+  },
+  "private_delivery": {
+    "state": "PREPARED_NOT_INSTALLED",
+    "files": 463,
+    "regular_bytes": 189816572,
+    "review_sha256": "4c761b1c734ac437e622f2dbc47ed2bc41a09db06509a5f8678875cf87a11c47",
+    "prefix": "/home/pop/.local/opt/lie-agent/0.1.0-alpha.1-build-backend",
+    "read_only_apply_check": "READY_NOT_APPLIED",
+    "GPU_model_start_on_install": false,
+    "service_mutation": false,
+    "publication": false
+  },
+  "retained_gates": "Unchanged G03 recovery, G04 actual upstream MCP, G05 finite resources/ENOSPC and G06 physical mDNS acceptance retain their bounded historical scope from agent-alpha1-integration-audit-2026-10-25.json. New artifacts have their own CPU, model, tmux and package acceptance above.",
+  "roadmap": {
+    "LA11": "Controlled target qualification complete",
+    "LA12": "Private artifacts/consumer complete; operational installation awaiting its own authorized transition",
+    "LA13": "Separate feature/agent-remote-control@8cfcb3e0a: read-only C17 HTTP/2/protobuf-c capability probe;31 normal and31 Clang ASan/UBSan cases; excluded from alpha",
+    "LA14-LA16": "Not implemented by this acceptance"
+  },
+  "limits": [
+    "No public source push, package publication or tag authorized by this audit",
+    "Native archive requires the pinned image dependencies; unmodified Pop!_OS host lacks ICU77",
+    "Two C17 fixtures, one model/profile/target; no broad coding ranking or general speed gain",
+    "Observed process/stream timing is not isolated model compute or transport timing",
+    "No physical VT, last-global-SSH logout, media power-loss or published-version downgrade qualification",
+    "Exact token preflight and real-model compaction quality remain unqualified",
+    "No automatic cross-build session migration or deterministic numerical checkpoint resume"
+  ],
+  "raw_evidence": "Ignored local evidence/agent-variants-20261026/; original unsuccessful results and exits preserved.",
+  "documentation_checks": {
+    "local_links": {
+      "new_errors": 0,
+      "HTML_files": 14,
+      "HTML_references": 426,
+      "baseline_missing_private_evidence_links_preserved": true
+    },
+    "browser": {
+      "pages": [
+        "index.html",
+        "lie-agent.html"
+      ],
+      "widths": [
+        390,
+        768,
+        1440
+      ],
+      "passed": true,
+      "clipped_code_scrollers_are_not_root_overflow": true
+    }
+  }
+}

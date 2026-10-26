@@ -296,7 +296,28 @@ def tokens(usage):
     return result
 
 
-def journal(state, item, compiler, arm):
+def patch_sequence(patches, item, policy):
+    """Check observed patch lineage; final policy counts corrections as cost."""
+    if policy not in ('single', 'final') or not patches or (policy == 'single' and len(patches) != 1):
+        raise ValueError('Expected exactly one successful patch' if policy == 'single' else 'Missing successful patch')
+    current = item['source']
+    for patch in patches:
+        args, result = patch['intent']['arguments'], patch['result']
+        old, new = args.get('old_text'), args.get('new_text')
+        if (args.get('path') != item['target'] or not isinstance(old, str) or not old or
+            not isinstance(new, str) or current.count(old) != 1 or
+            args.get('expected_sha256') != sha(current.encode())):
+            raise ValueError('Patch does not continue the observed source lineage')
+        current = current.replace(old, new, 1)
+        if (result.get('sha256') != sha(current.encode()) or
+            result.get('bytes') != len(current.encode())):
+            raise ValueError('Patch metadata differs from the reconstructed UTF-8 file')
+    if current != item['expected']:
+        raise ValueError('Final patch sequence differs from the expected source')
+    return len(patches)
+
+
+def journal(state, item, compiler, arm, patch_policy='single'):
     paths = list((state/'sessions').glob('*/journal.sqlite'))
     if len(paths) != 1:
         raise ValueError('Expected one isolated session journal')
@@ -328,16 +349,14 @@ def journal(state, item, compiler, arm):
     if not any(v['result'].get('content') == item['source'] and
                v['result'].get('sha256') == sha(item['source'].encode()) for v in reads):
         raise ValueError('No successful read of the original source')
-    if len(patches) != 1 or patches[0]['result'].get('sha256') != sha(item['expected'].encode()):
-        raise ValueError('Expected exactly one successful patch')
-    if patches[0]['intent']['arguments']['expected_sha256'] != sha(item['source'].encode()):
-        raise ValueError('Patch did not use the original SHA256 precondition')
+    count = patch_sequence(patches, item, patch_policy)
     if [v['intent']['arguments']['argv'] for v in commands] != [
             compile_argv(compiler, item), ['./fixture-check']]:
         raise ValueError('Expected separate compiler and test commands, once each')
     if any(v['result'].get('exit_code') != 0 for v in commands):
         raise ValueError('Agent compiler or test command failed')
     return {'path': str(paths[0]), 'effects': rows, 'edges': edges,
+            'patch_policy': patch_policy, 'successful_patches': count,
             'nested_journal_timeline': timeline}
 
 
@@ -369,7 +388,8 @@ def run_suite(args, classification, admit):
                           'max_tokens': args.max_tokens, 'max_turns': 8},
               'compiler': args.compiler, 'cases': [], 'oracle_checks': [],
               'planned_cases': len(items)*2*args.trials,
-              'passed': False, 'automatic_retries': 0, 'full_G09_matrix_complete': False}
+              'passed': False, 'automatic_retries': 0, 'full_G09_matrix_complete': False,
+              'patch_policy': getattr(args, 'patch_policy', 'single')}
     save(output/'report.json', report)
     # Select the comparison strategy in C while preserving the caller's profile.
     selected_profile = output/'codemode-root-only.json'
@@ -450,7 +470,8 @@ def run_suite(args, classification, admit):
                             raise ValueError('Source differs from the expected patch')
                         if (project/'check.c').read_text() != item['test'] or (project/'AGENTS.md').read_text() != guidance:
                             raise ValueError('An immutable fixture input changed')
-                        row['journal'] = journal(state, item, args.compiler, arm)
+                        row['journal'] = journal(state, item, args.compiler, arm, report['patch_policy'])
+                        row['successful_patches'] = row['journal']['successful_patches']
                         row['independent_check'] = oracle(project, item, args.compiler)
                         if row['independent_check'].get('test_exit') != 0:
                             raise ValueError('Independent patched-source test failed')
@@ -470,6 +491,7 @@ def run_suite(args, classification, admit):
             report['arms'][arm] = {
                 'attempted': len(selected), 'passed': sum(v['passed'] for v in selected),
                 'model_requests': sum(v['finished'][-1]['model_requests'] for v in selected),
+                'successful_patches': sum(v['successful_patches'] for v in selected),
                 'prompt_plus_completion_tokens': (
                     sum(v['tokens']['prompt_plus_completion'] for v in selected)
                     if all(v['tokens']['prompt_plus_completion'] is not None for v in selected) else None),
@@ -493,6 +515,8 @@ def main():
     for name in ('agent', 'model', 'codemode-profile', 'output', 'coordinator-result'):
         p.add_argument('--'+name, required=True)
     p.add_argument('--backend', required=True, choices=('http', 'native'))
+    p.add_argument('--patch-policy', choices=('single', 'final'), default='single',
+                   help='final accepts verified corrective patches and records their cost; single retains the historical oracle')
     p.add_argument('--endpoint')
     p.add_argument('--model-path')
     p.add_argument('--cases', default=str(CASES))

@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## October26 — lie-agent documentation organized after the alpha merge
+## October 26 — compile-time variants complete controlled model acceptance
+
+The two binaries frozen at `20c48f921` complete eight original-weight C17 cases
+on the .161 target. The owner-approved criterion checks final source, compiler
+and test correctness and records cost:9 successful patches,33 model requests,
+87,967 prompt/completion tokens. Seven cases also satisfy the original
+single-patch criterion; the HTTP two-patch result and the earlier metadata-counting
+timeout remain intact. Independent replay checks patch/hash lineage, immutable
+inputs, journals, run completion and compiler/test results without rerunning a model.
+Both actual-model tmux TERM=linux pilots pass detach, continuation and reattach.
+All owned GPU phases are retired, canonical leases released and the user
+`llama-router.service` restored. Physical VT and last-global-SSH logout remain excluded.
+
+Target CPU coverage consists of73 distinct REMOTE and89 distinct NATIVE passes
+across retained runs plus fixture corrections, a complete89-case Clang ASan/UBSan
+native-composition baseline, and focused final tool-guidance/UTF-8 checks4/6/6.
+These counts are not additive or a newly claimed single full normal-suite run.
+Six variant archives are assembled from the exact tested ELF files and pass
+final consumers. Offline reassembly with the target zlib1.3 matches all six
+archives byte for byte; the initial host zlib-ng difference is retained.
+Private delivery is prepared and read-only checked:463 files,
+189,816,572 bytes. Operational installation remains unapplied. The
+[variant audit](development/validation/agent-variants-target-2026-10-26.json)
+records the exact identities, costs, failures and qualification boundaries.
+
+LA13 has resumed separately in `feature/agent-remote-control`: a C17 libcurl
+HTTP/2/protobuf-c read-only capability probe passes31 normal and31 Clang
+ASan/UBSan cases. It is not linked or packaged into the alpha. TLS/authentication,
+reactor lifetime and mutating session/cancellation contracts remain before integration.
 
 ## October 26 — compile-time lie-agent inference backend
 
@@ -20,6 +48,8 @@ normal and ASan/UBSan CPU matrices pass:40 REMOTE tests and48 tests in the
 NATIVE composition, with focused checks after final edits. The [audit](development/validation/agent-build-backend-2026-10-26.json) records limits and retained failures. Raw results are retained under local
 `evidence/agent-build-backend-20261026/`. No new GPU or model run is claimed.
 
+
+## October 26 — lie-agent documentation organized after the alpha merge
 
 The owner-authorized merge `05f380c9f977be71f487d98fd023518c4b183b38`
 integrates the first alpha into develop. Its tree is exactly the reviewed

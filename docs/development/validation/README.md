@@ -3,12 +3,24 @@
 
 ## Current source validation
 
-The [build-backend audit](agent-build-backend-2026-10-26.json) covers the new
-compile-time REMOTE/NATIVE variants:40 REMOTE and48 native-composition CPU tests,
-normally and with ASan/UBSan, plus final focused checks. Actual binary symbols
-verify adapter separation even when REMOTE is configured beside core targets.
-These tests use synthetic executors/HTTP peers and establish no new GPU or
-original-model acceptance. New variant archives require target requalification.
+The [variant target audit](agent-variants-target-2026-10-26.json) identifies the
+current two compiled artifacts and controlled acceptance:8 final-source successes,
+7 retained strict single-patch successes,9 successful patches,33 requests and
+87,967 observed prompt/completion tokens. The owner approved final correctness
+and cost; the original HTTP strict failure remains unchanged. Independent replay
+verifies actual source, journal/hash lineage, compiler/tests and completed runs.
+Both real-model tmux detach/continue/reattach pilots pass. All owned GPU phases
+are retired, canonical leases released and the user service restored.
+
+The same audit distinguishes73/89 distinct target normal passes across retained
+runs/corrections, a full89-case Clang ASan/UBSan baseline and focused final4/6/6
+checks. Six promoted variant archives pass exact-archive CPU consumers. Private
+delivery is prepared and checked; operational installation is not yet applied.
+
+The [build-backend audit](agent-build-backend-2026-10-26.json) retains the earlier
+40 REMOTE and48 native-composition normal/sanitizer CPU tests, final focused
+checks and actual symbol separation. It makes no original-model claim of its own;
+the new target audit above supplies that acceptance for the exact current ELFs.
 
 ## Previous alpha acceptance
 
@@ -21,8 +33,10 @@ merged tree matches the reviewed composition exactly.
 
 Use the [support matrix](../../guides/LIE-AGENT-ALPHA1.md) for present status
 and the [implementation plan](../SYNAPSE-LIE-AGENT-PLAN.md) for remaining work.
-LA12 has a passed isolated pilot; distribution and operational installation
-remain pending. LA13–LA16 are later work.
+LA12 has passed current isolated pilots and final archive consumers; operational
+installation and public distribution remain distinct pending transitions. LA13
+has started as an isolated31-case C17 transport probe in
+`feature/agent-remote-control`; it is excluded from alpha. LA14–LA16 remain later work.
 
 ## Historical records
 
@@ -36,7 +50,7 @@ remain pending. LA13–LA16 are later work.
 | Finite resources | [Resource qualification](agent-resource-qualification-audit-2026-10-25.json) | Bounded CPU campaign, not indefinite production endurance. |
 | Installation | [Package](agent-package-audit-2026-10-25.json), [updated components](agent-resource-package-audit-2026-10-25.json) | Historical isolated consumers, no published-version downgrade guarantee. |
 | Target progression | [CPU](agent-target161-current-cpu-audit-2026-10-25.json), [native build](agent-target161-native-build-audit-2026-10-25.json), [source18](agent-target161-source18-acceptance-audit-2026-10-25.json) | Each source/configuration retains its own failures and successful scope. |
-| Task measurement | [Driver](agent-usefulness-driver-audit-2026-10-25.json) | Defines strict effect/patch/test oracles and timing boundaries. |
+| Task measurement | [Driver](agent-usefulness-driver-audit-2026-10-25.json) | Historical single-patch oracle and timing boundaries; the variant audit records the approved final-source/cost criterion. |
 
 Raw local command receipts and failed trials remain under ignored `evidence/`.
 Do not add overlapping case counts or treat old snapshots as reruns on current

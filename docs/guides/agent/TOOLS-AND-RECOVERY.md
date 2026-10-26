@@ -38,7 +38,11 @@ SHA256 returned by a read, one exact match and an atomic replacement; creation
 requires an absent destination. Other managed writers serialize through the
 workspace latch. The content precondition is rechecked before publication;
 unrelated editors do not participate in that cooperative locking protocol.
-Binary command output uses base64 with an explicit encoding field.
+A successful patch preserves all bytes outside the literal replacement. Its
+`sha256` and `bytes` fields are computed by C from the resulting UTF-8 file,
+including line endings. Use these observed metadata directly; displayed
+character counts can differ from file bytes. Binary command output uses base64
+with an explicit encoding field.
 
 ## Large tool results and artifacts
 

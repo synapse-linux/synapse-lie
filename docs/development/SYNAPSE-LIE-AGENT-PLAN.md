@@ -4,29 +4,35 @@
 Scelta confermata il 26 ottobre: `REMOTE` e `NATIVE` sono composizioni separate,
 selezionate da `LIE_AGENT_BACKEND` in CMake. La tabella C con puntatori a funzione
 rimane comune; non esiste un selettore del backend a esecuzione. Endpoint e
-modello restano parametri della rispettiva build. Gli artefatti qualificati prima
-di questa correzione sono storici e richiedono nuova accettazione sul target.
+modello restano parametri della rispettiva build. Le due varianti hanno completato la nuova accettazione controllata sulla .161;
+gli artefatti precedenti restano storici.
 
 ## Stato corrente — 26 ottobre 2026
 
-La prima alpha è integrata in `develop` con il merge autorizzato
-`05f380c9f977be71f487d98fd023518c4b183b38`. L'albero risultante
-`fecd94e9d27ff0ca09f1939b902d27da68ae7a80` coincide con la composizione
-revisionata: rispetto al runtime source8 qualificato cambia soltanto la
-documentazione finale di accettazione. Il primo riordino successivo è documentale. La nuova separazione delle build modifica invece il runtime e richiede nuova accettazione degli artefatti.
+La prima alpha è integrata in `develop` con `05f380c9f`; la separazione delle
+composizioni è integrata localmente con `db973d0ad`. Il candidato successivo
+`20c48f921` corregge le fixture dei due prodotti e chiarisce il significato dei
+metadati delle patch. Prompt dei compiti, limiti e provider numerico restano invariati. Il proprietario
+ha approvato il criterio «Valuta correttezza finale e costo»: otto risultati
+finali corretti, compilazione e test riusciti; nove patch, 33 richieste e
+87.967 token osservati. Sette casi soddisfano anche il precedente vincolo della
+patch unica. Il suo fallimento HTTP rimane conservato, senza nuove esecuzioni
+del modello. L'audit del 25 ottobre conserva il candidato precedente.
 
 | Fasi | Stato verificato |
 | --- | --- |
 | LA01–LA10 | Implementate nel perimetro della prima alpha. |
-| LA11 | Qualificata nel perimetro di piattaforma, modello e durata dichiarato. |
-| LA12 | Pilot privato superato; distribuzione e installazione destinata all'uso da completare. |
-| LA13–LA16 | Sviluppi successivi, esclusi dalla prima alpha. |
+| LA11 | Nuove varianti qualificate sulla .161: otto compiti con risultato finale corretto, costo osservato e due pilot tmux con modello reale. |
+| LA12 | Sei nuovi archivi assemblati e consumer finali passati; consegna privata preparata e verificata, non attivata. Installazione operativa e pubblicazione restano transizioni distinte. |
+| LA13 | Avviata in `feature/agent-remote-control`: prova C17 unary HTTP/2/Protobuf con 31 casi normali e ASan/UBSan; esclusa dai pacchetti alpha. |
+| LA14–LA16 | Sviluppi successivi, esclusi dalla prima alpha. |
 
-L'[audit di integrazione](validation/agent-alpha1-integration-audit-2026-10-25.json)
-conserva G01–G09, identità degli artefatti e provenienza delle prove. Gli otto
-casi original-weight completati sono due fixture C17, tool singoli/CodeMode,
-diretto/HTTP. I pacchetti passano i consumer e sono riprodotti byte per byte.
-Non ne deriva una valutazione generale della qualità di coding o della velocità.
+Il nuovo [audit delle varianti](validation/agent-variants-target-2026-10-26.json)
+identifica binari, sei archivi, risultati e costi correnti. L'[audit di integrazione
+precedente](validation/agent-alpha1-integration-audit-2026-10-25.json) conserva
+G01–G09 e gli artefatti storici. I compiti sono due fixture C17, tool
+singoli/CodeMode, diretto/HTTP: non una valutazione generale della qualità di
+coding o della velocità.
 
 La [matrice di supporto](../guides/LIE-AGENT-ALPHA1.md) definisce la combinazione
 Linux x86_64/gfx1150/immagine/modello qualificata. L'host Pop!_OS senza ICU77
@@ -40,6 +46,38 @@ il relativo stato non sostituisce questa sezione. Le evidenze originali non
 vengono riscritte. Pubblicazione dei pacchetti e installazione operativa sono
 transizioni distinte dall'integrazione del sorgente.
 
+## Ripresa operativa del 26 ottobre
+
+La separazione dei backend è integrata nel develop locale con `db973d0ad`.
+La composizione iniziale di riqualifica parte da questo commit; non si trasferiscono
+automaticamente le prove del precedente candidato a questi binari.
+
+1. Completato: due varianti e tre componenti per variante nell'immagine fissata,
+   conservando il provider numerico e le dipendenze esterne.
+2. Completato: copertura CPU distinta sul target di 73 casi REMOTE e 89 NATIVE,
+   baseline completa Clang ASan/UBSan di 89 casi e verifiche mirate sul delta finale.
+   Sono conservati anche i fallimenti delle fixture e dei tentativi precedenti.
+3. Completato: otto compiti C17 con pesi originali e due pilot tmux con distacco,
+   prosecuzione e riaggancio allo stesso processo. Le finestre GPU sono chiuse,
+   le lease libere e `llama-router.service` ripristinato.
+4. Consumer dei sei archivi finali passati; consegna privata concreta preparata
+   e verificata senza attivazione. Riproduzione locale verificata separatamente
+   nell'audit. L'installazione operativa richiede la propria
+   transizione autorizzata; nessun tag o pacchetto pubblico è stato pubblicato.
+5. Ripreso LA13: prototipo C17 unary HTTP/2/Protobuf, escluso dall'alpha, con
+   identità/epoca verificate e 31 casi normali e Clang ASan/UBSan. Restano TLS,
+   autenticazione, vita nel reactor, operazioni/sessioni, cancellazione e
+   retirement prima dell'integrazione nel prodotto. LA14 dipende anche dallo SDK
+   mDNS indipendente.
+
+La prima finestra del nuovo candidato conserva un timeout dopo patch e test
+riusciti: il modello ricontava i byte della patch. Il contratto del tool ora
+chiarisce che dimensione UTF-8 e SHA256 restituiti sono misure del core C.
+Sul candidato finale non si è aumentato il limite di 180 secondi per compito.
+La seconda finestra conserva la correzione HTTP in due patch; la terza completa
+NATIVE e i pilot senza ripetere il compito HTTP. Il nuovo criterio approvato
+valida i risultati salvati e registra il costo; non riscrive i report originali.
+
 ## Risultato atteso della prima versione
 
 Un utente avvia lie-agent in un repository e vede le sessioni del progetto, con stato del lavoro e terminali collegati. Può ricollegarsi oppure creare una sessione con la variante compilata: REMOTE usa un server configurato o scoperto sulla LAN; NATIVE usa il motore LIE incorporato. L'agente legge le istruzioni del progetto, cerca i sorgenti pertinenti, modifica una funzione, esegue i test consentiti e presenta diff ed esiti. Può richiamare un plugin TypeScript o un server MCP attraverso lo stesso registro dei tool. La chiusura della shell lascia proseguire il processo nella sessione tmux; un crash durante un effetto lascia un'incertezza esplicita nel journal.
@@ -48,8 +86,8 @@ La CLI deve funzionare anche nella console TTY Linux senza desktop. Testo, diff,
 
 | Area | Inclusa in 0.1.0-alpha.1 | Confine iniziale |
 | --- | --- | --- |
-| Interfaccia | CLI interattiva, comando singolo, JSONL, scelta backend, gestione sessioni e configurazione | Un utente locale; Linux; nessun desktop necessario. |
-| Inferenza | Adapter HTTP e adapter LIE nello stesso processo, sulla stessa tabella di operazioni C | HTTP iniziale tramite Chat Completions con streaming; capacità certificate per coppia provider e modello. |
+| Interfaccia | CLI interattiva, comando singolo, JSONL, identità della variante compilata, sessioni e configurazione | Un utente locale; Linux; nessun desktop necessario. |
+| Inferenza | Due composizioni separate, REMOTE e NATIVE, sulla stessa tabella di operazioni C | HTTP iniziale tramite Chat Completions con streaming; capacità certificate per coppia provider e modello. |
 | Tool | Lettura, elenco e ricerca file, applicazione di patch con precondizioni, comandi con output limitato, diff e stato Git | Comandi non interattivi; solo processi figli posseduti; pubblicazione Git separata dalle modifiche locali. |
 | Contesto | Istruzioni del progetto, contributi dei plugin, budget e compattazione recuperabile | Originali conservati; il conteggio dei token distingue valore esatto e stima. |
 | Sessioni | tmux, selettore per progetto, stato del lavoro e dei terminali, journal durevole, artefatti e cronologia | Il distacco conserva il processo; dopo la sua terminazione si recupera il dialogo, senza garantire continuità esatta di KV, sampler o script. |
@@ -155,7 +193,7 @@ Il validator degli argomenti deve avere un dialetto JSON Schema e limiti documen
 
 ### Journal e recupero
 
-La proposta usa un journal strutturato transazionale, con SQLite come candidato C da qualificare, e artefatti esterni referenziati per contenuto. Ogni sessione ha il proprio database e un solo writer, protetto da lock contro avvii o resume concorrenti. Un piccolo indice di progetto aggiorna transazionalmente le associazioni fra workspace, sessione e istanza tmux; si riconcilia con journal e processi dopo un'interruzione. I dati risiedono nello storage privato dell'utente, fuori dai file versionati del progetto. Il journal mantiene la fonte durevole della storia, distinta dallo scrollback del terminale. Persistenza e migrazioni non bloccano il loop numerico; formato, durabilità e coordinamento tra sessioni si chiudono in LA02.
+La proposta usa un journal strutturato transazionale SQLite, e artefatti esterni referenziati per contenuto. Ogni sessione ha il proprio database e un solo writer, protetto da lock contro avvii o resume concorrenti. Un piccolo indice di progetto aggiorna transazionalmente le associazioni fra workspace, sessione e istanza tmux; si riconcilia con journal e processi dopo un'interruzione. I dati risiedono nello storage privato dell'utente, fuori dai file versionati del progetto. Il journal mantiene la fonte durevole della storia, distinta dallo scrollback del terminale. Persistenza e migrazioni non bloccano il loop numerico; formato, durabilità e coordinamento tra sessioni si chiudono in LA02.
 
 Le registrazioni distinguono intenzione, autorizzazione, dispatch, esito osservato, risultato durevole e consumo nel dialogo. L'intenzione di un effetto deve essere durevole prima del dispatch. Un crash fra dispatch e risultato può lasciare `outcome_unknown`: il recupero verifica l'effetto o richiede una scelta, senza eseguirlo nuovamente per semplice assenza del risultato.
 
@@ -236,7 +274,7 @@ LA07 e LA08 possono essere sviluppate indipendentemente quando il registro e il 
 
 Le dipendenze di implementazione si chiudono con i contratti e le fixture pertinenti. Le prove su modelli reali e LAN sono gate obbligatori di LA11: possono essere anticipate quando il target è disponibile, senza arrestare lo sviluppo delle altre fixture durante l'attesa.
 
-Il primo incremento da implementare è **LA01–LA04**: CLI C con avvio dentro tmux e attach/detach, journal, un tool di lettura, una patch controllata, un comando e adapter HTTP. È una prova completa del ciclo su cui costruire il resto. Il rilascio 0.1.0-alpha.1 richiede anche il selettore completo, il modo diretto, le estensioni e i gate di LA11; il primo incremento non viene presentato come prodotto già completo.
+Il primo incremento completato, **LA01–LA04**, comprende CLI C con avvio dentro tmux e attach/detach, journal, un tool di lettura, una patch controllata, un comando e adapter HTTP. È una prova completa del ciclo su cui costruire il resto. Il rilascio 0.1.0-alpha.1 richiede anche il selettore completo, il modo diretto, le estensioni e i gate di LA11; il primo incremento non viene presentato come prodotto già completo.
 
 ## Gate della prima distribuzione
 
@@ -275,9 +313,9 @@ Una versione successiva affronta rami di sessione con riuso numerico, scheduling
 | Decisione | Raccomandazione | Fase che la chiude |
 | --- | --- | --- |
 | Versione e profili della prima distribuzione | 0.1.0-alpha.1, singolo utente Linux, diretto e HTTP | LA01 |
-| Sessioni persistenti, requisito confermato | tmux nella prima alpha, selettore per worktree/cartella, journal per sessione; versione e dettagli del launcher da qualificare | LA01–LA03, completamento LA06, gate G07 |
+| Sessioni persistenti, requisito confermato | tmux nella prima alpha, selettore per worktree/cartella, journal per sessione; tmux3.2 e pilot TERM=linux qualificati | LA01–LA03, completamento LA06, gate G07 |
 | Node e codemode | Runtime Node compatibile, pacchetto autonomo con revisione e lockfile fissati | LA01, conferma lifecycle in LA09 |
-| Journal e validazione degli schemi | Writer C transazionale, SQLite candidato; validator con dialetto dichiarato | LA02 |
+| Journal e validazione degli schemi | Writer C transazionale SQLite; validator con dialetto dichiarato | LA02 |
 | Profili MCP | 2025-11-25 e 2026-07-28, stdio e Streamable HTTP, credenziali configurate | LA01 per il perimetro, LA08 per l'interoperabilità |
 | Integrazione mDNS | Riutilizzare il branch publisher; browse finito nella alpha | LA10 |
 | Quote e supporto delle piattaforme | Valori iniziali sopra; pubblicare solo combinazioni verificate | LA11 |
