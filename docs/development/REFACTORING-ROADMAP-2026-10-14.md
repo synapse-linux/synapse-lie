@@ -1599,9 +1599,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             records/25 rejecting controls and known bitwise oracles. No GPU
             counter/graph execution or actual model overlap is yet verified.
             [Prepared fixture](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-QUALIFIER-PREPARATION.md).
-          - [ ] Freeze/reject-test the complete exit/graph/loaded-image/archive
-            run reviewer, qualify its actual GPU execution and unchanged CPU
-            replay, then connect and run the explicit original-model hook.
+          - [x] R425 prepares the complete exit/graph/loaded-image/archive
+            reviewer. Both focused CPU CTests pass: three archive toy records/
+            25 rejecting controls and35 CPU-generated run records/58 rejecting
+            controls, all7,798 counters and raw mask bytes retained. This is
+            method qualification only; no device run or original-model overlap.
+            [Run-review preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-RUN-REVIEW-PREPARATION.md).
+          - [ ] After R421 closure/decision, freeze and execute the counter's
+            actual GPU qualification and unchanged CPU replay, then connect
+            and run the explicit original-model hook. Keep diagnostic timings
+            separate from throughput and preserve all original arithmetic.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

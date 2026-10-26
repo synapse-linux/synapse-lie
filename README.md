@@ -100,6 +100,11 @@ CPU/sanitizer modes pass; GPU qualification and a model hook remain pending.
 The [R424 full-counter fixture preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-QUALIFIER-PREPARATION.md)
 adds a compiled complete-array/graph fixture and an independent bitset oracle.
 CPU rejecting checks pass; actual GPU execution and model overlap remain open.
+The [R425 complete-run reviewer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-RUN-REVIEW-PREPARATION.md)
+binds the frozen executable/image, command exit, graph arguments, full arrays
+and resource closure. Both CPU CTests pass, including 58 rejecting run controls.
+These are method checks; device qualification and original-model overlap remain
+pending, with no new GPU window or selected-default change.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.

@@ -1,0 +1,14 @@
+{
+  "actual_cached_diff_check_exit_code": 2,
+  "source_failure": false,
+  "raw_artifact": "CTest.log",
+  "native_CTest_trailing_whitespace_lines": [
+    14,
+    26
+  ],
+  "raw_bytes_changed": false,
+  "raw_sha256": "3700d9252b9e1a24418b1c5f70a2bc6ea5c131d7e12b1ec43fbc2d64cfc8342e",
+  "lossless_committed_storage": "CTest.log.gz",
+  "lossless_committed_storage_sha256": "b405d32e67468d0281c2c886c757495b94b1d62193df7ed8b6ac8e7313069a63",
+  "decision": "Retain exact native log locally and in lossless gzip; omit only the raw text from Git index."
+}

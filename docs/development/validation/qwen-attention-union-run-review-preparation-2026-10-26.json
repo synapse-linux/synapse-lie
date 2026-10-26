@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.attention-union-run-review-preparation.v1",
+  "passed": true,
+  "scope": "CPU-generated synthetic protocol and archive review only; no actual GPU execution or original-model overlap",
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_GPU_launch_proven": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "focused_CTests": 2,
+  "archive_toy_records": 3,
+  "archive_rejecting_controls": 25,
+  "run_CPU_generated_records": 35,
+  "run_rejecting_controls": 58,
+  "complete_counts_checked": 7798,
+  "CPU_generated_archive_bytes": 72059804,
+  "local_CPU_peak_C": 94.5,
+  "local_CPU_limit_C": 98,
+  "evidence_directory": "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation",
+  "source_sha256": {
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/test-attention-mask-union-run-review.py": "3212f21802024798b12ae9522c1e91119850fd63afe9f73b4f9b91260ef5e62f"
+  },
+  "artifact_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/preparation.json": "b2c25970def68ac01768c4b0e6356b4670d557913129188eca89cea5ac945d1e",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/commands.json": "af92b8cce8c1e0c3f175ded5fe26a6bd8730c9ac376eac6d7a3a1225e88a581a",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/configure.log": "22ccbf714a2870ab5429d3d5426f0bf10ac601b01a8df3d3fd5c1892d4700b48",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CTest.log": "3700d9252b9e1a24418b1c5f70a2bc6ea5c131d7e12b1ec43fbc2d64cfc8342e",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CPU-thermal/plan.json": "e02fa64c75699606dc4599e58e1cf5a325f248dab31cb68c1aafa80e466d4a30",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CPU-thermal/result.json": "4014c4cb7c62c23ae3d9307e4360fff25085a3d19c09b188172458c1d39935c1",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CPU-thermal/temperatures.jsonl": "11ce81cb876e4eeaf8a031f00a9d468f0d7e4977213a2247a626c2872a1e335f",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CPU-thermal/command.log": "85dc96b675c58dc56590a397dec6226c85de58742d59e6c70147cb37bb8f9b66",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CMakeLists.txt": "4461dc6920e541acbc3b89dc72603b0439dd54c0abdbcc1b81af1dd30d3b1596",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/prepare.py": "f9d1f163a8d6abc036ca8ca64afd35a3bf90085690a490f15ac963782d9473d7",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CTest.log.gz": "b405d32e67468d0281c2c886c757495b94b1d62193df7ed8b6ac8e7313069a63",
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/publication-index-check.json": "7fa77d64ac87be3ac49cd2c68fffc5b5944a9c1f98d0ac36ec1b6c6f0358d94c"
+  },
+  "current_R423_R424_sources_and_binary_unchanged": true,
+  "frozen_R421_scope_sources_unchanged": 21,
+  "frozen_R421_model_sources_unchanged": 77,
+  "model_hook_implemented": false,
+  "remaining": [
+    "Actual counter GPU qualification after R421 closure/delivery decision.",
+    "Complete unchanged CPU replay of actual device exit/graph/module/arrays.",
+    "Explicit original-model mask hook and measured real overlap."
+  ],
+  "raw_artifact_storage": {
+    "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CTest.log": {
+      "codec": "gzip",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CTest.log.gz",
+      "raw_bytes_unchanged": true
+    }
+  }
+}

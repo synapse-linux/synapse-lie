@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R425 completes the independent mask-counter run reviewer
+
+The private reviewer now checks the external plan SHA, every staged executable
+and source pin, actual command/exit/timeout receipt, all 37 ordered stdout events,
+all 35 complete archive records and 7,798 counters, mask immutability and guards.
+It checks the graph symbol, one node/no edges, exact wave32 geometry, three
+captured arguments, complete by-value plan and non-overlapping buffer ranges.
+The HSA-loaded storage must match the exact 44,088-byte R423 image prefix;
+resource/archive/image failure cannot be reported as a successful run.
+
+Two GPU-masked CPU CTests pass: the existing three-record archive test/25
+rejecting controls and the new full 35-record CPU-generated protocol/58
+rejecting controls. Its 72,059,804-byte archive is synthetic CPU data, not device
+evidence. Both actual command exits are 0; local CPU peaks 94.500 C under 98 C.
+All R423/R424 sources/binary and all 21+77 frozen R421 sources remain exact.
+
+This closes the reviewer preparation only. No GPU counter invocation, model
+hook, measured model overlap, timing claim, normal-default change or new GPU
+admission follows. R421 continues in its original window. Actual counter GPU
+qualification/unchanged replay, then explicit original-model instrumentation
+remain open. MTP stays paused and 2300 PP/37 AR remain targets.
+[Review contract and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-RUN-REVIEW-PREPARATION.md).
+
 ## 2026-10-26 — R424 compiles the complete counter fixture and independent archive oracle
 
 The private qualifier links the exact R423 counter object/image. Its source

@@ -1,0 +1,23 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CTest",
+      "-DLIE_SOURCE_ROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r425-attention-union-run-review-preparation/CTest",
+      "--output-on-failure",
+      "--verbose"
+    ],
+    "actual_exit_code": 0
+  }
+]
