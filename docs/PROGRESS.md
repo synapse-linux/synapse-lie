@@ -1,4 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R392 BN128 improves original-model prefill at every tested depth
+
+The four-arm comparison finishes all 39 model processes: three diagnostic
+traces, four declared warmups and two Williams squares of 32 measured walks.
+All 147 frontiers, original physical inputs and complete native 128-output
+streams pass. All 619 hashes, frozen independent review, unchanged exact CPU
+replay and external strong/release verification pass. No command is repeated.
+
+Matched private OFF/ON PP tok/s: 2K 1675.215 to 1683.804 (+0.5127%), 4K
+1575.642 to 1584.848 (+0.5843%), 6K 1549.878 to 1558.709 (+0.5698%), 8K
+1533.355 to 1542.271 (+0.5815%). Every one of the 32 within-block PP pairs
+is favorable. The exact historical R361 and rebuilt normal R372 guards remain
+separate; private ON also beats both same-run baselines at all four points.
+Decode is an unchanged-path guard around 27.76..27.78 tok/s, mixed pair signs;
+no causal decode gain. All warm/slow samples and four contrasts are retained.
+
+Actual traces execute 48 new BN128 producers instead of 48 original wide
+entries, with X blocks 10 to 5, unchanged normalized geometry/counts and zero
+feature decode calls. Native BN64 remains. Selected whole loaded images pass
+after every case. The target diagnostic sum falls 134.616811 to 130.030410 ms;
+complete per-kernel/gap/overlap ledgers close exactly, without treating profile
+times as unprofiled throughput. No new quantization or activation narrowing.
+
+[All tables, samples, exact scope and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-MODEL8K.md).
+Admitted 02:10:18.240877Z, supervisor 92402/start 38174584; released
+02:32:59.466605Z. Strong 5c3251f5/release bee60275, both external owned scans
+empty, KFD empty, model/boot/storage unchanged. CPU/GPU peak 85.375/79 C.
+One independent SSH observation times out during banner exchange; preserved,
+no workload restart, keeper observer error null. Leases=[]; no lock claim.
+
+Accept BN128 for ordinary PP2048 at tested physical 2K..8K. Deliver the shared
+automatic phase/context selector with native fallback elsewhere, then qualify
+the wider curve separately. Normal-default delivery, original precision,
+2300 PP/37 ordinary AR, concurrency/serving and MTP optimization remain open;
+MTP stays paused. This closes the model comparison, not the overall goal.
+
 ## 2026-10-26 — R391 shared private BN128 model delivery built
 
 The favorable R389 producer now has a shared C17 ordinary-prefill/width selector

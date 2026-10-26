@@ -608,9 +608,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             body/ABI/resources exact. Three products share identical GPU images;
             no remote stage, actual model launch or default change.
             [Prepared model delivery](validation/qwen-iq2-feature-wide-model-preparation-2026-10-26.json).
-          - [ ] Fresh matched original-Q2 C1 corpus-walk model comparison with
-            actual selected-producer/module evidence, complete outputs, normal
-            parent guard and independent replay/strong/external closure.
+          - [x] R392 matched original-Q2 C1 PP2048/TG128 corpus comparison:
+            39 processes/147 frontiers, two complete four-treatment Williams
+            squares, 619 hashes/exact CPU replay/external closure. Actual 48
+            new BN128 calls and selected whole images verified; native BN64,
+            decode counts and all 128-output streams unchanged. PP improves
+            0.513..0.584% across 2K..8K, every one of 32 matched PP pairs
+            favorable. Historical R361/rebuilt normal/private OFF/ON effects
+            remain separate; no slow samples discarded or extra quantization.
+            [Actual model result](validation/qwen-iq2-feature-wide-model8k-2026-10-26.json).
+          - [ ] Automatic shared BN128 delivery within measured physical
+            2K..8K ordinary PP2048, native fallback outside that phase/context;
+            normal build/module/default acceptance and then broader curve.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.

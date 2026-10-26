@@ -1,3 +1,27 @@
+## 2026-10-26 — R392 actual verified original-model FINE
+
+Run `lie-q2-iq2-feature-wide-model8k-20261026-r392`, plan
+`c878bd77de61a8b7178867d8962f33a9c5fcc86613315069f6ca34dcd34a97d6`.
+Fresh boot/registry/KFD/model/storage/thermal/resource gates pass against R390.
+Admitted 02:10:18.240877Z, supervisor 92402/start 38174584; three masked
+preflights and all 39 original-model commands exit 0. Frozen review/driver/
+collection/exact CPU replay/external verification 0, all 619 hashes valid.
+Released 02:32:59.466605Z. Strong
+`5c3251f5cf5f7ac8483d6ee09eea379b5f4af4163b98483f10e2f6227ea2ed4a`;
+release `bee60275b8cdf6e7b646d97cd762f09d9a5f113e73e30a9952b82b2117a76f3b`.
+Two external scans verify 40 owned identities/groups absent, KFD empty,
+registry exact and unchanged boot/model/storage. CPU/GPU peaks 85.375/79 C.
+One separate SSH monitoring attempt times out during banner exchange; the
+main stream keeps advancing. Its failure is retained; no inference is rerun.
+
+Leases=[]/owner-waived-five-fds; no lock acquisition/holding/release or
+reacquisition claim. No remote build/install/tuning, model hash/mutation,
+HTTP/service, foreign cleanup, remaining owned job/waiter/reservation or
+future grant. Ordinary PP2048 improves 0.513..0.584% across 2K..8K in all
+32 matched PP pairs. Accepted for this envelope; normal automatic delivery
+and broader contexts remain separate. MTP stays paused. Any next GPU scope
+requires a fresh frozen plan and live admission, without a peer-permission loop.
+
 ## 2026-10-26 — R391 model delivery is local CPU preparation only
 
 R391 builds the private shared BN128 model candidate with GPU visibility masked.
