@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix="lie-agent-artifact-native-") as directo
     content = "NATIVE-CPU-FIXTURE café 🙂\n" + "x"*24000
     (project / "fixture.txt").write_text(content)
     (project / "AGENTS.md").write_text("Keep native artifacts bound to this session.\n")
-    common = ["--backend", "native", "--model", "fixture", "--model-path", ":fixture:",
+    common = ["--model", "fixture", "--model-path", ":fixture:",
               "--context", "8192", "--chunk", "2", "--max-tokens", "512", "--jsonl"]
 
     def run(*args):

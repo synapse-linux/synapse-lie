@@ -106,7 +106,8 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-mcp-auth-') as directory:
         call_file = case.root/'native-call.txt'
         previous_call = environment.get('LIE_AGENT_FIXTURE_MCP_CALL')
         environment['LIE_AGENT_FIXTURE_MCP_CALL'] = str(call_file)
-        backend = ['--backend','native','--model-path',':fixture:','--chunk','2','--max-tokens','512'] if variant == 'native' else []
+        backend = (['--model-path',':fixture:','--chunk','2','--max-tokens','512'] if variant == 'native' else
+                   ['--endpoint',f'http://127.0.0.1:{case.server.server_port}/v1/chat/completions'])
         prompt = 'AGENT-NATIVE-MCP' if variant == 'native' else 'Hold the mutation through credential rejection'
 
         def native_call(action, arguments):
@@ -148,7 +149,7 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-mcp-auth-') as directory:
                 identifier = json.loads(created.stdout)['id']
             else:
                 argv = [binary,'run','--jsonl','--workspace',str(case.project),'--state-dir',str(case.state),
-                        '--mcp',str(case.profile),'--endpoint',f'http://127.0.0.1:{case.server.server_port}/v1/chat/completions',
+                        '--mcp',str(case.profile),
                         '--model','fixture','--prompt',prompt,'--allow-write',*backend]
                 process = subprocess.Popen(argv,cwd=case.project,env=environment,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
             # The oracle records the call before it opens/writes effects.txt.

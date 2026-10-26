@@ -155,7 +155,7 @@ export default definePlugin({api:1,tools:[{name:'inspect',description:'Observe a
             if command in ('run','new'):
                 value+=['--plugins',str(profile),'--model','fixture']
                 if variant=='native':
-                    value+=['--backend','native','--model-path',':fixture:','--context','8192','--chunk','2','--max-tokens','512']
+                    value+=['--model-path',':fixture:','--context','8192','--chunk','2','--max-tokens','512']
                 else:
                     value+=['--endpoint',f'http://127.0.0.1:{server.server_port}/v1/chat/completions']
             return value

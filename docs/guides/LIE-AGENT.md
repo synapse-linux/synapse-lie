@@ -4,12 +4,15 @@
 lie-agent is a C17 terminal coding agent with native LIE or HTTP inference,
 project sessions in tmux, explicit tool permissions and durable recovery.
 The first private alpha is integrated into `develop` at `05f380c9f`.
+Choose REMOTE or NATIVE during compilation; `--build-info` identifies the variant.
+The [model catalog](MODELS.md) separates native provider support, remote compatibility
+and tested agent profiles.
 Read the [alpha support matrix](LIE-AGENT-ALPHA1.md) before choosing a package:
 qualification covers the recorded runtime and model, and distribution remains pending.
 
 ## Start a project session
 
-With a compatible installed build, tmux>=3.2 and a configured tool-capable endpoint:
+With a compatible installed **REMOTE** build, tmux>=3.2 and a configured tool-capable endpoint:
 
 ```sh
 cd /absolute/project

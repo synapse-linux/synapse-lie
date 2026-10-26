@@ -125,7 +125,7 @@ export default definePlugin({api:1,tools:[
             common = [str(executable),'run','--workspace',str(project_),'--state-dir',str(states[project_]),
                       '--model','fixture','--max-turns','8','--jsonl']
             if variant == 'native':
-                common += ['--backend','native','--model-path',':fixture:','--context','8192','--chunk','2','--max-tokens','512']
+                common += ['--model-path',':fixture:','--context','8192','--chunk','2','--max-tokens','512']
             else:
                 common += ['--endpoint',f'http://127.0.0.1:{server.server_port}/v1/chat/completions']
             if configured:

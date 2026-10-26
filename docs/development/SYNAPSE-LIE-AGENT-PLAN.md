@@ -1,13 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Piano di sviluppo e prima distribuzione di lie-agent
 
+Scelta confermata il 26 ottobre: `REMOTE` e `NATIVE` sono composizioni separate,
+selezionate da `LIE_AGENT_BACKEND` in CMake. La tabella C con puntatori a funzione
+rimane comune; non esiste un selettore del backend a esecuzione. Endpoint e
+modello restano parametri della rispettiva build. Gli artefatti qualificati prima
+di questa correzione sono storici e richiedono nuova accettazione sul target.
+
 ## Stato corrente — 26 ottobre 2026
 
 La prima alpha è integrata in `develop` con il merge autorizzato
 `05f380c9f977be71f487d98fd023518c4b183b38`. L'albero risultante
 `fecd94e9d27ff0ca09f1939b902d27da68ae7a80` coincide con la composizione
 revisionata: rispetto al runtime source8 qualificato cambia soltanto la
-documentazione finale di accettazione. Il riordino successivo è documentale.
+documentazione finale di accettazione. Il primo riordino successivo è documentale. La nuova separazione delle build modifica invece il runtime e richiede nuova accettazione degli artefatti.
 
 | Fasi | Stato verificato |
 | --- | --- |
@@ -36,7 +42,7 @@ transizioni distinte dall'integrazione del sorgente.
 
 ## Risultato atteso della prima versione
 
-Un utente avvia lie-agent in un repository e vede le sessioni del progetto, con stato del lavoro e terminali collegati. Può ricollegarsi oppure crearne una scegliendo un server configurato o scoperto sulla LAN, oppure il motore LIE incorporato. L'agente legge le istruzioni del progetto, cerca i sorgenti pertinenti, modifica una funzione, esegue i test consentiti e presenta diff ed esiti. Può richiamare un plugin TypeScript o un server MCP attraverso lo stesso registro dei tool. La chiusura della shell lascia proseguire il processo nella sessione tmux; un crash durante un effetto lascia un'incertezza esplicita nel journal.
+Un utente avvia lie-agent in un repository e vede le sessioni del progetto, con stato del lavoro e terminali collegati. Può ricollegarsi oppure creare una sessione con la variante compilata: REMOTE usa un server configurato o scoperto sulla LAN; NATIVE usa il motore LIE incorporato. L'agente legge le istruzioni del progetto, cerca i sorgenti pertinenti, modifica una funzione, esegue i test consentiti e presenta diff ed esiti. Può richiamare un plugin TypeScript o un server MCP attraverso lo stesso registro dei tool. La chiusura della shell lascia proseguire il processo nella sessione tmux; un crash durante un effetto lascia un'incertezza esplicita nel journal.
 
 La CLI deve funzionare anche nella console TTY Linux senza desktop. Testo, diff, conferme ed errori restano utilizzabili senza immagini, mouse o colori. L'esecuzione non interattiva produce eventi JSONL e codici di uscita documentati; quando manca un'autorizzazione richiesta dalla policy, restituisce uno stato esplicito senza attendere input invisibile.
 

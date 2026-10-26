@@ -212,7 +212,7 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-mcp-upstream-product-') as di
                 (case.project/'fixture.txt').write_text('NATIVE-CPU-FIXTURE reads alongside actual upstream SDK data.\n')
                 selection = case.root/'selection.json'
                 selection.write_text(json.dumps({'schema': 1, 'resources': [{'server': 'one', 'uri': 'upstream://reference'}]}))
-                result = case.cli('run', '--jsonl', '--backend', 'native', '--model-path', ':fixture:', '--model', 'fixture',
+                result = case.cli('run', '--jsonl', '--model-path', ':fixture:', '--model', 'fixture',
                                   '--context', '8192', '--chunk', '2', '--max-tokens', '512', '--prompt', 'AGENT-NATIVE-SCRIPT',
                                   '--mcp-context', str(selection))
                 identifier = case.session(result)

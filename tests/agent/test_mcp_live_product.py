@@ -86,7 +86,7 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-mcp-live-product-') as direct
             (case.project/'fixture.txt').write_text('NATIVE-CPU-FIXTURE source for native live catalog qualification.\n')
             env = dict(environment, LIE_AGENT_FIXTURE_PREFILL_GATE=str(gate))
             argv = [binary, 'run', '--jsonl', '--workspace', str(case.project), '--state-dir', str(case.state),
-                    '--mcp', str(case.profile), '--backend', 'native', '--model-path', ':fixture:', '--model', 'fixture',
+                    '--mcp', str(case.profile), '--model-path', ':fixture:', '--model', 'fixture',
                     '--context', '8192', '--chunk', '2', '--max-tokens', '512', '--prompt', 'AGENT-NATIVE-SCRIPT']
             process = subprocess.Popen(argv, cwd=case.project, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             eventually(lambda: Path(str(gate)+'.entered').exists())

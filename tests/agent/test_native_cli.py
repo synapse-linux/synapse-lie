@@ -22,7 +22,7 @@ for key in ("TMUX", "TMUX_PANE", "LIE_AGENT_BACKEND", "LIE_AGENT_ENDPOINT", "LIE
     env.pop(key, None)
 if tmux:
     env["LIE_AGENT_TMUX"] = tmux
-native = ["--backend", "native", "--model", "fixture", "--model-path", ":fixture:",
+native = ["--model", "fixture", "--model-path", ":fixture:",
           "--context", "8192", "--chunk", "2", "--max-tokens", "512"]
 
 
@@ -98,7 +98,7 @@ with tempfile.TemporaryDirectory(prefix="lie-agent-native-cli-") as directory:
         if not tmux:
             rejected = run(root / "unavailable", "run", *native, "--prompt", "Never load a fixture in the product",
                            expected=2, executable=product)
-            assert "unavailable" in rejected.stderr
+            assert "NATIVE build" in rejected.stderr
             state = root / "foreground"
             result = run(state, "run", *native, "--prompt", "AGENT-NATIVE-SCRIPT", "--jsonl")
             events = [json.loads(line) for line in result.stdout.splitlines()]

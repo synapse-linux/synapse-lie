@@ -55,7 +55,7 @@ export default definePlugin({api:1,tools:[{name:'bridge',description:'Exercise t
                                           'plugins': [str(manifest)], 'timeout_ms': 6000}))
             flags = ['--plugins', str(profile), *(['--allow-write'] if allow else [])]
             if variant == 'native':
-                result = case.cli('run', '--jsonl', '--backend', 'native', '--model-path', ':fixture:', '--model', 'fixture',
+                result = case.cli('run', '--jsonl', '--model-path', ':fixture:', '--model', 'fixture',
                                   '--context', '8192', '--chunk', '2', '--max-tokens', '512', '--prompt', 'AGENT-NATIVE-SCRIPT',
                                   *flags, expected=expected)
             else:
@@ -76,7 +76,7 @@ export default definePlugin({api:1,tools:[{name:'bridge',description:'Exercise t
                 assert rows[0][0] == rows[-1][0] == 'outcome_unknown' and len(case.calls()) == 1, rows
                 observed = len(case.requests)
                 if variant == 'native':
-                    case.cli('run', '--jsonl', '--backend', 'native', '--model-path', ':fixture:', '--model', 'fixture',
+                    case.cli('run', '--jsonl', '--model-path', ':fixture:', '--model', 'fixture',
                              '--context', '8192', '--chunk', '2', '--max-tokens', '512', '--session', identifier, profile=False, expected=3)
                 else:
                     case.run('--session', identifier, profile=False, expected=3)

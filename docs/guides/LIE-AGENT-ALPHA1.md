@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # lie-agent 0.1.0-alpha.1 — support and release status
 
+The current source selects `REMOTE` or `NATIVE` at compile time using
+`LIE_AGENT_BACKEND`; see [build composition](agent/BUILD.md). The runtime-switching
+archives and original-model results below describe the **previous qualified
+candidate**. Their hashes are retained unchanged. They do not qualify newly built
+variant archives; target/model acceptance must be repeated for those artifacts.
+
 The qualified private alpha is integrated into develop at
 `05f380c9f977be71f487d98fd023518c4b183b38`. Distribution and installation
 intended for use remain pending; the isolated target pilot has passed. The C17 agent includes native/HTTP inference, persistent

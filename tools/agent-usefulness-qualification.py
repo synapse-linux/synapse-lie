@@ -412,7 +412,7 @@ def run_suite(args, classification, admit):
                     (project/'check.c').write_text(item['test'])
                     guidance = 'Isolated C17 qualification fixture. Change only '+item['target']+'. Preserve check.c and this file.\n'
                     (project/'AGENTS.md').write_text(guidance)
-                    argv = [args.agent, 'run', '--backend', args.backend,
+                    argv = [args.agent, 'run',
                             '--workspace', str(project), '--state-dir', str(state),
                             '--model', args.model, '--context', str(args.context),
                             '--max-tokens', str(args.max_tokens), '--max-turns', '8',
@@ -516,6 +516,9 @@ def main():
         if (endpoint.scheme != 'http' or endpoint.hostname not in ('127.0.0.1', '::1') or
             endpoint.username or endpoint.password or endpoint.fragment or endpoint.query):
             p.error('Use the owned coordinator loopback HTTP endpoint')
+    identity = subprocess.run([args.agent, '--build-info'], capture_output=True, text=True, timeout=10)
+    if identity.returncode or json.loads(identity.stdout).get('inference_backend') != ('NATIVE' if args.backend == 'native' else 'REMOTE'):
+        p.error('Qualification backend must match the compiled agent variant')
     admission(args)
     result = run_suite(args, 'original-weight', admission)
     print(json.dumps({'report': str(Path(args.output)/'report.json'),

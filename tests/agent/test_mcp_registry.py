@@ -180,7 +180,8 @@ class Case:
         return result
 
     def run(self, *args, expected=0, profile=True):
-        return self.cli('run', '--jsonl', '--endpoint', f'http://127.0.0.1:{self.server.server_port}/v1/chat/completions',
+        connection = [] if '--model-path' in args else ['--endpoint', f'http://127.0.0.1:{self.server.server_port}/v1/chat/completions']
+        return self.cli('run', '--jsonl', *connection,
                         '--model', 'fixture', *args, expected=expected, profile=profile)
 
     def calls(self):

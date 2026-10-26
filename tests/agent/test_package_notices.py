@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-notices-') as temporary:
         'endfunction()\nendif()\n'
         'set(PROJECT_SOURCE_DIR "${NOTICE_SOURCE}")\n'
         'set(lie_agent_docs share/doc/lie-agent)\n'
-        'if(PROBE_CORE)\nadd_library(lie_runtime INTERFACE)\nendif()\n'
+        'if(PROBE_CORE)\nadd_library(lie_runtime INTERFACE)\nset(LIE_AGENT_BACKEND NATIVE)\nendif()\n'
         'include("${NOTICE_SOURCE}/cmake/agent-notices.cmake")\n')
 
     def configure(label, *options, expected=0):

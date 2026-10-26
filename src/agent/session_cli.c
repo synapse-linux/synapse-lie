@@ -224,6 +224,13 @@ int la_session_command(const char *cmd, const char *root, const char *workspace,
   }
   if (!selected) goto done;
   const char *session = la_string(selected, "id"), *cwd = la_string(selected, "cwd");
+  if (!strcmp(cmd, "resume")) {
+    json_object *config = la_session_read(root, session, "config", e);
+    int mismatch = config ? la_backend_match(la_string(config, "backend"), e) : -1;
+    json_object_put(config);
+    if (mismatch) goto done;
+  }
+
   if (!strcmp(cmd, "remove")) {
     json_object *value = la_session_remove(root, index, wid, session, &removal, e);
     if (!value) goto done;

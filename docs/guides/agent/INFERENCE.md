@@ -3,7 +3,20 @@
 
 [lie-agent guide](../LIE-AGENT.md) · [Alpha support and artifacts](../LIE-AGENT-ALPHA1.md)
 
+## Choose the build
+
+Compile separate REMOTE and NATIVE binaries as described in [Build](BUILD.md).
+The backend cannot change during a run or through an environment variable.
+`lie-agent --build-info` reports the selected variant. Persisted schema-1 profiles
+retain `backend=http` or `backend=native` for compatibility; this records identity,
+not a runtime selector. Foreground continuation and persistent resume refuse a
+profile from the other variant before replacing its configuration or starting work.
+Use the matching binary to continue that session. Inspection and stopping an
+existing owner remain available.
+
 ## Foreground HTTP usage
+
+This section uses a **REMOTE** build.
 
 Supply the complete Chat Completions URL and a provider/model profile with tool
 support. Credentials come from `LIE_API_KEY`, or the variable named by
@@ -29,19 +42,19 @@ reasoning/template behavior.
 
 ## Direct LIE usage
 
-Use a composition that links a supported model provider, and provide an absolute
+Use a **NATIVE** build that links a tool-capable model provider, and provide an absolute
 model path. Both persistent sessions and the explicit foreground command use
 the same C backend function table:
 
 ```sh
-lie-agent new --backend native --model configured-model \
+lie-agent new --model configured-model \
   --model-path /absolute/models/model.gguf --context 8192 --chunk 2048
-lie-agent run --backend native --model configured-model \
+lie-agent run --model configured-model \
   --model-path /absolute/models/model.gguf --context 8192 --chunk 2048 \
   --prompt 'Inspect the parser' --jsonl
 ```
 
-`LIE_AGENT_BACKEND` and `LIE_AGENT_MODEL_PATH` provide defaults. The native host
+`LIE_AGENT_MODEL_PATH` supplies the native model path default. The native host
 loads lazily when work starts, on the existing core owner thread. The selector
 and an idle resumed session do not load a model. Native mode does not require
 an HTTP endpoint or API key. The model stays resident between messages and

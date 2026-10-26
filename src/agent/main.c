@@ -93,14 +93,18 @@ static void usage(void) {
        "       lie-agent discover [options]    Observe LIE services; optionally probe one\n"
        "       lie-agent observer ID [opts]    Locate a private session event stream\n"
        "       lie-agent mcp-catalog --mcp FILE [options]\n"
-       "       lie-agent --version\n\n"
+       "       lie-agent --version | --build-info\n\n"
        "Options:\n", stdout);
-  puts("  --backend MODE       http (default) or native\n"
-       "  --endpoint URL       Complete HTTP Chat Completions URL\n"
-       "  --model NAME         Provider model identifier\n"
+#if LIE_AGENT_NATIVE
+  puts("Inference backend: NATIVE (selected at build time).\n"
        "  --model-path PATH    Absolute native model file path\n"
+       "  --chunk N            Native prefill chunk (default: 2048)");
+#else
+  puts("Inference backend: REMOTE (selected at build time).\n"
+       "  --endpoint URL       Complete HTTP Chat Completions URL");
+#endif
+  puts("  --model NAME         Provider model identifier\n"
        "  --context N          Declared model context tokens (default: 8192)\n"
-       "  --chunk N            Native prefill chunk (default: 2048)\n"
        "  --prompt TEXT        New user message\n"
        "  --session ID         Resume the durable conversation\n"
        "  --workspace PATH     Explicit project directory\n"
@@ -140,7 +144,7 @@ static void usage(void) {
        "Discovered peers send no API key unless --api-key-env is explicit.\n"
        "  --mcp FILE           Explicit MCP servers and tool policy (development)\n"
        "  --mcp-context FILE   Explicit resource/prompt selection for this run\n"
-       "Native mode requires a linked model provider. Full extension integration remains release work.");
+       "The inference backend is fixed at build time. See --build-info for this binary.");
 }
 
 static int number(const char *s, unsigned max, unsigned *out) {
@@ -152,6 +156,16 @@ static int number(const char *s, unsigned max, unsigned *out) {
 
 int main(int argc, char **argv) {
   if (argc == 2 && !strcmp(argv[1], "--version")) { puts("lie-agent " LA_VERSION); return 0; }
+  if (argc == 2 && !strcmp(argv[1], "--build-info")) {
+    puts("{\"schema\":1,\"product\":\"lie-agent\",\"version\":\"" LA_VERSION
+         "\",\"inference_backend\":\""
+#if LIE_AGENT_NATIVE
+         "NATIVE"
+#else
+         "REMOTE"
+#endif
+         "\"}"); return 0;
+  }
   if (argc == 2 && (!strcmp(argv[1], "--help") || !strcmp(argv[1], "help"))) { usage(); return 0; }
   la_error e = {{0}};
   if (argc == 2 && !strcmp(argv[1], "tools")) {
@@ -173,7 +187,11 @@ int main(int argc, char **argv) {
   la_run_options options = {.api_key_env = "LIE_API_KEY", .max_turns = 32, .max_tokens = 2048, .tick = tick,
     .context_tokens = LA_DEFAULT_CONTEXT_TOKENS, .prefill_chunk = 2048, .max_total_tokens = LA_DEFAULT_RUN_TOKEN_BUDGET};
   options.endpoint = getenv("LIE_AGENT_ENDPOINT"); options.model = getenv("LIE_AGENT_MODEL");
-  options.backend_type = getenv("LIE_AGENT_BACKEND"); options.model_path = getenv("LIE_AGENT_MODEL_PATH");
+  options.backend_type = la_backend_build(); options.model_path = getenv("LIE_AGENT_MODEL_PATH");
+  if (getenv("LIE_AGENT_BACKEND")) {
+    fprintf(stderr, "LIE_AGENT_BACKEND is no longer supported; select LIE_AGENT_BACKEND at CMake configure time\n");
+    return 2;
+  }
   const char *state_override = NULL, *workspace_override = NULL, *session_id = NULL;
   const char *name = NULL, *operation = NULL, *report = NULL;
   const char *artifact = NULL; unsigned artifact_offset = 0, artifact_limit = LA_ARTIFACT_PAGE_BYTES;
@@ -183,7 +201,7 @@ int main(int argc, char **argv) {
   bool quota_update = false, adopt = false; uint64_t quota_bytes = 0;
   unsigned discovery_window = 1000, probe_timeout = 2000;
   bool discovery_options = false; const char *peer = NULL;
-  bool endpoint_explicit = false, model_explicit = false, backend_explicit = false;
+  bool endpoint_explicit = false, model_explicit = false;
   bool model_path_explicit = false, key_env_explicit = false;
   bool observe_explicit = false, observer_port_explicit = false;
   for (int i = first; i < argc; ++i) {
@@ -191,6 +209,9 @@ int main(int argc, char **argv) {
     if (key[0] != '-' && !session_id && (!strcmp(command, "attach") || !strcmp(command, "resume") || !strcmp(command, "stop") ||
         !strcmp(command, "effects") || !strcmp(command, "reconcile") || !strcmp(command, "artifacts") || !strcmp(command, "artifact") || !strcmp(command, "observer") || !strcmp(command, "remove"))) { session_id = key; continue; }
     if (!strcmp(key, "--help")) { usage(); return 0; }
+    if (!strcmp(key, "--backend")) {
+      fprintf(stderr, "--backend is no longer supported; inference backend is selected at build time\n"); return 2;
+    }
     if (!strcmp(key, "--allow-write")) { options.allow_write = true; continue; }
     if (!strcmp(key, "--allow-command")) { options.allow_command = true; continue; }
     if (!strcmp(key, "--jsonl")) { options.jsonl = true; continue; }
@@ -207,7 +228,6 @@ int main(int argc, char **argv) {
     if (i+1 == argc) { fprintf(stderr, "Missing value for %s\n", key); return 2; }
     const char *value = argv[++i];
     if (!strcmp(key, "--endpoint")) { options.endpoint = value; endpoint_explicit = true; }
-    else if (!strcmp(key, "--backend")) { options.backend_type = value; backend_explicit = true; }
     else if (!strcmp(key, "--model")) { options.model = value; model_explicit = true; }
     else if (!strcmp(key, "--model-path")) { options.model_path = value; model_path_explicit = true; }
     else if (!strcmp(key, "--observer-port")) {
@@ -232,7 +252,9 @@ int main(int argc, char **argv) {
       discovery_options = true; peer = value;
     }
     else if (!strcmp(key, "--context")) { if (number(value, LIE_CORE_MAX_CONTEXT, &options.context_tokens)) { fprintf(stderr, "Invalid native context\n"); return 2; } }
-    else if (!strcmp(key, "--chunk")) { if (number(value, LIE_PREFILL_MAX_CHUNK, &options.prefill_chunk)) { fprintf(stderr, "Invalid native chunk\n"); return 2; } }
+    else if (!strcmp(key, "--chunk")) {
+      if (!la_backend_is_native(&options)) { fprintf(stderr, "--chunk requires a NATIVE build\n"); return 2; }
+      if (number(value, LIE_PREFILL_MAX_CHUNK, &options.prefill_chunk)) { fprintf(stderr, "Invalid native chunk\n"); return 2; } }
     else if (!strcmp(key, "--prompt")) options.prompt = value;
     else if (!strcmp(key, "--session")) session_id = value;
     else if (!strcmp(key, "--state-dir")) state_override = value;
@@ -295,7 +317,7 @@ int main(int argc, char **argv) {
   }
   if (peer && !discovery_command) {
     if (session_id || endpoint_explicit || options.model_path ||
-        (options.backend_type && strcmp(options.backend_type, "http")) ||
+        la_backend_is_native(&options) ||
         (!strcmp(command, "run") && (!options.prompt || options.compact_only))) {
       fprintf(stderr, "Peer selection requires a new HTTP connection without --endpoint or --session\n"); return 2;
     }
@@ -410,6 +432,7 @@ int main(int argc, char **argv) {
   la_backend_host *host = NULL;
   foreground_observation observation = {.store = &store};
   json_object *saved_config = session_id ? la_store_metadata_get(&store, "config", &e) : NULL;
+  if (saved_config && la_backend_match(la_string(saved_config, "backend"), &e)) rc = 2;
   if (saved_config && !options.plugins_profile) options.plugins_profile = la_string(saved_config, "plugins_profile");
   if (saved_config && !options.mcp_profile) options.mcp_profile = la_string(saved_config, "mcp_profile");
   if (saved_config && !options.codemode_profile) options.codemode_profile = la_string(saved_config, "codemode_profile");
@@ -419,7 +442,7 @@ int main(int argc, char **argv) {
     else if (!observe_explicit) { options.observe = enabled; options.observer_port = port; }
   }
   json_object *saved_selection = NULL;
-  if (saved_config && json_object_object_get_ex(saved_config, "discovery", &saved_selection)) {
+  if (!rc && saved_config && json_object_object_get_ex(saved_config, "discovery", &saved_selection)) {
     if (la_discovery_choice_load(saved_selection, &connection, &e) ||
         la_discovery_choice_match(&connection, la_string(saved_config, "endpoint"),
                                    la_string(saved_config, "model"), la_string(saved_config, "api_key_env"), &e)) rc = 1;
@@ -429,7 +452,7 @@ int main(int argc, char **argv) {
     }
     else if ((endpoint_explicit && strcmp(options.endpoint, connection.endpoint)) ||
              (model_explicit && strcmp(options.model, connection.model)) ||
-             (backend_explicit && strcmp(options.backend_type, "http")) || model_path_explicit ||
+             model_path_explicit ||
              (key_env_explicit && (!la_string(saved_config, "api_key_env") ||
                                   strcmp(options.api_key_env, la_string(saved_config, "api_key_env"))))) {
       la_fail(&e, "Saved discovery connection cannot be retargeted; create a new session"); rc = 1;
