@@ -1599,7 +1599,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           Static gfx1151 wave32/32-thread/zero LDS/scratch code is verified.
           Initial LSan sandbox failure and unchanged successful retry remain.
           [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-PREPARATION.md).
-        - [ ] Qualify counters on GPU, connect an explicit original-model
+        - [x] Qualify counters on GPU, connect an explicit original-model
           diagnostic hook and capture actual overlap after R421; no throughput
           numbers from synchronized diagnostics or unqualified model changes.
           - [x] R424 compiles the35-record/full-mask/count/guard fixture and
@@ -1614,7 +1614,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             controls, all7,798 counters and raw mask bytes retained. This is
             method qualification only; no device run or original-model overlap.
             [Run-review preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-RUN-REVIEW-PREPARATION.md).
-          - [ ] After R421 closure/decision, freeze and execute the counter's
+          - [x] After R421 closure/decision, freeze and execute the counter's
             actual GPU qualification and unchanged CPU replay, then connect
             and run the explicit original-model hook. Keep diagnostic timings
             separate from throughput and preserve all original arithmetic.
@@ -1630,7 +1630,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               replay and two external scans pass; all actual exits0. No model
               overlap/performance claim or selected-default change.
               [GPU result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426.md).
-            - [ ] Implement and qualify the explicit original-model mask-
+            - [x] Implement and qualify the explicit original-model mask-
               observer hook, including stream/graph/snapshot lifetimes and
               raw-mask replay. Synthetic fixtures cannot supply real overlap.
               - [x] R427 implements the opt-in C17 state/archive owner and
@@ -1648,12 +1648,28 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 controls,16 live-state controls and child exit7 pass. No GPU
                 observation at freeze; actual run and release remain open.
                 [Scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428-PLAN.md).
-              - [ ] Complete the run-level review and separately frozen
+              - [x] Complete the run-level review and separately frozen
                 original-model diagnostic; qualify48 actual records/172,032
                 complete counts, loaded numerical/counter images and ordered
                 buffer retirement. Then use real overlap to choose any smaller
                 query-group candidate; numerical and throughput gates stay
                 separate, without changing the current R420 default.
+                R428 actual GPU run closes256 frontiers,48 real masks and
+                172,032 complete counters. All57 hashes, exact unchanged CPU
+                replay, loaded attention/counter images and two external
+                release scans pass. One-query packing reduces source WMMA
+                calls26.890%..49.485% across the four sampled depths, with
+                higher logical K/V requests; this prioritizes a private
+                candidate, without a speed or quality claim.
+                [Actual overlap](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428.md).
+        - [ ] Implement the private one-query shared-body prefill attention
+          variant, preserving original arithmetic/storage and native fallback.
+          Qualify full numerical/FP64 outputs, sparse/dense/empty/tail cases,
+          actual launch/module identity, ISA/resources and complete operator
+          timings, including extra compaction/K/V work. Then qualify model
+          behavior and matched PP2048/TG128 across contexts before any normal
+          selector change. Ordinary decode/MTP remain unchanged; source-work
+          counts alone cannot select a context envelope.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

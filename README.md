@@ -24,12 +24,14 @@ is implemented and CPU/static qualified: C17 ownership, ordered read-only
 mask snapshots, preserved original HIP arguments/results, three focused CTests
 including sanitizers, and an independent complete-count reader. All35 R420
 numerical GPU images remain exact; only the R426-qualified diagnostic counter
-is added to the private client. Actual original-model mask collection and loaded
-module qualification remain pending. This preparation changes no normal default
-and adds no performance claim.
-The separately frozen [R428 model diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428-PLAN.md)
-checks two matched C1 walks through256K, all48 real mask records and172,032
-counts. CPU method qualification passes; actual GPU observation remains pending.
+is added to the private client. The subsequent [R428 model diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428.md)
+now qualifies both matched C1 walks through256K, all48 real mask records,
+172,032 counters and actual loaded attention/counter images. All57 hashes,
+unchanged CPU replay and external release scans pass. Source work on those real
+masks prioritizes a private one-query prefill attention candidate: at256K it
+would reduce WMMA-call count48.612% while increasing logical K/V requests1.5366x.
+These are source-work counts, without a measured alternative-kernel speedup.
+No normal default, precision or MTP route changes; R420 measured rates remain.
 
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not

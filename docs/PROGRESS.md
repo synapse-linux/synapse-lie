@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R428 actual model-mask overlap and unchanged CPU replay pass
+
+Both original-model C1 walks through256K and frozen review exit0. All48 real
+mask records/172,032 counters, raw-mask equality/guards, actual early/late/counter
+launch witnesses and complete loaded images pass. All256 physical prefixes and
+first output vectors match the retained same-geometry witness; host dispatch,
+storage and snapshot route remain unchanged. All57 collected hashes, exact
+unchanged CPU replay and two external release scans pass; no process remains.
+
+The real masks price a private one-query prefill grouping hypothesis: source
+WMMA-call count falls26.890% at8K and47.398%/49.485%/48.612% at32K/128K/256K,
+while logical K/V requests increase2.1872x/1.5730x/1.5105x/1.5366x. All144
+per-call/layout rows, all12 aggregate rows and both signs for two-query packing
+are retained. These are source-work counts, not measured candidate speed or
+physical DRAM traffic. Next implement/qualify the one-query shared-body kernel;
+no native/default/precision/AR/MTP change is admitted. R420 and its R421 measured
+rates stay selected;2300PP/37AR and original precision/task quality remain open.
+
+Admitted23:18:35.880915Z, supervisor112995/start45787778; released23:27:21.498784Z.
+Strong446511b2.../release45464479..., actual foreground exit0 in535.730s;
+CPU/GPU peaks92.625/88C. Leases=[]/owner-waived-five-fds, no future grant.
+[Evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428.md).
+
 ## 2026-10-27 — R428 original-model mask diagnostic frozen, not started
 
 Two matched original-model C1 corpus walks through256K are frozen: selected R420 then private R427 observer, TG1/chunk2048, unchanged snapshots/cache-off route. The complete CPU protocol fixture passes48 records/172,032 counts and256 frontiers;56 protocol refusals,16 fresh-state refusals and real child exit7 pass. Seventeen keeper helpers remain unchanged. Fresh read-only predecessor/registry/KFD/model/RAM/storage/thermal gates pass. No GPU execution or new PP/TG result is claimed; actual observation, hashes, independent replay and strong/release/external retirement remain required.

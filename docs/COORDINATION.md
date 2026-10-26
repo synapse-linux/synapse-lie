@@ -1,3 +1,21 @@
+## 2026-10-27 — R428 actual START and verified FINE
+
+Run `lie-q2-attention-mask-observer-model256k-20261027-r428`, frozen plan
+4271c52b9f61ba41dbd215d75f97478819c444083bc36dba3a61ddefee107356,
+admitted2026-10-26T23:18:35.880915Z, supervisor112995/start45787778. Two masked
+preflights, both original-model walks, independent review and foreground driver
+exit0. All57 collected hashes and unchanged CPU replay pass. Complete48 masks/
+172,032 counts and256 frontiers verify. Strong closure SHA256
+446511b29610031da734532cde51e9ff2da918bfac064f34055f3495b2306587;
+release SHA256
+45464479cf3883c7f6fbcaefa76f8bd27f17bf6044c1716525f6c7b878894423,
+released23:27:21.498784Z. Two external scans confirm no owned PID/start/groups,
+KFD empty, unchanged model metadata and exact registry tail. Original exec99480
+is terminal and consumed. No remaining R428 job/reservation or new speed claim.
+Owner waiver remains leases=[]/owner-waived-five-fds, no waived-lock operation
+or future grant. Any subsequent GPU work needs a fresh frozen scope/live gate.
+[Evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428.md).
+
 ## 2026-10-27 — R428 original-model mask diagnostic frozen, not admitted
 
 Plan4271c52b9f61ba41dbd215d75f97478819c444083bc36dba3a61ddefee107356 covers only the normal R420 and private observer walks through256K. Two1800s commands,600s review,4800s window, CPU100C; all live gates and owned closure remain mandatory. Latest predecessor is R426 strong3761de5f.../release0a53d3e5.... Owner waiver is leases=[]/owner-waived-five-fds, no waived-lock claim or future grant. No GPU job/stage is started at freeze.
