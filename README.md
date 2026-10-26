@@ -29,6 +29,13 @@ delivery; that delivery is still pending and R393 remains selected. Early
 same-path drift and the contrary256Kprofile timing remain explicit, so the
 whole throughput difference is not attributed solely to IQ2. No context cells
 or slow samples are dropped, and no new precision reduction is introduced.
+The [R398 normal-delivery preparation](docs/development/validation/qwen-iq2-feature-context-normal-preparation-2026-10-26.json)
+now implements that full envelope in the shared C17 selector. Bench and server
+are linked with the same 34 GPU images/1241 functions as R393; only the host
+executor and context policy were rebuilt. All15 focused CPU/source checks,
+including five sanitizer executions, pass. Actual no-override model delivery
+and its matched full-context performance comparison remain pending; this local
+preparation does not replace the qualified runtime reference or add a speed claim.
 The [current stage and logical-weight intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md)
 keeps shortHC/Q8SSM separate from late attention/indexer work. Retained exact
 indexer carry still needs current normal-delivery qualification; no new gain

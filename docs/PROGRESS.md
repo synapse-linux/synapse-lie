@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R398 shared normal full-context selector prepared
+
+The retained R397 late-context candidate is now wired into the normal shared
+C17 ordinary-prefill scope for physical2K..256K, PP2048, gfx1151/BN128. The
+normal generated executor changes exactly one policy callee; the retained
+private early/native-late comparison remains byte-identical to R395. Shape,
+phase, partial-chunk, capacity and overflow refusals remain explicit. Existing
+public layouts, KV/session ownership and numerical arithmetic are unchanged.
+
+All15 focused CTest checks exit0: ten normal/sanitized C tests, including five
+ASan/UBSan/LSan executions, plus five source contracts. Each scope test retains
+5720private cases and adds2860normal cases. Only the host executor and C17
+policy objects compile. All34 GPU images/1241 functions, ABI/resources and
+batch/numerical objects are exact to R393 in bench/server/captured products;
+host relocation and linked text checks bind the normal callee. These are local
+CPU/build checks, not new model execution evidence. CPU peak95.25C under98C,
+with GPU visibility masked. Donor whole-tree formatting returns1 on both
+parent and candidate; the changed call passes, and inherited style debt plus
+the existing HC metadata narrowing warning are retained without broad rewrites.
+
+Build `build/q2-iq2-feature-context-normal-r398` is prepared. The existing
+P02 normal-delivery gate still needs a fresh no-override comparison against
+R393 through256K, including actual selected images/chunk launches and ordinary
+AR guards. No GPU admission, new throughput, original-precision/task-quality
+claim, merge or deployment follows from preparation. MTP remains paused.
+[Exact preparation receipt](development/validation/qwen-iq2-feature-context-normal-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R397 full256K curve completed and independently verified
 
 All12 original-model processes exit0: six diagnostic traces, two full256K

@@ -675,8 +675,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           - [ ] Deliver that extension in the shared normal C17 selector,
             preserve native fallback for other phases/shapes/clients, verify
             exact images and actual no-override normal bench/server delivery.
-            Current default remains R393; original precision, task quality,
+            Qualified runtime remains R393; original precision, task quality,
             concurrency/cache and2300PP/37AR are separate open gates.
+            - [x] R398 normal shared source/build: one generated host callee
+              changes to the C17 full-context policy, private R395 composition
+              stays exact.15CTests including5sanitizer runs/5source contracts,
+              5720private+2860normal scope cases, host relocation/link binding
+              and34-image/1241-function exact audits pass. Only2host objects
+              rebuilt; no numerical, ABI/session/KV or added precision change.
+              Inherited style exits1/1 and HC warning retained. GPUmasked,
+              no inference or new performance result.
+              [Prepared normal extension](validation/qwen-iq2-feature-context-normal-preparation-2026-10-26.json).
+            - [ ] Fresh normal no-override original-model comparison against
+              retained R393: actual chunk/loaded-image selection, full128-depth
+              PP2048/TG128/AR guards and external strong closure. Publish all
+              samples and explicitly select the runtime only after this gate.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.

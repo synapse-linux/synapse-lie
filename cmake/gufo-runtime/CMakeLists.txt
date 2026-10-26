@@ -328,8 +328,8 @@ if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
       TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
       "LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC=1")
   endif()
-  # R392 admits only BN128 ordinary PP2048 at physical2K..8K. Private
-  # alternate producers suppress the automatic instance; C17 owns context.
+  # R392/R394 qualify early BN128; R397 extends ordinary PP2048 through 256K.
+  # Private alternate producers suppress the automatic instance; C17 owns context.
   set(feature_default_enabled OFF)
   if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" AND
       NOT LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC AND

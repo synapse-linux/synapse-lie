@@ -15,7 +15,7 @@ foreach(fragment "Iq2FeatureWideEnabled" "LIE_QWEN_IQ2_FEATURE_WIDE_ENABLED"
     "constexpr bool qualified_default=true;"
     "lie_qwen_iq2_feature_wide_select(&feature_choice,128)"
     "Iq2FeatureWideScopeAllowed(iq2_scope)"
-    "lie_qwen_iq2_feature_wide_scope_allowed(scope,false)"
+    "lie_qwen_iq2_feature_wide_normal_scope_allowed(scope)"
     "const lie_qwen_iq2_prefill_scope iq2_scope{"
     "false, &iq2_scope)")
   string(FIND "${normal_code}" "${fragment}" at)

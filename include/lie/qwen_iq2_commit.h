@@ -27,8 +27,8 @@ bool lie_qwen_iq2_paired_wave_select(const lie_qwen_iq2_commit_request *);
 bool lie_hip_qwen_iq2_paired_wave64(const lie_qwen_routed_request *,
                                   const lie_qwen_routed_bindings *, void *stream);
 /* Wider-feature producer with separately qualified token widths. The normal
- * gfx1151 instance uses BN128 only inside the measured context envelope;
- * alternate widths and wider contexts remain private qualification controls. */
+ * gfx1151 instance uses BN128 for measured ordinary prefill through 256K;
+ * alternate widths and other contexts retain independent qualification. */
 bool lie_qwen_iq2_feature_wide_select(const lie_qwen_iq2_commit_request *,
                                      uint32_t qualified_tile_rows);
 /* Borrowed synchronous host-call metadata, never GPU arguments or retained
@@ -40,8 +40,13 @@ typedef struct {
 } lie_qwen_iq2_prefill_scope;
 bool lie_qwen_iq2_feature_wide_scope_allowed(const lie_qwen_iq2_prefill_scope *,
                                            bool diagnostic_context_range);
+/* Shared normal policy from the complete R397 context comparison. Shape,
+ * target and enablement still pass the independent producer selector above.
+ * NULL, non-ordinary phases, partial chunks and out-of-range frontiers refuse. */
+bool lie_qwen_iq2_feature_wide_normal_scope_allowed(const lie_qwen_iq2_prefill_scope *);
 /* Private context qualification preserves the admitted early envelope in both
- * arms. The extension is eligibility only, never normal performance admission. */
+ * arms, so saved early/native-late controls remain reproducible. This override
+ * does not define the normal policy or establish performance admission. */
 bool lie_qwen_iq2_feature_wide_context_select(const lie_qwen_iq2_prefill_scope *,
                                             bool extend_context);
 bool lie_qwen_iq2_feature_wide_plan(const lie_qwen_routed_request *,

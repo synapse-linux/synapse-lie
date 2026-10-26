@@ -1,3 +1,16 @@
+## 2026-10-26 — R398 normal full-context source/build remains local
+
+The shared normal C17 selector now carries the retained R397 physical2K..256K
+ordinary PP2048 envelope. Fifteen CPU/source checks, host link binding and
+exact34-image/1241-function audits pass for bench/server/captured binaries.
+No GPU model request, remote stage, admission, reservation or future grant
+was created by this preparation. The latest closed window is still R397;
+its strong/release receipts below remain the predecessor for fresh live checks.
+The next no-override normal-delivery comparison requires its own frozen scope.
+The user's five-FD waiver remains recorded as `leases=[]` and
+`lease_policy=owner-waived-five-fds`; no lock acquisition/release is claimed.
+[Prepared source/build](development/validation/qwen-iq2-feature-context-normal-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R397 full256K FINE independently verified
 
 Run `lie-q2-iq2-feature-context256k-20261026-r397`, frozen plan

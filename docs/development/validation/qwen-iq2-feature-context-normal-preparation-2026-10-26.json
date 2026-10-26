@@ -1,0 +1,152 @@
+{
+  "schema": "synapse-lie.qwen-iq2-feature-context-normal-preparation.v1",
+  "at": "2026-10-26T07:28:57.928541+00:00",
+  "passed": true,
+  "base_commit": "7ba71f5908035ca0a9542552d44d9e04d722a823",
+  "GPU_used": false,
+  "model_inference": false,
+  "model_launch_verified": false,
+  "performance_assessed": false,
+  "task_quality_assessed": false,
+  "normal_build_default_enabled": true,
+  "normal_runtime_admission_verified": false,
+  "selected_runtime_reference": "build/q2-iq2-feature-normal-r393",
+  "normal_tile_rows": 128,
+  "normal_target": "gfx1151",
+  "chunk_tokens": 2048,
+  "normal_frontier_min": 2048,
+  "normal_frontier_max": 262144,
+  "borrowed_synchronous_C17_scope": true,
+  "ordinary_prefill_only": true,
+  "normal_CPP_only_scope_callee_changed": true,
+  "private_composed_CPP_exact_R395": true,
+  "normal_generated_header_exact_R393": true,
+  "existing_C17_source_prefix_exact": true,
+  "public_ABI_session_KV_layout_unchanged": true,
+  "no_new_allocation_wait_thread_TLS_or_GPU_argument": true,
+  "batch_draft_decode_MTP_vision_steering_stay_native": true,
+  "numerical_objects_recompiled": false,
+  "all_1241_GPU_functions_modules_ABI_resources_exact_R393": true,
+  "whole_GPU_image_count": 34,
+  "identical_bench_server_captured_GPU_images": true,
+  "batch_object_and_all_other_archive_members_exact": true,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "aggregate_CTests": 15,
+  "aggregate_CTest_exit_code": 0,
+  "normal_and_sanitized_C_tests": 10,
+  "ASan_UBSan_LSan_runs": 5,
+  "source_contracts": 5,
+  "private_scope_cases_per_test": 5720,
+  "normal_scope_cases_per_test": 2860,
+  "local_peak_observed_C": 95.25,
+  "local_CPU_limit_C": 98,
+  "whole_upstream_style_check_exit_codes": [
+    1,
+    1
+  ],
+  "whole_upstream_style_clean": false,
+  "changed_normal_call_exact_donor_format": true,
+  "inherited_HcProjection_metadata_narrowing_warning_retained": true,
+  "no_whole_tree_style_or_warning_clean_claim": true,
+  "original_F32_precision_gate_open": true,
+  "MTP_optimization_paused": true,
+  "binaries": {
+    "bench": {
+      "path": "build/q2-iq2-feature-context-normal-r398/synapse-lie-bench",
+      "sha256": "c4a92f45a8ecc60b64d2cf7983ed086f2dae9677407cef35bc1f059ce3afba47"
+    },
+    "server": {
+      "path": "build/q2-iq2-feature-context-normal-r398/synapse-lie-server",
+      "sha256": "af530b9b3173e8371f17e7a7e0c260065bf16e8bd99cfc08905ed24198d6aa24"
+    },
+    "captured": {
+      "path": "build/q2-iq2-feature-context-normal-r398/synapse-lie-bench-captured",
+      "sha256": "e3b9e3df7dcbe5b2641d883eb7b506f401b656e044907b249eb8a97803503b28"
+    }
+  },
+  "host_symbol_bindings": {
+    "bench": {
+      "symbol": "lie_qwen_iq2_feature_wide_normal_scope_allowed",
+      "text_definition_present": true,
+      "binary_sha256": "c4a92f45a8ecc60b64d2cf7983ed086f2dae9677407cef35bc1f059ce3afba47",
+      "model_launch_verified": false
+    },
+    "server": {
+      "symbol": "lie_qwen_iq2_feature_wide_normal_scope_allowed",
+      "text_definition_present": true,
+      "binary_sha256": "af530b9b3173e8371f17e7a7e0c260065bf16e8bd99cfc08905ed24198d6aa24",
+      "model_launch_verified": false
+    },
+    "captured": {
+      "symbol": "lie_qwen_iq2_feature_wide_normal_scope_allowed",
+      "text_definition_present": true,
+      "binary_sha256": "e3b9e3df7dcbe5b2641d883eb7b506f401b656e044907b249eb8a97803503b28",
+      "model_launch_verified": false
+    }
+  },
+  "hip_fatbin_sha256": "51b8385c598250d1742446cd373345fde64e091a88d1dd49dbab1c843117225e",
+  "source_sha256": {
+    "include/lie/qwen_iq2_commit.h": "499a9fa6d128a83d4439734e90a303aed6da8653f5ee05a7dd9a6d74d1e15d38",
+    "src/models/qwen_iq2_commit.c": "d84a407d5709bcd82bc310838dbed56977f6674847cf6517c6c3bee1e39403ee",
+    "tests/test_qwen_iq2_feature_context.c": "6c022fc86b8e67370538740a8f6b60e30a87a143e7713e9a3208c7f08eb68088",
+    "tests/qwen_iq2_feature_context_recipe.cmake": "4a7c091c98ec7d0457e8db3e09450d7e24166f8a20659cf52ec9b461f1506ddd",
+    "tests/qwen_iq2_feature_wide_recipe.cmake": "a716d6ad8e26e4e15c1c5d3263d31dc334201c2b911bc81e9b7e9221dde58868",
+    "tools/qualification/iq2_paired_model/CMakeLists.txt": "4c6fa5906bedec3860610241f28cdebc086a89529c77f92860cda36a2e0bec97",
+    "cmake/provider/Source.cmake": "94843da36852c3fc3be3f7e7397ea407d663d1fa4d0c45948999ffe494fb49ee",
+    "cmake/provider/Build.cmake": "94aa62edb720f77f80d9a75ce2d63ff85ebb96779ecc1c20de77f4f5bed33198",
+    "cmake/gufo-runtime/CMakeLists.txt": "0c533ceafa45a26f9bba0480a0eedaae666bf3e4d96c4010a0dba2ef1a22dfbb",
+    "adapters/gufo-state/qwen-iq2-feature-context-candidate-edits.json": "896ec51f31fa2e2c6e9eb03ea755f986587f8dfaee61c0cb711d5cdf3bde125e",
+    "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json": "b697a1774015b51169dbebb820a358920cea439fd5e66f25ff71185c5b32b739",
+    "adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json": "0a206f9337dd41c0870d79a34b5c59f65504e9fa4d28554cec4d8f96503d316e",
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "d7bbadc7f4c822090c2b3dfdc233f551416d293521c05f0e86d492e22399a427",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "b0d7b648d584447fa344a64ddb09b3c1ff2e6efd9430771d0d7b66e218f55318"
+  },
+  "preparation_evidence": "evidence/q2-ar-prefill-recovery-20261019/r398-iq2-feature-context-normal",
+  "evidence_sha256": {
+    "CPU-checks.json": "5f6abe4f9b9b84c497b5086b7e619224db24d5d36b85b93bdc5f044f52cb98bb",
+    "CPU-commands.json": "0987906fc0b0e29b90d068f03bb58bcbf2d7b84b2aa25d91cc446b38d34dfc01",
+    "audit-modules.py": "cec62da4f28792af5c50c47803fa5270525e60d0a0964f795324dbaf53f88ed0",
+    "build-commands.json": "d51c57a4c9e88574fa69c2969e19088c9daf52a996a0d549238f59a13089fde9",
+    "build-host.py": "803d4a0b778255907c44f8944b262aac522cba908caf273a4c616b9e92f72e4a",
+    "build-model.py": "63adb33a158103d898953f128d911a984e222b3a4361a8eccfa2b676cdba2339",
+    "build-receipt.json": "0178b19f70e684a276c4a6c3bf44276e256502ae2bbc4c08ce5bbe10ff8dc396",
+    "check-format.py": "45a0cab156a49e266a45dd5637976c50510fb058cfe40ebb5014c284610cbfd0",
+    "executor-relocations.txt": "61ee6be577e1a5a25405cd6f9d641092013c8536782cba9fb1d8f8de07adb25b",
+    "finish-preparation.py": "5d499d03977e7fd6d480a8d971d9a88796466b75197a670b771b52da8a32ebbd",
+    "format-checks.json": "3c8a06698f05fcd963047c223fa37e88ef404401a4a4073c60867714637c61e9",
+    "host-compile.log": "defb4a3a1cf5f640c4f9047f35a92e0c6c308f07c2f9ce716326962ff8d19993",
+    "host-configure.log": "c7bfa47c8f9bc551c27f8c7a7e612427efaeb4945a8abe234532255574738a02",
+    "host-focused-tests.log": "ff3f1c69c82f2904e8ff801400e8af7e8a3b525e407fda97cd695b1cbcb9bf46",
+    "loaded-module-audit.json": "b3197aa91a85e2eb5c5d6e2cb9297238da6a5f9cec337566b4ca8fbbceaf681b",
+    "model-compile-two-host-objects.log": "64d47f79916f0795140f11fb97413fd7e04e2f7145747a8ffcd9069234e5a143",
+    "model-configure.log": "b2c9e70f8c3d662627e783f9f370cd0b39e192333d90d4a1b6f5bcb06c1d7e04",
+    "model-copy-libgufo_core.a.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model-copy-libgufo_qwen38_flash_next.a.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model-copy-provider-source.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model-link-bench.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model-link-captured.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model-link-server.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model-masked-bench.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "model-masked-captured.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "model-masked-server.log": "5953deb74624e84cca31a0ac31cfebe232ccc01def86f1b100ab5dbb752333b3",
+    "model-replace-libgufo_core.a.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model-replace-libgufo_qwen38_flash_next.a.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal-policy-bench.asm": "16b06e6227669fbc7b9f8c43cfbee703a35268aa11a00ddc4014ee97d9a65b6a",
+    "normal-policy-captured.asm": "64faf59c1c3f9bd8fd18fdd747849f0d461a88357fa6141821f8978529e36ae2",
+    "normal-policy-server.asm": "5d74eea891f5d13b8d51afbf85a2cec554e7ebfd2b61d4696b0d7eac27259d1d",
+    "previous-KEEP-CURRENT.json": "b1dce33e9afee7087d952e346fab062506903ede863e9c173ca50d089de05d2c",
+    "style-candidate.log": "944429bda525dcad29101d568047695ca9a48ab846c5a5e6e8f433cf8f010f75",
+    "style-parent.log": "dfd7b168f23a77a2dfafe7e79a50ef07e641b68c9efbc45b79237e5ddedcba31"
+  },
+  "thermal_result_sha256": {
+    "host": "4b4e5ba4c1b9abae7b1cf0ce704309495b5262b707045dc2e6b809d2ad131742",
+    "model": "0e8f9c06add1ba14b68cdf9e180ccfb8f42535d87ac2780f43128c7d46c822b3",
+    "audit": "32c2a64316ef9ab6721ba557f0b1214910ed8cb497f60cac02f0b43a3998a7e1",
+    "format": "a155637b4bad8ac961b390fa2d7118dd143241331004a50a26b4af88adfb7724"
+  },
+  "remaining": [
+    "Fresh no-override normal model launch/image and full 2K..256K PP2048/TG128/AR comparison against retained R393.",
+    "Original precision, task quality, serving/concurrency/cache and 2300PP/37AR targets remain open."
+  ]
+}
