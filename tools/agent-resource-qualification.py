@@ -309,7 +309,7 @@ class Campaign:
         if getattr(self.args, 'auto_compact', POLICY['automatic_compaction']):
             common += ['--auto-compact']
         if self.backend == 'native-fixture':
-            common += ['--backend', 'native', '--model-path', ':fixture:', '--chunk', '2']
+            common += ['--model-path', ':fixture:', '--chunk', '2']
         else:
             common += ['--endpoint', f'http://127.0.0.1:{self.model.server.server_port}/v1/chat/completions']
         start = time.monotonic()
