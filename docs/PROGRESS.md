@@ -1,4 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R394 normal-default/fallback comparison frozen, no result yet
+
+The next existing P02 gate uses the prepared normal shared R393 build versus
+retained normal R372. Ten original-model processes: four own2K/16K traces,
+two declared16Kwarmups and four16KABBA walks at PP2048/chunk2048/TG128/C1AR.
+No feature override; require actual4new/4native chunk sets in the normal16K
+trace, native BN64/decode counts, original physical IDs/full128-output vectors,
+per-kernel/span ledgers and selected whole images. No new precision reduction.
+
+CPU113rejecting controls, archive roundtrip and unchanged owner-function gates
+pass. Initial local fixture errors remain, with no remote workload. The plan
+is frozen against verified R392 release; fresh live checks, actual admission,
+workload/review/replay/closure still pending. No performance result or future
+grant is inferred; normal delivery checkbox stays open. MTP remains paused.
+[Exact plan and source identities](development/validation/qwen-iq2-feature-wide-normal16k-plan-2026-10-26.json).
+
 ## 2026-10-26 — R393 normal IQ2 delivery prepared, runtime gate open
 
 The R392-accepted BN128 producer now has a shared normal bench/server C17

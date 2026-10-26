@@ -1,3 +1,26 @@
+## 2026-10-26 — R394 normal IQ2 delivery/fallback window frozen
+
+Run `lie-q2-iq2-feature-wide-normal16k-20261026-r394`, plan
+`d0443b0a1ab37f4bf94bda45b7d70e09e25e5570db9d482b198ae0fa6690d9a0`.
+Same retained normal R372 versus R393 no-override build: four diagnostic
+processes (own2K/16K traces for each binary), two declared16Kprocess warmups,
+then four original-model16KABBA walks. Canonical PP2048/chunk2048/TG128/C1AR,
+capacity262273/YaRN2/RAM0/liveOFF/SSD0/existing snapshot-auto. The normal
+producer must execute at2K..8K and return to native at10K..16K; full physical
+prefix/output vectors and actual per-chunk trace/image bindings are checked.
+
+The113rejecting CPU controls, complete14-file archive roundtrip, two masked
+local preflights and exact21owner-function AST checks pass; local CPUpeak83.75C.
+Initial nested-CSV lookup and incomplete synthetic event fixtures fail before
+any GPU work and are retained; receiver/reviewer assertions are not weakened.
+Fresh read-only predecessor lookup confirms R392 release/emptyKFD/model/stat/
+storage. These observations are not admission; live gates repeat before stage.
+Bound4800s/300s per command/CPU100C; leases=[]/owner-waived-five-fds, no waived
+lock claim. No remote build/install/tuning/model mutation/hash/foreign cleanup,
+MTP extension, HTTP/task-quality or future grant. Keeper retains bounded owned
+groups through review/strong closure/release, followed by independent two scans.
+[Frozen scope](development/validation/qwen-iq2-feature-wide-normal16k-plan-2026-10-26.json).
+
 ## 2026-10-26 — R393 normal IQ2 source/build is local preparation only
 
 The normal shared bench/server BN128 selector is prepared for optimized
