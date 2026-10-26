@@ -691,10 +691,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               143CPUrefusals,14-file roundtrip and exact owner paths.
               No admission, completed inference or performance claim.
               [Frozen delivery protocol](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT-NORMAL256K-PLAN.md).
-            - [ ] Fresh normal no-override original-model comparison against
-              retained R393: actual chunk/loaded-image selection, full128-depth
-              PP2048/TG128/AR guards and external strong closure. Publish all
-              samples and explicitly select the runtime only after this gate.
+            - [x] R399 normal no-override comparison completed: 12 processes,
+              774 frontiers/768 complete output vectors, all 128 depths,
+              216 hashes, exact CPU replay and external closure pass. Every
+              warm/measured sample and signed profile ledger is published.
+              Aggregate PP +0.125%; paired +0.338/-0.087%; 8 late negative
+              cells include 60K -1.013% in both pairs. Early same-path guard
+              -0.386%. R393 remains selected; R398 is retained, not promoted.
+              [Complete result/decision](validation/qwen-iq2-feature-context-normal256k-2026-10-26.json).
+            - [ ] Resolve the contradictory normal-delivery comparison before
+              promoting the full-context extension. Preserve R397/R399
+              evidence, unchanged-path guards and every regression; do not
+              impose a minimum-gain cutoff or fit a context selector to these
+              samples. Current runtime reference remains R393.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.
@@ -1336,9 +1345,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       variance or normal admission. The current R396duration-only intake
       confirms native scoring is still selected; carry remains private-only,
       not removed. ShortHC/Q8SSM dominate at2K; attention/indexer is27.80%
-      at256K (residualWMMA233.567ms, score160.714ms, mark80.735ms). R397 has
-      completed; R399 now checks normal IQ2 delivery before the current carry
-      comparison. No new carry default or causal throughput claim.
+      at256K (residualWMMA233.567ms, score160.714ms, mark80.735ms). R397 and
+      R399 have completed; R399's mixed normal result leaves R393 selected.
+      No new carry default or causal throughput claim.
       [Current stage intake](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md). [Complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-MODEL256K.md).
       - [x] R400 rebuilds retained carry on the current original-row/full-context
         IQ2 composition. Eight CPU tests (four sanitizer), exact parent-source
@@ -1354,10 +1363,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         all 128 R397 cells/768 samples; the local copied rates-key failure is
         retained. No frozen R401 plan, GPU execution or performance claim.
         [Method receipt](validation/qwen-indexer-carry-current256k-method-2026-10-26.json).
-      - [ ] After R399 closes, complete a matched current-build carry comparison
-        through 256K with actual selected images, full output/AR guards and all
-        PP2048/TG128 samples; then decide normal delivery. Historical R299
-        timings are not reassigned to R400. This remains the same P07 item.
+      - [ ] Resolve R401's unaccepted R398-base assumption, then complete a
+        matched current-build carry comparison through 256K with actual
+        selected images, full output/AR guards and all PP2048/TG128 samples;
+        decide normal delivery separately. R399 is closed, without promotion.
+        Historical R299 timings are not reassigned to R400. Same P07 item.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

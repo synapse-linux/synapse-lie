@@ -33,12 +33,19 @@ The [R398 normal-delivery preparation](docs/development/validation/qwen-iq2-feat
 now implements that full envelope in the shared C17 selector. Bench and server
 are linked with the same 34 GPU images/1241 functions as R393; only the host
 executor and context policy were rebuilt. All15 focused CPU/source checks,
-including five sanitizer executions, pass. Actual no-override model delivery
-and its matched full-context performance comparison remain pending; this local
-preparation does not replace the qualified runtime reference or add a speed claim.
-The [R399 normal-build comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT-NORMAL256K-PLAN.md)
-is frozen with143rejecting CPU controls and the complete2K..256K protocol;
-GPU admission, completed measurements and runtime selection remain separate.
+including five sanitizer executions, pass. At preparation time, no-override
+model delivery and its matched comparison were still pending. The completed
+R399 result below leaves the qualified runtime reference unchanged.
+The [completed R399 normal-build comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT-NORMAL256K.md)
+verifies all 12 processes, 774 frontiers, 216 hashes, exact CPU replay and
+external closure. The selected R393 control measures 1693.327 PP / 27.737 AR
+at 2K, 1361.905 / 26.600 at 128K and 1262.599 / 25.414 at 256K.
+R398 improves whole-curve aggregate PP by 0.125%, but its two paired changes
+are +0.338% and -0.087%; 8 of 124 late cells are negative, including -1.013%
+at 60K. The unchanged early-path guard moves -0.386%. Retain the candidate
+and all samples without promoting normal delivery: R393 remains selected.
+This decision uses the contradictory pairs and regressions, not a minimum
+gain cutoff. The older R397 gains remain separate evidence.
 The [current stage and logical-weight intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md)
 keeps shortHC/Q8SSM separate from late attention/indexer work. Retained exact
 indexer carry still needs current normal-delivery qualification; no new gain
@@ -56,8 +63,9 @@ The [R401 comparison method](docs/development/validation/qwen-indexer-carry-curr
 passes 143 full-method refusals, 29 trace controls and publication checks against
 all 128 saved R397 rate cells. It compares the same current executable with
 carry OFF/ON, preserving full-context IQ2 and complete score plus mark costs.
-The initial local report-key failure is retained. R399 acceptance and a fresh
-predecessor lookup still precede plan freezing; no R401 GPU work has started.
+The initial local report-key failure is retained. R399 has closed without
+normal promotion. Resolve the comparison's unaccepted R398 base and perform
+a fresh predecessor lookup before plan freezing; no R401 GPU work has started.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

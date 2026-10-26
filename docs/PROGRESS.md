@@ -1,4 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R399 full-context result verified; selected reference retained
+
+All 12 original-model processes and the independent review exit 0. All 774
+frontiers, 768 full unprofiled output vectors, 216 artifact hashes, exact frozen
+CPU replay and two external retirement scans pass. The window is released;
+no successor is admitted. No additional weight or activation narrowing occurs.
+
+With unchanged PP2048/chunk2048/TG128/C1 AR corpus walks, selected R393 measures
+1693.327 PP / 27.737 AR at 2K, 1543.061 / 27.750 at 8K, 1361.905 / 26.600 at
+128K and 1262.599 / 25.414 at 256K. Snapshot capture/restore remains excluded
+from suffix PP/TG and retained in total timing. No cache-serving claim follows.
+
+The normal R398 extension has +0.125% aggregate PP across the whole curve,
+but the two paired changes are +0.338% and -0.087%. Of 124 late cells, 116
+are positive and 8 negative; only 36 improve in both pairs. At 60K the
+aggregate regression is -1.013%, with both pairs negative. The unchanged
+2K..8K path also moves -0.386%. No sample is removed or attributed to a
+specific cause without evidence. The separate 256K profile target/span is
+0.193%/1.011% slower, and its complete signed ledger is retained.
+
+Keep R393 as the selected runtime and retain R398 for investigation, without
+normal promotion or a fitted context cutoff. Small gains are not rejected by
+a threshold; contradictory signs and remaining regressions prevent claiming
+nondegradation. R397's stronger private result is preserved independently.
+R401 remains CPU-prepared only: its R398-base acceptance assumption must be
+resolved before freezing or admission. Current carry performance, original
+precision/task quality, serving/cache/concurrency and 2300 PP / 37 AR remain
+open. MTP remains paused.
+[Complete curve, raw samples and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT-NORMAL256K.md).
+
 ## 2026-10-26 — Current indexer comparison method prepared on CPU
 
 R401 uses the retained R400 executable for both OFF/ON arms, preserving the
