@@ -690,6 +690,9 @@ static int compact_now(run_context *r, lie_agent_backend_ops *backend, uint64_t 
 }
 
 int la_run(la_store *store, const la_run_options *options, la_error *e) {
+#if LIE_AGENT_NATIVE
+  if (!options->backend) { la_fail(e, "NATIVE build requires a session-owned LIE backend"); return 1; }
+#endif
   if (options->backend) {
     const lie_agent_backend_ops *b = options->backend;
     if (b->abi_version != LIE_AGENT_BACKEND_ABI || b->struct_size < sizeof(*b) ||
@@ -749,6 +752,7 @@ int la_run(la_store *store, const la_run_options *options, la_error *e) {
   lie_agent_backend_ops backend;
   bool own_backend = options->backend == NULL;
   if (own_backend) {
+#if !LIE_AGENT_NATIVE
     const char *key = options->api_key ? options->api_key :
       (options->api_key_env && *options->api_key_env ? getenv(options->api_key_env) : NULL);
     if (options->discovery && !options->discovery->credential_authorized) key = NULL;
@@ -756,6 +760,7 @@ int la_run(la_store *store, const la_run_options *options, la_error *e) {
       la_http_backend_selected(&backend, options->endpoint, key, e) :
       la_http_backend(&backend, options->endpoint, key, e);
     if (opened) { rc = 1; goto done; }
+#endif
   } else backend = *options->backend;
   uint64_t local_counter = 0;
   uint64_t *counter = options->operation_counter ? options->operation_counter : &local_counter;

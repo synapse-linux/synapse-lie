@@ -3,6 +3,15 @@
 
 [Agent contract index](../AGENT.md) · [User guide](../../guides/LIE-AGENT.md)
 
+## Build composition
+
+`LIE_AGENT_BACKEND=REMOTE|NATIVE` is a CMake cache setting, fixed for the binary.
+REMOTE contains `http_backend.c` and does not link the inference core/provider.
+NATIVE contains `native_backend.c` and never constructs an HTTP inference fallback.
+Network support for MCP, discovery and local observation is independent.
+The C function table stays common. `--backend` and the old environment override
+are rejected. Installed metadata and `--build-info` expose the actual composition.
+
 ## Backend ABI 1
 
 [`lie/agent/backend.h`](../../../include/lie/agent/backend.h) defines ABI version,
@@ -46,11 +55,13 @@ The private `/tmp/lie-agent-UID/native-device.lock` lease is shared by native
 agent hosts for that user across workspaces/state roots; it does not reserve a
 device against other programs or users. Test executors have an isolated,
 state-root-scoped fixture lease. No product runtime option selects a fixture.
-An HTTP-only or unavailable-provider composition rejects native mode explicitly.
+A REMOTE composition rejects native model paths. A NATIVE composition without a
+linked provider reports unavailable and never substitutes remote or synthetic output.
 
 Native session profiles add `backend=native`, `model_path`, `context_tokens` and
-`prefill_chunk` to development config schema 1; absent backend preserves HTTP
-profiles. Model creation is lazy at the first run, not session inspection or
+`prefill_chunk` to development config schema 1. Profiles must explicitly record
+`http` or `native` matching the compiled variant. A stored identity cannot switch
+adapters; a mismatch is refused before running or changing the profile. Model creation is lazy at the first run, not session inspection or
 resume. The live control response exposes a `native` projection of core state,
 operation count, lease and retirement observations. Its retained-model/sequence
 fields describe failed owner retirement, not a count of ordinary loaded models.

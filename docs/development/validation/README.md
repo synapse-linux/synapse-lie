@@ -1,7 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # lie-agent qualification records
 
-## Current acceptance
+## Current source validation
+
+The [build-backend audit](agent-build-backend-2026-10-26.json) covers the new
+compile-time REMOTE/NATIVE variants:40 REMOTE and48 native-composition CPU tests,
+normally and with ASan/UBSan, plus final focused checks. Actual binary symbols
+verify adapter separation even when REMOTE is configured beside core targets.
+These tests use synthetic executors/HTTP peers and establish no new GPU or
+original-model acceptance. New variant archives require target requalification.
+
+## Previous alpha acceptance
 
 The [integration audit](agent-alpha1-integration-audit-2026-10-25.json)
 identifies the source8 runtime, actual ELF/archive hashes, eight strict

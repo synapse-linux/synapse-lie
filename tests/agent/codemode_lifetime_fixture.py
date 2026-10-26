@@ -68,7 +68,7 @@ while not (root/'release').exists(): time.sleep(0.01)
     previous_call = environment.get('LIE_AGENT_FIXTURE_CODEMODE_CALL')
     environment['LIE_AGENT_FIXTURE_CODEMODE_CALL'] = str(native_call)
     native_call.write_text('<tool_call>'+json.dumps({'name':'codemode','arguments':{'code':code}})+'</tool_call>')
-    backend = ['--backend','native','--model-path',':fixture:','--chunk','2'] if native else []
+    backend = ['--model-path',':fixture:','--chunk','2'] if native else []
     prompt = 'AGENT-NATIVE-CODEMODE' if native else 'Hold the codemode child through owner death'
     args = ['run','--jsonl','--endpoint',f'http://127.0.0.1:{product.server.server_port}/v1/chat/completions',
             '--model','fixture','--context','32768','--max-tokens','512',*backend]

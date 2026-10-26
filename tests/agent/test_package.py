@@ -155,6 +155,9 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-package-') as temporary:
         for relative, expected in value['binaries'].items():
             assert relative in ('bin/lie-agent', 'bin/lie-agent-child')
             assert hashlib.sha256((prefix1/relative).read_bytes()).hexdigest() == expected
+    assert metadata['inference_backend'] == 'REMOTE'
+    assert json.loads(checked([binary1, '--build-info'], env=env).stdout)['inference_backend'] == 'REMOTE'
+    assert not metadata['features']['native_core']
     assert metadata['state_contracts'] == {'journal': 3, 'workspace_index': 1, 'quota': 1}
     assert all(metadata['build_dependencies'].values()), metadata
     assert checked([binary1, '--version'], env=env).stdout.strip() == 'lie-agent '+metadata['version']

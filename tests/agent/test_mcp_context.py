@@ -165,7 +165,7 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-mcp-context-') as directory:
         case, path, selection = setup(root / 'native')
         try:
             (case.project / 'fixture.txt').write_text('NATIVE-CPU-FIXTURE source.\n')
-            result = case.cli('run', '--jsonl', '--backend', 'native', '--model-path', ':fixture:', '--model', 'fixture',
+            result = case.cli('run', '--jsonl', '--model-path', ':fixture:', '--model', 'fixture',
                               '--context', '8192', '--chunk', '2', '--max-tokens', '512', '--prompt', 'AGENT-NATIVE-SCRIPT', '--mcp-context', str(path))
             identifier = case.session(result)
             assert any(kind == 'mcp.context.committed' for _, kind, _ in journal(case, identifier))

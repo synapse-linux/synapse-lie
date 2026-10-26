@@ -28,7 +28,7 @@ lie_agent_install_notice("${PROJECT_SOURCE_DIR}/third_party/ryu/LICENSE-Boost"
   "licenses/Ryu-BSL-1.0.txt")
 lie_agent_install_notice("${PROJECT_SOURCE_DIR}/third_party/ryu-source.json"
   "licenses/ryu-source.json")
-if(TARGET lie_runtime)
+if(LIE_AGENT_BACKEND STREQUAL "NATIVE")
   file(GLOB_RECURSE candidates CONFIGURE_DEPENDS LIST_DIRECTORIES false
     "${PROJECT_SOURCE_DIR}/third_party/*")
   foreach(source IN LISTS candidates)
@@ -42,7 +42,7 @@ if(TARGET lie_runtime)
     endif()
   endforeach()
 endif()
-if(LIE_GUFO_RUNTIME)
+if(LIE_AGENT_BACKEND STREQUAL "NATIVE" AND LIE_GUFO_RUNTIME)
   file(READ "${PROJECT_SOURCE_DIR}/third_party/gufo-source.json" upstream)
   string(JSON pin GET "${upstream}" commit)
   if(NOT pin STREQUAL "f783fedb9bea2ec7de941f6da4e02f4a4596b29e")

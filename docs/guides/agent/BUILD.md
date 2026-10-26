@@ -13,10 +13,20 @@ executables together when staging or installing; managed jobs require this
 first-party helper. It retains the session lease until its owned tree retires.
 
 ```sh
-cmake -S . -B build/agent -G Ninja -DLIE_AGENT_ONLY=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build/agent -G Ninja -DLIE_AGENT_ONLY=ON -DLIE_AGENT_BACKEND=REMOTE -DCMAKE_BUILD_TYPE=Debug
 cmake --build build/agent
 ctest --test-dir build/agent --output-on-failure
 ```
+
+Select the inference adapter **at configure time** with
+`-DLIE_AGENT_BACKEND=REMOTE` (default) or `-DLIE_AGENT_BACKEND=NATIVE`.
+Use a separate build directory and version prefix for each variant. REMOTE links
+only the HTTP inference adapter, even when built beside the engine. NATIVE
+requires `LIE_BUILD_AGENT=ON` and links the shared core plus the selected provider;
+`LIE_AGENT_ONLY=ON` is REMOTE-only. There is no runtime `--backend` switch or
+`LIE_AGENT_BACKEND` environment override. `lie-agent --build-info` and installed
+`share/lie-agent/build.json` identify the compiled variant. New archive names
+include `REMOTE` or `NATIVE` to keep the products distinct.
 
 Use `-DLIE_AGENT_SANITIZERS=ON` in a separate build directory for ASan/UBSan.
 The CPU fixtures cover storage/abrupt exit, artifacts and storage faults,
@@ -65,7 +75,7 @@ direct adapter/host fixtures:
 
 ```sh
 cmake -S . -B build/agent-native-cpu -G Ninja \
-  -DLIE_BUILD_AGENT=ON -DLIE_SYSTEM_LIBUV=ON -DCMAKE_BUILD_TYPE=Debug
+  -DLIE_BUILD_AGENT=ON -DLIE_AGENT_BACKEND=NATIVE -DLIE_SYSTEM_LIBUV=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build/agent-native-cpu --target lie-agent test-agent-native test-agent-native-cli
 ctest --test-dir build/agent-native-cpu -R '^agent-(native-|compact-native$|artifact-native$)' --output-on-failure
 ```

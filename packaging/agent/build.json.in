@@ -3,6 +3,7 @@
   "product": "lie-agent",
   "version": "@LIE_AGENT_PACKAGE_VERSION@",
   "release_qualified": false,
+  "inference_backend": "@LIE_AGENT_BACKEND@",
   "build_type": "@CMAKE_BUILD_TYPE@",
   "system": "@CMAKE_SYSTEM_NAME@",
   "architecture": "@CMAKE_SYSTEM_PROCESSOR@",

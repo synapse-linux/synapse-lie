@@ -76,7 +76,7 @@ try:
         if variant == "native":
             environment["LIE_AGENT_FIXTURE_PREFILL_GATE"] = str(gate)
             environment["LIE_AGENT_FIXTURE_RETAIN_MODEL_CLOSE"] = "1"
-        backend = ["--backend", "native", "--model-path", ":fixture:", "--chunk", "2", "--max-tokens", "512"] if variant == "native" else [
+        backend = ["--model-path", ":fixture:", "--chunk", "2", "--max-tokens", "512"] if variant == "native" else [
             "--endpoint", f"http://127.0.0.1:{server.server_port}/v1/chat/completions"]
         prompt = "AGENT-NATIVE-SCRIPT" if variant == "native" else "Read the owned file"
         process, identifier, terminal = None, None, None

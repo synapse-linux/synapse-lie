@@ -1027,6 +1027,9 @@ See [commands and measurement scopes](docs/guides/BENCHMARKS.md).
 
 ## Documentation and support
 
+The [model catalog](docs/guides/MODELS.md) separates engine support, offline
+conversion recipes and coding-agent qualification.
+
 Start with the [documentation index](docs/README.md): building and using the
 engine, agent setup, model/context support and benchmark results have separate guides.
 The [technical reference](docs/reference/README.md) specifies current APIs, state
@@ -1035,6 +1038,9 @@ and metrics; [development](docs/development/README.md) contains plans and valida
 The [lie-agent guide](docs/guides/LIE-AGENT.md) covers the C17 terminal agent,
 HTTP/direct inference, persistent tmux project sessions, trusted TypeScript
 plugins, MCP client, CodeMode, finite discovery and local SSE observation.
+The agent inference backend is selected at compilation with
+`-DLIE_AGENT_BACKEND=REMOTE|NATIVE`; see the [build guide](docs/guides/agent/BUILD.md).
+`--build-info` identifies the variant; sessions cannot switch it at runtime.
 The first alpha was integrated into develop at `05f380c9f`; its
 [support matrix](docs/guides/LIE-AGENT-ALPHA1.md) identifies the exact archives
 and qualified runtime/model. The complete native archive requires the recorded

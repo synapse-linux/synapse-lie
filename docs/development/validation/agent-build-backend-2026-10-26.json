@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "date": "2026-10-26",
+  "source_base": "f9b76a9eef02048943e714b01b2fb41905870d80",
+  "scope": "Compile-time lie-agent inference adapter selection; CPU contract qualification only.",
+  "selection": {
+    "cmake": "LIE_AGENT_BACKEND=REMOTE|NATIVE",
+    "default": "REMOTE",
+    "runtime_switch": false,
+    "wire_identities": [
+      "http",
+      "native"
+    ],
+    "backend_abi": 1,
+    "session_config_schema": 1
+  },
+  "matrix": {
+    "normal_remote": 40,
+    "normal_native_configuration": 48,
+    "asan_ubsan_remote": 40,
+    "asan_ubsan_native_configuration": 48,
+    "post_change_focused_checks": "Passed; full normal native matrix rerun and focused parser/package/MCP/session checks repeated after final changes."
+  },
+  "checks": {
+    "ctest-remote-r2": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-remote",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 26.595826192999994
+    },
+    "ctest-native-final": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native",
+        "-R",
+        "^agent-",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 26.316110607000155
+    },
+    "ctest-remote-asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-remote-asan",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 26.68613422100134
+    },
+    "ctest-native-asan": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-asan",
+        "-R",
+        "^agent-",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 26.683974807001505
+    },
+    "ctest-remote-final": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-remote",
+        "-R",
+        "^agent-(build-backend|package|mcp-auth-cli|mcp-registry-cli|http-loop)$",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 15.322117524001442
+    },
+    "ctest-remote-asan-final": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-remote-asan",
+        "-R",
+        "^agent-(build-backend|package|mcp-auth-cli|mcp-registry-cli|http-loop)$",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 15.797068019001017
+    },
+    "ctest-native-asan-final": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-asan",
+        "-R",
+        "^agent-(build-backend|build-backend-sessions|native-cli|package|mcp-auth-native)$",
+        "--output-on-failure",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 3.750783761999628
+    },
+    "ctest-session-boundary-final": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native",
+        "-R",
+        "^agent-build-backend-sessions$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.20473230400057219
+    },
+    "ctest-session-boundary-asan-final": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/agent-native-asan",
+        "-R",
+        "^agent-build-backend-sessions$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2719032959994365
+    }
+  },
+  "binary_separation": [
+    {
+      "variant": "REMOTE",
+      "required_symbols": {
+        "la_http_backend": true
+      },
+      "excluded_symbols": {
+        "la_native_backend": true,
+        "lie_core_create": true,
+        "lie_backend_open": true
+      }
+    },
+    {
+      "variant": "NATIVE",
+      "required_symbols": {
+        "la_native_backend": true,
+        "lie_core_create": true
+      },
+      "excluded_symbols": {
+        "la_http_backend": true,
+        "la_http_backend_selected": true
+      }
+    }
+  ],
+  "configure_refusals": [
+    {
+      "case": "bad-choice",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "/tmp/lie-agent-config-refusal-jrpm0tyl",
+        "-DLIE_AGENT_ONLY=ON",
+        "-DLIE_AGENT_BACKEND=BOTH"
+      ],
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "native-only",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "/tmp/lie-agent-config-refusal-11bcf3up",
+        "-DLIE_AGENT_ONLY=ON",
+        "-DLIE_AGENT_BACKEND=NATIVE"
+      ],
+      "exit_code": 1,
+      "passed": true
+    }
+  ],
+  "session_recovery": "Foreground continuation and persistent resume reject the other variant without profile or journal replacement.",
+  "native_fixture": "Synthetic executor; no weights, numerical forward or GPU. Native product built with unavailable provider for CPU composition checks.",
+  "remote_full_engine_build": "Product built alongside core targets; actual executable excludes native adapter/core/provider symbols.",
+  "prior_alpha_artifacts": "Preserved unchanged; their model qualification does not transfer to the new variant artifacts.",
+  "failures_preserved": [
+    "configure-native.log",
+    "build-native.log",
+    "ctest-remote.log",
+    "ctest-native.log",
+    "ctest-native-fixes.log"
+  ],
+  "remaining": "Native provider-linked target build, original-model acceptance and operational installation are pending. No source merge/push or deployment performed."
+}

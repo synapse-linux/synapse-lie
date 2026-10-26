@@ -19,12 +19,13 @@ typedef struct {
   /* Optional session-owned transport. The host keeps it and its monotonically
    * increasing operation counter alive across runs; la_run never closes it.
    * Native fixtures must explicitly identify themselves and leave the real
-   * inference claim false. An absent backend constructs one HTTP transport. */
+   * inference claim false. Only a REMOTE build can construct an HTTP transport
+   * when this field is absent. NATIVE requires the session-owned LIE host. */
   lie_agent_backend_ops *backend;
   const char *backend_name;
   uint64_t *operation_counter;
   bool native_inference;
-  const char *backend_type, *model_path;
+  const char *backend_type, *model_path; /* backend_type validates persisted identity only. */
   unsigned context_tokens, prefill_chunk;
   const char *instruction_cwd;
   uint64_t max_total_tokens;

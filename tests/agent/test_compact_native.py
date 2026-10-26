@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory(prefix="lie-agent-compact-native-") as director
     project.mkdir()
     (project / "AGENTS.md").write_text("Native summary source must preserve original outcomes.\n")
     (project / "fixture.txt").write_text("NATIVE-CPU-FIXTURE\n")
-    common = ["--backend", "native", "--model", "fixture", "--model-path", ":fixture:",
+    common = ["--model", "fixture", "--model-path", ":fixture:",
               "--context", "8192", "--chunk", "2", "--max-tokens", "256", "--max-turns", "128", "--jsonl"]
 
     def run(*args):

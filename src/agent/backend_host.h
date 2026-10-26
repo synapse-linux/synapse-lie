@@ -3,6 +3,9 @@
 #define LIE_AGENT_BACKEND_HOST_H
 #include "run.h"
 typedef struct la_backend_host la_backend_host;
+/* Compile-time adapter identity. Persisted schema-1 profiles retain "http". */
+const char *la_backend_build(void);
+int la_backend_match(const char *saved_backend, la_error *);
 bool la_backend_is_native(const la_run_options *);
 /* Configuration checks only: no model/device work. */
 int la_backend_validate(const la_run_options *, la_error *);

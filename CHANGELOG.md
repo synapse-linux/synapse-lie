@@ -7,6 +7,13 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Select the lie-agent inference backend at compile time with
+  `LIE_AGENT_BACKEND=REMOTE|NATIVE`; remove runtime switching, identify each
+  variant in metadata/archive names and refuse cross-variant session recovery.
+- Correct the model catalog: integrated GLM53 has limited runtime support;
+  Gemma 4 and Qwen3.6 have offline recipes. Keep those scopes separate from
+  agent task qualification and remote server compatibility.
+
 - Integrate the private lie-agent 0.1.0-alpha.1: C17 core, HTTP/direct LIE
   inference, tmux project sessions, durable effects/recovery, trusted TypeScript
   plugins, MCP client, CodeMode, finite mDNS discovery and authenticated local

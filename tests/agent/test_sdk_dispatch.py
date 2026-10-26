@@ -159,7 +159,7 @@ export default definePlugin({api:1,tools:[
             if command in ('run','new'):
                 values += ['--model','fixture','--plugins',str(profile)]
                 if variant == 'native':
-                    values += ['--backend','native','--model-path',':fixture:','--context','8192','--chunk','2','--max-tokens','512']
+                    values += ['--model-path',':fixture:','--context','8192','--chunk','2','--max-tokens','512']
                 else:
                     values += ['--endpoint',f'http://127.0.0.1:{server.server_port}/v1/chat/completions']
             return values

@@ -11,7 +11,7 @@
 #include <sys/file.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#if LIE_AGENT_HAS_CORE
+#if LIE_AGENT_NATIVE
 #include "native_backend.h"
 #include "lie/prefill.h"
 #endif
@@ -22,32 +22,45 @@ struct la_backend_host {
   int lease;
   bool stopping, synthetic;
   char error[LA_ERROR_BYTES];
-#if LIE_AGENT_HAS_CORE
+#if LIE_AGENT_NATIVE
   lie_core *core;
 #endif
 };
 
+const char *la_backend_build(void) {
+  return LIE_AGENT_NATIVE ? "native" : "http";
+}
+
 bool la_backend_is_native(const la_run_options *o) {
-  return o->backend_type && !strcmp(o->backend_type, "native");
+  (void)o;
+  return LIE_AGENT_NATIVE != 0;
+}
+
+int la_backend_match(const char *backend, la_error *e) {
+  if (!backend || strcmp(backend, la_backend_build())) {
+    la_fail(e, "Session backend does not match this build; use the matching NATIVE or REMOTE binary");
+    return -1;
+  }
+  return 0;
 }
 
 int la_backend_validate(const la_run_options *o, la_error *e) {
-  if (!o || (o->backend_type && strcmp(o->backend_type, "http") && strcmp(o->backend_type, "native")) ||
+  if (o && o->backend_type && la_backend_match(o->backend_type, e)) return -1;
+  if (!o ||
       !o->model || !*o->model || strlen(o->model) > 256 || !o->max_turns || o->max_turns > 128 ||
       !o->max_tokens || o->max_tokens > 65536 || la_context_limit(o) < 128 ||
       la_context_limit(o) > LIE_CONTEXT_LIMIT || o->max_tokens > la_context_limit(o) ||
       la_context_run_budget(o) > UINT64_C(16777216)) {
     la_fail(e, "Invalid backend, model or generation limits"); return -1;
   }
-  if (!la_backend_is_native(o)) {
-    if (o->model_path) { la_fail(e, "--model-path requires --backend native"); return -1; }
-    if (o->discovery && la_discovery_choice_match(o->discovery, o->endpoint, o->model, o->api_key_env, e)) return -1;
-    lie_agent_backend_ops check;
-    if (la_http_backend(&check, o->endpoint, NULL, e)) return -1;
-    return check.close(check.context);
-  }
-  if (o->discovery) { la_fail(e, "Discovery selection requires the HTTP backend"); return -1; }
-#if LIE_AGENT_HAS_CORE
+#if !LIE_AGENT_NATIVE
+  if (o->model_path) { la_fail(e, "--model-path requires a NATIVE build"); return -1; }
+  if (o->discovery && la_discovery_choice_match(o->discovery, o->endpoint, o->model, o->api_key_env, e)) return -1;
+  lie_agent_backend_ops check;
+  if (la_http_backend(&check, o->endpoint, NULL, e)) return -1;
+  return check.close(check.context);
+#else
+  if (o->endpoint || o->discovery) { la_fail(e, "HTTP inference requires a REMOTE build"); return -1; }
   if (!strcmp(lie_backend_name(), "unavailable")) {
     la_fail(e, "Native inference is unavailable: this binary has no linked model provider"); return -1;
   }
@@ -65,8 +78,6 @@ int la_backend_validate(const la_run_options *o, la_error *e) {
     la_fail(e, "Invalid native context, chunk or output budget"); return -1;
   }
   return 0;
-#else
-  la_fail(e, "Native inference is unavailable: rebuild with LIE_BUILD_AGENT and a model provider"); return -1;
 #endif
 }
 
@@ -74,7 +85,7 @@ int la_host_open(la_backend_host **out, const char *root, la_run_options *o, la_
   if (!out) { la_fail(e, "Missing native host output"); return -1; }
   *out = NULL;
   if (!la_backend_is_native(o) || la_backend_validate(o, e)) return -1;
-#if LIE_AGENT_HAS_CORE
+#if LIE_AGENT_NATIVE
   la_backend_host *h = calloc(1, sizeof(*h));
   if (!h) { la_fail(e, "Cannot allocate native host"); return -1; }
   h->lease = -1; h->synthetic = lie_backend_is_synthetic() != 0;
@@ -115,7 +126,7 @@ json_object *la_host_status(la_backend_host *h) {
   json_object_object_add(o, "synthetic", json_object_new_boolean(h->synthetic));
   json_object_object_add(o, "lease_held", json_object_new_boolean(h->lease >= 0));
   json_object_object_add(o, "operations", json_object_new_uint64(h->operation_counter));
-#if LIE_AGENT_HAS_CORE
+#if LIE_AGENT_NATIVE
   lie_core_info info = {.state = LIE_STOPPED};
   lie_core_retirement_info retirement; lie_core_retirement_info_init(&retirement);
   if (h->core) {
@@ -135,7 +146,7 @@ json_object *la_host_status(la_backend_host *h) {
 
 int la_host_shutdown(la_backend_host *h, bool retry, la_error *e) {
   if (!h) return 0;
-#if LIE_AGENT_HAS_CORE
+#if LIE_AGENT_NATIVE
   if (h->ops.context) {
     if (h->ops.close(h->ops.context)) {
       la_fail(e, "Native adapter still owns an operation or borrowed event"); return 1;
@@ -172,7 +183,7 @@ int la_host_shutdown(la_backend_host *h, bool retry, la_error *e) {
 
 int la_host_destroy(la_backend_host *h) {
   if (!h) return 0;
-#if LIE_AGENT_HAS_CORE
+#if LIE_AGENT_NATIVE
   if (h->core) return 1;
 #endif
   if (h->ops.context || h->lease >= 0) return 1;

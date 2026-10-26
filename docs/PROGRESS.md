@@ -2,6 +2,25 @@
 
 ## October26 — lie-agent documentation organized after the alpha merge
 
+## October 26 — compile-time lie-agent inference backend
+
+`LIE_AGENT_BACKEND=REMOTE|NATIVE` selects one inference adapter at configure time.
+REMOTE does not link the LIE inference core/provider, including in a full engine
+build. NATIVE uses the shared C function table and core, with no HTTP inference
+fallback. CLI/environment runtime switches are rejected. Saved session profiles
+record identity and refuse cross-build continuation before rewriting the profile.
+Build metadata and variant archive names identify the selected adapter. The
+[model catalog](guides/MODELS.md) separates runtime support, offline recipes and
+agent qualification; the website catalog and layout receive the same correction. MCP,
+discovery and SSE networking remain separate from model inference composition.
+
+The earlier alpha archives/qualification are retained as historical artifacts;
+their real-model acceptance does not transfer to these new binaries. Focused
+normal and ASan/UBSan CPU matrices pass:40 REMOTE tests and48 tests in the
+NATIVE composition, with focused checks after final edits. The [audit](development/validation/agent-build-backend-2026-10-26.json) records limits and retained failures. Raw results are retained under local
+`evidence/agent-build-backend-20261026/`. No new GPU or model run is claimed.
+
+
 The owner-authorized merge `05f380c9f977be71f487d98fd023518c4b183b38`
 integrates the first alpha into develop. Its tree is exactly the reviewed
 composition `fecd94e9d27ff0ca09f1939b902d27da68ae7a80`; runtime and package

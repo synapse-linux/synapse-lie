@@ -337,7 +337,7 @@ export default definePlugin({api:1,tools:[{name:'echo',description:'Actual compi
             call = root/'native-call.txt'
             call.write_text('<tool_call>'+json.dumps({'name':'codemode','arguments':{'code':mixed}})+'</tool_call>')
             env['LIE_AGENT_FIXTURE_CODEMODE_CALL'] = str(call)
-            result = product.agent('run','--jsonl','--backend','native','--model-path',':fixture:','--model','fixture',
+            result = product.agent('run','--jsonl','--model-path',':fixture:','--model','fixture',
                                    '--context','8192','--chunk','2','--max-tokens','512','--prompt','AGENT-NATIVE-CODEMODE')
             rows,edges,events = product.rows(product.session(result))
             assert len(rows) == 4 and len(edges) == 3 and all(row[1] == 'completed' for row in rows), rows

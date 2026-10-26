@@ -46,9 +46,12 @@ options again; a discovered selection instead restores its saved destination.
 Set --state-dir to a private absolute directory to isolate state explicitly.
 Use --api-key-env NAME for a named credential; do not put secrets in examples.
 
-The standalone archive provides HTTP inference. A separate provider composition
-is needed for --backend native --model-path /absolute/model.gguf. Builds without
-a provider refuse that mode and never substitute synthetic model output.
+Choose REMOTE or NATIVE at compilation with -DLIE_AGENT_BACKEND=REMOTE|NATIVE.
+The standalone archive is REMOTE-only. A NATIVE build requires the shared core
+and a tool-capable provider; pass --model-path /absolute/model.gguf to that binary.
+--build-info and share/lie-agent/build.json identify the variant. There is no
+runtime --backend or LIE_AGENT_BACKEND environment override. Session continuation
+requires a matching variant. Neither build substitutes synthetic model output.
 
 The optional extensions archive provides share/lie-agent/extensions/runner.mjs,
 compiled/sdk declarations and compiled/examples reference plugins. Node 22.23.0
