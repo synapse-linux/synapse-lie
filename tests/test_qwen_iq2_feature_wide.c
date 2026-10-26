@@ -1,10 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_iq2_commit.h"
+#include "../tools/qualification/iq2-feature-wide-probe.h"
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
 #include <assert.h>
 #include <stdio.h>
+#include <string.h>
 
 int main(void) {
     const uint32_t widths[] = {64, 128};
@@ -51,6 +53,63 @@ int main(void) {
         }
     }
     assert(refusals == 46);
+    assert(!lie_qwen_iq2_feature_wide_scope_allowed(NULL, false));
+    const uint32_t frontiers[] = {2047,2048,4096,6144,8192,8193,16384,
+                                  65536,262144,262145,UINT32_MAX};
+    for (unsigned i = 0; i < sizeof(frontiers)/sizeof(*frontiers); ++i) {
+        const uint32_t n = frontiers[i];
+        if (n < 2048) continue;
+        lie_qwen_iq2_prefill_scope s = {n-2048,2048,UINT32_MAX,true};
+        assert(lie_qwen_iq2_feature_wide_scope_allowed(&s,false) == (n<=8192));
+        assert(lie_qwen_iq2_feature_wide_scope_allowed(&s,true) == (n<=262144));
+        s.ordinary_prefill=false;
+        assert(!lie_qwen_iq2_feature_wide_scope_allowed(&s,true));
+    }
+    const lie_qwen_iq2_prefill_scope invalid_scopes[] = {
+        {0,2047,8192,true},{0,1,8192,true},{0,0,8192,true},
+        {0,2048,0,true},{0,2048,2047,true},{UINT32_MAX-1024,2048,UINT32_MAX,true},
+        {8193,2048,8192,true},{0,2048,8192,false}};
+    for (unsigned i=0;i<sizeof(invalid_scopes)/sizeof(*invalid_scopes);++i) {
+        assert(!lie_qwen_iq2_feature_wide_scope_allowed(invalid_scopes+i,false));
+        assert(!lie_qwen_iq2_feature_wide_scope_allowed(invalid_scopes+i,true));
+    }
+    /* The owned C17 plan must preserve the retained private geometry/bindings. */
+    int32_t value=0;
+    const lie_qwen_routed_bindings b={&value,&value,&value,NULL,NULL,
+        &value,&value,&value,&value,&value,NULL};
+    for (unsigned width=0;width<2;++width) {
+        for (uint32_t count=1;count<=1024;count*=2) {
+            const lie_qwen_routed_request r={LIE_QWEN_ROUTED_IQ2_PAIR,16,
+                widths[width],count,640,2560,false};
+            lie_qwen_routed_plan old,new_plan;
+            assert(lie_iq2_feature_wide_plan(&r,&b,&old));
+            assert(lie_qwen_iq2_feature_wide_plan(&r,&b,&new_plan));
+            assert(old.grid.x==new_plan.grid.x && old.grid.y==new_plan.grid.y &&
+                   old.grid.z==new_plan.grid.z && old.grid.threads==new_plan.grid.threads);
+            assert(old.tile_rows==new_plan.tile_rows &&
+                   old.fixed_iq2_bounds==new_plan.fixed_iq2_bounds &&
+                   old.last_error_query==new_plan.last_error_query);
+        }
+    }
+    lie_qwen_routed_plan before,out;memset(&before,0xa7,sizeof(before));
+    const lie_qwen_routed_request good={LIE_QWEN_ROUTED_IQ2_PAIR,16,128,1,640,2560,false};
+    for (unsigned fault=0;fault<12;++fault) {
+        lie_qwen_routed_request r=good;lie_qwen_routed_bindings missing=b;
+        out=before;
+        switch(fault) {
+        case 0:r.tile_rows=32;break;case 1:r.storage_type=10;break;
+        case 2:r.m=639;break;case 3:r.k=2304;break;
+        case 4:r.tiles=0;break;case 5:r.packed=true;break;
+        case 6:missing.weights=NULL;break;case 7:missing.up=NULL;break;
+        case 8:missing.input=NULL;break;case 9:missing.output=NULL;break;
+        case 10:missing.rows_in=NULL;break;case 11:missing.bounds=NULL;break;
+        }
+        assert(!lie_qwen_iq2_feature_wide_plan(&r,&missing,&out));
+        assert(memcmp(&out,&before,sizeof(out))==0);
+    }
+    assert(!lie_qwen_iq2_feature_wide_plan(NULL,&b,&out));
+    assert(!lie_qwen_iq2_feature_wide_plan(&good,NULL,&out));
+    assert(!lie_qwen_iq2_feature_wide_plan(&good,&b,NULL));
     puts("IQ2 feature-wide shared phase/width admission passed; no GPU work");
     return 0;
 }

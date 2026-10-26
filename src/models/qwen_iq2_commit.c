@@ -28,6 +28,14 @@ bool lie_qwen_iq2_feature_wide_select(const lie_qwen_iq2_commit_request *r,
     return (qualified_tile_rows == 64 || qualified_tile_rows == 128) &&
            select_width(r, qualified_tile_rows);
 }
+bool lie_qwen_iq2_feature_wide_scope_allowed(const lie_qwen_iq2_prefill_scope *s,
+                                           bool diagnostic_context_range) {
+    const lie_kernel_context_scope range = {
+        2048, diagnostic_context_range ? 262144u : 8192u};
+    return s && s->ordinary_prefill && s->chunk_tokens == 2048 &&
+           lie_kernel_context_allowed(&range, s->prefix_tokens, s->chunk_tokens,
+                                      s->context_capacity);
+}
 bool lie_qwen_iq2_commit_context_allowed(
     const lie_qwen_iq2_commit_context_scope *s, uint32_t prefix,
     uint32_t rows, uint32_t capacity) {
@@ -39,6 +47,17 @@ static bool plan_width(const lie_qwen_routed_request *r,
     lie_qwen_routed_plan p;
     if (!out || !shape(r, &p, tile_rows) || !lie_qwen_routed_bindings_valid(r, b))
         return false;
+    *out = p;
+    return true;
+}
+bool lie_qwen_iq2_feature_wide_plan(const lie_qwen_routed_request *r,
+    const lie_qwen_routed_bindings *b, lie_qwen_routed_plan *out) {
+    lie_qwen_routed_plan p;
+    if (!out || !r || (r->tile_rows != 64 && r->tile_rows != 128) ||
+        !plan_width(r, b, &p, r->tile_rows) ||
+        p.grid.x != 10 || p.grid.threads != 256)
+        return false;
+    p.grid.x /= 2;
     *out = p;
     return true;
 }

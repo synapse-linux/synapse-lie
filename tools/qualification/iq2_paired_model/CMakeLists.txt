@@ -41,3 +41,6 @@ foreach(kind IN ITEMS paired_wave commit narrow_commit feature_wide)
     -P "${LIE_ROOT}/tests/qwen_iq2_${kind}_recipe.cmake")
   set_tests_properties(iq2_model_${kind}_source PROPERTIES TIMEOUT 180)
 endforeach()
+# This contract composes normal/stale-cache/private variants and rejection
+# controls. They are sequential source checks, never model or GPU workloads.
+set_tests_properties(iq2_model_feature_wide_source PROPERTIES TIMEOUT 600)

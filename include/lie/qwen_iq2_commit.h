@@ -26,11 +26,22 @@ bool lie_qwen_iq2_narrow_commit_select(const lie_qwen_iq2_commit_request *);
 bool lie_qwen_iq2_paired_wave_select(const lie_qwen_iq2_commit_request *);
 bool lie_hip_qwen_iq2_paired_wave64(const lie_qwen_routed_request *,
                                   const lie_qwen_routed_bindings *, void *stream);
-/* Private wider-feature producer. A separately qualified token width is
- * explicit; accepting one width never admits the other. Reuse the shared
- * ordinary-prefill/shape contract and leave normal selection unchanged. */
+/* Wider-feature producer with separately qualified token widths. The normal
+ * gfx1151 instance uses BN128 only inside the measured context envelope;
+ * alternate widths and wider contexts remain private qualification controls. */
 bool lie_qwen_iq2_feature_wide_select(const lie_qwen_iq2_commit_request *,
                                      uint32_t qualified_tile_rows);
+/* Borrowed synchronous host-call metadata, never GPU arguments or retained
+ * session state. A NULL scope keeps batch/draft callers on their old paths.
+ * Prefix includes any restored context; the shared predicate checks overflow. */
+typedef struct {
+    uint32_t prefix_tokens, chunk_tokens, context_capacity;
+    bool ordinary_prefill;
+} lie_qwen_iq2_prefill_scope;
+bool lie_qwen_iq2_feature_wide_scope_allowed(const lie_qwen_iq2_prefill_scope *,
+                                           bool diagnostic_context_range);
+bool lie_qwen_iq2_feature_wide_plan(const lie_qwen_routed_request *,
+    const lie_qwen_routed_bindings *, lie_qwen_routed_plan *);
 bool lie_hip_qwen_iq2_feature_wide64(const lie_qwen_routed_request *,
                                    const lie_qwen_routed_bindings *, void *stream);
 bool lie_hip_qwen_iq2_feature_wide128(const lie_qwen_routed_request *,

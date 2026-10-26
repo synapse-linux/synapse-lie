@@ -74,6 +74,12 @@ producer for shared automatic delivery on the tested 2K..8K ordinary-prefill
 envelope; the normal-build/context gate remains to be delivered. No additional
 precision conversion or whole-model target completion is claimed.
 Normal model defaults and existing native16 use at other shapes are preserved.
+The [normal shared delivery preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL-PREPARATION.md)
+now builds the automatic BN128 selector for this measured2K..8K envelope,
+with native fallback elsewhere. CPU/sanitizer/source checks and exact native/
+added GPU machine-code audits pass. Actual no-override model acceptance and
+native fallback beyond8K remain pending; no new throughput or quality claim.
+
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)
 documents local obsolete-transfer removal and lossless cold storage of old raw

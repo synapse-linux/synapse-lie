@@ -597,9 +597,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           mixed-48 latency 227.873 to 238.961 ms (+4.866%), 0/6 favorable;
           both order strata lose. Keep native BN64; no unchanged retry.
           [Actual result](validation/qwen-iq2-feature-wide64-component-2026-10-26.json).
-        - [ ] Bind accepted width(s) into shared C17 ordinary-prefill selector
-          for bench/server, then canonical PP2048/TG128 corpus walk and AR guard.
-          No model t/s gain or original-precision/task-quality claim yet.
+        - [ ] Complete normal shared C17 ordinary-prefill delivery for
+          bench/server, with canonical PP2048/TG128 and AR/default/fallback
+          acceptance. Private model gains are measured below; original
+          precision and task quality remain separate open gates.
           - [x] R391 private BN128 shared model source/build: explicit C17 width
             admission, existing phase/context/refusal/sticky-failure semantics,
             no separate bench/server loop. Eight C17 tests/four sanitizer runs
@@ -618,8 +619,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             remain separate; no slow samples discarded or extra quantization.
             [Actual model result](validation/qwen-iq2-feature-wide-model8k-2026-10-26.json).
           - [ ] Automatic shared BN128 delivery within measured physical
-            2K..8K ordinary PP2048, native fallback outside that phase/context;
-            normal build/module/default acceptance and then broader curve.
+            2K..8K ordinary PP2048, native fallback outside that phase/context.
+            - [x] R393 normal source/build: borrowed synchronous typed C17
+              context, executor/batch consumers rebuilt together, verbatim
+              numerical ownership move. Eight C17/four sanitizer runs/four
+              source contracts and exact1240native+onequalified module audit
+              pass. First source timeout/CTest8 and local export failure1
+              retained; focused resume/build/audit0. GPUmasked, no runtime
+              or new performance claim.
+              [Normal preparation](validation/qwen-iq2-feature-wide-normal-preparation-2026-10-26.json).
+            - [ ] Fresh no-override normal model launch, selected image,
+              PP2048/TG128/AR guards and actual native fallback beyond8K.
+            - [ ] Wider independent context curve and eligibility decision.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.

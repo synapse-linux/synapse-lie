@@ -1,17 +1,17 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Private wider-feature IQ2 model caller after the direct-commit recipe. Shared C17 width/phase admission, original borrowed buffers and sticky failure. Default width128 is component-qualified by R389; model performance admission remains pending.",
+  "purpose": "Shared ordinary-prefill wider-feature IQ2 producer. R392 accepts automatic BN128 at physical2K..8K on optimized gfx1151; C17 borrowed context gates preserve native execution elsewhere. The private build keeps explicit independent-width/wider-context qualification. No numerical, allocation or precision change.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "bool MatrixRows(std::uint32_t rows) {",
-      "new": "bool Iq2FeatureWideEnabled() {\n#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC) && LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC\n  static const bool enabled=lie_qwen_iq2_commit_enabled(false,\n      std::getenv(\"LIE_DIAG_IQ2_FEATURE_WIDE\"));\n  return enabled;\n#else\n  return false;\n#endif\n}\nbool MatrixRows(std::uint32_t rows) {"
+      "new": "bool Iq2FeatureWideEnabled() {\n#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_ENABLED) && LIE_QWEN_IQ2_FEATURE_WIDE_ENABLED\n  constexpr bool qualified_default=true;\n#else\n  constexpr bool qualified_default=false;\n#endif\n#if (defined(LIE_QWEN_IQ2_FEATURE_WIDE_ENABLED) && LIE_QWEN_IQ2_FEATURE_WIDE_ENABLED) || (defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC) && LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)\n  static const bool enabled=lie_qwen_iq2_commit_enabled(qualified_default,\n      std::getenv(\"LIE_DIAG_IQ2_FEATURE_WIDE\"));\n  return enabled;\n#else\n  return false;\n#endif\n}\nbool Iq2FeatureWideScopeAllowed(const lie_qwen_iq2_prefill_scope* scope) {\n#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC) && LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC\n  return lie_qwen_iq2_feature_wide_scope_allowed(scope,true);\n#else\n  return lie_qwen_iq2_feature_wide_scope_allowed(scope,false);\n#endif\n}\nbool MatrixRows(std::uint32_t rows) {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "      if (lie_qwen_iq2_commit_select(&choice)) {",
-      "new": "      lie_qwen_iq2_commit_request feature_choice=choice;\n      feature_choice.enabled=Iq2FeatureWideEnabled();\n      const bool feature=lie_qwen_iq2_feature_wide_select(&feature_choice,128);\n      if (lie_qwen_iq2_commit_select(&choice) || feature) {"
+      "new": "      lie_qwen_iq2_commit_request feature_choice=choice;\n      feature_choice.enabled=Iq2FeatureWideEnabled();\n      feature_choice.ordinary_prefill=feature_choice.ordinary_prefill &&\n          Iq2FeatureWideScopeAllowed(iq2_scope);\n      const bool feature=lie_qwen_iq2_feature_wide_select(&feature_choice,128);\n      if (lie_qwen_iq2_commit_select(&choice) || feature) {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

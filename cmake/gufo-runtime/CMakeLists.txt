@@ -320,20 +320,35 @@ if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
       TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
       "LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC=1")
   endif()
-  if(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+  # R392 admits only BN128 ordinary PP2048 at physical2K..8K. Private
+  # alternate producers suppress the automatic instance; C17 owns context.
+  set(feature_default_enabled OFF)
+  if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" AND
+      NOT LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC AND
+      NOT LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC AND
+      NOT LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+    set(feature_default_enabled ON)
+  endif()
+  if(feature_default_enabled OR LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+    set(feature_tile_rows 128)
+    if(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+      set(feature_tile_rows "${LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS}")
+    endif()
     target_sources(gufo_qwen38_flash_next PRIVATE
-      "${LIE_ROOT}/tools/qualification/iq2-feature-wide-probe.hip")
-    set_property(SOURCE "${LIE_ROOT}/tools/qualification/iq2-feature-wide-probe.hip"
+      "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_feature_wide.hip")
+    set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_feature_wide.hip"
       TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+      # Historical numerical compilation guard, independent of model admission.
       "LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC=1"
-      "LIE_IQ2_FEATURE_WIDE_TILE_ROWS=${LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS}")
-    set_property(SOURCE "${LIE_ROOT}/tools/qualification/iq2-feature-wide-probe.hip"
+      "LIE_IQ2_FEATURE_WIDE_TILE_ROWS=${feature_tile_rows}")
+    set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_feature_wide.hip"
       TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS
       -O3 -ffast-math -fno-finite-math-only)
     set_property(SOURCE
       "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
       TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-      "LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC=1")
+      "LIE_QWEN_IQ2_FEATURE_WIDE_ENABLED=$<BOOL:${feature_default_enabled}>"
+      "LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC=$<BOOL:${LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC}>")
   endif()
 endif()
 option(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC

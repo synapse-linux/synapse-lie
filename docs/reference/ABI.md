@@ -1,5 +1,22 @@
 # Experimental transitional execution ABI 6
 
+## Internal ordinary-prefill IQ2 context — October 26, 2026
+
+`lie_qwen_iq2_prefill_scope` carries borrowed prefix/chunk/capacity/phase metadata
+only during the synchronous host invocation. It is not retained in a session,
+GPU argument, graph binding or TLS. A NULL scope preserves batch/draft native
+selection. The C17 wider-feature predicate validates overflow/capacity and the
+measured normal2K..8K/PP2048 envelope; private wider-range qualification is
+separate. The geometry contract reuses native IQ2 binding/refusal checks,
+leaves the plan unchanged on refusal and adds no allocation or wait.
+
+Private C++ Moe/MoeExperts signatures replace the old boolean with this typed
+pointer. Every consumer in executor.cpp and batch.cpp must rebuild together;
+public C execution ABI, model/session layout, KV/snapshots and numerical GPU
+arguments are unchanged. Normal source/build preparation is verified in R393;
+fresh no-override original-model runtime acceptance remains pending.
+
+
 ## Internal routed native16 metadata adapter — October 25, 2026
 
 `lie_qwen_route_tail16_prepare` is an additive internal C17 host contract,

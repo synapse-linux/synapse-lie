@@ -1,3 +1,20 @@
+## 2026-10-26 — R393 normal IQ2 source/build is local preparation only
+
+The normal shared bench/server BN128 selector is prepared for optimized
+gfx1151 ordinary PP2048 at physical2K..8K. C17 and sanitizer/source checks,
+canonical parent composition, four-object build and exact module audit pass;
+all GPU visibility is masked. Initial CPU source-test timeout/CTest8 and local
+export failure1 are retained; corrected focused resume/build/audit0. No remote
+stage, GPU/model work, admission, service change or future grant is created.
+
+Latest independently verified GPU release remains R392 below; this does not
+assert present remote availability. A fresh normal-default model window needs
+immutable binaries/checker/commands and fresh boot/registry/KFD/model/stat/
+storage/RAM/CPU/thermal gates, bounded owned groups, strong closure/release and
+two independent external scans. Owner waivers remain leases=[] with policy
+owner-waived-five-fds; no lock acquisition/holding/release/reacquisition claim.
+Original precision debt and broader targets stay open; MTP remains paused.
+
 ## 2026-10-26 — R392 actual verified original-model FINE
 
 Run `lie-q2-iq2-feature-wide-model8k-20261026-r392`, plan

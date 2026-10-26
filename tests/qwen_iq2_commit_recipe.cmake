@@ -21,8 +21,8 @@ string(JSON declaration GET "${changed}" "${header}")
 foreach(fragment "#include \"lie/qwen_iq2_commit.h\""
     "lie_qwen_iq2_commit_select(&choice)"
     "request,n_tokens,c.num_experts,used"
-    "Iq2DirectCommitEnabled(),true,ordinary_iq2_prefill"
-    "return lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_)"
+    "Iq2DirectCommitEnabled(),true,iq2_scope && iq2_scope->ordinary_prefill"
+    ": lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_)"
     "Accepted producer failure is sticky; never retry the native producer."
     "prefill_phase && !session.mtp_enabled_ && !speculative &&"
     "!session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&"
@@ -46,7 +46,7 @@ endforeach()
 if(NOT normal_code STREQUAL code)
   message(FATAL_ERROR "Diagnostic build switch changed normal shared-owner source")
 endif()
-string(REGEX MATCHALL "ordinary_iq2_prefill = false" defaults "${declaration}")
+string(REGEX MATCHALL "iq2_scope = nullptr" defaults "${declaration}")
 list(LENGTH defaults count)
 if(NOT count EQUAL 2)
   message(FATAL_ERROR "Decode/batch/draft callers lost two native defaults")

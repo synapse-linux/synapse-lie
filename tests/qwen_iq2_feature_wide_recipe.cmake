@@ -11,8 +11,24 @@ set(LIE_QWEN_Q2_OPTIMIZED ON)
 set(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC OFF)
 lie_variant_files(ON ON normal normal_changed)
 string(JSON normal_code GET "${normal_changed}" "${executor}")
-if(normal_code MATCHES "Iq2FeatureWideEnabled|lie_qwen_iq2_feature_wide_select")
-  message(FATAL_ERROR "Normal owner acquired the private IQ2 feature experiment")
+foreach(fragment "Iq2FeatureWideEnabled" "LIE_QWEN_IQ2_FEATURE_WIDE_ENABLED"
+    "constexpr bool qualified_default=true;"
+    "lie_qwen_iq2_feature_wide_select(&feature_choice,128)"
+    "Iq2FeatureWideScopeAllowed(iq2_scope)"
+    "lie_qwen_iq2_feature_wide_scope_allowed(scope,false)"
+    "const lie_qwen_iq2_prefill_scope iq2_scope{"
+    "false, &iq2_scope)")
+  string(FIND "${normal_code}" "${fragment}" at)
+  if(at LESS 0)
+    message(FATAL_ERROR "Automatic shared IQ2 context contract lost ${fragment}")
+  endif()
+endforeach()
+# A stale private width never changes the automatic producer's width.
+set(LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS 64)
+lie_variant_files(ON ON cached cached_changed)
+string(JSON cached_code GET "${cached_changed}" "${executor}")
+if(NOT cached_code STREQUAL normal_code)
+  message(FATAL_ERROR "Private width cache changed automatic BN128 source")
 endif()
 set(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC ON)
 if(DEFINED TEST_FAULT)
@@ -33,6 +49,8 @@ foreach(width IN ITEMS 64 128)
   string(JSON code GET "${changed}" "${executor}")
   foreach(fragment "std::getenv(\"LIE_DIAG_IQ2_FEATURE_WIDE\")"
       "feature_choice.enabled=Iq2FeatureWideEnabled()"
+      "Iq2FeatureWideScopeAllowed(iq2_scope)"
+      "lie_qwen_iq2_feature_wide_scope_allowed(scope,true)"
       "lie_qwen_iq2_feature_wide_select(&feature_choice,${width})"
       "lie_qwen_iq2_commit_select(&choice) || feature"
       "? lie_hip_qwen_iq2_feature_wide${width}(&request,&binding,stream_)"

@@ -1,4 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R393 normal IQ2 delivery prepared, runtime gate open
+
+The R392-accepted BN128 producer now has a shared normal bench/server C17
+phase/context selector: optimized gfx1151, ordinary PP2048, physical2K..8K.
+Native BN64 and every unqualified phase/context remain. Borrowed synchronous
+prefix/chunk/capacity metadata preserves the original per-layer phase gate;
+no session/TLS/GPU argument or allocation is added. Both private C++ executor
+and batch consumers rebuild for the typed signature. Public C ABI/KV unchanged.
+
+The numerical body moves verbatim into the owned kernel directory. All1240
+native functions/whole modules and the added R389 body/ABI/resources/tables
+remain exact; bench/server/captured images agree. Eight C17 tests/four sanitizer
+runs and four source contracts pass. Initial whole CTest exits8 at its last
+180s source-test timeout; first11pass. Only that contract and small C tests
+resume0with CPU limit600s. A rejected local hash-map/text export also remains;
+corrected composition/build/static audit0, GPUmasked, CPUpeak95.25C/limit98C.
+No new GPU run, model throughput or quality claim. R392 numbers remain private
+artifact evidence. Fresh no-override launch/performance/native>8K fallback and
+broader-context qualification are still pending; MTP stays paused.
+[Preparation and exact failures](development/validation/qwen-iq2-feature-wide-normal-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R392 BN128 improves original-model prefill at every tested depth
 
 The four-arm comparison finishes all 39 model processes: three diagnostic
