@@ -2,8 +2,8 @@
 #include "lie/qwen_indexer_pair.h"
 #include <stdint.h>
 
-bool lie_qwen_indexer_pair_plan_make(const lie_qwen_indexer_pair_binding *b,
-                                   lie_qwen_indexer_plan *out) {
+static bool plan_make(const lie_qwen_indexer_pair_binding *b,
+                      lie_qwen_indexer_plan *out, uint32_t queries_per_group) {
     if (!b || !out || b->rows < 2 || b->rows > 1024 ||
         b->max_blocks > 65600 || !b->budget || b->budget > b->max_blocks ||
         !b->ratio || b->ratio > 16 || b->first_token > UINT32_MAX-b->rows)
@@ -25,9 +25,19 @@ bool lie_qwen_indexer_pair_plan_make(const lie_qwen_indexer_pair_binding *b,
             if (!(at+bytes[i]<=prev || prev+bytes[j]<=at)) return false;
         }
     }
-    p.score.x=(b->rows+1)/2;
+    p.score.x=(b->rows+queries_per_group-1)/queries_per_group;
     *out=p;
     return true;
+}
+
+bool lie_qwen_indexer_pair_plan_make(const lie_qwen_indexer_pair_binding *b,
+                                   lie_qwen_indexer_plan *out) {
+    return plan_make(b,out,2);
+}
+
+bool lie_qwen_indexer_float_carry_plan_make(const lie_qwen_indexer_pair_binding *b,
+                                           lie_qwen_indexer_plan *out) {
+    return plan_make(b,out,4);
 }
 
 static bool select_through(const lie_qwen_indexer_pair_request *r, uint32_t maximum) {

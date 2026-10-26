@@ -9,6 +9,16 @@
 #include <cstdint>
 #include <cstddef>
 
+#ifndef LIE_INDEXER_QUERY_REUSE
+#define LIE_INDEXER_QUERY_REUSE 2
+#endif
+#if LIE_INDEXER_QUERY_REUSE != 2 && LIE_INDEXER_QUERY_REUSE != 4
+#error "Indexer query reuse must be two or four"
+#endif
+#ifndef LIE_INDEXER_PLAN_MAKE
+#define LIE_INDEXER_PLAN_MAKE lie_qwen_indexer_pair_plan_make
+#endif
+
 namespace lie::qwen_hip::attention {
 // External declaration binds the exact original compiled mark function.
 __global__ void SelectMarkKernel(std::uint32_t*,const float*,const std::uint32_t*,
@@ -21,8 +31,8 @@ __global__ void IndexerQueryPairScore(const float* __restrict__ q,
     std::uint32_t first,std::uint32_t ratio,std::uint32_t budget,
     std::uint32_t max_blocks) {
 #pragma clang fp reassociate(off)
-  const unsigned base=blockIdx.x*2;
-  const unsigned last=min(base+1,n-1);
+  const unsigned base=blockIdx.x*LIE_INDEXER_QUERY_REUSE;
+  const unsigned last=min(base+LIE_INDEXER_QUERY_REUSE-1,n-1);
   const unsigned final_complete=(*start+first+last+1)/ratio;
   const unsigned b=blockIdx.y*blockDim.x+threadIdx.x;
   if (base>=n || final_complete<=budget || b>=final_complete) return;
@@ -40,11 +50,15 @@ __global__ void IndexerQueryPairScore(const float* __restrict__ q,
   for(unsigned i=0;i<128;++i)
     key[i]=blocks[std::size_t{b}*128+i];
 #endif
-  // Two explicit instances keep each query address uniform, as in the native
+  // Explicit instances keep each query address uniform, as in the native
   // scorer. A loop-carried index under divergent continues vectorizes query
   // loads. The key is shared; each query keeps its native causal/F32 tree.
+#if LIE_INDEXER_QUERY_REUSE == 2
 #pragma unroll 2
-  for(unsigned which=0;which<2;++which) {
+#else
+#pragma unroll 4
+#endif
+  for(unsigned which=0;which<LIE_INDEXER_QUERY_REUSE;++which) {
     // The value is identical in every active lane, including divergent tails.
     const unsigned t=__builtin_amdgcn_readfirstlane(base+which);
     if(t>=n) continue;
@@ -87,7 +101,7 @@ __global__ void IndexerQueryPairScore(const float* __restrict__ q,
 extern "C" bool lie_hip_qwen_indexer_pair(const lie_qwen_indexer_pair_binding* b,
                                               void* stream_handle) {
   lie_qwen_indexer_plan p{};
-  if(!lie_qwen_indexer_pair_plan_make(b,&p)) return false;
+  if(!LIE_INDEXER_PLAN_MAKE(b,&p)) return false;
   const auto stream=static_cast<hipStream_t>(stream_handle);
   hipLaunchKernelGGL(IndexerQueryPairScore,dim3(p.score.x,p.score.y),dim3(256),0,stream,
       b->query,static_cast<const __half*>(b->keys),b->scores,b->rows,b->position,

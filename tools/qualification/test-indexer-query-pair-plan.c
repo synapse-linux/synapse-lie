@@ -17,14 +17,26 @@ static void reject(lie_indexer_pair_binding b) {
     lie_qwen_indexer_plan p,saved;
     memset(&p,0xa5,sizeof p);saved=p;
     assert(!lie_indexer_pair_plan_make(&b,&p));
+    assert(!memcmp(&p,&saved,sizeof p));
+    assert(!lie_qwen_indexer_float_carry_plan_make(&b,&p));
     assert(!memcmp(&p,&saved,sizeof p));++bad;
 }
 int main(void) {
-    for(uint32_t n=2;n<=1024;n=n==2?3:n==3?511:n==511?512:n==512?513:n==513?1024:1025) {
-        lie_indexer_pair_binding b=binding(n,65600);lie_qwen_indexer_plan p;
+    const uint32_t blocks[]={1,511,512,65536,65600};
+    for(uint32_t n=2;n<=1024;++n) for(uint32_t ratio=1;ratio<=16;++ratio)
+      for(unsigned k=0;k<sizeof blocks/sizeof blocks[0];++k) {
+        lie_indexer_pair_binding b=binding(n,blocks[k]);b.ratio=ratio;
+        lie_qwen_indexer_plan p,paired;
         assert(lie_indexer_pair_plan_make(&b,&p));
-        assert(p.score.x==(n+1)/2&&p.score.y==257&&p.score.threads==256);
-        assert(p.mark.x==n&&p.mark.threads==256);++good;
+        assert(p.score.x==(n+1)/2&&p.score.y==(blocks[k]+255)/256&&p.score.threads==256);
+        assert(p.mark.x==n&&p.mark.threads==256);paired=p;
+        assert(lie_qwen_indexer_float_carry_plan_make(&b,&p));
+        assert(p.score.x==(n+3)/4);
+        assert(p.score.y==paired.score.y&&p.score.z==paired.score.z&&
+               p.score.threads==paired.score.threads);
+        assert(p.mark.x==paired.mark.x&&p.mark.y==paired.mark.y&&
+               p.mark.z==paired.mark.z&&p.mark.threads==paired.mark.threads);
+        assert(p.noop==paired.noop);++good;
     }
     const lie_indexer_pair_binding original=binding(512,65600);
     lie_indexer_pair_binding b=original;
@@ -53,6 +65,8 @@ int main(void) {
     b=original;b.mask_words=UINT32_MAX;b.mask_bytes=SIZE_MAX;reject(b);
     lie_qwen_indexer_plan p;
     assert(!lie_indexer_pair_plan_make(NULL,&p));assert(!lie_indexer_pair_plan_make(&original,NULL));
+    assert(!lie_qwen_indexer_float_carry_plan_make(NULL,&p));
+    assert(!lie_qwen_indexer_float_carry_plan_make(&original,NULL));
     printf("Indexer query-pair plan: %u valid, %u rejected; no GPU execution\n",good,bad);
-    return good==6&&bad==27?0:1;
+    return good==81840&&bad==27?0:1;
 }

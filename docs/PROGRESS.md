@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R420 prepares shared model delivery of the qualified four-query scorer
+
+The existing float-carry entry now references the R419-qualified four-query
+body. One shared HIP body implements both widths; one C17 span validator
+supplies distinct two/four score grids. Mark geometry, original F32 arithmetic,
+borrowed-span ABI and the existing phase/context selector remain unchanged.
+The rebuilt two-query device body/resources match selected R406 exactly;
+the four-query body/resources match GPU-qualified R419 exactly.
+
+The actual host relocation chain reaches the four-query launch stub and C17
+plan helper. Bench, server and capture contain the same GPU image; the other
+34 images remain byte-identical to the selected model. Only the float-carry
+HIP archive member and the C17 plan member in the actual selected provider
+archive change. All other archive members/link inputs and selected binaries
+remain exact. Initial disassembly-name and mixed-archive link failures are
+retained. The corrected checks follow the actual launch handle and verify
+the selected provider owner through final link maps.
+
+All ten focused CPU checks pass, including normal/sanitized execution,
+ASan/UBSan/LeakSanitizer, 81,840 valid row/ratio/capacity combinations per mode,
+27 refused bindings and shared source composition. Local CPU peak is95.25 C
+under the98 C guard; GPU visibility was masked. This is prepared model code,
+not model launch or throughput evidence. Selected R406 stays; the next P07
+gate is a fresh matched PP2048/TG128 full256K corpus-walk comparison. MTP
+remains paused, no new precision reduction or deployment.
+[Prepared build and actual binding proof](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL-PREPARATION.md).
+
 ## 2026-10-26 — R419 qualifies exact four-query indexer reuse on GPU
 
 The bounded three-arm fixture and independent review exit0. All 26 cases,

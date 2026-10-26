@@ -72,6 +72,15 @@ All29 hashes, unchanged frozen CPU replay and independent closure pass.
 Accept shared model preparation; actual model launch and PP/TG qualification
 remain pending. Selected R406, numerical precision and MTP pause remain.
 
+The [R420 shared model preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL-PREPARATION.md)
+now connects that exact four-query function through the same bench/server
+entry. C17 owns the common span checks and two/four launch plans; HIP shares
+one arithmetic body. Both compiled widths match their qualified device code
+and metadata. The other 34 GPU images remain exact. All ten CPU checks pass,
+including sanitizer, 81,840 binding combinations per mode and shared source
+composition. Full-model launch and PP2048/TG128 through256K remain pending;
+the selected R406 binaries are unchanged.
+
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.
 PP2048/chunk2048/TG128/C1AR measures1677.477to1685.263PP at2K and1535.085to
