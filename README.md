@@ -94,6 +94,9 @@ prices a later one/two-query hypothesis against the selected four-query body.
 Smaller groups can reduce matrix work when masks differ, but lose K/V reuse
 when masks agree. Source/ownership checks pass; no candidate, timing or
 selector change is claimed, and the running R421 comparison is unchanged.
+The [R423 integer-counter preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-PREPARATION.md)
+provides a private C17/HIP primitive for the missing overlap evidence. Both
+CPU/sanitizer modes pass; GPU qualification and a model hook remain pending.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.

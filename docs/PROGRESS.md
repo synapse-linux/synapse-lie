@@ -1,4 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R423 prepares private integer counters for the missing mask-overlap evidence
+
+One C17 owner validates read-only masks and separate output counts, bounded
+rows/context/pitch, overflow and aliasing. A shared C17/HIP helper reproduces
+native union-tail/visibility rules. One wave counts four individual masks,
+two pair unions and one quad union, with seven counters per query quad.
+It changes no masks, model/Q/K/V data or attention arithmetic. This private
+target has no production linkage or model hook; no GPU launch has occurred.
+
+Both focused CPU CTests pass 11,942 integer/borrowed-binding checks per mode,
+normally and under ASan/UBSan/LeakSanitizer. The first LSan attempt fails on
+the sandbox's process-inspection restriction; its exit8/log is retained.
+The exact unchanged test binaries pass outside the sandbox with leak checks
+enabled. The C17/HIP C++20 counter compiles for gfx1151 with actual wave32,
+32-thread maximum, 23 VGPR/90 SGPR, zero LDS/private scratch. These are static
+resources, not correctness on hardware, occupancy or performance evidence.
+Local CPU peak is 92.625 C under98 C; GPU visibility remains masked.
+
+Complete GPU-counter oracles, loaded-module/argument/launch checks, an opt-in
+original-model hook and a separate bounded diagnostic window remain pending,
+after R421 closes and its decision is made. Diagnostic synchronization must
+invalidate throughput use. Current actual model overlap stays unmeasured.
+All frozen R421 sources remain unchanged. No normal attention/selector,
+precision, ordinary decode/MTP route or future-grant change.
+[Prepared counter and open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-PREPARATION.md).
+
 ## 2026-10-26 — R422 prices sparse-attention query grouping without changing R421
 
 The selected last-256K diagnostic chunk spends 232.814 ms in twelve sparse

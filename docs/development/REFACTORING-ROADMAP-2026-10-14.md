@@ -1584,6 +1584,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         oracles/softmax rounding, actual module/launch and complete timings,
         then model behavior and matched PP2048/TG128. Preserve native fallback,
         precision and ordinary-decode/MTP routes; no automatic context cutoff.
+        - [x] R423 prepares a private C17/HIP union-cardinality counter, not
+          an attention variant: four singles/two pairs/one quad, independent
+          bit/count oracles and 11,942 normal/sanitized CPU checks per mode.
+          Static gfx1151 wave32/32-thread/zero LDS/scratch code is verified.
+          Initial LSan sandbox failure and unchanged successful retry remain.
+          [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-PREPARATION.md).
+        - [ ] Qualify counters on GPU, connect an explicit original-model
+          diagnostic hook and capture actual overlap after R421; no throughput
+          numbers from synchronized diagnostics or unqualified model changes.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

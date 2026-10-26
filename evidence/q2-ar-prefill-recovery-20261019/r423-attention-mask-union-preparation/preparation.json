@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "compiled_private_diagnostic": true,
+  "compiled_attention_variant": false,
+  "model_hook_implemented": false,
+  "actual_GPU_counter_launch_verified": false,
+  "CPU_CTests": 2,
+  "ASan_UBSan_LSan": true,
+  "production_linkage": false,
+  "source_sha256": {
+    "tools/qualification/attention-mask-union.h": "f9993ec0749ad4e0d9dd8b29d058576ca78a6adbef6e0728a943ba4eb70c5aae",
+    "tools/qualification/attention-mask-union-plan.c": "2eda102d6e5c6fb4d145f777f6a397f2f9d67d807e078c542f92246f6d2c17c6",
+    "tools/qualification/attention-mask-union.hip": "22e5b24a61b0afff0e5fae36062d4b0665bdd32213a0ce3a3d07e921b7fff89f",
+    "tools/qualification/test-attention-mask-union.c": "52af9613ec058f8fbe6b3e0547607056de31d4e4fb97d25fb889b6043593eb92",
+    "tools/qualification/attention_mask_union/CMakeLists.txt": "a44345a598f41f6e8f41bd32650aaf007be7a7d0457d00bd1cd0da9aa83aba9f"
+  },
+  "compile_commands_sha256": "ea198d205583c21ff4caa06f1fa905cb6f7a9f6a8d523829a8958ec4cff5a123",
+  "C17_owner": true,
+  "HIP_CXX_standard": 20,
+  "target": "gfx1151",
+  "initial_sandbox_LSan_failure_retained": true,
+  "unchanged_test_binaries": true,
+  "frozen_R421_sources_unchanged": 21,
+  "build": "build/attention-mask-union-diagnostic-r423",
+  "next": [
+    "Audit the actual compiled counter resources and bindings.",
+    "Prepare a complete GPU-counter oracle and opt-in original-model diagnostic hook.",
+    "Only after R421 closure/decision freeze a separate counter qualification/model diagnostic scope.",
+    "Treat synchronized diagnostic timings as non-performance; no attention/default change."
+  ],
+  "future_grant": false,
+  "MTP_optimization_paused": true
+}
