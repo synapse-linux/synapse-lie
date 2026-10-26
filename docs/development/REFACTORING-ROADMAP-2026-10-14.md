@@ -1511,6 +1511,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         reduction, HTTP/concurrency or task-quality claim. Broader P07 and
         2300PP/37AR remain open.
         [Full normal-delivery result and decision](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K.md).
+      - [x] R417 attributes the selected R406 context slope using saved R407
+        traces: 243,189 dispatches, 140 chunks, exact frozen phase checks and
+        14 malformed-input controls pass without GPU work. Score+mark grows
+        113.106 to 232.948 ms per chunk from 128K to 256K, explaining 96.575%
+        of the observed kernel-sum increase; WMMA stays near 232–233 ms.
+        All signed terms and interval gaps close exactly. Source byte/FMA
+        budgets remain separate from unmeasured physical traffic. All 94
+        active R416 source pins are preserved; no selected route changes.
+        [Attribution and limitations](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-CONTEXT-COSTS.md).
+      - [ ] Within P07, qualify wider adjacent-query key reuse against both
+        native score and the selected two-query scorer. Preserve the ordered
+        F32 operations, causal/tail rules and native rank/mark. Check actual
+        ISA/resources, complete score/mask arrays, ties and changed-input
+        graphs, then complete score+mark and model timings. No candidate or
+        speed benefit is yet established; do not modify the running R416 pins.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

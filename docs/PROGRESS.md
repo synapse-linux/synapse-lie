@@ -1,4 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R417 attributes selected R406 costs across the context curve
+
+CPU-only analysis reuses the three closed R407 candidate traces from the
+selected R406 capture binary. All 243,189 dispatches, 140 prefill chunks and
+three cold diagnostic decode steps are classified. The frozen profile checks
+reproduce exactly; 14 malformed-input controls and independent interval and
+phase-boundary checks pass. CPU peak is 94.75 C under the local 98 C guard.
+
+Within the same 256K trace, the 128K-to-256K chunk kernel sum increases by
+124.092365 ms. Indexer score+mark accounts for 119.842221 ms (96.575%);
+WMMA increases by only 0.651463 ms. Every signed family, overlap and gap term
+is retained and the interval reconciliation has zero residual. The final
+chunk has 48 carry-score calls (152.738 ms) and 48 native mark calls
+(80.211 ms). This is cost in the selected path, not an after-8K fallback.
+
+Source and actual launch geometry establish 12 sparse layers with four
+512-query panels per chunk. The report distinguishes reused score scratch,
+mask views, logical key requests and FMA counts from unmeasured physical DRAM
+traffic. Wider adjacent-query reuse is the next hypothesis within P07; its
+numerics, resource use and full operator/model performance remain untested.
+Q8 dense remains the largest family in the separate cold AR diagnostic.
+No steady-state decode gain or host-gap attribution follows from those steps.
+
+All 94 live R416 source pins remain unchanged. Its six profiles and both
+process warmups completed with exit0; the ABBA result, review and release are
+pending. R406 remains selected, no new GPU window was started, and MTP stays
+paused. Neither P07 nor the 2300 PP / 37 ordinary AR target is complete.
+[Report and complete attribution](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-CONTEXT-COSTS.md).
+[Source and trace receipt](development/validation/qwen-selected-context-costs-2026-10-26.json).
+
 ## 2026-10-26 — R416 shared HC full256K model comparison frozen
 
 Selected R406 versus R415 normal HC candidate, no HC/indexer override.

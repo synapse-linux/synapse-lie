@@ -43,8 +43,18 @@ All 13 CPU checks pass, including ASan/UBSan/LeakSanitizer and shared caller
 composition. Actual model launch and matched throughput remain pending;
 the retained R406 reference and MTP pause are unchanged.
 The [R416 full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K-PLAN.md)
-is now frozen after CPU method and fresh read-only live checks. Actual model
-launch, full output review and throughput remain pending.
+was admitted on October 26 at 16:54 UTC. The six profiles and both process
+warmups have completed with exit0. Its full ABBA output review, throughput
+decision and closure remain pending; R406 stays selected.
+
+The [R417 attribution of saved R406 profiles](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-CONTEXT-COSTS.md)
+separates all 243,189 dispatches and 140 prefill chunks. In the final chunk,
+indexer score+mark grows from 113.106 ms at 128K to 232.948 ms at 256K,
+accounting for 96.575% of that profile's kernel-time increase; attention WMMA
+stays near 232–233 ms. This is attribution, not a new throughput result.
+The next P07 hypothesis is wider adjacent-query key reuse with the same F32
+arithmetic and exact selection. No new precision reduction, default change
+or GPU admission follows from this CPU analysis.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.
