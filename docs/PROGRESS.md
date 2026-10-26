@@ -1,4 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R426 freezes the actual private mask-counter qualification
+
+One prebuilt synthetic fixture is frozen against the exact verified R421
+strong/release and fresh read-only boot/registry/KFD/model-stat/resource/
+thermal checks. Five staged files, all35 complete masks/output records,
+7,798 counters, three changed-input graph replays and the actual loaded R423
+image must pass the unchanged R425 review. No original-model inference,
+actual model overlap, numerical-default change or PP/TG claim is made.
+
+All52 scope/frame/archive/preflight refusals and a real child-exit7 check
+pass. The16 fresh-state refusals pass. All18 owned resource/thermal/process/
+retirement helpers match the qualified R419 keeper; its main flow changes
+three filenames only. Existing R423/R424/R425 numerical/oracle files and the
+selected R420 binaries remain exact. One masked identity and one<=180s
+fixture; admitted scope1200s, review600s, foreground driver1800s, CPU100C.
+Leases=[] under the owner's waiver; no waived-lock operation or future grant.
+No GPU stage/admission is claimed at freeze. Collection/hash, exact unchanged
+CPU replay, strong closure/release and two external scans remain mandatory.
+[Frozen scope and method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426-PLAN.md).
+
 ## 2026-10-26 — R421 closes the full-model four-query comparison and selects R420
 
 All twelve frozen commands, 774 original-model frontiers and 768 complete

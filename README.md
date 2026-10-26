@@ -114,6 +114,11 @@ binds the frozen executable/image, command exit, graph arguments, full arrays
 and resource closure. Both CPU CTests pass, including 58 rejecting run controls.
 These are method checks; device qualification and original-model overlap remain
 pending, with no new GPU window or selected-default change.
+The [R426 actual counter plan](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426-PLAN.md)
+is now frozen against verified R421 retirement. Five pinned files, 52 method
+refusals and 16 fresh-state refusals pass; the scope has one masked identity
+and one bounded synthetic fixture. Freezing does not establish GPU execution
+or model overlap. The selected R420 products remain unchanged.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.

@@ -1,3 +1,41 @@
+## 2026-10-26 — R426 synthetic attention-mask counter frozen, not admitted
+
+Run `lie-q2-attention-mask-union-20261026-r426`, plan SHA256
+`6eb00a98b6872212ac46098aa095077590787a15285e87037cab626fba490aa7`, qualifies only the saved integer counter.
+Five pinned files; one GPU-masked identity and one fixture<=180s; all35 full
+records/7,798 counters, masks/guards, changed-input graphs and actual loaded
+image must verify. No model inference, actual model-mask overlap or performance
+claim. CPU52 method refusals,16 fresh-state refusals and real child-exit7 pass;
+18 owned keeper helpers remain exact, main flow changes filenames only.
+Admitted scope<=1200s/review<=600s, foreground driver<=1800s, CPU100C.
+
+R421 strong/release below, exact CPU replay and external scans are verified.
+Fresh read-only boot/registry/KFD/model-stat/storage/RAM/thermal gates pass and
+repeat before stage. Standing owner waiver: leases=[]/owner-waived-five-fds;
+no waived-lock ownership/release/reacquisition claim or future grant. Complete
+collection/hash/review/exact CPU replay/owned strong closure/release/external
+verification remain required. No remote build/install/tuning, model hash/copy/
+mutation, service/deployment, foreign cleanup or MTP resumption.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426-PLAN.md).
+
+## 2026-10-26 — R421 verified FINE and explicit R420 selection
+
+All12 frozen commands/774frontiers/768 complete output vectors pass. Keeper,
+SSH and foreground driver exit0. All216 artifacts, unchanged exact CPU replay
+and two external owned-retirement/KFD/registry/boot/model-stat scans pass.
+Strong SHA256
+`2b69e7de74f1ba1e82d9d12bc397c14231b317e7d6bd2c25ca803e1a79b64955`;
+release SHA256
+`571292a3422efc733e4907611f84e374183b742ec504ff91854add91a2639a69`
+at2026-10-26T21:27:46.635155Z. No owned R421 job remains. Leases=[] under the
+standing waiver; no waived-lock operation or future grant is claimed.
+
+Commit567fd9269 selects the shared R420 normal products, retaining R406.
+Selected8K..256K PP+0.5710%, paired+0.3967/+0.7455%; unchanged AR remains a
+guard. Full contrary256K diagnostic span, all slow samples and pair signs
+remain in the published record. Broader2300PP/37AR and model quality remain
+open; MTP stays paused. This FINE is not admission for any later scope.
+
 ## 2026-10-26 — R416 shared HC model comparison frozen, not admitted
 
 Run `lie-q2-hc-moe-rounded-sums-model256k-20261026-r416`, plan

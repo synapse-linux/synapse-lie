@@ -1618,6 +1618,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             actual GPU qualification and unchanged CPU replay, then connect
             and run the explicit original-model hook. Keep diagnostic timings
             separate from throughput and preserve all original arithmetic.
+            - [x] R426 freezes the one-fixture method against completed R421:
+              five exact staged files,52 scope/frame/archive/preflight refusals
+              and16 fresh-state refusals pass;18 owned keeper helpers unchanged.
+              Complete35-record/7,798-count/archive/graph/module review remains
+              required. No actual counter launch or model overlap at freeze.
+              [Plan](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426-PLAN.md).
+            - [ ] Execute/replay/retire R426, then implement and qualify the
+              explicit original-model mask-observer hook. Synthetic fixtures
+              cannot supply the real-model overlap decision.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
