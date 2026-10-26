@@ -1,3 +1,17 @@
+## 2026-10-26 — R409 HC fixed-width component frozen against R407 release
+
+Run `lie-q2-hc-moe-fixed-width-20261026-r409`, plan
+`93b2427d3dfa3009cd9f2c9477ef96e4aee7db410f950b62b7b3b48ed1cf136e`.
+One masked identity check and one saved synthetic fixture, command180s,
+whole1200s, CPU100C. No model inference or normal dispatch change. R407 strong/
+release below, exact CPU replay and independent two scans verify. Fresh boot/
+registry/KFD/model-stat/resource/thermal lookup passed and repeats before stage.
+Collection/hash, unchanged full-array review, owned strong retirement, release
+and two external scans remain mandatory. Leases=[]/owner-waived-five-fds;
+no waived-lock or future-grant claim, model hash/mutation, remote build/install/
+tuning, service change or foreign cleanup. Freezing is not GPU admission.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-COMPONENT-PLAN.md).
+
 ## 2026-10-26 — R407 automatic indexer comparison closed and verified
 
 Run `lie-q2-indexer-carry-normal256k-20261026-r407`, plan

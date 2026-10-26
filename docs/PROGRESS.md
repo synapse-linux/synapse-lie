@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R409 HC fixed-width scope frozen after R407 closure
+
+The previously prepared component method is now frozen against R407's verified
+release and a fresh read-only boot/registry/KFD/model-stat/resource/thermal
+lookup. One saved fixture,180s command/1200s window/100C CPU. Native and
+candidate differ only by the hidden2560 specialization; complete arrays,
+FP64 witnesses, tails, aliases, changed-input graphs and actual loaded-image
+checks precede any timing claim. Two warmups/six measured pairs retain all
+samples and both first-arm orders. R406 remains the selected model runtime.
+No GPU admission or performance result is claimed by freezing the plan.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-COMPONENT-PLAN.md).
+
 ## 2026-10-26 — R407 qualifies automatic carry; R406 becomes the normal reference
 
 All12 bounded processes,774 frontiers and768 full native output vectors pass.

@@ -944,8 +944,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [x] R409 CPU component method: 49 rejecting controls, exact seven-file
         stage roundtrip, masked identity and preserved nonzero child exit.
         All18 ownership helpers, retirement, launcher and driver unchanged.
-        Local draft only; R407 verified closure and fresh live freeze pending.
+        R407 is now independently closed; the fresh live freeze is recorded below.
         [Method](validation/qwen-hc-moe-fixed-width-component-method-2026-10-26.json).
+      - [x] R409 frozen component plan against verified R407 release and
+        fresh boot/registry/KFD/model-stat/resource/thermal checks. One saved
+        fixture180s, whole1200s/100C. No model/default or GPU-admission claim.
+        [Exact plan](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-COMPONENT-PLAN.md).
       - [ ] Fresh bounded component window after R407 closure: complete
         arrays/FP64, tails/in-place injection,34 invalid bindings, three
         changed-input graphs, matched timings and all slow/order samples.
