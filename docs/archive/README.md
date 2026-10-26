@@ -3,6 +3,7 @@
 
 Historical reports and internal implementation experiments. These are not the main benchmark results; use the [model/platform results](../benchmarks/README.md) for tables and graphs.
 
+- [lie-agent dated implementation and qualification history](../development/agent/HISTORY.md).
 - [Antirez Qwen3.8 Flash Next — prefill and decode benchmark gate](ANTIREZ-BENCHMARKS.md).
 - [Simplified GPU benchmark results — 2026-10-01](BENCHMARK-RESULTS.md).
 - [Benchmark direction and server prerequisites](BENCHMARKING.md).

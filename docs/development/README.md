@@ -6,6 +6,8 @@ Implementation planning and validation, separate from user benchmarks.
 [Backend roadmap](../BACKEND.md) · [Coordination](../COORDINATION.md) ·
 [Progress](../PROGRESS.md) · [Reactive inference](../INFERENCE-REACTIVE.md)
 
+- [lie-agent current qualification and historical audit index](validation/README.md).
+- [lie-agent dated implementation history](agent/HISTORY.md).
 - [lie-agent connections: C function table, native/server inference, mDNS discovery and reactive SSE/gRPC events](SYNAPSE-LIE-AGENT-INFERENCE.md).
 - [lie-agent implementation plan: first deployable alpha, persistent tmux sessions, MCP client and release gates](SYNAPSE-LIE-AGENT-PLAN.md).
 - [LIE optional mDNS publisher, public readiness and finite agent discovery](../MDNS-DISCOVERY.md).

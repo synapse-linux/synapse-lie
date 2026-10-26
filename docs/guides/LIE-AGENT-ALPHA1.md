@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
-# lie-agent 0.1.0-alpha.1 candidate
+# lie-agent 0.1.0-alpha.1 — support and release status
 
-The private candidate prepared with develop is qualified; the actual branch merge,
-publication and system installation are separate transitions. The C17 agent includes native/HTTP inference, persistent
+The qualified private alpha is integrated into develop at
+`05f380c9f977be71f487d98fd023518c4b183b38`. Distribution and installation
+intended for use remain pending; the isolated target pilot has passed. The C17 agent includes native/HTTP inference, persistent
 tmux sessions with project selection, durable effects/recovery, trusted TypeScript
 plugins, MCP client, codemode, finite mDNS discovery and bounded SSE observation.
 The native adapter uses the opt-in transitional Gufo C++/HIP provider.
@@ -13,11 +14,14 @@ Eight strict original-weight cases pass: two C17 tasks × two strategies × nati
 Independent replay verifies exact patches, compiler/test exits, journals and usage.
 These fixtures establish neither a broad coding ranking nor a general performance gain.
 
-The frozen runtime is source8, tree `f7236a64e53f2211b2ff40c9bf22a4534fbe2c51`, prepared
+The runtime qualified before the merge is source8, tree `f7236a64e53f2211b2ff40c9bf22a4534fbe2c51`, prepared
 from feature `18c6cd290761b4fa5d1edb407cfe02f4578f74a8` and develop
 `98c3a6f409f7f4a01d1b70cd8df07802fb20f181`. Optional `root_tools=codemode` is enforced
 by C while preserving complete nested contracts and existing authorizations.
-Earlier source20 archives and failed integration trials remain separate evidence.
+The merged tree is `fecd94e9d27ff0ca09f1939b902d27da68ae7a80`; it differs
+from the qualified runtime only in five acceptance documentation files. Later
+documentation reorganization changes no runtime/package inputs. Earlier
+source20 archives and failed integration trials remain separate evidence.
 
 | Support | Qualified scope |
 | --- | --- |
@@ -65,3 +69,5 @@ Observed totals for the two fixtures in each row:
 
 CodeMode uses fewer requests/tokens but higher observed wall time in this run.
 These are process/stream observations, not isolated model-compute or transport timings.
+
+[User guide](LIE-AGENT.md) · [Installation and rollback](../../packaging/agent/INSTALL.md) · [Audit index](../development/validation/README.md)
