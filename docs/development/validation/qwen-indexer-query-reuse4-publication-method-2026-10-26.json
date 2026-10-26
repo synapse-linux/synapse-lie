@@ -1,0 +1,27 @@
+{
+  "schema": "synapse-lie.qwen-indexer-query-reuse4-publication-method.v1",
+  "passed": true,
+  "GPU_used": false,
+  "new_model_performance_result": false,
+  "plan_sha256": "0ab6eaf5e05b66ccf6904d3d39b7aea3e6bce8a7cc96575bb3d3659694f1bc30",
+  "saved_R407_rate_cells_exact": 128,
+  "saved_R407_samples": 768,
+  "synthetic_indexer_profile_chunks": 280,
+  "complete_score_mark_and_signed_interval_ledgers": true,
+  "rejecting_controls": 11,
+  "closed_form_aggregate_checked": true,
+  "full_curve_aggregate_AST_exact_R416": true,
+  "frozen_runtime_sources_unchanged": 21,
+  "CPU_peak_C": 77.25,
+  "publication_method": "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publication-method.json",
+  "publication_method_sha256": "50278e2394b2278c0c7eee396bc7d6173e63382dfe65a7cc033df1d95f6e9c6f",
+  "source_sha256": {
+    "publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948",
+    "test-publication.py": "a0e5224af9cc00999c6aac493e4f2470c9716d76f0fd2db2fa0584a1c993dd30",
+    "profile-review.py": "5a71a1b2a134ef89708314c132e707e49732258bba433da996228c6bedd72f63"
+  },
+  "runtime_state": "R421 active; matched model PP/TG and frozen review pending",
+  "normal_reference_changed": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

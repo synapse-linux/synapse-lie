@@ -1564,6 +1564,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           geometry. R419 predecessor and fresh read-only live gates verify.
           CPU checks are not proof of candidate model launch or throughput.
           [Frozen plan](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-PLAN.md).
+        - [x] Validate the offline R421 report writer: exact 128 historical
+          rate cells/768 samples, 280 synthetic score+mark profile chunks,
+          closed-form aggregate/CSV checks and 11 rejecting controls pass.
+          All frozen runtime sources remain unchanged; no new model rate.
         - [ ] Execute this exact scope after fresh runtime gates; preserve
           every output, warmup, slow sample, signed kernel ledger, hash and
           closure receipt before deciding delivery. No fitted context cutoff.

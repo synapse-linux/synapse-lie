@@ -29,6 +29,17 @@ Original FD/peer waivers remain leases=[]; no waived-lock ownership claim.
 Selected R406 remains, MTP stays paused and targets 2300 PP / 37 AR stay open.
 [Frozen method and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-PLAN.md).
 
+The post-retirement report writer is also CPU-validated. It exactly reproduces
+all 128 saved R407 rate cells and 768 samples, retains the same full-curve
+aggregate arithmetic, and accounts for complete score+mark time in 280
+explicitly synthetic profile chunks. Eleven altered-duration/sign/missing-
+sample/score/mark/ledger controls reject; the independent closed-form rate
+check and CSV roundtrip pass. Local CPU peak is 77.25 C. All 21 frozen runtime
+sources remain exact. These checks do not supply a new model performance
+result; publication still requires completed R421 review, hashes, unchanged
+CPU replay and external retirement.
+[Publication-method receipt](development/validation/qwen-indexer-query-reuse4-publication-method-2026-10-26.json).
+
 ## 2026-10-26 — R420 prepares shared model delivery of the qualified four-query scorer
 
 The existing float-carry entry now references the R419-qualified four-query
