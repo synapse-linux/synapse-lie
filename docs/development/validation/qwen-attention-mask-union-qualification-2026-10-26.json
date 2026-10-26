@@ -1,0 +1,104 @@
+{
+  "schema": "synapse-lie.attention-mask-union-qualification-result.v1",
+  "passed": true,
+  "label": "lie-q2-attention-mask-union-20261026-r426",
+  "plan_sha256": "6eb00a98b6872212ac46098aa095077590787a15285e87037cab626fba490aa7",
+  "actual_GPU_launch_proven": true,
+  "complete_array_records": 35,
+  "complete_counts_checked": 7798,
+  "whole_masks_immutable": true,
+  "guards": true,
+  "changed_input_graph_replays": 3,
+  "graph": {
+    "symbol": "_Z31LieAttentionMaskUnionDiagnosticPKjP31lie_diag_attention_union_counts29lie_diag_attention_union_plan",
+    "nodes": 1,
+    "edges": 0,
+    "grid": [
+      3,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      1,
+      1
+    ],
+    "captured_arguments": 3,
+    "complete_by_value_plan": true,
+    "buffer_ranges_disjoint": true
+  },
+  "loaded_image_sha256": "dd0d894955b26af04a2b2a80362cff2e690089335c09f19d294f27a331a6e103",
+  "loaded_storage_bytes": 44088,
+  "frozen_CPU_review_exactly_replayed": true,
+  "artifact_hashes_verified": 23,
+  "external_scans": 2,
+  "external_passed": true,
+  "actual_fixture_and_review_exit_code": 0,
+  "actual_driver_exit_code": 0,
+  "strong_sha256": "3761de5f168911b85fbd4ed71a416ec359de135b08c1273aa41daf730789b237",
+  "release_sha256": "0a53d3e50270e5ef74645ca89a2e3197f0776758994451e209e1bd6b4f7d1efe",
+  "release_at": "2026-10-26T22:01:52.324610+00:00",
+  "admission": {
+    "at": "2026-10-26T22:01:49.341404+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "6eb00a98b6872212ac46098aa095077590787a15285e87037cab626fba490aa7",
+    "preflight_exits": {
+      "lie-attention-union-qualify": 0
+    },
+    "supervisor_pid": 112077,
+    "supervisor_start_ticks": 45327706
+  },
+  "source_sha256": {
+    "tools/qualification/attention-mask-union-gpu.cpp": "7d576710b78a234350aaf5fa38cd370b248e39e73cadbd0e8e1937f0c85194fa",
+    "tools/qualification/attention-mask-union-plan.c": "2eda102d6e5c6fb4d145f777f6a397f2f9d67d807e078c542f92246f6d2c17c6",
+    "tools/qualification/attention-mask-union.h": "f9993ec0749ad4e0d9dd8b29d058576ca78a6adbef6e0728a943ba4eb70c5aae",
+    "tools/qualification/attention-mask-union.hip": "22e5b24a61b0afff0e5fae36062d4b0665bdd32213a0ce3a3d07e921b7fff89f",
+    "tools/qualification/attention_mask_union/CMakeLists.txt": "a44345a598f41f6e8f41bd32650aaf007be7a7d0457d00bd1cd0da9aa83aba9f",
+    "tools/qualification/attention_mask_union_qualification/CMakeLists.txt": "8bf3f7689b70a7108bde7d0f914cbbcfd988bef03787c064409906c0534ddc3f",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-attention-mask-union.py": "1b8525cd536a4b70d02823cc0f658f9e5935092ad833465c8373ae3d554a0861",
+    "tools/qualification/test-attention-mask-union-review.py": "16cd79cb60ae8f8a7eb6c2fe38825ea7dbc72c569cf7246f7aba7b055c596a02",
+    "tools/qualification/test-attention-mask-union-run-review.py": "3212f21802024798b12ae9522c1e91119850fd63afe9f73b4f9b91260ef5e62f",
+    "tools/qualification/test-attention-mask-union.c": "52af9613ec058f8fbe6b3e0547607056de31d4e4fb97d25fb889b6043593eb92"
+  },
+  "runtime_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/core-case.py": "3d1f142252062562c06b9e98b1030fa5755de2441913a5aa6566353051706553",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/external-check.py": "b37290f2813013261bcda167f5d4b5bc7b8e82e5469a3d64caff51a9856e6d58",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/freeze-plan.py": "027a560423306c5a4edbe4c17a68bafcb85613a2dc668156c0982ecb9a5f3a5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/prepare-method.py": "db935039663cb0e76b6401d1888deab3ddda5a7f95f98a21bb2e4041d90e4915",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/replay.py": "490f75f99cff4f1434aef825d03baf70ded06f5600decbd3ce4b93970670d71d",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/test-freeze.py": "d3b86f0a914805be35c973eb09f2604ed7f0aeb6f5c264eec30c450b41246c6e",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/test-method.py": "c9008aaae9c4254b468d247df4d872b31c484382e123f5a98c5ec2341e5b4bc2",
+    "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/window-runner.py": "8064fcf25d84f497a34e447b03c7a7a24f885cbfb07f7eb2e1fc8dc5fd44346e"
+  },
+  "raw_arrays": {
+    "bytes": 72059804,
+    "sha256": "28cfe028c054586536a35977649555e153359304fa42d3c75186201d850789ab"
+  },
+  "observed_CPU_peak_C": 67.875,
+  "observed_GPU_peak_C": 39.0,
+  "model_inference": false,
+  "model_hook_implemented": false,
+  "model_overlap_assessed": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "selected_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "broader_targets_open": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component",
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426.md",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426.md": "f37416c31292b6dcfc52789b9c81b9d61f0fc9ddf05e07fd902fa7a32e92ac7d",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426-CASES.csv": "58a390b475ceeff0dc58227d68a81db73a8ceb67cf49b302d0914c244569a69d"
+  },
+  "verification_sha256": "6807ff121670dce5ceb389816d25a466f4d24c310ff91695229def1e3f552f19",
+  "replay_sha256": "f6eea09c32b53e1104f6fe2889601b648431aefc386027e5cc973e4ad0bfb711",
+  "publication_source_sha256": "6ffbacb63d33c877345b7b956bfa211853143f0ead132b9a9243fdee4e0cac6e"
+}

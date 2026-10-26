@@ -1,4 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R426 actual counter GPU qualification and unchanged CPU replay pass
+
+The saved gfx1151 integer counter passes all35 full records/7,798 counters,
+whole mask immutability/guards, three changed-input graph replays and the
+exact44,088-byte loaded image. The graph's symbol, one node/no edges, grid3/
+block32/zero dynamic LDS, all three arguments, full by-value plan and disjoint
+loans verify. The72,059,804-byte complete archive is retained and replayed.
+Actual fixture/frozen review/keeper/SSH/driver exits are0; all23 collected
+hashes and unchanged exact CPU replay pass. Two external scans find owned
+PID/start/groups absent, KFD empty and the exact release/boot/model stat intact.
+
+Admitted22:01:49.341404Z, supervisor112077/start45327706; released
+22:01:52.324610Z. Strong3761de5f.../release0a53d3e5... are pinned in the receipt.
+Observed remote CPU/GPU peaks67.875/39C. Leases=[] under owner waiver; no
+waived-lock operation or future grant. There was no original-model inference,
+model-mask overlap, PP/TG/quality assessment, numerical-default change or
+MTP resumption. R420 remains selected. Next implement the explicit model-mask
+observer with bounded graph/snapshot lifetime and unchanged numerical modules;
+the smaller attention group remains an unimplemented source-backed hypothesis.
+[Actual GPU/source/closure record](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426.md).
+
 ## 2026-10-26 — R426 freezes the actual private mask-counter qualification
 
 One prebuilt synthetic fixture is frozen against the exact verified R421

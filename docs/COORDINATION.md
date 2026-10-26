@@ -1,3 +1,27 @@
+## 2026-10-26 — R426 actual START and verified FINE
+
+Run `lie-q2-attention-mask-union-20261026-r426`, frozen plan
+`6eb00a98b6872212ac46098aa095077590787a15285e87037cab626fba490aa7`.
+Admitted2026-10-26T22:01:49.341404+00:00, supervisor112077/
+start45327706; released2026-10-26T22:01:52.324610+00:00.
+Masked preflight, one synthetic GPU fixture, frozen review, SSH/keeper and
+foreground driver all exit0. All35 full records/7,798 counters, complete masks/
+guards, three changed-input graphs/arguments and exact loaded module pass.
+All23 artifact hashes and unchanged complete local CPU replay verify.
+
+Strong SHA256
+`3761de5f168911b85fbd4ed71a416ec359de135b08c1273aa41daf730789b237`;
+release SHA256
+`0a53d3e50270e5ef74645ca89a2e3197f0776758994451e209e1bd6b4f7d1efe`.
+Two external scans verify owned PID/start/groups absent, KFD empty and exact
+registry/boot/model metadata. No assigned ports or HTTP availability claim.
+CPU/GPU observed peaks67.875/39.0C. Standing leases=[]/
+owner-waived-five-fds; no waived-lock operation or future grant. No current
+R426 job/reservation. No model inference/hash/copy/mutation, actual model-mask
+overlap, PP/TG, quality, default change, remote build/install/tuning/cleanup,
+service or MTP resumption. R420 remains the selected normal inference build.
+A later original-model observer requires its own scope and fresh live gates.
+
 ## 2026-10-26 — R426 synthetic attention-mask counter frozen, not admitted
 
 Run `lie-q2-attention-mask-union-20261026-r426`, plan SHA256

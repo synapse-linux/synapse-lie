@@ -1624,9 +1624,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               Complete35-record/7,798-count/archive/graph/module review remains
               required. No actual counter launch or model overlap at freeze.
               [Plan](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426-PLAN.md).
-            - [ ] Execute/replay/retire R426, then implement and qualify the
-              explicit original-model mask-observer hook. Synthetic fixtures
-              cannot supply the real-model overlap decision.
+            - [x] R426 actual GPU qualification closes35 full records/7,798
+              exact counters, mask/guard integrity, three changed-input graphs
+              and exact loaded image/arguments. All23 hashes, unchanged CPU
+              replay and two external scans pass; all actual exits0. No model
+              overlap/performance claim or selected-default change.
+              [GPU result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-R426.md).
+            - [ ] Implement and qualify the explicit original-model mask-
+              observer hook, including stream/graph/snapshot lifetimes and
+              raw-mask replay. Synthetic fixtures cannot supply real overlap.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

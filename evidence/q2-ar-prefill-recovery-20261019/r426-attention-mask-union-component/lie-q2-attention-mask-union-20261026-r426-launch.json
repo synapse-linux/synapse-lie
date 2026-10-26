@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "6eb00a98b6872212ac46098aa095077590787a15285e87037cab626fba490aa7",
+  "runner_source_sha256": "8064fcf25d84f497a34e447b03c7a7a24f885cbfb07f7eb2e1fc8dc5fd44346e",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r426-attention-mask-union-component/lie-q2-attention-mask-union-20261026-r426-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}
