@@ -5,8 +5,8 @@ The current private alpha has two compile-time compositions, `REMOTE` and
 `NATIVE`; see [build composition](agent/BUILD.md). Runtime source `20c48f921`
 completes controlled original-model acceptance on the .161 target. Six component
 archives are assembled and pass exact-archive consumers. Their executable bytes
-are the same as those used for model qualification. Public source/package
-publication and operational installation remain pending.
+are the same as those used for model qualification. The private installation passes operational postflight. Public source/tag/package
+publication remains a separate pending transition.
 
 The C17 agent includes persistent tmux project sessions, durable effects and
 recovery, trusted TypeScript plugins, MCP client, CodeMode, finite mDNS discovery
@@ -82,11 +82,37 @@ uncompressed tar content already matched.
 
 The final archives are retained locally under
 `evidence/agent-variants-20261026/release-capsule/release-variants-alpha1-r2/`.
-The target private delivery is prepared and checked, not activated:463 files,
-189,816,572 bytes, separate REMOTE/NATIVE executables and profiles, fixed-image
-launchers. The installation review identifies every file and operation; it
-starts no model and changes no inference service. Operational installation is
-a separate authorized transition from tests and source integration.
+The owner-authorized private installation is active on the qualified target.
+Its original463-file review is retained; four generated profile files and one
+private terminal helper bring the installed inventory to468 entries and
+189,842,628 regular bytes. The portable archives and C executables are unchanged.
+Three fixed launchers expose REMOTE (`lie-agent`, `lie-agent-remote`) and NATIVE
+(`lie-agent-native`), with separate state directories and profiles. Both dedicated
+containers are idle; installation starts no model and changes no inference service.
+
+From the configured project on that target:
+
+```sh
+~/.local/bin/lie-agent --build-info
+~/.local/bin/lie-agent-native --build-info
+~/.local/bin/lie-agent
+```
+
+Set `LIE_AGENT_ENDPOINT`/`LIE_AGENT_MODEL` for REMOTE or supply the model arguments
+for NATIVE when creating a session. The private wrapper is limited to its reviewed
+project tree; the standalone C program retains its general workspace support.
+The wrapper supplies variant-specific state under
+`~/.local/state/synapse/lie-agent/{remote,native}`.
+
+Operational postflight verifies variant identity, dependencies and profiles.
+Closing an owned terminal or SSH client now retires only that Docker terminal
+client; the durable tmux owner keeps its PID/nonce. Reopening from the same folder
+shows the session selector and reattaches to that owner. Nine ownership/ticket
+tests and the actual target PTY/SSH pilots pass. Idle installation tests send no
+model request; original-model persistence is established by the earlier exact-ELF
+pilots. Initial launcher/fixture failures remain in the audit. Test sessions and
+pending terminal tickets are removed. Host-wrapper SIGKILL and host power loss
+are outside this terminal-cleanup qualification.
 
 [Installation and rollback](../../packaging/agent/INSTALL.md) describes versioned
 prefixes, dependency checks and state backup. Profiles retain absolute runtime

@@ -1045,8 +1045,9 @@ The first alpha was integrated into develop at `05f380c9f`; current
 compile-time variants have their own target acceptance. The
 [support matrix](docs/guides/LIE-AGENT-ALPHA1.md) identifies the exact archives
 and qualified runtime/model. The complete native archive requires the recorded
-runtime image; ICU77 is absent on the unmodified Pop!_OS test host. Distribution
-and an installation intended for use remain pending.
+runtime image; ICU77 is absent on the unmodified Pop!_OS test host. The private target installation passes operational postflight, including
+owned SSH closure and same-folder reattach. Public source/tag/package
+distribution remains pending.
 
 The compile-time variants pass eight controlled original-weight C17 task cases
 through native/HTTP and individual/CodeMode tools under the owner-approved

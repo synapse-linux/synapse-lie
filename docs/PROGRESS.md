@@ -20,8 +20,14 @@ These counts are not additive or a newly claimed single full normal-suite run.
 Six variant archives are assembled from the exact tested ELF files and pass
 final consumers. Offline reassembly with the target zlib1.3 matches all six
 archives byte for byte; the initial host zlib-ng difference is retained.
-Private delivery is prepared and read-only checked:463 files,
-189,816,572 bytes. Operational installation remains unapplied. The
+Private installation is owner-authorized and passes postflight:468 inventory
+entries,189,842,628 regular bytes, including generated profiles and one deployment
+terminal helper. The original463-file review and launcher-repair addenda are
+retained. Nine ticket/ownership tests, real target terminal closure/client0 and
+two owned SSH detach/reattach cycles pass; the same-folder selector preserves
+the owner PID/nonce. No model starts during installation, test sessions are
+removed and the existing service keeps PID667840. Portable C archives are
+unchanged; the image-specific Python terminal helper is excluded from them. The
 [variant audit](development/validation/agent-variants-target-2026-10-26.json)
 records the exact identities, costs, failures and qualification boundaries.
 

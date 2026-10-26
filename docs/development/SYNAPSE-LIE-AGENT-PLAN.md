@@ -23,7 +23,7 @@ del modello. L'audit del 25 ottobre conserva il candidato precedente.
 | --- | --- |
 | LA01–LA10 | Implementate nel perimetro della prima alpha. |
 | LA11 | Nuove varianti qualificate sulla .161: otto compiti con risultato finale corretto, costo osservato e due pilot tmux con modello reale. |
-| LA12 | Sei nuovi archivi assemblati e consumer finali passati; consegna privata preparata e verificata, non attivata. Installazione operativa e pubblicazione restano transizioni distinte. |
+| LA12 | Completata nel perimetro privato: sei archivi, consumer, installazione autorizzata e postflight PTY/SSH con selettore nella stessa cartella. Pubblicazione sorgenti/tag/pacchetti separata e non eseguita. |
 | LA13 | Avviata in `feature/agent-remote-control`: prova C17 unary HTTP/2/Protobuf con 31 casi normali e ASan/UBSan; esclusa dai pacchetti alpha. |
 | LA14–LA16 | Sviluppi successivi, esclusi dalla prima alpha. |
 
@@ -60,10 +60,12 @@ automaticamente le prove del precedente candidato a questi binari.
 3. Completato: otto compiti C17 con pesi originali e due pilot tmux con distacco,
    prosecuzione e riaggancio allo stesso processo. Le finestre GPU sono chiuse,
    le lease libere e `llama-router.service` ripristinato.
-4. Consumer dei sei archivi finali passati; consegna privata concreta preparata
-   e verificata senza attivazione. Riproduzione locale verificata separatamente
-   nell'audit. L'installazione operativa richiede la propria
-   transizione autorizzata; nessun tag o pacchetto pubblico è stato pubblicato.
+4. Completato nel perimetro privato: sei archivi riprodotti e consumati,
+   installazione esplicitamente autorizzata, postflight delle varianti e
+   chiusura/riaggancio PTY e SSH tramite selettore nella stessa cartella.
+   La correzione del launcher termina soltanto il proprio client Docker;
+   proprietario tmux e servizio rimangono attivi. Nessun tag o pacchetto
+   pubblico è stato pubblicato.
 5. Ripreso LA13: prototipo C17 unary HTTP/2/Protobuf, escluso dall'alpha, con
    identità/epoca verificate e 31 casi normali e Clang ASan/UBSan. Restano TLS,
    autenticazione, vita nel reactor, operazioni/sessioni, cancellazione e

@@ -15,7 +15,10 @@ are retired, canonical leases released and the user service restored.
 The same audit distinguishes73/89 distinct target normal passes across retained
 runs/corrections, a full89-case Clang ASan/UBSan baseline and focused final4/6/6
 checks. Six promoted variant archives pass exact-archive CPU consumers. Private
-delivery is prepared and checked; operational installation is not yet applied.
+installation is explicitly owner-authorized and passes current variant checks,
+terminal loss and two owned-SSH close/reattach cycles with same-folder selection.
+The private Docker terminal helper has9 ticket/ownership tests; C executables
+and portable archives are unchanged. Test sessions/tickets are cleaned.
 
 The [build-backend audit](agent-build-backend-2026-10-26.json) retains the earlier
 40 REMOTE and48 native-composition normal/sanitizer CPU tests, final focused
@@ -34,7 +37,8 @@ merged tree matches the reviewed composition exactly.
 Use the [support matrix](../../guides/LIE-AGENT-ALPHA1.md) for present status
 and the [implementation plan](../SYNAPSE-LIE-AGENT-PLAN.md) for remaining work.
 LA12 has passed current isolated pilots and final archive consumers; operational
-installation and public distribution remain distinct pending transitions. LA13
+installation passes under explicit owner authorization; public source/tag/package
+distribution remains separate and pending. LA13
 has started as an isolated31-case C17 transport probe in
 `feature/agent-remote-control`; it is excluded from alpha. LA14–LA16 remain later work.
 
