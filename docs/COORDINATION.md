@@ -1,3 +1,24 @@
+## 2026-10-26 — R397 full256K FINE independently verified
+
+Run `lie-q2-iq2-feature-context256k-20261026-r397`, frozen plan
+`63b523e7a7a6c6723548960d3c2fcbd7d2a1016ffff8b76ae9ba75d969e15735`.
+Admitted05:14:39.072763Z, supervisor97826/start39281005. All12commands,
+frozen independent review, foreground driver, collection and exact unchanged
+CPU replay exit0. All214artifact hashes verify. Strong
+`4143d5ebaed12a78a8c8c3cd9904e4a3d4116dd761ecea995db7ebd5c089f460`;
+release `061f3b0d621dd7de6c6d83c17161bff578a05c17c1f24b859e201014afa164ba`
+at06:50:35.723320Z. Two external scans verify13owned identities/groups absent,
+KFD empty, unchanged boot/model/storage and exact registry release tail.
+CPU/GPU peaks95.750/86C. The foreground owner driver exits0 after5797.259s.
+
+Leases=[]/owner-waived-five-fds; no waived-lock acquisition/holding/release/
+reacquisition claim. No remote build/install/tuning/model hash/mutation,
+foreign cleanup, remaining owned job/waiter/reservation or future grant.
+This is historical release evidence, not admission for any later scope.
+Normal product remains R393; retain the positive late candidate for shared
+normal delivery, with raw same-path drift and contrary profile timing visible.
+[Complete result](development/validation/qwen-iq2-feature-context256k-2026-10-26.json).
+
 ## 2026-10-26 — R396 failed qualification retired; R397 replacement frozen
 
 R396admitted04:57:45.635424Z, supervisor97247/start39182119; model256K0,

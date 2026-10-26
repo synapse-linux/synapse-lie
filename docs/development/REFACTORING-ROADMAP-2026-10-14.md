@@ -636,8 +636,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               7/8paired signs favorable; all samples retained. Native later
               guards-0.190..+0.105%, cause not established. No extra precision.
               [Actual normal delivery](validation/qwen-iq2-feature-wide-normal16k-2026-10-26.json).
-        - [ ] Wider independent feature-context curve and eligibility decision;
-          normal native fallback is verified through16K, not a new256K gain.
+        - [ ] Wider independent feature-context curve and automatic delivery;
+          R397 completes the private256K curve below. Normal R393 still falls
+          back after8K until the shared normal-delivery gate closes.
           - [x] R395 private late-only comparison preparation: shared C17
             union policy keeps early2K..8K in both arms, diagnostic extension
             after8K only. Normal generated CPP/header exactR393; one private
@@ -660,9 +661,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             141refusals and original keeper invariants. No new numerical
             or default change; complete curve/eligibility still open.
             [Failure/newplan](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R397-PLAN.md).
-          - [ ] Fresh same-binary OFF/ON full2K..256K curve with ordinary
-            PP2048/TG128, actual late dispatch, complete output/control guards,
-            retained raw cells and independent closure; decide eligibility.
+          - [x] R397 same-binary OFF/ON full2K..256K curve:12processes,
+            774frontiers/768full output vectors,214hashes, unchanged CPU
+            replay and external closure pass. All124late PP cells improve
+            0.418..0.997%, both pairs each. At128K/256K:1354.747to1368.249 /
+            1257.556to1266.322t/s. Every raw sample/range and ordinaryAR
+            guard is retained. Early same-path drift+0.213..0.579% and the
+            contrary256Kdiagnostic target/span+0.425/+1.269% prevent assigning
+            the entire end-to-end difference to IQ2. Signed ledgers close.
+            Retain the positive candidate across the full measured envelope;
+            no minimum-gain veto, fitted context cutoff or added precision loss.
+            [Full result/decision](validation/qwen-iq2-feature-context256k-2026-10-26.json).
+          - [ ] Deliver that extension in the shared normal C17 selector,
+            preserve native fallback for other phases/shapes/clients, verify
+            exact images and actual no-override normal bench/server delivery.
+            Current default remains R393; original precision, task quality,
+            concurrency/cache and2300PP/37AR are separate open gates.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.

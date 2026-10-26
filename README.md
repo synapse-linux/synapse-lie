@@ -19,7 +19,16 @@ pass; no numerical object, normal default or model performance result changes.
 The [R397 full2K..256K same-binary late-only method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R397-PLAN.md) replaces a
 failed geometry checker: R396model256K exits0, review1on staleY160limit; the
 original C17route proves315. Failure/hash/retirement evidence is retained.
-Actual complete results and the wider eligibility decision remain pending.
+The [completed R397 curve](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K.md)
+now retains all 128 depths, four measured walks and two full warmups. Above8K,
+all124 PP cells and both pairs per cell favor the extension: observed gains
+0.418..0.997%, including1354.747to1368.249PP at128K and1257.556to1266.322
+at256K. All774frontiers/full output vectors,214hashes, exact CPU replay and
+external closure pass. Retain this positive candidate for shared normal
+delivery; that delivery is still pending and R393 remains selected. Early
+same-path drift and the contrary256Kprofile timing remain explicit, so the
+whole throughput difference is not attributed solely to IQ2. No context cells
+or slow samples are dropped, and no new precision reduction is introduced.
 The [current stage and logical-weight intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md)
 keeps shortHC/Q8SSM separate from late attention/indexer work. Retained exact
 indexer carry still needs current normal-delivery qualification; no new gain

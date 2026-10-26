@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R397 full256K curve completed and independently verified
+
+All12 original-model processes exit0: six diagnostic traces, two full256K
+warmups and four full256K ABBA walks. Canonical PP2048/chunk2048/TG128/C1AR,
+capacity262273/YaRN2/RAM0/liveOFF/SSD0 and existing snapshot timing stay fixed.
+All774frontiers and768complete128-output vectors pass;214artifact hashes,
+unchanged frozen CPU replay and independent two-scan external closure pass.
+The owned window releases06:50:35.723320Z after5797.259s; CPU/GPU peaks
+95.750/86C. No additional weight or activation precision change.
+
+Every one of124 late PP cells favors ON in both measured pairs, +0.418..0.997%.
+At16K/128K/256K the OFF-to-ON rates are1498.837to1507.763,
+1354.747to1368.249 and1257.556to1266.322t/s. Both arms already preserve the
+accepted early producer. Its unchanged-path2K..8K guard also moves
++0.213..0.579%; no noise subtraction or causal reassignment is performed.
+AR retains its dispatch and measures27.78t/s at2K,26.63at128K,25.44at256K.
+
+Keep the positive full-context candidate for automatic shared delivery rather
+than rejecting its small gain. The normal source/build/delivery gate remains
+open; current default is R393. Separate256K diagnostic timing is contrary:
+target duration+0.425%, whole span+1.269%; all signed ledgers close. Those traces
+are retained alongside the unprofiled gains and do not establish an isolated
+IQ2 cause. There is no post-hoc context cutoff or blanket quality claim.
+Original precision, task quality, serving/cache/concurrency and2300PP/37AR
+remain open; MTP optimization remains paused.
+[Full curve, raw samples and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K.md).
+
 ## 2026-10-26 — Original-format HC/Q8 logical pricing, no new GPU work
 
 CPU analysis binds the retained verified tensor catalog to current C17
