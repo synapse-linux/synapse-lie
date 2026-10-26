@@ -1,3 +1,17 @@
+## 2026-10-26 — R407 automatic indexer comparison frozen, not admitted
+
+Run `lie-q2-indexer-carry-normal256k-20261026-r407`, plan
+`49dfc7ba717e4efe8c6dbbbc71467b495941ac29e4531df862727fe8930ca9a8`.
+Retained R402 control versus R406 automatic normal carry, six bounded traces,
+two full warmups and four full256K ABBA walks; whole13000s/CPU100C.
+R405 strong/release below and fresh boot/registry/KFD/model-stat/storage/RAM/
+thermal checks pass. They repeat before stage. First local receipt-key error
+is retained; it occurred before SSH/stage. Collection/review/owned strong
+closure/release and independent two scans remain mandatory. Leases=[] with
+owner waiver; no waived-lock claim, remote build/model hash/mutation/tuning,
+foreign cleanup, service change, MTP resumption or future grant.
+[Exact frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K-PLAN.md).
+
 ## 2026-10-26 — R405 synthetic HC comparison closed and externally verified
 
 Run `lie-q2-hc-down-tokens-20261026-r405`, plan

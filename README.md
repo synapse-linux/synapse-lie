@@ -114,6 +114,10 @@ shared host executor changes; all 35 GPU images match R402 exactly. Other
 targets and unsupported request shapes retain native fallback. Actual GPU
 launches without a diagnostic override and matched performance remain
 unverified; R393 stays the selected runtime until that delivery check.
+The [R407 frozen comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K-PLAN.md)
+now covers automatic launches and complete PP2048/TG128 warmup/ABBA walks
+through256K against the retained qualified control. Its CPU method passes175
+scope/record refusals and31 trace refusals; no GPU result is claimed at freeze.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R407 automatic carry comparison frozen
+
+Normal R406 is ready for a matched comparison against retained qualified R402
+with carry OFF. The normal candidate has no indexer environment override;
+all35 GPU images and the original row reader/early-IQ2 policy stay exact.
+Six separate8K/16K/256K TG1 traces check actual automatic selection and native
+fallback, followed by two complete256K warmups and four complete ABBA walks
+at PP2048/chunk2048/TG128/C1AR/noMTP. All128frontiers, raw samples and768full
+output vectors remain visible. Capture/restore stay outside suffix PP/TG.
+
+The CPU method passes175 rejecting controls,31 trace controls, the14-file
+archive roundtrip, masked identities and complete publication arithmetic.
+All21 owner helpers and main/stage/strong closure remain exact. Local CPU
+peak95C. Initial freeze exits1 before SSH on a wrong receipt-field location;
+the original is retained and the corrected local/remote check passes.
+
+Frozen plan49dfc7ba717e4efe8c6dbbbc71467b495941ac29e4531df862727fe8930ca9a8
+pins verified R405release1de8137dce30ec667e6f927f4ef58c1ec42e0e94f45098fbf3e603c03bdfe990.
+Fresh live checks repeat before stage; whole13000s/CPU100C, owned strong
+closure/release/two external scans. Leases=[]/owner waiver. No admission or
+speed claim at freeze. R393 remains selected; P07/2300PP/37AR stay open.
+[Bounded plan and method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K-PLAN.md).
+
 ## 2026-10-26 — R406 shared automatic indexer delivery prepared
 
 Normal optimized gfx1151 bench/server now select the accepted carry kernel

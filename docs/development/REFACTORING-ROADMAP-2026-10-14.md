@@ -1423,6 +1423,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         launches, native fallback and matched PP2048/TG128 performance on
         the prepared shared bench/server build. R393 remains selected
         until that delivery gate. Broader P07 and2300PP/37AR remain open.
+        R407 is frozen with175 scope/record refusals,31 trace refusals,
+        unchanged owner/closure paths and full archive/publication checks.
+        Six traces/two warmups/four256K ABBA walks; no GPU result at freeze.
+        [Frozen normal-delivery scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K-PLAN.md).
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
