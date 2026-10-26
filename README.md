@@ -66,6 +66,15 @@ carry OFF/ON, preserving full-context IQ2 and complete score plus mark costs.
 The initial local report-key failure is retained. R399 has closed without
 normal promotion. Resolve the comparison's unaccepted R398 base and perform
 a fresh predecessor lookup before plan freezing; no R401 GPU work has started.
+The [R402 qualified-base preparation](docs/development/validation/qwen-indexer-carry-qualified-preparation-2026-10-26.json)
+resolves that source/build mismatch: the shared normal C17 policy again uses
+qualified IQ2 at 2K..8K and native IQ2 beyond 8K. The private full-context
+extension remains available. Fifteen CPU/source checks, including five
+sanitizer tests, and all three masked products pass. Only the normal C17
+policy function changes; every GPU image is identical to R400. The initial
+CTest-summary parser failure and successful resume are both retained.
+R393 remains the selected runtime. A fresh carry OFF/ON comparison on this
+qualified base is still required; no new throughput gain is claimed.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

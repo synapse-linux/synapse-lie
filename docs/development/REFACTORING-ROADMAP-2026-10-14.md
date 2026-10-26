@@ -1363,11 +1363,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         all 128 R397 cells/768 samples; the local copied rates-key failure is
         retained. No frozen R401 plan, GPU execution or performance claim.
         [Method receipt](validation/qwen-indexer-carry-current256k-method-2026-10-26.json).
-      - [ ] Resolve R401's unaccepted R398-base assumption, then complete a
-        matched current-build carry comparison through 256K with actual
-        selected images, full output/AR guards and all PP2048/TG128 samples;
-        decide normal delivery separately. R399 is closed, without promotion.
-        Historical R299 timings are not reassigned to R400. Same P07 item.
+      - [x] R402 resolves the unaccepted R398-base assumption: restore the
+        shared normal C17 policy to qualified IQ2 2K..8K/native afterward.
+        Private extension retained; 15 CPU/source checks (five sanitizer),
+        one changed C17 function, unchanged 35 GPU images and three masked
+        products verified. Original CTest-summary parser failure and resumed
+        exit0 preserved. Selected runtime R393 remains unchanged.
+        [Qualified-base preparation](validation/qwen-indexer-carry-qualified-preparation-2026-10-26.json).
+      - [ ] Complete the matched qualified-base carry comparison through 256K
+        with actual selected images, full output/AR guards and every
+        PP2048/TG128 sample; decide normal delivery separately. R399 is closed
+        without promotion. Historical R299 timing is not reassigned to R402.
+        Same P07 item; no new model result or broader family closure.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

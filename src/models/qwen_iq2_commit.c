@@ -77,5 +77,5 @@ bool lie_qwen_iq2_feature_wide_context_select(const lie_qwen_iq2_prefill_scope *
 }
 bool lie_qwen_iq2_feature_wide_normal_scope_allowed(
     const lie_qwen_iq2_prefill_scope *scope) {
-    return lie_qwen_iq2_feature_wide_scope_allowed(scope, true);
+    return lie_qwen_iq2_feature_wide_scope_allowed(scope, false);
 }

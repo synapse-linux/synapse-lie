@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Shared ordinary-prefill wider-feature IQ2 producer. R392/R394 qualify early BN128 and R397 retains the positive full256K extension on optimized gfx1151. The shared normal C17 scope now covers physical2K..256K; other shapes/phases keep native execution. Actual no-override normal delivery has a separate gate. Private width and historical early/native-late controls remain independent. No numerical, allocation or precision change.",
+  "purpose": "Shared ordinary-prefill wider-feature IQ2 producer. R392/R394 qualify early BN128 on optimized gfx1151. R397 retains a positive private full-context candidate, but R399 normal delivery has mixed signs and regressions. The shared normal C17 scope therefore retains qualified physical2K..8K; other shapes/phases keep native execution. Private width and early/extended context comparisons remain independent. No numerical, allocation or precision change.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

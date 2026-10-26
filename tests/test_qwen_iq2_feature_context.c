@@ -19,7 +19,7 @@ int main(void) {
         for (uint32_t frontier=2048;frontier<=266240;frontier+=2048) {
             for (unsigned phase=0;phase<2;++phase) {
                 const lie_qwen_iq2_prefill_scope s={frontier-2048,2048,capacities[c],phase!=0};
-                assert(lie_qwen_iq2_feature_wide_normal_scope_allowed(&s)==expected(&s,true));
+                assert(lie_qwen_iq2_feature_wide_normal_scope_allowed(&s)==expected(&s,false));
                 ++normal_cases;
                 for (unsigned mode=0;mode<2;++mode) {
                     assert(lie_qwen_iq2_feature_wide_context_select(&s,mode!=0)==expected(&s,mode!=0));
@@ -39,7 +39,7 @@ int main(void) {
     for (unsigned i=0;i<sizeof(edges)/sizeof(*edges);++i) {
         assert(lie_qwen_iq2_feature_wide_context_select(edges+i,false)==expected(edges+i,false));
         assert(lie_qwen_iq2_feature_wide_context_select(edges+i,true)==expected(edges+i,true));
-        assert(lie_qwen_iq2_feature_wide_normal_scope_allowed(edges+i)==expected(edges+i,true));
+        assert(lie_qwen_iq2_feature_wide_normal_scope_allowed(edges+i)==expected(edges+i,false));
     }
     const char *overrides[]={NULL,"0","1","","true","01","1x","2"," 1"};
     const lie_qwen_iq2_prefill_scope early={0,2048,262273,true};
@@ -50,7 +50,7 @@ int main(void) {
         assert(lie_qwen_iq2_feature_wide_context_select(&late,extend)==(i==2));
         /* Normal context policy never reads the private comparison override. */
         assert(lie_qwen_iq2_feature_wide_normal_scope_allowed(&early));
-        assert(lie_qwen_iq2_feature_wide_normal_scope_allowed(&late));
+        assert(!lie_qwen_iq2_feature_wide_normal_scope_allowed(&late));
     }
     assert(cases==5720 && normal_cases==2860);
     puts("IQ2 context: 5720 private and 2860 normal scope cases, bounds and exact overrides passed; no GPU work");

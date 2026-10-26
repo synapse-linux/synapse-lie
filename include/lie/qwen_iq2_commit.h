@@ -40,8 +40,9 @@ typedef struct {
 } lie_qwen_iq2_prefill_scope;
 bool lie_qwen_iq2_feature_wide_scope_allowed(const lie_qwen_iq2_prefill_scope *,
                                            bool diagnostic_context_range);
-/* Shared normal policy from the complete R397 context comparison. Shape,
- * target and enablement still pass the independent producer selector above.
+/* Shared qualified normal policy: ordinary 2048-token chunks through 8192.
+ * R399 did not confirm normal delivery of the private full-context extension.
+ * Shape, target and enablement still pass the independent producer selector.
  * NULL, non-ordinary phases, partial chunks and out-of-range frontiers refuse. */
 bool lie_qwen_iq2_feature_wide_normal_scope_allowed(const lie_qwen_iq2_prefill_scope *);
 /* Private context qualification preserves the admitted early envelope in both

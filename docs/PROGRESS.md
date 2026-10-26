@@ -1,4 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R402 restores the qualified normal policy for carry qualification
+
+R399 retained R393, but the current shared C17 selector still enabled the
+unpromoted R398 full-context IQ2 path. Restore ordinary PP2048 feature selection
+to physical 2K..8K and native IQ2 thereafter. Keep the private extended-context
+comparison unchanged. This aligns rebuilt source with the selected policy;
+it does not remove the retained R397/R399 evidence or select a fitted cutoff.
+
+All 15 CPU/source tests pass, including five ASan/UBSan/LSan executions with
+leak detection. The preparation initially exits 1 after successful CTest because
+its parser expected another summary spelling. The original script, logs and
+exit are retained; the resume consumes the hash-verified completed test result
+without repeating tests and exits 0. CPU peak is 92.875 C under the 98 C bound.
+
+Bench/server/captured are relinked with one changed C17 policy function.
+Every other core archive member and all 35 GPU images are unchanged from R400;
+no numerical object is rebuilt, no new weight/activation narrowing occurs.
+Linked machine-code checks and three GPU-masked preflights pass. No model or
+GPU workload, remote stage or admission occurred. R393 remains the selected
+runtime; carry remains private and a fresh qualified-base OFF/ON curve is next.
+Broader P02/P07, original precision/task quality, serving/cache/concurrency and
+2300 PP / 37 AR remain open. MTP stays paused.
+[Preparation, failure and remaining gates](development/validation/qwen-indexer-carry-qualified-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R399 full-context result verified; selected reference retained
 
 All 12 original-model processes and the independent review exit 0. All 774

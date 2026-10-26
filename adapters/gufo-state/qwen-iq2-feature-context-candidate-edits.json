@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Retained private same-binary late-context qualification of the R389/R392/R394 BN128 producer. Both arms preserve ordinary2K..8K; the internal extension flag changes admission after8K through256K. R397 qualifies this comparison. Its exact private early/native-late source remains reproducible independently of the new shared full-context normal policy; all numerical modules stay unchanged.",
+  "purpose": "Retained private same-binary late-context qualification of the R389/R392/R394 BN128 producer. Both arms preserve ordinary2K..8K; the internal extension flag changes admission after8K through256K. R397 retains positive private evidence and R399 retains the contradictory normal result. The private source remains reproducible independently of the shared qualified2K..8K normal policy; all numerical modules stay unchanged.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

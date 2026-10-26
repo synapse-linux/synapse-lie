@@ -1,0 +1,123 @@
+{
+  "schema": "synapse-lie.qwen-indexer-carry-qualified-preparation.v1",
+  "at": "2026-10-26T10:03:45.089141+00:00",
+  "base_commit": "514217acbacf93cd92a47abf858061865bb4fc19",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "task_quality_assessed": false,
+  "selected_runtime_reference": "build/q2-iq2-feature-normal-r393",
+  "qualified_normal_policy_restored": true,
+  "normal_feature_frontiers": [
+    2048,
+    4096,
+    6144,
+    8192
+  ],
+  "native_IQ2_after_8K": true,
+  "private_extension_retained": true,
+  "private_carry_same_binary_OFF_ON": true,
+  "ordinary_prefill_carry_still_private": true,
+  "normal_scope_compiled_and_linked_verified": true,
+  "sole_changed_C17_functions": [
+    "lie_qwen_iq2_feature_wide_normal_scope_allowed"
+  ],
+  "all_other_core_archive_members_exact": true,
+  "no_numerical_compilation": true,
+  "all_35_GPU_images_exact_R400": true,
+  "hip_fatbin_sha256": "03daf3e587b89f4fd931745223c253e845c82198ae70117d3676bcadc157d3a4",
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "focused_CTests": 15,
+  "ASan_UBSan_LSan_tests": 5,
+  "sanitizer_detect_leaks": true,
+  "private_scope_cases_per_test": 5720,
+  "normal_scope_cases_per_test": 2860,
+  "masked_preflights": 3,
+  "local_GPU_visibility_masked": true,
+  "local_CPU_limit_C": 98,
+  "local_peak_CPU_C": 92.875,
+  "initial_orchestration_exit": 1,
+  "initial_failure": "CTest summary wording mismatch after all 15 tests passed; original script/logs/exit preserved",
+  "resumed_orchestration_exit": 0,
+  "tests_repeated": false,
+  "binaries": {
+    "bench": {
+      "path": "build/q2-indexer-carry-qualified-r402/synapse-lie-bench",
+      "sha256": "3e43dabec1e8cd2af747ddde665975dbae2aa82fbdadfae9b96d40039cef284d"
+    },
+    "server": {
+      "path": "build/q2-indexer-carry-qualified-r402/synapse-lie-server",
+      "sha256": "0380c7bf08bf031f80c6a9cdd0d1d021fd10c47dab85efb4f3b71ca349758439"
+    },
+    "captured": {
+      "path": "build/q2-indexer-carry-qualified-r402/synapse-lie-bench-captured",
+      "sha256": "e59a3b9c2378be24c7f6161c84f0c3e04c8f4af8f217485ad58a9ad6b7a4e948"
+    }
+  },
+  "build_root": "build/q2-indexer-carry-qualified-r402",
+  "source_sha256": {
+    "adapters/gufo-state/qwen-indexer-pair-candidate-edits.json": "308aed4dc601d60eea08bc3dc562de2b5306bf7ab1f1d4ffb4b16c8036083f70",
+    "adapters/gufo-state/qwen-iq2-feature-context-candidate-edits.json": "0622686f6f131a6354663d159c6405b64a35662318efea1c925901c8fdd70c9b",
+    "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json": "9a39d4d22dd623d24fda9e8331ca991f701e3232042a30fff14a1379639f7a54",
+    "cmake/gufo-runtime/CMakeLists.txt": "0c533ceafa45a26f9bba0480a0eedaae666bf3e4d96c4010a0dba2ef1a22dfbb",
+    "cmake/provider/Source.cmake": "94843da36852c3fc3be3f7e7397ea407d663d1fa4d0c45948999ffe494fb49ee",
+    "cmake/qwen-matrix.cmake": "88beabf2268857712eb9f7d3101ccf56252f964d4f9a8d4fbe37af571e78bd9f",
+    "include/lie/qwen_indexer.h": "e05fdf182310921e3d555c9e50188e446b8d31f2603e0408e604a19694fb705b",
+    "include/lie/qwen_indexer_pair.h": "410abdcd0fcfe0e1618f2a4e1af52ff589418ab6b112d9e564e271788221b569",
+    "include/lie/qwen_iq2_commit.h": "17169c271afde4bc9be9362db2793b2077afcf6df23d8736e0a1d4a20ab09431",
+    "kernels/hip/qwen_flash/indexer_float_carry.hip": "99c59156af3b985d66f687c0ac484b0b55c305e1795b0dd9dd11ebe6454cc03e",
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "80b1e9bb5914dc515185a77cd07310d2fc21625997429ed7e05963c9115a6299",
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "src/models/qwen_indexer_pair.c": "74c5410aeea28e16c8f9db01a5f4ae14aa3a369e7db1ca9ca943c6ed201c711f",
+    "src/models/qwen_iq2_commit.c": "a34a10014a3022bbe21ca1c48b8b6481ba000f7491bf4608f52c4f752a23eb64",
+    "tests/qwen_indexer_pair_recipe.cmake": "4916dc1098b8a0b344225c792cc0b19ce8cf123f485232ad67bd66b7d6db0abe",
+    "tests/qwen_iq2_feature_context_recipe.cmake": "9ec25d7b03500bea1fd12e58f23760fd1b133b186e3f748e3a241447d4a44f67",
+    "tests/test_qwen_indexer_pair.c": "3a3c327cc566739a6100c425ca8c6bd2cf41d164dcf6e86da6eb02bb455c4ec5",
+    "tests/test_qwen_iq2_feature_context.c": "0e27baf3e22adc8d2c9f64aebcde4bf8710c08d18c6bc820960848c4ed230d0e",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/indexer-carry-main.cpp": "bf9cea32eb0c29e25492dcffdc56bd1325e9dc05c230e9587019341f3f95f681",
+    "tools/qualification/iq2_paired_model/CMakeLists.txt": "4c6fa5906bedec3860610241f28cdebc086a89529c77f92860cda36a2e0bec97",
+    "tools/qualification/test-loaded-hip-code.cpp": "4db7b5b03baf796fa2a0de9e1876bbb540b095ac221ebbd86b0c17264c1a847e"
+  },
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r402-indexer-carry-qualified-preparation",
+  "evidence_sha256": {
+    "prepare.py": "7fe0755c3e4cb44207651c1f05b7e6243793d711ec53897f9b35a6612e7755f6",
+    "resume-after-ctest-format.py": "5c76b6f80a3d7754fb2de7d0183076a129ab2bab04394d503134eab9cfa07555",
+    "preparation.json": "a1f04b05273f1b784c2eff50e79977a66e917059fa06bad5c94cd50040ff6366",
+    "preparation-initial-failure.json": "58929eadc5bf6bfd6a148ee9725594dd58e812716418c99619f578aaa7c1c608",
+    "commands-initial.json": "542798950a3772740f6fdce730fe1c4909ca023cee13dab630fb170ff4cd7428",
+    "commands.json": "5d8a1d841eae34c6c2de630128bda876a92cbd54c3e8b67dcca50c0cbf44cfb0",
+    "configure-host.log": "b8ab68f924d80ba96b01287da840165cae93a08d8c819a8e58019ea9668bc1ca",
+    "compile-host.log": "ff6540fcc9377010df445c2754ddcb9d5a5dd2f9113f7f889af36401627cd04d",
+    "ctest-host.log": "2f41d3dd17740704255d97de1c56d96cb9dd1bc372dc2ef26ba7b43e0b7ffae2",
+    "thermal-prepare/result.json": "967acb6d87cbafa9183ae4a5660ea690deb8a816d176ca9fe1e18bf9f958384f",
+    "thermal-prepare/command.log": "127bd9e22858b208ea202db6338902096c4a79428fe2e2bb4a60bcbe215af5d3",
+    "thermal-resume-after-ctest-format/result.json": "fed893fb5e32a0c649c4911f1385666b67f3d8bb9b709e20f8213f9f0edd417a",
+    "thermal-resume-after-ctest-format/command.log": "2ea16c0320b7e2a3baf396bf06652b7aea617162fe8ec9a8ac32917c26e83d49",
+    "linked-scope-bench.txt": "326eacdae33d52c2ab7f5306d01028f4e8ebd20e8c1eef8b47085fd3d8181d49",
+    "linked-scope-server.txt": "b41708eec4fd9b37e601050900356313f9df03daa345ac47e5496c0fc1e86328",
+    "linked-scope-captured.txt": "b974e3989942c207dae64648241a8d5214c1db9b33cb21f9ebdcc6d6980b9677"
+  },
+  "parent_numerical_preparation": {
+    "path": "docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json",
+    "sha256": "df333b2d7ae6ef246a5563861f18a9018407c3c734dbfb6b68c097f3d0ee4697"
+  },
+  "parent_module_audit": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r400-indexer-carry-current-preparation/module-audit.json",
+    "sha256": "19ae4f490073368c1b88ea37d1cbe13a5506056b3f6fb389c9dd517898850982"
+  },
+  "normal_decision_receipt": {
+    "path": "docs/development/validation/qwen-iq2-feature-context-normal256k-2026-10-26.json",
+    "sha256": "feb18377535944f90943e484afd6c61519e26374ab62e9b931976ff6a63baaa5"
+  },
+  "remaining": [
+    "Fresh matched current-base carry comparison through256K",
+    "Actual per-chunk native/carry and qualified early/native-late IQ2 launch proof",
+    "All output/AR guards, complete score+mark and signed timing ledger",
+    "Normal delivery decision; current runtime R393 unchanged",
+    "Original precision/task quality and broader2300PP/37AR targets"
+  ],
+  "MTP_optimization_paused": true
+}

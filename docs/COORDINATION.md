@@ -1,3 +1,16 @@
+## 2026-10-26 — R399 closed; R402 qualified-base preparation is local only
+
+R399 is independently closed: strong `b0a4bca9bd1d7dc16715d8c88365f41b61e3761b50cbd79ad811b16dffca917a`,
+release `96a6abb90986e4033c9220d05ecfa32ae5e3894dddff4e23154f90d16cba1f40`.
+All 216 hashes, frozen CPU replay and two external scans pass. No successor
+window is admitted. R402 restores the qualified C17 early/native-late policy
+and relinks the retained carry with GPU visibility masked; no remote work.
+A new carry window needs its own frozen scope and fresh boot/registry/KFD/
+model-stat/storage/RAM/thermal gates, bounded owned groups, strong closure,
+release and independent external scans. Standing owner waivers remain
+`leases=[]`, `lease_policy=owner-waived-five-fds`; no waived-lock claims.
+[Local preparation](development/validation/qwen-indexer-carry-qualified-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R400 local preparation while R399 runs
 
 The retained indexer carry build and CPU/static checks are local and GPU-masked.
