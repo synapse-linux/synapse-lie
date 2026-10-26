@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R419 qualifies exact four-query indexer reuse on GPU
+
+The bounded three-arm fixture and independent review exit0. All 26 cases,
+41 complete operand records, 164 full-array comparisons and 1008 timed-array
+comparisons pass, including tails, empty rows, ties, cancellation, subnormal
+keys and three changed-input graph replays. Independent ranking covers
+437,943,310 live scores and 11,530 mask rows; 472 F32/FP64 witnesses pass.
+Score/mask bits agree with both native and selected two-query controls.
+All three actual loaded images match; all29 artifact hashes, unchanged frozen
+full-array CPU replay and two independent retirement scans verify.
+
+Complete score+rank/mark latency versus selected two-query reuse improves
+29.345% at8K, 16.352% at32K, 6.629% at128K and4.197% at256K. All48 measured
+rounds and both order strata are favorable. Every warmup/slow sample and
+native control remains in the report. Reset, validation and archive output
+stay outside event intervals. These are component milliseconds, not model
+PP/TG. No physical bandwidth ceiling or task-quality result is inferred.
+
+Accept preparation of the shared model path, preserving one arithmetic body
+for the two/four variants, the original F32 expressions and native fallbacks.
+Actual model launch and full256K PP2048/TG128 corpus-walk qualification remain
+pending. Selected R406 remains; MTP stays paused and the broader targets stay
+open. No additional quantization or F32 narrowing occurred.
+[All samples and numerical/closure evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4.md).
+
 ## 2026-10-26 — R416 full-model HC result is negative; retain the selected native entry
 
 All twelve commands, six diagnostic traces, two full warmups and four full

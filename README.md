@@ -63,9 +63,14 @@ now implements that P07 hypothesis with the same F32 expressions and exact
 native selection. Its rebuilt two-query control is byte-identical to R406;
 the four-query function retains 164 VGPR and zero scratch. Five CPU checks,
 including ASan/UBSan/LeakSanitizer, and independent ownership checks pass.
-The three-arm fixture is ready; GPU numerical parity, full score+mark timing
-and model delivery remain pending. No new precision reduction, selected
-default change or GPU admission follows from preparation.
+Its [R419 GPU qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4.md)
+now passes all 26 cases, 164 complete array comparisons, 1008 timed-array
+checks, changed-input graphs and three actual loaded images. Complete
+score+mark latency improves 29.345/16.352/6.629/4.197% at8K/32K/128K/256K;
+all 48 measured rounds and both order strata favor four-query reuse.
+All29 hashes, unchanged frozen CPU replay and independent closure pass.
+Accept shared model preparation; actual model launch and PP/TG qualification
+remain pending. Selected R406, numerical precision and MTP pause remain.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.

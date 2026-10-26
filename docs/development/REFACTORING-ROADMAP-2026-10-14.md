@@ -1537,12 +1537,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         independent ownership cases pass. The three-arm fixture is built;
         all 94 live R416 source pins and the selected path remain unchanged.
         [Private preparation and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-PREPARATION.md).
-      - [ ] Within P07, qualify this wider reuse on GPU against both native
-        score and selected two-query scoring: 26 cases, full score/mask arrays,
-        causal/tail/empty/tie rules, changed-input graphs, actual loaded images
-        and complete score+mark timings at8K/32K/128K/256K. Model integration,
-        actual dispatch and matched corpus-walk qualification follow only if
-        warranted. No GPU numerical or performance result is established.
+      - [x] R419 qualifies wider reuse against both native and selected
+        two-query score: all26cases/164complete arrays/1008timed arrays,
+        causal/tail/empty/tie rules, changed-input graphs and three actual
+        loaded images pass. Complete score+mark improves29.345/16.352/6.629/
+        4.197% at8K/32K/128K/256K, all48measured rounds and both order strata
+        favorable. All29hashes, exact frozen CPU replay and external closure
+        pass. Accept shared model preparation; no PP/TG or default change.
+        [Qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4.md).
+      - [ ] Within P07, integrate the qualified scorer through the shared
+        bench/server entry with one two/four arithmetic body, unchanged F32
+        expressions and native fallbacks. Verify actual model dispatch and
+        matched PP2048/TG128 corpus-walk through256K before default delivery.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
