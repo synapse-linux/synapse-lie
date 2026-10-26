@@ -2,21 +2,27 @@
 # Synapse LIE
 
 Current Qwen Halo qualification selects the shared normal build
-`build/q2-indexer-carry-normal-r406`. Its [R407 automatic-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL256K.md)
-preserves early IQ2/native-late dispatch and adds qualified indexer carry at
-8K..256K. PP2048/chunk2048/TG128/C1 AR measures1693.402PP/27.792AR at2K,
-1369.171/26.619 at128K and1268.716/25.434 at256K. Selected-range PP gains
-0.647%, with both pairs favorable in all125 cells. All774 frontiers,768 full
-output vectors,210 hashes, exact frozen CPU replay and external closure pass.
-The contrary256K whole-profile span is retained separately. Decode dispatch
-is unchanged; no causal AR gain is claimed. Original precision/task quality,
-serving/concurrency and2300PP/37AR remain open. MTP remains paused.
+`build/q2-indexer-query-reuse4-model-r420`. Its [R421 full comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K.md)
+widens indexer query reuse from two to four inside the existing ordinary
+8K..256K guard. Native HC, accepted early IQ2/native-late policy, F32
+expressions and native rank/mark/masks stay qualified. PP2048/chunk2048/
+TG128/C1 AR measures 1693.491 PP/27.749 AR at 2K, 1374.380/26.625 at 128K
+and 1276.943/25.433 at 256K. Whole-curve PP gains 0.564%; the selected range
+gains 0.571% with both aggregate pairs favorable. All 125 selected cells have
+positive mean PP; 121 favor the candidate in both pairs. All 774 frontiers,
+768 full output vectors, 216 hashes, exact frozen CPU replay and two external
+scans pass. The contrary 256K whole-profile span and all slower samples stay
+visible. Early PP and AR use unchanged paths and remain guards.
+The [delivery decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-DECISION.md)
+retains R406 as the previous reference. Original precision/task quality,
+serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
+Earlier checkpoint paragraphs below retain their original historical scope.
 
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not
 selected. All20 artifact hashes and independent retirement checks pass;
-the failed workload and its exit1 remain preserved. R406 stays selected.
+the failed workload and its exit1 remain preserved. R406 was retained then.
 A corrected private candidate must retain the runtime normalization divisor
 and pass the unchanged complete-array gate before any speed claim.
 The [R411 retry and R412 diagnosis](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-RUNTIME-NORM-R411-FAILURE.md)
@@ -33,7 +39,7 @@ FP64 diagnostics and exact loaded images. Complete-operator latency improves
 1.822466to1.736835ms (-4.699%), all six pairs and both order strata favorable.
 All28 hashes, exact frozen CPU replay and external closure pass. Accept for
 shared model-delivery preparation; actual model launch and PP/TG remain pending.
-R406 remains the selected normal build.
+R406 remained the selected normal build at that checkpoint.
 
 The [R415 shared model preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL-PREPARATION.md)
 now connects that qualified function through the existing HIP entry used by
@@ -69,8 +75,8 @@ checks, changed-input graphs and three actual loaded images. Complete
 score+mark latency improves 29.345/16.352/6.629/4.197% at8K/32K/128K/256K;
 all 48 measured rounds and both order strata favor four-query reuse.
 All29 hashes, unchanged frozen CPU replay and independent closure pass.
-Accept shared model preparation; actual model launch and PP/TG qualification
-remain pending. Selected R406, numerical precision and MTP pause remain.
+Shared model preparation was accepted; R421 below completes its model launch
+and PP/TG qualification. R419 itself did not change the selected reference.
 
 The [R420 shared model preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL-PREPARATION.md)
 now connects that exact four-query function through the same bench/server
@@ -78,22 +84,25 @@ entry. C17 owns the common span checks and two/four launch plans; HIP shares
 one arithmetic body. Both compiled widths match their qualified device code
 and metadata. The other 34 GPU images remain exact. All ten CPU checks pass,
 including sanitizer, 81,840 binding combinations per mode and shared source
-composition. Full-model launch and PP2048/TG128 through256K remain pending;
-the selected R406 binaries are unchanged.
+composition. The R421 result below completes model launch and PP2048/TG128
+through 256K. Retained R406 binaries remain unchanged.
 
-The [R421 full-model comparison plan](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-PLAN.md)
-is now frozen against the completed R419 release. It compares automatic
-two/four-query paths with six separate profiles, two full process warmups
-and four ABBA corpus walks through 256K. All 233 CPU rejecting checks and
-37 trace checks pass, including six historical baseline profiles and exact
-unrelated-kernel launch geometry. These checks qualify the measurement
-method; actual four-query model launch, full outputs and PP/TG are pending.
+The [R421 full-model comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K.md)
+completes its frozen six profiles, two full process warmups and four ABBA
+corpus walks through 256K. Actual four-query launches, unchanged unrelated
+geometry and all outputs pass. Its independent CPU replay exactly matches
+the saved review; both external scans and all 216 hashes pass. The selected
+8K..256K envelope gains 0.571% PP, paired +0.397/+0.746%. The full 256K
+diagnostic span is slower despite the indexer saving; its complete signed
+ledger remains visible, with no assigned cause or adjusted throughput.
+The [explicit delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-DECISION.md)
+selects the already-built R420 shared products and retains R406.
 
 The separate [R422 sparse-attention grouping audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QUERY-GROUP-AUDIT.md)
 prices a later one/two-query hypothesis against the selected four-query body.
 Smaller groups can reduce matrix work when masks differ, but lose K/V reuse
 when masks agree. Source/ownership checks pass; no candidate, timing or
-selector change is claimed, and the running R421 comparison is unchanged.
+selector change is claimed, and the completed R421 evidence is unchanged.
 The [R423 integer-counter preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-PREPARATION.md)
 provides a private C17/HIP primitive for the missing overlap evidence. Both
 CPU/sanitizer modes pass; GPU qualification and a model hook remain pending.

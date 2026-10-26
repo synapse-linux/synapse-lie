@@ -1554,9 +1554,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         binding combinations per mode pass. Initial checker and wrong-archive
         link failures retained. Selected R406 remains unchanged.
         [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL-PREPARATION.md).
-      - [ ] Within P07, verify actual four-query model dispatch, all original
+      - [x] Within P07, verify actual four-query model dispatch, all original
         outputs and matched PP2048/TG128 corpus-walk through256K against
-        selected R406 before default delivery. No model PP/TG gain yet claimed.
+        retained R406 before default delivery. R421 accepts the existing R420
+        shared products; broader P07/2300PP/37AR remain open.
         - [x] R421 freezes that comparison: six independent profiles, two
           complete process warmups and four full ABBA walks, 774 frontiers.
           All 233 CPU rejecting checks and 37 trace checks pass, including
@@ -1568,9 +1569,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           rate cells/768 samples, 280 synthetic score+mark profile chunks,
           closed-form aggregate/CSV checks and 11 rejecting controls pass.
           All frozen runtime sources remain unchanged; no new model rate.
-        - [ ] Execute this exact scope after fresh runtime gates; preserve
-          every output, warmup, slow sample, signed kernel ledger, hash and
-          closure receipt before deciding delivery. No fitted context cutoff.
+        - [x] R421 executes the exact scope:12commands/774frontiers/768full
+          output vectors,216hashes, unchanged frozen CPU replay and two external
+          scans pass. All warmups/slow samples and signed ledgers are retained.
+          Whole-curve PP+0.5639%; selected8K..256K+0.5710%, paired+0.3967/
+          +0.7455%. All125 selected means improve;121 favor four-query reuse
+          in both pairs. Native early PP and AR remain guards. The contrary
+          256K profile span+3142.833ms is retained with complete closure and
+          no assigned cause. Explicit delivery selects R420, retaining R406;
+          no fitted cutoff, further narrowing or new HTTP/quality claim.
+          [Result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K.md).
+          [Delivery decision](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-DECISION.md).
       - [x] R422 audits the adjacent existing sparse-attention grouping cost
         against selected source/archive/trace identities. The current CTA
         already compacts four masks for twelve shared query heads. Twenty-five

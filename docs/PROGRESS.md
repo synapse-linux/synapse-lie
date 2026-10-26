@@ -1,4 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R421 closes the full-model four-query comparison and selects R420
+
+All twelve frozen commands, 774 original-model frontiers and 768 complete
+unprofiled output vectors pass. Actual automatic four-query launches, native
+mark, native HC, accepted IQ2 context policy and unrelated launch geometry
+verify. The 216 collected hashes, unchanged exact CPU replay and two external
+retirement scans pass. Actual keeper/SSH/driver exits are 0; no model restart.
+
+Whole-curve equal-token PP improves 1375.555 to 1383.311 (+0.5639%), paired
++0.3895/+0.7385%. The selected 8K..256K envelope improves 1370.781 to 1378.608
+(+0.5710%), paired +0.3967/+0.7455%. All 125 selected cells have positive mean
+PP, 121 in both pairs; all paired signs/ranges and every slower sample remain.
+At 2K/8K/128K/256K selected PP is 1693.491/1557.923/1374.380/1276.943;
+ordinary AR is 27.749/27.779/26.625/25.433. Early PP and decode are unchanged
+paths, so their rate movement is a guard rather than an isolated gain.
+
+The independent 256K profile retains a contrary full-span +3142.833 ms:
+score+mark -577.345 ms, other named kernels +3741.592 ms, gap -21.413 ms, overlap 0.
+The complete ledger closes; no cause is assigned and no time is subtracted
+from unprofiled samples. CPU/GPU peaks 94.875/85 C; leases=[] with the owner's
+five-FD waiver, no waived-lock acquisition/release claim or future grant.
+
+The explicit decision selects the already-built shared normal
+`build/q2-indexer-query-reuse4-model-r420`, retaining R406. R420's full common
+GPU image/C17 caller and its 10 CPU/sanitizer checks remain unchanged. No new
+quantization, numerical source edit, build, HTTP deployment or MTP resumption.
+The initial local decision writer assumed the wrong build-receipt path and
+exited 1 before any output; its source/exit are retained. Corrected actual-path
+validation exits 0 against the original receipt, without changing evidence.
+Original-F32/task quality, serving/concurrency and 2300 PP/37 AR remain open.
+[All cells/samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K.md).
+[Selection and limitations](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-DECISION.md).
+
 ## 2026-10-26 — R425 completes the independent mask-counter run reviewer
 
 The private reviewer now checks the external plan SHA, every staged executable
