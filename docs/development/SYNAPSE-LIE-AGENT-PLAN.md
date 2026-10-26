@@ -18,8 +18,8 @@ documentazione finale di accettazione. Il primo riordino successivo è documenta
 | Fasi | Stato verificato |
 | --- | --- |
 | LA01–LA10 | Implementate nel perimetro della prima alpha. |
-| LA11 | Qualificata nel perimetro di piattaforma, modello e durata dichiarato. |
-| LA12 | Pilot privato superato; distribuzione e installazione destinata all'uso da completare. |
+| LA11 | Candidato precedente qualificato; nuove varianti REMOTE/NATIVE in riqualifica sul target. |
+| LA12 | Ripresa: integrazione completata in develop; nuovi pacchetti, pilot e consegna privata in corso. |
 | LA13–LA16 | Sviluppi successivi, esclusi dalla prima alpha. |
 
 L'[audit di integrazione](validation/agent-alpha1-integration-audit-2026-10-25.json)
@@ -40,6 +40,27 @@ il relativo stato non sostituisce questa sezione. Le evidenze originali non
 vengono riscritte. Pubblicazione dei pacchetti e installazione operativa sono
 transizioni distinte dall'integrazione del sorgente.
 
+## Ripresa operativa del 26 ottobre
+
+La separazione dei backend è integrata nel develop locale con `db973d0ad`.
+La composizione da qualificare parte da questo commit; non si trasferiscono
+automaticamente le prove del precedente candidato a questi binari.
+
+1. Costruire due varianti e tre componenti per variante nell'immagine già fissata.
+   Conservare il provider numerico invariato e separare le dipendenze esterne.
+2. Chiudere i controlli CPU sul target, incluso TLS, tmux 3.2, TypeScript,
+   CodeMode e discovery, preservando fallimenti e risultati precedenti.
+3. Eseguire gli stessi otto compiti C17 con pesi originali e la persistenza
+   della sessione sotto lease canoniche, limiti finiti e ripristino del servizio.
+4. Assemblare gli artefatti privati con identità e ambito di qualifica distinti;
+   completare la consegna controllata e il postflight di LA12.
+5. Riprendere LA13 con il contratto di controllo remoto e una prova del trasporto
+   C17: capacità, identità dell'epoca, cancellazione e retirement osservato.
+   LA14 dipende anche dall'estensione dello SDK mDNS indipendente.
+
+Le autorizzazioni ai test sulla .161 restano valide per le prove necessarie;
+nessuna pubblicazione del ramo sorgente, tag o pacchetto è implicita.
+
 ## Risultato atteso della prima versione
 
 Un utente avvia lie-agent in un repository e vede le sessioni del progetto, con stato del lavoro e terminali collegati. Può ricollegarsi oppure creare una sessione con la variante compilata: REMOTE usa un server configurato o scoperto sulla LAN; NATIVE usa il motore LIE incorporato. L'agente legge le istruzioni del progetto, cerca i sorgenti pertinenti, modifica una funzione, esegue i test consentiti e presenta diff ed esiti. Può richiamare un plugin TypeScript o un server MCP attraverso lo stesso registro dei tool. La chiusura della shell lascia proseguire il processo nella sessione tmux; un crash durante un effetto lascia un'incertezza esplicita nel journal.
@@ -48,7 +69,7 @@ La CLI deve funzionare anche nella console TTY Linux senza desktop. Testo, diff,
 
 | Area | Inclusa in 0.1.0-alpha.1 | Confine iniziale |
 | --- | --- | --- |
-| Interfaccia | CLI interattiva, comando singolo, JSONL, scelta backend, gestione sessioni e configurazione | Un utente locale; Linux; nessun desktop necessario. |
+| Interfaccia | CLI interattiva, comando singolo, JSONL, identità della variante compilata, sessioni e configurazione | Un utente locale; Linux; nessun desktop necessario. |
 | Inferenza | Adapter HTTP e adapter LIE nello stesso processo, sulla stessa tabella di operazioni C | HTTP iniziale tramite Chat Completions con streaming; capacità certificate per coppia provider e modello. |
 | Tool | Lettura, elenco e ricerca file, applicazione di patch con precondizioni, comandi con output limitato, diff e stato Git | Comandi non interattivi; solo processi figli posseduti; pubblicazione Git separata dalle modifiche locali. |
 | Contesto | Istruzioni del progetto, contributi dei plugin, budget e compattazione recuperabile | Originali conservati; il conteggio dei token distingue valore esatto e stima. |

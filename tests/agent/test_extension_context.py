@@ -51,6 +51,8 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-hook-context-') as directory:
     root=Path(directory)
     plugin=driver.compile_plugin(root,arguments,environment)
     manual=driver.Campaign(root/'manual','http','plugin',arguments,environment,plugin)
+    # The selected HTTP test CLI can differ from the installed NATIVE product.
+    manual.binary=binary
     try:
         manual.start()
         node_identity=None
@@ -86,6 +88,8 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-hook-context-') as directory:
     for backend in (['http','native-fixture'] if native else ['http']):
         arguments.auto_compact=True
         case=driver.Campaign(root/('automatic-'+backend),backend,'plugin',arguments,environment,plugin)
+        if backend=='http':
+            case.binary=binary
         try:
             case.start()
             identities={}

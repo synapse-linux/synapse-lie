@@ -100,7 +100,7 @@ with tempfile.TemporaryDirectory(prefix='lie-agent-notices-') as temporary:
         shutil.copyfile(gufo/'LICENSE', invalid/'LICENSE')
         with (invalid/'LICENSE').open('a') as stream:
             stream.write('\nOwned negative test mutation.\n')
-        _, error = configure('changed-gufo', '-DLIE_GUFO_RUNTIME=ON',
+        _, error = configure('changed-gufo', '-DPROBE_CORE=ON', '-DLIE_GUFO_RUNTIME=ON',
                              '-DGUFO_SOURCE='+str(invalid), expected=1)
         assert 'differs from the qualified source pin' in error, error
 print(json.dumps({'passed': True, 'scope': 'Notice-only CMake NONE fixtures; no provider build or inference',
