@@ -962,7 +962,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         initial LSan sandbox refusal retained and unchanged tests pass outside.
         No model/default or GPU-performance change.
         [Preparation](validation/qwen-hc-moe-runtime-norm-preparation-2026-10-26.json).
-      - [ ] Fresh bounded corrected component window: complete
+      - [x] R411 corrected component scope frozen after verified failed-R409
+        retirement and fresh live lookup;49 CPU method controls pass.
+        No admission or numerical success implied.
+        [Scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-RUNTIME-NORM-COMPONENT-PLAN.md).
+      - [ ] Execute corrected component window: complete
         arrays/FP64, tails/in-place injection,34 invalid bindings, three
         changed-input graphs, matched timings and all slow/order samples.
       - [ ] If qualified positive, connect through the shared model owner and

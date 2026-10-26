@@ -1,4 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R411 corrected HC component window frozen
+
+R410's private binary is bound to a fresh R411 scope after R409's independently
+verified failure retirement. Forty-nine CPU rejection controls and exact
+stage roundtrip pass; the full numerical/graph/timing protocol is unchanged.
+Runtime-divisor parity remains unproven until the GPU gate. One saved fixture,
+180s command/1200s whole/100C, no model inference or normal default change.
+[Frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-RUNTIME-NORM-COMPONENT-PLAN.md).
+
 ## 2026-10-26 — R410 preserves runtime normalization in the private HC candidate
 
 Integer indexing remains hidden2560, but the original runtime argument now

@@ -1,3 +1,17 @@
+## 2026-10-26 — R411 corrected HC synthetic scope frozen against R409 retirement
+
+Run `lie-q2-hc-moe-runtime-norm-20261026-r411`, plan
+`ef8eed8d32177b8a3d5ef6ff9e8fedc055ff0219928f7d2f27bf9e1ccae14af1`.
+One masked identity and one180s fixture,whole1200s/CPU100C. R409 workload
+failure remains retained; its independent retirement and exact strong/release
+verify. Fresh boot/registry/KFD/model-stat/resource/thermal read-only checks
+pass and repeat before stage. Complete arrays/FP64/graphs precede timings;
+collection/review/owned strong closure/release/external scans remain required.
+Leases=[]/owner-waived-five-fds; no waived-lock claim, model inference,
+remote build/install/tuning, model mutation, service change or future grant.
+No admission is claimed by freezing.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-RUNTIME-NORM-COMPONENT-PLAN.md).
+
 ## 2026-10-26 — R409 failed fixture strongly retired and released
 
 Run `lie-q2-hc-moe-fixed-width-20261026-r409`, plan
