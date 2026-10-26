@@ -1041,15 +1041,20 @@ plugins, MCP client, CodeMode, finite discovery and local SSE observation.
 The agent inference backend is selected at compilation with
 `-DLIE_AGENT_BACKEND=REMOTE|NATIVE`; see the [build guide](docs/guides/agent/BUILD.md).
 `--build-info` identifies the variant; sessions cannot switch it at runtime.
-The first alpha was integrated into develop at `05f380c9f`; its
+The first alpha was integrated into develop at `05f380c9f`; current
+compile-time variants have their own target acceptance. The
 [support matrix](docs/guides/LIE-AGENT-ALPHA1.md) identifies the exact archives
 and qualified runtime/model. The complete native archive requires the recorded
 runtime image; ICU77 is absent on the unmodified Pop!_OS test host. Distribution
 and an installation intended for use remain pending.
 
-Eight controlled original-weight C17 task cases pass through native/HTTP and
-individual/CodeMode tools. This establishes those paths, not broad coding
-quality or a general speed gain. The [audit index](docs/development/validation/README.md)
+The compile-time variants pass eight controlled original-weight C17 task cases
+through native/HTTP and individual/CodeMode tools under the owner-approved
+final-correctness and cost criterion: 9 successful patches, 33 model requests
+and 87,967 observed prompt/completion tokens. Seven also pass the retained
+single-patch criterion; its HTTP failure remains recorded. Both real-model
+tmux detach/reattach pilots pass. This scope establishes no broad coding
+quality or general speed gain. The [audit index](docs/development/validation/README.md)
 separates current acceptance from earlier test compositions and failures.
 The [agent history](docs/development/agent/HISTORY.md) preserves dated progress
 without mixing old gate status into the user instructions.
