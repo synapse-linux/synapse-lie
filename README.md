@@ -20,6 +20,10 @@ The [R397 full2K..256K same-binary late-only method](docs/benchmarks/models/qwen
 failed geometry checker: R396model256K exits0, review1on staleY160limit; the
 original C17route proves315. Failure/hash/retirement evidence is retained.
 Actual complete results and the wider eligibility decision remain pending.
+The [current duration-only stage intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md)
+keeps shortHC/Q8SSM separate from late attention/indexer work. Retained exact
+indexer carry still needs current normal-delivery qualification; no new gain
+or default follows from that source audit.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

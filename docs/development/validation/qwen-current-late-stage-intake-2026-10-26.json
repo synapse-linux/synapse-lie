@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_work": false,
+  "source_run": "lie-q2-iq2-feature-context256k-20261026-r396",
+  "source_qualification_still_failed": true,
+  "model_256K_exit_code": 0,
+  "source_strong_sha256": "34077e3d271f5350ed54111669990579f90e9baeb97d24f88c1a9741fae63546",
+  "source_release_sha256": "4a69a640945858700eb76c843da79f8d54ecb4c9abe68e15402cafb74278fa75",
+  "hash_bound_current_private_binary_sha256": "e32be61d991e3f50384a27ae2f306efd9c05ba6dfaaa07aee75353fa86ab6c98",
+  "unclassified_names_and_ns": {},
+  "all_ns_and_calls_close": true,
+  "token_divisor": "2048physical tokens per PPchunk; decode1step verified independently by48routers/48Q2down for48layers.",
+  "measured_DRAM_bytes": null,
+  "measured_bandwidth_ceiling": null,
+  "throughput_claim": false,
+  "selection_gain_claim": false,
+  "limitations": [
+    "R396frozen qualification failed on inheritedY160bound; remains failed. Separate postmortem validates actual256Ktrace under source-derived315bound.",
+    "Single traces with instrumentation, full-prefix sequential chunk state. Not unprofiled TG128walk/snapshot latency.",
+    "No fresh256KONtrace in R396 and no256Ktiming comparison; do not infer a new late speed effect.",
+    "Logical weight traffic and memory bandwidth are not priced by this duration-only intake."
+  ],
+  "classifier_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r253-iq2-commit-model128k/families.py": "72732d98ffbfd0163819578479e98065a450f7faf71d1840e7eae2816c217814",
+    "evidence/q2-ar-prefill-recovery-20261019/r363-current-normal-stage-costs/analyze.py": "1f2ff1242d209d05d2b0011a3fe2f7e4187f969f6bdaee023e96d372328ef04c",
+    "evidence/q2-ar-prefill-recovery-20261019/r397-iq2-feature-context256k/analysis/reprice-retained.py": "f24b14010234959af00325f1829df0339bdf6134e1e511e409191615d1396c09"
+  },
+  "schema": "synapse-lie.current-late-stage-intake.v1",
+  "observed_profiled_chunks": 146,
+  "phase_boundaries": "Per2048chunk; decode1step. Whole-prefix inter-chunk gaps not assigned to chunk interiors.",
+  "logical_or_DRAM_byte_budget": null,
+  "bandwidth_ceiling": null,
+  "normal_default_changed": false,
+  "original_precision_gate_open": true,
+  "MTP_optimization_paused": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+    "kernels/hip/qwen_flash/indexer.hip": "2f76b02845c9ad6a462ae6fe8fe3682dede85dfccfb06f96bea8896bfdcc9d34",
+    "kernels/hip/qwen_flash/indexer_float_carry.hip": "99c59156af3b985d66f687c0ac484b0b55c305e1795b0dd9dd11ebe6454cc03e",
+    "src/models/qwen_indexer_pair.c": "74c5410aeea28e16c8f9db01a5f4ae14aa3a369e7db1ca9ca943c6ed201c711f",
+    "cmake/provider/Source.cmake": "94843da36852c3fc3be3f7e7397ea407d663d1fa4d0c45948999ffe494fb49ee",
+    "cmake/gufo-runtime/CMakeLists.txt": "086db9267f6634666a4f00c9f648cefa800e94a5df46742cf180f8d84c137b63",
+    "adapters/gufo-state/qwen-indexer-pair-candidate-edits.json": "308aed4dc601d60eea08bc3dc562de2b5306bf7ab1f1d4ffb4b16c8036083f70"
+  },
+  "local_evidence": "evidence/q2-ar-prefill-recovery-20261019/r397-iq2-feature-context256k/analysis",
+  "evidence_sha256": {
+    "reprice-retained.py": "f24b14010234959af00325f1829df0339bdf6134e1e511e409191615d1396c09",
+    "retained-stage-intake.json": "39072c29bec429ea5a1a933a76734d2721a911db198dd501aad49f54c03f2056",
+    "RETAINED-STAGES.csv": "940e3d1675370a50a5bab271c1c05df712890c775f257116debc5d48244348d0",
+    "RETAINED-KERNELS.csv": "164880496deb0074d3f983430b33b8327a4f4e02eff856335b45c4af2774e9bc"
+  },
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.csv": "491eaa45c8fbb6519a12d86fa478ffd74922464487b9ff114c4f200f11268344",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-KERNEL-INTAKE.csv": "484c30ef726c04c87d280177f492fa72a154ced0df4f827c198a5e70f984afa1",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md": "b94a31d8c04ecda4953146fcfa0cc30df96834b90583cf8a9bf911a32f2ca0dc"
+  },
+  "all_other_detailed_statistics_retained_locally": true,
+  "next_distinct_work": "Finish lateIQ2decision, then current matched normal-delivery qualification of retained exactF32carry; separately rank late mask and attention, shortHC/Q8SSM; no new optimization selected."
+}

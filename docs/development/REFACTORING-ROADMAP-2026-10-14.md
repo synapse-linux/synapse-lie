@@ -1293,7 +1293,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       and exact CPU replay pass. PP aggregate+0.509% has paired+2.844%/-1.902%,
       AR-0.214%; actual selected indexer savings are about8–9ms. Preserve this
       component gain separately; it does not close the larger read-service
-      variance or normal admission. [Complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-MODEL256K.md).
+      variance or normal admission. The current R396duration-only intake
+      confirms native scoring is still selected; carry remains private-only,
+      not removed. ShortHC/Q8SSM dominate at2K; attention/indexer is27.80%
+      at256K (residualWMMA233.567ms, score160.714ms, mark80.735ms). Finish
+      the current R397IQ2curve, then requalify retained carry delivery on the
+      current reader; no new default or causal throughput claim.
+      [Current stage intake](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md). [Complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-MODEL256K.md).
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

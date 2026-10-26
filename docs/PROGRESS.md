@@ -1,4 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — CPU stage intake identifies distinct short/late work
+
+The hash-bound R396diagnostic traces are re-attributed on CPU without GPU work
+or changing their failed qualification status. All146prefillchunks/5decode
+steps,3136role rows/7903kernel rows classify completely and close duration/call
+counts. At2K, HC25.28%and Q8SSM12.61%remain large; at256K attention/indexer27.80%
+splits into residualWMMA233.567ms, F32score160.714ms and exact rank/mask80.735ms.
+These are instrumented durations, not PP/TG or a measured bandwidth ceiling.
+
+Retained exact float-carry remains private-only: its original source and shared
+C17selector exist, but current normal composition/trace selects native scoring.
+R299retains a positive component and mixed old slow-reader model signs; normal
+delivery was not closed, not silently removed. Finish the active R397IQ2curve
+first, then current matched carry delivery before another score microvariant.
+No normal/default, precision or MTPchange. [Current cost and integration intake](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md).
+
 ## 2026-10-26 — R396 checker failure diagnosed; R397 full256K comparison frozen
 
 R396model256K exits0; frozen review1rejects valid gridY162under old160bound.
