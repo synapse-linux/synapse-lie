@@ -1571,6 +1571,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         - [ ] Execute this exact scope after fresh runtime gates; preserve
           every output, warmup, slow sample, signed kernel ledger, hash and
           closure receipt before deciding delivery. No fitted context cutoff.
+      - [x] R422 audits the adjacent existing sparse-attention grouping cost
+        against selected source/archive/trace identities. The current CTA
+        already compacts four masks for twelve shared query heads. Twenty-five
+        synthetic overlap cases and 24 ownership cases/1,308,672 output cells
+        price one/two-query layouts, preserving visible keys and tails. Less
+        union overlap can reduce source matrix work; identical masks reverse
+        that benefit and increase K/V requests. No measured speed or candidate.
+        [Source audit](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QUERY-GROUP-AUDIT.md).
+      - [ ] After the R421 decision, separately qualify a shared-body sparse
+        query-group variant if supported: current overlap evidence, numerical
+        oracles/softmax rounding, actual module/launch and complete timings,
+        then model behavior and matched PP2048/TG128. Preserve native fallback,
+        precision and ordinary-decode/MTP routes; no automatic context cutoff.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

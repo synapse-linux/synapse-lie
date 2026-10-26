@@ -89,6 +89,12 @@ and four ABBA corpus walks through 256K. All 233 CPU rejecting checks and
 unrelated-kernel launch geometry. These checks qualify the measurement
 method; actual four-query model launch, full outputs and PP/TG are pending.
 
+The separate [R422 sparse-attention grouping audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QUERY-GROUP-AUDIT.md)
+prices a later one/two-query hypothesis against the selected four-query body.
+Smaller groups can reduce matrix work when masks differ, but lose K/V reuse
+when masks agree. Source/ownership checks pass; no candidate, timing or
+selector change is claimed, and the running R421 comparison is unchanged.
+
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.
 PP2048/chunk2048/TG128/C1AR measures1677.477to1685.263PP at2K and1535.085to

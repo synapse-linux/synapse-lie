@@ -1,4 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R422 prices sparse-attention query grouping without changing R421
+
+The selected last-256K diagnostic chunk spends 232.814 ms in twelve sparse
+WMMA calls, 13.712% of kernel time. Actual selected/candidate archive members
+and recovered source receipts bind the current four-query packed-head body.
+It already compacts four masks once per CTA and shares the result across
+twelve query heads; the second KV-head CTA repeats it. The scalar split scan
+is a separate path. No production source or active R421 input changes.
+
+CPU-only pricing compares hypothetical one/two-query packing with this
+four-query body over 25 explicit synthetic overlap cases. Complete ordered
+visible keys and tail rules agree; 24 ownership cases enumerate 1,308,672
+query/head/dimension cells. Independent extreme-overlap formulas pass.
+Nearly disjoint masks give about 66.5% fewer source WMMA wave calls with
+nearly equal logical K/V requests for one-query packing. Identical masks
+instead add about 33.1% wave calls and nearly quadruple logical requests.
+Neither count is a timing, DRAM measurement or model speedup prediction.
+
+This identifies a conditional grouping experiment, not an implemented or
+qualified candidate. Existing static asserts/C17 selection admit only four
+queries. Different union tiles can change online-softmax/WMMA grouping, so
+full numerical, actual module/launch, complete-operator and model behavior
+gates are required before selection. Actual current model overlap is not
+measured; historical source comments do not fill that gap. No new precision
+reduction, normal default, decode/MTP route, GPU window or future grant.
+Local CPU peak is 77.25 C; all frozen R421 method sources remain exact.
+[Bound source work and limitations](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QUERY-GROUP-AUDIT.md).
+
 ## 2026-10-26 — R421 freezes the full-context shared four-query comparison
 
 The selected R406 two-query reference and R420 four-query candidate use the

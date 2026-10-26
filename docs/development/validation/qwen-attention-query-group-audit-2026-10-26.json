@@ -1,0 +1,56 @@
+{
+  "schema": "synapse-lie.qwen-attention-query-group-audit.v1",
+  "passed": true,
+  "new_GPU_work": false,
+  "candidate_implemented": false,
+  "candidate_compiled": false,
+  "new_performance_result": false,
+  "source_and_object_binding": {
+    "passed": true,
+    "source_sha256": {
+      "kernels/hip/qwen_flash/attention.hpp": "a8af4d09b6c3769fffd05b22b5fa7c87eee3cddcae83bef0fe3718c318213059",
+      "kernels/hip/qwen_flash/attention.hip": "812060933a254ed4d45e048ffdb7aeeae7670bf82bfaff9251a98f3fca9c0019",
+      "src/models/qwen_attention.c": "b7c28ea52850c37596a5fd90fa385dfbed7bcfc95e266bc4469e7c3b37bdf1f9"
+    },
+    "selected_and_candidate_attention_object_sha256": "6ec31f1369f68d46c189ab2a3ddcf21126c0da1d46090edef9dccc981024472b",
+    "exact_attention_archive_members": [
+      "build/q2-indexer-carry-normal-r406/libgufo_qwen38_flash_next.a",
+      "build/q2-indexer-query-reuse4-model-r420/libgufo_qwen38_flash_next.a"
+    ],
+    "compiled_sparse_queries_per_group": 4,
+    "original_arithmetic_changed": false
+  },
+  "saved_selected_attention": {
+    "kernel_ns": 232814135,
+    "share_percent": 13.712164861620513,
+    "calls": 12,
+    "source": "evidence/q2-ar-prefill-recovery-20261019/r417-selected-context-costs/KERNELS.csv",
+    "source_sha256": "1b3f7cc63e4b0199a331d6d7ce0688eec86d69c66e175b6f86998ff8ddf5f60c"
+  },
+  "synthetic_overlap_cases": 25,
+  "ownership_cases": 24,
+  "output_cells_enumerated": 1308672,
+  "ordered_visible_keys_exact": true,
+  "numerical_equivalence_proven": false,
+  "actual_model_union_cardinality_measured": false,
+  "no_new_precision_reduction": true,
+  "original_precision_gate_open": true,
+  "frozen_R421_sources_unchanged": 21,
+  "MTP_optimization_paused": true,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "CPU_peak_C": 77.25,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r422-attention-query-group-audit",
+  "audit_sha256": "7dfa5eafa480b64a4b74d2edca3dd67185afae07e5a5574b7ad3871dd20a1389",
+  "source_sha256": {
+    "audit.py": "3a7501e838e58724941a99eee133fd82921f24278109c286e22dc69c20b3cf26",
+    "publish.py": "57ec125833094bc80220963d5e3e2fa82a0f0340c67d3cf6909ef5ae6996069d"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QUERY-GROUP-AUDIT.md",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QUERY-GROUP-AUDIT.md": "f33b334b9e4d894cece00ccd0c66ffe4103af1c3c63bd1899b7554761c9648d0",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QUERY-GROUP-SOURCE-WORK.csv": "9370c5b5d3755f3b362fcccfa8d9812de31912030e0fbb4d5ffdd2b3203e581d"
+  },
+  "next": "After the current R421 decision, consider one-query sparse WMMA as a separate measured grouping hypothesis. Preserve one shared body, native fallback and prefill-only eligibility; qualify original semantics, full arrays, true launch, complete operator timings and model behavior before selection.",
+  "limitation": "Different union tiles can change online-softmax grouping and final bits. Full numerical/model qualification is required; no new precision reduction is proposed."
+}
