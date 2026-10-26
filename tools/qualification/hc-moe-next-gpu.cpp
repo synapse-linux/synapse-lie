@@ -3,6 +3,12 @@
 #if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
 #include "hc-moe-register-even-probe.h"
 #define lie_qualify_hc_moe_next lie_qualify_hc_moe_register_even
+#ifndef LIE_HMN_FIXTURE_OPERATOR
+#define LIE_HMN_FIXTURE_OPERATOR "hc-moe-register-even"
+#endif
+#ifndef LIE_HMN_TIMING_FIELD
+#define LIE_HMN_TIMING_FIELD "register_even"
+#endif
 #else
 #include "hc-moe-next-probe.h"
 #endif
@@ -60,7 +66,7 @@ static uint64_t compare(gzFile f,unsigned test,unsigned n,unsigned slot,const Bu
 }
 int main(int argc,char**argv){
 #if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
- if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-moe-register-even\",\"gate_stride\":513,\"performance_assessed\":false}");return 0;}
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"" LIE_HMN_FIXTURE_OPERATOR "\",\"gate_stride\":513,\"performance_assessed\":false}");return 0;}
 #else
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-moe-next\",\"performance_assessed\":false}");return 0;}
 #endif
@@ -98,6 +104,12 @@ int main(int argc,char**argv){
   auto launch=[&](unsigned v){require(lie_qualify_hc_moe_next(&binding[v],v,d.s),"Launch refused");};
   unsigned refused=0;
   if(test==0){for(unsigned v=0;v<2;++v){auto bad=binding[v];bad.rows=8193;require(!lie_qualify_hc_moe_next(&bad,v,d.s),"Over-limit launch accepted");++refused;bad=binding[v];bad.parts=2;require(!lie_qualify_hc_moe_next(&bad,v,d.s),"Wrong partials accepted");++refused;for(unsigned i=0;i<LIE_HMN_BUFFERS;++i){bad=binding[v];bad.buffer[i].data=nullptr;require(!lie_qualify_hc_moe_next(&bad,v,d.s),"Null launch accepted");++refused;}}
+#if defined(LIE_HMN_FIXED_WIDTH_FIXTURE)
+   for(unsigned v=0;v<2;++v)for(unsigned width:{0u,2559u,2561u,UINT32_MAX}){
+    auto bad=binding[v];bad.hidden=width;
+    require(!lie_qualify_hc_moe_next(&bad,v,d.s),"Wrong hidden width accepted");++refused;
+   }
+#endif
    std::printf("{\"invalid_bindings_refused\":%u}\n",refused);}
   reset(0);reset(1);uint64_t golden[2][4]{};
   for(unsigned pass=0;pass<2;++pass){launch(0);launch(1);for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);golden[pass][slot]=compare(arrays,test,n,pass*4+slot,*outputs[0][slot],a,b,true);}}
@@ -139,7 +151,7 @@ int main(int argc,char**argv){
    for(unsigned v=0;v<2;++v){hip(hipGraphExecDestroy(exec[v]));hip(hipGraphDestroy(graph[v]));}
    for(unsigned round=0;round<8;++round){for(unsigned order=0;order<2;++order){unsigned v=(round+order)&1;reset(v);hip(hipEventRecord(d.begin,d.s));for(unsigned rep=0;rep<2;++rep)launch(v);hip(hipEventRecord(d.end,d.s));hip(hipEventSynchronize(d.end));float ms;hip(hipEventElapsedTime(&ms,d.begin,d.end));
 #if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
-    std::printf("{\"timing_round\":%u,\"warmup\":%s,\"register_even\":%s,\"calls\":2,\"milliseconds\":%.9g}\n",round,round<2?"true":"false",v?"true":"false",double(ms));
+    std::printf("{\"timing_round\":%u,\"warmup\":%s,\"" LIE_HMN_TIMING_FIELD "\":%s,\"calls\":2,\"milliseconds\":%.9g}\n",round,round<2?"true":"false",v?"true":"false",double(ms));
 #else
     std::printf("{\"timing_round\":%u,\"warmup\":%s,\"fused\":%s,\"calls\":2,\"milliseconds\":%.9g}\n",round,round<2?"true":"false",v?"true":"false",double(ms));
 #endif

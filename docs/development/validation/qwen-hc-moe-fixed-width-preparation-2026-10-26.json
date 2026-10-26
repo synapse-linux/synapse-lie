@@ -1,0 +1,197 @@
+{
+  "state": "private_width_specialization_prepared_GPU_gate_pending",
+  "CPU_preparation_passed": true,
+  "source_base_commit": "79a633f2f6109850b1b97afdd09ee967a0697849",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc.hip": "ea7c11a0b5ab8ec58bcf26f1b8069d7e2bf3fb6c5a726421b6836515fcbb8586",
+    "kernels/hip/qwen_flash/hc_moe_register_even.hpp": "5b3503ef2ecf2545d1808d00a8c554ea929ebfccb54e0ff0340374623d6a8a09",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "1642b162e73dfe8fcf8963a7fa354aeafbb8dccd65ea679734ddfd9fd7b87eeb",
+    "include/lie/qwen_hc_moe_next.h": "5032110fea86b238c7e5070caa645fa6a4fa3a9d428f6821c20b5a486b42095a",
+    "kernels/hip/qwen_flash/hc_moe_fixed_width.hpp": "093d1d28869e12fd5d96ec17afb68729f6da3a6c9d1b8992a6adc2c46b009ff0",
+    "tools/qualification/hc-moe-fixed-width-probe.h": "610cdb5b33646c055d672421d787fe25bf17198172999392592256d29ad441ff",
+    "tools/qualification/hc-moe-fixed-width-probe.hip": "cd8c3047d6f1b4ebd70fc8af25b8fb83fd026b272764dd5e23b059e2fff54bb6",
+    "tools/qualification/amdgpu_function_isa.py": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d",
+    "tools/qualification/hc-moe-next-gpu.cpp": "7e1282ca899ce1a8ee5054a779fe4b3669c385a8963493597b96c71a8da9eaf4",
+    "tools/qualification/hc-moe-fixed-width-gpu.cpp": "5aa0b9c3d04002ce02e51316c69eec70777aa63670288bae23fa659dda13b0c0",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "tools/qualification/review-hc-moe-fixed-width.py": "b3b240f171aeb54a65aa1dfa83691b648d0f3d80d3bb98208d7894f6c200f12e",
+    "tools/qualification/test-hc-moe-fixed-width-review.py": "1992ca9b09d88bdd0835206abdbcc1903d43a0c4a5fce4ea72cd843b0ccdc877",
+    "tools/qualification/hc_moe_fixed_width/CMakeLists.txt": "9b40f3d71a3398d2a36f9215c9892df0bfbe775f452a1103d73f0751e3440dc3",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "original_algorithm": "Gufo-derived selected register-even HC combine/normalization/next-injection",
+  "sole_axis": "Shape specialization: fixed hidden width, unchanged algorithm and representation",
+  "candidate_file": "kernels/hip/qwen_flash/hc_moe_fixed_width.hpp",
+  "actual_model_caller": "Shared Qwen Executor::CombinePrepared -> lie_hip_qwen_hc_moe_register_even -> HcMoeHalfRegisterEvenKernel",
+  "model_selector_unchanged": true,
+  "future_model_envelope": "ordinary PP2048, hidden2560/streams4/used10/parts3/gate_stride513, context2K..256K, no MTP/steering",
+  "shared_numerical_body_unchanged": true,
+  "new_weight_or_activation_narrowing": false,
+  "numerical_codegen_caveat": "Fixed width also folds the normalization reciprocal to F32 0x39cccccd; native runtime reciprocal equivalence is not assumed and requires the full-array GPU gate.",
+  "current_native_function_exact": true,
+  "unchanged_common_functions": 11,
+  "resources": {
+    "native": {
+      "symbol": "_ZN3lie8qwen_hip2hc27HcMoeHalfRegisterEvenKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+      "function_sha256": "9f79fe6ae79c6f6c2e025743fbe6a2e8188faa72bb6932b76c12f134cdd42b4a",
+      "function_bytes": 15416,
+      "static_instruction_packets": 2945,
+      "barriers": 4,
+      "rcp_iflag": 11,
+      "readfirstlane": 20,
+      "integer_mul_hi": 48,
+      "branches": 92,
+      "VGPR": 91,
+      "SGPR": 38,
+      "LDS_bytes": 20992,
+      "private_segment_bytes": 0,
+      "kernarg_bytes": 112
+    },
+    "candidate": {
+      "symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfFixedWidthKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+      "function_sha256": "cbec25cf329447b225d691f4dc1c0d2bc6e5df6e4840745d304a206d83d45972",
+      "function_bytes": 11804,
+      "static_instruction_packets": 2129,
+      "barriers": 4,
+      "rcp_iflag": 0,
+      "readfirstlane": 0,
+      "integer_mul_hi": 8,
+      "branches": 71,
+      "VGPR": 103,
+      "SGPR": 30,
+      "LDS_bytes": 20992,
+      "private_segment_bytes": 0,
+      "kernarg_bytes": 112
+    }
+  },
+  "ABI_unchanged": true,
+  "current_object_sha256": "158899e8cae37136e5d8ceca108b9977fd034669c2383a435b2fee6868512f5f",
+  "fixture_codeobject_sha256": "815b85db5a45f67e259c09f4f1d815ad60932ebc9db356a103f6359d860b8e0a",
+  "fixture_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-fixed-width-r408/fixture/lie-hc-moe-fixed-width-qualify",
+  "fixture_binary_sha256": "c9eb40c12a5f9cc71c4e1b57883b051b83559ee1e5c2a343fad41a01f92f591c",
+  "retained_diagnostic_costs": [
+    {
+      "context": "2048",
+      "calls": "46",
+      "kernel_ns": "76612476",
+      "share_percent": "6.284653610345732"
+    },
+    {
+      "context": "8192",
+      "calls": "46",
+      "kernel_ns": "76359003",
+      "share_percent": "5.74154271332932"
+    },
+    {
+      "context": "32768",
+      "calls": "46",
+      "kernel_ns": "76509957",
+      "share_percent": "5.440631356390393"
+    },
+    {
+      "context": "65536",
+      "calls": "46",
+      "kernel_ns": "76662034",
+      "share_percent": "5.289655929582988"
+    },
+    {
+      "context": "131072",
+      "calls": "46",
+      "kernel_ns": "76627791",
+      "share_percent": "5.009801537904608"
+    },
+    {
+      "context": "196608",
+      "calls": "46",
+      "kernel_ns": "76591914",
+      "share_percent": "4.836427123943838"
+    },
+    {
+      "context": "262144",
+      "calls": "46",
+      "kernel_ns": "76768749",
+      "share_percent": "4.489014996057122"
+    }
+  ],
+  "diagnostic_source": "R396 retained failed geometry qualification; separate CPU postmortem only",
+  "operand_budget": {
+    "logical_boundary_bytes_per_call": 336068608,
+    "per_CTA_operand_bytes_per_call": 755294208,
+    "global_operand_byte_delta": 0,
+    "normalized_LDS_byte_delta": 0,
+    "physical_DRAM_measured": false
+  },
+  "CPU_checks": {
+    "CTest_cases": 8,
+    "normal_ASan_UBSan_LSan": true,
+    "masked_build_info_exit": 0,
+    "legacy_review_tests_preserved": true,
+    "stale_identity_rejected": true,
+    "all_missing_record_controls_rejected": true
+  },
+  "local_thermal_peak_C": 89.625,
+  "planned_GPU_checks": {
+    "full_array_pairs": 96,
+    "changed_input_graphs": 3,
+    "continuations": 2,
+    "timed_complete_array_checks": 32,
+    "invalid_bindings": 34,
+    "hidden_rejections": [
+      0,
+      2559,
+      2561,
+      4294967295
+    ],
+    "rows": [
+      16,
+      17,
+      95,
+      96,
+      127,
+      128,
+      2047,
+      2048,
+      2049
+    ],
+    "used_experts": [
+      1,
+      10,
+      32
+    ],
+    "gate_stride": 513,
+    "full_FP64_review": true,
+    "in_place_injection": true,
+    "post_main_whole_module_identity": true
+  },
+  "GPU_used": false,
+  "launch_verified": false,
+  "numerical_GPU_gate_passed": false,
+  "performance_measured": false,
+  "quality_assessed": false,
+  "default_promoted": false,
+  "normal_selected_build": "build/q2-iq2-feature-normal-r393",
+  "concurrent_GPU_scope": "R407 already admitted; no new .157 scope or reservation created",
+  "remaining": [
+    "Frozen component method and fresh admission after R407 closure",
+    "Complete GPU arrays/FP64/tail/alias and changed-input graph qualification",
+    "Matched component timings including all samples and order strata",
+    "Shared automatic model delivery and model PP/TG measurement only if qualified"
+  ],
+  "no_future_grant": true,
+  "retained_initial_failure": "Local publication exit1 on CTest summary wording; eight individual passing records now verified. No build or GPU repetition.",
+  "evidence_sha256": {
+    "intake.json": "3f6a9d3f01e4a97c23696184406a68dda929e5ce3d24efbc0aa455f272308778",
+    "object-audit.json": "be075883c484d47603f487660b149ff7c984c4e3d277f60d09e1ab048e588bdd",
+    "compile-command.json": "b34afae591d48d27fd88de5ec5faef0a993e4b06df973fb37f074b79e528fc1c",
+    "fixture-build-receipt.json": "1381c6cee914c40d7c633c9eaee1e8bf03eb1477618411979bde8221c8f03076",
+    "fixture-commands.json": "4ef996668e1deaf95269ecae0bf34f988b5cd029f246473693d0571ad58a5580",
+    "focused-ctest.log": "3600ee93401bbd80ef146f951a9290461af36249c948e0e23662a70396ef30e4",
+    "intake-thermal/result.json": "b639e082fbe387ad49219f0b8a9b8a0f5c8d3b310cfb9dbf70e2ea898efb5e12",
+    "object-thermal/result.json": "cc67132384e95d77d960dc4d73d7022eb99dea0efec2dbdcab108cf87d783f99",
+    "fixture-thermal/result.json": "3424172e4c7778bb85b46a6f004e94f51e5e44f7896d4163ff0b0eeee4db7bfc",
+    "publication-initial-failure.json": "9a73889b4a35a4e8d09221a43191f50fc3ee208935cd2bf68b00021488f73198",
+    "publish-preparation-initial-ctest.py": "1aefea639e20dd1a5256dff2235e0b76918e078682e233c3e4f1234373a8ddb7"
+  }
+}

@@ -70,6 +70,13 @@ frozen review and independent full-array CPU replay pass; all48 hashes verify
 (46 local artifacts, two remotely retained arrays), as do two external scans.
 The first metadata transfer timed out before any bytes and was resumed without
 repeating GPU work. No normal dispatch change or HC model-speed claim follows.
+The separate [R408 fixed-width HC preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-PREPARATION.md)
+specializes the current register-even producer's already-guarded hidden2560
+dimension. The original numerical body, buffers and four barriers remain
+unchanged. Static packets fall2945to2129, while VGPR rises91to103; all eleven
+common functions and the argument layout stay exact. Eight CPU checks,
+including ASan/UBSan/LSan, and the masked fixture identity pass. GPU numerics
+and timings remain pending; no model/default change or speedup is claimed.
 The [R400 current indexer preparation](docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json)
 now links the retained carry kernel into the current bench/server composition.
 Eight CPU tests, including four sanitizer checks, and complete native-image /

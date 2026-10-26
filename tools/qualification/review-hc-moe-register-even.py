@@ -15,7 +15,7 @@ _spec.loader.exec_module(numeric)
 ROWS = numeric.ROWS + [2048] * 3
 
 
-def protocol(records):
+def protocol(records, *, timing_field='register_even', invalid_bindings=26):
     assert records[-1] == dict(passed=True, cases=12, array_pairs=96,
                               negative_controls=96, model_inference=False)
     events = [r for r in records if 'case' in r]
@@ -30,7 +30,7 @@ def protocol(records):
         assert case['exact'] is True
         assert case.get('graph_fixture', False) == (i >= 9)
     assert [r for r in records if 'invalid_bindings_refused' in r] == [
-        {'invalid_bindings_refused': 26}]
+        {'invalid_bindings_refused': invalid_bindings}]
     assert [r for r in records if 'graph_variant' in r] == [
         {'graph_variant': i, 'kernel_nodes': 1} for i in range(2)]
     assert [r for r in records if 'graph_replay' in r] == [
@@ -43,20 +43,21 @@ def protocol(records):
     for record in records:
         if 'timing_round' not in record:
             continue
-        assert set(record) == {'timing_round', 'warmup', 'register_even',
+        assert set(record) == {'timing_round', 'warmup', timing_field,
                                'calls', 'milliseconds'}
-        assert type(record['register_even']) is bool
+        assert type(record[timing_field]) is bool
         row = dict(record)
-        row['fused'] = row.pop('register_even')
+        row['fused'] = row.pop(timing_field)
         timing.append(row)
     return cases, numeric.timing(timing)
 
 
-def check(root, expected):
+def check(root, expected, *, protocol_reader=protocol,
+          scope='Selected fused HC MoE next-injection versus register-even delivery'):
     root = Path(root)
     assert hashlib.sha256((root / 'plan.json').read_bytes()).hexdigest() == expected
     records = [json.loads(line) for line in (root / 'fixture.jsonl').read_text().splitlines()]
-    cases, times = protocol(records)
+    cases, times = protocol_reader(records)
     witnesses, seen, saved = [], set(), {}
     with gzip.open(root / 'arrays.bin.gz', 'rb') as stream:
         while header := stream.read(40):
@@ -86,7 +87,7 @@ def check(root, expected):
     assert not saved and len(witnesses) == 12
     with (root / 'arrays.bin.gz').open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-    return dict(scope='Selected fused HC MoE next-injection versus register-even delivery',
+    return dict(scope=scope,
                 exact_parent_array_pairs=96, fp64_witnesses=witnesses,
                 changed_input_graph_replays=3, graph_continuations=2,
                 timed_complete_array_checks=32, in_place_injection=True,

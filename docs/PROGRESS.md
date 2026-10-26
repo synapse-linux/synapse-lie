@@ -1,4 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R408 fixed-width HC MoE prepared without changing numerics
+
+The current shared host selector admits hidden2560 but the selected register-even
+kernel still handles that width dynamically. A private entry includes the same
+numerical body with only hidden made constexpr2560. Expert count, gate stride,
+injection parts, lane ownership, every floating-point expression and the four
+barriers remain unchanged. No new weight/activation narrowing or model dispatch
+change is introduced. The retained diagnostic costs are76.612ms/46calls at2K
+and76.769ms at256K, not a new model benchmark.
+
+The actual current native body matches the retained function bytes. Eleven
+common functions/resources and the new argument layout remain exact. Static
+instruction packets fall2945to2129, with reciprocal-iflag11to0, read-first-lane
+20to0 and integer-multiply-high48to8. VGPR rises91to103, SGPR38to30; LDS20992
+and zero private scratch remain. These are static counts, not latency or an
+occupancy/DRAM finding.
+The constant width also folds the normalization reciprocal. Equivalence to
+the parent's runtime reciprocal remains explicitly subject to the full-array
+GPU gate; unchanged source expressions do not prove identical rounding.
+
+Eight CPU CTest cases pass, including ASan/UBSan/LSan and reader/parser rejection
+tests; the masked fixture preflight exits0. Its complete GPU image matches the
+audited object. Local CPU peaks89.625C. The initial report generator's CTest
+wording assertion exits1 and is retained; the corrected report validates all
+eight PASS rows without repeating work. R407's148 pinned source entries remain
+unchanged while its independently admitted comparison runs.
+
+Next is a fresh bounded component qualification after R407 closes:96full-array
+pairs, FP64 witnesses,34 binding refusals, tails/aliasing, three changed-input
+graphs and all timed samples. Actual model integration and speed remain pending.
+R393 stays selected, MTP stays paused, and broader P05/2300PP/37AR stay open.
+[Preparation and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-PREPARATION.md).
+
 ## 2026-10-26 — R407 automatic carry comparison frozen
 
 Normal R406 is ready for a matched comparison against retained qualified R402

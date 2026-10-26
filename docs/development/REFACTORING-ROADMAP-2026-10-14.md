@@ -922,6 +922,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       SSH metadata timeout is retained; only transport resumed. Broader P05
       stays open; no model-throughput or hardware-ceiling claim.
       [Every timing pair and exact scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-WIDE-TOKEN.md).
+    - [x] R408 distinct HC MoE fixed-width source/CPU preparation: the current
+      register-even body receives constexpr hidden2560 under the existing
+      exact-width contract. Original floating-point expressions, buffers,
+      lane maps and four barriers remain unchanged. Static packets2945to2129,
+      VGPR91to103, LDS20992/zero scratch; all eleven common functions and ABI
+      remain exact. Eight CPU tests including ASan/UBSan/LSan and masked
+      identity pass. No GPU/performance/default claim; R407 inputs unchanged.
+      [Preparation](validation/qwen-hc-moe-fixed-width-preparation-2026-10-26.json).
+      - [ ] Fresh bounded component window after R407 closure: complete
+        arrays/FP64, tails/in-place injection,34 invalid bindings, three
+        changed-input graphs, matched timings and all slow/order samples.
+      - [ ] If qualified positive, connect through the shared model owner and
+        verify no-override actual selection plus matched PP2048/TG128 guards.
   - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):
     72exact full-array pairs,553392 FP64 witnesses,32timed checks and3graph
     replays pass. Complete chain2.217024->1.909842ms (-13.856%),6/6favorable;
