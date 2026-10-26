@@ -581,7 +581,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         unchanged. Actual192nodes/2304args/191edges and21ABIrefusals per
         width are mandatory pending GPU evidence, not CPU inference claims.
         [Qualifier](validation/qwen-iq2-feature-wide-qualifier-2026-10-25.json).
-      - [ ] Fresh rejecting GPU numeric/lifetime/actual graph/module checks
+      - [x] Fresh rejecting GPU numeric/lifetime/actual graph/module checks
         and measured mixed-route comparison, first BN128then BN64. No
         standalone-only promotion, new quantization or MTP resumption.
         - [x] R389 BN128 complete mixed-route qualification: 435 full/reference
@@ -591,8 +591,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           (-2.585%), 6/6 measured pairs and both order strata favorable.
           Retain BN128 for model qualification; normal default unchanged.
           [Actual result](validation/qwen-iq2-feature-wide128-component-2026-10-26.json).
-        - [ ] Independently qualify already-built BN64 width, carrying native
-          BN128; fresh plan/live checks and complete saved-array qualification.
+        - [x] R390 independently qualifies BN64, carrying native BN128: the
+          same 435 full/reference pairs, 1632 FP64, actual graph/module/ABI,
+          35 hashes/exact CPU replay and external closure pass. Complete
+          mixed-48 latency 227.873 to 238.961 ms (+4.866%), 0/6 favorable;
+          both order strata lose. Keep native BN64; no unchanged retry.
+          [Actual result](validation/qwen-iq2-feature-wide64-component-2026-10-26.json).
         - [ ] Bind accepted width(s) into shared C17 ordinary-prefill selector
           for bench/server, then canonical PP2048/TG128 corpus walk and AR guard.
           No model t/s gain or original-precision/task-quality claim yet.

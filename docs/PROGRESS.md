@@ -1,4 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R390 BN64 stays native after independent comparison
+
+The wider-feature BN64 instance is numerically exact to its parent across
+435 complete/reference pairs and 1632 encoded FP64 witnesses. Actual graph
+nodes/arguments/edges, 21 ABI refusals, all three loaded images, 35 hashes,
+unchanged frozen CPU replay and independent external closure pass. However,
+complete mixed-48 latency rises from 227.872779 to 238.960620 ms (+4.865803%),
+all six measured pairs and both order strata worse. Keep native BN64; retain
+the independently positive R389 BN128 for shared C17/model qualification.
+No normal default, model PP/TG, task-quality or new precision claim.
+
+[All samples, scope and exact receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE64-COMPONENT.md).
+Workload/review/driver/final collection/replay/external check exit 0. Strong
+ff1c4876/release f8032e96, released 23:56:33.746463Z October 25; raw
+2,857,707,802-byte arrays remain remote and hash-verified. Both independent
+own PID/start/group scans clear, KFD empty, model/boot unchanged, exact registry.
+Fixture/review CPU peaks 76.25/86.5 C below 100 C; leases=[] with no lock claim.
+Metadata transfer alone uses a 600 s bound based on R389's preserved timeout;
+the collector AST differs only in that constant. No GPU/reviewer rerun or
+future grant. Do not retry this unchanged BN64 instance. MTP remains paused.
+
 ## 2026-10-26 — R389 wider-feature IQ2 BN128 component improves
 
 The complete 48-operator wide-before-tail replay changes only BN128 feature

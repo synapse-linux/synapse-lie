@@ -1,3 +1,24 @@
+## 2026-10-26 — R390 actual verified IQ2 BN64 FINE
+
+Run `lie-q2-iq2-feature-wide64-20261026-r390`, plan
+`cf9b81ede721e5fe7100acceb4046541577120ad4b33e7c2268f6078abce7362`.
+Fresh live checks passed against exact R389 release before stage/admission.
+Admitted 2026-10-25T23:53:58.010217Z, supervisor 91157/start 37359907;
+released 2026-10-25T23:56:33.746463Z. Masked preflight, fixture, frozen review,
+foreground driver, collection, exact CPU replay and external verification 0.
+All 35 hashes verify; raw 2,857,707,802-byte arrays remain remote, 34 metadata/
+image artifacts local. Metadata transfer uses 600 s instead of 120 s, the
+only collector AST change; frozen GPU workload/checker unchanged.
+
+Strong `ff1c4876e35d26dbf48748395a37c4256abca569d10ae0bac25f4a3250917c08`;
+release `f8032e96cdbb9923db742a68d29503886028aafa1cb7a69d57d9413184dbc7d7`.
+Two independent owned PID/start/group scans absent, KFD empty, registry exact,
+boot/model stat unchanged. Leases=[]/owner-waived-five-fds, no lock claim.
+No model inference/hash/mutation, remote build/install/tuning, HTTP/service,
+foreign cleanup, owned job, waiter, reservation or future grant remains.
+BN64 regresses 4.866% in all six pairs and remains native; positive BN128 is
+retained for a separate shared model qualification. MTP remains paused.
+
 ## 2026-10-26 — R389 actual verified IQ2 BN128 FINE
 
 Run `lie-q2-iq2-feature-wide128-20261026-r389`, plan

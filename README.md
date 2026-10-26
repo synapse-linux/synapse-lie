@@ -56,7 +56,10 @@ now build with nine CPU CTests/sanitizer and whole-image checks passing.
 now passes 435 complete/reference pairs, 1632 FP64 witnesses, actual graph/module
 checks, all 35 hashes and exact independent CPU replay. Complete 48-operator
 latency falls from 227.435 to 221.556 ms (-2.585%), all six measured pairs favorable.
-Retain BN128 for model qualification; BN64 needs an independent comparison.
+Retain BN128 for model qualification. The independent
+[BN64 comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE64-COMPONENT.md)
+passes the same complete numerical/replay gates but regresses 4.866% in all
+six pairs; keep native BN64. These widths have separate performance decisions.
 Normal model selection is unchanged; no model PP/TG or quality gain is claimed.
 Normal model defaults and existing native16 use at other shapes are preserved.
 
