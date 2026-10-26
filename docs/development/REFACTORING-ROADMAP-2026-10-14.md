@@ -895,6 +895,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     and requires native/matched-BK128 controls. R397/R399 are now complete;
     original precision and broader P05 remain open.
     [Pricing](validation/qwen-current-fixed-path-pricing-2026-10-26.json).
+    - [x] Current Q8 source/ISA audit: complete projection module is identical
+      in retained R396 and R406; all 23 functions/five families pass byte-extent
+      checks. SSM already specializes M16384/K2560, while attention still loads
+      M13312/K2560 despite its exact host guard. The initial disassembler
+      overrun is preserved and corrected without relaxing the reader.
+      CPU-only; no new numerical/default/throughput claim or R407 input change.
+      [Evidence](validation/qwen-current-q8-specialization-2026-10-26.json).
+      - [ ] After the prepared HC qualification, evaluate the distinct Q8
+        attention fixed-M/K hypothesis with original arithmetic and token
+        tails. Its ISA, full-array numerical and measured benefit gates remain
+        open; do not repeat the already present SSM fixed-M/K optimization.
     - [x] R404 private implementation/CPU/ISA preparation: shared original
       arithmetic and pinned native object; VGPR143/SGPR22/LDS34816/zero spills,
       versus native138/26/50688. Six CPU tests,425 rejecting new reader cases,

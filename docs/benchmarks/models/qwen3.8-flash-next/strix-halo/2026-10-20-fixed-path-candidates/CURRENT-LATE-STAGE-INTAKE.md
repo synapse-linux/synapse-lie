@@ -82,6 +82,47 @@ Prefill reuses weights over token tiles; cache reuse, activation conversion,
 epilogues and transactions need separate accounting. These prices establish
 the actual formats and sizes, not achieved bandwidth or a performance ceiling.
 
+### Current Q8 specialization audit, 26 October
+
+The complete current `f16_projection` code object is byte-identical in the
+retained R396 diagnostic executable and the R406 normal candidate. CPU-only
+inspection covers every declared function byte in its 23 kernels and five
+families. This is static embedding evidence; these two families do not have a
+separate post-load module capture in this intake. The old diagnostic timings
+retain their original failed geometry-qualification status.
+
+| Reached prefill operator | Static instruction packets | VGPR / SGPR | LDS bytes | Private scratch | M/K read from kernel arguments |
+|---|---:|---:|---:|---:|---|
+| Q8 SSM input/convolution | 3,877 | 220 / 19 | 49,152 | 0 | No |
+| Q8 attention QKV/norm/RoPE | 14,872 | 221 / 39 | 49,152 | 0 | Yes |
+
+Both entries use 256 threads, wave32 and a 160-byte argument segment. That
+common ABI does not prove equal runtime generality: the SSM machine code reads
+the token count but does not load the M/K argument slots. Its shared body
+already makes M16384/K2560 constant and removes proven row/K predicates.
+Repeating that fixed-dimension change is not a new optimization. Token-tail
+handling remains dynamic and necessary.
+
+Attention's C17 plan and actual caller already require M13312/K2560, but its
+shared numerical body still reads these dimensions from the argument block.
+Propagating those two constants is a distinct, unbuilt later hypothesis. It
+must retain the original Q8 reconstruction, K-order, normalization, RoPE,
+publication and token tails. The 14,872 static packets include its fused
+epilogue and return branches; they are not executed-instruction counts or a
+prediction of the benefit from specializing M/K. The unchanged original
+weight budget is 434,503,680 bytes per model pass, not measured DRAM traffic.
+
+The first extraction correctly failed because the disassembler included one
+four-byte zero word beyond a function's ELF extent. Explicit ELF start/stop
+addresses fix the invocation; the byte-coverage reader remains unchanged and
+checks all return blocks. The corrected audit exits 0, CPU peak 87.875 C, with
+all 148 R407 pinned source entries unchanged. No compilation or GPU work occurs.
+The next GPU action remains the already prepared HC fixed-width gate after
+R407 closure. No new numerical path, default, precision change, performance
+gain or bandwidth ceiling is established by this source/ISA audit.
+
+[Current object identities, argument-load proof and full audit receipt](../../../../../development/validation/qwen-current-q8-specialization-2026-10-26.json).
+
 ### HC-down wider-token hypothesis, not an admitted variant
 
 At M=320, K=10240 and 2048 tokens, the current 64-feature/32-token, BK256,

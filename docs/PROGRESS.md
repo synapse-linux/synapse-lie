@@ -1,4 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — Current Q8 specialization audit preserves the work order
+
+CPU inspection binds the complete current projection image to both retained
+R396 and R406 executables. All 23 function extents and five families verify. SSM
+already propagates M16384/K2560 into machine code: its M/K argument slots are
+not loaded, despite the generic 160-byte ABI. Attention's exact M13312/K2560
+host guard still reaches a body that loads both dimensions. This identifies
+a distinct later shape-specialization hypothesis and avoids repeating the
+historical SSM fixed-dimension change.
+
+SSM/attention have 3877/14872 static packets, 220/221 VGPR, 49152 LDS bytes and zero
+private scratch. These are static resources, not occupancy, dynamic work or
+speed. Their whole code object matches the retained diagnostic, but separate
+post-load capture of these two families is not claimed. R396's original failed
+geometry gate and the separate CPU postmortem remain explicit.
+
+The first read correctly fails on disassembler output beyond a function's
+ELF end. Explicit start/stop addresses correct the invocation; the byte-coverage
+reader and all return blocks remain intact. Corrected CPU exit 0, peak 87.875 C;
+all 148 R407 source pins unchanged. No compilation, model read, GPU run or
+default change. The next GPU action remains R409 HC after R407 closure;
+attention fixed-M/K is unbuilt and no performance gain is claimed.
+[Receipt and exact remaining work](development/validation/qwen-current-q8-specialization-2026-10-26.json).
+
 ## 2026-10-26 — R409 HC fixed-width component method ready on CPU
 
 The R408 numerical binary and complete code object are unchanged. Its next
