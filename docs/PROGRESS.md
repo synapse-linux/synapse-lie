@@ -1,4 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R406 shared automatic indexer delivery prepared
+
+Normal optimized gfx1151 bench/server now select the accepted carry kernel
+through the existing shared C17 ordinary-prefill guard: PP2048, physical
+8K..256K, original F32 query/F16 keys. Diagnostic builds retain explicit
+OFF/ON; the normal products do not read that private switch. Unsupported
+targets and shapes, captured/nonordinary requests and lower contexts keep
+native fallback. Accepted enqueue failures propagate without retrying another
+producer. No new numerical source, allocation or synchronization is added.
+
+All 42 focused CPU executions pass, including 21 ASan/UBSan/LSan executions.
+The actual emitted caller is exercised at -O0 for normal/private/unqualified
+configurations, including failure propagation and absent HIP entry points.
+Incremental links rebuild only the shared host executor; all other archive
+members, link inputs and 35 GPU images remain exact. Masked bench/server/
+capture preflights and real gfx1150/format-only compile plans pass. The first
+audit's unsupported gfx1100 configuration exits1 and is retained. Local CPU
+peak is 90 C. No whole clean rebuild or GPU execution is claimed.
+
+Products are retained in build/q2-indexer-carry-normal-r406. Actual automatic
+model launches, native fallback and matched PP2048/TG128 measurements are
+still required before selecting this build. R393 remains selected; R403's
++0.563% belongs to its private comparison. Broader P07, original precision/
+task quality and 2300 PP / 37 AR remain open; MTP optimization stays paused.
+[Preparation and exact remaining work](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL-PREPARATION.md).
+
 ## 2026-10-26 — R405 HC wider token tile is exact but slower
 
 The two frozen synthetic fixtures and independent review exit0, followed by

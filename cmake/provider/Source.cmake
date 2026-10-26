@@ -333,9 +333,10 @@ function(lie_variant_files state_access kvc out_files out_changed)
       if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
         message(FATAL_ERROR "Select only one diagnostic indexer instance")
       endif()
-      if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
-        list(APPEND manifests qwen-indexer-pair-candidate-edits.json)
-      endif()
+      # R403 qualifies carry for ordinary PP2048 at physical8K..256K.
+      # One shared caller serves normal delivery and the private comparisons;
+      # target definitions and the C17 selector retain unsupported fallbacks.
+      list(APPEND manifests qwen-indexer-pair-candidate-edits.json)
       # R323 accepts BN128 for ordinary PP2048 through256K. Both front ends
       # share this owner; the runtime target definition keeps other GPUs native.
       list(APPEND manifests qwen-iq2-direct-commit-candidate-edits.json)
@@ -385,12 +386,14 @@ function(lie_variant_files state_access kvc out_files out_changed)
           "lie_hip_qwen_iq2_feature_wide64" edits "${edits}")
       endif()
       if(edit_manifest STREQUAL "qwen-indexer-pair-candidate-edits.json" AND
-          LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+          NOT LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC)
         # One borrowed-span/phase/failure recipe serves both exact instances.
         # Only the selected C17 policy, HIP entry and private switch differ.
         string(REPLACE "IndexerPairEnabled" "IndexerFloatCarryEnabled" edits "${edits}")
         string(REPLACE "LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC"
           "LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC" edits "${edits}")
+        string(REPLACE "LIE_QWEN_INDEXER_PAIR_ENABLED"
+          "LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED" edits "${edits}")
         string(REPLACE "LIE_DIAG_INDEXER_QUERY_PAIR"
           "LIE_DIAG_INDEXER_FLOAT_CARRY" edits "${edits}")
         string(REPLACE "lie_qwen_indexer_pair_select"

@@ -87,7 +87,7 @@ int main(){
  assert(__wrap_main(1,argv)==0 && main_calls==1);
  auto capture=prepare("wrapped");mode=0;
  assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",capture.c_str(),1)==0);
-#ifdef LIE_QUALIFY_INDEXER_CARRY_WRAPPER
+#if defined(LIE_QUALIFY_INDEXER_CARRY_WRAPPER) && !defined(LIE_QUALIFY_INDEXER_NORMAL_DELIVERY)
  assert(setenv("LIE_DIAG_INDEXER_FLOAT_CARRY","1",1)==0);
 #endif
  main_result=7;assert(__wrap_main(1,argv)==7 && main_calls==2);
@@ -97,7 +97,19 @@ int main(){
  assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",(root/"absent").c_str(),1)==0);
  assert(__wrap_main(1,argv)==1 && main_calls==4);
  unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
-#ifdef LIE_QUALIFY_INDEXER_CARRY_WRAPPER
+#if defined(LIE_QUALIFY_INDEXER_NORMAL_DELIVERY)
+ unsigned before=main_calls;mode=1;
+ auto normal_missing=prepare("wrapped-normal-missing",2);
+ assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",normal_missing.c_str(),1)==0);
+ assert(__wrap_main(1,argv)==1 && main_calls==before+1);
+ assert(!std::filesystem::exists(normal_missing/"loaded-candidate-storage.hsaco"));
+ for(const char* value : {"0","1","01"}) {
+  assert(setenv("LIE_DIAG_INDEXER_FLOAT_CARRY",value,1)==0);
+  assert(__wrap_main(1,argv)==1 && main_calls==before+1);
+ }
+ unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
+ unsetenv("LIE_DIAG_INDEXER_FLOAT_CARRY");mode=0;
+#elif defined(LIE_QUALIFY_INDEXER_CARRY_WRAPPER)
  unsigned before=main_calls;mode=1;
  auto off=prepare("wrapped-off",1);
  assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",off.c_str(),1)==0);

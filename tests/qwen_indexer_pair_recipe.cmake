@@ -9,6 +9,8 @@ set(LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OFF)
 include("${REPOSITORY}/tests/qwen_hc_q8_norm_view_recipe.cmake")
 set(LIE_QWEN_Q2_OPTIMIZED ON)
 lie_variant_files(ON ON parent parent_changed)
+string(JSON normal_code GET "${parent_changed}" "${executor}")
+string(JSON normal_header GET "${parent_changed}" "${header}")
 set(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC ON)
 lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
@@ -24,6 +26,7 @@ foreach(fragment "#include \"lie/qwen_indexer_pair.h\""
     "session.VisionLayout().PrefixLength()==0"
     "const bool graph = MtpTracePosition() == UINT32_MAX && !prefill_phase && n <= kVecBatch"
     "std::getenv(\"LIE_DIAG_INDEXER_QUERY_PAIR\")"
+    "#elif defined(LIE_QWEN_INDEXER_PAIR_ENABLED) && LIE_QWEN_INDEXER_PAIR_ENABLED"
     "std::strcmp(value,\"1\")==0")
   string(FIND "${code}" "${fragment}" at)
   if(at LESS 0)
@@ -69,6 +72,7 @@ set(expected "${code}")
 foreach(pair IN ITEMS
     "IndexerPairEnabled|IndexerFloatCarryEnabled"
     "LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC|LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC"
+    "LIE_QWEN_INDEXER_PAIR_ENABLED|LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED"
     "LIE_DIAG_INDEXER_QUERY_PAIR|LIE_DIAG_INDEXER_FLOAT_CARRY"
     "lie_qwen_indexer_pair_select|lie_qwen_indexer_float_carry_select"
     "lie_hip_qwen_indexer_pair|lie_hip_qwen_indexer_float_carry"
@@ -80,6 +84,13 @@ foreach(pair IN ITEMS
 endforeach()
 if(NOT carry_code STREQUAL expected OR NOT carry_header STREQUAL declaration)
   message(FATAL_ERROR "Carry changed a borrowed-span, phase or failure contract")
+endif()
+if(NOT normal_code STREQUAL carry_code OR NOT normal_header STREQUAL carry_header)
+  message(FATAL_ERROR "Normal and diagnostic carry no longer share one caller")
+endif()
+if(DEFINED OUTPUT_NORMAL_EXECUTOR)
+  file(WRITE "${OUTPUT_NORMAL_EXECUTOR}" "${normal_code}")
+  file(WRITE "${OUTPUT_NORMAL_HEADER}" "${normal_header}")
 endif()
 foreach(i RANGE 0 ${last})
   string(JSON name MEMBER "${parent}" ${i})

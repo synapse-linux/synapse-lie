@@ -1411,9 +1411,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         including contrary whole-span changes at8K/256K. No new precision
         reduction; unchanged AR is a guard. Accept normal-delivery preparation.
         [All samples and decision](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-QUALIFIED256K.md).
-      - [ ] Deliver the qualified carry envelope through the shared automatic
-        bench/server selector; verify actual no-override launches, native
-        fallback and matched PP2048/TG128 performance. R393 remains selected
+      - [x] R406 prepares the shared automatic bench/server carry selector.
+        The existing C17 guard and numerical sources are unchanged. All42 CPU
+        executions (21 ASan/UBSan/LSan), actual emitted-caller failure/fallback
+        checks, gfx1150/format-only compile plans and three masked products
+        pass. Only the shared host executor is rebuilt; all35 GPU images and
+        other archive members remain exact. Initial unsupported gfx1100
+        audit failure is retained; no GPU/model launch is claimed.
+        [Preparation receipt](validation/qwen-indexer-carry-normal-preparation-2026-10-26.json).
+      - [ ] Qualify automatic carry delivery: verify actual no-override
+        launches, native fallback and matched PP2048/TG128 performance on
+        the prepared shared bench/server build. R393 remains selected
         until that delivery gate. Broader P07 and2300PP/37AR remain open.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged

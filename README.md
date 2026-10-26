@@ -107,6 +107,13 @@ At8K PP1542.215 becomes1554.001; at256K1260.857 becomes1267.787. Unchanged
 Accept shared automatic-delivery preparation; R393 remains selected until
 that no-override route and native fallback are verified. No historical
 R299/R397 time is reused as a new measurement or new decode gain.
+The [R406 shared automatic-delivery preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-NORMAL-PREPARATION.md)
+now builds normal bench/server with the accepted 8K..256K carry selector.
+All 42 CPU checks, including 21 ASan/UBSan/LSan executions, pass. Only the
+shared host executor changes; all 35 GPU images match R402 exactly. Other
+targets and unsupported request shapes retain native fallback. Actual GPU
+launches without a diagnostic override and matched performance remain
+unverified; R393 stays the selected runtime until that delivery check.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

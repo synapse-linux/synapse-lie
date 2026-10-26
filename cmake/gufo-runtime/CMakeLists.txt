@@ -370,13 +370,24 @@ if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "Indexer pair comparison requires optimized gfx1151")
   endif()
-  if(LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
-    set(indexer_instance indexer_float_carry.hip)
-    set(indexer_definition LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=1)
-  else()
-    set(indexer_instance indexer_query_pair.hip)
-    set(indexer_definition LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC=1)
-  endif()
+endif()
+set(indexer_carry_default_enabled OFF)
+if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" AND
+    NOT LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND
+    NOT LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+  set(indexer_carry_default_enabled ON)
+endif()
+if(indexer_carry_default_enabled OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+  set(indexer_instance indexer_float_carry.hip)
+  set(indexer_definition
+    "LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=$<BOOL:${indexer_carry_default_enabled}>"
+    "LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=$<BOOL:${LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC}>")
+elseif(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC)
+  set(indexer_instance indexer_query_pair.hip)
+  set(indexer_definition LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC=1)
+endif()
+if(indexer_carry_default_enabled OR LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR
+    LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
   target_sources(gufo_qwen38_flash_next PRIVATE
     "${LIE_ROOT}/kernels/hip/qwen_flash/${indexer_instance}")
   set_property(SOURCE
