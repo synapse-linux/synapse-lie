@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_hash_bound_profiles": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/lie-q2-indexer-carry-normal256k-20261026-r407/1-profile-candidate-8192-profile/cachyos-x8664/104504_kernel_trace.csv",
+      "sha256": "42478f009c22c0be53525acc7e836088553092be65e532b612cdcb33ff5a3495",
+      "depth": 8192,
+      "native_score_calls": 96,
+      "two_query_score_calls": 48,
+      "four_query_score_calls": 0,
+      "native_mark_calls": 144
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/lie-q2-indexer-carry-normal256k-20261026-r407/3-profile-candidate-16384-profile/cachyos-x8664/104622_kernel_trace.csv",
+      "sha256": "2f099cd8941e2cec7db37cc5ddb5a85b51609a7a6f15b3b67114f88525b739d1",
+      "depth": 16384,
+      "native_score_calls": 96,
+      "two_query_score_calls": 240,
+      "four_query_score_calls": 0,
+      "native_mark_calls": 336
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/lie-q2-indexer-carry-normal256k-20261026-r407/5-profile-candidate-262144-profile/cachyos-x8664/104752_kernel_trace.csv",
+      "sha256": "aed645369d7d2b9c9b05431b91e106f5b3eb7d0215ebd78bf8a7040482853ee3",
+      "depth": 262144,
+      "native_score_calls": 96,
+      "two_query_score_calls": 6000,
+      "four_query_score_calls": 0,
+      "native_mark_calls": 6096
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r416-hc-moe-rounded-sums-model256k/lie-q2-hc-moe-rounded-sums-model256k-20261026-r416/0-profile-control-8192-profile/cachyos-x8664/107306_kernel_trace.csv",
+      "sha256": "aa8c89e79fdb7b99abe980a9eaa16ab5c73657d42fba7cc837d77d5fbbf8c833",
+      "depth": 8192,
+      "native_score_calls": 96,
+      "two_query_score_calls": 48,
+      "four_query_score_calls": 0,
+      "native_mark_calls": 144
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r416-hc-moe-rounded-sums-model256k/lie-q2-hc-moe-rounded-sums-model256k-20261026-r416/2-profile-control-16384-profile/cachyos-x8664/107433_kernel_trace.csv",
+      "sha256": "cc3a2d479335404ec12470a4af01b8396ad58b8dbf41eefdb2835db310ec2469",
+      "depth": 16384,
+      "native_score_calls": 96,
+      "two_query_score_calls": 240,
+      "four_query_score_calls": 0,
+      "native_mark_calls": 336
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r416-hc-moe-rounded-sums-model256k/lie-q2-hc-moe-rounded-sums-model256k-20261026-r416/4-profile-control-262144-profile/cachyos-x8664/107549_kernel_trace.csv",
+      "sha256": "99f3528d0dd41806d03df1e52e39ad25f84f4c2dc3a680b4cae7daa28c9071fb",
+      "depth": 262144,
+      "native_score_calls": 96,
+      "two_query_score_calls": 6000,
+      "four_query_score_calls": 0,
+      "native_mark_calls": 6096
+    }
+  ],
+  "actual_selected_two_query_profiles": 6,
+  "baseline_geometry_repeat_verified": true,
+  "valid_CPU_profiles": [
+    {
+      "depth": 8192,
+      "complete_operators_per_arm": 144,
+      "synthetic_CPU_fixture": true,
+      "closure_residual_ns": 0
+    },
+    {
+      "depth": 16384,
+      "complete_operators_per_arm": 336,
+      "synthetic_CPU_fixture": true,
+      "closure_residual_ns": 0
+    },
+    {
+      "depth": 262144,
+      "complete_operators_per_arm": 6096,
+      "synthetic_CPU_fixture": true,
+      "closure_residual_ns": 0
+    }
+  ],
+  "rejecting_controls": 37,
+  "rejections": [
+    "duplicate dispatch",
+    "empty interval",
+    "embed grid remainder",
+    "four in two control",
+    "two in four candidate",
+    "missing four score",
+    "two before8K",
+    "four before8K",
+    "native after8K",
+    "missing mark",
+    "native score grid X",
+    "native score grid Y",
+    "two score grid X",
+    "four score grid X",
+    "four score grid Y",
+    "score workgroup",
+    "mark grid X",
+    "mark grid Y",
+    "missing current IQ2",
+    "native IQ2 early",
+    "two in decode",
+    "four in decode",
+    "feature in decode",
+    "second decode embedding",
+    "prefill after decode",
+    "unqualified late feature",
+    "missing late native IQ2",
+    "broken score/mark adjacency",
+    "unqualified depth",
+    "partial depth",
+    "non-bool arm",
+    "incomplete target ledger",
+    "incomplete span ledger",
+    "foreign dispatch",
+    "changed decode",
+    "different normalized target geometry",
+    "unrelated kernel launch geometry"
+  ],
+  "profile_source_sha256": "5a71a1b2a134ef89708314c132e707e49732258bba433da996228c6bedd72f63",
+  "new_four_query_model_launch_proven": false
+}

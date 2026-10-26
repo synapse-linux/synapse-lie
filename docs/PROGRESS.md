@@ -1,4 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R421 freezes the full-context shared four-query comparison
+
+The selected R406 two-query reference and R420 four-query candidate use the
+same original model, native HC, IQ2 selector, physical prefixes, precision
+and automatic dispatch policy. The frozen method retains C1 AR, no MTP,
+PP2048/chunk2048/TG128, all 128 frontiers through 256K, capacity 262273 and
+YaRN2. Persistent RAM/live/SSD reuse stays off; temporary checkpoint transfer
+cost remains separately accounted outside suffix PP/TG. Six independent
+TG1 profiles at 8K/16K/256K precede two complete process warmups and four
+measured ABBA walks. All 774 frontiers and 768 full output vectors must pass.
+
+All 233 rejecting scope/command/output/archive checks and 37 trace checks
+pass. Six hash-bound historical selected-reference profiles validate the
+baseline oracle and exact repeat geometry. The candidate oracle also checks
+every unrelated kernel's counts and geometry. CPU fixtures are visibly
+synthetic; actual four-query model launches and matched PP/TG remain pending.
+Both masked executable identities and the full 14-file archive roundtrip
+pass; the protected owner/stage implementation remains unchanged. Local CPU
+peaks at 94 C under its 98 C bound; no GPU work occurred in these checks.
+
+Fresh read-only R419 release/strong receipts, exact registry tail, boot,
+empty KFD, original model metadata/extents, installed profiler/libraries,
+memory, disk and CPU/GPU sensor checks pass. Live gates repeat before stage.
+The one bounded scope allows 13000 s whole, 1500 s per walk, 300/900 s per
+short/256K profile, CPU 100 C. First failure stops; frozen review, owned-group
+retirement, hashes, strong closure/release and external scans remain required.
+Original FD/peer waivers remain leases=[]; no waived-lock ownership claim.
+Selected R406 remains, MTP stays paused and targets 2300 PP / 37 AR stay open.
+[Frozen method and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-PLAN.md).
+
 ## 2026-10-26 — R420 prepares shared model delivery of the qualified four-query scorer
 
 The existing float-carry entry now references the R419-qualified four-query

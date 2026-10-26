@@ -13765,3 +13765,34 @@ normal PP+0.256..0.652%,8/8favorable pairs qualify R361ordinary-prefill default
 over R357full2K..256Kenvelope. Mixed ARguards retained, no causal decode gain.
 No owned GPUjob/waiter/reservation remains; later windows need fresh frozen
 plans/live checks. No deployment or implicit future window.
+
+## October 26 — R421 shared four-query indexer model comparison
+
+Frozen run `lie-q2-indexer-query-reuse4-model256k-20261026-r421`, plan SHA256
+`0ab6eaf5e05b66ccf6904d3d39b7aea3e6bce8a7cc96575bb3d3659694f1bc30`,
+compares selected R406 with prepared R420. Both use original Qwen Q2, native
+HC and the unchanged IQ2 policy. Six paired diagnostic profiles at8K/16K/256K,
+two complete process warmups and four ABBA walks retain physical
+PP2048/chunk2048/TG128 C1 AR/noMTP through256K. Persistent RAM/live/SSD reuse
+is off; the existing temporary checkpoint protocol is unchanged. Every one
+of774 frontiers and768 complete output vectors must verify. No model gain
+or admission is implied by freezing this scope.
+
+Predecessor R419 strong SHA256
+`7086a827e56091e8fe176636773cbc4d4d243eabc2827318a81bd01b6137f46f`,
+release `48dd673b741e0f50fff2639c98aa63f7ae8fae560187a73b655f9a3cd50ec8c5`,
+29 verified artifacts, exact full-array CPU replay and two external scans
+pass. Fresh read-only registry/boot/KFD/model metadata/extents, storage
+inventory, profiler/libraries, memory and sensors verify and repeat before
+stage. All233 rejecting CPU checks and37 trace checks pass. Protected
+keeper/stage/thermal/retirement functions remain unchanged.
+
+Whole scope <=13000s, full walk <=1500s, short profile <=300s,256K profile
+<=900s, CPU100C; first failed command stops. Frozen independent review,
+complete hashes, owned process/group retirement, strong closure, release
+and independent external verification remain mandatory. Standing original
+FD/peer waivers apply: leases=[], owner-waived-five-fds, no waived-lock
+ownership/release/reacquisition claim. No remote build/install/tuning,
+heavyweight model hash/copy/mutation, foreign cleanup, server/deployment,
+MTP resumption or future grant. The exact plan and method are retained in
+`evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/`.

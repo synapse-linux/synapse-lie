@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "control_binary_sha256": "a350d79d28ceef52f7f5f67ac17c0be5a5466511b15382ce65c203e1461c9542",
+  "candidate_binary_sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28",
+  "build_receipt_sha256": "c888e1f939badde1776ab5155d911c9da203580e40dcbf7b389326d7927830bd",
+  "two_query_function_and_metadata_exact_R406": true,
+  "four_query_function_and_metadata_exact_R419": true,
+  "unchanged_other_GPU_images": 34,
+  "shared_bench_server_image": true,
+  "unchanged_composed_executor": true,
+  "shared_C17_launch_geometry": true,
+  "shared_arithmetic_body": true,
+  "new_precision_reduction": false,
+  "expected_image": {
+    "parent": {
+      "sha256": "8ec9f2988cdd9eac17f2c82ce326f3bf99379629f5311678ba25ebfd9ecaf6cb",
+      "bytes": 184952
+    },
+    "candidate": {
+      "sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "bytes": 200800
+    }
+  },
+  "control_score": "(anonymous namespace)::IndexerQueryFloatCarryScore(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+  "candidate_score": "(anonymous namespace)::IndexerQueryFloatCarry4Score(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+  "capture_role_semantics": "Both role files identify the single selected scoring module in that arm. Actual trace proves which function and launch grid ran.",
+  "component_receipt_sha256": "35d65fa0f8f0d3910c9dd12cc4e2dda75bcac8302b8038ede2c1c0b2212fc6fa",
+  "preparation_receipt_sha256": "1681ce84bc00dfa8e53a7dc4eebb260e278aeb24c7df3d8e423fe8ff4acd30a2"
+}

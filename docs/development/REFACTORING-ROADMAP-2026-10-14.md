@@ -1557,6 +1557,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [ ] Within P07, verify actual four-query model dispatch, all original
         outputs and matched PP2048/TG128 corpus-walk through256K against
         selected R406 before default delivery. No model PP/TG gain yet claimed.
+        - [x] R421 freezes that comparison: six independent profiles, two
+          complete process warmups and four full ABBA walks, 774 frontiers.
+          All 233 CPU rejecting checks and 37 trace checks pass, including
+          six actual historical baseline profiles and unrelated-kernel
+          geometry. R419 predecessor and fresh read-only live gates verify.
+          CPU checks are not proof of candidate model launch or throughput.
+          [Frozen plan](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-PLAN.md).
+        - [ ] Execute this exact scope after fresh runtime gates; preserve
+          every output, warmup, slow sample, signed kernel ledger, hash and
+          closure receipt before deciding delivery. No fitted context cutoff.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
