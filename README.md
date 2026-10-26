@@ -43,9 +43,15 @@ All 13 CPU checks pass, including ASan/UBSan/LeakSanitizer and shared caller
 composition. Actual model launch and matched throughput remain pending;
 the retained R406 reference and MTP pause are unchanged.
 The [R416 full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K-PLAN.md)
-was admitted on October 26 at 16:54 UTC. The six profiles and both process
-warmups have completed with exit0. Its full ABBA output review, throughput
-decision and closure remain pending; R406 stays selected.
+completed all twelve commands, 774 frontiers and 768 complete output vectors.
+All 216 hashes, exact frozen CPU replay and external closure pass. Full-curve
+PP changes 1377.529 to 1376.384 (-0.0831%); both pairs are negative. The
+[delivery decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K-DECISION.md)
+retains R406 and restores its native shared HC source entry. All 23 native
+HC function bodies and AMDGPU metadata match the selected object; 13 focused
+CPU/sanitizer/composition checks pass. The private fixed-width candidate and
+every positive and negative cell remain available for later investigation.
+No model gain or context-specific promotion is claimed.
 
 The [R417 attribution of saved R406 profiles](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-CONTEXT-COSTS.md)
 separates all 243,189 dispatches and 140 prefill chunks. In the final chunk,

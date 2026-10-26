@@ -10,7 +10,7 @@
 #endif
 #if (defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED) || \
     (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
-#include "hc_moe_fixed_width.hpp"
+#include "hc_moe_register_even.hpp"
 #endif
 using namespace lie::qwen_hip::hc;
 using lie::qwen_hip::hc_mix::HcMixEpilogueF16Kernel;
@@ -473,7 +473,6 @@ extern "C" bool lie_hip_qwen_hc_moe_register_even(
     const lie_qwen_hc_moe_next_binding *b, float eps, void *stream_handle) {
   if (!lie_qwen_hc_moe_register_even_shape(b)) return false;
   // Refusal precedes enqueue; accepted work retains the owner's HIP checks.
-  // R414 preserves the native F32 rounding with fixed hidden2560 indexing.
-  return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeHalfFixedWidthKernel);
+  return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeHalfRegisterEvenKernel);
 }
 #endif

@@ -1,4 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R416 full-model HC result is negative; retain the selected native entry
+
+All twelve commands, six diagnostic traces, two full warmups and four full
+ABBA corpus walks complete with exit0. All 774 frontiers, 768 complete output
+vectors and actual no-override HC/indexer/IQ2 launches pass. All 216 hashes,
+the unchanged frozen CPU reviewer and two external retirement scans verify.
+The local replay peaks at 94.25 C; remote workload CPU/GPU peaks are
+96.375/86 C. The window is strongly closed and released.
+
+Full-curve PP is 1377.529 control versus 1376.384 candidate (-0.0831%), with
+paired changes -0.0754/-0.0908%. There are 24 positive and 104 negative PP
+cells; both pairs favor the candidate in 13 cells and control in 58. The
+256K endpoint improves 0.1435% with only one of two favorable pairs; no
+post-hoc context cutoff is selected. AR dispatch is unchanged and its
+-0.0426% aggregate movement remains a guard. The separately traced HC
+operator improves at all three depths; all unrelated positive and negative
+kernel/gap terms remain visible. No cause is inferred for their drift.
+
+Retain normal R406. Restore only its shared HC include/entry in source,
+preserving the private fixed-width code and R415 build. The selected bench,
+server and capture binaries are unchanged. All 23 native function bodies,
+AMDGPU resources/ABI, text and constants match the selected native object.
+The first build check required complete ELF equality and failed on a generated
+HIP compile identifier and debug/link tables; its exit1 is retained. The
+corrected check explicitly verifies every native function, metadata and
+export, allowing only that identified compile ID. All 13 focused CPU checks,
+including ASan/UBSan/LeakSanitizer and shared caller composition, pass.
+
+This closes one P05 model experiment without a default promotion; the broad
+P05/P07 and 2300 PP / 37 AR objectives remain open. MTP stays paused. The
+prepared three-arm indexer scope is next, after fresh live admission checks.
+[Full 128-depth result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K.md).
+[Delivery decision and retained source](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K-DECISION.md).
+
 ## 2026-10-26 — R418 prepares four-query indexer reuse without changing the selected path
 
 The private P07 candidate reuses one loaded key across four adjacent queries

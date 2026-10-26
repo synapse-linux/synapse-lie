@@ -997,10 +997,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         separate traces, two process warmups, four ABBA walks, same PP2048/TG128
         and cache/checkpoint geometry;774frontiers/768full output vectors.
         232 CPU method and39 trace refusals, three saved model
-        profiles and complete stage roundtrip pass. Actual model result pending.
+        profiles and complete stage roundtrip pass. The completed result is
+        recorded below; the frozen scope is retained unchanged.
         [Scope](validation/qwen-hc-moe-rounded-sums-model256k-plan-2026-10-26.json).
-      - [ ] Verify no-override actual model selection, complete outputs and
-        matched PP2048/TG128 guards before accepting the candidate model build.
+      - [x] R416 executes and verifies no-override actual selection, 774
+        frontiers/768 full output vectors, 216 hashes, exact frozen CPU replay
+        and independent closure. Full-curve PP regresses 0.0831%, both paired
+        changes negative; 24/104 cells improve/regress. All signed per-profile
+        ledgers remain visible. Retain selected R406 and restore its native
+        source entry; all 23 HC function bodies/resources and 13 focused
+        CPU/sanitizer/composition checks match/pass. Keep R415 and favorable
+        cells for investigation; no fitted context cutoff or model promotion.
+        [Complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS-MODEL256K.md).
   - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):
     72exact full-array pairs,553392 FP64 witnesses,32timed checks and3graph
     replays pass. Complete chain2.217024->1.909842ms (-13.856%),6/6favorable;
