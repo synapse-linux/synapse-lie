@@ -23,6 +23,11 @@ bool lie_qwen_iq2_narrow_commit_select(const lie_qwen_iq2_commit_request *r) {
 bool lie_qwen_iq2_paired_wave_select(const lie_qwen_iq2_commit_request *r) {
     return select_width(r, 64);
 }
+bool lie_qwen_iq2_feature_wide_select(const lie_qwen_iq2_commit_request *r,
+                                     uint32_t qualified_tile_rows) {
+    return (qualified_tile_rows == 64 || qualified_tile_rows == 128) &&
+           select_width(r, qualified_tile_rows);
+}
 bool lie_qwen_iq2_commit_context_allowed(
     const lie_qwen_iq2_commit_context_scope *s, uint32_t prefix,
     uint32_t rows, uint32_t capacity) {

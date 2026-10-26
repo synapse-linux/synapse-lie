@@ -61,6 +61,10 @@ Retain BN128 for model qualification. The independent
 passes the same complete numerical/replay gates but regresses 4.866% in all
 six pairs; keep native BN64. These widths have separate performance decisions.
 Normal model selection is unchanged; no model PP/TG or quality gain is claimed.
+[The private shared model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-MODEL-PREPARATION.md)
+now builds bench/server with the accepted BN128 candidate. All 1240 original
+GPU functions/images and the candidate's qualified machine code remain exact;
+CPU phase/refusal and sanitizer checks pass. Actual model timing is still pending.
 Normal model defaults and existing native16 use at other shapes are preserved.
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)

@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private wider-feature IQ2 model caller after the direct-commit recipe. Shared C17 width/phase admission, original borrowed buffers and sticky failure. Default width128 is component-qualified by R389; model performance admission remains pending.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool MatrixRows(std::uint32_t rows) {",
+      "new": "bool Iq2FeatureWideEnabled() {\n#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC) && LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC\n  static const bool enabled=lie_qwen_iq2_commit_enabled(false,\n      std::getenv(\"LIE_DIAG_IQ2_FEATURE_WIDE\"));\n  return enabled;\n#else\n  return false;\n#endif\n}\nbool MatrixRows(std::uint32_t rows) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (lie_qwen_iq2_commit_select(&choice)) {",
+      "new": "      lie_qwen_iq2_commit_request feature_choice=choice;\n      feature_choice.enabled=Iq2FeatureWideEnabled();\n      const bool feature=lie_qwen_iq2_feature_wide_select(&feature_choice,128);\n      if (lie_qwen_iq2_commit_select(&choice) || feature) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        return lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_);",
+      "new": "        return feature\n          ? lie_hip_qwen_iq2_feature_wide128(&request,&binding,stream_)\n          : lie_hip_qwen_routed_iq2_direct_commit(&request,&binding,stream_);"
+    }
+  ]
+}

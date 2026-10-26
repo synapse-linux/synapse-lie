@@ -26,6 +26,15 @@ bool lie_qwen_iq2_narrow_commit_select(const lie_qwen_iq2_commit_request *);
 bool lie_qwen_iq2_paired_wave_select(const lie_qwen_iq2_commit_request *);
 bool lie_hip_qwen_iq2_paired_wave64(const lie_qwen_routed_request *,
                                   const lie_qwen_routed_bindings *, void *stream);
+/* Private wider-feature producer. A separately qualified token width is
+ * explicit; accepting one width never admits the other. Reuse the shared
+ * ordinary-prefill/shape contract and leave normal selection unchanged. */
+bool lie_qwen_iq2_feature_wide_select(const lie_qwen_iq2_commit_request *,
+                                     uint32_t qualified_tile_rows);
+bool lie_hip_qwen_iq2_feature_wide64(const lie_qwen_routed_request *,
+                                   const lie_qwen_routed_bindings *, void *stream);
+bool lie_hip_qwen_iq2_feature_wide128(const lie_qwen_routed_request *,
+                                    const lie_qwen_routed_bindings *, void *stream);
 /* Inclusive physical frontier after this chunk, including restored prefix.
  * Eligibility only: this structure never establishes measured admission. */
 typedef lie_kernel_context_scope lie_qwen_iq2_commit_context_scope;

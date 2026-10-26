@@ -1,0 +1,256 @@
+{
+  "schema": "synapse-lie.qwen-iq2-feature-wide-model-preparation.v1",
+  "passed": true,
+  "base_commit": "1dadb373b",
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "private_model_candidate_tile_rows": 128,
+  "native_BN64_preserved": true,
+  "component_results": {
+    "BN128_latency_delta_percent": -2.5849794151470484,
+    "BN128_favorable_pairs": 6,
+    "BN64_latency_delta_percent": 4.865803306000416,
+    "BN64_favorable_pairs": 0,
+    "BN128_retained": true,
+    "BN64_candidate_unselected": true
+  },
+  "shared_C17_ordinary_prefill_and_width_policy": true,
+  "ordinary_decode_MTP_speculative_vision_steering_excluded_by_existing_shared_phase_gate": true,
+  "bench_server_and_captured_device_images_identical": true,
+  "native_device_functions_preserved": 1240,
+  "native_whole_images_exact": true,
+  "native_bodies_ABI_resources_exact": true,
+  "one_added_module_and_function": true,
+  "added_R389_function_ABI_resources_exact": true,
+  "original_reconstruction_tables_exact": true,
+  "unchanged_batch_lifetimes_row_reader_and_native_numerical_archive_members": true,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "C17_CTests_passed": 8,
+  "ASan_UBSan_LSan_runs": 4,
+  "source_contracts_passed": 4,
+  "new_phase_width_refusals_per_mode": 46,
+  "whole_CTest_command_exit": null,
+  "first_host_attempt_incomplete_preserved": true,
+  "remaining_source_recipe_resumed_alone_exit": 0,
+  "CPU_peak_C": 95.25,
+  "binaries": {
+    "bench": {
+      "path": "build/q2-iq2-feature-model-r391/synapse-lie-bench",
+      "sha256": "a2fa357c20f6590b3f258e72840b8aca881068f35ae61800664b3a949c82949e"
+    },
+    "server": {
+      "path": "build/q2-iq2-feature-model-r391/synapse-lie-server",
+      "sha256": "fc0cf887a4131be847730d1363a4e66089013d1ee73e0ddbd63ee4b04857d5a3"
+    },
+    "captured": {
+      "path": "build/q2-iq2-feature-model-r391/synapse-lie-bench-captured",
+      "sha256": "81f1d92db43095202b4e89daf8b1712c7dac3939f5efd229a5edc027cc248f16"
+    }
+  },
+  "source_sha256": {
+    "include/lie/qwen_iq2_commit.h": "5f78d4808de454c3974ba2ec78fd972f45f40a524314730d0e2ae11d89b3f1b1",
+    "src/models/qwen_iq2_commit.c": "879b74a46794790fc31c1d218561cbd1e6ba61a5a11c92ee8229bd1962429222",
+    "tests/test_qwen_iq2_feature_wide.c": "911e9538d5c0ef565047ed46f9526c0a3c87c6115f7b0b2e799f4873db7a58e6",
+    "tests/qwen_iq2_feature_wide_recipe.cmake": "7294137921634c1b1cce920687593105c305f9ddf0ce4bc9957b230eb4b0254a",
+    "cmake/provider/Source.cmake": "42b54dc3fa272580ccce4760482fd8dde1f9d58b4508d7413dc8486470fad861",
+    "cmake/gufo-runtime/CMakeLists.txt": "2ea3e578351fb707dab53ee5b1f4c0ebc0e4891f3108b2ed7f1fbb2642b835cf",
+    "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json": "fadae3cb21359c013330649d7e2ca682a0e431709a9708f70d7b346030d7365a",
+    "tools/qualification/iq2_paired_model/CMakeLists.txt": "65b93a23be7474fc91e91b78b5da893722f84999c6dc823e3aa78da22ca3a126",
+    "tools/qualification/iq2-feature-wide-probe.h": "cea2635368dabe212af1a7102c4b4cadf0e13af299981c757063de2f4da0adb9",
+    "tools/qualification/iq2-feature-wide-probe.hip": "5c6b3c4146699d63cd9bc99bc63826ec9782b7f74097b3002e1bcd6e050422dc",
+    "tools/qualification/iq2-paired-owner-body.inc": "b0d7b648d584447fa344a64ddb09b3c1ff2e6efd9430771d0d7b66e218f55318"
+  },
+  "compiler_definition_diff": {
+    "parent_definitions": [
+      "-DENGINE_ENABLE_HIP=1",
+      "-DHIPBLASLT_USE_ROCROLLER",
+      "-DLIE_ATTENTION_DISPATCH_STATS=1",
+      "-DLIE_C17_ROW_READER=1",
+      "-DLIE_C17_SAMPLING=1",
+      "-DLIE_DIRECTIONAL_STEERING=1",
+      "-DLIE_HC_NEXT_INJECT_GFX1151=1",
+      "-DLIE_LONG_CONTEXT_WMMA=1",
+      "-DLIE_QWEN_HC_DOWN_CHAIN_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_NEXT_ENABLED=1",
+      "-DLIE_QWEN_HC_Q8_NORM_VIEW_ENABLED=1",
+      "-DLIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC=0",
+      "-DLIE_QWEN_IQ2_COMMIT_DIAGNOSTIC=0",
+      "-DLIE_QWEN_IQ2_COMMIT_ENABLED=1",
+      "-DLIE_QWEN_Q2_FORMATS=1",
+      "-DLIE_QWEN_Q2_OPTIMIZED=1",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=0",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-DLIE_VISION_WEIGHT_DECODE=1",
+      "-DNDEBUG",
+      "-DQFN_ROCM_BUILD=1",
+      "-DUSE_PROF_API=1",
+      "-DWITH_GZFILEOP",
+      "-D__HIP_PLATFORM_AMD__=1"
+    ],
+    "candidate_definitions": [
+      "-DENGINE_ENABLE_HIP=1",
+      "-DHIPBLASLT_USE_ROCROLLER",
+      "-DLIE_ATTENTION_DISPATCH_STATS=1",
+      "-DLIE_C17_ROW_READER=1",
+      "-DLIE_C17_SAMPLING=1",
+      "-DLIE_DIRECTIONAL_STEERING=1",
+      "-DLIE_HC_NEXT_INJECT_GFX1151=1",
+      "-DLIE_LONG_CONTEXT_WMMA=1",
+      "-DLIE_QWEN_HC_DOWN_CHAIN_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_NEXT_ENABLED=1",
+      "-DLIE_QWEN_HC_Q8_NORM_VIEW_ENABLED=1",
+      "-DLIE_QWEN_HC_Q8_REGISTER_EVEN_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC=0",
+      "-DLIE_QWEN_IQ2_COMMIT_DIAGNOSTIC=0",
+      "-DLIE_QWEN_IQ2_COMMIT_ENABLED=1",
+      "-DLIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC=1",
+      "-DLIE_QWEN_Q2_FORMATS=1",
+      "-DLIE_QWEN_Q2_OPTIMIZED=1",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=0",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-DLIE_VISION_WEIGHT_DECODE=1",
+      "-DNDEBUG",
+      "-DQFN_ROCM_BUILD=1",
+      "-DUSE_PROF_API=1",
+      "-DWITH_GZFILEOP",
+      "-D__HIP_PLATFORM_AMD__=1"
+    ],
+    "added": [
+      "-DLIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC=1"
+    ],
+    "removed": []
+  },
+  "numerical_resource_record": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 24,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 32,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 40,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 48,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "write_only",
+        ".address_space": "global",
+        ".offset": 56,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 64,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 72,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".offset": 80,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 88,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      }
+    ],
+    ".group_segment_fixed_size": 34944,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 96,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 256,
+    ".name": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 36,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 232,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "source_composition_matches_actual_R372_parent": true,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r391-iq2-feature-wide-model",
+  "evidence_hashes": {
+    "CPU-checks.json": "9f3a92822f1b320a903eada1bc6888013a04d0f31356210d726789a8fb20d670",
+    "build-receipt.json": "478a5fd6a6ae4eea68c6cd275394d5976fe0a7200cc244272ec67a973eb3c1a0",
+    "loaded-module-audit.json": "897bce6525d30b27d4204e8942d642ce0980c6ebe98292c09267cc02fd87d11f",
+    "actual-parent-composition.json": "21c46a8bbb1b9ac81957080d697c4a941b993d5f877783160d0f7cfa440f95bc",
+    "compiler-definition-diff.json": "252e0263cfa63cdd2bcdb5c31b30460fa5c73a01b022859888f420833a78d3b6",
+    "first-host-attempt-incomplete.json": "04761c786d49c189d5ce30b0c69bc641e899d85e99f6823b3e19269384c7ffaf",
+    "thermal-source-resume/result.json": "ad2629e76369a2f7c0143f8a2ed83c32673238ee974ac6e119c21feb99bd2366",
+    "thermal-model/result.json": "d7fd395c31c2aec445a82bf3b0983cc94a88a3d9cb4d8e4c5771314ae342c24e",
+    "thermal-audit/result.json": "7a2160e3d3a62e1d8cfb948981e30def029e3f501d0b8261272d17151070c32f"
+  },
+  "next": "Fresh original-Q2 C1 ordinary-AR PP2048/chunk2048/TG128 corpus-walk model comparison: same private OFF/ON and parent guard, actual loaded images/producer calls, complete outputs and owned strong/external closure. No MTP resumption.",
+  "targets_remain_open": {
+    "prefill_tok_s": 2300,
+    "ordinary_AR_tok_s": 37
+  },
+  "original_precision_gate": "Still open; parent-relative bit equality does not restore existing weight/activation rounding."
+}

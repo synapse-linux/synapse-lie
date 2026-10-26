@@ -1,4 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R391 shared private BN128 model delivery built
+
+The favorable R389 producer now has a shared C17 ordinary-prefill/width selector
+and one transitional-executor recipe used by bench and server. No client-specific
+model loop is added. Native BN64, decode, MTP, speculative/vision/steering paths
+and existing context/frontier gates remain. The private build and internal flag
+default OFF; normal model selection and numerical precision are unchanged.
+
+Eight C17 tests including four ASan/UBSan/LSan runs and four source contracts
+pass. The new policy rejects 46 defects per mode. The initial aggregate observer
+has eleven saved CTest passes but no terminal exit; that incomplete record is
+retained. After confirming its handle and all owned processes absent, only the
+unfinished source recipe is resumed and exits 0. No aggregate 12/12 exit is claimed.
+
+Only executor, shared C17 policy and the private numerical object are rebuilt.
+All other archive members and protected parent link inputs stay exact. Compiler
+definitions differ only by the private diagnostic. All 1240 native GPU functions
+and complete images are unchanged; the one added BN128 function/table/ABI/resource
+record exactly matches R389. Bench, server and captured bench have identical GPU
+images. Masked build-info/help checks pass; no model launch or serving is claimed.
+GPU-masked local nice-10/j2 build and audit exit 0; CPU peak 95.25 C below 98 C.
+
+[Exact build, source, checks and remaining model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-MODEL-PREPARATION.md).
+Next freeze the matched original-Q2 PP2048/chunk2048/TG128 C1 corpus walk with
+private OFF/ON, unchanged normal-parent guard, actual producer/image checks,
+complete outputs and strong/external closure. No model tok/s gain yet; original
+precision, 2300 PP/37 ordinary AR and model-performance gates remain open. MTP paused.
+
 ## 2026-10-26 — R390 BN64 stays native after independent comparison
 
 The wider-feature BN64 instance is numerically exact to its parent across

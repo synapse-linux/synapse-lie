@@ -340,6 +340,19 @@ function(lie_variant_files state_access kvc out_files out_changed)
         endif()
         list(APPEND manifests qwen-iq2-paired-wave-candidate-edits.json)
       endif()
+      if(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+        if(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC OR
+           LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC)
+          message(FATAL_ERROR "Select only one private IQ2 feature producer")
+        endif()
+        if(NOT DEFINED LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS)
+          set(LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS 128)
+        endif()
+        if(NOT LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS MATCHES "^(64|128)$")
+          message(FATAL_ERROR "IQ2 feature-wide comparison requires token width64 or128")
+        endif()
+        list(APPEND manifests qwen-iq2-feature-wide-candidate-edits.json)
+      endif()
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)
@@ -348,6 +361,13 @@ function(lie_variant_files state_access kvc out_files out_changed)
           "${LIE_SOURCE_ROOT}/adapters/gufo-state/${edit_manifest}")
       endif()
       file(READ "${LIE_SOURCE_ROOT}/adapters/gufo-state/${edit_manifest}" edits)
+      if(edit_manifest STREQUAL "qwen-iq2-feature-wide-candidate-edits.json" AND
+          LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS STREQUAL "64")
+        string(REPLACE "lie_qwen_iq2_feature_wide_select(&feature_choice,128)"
+          "lie_qwen_iq2_feature_wide_select(&feature_choice,64)" edits "${edits}")
+        string(REPLACE "lie_hip_qwen_iq2_feature_wide128"
+          "lie_hip_qwen_iq2_feature_wide64" edits "${edits}")
+      endif()
       if(edit_manifest STREQUAL "qwen-indexer-pair-candidate-edits.json" AND
           LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
         # One borrowed-span/phase/failure recipe serves both exact instances.

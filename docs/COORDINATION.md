@@ -1,3 +1,21 @@
+## 2026-10-26 — R391 model delivery is local CPU preparation only
+
+R391 builds the private shared BN128 model candidate with GPU visibility masked.
+Only host executor/C17 policy and the qualified numerical object are compiled;
+no remote stage, GPU run, admission, model access, service or future grant.
+Build/source-resume/audit exit 0, local CPU peak 95.25 C under 98 C. The original
+aggregate CTest observation has no terminal exit and remains explicitly incomplete;
+only its unfinished recipe is resumed after owned-process absence is verified.
+
+All 1240 native GPU functions/images and the added R389 function/ABI/resources
+match. This is build proof, not model runtime/performance qualification. A new
+model window must freeze exact binaries/checker/commands against a fresh live
+boot/registry/KFD/model/resource/thermal gate and preserve owned retirement,
+strong closure, release and two independent external scans. Owner five-FD and
+repetitive peer-declaration waivers remain; leases=[] with no lock claim.
+Latest verified GPU release remains R390 below; this is not a current-availability
+assertion. MTP optimization remains paused.
+
 ## 2026-10-26 — R390 actual verified IQ2 BN64 FINE
 
 Run `lie-q2-iq2-feature-wide64-20261026-r390`, plan
