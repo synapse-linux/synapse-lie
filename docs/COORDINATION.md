@@ -1,3 +1,34 @@
+## 2026-10-26 — R394 actual normal-default/fallback FINE verified
+
+Run `lie-q2-iq2-feature-wide-normal16k-20261026-r394`, plan
+`d0443b0a1ab37f4bf94bda45b7d70e09e25e5570db9d482b198ae0fa6690d9a0`.
+Fresh boot/registry/KFD/model/storage/RAM/CPU gates pass against R392. Admitted
+03:40:42.678968Z, supervisor95632/start38719324; two masked preflights and all
+ten original-model commands exit0. Four traces verify automatic selection with
+no feature override and native fallback at10K..16K. Frozen review, foreground
+driver, collection, exact CPU replay and independent external checks exit0;
+all182hashes valid. Released03:48:00.220377Z. Strong
+`9a97a65e054fe921f96e1d9757d6772ccd0e48c3f67f2ef667c5d8134e40ab3d`;
+release `2d8aed96fd78204e5e97248af6f07c5e9b625ed2bb6ae84d90cbc54e74ca2337`.
+Two external scans verify11owned identities/groups absent, KFD empty,
+registry exact and original boot/model/storage unchanged. CPU/GPU peaks
+90.375/79 C; memory minimum71,267,564KiB. Main observer channel stays intact.
+
+Leases=[]/owner-waived-five-fds; no lock acquisition/holding/release or
+reacquisition claim. No remote build/install/tuning/model hash/mutation,
+HTTP/service, foreign cleanup, remaining owned job/waiter/reservation or future
+grant. Normal BN128 delivery is accepted only for measured ordinaryPP2048 at
+2K..8K. Early aggregate PP gains0.249..0.513%,7/8paired signs favorable;
+native later guards range-0.190..+0.105%, without an established causal effect.
+No sample discarded. Original precision, broader context, serving/concurrency/
+task quality and2300PP/37AR remain open. MTP optimization stays paused.
+
+A postcollection derived-summary review catches a frequency input incorrectly
+included as GPU temperature. Its original output/exit0 are retained locally;
+exact temp*_input filtering and unit sanity fix only that summary. No raw
+artifact, frozen reviewer, throughput measurement or GPU run is changed.
+[Actual result and complete table](development/validation/qwen-iq2-feature-wide-normal16k-2026-10-26.json).
+
 ## 2026-10-26 — R394 normal IQ2 delivery/fallback window frozen
 
 Run `lie-q2-iq2-feature-wide-normal16k-20261026-r394`, plan

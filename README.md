@@ -1,7 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-Current Qwen Halo qualification selects the [R361/R362normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
+Current Qwen Halo qualification selects the shared normal build
+`build/q2-iq2-feature-normal-r393`. Its [fresh normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
+confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.
+PP2048/chunk2048/TG128/C1AR measures1677.477to1685.263PP at2K and1535.085to
+1538.908at8K. All52frontiers/full unprofiled output vectors and actual selected
+modules/per-chunk launches pass;182hashes/exact CPU replay/external closure
+verify. Later native guards vary-0.190..+0.105%; no causal late effect is claimed.
+No additional precision reduction; original precision/task quality, wider
+context, serving/concurrency and2300PP/37AR stay open. MTP remains paused.
+Earlier checkpoint paragraphs retain their original artifacts and numbers.
+
+Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;
 normal delivery improves1671.201to1681.606PP at2K and1528.822to1537.336at8K,
 all8adjacent pairs favorable. ARguards have mixed signs around27.7t/s.
@@ -77,8 +88,8 @@ Normal model defaults and existing native16 use at other shapes are preserved.
 The [normal shared delivery preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL-PREPARATION.md)
 now builds the automatic BN128 selector for this measured2K..8K envelope,
 with native fallback elsewhere. CPU/sanitizer/source checks and exact native/
-added GPU machine-code audits pass. Actual no-override model acceptance and
-native fallback beyond8K remain pending; no new throughput or quality claim.
+added GPU machine-code audits pass. Its [actual no-override model acceptance and native fallback through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
+now pass; the preparation itself carries no separate throughput or quality claim.
 
 
 The [closed-evidence retention record](docs/development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json)

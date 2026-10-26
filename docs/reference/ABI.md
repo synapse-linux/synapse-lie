@@ -13,8 +13,10 @@ leaves the plan unchanged on refusal and adds no allocation or wait.
 Private C++ Moe/MoeExperts signatures replace the old boolean with this typed
 pointer. Every consumer in executor.cpp and batch.cpp must rebuild together;
 public C execution ABI, model/session layout, KV/snapshots and numerical GPU
-arguments are unchanged. Normal source/build preparation is verified in R393;
-fresh no-override original-model runtime acceptance remains pending.
+arguments are unchanged. R393 verifies normal source/build preparation;
+R394 verifies no-override original-model selection at2K..8K and native fallback
+through16K, full output vectors and independent retirement. Wider feature
+eligibility, actual HTTP/serving/concurrency and original precision stay separate.
 
 
 ## Internal routed native16 metadata adapter — October 25, 2026

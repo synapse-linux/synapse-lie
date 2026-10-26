@@ -1,4 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R394 normal automatic IQ2 delivery accepted through its measured envelope
+
+Ten original-model processes finish0: four diagnostic traces, two declared16K
+warmups and four16KABBA walks at canonical PP2048/chunk2048/TG128/C1AR,
+capacity262273/YaRN2/RAM0/liveOFF/SSD0. Frozen review/driver/collection/exact CPU
+replay/external closure0; all182hashes verify. All52physical frontiers and48
+unprofiled full128-output vectors pass; the first four depths also match the
+retained native witness. The actual16K trace proves192new calls in the first
+four2048chunks and192native calls in the next four,48perchunk; whole normalized
+counts/per-layergeometry agree with the own native control. Zero feature decode.
+
+Normal aggregate PP at2K/4K/6K/8K is1685.263/1581.982/1557.629/1538.908,
+versus native1677.477/1573.906/1549.854/1535.085: +0.464/+0.513/+0.502/+0.249%.
+Seven of eight early pairs favor normal; at8Kone does not, and stays in the
+result. Native10K..16Kguards range-0.190..+0.105%; no causal late effect is
+established. AR remains the same route, observed27.72..27.79t/s; its positive
+signs are not claimed as an isolated AR optimization. All48warm/measured sample
+rows, ranges, actual launch census and signed profile ledgers are published.
+
+Normal shared bench/server source/build delivery is now admitted at measured
+ordinary2K..8K; native fallback is actually verified through16K. No additional
+quantization/activation narrowing. Original F32 precision, wider feature curve,
+serving/concurrency/task quality and2300PP/37AR remain open; MTP stays paused.
+CPU/GPU peaks90.375/79C. Derived-summary sensor-unit mistake is preserved and
+corrected offline; raw/reviewer/workload unchanged. Full release and two own
+retirement scans pass with leases=[]/owner-waived-five-fds; no future grant.
+[Full table, sample CSVs and receipt](development/validation/qwen-iq2-feature-wide-normal16k-2026-10-26.json).
+
 ## 2026-10-26 — R394 normal-default/fallback comparison frozen, no result yet
 
 The next existing P02 gate uses the prepared normal shared R393 build versus

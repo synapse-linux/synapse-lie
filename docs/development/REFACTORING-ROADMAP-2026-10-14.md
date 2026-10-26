@@ -597,10 +597,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           mixed-48 latency 227.873 to 238.961 ms (+4.866%), 0/6 favorable;
           both order strata lose. Keep native BN64; no unchanged retry.
           [Actual result](validation/qwen-iq2-feature-wide64-component-2026-10-26.json).
-        - [ ] Complete normal shared C17 ordinary-prefill delivery for
-          bench/server, with canonical PP2048/TG128 and AR/default/fallback
-          acceptance. Private model gains are measured below; original
-          precision and task quality remain separate open gates.
+        - [x] Complete normal shared C17 ordinary-prefill delivery within
+          measured2K..8K for bench/server, with canonical PP2048/TG128 and
+          AR/default/fallback acceptance. Broader feature eligibility and
+          original precision/task quality remain separate open gates.
           - [x] R391 private BN128 shared model source/build: explicit C17 width
             admission, existing phase/context/refusal/sticky-failure semantics,
             no separate bench/server loop. Eight C17 tests/four sanitizer runs
@@ -618,7 +618,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             favorable. Historical R361/rebuilt normal/private OFF/ON effects
             remain separate; no slow samples discarded or extra quantization.
             [Actual model result](validation/qwen-iq2-feature-wide-model8k-2026-10-26.json).
-          - [ ] Automatic shared BN128 delivery within measured physical
+          - [x] Automatic shared BN128 delivery within measured physical
             2K..8K ordinary PP2048, native fallback outside that phase/context.
             - [x] R393 normal source/build: borrowed synchronous typed C17
               context, executor/batch consumers rebuilt together, verbatim
@@ -628,9 +628,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               retained; focused resume/build/audit0. GPUmasked, no runtime
               or new performance claim.
               [Normal preparation](validation/qwen-iq2-feature-wide-normal-preparation-2026-10-26.json).
-            - [ ] Fresh no-override normal model launch, selected image,
-              PP2048/TG128/AR guards and actual native fallback beyond8K.
-            - [ ] Wider independent context curve and eligibility decision.
+            - [x] R394 fresh no-override normal model launch/image and
+              PP2048/TG128/AR guards:10processes/52frontiers,182hashes/exact
+              CPU replay/external closure. Actual normal16Ktrace uses192new
+              calls in first4chunks,192native in next4; normalized counts/
+              geometry and output vectors match. Early PP+0.249..0.513%,
+              7/8paired signs favorable; all samples retained. Native later
+              guards-0.190..+0.105%, cause not established. No extra precision.
+              [Actual normal delivery](validation/qwen-iq2-feature-wide-normal16k-2026-10-26.json).
+        - [ ] Wider independent feature-context curve and eligibility decision;
+          normal native fallback is verified through16K, not a new256K gain.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.

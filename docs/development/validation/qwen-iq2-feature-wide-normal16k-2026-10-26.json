@@ -1,0 +1,279 @@
+{
+  "schema": "synapse-lie.qwen-iq2-feature-wide-normal16k-result.v1",
+  "at": "2026-10-26T03:55:16.481002+00:00",
+  "passed": true,
+  "label": "lie-q2-iq2-feature-wide-normal16k-20261026-r394",
+  "plan_sha256": "d0443b0a1ab37f4bf94bda45b7d70e09e25e5570db9d482b198ae0fa6690d9a0",
+  "source_commit": "0500496271839edf4ea1426af4516486b244db5c",
+  "normal_shared_delivery_admitted": true,
+  "unprofiled_full128_output_vectors": 48,
+  "diagnostic_single_output_vectors": 4,
+  "early_PP_positive_pairs": 7,
+  "early_PP_pairs": 8,
+  "late_guard_PP_delta_range": [
+    -0.18985853018883558,
+    0.10474984505877138
+  ],
+  "late_guard_cause_established": false,
+  "normal_feature_frontiers": [
+    2048,
+    4096,
+    6144,
+    8192
+  ],
+  "actual_native_fallback_frontiers": [
+    10240,
+    12288,
+    14336,
+    16384
+  ],
+  "no_feature_override": true,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "all_1240_native_GPU_functions_and_images_exact": true,
+  "qualified_added_function_exact": true,
+  "whole_loaded_selected_images_verified": true,
+  "full_native_output_vectors_checked": true,
+  "actual_frontiers": 52,
+  "measured_frontiers": 32,
+  "warmup_frontiers": 16,
+  "diagnostic_frontiers": 4,
+  "model_processes": 10,
+  "measured_repeats_per_arm": 2,
+  "all_warm_and_slow_samples_retained": true,
+  "minimum_gain_cutoff": false,
+  "points": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1677.47724577062,
+        "AR": 27.715496843110557
+      },
+      "normal": {
+        "PP": 1685.2629952308241,
+        "AR": 27.77661614799632
+      },
+      "PP_delta_percent": 0.46413443042725433,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.22052393731832876,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1573.9063625758765,
+        "AR": 27.694737873933533
+      },
+      "normal": {
+        "PP": 1581.9818087008048,
+        "AR": 27.76996963731969
+      },
+      "PP_delta_percent": 0.513083009062365,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.27164641791741495,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1549.854057269987,
+        "AR": 27.71619529397524
+      },
+      "normal": {
+        "PP": 1557.6286646606438,
+        "AR": 27.793814048496657
+      },
+      "PP_delta_percent": 0.5016348058185294,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.2800483749596294,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1535.085036357897,
+        "AR": 27.73034381208645
+      },
+      "normal": {
+        "PP": 1538.907793398877,
+        "AR": 27.765320726240727
+      },
+      "PP_delta_percent": 0.24902575104566171,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.1261322773035145,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 10240,
+      "control": {
+        "PP": 1526.6566544130158,
+        "AR": 27.725753890389193
+      },
+      "normal": {
+        "PP": 1525.6269723458954,
+        "AR": 27.771203789023897
+      },
+      "PP_delta_percent": -0.06744686594355453,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.16392664673567925,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 12288,
+      "control": {
+        "PP": 1516.677008248819,
+        "AR": 27.691859630696502
+      },
+      "normal": {
+        "PP": 1518.2657250650016,
+        "AR": 27.74796467625002
+      },
+      "PP_delta_percent": 0.10474984505877138,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.20260483153440312,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 14336,
+      "control": {
+        "PP": 1509.7109955670771,
+        "AR": 27.670759521018898
+      },
+      "normal": {
+        "PP": 1506.8446804607943,
+        "AR": 27.737704259262312
+      },
+      "PP_delta_percent": -0.18985853018883558,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": 0.24193314315266168,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 16384,
+      "control": {
+        "PP": 1501.17530188256,
+        "AR": 27.67421588322639
+      },
+      "normal": {
+        "PP": 1502.6565371738382,
+        "AR": 27.71625225699451
+      },
+      "PP_delta_percent": 0.09867170672344105,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.15189725318864866,
+      "AR_positive_pairs": 2
+    }
+  ],
+  "strong_sha256": "9a97a65e054fe921f96e1d9757d6772ccd0e48c3f67f2ef667c5d8134e40ab3d",
+  "release_sha256": "2d8aed96fd78204e5e97248af6f07c5e9b625ed2bb6ae84d90cbc54e74ca2337",
+  "artifact_hashes_verified": 182,
+  "exact_frozen_CPU_replay": true,
+  "external_passed": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "MTP_optimization_paused": true,
+  "task_quality_assessed": false,
+  "original_precision_gate_open": true,
+  "broader_targets_open": true,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md": "3d1a697872ec87425fc8b37ebff98ba23ba8905ec87100ff3effa0cbf4ca9ca4",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.csv": "34c38d02f47765e427e4bdd954a6dc431f45e1c7a09ed9041c73317a67906ace",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K-SAMPLES.csv": "2a1820d5a4412ab14fd1aea2c2fb1249e37c3fdef81d8c8759fb6b3764c63747",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K-LAUNCHES.csv": "cc154e3778a0b961026981cd2bf5dcef6d1ba74f5d5cfd1161793153186b31ac",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K-PROFILE-DELTAS.csv": "7d9cb858dbac208be35b02376fb8dab8fbda5118dffe638973c048cab4f361d9"
+  },
+  "verification_sha256": "9e63f5366dcf50a7165997032a1e85cacb01ea560765a64f639a8de55d43d13d",
+  "replay_sha256": "305b0edd3e33da35e99eed69261c8abd7ad53b46218eaeb9413c9bf4d3786438",
+  "source_sha256": {
+    "CMakeLists.txt": "f85bddd1af37647c8335ddfed300dde66cc0137ab622ffd24861a4bff5f49812",
+    "adapters/gufo-state/qwen-hc-down-half-only-candidate-edits.json": "1bc6cc509acabd42865322e3c475a0542087d09bc2ad24acfbb44287777c86b9",
+    "adapters/gufo-state/qwen-iq2-direct-commit-candidate-edits.json": "0a206f9337dd41c0870d79a34b5c59f65504e9fa4d28554cec4d8f96503d316e",
+    "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json": "79551644aaadc1df1dc1b91bde5ef98e4a1d38852f5d8b23d7055b4027e9e163",
+    "adapters/gufo-state/qwen-iq2-paired-wave-candidate-edits.json": "35e141c0d623d4b2c9b8f3aa48c3d5d30315090b7996950cab6c788895cd7c37",
+    "cmake/gufo-runtime/CMakeLists.txt": "81b099ba0ec25e12269ef8b2fe8374fcd2b00920961297aafea04d655c885b64",
+    "cmake/provider/Source.cmake": "7f75fa296d88b58135463a5baa114a3514529ad9dae68bfbf5ef8be882986d54",
+    "cmake/qwen-matrix.cmake": "88beabf2268857712eb9f7d3101ccf56252f964d4f9a8d4fbe37af571e78bd9f",
+    "include/lie/hip_qwen_matrix.h": "cfeeed49e4bd9b3b768e759c5872f51f6dccdcb83ef6c3a38d828efbd0e583f0",
+    "include/lie/qwen_hc.h": "120b243c9a70345032eebee2e86ece9bfa925a78ac736910be5ae012c576b5d5",
+    "include/lie/qwen_hc_q8_norm_view.h": "70699efcede894a88ed70ed47a31b4a3a7d0b06d5d8bfeec2d2f1faace1b489d",
+    "include/lie/qwen_iq2_commit.h": "28e864ef78f5819abbebc7761f9e33cb87358de29f6495990e7ad2cc3e07d332",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/hc_down_half_only.hpp": "b1a02b24db047d69f1cb6ca7b4a370cd39de725fce416aa9c31414cde6d21d27",
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "d7bbadc7f4c822090c2b3dfdc233f551416d293521c05f0e86d492e22399a427",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "b0d7b648d584447fa344a64ddb09b3c1ff2e6efd9430771d0d7b66e218f55318",
+    "kernels/hip/qwen_flash/routed.hpp": "db392f13a7324b63c3fd106bf2be56cc995c9ca913201a095cef286cdd82b0ac",
+    "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+    "src/models/qwen_hc_half_only.c": "fdaf9960575bf7f8253d70cb652c1e1c0cabd8815f8b17d0a6eb1d8fba8ff685",
+    "src/models/qwen_iq2_commit.c": "735e39adaa1b64c063b9ae0ce68d558a1695ce05cb9c16f93aa6f5e6c69a61a1",
+    "tests/qwen_hc_half_only_recipe.cmake": "c48471b0dee0e633c15bd3a23b08362ac8ad07da7efc3c1b461d26a225374d2d",
+    "tests/qwen_iq2_feature_wide_recipe.cmake": "0a0f54655765affd882b5e7244a0aabc2ba9ab47fd77f2d51e18369a69728f8a",
+    "tests/qwen_iq2_paired_wave_recipe.cmake": "10cb8b92f7816661991aafd8857f80d74d4698beeb92a9b077d2a23a684f289b",
+    "tests/test_qwen_hqv_clear.c": "1130e7b2229e225477d3ed4921975fa8e654e3482c04035bfd507ce6cb03234d",
+    "tests/test_qwen_hqv_cpp.cpp": "77d6ecd03c12a2e5bb1acc5d41d3d12a2958e3266d045388be5916ee6acbf67f",
+    "tests/test_qwen_iq2_commit.c": "26a38554d6a47be3bc3f5038a920fef0eb90939ef4e2eb86bcebd33a9fbd1fb7",
+    "tests/test_qwen_iq2_feature_wide.c": "c47e9a43e30748ad206ef561de9fed43ebfe3b54765acb064b7debdc774c195c",
+    "tests/test_qwen_iq2_narrow_commit.c": "168caf6e392b4ad8d7a368410267b3fc52b7ec2a610bfb2b259566230ff9c443",
+    "tests/test_qwen_iq2_paired_wave.c": "4dc2bead1826b67aa462a51cfc9e36ae336712cb3800ff9f1f40d751ccb44fcc",
+    "third_party/gufo/qwen-hc-down-half-only.json": "13d9e3e7de9b8fc87a8289b616e5aa23975725c2d52fdc7dbe58aacf34c8c5ed",
+    "tools/qualification/hc-down-half-only-probe.hip": "c965328f3dae7aaf61e09ec1aa7296821b09e4e088d39583f9cedaf9cb171c48",
+    "tools/qualification/hc_half_only_model/CMakeLists.txt": "881a668cfebdcb122fca425399e61d51e9307e2ecceef2f10a275679d9959a47",
+    "tools/qualification/iq2-feature-wide-probe.h": "cea2635368dabe212af1a7102c4b4cadf0e13af299981c757063de2f4da0adb9",
+    "tools/qualification/iq2-feature-wide-probe.hip": "67b27b38d41bcce662742f6e05ce2c691cee1501824640df8dd4a6a2e26e5d43",
+    "tools/qualification/iq2-paired-owner-body.inc": "0708002d0ba8828c0f16ad3cceda15238f8105bbd1abf9c9c957af74e2f751b6",
+    "tools/qualification/iq2-paired-wave-probe.h": "54f92bd265111e2c12cc950c14447914b5813be6dd2c261aa94e7c72bd8002c9",
+    "tools/qualification/iq2-paired-wave-probe.hip": "6690ada43d68bc1c58a69da38e792f8b830480d54cf46558c66361567684a524",
+    "tools/qualification/iq2_paired_model/CMakeLists.txt": "05bb41f6669f508594bc7c90fe196caa4a0bc2dd345938dbd63eb8d8470cbf6f",
+    "tools/qualification/test-hc-half-only-model.c": "2e6c8b129730f4388ebcccfeddf9d6f1a1e29cd2deecd72c2d14d75276e328f0"
+  },
+  "scope_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/collect.py": "33640c937ae2023c2e04f2613de69e14742d8b3fd6007ccacc1068f660acc4a5",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/core-case.py": "fb9ba46900ba36e1cd93b3827de0e32dec2e39018c29df2102ad875b52fded40",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/external-check.py": "d89542e1908dc9f78818927720ae23e69889cb588ac7cf8e69f0ea7023e83295",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/freeze-plan.py": "d3922660393d1f5d07805a88bffd31b8dd45699b6471a73196ebe159d1159b6f",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/observe.py": "ff3dc19047b53a3235cb21805f2e9f7bc66c0875961848041fedb53a0c34c9e4",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/prepare-plan.py": "df450cf823d438037438aac201614e6b5b66ff9006a8d5c1676fe48ef42fe9ac",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/profile-review.py": "c72e34b7e9c1d3ffbeee3ed863cc6a4c4a7433b3c511ec7030919d11091b8eb6",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/review.py": "75a3c578e1f089718a6a9939acb195166a9b378a84d8728424ba6c5503a38cfe",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/test-method.py": "e385206a12c5a9147c985f1b1144436e9f7abd7cbc1b6a6093ffad51cfef8fa1",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/window-runner.py": "f3ab0c1950b1ec12afed03c88409fe4507ae0d3c7d9607be0089d6bed93fa894",
+    "evidence/q2-ar-prefill-recovery-20261019/r394-iq2-feature-wide-normal16k/window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "binaries": {
+    "qwen-control": {
+      "path": "build/q2-product-recovery-r372/synapse-lie-bench-captured",
+      "sha256": "5afedfea26269b222ccced2e5e53f1766c3359e54a19baf6fa3306f8aa601785"
+    },
+    "qwen-candidate": {
+      "path": "build/q2-iq2-feature-normal-r393/synapse-lie-bench-captured",
+      "sha256": "c434002907e59ebd12fb701acb999b9568a9c4b558f1fae597746f18fc18adba"
+    }
+  },
+  "postcollection_sensor_summary_correction": "Initial derived summary included amdgpu frequency input as temperature; corrected to temp*_input with sanity bounds. Raw artifacts and frozen reviewer unchanged; no GPU rerun.",
+  "CPU_peak_C": 90.375,
+  "GPU_peak_C": 79.0,
+  "minimum_memory_available_kib": 71267564,
+  "admission": {
+    "at": "2026-10-26T03:40:42.678968+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "d0443b0a1ab37f4bf94bda45b7d70e09e25e5570db9d482b198ae0fa6690d9a0",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 95632,
+    "supervisor_start_ticks": 38719324
+  },
+  "release_at": "2026-10-26T03:48:00.220377+00:00",
+  "owned_identities_retired": 11,
+  "external_scans": 2,
+  "published_CSV_line_endings": "LF"
+}

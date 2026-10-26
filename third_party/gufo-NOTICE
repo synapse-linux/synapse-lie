@@ -14,7 +14,9 @@ Adapted code includes:
   qualifiers include this single owner. Original code/scales, rounding,
   accumulation, sign/magnitude tables and notices remain. C17 qwen_iq2_commit.c
   owns phase/context and grid preparation. R389/R392 qualify the BN128 instance;
-  R393 prepares normal source/build only, pending its own runtime acceptance.
+  R393 prepares normal source/build; R394 verifies actual normal selection
+  at2K..8K and native fallback through16K. Original precision/task quality
+  and broader feature eligibility remain separately unqualified.
 - Routed MMVQ/vector grouped, wave64 and fixed-Q2 down bodies in
   kernels/hip/qwen_flash/moe_vector.hpp and moe_batch_wave64.hpp preserve the
   selected Gufo f783fedb adaptation of llama.cpp5c0e9468 (MIT). The used six-
