@@ -1,3 +1,15 @@
+## 2026-10-26 — R403 carry scope frozen against verified R399 release
+
+Run `lie-q2-indexer-carry-qualified256k-20261026-r403`, plan `428b64972ef3106caf9196af135f1db40bb00f6cc7ee91a3c55e4dc4506de794`.
+One R402 executable, sole private carry OFF/ON; six bounded traces, two full
+warmups and four full256K ABBA walks. Whole13000s, CPU100C; no admission at
+freeze. Fresh boot/registry/KFD/model-stat/storage/RAM/thermal checks repeat
+before stage. Owned strong closure/release, collection/review and independent
+two-scan verification remain mandatory. Leases=[]/owner-waived-five-fds;
+no waived-lock operation, remote build/install/tuning/model hash/mutation,
+foreign cleanup, service change, MTP resumption or future grant.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-QUALIFIED256K-PLAN.md).
+
 ## 2026-10-26 — R399 closed; R402 qualified-base preparation is local only
 
 R399 is independently closed: strong `b0a4bca9bd1d7dc16715d8c88365f41b61e3761b50cbd79ad811b16dffca917a`,

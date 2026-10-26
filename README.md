@@ -75,6 +75,14 @@ policy function changes; every GPU image is identical to R400. The initial
 CTest-summary parser failure and successful resume are both retained.
 R393 remains the selected runtime. A fresh carry OFF/ON comparison on this
 qualified base is still required; no new throughput gain is claimed.
+The [R403 frozen qualified-base comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-QUALIFIED256K-PLAN.md)
+now binds the R402 executable to the completed R399 release and its control
+output vectors. The CPU method passes 143 scope/record refusals, 31 trace
+controls and complete publication checks. It preserves early IQ2 and native
+late fallback in both carry arms. Paired 8K/16K/256K traces and complete
+PP2048/TG128 warmup/ABBA walks retain every depth and score plus mark cost.
+The plan is frozen; runtime admission and performance qualification remain
+separate. No historical R299/R397 time is reused as a new measurement.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

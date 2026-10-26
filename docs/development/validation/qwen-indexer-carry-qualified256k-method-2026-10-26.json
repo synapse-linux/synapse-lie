@@ -1,0 +1,147 @@
+{
+  "schema": "synapse-lie.qwen-indexer-carry-qualified256k-method.v1",
+  "at": "2026-10-26T10:13:54.086271+00:00",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "selected_runtime_reference": "build/q2-iq2-feature-normal-r393",
+  "prepared_binary": "build/q2-indexer-carry-qualified-r402/synapse-lie-bench-captured",
+  "prepared_binary_sha256": "e59a3b9c2378be24c7f6161c84f0c3e04c8f4af8f217485ad58a9ad6b7a4e948",
+  "qualified_normal_policy_preserved": true,
+  "normal_feature_frontiers": [
+    2048,
+    4096,
+    6144,
+    8192
+  ],
+  "same_binary": true,
+  "same_executable_path": true,
+  "sole_delta": "LIE_DIAG_INDEXER_FLOAT_CARRY=0/1",
+  "rejecting_method_controls": 143,
+  "rejecting_trace_controls": 31,
+  "hash_bound_actual_native_profiles": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r399-iq2-feature-context-normal256k/lie-q2-iq2-feature-context-normal256k-20261026-r399/0-profile-control-2048-profile/cachyos-x8664/99810_kernel_trace.csv",
+      "sha256": "80f149a80de00fbc9453bd0734cd92d0bb3626f5100221bba5b396474a7ff814",
+      "depth": 2048,
+      "actual_prefill_chunks": 1,
+      "native_score_calls": 0,
+      "carry_score_calls": 0,
+      "native_mark_calls": 0,
+      "target_calls": 0
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r399-iq2-feature-context-normal256k/lie-q2-iq2-feature-context-normal256k-20261026-r399/2-profile-control-16384-profile/cachyos-x8664/99930_kernel_trace.csv",
+      "sha256": "2a9bba964fba3d1947f9a3f6a6d691e4d059a64cabf7b028e10836c2e5dabf4c",
+      "depth": 16384,
+      "actual_prefill_chunks": 8,
+      "native_score_calls": 336,
+      "carry_score_calls": 0,
+      "native_mark_calls": 336,
+      "target_calls": 672
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r399-iq2-feature-context-normal256k/lie-q2-iq2-feature-context-normal256k-20261026-r399/4-profile-control-262144-profile/cachyos-x8664/100046_kernel_trace.csv",
+      "sha256": "b37437dad54abe1960c7f59dcbf7d47094b4052530781f25516802c105a12217",
+      "depth": 262144,
+      "actual_prefill_chunks": 128,
+      "native_score_calls": 6096,
+      "carry_score_calls": 0,
+      "native_mark_calls": 6096,
+      "target_calls": 12192
+    }
+  ],
+  "synthetic_profile_chunks": 280,
+  "all_score_mark_costs_included": true,
+  "complete_signed_kernel_overlap_gap_span_ledger": true,
+  "unchanged_owner_functions": 21,
+  "main_stage_exact_R399": true,
+  "complete_archive_files": 14,
+  "masked_preflights": [
+    {
+      "binary": "qwen-control",
+      "actual_exit_code": 0,
+      "stdout_sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9"
+    },
+    {
+      "binary": "qwen-candidate",
+      "actual_exit_code": 0,
+      "stdout_sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9"
+    }
+  ],
+  "saved_R397_publication_rate_cells": 128,
+  "saved_R397_publication_samples": 768,
+  "rejecting_publication_controls": [
+    "changed measured duration cannot reuse saved rate",
+    "changed pair signs",
+    "missing warmup frontier",
+    "omitted mark work",
+    "incomplete timing ledger"
+  ],
+  "local_CPU_limit_C": 98,
+  "local_CPU_peak_C": 91.875,
+  "source_sha256": {
+    "profile-review.py": "302eb63fbaf07c4a18d68819ee82f0b01ba0223715397b3fc994aebb27e4c4cb",
+    "test-profile-method.py": "6be783b0d8b573c1ffff37df6b4eaa8b627bc327a57352b5cfee1eeb71a46d48",
+    "window-runner.py": "898a53ac719d9894df847db8126efdd7664a3f195476f54d065a2e53f43d42ba",
+    "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+    "launch-window.py": "ac2570c58699f88f71a3986a1dae97bddb67119c1e46382a3c7148778b8601b0",
+    "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "external-check.py": "3dbf22044f92bef835ace1d9f355a2676fb776a4a37800a0cdde5bb39afe7c68",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "collect.py": "27c9feaaefd305d168a604a2aee1fee501394d091c9f141bedf78b2582682df1",
+    "replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "observe.py": "ff3dc19047b53a3235cb21805f2e9f7bc66c0875961848041fedb53a0c34c9e4",
+    "walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "core-case.py": "6290f9fd0596aedf197401d9810574f67ab3fe880fa60110d8c0134b8de7463f",
+    "review.py": "bf0096637f0fa033271d064406f8952bd6436c78a63bca451bc76b86c6677ad1",
+    "prepare-cpu-draft.py": "2c2f0c5a871cef857e44b8314cfa6925284a229b21292eb9b602cfc4c7ec21ff",
+    "test-method.py": "645385040f69278e444d0a6dbc2a077b86882153fa065b3f0eb4aca24183e465",
+    "prepare-final-plan.py": "4ca85b705d79ef070fb4d2db1da13974ea7045175bffb5477eeb3af263442c08",
+    "publish-result.py": "c363a61df088f77069b431107182df59beb603ded2d620ac71cc5f0e022daee1",
+    "test-publication.py": "9e983714160381c1130af1ef6d640586d84e116568e224f036570344ce4dfaff",
+    "publish-plan.py": "cfa9005f4b0417099d0655bb6359f1500d5f8b27ad85df9692ee942aa6245921",
+    "run-cpu-method.py": "96caeffb888324a9309d7e4518a6e255116a6ca42b2e25b4eb59e11b818a377a"
+  },
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r403-indexer-carry-qualified256k",
+  "evidence_sha256": {
+    "method-origin.json": "336269668a599b576a72021e033fbe1b55c3e5e6770a80b18a9e2296379129d2",
+    "CPU-commands.json": "99d235406fdefc01f8b0829bcf2b49462dd05f8abd75a3070a990ef27a09d38d",
+    "profile-method-checks.json": "fc4f2bdcdd003aa607ba67dc3ccb73003265701504bc0fb6bf496c0e23e11211",
+    "method-fixture.json": "17dd76dc59e05386916e656b2c952dab222b24252f91ffac78e60b32e12f2b9c",
+    "publication-method.json": "49a57e0f0803ccc5537963e5f50ddc2366fa81b666e1dcda99348618f56c362f",
+    "method-thermal/result.json": "700d9db3fd23f440d8d3f096f58a825bc09f78603ce3676804b98f2212390f4d",
+    "test-profile-method.log": "4d113d566b2337af9a22e515d6ca150b17cda38ab06422dc9c57a46dc52111df",
+    "prepare-cpu-draft.log": "1aefe990fe28a58621dd8cefcd4cbe20d6150a70e9d376add286c652e4a81b72",
+    "test-method.log": "a532c65d20b5177497f2033eb7af1576ecf3119e6c69b9ceb1b75407b9654f1d",
+    "test-publication.log": "237c9b3dd176b7f5bd3afdc04de4ac70ff277c005286fe38d08328c25f24796d"
+  },
+  "frozen_plan": {
+    "label": "lie-q2-indexer-carry-qualified256k-20261026-r403",
+    "sha256": "428b64972ef3106caf9196af135f1db40bb00f6cc7ee91a3c55e4dc4506de794",
+    "admitted": false
+  },
+  "predecessor_decision_receipt": {
+    "path": "docs/development/validation/qwen-iq2-feature-context-normal256k-2026-10-26.json",
+    "sha256": "feb18377535944f90943e484afd6c61519e26374ab62e9b931976ff6a63baaa5"
+  },
+  "base_acceptance_receipt": {
+    "path": "docs/development/validation/qwen-iq2-feature-wide-normal16k-2026-10-26.json",
+    "sha256": "4decfd748ec24888f3003f625c7c0b24495f5fed5b81c90625a140b3cda5a957"
+  },
+  "base_preparation_receipt": {
+    "path": "docs/development/validation/qwen-indexer-carry-qualified-preparation-2026-10-26.json",
+    "sha256": "ca83081d5dfaa1145707e3c58a372adbd3967fb62dc8dec62159ffa5bb0250df"
+  },
+  "historical_failed_preparations_retained": [
+    "R401 rates-key CPU error",
+    "R402 CTest-summary orchestration assertion"
+  ],
+  "remaining": [
+    "Actual current-base model performance comparison and per-chunk launch proof",
+    "Normal delivery decision",
+    "Original precision/task quality and broader targets"
+  ],
+  "MTP_optimization_paused": true
+}

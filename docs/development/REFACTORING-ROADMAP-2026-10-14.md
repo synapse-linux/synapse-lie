@@ -1370,6 +1370,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         products verified. Original CTest-summary parser failure and resumed
         exit0 preserved. Selected runtime R393 remains unchanged.
         [Qualified-base preparation](validation/qwen-indexer-carry-qualified-preparation-2026-10-26.json).
+      - [x] R403 qualified-base method and plan frozen: 143 scope/record
+        refusals, 31 trace controls with real R399 native profiles, complete
+        14-file roundtrip and publisher checks pass. Both arms retain early
+        IQ2/native late fallback. Full score+mark and signed span accounting;
+        no reused historical timings or admission claimed at freeze.
+        [Method](validation/qwen-indexer-carry-qualified256k-method-2026-10-26.json).
       - [ ] Complete the matched qualified-base carry comparison through 256K
         with actual selected images, full output/AR guards and every
         PP2048/TG128 sample; decide normal delivery separately. R399 is closed

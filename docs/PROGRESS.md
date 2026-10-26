@@ -1,4 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R403 qualified-base carry comparison frozen
+
+The R402 executable preserves qualified IQ2 at 2K..8K and native IQ2 afterward
+in both arms; only private indexer float carry OFF/ON changes. The method now
+checks this policy on three hash-bound R399 control traces, rejects 31 trace
+faults including both wrong late-IQ2 paths, and passes 143 full scope/record
+refusals. The 14-file archive roundtrip, two masked build-info checks, all 21
+owner helpers plus main/stage, and complete signed score/mark/other-kernel,
+overlap/gap/span accounting pass. The publisher reproduces 128 saved R397
+rate cells and all 768 samples, plus 280 synthetic profile chunks and five
+invalid-publication refusals. These checks are CPU-only; peak 91.875 C.
+
+A fresh read-only .157 lookup verifies exact R399 strong/release and registry
+tail, empty KFD, unchanged boot/model/storage, profiler identity and available
+RAM/disk. Plan `428b64972ef3106caf9196af135f1db40bb00f6cc7ee91a3c55e4dc4506de794` freezes six paired
+8K/16K/256K TG1 diagnostics, two complete process warmups and four whole256K
+ABBA walks at PP2048/chunk2048/TG128/C1 AR, capacity262273/YaRN2,
+RAM0/liveOFF/SSD0 and unchanged snapshot-auto timing. All 128 depths and
+768 full output vectors are required; no slow or negative sample is omitted.
+
+Whole bound 13000 s, full walks 1500 s, long trace 900 s, short trace 300 s,
+CPU100C. Live ownership/model/resource checks repeat before stage. Standing
+waivers remain leases=[]/owner-waived-five-fds. Owned strong closure/release
+and independent external scans remain required. No admission or new measured
+benefit is claimed at freeze. R393 stays selected; P07 normal delivery and the
+broader targets remain open. MTP remains paused.
+[Frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-QUALIFIED256K-PLAN.md).
+[CPU method](development/validation/qwen-indexer-carry-qualified256k-method-2026-10-26.json).
+
 ## 2026-10-26 — R402 restores the qualified normal policy for carry qualification
 
 R399 retained R393, but the current shared C17 selector still enabled the
