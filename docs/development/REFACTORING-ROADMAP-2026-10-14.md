@@ -891,10 +891,23 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     stored formats/shapes and actual calls resolve HC down/up as F16, distinct
     from Q8 SSM/attention stacks. Retained R396 qualification remains failed;
     these are diagnostic durations and logical bytes, not throughput or DRAM.
-    A 64x64/BK128 HC-down tile is only an unbuilt source hypothesis; preserve
-    previous negative geometries and require native/matched-BK128 controls.
-    Finish R397 before implementation. Original precision and broader P05
-    remain open. [Pricing](validation/qwen-current-fixed-path-pricing-2026-10-26.json).
+    The 64x64/BK128 HC-down hypothesis preserves previous negative geometries
+    and requires native/matched-BK128 controls. R397/R399 are now complete;
+    original precision and broader P05 remain open.
+    [Pricing](validation/qwen-current-fixed-path-pricing-2026-10-26.json).
+    - [x] R404 private implementation/CPU/ISA preparation: shared original
+      arithmetic and pinned native object; VGPR143/SGPR22/LDS34816/zero spills,
+      versus native138/26/50688. Six CPU tests,425 rejecting new reader cases,
+      C17 ABI16194 row/tile geometries/258 refusals in normal and
+      ASan/UBSan/LSan, and two masked preflights pass. The complete native HC
+      image matches selected R393 and active R402. Initial declaration failure
+      retained; corrected resume0, CPUpeak93.125C. Normal dispatch and active
+      R403 frozen inputs unchanged.
+      [Preparation](validation/qwen-hc-down-wide-token-preparation-2026-10-26.json).
+    - [ ] R404 GPU full-array/FP64/tail/changed-input graph and module/ABI
+      qualification, then complete-operator timings versus both native and
+      matched BK128 controls. Only a qualified improvement advances to shared
+      model delivery and PP2048/TG128 corpus walks; no model gain yet.
   - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):
     72exact full-array pairs,553392 FP64 witnesses,32timed checks and3graph
     replays pass. Complete chain2.217024->1.909842ms (-13.856%),6/6favorable;

@@ -51,14 +51,21 @@ def log_check(logs,parent_kernels=3):
  assert len(logs)==31
  return rows,times
 
-def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',parent_kernels=3):
+def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',parent_kernels=3,graph_validator=None):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- assert (schema,parent_kernels) in [('synapse-lie.hc-down-chain-component.v1',3),('synapse-lie.hc-down-retire-component.v1',1),('synapse-lie.hc-down-tile-component.v1',1),('synapse-lie.hc-down-stage-component.v1',1)]
+ token_schema=schema in ('synapse-lie.hc-down-tokens-native-component.v1','synapse-lie.hc-down-tokens-matched-component.v1')
+ assert (schema,parent_kernels) in [('synapse-lie.hc-down-chain-component.v1',3),('synapse-lie.hc-down-retire-component.v1',1),('synapse-lie.hc-down-tile-component.v1',1),('synapse-lie.hc-down-stage-component.v1',1)] or (token_schema and parent_kernels==1)
+ assert token_schema==(graph_validator is not None),'Missing or unexpected graph validator'
  p=json.loads(raw);assert p['schema']==schema and p['cases']==['fixture'] and p['performance_assessed'] and p['array_encoding']=='hc-chain-typed-v1'
  assert json.loads((root/'fixture-exit.json').read_text())['actual_exit_code']==0
  logs=[json.loads(v) for v in (root/'fixture.jsonl').read_text().splitlines()]
+ graph=None
+ if token_schema:
+  graph=graph_validator(logs)
+  logs=[v for v in logs if not any(k in v for k in ('graph_bank','graph_node','graph_edge'))]
  case_rows,rows=log_check(logs,parent_kernels)
  refs={};normal=0;timed=0;rejections=0;fp64=0;maxerror=0;compared=0
+ graph_previous=None;timing_operand_hashes={}
  def take(f,n):
   v=f.read(n);assert len(v)==n,'Short archive';return v
  with gzip.open(root/'arrays.bin.gz','rb') as f:
@@ -88,13 +95,25 @@ def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',pa
     try:half_exact(a,b,h,wrong_half,n)
     except AssertionError:rejections+=1
     else:raise AssertionError('One-bit half defect accepted')
-    if kind==1:assert n==2048 and ref in [0,1,2];refs[ident]=(a,h)
-    else:assert n==case_rows[normal];normal+=1
+    if kind==1:
+     assert n==2048 and ref in [0,1,2];refs[ident]=(a,h)
+     timing_operand_hashes[ref]=hashlib.sha256(w+x).hexdigest()
+    else:
+     assert n==case_rows[normal]
+     if token_schema and normal>=12:
+      if graph_previous is not None:
+       oldw,oldx,olda=graph_previous
+       assert w==oldw and x!=oldx and a!=olda,'Graph ignored changed encoded input'
+      graph_previous=(w,x,a)
+     normal+=1
   assert not f.read(1),'Trailing archive'
  assert normal==15 and len(refs)==3 and timed==168 and rejections==36 and fp64==216
+ if token_schema:assert len(set(timing_operand_hashes.values()))==3,'Repeated timing operand content'
  measured=rows[2:];parent=sum(v['parent_ms'] for v in measured)/(12*48);candidate=sum(v['fused_ms'] for v in measured)/(12*48)
  timing={'pairs':rows,'parent_ms_per_call':parent,'fused_ms_per_call':candidate,'latency_delta_percent':(candidate/parent-1)*100,'improving_pairs':sum(v['fused_ms']<v['parent_ms'] for v in measured),'measured_pairs':12,'model_throughput_claim':False}
- return {'passed':True,'exact_bits':True,'full_array_pairs':120,'encoded_operand_cases':18,'half_round_checked_values':sum(case_rows)*M+3*2048*M,'negative_controls':rejections,'fp64_witnesses':fp64,'fp64_max_abs':maxerror,'timed_complete_arrays':timed,'compared_parent_bytes':compared,'guards':True,'timing':timing,'model_inference':False,'quality_assessed':False}
+ result={'passed':True,'exact_bits':True,'full_array_pairs':120,'encoded_operand_cases':18,'half_round_checked_values':sum(case_rows)*M+3*2048*M,'negative_controls':rejections,'fp64_witnesses':fp64,'fp64_max_abs':maxerror,'timed_complete_arrays':timed,'compared_parent_bytes':compared,'guards':True,'timing':timing,'model_inference':False,'quality_assessed':False}
+ if token_schema:result.update(graph=graph,changed_graph_inputs_checked=True,distinct_timing_operand_contents=3)
+ return result
 
 # Half-only publication is a distinct protocol: the F32 parent remains the
 # independent numerical reference and the entire candidate F32 allocation must
@@ -109,7 +128,8 @@ def half_only_arrays(a,b,h,hb,n,round_check=True):
  half_exact(a,a,h,hb,n,round_check)
 
 
-def half_graph_check(logs):
+def publication_graph_check(logs,names,grids):
+ assert len(names)==len(grids)==2 and names[0]!=names[1]
  all_nodes=[];all_banks=[];edges=0
  for label,size,mode in [('changed',2,None),('timing-0',3,0),('timing-1',3,1)]:
   banks=[v for v in logs if v.get('graph_bank')==label]
@@ -129,7 +149,7 @@ def half_graph_check(logs):
    assert all(v[k]%16==0 for k in ('weights','input','activated','half')),'Graph alignment'
   for v in nodes:
    b=lookup[v['bank']];arm=v['bank'] if mode is None else mode
-   assert v==dict(graph_node=label,bank=v['bank'],arm=arm,symbol=HALF_NAMES[arm],grid=[5,64,1],block=[256,1,1],dynamic_lds=0,
+   assert v==dict(graph_node=label,bank=v['bank'],arm=arm,symbol=names[arm],grid=list(grids[arm]),block=[256,1,1],dynamic_lds=0,
      arguments=[b['weights'],b['input'],b['activated'],320,10240,2048,10240,10240,b['half'],1048576000]),'Graph explicit ABI/function'
   assert sorted((v['from'],v['to']) for v in links)==[(i,i+1) for i in range(size-1)],'Graph dependency'
   assert all(set(v)=={'graph_edge','from','to'} for v in links)
@@ -160,7 +180,12 @@ def half_graph_check(logs):
   for c,d,other in spans[i+1:]:
    assert b<=c or d<=a or (a==c and b==d and key==other),'Cross-bank graph alias'
  assert len(all_nodes)==8 and edges==5
+ assert len([v for v in logs if any(k in v for k in ('graph_bank','graph_node','graph_edge'))])==21,'Unexpected graph record'
  return dict(actual_graphs=3,kernel_nodes=8,explicit_arguments=80,dependency_edges=5,distinct_timing_banks=3)
+
+
+def half_graph_check(logs):
+ return publication_graph_check(logs,HALF_NAMES,((5,64,1),(5,64,1)))
 
 
 def check_half_only(root,expected_sha):

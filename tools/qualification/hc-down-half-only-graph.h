@@ -6,13 +6,14 @@
 
 /* Qualification-only: every explicit byte of the real ten-argument ABI.
  * This checks the borrowed binding, not ownership or performance admission. */
-static inline bool lie_hc_half_graph_node(
+static inline bool lie_hc_down_graph_node(
  const lie_qwen_hc_down_chain_bindings *b,void *const *args,size_t count,
- const uint32_t grid[3],const uint32_t block[3],size_t dynamic_lds) {
+ const uint32_t grid[3],const uint32_t block[3],size_t dynamic_lds,
+ uint32_t token_tile) {
  lie_qwen_hc_down_chain_plan p;
- if(!b||!args||count!=10||!grid||!block||dynamic_lds||
+ if((token_tile!=32&&token_tile!=64)||!b||!args||count!=10||!grid||!block||dynamic_lds||
     !lie_qwen_hc_down_chain_plan_make(b,&p)||
-    grid[0]!=p.grid_x||grid[1]!=p.grid_y||grid[2]!=1||
+    grid[0]!=p.grid_x||grid[1]!=(b->rows+token_tile-1)/token_tile||grid[2]!=1||
     block[0]!=p.threads||block[1]!=1||block[2]!=1)return false;
  const void *ptrs[4]={b->weights,b->input,b->activated,b->half};
  const size_t slots[4]={0,1,2,8};
@@ -33,5 +34,11 @@ static inline bool lie_hc_half_graph_node(
  if(!args[9])return false;
  memcpy(&scale,args[9],sizeof(scale));
  return !memcmp(&scale,&p.scale,sizeof(scale));
+}
+/* Preserve the existing 32-token half-only fixture contract. */
+static inline bool lie_hc_half_graph_node(
+ const lie_qwen_hc_down_chain_bindings *b,void *const *args,size_t count,
+ const uint32_t grid[3],const uint32_t block[3],size_t dynamic_lds) {
+ return lie_hc_down_graph_node(b,args,count,grid,block,dynamic_lds,32);
 }
 #endif

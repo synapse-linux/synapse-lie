@@ -51,8 +51,13 @@ keeps shortHC/Q8SSM separate from late attention/indexer work. Retained exact
 indexer carry still needs current normal-delivery qualification; no new gain
 or default follows from that source audit. Original HC weights are F16; Q8
 SSM/attention stacks retain original code/scale rows. The four matrix families
-are priced from tensor shapes, not kernel names. A wider HC-down token tile
-remains an unbuilt hypothesis; requested bytes are not measured DRAM traffic.
+are priced from tensor shapes, not kernel names. The [R404 wider HC-down token
+tile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-WIDE-TOKEN-PREPARATION.md)
+is now privately compiled with native and matched BK128 controls. Six CPU
+tests, including ASan/UBSan/LSan, and two masked preflights pass;
+VGPR143 versus138, LDS34816 versus50688,
+zero spills. Actual GPU numerics, launch selection and operator timing remain
+pending. No normal dispatch changes; requested bytes are not measured DRAM.
 The [R400 current indexer preparation](docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json)
 now links the retained carry kernel into the current bench/server composition.
 Eight CPU tests, including four sanitizer checks, and complete native-image /

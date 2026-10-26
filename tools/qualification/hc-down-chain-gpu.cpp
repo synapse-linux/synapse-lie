@@ -11,6 +11,10 @@
 #if defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
 #include "hc-down-stage-probe.h"
 #endif
+#if defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
+#include "hc-down-tokens-probe.h"
+#include "hc-down-stage-probe.h"
+#endif
 #include <hip/hip_runtime_api.h>
 #include <zlib.h>
 #include <fcntl.h>
@@ -39,6 +43,9 @@ struct Owned {
 #if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
 #include "hc-down-half-only-graph.hpp"
 #endif
+#if defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
+#include "hc-down-tokens-graph.hpp"
+#endif
 static uint32_t rng(uint32_t&x){x^=x<<13;x^=x>>17;x^=x<<5;return x;}
 template<class T>static void put(T*d,const std::vector<T>&v){check(hipMemcpy(d,v.data(),v.size()*sizeof(T),hipMemcpyHostToDevice));}
 template<class T>static std::vector<T>get(const T*d,size_t n){std::vector<T>v(n);check(hipMemcpy(v.data(),d,n*sizeof(T),hipMemcpyDeviceToHost));return v;}
@@ -66,6 +73,8 @@ int main(int argc,char**argv){
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-half-only\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
 #elif defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-tile32x64\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
+#elif defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
+  std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-tokens64\",\"reference\":\"%s\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}\n",HcTokensReference);
 #elif defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-stage128\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
 #elif defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
@@ -112,6 +121,14 @@ int main(int argc,char**argv){
    require(fused ? lie_qualify_hc_down_tile32x64(&b,own.stream)
                  : lie_hip_qwen_hc_down_silu_half(&b,own.stream),
            "HC down tile comparison refused");
+#elif defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
+   auto b=binding(ww,xx,yy,hh,n);
+#if defined(LIE_HC_DOWN_TOKENS_MATCHED) && LIE_HC_DOWN_TOKENS_MATCHED
+   const bool ok=fused?lie_qualify_hc_down_tokens64(&b,own.stream):lie_qualify_hc_down_stage128(&b,own.stream);
+#else
+   const bool ok=fused?lie_qualify_hc_down_tokens64(&b,own.stream):lie_hip_qwen_hc_down_silu_half(&b,own.stream);
+#endif
+   require(ok,"HC down token-width comparison refused");
 #elif defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
    auto b=binding(ww,xx,yy,hh,n);
    require(fused ? lie_qualify_hc_down_stage128(&b,own.stream)
@@ -159,7 +176,7 @@ int main(int argc,char**argv){
   prepare(2048,0,salt++);hipGraph_t g=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));launch(2048);
   check(hipStreamEndCapture(own.stream,&g));own.graphs.push_back(g);
   size_t nodes_count=0;check(hipGraphGetNodes(g,nullptr,&nodes_count));
-#if (defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) || (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC)
+#if (defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) || (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION) || (defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC)
   constexpr unsigned parent_kernels=1;
 #else
   constexpr unsigned parent_kernels=3;
@@ -168,6 +185,8 @@ int main(int argc,char**argv){
   std::vector<hipGraphNode_t> nodes(nodes_count);check(hipGraphGetNodes(g,nodes.data(),&nodes_count));
 #if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
   hc_half_graph_check(g,own.stream,"changed",{binding(w+G,x+G,a+G,ah+G,2048),binding(w+G,x+G,b+G,bh+G,2048)});
+#elif defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
+  hc_tokens_graph_check(g,own.stream,"changed",{binding(w+G,x+G,a+G,ah+G,2048),binding(w+G,x+G,b+G,bh+G,2048)});
 #else
   unsigned projections=0,elementwise=0;void* functions[2]{};
 #if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
@@ -198,6 +217,8 @@ int main(int argc,char**argv){
    require(!lie_qualify_hc_down_half_only(&v,own.stream),"Invalid half-only binding admitted");
 #elif defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
    require(!lie_qualify_hc_down_tile32x64(&v,own.stream),"Invalid tile binding admitted");
+#elif defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
+   require(!lie_qualify_hc_down_tokens64(&v,own.stream),"Invalid token-width binding admitted");
 #elif defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
    require(!lie_qualify_hc_down_stage128(&v,own.stream),"Invalid stage binding admitted");
 #elif defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
@@ -243,6 +264,11 @@ int main(int argc,char**argv){
    for(unsigned bank=0;bank<3;++bank)bindings.push_back(binding(bw[bank]+G,bx[bank]+G,(mode?bb[bank]:ba[bank])+G,(mode?bhb[bank]:bha[bank])+G,2048));
    const std::string label="timing-"+std::to_string(mode);
    hc_half_graph_check(graph,own.stream,label.c_str(),bindings,int(mode));
+#elif defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
+   std::vector<lie_qwen_hc_down_chain_bindings>bindings;
+   for(unsigned bank=0;bank<3;++bank)bindings.push_back(binding(bw[bank]+G,bx[bank]+G,(mode?bb[bank]:ba[bank])+G,(mode?bhb[bank]:bha[bank])+G,2048));
+   const std::string label="timing-"+std::to_string(mode);
+   hc_tokens_graph_check(graph,own.stream,label.c_str(),bindings,int(mode));
 #endif
    hipGraphExec_t exec=nullptr;check(hipGraphInstantiate(&exec,graph,nullptr,nullptr,0));own.execs.push_back(exec);chain[mode]=exec;
   }

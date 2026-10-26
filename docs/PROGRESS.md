@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R404 private HC token-width candidate prepared
+
+The existing P05 priced 64x64/BK128/one-buffer candidate is implemented through
+the shared original HC arithmetic body. Two private fixtures retain the exact
+current native BK256 object and a matched BK128/32-token control. No production
+dispatch, original operand precision, rounding boundary or active R403 input
+changes. R393 remains selected and MTP stays paused.
+
+Actual candidate resources are VGPR143/SGPR22/LDS34816, compared with native
+138/26/50688 and matched97/24/26112; all have zero scratch/spills. Native GPU
+functions/ABI and all linked images match the pinned objects and the complete
+HC image in selected R393 and active R402. Six CPU tests
+pass: ownership/tails/K16 chains, retained readers and both full new reader
+protocols, including425 rejecting cases. The shared C17 graph-ABI validator
+checks16194 row/tile geometries and258 refusals in both normal and
+ASan/UBSan/LSan runs with leak detection; function identity is checked before
+argument access. Two masked preflights pass. GPU
+numerics, actual graph/module observations and complete-operator timings
+against both controls remain pending, so no speedup is claimed.
+
+The initial build failed on a missing fixture macro exposing the native
+declaration; the original script/log/exit are retained. The corrected resume
+exits0 with CPUpeak93.125C under98C; final ABI validation peaks88.5C.
+No new GPU/model work starts; R403 continues
+under its own frozen scope. Broader P05 and2300PP/37AR remain open.
+[Implementation, resources and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-WIDE-TOKEN-PREPARATION.md).
+
 ## 2026-10-26 — R403 qualified-base carry comparison frozen
 
 The R402 executable preserves qualified IQ2 at 2K..8K and native IQ2 afterward

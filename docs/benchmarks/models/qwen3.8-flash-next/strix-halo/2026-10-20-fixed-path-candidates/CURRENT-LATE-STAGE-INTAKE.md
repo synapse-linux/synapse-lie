@@ -111,8 +111,10 @@ BK128 alone is already negative evidence. Any future comparison needs the
 actual native operator and a matched BK128 control, not a comparison only
 against the slower intermediate variant.
 
-No candidate is built, selected or admitted here. Finish R397 first. Any later
-HC variant must retain original F16 operands, both ordered K16/F32 chains,
+No candidate was built, selected or admitted in this intake. R397/R399 have
+since completed; [R404](HC-DOWN-WIDE-TOKEN-PREPARATION.md) now prepares the
+private candidate and both controls, without GPU admission or normal selection.
+The HC variant retains original F16 operands, both ordered K16/F32 chains,
 F32 rounding before SiLU and half publication, masks/tails and sticky failures.
 Compile/ISA checks, asymmetric full F32/F16 arrays, FP64 witnesses, changed-input
 graphs, guards and deliberately wrong-output refusals precede operator timing.
