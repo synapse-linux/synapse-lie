@@ -1633,6 +1633,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             - [ ] Implement and qualify the explicit original-model mask-
               observer hook, including stream/graph/snapshot lifetimes and
               raw-mask replay. Synthetic fixtures cannot supply real overlap.
+              - [x] R427 implements the opt-in C17 state/archive owner and
+                host-only HIP bridge on the actual selected call chain.
+                All35 R420 numerical images remain exact, plus one qualified
+                counter image. Three CPU CTests pass:591 normal/sanitized
+                checks,42 injected bridge failures,65 archive refusals and
+                independent replay of56 native C17 fixture counts. Static
+                launch relocations and PP2048 eager ownership are verified.
+                No actual model overlap or performance result is claimed.
+                [Private hook](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-PREPARATION.md).
+              - [ ] Complete the run-level review and separately frozen
+                original-model diagnostic; qualify48 actual records/172,032
+                complete counts, loaded numerical/counter images and ordered
+                buffer retirement. Then use real overlap to choose any smaller
+                query-group candidate; numerical and throughput gates stay
+                separate, without changing the current R420 default.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

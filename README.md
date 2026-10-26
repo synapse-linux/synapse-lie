@@ -19,6 +19,15 @@ serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
+The private [R427 mask observer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-PREPARATION.md)
+is implemented and CPU/static qualified: C17 ownership, ordered read-only
+mask snapshots, preserved original HIP arguments/results, three focused CTests
+including sanitizers, and an independent complete-count reader. All35 R420
+numerical GPU images remain exact; only the R426-qualified diagnostic counter
+is added to the private client. Actual original-model mask collection and loaded
+module qualification remain pending. This preparation changes no normal default
+and adds no performance claim.
+
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not
 selected. All20 artifact hashes and independent retirement checks pass;

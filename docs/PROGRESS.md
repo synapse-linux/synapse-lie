@@ -1,4 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R427 private model-mask observer implemented and CPU/static qualified
+
+The C17 owner and host-only HIP bridge now connect the actual selected attention
+entry to the R426-qualified integer counter. Original entry/launch arguments and
+return values are preserved exactly once. Ordered before/count/after copies,
+guard checks and stream retirement bound scratch reuse; unretired storage is
+retained until process exit. Existing PP2048 is eager, so no graph policy changes.
+The binary retains all35 R420 numerical images and adds one exact counter image.
+Linked relocations verify caller -> observer -> original/counter launch wrappers.
+
+Three CTests pass:591 checks per normal/sanitized mode,42 injected HIP-bridge
+failures,65 archive corruptions rejected and56 native C17 fixture counts replayed
+by the independent bitset oracle. ASan/UBSan/LSan pass; the original sandbox LSan
+failure and unchanged retry are preserved. GPU visibility stays masked; there
+is no new GPU window, actual-model mask overlap, quality or PP/TG result. The
+private archive supports48 real-call records at8K/32K/128K/256K, with call
+ordinals rather than invented layer IDs. Next complete/freeze the model-window
+review and execute against the latest R426 strong/release. Selected R420 and
+MTP-pause status remain unchanged.
+[Implementation and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-PREPARATION.md).
+
 ## 2026-10-26 — R426 actual counter GPU qualification and unchanged CPU replay pass
 
 The saved gfx1151 integer counter passes all35 full records/7,798 counters,

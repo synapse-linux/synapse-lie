@@ -1,3 +1,18 @@
+## 2026-10-26 — R427 private model-mask observer, CPU preparation only
+
+The opt-in model-mask observer is implemented and linked to the selected R420
+captured client, preserving all35 numerical GPU images and adding the exact
+R426-qualified counter. C17 ownership/retirement, HIP launch forwarding and
+independent full-mask/count replay pass three CPU CTests including sanitizers.
+GPU visibility is masked; no new stage, admission, model execution, reservation
+or release is claimed. Latest closed predecessor remains R426
+strong3761de5f168911b85fbd4ed71a416ec359de135b08c1273aa41daf730789b237 /
+release0a53d3e50270e5ef74645ca89a2e3197f0776758994451e209e1bd6b4f7d1efe.
+Any actual model diagnostic still needs its separately frozen full scope,
+fresh live checks, collection/review/strong closure and external release scans.
+Leases=[] under the owner's waiver, no waived-lock claim or future grant.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-PREPARATION.md).
+
 ## 2026-10-26 — R426 actual START and verified FINE
 
 Run `lie-q2-attention-mask-union-20261026-r426`, frozen plan
