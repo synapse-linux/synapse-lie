@@ -77,6 +77,11 @@ unchanged. Static packets fall2945to2129, while VGPR rises91to103; all eleven
 common functions and the argument layout stay exact. Eight CPU checks,
 including ASan/UBSan/LSan, and the masked fixture identity pass. GPU numerics
 and timings remain pending; no model/default change or speedup is claimed.
+Its [R409 component method](docs/development/validation/qwen-hc-moe-fixed-width-component-method-2026-10-26.json)
+now passes 49 CPU rejection checks, an exact seven-file stage roundtrip and
+the masked fixture identity. The bounded keeper preserves all 18 owner helpers,
+retirement, launcher and driver. It remains a local method draft until R407's
+verified closure and a fresh live lookup; no second GPU window is admitted.
 The [R400 current indexer preparation](docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json)
 now links the retained carry kernel into the current bench/server composition.
 Eight CPU tests, including four sanitizer checks, and complete native-image /

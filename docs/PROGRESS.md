@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R409 HC fixed-width component method ready on CPU
+
+The R408 numerical binary and complete code object are unchanged. Its next
+component comparison now has a bounded one-command method: 96 full-array pairs,
+independent FP64 witnesses, 34 invalid bindings, tails, in-place injection,
+three changed-input graph replays and 32 timed complete-array checks. All six
+measured timing pairs and both order strata remain visible. Whole window1200s,
+fixture180s, CPU100C. These describe the planned GPU scope, not executed results.
+
+The actual stage reader, masked identity, failed-child exit and complete-image
+reader pass 49 CPU negative controls. The seven-file archive roundtrip passes;
+all18 owner helpers, the strong-retirement finally block, launcher and foreground
+driver stay unchanged from R405. Local CPU peaks84.125C. An initial local text
+substitution produced a SyntaxError before writing the keeper or any remote
+action; its exit1 is retained. Exact-line substitutions and AST checks correct
+the preparation. No source, executable or frozen input of R407 changes.
+
+R409 is only a method draft. Freezing requires R407's terminal collection,
+exact CPU replay and external closure, followed by a fresh live predecessor/
+boot/KFD/model-stat/resource/thermal lookup. The GLM/FD owner waiver is explicit;
+no held locks or future grant are claimed. GPU numerical equivalence, timings,
+model integration and normal selection remain pending. R393 stays selected;
+MTP remains paused and P05/2300PP/37AR remain open.
+[Exact method and remaining gates](development/validation/qwen-hc-moe-fixed-width-component-method-2026-10-26.json).
+
 ## 2026-10-26 — R408 fixed-width HC MoE prepared without changing numerics
 
 The current shared host selector admits hidden2560 but the selected register-even

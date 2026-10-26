@@ -930,6 +930,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       remain exact. Eight CPU tests including ASan/UBSan/LSan and masked
       identity pass. No GPU/performance/default claim; R407 inputs unchanged.
       [Preparation](validation/qwen-hc-moe-fixed-width-preparation-2026-10-26.json).
+      - [x] R409 CPU component method: 49 rejecting controls, exact seven-file
+        stage roundtrip, masked identity and preserved nonzero child exit.
+        All18 ownership helpers, retirement, launcher and driver unchanged.
+        Local draft only; R407 verified closure and fresh live freeze pending.
+        [Method](validation/qwen-hc-moe-fixed-width-component-method-2026-10-26.json).
       - [ ] Fresh bounded component window after R407 closure: complete
         arrays/FP64, tails/in-place injection,34 invalid bindings, three
         changed-input graphs, matched timings and all slow/order samples.

@@ -67,3 +67,14 @@ R393 remains selected; MTP optimization remains paused. R407's already frozen
 inputs and active GPU workload are untouched.
 
 [Source hashes, complete resource record and remaining gates](../../../../../development/validation/qwen-hc-moe-fixed-width-preparation-2026-10-26.json).
+
+The R409 CPU component method is now ready with the same saved binary and
+complete numerical image. It passes 49 rejection checks, the exact seven-file
+stage roundtrip, masked identity and preservation of a real failed child's exit.
+All18 owner helpers, retirement block, launcher and driver remain unchanged.
+Its local draft specifies one180s fixture within1200s, CPU100C, with every
+measured pair and both order strata retained. An initial local preparation
+SyntaxError is preserved; the corrected method passes with CPU peak84.125C.
+No R409 GPU command or remote stage has occurred. Freeze and admission require
+R407's verified closure followed by fresh live checks.
+[CPU method receipt](../../../../../development/validation/qwen-hc-moe-fixed-width-component-method-2026-10-26.json).
