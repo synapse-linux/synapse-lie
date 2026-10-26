@@ -102,6 +102,14 @@ endfunction()
 # Every replacement must occur its declared exact count (default one);
 # no fuzzy patching is permitted.
 function(lie_variant_files state_access kvc out_files out_changed)
+  if(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC)
+    lie_qwen_q2_optimized_selection("${state_access}" context_optimized)
+    if(NOT context_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+        LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC OR LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC OR
+        LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC OR LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC)
+      message(FATAL_ERROR "IQ2 feature-context comparison requires normal optimized gfx1151 and one context selector")
+    endif()
+  endif()
   # Optional provenance checkpoint for a retained source capsule. Production
   # callers omit it and always compose the complete current variant.
   set(checkpoint_manifest "")
@@ -357,6 +365,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
           set(feature_tile_rows "${LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS}")
         endif()
         list(APPEND manifests qwen-iq2-feature-wide-candidate-edits.json)
+        if(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC)
+          list(APPEND manifests qwen-iq2-feature-context-candidate-edits.json)
+        endif()
       endif()
     endif()
     foreach(edit_manifest IN LISTS manifests)

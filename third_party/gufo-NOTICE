@@ -7,6 +7,10 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- The private wider-feature context recipe reuses the accepted f783fedb-derived
+  numerical modules byte for byte. Its single host helper delegates to first-party
+  C17 qwen_iq2_commit.c policy; only qualification scope changes. R395 does not
+  import or modify numerical algorithms, model storage or normal source selection.
 - The wider-feature IQ2 prefill body in
   kernels/hip/qwen_flash/iq2_paired_owner.inc and iq2_feature_wide.hip derives
   from the pinned f783fedb routed.hpp numerical body and retained LIE fixes.

@@ -1,5 +1,18 @@
 # Experimental transitional execution ABI 6
 
+## Private wider-feature context qualifier — October 26, 2026
+
+The additive `lie_qwen_iq2_feature_wide_context_select` is a pure C17 eligibility
+predicate over the existing borrowed scope. It retains the normal2K..8K range
+regardless of the extension flag; the flag may only add validated ordinary
+PP2048 frontiers after8K through256K. Invalid metadata remains refused. This is
+private qualification, not a wider-context performance/default admission.
+No public executor ABI, session/KV/state layout or GPU argument changes.
+Normal generated CPP/header remain exactR393. Private composition replaces one
+host helper, without changing any model caller, batch interface or numerical
+object. R395 CPU/static preparation passes; actual model qualification is pending.
+
+
 ## Internal ordinary-prefill IQ2 context — October 26, 2026
 
 `lie_qwen_iq2_prefill_scope` carries borrowed prefix/chunk/capacity/phase metadata

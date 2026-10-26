@@ -638,6 +638,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               [Actual normal delivery](validation/qwen-iq2-feature-wide-normal16k-2026-10-26.json).
         - [ ] Wider independent feature-context curve and eligibility decision;
           normal native fallback is verified through16K, not a new256K gain.
+          - [x] R395 private late-only comparison preparation: shared C17
+            union policy keeps early2K..8K in both arms, diagnostic extension
+            after8K only. Normal generated CPP/header exactR393; one private
+            helper changes.15CTests/5sanitizer runs/5source contracts and
+            5720scope cases pass. All1241GPUfunctions/whole images remain
+            exact; only2host objects compile. Upstream whole-tree style debt
+            stays nonzero on both baselines, new helper clean. No GPU run,
+            normal default or new precision change.
+            [Prepared private comparison](validation/qwen-iq2-feature-context-preparation-2026-10-26.json).
+          - [ ] Fresh same-binary OFF/ON full2K..256K curve with ordinary
+            PP2048/TG128, actual late dispatch, complete output/control guards,
+            retained raw cells and independent closure; decide eligibility.
         - [x] R348 real48map C17 synthetic bindings and three CPU/sanitizer/
           reader tests; old default qualifier preserved. Native/paired/wide
           complete numerical images stay byte-identical; normal unchanged.

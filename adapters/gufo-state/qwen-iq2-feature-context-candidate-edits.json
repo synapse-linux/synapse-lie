@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private same-binary late-context qualification of the R389/R392/R394 BN128 producer. Both arms preserve automatic ordinary2K..8K; only the exact internal extension flag changes admission after8K through256K. Normal source composition and all numerical modules stay unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Iq2FeatureWideScopeAllowed(const lie_qwen_iq2_prefill_scope* scope) {\n#if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC) && LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC\n  return lie_qwen_iq2_feature_wide_scope_allowed(scope,true);\n#else\n  return lie_qwen_iq2_feature_wide_scope_allowed(scope,false);\n#endif\n}",
+      "new": "bool Iq2FeatureWideScopeAllowed(const lie_qwen_iq2_prefill_scope* scope) {\n  // Private source composition only; the admitted early envelope is retained.\n  static const bool extend_context = lie_qwen_iq2_commit_enabled(\n      false, std::getenv(\"LIE_DIAG_IQ2_FEATURE_LONG_CONTEXT\"));\n  return lie_qwen_iq2_feature_wide_context_select(scope, extend_context);\n}"
+    }
+  ]
+}

@@ -1,3 +1,21 @@
+## 2026-10-26 — R395 late-context preparation is local only
+
+Private same-binary source/build preparation preserves normal automatic2K..8K
+in both arms and permits an explicit extension after8K through256K. All15CPU
+CTests/sanitizers/source contracts and exact1241-function GPU image audits pass;
+GPU visibility is masked. No numerical object is recompiled, no model is read
+and no remote stage/admission/GPU job is created. Whole upstream formatting
+checks remain nonzero on both adapted baselines; helper-local format passes.
+CPUpeak95.375C under98C; normal product/default unchanged, no future grant.
+
+Latest independently verified release remains R394 below, not a present-device
+availability assertion. The planned full curve needs its own immutable plan,
+fresh boot/registry/KFD/model/stat/storage/RAM/thermal admission, bounded owned
+groups, strong closure/release and independent external scans. Standing waivers
+remain leases=[]/owner-waived-five-fds, with no waived lock claim. No remote
+build/install/tuning, model mutation/hash, foreign cleanup, HTTP/task-quality or
+MTP extension. New scope has not yet been admitted.
+
 ## 2026-10-26 — R394 actual normal-default/fallback FINE verified
 
 Run `lie-q2-iq2-feature-wide-normal16k-20261026-r394`, plan

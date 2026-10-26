@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R395 private late-context selector prepared, no numerical change
+
+The next existing P02 curve can isolate only admission after8K: both same-binary
+arms retain the R392/R394 accepted ordinary2K..8K producer. A private source
+recipe binds one helper to the C17 union of the accepted early range and an
+explicit diagnostic extension through256K. Wrong target/format or competing
+private producer is refused. Normal generated CPP/header stay byte-exact to
+R393; old C17 functions retain their exact source prefix. No public ABI/session/
+KV change, allocation, wait, TLS or GPU argument is added. Existing decode/MTP/
+batch/vision/steering predicates remain. No new precision reduction.
+
+All15CTests pass0:10C tests,5ASan/UBSan/LSan runs,5source contracts and5720scope
+cases per normal/sanitized context test. Only host executor/C17 policy compile;
+all1241GPUfunctions/34whole images and other archive members remain exact to
+R393. Bench/server/captured products agree. CPUpeak95.375C under98C, GPUmasked.
+Upstream full-tree format checks remain exit1for both retained normal/private
+adapted trees; the new helper is donor-format exact. Existing HC metadata
+size_t-to-uint32 warning is unchanged. These are retained baseline debts, not
+an all-CI/style-clean claim. Numerical/default/model performance stays unchanged.
+
+A fresh frozen2K..256K original-model comparison, actual late dispatch proof,
+review/replay and external release remain pending; no GPU window started here.
+Original F32 precision and2300PP/37AR remain open; MTP optimization stays paused.
+[Source, checks and private binary identities](development/validation/qwen-iq2-feature-context-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R394 normal automatic IQ2 delivery accepted through its measured envelope
 
 Ten original-model processes finish0: four diagnostic traces, two declared16K

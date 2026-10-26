@@ -12,6 +12,12 @@ No additional precision reduction; original precision/task quality, wider
 context, serving/concurrency and2300PP/37AR stay open. MTP remains paused.
 Earlier checkpoint paragraphs retain their original artifacts and numbers.
 
+The [private late-context qualifier preparation](docs/development/validation/qwen-iq2-feature-context-preparation-2026-10-26.json)
+keeps the accepted early producer in both comparison arms and changes only
+eligibility after8K. All15CPU tests and exact1241-function GPU image checks
+pass; no numerical object, normal default or model performance result changes.
+The full2K..256K comparison still requires a separately frozen GPU window.
+
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;
 normal delivery improves1671.201to1681.606PP at2K and1528.822to1537.336at8K,

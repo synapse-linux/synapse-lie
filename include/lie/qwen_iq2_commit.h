@@ -40,6 +40,10 @@ typedef struct {
 } lie_qwen_iq2_prefill_scope;
 bool lie_qwen_iq2_feature_wide_scope_allowed(const lie_qwen_iq2_prefill_scope *,
                                            bool diagnostic_context_range);
+/* Private context qualification preserves the admitted early envelope in both
+ * arms. The extension is eligibility only, never normal performance admission. */
+bool lie_qwen_iq2_feature_wide_context_select(const lie_qwen_iq2_prefill_scope *,
+                                            bool extend_context);
 bool lie_qwen_iq2_feature_wide_plan(const lie_qwen_routed_request *,
     const lie_qwen_routed_bindings *, lie_qwen_routed_plan *);
 bool lie_hip_qwen_iq2_feature_wide64(const lie_qwen_routed_request *,

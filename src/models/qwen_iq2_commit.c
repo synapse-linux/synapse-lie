@@ -70,3 +70,8 @@ bool lie_qwen_iq2_narrow_commit_plan(const lie_qwen_routed_request *r,
                                     lie_qwen_routed_plan *out) {
     return plan_width(r, b, out, 64);
 }
+bool lie_qwen_iq2_feature_wide_context_select(const lie_qwen_iq2_prefill_scope *scope,
+                                            bool extend_context) {
+    return lie_qwen_iq2_feature_wide_scope_allowed(scope, false) ||
+           (extend_context && lie_qwen_iq2_feature_wide_scope_allowed(scope, true));
+}

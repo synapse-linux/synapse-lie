@@ -248,6 +248,14 @@ option(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
   "Build the separately qualified paired-wave BN64 model comparison" OFF)
 option(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC
   "Build the private wider-feature IQ2 model comparison" OFF)
+option(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC
+  "Build the private late-context IQ2 comparison preserving the normal early envelope" OFF)
+if(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC AND
+   (NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+    LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC OR LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC OR
+    LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC OR LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC))
+  message(FATAL_ERROR "IQ2 feature-context comparison requires normal optimized gfx1151 and one context selector")
+endif()
 set(LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS 128 CACHE STRING
   "Separately qualified token width for the private IQ2 feature comparison")
 if(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC AND
