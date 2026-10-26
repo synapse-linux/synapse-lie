@@ -1,4 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R405 HC two-reference component method prepared
+
+The R404 numerical objects are linked unchanged into two private fixtures
+with the existing post-main loaded-image observer. All three complete GPU
+images remain exact; both masked identities pass. The CPU method validates
+the eleven-file stage, native/matched reference identities, complete-image
+reader and draft rejection, with 51 rejecting controls. A real failing CPU
+child retains exit7. Eighteen ownership helpers and the entire retirement /
+strong-closure block remain unchanged. Capture preparation peaks at77.625C;
+the final method run peaks at50.125C, under98C with GPU visibility masked.
+
+The prepared scope keeps all complete F32/F16 arrays, changed-input graphs,
+FP64 witnesses and twelve measured timing pairs per reference. Raw arrays
+and GPU observations do not yet exist. No normal dispatch or precision
+changes; no performance claim. The method stays unfrozen until R403 has
+closed and its receipts, CPU replay and a fresh live lookup verify. R403
+continues alone; P05 and the broader performance targets stay open.
+[Method receipt](development/validation/qwen-hc-down-tokens-method-2026-10-26.json).
+
 ## 2026-10-26 — R404 private HC token-width candidate prepared
 
 The existing P05 priced 64x64/BK128/one-buffer candidate is implemented through

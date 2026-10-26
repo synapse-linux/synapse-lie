@@ -82,3 +82,28 @@ PP2048/TG128 corpus walks. Original precision/task quality, serving/concurrency
 and the 2300 PP / 37 AR targets remain open.
 
 [Preparation receipt, exact hashes and remaining gates](../../../../../development/validation/qwen-hc-down-wide-token-preparation-2026-10-26.json).
+
+## R405 component method, not yet frozen or admitted
+
+The two fixtures now have the existing post-main loaded-code observer linked
+around their unchanged main functions. All three complete numerical images
+match R404. The planned synthetic window compares the candidate against the
+native operator first, then against the matched BK128 intermediate. Each
+fixture retains all full F32/F16 arrays, actual graph arguments and modules,
+two warmups and twelve balanced timing pairs across three operand banks.
+
+The CPU method passes 51 rejecting controls, the eleven-file stage roundtrip,
+two masked build identities and actual nonzero-child-exit preservation.
+Eighteen ownership helpers and the whole retirement/finally block are unchanged
+from the prior qualified component keeper. Image-reader reports in these CPU
+tests are explicitly synthetic; they do not establish GPU loading or launch.
+Capture linking peaks at77.625C and the final method check at50.125C under98C.
+
+The proposed bound is2400seconds, with each fixture at most900seconds and
+remote CPU100C. Fresh boot/registry/KFD/model-stat/storage/RAM/thermal gates,
+strong closure, external scans and CPU replay remain required. The five-FD
+waiver remains explicit; no acquisition or release of waived locks is claimed.
+R403 is still the sole GPU window. Its complete release and a fresh lookup
+must precede freezing R405; no new GPU work or raw-array result exists yet.
+
+[Method receipt and captured binary identities](../../../../../development/validation/qwen-hc-down-tokens-method-2026-10-26.json).

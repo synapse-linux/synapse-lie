@@ -58,6 +58,10 @@ tests, including ASan/UBSan/LSan, and two masked preflights pass;
 VGPR143 versus138, LDS34816 versus50688,
 zero spills. Actual GPU numerics, launch selection and operator timing remain
 pending. No normal dispatch changes; requested bytes are not measured DRAM.
+The [R405 component method](docs/development/validation/qwen-hc-down-tokens-method-2026-10-26.json)
+now prepares both reference comparisons, with unchanged numerical images,
+post-measurement loaded-module capture and 51 CPU rejection checks. It is
+not frozen or admitted: R403 closure and fresh live checks remain prerequisites.
 The [R400 current indexer preparation](docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json)
 now links the retained carry kernel into the current bench/server composition.
 Eight CPU tests, including four sanitizer checks, and complete native-image /

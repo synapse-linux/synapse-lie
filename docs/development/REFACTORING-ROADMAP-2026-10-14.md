@@ -904,6 +904,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       retained; corrected resume0, CPUpeak93.125C. Normal dispatch and active
       R403 frozen inputs unchanged.
       [Preparation](validation/qwen-hc-down-wide-token-preparation-2026-10-26.json).
+    - [x] R405 two-reference CPU method: unchanged numerical images with
+      post-main module observation; eleven staged files/two masked identities,
+      51 rejecting controls, actual nonzero-child-exit preservation, eighteen
+      unchanged ownership helpers and exact retirement/finally block. No GPU
+      work or frozen plan; wait for verified R403 closure and fresh live gates.
+      [Method](validation/qwen-hc-down-tokens-method-2026-10-26.json).
     - [ ] R404 GPU full-array/FP64/tail/changed-input graph and module/ABI
       qualification, then complete-operator timings versus both native and
       matched BK128 controls. Only a qualified improvement advances to shared
