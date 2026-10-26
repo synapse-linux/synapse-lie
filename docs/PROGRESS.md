@@ -1,4 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R418 prepares four-query indexer reuse without changing the selected path
+
+The private P07 candidate reuses one loaded key across four adjacent queries
+instead of two. A single generated arithmetic body preserves the original
+F32 expressions, causal bounds and native rank/mark. The rebuilt two-query
+control matches the selected R406 function bytes and ABI/resource metadata
+exactly. The four-query function keeps 164 VGPR and zero scratch/LDS; it
+uses two more SGPR and a larger instruction body. Static counts are not a
+dynamic bandwidth, occupancy or speed measurement.
+
+The fixture links the exact native and selected two-query objects plus the
+private four-query object. Complete embedded-image checks and five CPU tests
+pass, including ASan/UBSan/LeakSanitizer. Independent interval/ownership
+checks cover 18,414 additional four-query cases and reject four deliberately
+wrong rules. Local work is GPU-masked; peak CPU temperature is 91 C.
+All 94 frozen R416 source pins remain unchanged.
+
+The prepared GPU method retains 26 numerical cases, 41 full operand records,
+causal/tail/empty/tie cases, three changed-input graph replays and the unchanged
+independent F32/ranking oracle. Complete score+mark timings cover
+8K/32K/128K/256K with both controls, balanced orders and 1008 full-array
+comparisons. GPU numerical parity and performance have not been measured.
+No model or production selector is changed and no new GPU scope is admitted.
+
+R416 remains active: ten of its twelve commands have completed with exit0;
+the remaining ABBA arms, full review and closure are pending. R406 stays
+selected, MTP stays paused, and P07/2300 PP/37 ordinary AR remain open.
+[Preparation, actual ISA resources and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-PREPARATION.md).
+[Source, image and CPU-check receipt](development/validation/qwen-indexer-query-reuse4-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R417 attributes selected R406 costs across the context curve
 
 CPU-only analysis reuses the three closed R407 candidate traces from the

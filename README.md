@@ -52,9 +52,14 @@ separates all 243,189 dispatches and 140 prefill chunks. In the final chunk,
 indexer score+mark grows from 113.106 ms at 128K to 232.948 ms at 256K,
 accounting for 96.575% of that profile's kernel-time increase; attention WMMA
 stays near 232–233 ms. This is attribution, not a new throughput result.
-The next P07 hypothesis is wider adjacent-query key reuse with the same F32
-arithmetic and exact selection. No new precision reduction, default change
-or GPU admission follows from this CPU analysis.
+The [R418 private four-query preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-PREPARATION.md)
+now implements that P07 hypothesis with the same F32 expressions and exact
+native selection. Its rebuilt two-query control is byte-identical to R406;
+the four-query function retains 164 VGPR and zero scratch. Five CPU checks,
+including ASan/UBSan/LeakSanitizer, and independent ownership checks pass.
+The three-arm fixture is ready; GPU numerical parity, full score+mark timing
+and model delivery remain pending. No new precision reduction, selected
+default change or GPU admission follows from preparation.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.

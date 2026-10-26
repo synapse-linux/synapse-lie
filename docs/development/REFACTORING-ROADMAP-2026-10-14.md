@@ -1520,12 +1520,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         budgets remain separate from unmeasured physical traffic. All 94
         active R416 source pins are preserved; no selected route changes.
         [Attribution and limitations](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-CONTEXT-COSTS.md).
-      - [ ] Within P07, qualify wider adjacent-query key reuse against both
-        native score and the selected two-query scorer. Preserve the ordered
-        F32 operations, causal/tail rules and native rank/mark. Check actual
-        ISA/resources, complete score/mask arrays, ties and changed-input
-        graphs, then complete score+mark and model timings. No candidate or
-        speed benefit is yet established; do not modify the running R416 pins.
+      - [x] R418 prepares a private four-query scorer with one shared arithmetic
+        body, unchanged F32 expressions and native rank/mark. The rebuilt
+        two-query control matches selected R406 function bytes and metadata
+        exactly. Actual four-query code retains 164 VGPR and zero scratch;
+        larger code and two extra SGPR remain explicit risks. Five CPU checks
+        including ASan/UBSan/LeakSanitizer, exact embedded images and 18,414
+        independent ownership cases pass. The three-arm fixture is built;
+        all 94 live R416 source pins and the selected path remain unchanged.
+        [Private preparation and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-PREPARATION.md).
+      - [ ] Within P07, qualify this wider reuse on GPU against both native
+        score and selected two-query scoring: 26 cases, full score/mask arrays,
+        causal/tail/empty/tie rules, changed-input graphs, actual loaded images
+        and complete score+mark timings at8K/32K/128K/256K. Model integration,
+        actual dispatch and matched corpus-walk qualification follow only if
+        warranted. No GPU numerical or performance result is established.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
