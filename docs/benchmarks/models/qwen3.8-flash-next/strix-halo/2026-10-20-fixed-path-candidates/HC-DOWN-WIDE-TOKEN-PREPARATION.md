@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC down wider token tile: R404 CPU preparation
 
+Subsequent [R405 GPU qualification](HC-DOWN-WIDE-TOKEN.md) is complete: exact
+arrays and graph/module gates pass, but native latency regresses48.995% and
+matched latency21.210%, with no improving pair. The instance stays private
+and unselected. The preparation record below retains its original scope.
+
 The next private P05 candidate implements the already priced 64-feature,
 64-token tile with BK128 and one LDS buffer. Eight wave32 groups retain the
 original F16 operands, two ordered K16/F32 accumulation chains, F32 rounding

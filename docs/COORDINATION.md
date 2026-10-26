@@ -1,3 +1,22 @@
+## 2026-10-26 — R405 synthetic HC comparison closed and externally verified
+
+Run `lie-q2-hc-down-tokens-20261026-r405`, plan
+`e6640a5718b9160287109a81298e7b50c2d7a2b3a08a7ee03a0948e99b2898b9`,
+admitted12:03:14.289289UTC, supervisor103647/start41736072. Two masked
+preflights, both fixtures, frozen review and driver exit0. Strong
+`97986a1fda078eb245dafeb92cabb8dbd2e3f35854918dcf914246d6019a9f79`;
+release `1de8137dce30ec667e6f927f4ef58c1ec42e0e94f45098fbf3e603c03bdfe990`
+at12:03:42.708043UTC. All48 hashes verify, including the two retained remote
+raw arrays in an identical GPU-masked CPU replay. Independent two-scan
+owned-retirement/KFD/ports/model/registry checks pass. First SSH metadata
+transfer timeout is retained; successful transport resume ran no GPU work.
+
+Numerics pass, but both complete-operator references regress; native stays
+selected. No remaining owned work/reservation/future grant. Leases=[] with
+the standing owner waiver; no waived-lock acquisition/release claim. Any
+new GPU scope requires its own frozen plan and fresh live gates.
+[Full result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-WIDE-TOKEN.md).
+
 ## 2026-10-26 — R403 closed; R405 component scope frozen
 
 R403 is independently closed: strong

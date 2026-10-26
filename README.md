@@ -56,14 +56,20 @@ tile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path
 is now privately compiled with native and matched BK128 controls. Six CPU
 tests, including ASan/UBSan/LSan, and two masked preflights pass;
 VGPR143 versus138, LDS34816 versus50688,
-zero spills. Actual GPU numerics, launch selection and operator timing remain
-pending. No normal dispatch changes; requested bytes are not measured DRAM.
+zero spills. Its [R405 GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-WIDE-TOKEN.md)
+is numerically exact to both controls but slower in every measured pair:
+native0.745159 to1.110249ms (+48.995% latency), matched0.927191 to1.123847ms
+(+21.210%). Both order strata regress. Keep native; this instance does not
+advance to model integration. Requested bytes are not measured DRAM.
 The [R405 component method](docs/development/validation/qwen-hc-down-tokens-method-2026-10-26.json)
 prepares both reference comparisons, with unchanged numerical images,
 post-measurement loaded-module capture and 51 CPU rejection checks. Its
 [bounded GPU scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-TOKENS-COMPONENT-PLAN.md)
-is now frozen against the independently verified R403 release. Runtime gates
-still precede staging; preparation is not numerical or speed evidence.
+was executed after the independently verified R403 release. Both fixtures,
+frozen review and independent full-array CPU replay pass; all48 hashes verify
+(46 local artifacts, two remotely retained arrays), as do two external scans.
+The first metadata transfer timed out before any bytes and was resumed without
+repeating GPU work. No normal dispatch change or HC model-speed claim follows.
 The [R400 current indexer preparation](docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json)
 now links the retained carry kernel into the current bench/server composition.
 Eight CPU tests, including four sanitizer checks, and complete native-image /

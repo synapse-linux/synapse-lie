@@ -1,4 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R405 HC wider token tile is exact but slower
+
+The two frozen synthetic fixtures and independent review exit0, followed by
+an identical full-array CPU replay. Per reference,120 full-array pairs are
+bitwise exact;216 FP64 witnesses,168 timed arrays,36 invalid controls and
+three changed-input graphs pass. All actual whole modules and graph ABIs
+match the pinned R404 objects. Original F16 inputs/F32 chains and rounding
+are unchanged; no original-F32/model-quality claim.
+
+Native64x32/BK256 costs0.745159ms/call versus candidate64x64/BK128 at1.110249
+(+48.995%). Matched64x32/BK128 costs0.927191 versus1.123847 (+21.210%). Each
+comparison has0/12 improving measured pairs; both first-arm strata regress.
+All28 rounds including warmups are retained. The static one-third operand
+budget reduction does not establish reduced physical traffic or latency.
+Keep native and do not integrate this instance into the model. Larger P05
+remains open; the accepted R403 carry proceeds to automatic-delivery work.
+
+Admitted12:03:14.289289UTC, supervisor103647/start41736072; released
+12:03:42.708043UTC. Strong97986a1fda078eb245dafeb92cabb8dbd2e3f35854918dcf914246d6019a9f79,
+release1de8137dce30ec667e6f927f4ef58c1ec42e0e94f45098fbf3e603c03bdfe990.
+All48 hashes verify:46 local artifacts plus two remotely retained full-array
+archives, rehashed before and after CPU replay. Two independent external
+scans pass. First metadata SSH times out255 before bytes; wrapper1/empty
+archive retained. The unchanged collector resumes0 without GPU repetition.
+Leases=[]/owner waiver; no model inference, remote build/install/tuning,
+model mutation/hash/foreign cleanup or future grant.
+[Complete negative result and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-WIDE-TOKEN.md).
+
 ## 2026-10-26 — R403 carry curve passes; automatic delivery is next
 
 All12 commands and frozen review exit0. Collection verifies210 hashes; the

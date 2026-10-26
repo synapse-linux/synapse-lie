@@ -912,10 +912,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       boot/registry/KFD/model/resource checks, without a GPU result at freeze.
       [Method](validation/qwen-hc-down-tokens-method-2026-10-26.json).
       [Frozen scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-TOKENS-COMPONENT-PLAN.md).
-    - [ ] R404 GPU full-array/FP64/tail/changed-input graph and module/ABI
-      qualification, then complete-operator timings versus both native and
-      matched BK128 controls. Only a qualified improvement advances to shared
-      model delivery and PP2048/TG128 corpus walks; no model gain yet.
+    - [x] R405 GPU full-array/FP64/tail/changed-input graph and module/ABI
+      qualification: both references are exact; each checks120 full-array
+      pairs,216 FP64 witnesses,168 timed arrays and three changed-input graphs.
+      Complete-operator native0.745159 to1.110249ms (+48.995%), matched
+      0.927191 to1.123847ms (+21.210%);0/12 improving pairs in each comparison,
+      both order strata regress. Keep native; no model integration for this
+      instance. All48 hashes/frozen CPU replay/external closure pass. First
+      SSH metadata timeout is retained; only transport resumed. Broader P05
+      stays open; no model-throughput or hardware-ceiling claim.
+      [Every timing pair and exact scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-WIDE-TOKEN.md).
   - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):
     72exact full-array pairs,553392 FP64 witnesses,32timed checks and3graph
     replays pass. Complete chain2.217024->1.909842ms (-13.856%),6/6favorable;
