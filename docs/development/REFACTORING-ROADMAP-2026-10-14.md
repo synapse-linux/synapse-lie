@@ -955,8 +955,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         All20 hashes/external retirement pass; workload exit1 and passed=false
         remain preserved. No model/default change or HC speed claim.
         [Failure](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md).
-      - [ ] Correct private normalization-divisor propagation, re-audit all
-        native code and use a fresh bounded component window: complete
+      - [x] R410 private normalization-divisor correction: integer indexing
+        stays constant, normalization uses its original runtime argument.
+        Eleven native functions/metadata exact;2133 candidate packets,
+        VGPR103, LDS20992/zero scratch. Eight CPU/sanitizer checks pass;
+        initial LSan sandbox refusal retained and unchanged tests pass outside.
+        No model/default or GPU-performance change.
+        [Preparation](validation/qwen-hc-moe-runtime-norm-preparation-2026-10-26.json).
+      - [ ] Fresh bounded corrected component window: complete
         arrays/FP64, tails/in-place injection,34 invalid bindings, three
         changed-input graphs, matched timings and all slow/order samples.
       - [ ] If qualified positive, connect through the shared model owner and

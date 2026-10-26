@@ -1,4 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R410 preserves runtime normalization in the private HC candidate
+
+Integer indexing remains hidden2560, but the original runtime argument now
+supplies normalization. The shared numerical body is reused without storage,
+precision, reduction, barrier or model-selector changes. All eleven native
+functions and metadata remain exact. Candidate static packets2133/native2945,
+VGPR103/91, LDS20992/zero scratch; the folded reciprocal literal is absent.
+Eight CPU checks and masked identity pass. Initial sandbox CTest exit8 is
+retained: LSan refused ptrace; the same checks pass unsandboxed with leak
+detection enabled. No rebuild or assertion change was needed for that retry.
+CPU peak95C. GPU parity/performance remain pending; R406 remains selected.
+[Source and exact resources](development/validation/qwen-hc-moe-runtime-norm-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R409 normalization mismatch retained; selected R406 unchanged
 
 The fixed-width synthetic fixture exits1 at case0/rows16, normalization-scale

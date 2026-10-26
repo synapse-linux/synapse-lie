@@ -6,6 +6,12 @@
 #endif
   constexpr std::uint32_t kStreams = 4;
   constexpr std::uint32_t kMaxChunks = 10;  // 4 x 2560 / 4 / kThreads
+#if defined(LIE_HC_MOE_RUNTIME_NORM_WIDTH)
+  // A constant index width must not fold the native normalization reciprocal.
+  const std::uint32_t norm_hidden = LIE_HC_MOE_RUNTIME_NORM_WIDTH;
+#else
+  const std::uint32_t norm_hidden = hidden;
+#endif
   __shared__ float shared[kStreams][kThreads / 32];
   const std::uint32_t t = blockIdx.x;
   const std::size_t hc_dim = static_cast<std::size_t>(kStreams) * hidden;
@@ -133,7 +139,7 @@
     for (std::uint32_t q = 0; q < kThreads / 32; ++q) {
       total += shared[k][q];
     }
-    scale[k] = rsqrtf(total / static_cast<float>(hidden) + eps);
+    scale[k] = rsqrtf(total / static_cast<float>(norm_hidden) + eps);
   }
   if (threadIdx.x == 0) {
     *reinterpret_cast<float4*>(norm_scales + std::size_t(t) * 4) =
