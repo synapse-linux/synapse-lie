@@ -978,10 +978,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         separate square-sum rounding restored in both previously fused tails.
         No model selection or GPU-performance claim.
         [Preparation](validation/qwen-hc-moe-rounded-sums-preparation-2026-10-26.json).
-      - [ ] Freeze and execute the rounded-sum component against R411 release:
-        fresh live gates, unchanged complete
-        arrays/FP64, tails/in-place injection,34 invalid bindings, three
-        changed-input graphs, matched timings and all slow/order samples.
+      - [x] R414 frozen and executed against independently retired R411:
+        all96 complete arrays, FP64 diagnostics,32 timed-array checks,34 invalid
+        bindings, tails/in-place injection, three changed-input graphs and
+        exact loaded images pass. Native1.822466to1.736835ms (-4.699%),6/6
+        faster pairs, both order strata favorable. All28 hashes, unchanged
+        CPU replay and external closure pass. Accept model-delivery preparation;
+        component timing is not model PP/TG or original task-quality evidence.
+        [All samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS.md).
       - [ ] If qualified positive, connect through the shared model owner and
         verify no-override actual selection plus matched PP2048/TG128 guards.
   - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):

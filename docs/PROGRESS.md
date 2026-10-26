@@ -1,4 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R414 qualifies fixed-width HC with preserved rounding
+
+The R413 correction passes all96 complete parent-array pairs,32 timed-array
+checks,34 rejected bindings, three changed-input graph replays and FP64
+diagnostics. Both actual loaded functions match their pinned shared device
+image. The unchanged frozen reviewer replays identically on the complete
+retained arrays; all28 artifact hashes and two external closure scans pass.
+
+Complete-operator mean latency is1.822466ms native versus1.736835ms candidate,
+-4.699%. All six measured pairs improve. Native-first and candidate-first
+strata improve4.947% and4.449%; both warmups and all slow samples remain.
+This qualifies the component for shared model-delivery preparation without
+claiming a model PP/TG gain. The existing phase, shape and context guard and
+all fallback paths must be retained. R406 remains the selected model build.
+
+Workload, review, driver and independent collection exit0; owned workload is
+retired and released. Observed CPU/GPU peaks85.250/39.000C. No new precision
+reduction, model inference, remote build, deployment or MTP resumption.
+Original precision/task quality and2300PP/37AR remain open.
+[Every sample and delivery decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS.md).
+[Frozen component scope](development/validation/qwen-hc-moe-rounded-sums-component-plan-2026-10-26.json).
+
 ## 2026-10-26 — R411 failure localized; R413 rounding correction CPU-prepared
 
 R411 exits1 before timing at the same first scale mismatch as R409. Both

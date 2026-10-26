@@ -27,8 +27,13 @@ in two tail chunks. The failed GPU workload is strongly closed; all20 hashes
 and independent retirement checks pass. No timing result is claimed.
 The [R413 private correction](docs/development/validation/qwen-hc-moe-rounded-sums-preparation-2026-10-26.json)
 anchors those rounding boundaries. Eleven native functions remain identical;
-eight CPU/sanitizer checks and masked identity pass. Full GPU parity and
-component timing remain pending; the normal model selector is unchanged.
+eight CPU/sanitizer checks and masked identity pass. Its [R414 GPU qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS.md)
+now passes96 complete array pairs,32 timed-array checks, changed-input graphs,
+FP64 diagnostics and exact loaded images. Complete-operator latency improves
+1.822466to1.736835ms (-4.699%), all six pairs and both order strata favorable.
+All28 hashes, exact frozen CPU replay and external closure pass. Accept for
+shared model-delivery preparation; actual model launch and PP/TG remain pending.
+R406 remains the selected normal build.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.

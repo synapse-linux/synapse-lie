@@ -1,3 +1,20 @@
+## 2026-10-26 — R414 synthetic HC qualification closed and independently verified
+
+Run `lie-q2-hc-moe-rounded-sums-20261026-r414`, plan
+`644fe57d6d8b40d66201f84989906dd030ba6cef66022e82d205c10a76571485`,
+completes its masked identity, one bounded fixture and independent review
+with exit0. All28 hashes and exact frozen CPU replay verify. Strong
+`a662d754bfb44d30b93997df85a9c938f547c131ffa3cd0d93ba6740ffb1c97f`;
+release `67d902462a8f6d13d50628c287cde6d99bd9269bddf755c6faac37a7f4fc82a9`
+at16:03:30.369535UTC. Two independent external scans confirm owned identities/
+groups absent, KFD empty, unchanged boot/model-stat and exact release registry.
+No port-availability claim for the empty port scope; no remaining owned job.
+
+Leases=[]/owner-waived-five-fds; no waived-lock operation or future grant.
+No model inference, model hash/mutation, remote build/install/tuning or service
+change. Any new model window requires a new exact scope and fresh live gates.
+[Full result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ROUNDED-SUMS.md).
+
 ## 2026-10-26 — R411 failed fixture strongly retired; R413 remains CPU-only
 
 Run `lie-q2-hc-moe-runtime-norm-20261026-r411`, plan
