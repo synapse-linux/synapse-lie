@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R400 retained indexer rebuilt on the current composition
+
+Private float-carry OFF/ON now uses the R398 original-row reader and full-context
+IQ2 composition shared by bench and server. The existing C17 selector, binding,
+F32 query arithmetic, exactly widened F16 keys and original rank/mask kernel
+are preserved. No numerical algorithm, precision or normal-default change.
+Only executor/batch host objects and the retained carry object are rebuilt;
+all other original archive members and all 34 current GPU images are exact.
+The added carry body and full ABI/resources match the qualified R295 kernel.
+
+Eight CPU tests pass, including four ASan/UBSan/LSan runs with leak detection.
+Actual linked host calls reach the shared C17 selector and HIP entry in all
+three products. GPU-masked build-info checks pass. Local CPU peak is 87.875 C.
+Two local checker failures remain preserved: declaration insertion order and
+a stale historical whole-image hash. Exact removal recovers the complete
+current parent source; all four native function bodies/full metadata match
+the historical module, while runtime capture now binds the current whole image.
+Neither failure is relabeled as a GPU result or omitted from the receipt.
+
+R399 remains the sole admitted GPU window. Its normal-build acceptance must
+close before freezing the current carry comparison. P07 current model timing,
+actual native/carry launches, all-context output/AR guards and normal delivery
+remain open. MTP stays paused; no new throughput or quality claim is made.
+[Current preparation and exact remaining gates](development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R399 normal full-context delivery comparison frozen
 
 Normal R393 versus shared-normal R398, with no feature/context override.

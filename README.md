@@ -46,6 +46,12 @@ or default follows from that source audit. Original HC weights are F16; Q8
 SSM/attention stacks retain original code/scale rows. The four matrix families
 are priced from tensor shapes, not kernel names. A wider HC-down token tile
 remains an unbuilt hypothesis; requested bytes are not measured DRAM traffic.
+The [R400 current indexer preparation](docs/development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json)
+now links the retained carry kernel into the current bench/server composition.
+Eight CPU tests, including four sanitizer checks, and complete native-image /
+retained carry instruction checks pass. This prepares a private OFF/ON
+comparison after R399; it changes no normal default and supplies no new GPU
+performance or task-quality result.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

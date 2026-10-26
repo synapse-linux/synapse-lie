@@ -1336,10 +1336,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       variance or normal admission. The current R396duration-only intake
       confirms native scoring is still selected; carry remains private-only,
       not removed. ShortHC/Q8SSM dominate at2K; attention/indexer is27.80%
-      at256K (residualWMMA233.567ms, score160.714ms, mark80.735ms). Finish
-      the current R397IQ2curve, then requalify retained carry delivery on the
-      current reader; no new default or causal throughput claim.
+      at256K (residualWMMA233.567ms, score160.714ms, mark80.735ms). R397 has
+      completed; R399 now checks normal IQ2 delivery before the current carry
+      comparison. No new carry default or causal throughput claim.
       [Current stage intake](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-LATE-STAGE-INTAKE.md). [Complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-CARRY-MODEL256K.md).
+      - [x] R400 rebuilds retained carry on the current original-row/full-context
+        IQ2 composition. Eight CPU tests (four sanitizer), exact parent-source
+        reversal, all 34 original GPU images, exact qualified carry body/full
+        metadata and shared bench/server host calls pass. Fresh current native
+        whole-image binding replaces the stale historical capture reference;
+        both local checker failures are retained.
+        [Preparation receipt](validation/qwen-indexer-carry-current-preparation-2026-10-26.json).
+      - [ ] After R399 closes, complete a matched current-build carry comparison
+        through 256K with actual selected images, full output/AR guards and all
+        PP2048/TG128 samples; then decide normal delivery. Historical R299
+        timings are not reassigned to R400. This remains the same P07 item.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

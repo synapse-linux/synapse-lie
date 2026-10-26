@@ -1,3 +1,15 @@
+## 2026-10-26 — R400 local preparation while R399 runs
+
+The retained indexer carry build and CPU/static checks are local and GPU-masked.
+R400 has no remote stage, model process, admission, reservation or future grant.
+R399 was admitted at 07:48:03.222127 UTC, supervisor PID99786/start40195342,
+under the frozen plan below. Its live observer confirms that exact identity;
+no second window is launched during its scope. New carry qualification must
+bind R399's completed review, strong/release and independent external checks.
+The standing policy remains `leases=[]`, `lease_policy=owner-waived-five-fds`;
+no waived-lock acquisition or release is claimed.
+[Local preparation](development/validation/qwen-indexer-carry-current-preparation-2026-10-26.json).
+
 ## 2026-10-26 — R399 frozen normal delivery scope, not admission
 
 Run `lie-q2-iq2-feature-context-normal256k-20261026-r399`, plan `2d43259c4cbc50b48e37a0edde380853e6aeb743efad532b245b3e0caf5a4ffd`.
