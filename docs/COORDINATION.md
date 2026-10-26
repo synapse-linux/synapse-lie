@@ -1,3 +1,16 @@
+## 2026-10-26 — R396 full256K late-only scope frozen, not admitted
+
+Run `lie-q2-iq2-feature-context256k-20261026-r396`, plan
+`fd95431d1c658dc71be2946821e0512d9832e369c918cd3ad8b55ec6cb348a3b`, against actualR394strong/release.
+One saved binary/sole late selector0/1; six diagnostics and two fullwarm/fourABBA
+full256Kwalks. Bounds13000s/1500s walks/900s longprofile/300s shortprofile,CPU100C.
+Fresh boot/registry/KFD/model-stat/storage/RAM/thermal gates, owned strong
+retirement/release, exactCPUreplay and independent external scans required.
+Leases=[]/owner-waived-five-fds; no waived-lock acquisition/holding/release/
+reacquisition claim. No remote build/install/tuning/cleanup/model mutation/hash/
+copy/MTPresumption/HTTP/futuregrant. Method checks are CPU-only; noGPUadmission.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-PLAN.md).
+
 ## 2026-10-26 — R395 late-context preparation is local only
 
 Private same-binary source/build preparation preserves normal automatic2K..8K

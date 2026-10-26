@@ -647,6 +647,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             stays nonzero on both baselines, new helper clean. No GPU run,
             normal default or new precision change.
             [Prepared private comparison](validation/qwen-iq2-feature-context-preparation-2026-10-26.json).
+          - [x] R396 exact full256Kmethod frozen: same executable, early
+            producer retained both arms, only late selector differs.12fresh
+            processes/774frontiers, 138CPUrefusals, archive roundtrip and
+            protected21owner functions checked. No model result yet.
+            [Frozen protocol](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-PLAN.md).
           - [ ] Fresh same-binary OFF/ON full2K..256K curve with ordinary
             PP2048/TG128, actual late dispatch, complete output/control guards,
             retained raw cells and independent closure; decide eligibility.

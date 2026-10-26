@@ -1,4 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R396 same-binary late-only full256K method frozen
+
+One exact private executable compares only extension above8K; accepted early
+producer stays in both arms. Two complete256Kwarmups/four complete256KABBAwalks
+and six paired2K/16K/256Kdiagnostics freeze12processes/774frontiers. All128cells,
+full outputs, actual per-chunk counts/images and signed attribution remain
+mandatory. 138CPUrefusals/archive roundtrip/21owner-function invariants
+pass, CPUpeak95.250C. No new model result, normal default, precision reduction
+or GPU admission here. Original precision/2300PP/37AR stay open; MTPpaused.
+[Exact protocol and hash](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-PLAN.md).
+
 ## 2026-10-26 — R395 private late-context selector prepared, no numerical change
 
 The next existing P02 curve can isolate only admission after8K: both same-binary
