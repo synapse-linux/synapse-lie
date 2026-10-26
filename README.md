@@ -97,6 +97,9 @@ selector change is claimed, and the running R421 comparison is unchanged.
 The [R423 integer-counter preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-PREPARATION.md)
 provides a private C17/HIP primitive for the missing overlap evidence. Both
 CPU/sanitizer modes pass; GPU qualification and a model hook remain pending.
+The [R424 full-counter fixture preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-QUALIFIER-PREPARATION.md)
+adds a compiled complete-array/graph fixture and an independent bitset oracle.
+CPU rejecting checks pass; actual GPU execution and model overlap remain open.
 
 The prior R393 [normal-default comparison through16K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE-NORMAL16K.md)
 confirms automatic BN128 ordinary prefill at2K..8K, with native fallback beyond8K.

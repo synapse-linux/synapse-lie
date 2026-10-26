@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — R424 compiles the complete counter fixture and independent archive oracle
+
+The private qualifier links the exact R423 counter object/image. Its source
+declares 35 full-array records across short/tail/full2048-row8K/32K/256K
+cases and three changed-input replays of one graph. Compiled checks cover
+the graph function, all three arguments including the by-value C17 plan,
+geometry/dependencies, guards, complete masks/counts and loaded HSA image.
+These are prepared checks, not executed GPU evidence. Resource closure
+errors change exit status; no attention/default or model linkage is added.
+
+The independent Python reader uses whole-row big-integer bitsets rather
+than the GPU word/lane loop or saved CPU answers. Three CPU toy records
+agree with a separate bit oracle; 25 altered-shape/input/answer/guard/
+truncation/inventory controls reject. One focused CTest, the standalone
+oracle check and masked build-info pass. Local CPU peaks at88.25 C below98 C.
+All R423 sources and frozen R421 sources remain exact.
+
+The independent run reviewer for actual exit/graph/module/archive evidence
+still needs freezing and rejecting controls. Full device counts/graphs,
+loaded-image capture, independent replay, the original-model diagnostic
+hook and actual model overlap remain pending. No GPU work, performance
+measurement, new attention implementation or future grant. Any diagnostic
+window follows R421 closure and its delivery decision.
+[Compiled fixture, oracle and explicit open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-QUALIFIER-PREPARATION.md).
+
 ## 2026-10-26 — R423 prepares private integer counters for the missing mask-overlap evidence
 
 One C17 owner validates read-only masks and separate output counts, bounded

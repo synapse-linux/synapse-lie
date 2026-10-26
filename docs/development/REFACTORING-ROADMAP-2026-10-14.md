@@ -1593,6 +1593,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         - [ ] Qualify counters on GPU, connect an explicit original-model
           diagnostic hook and capture actual overlap after R421; no throughput
           numbers from synchronized diagnostics or unqualified model changes.
+          - [x] R424 compiles the35-record/full-mask/count/guard fixture and
+            three changed-input graph replays against the exact R423 image.
+            The independent whole-row-bitset reader passes three CPU toy
+            records/25 rejecting controls and known bitwise oracles. No GPU
+            counter/graph execution or actual model overlap is yet verified.
+            [Prepared fixture](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-UNION-QUALIFIER-PREPARATION.md).
+          - [ ] Freeze/reject-test the complete exit/graph/loaded-image/archive
+            run reviewer, qualify its actual GPU execution and unchanged CPU
+            replay, then connect and run the explicit original-model hook.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
