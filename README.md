@@ -52,6 +52,12 @@ Eight CPU tests, including four sanitizer checks, and complete native-image /
 retained carry instruction checks pass. This prepares a private OFF/ON
 comparison after R399; it changes no normal default and supplies no new GPU
 performance or task-quality result.
+The [R401 comparison method](docs/development/validation/qwen-indexer-carry-current256k-method-2026-10-26.json)
+passes 143 full-method refusals, 29 trace controls and publication checks against
+all 128 saved R397 rate cells. It compares the same current executable with
+carry OFF/ON, preserving full-context IQ2 and complete score plus mark costs.
+The initial local report-key failure is retained. R399 acceptance and a fresh
+predecessor lookup still precede plan freezing; no R401 GPU work has started.
 
 Historical R361/R362 qualification selects the [normal HC Q8 delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-REGISTER-EVEN-NORMAL8K.md).
 Automatic ordinary PP2048prefill on gfx1151retains the qualified2K..256Krange;

@@ -1347,6 +1347,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         whole-image binding replaces the stale historical capture reference;
         both local checker failures are retained.
         [Preparation receipt](validation/qwen-indexer-carry-current-preparation-2026-10-26.json).
+      - [x] R401 complete current-build comparison method prepared on CPU:
+        same executable OFF/ON, 143 scope/record refusals, 29 trace controls,
+        three hash-bound native profiles, complete score plus mark accounting,
+        14-file roundtrip and exact inherited owner paths. Publication matches
+        all 128 R397 cells/768 samples; the local copied rates-key failure is
+        retained. No frozen R401 plan, GPU execution or performance claim.
+        [Method receipt](validation/qwen-indexer-carry-current256k-method-2026-10-26.json).
       - [ ] After R399 closes, complete a matched current-build carry comparison
         through 256K with actual selected images, full output/AR guards and all
         PP2048/TG128 samples; then decide normal delivery. Historical R299

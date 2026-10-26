@@ -1,4 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-26 — Current indexer comparison method prepared on CPU
+
+R401 uses the retained R400 executable for both OFF/ON arms, preserving the
+current original-row reader and full-context IQ2 path. The protocol includes
+paired 8K/16K/256K launch traces, two full warmups and four full ABBA walks:
+PP2048/chunk2048/TG128, C1 AR, every 2048-token frontier through 256K. The
+original mask/rank stage is included in score plus mark attribution; unchanged
+work, ordinary AR, full output vectors and existing cache timing remain checked.
+
+The complete CPU method passes 143 refusals, the exact 14-file archive roundtrip
+and two masked executable preflights. Three hash-bound native traces and 29
+additional rejecting trace controls pass. All 21 owner helpers plus main/stage
+remain exact to R399. The report independently reproduces all 128 saved R397
+rate cells and all 768 samples; synthetic carry profiles cover 280 chunks and
+five malformed report cases are rejected. These are CPU method checks, not
+new GPU measurements. CPU peaks are 89.375 C and 85.5 C under the local 98 C bound.
+
+An initial local method run exited 1 because the copied aggregate dictionary
+was named `normal` while the carry method used `candidate`. The failed source,
+draft and actual exit are preserved; the corrected method exits 0. No frozen
+GPU plan or workload used the failed version.
+
+R399 remains the only admitted GPU window. Its completed review/replay and
+normal-delivery decision must precede a fresh predecessor lookup and R401
+freeze. Current carry throughput, normal delivery, original precision and
+task quality remain open. This advances the existing P07 item, not a new
+roadmap family. MTP remains paused.
+[Method and remaining work](development/validation/qwen-indexer-carry-current256k-method-2026-10-26.json).
+
 ## 2026-10-26 — R400 retained indexer rebuilt on the current composition
 
 Private float-carry OFF/ON now uses the R398 original-row reader and full-context
