@@ -1,4 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R428 original-model mask diagnostic frozen, not started
+
+Two matched original-model C1 corpus walks through256K are frozen: selected R420 then private R427 observer, TG1/chunk2048, unchanged snapshots/cache-off route. The complete CPU protocol fixture passes48 records/172,032 counts and256 frontiers;56 protocol refusals,16 fresh-state refusals and real child exit7 pass. Seventeen keeper helpers remain unchanged. Fresh read-only predecessor/registry/KFD/model/RAM/storage/thermal gates pass. No GPU execution or new PP/TG result is claimed; actual observation, hashes, independent replay and strong/release/external retirement remain required.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428-PLAN.md).
+
 ## 2026-10-26 — R427 private model-mask observer implemented and CPU/static qualified
 
 The C17 owner and host-only HIP bridge now connect the actual selected attention

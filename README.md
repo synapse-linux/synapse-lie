@@ -27,6 +27,9 @@ numerical GPU images remain exact; only the R426-qualified diagnostic counter
 is added to the private client. Actual original-model mask collection and loaded
 module qualification remain pending. This preparation changes no normal default
 and adds no performance claim.
+The separately frozen [R428 model diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428-PLAN.md)
+checks two matched C1 walks through256K, all48 real mask records and172,032
+counts. CPU method qualification passes; actual GPU observation remains pending.
 
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not

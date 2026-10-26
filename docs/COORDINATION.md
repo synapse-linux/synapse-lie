@@ -1,3 +1,8 @@
+## 2026-10-27 — R428 original-model mask diagnostic frozen, not admitted
+
+Plan4271c52b9f61ba41dbd215d75f97478819c444083bc36dba3a61ddefee107356 covers only the normal R420 and private observer walks through256K. Two1800s commands,600s review,4800s window, CPU100C; all live gates and owned closure remain mandatory. Latest predecessor is R426 strong3761de5f.../release0a53d3e5.... Owner waiver is leases=[]/owner-waived-five-fds, no waived-lock claim or future grant. No GPU job/stage is started at freeze.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428-PLAN.md).
+
 ## 2026-10-26 — R427 private model-mask observer, CPU preparation only
 
 The opt-in model-mask observer is implemented and linked to the selected R420

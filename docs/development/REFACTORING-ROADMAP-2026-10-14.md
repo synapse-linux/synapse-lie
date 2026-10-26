@@ -1642,6 +1642,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 launch relocations and PP2048 eager ownership are verified.
                 No actual model overlap or performance result is claimed.
                 [Private hook](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-PREPARATION.md).
+              - [x] R428 freezes the complete original-model run review and
+                two matched diagnostic walks through256K. CPU full-protocol
+                fixture48 records/172,032 counts/256 frontiers,56 rejecting
+                controls,16 live-state controls and child exit7 pass. No GPU
+                observation at freeze; actual run and release remain open.
+                [Scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428-PLAN.md).
               - [ ] Complete the run-level review and separately frozen
                 original-model diagnostic; qualify48 actual records/172,032
                 complete counts, loaded numerical/counter images and ordered
