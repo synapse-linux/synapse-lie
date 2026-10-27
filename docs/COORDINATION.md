@@ -1,4 +1,19 @@
-## 2026-10-27 — R463 single admitted original-model window active
+## 2026-10-27 — R463 original-model window closed/released and verified
+
+All12cases/runner0, no timeout,216collected hashes and exact unchanged CPU
+review pass. Strong2e2c4d1ba0e39e1d5c6674f1fc362a1ea7b0db8d44a3a3c53d2a381619783032;
+released2026-10-27T15:43:12.396884+00:00,
+releaseSHA d32b1fb25800570a301214420df2768ee418f31cc0019b99766ae1e8ad0c8608.
+Two external scans verify all owned PID/start/groups absent and emptyKFD;
+boot/model metadata and exact release registry tail match. No ports were
+configured in this CLI-only scope. Standing leases=[]/owner-waived-five-fds:
+no waived lock was acquired, held or released. Main69110/collection17796/
+replay61444/attribution40216 and publication are terminal0; no owned GPU job,
+stage/waiter/reservation or future ownership grant remains. NormalR420/MTP
+unchanged; fresh concrete plans/live gates remain under standing user authority.
+[Result/decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-DECISION.md).
+
+## 2026-10-27 — Historical R463 admission observation
 
 Planf52c2eccb9b27367a59851bd34f7588e96c52fe1da246e0b45f9f532d3cc6bca,
 admitted2026-10-27T14:07:31.119546+00:00, supervisor122743/start51117821.

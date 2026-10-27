@@ -1176,6 +1176,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         with same-binary OFF/ON, retained physical IDs/cache/warmup/ABBA policy,
         actual loaded/launch/other-dispatch witnesses and ordinary-AR guards
         before changing the selected build. Native fallback remains required.
+        - [x] R463 actual full comparison,216hashes/exact frozen CPU replay/
+          external retirement and raw-source attribution18phase/342family/
+          4468kernel rows pass. All774frontiers/768output vectors retained.
+          PP+0.071110%, both pairs positive; benefit preserved. AR-0.036627%
+          with opposing pairs and a254Koutlier that explains only42.400454%
+          of net extra AR time. Parent delivery condition remains open for
+          this guard, not a minimum-gain threshold; R420/MTP policy unchanged.
+          [Result](validation/qwen-hc-fixed-surface-model256k-2026-10-27.json).
   - [x] P05 R458 selected ordinary-AR logical-byte ledger: seven Q8/F16
     groups bind actual calls/grids and unique full ELF metadata to original
     tensor descriptors. Their diagnostic kernel-time shares are

@@ -1,4 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R463 full256K HC comparison closed and published
+
+All12cases,774frontiers/768full output vectors,216hashes, unchanged frozen CPU
+review and two external retirement scans pass. Same-binary whole-curve PP
+1382.027048to1383.009810(+0.071110%), both pairs+0.104197/+0.038007%; retain
+the benefit without a minimum-gain veto. AR26.584351to26.574614(-0.036627%),
+pair signs+0.214003/-0.286548%; cause open.254Kadds191.492777ms of451.629074ms
+net extra AR; other127cells still add260.136297ms. No samples are removed.
+Raw-source reconciliation passes18phase/342family/4468kernel rows with zero
+unknown time/count and matches the earlier summaries. CPU/GPU peaks94.625/85C.
+Strong2e2c4d1ba0e39e1d5c6674f1fc362a1ea7b0db8d44a3a3c53d2a381619783032,
+released15:43:12UTC/d32b1fb25800570a301214420df2768ee418f31cc0019b99766ae1e8ad0c8608.
+Leases=[]/owner-waived-five-fds, none operated; no owned GPU work remains.
+Normal R420 remains selected pending AR-guard assessment, MTP paused; broad
+2300PP/37AR and original precision/task quality remain open.
+[Decision/full data](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-DECISION.md).
+
 ## 2026-10-27 — R464 original-Q8 synthetic payload/reference block complete
 
 Three complete Q8weight banks/F16 inputs cover256codes/eight signed scale

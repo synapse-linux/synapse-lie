@@ -85,6 +85,14 @@ Full256K throughput and ordinary-AR guards remain unqualified: R462 stopped
 at an unused-image capture requirement; R463 corrects only that scope.
 Normal R420 is unchanged.
 
+The [completed R463 comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-DECISION.md)
+now passes all12cases,216hashes, exact CPU replay and external retirement.
+Whole-curve PP improves0.071110%, with both paired gains positive; preserve it
+without a minimum-gain veto. AR changes-0.036627% with opposing pair signs;
+the complete signed timing ledger retains its254Koutlier and all other cells.
+The AR guard remains the normal-delivery condition; R420 stays selected,
+MTP paused. These are measured small changes, not the2300PP/37AR target.
+
 The [R460 HC calibration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md)
 now passes GPU execution, 31 hashes, exact CPU replay and external retirement.
 Warmed complete-operator latency decreases 1.809437%, 12/12 pairs favorable
