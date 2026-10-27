@@ -435,8 +435,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       launch-error propagation. All42 native bodies/full metadata exact;
       candidate104vs96VGPR,18560LDS/zero private/spill, WMMA/barriers unchanged.
       Initial sandbox LSan and unmatched-build failures retained, final driver0.
-    - [ ] Complete component fixture/reviewer with exact selected parent and
-      private module, full arrays/FP64/tails/graphs/all arguments/loaded storage.
+    - [x] R434 compiles the complete component fixture over exact selected
+      parent/private numerical objects and unchanged full fatbin. Independent
+      reader rejects76 bad CPU controls;55 keeper and16 fresh-state refusals,
+      staged masked identity and actual child exit7 pass. Eighteen owned-group
+      helpers stay exact. Graph gate checks all twelve actual arguments.
+      Seven-file bounded scope is frozen after fresh verified R431 release;
+      actual GPU numerical/operator result remains pending at this checkpoint.
+      [Exact scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434-PLAN.md).
     - [ ] Fresh frozen GPU numerical and balanced full-operator latency gates.
       Keep all samples; source-request savings are not a performance verdict.
     - [ ] If numerically accepted and faster, qualify original-model shared

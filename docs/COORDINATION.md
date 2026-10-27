@@ -1,3 +1,19 @@
+## 2026-10-27 — R434 Q2 raw-code reuse scope frozen, not admitted
+
+Plan22358f467af0aa33a8b836b4acac2c1a867e11a3d66f7d47d8eadcae009c2f1c
+binds one synthetic Q2-down fixture and complete review/closure. Seven pinned
+files,33 full arrays/1056 FP64 witnesses, actual graph functions/twelve arguments,
+full loaded images and16 complete-operator timing pairs. Fixture<=900s,
+review<=600s/whole<=1800s, CPU100C; leases=[]/owner-waived-five-fds, no waived-lock
+operation or future grant. Model assets remain stat-only protected, not read for
+inference/hash/conversion. No remote build/install/tuning/cleanup/service work.
+
+The actual R431 predecessor strong9a76e76a.../released2e5c2f4..., exact CPU replay
+and two external retirement scans verify. Fresh live boot/registry/KFD/model-stat/
+RAM/storage/thermal checks pass and repeat before stage. GPU execution is not
+claimed at freeze. Original R420 rates/default and MTP pause remain unchanged.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434-PLAN.md).
+
 ## 2026-10-27 — R431 actual START/FINE, full replay and release verified
 
 Plan3d34ca00a62a68d9e6139f19dd08bab8fbb97a9e1afe5884b462e3e9294e794b;

@@ -1,4 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R434 full Q2 component fixture/review and bounded scope frozen
+
+The captured fixture composes the exact selected R420 parent and R433 private
+temporal-reuse objects. Both full numerical code images/reached functions match
+their static audit, and capture wrapping preserves the complete fatbin. The
+compiled graph gate checks two actual functions,20-by657/block256 geometry and
+all twelve borrowed argument values. No numerical kernel is rebuilt here.
+
+The independent reader rejects76 deliberately wrong CPU records, including
+nonzero asymmetric encoded FP64 witnesses, full-output helpers, actual argument
+values, timing, tail descriptors and complete loaded storage. It cannot qualify
+execution from metadata alone. One CTest and staged masked preflight pass;55
+keeper/scope/archive and16 fresh-state refusals pass, preserving18 owned-process
+helpers and actual child exit7. Initial publication used an absent check-file
+name and failed before writing; the path was corrected without method edits.
+
+Plan22358f46... freezes seven exact files and one synthetic fixture<=900s,
+review<=600s/whole<=1800s, CPU100C, leases=[] under owner waiver. All33 full
+output pairs,1056 FP64 witnesses, three changed-input graphs, inputs/guards,
+actual images and16 balanced timing pairs are required. Full arrays remain
+hash-verified remotely with independent GPU-masked post-release CPU replay.
+Fresh verified R431 strong/release, registry, boot, KFD/model-stat and resource
+checks pass before freeze and repeat at admission. No GPU work is claimed yet;
+normal R420/model rates stay selected and MTP optimization remains paused.
+[Exact scope and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434-PLAN.md).
+
 ## 2026-10-27 — R433 larger-prefill Q2 raw-code temporal reuse implemented
 
 The private exact M2560/K640/BM128/BN48/BK2 body now retains the original32

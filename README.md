@@ -71,6 +71,14 @@ Actual GPU numerics, graphs, loaded-image identity and full operator timing are
 still unqualified. Source-byte reduction is not a performance gain; normal R420,
 model rates and MTP pause remain unchanged.
 
+The [R434 component plan](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434-PLAN.md)
+binds that exact native/private pair into a compiled full-output qualifier.
+The reader rejects76 deliberately bad CPU records; keeper55 and fresh-state16
+refusal controls pass. Actual graph checks include all twelve borrowed arguments
+and both complete loaded images. Fresh R431 closure/registry/KFD/boot/model-stat/
+RAM/storage/thermal checks pass; one bounded synthetic scope is frozen, without
+an actual GPU result at this checkpoint. Normal selection and model rates stay.
+
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not
 selected. All20 artifact hashes and independent retirement checks pass;

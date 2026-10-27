@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
+  message(FATAL_ERROR "Q2 raw-code reuse component qualification requires gfx1151")
+endif()
+project(lie_q2_code_reuse_qualification LANGUAGES C CXX HIP)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_STANDARD 20)
+set(CMAKE_HIP_STANDARD_REQUIRED ON)
+set(CMAKE_HIP_EXTENSIONS OFF)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+find_package(ZLIB REQUIRED)
+foreach(role IN ITEMS PARENT CANDIDATE)
+  if(NOT DEFINED LIE_${role}_OBJECT OR NOT IS_ABSOLUTE "${LIE_${role}_OBJECT}" OR
+     NOT EXISTS "${LIE_${role}_OBJECT}")
+    message(FATAL_ERROR "Pin actual selected/prepared numerical objects")
+  endif()
+  set_source_files_properties("${LIE_${role}_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+endforeach()
+set_source_files_properties(../q2-wave-gpu.cpp PROPERTIES LANGUAGE HIP
+  COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off;-include;array")
+add_executable(lie-q2-code-reuse-qualify ../q2-wave-gpu.cpp
+  "${LIE_PARENT_OBJECT}" "${LIE_CANDIDATE_OBJECT}" "${LIE_ROOT}/src/models/qwen_routed.c")
+target_compile_definitions(lie-q2-code-reuse-qualify PRIVATE
+  LIE_Q2_CANDIDATE_CODE_REUSE=1 LIE_QWEN_Q2_CODE_REUSE_DIAGNOSTIC=1 LIE_Q2_TIMING_CONDITIONED=1)
+target_include_directories(lie-q2-code-reuse-qualify PRIVATE "${LIE_ROOT}/include")
+target_link_libraries(lie-q2-code-reuse-qualify PRIVATE ZLIB::ZLIB)
+target_link_options(lie-q2-code-reuse-qualify PRIVATE -no-pie)
