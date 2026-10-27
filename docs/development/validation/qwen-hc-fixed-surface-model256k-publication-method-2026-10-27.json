@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_run": false,
+  "current_model_results_published": false,
+  "all128saved_R421_rate_cells_exact": true,
+  "all768warmup_and_measured_samples_retained": true,
+  "full_R455_equal_token_aggregate_exact": true,
+  "profile_chunks_exercised": 280,
+  "publication_refusals": 15,
+  "no_context_filter_or_fitted_cutoff": true,
+  "unprofiled_throughput_separate_from_cumulative_profiled_times": true,
+  "original_benchmark_and_frozen_review_changed": false,
+  "publication_method_sha256": "ec5af478d741e28cff5cca8cecdff30421a5ca4865452cfe5e97a1da398f3c45",
+  "aggregate_regression_sha256": "798412e4d5009be2677496de617b9f619281f6f3a34284e233edb0455a290b67",
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r463-hc-fixed-surface-model256k/publish-result.py": "4eedb930fac9afdc3ed14654a880503375797e8271734d0785e18daedb9b961e",
+    "evidence/q2-ar-prefill-recovery-20261019/r463-hc-fixed-surface-model256k/test-publication.py": "13fb49b2b6a610c89adca323f38f0d2e55173f25725bfeb057bf6b8435e493bc",
+    "evidence/q2-ar-prefill-recovery-20261019/r463-hc-fixed-surface-model256k/review.py": "cf8312641956d3f35d120f36e26adbc42159b54521f9077ea0dcd848358ea8a2",
+    "evidence/q2-ar-prefill-recovery-20261019/r463-hc-fixed-surface-model256k/profile-review.py": "701b68cc74f1a66e6d00c3f79858770ea1fed544631491b30e9d54786c172a27",
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/publish-result.py": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948"
+  },
+  "actual_CPU_exit_code": 0,
+  "MTP_optimization_paused": true,
+  "normal_default_changed": false,
+  "future_grant": false
+}

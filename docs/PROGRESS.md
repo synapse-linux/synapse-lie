@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R463 six diagnostic cases pass; complete publication prepared
+
+The same actual driver exec69110 remains live. All six OFF/ON8K/16K/256K
+profiles and independent case gates0; first control warmup observed112K.
+No final unprofiled throughput or completed-window qualification is inferred.
+Post-closure renderer passes all128saved R421 rate cells, all768samples,
+280synthetic HC chunk records and15refusals; retained full R455 equal-token
+PP/AR aggregates reproduce exactly. No context/sample filter, frozen source
+or benchmark change. Terminal0/full inventory/exact replay/external closure
+remain publication gates. R420 selected/MTP paused.
+[Publication method](development/validation/qwen-hc-fixed-surface-model256k-publication-method-2026-10-27.json).
+
 ## 2026-10-27 — R463 admitted; first four diagnostic cases exit0
 
 Planf52c2ecc admitted14:07:31UTC, supervisor122743/start51117821, masked

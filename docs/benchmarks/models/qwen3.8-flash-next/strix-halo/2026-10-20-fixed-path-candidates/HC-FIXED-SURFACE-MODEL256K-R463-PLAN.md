@@ -62,3 +62,20 @@ works without changing binaries or numerical kernels. Full256K profiles,
 process warmups and four unprofiled walks remain. Final collected hashes,
 full review, strong closure/release and external verification are pending.
 These are observed progress records, not completed-window performance evidence.
+
+## Post-closure publication preparation
+
+The renderer is prepared while the same bounded model window runs. It reuses
+unchanged rate arithmetic and verifies all128saved R421 rate cells and768
+warm/measured samples. The full equal-token R455 aggregate reproduces its
+published values exactly. Synthetic280HC profile-chunk records and15malformed
+publication controls pass, including signed closure, target/other geometry,
+required image roles, bad durations, omitted frontiers and wrong pair signs.
+No live inputs, frozen reviewer, numerical kernel or benchmark source changes.
+
+Publication remains blocked in code until actual terminal0, full strong/release,
+complete inventory, exact frozen CPU replay and external retirement all pass.
+All128cells, both pair signs, every raw sample and complete target/other/gap/
+overlap/span ledger will be published. No context filtering or minimum-gain
+threshold. These CPU checks add no original-model throughput evidence.
+[Publication method](../../../../../development/validation/qwen-hc-fixed-surface-model256k-publication-method-2026-10-27.json).

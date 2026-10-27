@@ -1155,6 +1155,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         19fresh-state refusals pass. Old unused-image expectation refused;
         no preload, new kernel or GPU admission. R462 failure preserved.
         [Method](validation/qwen-hc-fixed-surface-model256k-reached-images-method-2026-10-27.json).
+      - [x] R463 post-closure publication arithmetic/ledger preparation:
+        all128retained R421 rate cells/768samples,280synthetic HC profile
+        chunks/15refusals and exact prior full-curve equal-token aggregate
+        pass. No partial-window publication or context/sample filtering.
+        Actual six diagnostic cases now0; full unprofiled run still pending.
+        [Renderer](validation/qwen-hc-fixed-surface-model256k-publication-method-2026-10-27.json).
       - [ ] Qualify R461 on original full-model256K PP2048/TG128 C1 AR walks,
         with same-binary OFF/ON, retained physical IDs/cache/warmup/ABBA policy,
         actual loaded/launch/other-dispatch witnesses and ordinary-AR guards
