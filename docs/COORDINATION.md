@@ -1,3 +1,18 @@
+## 2026-10-27 — R485 Q8 component fully closed/released
+
+Run`lie-q8-local-owner-20261027-r485`,plan`d6aa3cb6d6d5d931fad2806d691759ccca53c9bcbdb06dd5cc455679fd01f229`,
+source commit`295baf88a135ee41d8bc1707e07d1050f5e65175`. One complete fixture/review/keeper0,
+26hashes and independent post-release full-array CPU replay0. Component is
+numerically qualified but slower in both shapes; no model/default/MTP change.
+Strong`dc9cf251a1da04763c3f8664737eb883773d5b122d4fb0c520672c898ed61979`,
+release`d9362398bd0374cfee5db26eae0fcb9072f9a843f0a34f482de64a312c858562`,at`2026-10-27T21:41:37.461812+00:00`.
+External two owned PID/start/group scans and KFD empty;boot/model metadata and
+registry release tail match. No ports configured or checked. Driver11834,
+collection24850,publication74406terminal0. CPU/GPU70.375/52C.
+Standing leases=[]/owner-waived-five-fds;no waived lock was operated.
+No owned GPU job,transfer,waiter/reservation or future grant remains.
+A subsequent concrete scope retains fresh live gates and automatic closure.
+
 ## 2026-10-27 — R483 normal delivery fully closed/released
 
 Plan09615edb4e645a5d92f2eca82b7bf5112861487552b0bddcb21dc9970a3d6cc9,

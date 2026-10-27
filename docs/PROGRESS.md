@@ -1,4 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R485 Q8 local product transport measured negative
+
+Actual complete GPU qualification passes:103full pairs,19encoded cases,
+76FP64 witnesses,168timed arrays,five graphs/42pointers/loaded97-function
+module. Exact independent CPU replay and26hashes pass. M16384 latency
+0.191875272→0.194048686ms(+1.132722%);M13312 0.156436143→0.158091864ms
+(+1.058401%). Both shapes regress in all12measured pairs and both orders,
+despite fewer static packets/VGPR/LDS. Candidate remains private/unselected;
+no model benchmark or unchanged retry. R482 normal build hashes unchanged,
+MTP paused. Driver/collection/replay/external0,strong/release verified,
+two owned scans/KFD empty,CPU/GPU70.375/52C;no owned GPU work remains.
+[All timings and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-LOCAL-OWNER-R485.md).
+
 ## 2026-10-27 — R484 Q8 local product transport prepared
 
 Private fixedK2560/two-wave Q8 retains wave0 products/scales in registers and

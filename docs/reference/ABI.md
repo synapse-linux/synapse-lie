@@ -4777,3 +4777,8 @@ the entry. Only peer products/scales use LDS; all values remain F32 and the
 consumer preserves native source order. Sticky launch-error/refusal behavior
 and the normal public ABI are unchanged. This is not a normal model selector
 or GPU/performance qualification.
+
+R485 subsequently qualifies that private entry on the GPU with complete
+arrays/FP64/graphs and loaded-image identity. Its measured latency regresses
+on both reached shapes; it remains outside normal model selection. See
+`docs/development/validation/qwen-q8-local-owner-component-2026-10-27.json`.
