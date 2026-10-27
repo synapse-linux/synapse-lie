@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R466 sustained-AR transport correction
 
+Later assessment: [R466](SUSTAINED-AR-PROFILE-R466.md) is now fully closed,
+hash-verified and exactly replayed. All512sustained steps retain AR dispatch,
+geometry and outputs; no repeated adverse profile signal appears. Preserve
+the R463PP benefit and advance prefill-only normal delivery. The old timings
+and uncertainty remain unchanged; normal R420 is selected until delivery is
+built/qualified, and no unprofiled AR speedup/non-inferiority is claimed.
+
 Same four8K/254K full-prefix TG128 diagnostics and exact same R461 binary,
 inputs, limits and review contracts as the [R465 scope](SUSTAINED-AR-PROFILE-R465-PLAN.md).
 No kernel, arithmetic, model format, parameter, cache, output or default changes.

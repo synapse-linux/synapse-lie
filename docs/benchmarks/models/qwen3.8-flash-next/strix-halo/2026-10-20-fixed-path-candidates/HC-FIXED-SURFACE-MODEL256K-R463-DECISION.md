@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R463 HC fixed caller: retain prefill gain, assess ordinary-AR guard
 
+Later assessment: [R466](SUSTAINED-AR-PROFILE-R466.md) is now fully closed,
+hash-verified and exactly replayed. All512sustained steps retain AR dispatch,
+geometry and outputs; no repeated adverse profile signal appears. Preserve
+the R463PP benefit and advance prefill-only normal delivery. The old timings
+and uncertainty remain unchanged; normal R420 is selected until delivery is
+built/qualified, and no unprofiled AR speedup/non-inferiority is claimed.
+
 R463 completes the original same-binary C1 AR corpus comparison through256K:
 PP2048/chunk2048/TG128, noMTP, RAM0/liveOFF/SSD0, capacity262273/YaRN2.
 Temporary prefix capture/restore remains outside suffix PP/TG and inside the

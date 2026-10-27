@@ -1204,11 +1204,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       cold profiles, with zero unknown time/count and exact interval closure;
       missing current closure refuses. Current R466 sustained results remain
       pending final collection/hash/replay/external verification.
-    - [ ] Actual four8K/254KTG128 diagnostic profiles, full collection/hash/
-      exact replay/external closure, then sustained stage ranking and HC AR
-      guard decision. Chronological-first/rest127 do not prove graph mode;
-      no samples or old negative timing are removed.
-      [Scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R465-PLAN.md).
+    - [x] R466 actual four8K/254KTG128 profiles:512observed steps/four full
+      output vectors/92hashes/exact CPU replay/external closure pass.20phase/
+      364family/3412kernel rows close with zero unknown time/count. Q8dense/
+      HC dominate8Kkernel time41.447/20.525%; between-step gaps peak3.4us.
+      No AR dispatch/geometry/output change or repeated adverse profile signal;
+      no unprofiled speedup/non-inferiority or historical-stall cause inferred.
+      R463PP benefit stays retained; advance prefill-only normal delivery.
+      [Result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466.md).
+    - [ ] Build/qualify prefill-only normal HC delivery with existing C17
+      shape/phase guards and native fallback before replacing R420. Preserve
+      R463's contrary AR samples; do not repeat an unchanged full256Kcurve
+      merely to explain one spike. Larger AR work prioritizes measured fixed
+      Q8/HC operand and weight delivery; original precision/targets stay open.
   - [x] P05 CPU logical-price intake for current HC/Q8 families: original
     stored formats/shapes and actual calls resolve HC down/up as F16, distinct
     from Q8 SSM/attention stacks. Retained R396 qualification remains failed;

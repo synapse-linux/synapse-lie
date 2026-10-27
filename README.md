@@ -97,8 +97,13 @@ The [R465 sustained-AR diagnostic](docs/benchmarks/models/qwen3.8-flash-next/str
 stopped before GPU admission at a14/15-file transport mismatch. Its failure
 and two clean external scans are retained. [R466](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466-PLAN.md)
 restores14files and passes a complete real-binary archive roundtrip,143CPU
-refusals/19fresh-state checks. Actual8K/254KTG128 profiles remain pending;
-the existing cold-step traces do not establish sustained cost or stall cause.
+refusals/19fresh-state checks. Its [actual completed result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466.md)
+now passes all512steps/four128-ID vectors/92hashes, exact CPU replay and
+external retirement. Q8dense/completeHC take41.447/20.525% of8Kkernel time;
+token-to-token gaps peak3.4us.20phase/364family/3412kernel rows close with
+zero unknown time/count. No AR speedup or historical-stall cause is inferred.
+Prefill-only HC normal delivery is recommended; R420 remains selected until
+that delivery is built/qualified. No new throughput or model quality claim.
 
 The [R460 HC calibration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md)
 now passes GPU execution, 31 hashes, exact CPU replay and external retirement.

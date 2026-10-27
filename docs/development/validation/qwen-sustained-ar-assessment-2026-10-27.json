@@ -1,0 +1,153 @@
+{
+  "schema": "synapse-lie.sustained-ar-assessment.v1",
+  "passed": true,
+  "plan_sha256": "4bede9cb09cb9da131f03db39f7a9a3b671fc0e30fb1ee53748fa9fd76d68165",
+  "source_commit": "029e073681d9461f894950e4c80c956a1c85caf8",
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 92,
+    "strong_sha256": "88216f1db0e9b595812219f94ede017bc75f9245ddfeb39d16610dc121974cc3",
+    "release_sha256": "2c0725f1739a6eeeb95e4ddc164044240fabdae6fd1d6d05fbdeca0800f7aa99",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "635cc9ff13c48977e0814dc355122639069c918d18f66f1524ec1134b1c4e0e1",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 27040747,
+      "archive_sha256": "36d04c4dc3ae8b1fd5bbf1870f85c46da9aebc6fae09f3fdf241d3ba515d9810",
+      "transfer_seconds": 81.60707263997756,
+      "extraction_seconds": 0.1583871760230977,
+      "verification_seconds": 15.26886387099512,
+      "frozen_workload_changed": false
+    }
+  },
+  "actual_profiled_steps": 512,
+  "full_native_output_vectors": 4,
+  "exact_saved_reviewer_reproduced": true,
+  "all_step_counts_and_geometry_match": true,
+  "kernel_family_attribution": {
+    "passed": true,
+    "plan_sha256": "4bede9cb09cb9da131f03db39f7a9a3b671fc0e30fb1ee53748fa9fd76d68165",
+    "strong_sha256": "88216f1db0e9b595812219f94ede017bc75f9245ddfeb39d16610dc121974cc3",
+    "phase_rows": 20,
+    "family_rows": 364,
+    "kernel_rows": 3412,
+    "all512_step_rows": 512,
+    "unknown_ns": 0,
+    "unknown_calls": 0,
+    "performance_assessed": false,
+    "historical_stall_cause_identified": false,
+    "graph_API_or_replay_route_proven": false,
+    "source_method_sha256": "590551f05470e8047bb900a2887f858bc39f2fbffc8af99e77239a8d05eb2335",
+    "reader_sha256": "9a05836127a479f77803175304270da6caeff14fdff9b626a6d6f04333eff7e6"
+  },
+  "summary": [
+    {
+      "depth": 8192,
+      "candidate": false,
+      "steps": 128,
+      "kernel_ms_per_step": 34.0229248359375,
+      "within_step_gap_ms_per_step": 3.164168453125,
+      "total_span_ms_per_step": 37.1898941484375,
+      "between_step_gap_total_us": 358.51,
+      "maximum_between_step_gap_us": 3.4,
+      "maximum_step_span_ms": 43.644129,
+      "chronological_first_span_ms": 43.644129,
+      "model_decode_ns": 4760220924,
+      "trace_intervals": {
+        "kernel_ns": 4354934379,
+        "union_ns": 4354934379,
+        "span_ns": 4760306451,
+        "gap_ns": 405372072,
+        "overlap_ns": 0
+      }
+    },
+    {
+      "depth": 8192,
+      "candidate": true,
+      "steps": 128,
+      "kernel_ms_per_step": 33.994443296875,
+      "within_step_gap_ms_per_step": 3.1647555,
+      "total_span_ms_per_step": 37.161776546875,
+      "between_step_gap_total_us": 329.952,
+      "maximum_between_step_gap_us": 3.2,
+      "maximum_step_span_ms": 43.673404,
+      "chronological_first_span_ms": 43.673404,
+      "model_decode_ns": 4756638533,
+      "trace_intervals": {
+        "kernel_ns": 4351288742,
+        "union_ns": 4351288742,
+        "span_ns": 4756707398,
+        "gap_ns": 405418656,
+        "overlap_ns": 0
+      }
+    },
+    {
+      "depth": 260096,
+      "candidate": false,
+      "steps": 128,
+      "kernel_ms_per_step": 37.181812859375,
+      "within_step_gap_ms_per_step": 3.5170304609375,
+      "total_span_ms_per_step": 40.701392109375,
+      "between_step_gap_total_us": 326.245,
+      "maximum_between_step_gap_us": 2.84,
+      "maximum_step_span_ms": 59.660797,
+      "chronological_first_span_ms": 58.384199,
+      "model_decode_ns": 5209807173,
+      "trace_intervals": {
+        "kernel_ns": 4759272046,
+        "union_ns": 4759272046,
+        "span_ns": 5209778190,
+        "gap_ns": 450506144,
+        "overlap_ns": 0
+      }
+    },
+    {
+      "depth": 260096,
+      "candidate": true,
+      "steps": 128,
+      "kernel_ms_per_step": 37.1381441328125,
+      "within_step_gap_ms_per_step": 3.5100992109375,
+      "total_span_ms_per_step": 40.6507846796875,
+      "between_step_gap_total_us": 325.291,
+      "maximum_between_step_gap_us": 2.88,
+      "maximum_step_span_ms": 59.713236,
+      "chronological_first_span_ms": 57.426384,
+      "model_decode_ns": 5203481276,
+      "trace_intervals": {
+        "kernel_ns": 4753682449,
+        "union_ns": 4753682449,
+        "span_ns": 5203300439,
+        "gap_ns": 449617990,
+        "overlap_ns": 0
+      }
+    }
+  ],
+  "ordinary_AR_dispatch_changed": false,
+  "unprofiled_AR_speedup_assessed": false,
+  "unprofiled_AR_noninferiority_proven": false,
+  "historical_254K_cause_identified": false,
+  "HC_prefill_gain_retained": true,
+  "HC_prefill_only_normal_delivery_recommended": true,
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "original_F32_fidelity_open": true,
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "CPU_peak_C": 96.375,
+  "GPU_peak_C": 85,
+  "source_reader_sha256": "9a05836127a479f77803175304270da6caeff14fdff9b626a6d6f04333eff7e6",
+  "publisher_sha256": "841b5f2a284abfd40f32e8379a5d6c7bcfcfbbac57492bee57f3a4d3e444f520",
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466.md",
+  "report_sha256": "afbc03a8ac90ec5ea93d442941555416033172c4b93c12e19b7650fa364bcf9c",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466-PHASES.csv": "0fe751d77e0f094779c30d242ef75919693949e5f41a95743412a5c1164abef0",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466-FAMILIES.csv": "0380eaddb87b5eaee729f746ba289726bc7fa634f51e9da8b2032c37fb5b95e6",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466-KERNELS.csv": "9f71594e5e820c40a8cb5c5f94ed6ce2c7c2ee7f5e416e2630a4d49aa18f40d0",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466-STEPS.csv": "a009bc69c3a7c88086518ac9703fd3698b8df2f852af18b4ccf2ca1b22aba827"
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false
+}

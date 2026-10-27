@@ -1,3 +1,17 @@
+## 2026-10-27 — R466 fully verified closed/released
+
+Plan4bede9cb09cb9da131f03db39f7a9a3b671fc0e30fb1ee53748fa9fd76d68165,
+all4case gates/remote review/driver0;92hashes/exact CPU replay/attribution0.
+Strong88216f1db0e9b595812219f94ede017bc75f9245ddfeb39d16610dc121974cc3,
+release2c0725f1739a6eeeb95e4ddc164044240fabdae6fd1d6d05fbdeca0800f7aa99
+at2026-10-27T16:54:51.620841UTC. Two external scans verify owned PID/start/
+groups absent, KFD empty, unchanged boot/model metadata and exact registry tail.
+No ports configured or checked in this CLI scope. Standing leases=[]/owner-
+waived-five-fds, none operated. Main90511/collection89427/replay90899/
+attribution75154/publication90710 are terminal0. No owned GPU/CPU transfer,
+waiter/reservation or future grant remains. R420/MTP unchanged; subsequent
+work retains fresh concrete scope/live gates under standing user authority.
+
 ## 2026-10-27 — R466 actual admission and two completed8K profiles
 
 Plan4bede9cb09cb9da131f03db39f7a9a3b671fc0e30fb1ee53748fa9fd76d68165,

@@ -1,4 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R466 sustained AR completed, replayed and attributed
+
+All4profiles/512observed steps/four full128-ID vectors/92hashes, unchanged
+exact CPU replay and two external retirement scans pass.20phase/364family/
+3412kernel-geometry rows and512step rows close, with zero unknown time/count.
+8Kcontrol per-step kernels34.022925ms, within-step gaps3.164168ms; largest
+between-step gap3.4us. Q8dense14.101556ms/41.447% and completeHC6.983315ms/
+20.525% dominate; vocabulary adds2.865911ms/8.423%.254Kvalues are published.
+No changed AR dispatch/geometry/output or repeated adverse profile signal;
+no unprofiled AR speedup/non-inferiority or historical200ms cause claim.
+Retain R463PP benefit and advance prefill-only normal delivery, preserving
+native fallbacks; no unchanged full256Krerun merely to explain one spike.
+Main0 in677.879s; collection/replay/attribution/publication0. CPU/GPU96.375/85C.
+Strong88216f1db0e9b595812219f94ede017bc75f9245ddfeb39d16610dc121974cc3;
+release2c0725f1739a6eeeb95e4ddc164044240fabdae6fd1d6d05fbdeca0800f7aa99
+at16:54:51.620841UTC. No ports configured/checked, waived locks unoperated,
+no owned GPU/CPU collection or future grant remains. R420 selected/MTP paused.
+[Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466.md).
+
 ## 2026-10-27 — R466 actual admission;8K sustained AR case gates pass
 
 Same driver90511, plan4bede9cb, admitted16:46:30UTC supervisor125008/start52058865.
