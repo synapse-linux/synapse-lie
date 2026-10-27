@@ -158,12 +158,35 @@ set_source_files_properties("${GUFO_SOURCE}/src/models/qwen38_flash_next/ngram.c
   TARGET_DIRECTORY gufo_qwen38_flash_next PROPERTIES
   COMPILE_DEFINITIONS "LIE_HIP_ARCHITECTURE=\"${LIE_HIP_ARCHITECTURE}\"")
 
+# Private whole-model comparison of the R479 attention caller. Normal builds
+# retain the original translation unit and have no environment override.
+option(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC
+  "Build the private qualified attention caller-surface comparison" OFF)
+if(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC AND
+   (NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+      LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC OR
+      LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC OR
+      LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC))
+  message(FATAL_ERROR "Attention fixed-entry comparison requires isolated optimized gfx1151")
+endif()
 # Owned numerical ports inherit the exact original target's HIP dialect, wave
 # size and arithmetic flags. They do not create a different precision profile.
 foreach(file IN LISTS LIE_QWEN_NUMERICAL_SOURCES)
+  if(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC AND
+      file STREQUAL "kernels/hip/qwen_flash/f16_projection.hip")
+    # This TU includes the original in full; never link duplicate native exports.
+    set(file "kernels/hip/qwen_flash/attention_fixed_surface.hip")
+  endif()
   target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/${file}")
   set_source_files_properties("${LIE_ROOT}/${file}" PROPERTIES LANGUAGE HIP)
 endforeach()
+if(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/attention_fixed_surface.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC=1")
+endif()
 set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/small.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next PROPERTIES
   COMPILE_DEFINITIONS "LIE_HC_CACHE_PACKED_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")

@@ -65,6 +65,13 @@ external retirement. At2048rows,the complete operator improves3.999534to
 the [decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479-DECISION.md)
 retains favorable shapes for shared-core model qualification with native
 fallbacks. No new model PP/TG or normal-default change is claimed.
+The [R480 shared attention model preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL-R480.md)
+now connects that exact2048-row choice to the real shared C17/executor path.
+Five focused CTests/sanitizers,240compiled enqueue cases and the actual CMake
+scope pass. The masked bench/server/captured family preserves all24qualified
+device functions/full metadata and35other images;the real linked host calls
+are verified. Private defaultOFF;actual model dispatch/PP/TG remains pending,
+normal R467 unchanged. No additional precision narrowing.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)

@@ -1,4 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R480 shared attention model caller and build prepared
+
+The R479 component now reaches the shared C17/Executor attention enqueue for
+ordinary2048-row prefill. One exact recipe restores the complete R467 parent;
+no session ABI, preparation, borrowed descriptor or sticky failure changes.
+Five focused CTests pass:2611C17 policy cases per normal/sanitized mode,
+240real-recipe enqueue cases, seven source scope refusals and ten actual CMake
+selection/refusal modes. ASan/UBSan/LSan pass with leaks enabled outside ptrace.
+Masked build links bench/server/captured to the same core/model archives;
+all6oldC17 functions,11native public host bodies,24complete device functions
+and full metadata match;35other images stay unchanged. Actual linked static
+call chain verified. CPU peaks86.625C tests/79.875C build;GPU unused.
+Private defaultOFF and normal R467 unchanged. Actual model dispatch/PP/TG,
+quality and HTTP qualification remain open;MTP stays paused. Next:canonical
+same-binary OFF/ON PP2048/chunk2048/TG128 C1 AR warmup/ABBA through8K,with
+separate loaded-image/geometry/timing attribution. No operator-to-model speed
+extrapolation. Local evidence under r480-attention-shared-model-preparation.
+[Preparation and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL-R480.md).
+
 ## 2026-10-27 — R479 full attention operator qualification and timings complete
 
 All7cases/14pairs/112arrays/14graphs pass exact native/private bits,full cache/

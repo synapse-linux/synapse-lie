@@ -102,6 +102,15 @@ endfunction()
 # Every replacement must occur its declared exact count (default one);
 # no fuzzy patching is permitted.
 function(lie_variant_files state_access kvc out_files out_changed)
+  if(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+    lie_qwen_q2_optimized_selection("${state_access}" attention_fixed_optimized)
+    if(NOT attention_fixed_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+        LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC OR
+        LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC OR
+        LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)
+      message(FATAL_ERROR "Attention fixed-entry comparison requires isolated optimized gfx1151")
+    endif()
+  endif()
   if(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC)
     lie_qwen_q2_optimized_selection("${state_access}" hc_fixed_optimized)
     if(NOT hc_fixed_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
@@ -339,6 +348,11 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # One shared caller serves normal delivery and the private comparisons;
       # target definitions and the C17 selector retain unsupported fallbacks.
       list(APPEND manifests qwen-indexer-pair-candidate-edits.json)
+      if(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+        # Reuse the complete existing ordinary-session semantic gate. The
+        # shared C17 selector admits only the qualified 2048-row caller.
+        list(APPEND manifests qwen-attention-fixed-surface-candidate-edits.json)
+      endif()
       # R323 accepts BN128 for ordinary PP2048 through256K. Both front ends
       # share this owner; the runtime target definition keeps other GPUs native.
       list(APPEND manifests qwen-iq2-direct-commit-candidate-edits.json)

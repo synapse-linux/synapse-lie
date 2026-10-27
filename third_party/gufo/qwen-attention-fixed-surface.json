@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected stacked Q8_0/F16 attention projection WMMA body; ggml/GSQHalo provenance retained by f16_projection.hip",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "candidate_file": "kernels/hip/qwen_flash/attention_fixed_surface.hip",
+  "shared_numerical_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "adaptation": "Propagate exact M13312/K2560 through the canonical body. Preserve native twelve arguments/160 bytes, dynamic rows/tails, all Q8 reconstruction and WMMA order, F32 Q/gate, F16 KV and original norm/RoPE. No new weight mirror or scratch.",
+  "qualified_probe": "tools/qualification/attention-fixed-shape-probe.hip",
+  "component_qualification": "docs/development/validation/qwen-attention-fixed-shape-full-2026-10-27.json",
+  "C17_eligibility": "lie_qwen_attention_fixed_surface_select; ordinary prefill, exact2048rows and native fused QKV admission",
+  "shared_model_recipe": "adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json",
+  "compiled_gate": "Default-OFF LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC, optimized gfx1151 only; normal/unsupported targets keep native TU",
+  "temporary_comparison_selector": "LIE_DIAG_ATTENTION_FIXED_SURFACE=1; absent/invalid/OFF keep native; no permanent user-facing flag",
+  "component_GPU_qualified": true,
+  "all24device_functions_and_metadata_exact_R479": true,
+  "private_model_selector_prepared": true,
+  "model_GPU_qualified": false,
+  "default_enabled": false,
+  "new_precision_narrowing": false,
+  "performance_claim": "R479 operator result only; model throughput is not yet measured for this integration"
+}

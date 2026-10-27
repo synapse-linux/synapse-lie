@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private R479 exact-2048 attention caller qualification in the shared executor; native other phases/shapes. No numerical algorithm or format change.",
+  "edits": [
+    {
+      "old": "      prepared = AttentionF16Gemm(\n          l.attn_qkv.data, static_cast<const __half*>(s_.x_half),\n          l.attn_q_norm.f32(), l.attn_k_norm.f32(), s_.q, s_.attn_gate,\n          s.k_cache, s.v_cache, n_tokens, pos, c.rope_theta, c.rms_eps, stream_,\n          s.rope);",
+      "new": "#if defined(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC) && LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC\n      static const bool attention_fixed_surface_enabled = lie_kernel_variant_enabled(\n          false, std::getenv(\"LIE_DIAG_ATTENTION_FIXED_SURFACE\"));\n      // This is the existing ordinary-session phase gate, independent of\n      // whether an indexer optimization is enabled. No native retry on failure.\n      if (attention_fixed_surface_enabled &&\n          lie_qwen_attention_fixed_surface_select(&fused_request, ordinary_indexer_prefill)) {\n        const lie_qwen_attention_projection_output output{\n            l.attn_q_norm.f32(), l.attn_k_norm.f32(), s_.q, s_.attn_gate,\n            s.k_cache, s.v_cache, pos, c.rope_theta, c.rms_eps, s.rope};\n        prepared = lie_hip_qwen_f16_attention_fixed_surface(\n            l.attn_qkv.data, s_.x_half, &output, n_tokens, stream_);\n      } else\n#endif\n      {\n      prepared = AttentionF16Gemm(\n          l.attn_qkv.data, static_cast<const __half*>(s_.x_half),\n          l.attn_q_norm.f32(), l.attn_k_norm.f32(), s_.q, s_.attn_gate,\n          s.k_cache, s.v_cache, n_tokens, pos, c.rope_theta, c.rms_eps, stream_,\n          s.rope);\n      }",
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    }
+  ]
+}

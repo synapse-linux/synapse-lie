@@ -22,6 +22,12 @@ typedef struct {
     bool projections_ready;
 } lie_qwen_fused_qkv_request;
 bool lie_qwen_attention_fused_qkv_select(const lie_qwen_fused_qkv_request *);
+/* Qualified caller-surface candidate for ordinary 2048-row prefill only.
+ * Reuses fused QKV admission; no device access or new precision policy.
+ * The shared executor supplies its existing ordinary-session gate (excluding
+ * MTP, speculation, steering, tracing and vision). Other shapes stay native. */
+bool lie_qwen_attention_fixed_surface_select(
+    const lie_qwen_fused_qkv_request *, bool ordinary_prefill);
 /* Host dispatch and sparse-mask bounds for the selected attention caller.
  * Sparse callers supply a nonzero compression ratio, as before. The function
  * does not inspect device state, allocate scratch or launch a kernel. */

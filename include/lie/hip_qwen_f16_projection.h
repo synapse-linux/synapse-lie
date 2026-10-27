@@ -30,6 +30,12 @@ bool lie_hip_qwen_unquantized_f16(const void *weights,const void *half_input,flo
     size_t rows,size_t m,size_t k,void *stream);
 bool lie_hip_qwen_f16_attention(const void *weights,const void *half_input,
     const lie_qwen_attention_projection_output *,uint32_t rows,void *stream);
+/* Same borrowed descriptor, enqueue-only status and numerical body. Private
+ * model comparison until qualified through the shared C17 caller selector.
+ * A rejected/failed accepted call is sticky: never retry the native launch. */
+bool lie_hip_qwen_f16_attention_fixed_surface(const void *weights,
+    const void *half_input,const lie_qwen_attention_projection_output *,
+    uint32_t rows,void *stream);
 /* MIX_Q8: Q8_0 weights + F16 xn. RAW/RAW_Q8: F16 weights + F32 xn.
  * Every form uses F16 low_rank. Half/Q8 mixed side outputs are optional except
  * RAW_Q8 requires mixed_q8. Inject partials require output only when weights

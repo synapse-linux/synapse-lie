@@ -288,3 +288,10 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   third_party/gufo/qwen-hc-down-half-only.json)
 
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_hc_half_only.c)
+
+# Exact attention caller comparison and borrowed enqueue contract are shared
+# by bench/server; the native numerical TU remains selected in normal builds.
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  kernels/hip/qwen_flash/attention_fixed_surface.hip
+  adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json
+  third_party/gufo/qwen-attention-fixed-surface.json)

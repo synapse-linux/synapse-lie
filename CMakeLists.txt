@@ -2016,6 +2016,20 @@ if(BUILD_TESTING)
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_down_chain_recipe.cmake)
   set_tests_properties(qwen-hc-down-chain-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_executable(test-qwen-attention-fixed-surface tests/test_qwen_attention_fixed_surface.c)
+  target_link_libraries(test-qwen-attention-fixed-surface PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-attention-fixed-surface-policy COMMAND test-qwen-attention-fixed-surface)
+  add_test(NAME qwen-attention-fixed-surface-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_fixed_surface_recipe.cmake)
+  set_tests_properties(qwen-attention-fixed-surface-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-attention-fixed-surface-build-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/attention-fixed-build-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_fixed_surface_build_contract.cmake)
+  set_tests_properties(qwen-attention-fixed-surface-build-contract PROPERTIES TIMEOUT 60
+    LABELS "host;source-contract;not-inference")
   add_test(NAME qwen-hc-fixed-surface-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_fixed_surface_recipe.cmake)
