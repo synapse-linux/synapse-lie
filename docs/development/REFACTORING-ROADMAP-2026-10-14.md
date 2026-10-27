@@ -1301,6 +1301,20 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         and correct strong/release/external scans. New external checker binds
         both label and SHA. Actual mismatch capture remains pending below.
         [Method](validation/qwen-attention-gate-diagnostic-method-2026-10-27.json).
+      - [x] R473 actual failed-pair capture/review: all native/private output
+        bits, guards and complete loaded image match for the first case.
+        Literal gate remains failed:754330gate differences/max1.49e-8 and
+        5462V differences, all at exact F16 midpoints.22hashes and correct
+        two-scan external retirement pass. No timing/model-quality acceptance.
+        [Diagnosis](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-GATE-DIAGNOSTIC-R473.md).
+      - [x] R474 isolated arithmetic probe locally built: original Q8 decode,
+        160K16 WMMA checkpoints and exact scalar-GPU-FMA control, with nine
+        rejecting CPU reader controls. R475 bounded method checks75scope and
+        17fresh-state defects, preserving20owner functions and six-file stage.
+      - [ ] Execute the isolated arithmetic discriminator, compare all saved
+        operands/intermediates with the literal reference and the R473 witness,
+        and resolve the incorrect/unproved raw-exactness assumption before
+        changing the full qualification contract. Preserve the original failure.
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,

@@ -1,4 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R473 complete failed-pair diagnosis; isolated arithmetic probe prepared
+
+Actual R473 driver/fixture exit1; all22hashes and independent external retirement
+pass. Saved first1024-row native/private arrays are bit-identical, all guards
+and complete loaded images pass. Against the independent literal reference,
+754330/6291456gate values differ,max1.4901161193847656e-8; the first1ULP witness
+does not bound cancellation/near-zero ULP errors. All5462V differences occur
+at exact F16 midpoints,none away. No timing/model result or gate relaxation.
+R474 locally builds a separate original-decode/WMMA-checkpoint/scalar-GPU-FMA
+diagnostic with nine rejecting CPU reader controls; R475 method checks75scope/
+transport/exit defects and17fresh-state defects, preserving20owner functions.
+Actual probe admission/arrays/replay remain pending. Selected R467 and paused
+MTP unchanged; current R473 is released, no owned GPU work remains.
+[Complete diagnosis and remaining discriminator](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-GATE-DIAGNOSTIC-R473.md).
+
 ## 2026-10-27 — R473 unchanged-gate diagnostic method ready
 
 Same seven-shape/two-input-epoch full qualifier, now using the R472 host-only

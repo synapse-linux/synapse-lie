@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "performance_assessed": false,
+  "numerical_qualification_claimed": false,
+  "qualifier": {
+    "path": "build/attention-arithmetic-r474/lie-attention-arithmetic-captured",
+    "sha256": "670b3811237774331c1ffe67b09f541fba0204e8f1832dfad12480b254319ecf"
+  },
+  "numerical_image_sha256": "820033c790113e6e070a8b1df4adfac4c7630a61ebbbe2fe4900521e494909c2",
+  "source_sha256": {
+    "tools/qualification/attention-wmma-arithmetic.hip": "f02b67a5b8bca0694cffaaf2378041f69ca66450e3ae7d7078602458b6a6f62b",
+    "tools/qualification/review-attention-wmma-arithmetic.py": "04f853e3b99821f7ee9bc8f0e4072c2cfbfd58ba7f2431b7ef6551712e6d10fc",
+    "tools/qualification/test-attention-wmma-arithmetic-review.py": "b39f05a1a6c2397e0ceea0b0ec5071bd7c51639c1d1a2a1058c58104f674928b",
+    "tools/qualification/attention-fixed-shape-data.h": "f768f34be95cf31d88f8c1676782e1986ead4a3d58b1130ec49115a09d48ceba",
+    "tools/qualification/attention-fixed-shape-binding.h": "6c4238f6b40cfca7636d3dfeeb045dae118b938a2503d87bdf7a208af94f1791",
+    "tools/qualification/hc-fixture-resources.hpp": "939f18bbe7f735e5915ec908bb5f46063bddbf6a68cefda98c36e9602f0173e4",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9"
+  },
+  "exact_audited_symbols": [
+    "_ZN12_GLOBAL__N_111ScalarChainEPK6__halfS2_Pf",
+    "_ZN12_GLOBAL__N_114OriginalDecodeEPKhP6__half",
+    "_ZN12_GLOBAL__N_19WmmaChainEPK6__halfS2_Pf"
+  ],
+  "build_info": {
+    "operator": "attention-wmma-arithmetic",
+    "target": "gfx1151",
+    "synthetic": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "kernels": 3,
+    "WMMA_checkpoints": 160
+  },
+  "reader_checks_sha256": "8dfb4c8978d3c0770f61753ae8197449432d0bbcc11f08523a8432cb6a0d3ad0",
+  "actual_GPU_arrays_checked": false
+}

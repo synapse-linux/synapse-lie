@@ -1,0 +1,1 @@
+{"operator":"attention-wmma-arithmetic","target":"gfx1151","synthetic":true,"GPU_used":false,"model_inference":false,"kernels":3,"WMMA_checkpoints":160}

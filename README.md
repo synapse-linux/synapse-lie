@@ -39,6 +39,12 @@ The [first actual attention attempt](docs/benchmarks/models/qwen3.8-flash-next/s
 fails its literal gate before timing. The failure is externally retired and
 preserved; the next host diagnostic saves all arrays and actual discordant bits
 without relaxing the gate. No acceleration or normal-default change follows.
+The [R473 saved-pair diagnosis](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-GATE-DIAGNOSTIC-R473.md)
+now verifies complete native/private bit parity and loaded images for the first
+case, with the literal assertion still failed. Small raw-gate differences and
+F16 midpoint differences also occur in the native arm. Their arithmetic cause
+remains open; an isolated decoding/WMMA/scalar-GPU probe is locally prepared.
+This is numerical diagnosis, with no new model rate or accepted quality bound.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)
