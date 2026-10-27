@@ -213,11 +213,11 @@
     "samples.csv": "e9f53453fe252143fcaad703854b8f9f15e2c7a1932e5785e7686dd4931cf52a",
     "timing-summary.json": "b3eca7f8b970c6b7f1f91a9e0e7039b71d6c6d430715f6f9fa964d46aa998c9b",
     "collect.py": "e6332b21cb8b7cbe3f830b6fd41d3e7f6490e6d133cee9ab43a6708c6b2bd802",
-    "publish-result.py": "5cbc9cecd17a763097a4c4ca8dc186b214dab626eaae8ded2d39a012ca69c817"
+    "publish-result.py": "37b41efdfd979132847ab8287e5a96f0e8231753f5ebe7ff0de87826cbb81f46"
   },
   "report_sha256": "1f21153f0682bb069b6967398c81ffef19cb06b2aec37acc7c2619507c75dc16",
-  "samples_sha256": "e9f53453fe252143fcaad703854b8f9f15e2c7a1932e5785e7686dd4931cf52a",
-  "times_sha256": "9df339b6044c25c17f300d8e33f6e585da8b88f3c7fa41303f276e9e5bf43296",
+  "samples_sha256": "175dc476cc6feeef9f9c80ba161590656d2a39b049a1ecb3a25ef40f9d667d24",
+  "times_sha256": "dbcdf289a1f98160a6f1c7104097eb36b0aaf340b6c9b4d5a46961453daa99c1",
   "decision": "Keep private/unselected: aggregate complete-chain latency+0.2866%,3/6favorable with opposite order strata; no admitted benefit.",
   "remaining": [
     "Broader P05 and current ordinary-AR Q8 specialization",
