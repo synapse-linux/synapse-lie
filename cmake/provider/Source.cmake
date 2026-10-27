@@ -348,11 +348,10 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # One shared caller serves normal delivery and the private comparisons;
       # target definitions and the C17 selector retain unsupported fallbacks.
       list(APPEND manifests qwen-indexer-pair-candidate-edits.json)
-      if(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC)
-        # Reuse the complete existing ordinary-session semantic gate. The
-        # shared C17 selector admits only the qualified 2048-row caller.
-        list(APPEND manifests qwen-attention-fixed-surface-candidate-edits.json)
-      endif()
+      # One shared normal/diagnostic enqueue and immutable session gate.
+      # Target definitions admit the R481-qualified ordinary2048-row caller;
+      # unsupported devices retain the unchanged native preprocessor branch.
+      list(APPEND manifests qwen-attention-fixed-surface-candidate-edits.json)
       # R323 accepts BN128 for ordinary PP2048 through256K. Both front ends
       # share this owner; the runtime target definition keeps other GPUs native.
       list(APPEND manifests qwen-iq2-direct-commit-candidate-edits.json)

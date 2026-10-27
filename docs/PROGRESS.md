@@ -1,4 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R482 automatic normal attention delivery prepared
+
+Normal gfx1151 uses the shared C17 ordinary2048-row attention selector without
+an environment override;diagnostic and unsupported native routes stay separate.
+One common recipe,unchanged session ABI/input/error handling,no algorithm or
+format change.360compiled normal/diagnostic/native enqueue cases and2611C17
+policy cases per normal/sanitizer mode pass with ASan/UBSan/LSan. Initial CTest8
+is retained:the production-build fixture's bare diagnostic literal dereferenced
+its same-named boolean. Quoted mode literals/distinct boolean fix that checker;
+only that gate re-run0,all10normal/fallback/refusal modes now checked explicitly.
+The other4gates were already0. No performance benchmark protocol was changed.
+Masked normal bench/server/captured build0,all24device functions/full metadata,
+12numerical host bodies and C17 archive exact to R481-qualified family;35other
+images unchanged. Diagnostic key absent and actual linked calls checked.
+CPU peaks79.750C initial tests/77.125C build;GPU unused. Selected R467 unchanged.
+Next:fresh canonical normal R467-versus-R482 C1 AR/noMTP PP2048/chunk2048/TG128
+warmup/ABBA through8K and separate dispatch traces,before selecting the delivery.
+[Preparation receipt](development/validation/qwen-attention-normal-delivery-preparation-2026-10-27.json).
+
 ## 2026-10-27 — R481 attention model gain measured; normal delivery next
 
 Same R480 binary OFF/ON, canonical C1 AR/noMTP PP2048/chunk2048/TG128,2warmups+

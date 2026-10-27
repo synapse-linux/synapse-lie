@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.21)
 file(READ "${REPOSITORY}/cmake/gufo-runtime/CMakeLists.txt" runtime)
-string(FIND "${runtime}" "# Private whole-model comparison of the R479 attention caller." start)
+string(FIND "${runtime}" "# Qualified R481 attention caller in normal gfx1151 builds." start)
 string(FIND "${runtime}" "set_source_files_properties(\"\${LIE_ROOT}/kernels/hip/qwen_flash/small.hip\"" finish)
 if(start LESS 0 OR finish LESS start)
   message(FATAL_ERROR "Missing production attention build block")
@@ -13,7 +13,7 @@ file(WRITE "${OUTPUT}/source/CMakeLists.txt" "# SPDX-License-Identifier: MIT\ncm
 foreach(mode normal diagnostic other-target format-only bad-target bad-format bad-hc bad-half bad-q2fixed bad-q2live)
   set(architecture gfx1151)
   set(optimized ON)
-  set(diagnostic OFF)
+  set(private_comparison OFF)
   set(hc OFF)
   set(half OFF)
   set(q2fixed OFF)
@@ -22,22 +22,22 @@ foreach(mode normal diagnostic other-target format-only bad-target bad-format ba
     set(architecture gfx1150)
   elseif(mode MATCHES format)
     set(optimized OFF)
-  elseif(mode STREQUAL bad-hc)
+  elseif(mode STREQUAL "bad-hc")
     set(hc ON)
-  elseif(mode STREQUAL bad-half)
+  elseif(mode STREQUAL "bad-half")
     set(half ON)
-  elseif(mode STREQUAL bad-q2fixed)
+  elseif(mode STREQUAL "bad-q2fixed")
     set(q2fixed ON)
-  elseif(mode STREQUAL bad-q2live)
+  elseif(mode STREQUAL "bad-q2live")
     set(q2live ON)
   endif()
-  if(mode STREQUAL diagnostic OR mode MATCHES "^bad-")
-    set(diagnostic ON)
+  if(mode STREQUAL "diagnostic" OR mode MATCHES "^bad-")
+    set(private_comparison ON)
   endif()
   set(build "${OUTPUT}/${mode}")
   execute_process(COMMAND "${CMAKE_COMMAND}" -S "${OUTPUT}/source" -B "${build}"
     "-DLIE_HIP_ARCHITECTURE=${architecture}" "-DLIE_QWEN_Q2_OPTIMIZED=${optimized}"
-    "-DLIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC=${diagnostic}"
+    "-DLIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC=${private_comparison}"
     "-DLIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC=${hc}"
     "-DLIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC=${half}"
     "-DLIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC=${q2fixed}"
@@ -53,10 +53,17 @@ foreach(mode normal diagnostic other-target format-only bad-target bad-format ba
     endif()
     file(READ "${build}/definitions.txt" defs)
     file(READ "${build}/sources.txt" sources)
-    if(mode STREQUAL diagnostic)
-      if(NOT defs STREQUAL "LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC=1" OR
+    if(mode STREQUAL "diagnostic")
+      if(NOT defs MATCHES "LIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=0" OR
+         NOT defs MATCHES "LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC=1" OR
          NOT sources MATCHES attention_fixed_surface.hip OR sources MATCHES f16_projection.hip)
         message(FATAL_ERROR "Private attention TU missing or native exports duplicated")
+      endif()
+    elseif(mode STREQUAL "normal")
+      if(NOT defs MATCHES "LIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1" OR
+         NOT defs MATCHES "LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC=0" OR
+         NOT sources MATCHES attention_fixed_surface.hip OR sources MATCHES f16_projection.hip)
+        message(FATAL_ERROR "Normal attention kernel/compile selector missing")
       endif()
     elseif(NOT defs STREQUAL "" OR sources MATCHES attention_fixed_surface.hip OR
            NOT sources MATCHES f16_projection.hip)

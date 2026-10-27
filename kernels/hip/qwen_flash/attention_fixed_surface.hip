@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Owned caller specialization from the R459/R479 qualified numerical body.
-// Replace the native projection translation unit only in private comparisons.
-#if !defined(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC) || !LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC
-#error "Attention fixed surface requires the isolated shared model comparison"
+// One normal/diagnostic TU includes native exports exactly once.
+#if !((defined(LIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED) && LIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED) || \
+      (defined(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC) && LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC))
+#error "Enable the qualified attention caller or its isolated comparison"
 #endif
 #include "f16_projection.hip"
 

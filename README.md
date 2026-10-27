@@ -83,6 +83,12 @@ retirement pass. The target trace saves5.866396ms but its total span rises
 2.322886ms due to other-kernel/gap changes;the complete signed ledger is kept.
 [Advance to normal automatic delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481-DECISION.md)
 with native fallbacks;selected normal R467 is still unchanged until qualification.
+The [R482 normal attention build preparation](docs/development/validation/qwen-attention-normal-delivery-preparation-2026-10-27.json)
+now enables that exact C17 caller automatically on gfx1151,with native other
+rows/phases/targets and no compiled diagnostic override.360enqueue cases,
+sanitizers and the corrected real CMake mode checks pass. All24device bodies/
+metadata,12host bodies and the C17 archive stay exact to the qualified family.
+Actual normal model delivery is next;R467 stays selected pending that check.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)

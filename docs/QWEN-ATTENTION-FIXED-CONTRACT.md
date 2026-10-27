@@ -20,15 +20,20 @@ kernel ABI and dynamic row/tail handling stay unchanged. Input preparation
 precedes either entry, and the same failure handler terminates a failed enqueue;
 there is no native retry after accepting the candidate.
 
-The private `LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC` build replaces
-the numerical translation unit with one that includes the complete native TU
-and adds the qualified variant. It never links duplicate native exports. The
-option requires optimized gfx1151 and rejects conflicting private comparisons.
-Both bench and server use this single executor/core/model archive. Within this
-private build only, the process-static exact override
-`LIE_DIAG_ATTENTION_FIXED_SURFACE=1` selects the eligible candidate; absent,
-invalid and OFF values retain native. Normal builds contain neither the private
-entry nor this environment branch. There is no new CLI or session switch.
+Normal optimized gfx1151 builds use one numerical TU that includes the native
+projection in full and adds the qualified entry. The shared C17 predicate
+selects it automatically for the exact ordinary2048-row caller. Unsupported
+rows/phases keep the native enqueue; unsupported targets keep the original TU.
+There is no normal environment override, allocation or new session/CLI switch.
+Both bench and server use the same executor/core/model archive.
+
+The private `LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC` comparison
+compiles out automatic selection and retains only its process-static exact
+`LIE_DIAG_ATTENTION_FIXED_SURFACE=1` override. Absent/invalid/OFF keep native.
+It requires optimized gfx1151 and rejects conflicting private comparisons.
+Neither composition links duplicate native exports. R482 tests normal,
+diagnostic and native enqueues independently; the old fixture's ambiguous
+bare CMake mode literal is fixed and its initial failed result is preserved.
 
 R480 verifies the real linked caller, all six original C17 function bodies,
 all 24 complete device functions and full metadata against the R479-qualified
@@ -41,3 +46,9 @@ C1 AR/noMTP PP2048/chunk2048/TG128 through8K improves PP0.135917%; AR guard
 Original-F32 fidelity, task quality and HTTP serving remain separate gates.
 The selected normal R467 build remains unchanged pending automatic normal
 selection delivery. No new normal256K curve or operator-to-model extrapolation.
+
+R482 builds normal bench/server/captured with that automatic selection and no
+compiled diagnostic key. All24complete GPU bodies/metadata,12numerical host
+bodies and the C17 archive remain exact to the R481-qualified family. Normal
+runtime/throughput verification is the next gate; selected R467 stays unchanged
+until it passes. This does not claim a fresh normal256K or HTTP qualification.

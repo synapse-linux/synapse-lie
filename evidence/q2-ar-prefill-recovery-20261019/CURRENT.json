@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R481 canonical same-binary attention C1 AR/noMTP through8K, full review/replay/closure/release",
+  "latest_completed_block": "R482 automatic normal attention source, sanitized selection and exact linked family preparation",
   "selected": "Shared normal R467 bench/server: qualified prefill-only fixed HC caller with existing C17 guards and native fallback. R468 PP+0.082802%2K..8K; AR-0.043061% with opposite pair signs retained, non-inferiority not proven. Same numerical images as R463/R466; R420/R406 preserved. No new precision reduction, MTP paused;2300PP/37AR remain open.",
   "latest_release": {
     "label": "lie-attention-fixed-surface-model8k-20261027-r481",
@@ -26,7 +26,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Build normal automatic exact2048-row ordinary-prefill attention selection, preserve same qualified numerical image/C17 phase guards and native other rows/targets; verify actual normal shared frontends at the canonical protocol. Then prioritize sustained AR dense-Q8/HC and the larger current prefill kernels.",
+  "next": "Prepare and run normal R467 versus normal R482 canonical C1 AR/noMTP PP2048/chunk2048/TG128 warmup/ABBA through8K with separate actual dispatch/image/geometry traces, then normal selection decision.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Build normal automatic exact2048-row ordinary-prefill attention selection, preserve same qualified numerical image/C17 phase guards and native other rows/targets; verify actual normal shared frontends at the canonical protocol. Then prioritize sustained AR dense-Q8/HC and the larger current prefill kernels.",
+  "next_action": "Prepare and run normal R467 versus normal R482 canonical C1 AR/noMTP PP2048/chunk2048/TG128 warmup/ABBA through8K with separate actual dispatch/image/geometry traces, then normal selection decision.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3674,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R481 positive model prefill result retained; prepare automatic shared normal attention delivery, with native fallback; R467 remains selected",
+  "current_work": "R482 normal automatic attention prepared; fresh end-of-delivery comparison next; selected normal R467 unchanged",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -7601,8 +7601,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: actual model warmup/ABBA/trace comparison, all148hashes, exact saved CPU review replay, external retirement and complete rates/signed-ledger publication",
-  "last_completed_block": "R481 canonical same-binary attention C1 AR/noMTP through8K, full review/replay/closure/release",
+  "current_goal_turn_classification": "progress: automatic normal shared C17 attention selection, corrected detecting CMake checker,360sanitized enqueues and exact normal linked family",
+  "last_completed_block": "R482 automatic normal attention source, sanitized selection and exact linked family preparation",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -9408,7 +9408,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Build normal automatic exact2048-row ordinary-prefill attention selection, preserve same qualified numerical image/C17 phase guards and native other rows/targets; verify actual normal shared frontends at the canonical protocol. Then prioritize sustained AR dense-Q8/HC and the larger current prefill kernels.",
+  "next_available_safe_action": "Prepare and run normal R467 versus normal R482 canonical C1 AR/noMTP PP2048/chunk2048/TG128 warmup/ABBA through8K with separate actual dispatch/image/geometry traces, then normal selection decision.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -12824,7 +12824,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-27T20:50:24.873809+00:00",
+  "updated_at": "2026-10-27T21:01:08.075518+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -13273,5 +13273,68 @@
     "all148hashes_verified": true,
     "normal_delivery_pending": true,
     "normal_selected_build_changed": false
+  },
+  "r482_attention_normal_delivery_preparation": {
+    "schema": "synapse-lie.attention-normal-delivery-preparation.v1",
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "model_throughput_assessed": false,
+    "selected_normal_build_changed": false,
+    "shared_normal_frontends": {
+      "bench": {
+        "path": "build/attention-fixed-surface-normal-r482/synapse-lie-bench",
+        "sha256": "5f2941ec5fd87173d87073bcc911d72b500c8d23a76d5d4238b5356121bf28ab"
+      },
+      "server": {
+        "path": "build/attention-fixed-surface-normal-r482/synapse-lie-server",
+        "sha256": "456d801a4e5dff9d0b969611cba16ebab23e20b5f321cd8058e9e5c19b0dbc1e"
+      },
+      "captured": {
+        "path": "build/attention-fixed-surface-normal-r482/synapse-lie-bench-captured",
+        "sha256": "b824f3c4d4c43bd9942476f8cfd835c1fa1e1f3921b222f332667cdf7e45c1b1"
+      }
+    },
+    "hip_fatbin_sha256": "a05d27c964f145a7f9045dc944f1aa38f402daa9eeedf2dac00583e5f1ed96c6",
+    "complete_24_device_functions_and_metadata_exact": true,
+    "all12_numerical_host_bodies_exact": true,
+    "C17_core_exact_R480": true,
+    "other35_images_unchanged": true,
+    "actual_linked_host_call_chain_verified": true,
+    "diagnostic_key_absent_normal": true,
+    "selection_cases": 360,
+    "C17_policy_cases_per_mode": 2611,
+    "ASan_UBSan_LSan_passed": true,
+    "initial_CTest_exit": 8,
+    "initial_failed_gate": "CMake fixture mode literal ambiguity",
+    "corrected_only_gate_recheck_exit": 0,
+    "five_focused_gates_accepted": true,
+    "actual_normal_and_diagnostic_CMake_modes_verified": true,
+    "build_receipt_sha256": "fc5f6fa1ea99e08d265b612a69119f59d98c647f05536ccd55f7939729850036",
+    "source_sha256": {
+      "include/lie/qwen_attention.h": "b5f8356e9843c6933e1b75e3481f16df952bca2adfa2239f291b594e9a63e026",
+      "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+      "include/lie/hip_qwen_f16_projection.h": "9ef049580f08510fe04787c6ce3be4f46b199c021ed0a19118dfb678e3278d1b",
+      "kernels/hip/qwen_flash/attention_fixed_surface.hip": "b3bb07531982168e2f2a1186cb1c90eac8328208f532d020f7048faee2b3379d",
+      "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+      "kernels/hip/qwen_flash/f16_projection_body.inc": "a08f23da81248b9911b67dc514cb4189339be5c96802a1f7facd1d71c5c30bc9",
+      "adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json": "3f0600a905142167728e06c9b7d090e93874d62755ec95c99bb2f6836d72a228",
+      "cmake/provider/Source.cmake": "e2f796ea1b80637c8197d4f8a8acd232438c8cc0079d4f846f7399a22d6dad44",
+      "cmake/provider/Build.cmake": "1321f28be559b852fe084273ab8bb58ec8a7a3142e25aa36c929318509e37e6c",
+      "cmake/gufo-runtime/CMakeLists.txt": "1137911ff437de67596627275395c3b1afe471487234e9d2516817ae59d10392",
+      "cmake/qwen-matrix.cmake": "d174540a70ed6cd45b7f0f6ff13e27470cded14c390467ca129290f2d94de4b2",
+      "tests/test_qwen_attention_fixed_surface.c": "96e9b3608c42e368c8b36274308254f5cd1f7acf30aad7a661cd340245163ee1",
+      "tests/test_qwen_attention_fixed_enqueue.cpp": "a3a3da845e06abdcc234d54647dc8b7afdea4293c73293f9f4f3b07559e68fde",
+      "tests/qwen_attention_fixed_surface_recipe.cmake": "661afbe7ef379ae1328e12d5153eb8010d0edd4ad304cbc31ffe86479eb58f28",
+      "tests/qwen_attention_fixed_surface_selection.cmake": "97f6350d670d91b9797583133eb30157485297f33798487305a766fc002e3f21",
+      "tests/qwen_attention_fixed_surface_build_contract.cmake": "bddf623719fabd6cb656fc2d8a0800322f6f94aacc74b166705f11f6e0794297",
+      "tools/qualification/attention_fixed_surface_selection/CMakeLists.txt": "9ab85da43afc78f736312a891cc84c42b9fdc433f8dbaec0207cfeb297f5ed1b",
+      "third_party/gufo/qwen-attention-fixed-surface.json": "bbbdbdda09bbff5ee7c38fcc409bcb6a247401ee79559ecb654b320710b4227d",
+      "docs/QWEN-ATTENTION-FIXED-CONTRACT.md": "c9123ca407fbec5aa8643fe323862cf8b6c8dc517fd9037cbaa467f3a89abb32"
+    },
+    "normal_default_GPU_qualification_pending": true,
+    "MTP_optimization_paused": true,
+    "new_precision_narrowing": false,
+    "future_grant": false
   }
 }

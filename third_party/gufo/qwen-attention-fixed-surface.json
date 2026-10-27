@@ -9,15 +9,18 @@
   "component_qualification": "docs/development/validation/qwen-attention-fixed-shape-full-2026-10-27.json",
   "C17_eligibility": "lie_qwen_attention_fixed_surface_select; ordinary prefill, exact2048rows and native fused QKV admission",
   "shared_model_recipe": "adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json",
-  "compiled_gate": "Default-OFF LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC, optimized gfx1151 only; normal/unsupported targets keep native TU",
+  "compiled_gate": "Automatic normal optimized gfx1151 selection through the shared C17 exact2048-row ordinary-prefill predicate. Unsupported rows/phases/targets stay native. MODEL_DIAGNOSTIC builds retain an isolated OFF/ON comparison.",
   "temporary_comparison_selector": "LIE_DIAG_ATTENTION_FIXED_SURFACE=1; absent/invalid/OFF keep native; no permanent user-facing flag",
   "component_GPU_qualified": true,
   "all24device_functions_and_metadata_exact_R479": true,
   "private_model_selector_prepared": true,
   "model_GPU_qualified": true,
-  "default_enabled": false,
+  "default_enabled": true,
   "new_precision_narrowing": false,
   "performance_claim": "R481 matched model PP +0.135917%,both aggregate pairs favorable; ordinary AR guard -0.024029%,opposing paired signs,dispatch unchanged. R479 complete-operator result remains separately scoped. No fresh256K normal curve.",
   "model_qualification": "docs/development/validation/qwen-attention-fixed-surface-model8k-2026-10-27.json",
-  "model_qualification_scope": "Private same-binary shared executor through canonical captured C1 AR/noMTP PP2048/chunk2048/TG128 corpus walk at2K/4K/6K/8K. Normal automatic delivery and HTTP are not yet qualified."
+  "model_qualification_scope": "R481 private shared executor at canonical C1 AR/noMTP PP2048/chunk2048/TG128 through8K. R482 automatic normal build is statically prepared; actual normal delivery and HTTP qualification remain pending.",
+  "normal_source_default_enabled": true,
+  "normal_model_GPU_delivery_qualified": false,
+  "normal_build_preparation": "docs/development/validation/qwen-attention-normal-delivery-preparation-2026-10-27.json"
 }

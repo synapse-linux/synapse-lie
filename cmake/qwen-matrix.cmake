@@ -289,8 +289,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_hc_half_only.c)
 
-# Exact attention caller comparison and borrowed enqueue contract are shared
-# by bench/server; the native numerical TU remains selected in normal builds.
+# The qualified attention caller and borrowed enqueue contract are shared by
+# bench/server; normal target definitions retain unsupported native fallbacks.
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/attention_fixed_surface.hip
   adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json
