@@ -49,6 +49,12 @@ uses the same retained R449 executable OFF/ON, keeping the full original256K
 corpus protocol.175method/19fresh-state refusals pass; no new kernel, precision
 or normal-default change. The frozen plan is not admission or a speed result.
 
+The [R457 same-module preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-SAME-MODULE-PREPARATION-R457.md)
+co-locates the existing native/private Q2 functions in a separate shared model
+build. All43device functions/metadata are exact, other34GPU images and R449
+executor/core remain unchanged, and masked preflights pass. No GPU qualification,
+speed, AR-cause or normal-default claim; R455 remains the sole live scope.
+
 The [R452/R453 HC caller-surface preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R453.md)
 reuses the original numerical body with four pointers and fixed caller scalars.
 CPU/sanitizer and exact parent-context ISA checks pass. The [R454 complete

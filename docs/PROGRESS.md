@@ -1,4 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R457 existing Q2 functions co-located, CPU-only
+
+Separate model build embeds the exact42native functions and existing private
+function in one complete module. All instruction bytes/full metadata remain;
+other34images, R449 executor/C17core and all other link inputs are exact.
+Bench/server/captured share the GPU image,35modules instead of36; masked
+preflights exit0. Four source-span/three module-function refusals pass; initial
+ambiguous-prefix refusal before compilation is retained/corrected. CPU75.5C
+compile/66.25C link/45.5C audit, GPU masked. R420 and frozen R455 files rehash
+unchanged. No new arithmetic, precision, model launch, GPU scope/default or
+MTP change. The extra HSA object observed in R455 ON is not an identified AR
+cause. Finish the sole R455 comparison/replay/retirement before deciding any
+fresh packaging test; no future grant.
+[Build and pending gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-SAME-MODULE-PREPARATION-R457.md).
+
 ## 2026-10-27 — R456 HC execution/collection method prepared, CPU-only
 
 Reuse exact R454 qualifier/modules without numerical rebuild or model changes.

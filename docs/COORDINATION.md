@@ -1,3 +1,14 @@
+## 2026-10-27 — R457 local module-composition build only
+
+GPU-masked local compilation/link/audit; no R457 .157 stage, GPU command,
+FD/lease, waiter, reservation or frozen GPU scope. Existing42native/oneprivate
+Q2functions and full metadata remain exact in one module. No math/precision,
+normal-default or MTP change. R455 is still the sole admitted .157 comparison;
+all its local staged artifacts and canonical sources rehash unchanged. Finish
+its strong/release/external/exact CPU replay before any distinct new window.
+Leases=[]/owner-waived-five-fds; no waived-lock operation or future grant.
+[CPU build](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-SAME-MODULE-PREPARATION-R457.md).
+
 ## 2026-10-27 — R456 local HC method only; R455 remains active
 
 R456 has no frozen GPU plan, stage, job, FD/lease, waiter or reservation.

@@ -544,6 +544,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [ ] Execute R455 once under fresh live gates; collect all samples and
         signed ledgers, exact CPU replay and external retirement before a new
         guard/delivery decision. No inferred AR cause or promotion from freeze.
+      - [x] R457 CPU-only same-module composition preparation: all42native
+        and one private numerical functions/full metadata exact; shared model
+        build keeps R449 executor/C17core and other34GPU images exact.
+        Four source-span/three binding refusals and masked preflights pass.
+        No canonical source/default change, actual GPU run or AR-cause claim.
+        [Preparation](validation/qwen-q2-same-module-preparation-2026-10-27.json).
+      - [ ] After R455 closes and its result is reviewed, decide whether the
+        observed extra loaded object requires a fresh matched composition
+        comparison. Actual module/launch/model/performance gates remain;
+        do not attribute the AR guard to module count without evidence.
   - [x] P03 cooperative palette publication R444: move exact original rounded
     four-half values from duplicated consumers to existing producer/eight-byte
     LDS slot. No new quantization/narrowing/global payload/allocation. Eight
