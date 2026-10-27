@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "4d7ddddd3e4d06433811c54d9ce1cdd03c47bdd1857385dd5d176cfce71ec62f",
+  "runner_source_sha256": "d353b7a82dfc9f3c33943a3b8942637ffe34a330799c8e9d56b52b4b33ef17b9",
+  "actual_exit_code": 1,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r471-attention-full-gpu/lie-attention-fixed-shape-20261027-r471-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

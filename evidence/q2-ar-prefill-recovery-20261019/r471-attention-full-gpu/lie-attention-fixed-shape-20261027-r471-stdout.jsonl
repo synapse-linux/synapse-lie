@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-attention-fixed-shape-20261027-r471", "plan_sha256": "4d7ddddd3e4d06433811c54d9ce1cdd03c47bdd1857385dd5d176cfce71ec62f"}
+{"case": "fixture", "index": 0, "actual_exit_code": 1}
+{"passed": false, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-fixed-shape-20261027-r471", "error": "RuntimeError('case 0/fixture exited 1')"}

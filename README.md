@@ -35,6 +35,10 @@ Its [complete GPU fixture and bounded method](docs/benchmarks/models/qwen3.8-fla
 are now host-built with the exact existing numerical object,359424literal
 references and rejecting full-array readers. Actual GPU qualification remains
 pending; selected R467 and paused MTP are unchanged.
+The [first actual attention attempt](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-FULL-R471-FAILURE.md)
+fails its literal gate before timing. The failure is externally retired and
+preserved; the next host diagnostic saves all arrays and actual discordant bits
+without relaxing the gate. No acceleration or normal-default change follows.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)

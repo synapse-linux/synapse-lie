@@ -1286,6 +1286,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         eight real staged files,20owner functions/main unchanged,17fresh gates.
         GPU remains unadmitted; actual evidence below is still required.
         [Preparation](validation/qwen-attention-full-fixture-preparation-2026-10-27.json).
+      - [x] R471 first actual GPU attempt retained as failed: two native/
+        private1024-row graphs pass ABI/geometry; literal gate refuses1 before
+        timing/export.19hashes and corrected plan-bound failure retirement pass.
+        Historical external-check copy/refusal is preserved; generic label+SHA
+        replacement passes correct and rejects stale identity. R472 host-only
+        diagnostics preserve arrays before the same gate and print actual bits;
+        unchanged numerical image/launch/timing bodies. Cause and qualification
+        below remain open; no performance/numerical acceptance is inferred.
+        [Failure](validation/qwen-attention-full-fixture-failure-2026-10-27.json).
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,

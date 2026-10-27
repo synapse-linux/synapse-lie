@@ -1,0 +1,1 @@
+{"synthetic":true,"GPU_used":false,"model_inference":false,"target":"gfx1151","operator":"attention-fixed-shape","cases":7,"epochs":2,"timing_rounds":6,"warmup_rounds":2,"replays":8}

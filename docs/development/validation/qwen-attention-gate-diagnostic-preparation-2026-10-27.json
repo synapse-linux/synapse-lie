@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "exact_existing_launch_body": true,
+  "exact_timing_body": true,
+  "exact_half_converter": true,
+  "numerical_image_unchanged": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+  "old_failed_binary_preserved": true,
+  "literal_gate_relaxed": false,
+  "arrays_saved_before_numeric_assertion": true,
+  "first_mismatch_fields": [
+    "token",
+    "projection_head",
+    "column",
+    "integer_numerator",
+    "actual_bits",
+    "expected_bits",
+    "actual",
+    "expected"
+  ],
+  "failure_module_capture_added": true,
+  "new_numerical_GPU_compilations": 0,
+  "qualifier": {
+    "path": "build/attention-fixed-shape-gate-diagnostic-r472/lie-attention-fixed-shape",
+    "sha256": "098ab8bd82abc9d2899430994ef12405928d497c059f07a54b9ed9e1e50b76bf"
+  },
+  "CPU_peak_C": 60.875,
+  "actual_new_GPU_attempt": false,
+  "next": "New full scope pinned to failed-but-externally-retired R471; collect the exact literal mismatch before changing the reference or numerical contract"
+}

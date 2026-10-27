@@ -157,7 +157,15 @@ Errors outputs(Trial&t,const HostOutputs& a,const HostOutputs& b,unsigned xb) {
             const int32_t exact=raw[size_t(token%Classes)*13312+head*256+col];
             if(ref.role==LIE_AQ_QUERY_ROLE){require(std::isfinite(a.q[qi])&&a.q[qi]!=t.blankq[qi],"Attention nonfinite/unwritten Q");errors.q=std::max(errors.q,std::abs(double(a.q[qi])-ref.values[col]));}
             else if(ref.role==LIE_AQ_KEY_ROLE){const double key=lie_aq_reference_half(a.k[ki]);require(std::isfinite(key),"Attention nonfinite K");errors.k=std::max(errors.k,std::abs(key-ref.values[col]));}
-            else if(ref.role==LIE_AQ_GATE_ROLE){require(std::bit_cast<uint32_t>(a.g[qi])==std::bit_cast<uint32_t>(float(double(exact)/524288.0)),"Attention exact gate");++errors.exact;}
+            else if(ref.role==LIE_AQ_GATE_ROLE){
+                const auto actual=std::bit_cast<uint32_t>(a.g[qi]);
+                const float expected=float(double(exact)/524288.0);
+                const auto expected_bits=std::bit_cast<uint32_t>(expected);
+                if(actual!=expected_bits) {
+                    std::printf("{\"literal_gate_mismatch\":true,\"token\":%u,\"projection_head\":%u,\"column\":%u,\"integer_numerator\":%d,\"actual_bits\":%u,\"expected_bits\":%u,\"actual\":%.17g,\"expected\":%.17g}\n",token,head,col,exact,actual,expected_bits,double(a.g[qi]),double(expected));
+                    std::fflush(stdout);throw std::runtime_error("Attention exact gate");
+                }
+                ++errors.exact;}
             else {require(a.v[ki]==raw_half(exact),"Attention exact F16 V");++errors.exact;}
             ++errors.checked;
         }
@@ -187,9 +195,11 @@ void run_case(Case c,gzFile f) {
         std::string before;
         for(unsigned epoch=0;epoch<2;++epoch){const unsigned xb=(c.bank+epoch)%3;t.inputs(xb);t.reset();
             if(!epoch){t.launch(0);t.launch(1);}else for(auto e:execs)check(hipGraphLaunch(e,t.own.stream));
-            check(hipStreamSynchronize(t.own.stream));auto a=t.read(0),b=t.read(1);const auto e=outputs(t,a,b,xb);t.immutable();
-            const auto now=digest(a.g);require(epoch==0||before!=now,"Attention changed-input replay stale");before=now;
+            check(hipStreamSynchronize(t.own.stream));auto a=t.read(0),b=t.read(1);
+            // Preserve full arrays even when a subsequent numerical gate fails.
             save(f,t,a,b,epoch);
+            const auto e=outputs(t,a,b,xb);t.immutable();
+            const auto now=digest(a.g);require(epoch==0||before!=now,"Attention changed-input replay stale");before=now;
             std::printf("{\"numerics\":true,\"rows\":%u,\"position\":%u,\"bank\":%u,\"rope\":%u,\"epoch\":%u,\"all_values_checked\":%llu,\"exact_gate_V_values\":%llu,\"untouched_values\":%llu,\"native_candidate_bits_equal\":true,\"q_max_FP64_error\":%.17g,\"k_max_FP64_error\":%.17g,\"gate_sha256\":\"%s\",\"query_sha256\":\"%s\",\"input_sha256\":\"%s\",\"weights_sha256\":\"%s\",\"immutable_inputs_checked\":true}\n",c.rows,c.position,c.bank,c.rope,epoch,(unsigned long long)e.checked,(unsigned long long)e.exact,(unsigned long long)e.untouched,e.q,e.k,now.c_str(),digest(a.q).c_str(),digest(t.x).c_str(),digest(t.w).c_str());std::fflush(stdout);
         }
         hipEvent_t start=nullptr,end=nullptr;check(hipEventCreate(&start));check(hipEventCreate(&end));t.own.events.push_back(start);t.own.events.push_back(end);
@@ -224,6 +234,11 @@ int main(int argc,char**argv) {
     try{hipDeviceProp_t p{};check(hipGetDeviceProperties(&p,0));require(!std::strncmp(p.gcnArchName,"gfx1151",7)&&p.warpSize==32,"Attention target");
         archive(f,"LIEAQF02",8);for(auto c:Cases)run_case(c,f);
         lie::qualify::capture_loaded_images(std::filesystem::current_path());passed=true;
-    }catch(const std::exception&e){std::fprintf(stderr,"Attention qualifier: %s\n",e.what());}
+    }catch(const std::exception&e){
+        std::fprintf(stderr,"Attention qualifier: %s\n",e.what());
+        if(!std::filesystem::exists("loaded-codeobjects.json"))try{
+            lie::qualify::capture_loaded_images(std::filesystem::current_path());
+        }catch(const std::exception&capture){std::fprintf(stderr,"Attention failure module capture: %s\n",capture.what());}
+    }
     const bool saved=gzclose(f)==Z_OK;std::printf("{\"passed\":%s,\"synthetic\":true,\"model_inference\":false,\"cases\":7}\n",passed&&saved?"true":"false");return passed&&saved?0:1;
 }

@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "argv": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-fixed-shape-20261027-r471/fixture",
+    "--qualify",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-fixed-shape-20261027-r471/arrays.bin.gz"
+  ]
+}

@@ -1,4 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R471 literal gate failure retired; R472 diagnostics built
+
+R471 admitted18:54:21UTC; two1024-row native/private graphs pass exact symbols/
+arguments/geometry. First numerical pair exits1 at `Attention exact gate`,
+after native/private whole-array equality but before array export. No numeric
+acceptance, complete loaded-image proof, timing sample or model request.
+Cause remains unknown. Driver1/4.002s and all19artifact hashes retained.
+Initial external-check copy pointed at historical R460 and correctly failed
+against the registry; original report/exit1 preserved. Separate explicit
+R471/plan-bound post-failure check passes two empty owned scans/KFD and exact
+boot/model/release tail. New reusable label+SHA checker passes actual R471
+and refuses stale R460with its SHA. Workload/strong/release remain failed.
+Strong da667c21bb8073a0fa877fa60644462a9c8eb23491061a8f6627f9d309f0af32;
+release202a558c63086a9c6ed461ffb9162d9d0ba7259824b4397d6a346d00461b45e5.
+R472 now saves full arrays before the assertion, prints the actual mismatch
+and captures modules on failure; same gate, launch/timing bodies/half converter
+and numerical image remain. New host-only build0/CPU60.875C,GPU masked; old
+failed binary preserved. No new GPU admission, numeric relaxation or speed claim.
+R467 selected/MTP paused; no owned GPU process or future grant remains.
+[Failure and correction](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-FULL-R471-FAILURE.md).
+
 ## 2026-10-27 — R470 full attention fixture built; R471 method ready
 
 Host-only build reuses the exact R459 object:23native functions plus one
