@@ -30,6 +30,19 @@ remain exact. The independent exact-CPU replay maps these same frozen reads.
 - [ ] Fresh live freeze/admission, four actual traces, full collection/hash/
   unchanged exact CPU replay and external retirement, then stage/step ranking.
 
+Actual admission: plan4bede9cb09cb9da131f03db39f7a9a3b671fc0e30fb1ee53748fa9fd76d68165,
+2026-10-27T16:46:30.454474UTC, supervisor125008/start52058865. Both masked
+preflights0 and both8K full128-step case gates0. Remaining254K cases, final
+collection/replay/external checks and complete attribution are pending.
+
+The post-closure attribution reader separately passes all six actual retained
+cold traces and an explicitly synthetic128-step expansion. Its two independent
+layer counters derive128steps,127remaining after the chronological first;
+a200ms artificial gap remains exact and a127-step divisor refuses. All phase,
+family and symbol sums close, with zero unknown time/count. This is CPU method
+qualification, not sustained silicon performance or a historical-stall cause.
+[Reader receipt](../../../../../development/validation/qwen-sustained-ar-attribution-method-2026-10-27.json).
+
 The R465 scope's300/900s percase,3000s whole/CPU100C and no-build/no-model-
 payload-hash/no-tuning/no-cleanup/no-future-grant conditions remain.
 Standing leases=[]/owner-waived-five-fds; none operated. R420 remains selected,

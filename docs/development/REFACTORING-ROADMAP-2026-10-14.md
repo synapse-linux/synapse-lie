@@ -1200,6 +1200,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       original14-file transport with AST-exact inline interval helpers;
       full real-binary archive roundtrip/143CPUrefusals/19fresh refusals pass.
       [Correction](validation/qwen-sustained-ar-transport-correction-2026-10-27.json).
+    - [x] Post-closure sustained reader reconciles all six actual retained
+      cold profiles, with zero unknown time/count and exact interval closure;
+      missing current closure refuses. Current R466 sustained results remain
+      pending final collection/hash/replay/external verification.
     - [ ] Actual four8K/254KTG128 diagnostic profiles, full collection/hash/
       exact replay/external closure, then sustained stage ranking and HC AR
       guard decision. Chronological-first/rest127 do not prove graph mode;

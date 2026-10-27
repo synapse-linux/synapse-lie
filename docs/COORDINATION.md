@@ -1,3 +1,14 @@
+## 2026-10-27 — R466 actual admission and two completed8K profiles
+
+Plan4bede9cb09cb9da131f03db39f7a9a3b671fc0e30fb1ee53748fa9fd76d68165,
+admitted16:46:30.454474UTC, supervisor125008/start52058865. Both masked
+preflights0 and both8K OFF/ON full128step case gates0;254Kcontrol active at
+last bounded observation. Local driver session90511/launcher3309278/start14089380
+remains live and owns the bounded3000s four-profile scope through review,
+strong/release. No new model/kernel/default/MTP change; leases=[]/owner-waived-
+five-fds, no waived lock operated or claimed. Collection/replay/external scans
+remain mandatory before final qualification; no future grant.
+
 ## 2026-10-27 — R465 pre-admission failure externally verified; R466 prepared
 
 Actual R465 exit1, no admission/preflight/model command or payload stage.

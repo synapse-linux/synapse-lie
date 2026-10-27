@@ -1,4 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R466 actual admission;8K sustained AR case gates pass
+
+Same driver90511, plan4bede9cb, admitted16:46:30UTC supervisor125008/start52058865.
+Two masked preflights and both8K OFF/ON TG128 profile case gates0; full native
+output witnesses match.254Kcontrol now running; no final qualified profile or
+throughput result yet. Post-closure stage/step reader passes all six retained
+cold traces with exact interval/count closure and zero unknown calls/time;
+CPU74.375C, live missing-closure refusal works. Full current128step attribution
+still waits for collection/hash/exact replay/external closure. R420/MTP unchanged.
+
 ## 2026-10-27 — R465 pre-admission failure retired; R466 transport verified
 
 R465 driver1 in7.012s: the preserved14-file transport refuses the extra helper
