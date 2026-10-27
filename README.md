@@ -103,6 +103,9 @@ now passes four C17/C++20 normal/sanitizer CPU tests of borrowed spans and
 the exact160-byte graph-argument contract. Complete numerical GPU arrays,
 actual graph/module observation and operator timing remain pending; normal
 R420 and the active R463 HC scope are unchanged.
+Its synthetic Q8/F16 data and exact raw-dot reference also pass four additional
+C17/C++20 normal/sanitizer CPU tests against independently decoded literal arrays;
+complete GPU outputs, normalization/RoPE/KV and graph/timing gates remain open.
 
 The [R456 HC execution method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-WINDOW-METHOD-R456.md)
 now has a [frozen single-fixture scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456-PLAN.md)

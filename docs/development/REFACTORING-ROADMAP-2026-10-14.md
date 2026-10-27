@@ -1214,6 +1214,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         build2 retained/corrected by value initialization. CPU-only; actual
         arrays/oracles/observed GPU graphs/modules and timing remain open.
         [Contract](validation/qwen-attention-fixed-shape-binding-preparation-2026-10-27.json).
+      - [x] R464 synthetic payload/raw-reference block: three complete Q8
+        banks/F16 inputs, all256codes/eight signed scale classes/zero scales/
+        11input values; exact integer/2^19 sum bound13107200<2^24. Four added
+        C17/C++20 normal/sanitizer tests each independently reproduce486literal
+        dots and486changed-input witnesses. CPU79C, GPU masked. Normalization/
+        RoPE/KV/complete GPU outputs and graph/module/timing remain open.
+        [Data](validation/qwen-attention-fixed-shape-data-preparation-2026-10-27.json).
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs; measure the complete operator before a common

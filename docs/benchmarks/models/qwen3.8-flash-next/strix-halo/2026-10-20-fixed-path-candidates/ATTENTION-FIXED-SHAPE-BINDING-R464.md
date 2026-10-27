@@ -49,9 +49,32 @@ cmake --build build/attention-fixed-shape-binding --parallel 2
 ctest --test-dir build/attention-fixed-shape-binding --output-on-failure
 ```
 
-The remaining R464 block is the complete GPU array generator, independent
-numerical references, changed-input graph replay and actual whole-module
-binding. Full QKV/gamma/RoPE/KV/tail outputs and complete-operator timing
+## Synthetic original-format payload and exact raw-dot reference
+
+The C17 data helper now generates three complete original-Q8_0 weight banks
+and deterministic F16 input banks from indices only. It cannot accept a model
+file or arbitrary model tensors. Each bank includes all256signed code values,
+eight signed power-of-two scale classes, zero scales and11input values.
+Gamma values differ between Q/K and include both signs/zero; custom rotary
+frequencies form independently checked32-value permutations.
+
+For this synthetic family, scale=signed2^(-13+s),s=0..3 and input=a/64,a=-5..5.
+Raw projection values are integer/2^19. The sum of absolute integer products
+is bounded by2560*128*5*8=13107200<2^24; operands, products and every rawF32
+partial sum are exact. This does not qualify normalization/RoPE/KV rounding
+or arbitrary real-model arithmetic.
+
+Four additional C17/C++20 normal/sanitizer tests pass. Each checks486raw dots
+against an independent decoder of the actual little-endian Q8/half arrays,
+including head-role boundaries and token-tile edges; all486changed-input
+witnesses differ. Full generator capacities/guards, invalid no-write paths,
+gamma asymmetry and frequency/large-position exactness also pass. CPU peak79C,
+GPU masked. The previous four binding tests and all47activeR463pins remain
+unchanged. [Data receipt](../../../../../development/validation/qwen-attention-fixed-shape-data-preparation-2026-10-27.json).
+
+The remaining R464 block connects these inputs/references to the complete GPU
+array fixture, normalization/RoPE witnesses, changed-input graph replay and
+actual whole-module binding. Full QKV/gamma/RoPE/KV/tail outputs and operator timing
 must pass a separate frozen scope after R463 closure before model integration.
 No GPU admission, throughput, occupancy or quality claim follows this block.
 

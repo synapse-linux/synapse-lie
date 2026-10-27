@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R464 original-Q8 synthetic payload/reference block complete
+
+Three complete Q8weight banks/F16 inputs cover256codes/eight signed scale
+classes/zero scales/11input values. Integer/2^19 raw dots have absolute partial
+sum bound13107200<2^24. Four additional C17/C++20 normal/ASan/UBSan/LSan tests
+each reproduce486dots from an independent literal half/Q8 decoder; all486
+changed-input witnesses differ. Guards/no-write refusals/gamma/frequency checks
+pass; CPU79C/GPU masked. Prior binding and all47R463pins remain exact.
+The GPU array fixture, norm/RoPE/KV witnesses, actual graph/module observation
+and operator/model performance stay open. R420 selected/MTP paused.
+[Data](development/validation/qwen-attention-fixed-shape-data-preparation-2026-10-27.json).
+
 ## 2026-10-27 — R464 first attention qualifier boundary block complete
 
 Private C17 borrowed-span/actual graph-argument validation reuses the normal
