@@ -1889,11 +1889,22 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
                              __half>* __restrict__ x,
     const std::int32_t* __restrict__ tiles,
     const std::int32_t* __restrict__ pad_bounds,
+#if defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
+    const std::int32_t* __restrict__ rows_out,
+    __half* __restrict__ output_half, const float* __restrict__ inverse) {
+  constexpr std::size_t m = 2560, k = 640;
+  const std::int32_t* const rows_in = rows_out;
+  const float* const swiglu_gate = nullptr;
+  __half* const out_half = nullptr;
+  float* const out = reinterpret_cast<float*>(output_half);
+  const void* const w_up = inverse;
+#else
     const std::int32_t* __restrict__ rows_in,
     const std::int32_t* __restrict__ rows_out,
     const float* __restrict__ swiglu_gate, float* __restrict__ out,
     __half* __restrict__ out_half, std::size_t m, std::size_t k,
     const void* __restrict__ w_up) {
+#endif
 #if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
   constexpr bool kPairedCodeLoad = false;
   constexpr bool kLiveActStores = false;
@@ -1921,6 +1932,14 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   static_assert(BM == 128 && BN == 48 && BK == 2 &&
                 !kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
                 !kTemporalCodeReuse, "One private palette-owner axis only");
+#endif
+#if defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+#error "Fixed runtime surface must retain the native palette construction"
+#endif
+  static_assert(BM == 128 && BN == 48 && BK == 2 &&
+                !kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
+                !kTemporalCodeReuse, "One private parameter-surface axis only");
 #endif
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));

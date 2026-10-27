@@ -19,6 +19,13 @@ serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
+The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)
+passes33full output pairs/1056FP64, actual12versus7arguments, graph dependency,
+complete loaded modules,28hashes/exact CPU replay/external retirement. Complete
+operator latency improves0.3846%uniform/0.6050%sparse in aggregate; order signs
+oppose. Preserve the small benefit for common-model qualification; no normal
+model/default or PP/TG claim. Native transport/precision and paused MTP stay.
+
 The [R445 cooperative Q2 palette comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md)
 passes33complete guarded pairs/1056encoded FP64 witnesses, actual graph arguments/
 dependency, both complete loaded images and28hashes/exact CPU replay/external

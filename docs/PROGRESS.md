@@ -1,4 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R446/R447 Q2 fixed caller surface, complete operator pass
+
+One already-fixed parameter-surface axis only, native cooperative transport and
+numerics. Actual2641to1303static packets/96to56byte kernarg/38to29SGPR,
+VGPR96/LDS18560/zero scratch/spills.42native/prior R433/R444bodies and full
+metadata exact;6normal/sanitizer entry tests,3CPU reader groups,57method and
+16fresh-state refusals pass. Static savings are not dynamic throughput evidence.
+
+R447 GPU passes33complete exact output pairs/1056FP64, actual12parent/7private
+arguments/one graph edge/three changed-input replays/both whole modules.
+Uniform2.925106to2.913856ms(-0.3846%,3/6favorable), sparse2.926752to2.909045ms
+(-0.6050%,4/6). Order-conditioned signs oppose; retain both favorable aggregates
+and all contrary/warm/slow samples. No minimum-gain rejection or fitted cutoff.
+Next qualify this modest benefit in a shared ordinary2048-prefill model caller
+with native AR/MTP fallbacks; no model PP/TG/default claim yet.
+
+Workload/review/foreground/external/full saved-array CPU replay all exit0;
+28hashes,27local metadata/code,2,038,240,371Braw gzip retained remotely.
+Strongc54c1f2f795135dc50873be269afa5a92932c54b258f3d05ebbae0e496192d5c;
+release372fa92a6dd58a79e3a83f5dda49fffc3d8d1ba06702f3fb7b71e10fad15df4d.
+Released06:12:09.511454Z;two owned PID/start/group scans/KFD empty, modelstat/
+boot/registry exact. CPU/GPU72.750/55C; no current owned GPU scope. Leases=[]/
+owner-waived-five-fds; no waived-lock operation/future grant. R420/R421 unchanged,
+MTP paused; P03/model delivery,2300PP/37AR,precision/task/serving gates open.
+[Full result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md).
+
 ## 2026-10-27 — R444/R445 cooperative Q2 palette implemented and GPU-qualified
 
 One reconstruction-owner axis: publish the same four original rounded half

@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Synthetic exact-provider Q2_K operand qualification; no model throughput.
 #include "q2-probe-common.hpp"
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
+#include "q2-fixed-surface-probe.h"
+constexpr auto kCandidate = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
+constexpr auto kOperatorName = "q2-fixed-surface";
+#elif defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
 #include "q2-palette-stage-probe.h"
 constexpr auto kCandidate = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
 constexpr auto kOperatorName = "q2-palette-stage";
@@ -38,7 +42,9 @@ constexpr unsigned kTimingRepeats = 8;
 #endif
 static bool route(bool candidate, const lie_qwen_routed_request* request,
                   const lie_qwen_routed_bindings* bindings, void* stream) {
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
+ if(candidate)return lie_qualify_q2_fixed_surface(request,bindings,stream);
+#elif defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
  if(candidate)return lie_qualify_q2_palette_stage(request,bindings,stream);
 #elif defined(LIE_Q2_CANDIDATE_CODE_REUSE)
  if(candidate)return lie_hip_qwen_routed_code_reuse(request,bindings,stream);
@@ -71,7 +77,7 @@ int main(int argc,char**argv){
   std::vector<std::vector<unsigned>>patterns={{0,1},{15,16,17},{31,32,33},{47,48,49},{63,64,65},{95,96,97},{1,129,3,64,0}};
   patterns.push_back(std::vector<unsigned>(Experts,40));std::vector<unsigned>skew(Experts);const unsigned bands[]={0,1,15,17,33,49,97};for(unsigned e=0;e<Experts;++e)skew[e]=bands[e%7];patterns.push_back(skew);
   patterns.push_back({1,17,49}); patterns.push_back({1,17,49});
-#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
   // Also exercise non-padded descriptors: the last live16fragment must
   // receive explicit zeros even for rows beyond the actual bucket bound.
   patterns.push_back({1,17,33});patterns.push_back({47,49});patterns.push_back({15,31});
@@ -80,7 +86,7 @@ int main(int argc,char**argv){
    const auto&counts=patterns[index];unsigned slots=std::accumulate(counts.begin(),counts.end(),0u);
    std::vector<int32_t>bounds(counts.size()+1),tiles,map,slot_expert(slots);unsigned cursor=0;
    for(unsigned e=0;e<counts.size();++e){unsigned padded=(counts[e]+15)/16*16;
-#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
     if(index>=11)padded=counts[e];
 #endif
     bounds[e+1]=bounds[e]+padded;
@@ -88,7 +94,7 @@ int main(int argc,char**argv){
     for(unsigned t=0;t<padded;++t){int32_t slot=t<counts[e]?int32_t(slots-1-cursor++):-1;map.push_back(slot);if(slot>=0)slot_expert[slot]=e;}
    }
    need(cursor==slots&&!tiles.empty(),"Invalid fixture map");
-#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
    if(index>=11){
     std::printf("{\"descriptors\":true,\"pattern\":%u,\"first_case\":%u,\"counts\":[",index,cases);
     for(size_t j=0;j<counts.size();++j)std::printf("%s%u",j?",":"",counts[j]);
@@ -125,10 +131,10 @@ int main(int argc,char**argv){
     blank();launch();ck(hipStreamSynchronize(d.stream));verify(false);
     if(index==8){
      blank();ck(hipStreamBeginCapture(d.stream,hipStreamCaptureModeGlobal));launch();ck(hipStreamEndCapture(d.stream,&d.graph));
-#if defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
      size_t node_count=0;ck(hipGraphGetNodes(d.graph,nullptr,&node_count));need(node_count==2,"Expected exactly two captured kernels");
      std::vector<hipGraphNode_t> nodes(node_count);ck(hipGraphGetNodes(d.graph,nodes.data(),&node_count));unsigned bound[2]{};void* functions[2]{};
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
      hipGraphNode_t arm_nodes[2]{};
 #endif
      lie_qwen_routed_plan expected{};need(lie_qwen_routed_plan_make(&ref,&expected),"Captured plan refused");
@@ -138,7 +144,9 @@ int main(int argc,char**argv){
       need(param.func&&param.gridDim.x==expected.grid.x&&param.gridDim.y==expected.grid.y&&param.gridDim.z==expected.grid.z&&param.blockDim.x==expected.grid.threads&&param.blockDim.y==1&&param.blockDim.z==1&&param.sharedMemBytes==0,"Captured kernel geometry differs");
       const char* name=hipKernelNameRefByPtr(param.func,d.stream);need(name,"Captured kernel name unavailable");
       unsigned arm=2;
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
+      if(std::strstr(name,"RoutedQ2FixedSurfaceKernel"))arm=1;
+#elif defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
       if(std::strstr(name,"RoutedQ2PaletteStageKernel"))arm=1;
 #elif defined(LIE_Q2_CANDIDATE_CODE_REUSE)
       if(std::strstr(name,"RoutedQ2CodeReuseKernel"))arm=1;
@@ -147,20 +155,37 @@ int main(int argc,char**argv){
 #endif
       else if(std::strstr(name,"RoutedQ2HalfStorageKernel"))arm=0;
       need(arm<2&&bound[arm]++==0,"Wrong or duplicate captured numerical entry");functions[arm]=param.func;
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
       arm_nodes[arm]=node;
 #endif
       std::printf("{\"kernel_binding\":true,\"arm\":%u,\"name\":\"%s\",\"grid\":[%u,%u,%u],\"threads\":%u}\n",arm,name,param.gridDim.x,param.gridDim.y,param.gridDim.z,param.blockDim.x);
-#if defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
       const auto& binding=arm?bb:ba;
+#if defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
+      const std::vector<std::uintptr_t> values=arm?
+        std::vector<std::uintptr_t>{reinterpret_cast<std::uintptr_t>(binding.weights),
+          reinterpret_cast<std::uintptr_t>(binding.input),reinterpret_cast<std::uintptr_t>(binding.tiles),
+          reinterpret_cast<std::uintptr_t>(binding.bounds),reinterpret_cast<std::uintptr_t>(binding.rows_out),
+          reinterpret_cast<std::uintptr_t>(binding.output_half),reinterpret_cast<std::uintptr_t>(binding.inverse)}:
+        std::vector<std::uintptr_t>{reinterpret_cast<std::uintptr_t>(binding.weights),
+          reinterpret_cast<std::uintptr_t>(binding.input),reinterpret_cast<std::uintptr_t>(binding.tiles),
+          reinterpret_cast<std::uintptr_t>(binding.bounds),reinterpret_cast<std::uintptr_t>(binding.rows_out),
+          reinterpret_cast<std::uintptr_t>(binding.rows_out),0,reinterpret_cast<std::uintptr_t>(binding.output_half),
+          0,M,K,reinterpret_cast<std::uintptr_t>(binding.inverse)};
+#else
       const std::array<std::uintptr_t,12> values{
        reinterpret_cast<std::uintptr_t>(binding.weights),reinterpret_cast<std::uintptr_t>(binding.input),
        reinterpret_cast<std::uintptr_t>(binding.tiles),reinterpret_cast<std::uintptr_t>(binding.bounds),
        reinterpret_cast<std::uintptr_t>(binding.rows_out),reinterpret_cast<std::uintptr_t>(binding.rows_out),
        0,reinterpret_cast<std::uintptr_t>(binding.output_half),0,M,K,
        reinterpret_cast<std::uintptr_t>(binding.inverse)};
+#endif
       need(param.kernelParams,"Captured argument array missing");
+#if defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
+      std::vector<std::uintptr_t> actual_values(values.size());
+#else
       std::array<std::uintptr_t,12> actual_values{};
+#endif
       for(size_t i=0;i<values.size();++i){
        need(param.kernelParams[i],"Captured argument storage missing");
        std::memcpy(&actual_values[i],param.kernelParams[i],sizeof(actual_values[i]));
@@ -174,7 +199,7 @@ int main(int argc,char**argv){
 #endif
      }
      need(bound[0]==1&&bound[1]==1&&functions[0]!=functions[1],"Captured variants share a function");
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
      size_t edge_count=0;ck(hipGraphGetEdges(d.graph,nullptr,nullptr,&edge_count));
      need(edge_count==1,"Captured Q2 dependency count differs");
      hipGraphNode_t from{},to{};ck(hipGraphGetEdges(d.graph,&from,&to,&edge_count));
@@ -214,7 +239,7 @@ int main(int argc,char**argv){
    }catch(...){if(!retirement_attempted)all_closed=d.close()&&all_closed;throw;}
   }
   need(get(dw,hw.size())==hw,"Encoded weights changed");witness.flush();need(bool(witness),"Witness write failed");
-#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
   passed=cases==33&&graphs==3&&refusals==112&&timings==16;
 #else
   passed=cases==30&&graphs==3&&refusals==88&&timings==16;

@@ -502,6 +502,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       canonical PP2048/TG128 guards and supported envelope/default delivery.
     No normal selector/model throughput claim or remaining job/future grant.
     [Complete result](validation/qwen-q2-half-fragment-qualification-2026-10-25.json).
+  - [x] P03 fixed caller-surface R446/R447 experiment completed: native
+    cooperative transport and numerical order retained; static2641to1303packets,
+    kernarg96to56bytes,VGPR96/LDS18560/no spills.42native/prior functions exact,
+    six normal/sanitizer tests and three CPU reader groups pass. GPU33full
+    pairs/1056FP64/12vs7args/one graph edge/full modules,28hashes/full CPU replay
+    and external retirement pass. Uniform latency-0.3846%,sparse-0.6050%,with
+    opposing order-conditioned signs; retain all positives/contrary samples.
+    [Complete record](validation/qwen-q2-fixed-surface-component-2026-10-27.json).
+    - [ ] Qualify the retained small positive through the shared C17 ordinary
+      2048-prefill model caller, exact module/dispatch and canonical corpus-walk/
+      native AR guards before default delivery. No post-hoc cutoff or new
+      algorithm/precision/transport change; broader P03 and2300PP/37AR stay open.
   - [x] P03 cooperative palette publication R444: move exact original rounded
     four-half values from duplicated consumers to existing producer/eight-byte
     LDS slot. No new quantization/narrowing/global payload/allocation. Eight

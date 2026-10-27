@@ -1,5 +1,35 @@
 ## 2026-10-27 — R445 cooperative Q2 component closed/released/replayed
 
+## 2026-10-27 — R447 actual Q2 fixed-surface gate closed and replayed
+
+Plan`672fc6f170e8d8effb5bf12cd06efe69bc80d598afd10b261855c74879c1a41d`;admitted06:11:45.599302Z
+supervisor117226/start48264226,released06:12:09.511454Z. Fixture/review/
+keeper/driver/external/full-array masked CPU replay exit0;28hashes and33full
+array pairs/1056FP64/12vs7actual args/one edge/both full modules pass.
+Uniform-0.3846%,sparse-0.6050%complete latency; order signs oppose. Retain
+positive aggregates for a separately qualified common model diagnostic.
+Strong`c54c1f2f795135dc50873be269afa5a92932c54b258f3d05ebbae0e496192d5c`;
+release`372fa92a6dd58a79e3a83f5dda49fffc3d8d1ba06702f3fb7b71e10fad15df4d`.
+Two scans owned PID/start/groups absent,KFD empty,boot/modelstat/registry exact.
+CPU/GPU72.750/55C. Foreground55585/collection84544terminal0;no owned GPU job.
+Leases=[]/owner-waived-five-fds,no waived-lock operation/future grant. No model
+run/build/install/tuning/foreign cleanup/default/MTP change.
+[Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md).
+
+
+## 2026-10-27 — R447 Q2 fixed caller surface frozen, not admitted
+
+Run `lie-q2-fixed-surface-20261027-r447`, plan `672fc6f170e8d8effb5bf12cd06efe69bc80d598afd10b261855c74879c1a41d`.
+One saved synthetic operator fixture;12parent/7private argument frames,33full
+array pairs/1056FP64 and balanced complete eager timing. One masked identity;
+900sfixture/600sreview/1800swhole,CPU100C. R445 full retirement and fresh live
+registry/KFD/boot/modelstat/RAM/storage gates pass, repeat before stage.
+57method/16fresh-state refusals pass. Leases=[]/owner-waived-five-fds; no
+waived-lock operation/future grant. No model/build/install/tuning/cleanup or
+normal default/MTP change. Hash/replay/strong/release/external gates remain.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447-PLAN.md).
+
+
 Run lie-q2-palette-stage-20261027-r445, plan
 5e83c38837932316a8a1aa83af358753c30d9cef9f107e3c4c4419125edae00f.
 Actual fixture/frozen review/keeper/SSH/driver/external/full-array masked CPU

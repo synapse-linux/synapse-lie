@@ -66,7 +66,27 @@ def argument_check(rows):
     assert all(a==b for i,(a,b)in enumerate(zip(*ordered,strict=True))if i!=7)
     return dict(arguments_per_function=12,exact_borrowed_values=True,distinct_outputs=True)
 
-def log_check(events,contract):
+def fixed_argument_check(rows):
+    assert len(rows)==2 and {r['arm']for r in rows}=={0,1}
+    ordered=[]
+    for arm,count in [(0,12),(1,7)]:
+        r=next(r for r in rows if r['arm']==arm)
+        assert set(r)=={'argument_binding','arm','actual','expected'} and r['argument_binding']is True
+        assert type(r['arm'])is int and type(r['actual'])is list and type(r['expected'])is list
+        assert len(r['actual'])==len(r['expected'])==count
+        for a,b in zip(r['actual'],r['expected'],strict=True):
+            io.integer(a,0,2**64-1);io.integer(b,0,2**64-1);assert a==b
+        ordered.append(r['actual'])
+    a,b=ordered
+    assert a[6]==a[8]==0 and a[9:11]==[M,K]and a[4]==a[5]
+    assert all(a[i]>0 for i in [0,1,2,3,4,7,11])
+    assert len({a[i]for i in [0,1,2,3,4,7,11]})==7
+    assert b[:5]==a[:5]and b[6]==a[11]and b[5]!=a[7]
+    assert all(v>0 for v in b)and len(set(b))==7
+    return dict(parent_arguments=12,candidate_arguments=7,exact_borrowed_values=True,
+                distinct_outputs=True,aliases_and_constants_checked=True)
+
+def log_check(events,contract,*,fixed_surface=False):
     assert len(events)==57
     io.exact_record(events[-1],dict(complete=True,cases=33,graph_replays=3,refusals=112,
       closed=True,archive_closed=True,performance_assessed=True))
@@ -93,7 +113,7 @@ def log_check(events,contract):
         assert r['kernel_binding']is True and type(r['arm'])is int
         assert r['name']in(pin['symbol'],pin['display_name'])
         assert r['grid']==[20,657,1]and r['threads']==256
-    args=argument_check([r for r in events if r.get('argument_binding')])
+    args=(fixed_argument_check if fixed_surface else argument_check)([r for r in events if r.get('argument_binding')])
     timing=timing_check([r for r in events if r.get('timing')])
     assert sum(len([r for r in events if flag in r])for flag in
                ['case','descriptors','kernel_binding','argument_binding','complete'])==57
@@ -151,8 +171,9 @@ def archive_check(root):
 
 def check(root,expected_sha,*,schema=SCHEMA,operator="q2-code-reuse",image_hashes=None):
     palette=schema=="synapse-lie.q2-palette-stage.v1"
-    assert (schema,operator)in((SCHEMA,"q2-code-reuse"),("synapse-lie.q2-palette-stage.v1","q2-palette-stage"))
-    stage=STAGE|({"review-q2-palette-stage.py"}if palette else set())
+    fixed=schema=="synapse-lie.q2-fixed-surface.v1"
+    assert (schema,operator)in((SCHEMA,"q2-code-reuse"),("synapse-lie.q2-palette-stage.v1","q2-palette-stage"),("synapse-lie.q2-fixed-surface.v1","q2-fixed-surface"))
+    stage=STAGE|({"review-q2-palette-stage.py"}if palette else {"review-q2-fixed-surface.py"}if fixed else set())
     root=Path(root);assert re.fullmatch('[0-9a-f]{64}',expected_sha)
     plan=io.json_file(root,'plan.json');assert io.digest(root/'plan.json')==expected_sha
     assert plan['schema']==schema and plan['cases']==['fixture']and plan['fixture_argv']==ARGV
@@ -168,18 +189,19 @@ def check(root,expected_sha,*,schema=SCHEMA,operator="q2-code-reuse",image_hashe
     io.exact_record(io.json_file(root,'fixture-exit.json'),dict(actual_exit_code=0,timed_out=False,argv=ARGV))
     assert io.plain(root,'fixture.stderr.log',1024**2,minimum=0).read_bytes()==b''
     events=[io.decode(r)for r in io.plain(root,'fixture.stdout.jsonl',1024**2).read_bytes().splitlines()]
-    if palette:
+    if palette or fixed:
         assert len(events)==58
         edges=[x for x in events if 'dependency_binding'in x]
         assert len(edges)==1
         io.exact_record(edges[0],dict(dependency_binding=True,from_arm=0,to_arm=1,edges=1))
         events=[x for x in events if 'dependency_binding'not in x]
-    log=log_check(events,contract);images=loaded_check(root,contract,image_hashes=image_hashes);arrays=archive_check(root)
+    log=log_check(events,contract,fixed_surface=True)if fixed else log_check(events,contract)
+    images=loaded_check(root,contract,image_hashes=image_hashes);arrays=archive_check(root)
     result=dict(passed=True,plan_sha256=expected_sha,**log,**arrays,images=images,
       actual_GPU_launch_proven=True,full_loaded_storage_exact=True,exact_bits=True,
       model_inference=False,quality_assessed=False,production_default_changed=False,
       model_performance_assessed=False,performance_assessed=False,operator_performance_assessed=True)
-    if palette:result['graph_dependency_edges']=1
+    if palette or fixed:result['graph_dependency_edges']=1
     return result
 
 if __name__=='__main__':
