@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "normal_shared_frontends": true,
+  "numerical_images_exact": 36,
+  "all35native_and_qualified_private_exact": true,
+  "C17_core_exact_R461": true,
+  "normal_fixed_entry_switch_absent": true,
+  "actual_host_call_chain_verified": true,
+  "build_receipt_sha256": "b0360d2449b6f1a425e1669a3d7704f6d967ca64236d89a294b6daffa8615555",
+  "control_binary_sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28",
+  "candidate_binary_sha256": "697b3677b60c7b1affd9d1882d5ad978a3c4dc8e313319d99a5ddcc1e2a49824",
+  "native_hc_kernel": "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownSiluHalfKernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int, __half*, float)",
+  "candidate_hc_kernel": "lie::qwen_hip::hc_down::(anonymous namespace)::HcDownFixedSurfaceKernel(unsigned short const*, unsigned short const*, float*, __half*)",
+  "expected_image": {
+    "candidate": {
+      "bytes": 49864,
+      "sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9"
+    },
+    "parent": {
+      "bytes": 61544,
+      "sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612"
+    }
+  },
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "same_binary": false
+}

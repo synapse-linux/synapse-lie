@@ -1218,6 +1218,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       cases and actual CMake five-mode/three-refusal matrix pass. Original
       LSan ptrace/test-literal failures and old narrowing warning retained.
       [Build](validation/qwen-hc-fixed-surface-normal-build-2026-10-27.json).
+    - [x] R468 canonical short delivery method: selected R420 versus normal
+      R467,2K/4K/6K/8K PP2048/TG128 C1AR,2launch profiles/2warmups/4ABBA.
+      166CPUrefusals/19fresh-state refusals/full14-file archive roundtrip pass,
+     24owner functions unchanged. Actual model/closure/decision remain.
+      [Method](validation/qwen-hc-fixed-surface-normal8k-method-2026-10-27.json).
     - [ ] Build/qualify prefill-only normal HC delivery with existing C17
       shape/phase guards and native fallback before replacing R420. Preserve
       R463's contrary AR samples; do not repeat an unchanged full256Kcurve

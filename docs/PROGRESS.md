@@ -1,4 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R468 short normal-delivery method prepared, no admission
+
+R420 versus normal R467 canonical2K/4K/6K/8K C1AR PP2048/TG128 scope:
+2separate launch traces+2process warmups+4ABBA walks,26frontiers/24full vectors.
+166CPUrefusals/19fresh-state refusals and full14-file real-binary archive
+roundtrip pass;24owner functions/main/staging exact. No fixed-entry override,
+new source/binary build, remote stage or GPU work. R420 retained; fresh R466
+predecessor/live gates, actual model run and complete closure remain pending.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468-PLAN.md).
+
 ## 2026-10-27 — R467 normal HC source/build complete; model gate pending
 
 Normal shared bench/server/captured implementation uses the qualified fixed
