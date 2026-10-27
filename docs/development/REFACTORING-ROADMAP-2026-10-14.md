@@ -294,10 +294,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         and main remain exact. Two-shape scope frozen against R438 release;
         actual GPU result pending.
         [Scope](validation/qwen-q8-scale-publication-component-plan-2026-10-27.json).
-      - [ ] Complete original-operand GPU/graph/image and matched two-shape
-        operator comparison with all warm/slow samples and equal conditioning.
+      - [x] R440 complete original-operand GPU/graph/image and matched two-shape
+        operator comparison:103exact pairs/76FP64/168timed arrays,14nodes/
+        42rawargs/nineedges/two loaded roles pass.26hashes/exact CPU replay/
+        external retirement verify. M16384+0.867%latency,M13312+0.954%,0/12
+        favorable each and both AB/BA slower; all warm/slow samples retained.
+        Private option unselected; no normal model benchmark/unchanged retry.
+        [Full result](validation/qwen-q8-scale-publication-component-2026-10-27.json).
       - [ ] Only a qualified positive proceeds to common C17/model caller and
         canonical PP2048/TG128 corpus-walk/ordinary-AR confirmation.
+        R440 is not eligible after its measured regression. Broader Q8 and
+        current prefill fixed-path/SSM specialization remain open.
   - [x] R378private current SSM direct-B fragment delivery: existing F16
     activation words bypass B LDS; native A/K16/convolution/tail/history and
     all23native bodies/ABI/resources stay exact. Two C17normal/sanitized

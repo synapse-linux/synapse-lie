@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Actual Q8 publication result](Q8-SCALE-PUBLICATION-R440.md):103exact pairs/
+76FP64/168timed arrays, graphs/arguments/images,26hashes/exact CPU replay/
+external retirement pass. Both shapes regress0.867%/0.954%,0/12favorable each
+and both order strata slower; private option unselected. Normal R420 unchanged.
+
 [Q8 publication scope](Q8-SCALE-PUBLICATION-R440-PLAN.md): exact new object and
 private entry linked, three reader groups/57scope/16fresh-state controls pass.
 Fresh R438 predecessor verified; bounded synthetic scope frozen, no GPU result

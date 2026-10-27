@@ -29,6 +29,11 @@ Its [R440 complete comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-h
 now links the exact new object and private entry. Three CPU reader groups,
 57scope/16fresh-state refusals and unchanged ownership/main flow pass. The
 bounded native/private scope is frozen; actual GPU timing remains pending.
+The [actual R440 result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SCALE-PUBLICATION-R440.md)
+now passes103exact pairs/76FP64/168timed arrays, actual graphs/arguments/
+complete loaded images,26hashes, exact CPU replay and external retirement.
+Both shapes regress0.867%/0.954%,0/12favorable each and both order strata slower.
+The variant stays private; lower mask/packet counts do not establish speed.
 
 The [R437 original-half Q8 scale preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-PREPARATION.md)
 prices the actual current ordinary-AR input shapes and implements one private

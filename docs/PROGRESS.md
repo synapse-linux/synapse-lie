@@ -1,4 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R440 hoisted-writer Q8 component measured negative
+
+The new private entry actually runs on .157 and preserves all103complete
+guarded output pairs exactly.19encoded records/76FP64 witnesses/168timed arrays,
+five graphs/14nodes/42rawargs/nineedges and complete loaded-image roles pass.
+Fixture/review/keeper/driver/external checker and independent full-array masked
+CPU replay exit0; all26hashes verify,25metadata/code locally and full raw
+arrays remotely. No additional model or GPU command is needed for the replay.
+
+Complete Q8 M16384 latency0.191708163to0.193370172ms(+0.866948%);
+M13312 0.156570181to0.158064102ms(+0.954155%). Both shapes lose in12/12
+measured pairs and both AB/BA strata; every warm/slow sample stays. Keep
+this distinct mask-hoisted half-storage instance private. Fewer static masks/
+packets do not qualify benefit; extra waits/conversion/addressing remain
+unattributed costs. Reprice the current saved prefill critical path next rather
+than retrying these unchanged negative instances or inventing a bandwidth cap.
+
+Strong`86ad1403ac659832251083f4991e01402de06edf5bfd75dc73fde2ae24830c65`;
+release`6bdc1aef1d0f3896ee587801d02408b25b3d1751ac3e8edfb74c878ab6845e76`.
+Two external scans verify owned PID/start/groups absent,KFD empty, unchanged
+boot/model metadata and exact release tail. CPU/GPU peaks72.125/51C.
+Leases=[]/owner-waived-five-fds; no waived-lock operation/future grant. All
+tool handles are terminal. Normal bench/server/archive hashes and R420/R421
+rates stay unchanged; MTP stays paused. Broader2300PP/37AR remains open.
+[All samples and exact closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SCALE-PUBLICATION-R440.md).
+
+The retained selected-artifact profile is repriced without a new GPU command:
+SSM input projection/convolution is36calls of the same actual DenseF16GEMM
+specialization,153.248406ms/11.654548% at8K and167.642416ms/9.925619% at256K.
+Exact per-kernel sums close to the family totals at8K/16K/256K. These are saved
+profile costs, not normal throughput. Next inspect that actual caller/shape/ISA
+against the prior R378/R380 negative before another candidate. The first query
+used a short family label and returned no kernel rows; it is retained as
+unaccepted, not interpreted as absence. Correct exact-family intake SHA256
+`2a9e094572cbbb12f4be1862771804e02237bcaa121d18718e6ce8eca4e241a8`.
+
 ## 2026-10-27 — R440 hoisted-writer Q8 scope frozen
 
 The exact R439 object/private entry links into the complete existing Q8

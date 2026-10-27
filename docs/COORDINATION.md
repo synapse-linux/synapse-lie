@@ -1,3 +1,18 @@
+## 2026-10-27 — R440 actual Q8 comparison closed/released/replayed
+
+Frozen `lie-q8-scale-publication-20261027-r440`, plan
+`1b129288a56bf503dd5b52b266fbc39d818e8e1a27c8b4d665561e084d7dd7cb`.
+Actual fixture/review/keeper/SSH/driver/external checker/full-array masked CPU
+replay exit0;26hashes verify. Both actual shapes lose, private option unselected.
+Strong`86ad1403ac659832251083f4991e01402de06edf5bfd75dc73fde2ae24830c65`;
+release`6bdc1aef1d0f3896ee587801d02408b25b3d1751ac3e8edfb74c878ab6845e76`.
+Two independent scans verify owned PID/start/groups absent,KFD empty, exact
+registrytail and unchanged boot/model metadata. Raw arrays stay hash-bound
+remote, metadata/code locally verified. All native tool handles are terminal;
+no owned GPU job/waiter/reservation/future grant. Leases=[] under the standing
+waiver; no waived-lock operation. Normal R420/MTP pause unchanged.
+[Full result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SCALE-PUBLICATION-R440.md).
+
 ## 2026-10-27 — R440 hoisted-writer Q8 component frozen, not admitted
 
 Plan`1b129288a56bf503dd5b52b266fbc39d818e8e1a27c8b4d665561e084d7dd7cb`,
