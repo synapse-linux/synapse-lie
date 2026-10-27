@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R473 unchanged-gate diagnostic method ready
+
+Same seven-shape/two-input-epoch full qualifier, now using the R472 host-only
+diagnostic binary.86scope/transport/exit refusals and17fresh-state refusals
+pass. Local verification rechecks the19artifact failed R471 predecessor and
+its correct strong/release/two external scans; it preserves workload=false
+and requires retirement=true. External checker now receives explicit label
+and SHA. An initial local reference-receipt path error1 is preserved and
+corrected to the unchanged R470 literal-reader qualification. No stage/GPU
+admission, numerical relaxation or performance/default change yet.
+[Method](development/validation/qwen-attention-gate-diagnostic-method-2026-10-27.json).
+
 ## 2026-10-27 — R471 literal gate failure retired; R472 diagnostics built
 
 R471 admitted18:54:21UTC; two1024-row native/private graphs pass exact symbols/

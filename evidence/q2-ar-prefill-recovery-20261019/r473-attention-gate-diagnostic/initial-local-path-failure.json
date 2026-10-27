@@ -1,0 +1,7 @@
+{
+  "actual_prepare_exit": 1,
+  "actual_method_exit": 1,
+  "error": "Reader qualification receipt belongs to R470; R472 is host diagnostics only",
+  "GPU_used": false,
+  "remote_stage": false
+}

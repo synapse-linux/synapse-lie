@@ -1295,6 +1295,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         unchanged numerical image/launch/timing bodies. Cause and qualification
         below remain open; no performance/numerical acceptance is inferred.
         [Failure](validation/qwen-attention-full-fixture-failure-2026-10-27.json).
+      - [x] R473 diagnostic-window method: same full seven-shape scope and
+        unchanged numerical gate, R472 host binary,86scope/17fresh refusals.
+        Explicit failed-but-retired R471 verification checks all19artifacts
+        and correct strong/release/external scans. New external checker binds
+        both label and SHA. Actual mismatch capture remains pending below.
+        [Method](validation/qwen-attention-gate-diagnostic-method-2026-10-27.json).
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,
