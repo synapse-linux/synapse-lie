@@ -1038,6 +1038,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           pairs. Not selected. R193's missing private row-bound/fault and
           R194's normal/ASan/UBSan correction are preserved. No model speedup
           or resource-cause closure. [Result](validation/qwen-ssm-row-serial-qualification-2026-10-21.json).
+  - [x] P05 R451 current ABI census: bind the twelve highest-cost8K symbols
+    to35actual native modules/1240metadata records and closed R421 traces.
+    Separate caller/hidden fields; fail missing or ambiguous bindings. CPU-only,
+    no kernel/profile/default/speed claim. Historical HC BK128/NBUF1 was already
+    measured22.279%slower; do not repeat unchanged. R450 remains the only live
+    GPU comparison; broader P05 and2300PP/37AR targets remain open.
+    [Evidence](validation/qwen-fixed-family-parameter-census-2026-10-27.json).
+    - [ ] Resolve exact live/fixed SSM/HC caller fields and actual ISA argument
+      reads before selecting a distinct parameter-specialization hypothesis.
+      ABI size or lower static resources alone cannot close measured benefit.
   - [x] P05 CPU logical-price intake for current HC/Q8 families: original
     stored formats/shapes and actual calls resolve HC down/up as F16, distinct
     from Q8 SSM/attention stacks. Retained R396 qualification remains failed;

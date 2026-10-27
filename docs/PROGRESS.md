@@ -1,4 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R451 current fixed-family ABI census, CPU-only
+
+Bound the twelve highest-cost 8K symbols to their actual modules in the selected
+R420 binary and the closed R421 traces:35native images,1240metadata records.
+The reproducible reader separates explicit arguments from hidden runtime fields
+and rejects missing/non-unique bindings. CPU79.125C<98C; no new kernel, profile,
+model execution or throughput result. Large ABI frames are not measured load cost.
+Confirmed the prior BK128/one-buffer HC trial was already22.279%slower; do not
+repeat that unchanged candidate. Resolve actual caller constants and ISA reads
+before choosing a distinct SSM/HC hypothesis. R450 remains the sole active GPU
+comparison; R420/R421 remains selected and MTP stays paused.
+[Census and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-FAMILY-PARAMETER-CENSUS-R451.md).
+
 ## 2026-10-27 — R449 actual shared Q2 model library and executables built
 
 Exact selected source/header after reversing only three entry edits. Actual
