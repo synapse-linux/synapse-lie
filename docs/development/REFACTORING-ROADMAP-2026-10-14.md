@@ -1329,6 +1329,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [ ] Run full seven-case exact-to-parent GPU qualification and actual
         complete-operator timing,including saved errors/module/graphs/changed
         input/cache guards,then collection/replay/retirement before integration.
+        - [x] R477 incomplete result independently preserves all12exact pairs
+          and full guards/ledgers from six cases. Final8192-row binding refuses
+          before launch;22hashes/two-scan retirement pass. All72partial timing
+          records remain negative/incomplete evidence,not full acceptance.
+        - [x] R478 fixture-only correction separates logical end from three
+          canary rows without removing physical spans/guards or widening the
+          context bound. Four normal/sanitizer C17/C++20 tests cover all7exact
+          guarded cases plus old failure rejection;image/arguments/timing stay.
+          R479 fresh full method90scope/17fresh refusals passes.
+          [Correction](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-FULL-R477-FAILURE.md).
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,

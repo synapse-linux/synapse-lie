@@ -1,0 +1,60 @@
+{
+  "artifact_hashes": {
+    "admission.json": "8e579db1cef1e9b1a2e262930587f59992dc3bb0f81e4dc013514369664e7926",
+    "arrays.bin.gz": "b7e402919b01bc099c4587711b43cbc3b3edbecb26d691b6336a4c50e852fe84",
+    "case-0-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.observations.json": "b9e2c59078206194af46f3df4b81b2899618afc1c3c928b65ffca3cf1afcd477",
+    "case-0-fixture.usage.json": "8f89c844f065a4a4b33475e407dce432122109fa878a6829d16ad577abb028d0",
+    "component.json": "041e94cb491fcd526033566e71cf5bcf6ec4d6e6ffad934a095cd7c596847fca",
+    "core-case.py": "da32ad2fdbc14859f0e0f79de78b687cec17e99e8f99e808c032f8cf18f5fa9e",
+    "expected-candidate.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "expected-parent.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "fixture": "310e22173deb6bb199d72ae488d0d59cdb85567fcd121f7a5ed6c99b2bdd9b49",
+    "fixture-exit.json": "505465d71cc5ff9c7a3f5b0ae52af7517b6fc0a7c9737060019bca0558813248",
+    "fixture-preflight.log": "44ce8ef480ec28e08a2ec7d94fc00347788527aa621e314622dfebf1ff633b91",
+    "fixture.jsonl": "d41ec48985f4247bccc042b12211be8133d448a82598e6dd4e922f007c4ab841",
+    "fixture.stderr": "4b4c552193824bb1e3a35ff388780a3a10a58b3f210092f2bd48a7122e69cc2b",
+    "literal-reference.bin": "c4de97febd6f565c4c44009ba01cfcd34f523a7d61fb230620d2cd908d736337",
+    "loaded-candidate-storage.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "loaded-codeobjects.json": "ef1b2b040b0a6cfa4accfab02201645ea7500a20d5d573aec6eadf67776642a4",
+    "loaded-parent-storage.hsaco": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+    "plan.json": "80a2f29fbf236f6adfab07b9def64599d79d64ee5556e6bdb5adb8acc861d38d",
+    "review-attention-fixed-shape.py": "701e4c6e5c626eedee720c72b90475cfb948cc2adb9feeeb2e0e4347a5a73478",
+    "review.py": "12efecf82946cbacc24a7782e1559f3332ba6d5b8d6a32058ecc81dad6f141a9"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "case": "fixture",
+      "index": 0
+    }
+  ],
+  "error": "RuntimeError('case 0/fixture exited 1')",
+  "future_grant": false,
+  "label": "lie-attention-native-full-20261027-r477",
+  "owned_identities": [
+    {
+      "pid": 127786,
+      "process_group": 127786,
+      "start_ticks": 53201878
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "80a2f29fbf236f6adfab07b9def64599d79d64ee5556e6bdb5adb8acc861d38d",
+  "scans": [
+    {
+      "groups": {
+        "127786": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "127786": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-27T19:54:32.219814+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "b461492836208f158c4b2c861ff8ac713c336278a9e18e4d0998c9531ba43409",
+  "tail": {
+    "at": "2026-10-27T19:36:43.070023+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-attention-arithmetic-20261027-r475",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-arithmetic-20261027-r475/release.json",
+    "receipt_sha256": "978f223bc2dab45259ec31431b5d7bf49de18ae81d75922a409862a5d5db0da2",
+    "strong_closure_sha256": "7beb5eae01cabc7f2874e9b4964488933013a57a07a7c881ccea7fe8a4d542e1"
+  },
+  "strong_sha256": "7beb5eae01cabc7f2874e9b4964488933013a57a07a7c881ccea7fe8a4d542e1",
+  "release_sha256": "978f223bc2dab45259ec31431b5d7bf49de18ae81d75922a409862a5d5db0da2",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127808048,
+  "disk_free_bytes": 468167577600,
+  "CPU_mC": [
+    37500
+  ],
+  "numpy_available": true
+}

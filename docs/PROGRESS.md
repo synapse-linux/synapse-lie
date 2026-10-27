@@ -1,4 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R477 six cases checked; R478 fixture capacity correction qualified
+
+R477 driver/fixture1:all12saved pairs from six completed cases independently
+pass full native/private bits,guards,diagnostic ledgers/changed inputs and
+loaded images. Last8192-row case refuses before launch because three canary
+rows were counted as logical KV capacity.22hashes/external retirement pass;
+all72partial timings retained without a complete speed claim. Releasef3e0bb9e
+at19:54:32UTC. R478 corrects only host fixture metadata,retaining all physical
+rows/guards and unchanged maximum/arguments/image/timing. Four C17/C++20 normal/
+ASan/UBSan/LSan tests each pass28923bindings,205refusals,784graph refusals and
+all7exact guarded cases. Initial C++ initializer build2 retained/corrected;
+no warning suppression. R479 full fresh method90scope/17fresh refusals passes;
+actual retry pending. R467 normal selected,MTP paused,no current GPU work.
+[Failure,exact cause and retained full scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-FULL-R477-FAILURE.md).
+
 ## 2026-10-27 — R476 full exact-to-parent attention qualifier prepared
 
 R475's actual native WMMA witness now informs the explicit qualification

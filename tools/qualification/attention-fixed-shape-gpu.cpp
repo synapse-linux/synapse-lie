@@ -70,7 +70,10 @@ struct Trial {
     std::array<Outputs,2>outputs{};unsigned kvrows=0,padded=0;
     explicit Trial(Case value):c(value){}
     lie_aq_binding binding(unsigned arm)const {
-        lie_aq_binding b{};b.rows=c.rows;b.position_value=c.position;b.kv_rows=kvrows;
+        lie_aq_binding b{};b.rows=c.rows;b.position_value=c.position;
+        // The three allocated post-tail canary rows remain in the borrowed
+        // spans/whole-array checks; they are not logical context capacity.
+        b.kv_rows=c.position+c.rows;
         b.theta=10000;b.eps=0.00001f;b.rope_value=device_rope;
         b.views[LIE_AQ_WEIGHTS]={dw+64,w.size()-128};b.views[LIE_AQ_INPUT]={dx+G,size_t(c.rows)*2560*2};
         b.views[LIE_AQ_Q_GAMMA]={dqg,1024};b.views[LIE_AQ_K_GAMMA]={dkg,1024};

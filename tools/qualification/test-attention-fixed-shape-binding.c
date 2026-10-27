@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdio.h>
 
-static unsigned accepted, rejected, graph_rejected, byte_rejected;
+static unsigned accepted, rejected, graph_rejected, byte_rejected, guarded_cases;
 static lie_aq_view view(unsigned index, size_t bytes) {
     lie_aq_view v = {(const void *)(uintptr_t)(UINT64_C(0x100000000) +
         (uint64_t)index * UINT64_C(0x40000000)), bytes};
@@ -18,7 +18,11 @@ static void rope_pointers(lie_aq_binding *b) {
         (const float *)b->views[LIE_AQ_ROPE_FREQUENCIES].data;
 }
 static lie_aq_binding binding(uint32_t rows, uint32_t position, unsigned mode) {
+#ifdef __cplusplus
+    lie_aq_binding b = {};
+#else
     lie_aq_binding b = {0};
+#endif
     b.rows = rows; b.position_value = position; b.kv_rows = rows + position;
     b.theta = 1000000.0f; b.eps = 0.000001f;
     b.rope_value = lie_qwen_device_rope_default();
@@ -86,6 +90,29 @@ int main(void) {
                 lie_aq_binding b = binding(rows[i], positions[j], mode);
                 assert(lie_aq_valid(&b)); ++accepted;
             }
+    /* Exact full-fixture metadata: logical capacity plus three untouched
+     * canary rows in each borrowed physical span, including the maximum end.
+     * These are opaque CPU address identities, never allocated/device memory. */
+    const uint32_t full_cases[][3] = {
+        {1024,0,0},{1025,1,2},{2048,0,2},{2049,262144,2},
+        {4096,4096,0},{6144,131072,2},{8192,262144,2}
+    };
+    for (unsigned i=0; i<sizeof(full_cases)/sizeof(full_cases[0]); ++i) {
+        lie_aq_binding guarded = binding(full_cases[i][0],full_cases[i][1],full_cases[i][2]);
+        const size_t padded = ((size_t)guarded.rows+127)/128*128+1;
+        guarded.views[LIE_AQ_QUERY].bytes = padded*6144*sizeof(float);
+        guarded.views[LIE_AQ_GATE].bytes = padded*6144*sizeof(float);
+        guarded.views[LIE_AQ_KEYS].bytes = ((size_t)guarded.kv_rows+3)*512*2;
+        guarded.views[LIE_AQ_VALUES].bytes = ((size_t)guarded.kv_rows+3)*512*2;
+        assert(lie_aq_valid(&guarded)); ++accepted; ++guarded_cases;
+        unsigned char bytes[12][72]; const void *args[12]; payload(&guarded,bytes,args);
+        const uint32_t grid[] = {(guarded.rows+127)/128,52,1}, block[] = {256,1,1};
+        assert(lie_aq_graph_node(&guarded,args,12,grid,block,0));
+        if (guarded.kv_rows==LIE_AQ_MAX_KV_ROWS) {
+            guarded.kv_rows+=3;
+            reject(&guarded); /* Reproduce the old fixture-only failure. */
+        }
+    }
     const lie_aq_binding base = binding(2049, 13, 2);
     lie_aq_binding b;
     reject(NULL);
@@ -146,7 +173,7 @@ int main(void) {
 #undef BAD
     printf("{\"passed\":true,\"synthetic_host_fixture\":true,\"GPU_used\":false,"
         "\"model_inference\":false,\"valid_bindings\":%u,\"binding_refusals\":%u,"
-        "\"graph_refusals\":%u,\"argument_byte_refusals\":%u}\n",
-        accepted,rejected,graph_rejected,byte_rejected);
+        "\"graph_refusals\":%u,\"argument_byte_refusals\":%u,\"full_guarded_cases\":%u}\n",
+        accepted,rejected,graph_rejected,byte_rejected,guarded_cases);
     return 0;
 }
