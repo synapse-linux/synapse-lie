@@ -1119,6 +1119,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         Original CPU transfer exit125 and identical-prefix resume stay bound;
         no frozen numerical reviewer or GPU command changed.
         [Result](validation/qwen-hc-fixed-surface-result-2026-10-27.json).
+      - [x] R460 calibration executable/method prepared over the same two
+        complete numerical modules and independent original three-bank data.
+        Explicit AA/AB with/without per-arm prewarm;4CTest/38reader/82method/
+        16fresh-state refusals pass,19owner helpers and main flow preserved.
+        No GPU timing/admission/model claim or normal-default change.
+        [Method](validation/qwen-hc-order-calibration-method-2026-10-27.json).
       - [ ] Resolve the measured HC order interaction with matched calibration
         before a performance-default decision. Then integrate useful qualified
         shared ordinary-prefill caller and original256K corpus-walk/AR guards.

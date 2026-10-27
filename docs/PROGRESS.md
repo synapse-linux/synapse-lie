@@ -1,4 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R460 HC calibration preparation complete
+
+Actual executable built; both complete native/private numerical modules and
+three selected normal binaries rehash exact. Four CTests (including
+ASan/UBSan/LSan), 38 reader refusals, 82 owner/stage/replay refusals and
+16 fresh-state controls pass. The same three old full-bank references bind
+AA/AB, with/without per-arm prewarm, 56 pairs and all output fingerprints.
+This changes the measurement protocol, not kernel math. The literal shared
+resource extraction preserves every other byte of the old qualifier; three
+legacy clients compile. All preparation failures remain saved. No GPU
+calibration, frozen admission or model PP/TG result yet; R420 selected and
+MTP paused.
+[Method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md).
+
 ## 2026-10-27 — R456 HC complete operator collected and exactly replayed
 
 All 120 complete output pairs (104 private/16 fallback), 216 FP64 witnesses,

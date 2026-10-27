@@ -2,6 +2,7 @@
 // One graph observer for HC qualifiers. Numerical entry/ABI policies stay typed.
 #include <algorithm>
 #include <string>
+#include "hc-graph-comparison.h"
 struct HcGraphProtocol {
  const char* symbols[2];
  unsigned arguments[2];
@@ -11,12 +12,13 @@ struct HcGraphProtocol {
 
 static void hc_graph_check(hipGraph_t graph,hipStream_t stream,const char* label,
  const std::vector<lie_qwen_hc_down_chain_bindings>&bindings,
- const HcGraphProtocol& protocol,int timing_arm=-1) {
+ const HcGraphProtocol& protocol,int timing_arm=-1,
+ lie_hc_graph_comparison comparison=LIE_HC_GRAPH_DISTINCT_VARIANTS) {
  const size_t count=bindings.size();const bool timing=timing_arm>=0;
  require((timing&&count==3&&timing_arm<2)||(!timing&&count==2),"HC graph scope");
- require(protocol.symbols[0]&&protocol.symbols[1]&&protocol.node_match&&
-         std::strcmp(protocol.symbols[0],protocol.symbols[1]),"HC graph policy");
- require(protocol.arguments[0]==10&&(protocol.arguments[1]==4||protocol.arguments[1]==10),"HC graph ABI scope");
+ require(lie_hc_graph_comparison_valid(protocol.symbols[0],protocol.symbols[1],
+   protocol.arguments[0],protocol.arguments[1],protocol.node_match!=nullptr,
+   comparison),"HC graph policy/ABI scope");
  size_t size=0;check(hipGraphGetNodes(graph,nullptr,&size));require(size==count,"HC graph node count");
  std::vector<hipGraphNode_t>nodes(size);check(hipGraphGetNodes(graph,nodes.data(),&size));
  std::vector<unsigned>ids(size);unsigned seen=0;

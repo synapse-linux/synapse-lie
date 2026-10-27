@@ -77,6 +77,11 @@ qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed
 is built and CPU-checked; GPU numerics, operator benefit and model integration
 remain unqualified. Normal R420 stays selected.
 
+The [R460 HC calibrator](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md) is built and CPU-verified,
+with the same two numerical modules as R456. It separates A/A from A/B and
+per-arm warmup effects; GPU timing, model integration and throughput remain
+unqualified. Normal R420 and paused MTP remain unchanged.
+
 The [R459 attention shape preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R459.md)
 propagates existing caller M/K constants through the unchanged numerical body.
 All 23 native device functions/metadata and 11 public host bodies remain exact;

@@ -1,3 +1,15 @@
+## 2026-10-27 — R460 CPU calibration prepared, no admission
+
+One prebuilt HC AA/AB calibration is prepared: command900s/whole1800s,
+CPU100C, eight hashed stage inputs. Actual numerical modules are identical
+to closed R456; no new kernel, model inference/default change or MTP work.
+CPU method/refusal/static checks pass. No R460 frozen plan, stage, GPU job,
+waiter or reservation yet. Fresh R456 retirement/registry/boot/KFD/model-stat/
+RAM/storage/thermal gates precede stage; strong owned closure, release,
+full collection/exact replay and external scans remain mandatory. Standing
+leases=[]/owner-waived-five-fds; none operated, no future grant.
+[Method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md).
+
 ## 2026-10-27 — R456 fully collected, replayed and externally retired
 
 The transport-progress notes below are historical. R456 is terminal0 with
