@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R464 first attention qualifier boundary block complete
+
+Private C17 borrowed-span/actual graph-argument validation reuses the normal
+M13312/K2560 planner without changing numerical code or model dispatch.
+Four C17/C++20 normal/ASan/UBSan/LSan tests pass, each28916valid bindings,
+204binding refusals and784graph refusals including640byte corruptions.
+Original C++ memset warning/build2 retained; standard value initialization
+corrects it without suppressing the warning. CPU peak81.125C/final62.25C;
+GPU masked. Complete GPU arrays/oracles/observed graphs/modules/timing remain
+open. All47active R463 pins remain exact; R420 selected/MTP paused.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-BINDING-R464.md).
+
 ## 2026-10-27 — R463 raw-trace reconciliation reader verified on closed data
 
 CPU-only preparation reprocesses18phase rows from all six savedR421 traces,

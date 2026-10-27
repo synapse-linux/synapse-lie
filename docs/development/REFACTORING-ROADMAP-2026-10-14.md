@@ -1206,6 +1206,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         Initial compiler/template and padding-reader refusals stay preserved.
         No normal source selection, GPU qualification, occupancy or speed claim.
         [Preparation](validation/qwen-attention-fixed-shape-preparation-2026-10-27.json).
+      - [x] R464 first qualifier boundary block: C17 borrowed spans reuse the
+        normal attention planner; exact160-byte HIP graph arguments and72-byte
+        descriptor checked without device reads. Four C17/C++20 normal/
+        ASan/UBSan/LSan tests each pass28916valid bindings,204binding refusals
+        and784graph refusals, including640byte corruptions. Initial C++ memset
+        build2 retained/corrected by value initialization. CPU-only; actual
+        arrays/oracles/observed GPU graphs/modules and timing remain open.
+        [Contract](validation/qwen-attention-fixed-shape-binding-preparation-2026-10-27.json).
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs; measure the complete operator before a common

@@ -98,6 +98,12 @@ All 23 native device functions/metadata and 11 public host bodies remain exact;
 the private function removes 83 static packets and its shape argument loads.
 No GPU numerical/speed qualification or normal model selection is claimed.
 
+Its [R464 qualifier binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-BINDING-R464.md)
+now passes four C17/C++20 normal/sanitizer CPU tests of borrowed spans and
+the exact160-byte graph-argument contract. Complete numerical GPU arrays,
+actual graph/module observation and operator timing remain pending; normal
+R420 and the active R463 HC scope are unchanged.
+
 The [R456 HC execution method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-WINDOW-METHOD-R456.md)
 now has a [frozen single-fixture scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456-PLAN.md)
 after complete R455 retirement. This is not model inference, GPU admission or
