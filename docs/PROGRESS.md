@@ -1,4 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R452 caller/ISA intake and R453 private HC preparation
+
+Current SSM already omits M/K, unused mixed pointers and the attention aggregate
+from actual ISA argument reads; no redundant fixed-M/K SSM trial. Current HC
+loads all six already-fixed scalars. One private constant-caller variant reuses
+the native body at unchanged BM64/BN32/BK256/NBUF1 and original precision/outputs.
+Static674to598packets,60to32byte kernarg,26to17SGPR; VGPR138/LDS50688 unchanged.
+No occupancy or speed claim. Three CTest cases,8212refusals repeated under
+ASan/UBSan, native ownership and three rejecting compile controls pass. Exact
+selected compiler recipe preserves both complete native functions/metadata;
+matched CMake reproduces native/private functions. Initial build/style, Release
+invariant and CTest-literal publication failures are retained/corrected.
+CPU75.25C<98C,GPU masked. GPU qualifier executable, full numerics/operator
+timing and shared model caller/256K comparison remain open. R450's14pinned
+inputs rehash unchanged; no added GPU scope/default/MTP change.
+[Intake](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-CALLER-ISA-INTAKE-R452.md).
+[Private preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R453.md).
+
 ## 2026-10-27 — R451 current fixed-family ABI census, CPU-only
 
 Bound the twelve highest-cost 8K symbols to their actual modules in the selected

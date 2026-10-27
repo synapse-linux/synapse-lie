@@ -1045,9 +1045,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     measured22.279%slower; do not repeat unchanged. R450 remains the only live
     GPU comparison; broader P05 and2300PP/37AR targets remain open.
     [Evidence](validation/qwen-fixed-family-parameter-census-2026-10-27.json).
-    - [ ] Resolve exact live/fixed SSM/HC caller fields and actual ISA argument
-      reads before selecting a distinct parameter-specialization hypothesis.
-      ABI size or lower static resources alone cannot close measured benefit.
+    - [x] R452 exact caller/ISA intake: SSM already removes M/K and unused
+      outputs from loads; no redundant fixed-M/K repeat. HC still loads its six
+      fixed scalars. Exact current functions/ABI/load spans and source constants
+      bound; static counts are not dynamic costs or actual model-argument capture.
+      [Evidence](validation/qwen-fixed-caller-ISA-intake-2026-10-27.json).
+      - [x] R453 private HC fixed-caller source/CPU/ISA preparation: same native
+        numerical body, BM64/BN32/BK256/NBUF1, both publications and precision.
+        Four-pointer32B ABI/598packets/17SGPR;138VGPR/50688LDS unchanged. All two
+        native functions/full metadata exact using selected compiler recipe and
+        matched CMake.3CPU/sanitizer/ownership tests,8212refusals/mode and3compile
+        refusals pass; preserved initial failures corrected. No normal selector.
+        [Preparation](validation/qwen-hc-fixed-surface-preparation-2026-10-27.json).
+      - [ ] Build the complete-output/FP64/actual graph-argument/module GPU
+        qualifier; then numerical and complete-operator timing gates. Only after
+        useful qualified results integrate shared ordinary-prefill model caller
+        and original256K corpus-walk/AR guards. No static-only promotion.
   - [x] P05 CPU logical-price intake for current HC/Q8 families: original
     stored formats/shapes and actual calls resolve HC down/up as F16, distinct
     from Q8 SSM/attention stacks. Retained R396 qualification remains failed;

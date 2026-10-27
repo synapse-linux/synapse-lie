@@ -1,0 +1,193 @@
+{
+  "schema": "synapse-lie.hc-fixed-surface-static-preparation.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "native_functions_exact": [
+    {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownBk256KernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_Pfiiiii",
+      "bytes": 3360,
+      "sha256": "7f44f51323f4d5c091b6c8bfe007184d9977223a15ca2e48f551116564a91ff4"
+    },
+    {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+      "bytes": 3924,
+      "sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106"
+    }
+  ],
+  "native_full_metadata_exact": true,
+  "native_module_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+  "candidate_module_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+  "exact_parent_compiler_recipe_sha256": "900c241132509d0edadd5094020dbab0e22fdff5bded3b80ece0f60e98e13507",
+  "candidate_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+  "control_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+  "native_resources": {
+    ".vgpr_count": 138,
+    ".sgpr_count": 26,
+    ".group_segment_fixed_size": 50688,
+    ".private_segment_fixed_size": 0,
+    ".vgpr_spill_count": 0,
+    ".sgpr_spill_count": 0,
+    ".kernarg_segment_size": 60,
+    ".max_flat_workgroup_size": 256,
+    ".wavefront_size": 32
+  },
+  "candidate_resources": {
+    ".vgpr_count": 138,
+    ".sgpr_count": 17,
+    ".group_segment_fixed_size": 50688,
+    ".private_segment_fixed_size": 0,
+    ".vgpr_spill_count": 0,
+    ".sgpr_spill_count": 0,
+    ".kernarg_segment_size": 32,
+    ".max_flat_workgroup_size": 256,
+    ".wavefront_size": 32
+  },
+  "negative_compile_controls": [
+    {
+      "tag": "disabled",
+      "argv": [
+        "/opt/rocm/llvm/bin/clang++",
+        "--offload-arch=gfx1151",
+        "--offload-device-only",
+        "-fsyntax-only",
+        "-std=c++20",
+        "-include",
+        "chrono",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_down_fixed_surface.hip"
+      ],
+      "actual_exit_code": 1,
+      "expected_diagnostic": "private and not numerically qualified"
+    },
+    {
+      "tag": "half-only",
+      "argv": [
+        "/opt/rocm/llvm/bin/clang++",
+        "--offload-arch=gfx1151",
+        "--offload-device-only",
+        "-fsyntax-only",
+        "-std=c++20",
+        "-include",
+        "chrono",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-DLIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC=1",
+        "-DLIE_HC_DOWN_HALF_ONLY=1",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_down_fixed_surface.hip"
+      ],
+      "actual_exit_code": 1,
+      "expected_diagnostic": "HC fixed surface is one axis"
+    },
+    {
+      "tag": "retire",
+      "argv": [
+        "/opt/rocm/llvm/bin/clang++",
+        "--offload-arch=gfx1151",
+        "--offload-device-only",
+        "-fsyntax-only",
+        "-std=c++20",
+        "-include",
+        "chrono",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-DLIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC=1",
+        "-DLIE_HC_DOWN_RETIRE_FINAL=1",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_down_fixed_surface.hip"
+      ],
+      "actual_exit_code": 1,
+      "expected_diagnostic": "HC fixed surface is one axis"
+    }
+  ],
+  "objects": {
+    "rebuilt": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r453-hc-fixed-surface-preparation/rebuilt-exact.hip.o",
+      "sha256": "ad702288c5ccba9b1476335eb0f30ecfd6be7aa26ea0e65f6a75477a8dbe03d6"
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r453-hc-fixed-surface-preparation/candidate-exact.hip.o",
+      "sha256": "caac9a8ce0bf58a94200a19ecf3e7e9a458c46791c04dee406ffd3ff5400febf"
+    }
+  },
+  "images": {
+    "rebuilt": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r453-hc-fixed-surface-preparation/exact-rebuilt-images/co00.hsaco",
+      "sha256": "2a366c6bed654e3c44f169a71e0541587b634cba4b0511f64ed48682c0029573"
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r453-hc-fixed-surface-preparation/exact-candidate-images/co00.hsaco",
+      "sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9"
+    }
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "88a1fbf241986b91d9e09e9495028913ba8a7ce37acc3218c301d3bcf54de6c3",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "include/lie/qwen_hc.h": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1",
+    "include/lie/hip_qwen_matrix.h": "71f085ea6ecb4b192f1a71157bfb9282628b2b176d282a32de670ebc9e61672e",
+    "src/models/qwen_hc.c": "bdc482fc47e3565cf69629b256d9f81a15f1e326b888d036bc19d66e9e92db96",
+    "tools/qualification/test-hc-down-fixed-surface.c": "53d630e3df356a7484090ea4c4461f6d7fc65e1bb576658dc24b422162d0e7da",
+    "tools/qualification/prove-hc-down-fixed-surface.py": "7955cbd111e1151732d4c7d966c5c72e57f4b7ed9fb9786282c431cf5765881e",
+    "tools/qualification/hc_down_fixed_surface/CMakeLists.txt": "0e0ec69d4e9ccd80e8560ffbc976dc4d82ed8618fb86bcc35874152d2652d15c"
+  },
+  "shared_numerical_body": true,
+  "new_quantization": false,
+  "new_arithmetic_source": false,
+  "fixed_caller_fields": {
+    "M": 320,
+    "K": 10240,
+    "T": 2048,
+    "ldw": 10240,
+    "ldx": 10240,
+    "scale": 0.25
+  },
+  "BM": 64,
+  "BN": 32,
+  "BK": 256,
+  "NBUF": 1,
+  "static_counts_are_not_measured_performance": true,
+  "candidate_launch_verified": false,
+  "candidate_numerically_qualified": false,
+  "operator_performance_assessed": false,
+  "model_performance_assessed": false,
+  "model_caller_integrated": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r453-hc-fixed-surface-preparation",
+  "ISA_audit_sha256": "5985fecaf08b27341d1d0011776a58a3da4ce72bf7793311fa0c8b72c5e58d01",
+  "ISA_audit_source_sha256": "af42a68ded7a74470755e24f67c10e97514518b2b996e1bd076df01a69dd3784",
+  "exact_parent_recipe_sha256": "900c241132509d0edadd5094020dbab0e22fdff5bded3b80ece0f60e98e13507",
+  "CMake_matched_replay_sha256": "3b4523b097d5f253c93feae26bee9194f754560d5723627eb6cf9004aecd3930",
+  "focused_CPU_tests": 3,
+  "rejecting_binding_cases": 8212,
+  "repeated_under_ASan_UBSan": true,
+  "all_control_and_candidate_functions_exact_in_matched_CMake": true,
+  "static_instruction_packets": {
+    "native": 674,
+    "candidate": 598
+  },
+  "function_sha256": {
+    "native": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+    "candidate": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1"
+  },
+  "full_function_bytes_covered": true,
+  "initial_CPU_build_exit": 2,
+  "initial_Release_invariant_exit": 1,
+  "initial_publication_exit": 1,
+  "failures_preserved": true,
+  "correction": "Keep -Werror and correct test indentation; rebuild control and candidate with the exact selected parent recipe, then reproduce exact functions/full metadata in matched RelWithDebInfo CMake. Validate CTest by actual exits and complete pass records.",
+  "thermal_result_sha256": {
+    "thermal-build-matched": "c808ddac58a5132d034eb48da4c5427f195696c86e158f5895f3fc17a89ec59d",
+    "thermal-exact-parent": "8880e9b0ff985e69adf4046ddedd8b9ac3335b1a8907a1b916a9cbaecaf504cd",
+    "thermal-ISA-final": "f65e318a8b5ff9a80160f705ecc7c5fd43e4433433eb38fa1a458e05184680ad",
+    "thermal-CMake-audit": "2d0925567db72e9a1bbe598f6aff4d3001a600ec37fcfd28d3294718cff184db"
+  },
+  "CPU_peak_C": 75.25,
+  "active_R450_inputs_unchanged_sha256": "b4f6293cab445721aa80e4d8191cf2dee04b775c9327d9e5f82e8220c6126b20",
+  "GPU_fixture_executable_ready": false,
+  "remaining": [
+    "Build discriminating complete-output/FP64 and actual graph/module/argument qualification against the selected native object.",
+    "Measure complete operator using warm AB/BA and retain small favorable and contrary samples.",
+    "Only after numerical/operator evidence prepare shared model caller, original corpus-walk and AR guards through256K; no model/default claim now."
+  ]
+}

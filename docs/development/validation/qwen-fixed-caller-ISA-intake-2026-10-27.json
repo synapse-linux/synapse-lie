@@ -1,0 +1,299 @@
+{
+  "schema": "synapse-lie.fixed-caller-ISA-intake.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "compilation": false,
+  "new_kernel": false,
+  "new_model_run": false,
+  "normal_default_changed": false,
+  "performance_assessed": false,
+  "current_selected_binary_sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28",
+  "census_sha256": "1bc094ccb832b0a458070c47fe3559896834397f1b860d5fee5c4cba05883dcd",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "a08f23da81248b9911b67dc514cb4189339be5c96802a1f7facd1d71c5c30bc9",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "tools/qualification/amdgpu_function_isa.py": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d"
+  },
+  "static_instruction_counts_are_not_dynamic_cost": true,
+  "caller_source_constants": {
+    "HC_down": {
+      "M": 320,
+      "K": 10240,
+      "T_ordinary_prefill": 2048,
+      "ldw": 10240,
+      "ldx": 10240,
+      "scale": 0.25
+    },
+    "SSM": {
+      "M_already_compiled": 16384,
+      "K_already_compiled": 2560
+    }
+  },
+  "actual_model_argument_capture": false,
+  "no_SSM_fixed_M_K_repeat": true,
+  "no_HC_BK128_NBUF1_repeat": true,
+  "next": "Consider one HC fixed-caller surface axis at unchanged BM64/BN32/BK256/NBUF1, arithmetic, buffers and publications. Static preparation, discriminating full outputs, complete operator and original-model benefit remain required; no candidate is yet implemented.",
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "audited_source_commit": "a065804db",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r452-fixed-caller-ISA-intake",
+  "audit_sha256": "556be90fe292325397cbfe032529e7a70dd579144a402ffc922c8755d8470708",
+  "audit_source_sha256": "59c07b6ab2c9f3b9b523c362d9fd44e25fa04aa3809aef8d6e1893b162c4ab45",
+  "thermal_result_sha256": "8a324195366b2112a3051bf65b454a6a8f252b779dabbe6dff0fd8fdcdeb6ee1",
+  "CPU_peak_C": 54.0,
+  "selected": [
+    {
+      "role": "SSM",
+      "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "module": "evidence/q2-ar-prefill-recovery-20261019/r449-q2-fixed-surface-model-build/selected-model-images/co01.hsaco",
+      "module_sha256": "5a6cf0ca23d5c7ac0e395f846a16a80dc5ba2176fdb5d0cbd605488c5bfc4d1e",
+      "resources": {
+        ".kernarg_segment_size": 160,
+        ".vgpr_count": 220,
+        ".sgpr_count": 19,
+        ".group_segment_fixed_size": 49152,
+        ".private_segment_fixed_size": 0,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".max_flat_workgroup_size": 256
+      },
+      "kernarg_load_spans": [
+        [
+          0,
+          32
+        ],
+        [
+          72,
+          16
+        ]
+      ],
+      "arguments": [
+        {
+          "name": "weights",
+          "offset": 0,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "input",
+          "offset": 8,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "raw_output",
+          "offset": 16,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "batch",
+          "offset": 24,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "runtime_m",
+          "offset": 32,
+          "bytes": 8,
+          "covered_bytes": 0
+        },
+        {
+          "name": "runtime_k",
+          "offset": 40,
+          "bytes": 8,
+          "covered_bytes": 0
+        },
+        {
+          "name": "xn",
+          "offset": 48,
+          "bytes": 8,
+          "covered_bytes": 0
+        },
+        {
+          "name": "mixed_half",
+          "offset": 56,
+          "bytes": 8,
+          "covered_bytes": 0
+        },
+        {
+          "name": "mixed_q8",
+          "offset": 64,
+          "bytes": 8,
+          "covered_bytes": 0
+        },
+        {
+          "name": "conv_weights",
+          "offset": 72,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "conv_output",
+          "offset": 80,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "attention",
+          "offset": 88,
+          "bytes": 72,
+          "covered_bytes": 0
+        }
+      ],
+      "current_cost_by_context": {
+        "8192": {
+          "ns": 153248406,
+          "calls": 36,
+          "family": "Q8-stored SSM input projection/convolution"
+        },
+        "16384": {
+          "ns": 157240514,
+          "calls": 36,
+          "family": "Q8-stored SSM input projection/convolution"
+        },
+        "262144": {
+          "ns": 167642416,
+          "calls": 36,
+          "family": "Q8-stored SSM input projection/convolution"
+        }
+      },
+      "function_sha256": "f2f50979e465603dce1a8aa1e5fd9444406d11d28423cbdb4a01d48f2cfde874",
+      "static_instruction_packets": 3877,
+      "function_bytes": 21912,
+      "full_function_byte_coverage": true
+    },
+    {
+      "role": "HC_down",
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+      "module": "evidence/q2-ar-prefill-recovery-20261019/r449-q2-fixed-surface-model-build/selected-model-images/co02.hsaco",
+      "module_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "resources": {
+        ".kernarg_segment_size": 60,
+        ".vgpr_count": 138,
+        ".sgpr_count": 26,
+        ".group_segment_fixed_size": 50688,
+        ".private_segment_fixed_size": 0,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".max_flat_workgroup_size": 256
+      },
+      "kernarg_load_spans": [
+        [
+          24,
+          16
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          40,
+          4
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          48,
+          8
+        ],
+        [
+          56,
+          4
+        ]
+      ],
+      "arguments": [
+        {
+          "name": "weights",
+          "offset": 0,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "input",
+          "offset": 8,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "F32_output",
+          "offset": 16,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "M",
+          "offset": 24,
+          "bytes": 4,
+          "covered_bytes": 4
+        },
+        {
+          "name": "K",
+          "offset": 28,
+          "bytes": 4,
+          "covered_bytes": 4
+        },
+        {
+          "name": "T",
+          "offset": 32,
+          "bytes": 4,
+          "covered_bytes": 4
+        },
+        {
+          "name": "ldw",
+          "offset": 36,
+          "bytes": 4,
+          "covered_bytes": 4
+        },
+        {
+          "name": "ldx",
+          "offset": 40,
+          "bytes": 4,
+          "covered_bytes": 4
+        },
+        {
+          "name": "F16_output",
+          "offset": 48,
+          "bytes": 8,
+          "covered_bytes": 8
+        },
+        {
+          "name": "scale",
+          "offset": 56,
+          "bytes": 4,
+          "covered_bytes": 4
+        }
+      ],
+      "current_cost_by_context": {
+        "8192": {
+          "ns": 87247377,
+          "calls": 96,
+          "family": "HC projection and mixing"
+        },
+        "16384": {
+          "ns": 86851909,
+          "calls": 96,
+          "family": "HC projection and mixing"
+        },
+        "262144": {
+          "ns": 88873101,
+          "calls": 96,
+          "family": "HC projection and mixing"
+        }
+      },
+      "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+      "static_instruction_packets": 674,
+      "function_bytes": 3924,
+      "full_function_byte_coverage": true
+    }
+  ]
+}

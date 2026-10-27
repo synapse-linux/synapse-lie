@@ -115,6 +115,12 @@ typedef struct { uint32_t grid_x,grid_y,threads; float scale; }
  lie_qwen_hc_down_chain_plan;
 bool lie_qwen_hc_down_chain_plan_make(const lie_qwen_hc_down_chain_bindings *,
  lie_qwen_hc_down_chain_plan *);
+/* Private fixed-caller numerical plan: exactly2048rows, original F16 inputs,
+ * both F32/F16 publications. Reuse the full chain span/alias checks. This is
+ * not semantic admission: model owners must also prove ordinary prefill.
+ * Unsupported rows/tails retain the generic chain. Refusal preserves out. */
+bool lie_qwen_hc_down_fixed_surface_plan_make(
+ const lie_qwen_hc_down_chain_bindings *,lie_qwen_hc_down_chain_plan *);
 /* Semantic ordinary-prefill scope is supplied by the owning request/session;
  * row count alone never admits decode, MTP or batched-session calls. */
 bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *,

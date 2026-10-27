@@ -37,6 +37,11 @@ retains all35original GPU images and adds one R447-exact private numerical
 module. Bench/server/captured are linked to the same model archive. Model
 runtime/performance qualification is pending; no normal default changes.
 
+The [R452/R453 HC caller-surface preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R453.md)
+reuses the original numerical body with four pointers and fixed caller scalars.
+CPU/sanitizer and exact parent-context ISA checks pass; GPU numerics, operator
+benefit and model integration remain unqualified. Normal R420 stays selected.
+
 The [R445 cooperative Q2 palette comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md)
 passes33complete guarded pairs/1056encoded FP64 witnesses, actual graph arguments/
 dependency, both complete loaded images and28hashes/exact CPU replay/external

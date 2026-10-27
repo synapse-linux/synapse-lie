@@ -187,6 +187,12 @@ bool lie_qwen_hc_down_chain_plan_make(const lie_qwen_hc_down_chain_bindings *b,
  *out=p;return true;
 }
 
+bool lie_qwen_hc_down_fixed_surface_plan_make(
+ const lie_qwen_hc_down_chain_bindings *b,lie_qwen_hc_down_chain_plan *out) {
+ if(!b||b->rows!=2048)return false;
+ return lie_qwen_hc_down_chain_plan_make(b,out);
+}
+
 bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *r,
  bool ordinary_prefill) {
  lie_qwen_hc_projection_route route;
