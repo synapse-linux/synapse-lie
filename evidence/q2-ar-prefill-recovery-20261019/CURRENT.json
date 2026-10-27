@@ -5,18 +5,18 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R480 shared C17 attention caller, guarded private model build and CPU/static qualification",
+  "latest_completed_block": "R481 canonical same-binary attention C1 AR/noMTP through8K, full review/replay/closure/release",
   "selected": "Shared normal R467 bench/server: qualified prefill-only fixed HC caller with existing C17 guards and native fallback. R468 PP+0.082802%2K..8K; AR-0.043061% with opposite pair signs retained, non-inferiority not proven. Same numerical images as R463/R466; R420/R406 preserved. No new precision reduction, MTP paused;2300PP/37AR remain open.",
   "latest_release": {
-    "label": "lie-attention-guarded-full-20261027-r479",
-    "plan_sha256": "37a3fdf4416734541e4123668075ff1b766b60ac82e6839ae1d6d1537fbb82ca",
-    "strong_sha256": "19c07533d3a4bdc0a823b014f58ef7cb9e0cc14d343e554365c77f66b17359cb",
-    "release_sha256": "b7d9c07b68f14a312f3eb2babb04794e0edd9393519e5f572f656143e049d557",
-    "released_at": "2026-10-27T20:05:14.314519+00:00",
-    "artifact_hashes_verified": 27,
+    "label": "lie-attention-fixed-surface-model8k-20261027-r481",
+    "plan_sha256": "7a280c2a77cbd134fb46688c591527ba3cb06ae1948a37155caffc5b0cb15681",
+    "strong_sha256": "9650b7c6b70bd1a720fc201b1f6a9f832d15b872dbdf9ed625637c405aa936e5",
+    "release_sha256": "877689c00630a5ca81a860ee84355e07c900aba0b497e328576102c9019a608e",
+    "released_at": "2026-10-27T20:44:09.263440+00:00",
+    "artifact_hashes_verified": 148,
     "workload_passed": true,
-    "synthetic_operator_only": true,
-    "model_inference": false,
+    "model_inference": true,
+    "synthetic_operator_only": false,
     "model_quality_assessed": false,
     "independent_retirement_verified": true,
     "external_passed": true,
@@ -26,7 +26,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Fresh canonical same-binary OFF/ON C1 AR/noMTP corpus-walk through8K with PP2048/chunk2048/TG128 and warmup/ABBA; Separate actual loaded-image/symbol/12calls-per-chunk/geometry/closed-timing-ledger traces",
+  "next": "Build normal automatic exact2048-row ordinary-prefill attention selection, preserve same qualified numerical image/C17 phase guards and native other rows/targets; verify actual normal shared frontends at the canonical protocol. Then prioritize sustained AR dense-Q8/HC and the larger current prefill kernels.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -53,26 +53,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-attention-guarded-full-20261027-r479",
-    "plan_sha256": "37a3fdf4416734541e4123668075ff1b766b60ac82e6839ae1d6d1537fbb82ca",
-    "strong_sha256": "19c07533d3a4bdc0a823b014f58ef7cb9e0cc14d343e554365c77f66b17359cb",
-    "release_sha256": "b7d9c07b68f14a312f3eb2babb04794e0edd9393519e5f572f656143e049d557",
-    "released_at": "2026-10-27T20:05:14.314519+00:00",
-    "artifact_hashes_verified": 27,
-    "workload_passed": true,
-    "synthetic_operator_only": true,
-    "model_inference": false,
-    "model_quality_assessed": false,
-    "independent_retirement_verified": true,
-    "external_passed": true,
-    "external_scans": 2,
-    "leases": [],
-    "lease_policy": "owner-waived-five-fds",
-    "future_grant": false,
-    "status": "CLOSED_FULL_OPERATOR_REVIEWED_REPLAYED_RETIRED",
-    "cases": 7,
-    "output_pairs": 14,
-    "timing_records": 84
+    "label": "lie-attention-fixed-surface-model8k-20261027-r481",
+    "plan_sha256": "7a280c2a77cbd134fb46688c591527ba3cb06ae1948a37155caffc5b0cb15681",
+    "state": "CLOSED_VERIFIED_RELEASED",
+    "actual_exit_code": 0,
+    "release_sha256": "877689c00630a5ca81a860ee84355e07c900aba0b497e328576102c9019a608e"
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -3229,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Fresh canonical same-binary OFF/ON C1 AR/noMTP corpus-walk through8K with PP2048/chunk2048/TG128 and warmup/ABBA; Separate actual loaded-image/symbol/12calls-per-chunk/geometry/closed-timing-ledger traces",
+  "next_action": "Build normal automatic exact2048-row ordinary-prefill attention selection, preserve same qualified numerical image/C17 phase guards and native other rows/targets; verify actual normal shared frontends at the canonical protocol. Then prioritize sustained AR dense-Q8/HC and the larger current prefill kernels.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3689,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Attention candidate integrated for exact2048-row ordinary prefill; canonical model throughput and actual GPU dispatch qualification next; normal R467 retained",
+  "current_work": "R481 positive model prefill result retained; prepare automatic shared normal attention delivery, with native fallback; R467 remains selected",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -7616,8 +7601,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: concrete shared C17/Executor/numerical/CMake implementation, sanitized executable selection tests and all24function-exact linked model family",
-  "last_completed_block": "R480 shared C17 attention caller, guarded private model build and CPU/static qualification",
+  "current_goal_turn_classification": "progress: actual model warmup/ABBA/trace comparison, all148hashes, exact saved CPU review replay, external retirement and complete rates/signed-ledger publication",
+  "last_completed_block": "R481 canonical same-binary attention C1 AR/noMTP through8K, full review/replay/closure/release",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -9423,7 +9408,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Fresh canonical same-binary OFF/ON C1 AR/noMTP corpus-walk through8K with PP2048/chunk2048/TG128 and warmup/ABBA; Separate actual loaded-image/symbol/12calls-per-chunk/geometry/closed-timing-ledger traces",
+  "next_available_safe_action": "Build normal automatic exact2048-row ordinary-prefill attention selection, preserve same qualified numerical image/C17 phase guards and native other rows/targets; verify actual normal shared frontends at the canonical protocol. Then prioritize sustained AR dense-Q8/HC and the larger current prefill kernels.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -12839,7 +12824,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-27T20:33:41.466657+00:00",
+  "updated_at": "2026-10-27T20:50:24.873809+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -13169,5 +13154,124 @@
       "Separate actual loaded-image/symbol/12calls-per-chunk/geometry/closed-timing-ledger traces",
       "Independent result replay, retirement/release/external checks, then normal selection decision"
     ]
+  },
+  "r481_attention_model_comparison": {
+    "label": "lie-attention-fixed-surface-model8k-20261027-r481",
+    "plan_sha256": "7a280c2a77cbd134fb46688c591527ba3cb06ae1948a37155caffc5b0cb15681",
+    "admission": {
+      "at": "2026-10-27T20:39:54.434640+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "7a280c2a77cbd134fb46688c591527ba3cb06ae1948a37155caffc5b0cb15681",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 128410,
+      "supervisor_start_ticks": 53475966
+    },
+    "last_observed_cases": [
+      {
+        "event": "case_complete",
+        "actual_exit_code": 0,
+        "case": "profile-control-8192",
+        "index": 0
+      },
+      {
+        "event": "case_complete",
+        "actual_exit_code": 0,
+        "case": "profile-candidate-8192",
+        "index": 1
+      },
+      {
+        "event": "case_complete",
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "index": 2
+      },
+      {
+        "event": "case_complete",
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "index": 3
+      },
+      {
+        "event": "case_complete",
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "index": 4
+      },
+      {
+        "event": "case_complete",
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "index": 5
+      },
+      {
+        "event": "case_complete",
+        "actual_exit_code": 0,
+        "case": "candidate-b",
+        "index": 6
+      },
+      {
+        "event": "case_complete",
+        "actual_exit_code": 0,
+        "case": "control-b",
+        "index": 7
+      }
+    ],
+    "last_observed_current_case": null,
+    "same_binary": true,
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "all_source_parameters_frozen": true,
+    "unprofiled_performance_pending": false,
+    "normal_selected_build_changed": false,
+    "status": "CLOSED_VERIFIED_RELEASED",
+    "release_sha256": "877689c00630a5ca81a860ee84355e07c900aba0b497e328576102c9019a608e",
+    "strong_sha256": "9650b7c6b70bd1a720fc201b1f6a9f832d15b872dbdf9ed625637c405aa936e5"
+  },
+  "r481_attention_model_result": {
+    "status": "COMPLETE_REVIEW_REPLAY_EXTERNAL_RELEASE_PASS",
+    "receipt": "docs/development/validation/qwen-attention-fixed-surface-model8k-2026-10-27.json",
+    "receipt_sha256": "d498e138744087c753bfe2c93a978ae4fa835f4cfc4ad337253b3900c044c116",
+    "source_commit": "421094e7a18012edc93427f4d29822e0c2c1b841",
+    "summary": {
+      "cells": 4,
+      "full_curve_equal_token": {
+        "PP": {
+          "control_tps": 1597.4185899663676,
+          "candidate_tps": 1599.5897609932529,
+          "delta_percent": 0.13591747589034586,
+          "paired_delta_percent": [
+            0.18085562486336304,
+            0.0910121112075224
+          ],
+          "equal_token_observations": 8,
+          "tokens_per_observation": 2048
+        },
+        "AR": {
+          "control_tps": 27.76881475855496,
+          "candidate_tps": 27.762142141432392,
+          "delta_percent": -0.024029175103745803,
+          "paired_delta_percent": [
+            0.0817898893717306,
+            -0.12973840956923555
+          ],
+          "equal_token_observations": 8,
+          "tokens_per_observation": 128
+        }
+      },
+      "PP_positive_cells": 4,
+      "PP_negative_cells": 0,
+      "PP_both_pairs_positive": 3,
+      "CPU_peak_C": 87.625,
+      "GPU_peak_C": 78.0
+    },
+    "all26frontiers_and_24full_outputs": true,
+    "actual_private_GPU_dispatch_verified": true,
+    "all148hashes_verified": true,
+    "normal_delivery_pending": true,
+    "normal_selected_build_changed": false
   }
 }

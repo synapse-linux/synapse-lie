@@ -1,4 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R481 attention model gain measured; normal delivery next
+
+Same R480 binary OFF/ON, canonical C1 AR/noMTP PP2048/chunk2048/TG128,2warmups+
+4ABBA walks through8K and2separate traces pass. Equal-token PP1597.418590to
+1599.589761(+0.135917%),both paired changes positive(+0.180856/+0.091012%).
+All4cell means positive;4Khas one opposing pair. AR guard-0.024029%,paired
++0.081790/-0.129738%and all4means slightly negative;unchanged decode dispatch
+is not a zero-regression or proven non-inferiority claim. Preserve all samples.
+26frontiers/24full128-ID vectors,148hashes,exact frozen-review CPU replay,
+complete selected images/12attention calls perchunk and unchanged other geometry
+pass. Target profile saves5.866396ms,other kernels+6.842585/gaps+1.346697ms;
+full profiled span+2.322886ms,closed residual0. Do not infer unprofiled PP from it.
+Driver0/260.700s,collection0/15.839s,replay/publication0/1.126s;CPU/GPU87.625/78C.
+Strong9650b7c6,release877689c0 at20:44:09UTC,two external empty owned scans/KFD;
+no owned GPU work,waived locks unoperated,no ports configured/checked.
+Retain small PP gain for normal automatic shared-core delivery with native
+fallbacks;R467 stays selected until that actual delivery is qualified. No new
+precision reduction,model mutation,task-quality/HTTP claim or MTP resumption.
+[Full measured rates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481.md).
+[Decision and remaining work](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481-DECISION.md).
+
 ## 2026-10-27 — R480 shared attention model caller and build prepared
 
 The R479 component now reaches the shared C17/Executor attention enqueue for

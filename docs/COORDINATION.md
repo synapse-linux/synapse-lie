@@ -1,3 +1,18 @@
+## 2026-10-27 — R481 canonical attention model comparison fully closed
+
+Plan7a280c2a77cbd134fb46688c591527ba3cb06ae1948a37155caffc5b0cb15681,
+admitted20:39:54UTC supervisor128410/start53475966;all8case gates/review/driver0.
+148collected hashes/exact frozen-review CPU replay/two external scans pass.
+Strong9650b7c6b70bd1a720fc201b1f6a9f832d15b872dbdf9ed625637c405aa936e5,
+release877689c00630a5ca81a860ee84355e07c900aba0b497e328576102c9019a608e
+at2026-10-27T20:44:09.263440UTC. Owned PID/start/groups and KFD empty;unchanged
+boot/model metadata and exact registry tail. No ports configured/checked.
+Standing leases=[]/owner-waived-five-fds;no waived lock operation or new grant.
+Driver90995/collection41049/replay-publication92219 terminal0;no owned job,
+transfer,waiter/reservation or future grant remains. R467/MTP unchanged;
+subsequent normal delivery retains fresh concrete plan/live gates under standing
+user authorization. No remote build/install/tuning/model mutation/foreign cleanup.
+
 ## 2026-10-27 — R466 fully verified closed/released
 
 Plan4bede9cb09cb9da131f03db39f7a9a3b671fc0e30fb1ee53748fa9fd76d68165,

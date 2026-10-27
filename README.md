@@ -26,6 +26,8 @@ as a new R467 full curve. Four-query indexer/native mark and accepted early
 IQ2/native-late policies remain unchanged. Original precision/task quality,
 serving/concurrency and2300PP/37AR remain open; MTP remains paused.
 The shared bench/server composition is qualified; no deployment is implied.
+The following attention paragraphs record the preparation/diagnosis sequence;
+R481 below is the latest completed model measurement.
 The [attention epilogue qualification oracle](docs/development/validation/qwen-attention-fixed-shape-epilogue-oracle-2026-10-27.json)
 now covers all52synthetic Q/gate/K/V heads, normalization, long/mRoPE positions
 and full-head F32/F16 error checks, with2048wrong-array rejections in each
@@ -72,6 +74,15 @@ scope pass. The masked bench/server/captured family preserves all24qualified
 device functions/full metadata and35other images;the real linked host calls
 are verified. Private defaultOFF;actual model dispatch/PP/TG remains pending,
 normal R467 unchanged. No additional precision narrowing.
+The [R481 actual attention model comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481.md)
+now measures the same R480 binary OFF/ON at canonical PP2048/chunk2048/TG128
+C1 AR through8K. PP improves0.135917%overall,both pairs positive;1694.570PP
+at2K and1560.810at8K. AR guard-0.024029%has opposing pairs and stays explicit.
+All148hashes,26frontiers/24full128-ID vectors,exact CPU replay and external
+retirement pass. The target trace saves5.866396ms but its total span rises
+2.322886ms due to other-kernel/gap changes;the complete signed ledger is kept.
+[Advance to normal automatic delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SURFACE-MODEL8K-R481-DECISION.md)
+with native fallbacks;selected normal R467 is still unchanged until qualification.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)
