@@ -1711,6 +1711,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               Next price native K/V-reuse-preserving work removal and the
               smaller grouping tradeoff; no new implementation is admitted.
               [Result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431.md).
+            - [x] R432 prices native-reuse-preserving row-tile skips on all48
+              actual masks, matching qualified union/tile counters. Independent
+              scalar/synthetic/tail/refusal checks pass. QK-only saves1.299%..
+              3.423% of source WMMA calls before predicate overhead; logical K/V
+              requests stay1.0x. No candidate or latency claim. Reattribute the
+              unchanged selected R420 artifact's saved R421 traces: zero
+              unclassified duration and exact phase/interval closure. Routed
+              experts/HC dominate short prefill; Q8/HC dominate the one cold
+              decode step. Prioritize these larger actual callers before another
+              small attention variant, retaining the original family scope.
+              [All evidence and stages](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-TILE-WORK-R432.md).
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

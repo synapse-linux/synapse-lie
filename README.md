@@ -51,6 +51,16 @@ one-query operator regresses44.569%/20.226%/2.425%/5.875% at8K/32K/128K/256K
 on actual masks, in both pairs. It is excluded from normal selection; R420 and
 the accepted indexer improvement remain unchanged. No new model PP/TG is claimed.
 
+The [R432 native-tile/current-cost audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-TILE-WORK-R432.md)
+prices all48 real masks without losing K/V reuse. QK-only fully-masked-row-tile
+pruning could remove1.299%..3.423% of source WMMA calls, before predicate cost;
+this is not a kernel or speedup. Reattribution of the exact selected R420/R421
+saved traces leaves zero unclassified work. Routed experts and HC together own
+52.145% of the final8K prefill chunk; ordinary-AR Q8/HC dominate the single cold
+diagnostic decode step. Next inspect those larger exact-shape callers and prior
+negative variants before another candidate. No new GPU profile/rate, precision,
+normal default or MTP change; R431 remains the latest verified GPU release.
+
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not
 selected. All20 artifact hashes and independent retirement checks pass;

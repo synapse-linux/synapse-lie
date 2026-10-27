@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R432 native-reuse work pricing and actual selected-artifact costs
+
+CPU-only analysis binds all48 retained R428 masks and their complete GPU union
+counters. Native4query packing, key order, causal tail and logical K/V requests
+are preserved. QK-only fully-masked-row-tile pruning removes1.299%..3.423% of
+source WMMA calls before any predicate overhead; no kernel or latency gain is
+claimed. Independent scalar enumeration matches168 synthetic cases, the deep
+tail and a same-union/different-visibility counterexample; eight refusals pass.
+CPU commands exit0 with peak83.5C, no GPU work or new model forward.
+
+The exact selected R420 captured artifact's saved R421 traces at8K/16K/256K
+now close every kernel/union/span/gap/overlap term with zero unclassified work.
+All phase totals match frozen review. At8K routed preparation/experts are28.727%
+and HC23.419% of the final prefill chunk; Q2 down alone is150.169ms/48 calls.
+At256K attention/indexer are13.757%/13.150%. Single cold-step decode Q8/HC is
+not a sustained AR measurement. No physical-traffic or bandwidth ceiling claim.
+
+Prioritize larger routed/HC prefill and Q8/HC AR callers, checking existing
+negative variants and deriving concrete byte/instruction budgets first. Retain
+the smaller native-reuse attention proposal for later. Selected R420, R421
+model rates, R431 strong/release and MTP pause remain unchanged;2300PP/37AR open.
+[Evidence and complete tables](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-TILE-WORK-R432.md).
+
 ## 2026-10-27 — R431 full GPU component passes numerics, regresses latency
 
 The actual fixture, independent review and driver exit0. All23 records/
