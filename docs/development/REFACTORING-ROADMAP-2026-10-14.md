@@ -1321,7 +1321,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       exact. Static barriers28to20,VGPR256to252,LDS24576to33280,zero spills.
       No default selector,new precision conversion,GPU run or PP/TG claim.
       [Preparation](validation/qwen-hc-view-parallel-preparation-2026-10-27.json).
-      - [ ] Qualify the exact current producer/down/mix chain with full arrays,
+      - [x] Qualify the exact current producer/down/mix chain with full arrays,
         actual aliases, changed-input graph/argument/image proof and independent
         rejecting reader. Measure steady balanced complete-chain latency with
         equal per-arm conditioning, preserving all warm/slow/order observations.
@@ -1332,8 +1332,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           eight-pair/32call timing are frozen against verified R434. No GPU
           admission or throughput claim at this checkpoint.
           [Frozen scope](validation/qwen-hc-view-parallel-component-plan-2026-10-27.json).
-      - [ ] If beneficial, connect the current shared model caller and qualify
-        PP2048/TG128 corpus-walk/AR guards before automatic normal delivery.
+        - [x] R436 actual GPU component:135exact full arrays/960FP64 summaries,
+          actual186arguments/graphs/three images,28hashes/exact independent CPU
+          replay/external retirement pass. Complete latency3.120115to3.129057ms
+          (+0.2866%),3/6favorable,AB-0.1786%/BA+0.7526%. No qualified benefit.
+          [Every sample and order stratum](validation/qwen-hc-view-parallel-component-2026-10-27.json).
+      - [x] Delivery decision: retain native normal R420; do not spend a model
+        comparison or change the default for this unqualified component result.
+        A distinct candidate still needs current-matched component and shared
+        PP2048/TG128/AR gates. Broader current HC and ordinary-AR Q8 remain open.
       Original R204/R207 scope remains retained; broader P05 stays open.
     - [x] R208 attributes 32 current-parent PLE gap intervals through 32K:
       99.4521% of their sum precedes row readiness; CPU/GPU copies each ~1ms,

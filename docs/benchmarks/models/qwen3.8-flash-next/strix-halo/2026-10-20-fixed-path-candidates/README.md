@@ -6,6 +6,10 @@ representation. Eight CPU/sanitizer tests and23exact native instruction/metadata
 invariants pass; the private function removes eight static barriers with larger
 LDS and no spill. GPU numerics/graph/image/steady timing and model delivery
 remain pending. R420/R421 throughput and MTP pause are unchanged.
+The [actual R436 current-chain result](HC-VIEW-PARALLEL-R436.md) passes full
+arrays/FP64/graphs/images,28hashes/exact replay/external release. Complete
+latency+0.287%,3/6favorable and opposing order strata leave the instance private;
+no model throughput or default change follows.
 
 [Complete compact-Q8 qualifier](SSM-COMPACT-Q8-QUALIFIER.md): R359passes
 C17/ASan/UBSan/LSan and independent Python refusal tests, exact static image/

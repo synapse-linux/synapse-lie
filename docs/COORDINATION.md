@@ -1,3 +1,22 @@
+## 2026-10-27 — R436 actual current HC component closed/released/replayed
+
+`lie-hc-view-parallel-20261027-r436`, frozen plan
+`fc12893c29597e62b55f5e53a038c4d5abe5c3e7bc11d62aadfb11bbf4f2abec`,
+admitted03:16:59.507756Z supervisor115544/start47214279 and released
+03:17:39.152652Z. Fixture/review/SSH/driver/independent CPU replay/external
+verifier exit0;135full array pairs,960FP64 summaries, actual graph arguments
+and complete loaded images pass. Complete-chain latency+0.2866%,3/6favorable,
+does not qualify benefit; no model/default change. All28inventory hashes verify.
+Full arrays remain remote and are independently GPU-masked CPU replayed.
+
+Strong SHA256 `d48bd955652442bac04a1be7c20799c3a6e5edace5d4a994651ba09a1bb24ef1`.
+Release SHA256 `9b36452785f71cbc3100d34f479beaf8ec1e382bee09923369695d9685509669`.
+Two external scans pass: owned PID/start/groups absent, KFD empty, unchanged
+boot/model metadata and exact registry release tail. Foreground/collection
+handles are terminal; no current owned GPU job or reservation. Standing
+leases=[]/owner-waived-five-fds; no waived-lock operation or future grant.
+[Full result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-R436.md).
+
 ## 2026-10-27 — R436 current HC component scope frozen, not admitted
 
 `lie-hc-view-parallel-20261027-r436`, plan

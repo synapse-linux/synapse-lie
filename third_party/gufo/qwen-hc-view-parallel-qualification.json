@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "preparation": "third_party/gufo/qwen-hc-view-parallel.json",
+  "preparation_sha256": "866133e2487e6d841f88409519b6315d2efee22726ebe13d98776043bdb6d593",
+  "qualified_scope": "R436 synthetic current selected producer/down/mixer chain only",
+  "GPU_numerically_qualified": true,
+  "actual_candidate_launch_verified": true,
+  "performance_benefit_qualified": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "normal_reference_unchanged": true,
+  "receipt": "docs/development/validation/qwen-hc-view-parallel-component-2026-10-27.json",
+  "receipt_sha256": "de4262dba2ab69913a9d5a9e233824b793dbe4501442978324a4b061e5555dae",
+  "candidate_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126HcQ8NormViewParallelKernelILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+  "raw_arrays_sha256": "7616953f14a526a5981fffe62692ab6a3c1cd16555afe83c428a123fa94abb74",
+  "fallback_reason": "Keep private/unselected: aggregate complete-chain latency+0.2866%,3/6favorable with opposite order strata; no admitted benefit."
+}

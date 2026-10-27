@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R436 full current HC chain passes numerics, no admitted benefit
+
+Fixture, frozen review, keeper/SSH, foreground driver, external verifier and
+independent post-release CPU replay exit0. All135 guarded logical array pairs
+(120GPU/15separate CPU reconstructions),2,483,784,768compared bytes,960FP64
+producer summaries, three captures/five replays,186actual argument values,
+15edges and three complete loaded images pass. Identical selected producer/down
+and native/private mixers prove the intended axis; original storage and F32
+rounding are retained. No model inference/default change or quality claim.
+
+Eight balanced pairs keep two declared warmups; equal eight-call conditioning
+and32timed complete chains per arm. Mean3.120115to3.129057ms(+0.2866%),3/6
+favorable; AB-0.1786%,BA+0.7526%,overlapping ranges. Keep private/unselected;
+no context cutoff, physical-bandwidth/occupancy cause or new PP/TG is inferred.
+All28 hashes verify,27metadata/code local and full1.315GBgzip remote. Separate
+GPU-masked replay rechecks every full byte/proof and reproduces the frozen
+review exactly. Two external scans show owned PID/start/groups absent, KFD
+empty, boot/model metadata unchanged and matching release registry tail.
+
+Admission03:16:59.507756Z supervisor115544/start47214279;
+release03:17:39.152652Z,strongd48bd955.../release9b364527... .
+CPU/GPU peaks81.5/54C;leases=[]under owner waiver,no waived-lock or future
+grant. Foreground/collection handles are terminal. This closes one P05
+experiment,not the family or2300PP/37AR goal. Normal R420/R421 rates and MTP
+pause stay; next price current ordinary-AR Q8 callers/tensors/ISA/prior variants.
+[All samples, scope and remaining priority](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-R436.md).
+
 ## 2026-10-27 — R436 exact current HC chain qualifier and scope ready
 
 The compiled fixture links the R435 combined mixer object with selected R420

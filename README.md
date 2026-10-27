@@ -31,6 +31,12 @@ Its [R436 complete-chain qualifier](docs/benchmarks/models/qwen3.8-flash-next/st
 now compiles with three exact images;323reader/57scope/16fresh-state refusal
 controls and unchanged ownership helpers pass. One bounded synthetic scope is
 frozen against verified R434, without actual GPU qualification at this checkpoint.
+The [actual R436 result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-R436.md)
+now passes135full array pairs/960FP64 summaries, actual arguments/graphs/three
+loaded images,28hashes, exact full-array CPU replay and external release checks.
+Complete-chain latency3.120115to3.129057ms(+0.287%),3/6favorable with opposing
+order strata, does not qualify a benefit. The variant stays private. No model
+PP/AR change follows; selected R420 and paused MTP remain unchanged.
 
 The private [R427 mask observer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-PREPARATION.md)
 is implemented and CPU/static qualified: C17 ownership, ordered read-only
