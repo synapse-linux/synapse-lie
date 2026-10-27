@@ -144,37 +144,55 @@ def compact_graph_check(logs,symbols):
  return dict(nodes=4,argument_values=34,dependency_edges=3,exact_function_symbols=True,
              timing_nodes=12,timing_argument_values=102,timing_edges=10)
 
-def log_check(logs,group4,input_late=False,feature_reuse=False,stage=False,row_serial=False,token_reuse=False,register_a=False,wave_partition=False,expected_symbols=None,compact_q8=False,register_b=False):
- assert sum(bool(x) for x in (group4,input_late,feature_reuse,stage,row_serial,token_reuse,register_a,wave_partition,compact_q8,register_b))<=1,'Ambiguous SSM variant'
+def conditioning_check(logs):
+ records=[x for x in logs if 'conditioning_round'in x]
+ expected=[dict(conditioning_round=r,arm=(r+order)%2,graph_replays=8,calls=24,
+                complete_before_event=True)for r in range(8)for order in range(2)]
+ assert records==expected,'Missing or different per-arm conditioning'
+ for record in records:
+  assert all(type(record[k])is int for k in ('conditioning_round','arm','graph_replays','calls'))
+  assert record['complete_before_event']is True
+ # Each pair must precede that round's timing record, after the prior round's
+ # full-output check. Reject duplicated, late or interleaved conditioning.
+ for r in range(8):
+  at=next(i for i,x in enumerate(logs)if x.get('timing_round')==r)
+  assert logs[at-2:at]==expected[r*2:r*2+2]
+  if r:assert logs[at-3].get('timing_full_arrays_verified')is True and logs[at-3]['round']==r-1
+ return dict(graph_replays_per_arm=8,complete_calls_per_arm=24,rounds=8,excluded_from_events=True)
+
+def log_check(logs,group4,input_late=False,feature_reuse=False,stage=False,row_serial=False,token_reuse=False,register_a=False,wave_partition=False,expected_symbols=None,compact_q8=False,register_b=False,b_striped=False):
+ assert sum(bool(x) for x in (group4,input_late,feature_reuse,stage,row_serial,token_reuse,register_a,wave_partition,compact_q8,register_b,b_striped))<=1,'Ambiguous SSM variant'
  assert logs[-1]==dict(complete=True,cases=11,graph_replays=3,refusals=22 if stage else 19,closed=True,archive_closed=True,performance_assessed=not stage)
  cases=[x for x in logs if 'case' in x]
  assert len(cases)==11
  for i,row in enumerate(cases):
-  assert row==dict(case=i,rows=ROWS[i],graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2,**({'register_b':1} if register_b else {'compact_q8':1} if compact_q8 else {'wave_partition':42} if wave_partition else {'register_a':1} if register_a else {'token_tile':256} if token_reuse else {'a_row_serial':1} if row_serial else {'stage_marks':3} if stage else {'feature_tile':512} if feature_reuse else {'input_late':1} if input_late else {'row_group':4} if group4 else {'wave_variant':1}))
+  assert row==dict(case=i,rows=ROWS[i],graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2,**({'b_striped':1} if b_striped else {'register_b':1} if register_b else {'compact_q8':1} if compact_q8 else {'wave_partition':42} if wave_partition else {'register_a':1} if register_a else {'token_tile':256} if token_reuse else {'a_row_serial':1} if row_serial else {'stage_marks':3} if stage else {'feature_tile':512} if feature_reuse else {'input_late':1} if input_late else {'row_group':4} if group4 else {'wave_variant':1}))
  timing=timing_check([x for x in logs if 'timing_round' in x])
+ if b_striped:timing['conditioning']=conditioning_check(logs)
+ else:assert not any('conditioning_round'in x for x in logs)
  timed=[x for x in logs if 'timing_full_arrays_verified' in x]
  assert len(timed)==8
  for i,x in enumerate(timed):assert x==dict(timing_full_arrays_verified=True,round=i,banks=3,arms=2,reference_case=10,deduplicated_to_retained_full_arrays=True)
  assert [x for x in logs if 'dispatch_graph' in x]==[
-   dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_x=8,candidate_grid_y=64) if token_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_y=32) if feature_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=4,block512=0,distinct_projection_functions=2) if group4 or input_late or stage or row_serial or register_a or wave_partition or compact_q8 or register_b else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1)]
+   dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_x=8,candidate_grid_y=64) if token_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_y=32) if feature_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=4,block512=0,distinct_projection_functions=2) if group4 or input_late or stage or row_serial or register_a or wave_partition or compact_q8 or register_b or b_striped else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1)]
  if wave_partition:
   assert expected_symbols and set(expected_symbols)=={'parent','candidate'}
   assert [x for x in logs if 'ssm_wave_partition_binding'in x]==[dict(ssm_wave_partition_binding=True,native=expected_symbols['parent'],candidate=expected_symbols['candidate'],grid=[16,64,1],threads=256,native_partition=[8,1],candidate_partition=[4,2])]
  else:assert not any('ssm_wave_partition_binding'in x for x in logs)
- if compact_q8 or register_b:timing['captured_graph']=compact_graph_check(logs,expected_symbols)
+ if compact_q8 or register_b or b_striped:timing['captured_graph']=compact_graph_check(logs,expected_symbols)
  else:assert not any(any(k.startswith('ssm_compact_')for k in x)for x in logs)
- assert len(logs)==(61 if compact_q8 or register_b else 30 if wave_partition else 29)
+ assert len(logs)==(77 if b_striped else 61 if compact_q8 or register_b else 30 if wave_partition else 29)
  return timing
 
 def check(root,expected_sha):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1','synapse-lie.ssm-feature-reuse-component.v1','synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2','synapse-lie.ssm-row-serial-component.v1','synapse-lie.ssm-token-reuse-component.v1','synapse-lie.ssm-register-a-component.v1','synapse-lie.ssm-wave-partition-component.v1','synapse-lie.ssm-compact-q8-component.v1','synapse-lie.ssm-register-b-component.v1') and p['cases']==['fixture']
+ p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1','synapse-lie.ssm-feature-reuse-component.v1','synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2','synapse-lie.ssm-row-serial-component.v1','synapse-lie.ssm-token-reuse-component.v1','synapse-lie.ssm-register-a-component.v1','synapse-lie.ssm-wave-partition-component.v1','synapse-lie.ssm-compact-q8-component.v1','synapse-lie.ssm-register-b-component.v1','synapse-lie.ssm-b-striped-component.v1') and p['cases']==['fixture']
  stage=p['schema'] in ('synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2')
  assert p['performance_assessed'] is (not stage)
  group4=p['schema']=='synapse-lie.ssm-group4-component.v1'
  assert p['array_encoding']=='interleaved-16k-v1'
  logs=[json.loads(s)for s in(root/'fixture.jsonl').read_text().splitlines()]
- timing=log_check(logs,False,register_b=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-register-b-component.v1'else log_check(logs,False,compact_q8=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-compact-q8-component.v1'else log_check(logs,False,wave_partition=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-wave-partition-component.v1'else log_check(logs,group4,
+ timing=log_check(logs,False,b_striped=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-b-striped-component.v1'else log_check(logs,False,register_b=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-register-b-component.v1'else log_check(logs,False,compact_q8=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-compact-q8-component.v1'else log_check(logs,False,wave_partition=True,expected_symbols=p['function_symbols']) if p['schema']=='synapse-lie.ssm-wave-partition-component.v1'else log_check(logs,group4,
    p['schema']=='synapse-lie.ssm-input-late-component.v1',
    p['schema']=='synapse-lie.ssm-feature-reuse-component.v1',stage,
    p['schema']=='synapse-lie.ssm-row-serial-component.v1',

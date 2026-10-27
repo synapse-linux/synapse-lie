@@ -339,11 +339,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       but adds116packets/6VGPR/5SGPR. Source address groups are not physical
       traffic or speed; no normal selection or new precision conversion.
       [Preparation](validation/qwen-ssm-b-striped-preparation-2026-10-27.json).
-      - [ ] Complete exact-object operator fixture/strict full-array FP64/
-        changed-input graph/raw argument/whole loaded-image gate, then matched
-        balanced/equal-conditioned complete projection+boundary timing.
-      - [ ] If beneficial, shared C17/model entry and canonical PP2048/TG128
-        corpus-walk/AR guards before automatic normal delivery.
+      - [x] R443 exact-object full operator fixture and GPU gate:22complete
+        guarded pairs/44FP64 witness pairs/48timed output pairs, changed-input
+        graphs/136actual arguments/whole loaded images pass. Six CPU CTests,
+        57scope/16fresh-state refusals,29hashes/exact CPU replay/external
+        retirement pass; all own handles terminal, no normal change.
+      - [x] Matched balanced/equal-conditioned complete projection+boundary
+        timing:4.782189to5.246924ms(+9.7180%),0/6favorable, both AB/BA lose.
+        Keep native; this instance closes negative, no unchanged retry/model
+        route. [Result](validation/qwen-ssm-b-striped-component-2026-10-27.json).
+      - [ ] A future beneficial replacement still needs shared C17/model entry
+        and canonical PP2048/TG128 corpus-walk/AR guards before normal delivery;
+        those gates are not applicable to the rejected R443 instance.
   - [x] R381CPU-only real Q2-down envelope intake: all48historical original
     maps/counts reproduce28,956BN48descriptors,8,077with16padded live rows.
     Native already skips18,201dead16-row WMMA steps; no new compute saving.

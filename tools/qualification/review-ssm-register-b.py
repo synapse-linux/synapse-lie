@@ -29,12 +29,13 @@ def loaded_check(root,p):
     return result
 
 
-def check(root,want):
+def check(root,want,*,schema='synapse-lie.ssm-register-b-component.v1'):
     root=Path(root)
     raw=(root/'plan.json').read_bytes()
     assert hashlib.sha256(raw).hexdigest()==want
     p=json.loads(raw)
-    assert p['schema']=='synapse-lie.ssm-register-b-component.v1'
+    assert schema in ('synapse-lie.ssm-register-b-component.v1','synapse-lie.ssm-b-striped-component.v1')
+    assert p['schema']==schema
     for name,digest in p['staged_sha256'].items():
         with(root/name).open('rb')as f:assert hashlib.file_digest(f,'sha256').hexdigest()==digest,name
     loaded=loaded_check(root,p)

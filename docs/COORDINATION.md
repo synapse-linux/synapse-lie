@@ -1,3 +1,19 @@
+## 2026-10-27 — R443 actual SSM component closed/released/replayed
+
+Run lie-ssm-b-striped-20261027-r443, plan
+6afd9d50bc5d6b8988bad5f90089d91fba5db078d1e49c2ef430ddf3fb84672e.
+Fixture/review/keeper/SSH/driver/external checker/full-array masked CPU replay
+exit0;29inventory hashes verify. Numeric gate passes but operator timing loses;
+normal R420 unchanged, no model run. Strong
+94f8b1fee10ff78f5d1e5554ed733ed978db17f2326ab5b33e45b7047152299f;
+release68059414561004f972e3c9879f054ce5acf1f83f7b5ecd7c040478b854db517d.
+Released05:10:50.389563Z. Two independent scans verify owned PID/start/groups
+absent,KFD empty,boot/model metadata unchanged,exact registry release tail.
+Both tool handles terminal; no owned job/waiter/reservation. Leases=[] under
+owner-waived-five-fds; no waived-lock operation/future grant. Any new instance
+needs fresh frozen scope/live gates; MTP stays paused.
+[Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-STRIPED-R443.md).
+
 ## 2026-10-27 — R442 local cooperative SSM input-owner preparation
 
 GPU-masked local source/CPU/sanitizer/ISA work only. Original payload/layout/

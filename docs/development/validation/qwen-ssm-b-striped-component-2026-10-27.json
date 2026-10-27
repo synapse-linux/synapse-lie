@@ -1,0 +1,241 @@
+{
+  "schema": "synapse-lie.ssm-b-striped-component-result.v1",
+  "passed": true,
+  "run": "lie-ssm-b-striped-20261027-r443",
+  "plan_sha256": "6afd9d50bc5d6b8988bad5f90089d91fba5db078d1e49c2ef430ddf3fb84672e",
+  "state": "COMPLETE_NUMERIC_PASS_OPERATOR_REGRESSION_PRIVATE",
+  "actual_GPU_launch_verified": true,
+  "GPU_numerics_qualified": true,
+  "operator_performance_assessed": true,
+  "operator_performance_admitted": false,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "original_F32_fidelity_assessed": false,
+  "normal_default_changed": false,
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "normal_artifact_sha256": {
+    "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench": "aedd6ca230c1a0ff81fcba16d29da89f1ef5319a57b83ac52d33f7ad6bb1aecd",
+    "build/q2-indexer-query-reuse4-model-r420/synapse-lie-server": "432d49815259cc4af20c1cb92325d1f966770a9f8b3282507e568d6f8d3499f3",
+    "build/q2-indexer-query-reuse4-model-r420/libgufo_qwen38_flash_next.a": "fc7bf624d5bacaf3be794f62189c16b78fa2cdf2b42f25b0d764e26e315c42b1"
+  },
+  "MTP_optimization_paused": true,
+  "full_output_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "timed_complete_array_comparisons": 48,
+  "one_bit_negative_controls": 22,
+  "changed_graph_inputs_independently_checked": true,
+  "original_numeric_helpers_AST_exact": true,
+  "captured_graph": {
+    "nodes": 4,
+    "argument_values": 34,
+    "dependency_edges": 3,
+    "exact_function_symbols": true,
+    "timing_nodes": 12,
+    "timing_argument_values": 102,
+    "timing_edges": 10
+  },
+  "conditioning": {
+    "graph_replays_per_arm": 8,
+    "complete_calls_per_arm": 24,
+    "rounds": 8,
+    "excluded_from_events": true
+  },
+  "complete_loaded_codeobjects": {
+    "parent": {
+      "expected_sha256": "5bff522674ae0460d8fd17945848d713534395bb997bcbda61d71ef068e4ad48",
+      "actual_storage_sha256": "5bff522674ae0460d8fd17945848d713534395bb997bcbda61d71ef068e4ad48",
+      "actual_storage_bytes": 1728072
+    },
+    "candidate": {
+      "expected_sha256": "5bff522674ae0460d8fd17945848d713534395bb997bcbda61d71ef068e4ad48",
+      "actual_storage_sha256": "5bff522674ae0460d8fd17945848d713534395bb997bcbda61d71ef068e4ad48",
+      "actual_storage_bytes": 1728072
+    }
+  },
+  "timing": [
+    {
+      "order": "all",
+      "pairs": 6,
+      "native_ms_per_call": 4.782188633333333,
+      "candidate_ms_per_call": 5.246923927777778,
+      "latency_delta_pct": 9.718046067967624,
+      "faster_pairs": 0,
+      "native_min_ms": 4.547822966666667,
+      "native_max_ms": 4.873188666666667,
+      "candidate_min_ms": 5.211766866666667,
+      "candidate_max_ms": 5.2741124
+    },
+    {
+      "order": "AB",
+      "pairs": 3,
+      "native_ms_per_call": 4.738560688888889,
+      "candidate_ms_per_call": 5.246983955555556,
+      "latency_delta_pct": 10.729487286273077,
+      "faster_pairs": 0,
+      "native_min_ms": 4.547822966666667,
+      "native_max_ms": 4.844749466666666,
+      "candidate_min_ms": 5.211766866666667,
+      "candidate_max_ms": 5.2741124
+    },
+    {
+      "order": "BA",
+      "pairs": 3,
+      "native_ms_per_call": 4.825816577777777,
+      "candidate_ms_per_call": 5.2468639,
+      "latency_delta_pct": 8.724892781070203,
+      "faster_pairs": 0,
+      "native_min_ms": 4.796364133333333,
+      "native_max_ms": 4.873188666666667,
+      "candidate_min_ms": 5.2330996333333335,
+      "candidate_max_ms": 5.264112166666666
+    }
+  ],
+  "all_samples": [
+    {
+      "round": 0,
+      "warmup": true,
+      "order": "AB",
+      "calls": 3,
+      "native_ms_per_call": 4.670767466666667,
+      "candidate_ms_per_call": 5.073291133333334,
+      "latency_delta_pct": 8.617934194740196
+    },
+    {
+      "round": 1,
+      "warmup": true,
+      "order": "BA",
+      "calls": 3,
+      "native_ms_per_call": 4.611955,
+      "candidate_ms_per_call": 5.0199588,
+      "latency_delta_pct": 8.84665613606379
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "order": "AB",
+      "calls": 3,
+      "native_ms_per_call": 4.547822966666667,
+      "candidate_ms_per_call": 5.2550726,
+      "latency_delta_pct": 15.551388840707503
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "order": "BA",
+      "calls": 3,
+      "native_ms_per_call": 4.873188666666667,
+      "candidate_ms_per_call": 5.2330996333333335,
+      "latency_delta_pct": 7.385533195718663
+    },
+    {
+      "round": 4,
+      "warmup": false,
+      "order": "AB",
+      "calls": 3,
+      "native_ms_per_call": 4.844749466666666,
+      "candidate_ms_per_call": 5.2741124,
+      "latency_delta_pct": 8.862438321888044
+    },
+    {
+      "round": 5,
+      "warmup": false,
+      "order": "BA",
+      "calls": 3,
+      "native_ms_per_call": 4.796364133333333,
+      "candidate_ms_per_call": 5.2433799,
+      "latency_delta_pct": 9.319888028518042
+    },
+    {
+      "round": 6,
+      "warmup": false,
+      "order": "AB",
+      "calls": 3,
+      "native_ms_per_call": 4.823109633333334,
+      "candidate_ms_per_call": 5.211766866666667,
+      "latency_delta_pct": 8.058229293550712
+    },
+    {
+      "round": 7,
+      "warmup": false,
+      "order": "BA",
+      "calls": 3,
+      "native_ms_per_call": 4.807896933333333,
+      "candidate_ms_per_call": 5.264112166666666,
+      "latency_delta_pct": 9.488872986656084
+    }
+  ],
+  "artifact_hashes_verified": 29,
+  "local_artifact_hashes_verified": 28,
+  "raw_array_sha256": "d21d8ebe2186e10c59bf6375e6cf526dcc2fe65e10b9e2343877c734a88427a3",
+  "raw_array_gzip_bytes": 1462789143,
+  "raw_array_uncompressed_bytes": 4800633024,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_collected_locally": false,
+  "exact_full_array_CPU_replay": true,
+  "actual_exit_codes": {
+    "fixture": 0,
+    "independent_review": 0,
+    "driver": 0,
+    "external": 0,
+    "CPU_replay": 0
+  },
+  "admission": {
+    "at": "2026-10-27T05:10:15.171850+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "6afd9d50bc5d6b8988bad5f90089d91fba5db078d1e49c2ef430ddf3fb84672e",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 116688,
+    "supervisor_start_ticks": 47898458
+  },
+  "released_at": "2026-10-27T05:10:50.389563+00:00",
+  "strong_sha256": "94f8b1fee10ff78f5d1e5554ed733ed978db17f2326ab5b33e45b7047152299f",
+  "release_sha256": "68059414561004f972e3c9879f054ce5acf1f83f7b5ecd7c040478b854db517d",
+  "external_scans": 2,
+  "owned_identities": [
+    {
+      "pid": 116692,
+      "process_group": 116692,
+      "start_ticks": 47898499
+    },
+    {
+      "pid": 116702,
+      "process_group": 116702,
+      "start_ticks": 47899606
+    }
+  ],
+  "owned_GPU_work_remaining": false,
+  "remote_peak_temperature_mC": {
+    "amdgpu/temp1_input": 63000,
+    "k10temp/temp1_input": 81250
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r443-ssm-b-striped-component",
+  "evidence_sha256": {
+    "window-plan.json": "6afd9d50bc5d6b8988bad5f90089d91fba5db078d1e49c2ef430ddf3fb84672e",
+    "build-result.json": "10d7c8327a020aa9a58cbd613e4671623f20510a505a4234f4449b226a34e2ed",
+    "method-checks.json": "13ea04d50d3f4002a2602621d08e7b59109bbdb2366533f798d919847a54530e",
+    "freeze-checks.json": "de01abde444c3985ed16fd80f9fc6452784b22e9b00c77b3ad5b3ec7651f1ba6",
+    "verification.json": "be4afa62c5c05d9e37f274cb05e95adcdd41c6eafaad1889f6ebba51ed3a19c7",
+    "external-check.json": "0fd7125d3139d6f1e6e6b4ff3c0c21f56adb5779636bb841e8e82b46437efec8",
+    "remote-full-array-replay.json": "51f819ab2c76b010e840718ea8ac5281e55506f63108768143f12fde944182f2",
+    "remote-full-array-replay-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "actual-window-driver-result.json": "f1f98ddb605ba83519b0ef03cbbdb1db42ee869d6438850184a775927f195298"
+  },
+  "remaining": [
+    "Broader P01/P05/fixed/routed performance and canonical model gates; this negative instance is not retried unchanged",
+    "Original-F32 fidelity/task quality and serving/concurrency remain separate open scopes; MTP stays paused"
+  ],
+  "report_sha256": "2e7af1d4bbbd263157b918065e676fbb5f2e77081bc6e0dcd60487454b522f38",
+  "sample_csv_sha256": "e5c332937975ccf7849260f8eae27cd5eca79451709e70923124b0bad0209085",
+  "timing_csv_sha256": "037053d146cc313c96feee484ad97697de2af49bf79fc28d8d8187630079d280",
+  "next_intake": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r443-ssm-b-striped-component/next-current-stage-intake.json",
+    "sha256": "c512657521dccfcabb2f3b5b92deb08afa944cc91cd255abe4cefd39c6a76f0b",
+    "GPU_used": false
+  }
+}

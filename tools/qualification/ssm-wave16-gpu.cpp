@@ -69,9 +69,26 @@ static_assert(!kCompactQ8 && !kWavePartition && !kRegisterAProbe && !kTokenReuse
 static constexpr bool kRegisterBProbe=false;
 #endif
 
+#if defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC
+#include "ssm-b-striped-probe.h"
+#include "ssm-probe-graph.h"
+#include "ssm-b-striped-symbols.h"
+static constexpr bool kBStriped=true;
+static_assert(!kRegisterBProbe && !kCompactQ8 && !kWavePartition &&
+              !kRegisterAProbe && !kTokenReuse && !kStage && !kRowSerial);
+#else
+static constexpr bool kBStriped=false;
+#endif
+
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_qualify_ssm_b_striped;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=1;
+static constexpr const char *kVariantField="b_striped";
+static constexpr const char *kOperator="ssm-b-striped";
+#elif defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_qualify_ssm_register_b;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
@@ -145,7 +162,8 @@ static void require(bool value,const char*message) {
   if(!value)throw std::runtime_error(message);
 }
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC)
+    (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC)
 static void compact_graph(hipGraph_t graph,hipStream_t stream,
                           const lie_scm_binding *bindings,unsigned chains,
                           int timing_arm=-1) {
@@ -465,7 +483,7 @@ int main(int argc,char**argv) {
         require(type==hipGraphNodeTypeKernel,"Unexpected SSM graph node");
         hipKernelNodeParams params{};check(hipGraphKernelNodeGetParams(node,&params));
         require(params.blockDim.y==1&&params.blockDim.z==1,"Unexpected SSM block shape");
-        if((kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
+        if((kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe || kBStriped) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
           require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
           projection_functions[projections++]=params.func;
 #if defined(LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC
@@ -501,7 +519,7 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe){
+      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe || kBStriped){
         require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
@@ -527,7 +545,8 @@ int main(int argc,char**argv) {
                     partition_names[0].c_str(),partition_names[1].c_str());
       }
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC)
+    (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC)
       const lie_scm_binding graph_bindings[2]={
         {weights+G*4,input+G,conv+G,history+G,qa+G,va+G,2048},
         {weights+G*4,input+G,conv+G,history+G,qb+G,vb+G,2048}};
@@ -604,7 +623,8 @@ int main(int argc,char**argv) {
       }
       check(hipStreamEndCapture(owned.stream,&timing_graphs[arm]));
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC)
+    (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC)
       lie_scm_binding timing_bindings[banks];
       for(unsigned bank=0;bank<banks;++bank)
         timing_bindings[bank]={bank_w[bank],input+G,conv+G,history+G,
@@ -618,6 +638,15 @@ int main(int argc,char**argv) {
       float elapsed[2]{};
       for(unsigned order=0;order<2;++order){
         const unsigned arm=(round+order)%2;
+        if constexpr(kBStriped) {
+          // Equal per-arm conditioning is outside the event interval. Preserve
+          // the three complete operators and all subsequent full-output checks.
+          for(unsigned replay=0;replay<8;++replay)
+            check(hipGraphLaunch(timing_replays[arm],owned.stream));
+          check(hipStreamSynchronize(owned.stream));
+          std::printf("{\"conditioning_round\":%u,\"arm\":%u,\"graph_replays\":8,\"calls\":24,\"complete_before_event\":true}\n",
+                      round,arm);
+        }
 #if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
         if(arm==1)stages.reset(); // Excluded from the event interval.
 #endif

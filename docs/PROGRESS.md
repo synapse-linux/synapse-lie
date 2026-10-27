@@ -1,4 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R443 complete SSM B-owner GPU comparison closed negative
+
+The exact R442 module/entry executes on .157. All22complete guarded raw/
+convolved pairs,44original encoded FP64 witness pairs,48timed output pairs,
+three changed-input replays,16actual graph nodes/136arguments/13dependencies
+and both complete loaded-image roles pass. Original numeric helper ASTs stay.
+Six local CTests including sanitizers and57scope/16fresh-state refusals pass.
+
+Complete projection+boundary latency4.782189to5.246924ms(+9.7180%),0/6favorable;
+AB+10.7295%,BA+8.7249%. Equal per-arm conditioning and every warm/slow sample
+stay. Private option unselected, no normal-model run or unchanged retry.
+Better source address grouping is not a measured traffic or performance gain.
+
+Fixture/review/keeper/driver/external checker/separate masked full-array CPU
+replay exit0;29hashes verify,28metadata/code locally and1,462,789,143Braw gzip
+remotely. Complete raw layout4,800,633,024B. Two external scans find owned
+PID/start/groups absent,KFD empty,boot/modelstat unchanged,registry tail exact.
+Strong94f8b1fee10ff78f5d1e5554ed733ed978db17f2326ab5b33e45b7047152299f;
+release68059414561004f972e3c9879f054ce5acf1f83f7b5ecd7c040478b854db517d.
+Released05:10:50.389563Z;CPU/GPU peaks81.250/63.000C. Both tool handles terminal.
+Leases=[]/owner-waived-five-fds,no waived-lock operation/future grant.
+
+Normal R420 bench/server/model archive hashes and R421 rates remain exact;
+MTP stays paused. Current saved stage/symbol sums re-close at8K/16K/256K in
+prefill and ordinary decode. Reprice actual high-cost routed/HC/fixed-path
+source/ISA work before a distinct replacement; P01/P05 and2300PP/37AR stay open.
+[Complete result and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-STRIPED-R443.md).
+
 ## 2026-10-27 — R442 actual cooperative SSM B lane owner prepared
 
 Before implementation, the exact selected trace/shape and native source input

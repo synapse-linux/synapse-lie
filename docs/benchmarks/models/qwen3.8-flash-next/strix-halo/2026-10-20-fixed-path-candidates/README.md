@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-[Cooperative SSM B owner](SSM-B-STRIPED-R442.md): changed per-instruction lane
-addressing over the same original payload/native LDS slots; eight CPU/sanitizer
-tests and23native/11host identities pass.226VGPR/3993packets versus220/3877,
-no scratch; actual numerical/graph/image/operator GPU gates pending. No speed
-is inferred from source address groups; normal R420 remains selected.
+[Complete cooperative SSM B-owner result](SSM-B-STRIPED-R443.md):22exact complete
+array pairs/44FP64 witness pairs/48timed output pairs, actual graph arguments/
+complete loaded images,29hashes/exact CPU replay/external retirement pass.
+Complete latency4.782189to5.246924ms(+9.718%),0/6favorable and both orders
+slower. R442's source grouping does not qualify a speedup; normal R420 stays.
+[Implementation](SSM-B-STRIPED-R442.md) and [frozen protocol](SSM-B-STRIPED-R443-PLAN.md).
 
 [Current SSM source-lifetime audit](SSM-K16-FRAGMENT-R441.md): six CPU/sanitizer
 tests and23native/11host identities pass, but the compiler retains220VGPR and
