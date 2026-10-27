@@ -1,0 +1,225 @@
+{
+  "schema": "synapse-lie.ssm-scale-register-qualifier-preparation.v1",
+  "passed": true,
+  "source_base_commit": "9826473dacacd1d89104fb14b0bd92c6591203d7",
+  "source_sha256": {
+    "tools/qualification/ssm-wave16-gpu.cpp": "da03f75a7e6669e8db53b8a4d7e0e95ff78a070ae182199afdec76bbe3b7cc04",
+    "tools/qualification/ssm-probe-graph.h": "99925f15dcf6a98159318eada7e68959819f88839becfc579473f0158c3e4021",
+    "tools/qualification/review-ssm-wave16.py": "bb94d04f5bb9833f09f3b356ae576bfd2fb6d517f2426b0277543cd4523c316a",
+    "tools/qualification/review-ssm-register-b.py": "0223a98ca0328532f0691cafc18581065fb13e8f12d1bc48ca8508c8f1f8ea33",
+    "tools/qualification/review-ssm-scale-register.py": "6ccaac6bbe765e36178b1dcbd73c714c13ee8ceaf9de2066bf6afe83ead0e7df",
+    "tools/qualification/review-ssm-scale-window.py": "cc325dc78fe89d7f7824301458875b240c8e108c803ba18e883c61a5bba6e993",
+    "tools/qualification/test-ssm-scale-register-review.py": "588c0ece2b57fddce95f860f57e0b681c9d029ee7be59776eae07896c39f517b",
+    "tools/qualification/test-ssm-scale-window.py": "3ac88b343005916a5b786fd06ca977d61cc7aa8a902c8ffbc97b52378b351607",
+    "tools/qualification/test-ssm-scale-register-graph.c": "72b415a8293ce83ba95816e2cf79f2fdd5f48427e2f3c0737e9a2b0bbc41e9cf",
+    "tools/qualification/ssm_scale_register_component/CMakeLists.txt": "ac72a0ca8efbdfa97ffe89d60c72e132971899d57df7ca24effc527d9e96b5b5",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/ssm-scale-register-probe.hip": "404b5887f10d2de995eb819bf65648c275b21d70655c17ed40656d6e4ae9b53b",
+    "tools/qualification/ssm-scale-register-entry.inc": "b2c512324f49077e900217efb1d10cadb82a6bece323b0b5c0466d95ea8f534a",
+    "tools/qualification/ssm-scale-register-probe.h": "a637aa8b9849a1cba46a61718b1dea37cd95a602d6c631183ec4d119479b207d",
+    "tools/qualification/ssm-scale-register-map.h": "2baed9218e8c500dbfe7ab3838f4e3edc7e8dcc79a80b2b8ed6708001937f184",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "b909cab9b2247989736cc8781da20010987873f775833147853a2155f7086c0e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5"
+  },
+  "build_receipt_sha256": "2bfd7ffd1352e096f51fa9448f8c20570a2be1e572bbb9fa6d9677b6fa2b3c50",
+  "binary_parts": {
+    "1": {
+      "comparison_id": 1,
+      "function_symbols": {
+        "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+      },
+      "exact_linked_images": {
+        "parent": {
+          "expected_image_sha256": "82c390195dc8e790c2c1962ae4bb00811914c1b64f5257daf70bfa995fed0006",
+          "expected_image_bytes": 2274744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier/linked-images-1/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+          "function_sha256": "f2f50979e465603dce1a8aa1e5fd9444406d11d28423cbdb4a01d48f2cfde874",
+          "function_bytes": 21912
+        },
+        "candidate": {
+          "expected_image_sha256": "82c390195dc8e790c2c1962ae4bb00811914c1b64f5257daf70bfa995fed0006",
+          "expected_image_bytes": 2274744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier/linked-images-1/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+          "function_sha256": "4463674ff89eb59d51df38a787a7d308fcd786b3df4d11ff9a4c186cba4047ff",
+          "function_bytes": 23128
+        }
+      },
+      "binary": {
+        "path": "build/q2-ssm-scale-register-component-r491/lie-ssm-scale-register-1-qualify",
+        "sha256": "564ced9c9f5ea62d6e0a930b4220ad6a493bf8ce6dfd1ed63e00ae4e317ab048"
+      },
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-scale-register",
+        "comparison": 1,
+        "full_kernel_ABI": true,
+        "performance_assessed": false
+      }
+    },
+    "2": {
+      "comparison_id": 2,
+      "function_symbols": {
+        "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi4ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+      },
+      "exact_linked_images": {
+        "parent": {
+          "expected_image_sha256": "82c390195dc8e790c2c1962ae4bb00811914c1b64f5257daf70bfa995fed0006",
+          "expected_image_bytes": 2274744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier/linked-images-2/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+          "function_sha256": "f2f50979e465603dce1a8aa1e5fd9444406d11d28423cbdb4a01d48f2cfde874",
+          "function_bytes": 21912
+        },
+        "candidate": {
+          "expected_image_sha256": "82c390195dc8e790c2c1962ae4bb00811914c1b64f5257daf70bfa995fed0006",
+          "expected_image_bytes": 2274744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier/linked-images-2/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi4ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+          "function_sha256": "46f754f0914806de06098486a41156d6bf2e3b824990ee7dd3941bce81c0d89f",
+          "function_bytes": 27668
+        }
+      },
+      "binary": {
+        "path": "build/q2-ssm-scale-register-component-r491/lie-ssm-scale-register-2-qualify",
+        "sha256": "ea7a475e8ff14eb0337ea3768ac63b6d4d06e9fa89676ede11462d73f442fea9"
+      },
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-scale-register",
+        "comparison": 2,
+        "full_kernel_ABI": true,
+        "performance_assessed": false
+      }
+    },
+    "3": {
+      "comparison_id": 3,
+      "function_symbols": {
+        "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi4ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+      },
+      "exact_linked_images": {
+        "parent": {
+          "expected_image_sha256": "82c390195dc8e790c2c1962ae4bb00811914c1b64f5257daf70bfa995fed0006",
+          "expected_image_bytes": 2274744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier/linked-images-3/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+          "function_sha256": "4463674ff89eb59d51df38a787a7d308fcd786b3df4d11ff9a4c186cba4047ff",
+          "function_bytes": 23128
+        },
+        "candidate": {
+          "expected_image_sha256": "82c390195dc8e790c2c1962ae4bb00811914c1b64f5257daf70bfa995fed0006",
+          "expected_image_bytes": 2274744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier/linked-images-3/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi4ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+          "function_sha256": "46f754f0914806de06098486a41156d6bf2e3b824990ee7dd3941bce81c0d89f",
+          "function_bytes": 27668
+        }
+      },
+      "binary": {
+        "path": "build/q2-ssm-scale-register-component-r491/lie-ssm-scale-register-3-qualify",
+        "sha256": "01d166241ab5cf2b675342a5ed76b87d7a9a7f01fd8bf2186836731849a36261"
+      },
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-scale-register",
+        "comparison": 3,
+        "full_kernel_ABI": true,
+        "performance_assessed": false
+      }
+    },
+    "4": {
+      "comparison_id": 4,
+      "function_symbols": {
+        "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16SsmCompactScaleKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+      },
+      "exact_linked_images": {
+        "parent": {
+          "expected_image_sha256": "82c390195dc8e790c2c1962ae4bb00811914c1b64f5257daf70bfa995fed0006",
+          "expected_image_bytes": 2274744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier/linked-images-4/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_129DenseF16SsmCompactScaleKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+          "function_sha256": "891d6ad65f8725f8c2781f52e8532946661fd684be2d1c81706f881035921139",
+          "function_bytes": 23048
+        },
+        "candidate": {
+          "expected_image_sha256": "82c390195dc8e790c2c1962ae4bb00811914c1b64f5257daf70bfa995fed0006",
+          "expected_image_bytes": 2274744,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier/linked-images-4/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmScaleRegisterKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+          "function_sha256": "4463674ff89eb59d51df38a787a7d308fcd786b3df4d11ff9a4c186cba4047ff",
+          "function_bytes": 23128
+        }
+      },
+      "binary": {
+        "path": "build/q2-ssm-scale-register-component-r491/lie-ssm-scale-register-4-qualify",
+        "sha256": "be849fa98a25831fdbb3ff03088dec17fa3974b5cf19a907fb9a1f39695a3846"
+      },
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "ssm-scale-register",
+        "comparison": 4,
+        "full_kernel_ABI": true,
+        "performance_assessed": false
+      }
+    }
+  },
+  "numerical_object_rebuilt": false,
+  "original_numerical_helpers_AST_exact": true,
+  "complete_module_functions": 27,
+  "native_functions_exact": 24,
+  "CPU_tests": 12,
+  "normal_and_ASan_UBSan_LSan": true,
+  "leak_detection_enabled": true,
+  "full_projection_ABI_bytes": 160,
+  "projection_arguments_per_kernel": 12,
+  "diagnostic_argument_values_per_comparison": 38,
+  "timing_argument_values_per_comparison": 114,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "GPU_used": false,
+  "actual_GPU_launch_verified": false,
+  "GPU_numerics_qualified": false,
+  "performance_measured": false,
+  "local_evidence": "evidence/q2-ar-prefill-recovery-20261019/r491-ssm-scale-register-qualifier",
+  "remaining": [
+    "fresh closed-predecessor/live-state admission",
+    "actual four-mode full numerical/FP64/changed-input/graph/image qualification",
+    "complete-operator matched event timing",
+    "independent CPU replay/retirement;model integration only after favorable full result"
+  ]
+}

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R490 private SSM native-tile scale-register preparation;6focused CPU/sanitizer checks and complete byte/metadata ISA audit pass;GPU numerical/operator gates remain",
+  "latest_completed_block": "R491 complete four-comparison register-scale SSM qualifier prepared",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
     "label": "lie-ssm-small-tile-20261027-r489",
@@ -20,7 +20,7 @@
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare complete original-operand/full-array/FP64/actual-graph/image qualifiers for native/registerBK2,native/registerBK4,registerBK2/registerBK4 and compactLDSBK2/registerBK2;no model timing before numerical/operator qualification",
+  "next": "Freeze and CPU-verify four-mode native/registerBK2,native/registerBK4,BK2/BK4 and LDS/registerBK2 synthetic scope;fresh live admission and complete outputs/graphs/images/timing/closure required before model use",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare complete original-operand/full-array/FP64/actual-graph/image qualifiers for native/registerBK2,native/registerBK4,registerBK2/registerBK4 and compactLDSBK2/registerBK2;no model timing before numerical/operator qualification",
+  "next_action": "Freeze and CPU-verify four-mode native/registerBK2,native/registerBK4,BK2/BK4 and LDS/registerBK2 synthetic scope;fresh live admission and complete outputs/graphs/images/timing/closure required before model use",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R490 private native-output SSM register-scale BK2/BK4 and compact-LDS control pass CPU/ISA preparation;complete GPU numerical/operator qualifier is next;normal R482 unchanged",
+  "current_work": "Prepare fresh bounded four-mode SSM synthetic qualification against verified closed R489",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4987,7 +4987,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no progress: performance status restatement only;revalidated current artifacts and resumed the next concrete source experiment",
+  "previous_goal_turn_classification": "progress: R489 complete negative/favorable-ablation result committed;native-output-reuse BK4 compact-code/register-scale implementation now compiles at64KiB with zero scratch and all24native functions exact",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6354,8 +6354,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R489 complete negative/favorable-ablation result committed;native-output-reuse BK4 compact-code/register-scale implementation now compiles at64KiB with zero scratch and all24native functions exact",
-  "last_completed_block": "R490 private SSM native-tile scale-register preparation;6focused CPU/sanitizer checks and complete byte/metadata ISA audit pass;GPU numerical/operator gates remain",
+  "current_goal_turn_classification": "progress: four complete scale-register SSM frontends reuse exact R490object;12CPU/sanitizer/reader gates and all4linked-image identities pass;GPU numerical/timing not yet run",
+  "last_completed_block": "R491 complete four-comparison register-scale SSM qualifier prepared",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -13680,5 +13680,12 @@
       "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
       "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5"
     }
+  },
+  "r491_ssm_scale_register_qualifier": {
+    "receipt": "docs/development/validation/qwen-ssm-scale-register-qualifier-2026-10-27.json",
+    "passed": true,
+    "actual_GPU_launch_verified": false,
+    "numerical_object_rebuilt": false,
+    "normal_default_changed": false
   }
 }

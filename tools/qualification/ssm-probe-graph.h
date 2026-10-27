@@ -92,6 +92,16 @@ static inline bool lie_ssm_small_graph_node(unsigned comparison,
                                   true,arm!=0 || comparison==3);
 }
 
+/* Native output geometry/full ABI in all four register-scale comparisons. */
+static inline bool lie_ssm_scale_register_graph_node(unsigned comparison,
+    const lie_scm_binding *b,unsigned arm,unsigned stage,
+    const void *const *args,size_t nargs,const uint32_t grid[3],
+    const uint32_t block[3],size_t dynamic_lds) {
+  if (comparison<1 || comparison>4) return false;
+  return lie_scm_graph_node_layout(b,arm,stage,args,nargs,grid,block,dynamic_lds,
+                                  true,false);
+}
+
 /* Both the two-arm diagnostic and three-bank timing graphs use one stream. */
 static inline bool lie_scm_graph_chain(const unsigned (*edges)[2],size_t n,
                                       unsigned nodes) {

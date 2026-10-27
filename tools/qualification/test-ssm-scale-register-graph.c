@@ -1,0 +1,90 @@
+/* SPDX-License-Identifier: MIT */
+/* Real host argument parser/refusal coverage; no device memory is accessed. */
+#include "ssm-probe-graph.h"
+#include <assert.h>
+#include <stdio.h>
+
+static lie_scm_binding binding(void) {
+  lie_scm_binding b={(void *)(uintptr_t)0x100000000ULL,
+      (void *)(uintptr_t)0x200000000ULL,(void *)(uintptr_t)0x300000000ULL,
+      (void *)(uintptr_t)0x400000000ULL,(void *)(uintptr_t)0x500000000ULL,
+      (void *)(uintptr_t)0x600000000ULL,2048};
+  return b;
+}
+
+int main(void) {
+  lie_scm_binding b=binding();assert(lie_scm_valid(&b));
+  unsigned refused=0;
+  for(unsigned comparison=1;comparison<=4;comparison++)
+  for(unsigned arm=0;arm<2;arm++)for(unsigned stage=0;stage<2;stage++) {
+    unsigned char values[12][72]={{0}};
+    const void *args[12];for(unsigned i=0;i<12;i++)args[i]=values[i];
+    const void *ptrs[12]={b.weights,b.input,b.qkv,NULL,NULL,NULL,
+                         NULL,NULL,NULL,b.conv,b.convolved,NULL};
+    size_t batch=b.rows,m=16384,k=2560;
+    uint32_t rows=b.rows,channels=10240,stride=16384;
+    if(stage) {
+      ptrs[0]=b.qkv;ptrs[1]=b.conv;ptrs[2]=b.history;ptrs[3]=b.convolved;
+      for(unsigned i=0;i<4;i++)memcpy(values[i],&ptrs[i],8);
+      memcpy(values[4],&rows,4);memcpy(values[5],&channels,4);memcpy(values[6],&stride,4);
+    } else {
+      for(unsigned i=0;i<11;i++)memcpy(values[i],&ptrs[i],8);
+      memcpy(values[3],&batch,8);memcpy(values[4],&m,8);memcpy(values[5],&k,8);
+    }
+    const bool small=false;
+    uint32_t grid[3]={stage?40:small?32:16,stage?64:small?128:64,stage?3:1},block[3]={256,1,1};
+    const size_t count=stage?7:12;
+#define VALID() lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count,grid,block,0)
+    assert(VALID());
+    for(unsigned arg=0;arg<count;arg++) {
+      const size_t bytes=stage&&arg>=4?4:!stage&&arg==11?72:8;
+      for(size_t byte=0;byte<bytes;byte++) {
+        values[arg][byte]^=1;assert(!VALID());refused++;values[arg][byte]^=1;
+      }
+      const void *saved=args[arg];args[arg]=NULL;assert(!VALID());refused++;args[arg]=saved;
+    }
+    for(unsigned i=0;i<3;i++) {
+      grid[i]++;assert(!VALID());refused++;grid[i]--;
+      block[i]++;assert(!VALID());refused++;block[i]--;
+    }
+    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count-1,grid,block,0));
+    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count+1,grid,block,0));
+    assert(!lie_ssm_scale_register_graph_node(comparison,&b,2,stage,args,count,grid,block,0));
+    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,2,args,count,grid,block,0));
+    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count,grid,block,16));
+    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,NULL,count,grid,block,0));
+    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count,NULL,block,0));
+    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count,grid,NULL,0));
+    assert(!lie_ssm_scale_register_graph_node(comparison,NULL,arm,stage,args,count,grid,block,0));
+    assert(!lie_ssm_scale_register_graph_node(0,&b,arm,stage,args,count,grid,block,0));
+    assert(!lie_ssm_scale_register_graph_node(5,&b,arm,stage,args,count,grid,block,0));
+    refused+=11;
+#undef VALID
+  }
+  lie_scm_binding bad=b;bad.rows=0;assert(!lie_scm_valid(&bad));
+  bad=b;bad.weights=NULL;assert(!lie_scm_valid(&bad));
+  bad=b;bad.input=(void *)((uintptr_t)b.qkv+16);assert(!lie_scm_valid(&bad));
+  bad=b;bad.convolved=b.qkv;assert(!lie_scm_valid(&bad));
+  bad=b;bad.qkv=(void *)(UINTPTR_MAX&~(uintptr_t)15);assert(!lie_scm_valid(&bad));
+  bad=b;bad.weights=(void *)((uintptr_t)b.weights+1);assert(!lie_scm_valid(&bad));
+  assert(!lie_scm_valid(NULL));refused+=7;
+  unsigned edges[3][2]={{2,3},{0,1},{1,2}};
+  assert(lie_scm_graph_edges(edges,3));
+  for(unsigned i=0;i<3;i++)for(unsigned j=0;j<2;j++) {
+    const unsigned old=edges[i][j];edges[i][j]=7;
+    assert(!lie_scm_graph_edges(edges,3));refused++;edges[i][j]=old;
+  }
+  edges[0][0]=0;edges[0][1]=1;assert(!lie_scm_graph_edges(edges,3));refused++;
+  assert(!lie_scm_graph_edges(NULL,3));assert(!lie_scm_graph_edges(edges,2));refused+=2;
+  unsigned timing[5][2]={{4,5},{2,3},{0,1},{1,2},{3,4}};
+  assert(lie_scm_graph_chain(timing,5,6));
+  for(unsigned i=0;i<5;i++)for(unsigned j=0;j<2;j++) {
+    const unsigned old=timing[i][j];timing[i][j]=8;
+    assert(!lie_scm_graph_chain(timing,5,6));refused++;timing[i][j]=old;
+  }
+  assert(!lie_scm_graph_chain(timing,4,6));
+  assert(!lie_scm_graph_chain(timing,5,4));
+  assert(!lie_scm_graph_chain(timing,5,7));refused+=3;
+  printf("SSM small-tile graph: twelve valid full-ABI nodes, %u refusals, no GPU work\n",refused);
+  return 0;
+}

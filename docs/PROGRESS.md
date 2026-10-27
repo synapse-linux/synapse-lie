@@ -1,4 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R491 four complete register-scale SSM frontends prepared
+
+Exact R490numerical object reused,27functions/24native unchanged. Four strict
+frontends separate native/BK2,native/BK4,matched BK2/BK4 and LDS/register-scale
+BK2. Full160-byte ABI,12arguments/72zero attention bytes/native geometry and
+boundary are checked by the actual graph reader. Original complete-array/
+FP64/timing/conditioning helpers remain AST-exact. Twelve focused CPU/sanitizer/
+negative-reader tests and four masked identities pass;extra encoded-coverage
+negative controls pass. Build CPU77.375Cunder98C,GPU unused. Root qualification
+will retain88full pairs and192timed output checks,with repeated witness IDs
+explicitly distinct from28actual encoded pairs. Actual GPU numerical/graph/
+image/timing and independent closure remain;normal R482/MTP unchanged.
+[Qualifier scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-QUALIFIER-R491.md).
+
 ## 2026-10-27 — R490 native-output SSM scale-register preparation passes
 
 Native256x128 WM8/WN1 output reuse retained;private compact-code/scale-register
