@@ -130,6 +130,10 @@ __launch_bounds__(512) __global__ void HcQ8NormViewMix(
 #undef LIE_QWEN_SSM_PLANAR
 }
 
+#if defined(LIE_QWEN_HC_VIEW_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_VIEW_PARALLEL_DIAGNOSTIC
+#include "hc_q8_view_parallel.hpp"
+#endif
+
 #if defined(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC
 #include "hc_mix_parallel.hpp"
 #endif
@@ -544,6 +548,10 @@ extern "C" bool lie_hip_qwen_hc_q8_norm_view_mix(
       b->span[LIE_QWEN_HQV_Q8].data,f(LIE_QWEN_HQV_GAMMA),f(LIE_QWEN_HQV_SCALES));
   return hipGetLastError()==hipSuccess;
 }
+
+#if defined(LIE_QWEN_HC_VIEW_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_VIEW_PARALLEL_DIAGNOSTIC
+#include "hc_q8_view_parallel_entry.inc"
+#endif
 
 extern "C" bool lie_hip_qwen_f16_ssm(const void* w,const void* input,const float* conv_w,
     const float* history,float* qkv,float* convolved,uint32_t n,uint32_t m,uint32_t k,

@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Current HC view parallel-publication preparation](HC-VIEW-PARALLEL-PREPARATION.md):
+R435 adapts the retained cooperation axis to the selected normalized-view
+representation. Eight CPU/sanitizer tests and23exact native instruction/metadata
+invariants pass; the private function removes eight static barriers with larger
+LDS and no spill. GPU numerics/graph/image/steady timing and model delivery
+remain pending. R420/R421 throughput and MTP pause are unchanged.
+
 [Complete compact-Q8 qualifier](SSM-COMPACT-Q8-QUALIFIER.md): R359passes
 C17/ASan/UBSan/LSan and independent Python refusal tests, exact static image/
 function/ABI binding. Full numerical GPU and complete-operator timing remain.

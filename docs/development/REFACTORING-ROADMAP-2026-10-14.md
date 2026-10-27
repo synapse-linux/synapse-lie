@@ -1313,6 +1313,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       E2E PP37positive/27negative cells;55observed ranges overlap. Default OFF,
       positive component retained. R206 pre-admission failure stays retained.
       [Complete result](validation/qwen-hc-mix-parallel-128k-2026-10-21.json).
+    - [x] R435 re-audits this mechanism against the actual selected R420 view.
+      The old caller explicitly excludes `use_q8_view`, so those48current calls
+      are not covered by old qualification. A private current-view adaptation
+      shares GEMM/rounded F32 normalization/add/mix/publication and C17 binding.
+      Eight normal/sanitized checks pass;23native functions/full metadata stay
+      exact. Static barriers28to20,VGPR256to252,LDS24576to33280,zero spills.
+      No default selector,new precision conversion,GPU run or PP/TG claim.
+      [Preparation](validation/qwen-hc-view-parallel-preparation-2026-10-27.json).
+      - [ ] Qualify the exact current producer/down/mix chain with full arrays,
+        actual aliases, changed-input graph/argument/image proof and independent
+        rejecting reader. Measure steady balanced complete-chain latency with
+        equal per-arm conditioning, preserving all warm/slow/order observations.
+      - [ ] If beneficial, connect the current shared model caller and qualify
+        PP2048/TG128 corpus-walk/AR guards before automatic normal delivery.
+      Original R204/R207 scope remains retained; broader P05 stays open.
     - [x] R208 attributes 32 current-parent PLE gap intervals through 32K:
       99.4521% of their sum precedes row readiness; CPU/GPU copies each ~1ms,
       reader service 5.207–1270.300ms and strong process-to-process variation.

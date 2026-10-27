@@ -19,6 +19,15 @@ serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
+The [R435 current HC view publication preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-PREPARATION.md)
+adapts the retained parallel low/high accumulator publication to the normalized
+view actually used by48 prefill calls. The old private selector excludes that
+view. Eight CPU/sanitizer checks and all23 exact native GPU bodies/metadata pass;
+the added function has28to20 static barriers,256to252VGPR, larger24576to33280LDS
+and zero spills. Actual GPU arrays/graphs/images, balanced complete-chain timing
+and shared model delivery remain pending. No new PP/AR, quantization, normal
+default, GPU admission or MTP change is claimed.
+
 The private [R427 mask observer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-PREPARATION.md)
 is implemented and CPU/static qualified: C17 ownership, ordered read-only
 mask snapshots, preserved original HIP arguments/results, three focused CTests

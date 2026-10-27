@@ -41,6 +41,12 @@ bool lie_hip_qwen_f16_hc_mix(lie_qwen_f16_projection_kind,const void *up,
 /* Complete binding matches the adjacent producer; down reads finish on the
  * same stream before this consumer may overwrite the shared half arena. */
 bool lie_hip_qwen_hc_q8_norm_view_mix(const lie_qwen_hqv_binding *,void *stream);
+#if defined(LIE_QWEN_HC_VIEW_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_VIEW_PARALLEL_DIAGNOSTIC
+/* Qualification-only current-view publication. Same borrowed C17 contract;
+ * no production selector or additional precision conversion. True is enqueue
+ * only; false after enqueue is sticky and must never cause a native retry. */
+bool lie_hip_qwen_hc_q8_norm_view_mix_parallel(const lie_qwen_hqv_binding *,void *stream);
+#endif
 /* Qualified component, internal model diagnostic until whole-model admission.
  * Validate borrowed ranges before enqueue. false after an accepted launch is
  * a HIP error: the owner must propagate it, never retry a fallback. */

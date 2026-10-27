@@ -38,12 +38,19 @@
             const float* g = gates + stream * kPlane +
                              token_in_tile * kStreamStride + h_local;
             float4 v;
+#if defined(LIE_HC_Q8_NORM_VIEW) && LIE_HC_Q8_NORM_VIEW
+            // Reconstruct the same two rounded F32 multiplications as the
+            // selected view consumer; the omitted materialized row is stale.
+            v = NormViewLoad4(xn + token * m + stream * hidden + h,
+                norm_gamma + stream * hidden + h, norm_scales[token * 4 + stream]);
+#else
             if constexpr (kDeferredNorm) {
               v = lie::qwen_hip::hc::LoadDeferredHcNorm(
                   xn, norm_scales, norm_gamma, token, stream, hidden, h);
             } else {
               v = Load4(xn + token * m + stream * hidden + h);
             }
+#endif
             const float g0 = __fadd_rn(g[0], g[kChainPlane]);
             const float g1 = __fadd_rn(g[1], g[kChainPlane + 1]);
             const float g2 = __fadd_rn(g[2], g[kChainPlane + 2]);

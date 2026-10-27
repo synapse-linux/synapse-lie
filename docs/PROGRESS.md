@@ -1,4 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R435 current HC normalized-view publication implemented privately
+
+Current selected-artifact R432 attribution prices48 normalized-view up/mix
+calls at44.2136ms in the final8K prefill chunk. The old parallel diagnostic
+explicitly excludes this view; R204 positives and R207 mixed/old-reader model
+evidence do not cover it. One current-view adaptation now shares the original
+GEMM and existing epilogue, NormViewLoad4 F32 roundings, C17 span/grid owner and
+nine-argument ABI. Original F16 weights, half-input/output/Q8, injection/ticket,
+producer/down and native decode/MTP are unchanged. No model selector is added.
+
+Eight CPU checks pass with ASan/UBSan/LSan:1954actual-entry geometries/309refusals,
+262144publications/131072exact delayed adds/693200grid-tail checks/32wrong-plane
+controls per mode, plus existing C17 lifetime/alias and graph-ABI refusal tests.
+All23 selected native functions and complete metadata stay identical. Added
+function packets3701to3171, static barriers28to20, VGPR256to252, SGPR25,
+LDS24576to33280, zero scratch/spills. Larger LDS is a cost, not an inferred
+occupancy/speed benefit. Logical read requests346030080bytes/operator stay
+unchanged; physical traffic/bandwidth remain unmeasured.
+
+Preserved initial compile failure, sandbox LSan/CTest8 and historical-barrier
+checker failure1; constrained template, unchanged escalated tests and exact
+current-function disassembly resolve them. Local GPU masked/nice10/two jobs,
+peak80.125C. Full numerical/graph/loaded-image and balanced complete-chain GPU
+qualification remain, then common-model PP2048/TG128 gates if beneficial.
+Normal R420/R421 rates, last R434 release and MTP pause stay unchanged.
+P05 and2300PP/37AR remain open.
+[Implementation, byte budget and remaining acceptance](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-PREPARATION.md).
+
 ## 2026-10-27 — R434 actual Q2 component numerically exact, no latency benefit
 
 Fixture, frozen review, keeper/SSH and foreground driver exit0. All33 complete

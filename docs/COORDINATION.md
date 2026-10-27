@@ -1,3 +1,16 @@
+## 2026-10-27 — R435 local HC view preparation, no GPU admission
+
+Only GPU-masked local source/CPU/ISA work runs. The private current-view
+publication function passes eight CPU/sanitizer checks and23exact native
+instruction/metadata invariants; no .157 stage, GPU command, new lease/waiter
+or reservation is created. Last verified predecessor remains R434 strong
+`5b3884e17f67deb75b6ed8da1cf4fd76dadbfe40c17b5353cdb54e8977f2515e`,
+release `fd569494c63a5005f04a57060a6e9930c59e67d693fd70c45c1f4441b62faa0f`.
+The current component fixture/review and any actual frozen window still need
+fresh live gates and owned retirement. Standing owner-waived-five-fds means
+leases=[]; no waived-lock operation or future grant. R420 stays selected.
+[Preparation and remaining acceptance](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-PREPARATION.md).
+
 ## 2026-10-27 — R434 actual START/FINE, exact replay and release verified
 
 Plan22358f467af0aa33a8b836b4acac2c1a867e11a3d66f7d47d8eadcae009c2f1c;
