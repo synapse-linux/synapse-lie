@@ -19,6 +19,15 @@ serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
+The [R445 cooperative Q2 palette comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md)
+passes33complete guarded pairs/1056encoded FP64 witnesses, actual graph arguments/
+dependency, both complete loaded images and28hashes/exact CPU replay/external
+retirement. Uniform latency+0.6008%; sparse-0.5330%aggregate changes sign by
+order. Retain that positive and all contrary samples; no stable selector or
+normal model change. The [R444 source/CPU/ISA work](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R444.md)
+moves original rounded palette ownership without extra precision narrowing.
+Normal R420/R421 and paused MTP remain.
+
 The [R443 complete SSM B-owner result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-STRIPED-R443.md)
 qualifies the R442 implementation numerically:22complete guarded array pairs,
 44FP64 witness pairs,48timed output pairs, actual graph arguments and complete

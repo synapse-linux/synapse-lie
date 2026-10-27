@@ -1,0 +1,19 @@
+{
+  "upstream": "gufo-org/gufo selected Q2_K routed WMMA numerical family",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "adaptation": "Private exact original four-value F16 palette construction moves from duplicated half-wave consumers to the existing cooperative metadata producer. Preserve F32 coefficient rounding, identical fmaf/RN half values, all original weights/activations and WMMA arithmetic. Reuse the same8-byte LDS slots and barriers, no new precision narrowing.",
+  "candidate_file": "tools/qualification/q2-palette-stage-probe.hip",
+  "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
+  "helpers": [
+    "kernels/hip/qwen_flash/q2_palette_stage.hpp",
+    "kernels/hip/qwen_flash/q2_palette_stage_map.h"
+  ],
+  "C17_eligibility": "lie_qwen_routed_q2_down_diagnostic_eligible plus unchanged borrowed binding/grid plan",
+  "compiled_gate": "LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC=1 in standalone gfx1151 preparation",
+  "scope": "Q2_K down, logicalK640/physicalK768,M2560,BN48,BM128,BK2,256threads,wave32",
+  "default_enabled": false,
+  "model_selector": false,
+  "GPU_qualified": false,
+  "performance_claim": false,
+  "SPDX-License-Identifier": "MIT"
+}

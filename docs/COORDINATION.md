@@ -1,3 +1,19 @@
+## 2026-10-27 — R445 cooperative Q2 component closed/released/replayed
+
+Run lie-q2-palette-stage-20261027-r445, plan
+5e83c38837932316a8a1aa83af358753c30d9cef9f107e3c4c4419125edae00f.
+Actual fixture/frozen review/keeper/SSH/driver/external/full-array masked CPU
+replay exit0;28hashes verify. Exact numerics, routing/order-dependent timing;
+private option retained, normal R420 unchanged, no model run. Strong
+8215cc4d30b977c4020208adafb67b97651c5369ae888576a4241943b86ca015;
+release d79d543326a01f60dfc58c720169b61ed2904ad0d93682a2ff5f7c9a40200314.
+Released05:40:54.457394Z;two external scans owned PID/start/groups absent,KFD
+empty,boot/modelstat unchanged,registry release tail exact. Both own handles
+terminal; no job/waiter/reservation/future grant. Leases=[] under standing
+owner-waived-five-fds; no waived-lock acquisition/release/reacquisition claim.
+Any distinct new instance needs fresh frozen scope/live gates; MTP stays paused.
+[Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md).
+
 ## 2026-10-27 — R443 actual SSM component closed/released/replayed
 
 Run lie-ssm-b-striped-20261027-r443, plan

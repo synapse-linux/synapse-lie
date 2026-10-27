@@ -99,13 +99,14 @@ def log_check(events,contract):
                ['case','descriptors','kernel_binding','argument_binding','complete'])==57
     return dict(timing=timing,captured_numerical_functions=bindings,argument_binding=args)
 
-def loaded_check(root,contract):
+def loaded_check(root,contract,*,image_hashes=None):
+    image_hashes=IMAGE_HASHES if image_hashes is None else image_hashes
     report=io.json_file(root,'loaded-codeobjects.json')
     assert set(report)=={'passed','memory_objects_observed','targets'} and report['passed']is True
     io.integer(report['memory_objects_observed'],2,100000)
-    assert len(report['targets'])==2 and {r['name']for r in report['targets']}==set(IMAGE_HASHES)
+    assert len(report['targets'])==2 and {r['name']for r in report['targets']}==set(image_hashes)
     result={}
-    for role,want in IMAGE_HASHES.items():
+    for role,want in image_hashes.items():
         pin=contract['images'][role];assert pin['sha256']==want
         expected=io.plain(root,'expected-'+role+'.hsaco',16*1024**2).read_bytes()
         assert expected[:4]==b'\x7fELF' and len(expected)==pin['bytes']
@@ -148,27 +149,38 @@ def archive_check(root):
                 graph_replays=3,arrays=arrays,archive_sha256=io.digest(path),
                 full_zero_input_checked=True,full_guards_and_finite_outputs_checked=True)
 
-def check(root,expected_sha):
+def check(root,expected_sha,*,schema=SCHEMA,operator="q2-code-reuse",image_hashes=None):
+    palette=schema=="synapse-lie.q2-palette-stage.v1"
+    assert (schema,operator)in((SCHEMA,"q2-code-reuse"),("synapse-lie.q2-palette-stage.v1","q2-palette-stage"))
+    stage=STAGE|({"review-q2-palette-stage.py"}if palette else set())
     root=Path(root);assert re.fullmatch('[0-9a-f]{64}',expected_sha)
     plan=io.json_file(root,'plan.json');assert io.digest(root/'plan.json')==expected_sha
-    assert plan['schema']==SCHEMA and plan['cases']==['fixture']and plan['fixture_argv']==ARGV
-    assert set(plan['staged_sha256'])==set(plan['staged_sizes'])==STAGE
+    assert plan['schema']==schema and plan['cases']==['fixture']and plan['fixture_argv']==ARGV
+    assert set(plan['staged_sha256'])==set(plan['staged_sizes'])==stage
     for name,digest in plan['staged_sha256'].items():
         path=io.plain(root,name,64*1024**2);assert io.digest(path)==digest
         assert path.stat().st_size==plan['staged_sizes'][name]
     contract=plan['numerical_contract']
-    assert contract['operator']=='q2-code-reuse'and contract['target']=='gfx1151'
+    assert contract['operator']==operator and contract['target']=='gfx1151'
     assert contract['m']==M and contract['logical_k']==K and contract['physical_k']==768
     assert contract['tile_rows']==48 and contract['threads']==256 and contract['graph_grid']==[20,657,1]
     assert contract['fixture_binary_sha256']==plan['staged_sha256']['fixture']
     io.exact_record(io.json_file(root,'fixture-exit.json'),dict(actual_exit_code=0,timed_out=False,argv=ARGV))
     assert io.plain(root,'fixture.stderr.log',1024**2,minimum=0).read_bytes()==b''
     events=[io.decode(r)for r in io.plain(root,'fixture.stdout.jsonl',1024**2).read_bytes().splitlines()]
-    log=log_check(events,contract);images=loaded_check(root,contract);arrays=archive_check(root)
-    return dict(passed=True,plan_sha256=expected_sha,**log,**arrays,images=images,
+    if palette:
+        assert len(events)==58
+        edges=[x for x in events if 'dependency_binding'in x]
+        assert len(edges)==1
+        io.exact_record(edges[0],dict(dependency_binding=True,from_arm=0,to_arm=1,edges=1))
+        events=[x for x in events if 'dependency_binding'not in x]
+    log=log_check(events,contract);images=loaded_check(root,contract,image_hashes=image_hashes);arrays=archive_check(root)
+    result=dict(passed=True,plan_sha256=expected_sha,**log,**arrays,images=images,
       actual_GPU_launch_proven=True,full_loaded_storage_exact=True,exact_bits=True,
       model_inference=False,quality_assessed=False,production_default_changed=False,
       model_performance_assessed=False,performance_assessed=False,operator_performance_assessed=True)
+    if palette:result['graph_dependency_edges']=1
+    return result
 
 if __name__=='__main__':
     root=Path(sys.argv[1]);result=dict(passed=False,actual_GPU_launch_proven=False,

@@ -10,6 +10,9 @@
 #include "iq2_signs.hpp"
 #include "lie/gguf.h"
 #include <type_traits>
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+#include "q2_palette_stage.hpp"
+#endif
 namespace lie::qwen_hip::routed {
 enum class WeightType:std::uint32_t {kQ5_1=LIE_GGUF_Q5_1,kQ8_0=LIE_GGUF_Q8_0,kQ2_K=LIE_GGUF_Q2_K,kQ4_K=LIE_GGUF_Q4_K,kQ5_K=LIE_GGUF_Q5_K,kIQ2_XXS=LIE_GGUF_IQ2_XXS};
 using scalar::kThreads;
@@ -1914,6 +1917,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   static_assert(!kTemporalCodeReuse ||
                 (!kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
                  BM == 128 && BN == 48 && BK == 2));
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+  static_assert(BM == 128 && BN == 48 && BK == 2 &&
+                !kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
+                !kTemporalCodeReuse, "One private palette-owner axis only");
+#endif
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
@@ -2288,8 +2296,20 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
             // to F16 amplifies cancellation in small routed outputs.
             auto* affine = reinterpret_cast<float*>(s_scale) +
                            2 * (((2 * (2 * pair + f_c) + part) * BM) + row);
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+            // The native LDS publication rounds both coefficients to F32
+            // before consumer FMAs. Retain that boundary in registers before
+            // publishing the four already-rounded half values, in the same
+            // eight-byte slot. No coefficient is independently narrowed.
+            float exact_d = d, exact_b = b;
+            asm volatile("" : "+v"(exact_d), "+v"(exact_b));
+            reinterpret_cast<uint2*>(s_scale)[
+                lie_q2_palette_producer_slot(static_cast<unsigned>(tid), part)] =
+                q2_palette_stage::Rounded(exact_d, exact_b);
+#else
             affine[0] = d;
             affine[1] = b;
+#endif
           }
         }
       } else if constexpr (kSigned) {
@@ -2434,6 +2454,10 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           // half bits instead of repeating the affine for every element.
 #pragma unroll
           for (int part = 0; part < 2; ++part) {
+#if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
+            palette[part] = reinterpret_cast<const uint2*>(s_scale)[
+                lie_q2_palette_consumer_slot(wave_id, lane_id, kb, part)];
+#else
             const auto* affine = reinterpret_cast<const float*>(s_scale) +
                                  2 * (((2 * kb + part) * BM) + row);
             const float d = affine[0], bias = affine[1];
@@ -2444,6 +2468,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
                 __builtin_bit_cast(std::uint32_t,
                                    __floats2half2_rn(fmaf(2.0F, d, bias),
                                                      fmaf(3.0F, d, bias))));
+#endif
           }
         }
 #pragma unroll

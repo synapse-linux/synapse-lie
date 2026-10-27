@@ -1,4 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R444/R445 cooperative Q2 palette implemented and GPU-qualified
+
+One reconstruction-owner axis: publish the same four original rounded half
+values once per affine group in the same eight-byte LDS slot. Keep F32 coefficient
+rounding, original global operands/lookahead/native WMMA/masks/epilogue. No extra
+quantization/narrowing/model mirror. Source palette evaluations1024to512/stage;
+actual2641packets unchanged,VGPR96to97,LDS18560/zero scratch/spills. All42native
+bodies/full metadata and prior R433private shader exact. Eight CPU/sanitizer
+CTests pass,16,777,216coordinate/selector checks per mode/three mutants,
+actual12argument/stream/grid/18refusal entry check. Local CPU peak92.5C<98C.
+
+R445 complete GPU gate passes33guarded full array pairs/1056encoded FP64,
+three changed-input replays/actual12args per function/one dependency/both whole
+loaded images. Uniform latency2.922736to2.940296ms(+0.6008%,1/6favorable).
+Sparse2.927670to2.912067ms(-0.5330%,3/6), but AB-1.3255%/BA+0.2658% oppose.
+Retain the small positive aggregate and all contrary warm/slow samples; no
+post-hoc routing/context cutoff or normal model selection. Broader P03 stays open.
+
+Two CPU reader groups and57method/16fresh-state refusals pass. Local syntax
+exit1 and CMake wrong-Python/NumPy exit8 preserved; pinning existing system
+Python corrects it without installation/numeric-oracle change. GPU work then
+fixture/review/keeper/driver/external/full-array masked CPU replay all exit0;
+28hashes verify,27metadata/code local and2,038,240,371Braw gzip remote.
+Strong8215cc4d30b977c4020208adafb67b97651c5369ae888576a4241943b86ca015;
+release d79d543326a01f60dfc58c720169b61ed2904ad0d93682a2ff5f7c9a40200314.
+Released05:40:54.457394Z;two external scans empty owned PID/start/groups/KFD,
+registry/boot/modelstat exact;CPU/GPU74.125/56C. Own handles terminal;
+leases=[]/owner-waived-five-fds,no waived-lock operation/future grant.
+
+Normal R420bench/server/archive hashes and R421 rates remain exact; MTPpaused.
+The next retained intake isolates runtime parameter surface already fixed/null
+by the C17 Q2-down caller, retaining native cooperative transport. Unused static
+branches are not claimed dynamic cost; actual ISA/allocation and full GPU gates
+remain.2300PP/37AR, original-F32/task quality and serving remain open.
+[All results and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md).
+
 ## 2026-10-27 — R443 complete SSM B-owner GPU comparison closed negative
 
 The exact R442 module/entry executes on .157. All22complete guarded raw/

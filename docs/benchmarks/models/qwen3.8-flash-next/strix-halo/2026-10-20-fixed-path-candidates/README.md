@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Cooperative Q2 palette result](Q2-PALETTE-STAGE-R445.md): exact complete arrays/
+1056FP64/actual graph arguments+edge/whole images,28hashes/CPU replay/external
+retirement pass. Uniform latency+0.6008%, sparse-0.5330%aggregate but order
+strata disagree. Positive retained with every slower sample; no stable routing/
+context selector or normal change. [Source preparation](Q2-PALETTE-STAGE-R444.md)
+and [frozen scope](Q2-PALETTE-STAGE-R445-PLAN.md).
+
 [Complete cooperative SSM B-owner result](SSM-B-STRIPED-R443.md):22exact complete
 array pairs/44FP64 witness pairs/48timed output pairs, actual graph arguments/
 complete loaded images,29hashes/exact CPU replay/external retirement pass.

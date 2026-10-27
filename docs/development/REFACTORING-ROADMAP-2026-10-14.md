@@ -502,6 +502,25 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       canonical PP2048/TG128 guards and supported envelope/default delivery.
     No normal selector/model throughput claim or remaining job/future grant.
     [Complete result](validation/qwen-q2-half-fragment-qualification-2026-10-25.json).
+  - [x] P03 cooperative palette publication R444: move exact original rounded
+    four-half values from duplicated consumers to existing producer/eight-byte
+    LDS slot. No new quantization/narrowing/global payload/allocation. Eight
+    CPU/sanitizer tests,16,777,216coordinates/selectors/three mutants, actual
+    entry12args/18refusals pass;42native/prior R433private shader exact.
+    Native/private2641packets,VGPR96/97,LDS18560/zero scratch/spills.
+    [Preparation](validation/qwen-q2-palette-stage-preparation-2026-10-27.json).
+    - [x] R445 full GPU gate:33complete exact arrays/1056FP64/three changed
+      graph replays/all12actual args per function/one edge/full loaded images.
+      Two reader groups/57scope/16fresh-state refusals,28hashes/exact CPU
+      replay/external retirement pass. Local syntax/wrong-Python failures stay.
+    - [x] Resolve instance timing: uniform+0.6008%, sparse-0.5330%aggregate;
+      favorable1/6and3/6, sparse AB/BA signs oppose. Positive retained with
+      all warm/slow samples; no context/routing cutoff or normal promotion.
+      [Full result](validation/qwen-q2-palette-stage-component-2026-10-27.json).
+    - [ ] Broader P03 shared model/default delivery needs a stable beneficial
+      phase/shape envelope and canonical PP2048/TG128/AR guards. Audit fixed
+      runtime parameter surface while retaining native cooperative transport;
+      do not relabel unused static branches as measured dynamic work.
   - [x] P03 temporal raw-code reuse, R433/R434, closes one private experiment
     against actual selected R420/R421 Q2-down cost150.169ms/48calls at8K.
     Numerics are exact but complete latency is slightly worse; broader P03 stays
