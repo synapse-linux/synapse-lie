@@ -1,4 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R492 complete native-output SSM qualification; all controls negative
+
+All four original-format complete GPU comparisons/frozen review/keeper0.
+Native4.865411ms versus register-scale BK2 5.356500ms(+10.0935%);native4.866882ms
+versus BK4 5.623289ms(+15.5419%). Matched BK2/BK4+8.0012%and compact-LDS versus
+register-scale BK2+4.8757%;0/6improving pairs in each,both orders negative.
+Keep native,all slow/warm samples retained,no model run or unchanged retry.
+Actual65,536byte native-output BK4executes with exact outputs/no emitted
+private memory;not occupancy/bandwidth evidence. All88full pairs,176witness
+checks(28distinct encoded pairs),192timed outputs,12graphs/64nodes/608argument
+values/52edges and27-function images pass;all24native bodies/metadata exact.
+102hashes(98local/4remote raw archives),exact full-array CPU replay and two
+external scans pass. Strongedad3f12,release8a2f4ae7 at23:02:59UTC;
+CPU/GPU81.625/66.000C. Waived locks unoperated,ports not checked,no owned
+GPU job/transfer/future grant. Normal R482/MTP unchanged,2300PP/37AR remain open.
+Next:price current HC subchains from the retained selected trace and current
+source/ISA,avoiding duplicate cumulative/chunk rows;no new profile needed yet.
+[Every timing,stratum,coverage and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-R492.md).
+
 ## 2026-10-27 — R491 four complete register-scale SSM frontends prepared
 
 Exact R490numerical object reused,27functions/24native unchanged. Four strict

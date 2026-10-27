@@ -28,7 +28,11 @@ this is not a native/model gain. Keep native SSM and selected normal R482.
 The [native-output SSM preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-PREPARATION-R490.md)
 now fits a private larger K stage in64KiB using original Q8 codes and losslessly
 packed original scale bits. CPU/sanitizer and native-identity/ISA checks pass;
-GPU numerics and operator timing remain open. No performance gain is claimed.
+[R492complete GPU qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-R492.md)
+now passes all four complete-array/graph/image comparisons and exact saved-array
+CPU replay. Register-scale BK2/BK4regress10.093%/15.542%versus native;matched
+K depth+8.001%and scale residency+4.876%also regress,all6pairs each. Keep native;
+normal R482unchanged.102hashes/external retirement pass,no owned GPU work remains.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

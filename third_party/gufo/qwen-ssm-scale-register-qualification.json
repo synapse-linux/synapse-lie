@@ -1,0 +1,17 @@
+{
+  "preparation": "third_party/gufo/qwen-ssm-scale-register.json",
+  "preparation_sha256": "ef200b5b29a4e3bcaff71224c8360bf97f8cbaec389aaf69e10a7af5a02fed5f",
+  "qualified_scope": "R492 complete original-operand SSM projection/convolution at7rowcounts through2049;timing2048only",
+  "GPU_numerically_qualified": true,
+  "actual_all_four_launches_verified": true,
+  "actual_native_tile_BK4_64KiB_execution_qualified": true,
+  "performance_benefit_vs_native": false,
+  "matched_K_stage_benefit_qualified": false,
+  "matched_scale_residency_benefit_qualified": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "receipt": "docs/development/validation/qwen-ssm-scale-register-component-2026-10-27.json",
+  "receipt_sha256": "205fab4ba1ba2dff66a4d8bdd5f250e71df605c30070dee2a5d0c826a5214d73",
+  "fallback_reason": "Keep native. RegisterBK2+10.0935%,RegisterBK4+15.5419%latency;matchedBK4/BK2+8.0012%,scale-register/LDS+4.8757%;0/6improving pairs in each comparison.",
+  "SPDX-License-Identifier": "MIT"
+}

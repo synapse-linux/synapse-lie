@@ -1,3 +1,20 @@
+## 2026-10-27 — R492 four SSM comparisons fully closed/released
+
+Run`lie-ssm-scale-register-20261027-r492`,plan`575f19bc3702cfb7db13e5e8c97938f32bce3f10013b1816f83cf47c769d7455`,
+source`1c9e706f250fc2f470f5f6f9db799d80fbef730d`. All four fixture commands,masked preflights,
+frozen reviewer,keeper/driver/collection and exact independent full-array CPU
+replay exit0.102hashes verify:98local metadata/code files and four complete raw
+archives retained remotely;no local raw-copy claim. Strong
+`edad3f124cf14726ec6219a4290cc657734377a5f6a360d42f7bc688df60d1d8`;release
+`8a2f4ae7a312fba8d25cd4ba539f03dca0d5c3a5a97915ee1bbb22a414681ece`,at
+`2026-10-27T23:02:59.257784+00:00`. Two external own PID/start/group scans and KFD empty;
+boot/model stat and exact registry release tail match. Ports not configured or
+checked. CPU/GPU81.625/66.000C. Standing leases=[]/owner-waived-five-fds;
+no waived lock operated. No owned GPU job,transfer,waiter/reservation or future
+grant. All private operator variants are numerically qualified but slower;
+normal R482unchanged,MTP paused. Subsequent concrete scopes retain fresh live
+checks and automatic owned closure under standing user authorization.
+
 ## 2026-10-27 — R489 three SSM components fully closed/released
 
 Run`lie-ssm-small-tile-20261027-r489`,plan`3a409d23c7d488e13ef0eadc7d36b6434e9f89b6426a1919ebcf90bcf17385b0`,

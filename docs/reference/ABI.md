@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 6
 
+## Private register-scale SSM GPU qualification — October 27, 2026
+
+[R492](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-R492.md)
+now verifies all four actual full160-byte projection ABIs,12arguments including
+72zero attention bytes,borrowed pointers,native grids/boundary and all loaded
+images. Complete GPU arrays/CPU replay pass;all private variants are slower
+than their matched controls. No public ABI,model caller or default changes.
+
 ## Private native-output SSM scale-register preparation — October 27, 2026
 
 R490 adds three private full160-byte entries over the native borrowed binding:

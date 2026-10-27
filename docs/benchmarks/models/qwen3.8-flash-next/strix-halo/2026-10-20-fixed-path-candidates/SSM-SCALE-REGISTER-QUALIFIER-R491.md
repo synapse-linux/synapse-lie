@@ -42,3 +42,7 @@ qualified operator may proceed to the shared model caller and canonical
 PP2048/chunk2048/TG128C1 comparison.2300PP/37AR remain open.
 
 [Source,commands,exact binary/image hashes and remaining gates](../../../../../development/validation/qwen-ssm-scale-register-qualifier-2026-10-27.json).
+
+Actual four-comparison qualification is now retained in
+[R492](SSM-SCALE-REGISTER-R492.md):all numerical/runtime gates pass,but every
+private comparison regresses. Normal R482keeps native SSM.
