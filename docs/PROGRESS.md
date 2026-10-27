@@ -1,4 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R440 hoisted-writer Q8 scope frozen
+
+The exact R439 object/private entry links into the complete existing Q8
+qualifier. Three CPU reader groups pass, including schema-specific refusal of
+the prior candidate. The numerical archive/FP64 oracle, both shape protocols
+and18ownership helpers plus main flow remain unchanged;57scope/archive/failure
+and16fresh-state controls pass. Local GPU-masked peak82.75C below98C.
+
+Frozen run `lie-q8-scale-publication-20261027-r440`, plan
+`1b129288a56bf503dd5b52b266fbc39d818e8e1a27c8b4d665561e084d7dd7cb`:
+seven files, one masked identity and one bounded synthetic fixture, unchanged
+103pairs/76FP64/168timed arrays/five graphs and equal conditioning.900sfixture/
+600sreview/1800swhole/CPU100C. R438 release/exact replay and fresh live facts
+verify; actual GPU qualification/timing/retirement remain pending. No normal
+R420/R421 rate/default/precision/MTP change or future grant. Leases=[] under
+the standing waiver, no waived-lock operation.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SCALE-PUBLICATION-R440-PLAN.md).
+
 ## 2026-10-27 — R439 Q8 writer mask isolated and simplified
 
 The R438 negative's exact ISA exposes five repeated writer-mask regions. One

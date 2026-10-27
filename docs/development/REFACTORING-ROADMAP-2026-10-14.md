@@ -289,6 +289,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       original policy.218to199packets,34to33VGPR,one mask versus five, but two
       extra waits. No GPU numerical/speed/default admission yet.
       [Preparation](validation/qwen-q8-scale-publication-preparation-2026-10-27.json).
+      - [x] R440 exact new object/entry/complete-image qualifier linked; three
+        reader groups and57scope/16fresh-state controls pass.18ownership helpers
+        and main remain exact. Two-shape scope frozen against R438 release;
+        actual GPU result pending.
+        [Scope](validation/qwen-q8-scale-publication-component-plan-2026-10-27.json).
       - [ ] Complete original-operand GPU/graph/image and matched two-shape
         operator comparison with all warm/slow samples and equal conditioning.
       - [ ] Only a qualified positive proceeds to common C17/model caller and

@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Q8 publication scope](Q8-SCALE-PUBLICATION-R440-PLAN.md): exact new object and
+private entry linked, three reader groups/57scope/16fresh-state controls pass.
+Fresh R438 predecessor verified; bounded synthetic scope frozen, no GPU result
+or normal performance change yet.
+
 [Q8 publication-mask preparation](Q8-SCALE-PUBLICATION-R439.md): eight CPU/
 sanitizer checks and97existing exact functions/metadata pass. Moving the five
 stores under one condition reduces218to199static packets/34to33VGPR but adds

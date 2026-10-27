@@ -25,6 +25,10 @@ sanitizer checks pass; all96 native functions and the R438 private function
 retain exact instructions/full metadata. Static packets218to199 and VGPR34to33
 come with two extra waits; no speed is inferred. Actual full-output GPU and
 matched two-shape timing remain pending. Normal R420 and MTP pause stay.
+Its [R440 complete comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SCALE-PUBLICATION-R440-PLAN.md)
+now links the exact new object and private entry. Three CPU reader groups,
+57scope/16fresh-state refusals and unchanged ownership/main flow pass. The
+bounded native/private scope is frozen; actual GPU timing remains pending.
 
 The [R437 original-half Q8 scale preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-PREPARATION.md)
 prices the actual current ordinary-AR input shapes and implements one private

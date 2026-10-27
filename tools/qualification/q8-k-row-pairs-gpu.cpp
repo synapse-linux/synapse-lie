@@ -33,7 +33,11 @@ static constexpr const char *Names[]={
 static int candidate_submit(const lie_q8_k_row_pairs_binding *io,
  const lie_qwen_dense_request *r,void *stream) {
 #ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+#ifdef LIE_Q8_SCALE_PUBLICATION_QUALIFICATION
+ return lie_qualify_q8_scale_publication(io,r,stream);
+#else
  return lie_qualify_q8_compact_scales(io,r,stream);
+#endif
 #elif defined(LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION)
  return lie_qualify_q8_k_parallel_pairs(io,r,stream);
 #else
@@ -89,7 +93,11 @@ static void graph_check(hipGraph_t graph,hipStream_t stream,const char*label,
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
 #ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+#ifdef LIE_Q8_SCALE_PUBLICATION_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-scale-publication\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8,\"publication_mask_hoisted\":true}");
+#else
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-compact-scales\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8}");
+#endif
 #elif defined(LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION)
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-k-parallel-pairs\",\"native_threads\":64,\"candidate_threads\":128,\"native_output_rows\":1,\"candidate_output_rows\":2}");
 #else

@@ -1,3 +1,15 @@
+## 2026-10-27 — R440 hoisted-writer Q8 component frozen, not admitted
+
+Plan`1b129288a56bf503dd5b52b266fbc39d818e8e1a27c8b4d665561e084d7dd7cb`,
+run`lie-q8-scale-publication-20261027-r440`: seven files, one masked identity
+and one synthetic original-Q8 two-shape fixture<=900s, review<=600s,
+whole<=1800s,CPU<=100C. R438 strong/release/exact CPU replay and fresh read-only
+live gates verify. All actual workload/hash/strong/release/external/full-array
+CPU replay gates remain; freeze is not admission. No model run/build/install/
+tuning/foreign cleanup/default/MTP change. Leases=[]/owner-waived-five-fds;
+no waived-lock operation/future grant. Normal R420 remains selected.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SCALE-PUBLICATION-R440-PLAN.md).
+
 ## 2026-10-27 — R439 local Q8 publication preparation only
 
 GPU-masked local source/build/CPU/sanitizer/ISA work only; no .157 stage,

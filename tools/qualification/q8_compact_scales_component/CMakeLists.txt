@@ -15,7 +15,11 @@ get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 if(NOT IS_ABSOLUTE "${LIE_VECTOR_OBJECT}" OR NOT EXISTS "${LIE_VECTOR_OBJECT}")
   message(FATAL_ERROR "The exact audited complete native/private vector object is required")
 endif()
-if(NOT LIE_Q8_COMPACT_SCALES_SYMBOL MATCHES "mul_mat_vec_q8_k_compact_scales")
+set(q8_scale_symbol "mul_mat_vec_q8_k_compact_scales")
+if(LIE_Q8_SCALE_PUBLICATION_QUALIFICATION)
+  set(q8_scale_symbol "mul_mat_vec_q8_k_scale_publication")
+endif()
+if(NOT LIE_Q8_COMPACT_SCALES_SYMBOL MATCHES "${q8_scale_symbol}")
   message(FATAL_ERROR "The audited private symbol is required")
 endif()
 set_source_files_properties("${LIE_VECTOR_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
@@ -31,6 +35,10 @@ target_include_directories(lie-q8-compact-scales-qualify SYSTEM PRIVATE "${LIE_H
 target_compile_definitions(lie-q8-compact-scales-qualify PRIVATE
   LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1 LIE_Q8_COMPACT_SCALES_QUALIFICATION=1
   LIE_Q8_COMPACT_SCALES_SYMBOL="${LIE_Q8_COMPACT_SCALES_SYMBOL}")
+if(LIE_Q8_SCALE_PUBLICATION_QUALIFICATION)
+  target_compile_definitions(lie-q8-compact-scales-qualify PRIVATE
+    LIE_Q8_SCALE_PUBLICATION_QUALIFICATION=1)
+endif()
 target_link_libraries(lie-q8-compact-scales-qualify PRIVATE ZLIB::ZLIB dl "${LIE_HSA_RUNTIME}")
 target_link_options(lie-q8-compact-scales-qualify PRIVATE -no-pie -Wl,--wrap=main)
 enable_testing()
