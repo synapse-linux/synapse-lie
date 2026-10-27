@@ -1,0 +1,557 @@
+{
+  "passed": true,
+  "block": "R430",
+  "scope": "GPU fixture/source and CPU method preparation only",
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation",
+  "source_parent_commit": "4d6cd066b802189be8d68fe1773ab036228b82f6",
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_candidate_GPU_launch_verified": false,
+  "actual_GPU_numerical_qualification": false,
+  "operator_timings_measured": false,
+  "model_performance_assessed": false,
+  "production_default_changed": false,
+  "MTP_optimization_paused": true,
+  "original_weights_read": false,
+  "binary": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/lie-attention-query-group-qualify.frozen",
+    "sha256": "f43226e5e9cab5d6d8a6cfa41fd92a1b030c8800565bb06fd89c7224eec7f6ae"
+  },
+  "build_binary": {
+    "path": "build/attention-single-query-qualifier-r430/lie-attention-query-group-qualify",
+    "sha256": "f43226e5e9cab5d6d8a6cfa41fd92a1b030c8800565bb06fd89c7224eec7f6ae"
+  },
+  "sanitized_CPU_only_binary": {
+    "path": "build/attention-single-query-qualifier-r430/lie-attention-query-group-qualify-sanitized",
+    "sha256": "2e919d878e9c6747f925ef94769e1c83ee17a99a26442511f46c25c4e180a1a8"
+  },
+  "images": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/final-images/co00.hsaco",
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/final-images/co01.hsaco",
+      "sha256": "d9c8c60f1adf7715e5a608e2972fced802b8a1d21131d1bc8cc071bacd2075fc"
+    }
+  ],
+  "images_exact_retained_parent_and_private": true,
+  "unchanged_R429_source_sha256": {
+    "kernels/hip/qwen_flash/attention.hpp": "3feae76e02dd9030656e19ace4ede7bcde7d4da690dae4cce589225c1a953405",
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "2a28a2361aef7e2eb4afa6bf56371d42f65f25afc8e8f2f9acff6052afcd11a2",
+    "tools/qualification/attention-query-group.h": "b3a784b48cabe99359b0db5fb51fa6cf73d753a4e0c7cfa8628adb8fa5379a74",
+    "tools/qualification/attention-query-group-plan.c": "5e153de50c98393edc4d377aa65c5eebc3f9a59d120894fb1535b9499db708c2",
+    "tools/qualification/attention-query-group.hip": "44b3911d8ea993583f635a6ced7e4fb8f673e195bad48498c0cbb1785757faf7",
+    "tools/qualification/test-attention-query-group.c": "a69f78e57c1235000673914db9663559cbdb7ec387fbd5382570ebf648314ee0",
+    "tools/qualification/attention_query_group/CMakeLists.txt": "65ac043eaf274f77800c0b3c6ab8f5444514024bb7e1976d12ddce8f8ec69610"
+  },
+  "source_sha256": {
+    "tools/qualification/attention-query-group-gpu.cpp": "0aee79719892d5ffdce4a0cfcf76710b3907e374e3766d96240b393463a4f138",
+    "tools/qualification/review-attention-query-group.py": "1ad99e70bd36133333b8021c50d09e548edd9380b77311fcf76681efab257d82",
+    "tools/qualification/test-attention-query-group-review.py": "c2169568afc7d0e0d9ead47f66127375ee1810374952f34fadde11e4d4488f54",
+    "tools/qualification/attention_query_group_qualification/CMakeLists.txt": "575fdccc42dd2660a75fcdec11bf1b5092c4ffbdd602edb645527ef0ef38c0a0"
+  },
+  "build_info": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "attention-single-query",
+    "records": 23,
+    "graph_replays": 3,
+    "timed_cases": 8,
+    "timing_samples_per_case": 12,
+    "pair_abs": 0.0005,
+    "pair_rel": 0.0005,
+    "FP64_abs": 0.001,
+    "FP64_rel": 0.001,
+    "model_performance_assessed": false
+  },
+  "expected_GPU_records": 23,
+  "expected_graph_replays": 3,
+  "expected_timing_samples": 96,
+  "expected_array_archive_bytes": 1086929404,
+  "numeric_cases": [
+    {
+      "index": 0,
+      "n": 1,
+      "start": 0,
+      "pattern": 0,
+      "selected": 0,
+      "seed": 2654435769,
+      "gate": false,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 1,
+      "n": 4,
+      "start": 0,
+      "pattern": 0,
+      "selected": 0,
+      "seed": 2654435768,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 2,
+      "n": 7,
+      "start": 125,
+      "pattern": 2,
+      "selected": 13,
+      "seed": 2654435771,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 3,
+      "n": 5,
+      "start": 65529,
+      "pattern": 2,
+      "selected": 512,
+      "seed": 2654435770,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 4,
+      "n": 3,
+      "start": 65536,
+      "pattern": 2,
+      "selected": 512,
+      "seed": 2654435773,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 5,
+      "n": 5,
+      "start": 131067,
+      "pattern": 2,
+      "selected": 512,
+      "seed": 2654435772,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 6,
+      "n": 1,
+      "start": 262143,
+      "pattern": 2,
+      "selected": 513,
+      "seed": 2654435775,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 7,
+      "n": 1,
+      "start": 262143,
+      "pattern": 2,
+      "selected": 514,
+      "seed": 2654435774,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 8,
+      "n": 3,
+      "start": 16384,
+      "pattern": 1,
+      "selected": 0,
+      "seed": 2654435761,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 9,
+      "n": 3,
+      "start": 32768,
+      "pattern": 3,
+      "selected": 17,
+      "seed": 2654435760,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 10,
+      "n": 17,
+      "start": 508,
+      "pattern": 2,
+      "selected": 13,
+      "seed": 2654435763,
+      "gate": true,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 11,
+      "n": 3,
+      "start": 0,
+      "pattern": 1,
+      "selected": 0,
+      "seed": 2654435762,
+      "gate": false,
+      "graph": false,
+      "timed": false
+    },
+    {
+      "index": 12,
+      "n": 7,
+      "start": 131065,
+      "pattern": 2,
+      "selected": 512,
+      "seed": 2654435765,
+      "gate": true,
+      "graph": true,
+      "timed": false
+    },
+    {
+      "index": 13,
+      "n": 7,
+      "start": 131065,
+      "pattern": 2,
+      "selected": 512,
+      "seed": 2654435764,
+      "gate": true,
+      "graph": true,
+      "timed": false
+    },
+    {
+      "index": 14,
+      "n": 7,
+      "start": 131065,
+      "pattern": 2,
+      "selected": 512,
+      "seed": 2654435767,
+      "gate": true,
+      "graph": true,
+      "timed": false
+    },
+    {
+      "index": 15,
+      "n": 2048,
+      "start": 6144,
+      "pattern": 4,
+      "selected": 512,
+      "seed": 2654435766,
+      "gate": true,
+      "graph": false,
+      "timed": true
+    },
+    {
+      "index": 16,
+      "n": 2048,
+      "start": 6144,
+      "pattern": 5,
+      "selected": 512,
+      "seed": 2654435753,
+      "gate": true,
+      "graph": false,
+      "timed": true
+    },
+    {
+      "index": 17,
+      "n": 2048,
+      "start": 30720,
+      "pattern": 4,
+      "selected": 512,
+      "seed": 2654435752,
+      "gate": true,
+      "graph": false,
+      "timed": true
+    },
+    {
+      "index": 18,
+      "n": 2048,
+      "start": 30720,
+      "pattern": 5,
+      "selected": 512,
+      "seed": 2654435755,
+      "gate": true,
+      "graph": false,
+      "timed": true
+    },
+    {
+      "index": 19,
+      "n": 2048,
+      "start": 129024,
+      "pattern": 4,
+      "selected": 512,
+      "seed": 2654435754,
+      "gate": true,
+      "graph": false,
+      "timed": true
+    },
+    {
+      "index": 20,
+      "n": 2048,
+      "start": 129024,
+      "pattern": 5,
+      "selected": 512,
+      "seed": 2654435757,
+      "gate": true,
+      "graph": false,
+      "timed": true
+    },
+    {
+      "index": 21,
+      "n": 2048,
+      "start": 260096,
+      "pattern": 4,
+      "selected": 512,
+      "seed": 2654435756,
+      "gate": true,
+      "graph": false,
+      "timed": true
+    },
+    {
+      "index": 22,
+      "n": 2048,
+      "start": 260096,
+      "pattern": 5,
+      "selected": 512,
+      "seed": 2654435759,
+      "gate": true,
+      "graph": false,
+      "timed": true
+    }
+  ],
+  "exact_real_mask_files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-8192.bin",
+      "bytes": 16793600,
+      "sha256": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+      "source_record": 0,
+      "depth": 8192,
+      "call_ordinal": 0
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-32768.bin",
+      "bytes": 16793600,
+      "sha256": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+      "source_record": 12,
+      "depth": 32768,
+      "call_ordinal": 0
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-131072.bin",
+      "bytes": 16793600,
+      "sha256": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+      "source_record": 24,
+      "depth": 131072,
+      "call_ordinal": 0
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-262144.bin",
+      "bytes": 16793600,
+      "sha256": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+      "source_record": 36,
+      "depth": 262144,
+      "call_ordinal": 0
+    }
+  ],
+  "expected_CPU_FP64_rows_per_case": [
+    [
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      0
+    ],
+    [
+      0
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      0,
+      1024,
+      2047
+    ],
+    [
+      0,
+      1024,
+      2047
+    ],
+    [
+      0,
+      1024,
+      2047
+    ],
+    [
+      0,
+      1024,
+      2047
+    ],
+    [
+      0,
+      1024,
+      2047
+    ],
+    [
+      0,
+      1024,
+      2047
+    ],
+    [
+      0,
+      1024,
+      2047
+    ],
+    [
+      0,
+      1024,
+      2047
+    ]
+  ],
+  "numerical_class": "tolerance",
+  "pair_abs": 0.0005,
+  "pair_rel": 0.0005,
+  "FP64_abs": 0.001,
+  "FP64_rel": 0.001,
+  "focused_CPU_CTests": 2,
+  "CPU_generated_full_records_per_mode": 9,
+  "negative_controls_per_mode": 47,
+  "actual_Cpp_FP64_records_verified_independently_per_mode": 5,
+  "ASan_UBSan_LSan": true,
+  "CPU_only_archive_cannot_qualify_GPU_inventory": true,
+  "normal_reference": {
+    "bench": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench",
+      "sha256": "aedd6ca230c1a0ff81fcba16d29da89f1ef5319a57b83ac52d33f7ad6bb1aecd"
+    },
+    "server": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-server",
+      "sha256": "432d49815259cc4af20c1cb92325d1f966770a9f8b3282507e568d6f8d3499f3"
+    },
+    "captured": {
+      "path": "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench-captured",
+      "sha256": "385d1f48932b64816f60ff446b29786c1faba31b4696d842e144a1096d27fa28"
+    }
+  },
+  "retained_failures": [
+    "attempt1 CTest exit8: CMake selected installed Python without NumPy; existing interpreter explicitly pinned, no installation",
+    "initial publication checker exit1 expected older CTest summary wording; actual test exits unchanged"
+  ],
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/attempt1.json": "37aee358f554f0796d02c9d2bd790c806fddc43c38bf37ce65ccea7ae60cc72e",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/attempt1-2.log": "fe8a5969e15671167eef46624fedbac5f0f18c6195247fbbf8c29764ef3a45cd",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/final.json": "a848d8856d63204145dd979be6295814fa528846901ff733fa62586a4bd13940",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/final-2.log": "711c2128050e437fc77d0c33736a6d3c79656cc0155536ad680f0640cb633c40",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/thermal-final/result.json": "ebacc894242c2cc63b4613676279223e6c6fae0832e6983938bae40d4e09a667",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/source-masks.json": "cdaede4b1cfe745b520a9cde304848c1a081af580a60ea28aca9b5263e374465",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-extraction-thermal/result.json": "bba80d46ddd70a2ccd5ef6963502c7fb70e918d3e704b6c9be74a27201742c98",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/read-only-prerequisites.log": "34be2eab84a68728da1aec9c5ee8bf6c5efbf191fa31e5cdcb93cb0d33989c8e",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/read-only-prerequisites-exit.json": "601cfa27687c2673ccf316bafec04190889308a3fbe705745933905600f7f436",
+    "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/publish-initial-error.json": "028b721909e0089b2ced9aa66180ae32dbd6274a318c971aa81e997ad6f019c1",
+    "build/attention-single-query-qualifier-r430/compile_commands.json": "a3d25bbb567a02ad4a1eb09bdcb4c620c8fdafd42d85831beb1a654947294555"
+  },
+  "remaining": [
+    "Complete run-level loaded-image/hash/exit reviewer and freeze fresh bounded GPU scope against R428",
+    "Execute/review23 actual GPU records and96 complete-operator samples, close/release/external-check and unchanged local replay",
+    "Publish paired numerical/latency results with identical-mask cases and all slow samples",
+    "Original-model behavior and matched PP2048/chunk2048/TG128 qualification before any selector/default change",
+    "2300 PP/37 ordinary AR open; MTP optimization paused"
+  ]
+}

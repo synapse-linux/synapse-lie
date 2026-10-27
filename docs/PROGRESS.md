@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R430 full component fixture and independent reader preparation
+
+The private single-query qualifier now implements23 full-array numerical/graph/
+timed records. It links the exact retained R420 and R429 images; normal products,
+selector and C17 tensor owner remain unchanged. Both CPU CTests pass, including
+ASan/UBSan/LSan host execution. Each mode checks nine CPU-generated records and47
+rejecting controls; five full records from the actual C++ FP64 implementation
+match the independent Python oracle. Initial wrong-interpreter CTest exit8 is
+preserved; pinning the installed interpreter requires no dependency install.
+
+Four complete real R428 ordinal0 masks,67,174,400bytes, match retained hashes.
+Prepared component cases include sparse/identical/dense/empty/tail/final-group
+behavior and compact/full-word fallback, with explicit numerical tolerances,
+changed-input graphs, immutable inputs, guards and complete timed-output checks.
+Numerics precedes all96 planned operator samples; slow samples stay included.
+
+No GPU fixture or new model rate has run. Next finish the run-level reviewer
+and fresh frozen live admission, execute/review/strong-close/release the complete
+fixture and independently replay it. Actual numerical and operator results must
+precede model qualification or a context selector. R420/R421 remain selected,
+R428 remains the latest release;2300PP/37AR open and MTP optimization paused.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-QUALIFIER-PREPARATION.md).
+
 ## 2026-10-27 — R429 private one-query attention source/CPU/ISA preparation
 
 The sparse one-query prefill candidate is implemented through the extracted

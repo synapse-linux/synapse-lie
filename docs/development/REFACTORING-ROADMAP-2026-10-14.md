@@ -1677,11 +1677,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             metadata stay exact; candidate static VGPR/LDS decrease without
             a measured occupancy or speed claim. Normal R420 remains selected.
             [Source/CPU/ISA preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-PREPARATION.md).
-          - [ ] Complete the independent GPU full-output/FP64 fixture, sparse/
+          - [x] R430 implements/compiles the full component fixture and its
+            independent reader with exact native/candidate images. Two CPU/
+            sanitizer CTests pass, nine CPU-generated records and47 rejecting
+            controls per mode; five actual C++ FP64 records match Python.
+            Four complete real R428 masks through256K match retained hashes.
+            No actual GPU numerical or timing claim follows preparation.
+            [Fixture preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-QUALIFIER-PREPARATION.md).
+          - [ ] Execute the independent GPU full-output/FP64 fixture, sparse/
             dense/empty/tail and final-group cases, changed-input graph and
             loaded-image/argument checks, then numerical and complete-operator
             latency gates. Original-model behavior and matched corpus-walk
             qualification remain required before phase/context selection.
+            The23-record/96-timing fixture is compiled in R430; run-level
+            review/freeze, actual GPU execution and unchanged local replay
+            remain open against the latest R428 release.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
