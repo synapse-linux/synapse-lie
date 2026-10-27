@@ -7,6 +7,14 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- R429 extracts the retained f783fedb-derived WMMA attention body from
+  kernels/hip/qwen_flash/attention.hpp into attention_wmma.hpp, preserving all
+  seven native instruction extents and argument/resource metadata. The private
+  tools/qualification/attention-query-group.hip instantiates one-query sparse
+  packing through this same MIT Gufo-derived body. LIE owns its bounded C17
+  qualification contract; original storage and numerical expressions remain.
+  CPU/static preparation does not qualify candidate numerics, GPU launch,
+  throughput or a default selector. See the R429 preparation receipt.
 - The private wider-feature context recipe reuses the accepted f783fedb-derived
   numerical modules byte for byte. Its single host helper delegates to first-party
   C17 qwen_iq2_commit.c policy; only qualification scope changes. R395 does not

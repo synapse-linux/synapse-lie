@@ -1,4 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R429 private one-query attention source/CPU/ISA preparation
+
+The sparse one-query prefill candidate is implemented through the extracted
+shared WMMA body and a private C17 tensor/launch contract. Normal four-query
+and dense instances preserve all seven original instruction extents and full
+argument/resource metadata. No normal selector, model storage, additional
+precision conversion, ordinary-decode or MTP change is admitted.
+
+Two focused CPU CTests pass, including ASan/UBSan/LSan, with76,680,365 contract/
+ownership checks per mode. Final gfx1151 early/late instances use199/191 VGPR
+and23584 LDS bytes versus native231/223 and29744; scratch/spills remain zero.
+These static figures are not measured speed or occupancy. Initial LSan sandbox
+failure and successful unchanged retry are preserved. Source/ISA refresh exits0.
+
+Actual GPU numerical/FP64, full-output/graph/module and complete-operator
+qualification remain next, before any model benchmark or default decision.
+No candidate launch or new PP/TG is claimed; R420/R421 remain the selected
+measured reference, R428 the latest release and MTP optimization paused.
+[Preparation and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-PREPARATION.md).
+
 ## 2026-10-27 — R428 actual model-mask overlap and unchanged CPU replay pass
 
 Both original-model C1 walks through256K and frozen review exit0. All48 real

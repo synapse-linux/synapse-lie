@@ -33,6 +33,13 @@ would reduce WMMA-call count48.612% while increasing logical K/V requests1.5366x
 These are source-work counts, without a measured alternative-kernel speedup.
 No normal default, precision or MTP route changes; R420 measured rates remain.
 
+The [R429 private one-query body](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-PREPARATION.md)
+now compiles against the shared numerical implementation. Two C17 CPU/sanitizer
+tests pass; all seven native kernels retain exact instructions and metadata.
+The candidate's lower static register/LDS allocation is not a measured speedup.
+GPU numerical/operator and original-model performance qualification remain open;
+the normal selector and R420 measured rates stay unchanged.
+
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not
 selected. All20 artifact hashes and independent retirement checks pass;

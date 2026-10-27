@@ -1670,6 +1670,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           behavior and matched PP2048/TG128 across contexts before any normal
           selector change. Ordinary decode/MTP remain unchanged; source-work
           counts alone cannot select a context envelope.
+          - [x] R429 implements the private one-query early/late instances
+            through an extracted shared numerical body and C17 span/geometry
+            contract. Two CPU/sanitizer tests pass,76,680,365 ownership/contract
+            checks per mode. All seven original kernel instructions and full
+            metadata stay exact; candidate static VGPR/LDS decrease without
+            a measured occupancy or speed claim. Normal R420 remains selected.
+            [Source/CPU/ISA preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-PREPARATION.md).
+          - [ ] Complete the independent GPU full-output/FP64 fixture, sparse/
+            dense/empty/tail and final-group cases, changed-input graph and
+            loaded-image/argument checks, then numerical and complete-operator
+            latency gates. Original-model behavior and matched corpus-walk
+            qualification remain required before phase/context selection.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
