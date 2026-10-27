@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.sustained-ar-profile-preparation.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "cases": 4,
+  "profile_depths": [
+    8192,
+    260096
+  ],
+  "AR_steps_per_case": 128,
+  "negative_controls": 134,
+  "fresh_state_refusals": 19,
+  "unchanged_owner_functions": 24,
+  "owned_main_and_stage_bundle_exact": true,
+  "actual_cold_CSV_compatibility_checked": true,
+  "cold_trace_repetition_is_synthetic": true,
+  "synthetic_200ms_gap_complete_ledger_checked": true,
+  "actual_sustained_AR_measured": false,
+  "whole_seconds": 3000,
+  "case_seconds_8K": 300,
+  "case_seconds_254K": 900,
+  "CPU_limit_C": 100,
+  "local_CPU_limit_C": 98,
+  "local_CPU_peak_C": 82.875,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "initial_method_failure": {
+    "actual_exit_code": 1,
+    "reason": "Expected count of preserved runner functions was incorrect; AST comparison proves all24 exact. Original failure log retained."
+  },
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/core-case.py": "d0d91c222e174d7f9316504844cea4a4e7d4a5b22429f80b42c10b9217f12a79",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/external-check.py": "60c87a00acdd4a99aa6585592da18a0c95e871542df36ece8712bff27d5fa574",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/window-runner.py": "18ff77c168a5b384ca52c64b061bc2b13c1decf19081716789fec5c6fb2e0baf",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/review.py": "a3e791a3db2d3b8ba1fd36509b1736723f41ae70609197a7f76c3638f50009d7",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/retained-profile-review.py": "f678483bb9d477046776b8291ff7fe7b1f8e95f610002d2b2d61ff0d6575ff46",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/profile-review.py": "0e031cb821a367c320222f2b54f68d552574cec2aabe265b68936859e4ef0f31",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/prepare.py": "5c84cbcf47ba3382e9e437756162734e1a3ad5ee06ebbec2dba897c0e00bd4e6",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/freeze-plan.py": "42f888f8362f5fc9afdc5168d4bf72f27da1a0678cd2f177b5f6ba896557d90d",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/test-freeze.py": "829d5347d909553f26f902562a3f6798120ec343a9c7a56b70693fc66184a6dd",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/test-method.py": "ffd855bf4ed7b3395a759d2d6bb82463db8c7a4553a74a52ea8e33db67973447",
+    "evidence/q2-ar-prefill-recovery-20261019/r465-sustained-ar-profile/replay.py": "f1212f0fbbe1403d81c7910f946cb95e6131426cc2897b53a694dc7291940c2d"
+  },
+  "checks_sha256": {
+    "method-checks.json": "80dffc0382b9d60c225b6b2f29a5d3b0c4e347cee6ccd0de9bf4fcf0da5dcbcc",
+    "freeze-checks.json": "2a85794fce33e6c8261a64096d3258579f0fc6d41e4081b9047a701a0693fec5"
+  },
+  "pending": [
+    "fresh live freeze/admission",
+    "actual four TG128 traces",
+    "collection/hash/exact replay/external verification",
+    "sustained stage ranking and HC AR delivery decision"
+  ],
+  "final_method_CPU_peak_C": 80.875,
+  "cached_diff_refusal_preserved": true,
+  "arithmetic_helpers_AST_unchanged": true
+}

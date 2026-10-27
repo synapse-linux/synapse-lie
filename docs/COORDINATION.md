@@ -1,3 +1,13 @@
+## 2026-10-27 — R465 CPU preparation only, no admission
+
+Four original-Q2 same-binary8K/254KTG128 profiles are prepared, not frozen or
+admitted.134CPUmethod/19fresh-state refusals pass, owner lifecycle unchanged.
+R463 remains the verified latest release; no .157 stage/job/client/waiter or
+reservation is created. Standing leases=[]/owner-waived-five-fds; none operated.
+Fresh boot/registry/KFD/model/storage/RAM/thermal checks precede staging;
+bounded own groups, collection/review/strong/release/external checks remain.
+NormalR420/MTP unchanged; no future grant.
+
 ## 2026-10-27 — R463 original-model window closed/released and verified
 
 All12cases/runner0, no timeout,216collected hashes and exact unchanged CPU

@@ -1192,6 +1192,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     speed claim or measured DRAM ceiling. Use priced fixed-path costs to
     prioritize operand/state delivery rather than infer a limit from a peak.
     [Evidence](validation/qwen-current-ar-fixed-byte-ledger-2026-10-27.json).
+    - [x] R465 sustained-AR review preparation:134CPUrefusals,19fresh-state
+      refusals,24exact owner functions, cold-CSV compatibility and synthetic
+      200ms gap closure pass. Same R461 executable; no kernel/default change.
+    - [ ] Actual four8K/254KTG128 diagnostic profiles, full collection/hash/
+      exact replay/external closure, then sustained stage ranking and HC AR
+      guard decision. Chronological-first/rest127 do not prove graph mode;
+      no samples or old negative timing are removed.
+      [Scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R465-PLAN.md).
   - [x] P05 CPU logical-price intake for current HC/Q8 families: original
     stored formats/shapes and actual calls resolve HC down/up as F16, distinct
     from Q8 SSM/attention stacks. Retained R396 qualification remains failed;

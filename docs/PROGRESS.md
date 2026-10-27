@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R465 sustained-AR review prepared, no GPU admission
+
+Four same-binary OFF/ON diagnostic profiles at8K/254K withTG128 are prepared;
+existing R463 traces cover only one cold step.134CPUrefusals, actual cold CSV
+compatibility with explicitly synthetic128-step repetition, exact200ms gap
+closure and19fresh-state refusals pass.24owner functions/main/staging are
+unchanged; no numerical/default change. Initial CPU count assertion1 remains
+retained; corrected final method0 at80.875C. Four actual traces, collection/
+replay/external retirement and sustained stage ranking remain pending.
+R420 selected, HC small PP gain retained with AR guard open; MTP paused.
+[Plan](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R465-PLAN.md).
+
 ## 2026-10-27 — R463 full256K HC comparison closed and published
 
 All12cases,774frontiers/768full output vectors,216hashes, unchanged frozen CPU

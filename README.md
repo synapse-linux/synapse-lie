@@ -93,6 +93,11 @@ the complete signed timing ledger retains its254Koutlier and all other cells.
 The AR guard remains the normal-delivery condition; R420 stays selected,
 MTP paused. These are measured small changes, not the2300PP/37AR target.
 
+The [R465 sustained-AR diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R465-PLAN.md)
+has134CPUrefusals/19fresh-state checks and an explicit full128step observer.
+Actual8K/254K profiles and stage attribution remain pending; the existing
+single-cold-step traces do not establish sustained decode cost or stall cause.
+
 The [R460 HC calibration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md)
 now passes GPU execution, 31 hashes, exact CPU replay and external retirement.
 Warmed complete-operator latency decreases 1.809437%, 12/12 pairs favorable
@@ -110,7 +115,7 @@ Its [R464 qualifier binding](docs/benchmarks/models/qwen3.8-flash-next/strix-hal
 now passes four C17/C++20 normal/sanitizer CPU tests of borrowed spans and
 the exact160-byte graph-argument contract. Complete numerical GPU arrays,
 actual graph/module observation and operator timing remain pending; normal
-R420 and the active R463 HC scope are unchanged.
+R420 is unchanged; R463 is closed and its remaining AR guard is open.
 Its synthetic Q8/F16 data and exact raw-dot reference also pass four additional
 C17/C++20 normal/sanitizer CPU tests against independently decoded literal arrays;
 complete GPU outputs, normalization/RoPE/KV and graph/timing gates remain open.
