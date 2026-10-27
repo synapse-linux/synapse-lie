@@ -1,0 +1,39 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "0c97a9a11",
+  "parent_provenance": [
+    "third_party/gufo/qwen-f16-projection-port.json"
+  ],
+  "notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "bfaf38a3a2c6a454b81ea71ec28d5a58e478823aa26ff56999acf8643baa29aa",
+    "tools/qualification/ssm-k16-fragment-probe.hip": "aece3bcea0613ee8b44a2cc497994b38f34c865b7c53b21e23210dd4c9cc3d3f",
+    "tools/qualification/ssm-k16-fragment-probe.h": "fd45f7232a9fc8c123d51b55d396f7fc9703d0a6432ef9dfe5a26bbc24d67ed4",
+    "tools/qualification/ssm-register-b-probe.hip": "52cadb036529d66b5b6d90590db6f404afb66d9b7f3c564f0ca42715e275891b",
+    "tools/qualification/ssm-register-b-probe.h": "df22d59aa6e2acb39d0cf664b91e36e2b16bf2f1ff6151dd8bb89150391ab8f6",
+    "tools/qualification/ssm-probe-entry.inc": "9b8eafc6cf48d09a5d6f9185c729ef65744ffbfab41a2d83e264092da1901ad7",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tools/qualification/ssm_k16_fragments/CMakeLists.txt": "9a54dd99390c129e5b3f88d16149adf577ba8a2f153d4dd821e6401467f28b9b",
+    "tools/qualification/ssm_k16_fragments/policy-main.c": "8993108b870a5a556cf914666b032382231422ee081547974214bde9b43c6d3d",
+    "tests/test_ssm_probe_entry.cpp": "b40da292224f3f88aa52d6a0a8e89bb997f454233266b944a458c0fc1f100fb5",
+    "tests/test_qwen_f16_projection.c": "e9d972c1335735c1f07beabd29976a8ff9fb4d2858eaca6d2094333463efbf9e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5"
+  },
+  "origin": "Private source lifetime variant over the current original-Q8/F16 SSM body; no new operands, arithmetic, format or grid",
+  "variant": "ssm.k16.fragment.serial.v1",
+  "target": "gfx1151/wave32",
+  "regime": "prefill",
+  "native_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+  "candidate_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_128DenseF16SsmK16FragmentKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_",
+  "CPU_static_qualified": true,
+  "source_register_reduction_realized": false,
+  "actual_candidate_GPU_launch_verified": false,
+  "GPU_numerically_qualified": false,
+  "performance_measured": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "fallback_reason": "Current compiler preserves native220VGPR and identical64WMMA operands/order; four extra static wait/delay packets. Intended allocation reduction is absent; no GPU scope planned."
+}

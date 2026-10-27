@@ -1,4 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R441 current SSM source lifetime hypothesis not realized
+
+The selected SSM caller/shape and prior direct-B/register-A/input-late/tile/
+compact negatives are audited before a distinct source-lifetime instance.
+Original Q8_0/F16 operands, cooperative global/LDS payload, WMMA K16 order,
+convolution/history/tails and grid stay. Low/high fragment scopes serialize
+in source, but the actual compiler still emits the identical64WMMA operand
+sequence and220VGPR. Private packets3877to3881 add only three delays/one wait.
+No resource reduction is realized; no GPU window is planned for this instance.
+This is not a measured slowdown or numerical/performance qualification.
+
+Six focused normal/ASan/UBSan/LSan CTests pass, including both identities of
+the shared private enqueue/boundary entry: eight CPU row counts, all15rawargs,
+152pre-enqueue refusals per entry/mode and separate sticky projection/boundary
+errors. Original C17 policy remains unchanged. All23 selected numerical bodies/
+full metadata,11public host entries and the prior R378 private numerical
+function are exact. New private kernarg64versus native160 is retained.
+
+Initial mixed-auto host compile exit1, missing-main policy link exit1 and
+AMDGPU-only reader refusal of an x86 host object exit1 remain with sources/
+logs. Corrected build/tests and bounded appropriate ELF readers pass unchanged
+numerical source. Final build peak84.25C,all attempts<=87C under98C, GPU-masked
+nice10/max two jobs. No .157 stage/admission/job/FD/lease/waiter/reservation,
+model payload operation or GPU run. Last actual release remains R440;
+normal bench/server/archive hashes and R420/R421 rates remain exact. MTP paused.
+Next price actual cooperative input-fetch lane ownership/coalescing before a
+new kernel; do not infer a bandwidth ceiling or retry the retired instance.
+[Actual source/CPU/ISA evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-K16-FRAGMENT-R441.md).
+
 ## 2026-10-27 — R440 hoisted-writer Q8 component measured negative
 
 The new private entry actually runs on .157 and preserves all103complete

@@ -324,6 +324,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       not P01. Keep native cooperative B staging for the current envelope.
       [Complete result](validation/qwen-ssm-register-b-component-2026-10-25.json).
     [Preparation](validation/qwen-ssm-register-b-preparation-2026-10-25.json).
+  - [x] R441 actual selected SSM K16 fragment-lifetime hypothesis audited:
+    same original operands/global/LDS bytes/K16 order/epilogue; source scopes
+    serialize, but compiled peak remains220VGPR and64WMMA operands/order exact.
+    Four extra wait/delay packets, no allocation reduction. Six normal/sanitizer
+    CTests pass;23native/11public host identities and prior R378 private shader
+    exact. No GPU scope planned, no numerical/performance claim/default.
+    [Static verdict](validation/qwen-ssm-k16-fragment-preparation-2026-10-27.json).
+    - [ ] Price a distinct current cooperative B-fetch lane-ownership/coalescing
+      mechanism from actual addresses/ISA; keep original Q8 reconstruction,
+      total payload, LDS layout, K16 order and complete convolution contract.
   - [x] R381CPU-only real Q2-down envelope intake: all48historical original
     maps/counts reproduce28,956BN48descriptors,8,077with16padded live rows.
     Native already skips18,201dead16-row WMMA steps; no new compute saving.

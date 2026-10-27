@@ -1,0 +1,324 @@
+{
+  "schema": "synapse-lie.ssm-k16-fragment-preparation.v1",
+  "passed": true,
+  "date": "2026-10-27",
+  "state": "STATIC_LIFETIME_HYPOTHESIS_NOT_REALIZED_NO_GPU_PLAN",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "bfaf38a3a2c6a454b81ea71ec28d5a58e478823aa26ff56999acf8643baa29aa",
+    "tools/qualification/ssm-k16-fragment-probe.hip": "aece3bcea0613ee8b44a2cc497994b38f34c865b7c53b21e23210dd4c9cc3d3f",
+    "tools/qualification/ssm-k16-fragment-probe.h": "fd45f7232a9fc8c123d51b55d396f7fc9703d0a6432ef9dfe5a26bbc24d67ed4",
+    "tools/qualification/ssm-register-b-probe.hip": "52cadb036529d66b5b6d90590db6f404afb66d9b7f3c564f0ca42715e275891b",
+    "tools/qualification/ssm-register-b-probe.h": "df22d59aa6e2acb39d0cf664b91e36e2b16bf2f1ff6151dd8bb89150391ab8f6",
+    "tools/qualification/ssm-probe-entry.inc": "9b8eafc6cf48d09a5d6f9185c729ef65744ffbfab41a2d83e264092da1901ad7",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tools/qualification/ssm_k16_fragments/CMakeLists.txt": "9a54dd99390c129e5b3f88d16149adf577ba8a2f153d4dd821e6401467f28b9b",
+    "tools/qualification/ssm_k16_fragments/policy-main.c": "8993108b870a5a556cf914666b032382231422ee081547974214bde9b43c6d3d",
+    "tests/test_ssm_probe_entry.cpp": "b40da292224f3f88aa52d6a0a8e89bb997f454233266b944a458c0fc1f100fb5",
+    "tests/test_qwen_f16_projection.c": "e9d972c1335735c1f07beabd29976a8ff9fb4d2858eaca6d2094333463efbf9e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5",
+    "third_party/gufo/qwen-ssm-k16-fragments.json": "5fe7128bbffc600e95fba215b371b2f2898057d8c2ab48a0e205cc50ab6ca893"
+  },
+  "selected_native_functions_exact": 23,
+  "public_host_entries_exact": 11,
+  "R378_private_function_exact": true,
+  "added_private_numerical_functions": 1,
+  "native_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+  "candidate_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_128DenseF16SsmK16FragmentKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_",
+  "native_metadata": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "write_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 24,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".offset": 32,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".offset": 40,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 48,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 56,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 64,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 72,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 80,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 88,
+        ".size": 72,
+        ".value_kind": "by_value"
+      }
+    ],
+    ".group_segment_fixed_size": 49152,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 160,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 256,
+    ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 19,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 220,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "candidate_metadata": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "write_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".offset": 24,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".offset": 32,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".offset": 40,
+        ".size": 8,
+        ".value_kind": "by_value"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 48,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 56,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      }
+    ],
+    ".group_segment_fixed_size": 49152,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 64,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 256,
+    ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_128DenseF16SsmK16FragmentKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 19,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_128DenseF16SsmK16FragmentKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 220,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "static_instruction_packets": [
+    3877,
+    3881
+  ],
+  "static_VGPR": [
+    220,
+    220
+  ],
+  "static_LDS_bytes": [
+    49152,
+    49152
+  ],
+  "zero_scratch_and_spills": true,
+  "static_barriers": [
+    2,
+    2
+  ],
+  "static_WMMA": [
+    64,
+    64
+  ],
+  "WMMA_operand_sequence_exact": true,
+  "WMMA_sequence_sha256": "6b1777563e41701c85d5394d9bad7ad810baafffabe99ad4709f91ae19f35311",
+  "register_reduction_realized": false,
+  "performance_assessed": false,
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "actual_candidate_launch_verified": false,
+  "GPU_run_planned": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "original_F32_and_task_quality_assessed": false,
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "normal_default_changed": false,
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "normal_artifact_sha256": {
+    "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench": "aedd6ca230c1a0ff81fcba16d29da89f1ef5319a57b83ac52d33f7ad6bb1aecd",
+    "build/q2-indexer-query-reuse4-model-r420/synapse-lie-server": "432d49815259cc4af20c1cb92325d1f966770a9f8b3282507e568d6f8d3499f3",
+    "build/q2-indexer-query-reuse4-model-r420/libgufo_qwen38_flash_next.a": "fc7bf624d5bacaf3be794f62189c16b78fa2cdf2b42f25b0d764e26e315c42b1"
+  },
+  "MTP_optimization_paused": true,
+  "CPU_CTests": 6,
+  "ASan_UBSan_LSan": true,
+  "per_entry_CPU_tested_rows": [
+    1024,
+    1025,
+    1055,
+    1056,
+    2047,
+    2048,
+    2049,
+    8192
+  ],
+  "per_entry_refusals_per_mode": 152,
+  "actual_two_kernel_pointer_arguments": 15,
+  "projection_and_boundary_errors_preserved": true,
+  "source_and_log_failures_retained": true,
+  "failures_retained": [
+    "Initial mixed-type auto host test compile exit1",
+    "Existing aggregate C17 policy test lacked standalone main; link exit1",
+    "AMDGPU-only extent reader refused x86 host object; audit exit1"
+  ],
+  "final_build_CPU_peak_C": 84.25,
+  "all_attempts_CPU_peak_C": 87.0,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r441-ssm-k16-fragment-preparation",
+  "evidence_sha256": {
+    "run.py": "ebf1b5985f03ca02042f013cec394f749fd99b2d512cbcdda9685b3d99b0119e",
+    "run-initial.py": "65f42e24a93d3e1894a1253fd2700bd250509aef41680455740e11cdacdc9e8c",
+    "commands.json": "19173ec6c7b2ed3a2fcedb48b59123e5c179d776ac0d9afe7281607cd9b3ebe6",
+    "commands-corrected.json": "19173ec6c7b2ed3a2fcedb48b59123e5c179d776ac0d9afe7281607cd9b3ebe6",
+    "commands-final.json": "d786fc6aa6313508c6a00d6e2fdef4ce14f3136a473490a58a5efe0bb94f8b97",
+    "audit-ISA.py": "1709ff3c529b02fd1f119d75a560671af0fed89547a4e024f1c64e98d6746570",
+    "audit-ISA-initial.py": "9f92f493d9ece97b938681a16a64a006318b2151e0f618aa94dac38ca21a9817",
+    "ISA-audit.json": "681750576c7d77f179f1586bcfcf8e094a251c4e5863f0229d55f2c40236a266",
+    "ISA-audit-corrected.json": "c3e4fadf50996e4f9ea6314486d8eb5a04fcf81c9df5f6e7a71b14e5f76fa09a",
+    "hypothesis-verdict.json": "3d269a9e1f4eb58ed30571c70679d344925d6fa60e1c755c4308a9f50443df02",
+    "test-ssm-probe-entry-initial.cpp": "aeae46bd47ec89c3e4e08a747189f31665c05206bf63c60e3fcfbe3d50d1e836",
+    "CMakeLists-policy-link-initial.txt": "d15673e73ad90f4ff46af617dd6b93f2d85159b32b4d6ea9a60319e86a8bfd09",
+    "final-CTest-LastTest.log": "6a146458737c23242de57328db3e6624ad5d43ffd1746810784063172dc7dd25",
+    "build-thermal/result.json": "f98bda7b47c69df505b6e4d8285df34f670fed1b81df10e9748161769a219f84",
+    "build-corrected-thermal/result.json": "cd3fac72110e595f857fb8dec69bea5389a20682a65756476f35f1bf72f320b6",
+    "build-final-thermal/result.json": "325840711aef8809fe6fa3ff68c2bb3f9b3df3b7a842ace35191ed5a2bf74647",
+    "ISA-thermal/result.json": "aaff92426b5bd584bc5bee4b87de490ca922bcc9e42acbbf272aa22d7b9fa27f",
+    "ISA-corrected-thermal/result.json": "1afec0b1d4231c36122901469af2888ac5423d7792fa61c98a104bdf97daa8bb"
+  },
+  "objects": {
+    "selected": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r441-ssm-k16-fragment-preparation/selected-f16_projection.hip.o",
+      "sha256": "4746ab82d6d6c22d8744d6a2515845e786066f2128a17f636a72e02853eb4532"
+    },
+    "original": {
+      "path": "build/q2-ssm-k16-fragments-r441/CMakeFiles/ssm_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection.hip.o",
+      "sha256": "53439cddccedfaeaac8d50a16736c701f87b6e4c60bba3e8410b2fc28e652459"
+    },
+    "register_b": {
+      "path": "build/q2-ssm-k16-fragments-r441/CMakeFiles/ssm_register_b.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-register-b-probe.hip.o",
+      "sha256": "ee1746bc7c6252d8764e2fc462e23b39abd1453544b52da8d75bad2884e85bd4"
+    },
+    "fragments": {
+      "path": "build/q2-ssm-k16-fragments-r441/CMakeFiles/ssm_fragments.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-k16-fragment-probe.hip.o",
+      "sha256": "6e7e4bd7ff465084c45a8f25259d6f77191b03b0b11348c46627f5a8856fc200"
+    }
+  },
+  "images": {
+    "selected": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r441-ssm-k16-fragment-preparation/selected-images-corrected/co00.hsaco",
+      "sha256": "5a6cf0ca23d5c7ac0e395f846a16a80dc5ba2176fdb5d0cbd605488c5bfc4d1e"
+    },
+    "original": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r441-ssm-k16-fragment-preparation/original-images-corrected/co00.hsaco",
+      "sha256": "63e36ecefe9384e8a5d1f3e5f07efd1bbdd164e8c879f4cc293b45a5e72934ba"
+    },
+    "register_b": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r441-ssm-k16-fragment-preparation/register_b-images-corrected/co00.hsaco",
+      "sha256": "092f2294a81743da3c0fbd378fdee0c7ea7c38991d441f1be7f662d1b36fd37d"
+    },
+    "fragments": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r441-ssm-k16-fragment-preparation/fragments-images-corrected/co00.hsaco",
+      "sha256": "3588436fcd1efe4e35e7cfec22280adf17bc5fd2b631c10f200b6a977c9c182f"
+    }
+  },
+  "report_sha256": "d39bf823920167045d67f62003aaf8e6b85b94ad70ec433859bb2a923e58b545",
+  "remaining": [
+    "Price a distinct cooperative input-ownership/coalescing mechanism from current addresses/ISA",
+    "Complete numerical/graph/image and matched operator gates for any materially distinct candidate before shared model qualification",
+    "Broader2300PP/37AR, original-F32/task quality and serving/concurrency"
+  ]
+}

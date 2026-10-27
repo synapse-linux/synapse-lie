@@ -360,7 +360,43 @@
     __builtin_amdgcn_sched_barrier(0);
 #pragma unroll
     for (int kb = 0; kb < BK; ++kb) {
-#if defined(LIE_QWEN_SSM_A_ROW_SERIAL) && LIE_QWEN_SSM_A_ROW_SERIAL
+#if defined(LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) && LIE_QWEN_SSM_K16_FRAGMENT_SERIAL
+      // Visit low then high K16 for every accumulator, as in the native body,
+      // while retiring one half of both operand panels before loading the next.
+      // No global fetch, cooperative staging or LDS request is duplicated.
+      static_assert(kSsmConv && !kHalfWeights && !kHcUpChains &&
+                    !kCompactA && !kRegisterA && !kRegisterB &&
+                    BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+                    kRowGroup==1 && !kHcMix && !kAttention &&
+                    !kSsmScratchReuse && !kPreparedSsmWeights &&
+                    !kSsmSlidingEpilogue && LIE_QWEN_SSM_PLANAR==0);
+#pragma unroll
+      for(int slice=0;slice<2;++slice) {
+        v16h a_fragment[kWaveRowTiles];
+#pragma unroll
+        for(int i=0;i<kWaveRowTiles;++i) {
+          const int row=(((wave_row*kWaveRowTiles)+i)*16)+sub_lane;
+          uint4 words[2];
+#pragma unroll
+          for(int q=0;q<2;++q)words[q]=s_a[kb][row][swizzle(row,q+slice*2)];
+          __builtin_memcpy(&a_fragment[i],words,32);
+        }
+#pragma unroll
+        for(int j=0;j<kWaveTokTiles;++j) {
+          const int t=(((wave_tok*kWaveTokTiles)+j)*16)+sub_lane;
+          uint4 words[2];
+#pragma unroll
+          for(int q=0;q<2;++q)words[q]=s_b[kb][t][swizzle(t,q+slice*2)];
+          v16h b_fragment;
+          __builtin_memcpy(&b_fragment,words,32);
+#pragma unroll
+          for(int i=0;i<kWaveRowTiles;++i)
+            acc[i][j]=Wmma(a_fragment[i],b_fragment,acc[i][j]);
+        }
+        // Compiler lifetime boundary only; no device or CTA synchronization.
+        __builtin_amdgcn_sched_barrier(0);
+      }
+#elif defined(LIE_QWEN_SSM_A_ROW_SERIAL) && LIE_QWEN_SSM_A_ROW_SERIAL
       // Private qualification instance only. Keep one output-row fragment
       // live while visiting its token tiles. This rereads B from LDS for the
       // second row tile; global A/B lookahead and each accumulator's K order

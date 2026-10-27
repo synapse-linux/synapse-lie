@@ -19,6 +19,12 @@ serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
+The [R441 current SSM fragment-lifetime audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-K16-FRAGMENT-R441.md)
+finds no compiled allocation benefit: native/private both220VGPR and the same64
+WMMA register operands/order; the private body adds four wait/delay packets.
+Six CPU/sanitizer CTests and23native/11host identities pass. No GPU run or
+speed claim follows this unrealized source hypothesis. Normal R420 stays.
+
 The [R439 Q8 publication-mask preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SCALE-PUBLICATION-R439.md)
 groups the five original-half scale stores under one writer mask. Eight CPU/
 sanitizer checks pass; all96 native functions and the R438 private function

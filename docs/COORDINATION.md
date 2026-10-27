@@ -1,3 +1,13 @@
+## 2026-10-27 — R441 local SSM static verdict, no GPU scope
+
+Only GPU-masked local source/CPU/sanitizer/ISA work. The attempted source
+fragment lifetime reduction is absent in compiled allocation/order; no GPU
+scope is planned for that instance. No .157 stage/job/FD/lease/waiter/
+reservation/model payload operation or future grant. Normal R420/MTP pause
+remain. Last actual R440 strong86ad1403/release6bdc1aef and verified external
+retirement remain the predecessor. Standing leases=[]/owner-waived-five-fds;
+no waived-lock operation is claimed. A distinct candidate needs fresh gates.
+
 ## 2026-10-27 — R440 actual Q8 comparison closed/released/replayed
 
 Frozen `lie-q8-scale-publication-20261027-r440`, plan

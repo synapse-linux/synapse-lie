@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Current SSM source-lifetime audit](SSM-K16-FRAGMENT-R441.md): six CPU/sanitizer
+tests and23native/11host identities pass, but the compiler retains220VGPR and
+the identical64WMMA operands/order. Four extra wait/delay packets, no intended
+allocation reduction. No GPU scope or speed claim; selected R420 unchanged.
+
 [Actual Q8 publication result](Q8-SCALE-PUBLICATION-R440.md):103exact pairs/
 76FP64/168timed arrays, graphs/arguments/images,26hashes/exact CPU replay/
 external retirement pass. Both shapes regress0.867%/0.954%,0/12favorable each
