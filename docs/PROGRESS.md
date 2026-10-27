@@ -1,4 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R431 complete component review and bounded scope frozen
+
+Plan3d34ca00... binds one R430 synthetic qualifier,23 complete GPU records,
+96 complete-operator timing samples and both exact loaded images. The original
+R430 numerical reader/harness remain unchanged. New run-level envelope controls
+pass one CTest/43 refusals; keeper method56 refusals and16 fresh-state controls
+pass, preserving18 runtime/retirement helpers and actual child exit7.
+
+The initial test-ordering failure is retained and corrected by running fresh-
+state checks after the outer thermal completion, without changing numerical
+sources. Actual R428 strong/release/replay and fresh registry/KFD/boot/model-stat/
+RAM/storage/thermal checks verify. GPU execution is not claimed at freeze.
+Scope<=1800s/fixture<=900s/review<=600s, CPU100C; leases=[] under owner waiver,
+no future grant. R420 measured rates and MTP pause remain unchanged.
+[Frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431-PLAN.md).
+
 ## 2026-10-27 — R430 full component fixture and independent reader preparation
 
 The private single-query qualifier now implements23 full-array numerical/graph/

@@ -1692,6 +1692,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             The23-record/96-timing fixture is compiled in R430; run-level
             review/freeze, actual GPU execution and unchanged local replay
             remain open against the latest R428 release.
+            - [x] R431 implements the full run-level image/hash/exit envelope
+              and freezes one bounded synthetic component scope.43 run-envelope,
+              56 keeper and16 fresh-state refusal controls pass;18 owned
+              runtime helpers and real child exit7 stay exact. Latest R428
+              release/replay and fresh live gates verify. No actual GPU result
+              or model speed is claimed at freeze.
+              [Scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431-PLAN.md).
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

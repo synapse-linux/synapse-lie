@@ -1,3 +1,15 @@
+## 2026-10-27 — R431 single-query component scope frozen, not admitted
+
+Plan3d34ca00a62a68d9e6139f19dd08bab8fbb97a9e1afe5884b462e3e9294e794b
+binds one synthetic fixture and complete review/closure, not model inference.
+Eleven exact files,23 full numerical/graph/timing records and96 operator samples;
+fixture<=900s/review<=600s/whole<=1800s, CPU100C. R428 strong446511b2.../
+release45464479... and independent retirement/replay verify; fresh live registry,
+KFD,boot,model-stat,RAM/storage/thermal reads pass and repeat before stage.
+Leases=[]/owner-waived-five-fds, no waived-lock operation or future grant.
+Actual stage/admission/execution/retirement remain unproven at freeze.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431-PLAN.md).
+
 ## 2026-10-27 — R428 actual START and verified FINE
 
 Run `lie-q2-attention-mask-observer-model256k-20261027-r428`, frozen plan
