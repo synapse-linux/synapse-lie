@@ -37,11 +37,12 @@ static inline bool lie_scm_arg(const void *actual,const void *expected,size_t n)
 
 /* stage0 = projection, stage1 = convolution boundary. Function names and
  * frozen metadata identify the 12/8/7-argument ABI before this checker runs. */
-static inline bool lie_scm_graph_node(const lie_scm_binding *b,unsigned arm,
+static inline bool lie_scm_graph_node_layout(const lie_scm_binding *b,unsigned arm,
     unsigned stage,const void *const *args,size_t nargs,
-    const uint32_t grid[3],const uint32_t block[3],size_t dynamic_lds) {
+    const uint32_t grid[3],const uint32_t block[3],size_t dynamic_lds,
+    bool full_signature,bool small_tile) {
   if (!lie_scm_valid(b) || arm>1 || stage>1 || !args || !grid || !block ||
-      nargs!=(stage ? 7u : arm ? 8u : 12u) || dynamic_lds ||
+      nargs!=(stage ? 7u : full_signature ? 12u : 8u) || dynamic_lds ||
       block[0]!=256 || block[1]!=1 || block[2]!=1) return false;
   const size_t batch=b->rows,m=16384,k=2560;
   const uint32_t rows=b->rows,channels=10240,stride=16384;
@@ -56,10 +57,12 @@ static inline bool lie_scm_graph_node(const lie_scm_binding *b,unsigned arm,
         LIE_SCM_P(3,convolved) && LIE_SCM_V(4,rows) &&
         LIE_SCM_V(5,channels) && LIE_SCM_V(6,stride);
   } else {
-    valid=grid[0]==(b->rows+127u)/128u && grid[1]==64 && grid[2]==1 &&
+    const uint32_t tokens=small_tile?64u:128u;
+    valid=grid[0]==(b->rows+tokens-1u)/tokens &&
+        grid[1]==(small_tile?128u:64u) && grid[2]==1 &&
         LIE_SCM_P(0,weights) && LIE_SCM_P(1,input) && LIE_SCM_P(2,qkv) &&
         LIE_SCM_V(3,batch) && LIE_SCM_V(4,m) && LIE_SCM_V(5,k);
-    if (arm) valid=valid && LIE_SCM_P(6,conv) && LIE_SCM_P(7,convolved);
+    if (!full_signature) valid=valid && LIE_SCM_P(6,conv) && LIE_SCM_P(7,convolved);
     else valid=valid && LIE_SCM_V(6,null_pointer) &&
         LIE_SCM_V(7,null_pointer) && LIE_SCM_V(8,null_pointer) &&
         LIE_SCM_P(9,conv) && LIE_SCM_P(10,convolved) &&
@@ -68,6 +71,25 @@ static inline bool lie_scm_graph_node(const lie_scm_binding *b,unsigned arm,
 #undef LIE_SCM_V
 #undef LIE_SCM_P
   return valid;
+}
+
+/* Retained original mixed12/8 argument contract. */
+static inline bool lie_scm_graph_node(const lie_scm_binding *b,unsigned arm,
+    unsigned stage,const void *const *args,size_t nargs,
+    const uint32_t grid[3],const uint32_t block[3],size_t dynamic_lds) {
+  return lie_scm_graph_node_layout(b,arm,stage,args,nargs,grid,block,dynamic_lds,
+                                  arm==0,false);
+}
+
+/* New private comparisons use the original full12-argument signature in
+ * both arms. Modes1/2 compare native with BK2/BK4; mode3 compares BK2/BK4. */
+static inline bool lie_ssm_small_graph_node(unsigned comparison,
+    const lie_scm_binding *b,unsigned arm,unsigned stage,
+    const void *const *args,size_t nargs,const uint32_t grid[3],
+    const uint32_t block[3],size_t dynamic_lds) {
+  if (comparison<1 || comparison>3) return false;
+  return lie_scm_graph_node_layout(b,arm,stage,args,nargs,grid,block,dynamic_lds,
+                                  true,arm!=0 || comparison==3);
 }
 
 /* Both the two-arm diagnostic and three-bank timing graphs use one stream. */

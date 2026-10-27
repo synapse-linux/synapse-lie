@@ -1,4 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R488 full SSM comparison frontends and strict readers prepared
+
+Three host frontends link the exact R487numerical object for native/BK2,
+native/BK4,and matched BK2/BK4. All26-function images bind completely,with
+24native functions/metadata unchanged. Original complete-array/FP64/timing
+helpers remain AST-exact. Full160-byte ABI parsing covers both projections,
+including72zero attention bytes,38diagnostic/114timing argument values.
+Ten CPU/sanitizer/negative-reader checks and three masked identities pass.
+Actual GPU numerical/graph/image/timing checks remain open;R482/MTP unchanged.
+[Qualifier scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SMALL-TILE-QUALIFIER-R488.md).
+
 ## 2026-10-27 — R486 current prefill attribution and R487 private SSM ablation
 
 Exact saved selected-R482 R483 trace replay closes every phase with no

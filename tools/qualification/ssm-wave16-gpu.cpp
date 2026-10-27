@@ -80,9 +80,28 @@ static_assert(!kRegisterBProbe && !kCompactQ8 && !kWavePartition &&
 static constexpr bool kBStriped=false;
 #endif
 
+#if defined(LIE_SSM_SMALL_COMPARISON)
+#include "ssm-small-tile-probe.h"
+#include "ssm-probe-graph.h"
+#include "ssm-small-symbols.h"
+static constexpr bool kSmallTile=true;
+static_assert(LIE_SSM_SMALL_COMPARISON>=1 && LIE_SSM_SMALL_COMPARISON<=3);
+static_assert(!kRegisterBProbe && !kCompactQ8 && !kWavePartition && !kRegisterAProbe &&
+              !kTokenReuse && !kStage && !kRowSerial && !kBStriped);
+#else
+static constexpr bool kSmallTile=false;
+#endif
+
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC
+#if defined(LIE_SSM_SMALL_COMPARISON)
+static constexpr auto CandidateSsm=LIE_SSM_SMALL_COMPARISON==1?
+    lie_qualify_ssm_small_tile_bk2:lie_qualify_ssm_small_tile_bk4;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=LIE_SSM_SMALL_COMPARISON;
+static constexpr const char *kVariantField="small_tile";
+static constexpr const char *kOperator="ssm-small-tile";
+#elif defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_qualify_ssm_b_striped;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
@@ -155,6 +174,13 @@ static constexpr const char *kVariantField="wave_variant";
 static constexpr const char *kOperator="ssm-wave16";
 #endif
 
+#if defined(LIE_SSM_SMALL_COMPARISON)
+static constexpr auto ParentSsm=LIE_SSM_SMALL_COMPARISON==3?
+    lie_qualify_ssm_small_tile_bk2:lie_hip_qwen_f16_ssm;
+#else
+static constexpr auto ParentSsm=lie_hip_qwen_f16_ssm;
+#endif
+
 static void check(hipError_t error) {
   if(error!=hipSuccess)throw std::runtime_error(hipGetErrorString(error));
 }
@@ -163,7 +189,7 @@ static void require(bool value,const char*message) {
 }
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC)
+    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON)
 static void compact_graph(hipGraph_t graph,hipStream_t stream,
                           const lie_scm_binding *bindings,unsigned chains,
                           int timing_arm=-1) {
@@ -203,16 +229,21 @@ static void compact_graph(hipGraph_t graph,hipStream_t stream,
     for(unsigned chain=0;chain<chains&&!matched;++chain)for(unsigned stage=0;stage<2;++stage) {
       const unsigned arm=timed?static_cast<unsigned>(timing_arm):chain;
       const unsigned id=chain*2+stage;
-      const size_t nargs=stage?7:arm?8:12;
+      const size_t nargs=stage?7:kSmallTile?12:arm?8:12;
       if(!(seen&(1u<<id))&&!std::strcmp(name,names[arm][stage])&&
-          lie_scm_graph_node(&bindings[chain],arm,stage,p.kernelParams,nargs,grid,block,p.sharedMemBytes)) {
+#if defined(LIE_SSM_SMALL_COMPARISON)
+          lie_ssm_small_graph_node(LIE_SSM_SMALL_COMPARISON,&bindings[chain],arm,stage,p.kernelParams,nargs,grid,block,p.sharedMemBytes)
+#else
+          lie_scm_graph_node(&bindings[chain],arm,stage,p.kernelParams,nargs,grid,block,p.sharedMemBytes)
+#endif
+      ) {
         seen|=1u<<id;node_ids[index]=id;matched=true;
         std::printf("{\"%s\":%u,",timed?"ssm_compact_timing_node":"ssm_compact_node",id);
         if(timed)std::printf("\"arm\":%u,",arm);
         std::printf("\"name\":\"%s\",\"grid\":[%u,%u,%u],\"block\":[%u,%u,%u],\"dynamic_lds\":%zu,\"argument_hex\":[",
             name,grid[0],grid[1],grid[2],block[0],block[1],block[2],static_cast<size_t>(p.sharedMemBytes));
         for(size_t arg=0;arg<nargs;++arg) {
-          const size_t bytes=stage&&arg>=4?4:!stage&&!arm&&arg==11?72:8;
+          const size_t bytes=stage&&arg>=4?4:!stage&&(!arm||kSmallTile)&&arg==11?72:8;
           std::printf("%s\"",arg?",":"");
           const auto *raw=static_cast<const unsigned char*>(p.kernelParams[arg]);
           for(size_t byte=0;byte<bytes;++byte)std::printf("%02x",raw[byte]);
@@ -344,7 +375,11 @@ static void cross_check_clock(Device&owned,SsmStageCapture&stages) {
 #endif
 int main(int argc,char**argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
+#if defined(LIE_SSM_SMALL_COMPARISON)
+    std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-small-tile\",\"comparison\":%u,\"full_kernel_ABI\":true,\"performance_assessed\":false}\n",kVariant);
+#else
     std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"performance_assessed\":false}\n",kOperator);
+#endif
     return 0;
   }
   if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
@@ -397,7 +432,7 @@ int main(int argc,char**argv) {
     for(std::size_t i=G;i<hh.size()-G;++i)hh[i]=(int(random_word(state)%65)-32)/32.0f;
     put(weights,hw,owned.stream);put(input,hx,owned.stream);put(conv,hc,owned.stream);put(history,hh,owned.stream);
     auto launch=[&](unsigned n,unsigned mode){
-      require(lie_hip_qwen_f16_ssm(weights+G*4,input+G,conv+G,history+G,qa+G,va+G,n,M,K,C,4,owned.stream),"Parent refused");
+      require(ParentSsm(weights+G*4,input+G,conv+G,history+G,qa+G,va+G,n,M,K,C,4,owned.stream),"Parent refused");
       check(hipGetLastError());
       (void)mode;
       require(CandidateSsm(weights+G*4,input+G,conv+G,history+G,qb+G,vb+G,n,M,K,C,4,owned.stream),"Candidate refused");
@@ -496,6 +531,12 @@ int main(int argc,char**argv) {
           partition_names[arm]=name;
 #endif
         }
+        if(kSmallTile && params.gridDim.z==1 &&
+           ((params.gridDim.x==16 && params.gridDim.y==64) ||
+            (params.gridDim.x==32 && params.gridDim.y==128))) {
+          require(projections<2 && params.blockDim.x==256,"Unexpected small-tile projection");
+          projection_functions[projections++]=params.func;
+        }
         if(kFeatureReuse && params.gridDim.x==16 && params.gridDim.z==1){
           require(projections<2 &&
               ((params.gridDim.y==64 && params.blockDim.x==256) ||
@@ -519,7 +560,7 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe || kBStriped){
+      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe || kBStriped || kSmallTile){
         require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
@@ -546,7 +587,7 @@ int main(int argc,char**argv) {
       }
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC)
+    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON)
       const lie_scm_binding graph_bindings[2]={
         {weights+G*4,input+G,conv+G,history+G,qa+G,va+G,2048},
         {weights+G*4,input+G,conv+G,history+G,qb+G,vb+G,2048}};
@@ -616,7 +657,7 @@ int main(int argc,char**argv) {
     for(unsigned arm=0;arm<2;++arm){
       check(hipStreamBeginCapture(owned.stream,hipStreamCaptureModeThreadLocal));
       for(unsigned bank=0;bank<banks;++bank){
-        if(arm==0)require(lie_hip_qwen_f16_ssm(bank_w[bank],input+G,conv+G,history+G,
+        if(arm==0)require(ParentSsm(bank_w[bank],input+G,conv+G,history+G,
           bank_q[arm][bank]+G,bank_v[arm][bank]+G,2048,M,K,C,4,owned.stream),"Timing parent refused");
         else require(CandidateSsm(bank_w[bank],input+G,conv+G,history+G,
           bank_q[arm][bank]+G,bank_v[arm][bank]+G,2048,M,K,C,4,owned.stream),"Timing candidate refused");
@@ -624,7 +665,7 @@ int main(int argc,char**argv) {
       check(hipStreamEndCapture(owned.stream,&timing_graphs[arm]));
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC)
+    (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON)
       lie_scm_binding timing_bindings[banks];
       for(unsigned bank=0;bank<banks;++bank)
         timing_bindings[bank]={bank_w[bank],input+G,conv+G,history+G,
@@ -638,7 +679,7 @@ int main(int argc,char**argv) {
       float elapsed[2]{};
       for(unsigned order=0;order<2;++order){
         const unsigned arm=(round+order)%2;
-        if constexpr(kBStriped) {
+        if constexpr(kBStriped || kSmallTile) {
           // Equal per-arm conditioning is outside the event interval. Preserve
           // the three complete operators and all subsequent full-output checks.
           for(unsigned replay=0;replay<8;++replay)
