@@ -7,6 +7,14 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- R433 privately instantiates temporal raw-code reuse in the retained
+  f783fedb-derived Q2_K down body in kernels/hip/qwen_flash/routed.hpp.
+  kernels/hip/qwen_flash/q2_code_reuse.hip retains the original notices,
+  representations, coefficients, F16 rounding, WMMA order and shared staging.
+  LIE owns the private C17 eligibility/launch contract and CPU address checks.
+  All42 native device instructions and metadata remain exact. CPU/static
+  preparation is not GPU numerical/performance qualification or selection.
+  See third_party/gufo/qwen-q2-code-reuse.json and the R433 preparation receipt.
 - R429 extracts the retained f783fedb-derived WMMA attention body from
   kernels/hip/qwen_flash/attention.hpp into attention_wmma.hpp, preserving all
   seven native instruction extents and argument/resource metadata. The private

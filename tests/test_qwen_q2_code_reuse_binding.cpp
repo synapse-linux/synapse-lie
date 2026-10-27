@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: MIT
+// Compile the actual private entry with host-only launch tags; no HIP runtime.
+#include "lie/qwen_routed.h"
+#include "reference/qwen_routed_recorder.hpp"
+#include <array>
+#include <cassert>
+#include <iostream>
+
+namespace ref = lie::routed_reference;
+namespace lie::qwen_hip::routed {
+using namespace lie::routed_reference;
+template<WeightType T,int BM,int BN,int BK,bool Pair,bool Packed,bool Scaled,
+         bool Banks,bool PairedLoad,bool LiveStores,bool Temporal>
+inline constexpr KernelTag RoutedQ2CodeReuseKernel = [] {
+  static_assert(T==WeightType::kQ2_K && BM==128 && BN==48 && BK==2);
+  static_assert(!Pair && !Packed && Scaled && !Banks && !PairedLoad && !LiveStores && Temporal);
+  return KernelTag{"RoutedQ2CodeReuseKernel",10,128,48,2,false,false,true};
+}();
+}
+static unsigned queries;
+static int last_error;
+static void* seen_stream;
+static int simulatedLastError() { ++queries; return last_error; }
+#define LIE_QWEN_ROUTED_HPP
+#define LIE_QWEN_Q2_CODE_REUSE_DIAGNOSTIC 1
+#define hipGetLastError simulatedLastError
+#define hipLaunchKernelGGL(kernel,grid,block,shared,stream,...) \
+  (seen_stream=(stream), ref::record(kernel,grid,block,__VA_ARGS__))
+#include "../kernels/hip/qwen_flash/q2_code_reuse.hip"
+#undef hipLaunchKernelGGL
+#undef hipGetLastError
+
+int main() {
+  auto pointer=[](uintptr_t n){return reinterpret_cast<void*>(n);};
+  lie_qwen_routed_request r{LIE_QWEN_ROUTED_Q2_SCALED_HALF,10,48,513,2560,640,false};
+  lie_qwen_routed_bindings b{pointer(0x1000),pointer(0x1100),pointer(0x2000),
+    static_cast<float*>(pointer(0x2100)),static_cast<float*>(pointer(0x2200)),
+    static_cast<int32_t*>(pointer(0x3000)),static_cast<int32_t*>(pointer(0x3100)),
+    static_cast<int32_t*>(pointer(0x3200)),static_cast<int32_t*>(pointer(0x3300)),
+    pointer(0x4000),pointer(0x4100)};
+  auto* stream=pointer(0x5500);
+  const std::vector<uintptr_t> expected{0x1000,0x2000,0x3000,0x3100,
+    0x3300,0x3300,0,0x4100,0,2560,640,0x2100};
+  for (uint32_t tiles: {1u,2u,513u,65535u}) {
+    r.tiles=tiles;
+    const auto before=queries;
+    assert(lie_hip_qwen_routed_code_reuse(&r,&b,stream));
+    assert(queries==before+1 && seen_stream==stream);
+    const auto& l=ref::launches.back();
+    assert(l.kernel=="RoutedQ2CodeReuseKernel" && l.grid.x==20 && l.grid.y==tiles && l.grid.z==1);
+    assert(l.block.x==256 && l.block.y==1 && l.block.z==1 && l.args==expected);
+  }
+  auto refuse=[&](const lie_qwen_routed_request* request,const lie_qwen_routed_bindings* bindings){
+    const auto n=ref::launches.size();const auto q=queries;
+    assert(!lie_hip_qwen_routed_code_reuse(request,bindings,stream));
+    assert(ref::launches.size()==n && queries==q);
+  };
+  refuse(nullptr,&b);refuse(&r,nullptr);
+  for(unsigned field=0;field<7;++field){
+    auto q=r;
+    switch(field){case 0:q.m--;break;case 1:q.k=768;break;case 2:q.tile_rows=16;break;
+      case 3:q.packed=true;break;case 4:q.storage_type=8;break;case 5:q.tiles=0;break;
+      default:q.operation=LIE_QWEN_ROUTED_Q2_SCALED;}
+    refuse(&q,&b);
+  }
+  for(unsigned field=0;field<9;++field){
+    auto v=b;
+    switch(field){case 0:v.weights=nullptr;break;case 1:v.input=nullptr;break;
+      case 2:v.tiles=nullptr;break;case 3:v.bounds=nullptr;break;case 4:v.rows_in=nullptr;break;
+      case 5:v.rows_out=nullptr;break;case 6:v.inverse=nullptr;break;
+      case 7:v.output_half=nullptr;break;default:v.weights=nullptr;v.input=nullptr;}
+    refuse(&r,&v);
+  }
+  last_error=1;const auto n=ref::launches.size();const auto q=queries;
+  assert(!lie_hip_qwen_routed_code_reuse(&r,&b,stream));
+  assert(ref::launches.size()==n+1 && queries==q+1);
+  std::cout << "Private Q2 entry: exact12arguments/grid/stream,18refusals and launch error; CPU only\n";
+}

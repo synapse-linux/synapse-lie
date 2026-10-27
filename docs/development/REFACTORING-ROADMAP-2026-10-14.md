@@ -424,6 +424,25 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       canonical PP2048/TG128 guards and supported envelope/default delivery.
     No normal selector/model throughput claim or remaining job/future grant.
     [Complete result](validation/qwen-q2-half-fragment-qualification-2026-10-25.json).
+  - [ ] P03 temporal raw-code reuse, R433, targets the actual selected
+    R420/R421 Q2-down cost150.169ms/48calls at8K. This is a distinct mechanism
+    from adjacent-lane DPP, half-wave palettes and BK4 staging:
+    - [x] Private common-body implementation and exact C17 caller/grid gate.
+      Reuse32encoded bytes over two original BK2 stages; source requests
+      760to440bytes/row, no additional precision/storage/arithmetic change.
+    - [x] Eight normal/sanitizer CPU tests;20,971,520 independent address/plane
+      checks per mode, actual twelve launch arguments/stream,18refusals and
+      launch-error propagation. All42 native bodies/full metadata exact;
+      candidate104vs96VGPR,18560LDS/zero private/spill, WMMA/barriers unchanged.
+      Initial sandbox LSan and unmatched-build failures retained, final driver0.
+    - [ ] Complete component fixture/reviewer with exact selected parent and
+      private module, full arrays/FP64/tails/graphs/all arguments/loaded storage.
+    - [ ] Fresh frozen GPU numerical and balanced full-operator latency gates.
+      Keep all samples; source-request savings are not a performance verdict.
+    - [ ] If numerically accepted and faster, qualify original-model shared
+      caller and PP2048/TG128 corpus-walk envelope before automatic delivery.
+    R420 remains selected; no model/AR/MTP change or new throughput claim.
+    [Preparation and cost](validation/qwen-q2-code-reuse-preparation-2026-10-27.json).
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,
     42intact parentGPUbodies and unchanged96VGPR/18560LDS/0private. Both windows

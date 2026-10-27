@@ -61,6 +61,16 @@ diagnostic decode step. Next inspect those larger exact-shape callers and prior
 negative variants before another candidate. No new GPU profile/rate, precision,
 normal default or MTP change; R431 remains the latest verified GPU release.
 
+The [R433 Q2-down code-reuse preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-PREPARATION.md)
+implements one private temporal-reuse axis in that larger prefill family.
+Retaining the same32 raw code bytes over two BK2 stages reduces source requests
+from760 to440 bytes per output row, without changing arithmetic or storage.
+Eight CPU/sanitizer tests pass; all42 native functions/metadata remain exact.
+The candidate uses104 rather than96 VGPR, identical18560 LDS bytes and no spill.
+Actual GPU numerics, graphs, loaded-image identity and full operator timing are
+still unqualified. Source-byte reduction is not a performance gain; normal R420,
+model rates and MTP pause remain unchanged.
+
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not
 selected. All20 artifact hashes and independent retirement checks pass;

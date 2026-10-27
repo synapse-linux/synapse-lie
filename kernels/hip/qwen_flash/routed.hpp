@@ -1876,7 +1876,8 @@ __global__ void RoutedScatterKernel(const std::int32_t* __restrict__ ids,
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
          bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false
 #if defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
-         , bool kPairedCodeLoad = false, bool kLiveActStores = false
+         , bool kPairedCodeLoad = false, bool kLiveActStores = false,
+         bool kTemporalCodeReuse = false
 #endif
          >
 __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
@@ -1893,6 +1894,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 #if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
   constexpr bool kPairedCodeLoad = false;
   constexpr bool kLiveActStores = false;
+  constexpr bool kTemporalCodeReuse = false;
 #endif
   static_assert(BM == 128 || BM == 256, "eight waves, 16-row tiles");
   static_assert(!kPair || BM == 128);
@@ -1909,6 +1911,9 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   static_assert(!kWmmaBanks || (BM == 128 && BN == 48 && BK == 2));
   static_assert(!kPairedCodeLoad || (BM == 128 && BN == 48 && BK == 2));
   static_assert(!kLiveActStores || (!kPairedCodeLoad && BM == 128 && BN == 48 && BK == 2));
+  static_assert(!kTemporalCodeReuse ||
+                (!kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
+                 BM == 128 && BN == 48 && BK == 2));
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
@@ -2009,6 +2014,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   uint4 q2_codes_hi[kStagePairs][kWaveRowTiles];
   std::uint32_t q2_dm[kStagePairs][kWaveRowTiles];
   std::uint32_t q2_high[kStagePairs][kWaveRowTiles];
+  // Private Q2 transport experiment: two consecutive BK2 stages select
+  // different two-bit planes of the same32 raw bytes. Retain only those
+  // bytes, independently in each original fetch lane. No inter-lane exchange,
+  // coefficient caching, extra LDS/barrier or numerical change.
+  uint4 q2_raw_cache[kTemporalCodeReuse ? kWaveRowTiles : 1][2];
   uint4 a_data[kActFetch];
   uint4 a_residual[kActFetch];
 
@@ -2078,7 +2088,14 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           const int sb32 = kb0 + 2 * pair + f_c;
           const auto* blk = f_ptr[u] + ((sb32 / 8) * 84);
           const auto* codes = blk + 16 + ((sb32 % 8) / 4) * 32;
-          if constexpr (kPairedCodeLoad) {
+          if constexpr (kTemporalCodeReuse) {
+            if ((kb0 & 3) == 0) {
+              __builtin_memcpy(&q2_raw_cache[u][0], codes, 16);
+              __builtin_memcpy(&q2_raw_cache[u][1], codes + 16, 16);
+            }
+            q2_codes[pair][u] = q2_raw_cache[u][0];
+            q2_codes_hi[pair][u] = q2_raw_cache[u][1];
+          } else if constexpr (kPairedCodeLoad) {
             // The two adjacent fetch lanes own the same output row and raw
             // 32-byte code group, but later use different two-bit shifts.
             // Fetch disjoint halves, then exchange them before either shift.

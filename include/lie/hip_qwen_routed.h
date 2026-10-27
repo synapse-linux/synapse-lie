@@ -10,6 +10,11 @@ extern "C" {
  * Graph users retain all borrowed buffers through completion. */
 bool lie_hip_qwen_routed(const lie_qwen_routed_request *, const lie_qwen_routed_bindings *,
                          void *stream);
+#if defined(LIE_QWEN_Q2_CODE_REUSE_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_REUSE_DIAGNOSTIC
+/* Private raw-code temporal reuse; same original borrowed Q2 bindings/stream. */
+bool lie_hip_qwen_routed_code_reuse(const lie_qwen_routed_request *,
+                                   const lie_qwen_routed_bindings *, void *stream);
+#endif
 #if defined(LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC) && LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC
 /* Opt-in synthetic qualifier only, borrowed bindings/stream; no model selector. */
 bool lie_hip_qwen_routed_pair_load(const lie_qwen_routed_request *,

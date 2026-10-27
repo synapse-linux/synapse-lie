@@ -1,4 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R433 larger-prefill Q2 raw-code temporal reuse implemented
+
+The private exact M2560/K640/BM128/BN48/BK2 body now retains the original32
+encoded bytes over two stages, applying unchanged plane shifts and original
+affine/F16/WMMA/output operations. It reuses C17 eligibility/bindings/grid and
+one common numerical body. No normal model selector, AR or MTP change occurs.
+Source requests per output row fall760to440bytes; physical traffic is unmeasured.
+This is distinct from rejected adjacent-lane DPP and half-wave-palette variants.
+
+Eight focused CTests pass with ASan/UBSan/LSan. Each mode checks20,971,520
+code-address/plane cases, actual private entry's twelve arguments/grid/stream,
+eighteen refusals and launch-error propagation. The final compile reproduces
+all42 selected native functions and full metadata exactly. The new function
+uses104vs96VGPR,38SGPR,18560LDS and zero private/spill bytes; full disassembly
+coverage and unchanged WMMA/barrier counts pass. This does not measure occupancy
+or latency. All initial failures remain: sandbox LSan startup/CTest8 and an
+unmatched control compilation rejected before the debug-matched exact rebuild.
+Final CPU/static driver exits0, peak78.375C, GPU masked, nice10/two jobs maximum.
+
+Next bind the exact parent/candidate into the complete numerical/FP64/graph/
+loaded-image fixture, then measure full operator latency in a fresh frozen
+window. Original-model PP2048/TG128 confirmation remains required before normal
+delivery. No GPU work/new PP/TG is claimed; selected R420 and latest R431 GPU
+release stay unchanged. The broader2300PP/37AR goal stays open, MTP paused.
+[Implementation, resource cost and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-PREPARATION.md).
+
 ## 2026-10-27 — R432 native-reuse work pricing and actual selected-artifact costs
 
 CPU-only analysis binds all48 retained R428 masks and their complete GPU union
