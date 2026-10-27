@@ -1,0 +1,5 @@
+[ 33%] Built target attention-literal-reference-normal
+[ 44%] Building CXX object CMakeFiles/lie-attention-fixed-shape.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-fixed-shape-gpu.cpp.o
+[ 77%] Built target attention-literal-reference-sanitized
+[ 88%] Linking CXX executable lie-attention-fixed-shape
+[100%] Built target lie-attention-fixed-shape

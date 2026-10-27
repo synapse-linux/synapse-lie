@@ -31,6 +31,10 @@ now covers all52synthetic Q/gate/K/V heads, normalization, long/mRoPE positions
 and full-head F32/F16 error checks, with2048wrong-array rejections in each
 C17/C++20 normal/sanitizer test. Actual GPU arrays/native error calibration,
 graph/module/replay and operator timing remain pending; no new speed claim.
+Its [complete GPU fixture and bounded method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-FULL-R470-PLAN.md)
+are now host-built with the exact existing numerical object,359424literal
+references and rejecting full-array readers. Actual GPU qualification remains
+pending; selected R467 and paused MTP are unchanged.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)

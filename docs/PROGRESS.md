@@ -1,4 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R470 full attention fixture built; R471 method ready
+
+Host-only build reuses the exact R459 object:23native functions plus one
+private entry, same single complete loaded-module role expected for both.
+No numerical GPU compile. Full synthetic Q/gate/K/V checks include every
+padded row/untouched KV byte, tails1025/2049, positions through270335 and
+changed-input graph replay. Independent literal decoding gives359424integer
+references, normal/sanitizer bytes identical; actual linked half converter
+passes29826roundtrips/four ties. Reader rejects33defects. Scope/real eight-file
+archive/actual exit7/output-replay tests reject86defects;17fresh-state refusals
+pass.20owner functions/main unchanged. CPUpeak78.625C, GPU masked. R471's
+single900sfixture/1800swindow remains unadmitted; actual14output pairs/14graphs/
+84timing samples, collection/review/replay/strong/external closure pending.
+R467 selected/MTP paused; no new model rate, precision or default change.
+[Scope and exact coverage](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-FULL-R470-PLAN.md).
+
 ## 2026-10-27 — R469 attention epilogue oracle and full-head discriminator
 
 The existing R464 qualifier now has a synthetic FP64 mathematical reference

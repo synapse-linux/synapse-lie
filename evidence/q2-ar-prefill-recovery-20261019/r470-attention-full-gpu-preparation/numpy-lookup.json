@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"numpy_available\": true, \"origin\": \"/usr/lib/python3.14/site-packages/numpy/__init__.py\"}\n",
+  "stderr": "",
+  "GPU_used": false,
+  "remote_stage": false
+}

@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "performance_assessed": false,
+  "new_numerical_GPU_compilations": 0,
+  "selected_parent_object_exact": true,
+  "native_functions_exact": 23,
+  "numerical_object": {
+    "path": "build/attention-fixed-shape-r459/candidate.o",
+    "sha256": "8a02a72625e70fb3f0a913f621754637827ca418cc83e98cf97c67fceafd361f"
+  },
+  "C17_archive": {
+    "path": "build/hc-fixed-surface-normal-r467/libgufo_core.a",
+    "sha256": "c0244d8e471a69cbec169d6c0c1832f440e15c30a6682c7e05f4bd988ab38911"
+  },
+  "qualifier": {
+    "path": "build/attention-fixed-shape-full-r470/lie-attention-fixed-shape",
+    "sha256": "86879eb0d51d615d446fa28dd518b718a3f65904057f554d001dbdfa0972a7cc"
+  },
+  "numerical_image_sha256": "0e36d3af7adf1975947e5f8580d5d66bade71aa376233080821a3f676ce55cd5",
+  "both_roles_alias_same_complete_24_function_image": true,
+  "exact_audited_symbols": {
+    "native": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb1ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_125AttentionFixedShapeKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb1ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmS8_PS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+  },
+  "source_sha256": {
+    "tools/qualification/attention-fixed-shape-gpu.cpp": "c6efa2e01bfa46408e1c4dc898182058e0f43afe45d0f104e0f58dcd7fb01b13",
+    "tools/qualification/attention_fixed_shape_gpu/CMakeLists.txt": "466182efed6d6b53c17a9efaa4e807246530b1ad486725cdff5e85f74ee9d762",
+    "tools/qualification/attention-fixed-shape-oracle.h": "2a20c2d7cbf6af14bae73c3dc4eb67e5a57ac68d541d9219462e2fd1d21e9f64",
+    "tools/qualification/attention-fixed-shape-data.h": "f768f34be95cf31d88f8c1676782e1986ead4a3d58b1130ec49115a09d48ceba",
+    "tools/qualification/attention-fixed-shape-binding.h": "6c4238f6b40cfca7636d3dfeeb045dae118b938a2503d87bdf7a208af94f1791",
+    "tools/qualification/hc-fixture-resources.hpp": "939f18bbe7f735e5915ec908bb5f46063bddbf6a68cefda98c36e9602f0173e4",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "src/artifact_sha256.c": "c5c947147fc8d324833b46240c0ee2b2744c8b63f7bde738a39f0e8f2e8c739a",
+    "src/artifact_sha256.h": "466ac24a0e71fd1554023a778b8e3e57dddf350ad537c6b641a783a47f43f0a4"
+  },
+  "builder_sha256": "f3e6a5fca1201f9e793b0555309ad3bd1b8d59848133c9f7c4018b48e20596e8",
+  "actual_GPU_arrays_checked": false,
+  "actual_GPU_graphs_verified": false,
+  "actual_loaded_module_verified": false,
+  "independent_reader_pending": true,
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

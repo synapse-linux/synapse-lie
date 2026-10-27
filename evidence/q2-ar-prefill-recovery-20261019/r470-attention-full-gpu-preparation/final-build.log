@@ -1,0 +1,11 @@
+[ 11%] Building C object CMakeFiles/attention-literal-reference-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-fixed-shape-reference.c.o
+[ 22%] Building CXX object CMakeFiles/lie-attention-fixed-shape.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-fixed-shape-gpu.cpp.o
+[ 33%] Building C object CMakeFiles/attention-literal-reference-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/artifact_sha256.c.o
+[ 44%] Linking C executable attention-literal-reference-normal
+[ 44%] Built target attention-literal-reference-normal
+[ 55%] Building C object CMakeFiles/attention-literal-reference-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-fixed-shape-reference.c.o
+[ 66%] Building C object CMakeFiles/attention-literal-reference-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/artifact_sha256.c.o
+[ 77%] Linking C executable attention-literal-reference-sanitized
+[ 77%] Built target attention-literal-reference-sanitized
+[ 88%] Linking CXX executable lie-attention-fixed-shape
+[100%] Built target lie-attention-fixed-shape

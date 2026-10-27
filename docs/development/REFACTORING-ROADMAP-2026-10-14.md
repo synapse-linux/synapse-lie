@@ -1277,6 +1277,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         2048wrong fullF32/F16 arrays and14bad reference parameters; CPU64.25C,
         GPU masked. No native rsqrt/sincos bit-oracle or GPU acceptance claim.
         [Oracle](validation/qwen-attention-fixed-shape-epilogue-oracle-2026-10-27.json).
+      - [x] R470 full GPU fixture host build over the existing R459 numerical
+        object;23native/one private function, zero GPU compiles. All Q/gate/K/V,
+        padded rows/complete untouched KV, seven shapes/tails/long positions
+        and changed-input graphs implemented.359424independent literal refs
+        agree normal/sanitized;29826half roundtrips/four ties pass. Reader
+        rejects33bad records. R471 method:86scope/archive/exit/output refusals,
+        eight real staged files,20owner functions/main unchanged,17fresh gates.
+        GPU remains unadmitted; actual evidence below is still required.
+        [Preparation](validation/qwen-attention-full-fixture-preparation-2026-10-27.json).
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,

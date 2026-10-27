@@ -1,0 +1,4 @@
+[ 33%] Building CXX object CMakeFiles/lie-attention-fixed-shape.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-fixed-shape-gpu.cpp.o
+[ 66%] Building C object CMakeFiles/lie-attention-fixed-shape.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/artifact_sha256.c.o
+[100%] Linking CXX executable lie-attention-fixed-shape
+[100%] Built target lie-attention-fixed-shape
