@@ -2,6 +2,12 @@
 // Complete selected two-wave operator versus shared-input output-row pairs.
 #include "lie/hip_qwen_vector.h"
 #include "q8-k-row-pairs-probe.h"
+#ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+#include "q8-compact-scales-graph.h"
+#ifndef LIE_Q8_COMPACT_SCALES_SYMBOL
+#error "The independently audited compact-scale entry symbol is required"
+#endif
+#endif
 #ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
 #include "q8-k-parallel-pairs-probe.h"
 #ifndef LIE_Q8_K_PARALLEL_PAIR_SYMBOL
@@ -17,14 +23,18 @@
 static constexpr unsigned G=16,K=2560,MaxM=16384,Stride=80;
 static constexpr const char *Names[]={
  "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
-#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+#ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+ LIE_Q8_COMPACT_SCALES_SYMBOL};
+#elif defined(LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION)
  LIE_Q8_K_PARALLEL_PAIR_SYMBOL};
 #else
  "_ZN3lie8qwen_hip6vectorL26mul_mat_vec_q8_k_row_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"};
 #endif
 static int candidate_submit(const lie_q8_k_row_pairs_binding *io,
  const lie_qwen_dense_request *r,void *stream) {
-#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+#ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+ return lie_qualify_q8_compact_scales(io,r,stream);
+#elif defined(LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION)
  return lie_qualify_q8_k_parallel_pairs(io,r,stream);
 #else
  return lie_qualify_q8_k_row_pairs(io,r,stream);
@@ -33,7 +43,9 @@ static int candidate_submit(const lie_q8_k_row_pairs_binding *io,
 static bool candidate_graph_check(const lie_q8_k_row_pairs_binding *io,
  const lie_qwen_dense_request *r,unsigned arm,void *const *args,size_t count,
  const uint32_t grid[3],const uint32_t block[3],size_t lds) {
-#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+#ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+ return lie_q8_compact_scales_graph_node(io,r,arm,args,count,grid,block,lds);
+#elif defined(LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION)
  return lie_q8_k_parallel_pairs_graph_node(io,r,arm,args,count,grid,block,lds);
 #else
  return lie_q8_k_row_pairs_graph_node(io,r,arm,args,count,grid,block,lds);
@@ -76,7 +88,9 @@ static void graph_check(hipGraph_t graph,hipStream_t stream,const char*label,
 }
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
-#ifdef LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION
+#ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-compact-scales\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8}");
+#elif defined(LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION)
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-k-parallel-pairs\",\"native_threads\":64,\"candidate_threads\":128,\"native_output_rows\":1,\"candidate_output_rows\":2}");
 #else
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-k-row-pairs\",\"threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":2}");
@@ -128,9 +142,18 @@ int main(int argc,char**argv){
     hipGraph_t g=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));for(auto&v:bindings)run(v,arm);check(hipStreamEndCapture(own.stream,&g));own.graphs.push_back(g);std::string label="timing-"+std::to_string(m)+"-"+std::to_string(arm);graph_check(g,own.stream,label.c_str(),bindings,arm);hipGraphExec_t e=nullptr;check(hipGraphInstantiate(&e,g,nullptr,nullptr,0));own.execs.push_back(e);chain[arm]=e;
    }
    for(unsigned round=0;round<14;++round){float ms[2]{};
-    for(unsigned order=0;order<2;++order){unsigned arm=(round+order)%2;check(hipEventRecord(begin,own.stream));for(unsigned repeat=0;repeat<32;++repeat)check(hipGraphLaunch(chain[arm],own.stream));check(hipEventRecord(end,own.stream));check(hipEventSynchronize(end));check(hipEventElapsedTime(&ms[arm],begin,end));}
+    for(unsigned order=0;order<2;++order){unsigned arm=(round+order)%2;
+#ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+     for(unsigned repeat=0;repeat<8;++repeat)check(hipGraphLaunch(chain[arm],own.stream));
+     check(hipStreamSynchronize(own.stream));
+#endif
+     check(hipEventRecord(begin,own.stream));for(unsigned repeat=0;repeat<32;++repeat)check(hipGraphLaunch(chain[arm],own.stream));check(hipEventRecord(end,own.stream));check(hipEventSynchronize(end));check(hipEventElapsedTime(&ms[arm],begin,end));}
     for(unsigned bank=0;bank<3;++bank){auto av=get(ba[bank],blank.size()),bv=get(bb[bank],blank.size());require(!diff(reference[bank],av)&&!diff(reference[bank],bv),"Timed full output differs");record(archive,records++,m,2,refids[bank],{},{},av,bv);timed+=2;}
+#ifdef LIE_Q8_COMPACT_SCALES_QUALIFICATION
+    std::printf("{\"timing_round\":%u,\"m\":%u,\"warmup\":%s,\"first\":%u,\"calls\":96,\"conditioning_replays\":8,\"native_ms\":%.9g,\"candidate_ms\":%.9g}\n",round,m,round<2?"true":"false",round%2,ms[0],ms[1]);
+#else
     std::printf("{\"timing_round\":%u,\"m\":%u,\"warmup\":%s,\"first\":%u,\"calls\":96,\"native_ms\":%.9g,\"paired_ms\":%.9g}\n",round,m,round<2?"true":"false",round%2,ms[0],ms[1]);
+#endif
    }
    for(unsigned bank=0;bank<3;++bank)require(unchanged(bw[bank],sw[bank])&&unchanged(bx[bank],sx[bank]),"Timed immutable operand changed");
   }

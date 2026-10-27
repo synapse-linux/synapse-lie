@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R438 complete current Q8 scale qualifier frozen
+
+The exact R437 vector object now links into a complete one-output/two-wave
+qualifier. Both whole loaded roles identify the same audited module; normal
+R420 is unchanged. The original full-array/encoded FP64 oracle retains its
+exact AST. Three CPU reader groups pass, including original saved defaults,
+wrong geometry/conditioning/module/stage/exit and corrupted-array refusals.
+The complete method passes57scope/archive/failure and16fresh-state controls;
+all18ownership helpers and actual child exit7 remain. Local GPU visibility is
+masked, nice10/max two jobs, CPU peak90.375C below98C.
+
+Frozen run `lie-q8-compact-scales-20261027-r438`, plan
+`311ff07d83ad72cc2978e9078346a11a34bf406399b3634d255b2ef947107ebb`,
+uses seven files and one fixture for M16384/M13312,K2560. It will retain103
+complete output pairs,19encoded records/76FP64 witnesses,168timed outputs,
+five graphs/14nodes/42rawargs/nineedges. Fourteen AB/BA pairs per shape keep
+two declared warmups;96complete calls/arm follow equal eight-graph conditioning.
+No actual GPU output or speed is claimed yet.900sfixture/600sreview/1800swhole,
+CPU100C; leases=[]/owner-waived-five-fds with no waived-lock or future grant.
+R436 predecessor/full-array replay and fresh read-only live state verify.
+Selected R420/R421 rates, model precision and MTP pause stay unchanged.
+[Frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-R438-PLAN.md).
+
 ## 2026-10-27 — R437 current AR Q8 typed scale transport prepared
 
 The exact selected R420/R421 trace prices36M16384/12M13312,K2560input calls

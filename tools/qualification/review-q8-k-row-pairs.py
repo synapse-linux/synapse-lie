@@ -52,8 +52,9 @@ def arrays(path):
  return dict(full_output_pairs=103,encoded_operand_cases=19,fp64_witnesses=76,fp64_max_abs=maximum,
   negative_output_controls=19,timed_complete_arrays=168,changed_graph_inputs_independently_checked=True)
 
-def graph_contract(logs,symbols,candidate_threads=64):
+def graph_contract(logs,symbols,candidate_threads=64,candidate_rows=2):
  assert type(candidate_threads)is int and candidate_threads in(64,128)
+ assert type(candidate_rows)is int and candidate_rows in(1,2)
  assert set(symbols)=={'native','candidate'}and len(set(symbols.values()))==2
  expected={'changed':(2,16384,None)}|{f'timing-{m}-{a}':(3,m,a)for m in(16384,13312)for a in(0,1)}
  for field in('graph_bank','graph_node','graph_edge'):assert{x[field]for x in logs if field in x}==set(expected)
@@ -74,7 +75,7 @@ def graph_contract(logs,symbols,candidate_threads=64):
    assert set(node)=={'graph_node','bank','arm','symbol','grid','block','dynamic_lds','arguments'}
    b=by_id[node['bank']];a=node['bank']if arm is None else arm
    assert node['arm']==a and node['symbol']==symbols['candidate'if a else'native']
-   assert node['grid']==[m//2 if a else m,1,1]and node['block']==[candidate_threads if a else 64,1,1]and node['dynamic_lds']==0
+   assert node['grid']==[m//candidate_rows if a else m,1,1]and node['block']==[candidate_threads if a else 64,1,1]and node['dynamic_lds']==0
    assert node['arguments']==[b['weights'],b['input'],b['output']]
   assert all(set(e)=={'graph_edge','from','to'}for e in edges)
   assert{(e['from'],e['to'])for e in edges}=={(i,i+1)for i in range(count-1)}
@@ -88,18 +89,25 @@ def graph_contract(logs,symbols,candidate_threads=64):
    assert a['weights']==b['weights']and a['input']==b['input']
    assert a['output']+a['output_bytes']<=b['output']or b['output']+b['output_bytes']<=a['output']
  a,b=all_banks['changed'].values();assert a['weights']==b['weights']and a['input']==b['input']and a['output']!=b['output']
- result=dict(graphs=5,nodes=14,edges=9,explicit_pointer_arguments=42,native_rows_per_CTA=1,candidate_rows_per_CTA=2)
+ result=dict(graphs=5,nodes=14,edges=9,explicit_pointer_arguments=42,native_rows_per_CTA=1,candidate_rows_per_CTA=candidate_rows)
  result.update(dict(threads=64)if candidate_threads==64 else dict(native_threads=64,candidate_threads=128))
  return result
 
-def timing(logs):
+def timing(logs,conditioned=False):
  result={}
  for m in(16384,13312):
   rows=[x for x in logs if 'timing_round'in x and x['m']==m];assert len(rows)==14
   for i,row in enumerate(rows):
-   assert set(row)=={'timing_round','m','warmup','first','calls','native_ms','paired_ms'}
+   fields={'timing_round','m','warmup','first','calls','native_ms','candidate_ms'if conditioned else'paired_ms'}
+   if conditioned:fields.add('conditioning_replays')
+   assert set(row)==fields
+   if conditioned:assert type(row['conditioning_replays'])is int and row['conditioning_replays']==8
    assert row['timing_round']==i and row['warmup']==(i<2)and row['first']==i%2 and row['calls']==96
-   assert all(type(row[k])in(int,float)and math.isfinite(row[k])and row[k]>0 for k in('native_ms','paired_ms'))
+   assert all(type(row[k])in(int,float)and math.isfinite(row[k])and row[k]>0 for k in('native_ms','candidate_ms'if conditioned else'paired_ms'))
+  if conditioned:
+   # Normalize only the private timing-field spelling after strict raw-field
+   # validation. Original/unconditioned saved protocols remain unchanged.
+   rows=[dict((k if k!='candidate_ms'else'paired_ms',v)for k,v in row.items())for row in rows]
   measured=rows[2:];native=sum(x['native_ms']for x in measured)/(12*96);paired=sum(x['paired_ms']for x in measured)/(12*96)
   strata=[]
   for first in(0,1):
@@ -109,8 +117,8 @@ def timing(logs):
    improving_pairs=sum(x['paired_ms']<x['native_ms']for x in measured),measured_pairs=12,order_strata=strata)
  return result
 
-def loaded(root,p):
- image=root/'loaded-images';report=json.loads((image/'loaded-codeobjects.json').read_text())
+def loaded(root,p,subdir='loaded-images'):
+ image=root/subdir;report=json.loads((image/'loaded-codeobjects.json').read_text())
  assert report['passed']is True and type(report['memory_objects_observed'])is int and report['memory_objects_observed']>=1
  assert len(report['targets'])==2 and{x['name']for x in report['targets']}=={'parent','candidate'}
  assert set(p['loaded_images'])=={'parent','candidate'}
@@ -123,17 +131,17 @@ def loaded(root,p):
  assert result['parent']['expected_sha256']==result['candidate']['expected_sha256'],'Both compared numerical entries must be in the audited complete module'
  return result
 
-def check(root,want,*,component_schema='synapse-lie.q8-k-row-pairs-component.v1',candidate_threads=64):
+def check(root,want,*,component_schema='synapse-lie.q8-k-row-pairs-component.v1',candidate_threads=64,candidate_rows=2,conditioned=False,transcript_name='fixture.jsonl',loaded_subdir='loaded-images'):
  root=Path(root);raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==want
  p=json.loads(raw);assert p['schema']==component_schema
- logs=[json.loads(x)for x in(root/'fixture.jsonl').read_text().splitlines()]
+ logs=[json.loads(x)for x in(root/transcript_name).read_text().splitlines()]
  assert len(logs)==79 and all(any(k in x for k in('case','graph_bank','graph_node','graph_edge','timing_round','complete'))for x in logs)
  assert logs[-1]==dict(complete=True,cases=13,records=103,graph_replays=3,refusals=21,timed_complete_arrays=168,closed=True,archive_closed=True,model_inference=False)
  cases=[x for x in logs if 'case'in x];assert len(cases)==13
  for i,row in enumerate(cases):
   assert set(row)=={'case','m','changed_graph','fp64_max_abs'}and row['case']==i and row['m']==([16384]*5+[13312]*5+[16384]*3)[i]and row['changed_graph']==(i>=10)
   assert type(row['fp64_max_abs'])in(int,float)and math.isfinite(row['fp64_max_abs'])and row['fp64_max_abs']>=0
- result=arrays(root/'arrays.bin.gz');result.update(passed=True,graph_contract=graph_contract(logs,p['graph_symbols'],candidate_threads),timing=timing(logs),loaded_codeobjects=loaded(root,p),model_inference=False,quality_assessed=False)
+ result=arrays(root/'arrays.bin.gz');result.update(passed=True,graph_contract=graph_contract(logs,p['graph_symbols'],candidate_threads,candidate_rows),timing=timing(logs,conditioned),loaded_codeobjects=loaded(root,p,loaded_subdir),model_inference=False,quality_assessed=False)
  return result
 
 if __name__=='__main__':

@@ -27,6 +27,11 @@ GPU instruction/metadata invariants pass. LDS2560to1440/VGPR36to34 comes with
 175to218static packets; no speed is inferred. Full GPU numerical/graph/image,
 matched operator timing and common-model acceptance remain. Original encoded
 weights, products/FMA/butterfly, normal R420 and MTP pause stay unchanged.
+Its [R438 complete operator qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-R438-PLAN.md)
+now links the exact existing vector object. Three reader CTests,57scope and
+16fresh-state refusals pass;18ownership helpers stay exact. One bounded
+two-shape synthetic scope is frozen with equal conditioning and all timing
+samples. Actual GPU arrays/graphs/images and performance remain pending.
 
 The [R435 current HC view publication preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-PREPARATION.md)
 adapts the retained parallel low/high accumulator publication to the normalized

@@ -264,6 +264,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     LDS2560to1440/VGPR36to34 trades against175to218static packets,zero spills.
     No GPU run, model selector, new precision conversion or speed claim.
     [Preparation](validation/qwen-q8-compact-scales-preparation-2026-10-27.json).
+    - [x] R438 complete one-row/two-wave operator qualifier and strict reader:
+      exact existing native/private object and whole linked module, unchanged
+      full-array/encoded FP64 oracle, three CPU reader groups and57scope/
+      16fresh-state refusals pass. All18ownership helpers and actual failed-child
+      exit remain. Seven-file bounded two-shape scope frozen with equal per-arm
+      conditioning and all warm/slow samples; GPU result still pending.
+      [Plan](validation/qwen-q8-compact-scales-component-plan-2026-10-27.json).
     - [ ] Full complete-output GPU/encoded FP64, changed-input actual graph/
       argument/image and matched native/private operator gates at both shapes.
       Retain all warm/slow samples/order strata with equal per-arm conditioning.

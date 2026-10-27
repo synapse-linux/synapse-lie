@@ -1,3 +1,17 @@
+## 2026-10-27 — R438 current Q8 component scope frozen, not admitted
+
+Run `lie-q8-compact-scales-20261027-r438`, plan SHA256
+`311ff07d83ad72cc2978e9078346a11a34bf406399b3634d255b2ef947107ebb`:
+one masked identity and one complete synthetic original-Q8 comparison at the
+two actually reached shapes. Seven files/two roles of the exact same audited
+module.900sfixture/600sreview/1800swhole,CPU100C; no model inference/build/
+install/tuning/foreign cleanup/service/default/MTP change or future grant.
+R436 strong/release/full-array CPU replay and fresh registry/KFD/model/boot/
+RAM/storage/thermal facts verify. Admission repeats live gates. Owned retirement,
+strong/release, two external scans and independent full-array replay remain.
+Leases=[]/owner-waived-five-fds; no waived-lock operation is claimed.
+[Frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-R438-PLAN.md).
+
 ## 2026-10-27 — R437 local Q8 scale preparation, no GPU admission
 
 Only GPU-masked local compilation/CPU/ISA runs. One private current Q8 scale

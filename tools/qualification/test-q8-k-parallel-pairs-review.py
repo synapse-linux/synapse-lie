@@ -71,8 +71,31 @@ class ParallelReviewerTests(unittest.TestCase):
         functions=lambda text:{x.name:ast.dump(x) for x in ast.parse(text).body
                                if isinstance(x,ast.FunctionDef)}
         old,new=functions(before),functions(after)
-        for name in ('arrays','timing','loaded'):
-            self.assertEqual(old[name],new[name],name)
+        self.assertEqual(old['arrays'],new['arrays'])
+        # The new one-row experiment adds explicit conditioning/image-directory
+        # parameters. Existing saved protocols keep their original defaults.
+        reference={'__file__':str(HERE/'review-q8-k-row-pairs.py'),
+                   '__name__':'saved_pair_reference'}
+        exec(compile(before,reference['__file__'],'exec'),reference)
+        rows=toy.timing_records()
+        self.assertEqual(reference['timing'](rows),review.original.timing(rows))
+        rows,symbols=toy.graph_records()
+        self.assertEqual(reference['graph_contract'](rows,symbols),
+                         review.original.graph_contract(rows,symbols))
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);image=root/'loaded-images';image.mkdir()
+            code=b'unchanged-default-loaded-image';targets=[]
+            wanted=dict(bytes=len(code),sha256=hashlib.sha256(code).hexdigest())
+            for role in ('parent','candidate'):
+                (image/f'expected-{role}.hsaco').write_bytes(code)
+                (image/f'loaded-{role}-storage.hsaco').write_bytes(code+bytes(32))
+                targets.append(dict(name=role,expected_prefix_bytes=len(code),
+                                    loaded_storage_bytes=len(code)+32))
+            (image/'loaded-codeobjects.json').write_text(json.dumps(dict(
+                passed=True,memory_objects_observed=1,targets=targets)))
+            plan={'loaded_images':{r:wanted for r in ('parent','candidate')}}
+            self.assertEqual(reference['loaded'](root,plan),
+                             review.original.loaded(root,plan))
 
     def test_plan_schema_symbol_stage_exit_and_digest_gates(self):
         base=dict(schema=review.SCHEMA,graph_symbols={

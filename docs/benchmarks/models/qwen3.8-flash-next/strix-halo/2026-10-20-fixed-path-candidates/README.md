@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Complete Q8 scale qualifier](Q8-COMPACT-SCALES-R438-PLAN.md): R438 links the
+exact prepared native/private module; three CPU reader groups and57scope/
+16fresh-state refusals pass. Two reached shapes, equal conditioning and all
+samples are frozen; actual GPU qualification/timing remain pending. No change
+to selected R420/R421 rates or MTP pause.
+
 [Original-half Q8 scale preparation](Q8-COMPACT-SCALES-PREPARATION.md): R437
 retains the current one-output/two-wave math while deduplicating LDS scale
 publication. Six CPU/sanitizer tests and96native ISA/full-metadata invariants
