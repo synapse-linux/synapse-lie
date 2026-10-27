@@ -25,6 +25,10 @@ now has complete [R489 GPU qualification](docs/benchmarks/models/qwen3.8-flash-n
 Both smaller tiles preserve numerical outputs but lose to native by99.737%
 and55.952%latency. The matched BK4versusBK2stage ablation saves19.879%;
 this is not a native/model gain. Keep native SSM and selected normal R482.
+The [native-output SSM preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-PREPARATION-R490.md)
+now fits a private larger K stage in64KiB using original Q8 codes and losslessly
+packed original scale bits. CPU/sanitizer and native-identity/ISA checks pass;
+GPU numerics and operator timing remain open. No performance gain is claimed.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

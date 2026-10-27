@@ -1,0 +1,224 @@
+{
+  "schema": "synapse-lie.ssm-register-scale-preparation.v1",
+  "passed": true,
+  "SPDX-License-Identifier": "MIT",
+  "base_commit": "6cb3f369e904f88b9b41758e18ee876031040114",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "b909cab9b2247989736cc8781da20010987873f775833147853a2155f7086c0e",
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/attention_fixed_surface.hip": "b3bb07531982168e2f2a1186cb1c90eac8328208f532d020f7048faee2b3379d",
+    "tools/qualification/ssm-scale-register-probe.hip": "404b5887f10d2de995eb819bf65648c275b21d70655c17ed40656d6e4ae9b53b",
+    "tools/qualification/ssm-scale-register-probe.h": "a637aa8b9849a1cba46a61718b1dea37cd95a602d6c631183ec4d119479b207d",
+    "tools/qualification/ssm-scale-register-entry.inc": "b2c512324f49077e900217efb1d10cadb82a6bece323b0b5c0466d95ea8f534a",
+    "tools/qualification/ssm-scale-register-map.h": "2baed9218e8c500dbfe7ab3838f4e3edc7e8dcc79a80b2b8ed6708001937f184",
+    "tools/qualification/ssm_scale_register/CMakeLists.txt": "d70076669e5bdf6e50f2317977275ef3c948015488751f8970e134fef7ce8a0f",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tests/test_ssm_scale_register_map.c": "028e1d8b5544050ef3e5884a1fe9b218d85e35850039c6c3c6214f44f972e85e",
+    "tests/test_ssm_scale_register_entry.cpp": "8bb0865dd0eef8386be89fcf4520f62abd3d6a0f2c36b1707498568f5f54d783",
+    "tests/test_qwen_f16_projection.c": "e9d972c1335735c1f07beabd29976a8ff9fb4d2858eaca6d2094333463efbf9e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5"
+  },
+  "selected_build": "build/attention-fixed-surface-normal-r482",
+  "selected_normal_artifacts_unchanged": true,
+  "selected_native_functions_exact": 24,
+  "all_native_full_metadata_exact": true,
+  "complete_loaded_module_expectation_matches_R483": true,
+  "added_private_functions": 3,
+  "target": "gfx1151/wave32",
+  "regime": "ordinary prefill",
+  "reached_shape": {
+    "M": 16384,
+    "K": 2560,
+    "timing_rows": 2048
+  },
+  "variants": {
+    "native": {
+      "instruction_packets": 3877,
+      "VGPR": 220,
+      "SGPR": 19,
+      "LDS_bytes": 49152,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "WMMA_packets": 64,
+      "full_function_byte_coverage": true
+    },
+    "register_scale_BK2": {
+      "instruction_packets": 3992,
+      "VGPR": 214,
+      "SGPR": 19,
+      "LDS_bytes": 36864,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "WMMA_packets": 64,
+      "full_function_byte_coverage": true
+    },
+    "register_scale_BK4": {
+      "instruction_packets": 4554,
+      "VGPR": 256,
+      "SGPR": 21,
+      "LDS_bytes": 65536,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "WMMA_packets": 128,
+      "full_function_byte_coverage": true
+    },
+    "compact_scale_LDS_BK2": {
+      "instruction_packets": 3975,
+      "VGPR": 215,
+      "SGPR": 18,
+      "LDS_bytes": 36864,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "WMMA_packets": 64,
+      "full_function_byte_coverage": true
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "ssm.compact.native-tile.bk2",
+      "axis": "original Q8 code residency in LDS instead of decoded halves",
+      "comparison": "native versus matched compact-scale-LDS BK2",
+      "historical_scope": "R360 slower;same numerical body with current native160-byte ABI retained as a matched control,not a new promoted gain"
+    },
+    {
+      "id": "ssm.register-scale.native-tile.bk2",
+      "axis": "original scale-bit residency",
+      "comparison": "compact-scale-LDS BK2 versus register-scale BK2",
+      "precision": "two unchanged half-scale headers packed losslessly into each uint32 register;native CodesToHalves unchanged"
+    },
+    {
+      "id": "ssm.register-scale.native-tile.bk4",
+      "axis": "K-stage width on identical native output geometry and register-scale layout",
+      "comparison": "register-scale BK2 versus BK4;native remains external control",
+      "tradeoff": "half source loop stages/barriers but larger LDS/VGPR and doubled compact reconstruction versus decoded native;no measured speed claim"
+    }
+  ],
+  "source_budgets": [
+    {
+      "role": "native",
+      "BM": 256,
+      "BN": 128,
+      "BK": 2,
+      "WM": 8,
+      "WN": 1,
+      "CTAs": 1024,
+      "K_stages_per_CTA": 40,
+      "source_loop_CTA_barriers": 81920,
+      "original_Q8_blocks": 20971520,
+      "source_weight_code_bytes": 671088640,
+      "source_weight_scale_bytes": 41943040,
+      "source_input_bytes": 671088640,
+      "compute_LDS_bytes": 49152,
+      "postcompute_transpose_bytes": 36864,
+      "code_reconstruction_owners_per_original_block": 1,
+      "original_ordered_K16_terms_per_output": 160
+    },
+    {
+      "role": "compact_scale_LDS_BK2",
+      "BM": 256,
+      "BN": 128,
+      "BK": 2,
+      "WM": 8,
+      "WN": 1,
+      "CTAs": 1024,
+      "K_stages_per_CTA": 40,
+      "source_loop_CTA_barriers": 81920,
+      "original_Q8_blocks": 20971520,
+      "source_weight_code_bytes": 671088640,
+      "source_weight_scale_bytes": 41943040,
+      "source_input_bytes": 671088640,
+      "compute_LDS_bytes": 33792,
+      "postcompute_transpose_bytes": 36864,
+      "code_reconstruction_owners_per_original_block": 2,
+      "original_ordered_K16_terms_per_output": 160
+    },
+    {
+      "role": "register_scale_BK2",
+      "BM": 256,
+      "BN": 128,
+      "BK": 2,
+      "WM": 8,
+      "WN": 1,
+      "CTAs": 1024,
+      "K_stages_per_CTA": 40,
+      "source_loop_CTA_barriers": 81920,
+      "original_Q8_blocks": 20971520,
+      "source_weight_code_bytes": 671088640,
+      "source_weight_scale_bytes": 41943040,
+      "source_input_bytes": 671088640,
+      "compute_LDS_bytes": 32768,
+      "postcompute_transpose_bytes": 36864,
+      "code_reconstruction_owners_per_original_block": 2,
+      "original_ordered_K16_terms_per_output": 160
+    },
+    {
+      "role": "register_scale_BK4",
+      "BM": 256,
+      "BN": 128,
+      "BK": 4,
+      "WM": 8,
+      "WN": 1,
+      "CTAs": 1024,
+      "K_stages_per_CTA": 20,
+      "source_loop_CTA_barriers": 40960,
+      "original_Q8_blocks": 20971520,
+      "source_weight_code_bytes": 671088640,
+      "source_weight_scale_bytes": 41943040,
+      "source_input_bytes": 671088640,
+      "compute_LDS_bytes": 65536,
+      "postcompute_transpose_bytes": 36864,
+      "code_reconstruction_owners_per_original_block": 2,
+      "original_ordered_K16_terms_per_output": 160
+    }
+  ],
+  "CPU_tests": {
+    "focused_CTests": 6,
+    "normal_and_ASan_UBSan_LSan": true,
+    "leak_detection_enabled": true,
+    "entry_shapes": 24,
+    "pre_enqueue_refusals": 456,
+    "native_address_and_K_order_only": true,
+    "actual_outputs": {
+      "ssm-scale-register-map-normal": "{\"GPU_used\":false,\"native_scale_ownership_checks\":81920,\"K_stage_lifetimes\":60,\"plans\":7169,\"scale_bit_patterns\":65536}\n",
+      "ssm-scale-register-entry-normal": "{\"GPU_used\":false,\"valid_two_kernel_shapes\":24,\"pre_enqueue_refusals\":456,\"sticky_launch_errors_preserved\":true}\n",
+      "ssm-scale-register-policy-normal": "F16 dense/fused projection policy passed\n"
+    }
+  },
+  "actual_GPU_launch_verified": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_caller_integrated": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "future_grant": false,
+  "local_evidence": "evidence/q2-ar-prefill-recovery-20261019/r490-ssm-scale-register-preparation",
+  "audit_sha256": "f8f8f0e9f21eeafbc4838686d7d833fef4ba0b60853ae21d5d676ad44846e7a2",
+  "prior_failures_retained": [
+    {
+      "scope": "first addressable lookahead",
+      "BK2_private_bytes": 80,
+      "BK4_private_bytes": 144,
+      "actual_audit_exit_code": 1,
+      "correction": "explicit scalar vector members"
+    },
+    {
+      "scope": "first scalar lookahead",
+      "BK2_private_bytes": 0,
+      "BK4_private_bytes": 12,
+      "BK4_VGPR_spills": 2,
+      "actual_audit_exit_code": 1,
+      "correction": "pack existing scale16 bits into two32-bit pairs"
+    },
+    {
+      "scope": "analysis directory reuse",
+      "actual_audit_exit_code": 1,
+      "correction": "fresh extraction directory;no gate relaxed"
+    }
+  ]
+}

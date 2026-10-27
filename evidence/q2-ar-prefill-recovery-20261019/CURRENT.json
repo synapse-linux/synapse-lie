@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R483 automatic normal attention delivery fully qualified, selected R482 with contrary PP samples retained",
+  "latest_completed_block": "R490 private SSM native-tile scale-register preparation;6focused CPU/sanitizer checks and complete byte/metadata ISA audit pass;GPU numerical/operator gates remain",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
     "label": "lie-ssm-small-tile-20261027-r489",
@@ -20,7 +20,7 @@
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Audit the actually selected two-wave fixed-K Q8 cooperative AR stack atK2560/M16384or13312, prior scale/publication negatives and possible wave0-owned product retention. Do not repeat the unselected scalar fixed-K idea; preserve native64threads/global encoded loads/FMA order/reduction/barrier and original formats. No new GPU admission or speed claim yet.",
+  "next": "Prepare complete original-operand/full-array/FP64/actual-graph/image qualifiers for native/registerBK2,native/registerBK4,registerBK2/registerBK4 and compactLDSBK2/registerBK2;no model timing before numerical/operator qualification",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Re-audit native-tile compact-Q8 operand residency and source scale ownership for a bounded larger-K stage without losing native output reuse;64KiB budget/source/ISA first,no unchanged small-tile retry",
+  "next_action": "Prepare complete original-operand/full-array/FP64/actual-graph/image qualifiers for native/registerBK2,native/registerBK4,registerBK2/registerBK4 and compactLDSBK2/registerBK2;no model timing before numerical/operator qualification",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Normal attention delivery complete; return to dominant ordinary-AR Q8/HC source/ISA/operand-transport audit on selected R482",
+  "current_work": "R490 private native-output SSM register-scale BK2/BK4 and compact-LDS control pass CPU/ISA preparation;complete GPU numerical/operator qualifier is next;normal R482 unchanged",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3713,7 +3713,7 @@
     ],
     "result_commit": "7e0fe104"
   },
-  "latest_result_commit": "a8607c1d6ce75565aa9e6ea0a2a4c513adbdc865",
+  "latest_result_commit": "6cb3f369e",
   "r223": {
     "status": "normal_default_admitted_by_R224",
     "record": "docs/development/validation/qwen-hc-q8-normalized-view-normal-preparation-2026-10-22.json",
@@ -4987,10 +4987,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": {
-    "classification": "progress",
-    "reason": "Prior goal turn isolated actual native WMMA arithmetic with exact decoded/scalar GPU controls and native witness parity."
-  },
+  "previous_goal_turn_classification": "no progress: performance status restatement only;revalidated current artifacts and resumed the next concrete source experiment",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6357,8 +6354,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: full original-format GPU qualification establishes small tiles lose to native;favorable isolated larger-K ablation retained;normal R482 unchanged",
-  "last_completed_block": "R488 complete three-arm qualifier committed;R489 all GPU/array/graph/image gates and three matched timings closed with80hashes/exact CPU replay/external retirement",
+  "current_goal_turn_classification": "progress: R489 complete negative/favorable-ablation result committed;native-output-reuse BK4 compact-code/register-scale implementation now compiles at64KiB with zero scratch and all24native functions exact",
+  "last_completed_block": "R490 private SSM native-tile scale-register preparation;6focused CPU/sanitizer checks and complete byte/metadata ISA audit pass;GPU numerical/operator gates remain",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -11580,7 +11577,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-27T21:18:26.708133+00:00",
+  "updated_at": "2026-10-27T22:51:26.056694+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -13613,5 +13610,75 @@
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
     "receipt": "docs/development/validation/qwen-ssm-small-tile-component-2026-10-27.json"
+  },
+  "r490_ssm_scale_register_preparation": {
+    "receipt": "docs/development/validation/qwen-ssm-scale-register-preparation-2026-10-27.json",
+    "passed": true,
+    "GPU_work_started": false,
+    "actual_GPU_launch_verified": false,
+    "model_caller_integrated": false,
+    "normal_default_changed": false,
+    "resources": {
+      "native": {
+        "instruction_packets": 3877,
+        "VGPR": 220,
+        "SGPR": 19,
+        "LDS_bytes": 49152,
+        "private_bytes": 0,
+        "VGPR_spills": 0,
+        "SGPR_spills": 0,
+        "WMMA_packets": 64,
+        "full_function_byte_coverage": true
+      },
+      "register_scale_BK2": {
+        "instruction_packets": 3992,
+        "VGPR": 214,
+        "SGPR": 19,
+        "LDS_bytes": 36864,
+        "private_bytes": 0,
+        "VGPR_spills": 0,
+        "SGPR_spills": 0,
+        "WMMA_packets": 64,
+        "full_function_byte_coverage": true
+      },
+      "register_scale_BK4": {
+        "instruction_packets": 4554,
+        "VGPR": 256,
+        "SGPR": 21,
+        "LDS_bytes": 65536,
+        "private_bytes": 0,
+        "VGPR_spills": 0,
+        "SGPR_spills": 0,
+        "WMMA_packets": 128,
+        "full_function_byte_coverage": true
+      },
+      "compact_scale_LDS_BK2": {
+        "instruction_packets": 3975,
+        "VGPR": 215,
+        "SGPR": 18,
+        "LDS_bytes": 36864,
+        "private_bytes": 0,
+        "VGPR_spills": 0,
+        "SGPR_spills": 0,
+        "WMMA_packets": 64,
+        "full_function_byte_coverage": true
+      }
+    },
+    "source_sha256": {
+      "kernels/hip/qwen_flash/f16_projection_body.inc": "b909cab9b2247989736cc8781da20010987873f775833147853a2155f7086c0e",
+      "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+      "kernels/hip/qwen_flash/attention_fixed_surface.hip": "b3bb07531982168e2f2a1186cb1c90eac8328208f532d020f7048faee2b3379d",
+      "tools/qualification/ssm-scale-register-probe.hip": "404b5887f10d2de995eb819bf65648c275b21d70655c17ed40656d6e4ae9b53b",
+      "tools/qualification/ssm-scale-register-probe.h": "a637aa8b9849a1cba46a61718b1dea37cd95a602d6c631183ec4d119479b207d",
+      "tools/qualification/ssm-scale-register-entry.inc": "b2c512324f49077e900217efb1d10cadb82a6bece323b0b5c0466d95ea8f534a",
+      "tools/qualification/ssm-scale-register-map.h": "2baed9218e8c500dbfe7ab3838f4e3edc7e8dcc79a80b2b8ed6708001937f184",
+      "tools/qualification/ssm_scale_register/CMakeLists.txt": "d70076669e5bdf6e50f2317977275ef3c948015488751f8970e134fef7ce8a0f",
+      "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+      "tests/test_ssm_scale_register_map.c": "028e1d8b5544050ef3e5884a1fe9b218d85e35850039c6c3c6214f44f972e85e",
+      "tests/test_ssm_scale_register_entry.cpp": "8bb0865dd0eef8386be89fcf4520f62abd3d6a0f2c36b1707498568f5f54d783",
+      "tests/test_qwen_f16_projection.c": "e9d972c1335735c1f07beabd29976a8ff9fb4d2858eaca6d2094333463efbf9e",
+      "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+      "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5"
+    }
   }
 }

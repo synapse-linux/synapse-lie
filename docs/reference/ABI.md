@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 6
 
+## Private native-output SSM scale-register preparation — October 27, 2026
+
+R490 adds three private full160-byte entries over the native borrowed binding:
+compact-scale-LDS BK2 and register-scale BK2/BK4. The actual shared C++ entry
+retains original pointers,native128-token projection/32-token boundary grids,
+all refusing inputs and sticky-error semantics. CPU launch-recorder checks
+pass;actual GPU argument/image/numerical and timing gates remain open.
+No public executor ABI,state,K-cache,model caller or automatic route changes.
+
 ## Private complete SSM tile and K-stage qualification — October 27, 2026
 
 The [R489 SSM qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SMALL-TILE-R489.md)

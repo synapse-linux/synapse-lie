@@ -19,17 +19,29 @@
 #else
   constexpr bool kRegisterB = false;
 #endif
-#if defined(LIE_QWEN_SSM_COMPACT_A) && LIE_QWEN_SSM_COMPACT_A
+#if defined(LIE_QWEN_SSM_REGISTER_SCALE_A) && LIE_QWEN_SSM_REGISTER_SCALE_A
+  // Private native-tile qualification. Keep original codes in LDS and the
+  // original half-scale bits with their consuming wave, freeing the scale
+  // arena so BK4 fits the compiler's 64 KiB allocation envelope.
+  constexpr bool kRegisterScaleA = true;
+  constexpr bool kCompactA = true;
+  static_assert(kSsmConv && BM==256 && BN==128 && (BK==2 || BK==4) &&
+    WM==8 && WN==1 && kRowGroup==1 && !kHcMix && !kAttention &&
+    !kHalfWeights && !kHcUpChains && !kSsmScratchReuse &&
+    !kPreparedSsmWeights && !kSsmSlidingEpilogue && LIE_QWEN_SSM_PLANAR==0);
+#elif defined(LIE_QWEN_SSM_COMPACT_A) && LIE_QWEN_SSM_COMPACT_A
   // Private qualification only: retain original Q8 codes/scales in LDS and
   // reconstruct the identical half operands at the matrix-fragment consumer.
   // Global fetch ownership, K order, B staging and the epilogue stay native.
   constexpr bool kCompactA = true;
+  constexpr bool kRegisterScaleA = false;
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
     kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
     !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue &&
     LIE_QWEN_SSM_PLANAR==0);
 #else
   constexpr bool kCompactA = false;
+  constexpr bool kRegisterScaleA = false;
 #endif
 #if defined(LIE_QWEN_SSM_REGISTER_A) && LIE_QWEN_SSM_REGISTER_A
   constexpr bool kRegisterA = true;
@@ -41,6 +53,7 @@
   constexpr bool kRegisterA = false;
 #endif
   static_assert(!kCompactA || !kRegisterA);
+  static_assert(!kRegisterScaleA || (!kRegisterB && !kQualifiedSsmSmallTile));
 #if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
     kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
@@ -114,7 +127,8 @@
                 BK == 1 && WM == 8 && WN == 1 && kRowGroup == 1));
   constexpr int kSsmScratchSlices = kSsmScratchReuse ? 4 : 8;
   constexpr int kAChunks = BK * (kRegisterA ? 0 : BM) * (kCompactA ? 2 : 4);
-  constexpr int kAScaleChunks = kCompactA ? (BK * BM * sizeof(std::uint16_t) + 15) / 16 : 0;
+  constexpr int kAScaleChunks = kCompactA && !kRegisterScaleA
+      ? (BK * BM * sizeof(std::uint16_t) + 15) / 16 : 0;
   constexpr int kLdsChunks = kAChunks + kAScaleChunks + (kRegisterB ? 0 : BK * BN * 4);
   constexpr int kTransposeChunks = 8 * 16 * 36 * sizeof(float) / sizeof(uint4);
   constexpr int kComputeStorage =
@@ -206,14 +220,33 @@
   // The compact instance owns exactly two original blocks per thread. Scalar
   // vector members avoid an addressable lookahead array across the K loop.
   uint4 compact_a00, compact_a01, compact_a10, compact_a11;
+  uint4 compact_a20, compact_a21, compact_a30, compact_a31;
   std::uint32_t compact_d0, compact_d1;
+  uint2 next_scale_bits, current_scale_bits;
   uint4 b_data[kBPer][4];
   // Register-A owns one complete feature row, both K32 blocks, per thread.
   // It retires these exact decoded values after the matrix loop's K64 stage.
   uint4 current_a[kRegisterA ? BK : 1][4];
 
   const auto fetch_stage = [&](int kb0) {
-    if constexpr (kCompactA) {
+    if constexpr (kRegisterScaleA) {
+      // Scalar vector members keep the prefetch live in registers across
+      // WMMA; an addressable a_codes[p] array creates scratch traffic here.
+      const auto* blk0=a_ptr[0]+static_cast<std::size_t>(kb0+tid%BK)*34;
+      const auto* blk1=a_ptr[1]+static_cast<std::size_t>(kb0+tid%BK)*34;
+      __builtin_memcpy(&compact_a00,blk0+2,16);
+      __builtin_memcpy(&compact_a01,blk0+18,16);
+      __builtin_memcpy(&compact_a10,blk1+2,16);
+      __builtin_memcpy(&compact_a11,blk1+18,16);
+      if constexpr(BK==4) {
+        const auto* blk2=a_ptr[2]+static_cast<std::size_t>(kb0+tid%BK)*34;
+        const auto* blk3=a_ptr[3]+static_cast<std::size_t>(kb0+tid%BK)*34;
+        __builtin_memcpy(&compact_a20,blk2+2,16);
+        __builtin_memcpy(&compact_a21,blk2+18,16);
+        __builtin_memcpy(&compact_a30,blk3+2,16);
+        __builtin_memcpy(&compact_a31,blk3+18,16);
+      }
+    } else if constexpr (kCompactA) {
       static_assert(kAPer == 2 && BK == 2 && kBlockThreads == 256);
       const auto* blk0 = a_ptr[0] + static_cast<std::size_t>(kb0 + tid % 2) * 34;
       const auto* blk1 = a_ptr[1] + static_cast<std::size_t>(kb0 + tid % 2) * 34;
@@ -258,12 +291,27 @@
         const std::uint8_t* blk =
             a_ptr[p] +
             (static_cast<std::size_t>(live ? kb : (num_kb - 1)) * 34);
-        a_d[p] = live ? *reinterpret_cast<const std::uint16_t*>(blk) : 0U;
+        if constexpr (!kRegisterScaleA)
+          a_d[p] = live ? *reinterpret_cast<const std::uint16_t*>(blk) : 0U;
         __builtin_memcpy(&a_codes[p][0], blk + 2, 16);
         __builtin_memcpy(&a_codes[p][1], blk + 18, 16);
       }
 #endif
     }
+    }
+    if constexpr (kRegisterScaleA) {
+      // One original feature row per lane; WM8/WN1 gives every wave exactly
+      // its own 32 rows. Current bits survive the next-stage prefetch.
+#if defined(LIE_QWEN_SSM_REGISTER_SCALE_A) && LIE_QWEN_SSM_REGISTER_SCALE_A
+      const auto load_scale=[&](unsigned kb) {
+        const std::uint64_t block=lie_ssm_scale_source_block(r_block,tid,kb0,kb);
+        return static_cast<std::uint32_t>(
+            *reinterpret_cast<const std::uint16_t*>(w_bytes+block*34));
+      };
+      next_scale_bits=make_uint2(
+          lie_ssm_scale_pack_pair(load_scale(0),load_scale(1)),
+          BK==4?lie_ssm_scale_pack_pair(load_scale(2),load_scale(3)):0U);
+#endif
     }
 #if (!defined(LIE_QWEN_SSM_INPUT_LATE) || !LIE_QWEN_SSM_INPUT_LATE) && \
     (!defined(LIE_QWEN_SSM_REGISTER_B) || !LIE_QWEN_SSM_REGISTER_B)
@@ -297,7 +345,21 @@
   const __half2 magic = __floats2half2_rn(-1152.0F, -1152.0F);
   const __half2 zero2 = __floats2half2_rn(0.0F, 0.0F);
   const auto commit_stage = [&](int kb0) {
-    if constexpr (kCompactA) {
+    if constexpr (kRegisterScaleA) {
+      const int row0=tid/BK, row1=row0+256/BK, kk=tid%BK;
+      s_codes[kk][row0][code_swizzle(row0,0)]=compact_a00;
+      s_codes[kk][row0][code_swizzle(row0,1)]=compact_a01;
+      s_codes[kk][row1][code_swizzle(row1,0)]=compact_a10;
+      s_codes[kk][row1][code_swizzle(row1,1)]=compact_a11;
+      if constexpr(BK==4) {
+        const int row2=row0+128, row3=row0+192;
+        s_codes[kk][row2][code_swizzle(row2,0)]=compact_a20;
+        s_codes[kk][row2][code_swizzle(row2,1)]=compact_a21;
+        s_codes[kk][row3][code_swizzle(row3,0)]=compact_a30;
+        s_codes[kk][row3][code_swizzle(row3,1)]=compact_a31;
+      }
+      current_scale_bits=next_scale_bits;
+    } else if constexpr (kCompactA) {
       const int row0 = tid / 2;
       const int row1 = row0 + 128;
       const int kk = tid % 2;
@@ -486,8 +548,21 @@
           const std::uint32_t words[8] = {
               codes0.x, codes0.y, codes0.z, codes0.w,
               codes1.x, codes1.y, codes1.z, codes1.w};
+          std::uint16_t scale_bits;
+          if constexpr (kRegisterScaleA) {
+            // Both lane halves execute the exchange before reconstructing
+            // the unchanged native half operand. No cross-wave exchange.
+#if defined(LIE_QWEN_SSM_REGISTER_SCALE_A) && LIE_QWEN_SSM_REGISTER_SCALE_A
+            const std::uint32_t pair=kb<2?current_scale_bits.x:current_scale_bits.y;
+            const std::uint32_t own_scale=lie_ssm_scale_unpack_pair(pair,kb&1);
+            scale_bits=static_cast<std::uint16_t>(__shfl(own_scale,
+                lie_ssm_scale_source_lane(i,sub_lane),32));
+#endif
+          } else {
+            scale_bits=s_scales[kb * BM + row];
+          }
           const __half2 scale2 = __half2half2(
-              __builtin_bit_cast(__half, s_scales[kb * BM + row]));
+              __builtin_bit_cast(__half, scale_bits));
           __half2 h[16];
 #pragma unroll
           for (int q = 0; q < 8; ++q)
@@ -881,7 +956,7 @@
             const auto* src = reinterpret_cast<const float4*>(
                 tile_scratch + (tok_l * kOutputStride) + row_l);
             if constexpr (kSsmConv) {
-              static_assert(kQualifiedSsmSmallTile || kWave16 || (BN == 128 && BK == 2 &&
+              static_assert(kRegisterScaleA || kQualifiedSsmSmallTile || kWave16 || (BN == 128 && BK == 2 &&
                              ((BM == 256 && WM == 8 && WN == 1) ||
                               (BM == 256 && WM == 4 && WN == 2) ||
                               (BM == 128 && WM == 4 && WN == 2))) ||

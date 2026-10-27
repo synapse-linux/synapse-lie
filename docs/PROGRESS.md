@@ -1,4 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R490 native-output SSM scale-register preparation passes
+
+Native256x128 WM8/WN1 output reuse retained;private compact-code/scale-register
+BK2andBK4 plus compact-code/LDS-scale BK2control compile in one27-function
+module. All24native full bodies/metadata match selectedR482and R483loaded
+expectation. BK4LDS65,536bytes,VGPR256,no scratch/spills;BK2LDS36,864/VGPR214.
+Native49,152/VGPR220;compact-LDS36,864/VGPR215. Original16-bit scale headers
+are packed losslessly into32-bit registers,not requantized. Original codes,
+F16inputs,F32WMMA/K16order and32-token convolution source retained. Six focused
+CPU/sanitizer tests pass,actual entry24valid/456refusals,all65,536scale patterns.
+Initial addressable buffers80/144private bytes and later2VGPR/12byte spill
+failure are preserved;explicit scalar members and lossless header packing
+remove them. Local GPU-masked build under98C peaked86.125C. Source loop BK4
+stages/barriers halve,but compact reconstruction duplicates lane-half work;
+no dynamic occupancy/bandwidth or speed claim. No GPU run/model caller/default
+change;R482/MTP unchanged. Four complete numerical/operator controls remain.
+[Hypotheses,budgets and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-PREPARATION-R490.md).
+
 ## 2026-10-27 — R489 complete SSM tile/stage qualification; native retained
 
 All three native/BK2,native/BK4 and matched BK2/BK4 comparisons pass complete
