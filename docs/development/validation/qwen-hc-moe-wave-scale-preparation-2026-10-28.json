@@ -1,0 +1,87 @@
+{
+  "schema": "synapse-lie.hc-moe-wave-scale-preparation.v1",
+  "passed": true,
+  "source_base_commit": "d00ad8be80abe0d20a509cdab12cfd9fa7a4b503",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_wave_scale.inc": "e45dec9aa51ac419e3d50498fb1a2226f576499a8e9e9915f6e571adb6e4fc29",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "fecb3fde61a3d47a8151118e1291545fe6d0900b2c4924da8484df6958e0a6be",
+    "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "17ea98ccb2fa3be8a89469851e310c7392daaf12b72015059f30bf1d6d384f78",
+    "kernels/hip/qwen_flash/hc_moe_wave_scale.hpp": "f35687eb6485c3127b4c8858cb6042fe15922c21c2a74b81fbc5ea52720d23b3",
+    "tools/qualification/hc-moe-wave-scale-probe.hip": "9124219c3ad1a2f46de348caac587cad707ec175eedf262bb263ef5549a0c762",
+    "tools/qualification/hc-moe-wave-scale-probe.h": "72c3982faf1c2b41a53e4b877155781472e9c13e240b7e34361dee32d19cf70d",
+    "tools/qualification/hc-moe-wave-scale-entry.inc": "ae7fb337732352140c6a7a20f25cf1a977d92ce440c6ed2fcf80abc83f410ce6",
+    "tests/test_hc_moe_wave_scale_entry.cpp": "3a5bf126f1d2bc958ba5bb6dab8bbcd98f282fc4b9306b8ca7f6303ba2723a8b",
+    "tools/qualification/hc_moe_wave_scale/CMakeLists.txt": "fae0ef8dca94019de18346a2a4301dfce9691074f249f1efc8fbbbb76a5724f3",
+    "include/lie/qwen_hc_moe_next.h": "5032110fea86b238c7e5070caa645fa6a4fa3a9d428f6821c20b5a486b42095a"
+  },
+  "intake_receipt": "docs/development/validation/qwen-current-HC-intake-2026-10-28.json",
+  "intake_receipt_sha256": "0b60826006403102560e84a3167e317d40acae254228986dcd6e809262b713b9",
+  "source_attribution": "Pinned MIT HCport and already accepted Q8wave-owned final fold;no new donor import",
+  "candidate_axis": "Final-scale ownership only;runtime normalization width,ascending8partial fold and full numerical body retained",
+  "resources": {
+    "parent": {
+      "instruction_packets": 2945,
+      "VGPR": 91,
+      "SGPR": 38,
+      "LDS_bytes": 20992,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "kernarg_bytes": 112,
+      "kernel_arguments": 16,
+      "metadata_max_flat_workgroup_size": 1024,
+      "reciprocal_root_packets": 4,
+      "barrier_packets": 4
+    },
+    "wave_scale": {
+      "instruction_packets": 2921,
+      "VGPR": 77,
+      "SGPR": 38,
+      "LDS_bytes": 20992,
+      "private_bytes": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "kernarg_bytes": 112,
+      "kernel_arguments": 16,
+      "metadata_max_flat_workgroup_size": 1024,
+      "reciprocal_root_packets": 1,
+      "barrier_packets": 4
+    }
+  },
+  "all23_normal_HC_functions_and_metadata_exact": true,
+  "all11_private_parent_functions_and_metadata_exact": true,
+  "exact_same_16_argument_112byte_ABI": true,
+  "actual_shared_entry_threads": 256,
+  "metadata_maximum_is_not_actual_launch_geometry": true,
+  "source_shared_fold_DRY": true,
+  "CPU_tests": 6,
+  "normal_and_ASan_UBSan_LSan": true,
+  "leak_detection_enabled": true,
+  "actual_CPU_fixture_outputs": {
+    "hc-moe-wave-scale-binding-normal": "{\"passed\":true,\"invalid_bindings_refused\":58}\n",
+    "hc-moe-wave-scale-policy-normal": "HC model context/shape and borrowed-binding isolation pass; no GPU work\n",
+    "hc-moe-wave-scale-entry-normal": "{\"GPU_used\":false,\"accepted_full_16_argument_entries\":180,\"pre_enqueue_refusals\":7560,\"in_place_injection_preserved\":true,\"launch_error_preserved\":true}\n"
+  },
+  "audit_sha256": "358aa750e84d3153f867c2128f468e1579a3509438a0627cdd5aefd38a292fe7",
+  "build_sha256": "88782402f87a55386547fa2cc9cfe09c9266bed7d07e9e7473024bf0a30a5dce",
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "operator_timing_measured": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "normal_artifacts_unchanged": true,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "initial_checker_failures_retained": [
+    "metadata maximum mistaken for actual launch geometry",
+    "barrier_signal-only spelling missed inherited s_barrier"
+  ],
+  "SPDX-License-Identifier": "MIT",
+  "required_next_gates": [
+    "full original-format residual/scales/F16/next-injection arrays and independent FP64 witnesses",
+    "eager/in-place continuations and changed-input graphs with all112ABI bytes/16values and loaded-module identity",
+    "matched complete-operator event timing;resets/transfers outside timing;all warm/unfavorable samples retained",
+    "independent complete saved-array CPU replay and owned strong/release/external closure",
+    "shared model selection and canonical PP2048/chunk2048/TG128C1 gate after favorable operator result"
+  ]
+}

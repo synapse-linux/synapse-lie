@@ -141,6 +141,14 @@
   }
   __syncthreads();
   float scale[kStreams];
+#if defined(LIE_HC_MOE_WAVE_SCALE_PRIVATE) && LIE_HC_MOE_WAVE_SCALE_PRIVATE
+#if !defined(LIE_HC_MOE_REGISTER_EVEN_PRIVATE) || !defined(LIE_HC_MOE_NEXT_INJECT)
+#error "MoE wave-scale qualification requires the selected register-even body"
+#endif
+#define LIE_HC_NORM_WIDTH norm_hidden
+#include "hc_wave_scale.inc"
+#undef LIE_HC_NORM_WIDTH
+#else
 #pragma unroll
   for (std::uint32_t k = 0; k < kStreams; ++k) {
     float total = 0.0F;
@@ -149,6 +157,7 @@
     }
     scale[k] = rsqrtf(total / static_cast<float>(norm_hidden) + eps);
   }
+#endif
   if (threadIdx.x == 0) {
     *reinterpret_cast<float4*>(norm_scales + std::size_t(t) * 4) =
         float4{scale[0], scale[1], scale[2], scale[3]};

@@ -1,4 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R493 current HCledger and R494 shared final-scale fold prepared
+
+Rehashed selected-R482 R483trace/R486tables,only full-prefill rows,all11HCsymbols:
+HCdown348.332584ms,Q8norm+mix396.389472,MoEhalf norm+mix467.599910,other20.325593;
+total1,232.647559ms/23.991765%,no new profile or throughput. The MoEproducer alone
+306.242926ms/5.960591%still has4reciprocal-root packets versus1in accepted Q8.
+Typed F16/F32roles,gamma/weight reuse and allowed injection aliasing are explicit;
+logical bytes/source evaluations are not a physical DRAM ceiling.
+Exact accepted wave-owned scale fold extracted into one shared inc and reused
+by a private MoEregister-even kernel. Runtime denominator/ascending partials,
+F32anchors,half output,next-injection order and all4barriers retained. All23
+normal HCdevice bodies/full metadata and all11private-parent bodies match
+selected R482. Candidate static packets2945to2921,VGPR91to77,SGPR38/LDS20992
+unchanged,4reciprocal roots to1,no scratch/spills;not measured speed/occupancy.
+Six focused C17/C++ tests pass normal and ASan/UBSan/LSan with leak detection;
+actual16argument entry,borrowed refusals/in-place alias/launch errors checked.
+Metadata max1024is distinguished from actual256thread launch;initial wrong
+maximum and barrier-mnemonic audit exits1are retained,corrected audit0 without
+kernel/contract changes. GPU-masked build CPU80.750Cunder98C. No GPU run/model
+selector/default change;normal R482/MTP unchanged. Next complete arrays/FP64/
+continuation/actual graph+loaded-image and matched complete-operator gate.
+[Current HCsource/ISA](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-HC-R493.md).
+[Private shared-fold preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-WAVE-SCALE-PREPARATION-R494.md).
+
 ## 2026-10-27 — R492 complete native-output SSM qualification; all controls negative
 
 All four original-format complete GPU comparisons/frozen review/keeper0.

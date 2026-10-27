@@ -34,6 +34,13 @@ CPU replay. Register-scale BK2/BK4regress10.093%/15.542%versus native;matched
 K depth+8.001%and scale residency+4.876%also regress,all6pairs each. Keep native;
 normal R482unchanged.102hashes/external retirement pass,no owned GPU work remains.
 
+The [current HCintake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-HC-R493.md)
+identifies a final-normalization ownership difference between the selected Q8
+and MoEproducers. A [private shared-fold candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-WAVE-SCALE-PREPARATION-R494.md)
+reuses the accepted Q8fold,retaining runtime width,rounding and4barriers. Six
+CPU/sanitizer tests and exact23native-function/metadata checks pass. Candidate
+VGPR91to77/no spills is not a speed claim;GPU numerics/timing/model gates remain.
+
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)
 completes canonical C1 AR/noMTP PP2048/chunk2048/TG128 through8K:

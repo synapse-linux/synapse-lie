@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 6
 
+## Private shared MoE final-scale fold — October 28, 2026
+
+R494 retains selected register-even MoE112-byte/16argument ABI and the same
+C17borrowed-span,alias and phase/shape policy. Its shared private C++ entry
+passes all values and256thread geometry;normal/sanitizer fixtures preserve
+in-place injection and pre-enqueue/error behavior. Inherited metadata maximum
+1024is not actual geometry. No public ABI/state/reactive-owner/model default
+change. Complete numerical/actual-graph/image/performance qualification remains.
+
 ## Private register-scale SSM GPU qualification — October 27, 2026
 
 [R492](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SCALE-REGISTER-R492.md)

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R492 complete4-mode SSM GPU/numerical/graph/image/timing and102hashes/exact CPU replay/external retirement;all candidates slower,normal R482unchanged",
+  "latest_completed_block": "R493 HCcurrent ledger and R494 shared wave-owned final-fold source/CPU/ISA preparation",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
     "label": "lie-ssm-scale-register-20261027-r492",
@@ -20,7 +20,7 @@
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Price current HC subchains from R483/R486without duplicate phase aggregation:fixed HCdown,MoEhalf register-even combine/norm and Q8norm-view producer/mix. Match actual current caller/source/ISA and retained prior controls before any new hypothesis;no unchanged SSM retry.",
+  "next": "Reuse full HC MoEregister-even numerical/FP64/full-array/in-place continuation qualifier with new exact parent/candidate identities and112byte/16argument graph binding,then matched complete-operator timing and independent full replay/closure before model integration",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Price current HC subchains from R483/R486without duplicate phase aggregation:fixed HCdown,MoEhalf register-even combine/norm and Q8norm-view producer/mix. Match actual current caller/source/ISA and retained prior controls before any new hypothesis;no unchanged SSM retry.",
+  "next_action": "Reuse full HC MoEregister-even numerical/FP64/full-array/in-place continuation qualifier with new exact parent/candidate identities and112byte/16argument graph binding,then matched complete-operator timing and independent full replay/closure before model integration",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R492 completely closed;current selected prefill HC subchains are the next measured source/ISA/operand-residency audit",
+  "current_work": "Prepare complete numerical/graph/image/operator qualification for the private MoEwave-owned final-scale fold on selected register-even parent;normal R482 unchanged",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4987,7 +4987,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: R489 complete negative/favorable-ablation result committed;native-output-reuse BK4 compact-code/register-scale implementation now compiles at64KiB with zero scratch and all24native functions exact",
+  "previous_goal_turn_classification": "progress: current native-output SSM BK4actually qualifies at64KiB,but all4matched operator comparisons regress;full evidence retained and native selected",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6354,8 +6354,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: current native-output SSM BK4actually qualifies at64KiB,but all4matched operator comparisons regress;full evidence retained and native selected",
-  "last_completed_block": "R492 complete4-mode SSM GPU/numerical/graph/image/timing and102hashes/exact CPU replay/external retirement;all candidates slower,normal R482unchanged",
+  "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
+  "last_completed_block": "R493 HCcurrent ledger and R494 shared wave-owned final-fold source/CPU/ISA preparation",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -11577,7 +11577,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-27T22:51:26.056694+00:00",
+  "updated_at": "2026-10-27T23:33:45.704649+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -13728,5 +13728,22 @@
     "artifact_hashes_verified": 102,
     "external_scans": 2,
     "receipt": "docs/development/validation/qwen-ssm-scale-register-component-2026-10-27.json"
+  },
+  "r493_current_HC_intake": {
+    "receipt": "docs/development/validation/qwen-current-HC-intake-2026-10-28.json",
+    "passed": true,
+    "new_GPU_work": false,
+    "HC_ms": 1232.647559,
+    "target_MoE_ms": 306.242926
+  },
+  "r494_hc_moe_wave_scale_preparation": {
+    "receipt": "docs/development/validation/qwen-hc-moe-wave-scale-preparation-2026-10-28.json",
+    "passed": true,
+    "all23_normal_HC_functions_exact": true,
+    "GPU_used": false,
+    "GPU_numerics_qualified": false,
+    "operator_timing_measured": false,
+    "model_caller_integrated": false,
+    "default_enabled": false
   }
 }
