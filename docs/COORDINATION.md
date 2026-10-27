@@ -1,3 +1,21 @@
+## 2026-10-27 — R456 GPU window terminal; CPU collection only
+
+The frozen R456 fixture, remote review and window exit0; no model inference
+or GPU restart. Metadata-only read binds strong SHA256
+`4bb2070fb6105c29462a7bea1a497b66e27c13f4b506f1b5cb29821c79f81414`
+and release SHA256
+`c42f7ac5050797bbe3410b7259bad7ec3f3780f81d598aeac1322d7dcc4051c9`,
+released `2026-10-27T11:37:41.409732+00:00`, with the matching registry tail
+and empty KFD at the read. Full local inventory, external final check and
+exact saved-array CPU replay remain pending; no final qualification claim.
+Only owned CPU artifact transport is active, exec72343. The original transfer
+exit125/child-15 and partial archive remain; an identical182571008-byte prefix
+is proven before suffix resume. Bounds are900s archive preparation/5400s suffix,
+CPU100C remote/98C local, no frozen numerical input/reviewer/command changes.
+No .157 waiter/reservation/new GPU window or future grant. Standing waived-lock
+policy remains; none operated. R459 is GPU-masked local build/audit only, with
+no admission or normal-default change.
+
 ## 2026-10-27 — R456 single synthetic HC window frozen
 
 Run `lie-hc-fixed-surface-20261027-r456`, plan SHA256

@@ -1115,6 +1115,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         complete-operator timing gates, exact saved-array replay and retirement.
         Only after useful qualified results integrate shared ordinary-prefill
         model caller and original256K corpus-walk/AR guards. No static promotion.
+        R456 now exits0 remotely; full1.065GB array collection and local replay
+        remain pending. Original CPU transport exit125 is retained; identical
+        182571008-byte prefix resume changes no frozen verifier or GPU command.
   - [x] P05 R458 selected ordinary-AR logical-byte ledger: seven Q8/F16
     groups bind actual calls/grids and unique full ELF metadata to original
     tensor descriptors. Their diagnostic kernel-time shares are
@@ -1138,10 +1141,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       overrun is preserved and corrected without relaxing the reader.
       CPU-only; no new numerical/default/throughput claim or R407 input change.
       [Evidence](validation/qwen-current-q8-specialization-2026-10-26.json).
-      - [ ] After the prepared HC qualification, evaluate the distinct Q8
-        attention fixed-M/K hypothesis with original arithmetic and token
-        tails. Its ISA, full-array numerical and measured benefit gates remain
-        open; do not repeat the already present SSM fixed-M/K optimization.
+      - [x] R459 CPU-only attention M13312/K2560 propagation over the exact
+        canonical body: all23native functions/full metadata and11host bodies
+        exact; native160-byte ABI retained. Shape fields no longer load;
+        packets14872to14789,VGPR221to220,SGPR39to37,LDS49152/zero scratch.
+        Initial compiler/template and padding-reader refusals stay preserved.
+        No normal source selection, GPU qualification, occupancy or speed claim.
+        [Preparation](validation/qwen-attention-fixed-shape-preparation-2026-10-27.json).
+      - [ ] After full HC collection/review, qualify the private attention entry
+        on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
+        changed-input graphs; measure the complete operator before a common
+        model selector. Do not repeat SSM fixed-M/K already present or infer
+        throughput from the static packet reduction.
     - [x] R404 private implementation/CPU/ISA preparation: shared original
       arithmetic and pinned native object; VGPR143/SGPR22/LDS34816/zero spills,
       versus native138/26/50688. Six CPU tests,425 rejecting new reader cases,

@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R459 private attention shape propagation, CPU-only
+
+The exact canonical attention body now has a private M13312/K2560 instance
+with unchanged ABI, dynamic token tails, Q8 reconstruction, WMMA order and
+normalization/RoPE/F16 KV publication. All 23 selected native device bodies
+and full metadata, plus 11 public native host bodies, remain byte-exact.
+Private packets 14872 to 14789, VGPR 221 to 220, SGPR 39 to 37; LDS 49152,
+kernarg160 and zero scratch stay unchanged. The two shape fields stop loading.
+These are static facts, not speed/occupancy claims. Canonical qualification
+source matches the compiled evidence copy; no normal model/server selector.
+Initial non-template compiler refusal and alignment-word reader refusal are
+preserved; native template context and ELF-bounded disassembly resolve them
+without changing the numerical body or weakening byte-coverage checks.
+CPU peak 76 C, GPU masked. Full-array/FP64/RoPE/tail/graph GPU qualification
+and complete-operator/model performance remain open; MTP stays paused.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R459.md).
+
+R456's GPU fixture/window completed remotely with exit0. Its complete array
+collection is still pending: the 900s CPU transport was stopped at806s,
+exit125/child-15 preserved, after proving the1.065GB source could not fit that
+transfer bound. The unchanged archive stream's182571008-byte prefix matches;
+only the suffix is being transferred under a5400s post-retirement bound.
+All original local verifier assertions remain exact. No GPU restart, checker
+edit, partial-array qualification, default change or future grant.
+
 ## 2026-10-27 — R456 HC component window frozen, not admitted
 
 Plan `6dcc9906340fccf03f6a6eac93aa647ab7d3a695dced646098ce3c0a0803fb5f`

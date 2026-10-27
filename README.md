@@ -77,13 +77,21 @@ qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed
 is built and CPU-checked; GPU numerics, operator benefit and model integration
 remain unqualified. Normal R420 stays selected.
 
+The [R459 attention shape preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R459.md)
+propagates existing caller M/K constants through the unchanged numerical body.
+All 23 native device functions/metadata and 11 public host bodies remain exact;
+the private function removes 83 static packets and its shape argument loads.
+No GPU numerical/speed qualification or normal model selection is claimed.
+
 The [R456 HC execution method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-WINDOW-METHOD-R456.md)
 now has a [frozen single-fixture scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456-PLAN.md)
 after complete R455 retirement. This is not model inference, GPU admission or
 a speed result; normal R420 and paused MTP remain unchanged. The method
 adds82CPU refusal checks,16fresh-state checks and complete read-only archive
-replay coverage. It reuses R454 without rebuilding the kernel. No HC window
-is frozen or admitted while the sole R455 model comparison remains active.
+replay coverage. It reuses R454 without rebuilding the kernel. The subsequent
+single GPU fixture/window exits0 remotely; full raw-array collection and exact
+local CPU replay remain pending. Its CPU transfer resumes an identical prefix;
+no GPU rerun or partial-array qualification is substituted.
 
 The [R445 cooperative Q2 palette comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md)
 passes33complete guarded pairs/1056encoded FP64 witnesses, actual graph arguments/
