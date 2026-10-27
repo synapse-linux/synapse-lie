@@ -510,6 +510,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     and external retirement pass. Uniform latency-0.3846%,sparse-0.6050%,with
     opposing order-conditioned signs; retain all positives/contrary samples.
     [Complete record](validation/qwen-q2-fixed-surface-component-2026-10-27.json).
+    - [x] R448 canonical/qualifier entry unified; existing immutable phase
+      scope reused without new parameters.10CPU/sanitizer tests,two provider
+      contracts and exact R447 function/resources pass. Historical composition
+      collisions and ptrace failures preserved/resolved; normal header unchanged.
+      Actual model archive/relink/runtime still pending.
+      [Preparation](validation/qwen-q2-fixed-surface-shared-preparation-2026-10-27.json).
     - [ ] Qualify the retained small positive through the shared C17 ordinary
       2048-prefill model caller, exact module/dispatch and canonical corpus-walk/
       native AR guards before default delivery. No post-hoc cutoff or new

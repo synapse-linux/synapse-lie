@@ -51,6 +51,9 @@ bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *, lie_qwen_routed_
 bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *);
 /* Internal model qualification: exact ordinary non-MTP2048-row prefill only.
  * Caller carries session semantics; shape alone cannot identify this regime. */
+/* Same fixed geometry, restricted to ordinary2048-row prefill by C17. */
+bool lie_qwen_routed_fixed_surface_eligible(const lie_qwen_routed_request *,
+                                            uint32_t rows, bool ordinary_prefill);
 bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *,
                                       uint32_t rows, bool ordinary_prefill);
 /* Isolated original IQ2 fixed-bounds BN128 fragment-delivery qualifier only. */

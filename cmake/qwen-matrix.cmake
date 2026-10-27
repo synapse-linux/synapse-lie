@@ -226,6 +226,12 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/iq2_halfwave.hip
   third_party/gufo/qwen-iq2-halfwave.json)
 
+# Private fixed-surface instance and common session entry are part of identity.
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  kernels/hip/qwen_flash/q2_fixed_surface.hip
+  adapters/gufo-state/qwen-q2-model-entry-candidate-edits.json
+  third_party/gufo/qwen-q2-fixed-surface.json)
+
 # Qualified component and actual adjacent-consumer contract share receipts.
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   include/lie/qwen_hc_moe_next.h kernels/hip/qwen_flash/hc_moe_half_body.inc

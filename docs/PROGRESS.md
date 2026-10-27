@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R448 shared Q2 entry/scope source and CPU/ISA preparation
+
+Canonical model/qualifier compile one body, exact R447 function/full metadata;
+42native/prior shaders exact.10normal/sanitizer tests and2current-provider
+contracts pass. Reuse existing immutable phase scope/C17 ordinary2048-shape
+gate without new session parameters. Private header equals normal; AR/MTP/
+batch/vision/steering defaults remain. Historical signature collisions and
+sandbox LeakSanitizer failures are retained/resolved without disabling checks.
+CPU92.375C<98C,GPU masked. Actual model archive/relink/dispatch and canonical
+corpus-walk/AR qualification remain pending. R420/R421/MTP pause unchanged.
+[Source/preparation scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SHARED-R448.md).
+
 ## 2026-10-27 — R446/R447 Q2 fixed caller surface, complete operator pass
 
 One already-fixed parameter-surface axis only, native cooperative transport and

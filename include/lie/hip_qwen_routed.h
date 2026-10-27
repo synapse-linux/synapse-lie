@@ -15,6 +15,11 @@ bool lie_hip_qwen_routed(const lie_qwen_routed_request *, const lie_qwen_routed_
 bool lie_hip_qwen_routed_code_reuse(const lie_qwen_routed_request *,
                                    const lie_qwen_routed_bindings *, void *stream);
 #endif
+#if defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
+/* Internal model/qualifier entry: native transport, seven live arguments. */
+bool lie_hip_qwen_routed_fixed_surface(const lie_qwen_routed_request *,
+                                       const lie_qwen_routed_bindings *, void *stream);
+#endif
 #if defined(LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC) && LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC
 /* Opt-in synthetic qualifier only, borrowed bindings/stream; no model selector. */
 bool lie_hip_qwen_routed_pair_load(const lie_qwen_routed_request *,

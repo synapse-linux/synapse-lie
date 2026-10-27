@@ -26,7 +26,12 @@ static int simulatedLastError() { ++queries; return last_error; }
 #define hipGetLastError simulatedLastError
 #define hipLaunchKernelGGL(kernel,grid,block,shared,stream,...) \
   (seen_stream=(stream), ref::record(kernel,grid,block,__VA_ARGS__))
+#if defined(LIE_FIXED_SURFACE_MODEL_ENTRY_TEST)
+#define lie_qualify_q2_fixed_surface lie_hip_qwen_routed_fixed_surface
+#include "../kernels/hip/qwen_flash/q2_fixed_surface.hip"
+#else
 #include "../tools/qualification/q2-fixed-surface-probe.hip"
+#endif
 #undef hipLaunchKernelGGL
 #undef hipGetLastError
 

@@ -26,6 +26,12 @@ operator latency improves0.3846%uniform/0.6050%sparse in aggregate; order signs
 oppose. Preserve the small benefit for common-model qualification; no normal
 model/default or PP/TG claim. Native transport/precision and paused MTP stay.
 
+The [R448 shared-source preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SHARED-R448.md)
+uses one numerical entry and existing immutable phase scope without new session
+parameters.10normal/sanitizer tests,two current-composition contracts and exact
+R447 function/resources pass. Actual model relink/dispatch/throughput remain
+unqualified; normal R420 and paused MTP stay unchanged.
+
 The [R445 cooperative Q2 palette comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md)
 passes33complete guarded pairs/1056encoded FP64 witnesses, actual graph arguments/
 dependency, both complete loaded images and28hashes/exact CPU replay/external
