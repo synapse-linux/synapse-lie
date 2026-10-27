@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "preparation_provenance": "third_party/gufo/qwen-q2-code-reuse.json",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "actual_qualification": "docs/development/validation/qwen-q2-code-reuse-component-2026-10-27.json",
+  "numerical_GPU_qualified": true,
+  "exact_bits": true,
+  "full_array_pairs": 33,
+  "FP64_witnesses": 1056,
+  "changed_input_graphs": 3,
+  "actual_graph_arguments": 12,
+  "complete_loaded_images": 2,
+  "performance_promoted": false,
+  "default_enabled": false,
+  "model_selector": false,
+  "model_inference": false,
+  "latency_delta_percent": {
+    "uniform": 0.589449887865312,
+    "skew": 0.8114604520657487
+  },
+  "decision": "Keep private: both aggregate complete-operator latencies regress slightly with overlapping ranges and order interaction; no model/default admission."
+}

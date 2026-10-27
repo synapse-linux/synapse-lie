@@ -424,9 +424,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       canonical PP2048/TG128 guards and supported envelope/default delivery.
     No normal selector/model throughput claim or remaining job/future grant.
     [Complete result](validation/qwen-q2-half-fragment-qualification-2026-10-25.json).
-  - [ ] P03 temporal raw-code reuse, R433, targets the actual selected
-    R420/R421 Q2-down cost150.169ms/48calls at8K. This is a distinct mechanism
-    from adjacent-lane DPP, half-wave palettes and BK4 staging:
+  - [x] P03 temporal raw-code reuse, R433/R434, closes one private experiment
+    against actual selected R420/R421 Q2-down cost150.169ms/48calls at8K.
+    Numerics are exact but complete latency is slightly worse; broader P03 stays
+    open. This differs from adjacent-lane DPP, half-wave palettes and BK4 staging:
     - [x] Private common-body implementation and exact C17 caller/grid gate.
       Reuse32encoded bytes over two original BK2 stages; source requests
       760to440bytes/row, no additional precision/storage/arithmetic change.
@@ -443,12 +444,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Seven-file bounded scope is frozen after fresh verified R431 release;
       actual GPU numerical/operator result remains pending at this checkpoint.
       [Exact scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434-PLAN.md).
-    - [ ] Fresh frozen GPU numerical and balanced full-operator latency gates.
-      Keep all samples; source-request savings are not a performance verdict.
-    - [ ] If numerically accepted and faster, qualify original-model shared
-      caller and PP2048/TG128 corpus-walk envelope before automatic delivery.
+    - [x] R434 actual GPU qualification passes33 full bit-identical arrays,
+      1056 FP64 witnesses, graphs/twelve arguments and both exact loaded images.
+      Complete latency+0.589%uniform/+0.811%skew; only2/6 favorable pairs each.
+      All27 hashes, independent exact full-array CPU replay and external release
+      scans pass. All warm/slow samples/order interaction remain retained.
+    - [x] Model-delivery decision resolved: no admitted component benefit, so
+      no original-model window/default change. Future positive candidates still
+      require shared caller and PP2048/TG128 corpus-walk qualification.
     R420 remains selected; no model/AR/MTP change or new throughput claim.
     [Preparation and cost](validation/qwen-q2-code-reuse-preparation-2026-10-27.json).
+    [Full negative result](validation/qwen-q2-code-reuse-component-2026-10-27.json).
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,
     42intact parentGPUbodies and unchanged96VGPR/18560LDS/0private. Both windows

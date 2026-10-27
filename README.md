@@ -68,7 +68,7 @@ from760 to440 bytes per output row, without changing arithmetic or storage.
 Eight CPU/sanitizer tests pass; all42 native functions/metadata remain exact.
 The candidate uses104 rather than96 VGPR, identical18560 LDS bytes and no spill.
 Actual GPU numerics, graphs, loaded-image identity and full operator timing are
-still unqualified. Source-byte reduction is not a performance gain; normal R420,
+qualified by R434 below. Source-byte reduction is not a performance gain; normal R420,
 model rates and MTP pause remain unchanged.
 
 The [R434 component plan](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434-PLAN.md)
@@ -78,6 +78,15 @@ refusal controls pass. Actual graph checks include all twelve borrowed arguments
 and both complete loaded images. Fresh R431 closure/registry/KFD/boot/model-stat/
 RAM/storage/thermal checks pass; one bounded synthetic scope is frozen, without
 an actual GPU result at this checkpoint. Normal selection and model rates stay.
+
+The [R434 actual component result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434.md)
+passes33 complete bit-identical arrays/1056 FP64 witnesses, three changed-input
+graphs, all twelve arguments and both full loaded images. Operator latency
+changes2.930275to2.947547ms(+0.589%) for uniform routing and2.925541to2.949280ms
+(+0.811%) for skew routing, with only2/6 favorable pairs each. Ranges/order
+interaction remain visible; no positive model/default admission follows.
+All27 hashes, exact independent full-array CPU replay and two external scans
+pass. The .157 workload is closed/released; selected R420 rates and MTP pause stay.
 
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not

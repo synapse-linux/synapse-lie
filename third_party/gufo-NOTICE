@@ -15,6 +15,10 @@ Adapted code includes:
   All42 native device instructions and metadata remain exact. CPU/static
   preparation is not GPU numerical/performance qualification or selection.
   See third_party/gufo/qwen-q2-code-reuse.json and the R433 preparation receipt.
+  R434 subsequently qualifies33 full bit-identical GPU pairs/FP64/graph/loaded
+  images. Complete latency regresses slightly in both distributions; the private
+  path remains unselected. The separate qualification record preserves the
+  original preparation fingerprint: qwen-q2-code-reuse-qualification.json.
 - R429 extracts the retained f783fedb-derived WMMA attention body from
   kernels/hip/qwen_flash/attention.hpp into attention_wmma.hpp, preserving all
   seven native instruction extents and argument/resource metadata. The private

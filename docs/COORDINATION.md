@@ -1,3 +1,24 @@
+## 2026-10-27 — R434 actual START/FINE, exact replay and release verified
+
+Plan22358f467af0aa33a8b836b4acac2c1a867e11a3d66f7d47d8eadcae009c2f1c;
+admitted02:13:44.299684Z supervisor114960/start46838133,
+released02:14:08.207967Z. Fixture/review/keeper/foreground exit0. All33 full
+array pairs/1056 FP64 witnesses, graph/functions/twelve arguments and both full
+loaded HSA images pass. All27 artifact hashes, separate exact complete-array
+GPU-masked CPU replay and two external retirement scans pass. Full gzip output
+is retained remotely;26 metadata/code artifacts collected locally.
+
+Strong SHA256
+5b3884e17f67deb75b6ed8da1cf4fd76dadbfe40c17b5353cdb54e8977f2515e;
+release SHA256
+fd569494c63a5005f04a57060a6e9930c59e67d693fd70c45c1f4441b62faa0f.
+Owned PID/start/groups absent, KFD empty, model metadata/boot unchanged and
+registry tail exact. No current R434 GPU process or reservation. Leases=[] under
+owner waiver, no waived-lock operation or future grant. Both native exec handles
+are terminal/consumed. Private component regresses slightly, remains unselected;
+normal R420 model rates and paused MTP stay unchanged. New scope needs fresh gates.
+[Result and all timings](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434.md).
+
 ## 2026-10-27 — R434 Q2 raw-code reuse scope frozen, not admitted
 
 Plan22358f467af0aa33a8b836b4acac2c1a867e11a3d66f7d47d8eadcae009c2f1c

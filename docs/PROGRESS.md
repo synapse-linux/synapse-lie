@@ -1,4 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R434 actual Q2 component numerically exact, no latency benefit
+
+Fixture, frozen review, keeper/SSH and foreground driver exit0. All33 complete
+guarded arrays are bit-identical,1,903,382,658 bytes/arm;1056 encoded FP64
+witnesses, three changed-input graphs, two distinct actual functions, twelve
+borrowed arguments and complete loaded storage pass. Every16 timing pair,
+including four predeclared warmups, stays retained. Native/private means are
+2.930275/2.947547ms uniform(+0.589%) and2.925541/2.949280ms skew(+0.811%); only
+2/6 measured pairs favor the candidate in each. Ranges overlap/order effects
+remain; no positive model benefit or physical-bandwidth/occupancy cause is claimed.
+The private axis stays outside normal selection; broader P03 remains open.
+
+All27 inventory hashes verify,26 metadata/code artifacts locally and full2.038GB
+gzip remotely. Independent GPU-masked post-release CPU replay checks all full
+arrays and exactly reproduces the frozen reader; replay/external verifier exit0.
+Two external owned PID/start/group scans are empty, KFD empty, boot/model metadata
+unchanged and registry release tail exact. No local raw-array duplication.
+Admitted02:13:44.299684Z supervisor114960/start46838133;
+released02:14:08.207967Z. Strong5b3884e1.../releasefd569494...,
+leases=[] under owner waiver, no waived-lock operation or future grant.
+Both foreground/collection handles are terminal. Selected R420/R421 model rates
+and MTP pause remain unchanged;2300PP/37AR targets remain open.
+[Complete result, samples and remaining priority](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-REUSE-R434.md).
+
 ## 2026-10-27 — R434 full Q2 component fixture/review and bounded scope frozen
 
 The captured fixture composes the exact selected R420 parent and R433 private
