@@ -7,7 +7,10 @@ C17borrowed-span,alias and phase/shape policy. Its shared private C++ entry
 passes all values and256thread geometry;normal/sanitizer fixtures preserve
 in-place injection and pre-enqueue/error behavior. Inherited metadata maximum
 1024is not actual geometry. No public ABI/state/reactive-owner/model default
-change. Complete numerical/actual-graph/image/performance qualification remains.
+change. R495 now qualifies complete numerical arrays/FP64,actual graph nodes
+with all16values/11borrowed pointers per arm,256thread geometry and loaded
+12-function image identity. Complete latency1.815407to1.815697ms supplies no
+measured benefit;the private variant remains unselected. No public ABI change.
 
 ## Private register-scale SSM GPU qualification — October 27, 2026
 

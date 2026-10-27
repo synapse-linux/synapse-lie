@@ -125,6 +125,9 @@ int main(int argc,char**argv){
     hipKernelNodeParams params{};hip(hipGraphKernelNodeGetParams(node,&params));
     require(params.func==lie_qualify_hc_moe_register_even_kernel(v),"Captured kernel binding");
     require(params.func!=lie_qualify_hc_moe_register_even_kernel(!v),"Variants share captured function");
+#if defined(LIE_HMN_VALIDATE_GRAPH)
+    LIE_HMN_VALIDATE_GRAPH(params,binding[v],v);
+#endif
 #else
     require(nodes==(v?1u:2u),"Captured node count");
 #endif

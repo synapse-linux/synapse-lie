@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R493 HCcurrent ledger and R494 shared wave-owned final-fold source/CPU/ISA preparation",
+  "latest_completed_block": "R495 complete HC MoE wave-scale arrays/graphs/images/operator comparison and independent closure",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
-    "label": "lie-ssm-scale-register-20261027-r492",
-    "plan_sha256": "575f19bc3702cfb7db13e5e8c97938f32bce3f10013b1816f83cf47c769d7455",
-    "strong_sha256": "edad3f124cf14726ec6219a4290cc657734377a5f6a360d42f7bc688df60d1d8",
-    "release_sha256": "8a2f4ae7a312fba8d25cd4ba539f03dca0d5c3a5a97915ee1bbb22a414681ece",
-    "released_at": "2026-10-27T23:02:59.257784+00:00",
+    "label": "lie-hc-moe-wave-scale-20261028-r495",
+    "plan_sha256": "1c0a12c628966c012569a1aa41eb001a7e8a21fdc0802ed22abb014c3f7322d4",
+    "strong_sha256": "942b1ebf7c1c7f75fed5c0adaa2ca77b06ac594791f15705dbd9d5d278a067e4",
+    "release_sha256": "687a4e9c3970a48d52874038bd69aee87948bd7c8d91787f5cb61aa3e6ecda3f",
+    "released_at": "2026-10-27T23:48:30.229396+00:00",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Reuse full HC MoEregister-even numerical/FP64/full-array/in-place continuation qualifier with new exact parent/candidate identities and112byte/16argument graph binding,then matched complete-operator timing and independent full replay/closure before model integration",
+  "next_action": "Audit current HCdown and Q8up/mix producer-consumer materialization and last readers against retained R493/R486trace;choose a distinct larger-cost mechanism,avoiding unchanged negative tile/fold retries;qualify full original precision and actual shared caller before PP2048/TG128 model measurement",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Prepare complete numerical/graph/image/operator qualification for the private MoEwave-owned final-scale fold on selected register-even parent;normal R482 unchanged",
+  "current_work": "Continue measured P05 HC projection/writeback and normalized-consumer optimization;R495 fold has no operator gain and remains private;normal R482 unchanged",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6355,7 +6355,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R493 HCcurrent ledger and R494 shared wave-owned final-fold source/CPU/ISA preparation",
+  "last_completed_block": "R495 complete HC MoE wave-scale arrays/graphs/images/operator comparison and independent closure",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -13745,5 +13745,103 @@
     "operator_timing_measured": false,
     "model_caller_integrated": false,
     "default_enabled": false
+  },
+  "r495_hc_moe_wave_scale_component": {
+    "receipt": "docs/development/validation/qwen-hc-moe-wave-scale-component-2026-10-28.json",
+    "receipt_sha256": "e37d31a75ba69eaa966b342edbd1dad66a24b50bed0099cb00e42be5532cfab6",
+    "passed": true,
+    "decision": "PRIVATE_NO_MEASURED_OPERATOR_GAIN",
+    "timing": {
+      "control_ms": 1.8154071766666666,
+      "candidate_ms": 1.8156971733333334,
+      "latency_change_percent": 0.015974194130885522,
+      "favorable_pairs": 2,
+      "measured_pairs": 6,
+      "warmup_pairs": 2,
+      "discarded_samples": 0,
+      "pairs": [
+        {
+          "round": 0,
+          "warmup": true,
+          "first": "control",
+          "control_ms": 1.783355,
+          "candidate_ms": 1.830073475,
+          "latency_change_percent": 2.6196957420143496
+        },
+        {
+          "round": 1,
+          "warmup": true,
+          "first": "candidate",
+          "control_ms": 1.80167401,
+          "candidate_ms": 1.84275353,
+          "latency_change_percent": 2.280075073070509
+        },
+        {
+          "round": 2,
+          "warmup": false,
+          "first": "control",
+          "control_ms": 1.850713015,
+          "candidate_ms": 1.79719448,
+          "latency_change_percent": -2.8917792529815856
+        },
+        {
+          "round": 3,
+          "warmup": false,
+          "first": "candidate",
+          "control_ms": 1.80853355,
+          "candidate_ms": 1.79855454,
+          "latency_change_percent": -0.5517735626192732
+        },
+        {
+          "round": 4,
+          "warmup": false,
+          "first": "control",
+          "control_ms": 1.822293995,
+          "candidate_ms": 1.83549297,
+          "latency_change_percent": 0.724305465320918
+        },
+        {
+          "round": 5,
+          "warmup": false,
+          "first": "candidate",
+          "control_ms": 1.78651452,
+          "candidate_ms": 1.791294455,
+          "latency_change_percent": 0.26755645960268026
+        },
+        {
+          "round": 6,
+          "warmup": false,
+          "first": "control",
+          "control_ms": 1.827133535,
+          "candidate_ms": 1.833793045,
+          "latency_change_percent": 0.36447856012888913
+        },
+        {
+          "round": 7,
+          "warmup": false,
+          "first": "candidate",
+          "control_ms": 1.797254445,
+          "candidate_ms": 1.83785355,
+          "latency_change_percent": 2.25895143077528
+        }
+      ],
+      "order_strata": {
+        "control": {
+          "pairs": 3,
+          "control_ms": 1.8333801816666666,
+          "candidate_ms": 1.8221601649999999,
+          "latency_change_percent": -0.611985270641846
+        },
+        "candidate": {
+          "pairs": 3,
+          "control_ms": 1.7974341716666666,
+          "candidate_ms": 1.8092341816666666,
+          "latency_change_percent": 0.6564919141966996
+        }
+      }
+    },
+    "model_default_changed": false,
+    "full_array_CPU_replay": true,
+    "artifact_hashes_verified": 29
   }
 }

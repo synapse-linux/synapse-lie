@@ -39,7 +39,13 @@ identifies a final-normalization ownership difference between the selected Q8
 and MoEproducers. A [private shared-fold candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-WAVE-SCALE-PREPARATION-R494.md)
 reuses the accepted Q8fold,retaining runtime width,rounding and4barriers. Six
 CPU/sanitizer tests and exact23native-function/metadata checks pass. Candidate
-VGPR91to77/no spills is not a speed claim;GPU numerics/timing/model gates remain.
+VGPR91to77/no spills did not produce a measured speed gain in the
+[complete R495 GPU comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-WAVE-SCALE-R495.md):
+1.815407to1.815697ms(+0.015974%),only2/6pairs improve. All96full output pairs,
+FP64 witnesses,actual16argument graphs,loaded images and independent saved-array
+CPU replay pass.29hashes/two external retirement scans pass. Keep the selected
+kernel and R482;no model run or unchanged retry. Remaining HCprojection/
+writeback boundaries are next;2300PP/37AR remain open.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

@@ -1,4 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R495 full HC MoE wave-scale qualification, no measured gain
+
+GPU fixture,frozen review,keeper and final independent CPU replay all0.
+Selected register-even1.815407ms versus shared-wave fold1.815697ms(+0.015974%);
+only2/6pairs improve,opposite order-stratum signs. Keep selected kernel/normal
+R482;all warm/slow samples retained,no unchanged retry or model speed claim.
+96full arrays and737856FP64 witness values pass,including zero/tails,used1/10/32,
+actualgate513,in-place continuations and3changed-input graphs. Actual graphs
+check32argument values/22pointers,256threads and distinct function bindings;
+both loaded images equal the audited12-function module,11parent bodies exact.
+Six frontend plus6binding/policy/entry CPU tests pass,including untraced
+ASan/UBSan/LSan with leaks enabled;84bad graph values/geometries refused.
+The initial CPUfixture record-placement exit8 and postrelease wrapper's wrong
+summary-key exit1remain. Corrected wrapper replays the unchanged frozen reader/
+raw arrays exactly.29hashes,28local plus full1.669GBraw gzip retained remotely;
+two external retirement scans pass. Strong942b1ebf/release687a4e9c at23:48:30UTC;
+no owned GPUwork or future grant,waived locks unoperated,ports not checked.
+No new precision change,MTP work or normal build modification. Continue P05
+at larger-cost projection/writeback/normalized consumers,using current HCtrace
+and actual last readers before another kernel.2300PP/37ordinaryAR remain open.
+[R495 full data and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-WAVE-SCALE-R495.md).
+
 ## 2026-10-28 — R493 current HCledger and R494 shared final-scale fold prepared
 
 Rehashed selected-R482 R483trace/R486tables,only full-prefill rows,all11HCsymbols:
