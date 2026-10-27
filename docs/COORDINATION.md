@@ -1,3 +1,18 @@
+## 2026-10-27 — R456 single synthetic HC window frozen
+
+Run `lie-hc-fixed-surface-20261027-r456`, plan SHA256
+`6dcc9906340fccf03f6a6eac93aa647ab7d3a695dced646098ce3c0a0803fb5f`.
+The exact R455 closure/release/external checks and CPU replay are verified;
+fresh lookup confirms the released registry tail, same boot, empty KFD,
+unchanged model stat, sufficient RAM/storage and CPU 36.5 C. No stage or GPU
+admission yet. One prebuilt synthetic HC fixture, command <=900s, whole <=1800s,
+CPU <=100 C, eight hashed inputs. No model inference/payload read/hash, remote
+build/install/tuning/cleanup, default/MTP change or future grant. Repeated live
+gates, bounded own groups, strong closure, release, collection/independent
+review, external keeper verification and exact CPU replay remain mandatory.
+Standing leases=[]/owner-waived-five-fds; no waived locks are operated.
+[Frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456-PLAN.md).
+
 ## 2026-10-27 — R455 terminal, collected and exactly replayed
 
 The admission/progress entries below are historical. Actual foreground

@@ -1,4 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R456 HC component window frozen, not admitted
+
+Plan `6dcc9906340fccf03f6a6eac93aa647ab7d3a695dced646098ce3c0a0803fb5f`
+pins fully verified R455 retirement and the unchanged R454 qualifier/modules.
+One synthetic complete-operator fixture, no model inference; 900s command,
+1800s whole, CPU 100 C. Eight prebuilt files, original F16/F32 arithmetic;
+120 full pairs/216 FP64/graph and loaded-image gates expected. Fresh read-only
+registry/boot/KFD/model-stat/RAM/storage/thermal gates pass; repeated live
+admission checks still precede stage. No speed/default/MTP claim or future grant.
+[Frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456-PLAN.md).
+
 ## 2026-10-27 — R455 same-binary full-curve comparison closed
 
 All 12 cases, 774 frontiers, 768 full unprofiled output vectors, 216 hashes,

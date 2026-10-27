@@ -78,6 +78,9 @@ is built and CPU-checked; GPU numerics, operator benefit and model integration
 remain unqualified. Normal R420 stays selected.
 
 The [R456 HC execution method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-WINDOW-METHOD-R456.md)
+now has a [frozen single-fixture scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456-PLAN.md)
+after complete R455 retirement. This is not model inference, GPU admission or
+a speed result; normal R420 and paused MTP remain unchanged. The method
 adds82CPU refusal checks,16fresh-state checks and complete read-only archive
 replay coverage. It reuses R454 without rebuilding the kernel. No HC window
 is frozen or admitted while the sole R455 model comparison remains active.

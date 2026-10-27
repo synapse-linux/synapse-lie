@@ -1106,6 +1106,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         archive replays exactly through read-only ordinary/gzip input mapping.
         No kernel rebuild, frozen HC window, admission or GPU claim while
         R455 is live. [Method](validation/qwen-hc-fixed-surface-window-method-2026-10-27.json).
+      - [x] Freeze R456 single synthetic HC operator window after full R455
+        closure/replay/external verification and fresh read-only live gates.
+        Plan6dcc9906, eight prebuilt files, command900s/whole1800s/CPU100C.
+        Freeze is not GPU admission or model performance evidence.
+        [Scope](validation/qwen-hc-fixed-surface-frozen-window-2026-10-27.json).
       - [ ] Execute the prepared qualifier after full R455 closure; numerical and
         complete-operator timing gates, exact saved-array replay and retirement.
         Only after useful qualified results integrate shared ordinary-prefill

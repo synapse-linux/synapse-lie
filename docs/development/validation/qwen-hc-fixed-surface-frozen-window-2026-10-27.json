@@ -1,0 +1,69 @@
+{
+  "schema": "synapse-lie.hc-fixed-surface-frozen-window.v1",
+  "passed": true,
+  "plan_sha256": "6dcc9906340fccf03f6a6eac93aa647ab7d3a695dced646098ce3c0a0803fb5f",
+  "plan_path": "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/window-plan.json",
+  "label": "lie-hc-fixed-surface-20261027-r456",
+  "GPU_started": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-q2-fixed-surface-same-binary256k-20261027-r455",
+    "plan_sha256": "fb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1",
+    "release_sha256": "210a356430337245274aa4fe5776fa23dedcf7f7e79c594dd0f8d900d71211f6",
+    "strong_sha256": "aa948aaae57bfaa177803a74391315ba280440cd9c72d4465aad8a17f48e535e",
+    "workload_passed": true
+  },
+  "cases": [
+    "fixture"
+  ],
+  "whole_seconds": 1800,
+  "case_seconds": {
+    "fixture": 900
+  },
+  "cpu_limit_mc": 100000,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "staged_sha256": {
+    "component.json": "0383e3013ea4ac67c334c846516016c2231042af7750324d30efb6809f264b8d",
+    "core-case.py": "f5c5dbde861066ab2f7c3c6b6654a61d93d81ac59d5665296172f8c4abe535c3",
+    "expected-candidate.hsaco": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+    "expected-parent.hsaco": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+    "fixture": "5be30174ba1cd25ff17bdeb204439c2d079a89d57085d30084636024fea8bcfa",
+    "review-hc-down-chain.py": "c81cb67c773379c7af4b5f2b93c363f6a065dcaad4f02d265ec0a61a09aa6df9",
+    "review-hc-down-fixed-surface.py": "1983b1455be8c6bc1ea831cd1f333d0cfdf451ba35c7d656d1b986b87b185a57",
+    "review.py": "23988da738c072c27260b4cca07dea573ae598f093e47b79c7da95f73b7de45f"
+  },
+  "runner_source_sha256": "6b7cc7c1930aa7b7d93b7fdb710547bc1bde4e2996d8c01406ae5ed9b2ffce22",
+  "source_sha256": {
+    "include/lie/hip_qwen_matrix.h": "71f085ea6ecb4b192f1a71157bfb9282628b2b176d282a32de670ebc9e61672e",
+    "include/lie/qwen_hc.h": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "88a1fbf241986b91d9e09e9495028913ba8a7ce37acc3218c301d3bcf54de6c3",
+    "src/models/qwen_hc.c": "bdc482fc47e3565cf69629b256d9f81a15f1e326b888d036bc19d66e9e92db96",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/hc-down-chain-gpu.cpp": "8fae01bf0b10e68b39906e6b5082b8d2b41319576d343bcfd22983a595b4778a",
+    "tools/qualification/hc-down-fixed-surface-graph.h": "f70ca3cfeda567b0c501d7747db2ad76cc00860718b5058a646972a4189ae7f3",
+    "tools/qualification/hc-down-fixed-surface-graph.hpp": "dc76b9d27e1804eb5e7e443582b96b6c3d4b365b2b7483262e3175107a58fb82",
+    "tools/qualification/hc-down-graph-inspect.hpp": "5654bd5df88dd00d7fd4045699da12c675ad5de83eb0b9280fd677e20d2eeca8",
+    "tools/qualification/hc-down-tokens-graph.hpp": "0749fd165ede034a4ded65e1a756eb92c46d2686e3ebe51ea7c07fc8e731f529",
+    "tools/qualification/hc_down_fixed_surface/CMakeLists.txt": "0e0ec69d4e9ccd80e8560ffbc976dc4d82ed8618fb86bcc35874152d2652d15c",
+    "tools/qualification/hc_down_fixed_surface_component/CMakeLists.txt": "947119b29eaa60f5410a307c75b4c207ad3a8f120b48e367f045b708876abc3b",
+    "tools/qualification/prove-hc-down-fixed-surface.py": "7955cbd111e1151732d4c7d966c5c72e57f4b7ed9fb9786282c431cf5765881e",
+    "tools/qualification/review-hc-down-chain.py": "c81cb67c773379c7af4b5f2b93c363f6a065dcaad4f02d265ec0a61a09aa6df9",
+    "tools/qualification/review-hc-down-fixed-surface.py": "1983b1455be8c6bc1ea831cd1f333d0cfdf451ba35c7d656d1b986b87b185a57",
+    "tools/qualification/test-hc-down-fixed-surface-graph.c": "d64e24450751dad444757ad172fe374776aaf1d2feafeabea15bbc7bd7627ec3",
+    "tools/qualification/test-hc-down-fixed-surface-review.py": "9c5f5e1e0499922d51dbc605b4279f80f577d062851498884eb9aae1105e1f2f",
+    "tools/qualification/test-hc-down-fixed-surface.c": "53d630e3df356a7484090ea4c4461f6d7fc65e1bb576658dc24b422162d0e7da",
+    "tools/qualification/test-hc-down-tokens-review.py": "1d93186185f5443e54f099127199b4238308026892a196ed23a72408478d9606"
+  },
+  "method_checks_sha256": "6a846318e79b1e0cb821edd6f11c6671609a4fae1ffd5b78a3db0316e8958721",
+  "fresh_live_sha256": "ce35762e7f4d8a687d90acb522a1bec4ff9528a9f36ea5ff788468164b69306d",
+  "actual_freeze_CPU_exit": 0,
+  "future_grant": false,
+  "MTP_optimization_paused": true
+}
