@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_SMALL_TILE) && LIE_QWEN_SSM_SMALL_TILE
+  constexpr bool kQualifiedSsmSmallTile = true;
+  static_assert(kSsmConv && BM==128 && BN==64 && (BK==2 || BK==4) &&
+    WM==4 && WN==2 && kRowGroup==1 && !kHcMix && !kAttention &&
+    !kHalfWeights && !kHcUpChains && !kSsmScratchReuse &&
+    !kPreparedSsmWeights && !kSsmSlidingEpilogue && LIE_QWEN_SSM_PLANAR==0);
+#else
+  constexpr bool kQualifiedSsmSmallTile = false;
+#endif
 #if defined(LIE_QWEN_SSM_REGISTER_B) && LIE_QWEN_SSM_REGISTER_B
   constexpr bool kRegisterB = true;
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
@@ -872,7 +881,7 @@
             const auto* src = reinterpret_cast<const float4*>(
                 tile_scratch + (tok_l * kOutputStride) + row_l);
             if constexpr (kSsmConv) {
-              static_assert(kWave16 || (BN == 128 && BK == 2 &&
+              static_assert(kQualifiedSsmSmallTile || kWave16 || (BN == 128 && BK == 2 &&
                              ((BM == 256 && WM == 8 && WN == 1) ||
                               (BM == 256 && WM == 4 && WN == 2) ||
                               (BM == 128 && WM == 4 && WN == 2))) ||

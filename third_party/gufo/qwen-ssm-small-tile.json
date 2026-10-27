@@ -1,0 +1,61 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "parent_provenance": [
+    "third_party/gufo/qwen-f16-projection-port.json"
+  ],
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "61000da2ab6462b8596af7d997cd0e7a96fd1715811fa2d3ed189b867968669c",
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/attention_fixed_surface.hip": "b3bb07531982168e2f2a1186cb1c90eac8328208f532d020f7048faee2b3379d",
+    "tools/qualification/ssm-small-tile-probe.h": "a3cb3344aded57a6a1c71d48f110b494c369220ebf1efcae03467a90ef41c835",
+    "tools/qualification/ssm-small-tile-probe.hip": "b8258088f6c4c5ab1a4cb50227543f37871fbe4db24c09c6ccfcdeb6ec191b2e",
+    "tools/qualification/ssm-small-tile-entry.inc": "6c9d7ba19c008fcbc3f5e1dc5cf08c9aca400599dcc0774b75138d8d205569f6",
+    "tools/qualification/ssm_small_tile/CMakeLists.txt": "8ec0f2114d4df2ceb114756f84a499a20f22b743cb1a52202c4d5f5e5a3cb776",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tests/test_ssm_small_tile_map.c": "9a04b0e35799fc7a1faadd91c2d9b3d2be457ee818e69067ebd2298e93d3ce2c",
+    "tests/test_ssm_small_tile_entry.cpp": "c431de6058e76ffb7317da0d07e22e89b0cc0d0e2d97ab9001a22cd48ef3c765",
+    "tests/test_qwen_f16_projection.c": "e9d972c1335735c1f07beabd29976a8ff9fb4d2858eaca6d2094333463efbf9e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5"
+  },
+  "reference": "Current selected R482 fixed SSM Q8_0/F16 projection and native fused four-tap convolution",
+  "candidate": "Same canonical body,BM128/BN64/WM4/WN2 with separate BK2 tile control and BK4 staging ablation",
+  "base_commit": "4cdc1b9f5251521fa38507491245a2a4b72430a4",
+  "target": "gfx1151/wave32",
+  "regime": "ordinary prefill",
+  "reached_shape": {
+    "M": 16384,
+    "K": 2560,
+    "rows_for_planned_timing": 2048
+  },
+  "selected_native_functions_exact": 24,
+  "all_native_full_metadata_exact": true,
+  "selected_module_exact_to_R483": true,
+  "added_private_functions": 2,
+  "variant_ids": [
+    "ssm.small.tile.bk2.v1",
+    "ssm.small.tile.bk4.v1"
+  ],
+  "hypotheses": [
+    {
+      "id": "ssm.small.tile.bk2.v1",
+      "axis": "CTA output working set only",
+      "comparison": "native256x128/BK2 vs128x64/BK2",
+      "tradeoff": "Fewer accumulator values but more CTA/global operands and barriers; no speed claim"
+    },
+    {
+      "id": "ssm.small.tile.bk4.v1",
+      "axis": "K stage depth on identical small tile",
+      "comparison": "small128x64/BK2 vs small128x64/BK4",
+      "tradeoff": "Half as many K-loop stages but more registers/LDS; native remains common external control"
+    }
+  ],
+  "actual_GPU_launch_verified": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "fallback_reason": "Private CPU/source/ISA preparation; complete native/full-array/FP64/graph/image and matched timing gates remain"
+}

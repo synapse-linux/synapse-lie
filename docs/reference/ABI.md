@@ -4782,3 +4782,12 @@ R485 subsequently qualifies that private entry on the GPU with complete
 arrays/FP64/graphs and loaded-image identity. Its measured latency regresses
 on both reached shapes; it remains outside normal model selection. See
 `docs/development/validation/qwen-q8-local-owner-component-2026-10-27.json`.
+
+## Private SSM tile and K-stage qualification
+
+R487 preserves the original160-byte numerical kernel ABI and the shared C17
+SSM borrowed-buffer/refusal envelope. Its private plan only changes grid_x to
+ceil(rows/64),grid_y to128;the existing32-token boundary grid remains exact.
+The two included entries select BK2orBK4 over BM128/BN64/WM4/WN2,then enqueue
+the same native boundary with sticky-error propagation. There is no allocation,
+model selection or production/public ABI change. GPU qualification remains open.

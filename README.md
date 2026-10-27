@@ -19,6 +19,9 @@ additional precision reduction,HTTP/concurrency claim or MTP resumption.
 The [R485 complete Q8 transport test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-LOCAL-OWNER-R485.md)
 passes GPU numerics/graphs/images but regresses latency1.133%/1.058%on both
 reached shapes,all12pairs each. It remains private; normal R482 is unchanged.
+The [current prefill attribution](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-R486.md)
+now prices the selected R482 trace. The [SSM tile/K-stage preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SMALL-TILE-PREPARATION-R487.md)
+is CPU/ISA qualified only; GPU numerics/timing and model selection remain open.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

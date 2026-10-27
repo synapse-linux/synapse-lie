@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Re-audit dominant fixed-path delivery/reuse alternatives against retained profiles and actual selected source; no unchanged local-owner/compact-scale retry or model benchmark on this negative instance",
+  "next_action": "Build the full native/small-BK2/small-BK4 original-operand SSM qualifier with discriminating arrays/FP64/graph/loaded-image checks,then one fresh bounded synthetic operator window;normal R482 remains selected",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6357,8 +6357,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: distinct Q8 implementation,full native ISA parity,real complete GPU qualification/timing and verified negative decision;normal R482 preserved",
-  "last_completed_block": "R484 source/CPU/ISA committed;R485 full GPU Q8 component closed negative,26hashes/exact CPU replay/strong release and external retirement verified",
+  "current_goal_turn_classification": "progress: current full selected trace attributed,source-priced distinct SSM candidates implemented/CPU+ISA verified;no speed or normal selection claimed",
+  "last_completed_block": "R486 exact selected-prefill re-attribution;R487 private tile/K-stage controls built with24native functions exact and6sanitized CPU tests",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -13564,5 +13564,26 @@
     "future_grant": false,
     "receipt": "docs/development/validation/qwen-q8-local-owner-component-2026-10-27.json",
     "next": "Re-audit dominant fixed-path delivery/reuse alternatives against retained profiles and actual selected source; no unchanged local-owner/compact-scale retry or model benchmark on this negative instance"
+  },
+  "r486_current_prefill_intake": {
+    "receipt": "docs/development/validation/qwen-current-prefill-intake-2026-10-27.json",
+    "passed": true,
+    "new_GPU_work": false,
+    "selected_build": "build/attention-fixed-surface-normal-r482",
+    "unclassified_duration_ns": 0
+  },
+  "r487_ssm_small_tile_preparation": {
+    "receipt": "docs/development/validation/qwen-ssm-small-tile-preparation-2026-10-27.json",
+    "state": "PRIVATE_SOURCE_CPU_ISA_COMPLETE_GPU_UNQUALIFIED",
+    "CPU_ISA_passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "normal_default_changed": false,
+    "remaining": [
+      "Full original-operand arrays/FP64/guard/history/tail/changed-input GPU qualifier",
+      "Three-arm actual graphs/borrowed pointers/native boundary/complete loaded module and numerical checks",
+      "Matched complete-operator timing on original/native,small-BK2,small-BK4 including all warm/slow/order samples",
+      "Only qualified positive shapes reach shared C17 model caller and canonical corpus-walk comparison"
+    ]
   }
 }

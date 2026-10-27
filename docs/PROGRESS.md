@@ -1,4 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R486 current prefill attribution and R487 private SSM ablation
+
+Exact saved selected-R482 R483 trace replay closes every phase with no
+unclassified work: routed29.346%,HC23.992%,SSM12.040%,GDN9.527%,WMMAattention7.338%.
+SSM is the largest individual kernel at618.590ms/144calls across four chunks.
+No new GPU profile or throughput is claimed. Private smaller-tile BK2control
+and BK4staging variants compile;all24native GPU bodies/metadata stay exact,
+six CPU/sanitizer tests pass,original full160-byte ABI/K16 order/convolution
+retained. The doubled source operand payload and higher BK4VGPR are explicit;
+static packet reductions are not normalized-work or speed improvements.
+R482 stays selected,MTP paused. Full numerical/graph/image/operator qualification
+remains before model integration;no new GPU window or reservation exists.
+[Current profile](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-R486.md).
+[Private ablation and detailed remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SMALL-TILE-PREPARATION-R487.md).
+
 ## 2026-10-27 — R485 Q8 local product transport measured negative
 
 Actual complete GPU qualification passes:103full pairs,19encoded cases,
