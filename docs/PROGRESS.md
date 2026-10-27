@@ -1,4 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R489 complete SSM tile/stage qualification; native retained
+
+All three native/BK2,native/BK4 and matched BK2/BK4 comparisons pass complete
+GPU arrays,full160-byte ABI/graphs and actual loaded-image checks. Each has
+11cases at seven row counts,22full projection/convolution pairs,44case/sample
+witness IDs(28distinct encoded operand pairs),48timed full outputs. All arrays
+agree across processes. Native4.859746ms versus smallBK2 9.706698ms(+99.737%);
+native4.884567ms versus smallBK4 7.617574ms(+55.952%),both0/6faster pairs.
+The matched smaller-tile BK4 saves19.879%versus BK2,all6pairs favorable;retain
+this staging result without claiming native/model improvement. Normal R482
+unchanged,MTP paused,no smaller-tile model run or unchanged retry.
+All80hashes(77local files/3complete remote raw archives),exact post-release
+full-array CPU replay,two external scans and keeper/driver/review0. Strong
+adff7e5a,release721590c9 at22:26:59UTC;CPU/GPU79.750/66C. Waived locks unoperated,
+ports not configured/checked,no owned job or future grant. Next source audit:
+keep native output reuse while fitting a larger K stage in the compiler LDS
+budget;price original-code/scale ownership before building another variant.
+[All samples,coverage clarification and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SMALL-TILE-R489.md).
+
 ## 2026-10-27 — R488 full SSM comparison frontends and strict readers prepared
 
 Three host frontends link the exact R487numerical object for native/BK2,

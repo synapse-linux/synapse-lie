@@ -8,11 +8,11 @@
   "latest_completed_block": "R483 automatic normal attention delivery fully qualified, selected R482 with contrary PP samples retained",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
-    "label": "lie-q8-local-owner-20261027-r485",
-    "plan_sha256": "d6aa3cb6d6d5d931fad2806d691759ccca53c9bcbdb06dd5cc455679fd01f229",
-    "strong_sha256": "dc9cf251a1da04763c3f8664737eb883773d5b122d4fb0c520672c898ed61979",
-    "release_sha256": "d9362398bd0374cfee5db26eae0fcb9072f9a843f0a34f482de64a312c858562",
-    "released_at": "2026-10-27T21:41:37.461812+00:00",
+    "label": "lie-ssm-small-tile-20261027-r489",
+    "plan_sha256": "3a409d23c7d488e13ef0eadc7d36b6434e9f89b6426a1919ebcf90bcf17385b0",
+    "strong_sha256": "adff7e5a906bdba15c0d60ea131e59651eb51431b741da5e57eaef2b4355e579",
+    "release_sha256": "721590c9f6a8072dbbd13f97bf77cc60d8499adbe87c8f05278a8fed35b1905f",
+    "released_at": "2026-10-27T22:26:59.211494+00:00",
     "external_scans": 2,
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Build the full native/small-BK2/small-BK4 original-operand SSM qualifier with discriminating arrays/FP64/graph/loaded-image checks,then one fresh bounded synthetic operator window;normal R482 remains selected",
+  "next_action": "Re-audit native-tile compact-Q8 operand residency and source scale ownership for a bounded larger-K stage without losing native output reuse;64KiB budget/source/ISA first,no unchanged small-tile retry",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6357,8 +6357,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: current full selected trace attributed,source-priced distinct SSM candidates implemented/CPU+ISA verified;no speed or normal selection claimed",
-  "last_completed_block": "R486 exact selected-prefill re-attribution;R487 private tile/K-stage controls built with24native functions exact and6sanitized CPU tests",
+  "current_goal_turn_classification": "progress: full original-format GPU qualification establishes small tiles lose to native;favorable isolated larger-K ablation retained;normal R482 unchanged",
+  "last_completed_block": "R488 complete three-arm qualifier committed;R489 all GPU/array/graph/image gates and three matched timings closed with80hashes/exact CPU replay/external retirement",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -11708,31 +11708,29 @@
     "plan_frozen": false
   },
   "active_runtime": {
-    "state": "CLOSED_GPU_COMPONENT_NEGATIVE_BOTH_SHAPES",
-    "label": "lie-q8-local-owner-20261027-r485",
-    "plan_sha256": "d6aa3cb6d6d5d931fad2806d691759ccca53c9bcbdb06dd5cc455679fd01f229",
+    "state": "CLOSED_ALL_THREE_COMPONENTS_NUMERICALLY_QUALIFIED_NATIVE_FASTER",
+    "label": "lie-ssm-small-tile-20261027-r489",
+    "plan_sha256": "3a409d23c7d488e13ef0eadc7d36b6434e9f89b6426a1919ebcf90bcf17385b0",
     "foreground_exec_session": null,
     "foreground_actual_exit_code": 0,
     "collection_exec_session": null,
     "collection_actual_exit_code": 0,
-    "CPU_replay_actual_exit_code": 0,
+    "independent_CPU_replay_exit_code": 0,
     "actual_GPU_launch_proven": true,
     "numerical_qualification_passed": true,
-    "performance_admitted": false,
+    "operator_benefit_vs_native": false,
+    "matched_K_stage_benefit": true,
     "model_inference": false,
-    "model_performance_assessed": false,
-    "full_output_pairs": 103,
-    "FP64_witnesses": 76,
-    "artifact_hashes_verified": 26,
-    "strong_sha256": "dc9cf251a1da04763c3f8664737eb883773d5b122d4fb0c520672c898ed61979",
-    "release_sha256": "d9362398bd0374cfee5db26eae0fcb9072f9a843f0a34f482de64a312c858562",
-    "released_at": "2026-10-27T21:41:37.461812+00:00",
+    "normal_default_changed": false,
+    "artifact_hashes_verified": 80,
+    "strong_sha256": "adff7e5a906bdba15c0d60ea131e59651eb51431b741da5e57eaef2b4355e579",
+    "release_sha256": "721590c9f6a8072dbbd13f97bf77cc60d8499adbe87c8f05278a8fed35b1905f",
+    "released_at": "2026-10-27T22:26:59.211494+00:00",
     "external_scans": 2,
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
-    "receipt": "docs/development/validation/qwen-q8-local-owner-component-2026-10-27.json",
-    "next": "Re-audit dominant fixed-path delivery/reuse alternatives against retained profiles and actual selected source; no unchanged local-owner/compact-scale retry or model benchmark on this negative instance"
+    "receipt": "docs/development/validation/qwen-ssm-small-tile-component-2026-10-27.json"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -13585,5 +13583,35 @@
       "Matched complete-operator timing on original/native,small-BK2,small-BK4 including all warm/slow/order samples",
       "Only qualified positive shapes reach shared C17 model caller and canonical corpus-walk comparison"
     ]
+  },
+  "r488_ssm_small_tile_qualifier": {
+    "receipt": "docs/development/validation/qwen-ssm-small-tile-qualifier-2026-10-27.json",
+    "implementation_commit": "689b4d201df2f41fa6c6bd6c182c97c9df686d5d",
+    "CPU_image_checks_passed": true
+  },
+  "r489_ssm_small_tile_result": {
+    "state": "CLOSED_ALL_THREE_COMPONENTS_NUMERICALLY_QUALIFIED_NATIVE_FASTER",
+    "label": "lie-ssm-small-tile-20261027-r489",
+    "plan_sha256": "3a409d23c7d488e13ef0eadc7d36b6434e9f89b6426a1919ebcf90bcf17385b0",
+    "foreground_exec_session": null,
+    "foreground_actual_exit_code": 0,
+    "collection_exec_session": null,
+    "collection_actual_exit_code": 0,
+    "independent_CPU_replay_exit_code": 0,
+    "actual_GPU_launch_proven": true,
+    "numerical_qualification_passed": true,
+    "operator_benefit_vs_native": false,
+    "matched_K_stage_benefit": true,
+    "model_inference": false,
+    "normal_default_changed": false,
+    "artifact_hashes_verified": 80,
+    "strong_sha256": "adff7e5a906bdba15c0d60ea131e59651eb51431b741da5e57eaef2b4355e579",
+    "release_sha256": "721590c9f6a8072dbbd13f97bf77cc60d8499adbe87c8f05278a8fed35b1905f",
+    "released_at": "2026-10-27T22:26:59.211494+00:00",
+    "external_scans": 2,
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "receipt": "docs/development/validation/qwen-ssm-small-tile-component-2026-10-27.json"
   }
 }

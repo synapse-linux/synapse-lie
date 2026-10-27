@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 6
 
+## Private complete SSM tile and K-stage qualification — October 27, 2026
+
+The [R489 SSM qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-SMALL-TILE-R489.md)
+checks actual full160-byte projection ABIs,all12arguments including72zero
+attention bytes,borrowed pointers,grids and native boundary in all three
+comparisons. Both smaller tiles preserve outputs but are slower than native;
+no public ABI or normal caller/default changes.
+
 ## Private wider-feature context qualifier — October 26, 2026
 
 The additive `lie_qwen_iq2_feature_wide_context_select` is a pure C17 eligibility

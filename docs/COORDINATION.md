@@ -1,3 +1,20 @@
+## 2026-10-27 — R489 three SSM components fully closed/released
+
+Run`lie-ssm-small-tile-20261027-r489`,plan`3a409d23c7d488e13ef0eadc7d36b6434e9f89b6426a1919ebcf90bcf17385b0`,
+source`689b4d201df2f41fa6c6bd6c182c97c9df686d5d`. All three fixture commands,
+reviewer,keeper/driver/collection and independent full-array CPU replay exit0.
+All80hashes verify:77local metadata/code files and three complete remote raw
+archives; no local raw-copy claim. Strong
+`adff7e5a906bdba15c0d60ea131e59651eb51431b741da5e57eaef2b4355e579`,release
+`721590c9f6a8072dbbd13f97bf77cc60d8499adbe87c8f05278a8fed35b1905f`,at
+`2026-10-27T22:26:59.211494+00:00`. Two external owned PID/start/group scans
+and KFD empty;boot/model stat and registry tail match. Ports not configured or
+checked. CPU/GPU79.750/66C. Standing leases=[]/owner-waived-five-fds;no waived
+lock operated. No owned GPU job,transfer,waiter/reservation or future grant.
+Both small tiles are numerically qualified but slower than native;normal R482
+unchanged,MTP paused. Subsequent concrete scopes retain fresh live checks and
+automatic owned closure under standing user authority.
+
 ## 2026-10-27 — R485 Q8 component fully closed/released
 
 Run`lie-q8-local-owner-20261027-r485`,plan`d6aa3cb6d6d5d931fad2806d691759ccca53c9bcbdb06dd5cc455679fd01f229`,
