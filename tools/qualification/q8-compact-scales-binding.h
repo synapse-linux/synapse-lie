@@ -17,6 +17,8 @@ extern "C" {
 #endif
 int lie_qualify_q8_compact_scales(const lie_q8_compact_scales_binding *,
     const lie_qwen_dense_request *,void *);
+int lie_qualify_q8_scale_publication(const lie_q8_compact_scales_binding *,
+    const lie_qwen_dense_request *,void *);
 #ifdef __cplusplus
 }
 #endif

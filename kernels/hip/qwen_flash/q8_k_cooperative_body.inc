@@ -62,11 +62,25 @@
 #if defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES
     // The four K8 consumers address the same original K32 input block.
     // One writer publishes its original half bits; all readers widen exactly.
+#if !defined(LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED) || !LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED
     if(kqs==0)scales[step][lane/(QI8_0/vdr)]=dx[j];
+#endif
 #else
     scales[step][lane]=__half2float(dx[j]);
 #endif
   }
+#if defined(LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED) && LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED
+  // Products have no dependency on the scale publication. All five values
+  // are already loaded; one lane mask covers their independent LDS stores.
+  // The unchanged CTA barrier still precedes every consumer read.
+  if(kqs==0) {
+#pragma unroll
+    for(int j=0;j<local_steps;++j) {
+      const int step=wave+j*producers;
+      scales[step][lane/(QI8_0/vdr)]=dx[j];
+    }
+  }
+#endif
   __syncthreads();
   if(wave==0){
     float sum=0.0f;

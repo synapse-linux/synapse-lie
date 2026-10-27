@@ -1,3 +1,13 @@
+## 2026-10-27 — R439 local Q8 publication preparation only
+
+GPU-masked local source/build/CPU/sanitizer/ISA work only; no .157 stage,
+admission, GPU command, FD/lease/waiter/reservation or future grant. One private
+writer-mask placement differs; normal R420 and paused MTP stay. Complete
+GPU numerical/graph/image and balanced operator gates need a fresh scope.
+Latest actual predecessor remains R438 strong4f52b338/release6383aedf,
+with verified full-array CPU replay and external retirement. Standing owner
+waiver is leases=[]/owner-waived-five-fds; no waived-lock operation claimed.
+
 ## 2026-10-27 — R438 actual Q8 component closed/released/replayed
 
 Run `lie-q8-compact-scales-20261027-r438`, frozen plan

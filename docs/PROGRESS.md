@@ -1,4 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R439 Q8 writer mask isolated and simplified
+
+The R438 negative's exact ISA exposes five repeated writer-mask regions. One
+distinct private variant places all five independent original-half stores
+under one condition after unchanged product publication. Encoded operands,
+scale values/indices, FMA/butterfly, one barrier, one-row/block64 geometry and
+1440LDS stay. The private host entry now shares validation/error handling via
+explicit function/kernel bindings instead of duplicating the launch code.
+
+All96 selected native functions and the R438 private function remain exact
+in bytes/full metadata; exactly one numerical entry is added. Eight normal/
+ASan/UBSan/LSan CTests pass, including40pre-enqueue refusals for each actual
+entry per mode and exhaustive transport. Local GPU visibility is masked,
+nice10/max two jobs, CPU peak81.375C below98C. Static packets218to199,
+mask saves5to1,exec-zero branches7to3,VGPR34to33; waits33to35 remain a cost.
+No GPU numerical qualification, model selector or speedup is claimed. Last
+actual release remains R438. R420/R421 rates and paused MTP stay unchanged.
+[Preparation and exact counts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SCALE-PUBLICATION-R439.md).
+
 ## 2026-10-27 — R438 current Q8 scale component closed negative
 
 Run `lie-q8-compact-scales-20261027-r438` completes its actual frozen GPU

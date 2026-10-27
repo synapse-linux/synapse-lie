@@ -1,0 +1,329 @@
+{
+  "schema": "synapse-lie.q8-scale-publication-preparation.v1",
+  "passed": true,
+  "date": "2026-10-27",
+  "state": "PRIVATE_CPU_ISA_COMPLETE_GPU_UNQUALIFIED",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "be7fad270ae43d9f1cb3b6bdaf39732f22d178d9de7f8d281ec13318c2b2dce6",
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "kernels/hip/qwen_flash/q8_compact_scales.hpp": "2f4626209b72bfecc759c6a17cd5bedc41a9569d799bb49a62636fb9231ad644",
+    "kernels/hip/qwen_flash/q8_scale_publication.hpp": "ba621a0e3c447cd8cc1eb7c186f925f0343e2b1776c2dab93eaefad9296f49af",
+    "kernels/hip/qwen_flash/q8_compact_scales_entry.inc": "1e9a37d5e4fb89743c8158c0ce3d1a9a4987cd5a96449acca3ab0994c7f40078",
+    "tools/qualification/q8-compact-scales-binding.h": "c7f5a8e6a3d3622425ade50cb41f6577b7b0c472c44409839c07a0afd2c1bb40",
+    "tools/qualification/q8-compact-scales-probe.hip": "1266d82571687da3965571ed1bc1c070610c5e91d36889a47174ee28bbe548e3",
+    "tools/qualification/q8-scale-publication-probe.hip": "7c3122a51b6694e52dfb7abe21ecbea6308a91592f3009243d008e4c4f6640d9",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "tools/qualification/q8_compact_scales/CMakeLists.txt": "b80d7c7f9d37fb6f78bf379211ed5618c0c59541696670391d3884951dd3bb69",
+    "tests/test_qwen_q8_compact_scale_transport.c": "7afd69d16cadf21f7c03495eb3f68b4b7ea6b6d4286f792614cbebe987d78d10",
+    "tests/test_qwen_q8_compact_scale_binding.cpp": "fa725b6118b57003923cef1e9181c3cd26436c40ecfeca0c1aa4103b956bbf54",
+    "tests/test_qwen_vector.c": "f9a127ec1ad411b601b39a488f987b72bc75388a61f70d81d619b024d2935cd7",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "include/lie/qwen_vector.h": "c2b8ce0aa8690c4f6b6854d1e929b8b6e35bc96ec5069e331deaa9dbc0ea0afd",
+    "third_party/gufo/qwen-q8-scale-publication.json": "b3e3ca98f121c5276b86ecbd89b34fbd7c1750578a3df85e0dd27659cb4ce121"
+  },
+  "selected_native_functions_exact": 96,
+  "R438_private_function_exact": true,
+  "added_numerical_functions": 1,
+  "native_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "R438_symbol": "_ZN3lie8qwen_hip6vectorL31mul_mat_vec_q8_k_compact_scalesEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "candidate_symbol": "_ZN3lie8qwen_hip6vectorL34mul_mat_vec_q8_k_scale_publicationEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "static_packets": [
+    175,
+    218,
+    199
+  ],
+  "static_mask_saves": [
+    1,
+    5,
+    1
+  ],
+  "static_execz_branches": [
+    2,
+    7,
+    3
+  ],
+  "static_wait_counts": [
+    26,
+    33,
+    35
+  ],
+  "static_VGPR": [
+    36,
+    34,
+    33
+  ],
+  "static_LDS_bytes": [
+    2560,
+    1440,
+    1440
+  ],
+  "metadata": {
+    "native": {
+      ".vgpr_count": 36,
+      ".sgpr_count": 11,
+      ".group_segment_fixed_size": 2560,
+      ".private_segment_fixed_size": 0,
+      ".vgpr_spill_count": 0,
+      ".sgpr_spill_count": 0,
+      ".kernarg_segment_size": 24,
+      ".wavefront_size": 32
+    },
+    "R438": {
+      ".vgpr_count": 34,
+      ".sgpr_count": 11,
+      ".group_segment_fixed_size": 1440,
+      ".private_segment_fixed_size": 0,
+      ".vgpr_spill_count": 0,
+      ".sgpr_spill_count": 0,
+      ".kernarg_segment_size": 24,
+      ".wavefront_size": 32
+    },
+    "candidate": {
+      ".vgpr_count": 33,
+      ".sgpr_count": 11,
+      ".group_segment_fixed_size": 1440,
+      ".private_segment_fixed_size": 0,
+      ".vgpr_spill_count": 0,
+      ".sgpr_spill_count": 0,
+      ".kernarg_segment_size": 24,
+      ".wavefront_size": 32
+    }
+  },
+  "R438_vs_native_instruction_delta": {
+    "ds_load_b32": {
+      "before": 20,
+      "after": 10,
+      "delta": -10
+    },
+    "ds_load_u16_d16": {
+      "before": 0,
+      "after": 10,
+      "delta": 10
+    },
+    "ds_store_b16": {
+      "before": 0,
+      "after": 5,
+      "delta": 5
+    },
+    "ds_store_b32": {
+      "before": 10,
+      "after": 5,
+      "delta": -5
+    },
+    "s_and_saveexec_b32": {
+      "before": 1,
+      "after": 5,
+      "delta": 4
+    },
+    "s_cbranch_execz": {
+      "before": 2,
+      "after": 7,
+      "delta": 5
+    },
+    "s_clause": {
+      "before": 3,
+      "after": 5,
+      "delta": 2
+    },
+    "s_delay_alu": {
+      "before": 9,
+      "after": 19,
+      "delta": 10
+    },
+    "s_mov_b32": {
+      "before": 2,
+      "after": 3,
+      "delta": 1
+    },
+    "s_or_b32": {
+      "before": 0,
+      "after": 5,
+      "delta": 5
+    },
+    "s_waitcnt": {
+      "before": 26,
+      "after": 33,
+      "delta": 7
+    },
+    "v_and_b32_e32": {
+      "before": 2,
+      "after": 3,
+      "delta": 1
+    },
+    "v_cmp_eq_u32_e32": {
+      "before": 1,
+      "after": 2,
+      "delta": 1
+    },
+    "v_cmp_gt_u32_e32": {
+      "before": 1,
+      "after": 0,
+      "delta": -1
+    },
+    "v_cmpx_gt_u32_e32": {
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    "v_cvt_f32_f16_e32": {
+      "before": 10,
+      "after": 15,
+      "delta": 5
+    },
+    "v_dual_mov_b32": {
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    "v_dual_mul_f32": {
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    "v_lshl_add_u32": {
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    "v_lshl_or_b32": {
+      "before": 1,
+      "after": 3,
+      "delta": 2
+    },
+    "v_lshlrev_b32_e32": {
+      "before": 2,
+      "after": 3,
+      "delta": 1
+    },
+    "v_lshrrev_b32_e32": {
+      "before": 1,
+      "after": 2,
+      "delta": 1
+    },
+    "v_mov_b32_e32": {
+      "before": 3,
+      "after": 1,
+      "delta": -2
+    },
+    "v_mul_f32_e32": {
+      "before": 3,
+      "after": 6,
+      "delta": 3
+    },
+    "v_or_b32_e32": {
+      "before": 3,
+      "after": 0,
+      "delta": -3
+    }
+  },
+  "candidate_vs_R438_instruction_delta": {
+    "s_and_saveexec_b32": {
+      "before": 5,
+      "after": 1,
+      "delta": -4
+    },
+    "s_cbranch_execz": {
+      "before": 7,
+      "after": 3,
+      "delta": -4
+    },
+    "s_clause": {
+      "before": 5,
+      "after": 3,
+      "delta": -2
+    },
+    "s_delay_alu": {
+      "before": 19,
+      "after": 12,
+      "delta": -7
+    },
+    "s_or_b32": {
+      "before": 5,
+      "after": 1,
+      "delta": -4
+    },
+    "s_waitcnt": {
+      "before": 33,
+      "after": 35,
+      "delta": 2
+    },
+    "v_lshl_add_u32": {
+      "before": 1,
+      "after": 0,
+      "delta": -1
+    },
+    "v_lshlrev_b32_e32": {
+      "before": 3,
+      "after": 4,
+      "delta": 1
+    }
+  },
+  "objects": {
+    "original": {
+      "path": "build/q2-q8-scale-publication-r439/CMakeFiles/q8_scales_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o",
+      "sha256": "8839bb4d4f1a85ecd003bbc8fdfed430f3872af6b665e5de8ca7f4b8398e272b"
+    },
+    "compact": {
+      "path": "build/q2-q8-scale-publication-r439/CMakeFiles/q8_scales_compact.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-compact-scales-probe.hip.o",
+      "sha256": "2b963a9043735dc70bcc21b7ee0837ca8d90aec4b7266515d4bd658d9cf7872c"
+    },
+    "hoisted": {
+      "path": "build/q2-q8-scale-publication-r439/CMakeFiles/q8_scales_hoisted.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-scale-publication-probe.hip.o",
+      "sha256": "390a9f3f889b2bc6abf6eed9c38ce99eb9a84f5d5d2ebec5a8178f9c060852f7"
+    }
+  },
+  "images": {
+    "original": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r439-q8-scale-publication-preparation/original-images/co00.hsaco",
+      "sha256": "677eb0494d7ea3017a68ef9dfacd95e24a30bf3e2beb28c0302e7357c4b9c56a"
+    },
+    "compact": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r439-q8-scale-publication-preparation/compact-images/co00.hsaco",
+      "sha256": "aa873e3ba24d2423ec6267525b0823f1a08ba36ae8a764385217bec3b8b8aff9"
+    },
+    "hoisted": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r439-q8-scale-publication-preparation/hoisted-images/co00.hsaco",
+      "sha256": "4df00c4b666abb815f41b8a33908be8c0b370e0baf13a68dd2378e43b1a8b2ba"
+    }
+  },
+  "CPU_CTests": 8,
+  "ASan_UBSan_LSan": true,
+  "per_entry_refusals_per_mode": 40,
+  "exhaustive_scale_reads_per_mode": 20971520,
+  "unique_scale_writes_per_mode": 5242880,
+  "original_codes_scales_products_FMA_and_barrier_unchanged": true,
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "local_CPU_peak_C": 81.375,
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "actual_candidate_GPU_launch_verified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "original_F32_and_task_quality_assessed": false,
+  "normal_default_changed": false,
+  "normal_artifact_sha256": {
+    "build/q2-indexer-query-reuse4-model-r420/synapse-lie-bench": "aedd6ca230c1a0ff81fcba16d29da89f1ef5319a57b83ac52d33f7ad6bb1aecd",
+    "build/q2-indexer-query-reuse4-model-r420/synapse-lie-server": "432d49815259cc4af20c1cb92325d1f966770a9f8b3282507e568d6f8d3499f3",
+    "build/q2-indexer-query-reuse4-model-r420/libgufo_qwen38_flash_next.a": "fc7bf624d5bacaf3be794f62189c16b78fa2cdf2b42f25b0d764e26e315c42b1"
+  },
+  "normal_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "MTP_optimization_paused": true,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r439-q8-scale-publication-preparation",
+  "evidence_sha256": {
+    "run.py": "52ee50239799d938684bb583d07fdd691e2722c668e4b239bfc66216ac8280fe",
+    "audit-ISA.py": "e6677044d1c067c48261d8d95ff88144265c63d666cfd422c6cc91a640b241bd",
+    "ISA-audit.json": "59292c06ca5232bc3579a4ee735e60d64a94b5a741d17f1bd621b2d802b5dde9",
+    "commands.json": "60065f9520eb543aa7bd8e8e1a42793d49e279c557318f4d4c5ff7863ad7b5eb",
+    "final-CTest-LastTest.log": "c42b1b310b392beeefdb54ffcc051f605c817f4bed350820420112e438c5fd6b",
+    "build-thermal/result.json": "dcd990b95c1a227eacfee30f22e9e9f48d5d3ac63695af37b4222c711b698518",
+    "ISA-thermal/result.json": "d43605c07cd873bd8ece5dea7984f1f8f496895a67e5a5ab75c9f3dacae789d9"
+  },
+  "report_sha256": "06f97eebd4f569fc8b0ecda4b2e0a534c9b0ebd1b017756dabf21e4b92395ac7",
+  "remaining": [
+    "Complete original-operand GPU/FP64/changed-input graph/actual argument/whole loaded image gate",
+    "Matched complete native/private operator timing at both reached shapes with equal conditioning and all samples",
+    "Shared model caller and PP2048/TG128 corpus-walk/AR confirmation only after a qualified positive operator result"
+  ]
+}

@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Q8 publication-mask preparation](Q8-SCALE-PUBLICATION-R439.md): eight CPU/
+sanitizer checks and97existing exact functions/metadata pass. Moving the five
+stores under one condition reduces218to199static packets/34to33VGPR but adds
+two waits. Actual GPU qualification/timing remain pending; no normal change.
+
 [Actual Q8 scale result](Q8-COMPACT-SCALES-R438.md): full numerical/graph/image
 qualification and26hashes/exact full-array CPU replay/external release pass.
 Both actual shapes regress0.676%/0.575%,0/12favorable each and both order strata

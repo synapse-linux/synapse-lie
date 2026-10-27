@@ -282,6 +282,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       corpus-walk/AR qualification before any automatic normal delivery.
       R438 is ineligible after its measured regression; no unchanged model
       benchmark/retry is required. Broader Q8 specialization remains open.
+    - [x] R439 distinct writer-mask placement implemented/CPU/ISA verified:
+      five existing half stores share one condition after product publication;
+      same values/indices/FMA/barrier,97existing functions/full metadata exact.
+      Eight normal/sanitizer CTests pass for shared transport/actual entries/
+      original policy.218to199packets,34to33VGPR,one mask versus five, but two
+      extra waits. No GPU numerical/speed/default admission yet.
+      [Preparation](validation/qwen-q8-scale-publication-preparation-2026-10-27.json).
+      - [ ] Complete original-operand GPU/graph/image and matched two-shape
+        operator comparison with all warm/slow samples and equal conditioning.
+      - [ ] Only a qualified positive proceeds to common C17/model caller and
+        canonical PP2048/TG128 corpus-walk/ordinary-AR confirmation.
   - [x] R378private current SSM direct-B fragment delivery: existing F16
     activation words bypass B LDS; native A/K16/convolution/tail/history and
     all23native bodies/ABI/resources stay exact. Two C17normal/sanitized
