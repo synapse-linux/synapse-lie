@@ -1,0 +1,48 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "06a7c88c0",
+  "parent_provenance": [
+    "third_party/gufo/qwen-f16-projection-port.json"
+  ],
+  "notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "537eadf5a1b3efba85eed1029996ad533b471412b6c700f797b360634c941318",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "a08f23da81248b9911b67dc514cb4189339be5c96802a1f7facd1d71c5c30bc9",
+    "tools/qualification/ssm-b-striped-map.h": "9659301764845fbb2ff8ad091d52ab2f9a5e4bafeff7f165a9729510285de88b",
+    "tools/qualification/ssm-b-striped-probe.h": "47b91344e2aa93af63c68497a6a14b9c71f63109efd6d825851922cd47c3bf83",
+    "tools/qualification/ssm-b-striped-probe.hip": "507ee639265c81175ef8b817a57b9e493d6cbe69887cb923db0f88090f9364e4",
+    "tools/qualification/ssm-probe-entry.inc": "9b8eafc6cf48d09a5d6f9185c729ef65744ffbfab41a2d83e264092da1901ad7",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tools/qualification/ssm-register-b-probe.hip": "52cadb036529d66b5b6d90590db6f404afb66d9b7f3c564f0ca42715e275891b",
+    "tools/qualification/ssm_b_striped/CMakeLists.txt": "a069cb130e85e884cab2f12f0d79975988ce4660622688d2d9f04c62de3cb707",
+    "tools/qualification/ssm_k16_fragments/policy-main.c": "8993108b870a5a556cf914666b032382231422ee081547974214bde9b43c6d3d",
+    "tests/test_ssm_b_striped_map.c": "dcb2b4731570747a530d8d56ffd0448d72d6d9451903803cb662ac1e444e226d",
+    "tests/test_ssm_probe_entry.cpp": "b40da292224f3f88aa52d6a0a8e89bb997f454233266b944a458c0fc1f100fb5",
+    "tests/test_qwen_f16_projection.c": "e9d972c1335735c1f07beabd29976a8ff9fb4d2858eaca6d2094333463efbf9e",
+    "src/models/qwen_f16_projection.c": "731e0e815e296cd0d73b51a0e61c15df49d3bcf89df50a479d69e18d0a6d1ca8",
+    "include/lie/qwen_f16_projection.h": "2326a42560613834187002d8fd22560f2fab6a7f0d4914e84e9c652a48b9aae5"
+  },
+  "origin": "Private lane ownership for the same original cooperative16-byte B words and native LDS slots; no new format/math/payload",
+  "variant": "ssm.b.striped.owner.v1",
+  "target": "gfx1151/wave32",
+  "regime": "prefill",
+  "shape": {
+    "m": 16384,
+    "k": 2560,
+    "rows": 2048,
+    "channels": 10240,
+    "taps": 4,
+    "threads": 256,
+    "wave": 32
+  },
+  "native_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+  "candidate_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_125DenseF16SsmBStripedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKfS9_",
+  "CPU_static_qualified": true,
+  "actual_candidate_GPU_launch_verified": false,
+  "GPU_numerically_qualified": false,
+  "performance_measured": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "fallback_reason": "Private source/CPU/ISA preparation only; full original-operand GPU/graph/image and balanced complete-operator timing pending"
+}

@@ -19,6 +19,13 @@ serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
+The [R442 cooperative SSM B owner](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-STRIPED-R442.md)
+is source/CPU/ISA prepared: same original words/lookahead/payload/LDS layout,
+different lane ownership. Eight CPU/sanitizer CTests and23native/11host
+identities pass. New addressing costs226VGPR/3993packets versus220/3877;
+fewer source address groups are not measured traffic or speed. Full GPU
+numerical/operator qualification remains pending; normal R420 stays.
+
 The [R441 current SSM fragment-lifetime audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-K16-FRAGMENT-R441.md)
 finds no compiled allocation benefit: native/private both220VGPR and the same64
 WMMA register operands/order; the private body adds four wait/delay packets.

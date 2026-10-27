@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Cooperative SSM B owner](SSM-B-STRIPED-R442.md): changed per-instruction lane
+addressing over the same original payload/native LDS slots; eight CPU/sanitizer
+tests and23native/11host identities pass.226VGPR/3993packets versus220/3877,
+no scratch; actual numerical/graph/image/operator GPU gates pending. No speed
+is inferred from source address groups; normal R420 remains selected.
+
 [Current SSM source-lifetime audit](SSM-K16-FRAGMENT-R441.md): six CPU/sanitizer
 tests and23native/11host identities pass, but the compiler retains220VGPR and
 the identical64WMMA operands/order. Four extra wait/delay packets, no intended

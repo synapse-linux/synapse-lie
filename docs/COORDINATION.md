@@ -1,3 +1,13 @@
+## 2026-10-27 — R442 local cooperative SSM input-owner preparation
+
+GPU-masked local source/CPU/sanitizer/ISA work only. Original payload/layout/
+lookahead/arithmetic remain; one private fetch-owner axis differs. Full GPU
+qualification/operator timing still need a fresh frozen scope. No .157 stage,
+job/FD/lease/waiter/reservation/model operation or future grant. Normal R420
+and paused MTP remain. Last actual owned release is R440 strong86ad1403/
+release6bdc1aef with verified retirement. Standing leases=[]/
+owner-waived-five-fds; no waived-lock operation or admission is claimed.
+
 ## 2026-10-27 — R441 local SSM static verdict, no GPU scope
 
 Only GPU-masked local source/CPU/sanitizer/ISA work. The attempted source

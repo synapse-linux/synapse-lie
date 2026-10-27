@@ -331,9 +331,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     CTests pass;23native/11public host identities and prior R378 private shader
     exact. No GPU scope planned, no numerical/performance claim/default.
     [Static verdict](validation/qwen-ssm-k16-fragment-preparation-2026-10-27.json).
-    - [ ] Price a distinct current cooperative B-fetch lane-ownership/coalescing
-      mechanism from actual addresses/ISA; keep original Q8 reconstruction,
-      total payload, LDS layout, K16 order and complete convolution contract.
+    - [x] R442 distinct current cooperative B-fetch lane ownership priced and
+      implemented: same original words/payload/lookahead/native LDS slots/K16
+      order/convolution. Eight CPU/sanitizer tests pass with5918720valid words/
+      47349760half coordinates/143360zero tails per mode.23native/11host/prior
+      direct-B shader exact. New addressing retains0scratch/49152LDS/64WMMA,
+      but adds116packets/6VGPR/5SGPR. Source address groups are not physical
+      traffic or speed; no normal selection or new precision conversion.
+      [Preparation](validation/qwen-ssm-b-striped-preparation-2026-10-27.json).
+      - [ ] Complete exact-object operator fixture/strict full-array FP64/
+        changed-input graph/raw argument/whole loaded-image gate, then matched
+        balanced/equal-conditioned complete projection+boundary timing.
+      - [ ] If beneficial, shared C17/model entry and canonical PP2048/TG128
+        corpus-walk/AR guards before automatic normal delivery.
   - [x] R381CPU-only real Q2-down envelope intake: all48historical original
     maps/counts reproduce28,956BN48descriptors,8,077with16padded live rows.
     Native already skips18,201dead16-row WMMA steps; no new compute saving.

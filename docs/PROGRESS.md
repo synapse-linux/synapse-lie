@@ -1,4 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R442 actual cooperative SSM B lane owner prepared
+
+Before implementation, the exact selected trace/shape and native source input
+ownership are priced. Same1024 original16-byte words/16384B per K64 CTA
+stage,40stages/1024CTAs at2048rows: total A/B source payload713031680/
+671088640B stays. The new C17 map assigns contiguous K64 words to neighboring
+lanes and publishes to the same native LDS slots. All24 source-address-group
+cases at32/64/128B groups and supported16B base alignments improve; these
+are not physical transaction sizes, measured traffic or a speedup.
+
+Eight normal/ASan/UBSan/LSan CTests pass:5918720valid vector words/
+47349760half coordinates/143360zero-tail words per mode; both actual private
+entry identities keep152basic pre-enqueue refusals and sticky projection/
+boundary errors. Original C17 projection policy remains unchanged. All23
+selected device bodies/full metadata,11public host entries and prior R378
+private shader remain exact. One numerical entry added, no normal caller.
+
+Actual native/private packets3877/3993,VGPR220/226,SGPR19/24,LDS49152both,
+zero scratch/spills,64WMMA/twoCTA barriers and144whole-entry128B global loads
+both. More pointer/mask/register work and changed LDS writer bank behavior
+remain costs; full GPU/FP64/graph/image and matched operator timing are pending.
+No new quantization, narrowing, mirror, allocation or model performance claim.
+All local work GPU-masked,nice10/max two jobs,CPU peak82.875C below98C.
+No .157 stage/job/FD/lease/waiter/reservation; last actual release remains R440.
+Normal bench/server/archive hashes,R420/R421 rates and MTP pause unchanged.
+[Source/CPU/ISA preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-STRIPED-R442.md).
+
 ## 2026-10-27 — R441 current SSM source lifetime hypothesis not realized
 
 The selected SSM caller/shape and prior direct-B/register-A/input-late/tile/

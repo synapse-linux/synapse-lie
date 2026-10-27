@@ -32,6 +32,16 @@
   constexpr bool kRegisterA = false;
 #endif
   static_assert(!kCompactA || !kRegisterA);
+#if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
+  static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue &&
+    !kCompactA && !kRegisterA && !kRegisterB && LIE_QWEN_SSM_PLANAR==0);
+#if (defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE) || \
+    (defined(LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) && LIE_QWEN_SSM_K16_FRAGMENT_SERIAL)
+#error "The cooperative B owner is a separate qualification axis"
+#endif
+#endif
 #if defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
     kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
@@ -161,6 +171,16 @@
                    static_cast<std::size_t>(num_kb) *
                    (kStoredHalf ? 64 : (LIE_QWEN_SSM_PLANAR ? 32 : 34));
   }
+#if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
+  static_assert(kBPer==1 && kBlockThreads==256);
+  const __half* b_word_ptr[4];
+#pragma unroll
+  for(unsigned p=0;p<4;++p) {
+    uint64_t offset=0;
+    const bool live=lie_ssm_b_striped_offset(t_block,tid,p,0,batch,&offset);
+    b_word_ptr[p]=live?x+offset:nullptr;
+  }
+#else
   const __half* b_ptr[kBPer];
 #pragma unroll
   for (int p = 0; p < kBPer; ++p) {
@@ -170,6 +190,7 @@
                    ? x + (static_cast<std::size_t>(t) * k)
                    : nullptr;
   }
+#endif
   uint4 a_codes[kAPer][2];
   uint4 a_half[kStoredHalf ? kAPer : 1][4];
   std::uint32_t a_d[kAPer];
@@ -237,6 +258,13 @@
     }
 #if (!defined(LIE_QWEN_SSM_INPUT_LATE) || !LIE_QWEN_SSM_INPUT_LATE) && \
     (!defined(LIE_QWEN_SSM_REGISTER_B) || !LIE_QWEN_SSM_REGISTER_B)
+#if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
+#pragma unroll
+    for(unsigned p=0;p<4;++p) {
+      const auto* ptr=b_word_ptr[p];
+      b_data[0][p]=ptr?*reinterpret_cast<const uint4*>(ptr+kb0*32):make_uint4(0u,0u,0u,0u);
+    }
+#else
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
       const int kb = kb0 + (((p * kBlockThreads) + tid) % BK);
@@ -253,6 +281,7 @@
         }
       }
     }
+#endif
 #endif
   };
 
@@ -307,6 +336,13 @@
     }
     }
 #if !defined(LIE_QWEN_SSM_REGISTER_B) || !LIE_QWEN_SSM_REGISTER_B
+#if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
+#pragma unroll
+    for(unsigned p=0;p<4;++p) {
+      const lie_ssm_b_word_task task=lie_ssm_b_striped_task(tid,p);
+      s_b[task.k32][task.token][swizzle(task.token,task.word)]=b_data[0][p];
+    }
+#else
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
       const int idx = (p * kBlockThreads) + tid;
@@ -328,6 +364,7 @@
 #endif
       }
     }
+#endif
 #endif
   };
 
