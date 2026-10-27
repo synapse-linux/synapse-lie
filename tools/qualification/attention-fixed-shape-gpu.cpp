@@ -142,7 +142,10 @@ void graph(Trial&t,hipGraph_t g,unsigned arm) {
     size_t edges=0;check(hipGraphGetEdges(g,nullptr,nullptr,&edges));require(!edges,"Attention graph unexpected edge");
     std::printf("{\"graph\":true,\"rows\":%u,\"arm\":%u,\"symbol\":\"%s\",\"arguments\":12,\"argument_bytes\":160,\"descriptor_bytes\":72,\"grid\":[%u,52,1],\"block\":[256,1,1]}\n",t.c.rows,arm,symbol,p.gridDim.x);
 }
-struct Errors {double q=0,k=0;uint64_t checked=0,exact=0,untouched=0;};
+struct Errors {
+    double q=0,k=0,g=0,v=0;
+    uint64_t checked=0,native_gate_v=0,untouched=0,gate_different=0,v_different=0;
+};
 Errors outputs(Trial&t,const HostOutputs& a,const HostOutputs& b,unsigned xb) {
     require(equal(a.q,b.q)&&equal(a.g,b.g)&&a.k==b.k&&a.v==b.v,"Attention full native/candidate mismatch");
     Errors errors;const auto&raw=reference(t.c.bank,xb);
@@ -158,15 +161,20 @@ Errors outputs(Trial&t,const HostOutputs& a,const HostOutputs& b,unsigned xb) {
             if(ref.role==LIE_AQ_QUERY_ROLE){require(std::isfinite(a.q[qi])&&a.q[qi]!=t.blankq[qi],"Attention nonfinite/unwritten Q");errors.q=std::max(errors.q,std::abs(double(a.q[qi])-ref.values[col]));}
             else if(ref.role==LIE_AQ_KEY_ROLE){const double key=lie_aq_reference_half(a.k[ki]);require(std::isfinite(key),"Attention nonfinite K");errors.k=std::max(errors.k,std::abs(key-ref.values[col]));}
             else if(ref.role==LIE_AQ_GATE_ROLE){
+                require(std::isfinite(a.g[qi])&&a.g[qi]!=t.blankq[qi],"Attention nonfinite/unwritten gate");
                 const auto actual=std::bit_cast<uint32_t>(a.g[qi]);
                 const float expected=float(double(exact)/524288.0);
                 const auto expected_bits=std::bit_cast<uint32_t>(expected);
-                if(actual!=expected_bits) {
-                    std::printf("{\"literal_gate_mismatch\":true,\"token\":%u,\"projection_head\":%u,\"column\":%u,\"integer_numerator\":%d,\"actual_bits\":%u,\"expected_bits\":%u,\"actual\":%.17g,\"expected\":%.17g}\n",token,head,col,exact,actual,expected_bits,double(a.g[qi]),double(expected));
-                    std::fflush(stdout);throw std::runtime_error("Attention exact gate");
-                }
-                ++errors.exact;}
-            else {require(a.v[ki]==raw_half(exact),"Attention exact F16 V");++errors.exact;}
+                errors.g=std::max(errors.g,std::abs(double(a.g[qi])-double(expected)));
+                errors.gate_different+=actual!=expected_bits;
+                ++errors.native_gate_v;}
+            else {
+                const double actual=lie_aq_reference_half(a.v[ki]);
+                require(std::isfinite(actual),"Attention nonfinite/unwritten V");
+                const uint16_t expected=raw_half(exact);
+                errors.v=std::max(errors.v,std::abs(actual-lie_aq_reference_half(expected)));
+                errors.v_different+=a.v[ki]!=expected;
+                ++errors.native_gate_v;}
             ++errors.checked;
         }
     }
@@ -200,7 +208,7 @@ void run_case(Case c,gzFile f) {
             save(f,t,a,b,epoch);
             const auto e=outputs(t,a,b,xb);t.immutable();
             const auto now=digest(a.g);require(epoch==0||before!=now,"Attention changed-input replay stale");before=now;
-            std::printf("{\"numerics\":true,\"rows\":%u,\"position\":%u,\"bank\":%u,\"rope\":%u,\"epoch\":%u,\"all_values_checked\":%llu,\"exact_gate_V_values\":%llu,\"untouched_values\":%llu,\"native_candidate_bits_equal\":true,\"q_max_FP64_error\":%.17g,\"k_max_FP64_error\":%.17g,\"gate_sha256\":\"%s\",\"query_sha256\":\"%s\",\"input_sha256\":\"%s\",\"weights_sha256\":\"%s\",\"immutable_inputs_checked\":true}\n",c.rows,c.position,c.bank,c.rope,epoch,(unsigned long long)e.checked,(unsigned long long)e.exact,(unsigned long long)e.untouched,e.q,e.k,now.c_str(),digest(a.q).c_str(),digest(t.x).c_str(),digest(t.w).c_str());std::fflush(stdout);
+            std::printf("{\"numerics\":true,\"exactness_class\":\"exact-to-parent\",\"independent_raw_FP64_diagnostic_only\":true,\"rows\":%u,\"position\":%u,\"bank\":%u,\"rope\":%u,\"epoch\":%u,\"all_values_checked\":%llu,\"native_gate_V_values_checked\":%llu,\"untouched_values\":%llu,\"native_candidate_bits_equal\":true,\"q_max_FP64_error\":%.17g,\"k_max_FP64_error\":%.17g,\"gate_max_FP64_error\":%.17g,\"v_max_literal_half_error\":%.17g,\"gate_literal_different_values\":%llu,\"v_literal_half_different_values\":%llu,\"gate_sha256\":\"%s\",\"query_sha256\":\"%s\",\"input_sha256\":\"%s\",\"weights_sha256\":\"%s\",\"immutable_inputs_checked\":true}\n",c.rows,c.position,c.bank,c.rope,epoch,(unsigned long long)e.checked,(unsigned long long)e.native_gate_v,(unsigned long long)e.untouched,e.q,e.k,e.g,e.v,(unsigned long long)e.gate_different,(unsigned long long)e.v_different,now.c_str(),digest(a.q).c_str(),digest(t.x).c_str(),digest(t.w).c_str());std::fflush(stdout);
         }
         hipEvent_t start=nullptr,end=nullptr;check(hipEventCreate(&start));check(hipEventCreate(&end));t.own.events.push_back(start);t.own.events.push_back(end);
         for(unsigned round=0;round<6;++round)for(unsigned order=0;order<2;++order){const unsigned arm=(round%2+order)%2;
@@ -216,7 +224,7 @@ void run_case(Case c,gzFile f) {
 }
 int main(int argc,char**argv) {
     if(argc==2&&!std::strcmp(argv[1],"--build-info")){
-        std::puts("{\"synthetic\":true,\"GPU_used\":false,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"attention-fixed-shape\",\"cases\":7,\"epochs\":2,\"timing_rounds\":6,\"warmup_rounds\":2,\"replays\":8}");return 0;}
+        std::puts("{\"synthetic\":true,\"GPU_used\":false,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"attention-fixed-shape\",\"exactness_class\":\"exact-to-parent\",\"independent_raw_FP64_diagnostic_only\":true,\"cases\":7,\"epochs\":2,\"timing_rounds\":6,\"warmup_rounds\":2,\"replays\":8}");return 0;}
     if(argc==2&&!std::strcmp(argv[1],"--check-half-converter")) {
         unsigned checked=0;
         for(unsigned bits=0;bits<65536;++bits) {

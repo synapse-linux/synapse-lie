@@ -1319,10 +1319,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         scalar-exactness as an automatic WMMA requirement,with no product
         arithmetic/quality/default or performance claim.
         [Actual result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WMMA-ARITHMETIC-R475.md).
-      - [ ] Correct the full fixture's exactness declaration to exact-to-parent,
-        retaining independent raw/FP64 deviations visibly as diagnostics and
-        preserving all seven cases/tails/replays/guards. Run full qualification
-        and actual complete-operator timing before any model integration.
+      - [x] R476 corrects the full fixture to explicit exact-to-parent;independent
+        raw/FP64 errors/counts remain diagnostics and original failed receipts
+        stay failed. All seven cases/tails/replays/full guards preserved;36reader
+        refusals,actual retained-pair diagnostics and unchanged launch/archive/
+        timing/image checks pass. R477 bounded method and fresh-state refusals
+        pass,without GPU acceptance or model/default change.
+        [Contract](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-CONTRACT-R476-PLAN.md).
+      - [ ] Run full seven-case exact-to-parent GPU qualification and actual
+        complete-operator timing,including saved errors/module/graphs/changed
+        input/cache guards,then collection/replay/retirement before integration.
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,

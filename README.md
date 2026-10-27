@@ -50,6 +50,10 @@ now reproduces the native discrepancy in WMMA,while every reconstructed Q8
 operand and scalar GPU control is exact. All256final isolated values match
 the saved native full operator. Full seven-case specialization qualification
 and operator timing remain open; no product numerical change follows.
+The [R476 full exact-to-parent method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-CONTRACT-R476-PLAN.md)
+keeps every native/private bit comparison and all seven cases,while reporting
+independent mathematical errors honestly. Its unchanged numerical image and
+rejecting readers are prepared;actual full GPU timing is pending.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)

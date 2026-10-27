@@ -49,7 +49,9 @@ for role in range(4):
 for role in [1,3]:
     wrong = [x.copy() for x in arrays]
     wrong[role][m.G if role==1 else end-1] ^= 1
-    reject('both arms wrong literal role%d'%role,lambda: m.check_arrays(wrong,wrong,reference,case,0))
+    diagnostic=m.check_arrays(wrong,wrong,reference,case,0)
+    key='gate_literal_different_values' if role==1 else 'v_literal_half_different_values'
+    assert diagnostic[key]>0
 for role in range(4):
     for index in [0,-1]:
         wrong = [x.copy() for x in arrays]
@@ -61,7 +63,18 @@ reject('nonfinite query',lambda: m.check_arrays(wrong,wrong,reference,case,0))
 wrong = [x.copy() for x in arrays]
 wrong[2][begin] = 0x7e55
 reject('nonfinite/unwritten key',lambda: m.check_arrays(wrong,wrong,reference,case,0))
-reject('changed-input replay still old',lambda: m.check_arrays(arrays,arrays,reference,case,1))
+for role in [1,3]:
+    wrong=[x.copy() for x in arrays]
+    wrong[role][m.G if role==1 else begin]=0x7fc00001 if role==1 else 0x7e55
+    reject('nonfinite gate/V role%d'%role,lambda: m.check_arrays(wrong,wrong,reference,case,0))
+m.changed_input(None,'a',None,'b',0)
+m.changed_input('a','b','c','d',1)
+reject('changed-input graph replay still old',lambda: m.changed_input('a','a','c','d',1))
+reject('changed-input payload still old',lambda: m.changed_input('a','b','c','c',1))
+m.numerical_contract(dict(exactness_class='exact-to-parent',independent_raw_FP64_diagnostic_only=True))
+for field,value in [('exactness_class','scalar-exact'),('independent_raw_FP64_diagnostic_only',False)]:
+    wrong=dict(exactness_class='exact-to-parent',independent_raw_FP64_diagnostic_only=True);wrong[field]=value
+    reject('wrong numerical contract '+field,lambda:m.numerical_contract(wrong))
 reject('archive short read',lambda: m.read_exact(io.BytesIO(b'a'),2))
 reject('complete review without GPU records',lambda: m.timing([]))
 
@@ -83,6 +96,8 @@ reject('timing missing sample',lambda: m.timing(records[:-1]))
 result = dict(passed=True,synthetic_CPU_only=True,GPU_used=False,model_inference=False,
     actual_GPU_fixture_passed=False,full_small_frame_values=checked['all_values_checked'],
     timing_shapes_verified=7,wrong_records_rejected=refused,
+    exactness_class='exact-to-parent',independent_raw_FP64_diagnostic_only=True,
+    common_mode_literal_differences_reported_not_scalar_exact_qualified=True,
     partial_results_never_accepted=True)
 with args.output.open('x') as stream:
     json.dump(result,stream,indent=2);stream.write('\n')

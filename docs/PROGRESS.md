@@ -1,4 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R476 full exact-to-parent attention qualifier prepared
+
+R475's actual native WMMA witness now informs the explicit qualification
+contract:full native/private bits remain exact;independent raw/FP64 errors and
+gate/V difference counts are diagnostics. Added gate/V finite checks and
+separate input/output staleness checks.36reader refusals pass;the complete
+reader still rejects the failed incomplete R473 window and retains its real
+mathematical differences. Same seven cases/tails/long KV prefixes,two changed
+epochs,14graphs/112arrays and84timings. Host-only build0/65C keeps the complete
+R459 image and C17 archive exact,with no new numerical GPU compile;launch,
+archive,half conversion and timing bodies are unchanged. R477 method/fresh-state
+refusals pass;actual GPU qualification/timing is pending. R467 selected/MTP paused.
+[Full contract and preserved scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-CONTRACT-R476-PLAN.md).
+
 ## 2026-10-27 — R475 actual GPU isolates the native WMMA discrepancy
 
 Single synthetic probe,masked preflight,remote review0; all24hashes,exact

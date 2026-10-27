@@ -7,8 +7,10 @@
  * values are derived from a bank/row/token index, not supplied weight arrays.
  * Scale = signed2^(-13+s), s=0..3; input = a/64, a=-5..5. Therefore
  * every raw dot product is integer/2^19 with sum(abs(integer products)) <=
- * 2560*128*5*8 = 13107200 < 2^24. Each F16 operand/product and every F32
- * partial sum is exact. Norm/RoPE/KV rounding remain separate GPU checks. */
+ * 2560*128*5*8 = 13107200 < 2^24. Each F16 operand/product and every scalar
+ * IEEE F32 partial sum is exact. This does not specify WMMA's internal
+ * accumulation: R475 reproduces native WMMA deviations on these operands.
+ * Native/private bit parity and mathematical errors are separate checks. */
 static inline uint32_t lie_aq_mix(uint32_t x) {
     x ^= x >> 16; x *= UINT32_C(0x7feb352d);
     x ^= x >> 15; x *= UINT32_C(0x846ca68b);

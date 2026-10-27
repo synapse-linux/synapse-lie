@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Read every saved synthetic output; timing is complete-operator, never PP/TG."""
+"""Exact-to-parent full outputs; independent raw/FP64 errors are diagnostics."""
 import argparse
 import gzip
 import hashlib
@@ -113,20 +113,36 @@ def check_arrays(a, b, reference, case, epoch):
     for data in a[2:]:
         need(np.all(data[:begin] == 0x7e55) and np.all(data[end:] == 0x7e55), 'Untouched KV guard/prefix/tail')
     need(np.isfinite(q[:,:rows,:]).all() and np.all(q[:,:rows,:] != -83.125), 'Unwritten/nonfinite query')
+    need(np.isfinite(gate[:,:rows,:]).all() and np.all(gate[:,:rows,:] != -83.125), 'Unwritten/nonfinite gate')
     classes = np.arange(rows)%3
     raw = reference[bank,(bank+epoch)%3][classes]
     expected_gate = np.ldexp(raw[:,1:48:2,:].astype('<f4'),-19).transpose(1,0,2)
-    need(np.array_equal(gate[:,:rows,:].view('<u4'),expected_gate.view('<u4')), 'Literal exact gate mismatch')
     expected_v = np.ldexp(raw[:,50:52,:].astype('<f4'),-19).reshape(rows,512).astype('<f2').view('<u2')
-    need(np.array_equal(a[3][begin:end].reshape(rows,512),expected_v), 'Literal RN-half V mismatch')
+    values = a[3][begin:end].view('<f2').reshape(rows,512)
+    need(np.isfinite(values).all(), 'Unwritten/nonfinite V')
     keys = a[2][begin:end].view('<f2').reshape(rows,2,256).transpose(1,0,2).astype(np.float64)
     need(np.isfinite(keys).all(), 'Unwritten/nonfinite keys')
     qerror = float(np.max(np.abs(q[:,:rows,:].astype(np.float64)-normalized(reference,case,epoch,False))))
     kerror = float(np.max(np.abs(keys-normalized(reference,case,epoch,True))))
-    return dict(all_values_checked=rows*13312, exact_gate_V_values=rows*(6144+512),
+    return dict(all_values_checked=rows*13312, native_gate_V_values_checked=rows*(6144+512),
         untouched_values=2*(qcount-rows*6144)+2*(kcount-rows*512),
         q_max_FP64_error=qerror,k_max_FP64_error=kerror,
+        gate_max_FP64_error=float(np.max(np.abs(gate[:,:rows,:].astype(np.float64)-expected_gate.astype(np.float64)))),
+        v_max_literal_half_error=float(np.max(np.abs(values.astype(np.float64)-expected_v.view('<f2').astype(np.float64)))),
+        gate_literal_different_values=int(np.count_nonzero(gate[:,:rows,:].view('<u4')!=expected_gate.view('<u4'))),
+        v_literal_half_different_values=int(np.count_nonzero(values.view('<u2')!=expected_v)),
         gate_sha256=native_hash(a[1],padded),query_sha256=native_hash(a[0],padded))
+
+
+def changed_input(previous_gate, current_gate, previous_input, current_input, epoch):
+    if epoch:
+        need(previous_gate != current_gate, 'Changed-input graph replay stale')
+        need(previous_input != current_input, 'Changed-input payload stale')
+
+
+def numerical_contract(row):
+    need(row.get('exactness_class') == 'exact-to-parent' and
+         row.get('independent_raw_FP64_diagnostic_only') is True, 'Numerical contract declaration')
 
 
 def timing(records):
@@ -177,6 +193,7 @@ def review(archive, log, reference_file, bindings, code_directory):
         need(read_exact(stream,8) == b'LIEAQF02', 'Archive magic')
         for index,case in enumerate(CASES):
             old = None
+            old_input = None
             for epoch in range(2):
                 padded,qcount,kcount = shape(case)
                 expected = (*case,epoch,qcount,kcount,G)
@@ -186,6 +203,7 @@ def review(archive, log, reference_file, bindings, code_directory):
                 row = numeric[index*2+epoch]
                 need(all(row[k] == v for k,v in zip(['rows','position','bank','rope','epoch'],[*case,epoch],strict=True)), 'Numeric record identity')
                 need(row['native_candidate_bits_equal'] and row['immutable_inputs_checked'], 'Native parity/input ownership')
+                numerical_contract(row)
                 for key in ['input_sha256','weights_sha256']:
                     need(len(row[key]) == 64 and all(c in '0123456789abcdef' for c in row[key]), 'Input digest')
                 for key,value in checked.items():
@@ -193,8 +211,9 @@ def review(archive, log, reference_file, bindings, code_directory):
                         need(math.isclose(value,row[key],rel_tol=1e-8,abs_tol=1e-10), 'Independent FP64 calibration ledger')
                     else:
                         need(value == row[key], 'Independent whole-output ledger: '+key)
-                need(not epoch or checked['gate_sha256'] != old, 'Changed-input graph replay stale')
-                old = checked['gate_sha256'];results.append(dict(rows=case[0],epoch=epoch,**checked))
+                changed_input(old,checked['gate_sha256'],old_input,row['input_sha256'],epoch)
+                old,old_input = checked['gate_sha256'],row['input_sha256']
+                results.append(dict(rows=case[0],epoch=epoch,**checked))
                 del a,b
             for arm in range(2):
                 g = graphs[index*2+arm]
@@ -205,7 +224,8 @@ def review(archive, log, reference_file, bindings, code_directory):
     return dict(passed=True,synthetic=True,model_inference=False,
         full_native_candidate_output_pairs=14,all_arrays_compared_in_full=True,
         complete_untouched_KV_prefixes_and_tails_checked=True,
-        literal_gate_V_gate=True,FP64_Q_K_diagnostic_only=True,
+        exactness_class='exact-to-parent',literal_gate_V_gate=False,
+        independent_raw_FP64_diagnostic_only=True,FP64_Q_K_diagnostic_only=True,
         native_candidate_bit_gate=True,numerics=results,timings=timing(records),
         actual_selected_image_prefix_verified=True,both_roles_alias_one_complete_24_function_image=True,
         all_samples_retained=True,normal_default_changed=False,future_grant=False)
