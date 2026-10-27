@@ -1,3 +1,14 @@
+## 2026-10-27 — R462 full-model HC method prepared, not frozen/admitted
+
+Original-model same-binary HC OFF/ON full256K PP2048/TG128 C1AR scope prepared;
+175method/19fresh-state refusals pass.6diagnostic traces,2process warmups,
+4unprofiledABBA walks,<=1500s/case,<=13000s/window,CPU100C. No new .157
+stage/job/client/waiter/reservation. R460 remains the last verified release;
+fresh real gates are still required before stage.18owner helpers/main flow,
+strong retirement/review/collection/release/external checks remain mandatory.
+Standing leases=[]/owner-waived-five-fds; none operated, no future grant.
+[Method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R462-PLAN.md).
+
 ## 2026-10-27 — R461 local shared model build only
 
 Actual bench/server/captured HC comparison binaries are built and CPU-verified,

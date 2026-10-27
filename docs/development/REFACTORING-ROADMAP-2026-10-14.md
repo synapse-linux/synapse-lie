@@ -1139,6 +1139,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         call chains/2CTest/normal+sanitizers/six source-scope refusals pass.
         No model GPU launch or throughput/default claim.
         [Build](validation/qwen-hc-fixed-surface-model-preparation-2026-10-27.json).
+      - [x] R462 original full256K same-binary HC method prepared:175method/
+        19fresh-state refusals,128frontiers/full outputs and96calls/chunk
+        trace oracle exercised.18owner helpers/main flow and old walk/timing/
+        storage protocol preserved. No frozen GPU plan or admission yet.
+        [Method](validation/qwen-hc-fixed-surface-model256k-method-2026-10-27.json).
       - [ ] Qualify R461 on original full-model256K PP2048/TG128 C1 AR walks,
         with same-binary OFF/ON, retained physical IDs/cache/warmup/ABBA policy,
         actual loaded/launch/other-dispatch witnesses and ordinary-AR guards

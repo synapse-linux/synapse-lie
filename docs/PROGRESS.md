@@ -1,4 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R462 HC full-model method CPU-qualified
+
+Same R461 executable OFF/ON, original PP2048/chunk2048/TG128 C1AR through256K,
+six separate diagnostic traces, two process warmups and four unprofiledABBA
+walks.175full-record/trace/archive/module refusals and19fresh-state controls
+pass;128frontiers/full physical IDs/output vectors exercised.18owner helpers
+and actual main flow preserved. Actual96HCcalls/chunk and complete normalized
+other geometry are required. No new GPU admission or throughput result yet.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R462-PLAN.md).
+
 ## 2026-10-27 — R461 actual shared HC model integration built
 
 One private HcMixPrepared enqueue edit reuses the existing C17 ordinary2048-row
