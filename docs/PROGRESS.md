@@ -1,4 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R479 full attention operator qualification and timings complete
+
+All7cases/14pairs/112arrays/14graphs pass exact native/private bits,full cache/
+outer guards and changed-input replay. All84timings/56measured retained,
+27hashes,byte-identical frozen-reader CPU replay and external retirement pass.
+2048-row operator3.999534to3.907162ms(-2.309584%),all4pairs favorable;
+1024/1025/2049also improve in all4pairs.4096mean-0.078275%has3opposing pairs
+and stays unresolved;6144+1.669179%and8192+0.231387%stay native. Preserve every
+small/contrary sample;advance canonical2048-row to shared-core model qualification
+before normal selection. Independent raw/FP64 errors remain diagnostics,not
+original-F32/model-quality acceptance. Driver0/45.635s,collection0/146.491s,
+replay/publication0/8.137s;observed remote CPU/GPU72.875/65C. Strong19c07533,
+releaseb7d9c07b at20:05:14UTC;owner-waived locks unoperated,no owned GPU work.
+R467 selected/MTP paused;no new model PP/TG or deployment claim.
+[Full times](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479.md).
+[Shape-specific next decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479-DECISION.md).
+
 ## 2026-10-27 — R477 six cases checked; R478 fixture capacity correction qualified
 
 R477 driver/fixture1:all12saved pairs from six completed cases independently

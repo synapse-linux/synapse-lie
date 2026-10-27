@@ -5,16 +5,19 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R475 isolated GPU WMMA arithmetic discriminator and exact offline replay",
+  "latest_completed_block": "R479 complete seven-shape attention exact-to-parent qualification and operator timings",
   "selected": "Shared normal R467 bench/server: qualified prefill-only fixed HC caller with existing C17 guards and native fallback. R468 PP+0.082802%2K..8K; AR-0.043061% with opposite pair signs retained, non-inferiority not proven. Same numerical images as R463/R466; R420/R406 preserved. No new precision reduction, MTP paused;2300PP/37AR remain open.",
   "latest_release": {
-    "label": "lie-attention-native-full-20261027-r477",
-    "plan_sha256": "80a2f29fbf236f6adfab07b9def64599d79d64ee5556e6bdb5adb8acc861d38d",
-    "strong_sha256": "32a4e6baf7c958e605bdcef9633d19824a1a0da8474ebd257fbb5bbd4b0acdf9",
-    "release_sha256": "f3e0bb9ee26ed7e5900f1ff11041bd399e2344c1d383eb6c379d3a05ca504e68",
-    "released_at": "2026-10-27T19:54:32.220014+00:00",
-    "artifact_hashes_verified": 22,
-    "workload_passed": false,
+    "label": "lie-attention-guarded-full-20261027-r479",
+    "plan_sha256": "37a3fdf4416734541e4123668075ff1b766b60ac82e6839ae1d6d1537fbb82ca",
+    "strong_sha256": "19c07533d3a4bdc0a823b014f58ef7cb9e0cc14d343e554365c77f66b17359cb",
+    "release_sha256": "b7d9c07b68f14a312f3eb2babb04794e0edd9393519e5f572f656143e049d557",
+    "released_at": "2026-10-27T20:05:14.314519+00:00",
+    "artifact_hashes_verified": 27,
+    "workload_passed": true,
+    "synthetic_operator_only": true,
+    "model_inference": false,
+    "model_quality_assessed": false,
     "independent_retirement_verified": true,
     "external_passed": true,
     "external_scans": 2,
@@ -23,7 +26,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze and execute all seven R479 cases fresh against R477 release,with every original guard/array/graph/timing sample retained; collect/independently replay/retire before the component decision. Do not mix partial R477 timings with the retry.",
+  "next": "Integrate the measured exact2048-row attention caller through shared C17 bench/server policy with the same numerical body and native fallback,then qualify actual normal model dispatch and canonical C1AR PP2048/chunk2048/TG128 performance before selecting it. Retain1024/1025/2049benefits and unresolved4096data;leave6144/8192native. Resume dominant AR Q8/HC cost work after delivery.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,24 +53,26 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-attention-native-full-20261027-r477",
-    "plan_sha256": "80a2f29fbf236f6adfab07b9def64599d79d64ee5556e6bdb5adb8acc861d38d",
-    "strong_sha256": "32a4e6baf7c958e605bdcef9633d19824a1a0da8474ebd257fbb5bbd4b0acdf9",
-    "release_sha256": "f3e0bb9ee26ed7e5900f1ff11041bd399e2344c1d383eb6c379d3a05ca504e68",
-    "released_at": "2026-10-27T19:54:32.220014+00:00",
-    "artifact_hashes_verified": 22,
-    "workload_passed": false,
+    "label": "lie-attention-guarded-full-20261027-r479",
+    "plan_sha256": "37a3fdf4416734541e4123668075ff1b766b60ac82e6839ae1d6d1537fbb82ca",
+    "strong_sha256": "19c07533d3a4bdc0a823b014f58ef7cb9e0cc14d343e554365c77f66b17359cb",
+    "release_sha256": "b7d9c07b68f14a312f3eb2babb04794e0edd9393519e5f572f656143e049d557",
+    "released_at": "2026-10-27T20:05:14.314519+00:00",
+    "artifact_hashes_verified": 27,
+    "workload_passed": true,
+    "synthetic_operator_only": true,
+    "model_inference": false,
+    "model_quality_assessed": false,
     "independent_retirement_verified": true,
     "external_passed": true,
     "external_scans": 2,
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
-    "status": "CLOSED_FIXTURE_BINDING_REFUSAL_RETIRED",
-    "completed_cases": 6,
-    "planned_cases": 7,
-    "model_inference": false,
-    "performance_assessed": false
+    "status": "CLOSED_FULL_OPERATOR_REVIEWED_REPLAYED_RETIRED",
+    "cases": 7,
+    "output_pairs": 14,
+    "timing_records": 84
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -3224,7 +3229,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and execute all seven R479 cases fresh against R477 release,with every original guard/array/graph/timing sample retained; collect/independently replay/retire before the component decision. Do not mix partial R477 timings with the retry.",
+  "next_action": "Integrate the measured exact2048-row attention caller through shared C17 bench/server policy with the same numerical body and native fallback,then qualify actual normal model dispatch and canonical C1AR PP2048/chunk2048/TG128 performance before selecting it. Retain1024/1025/2049benefits and unresolved4096data;leave6144/8192native. Resume dominant AR Q8/HC cost work after delivery.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3684,7 +3689,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R477 failed before final8192-row launch: six completed cases/12pairs independently exact;22hashes/external retirement pass. R478 fixture-only logical-capacity fix passes4normal/sanitizer CPU modes with all7guarded metadata cases; R479 fresh full method prepared. R467 selected/MTP paused.",
+  "current_work": "R479 full7case/14pair/112array native bits and84operator timings complete;27hashes,exact frozen reader replay and external retirement pass.2048operator-2.309584%with4/4favorable pairs;larger shapes include regressions. No current GPU/collection;R467 normal selected/MTPpaused;no new model rate.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6245,7 +6250,7 @@
   },
   "previous_goal_turn_classification": {
     "classification": "progress",
-    "reason": "Completed actual bounded R475 GPU discriminator,24artifact hashes,byte-identical frozen reader replay and independent external retirement. WMMA reproduces256/256native witnesses while scalar and original reconstruction are exact, changing the next qualification action."
+    "reason": "Prior goal turn isolated actual native WMMA arithmetic with exact decoded/scalar GPU controls and native witness parity."
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -9363,7 +9368,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "reason": "Actual R477 executes first6cases,then refuses finalhostbinding;fullpartial arrays independently checked. Corrected only logical-capacity metadata,keptphysicalguards,passed4normal/sanitizerCPU modes and prepared completefreshR479 method."
+    "reason": "Completed actual R477 six-case evidence and corrected fixture-only capacity bug with4normal/sanitizerCPU modes;freshR479 fully qualifies all7cases/14pairs and measures2048operator-2.309584%,with all contrary shape/pair data retained and exact replay/external retirement."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -12834,7 +12839,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-27T20:03:15.871761+00:00",
+  "updated_at": "2026-10-27T20:14:20.248304+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -13049,6 +13054,41 @@
     "staged_files": 8,
     "planned_cases": 7,
     "planned_pairs": 14,
-    "admitted": false
+    "admitted": true,
+    "completed": true
+  },
+  "r479_guarded_full_result": {
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479.md",
+    "decision": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479-DECISION.md",
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r479-attention-guarded-full-gpu/verification.json",
+    "source_commit": "648ac38042e9afe16c9c4b562c723479d8f7ce63",
+    "exactness_class": "exact-to-parent",
+    "raw_FP64_errors_diagnostic_only": true,
+    "full_pairs": 14,
+    "graphs": 14,
+    "arrays": 112,
+    "all84timings_retained": true,
+    "complete_reader_replay_exact": true,
+    "model_PP_TG_claimed": false,
+    "normal_default_changed": false
+  },
+  "r479_shape_decision": {
+    "next_shared_core_model_qualification_rows": 2048,
+    "all_four_pairs_favorable_rows": [
+      1024,
+      1025,
+      2048,
+      2049
+    ],
+    "small_positive_mean_with_opposing_pairs_rows": [
+      4096
+    ],
+    "retain_native_for_regressing_rows": [
+      6144,
+      8192
+    ],
+    "no_fitted_context_threshold": true,
+    "no_minimum_percentage_veto": true,
+    "measured_2048_latency_delta_percent": -2.3095838097569654
   }
 }

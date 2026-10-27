@@ -1326,7 +1326,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         timing/image checks pass. R477 bounded method and fresh-state refusals
         pass,without GPU acceptance or model/default change.
         [Contract](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-CONTRACT-R476-PLAN.md).
-      - [ ] Run full seven-case exact-to-parent GPU qualification and actual
+      - [x] Run full seven-case exact-to-parent GPU qualification and actual
         complete-operator timing,including saved errors/module/graphs/changed
         input/cache guards,then collection/replay/retirement before integration.
         - [x] R477 incomplete result independently preserves all12exact pairs
@@ -1339,14 +1339,24 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           guarded cases plus old failure rejection;image/arguments/timing stay.
           R479 fresh full method90scope/17fresh refusals passes.
           [Correction](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NATIVE-FULL-R477-FAILURE.md).
-      - [ ] After full HC collection/review, qualify the private attention entry
-        on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
-        changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,
-        native FP64 error calibration and native/candidate bit comparisons,
-        observed graph/module identity and replay are still required. Measure
-        the complete operator before a common
-        model selector. Do not repeat SSM fixed-M/K already present or infer
-        throughput from the static packet reduction.
+        - [x] R479 full retry:all7cases/14pairs/112arrays/14graphs,full cache/
+          outer guards and changed-input replay pass;27hashes,byte-identical
+          independent reader replay and two-scan retirement pass.84timings
+          retained,56measured.2048-row complete operator-2.309584%with4/4pairs
+          favorable;1024/1025/2049also4/4.4096tiny positive mean has opposing
+          pairs;6144/8192regress. No global shape extrapolation/model rate claim.
+          [All samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479.md).
+      - [x] Private attention original-format QKV/gamma/RoPE/F16-KV operator
+        qualification complete under explicit exact-to-parent;independent
+        mathematical errors stay diagnostic. R479 measures the complete
+        operator,not just packet reduction;original model quality remains open.
+      - [ ] Integrate the favorable exact2048-row caller through the shared C17
+        bench/server owner with unchanged formats/numerical body/native fallback,
+        verify actual selector/module/graph and canonical PP2048/chunk2048/TG128
+        C1AR model behavior/performance before changing the selected normal build.
+        Preserve smaller favorable shapes and unresolved4096evidence;keep
+        regressing6144/8192native. Then resume dominant AR Q8/HC cost work.
+        [Decision](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479-DECISION.md).
     - [x] R404 private implementation/CPU/ISA preparation: shared original
       arithmetic and pinned native object; VGPR143/SGPR22/LDS34816/zero spills,
       versus native138/26/50688. Six CPU tests,425 rejecting new reader cases,

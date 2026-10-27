@@ -58,6 +58,13 @@ The [R477 incomplete run and R478 fixture correction](docs/benchmarks/models/qwe
 retain twelve exact saved pairs from six cases. The last host binding counted
 canary rows as logical capacity;its correction preserves every guard and is
 checked in four normal/sanitizer CPU modes. A fresh full retry remains required.
+That [full R479 retry](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479.md)
+now passes all seven cases,112arrays/14graphs,27hashes,exact reader replay and
+external retirement. At2048rows,the complete operator improves3.999534to
+3.907162ms(-2.309584%,all4pairs favorable). Larger shapes include regressions;
+the [decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-FIXED-SHAPE-R479-DECISION.md)
+retains favorable shapes for shared-core model qualification with native
+fallbacks. No new model PP/TG or normal-default change is claimed.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)
