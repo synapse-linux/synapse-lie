@@ -32,6 +32,33 @@ def logs_fixture(reference):
     return logs
 
 
+def write_full_fixture(root, case_rows=None):
+    case_rows = legacy.ROWS if case_rows is None else case_rows
+    assert len(case_rows) == 15
+    with gzip.open(root/'arrays.bin.gz', 'wb', compresslevel=1) as f:
+        f.write(b'LIEHCX01')
+        for ident in range(60):
+            kind = 0 if ident < 15 else (1 if ident < 18 else 2)
+            n = case_rows[ident] if kind == 0 else 2048
+            ref = 0 if kind == 0 else (ident - 15 if kind == 1 else 15 + (ident - 18) % 3)
+            nw = 0 if kind == 2 else r.base.M*r.base.K + 2*r.base.G
+            nx = 0 if kind == 2 else n*r.base.K + 2*r.base.G
+            f.write(struct.pack('<8Q', ident, n, kind, ref, nw, nx, r.base.COUNT, 1))
+            if ident in (12, 13, 14):
+                ww, xx = 1., 2.**(ident - 14)
+            elif ident >= 15:
+                bank = ident - 15 if kind == 1 else (ident - 18) % 3
+                ww, xx = 2.**bank, 1.
+            else:
+                ww = xx = 0.
+            if kind != 2:
+                f.write(struct.pack('<e', ww)*nw)
+                f.write(struct.pack('<e', xx)*nx)
+            a, _, h, hb = legacy.arrays(n, 2560.*ww*xx)
+            for data in (a, a, h, hb):
+                f.write(data)
+
+
 def run():
     rejected = []
     def reject(label, fn):
@@ -72,28 +99,7 @@ def run():
     # validates the CPU reader only; it cannot establish GPU correctness/speed.
     with tempfile.TemporaryDirectory(prefix='lie-hc-tokens-reader-', dir=Path(__file__).resolve().parents[2]/'build') as tmp:
         root = Path(tmp)
-        with gzip.open(root/'arrays.bin.gz', 'wb', compresslevel=1) as f:
-            f.write(b'LIEHCX01')
-            for ident in range(60):
-                kind = 0 if ident < 15 else (1 if ident < 18 else 2)
-                n = legacy.ROWS[ident] if kind == 0 else 2048
-                ref = 0 if kind == 0 else (ident - 15 if kind == 1 else 15 + (ident - 18) % 3)
-                nw = 0 if kind == 2 else r.base.M*r.base.K + 2*r.base.G
-                nx = 0 if kind == 2 else n*r.base.K + 2*r.base.G
-                f.write(struct.pack('<8Q', ident, n, kind, ref, nw, nx, r.base.COUNT, 1))
-                if ident in (12, 13, 14):
-                    ww, xx = 1., 2.**(ident - 14)
-                elif ident >= 15:
-                    bank = ident - 15 if kind == 1 else (ident - 18) % 3
-                    ww, xx = 2.**bank, 1.
-                else:
-                    ww = xx = 0.
-                if kind != 2:
-                    f.write(struct.pack('<e', ww)*nw)
-                    f.write(struct.pack('<e', xx)*nx)
-                a, _, h, hb = legacy.arrays(n, 2560.*ww*xx)
-                for data in (a, a, h, hb):
-                    f.write(data)
+        write_full_fixture(root)
         for reference in ('native', 'matched'):
             plan = json.dumps(dict(schema='synapse-lie.hc-down-tokens-' + reference + '-component.v1',
                                    cases=['fixture'], performance_assessed=True, array_encoding='hc-chain-typed-v1')).encode()

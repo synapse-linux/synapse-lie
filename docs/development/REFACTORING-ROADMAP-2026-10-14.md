@@ -1057,10 +1057,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         matched CMake.3CPU/sanitizer/ownership tests,8212refusals/mode and3compile
         refusals pass; preserved initial failures corrected. No normal selector.
         [Preparation](validation/qwen-hc-fixed-surface-preparation-2026-10-27.json).
-      - [ ] Build the complete-output/FP64/actual graph-argument/module GPU
-        qualifier; then numerical and complete-operator timing gates. Only after
-        useful qualified results integrate shared ordinary-prefill model caller
-        and original256K corpus-walk/AR guards. No static-only promotion.
+      - [x] R454 build complete-output/FP64/actual graph-argument/module GPU
+        qualifier. Both linked modules/functions exact; one typed common graph
+        observer, old native/matched modes compile, six CPU/sanitizer/readers
+        pass. New reader rejects213defects; graph validator57/mode. Scope keeps
+        104private versus16fallback array pairs distinct. GPU masked; no launch
+        or numerical/speed claim. [Preparation](validation/qwen-hc-fixed-surface-qualifier-2026-10-27.json).
+      - [ ] Execute the prepared qualifier after R450 closure; numerical and
+        complete-operator timing gates, exact saved-array replay and retirement.
+        Only after useful qualified results integrate shared ordinary-prefill
+        model caller and original256K corpus-walk/AR guards. No static promotion.
   - [x] P05 CPU logical-price intake for current HC/Q8 families: original
     stored formats/shapes and actual calls resolve HC down/up as F16, distinct
     from Q8 SSM/attention stacks. Retained R396 qualification remains failed;

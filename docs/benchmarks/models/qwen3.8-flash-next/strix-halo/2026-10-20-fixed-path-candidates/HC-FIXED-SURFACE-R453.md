@@ -60,7 +60,9 @@ MTP remains paused;2300PP/37AR, original-F32 fidelity and task quality stay open
 1. Build the discriminating GPU qualifier against the selected native object:
    complete asymmetric/random/subnormal F32/F16 arrays and FP64 witnesses,
    invalid bindings, changed-input replays, exact graph arguments and loaded
-   full-module identities. The GPU qualifier executable is not ready yet.
+   full-module identities. The executable was not ready at the R453 checkpoint;
+   [R454 now builds and CPU-checks it](HC-FIXED-SURFACE-QUALIFIER-R454.md), with
+   GPU execution and qualification still pending.
 2. Qualify numerics before interpreting complete-operator timings; keep warm,
    slow and both AB/BA signs, with no minimum-gain veto.
 3. If useful, connect the shared ordinary-prefill model owner and run the same

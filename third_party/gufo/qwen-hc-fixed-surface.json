@@ -27,5 +27,6 @@
   "performance_assessed": false,
   "default_enabled": false,
   "preparation_receipt": "docs/development/validation/qwen-hc-fixed-surface-preparation-2026-10-27.json",
+  "qualifier_preparation_receipt": "docs/development/validation/qwen-hc-fixed-surface-qualifier-2026-10-27.json",
   "future_grant": false
 }

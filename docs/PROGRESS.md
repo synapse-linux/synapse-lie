@@ -1,4 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R454 complete HC fixed-surface qualifier built, CPU-only
+
+Link the exact selected native object and R453 private object; both complete
+modules/functions remain exact. One common HC graph observer with typed10/4ABI
+policies; old native/matched token modes compile. Six CPU/sanitizer/legacy/new
+reader tests pass.57C17graph refusals/mode,213new reader refusals; complete60record
+CPU fixture distinguishes104private/16fallback array pairs and120private/216total
+FP64 witnesses. All14R450inputs rehash unchanged. Masked build-info and linked
+audit pass;CPU93.875C<98C. Initial HIP API spelling and reused extraction-directory
+errors remain preserved/corrected. No GPU numerics, operator timing, model/default
+or MTP change; execute only after current R450 fully closes and a fresh plan.
+[Qualifier and gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-QUALIFIER-R454.md).
+
 ## 2026-10-27 — R452 caller/ISA intake and R453 private HC preparation
 
 Current SSM already omits M/K, unused mixed pointers and the attention aggregate

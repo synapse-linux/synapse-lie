@@ -46,6 +46,9 @@ struct Owned {
 #if defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
 #include "hc-down-tokens-graph.hpp"
 #endif
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+#include "hc-down-fixed-surface-graph.hpp"
+#endif
 static uint32_t rng(uint32_t&x){x^=x<<13;x^=x>>17;x^=x<<5;return x;}
 template<class T>static void put(T*d,const std::vector<T>&v){check(hipMemcpy(d,v.data(),v.size()*sizeof(T),hipMemcpyHostToDevice));}
 template<class T>static std::vector<T>get(const T*d,size_t n){std::vector<T>v(n);check(hipMemcpy(v.data(),d,n*sizeof(T),hipMemcpyDeviceToHost));return v;}
@@ -69,7 +72,9 @@ static void record(gzFile f,unsigned id,unsigned n,unsigned kind,unsigned ref,
 static bool equal(const std::vector<float>&a,const std::vector<float>&b){return a.size()==b.size()&&!std::memcmp(a.data(),b.data(),a.size()*4);}
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
-#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-fixed-surface\",\"private_rows\":2048,\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
+#elif defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-half-only\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
 #elif defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-tile32x64\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
@@ -113,7 +118,12 @@ int main(int argc,char**argv){
      size_t(n)*K*2,size_t(n)*M*4,size_t(n)*M*2,n,M,K,4};
   };
   auto run=[&](const uint16_t*ww,const uint16_t*xx,float*yy,uint16_t*hh,unsigned n,bool fused){
-#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+   auto b=binding(ww,xx,yy,hh,n);
+   require(fused&&n==2048?lie_hip_qwen_hc_down_fixed_surface(&b,own.stream)
+                         :lie_hip_qwen_hc_down_silu_half(&b,own.stream),
+           "Fixed-caller or generic fallback comparison refused");
+#elif defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
    auto b=binding(ww,xx,yy,hh,n);
    require(fused?lie_qualify_hc_down_half_only(&b,own.stream):lie_hip_qwen_hc_down_silu_half(&b,own.stream),"Half-only comparison refused");
 #elif defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
@@ -168,22 +178,33 @@ int main(int argc,char**argv){
    for(size_t i=0;i<hav.size();++i)if(i<G||i>=G+size_t(n)*M)require(hav[i]==0x7e55,"Half guard/inactive write");else require((hav[i]&0x7c00)!=0x7c00,"Nonfinite/unwritten half output");
    for(size_t i=0;i<av.size();++i)if(i<G||i>=G+size_t(n)*M)require(av[i]==blank[i],"Guard/inactive write");else require(std::isfinite(av[i])&&av[i]!=blank[i],"Nonfinite/unwritten output");
    require(unchanged(w,hw)&&unchanged(x,hx),"Immutable input modified");
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+   std::printf("{\"case\":%u,\"rows\":%u,\"graph\":%s,\"exact_bits\":true,\"guards\":true,\"inputs_unchanged\":true,\"private_candidate\":%s}\n",cases++,n,graph?"true":"false",n==2048?"true":"false");
+#else
    std::printf("{\"case\":%u,\"rows\":%u,\"graph\":%s,\"exact_bits\":true,\"guards\":true,\"inputs_unchanged\":true}\n",cases++,n,graph?"true":"false");
+#endif
   };
   unsigned salt=0;
   for(unsigned n:{96u,97u,127u,128u,1023u,1024u,2047u,2048u,2049u}){prepare(n,0,salt++);poison();launch(n);check(hipStreamSynchronize(own.stream));verify(n,false);}
-  for(unsigned pattern=1;pattern<=3;++pattern){prepare(96,pattern,salt++);poison();launch(96);check(hipStreamSynchronize(own.stream));verify(96,false);}
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+  constexpr unsigned pattern_rows=2048;
+#else
+  constexpr unsigned pattern_rows=96;
+#endif
+  for(unsigned pattern=1;pattern<=3;++pattern){prepare(pattern_rows,pattern,salt++);poison();launch(pattern_rows);check(hipStreamSynchronize(own.stream));verify(pattern_rows,false);}
   prepare(2048,0,salt++);hipGraph_t g=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));launch(2048);
   check(hipStreamEndCapture(own.stream,&g));own.graphs.push_back(g);
   size_t nodes_count=0;check(hipGraphGetNodes(g,nullptr,&nodes_count));
-#if (defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) || (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION) || (defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC)
+#if (defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) || (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION) || (defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) || (defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION)
   constexpr unsigned parent_kernels=1;
 #else
   constexpr unsigned parent_kernels=3;
 #endif
   require(nodes_count==parent_kernels+1,"Wrong complete comparison graph");
   std::vector<hipGraphNode_t> nodes(nodes_count);check(hipGraphGetNodes(g,nodes.data(),&nodes_count));
-#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+  hc_fixed_graph_check(g,own.stream,"changed",{binding(w+G,x+G,a+G,ah+G,2048),binding(w+G,x+G,b+G,bh+G,2048)});
+#elif defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
   hc_half_graph_check(g,own.stream,"changed",{binding(w+G,x+G,a+G,ah+G,2048),binding(w+G,x+G,b+G,bh+G,2048)});
 #elif defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
   hc_tokens_graph_check(g,own.stream,"changed",{binding(w+G,x+G,a+G,ah+G,2048),binding(w+G,x+G,b+G,bh+G,2048)});
@@ -213,7 +234,9 @@ int main(int argc,char**argv){
    poison();check(hipGraphLaunch(e,own.stream));check(hipStreamSynchronize(own.stream));verify(2048,true);++graphs;
   }
   auto refuse=[&](lie_qwen_hc_down_chain_bindings v){
-#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+   require(!lie_hip_qwen_hc_down_fixed_surface(&v,own.stream),"Invalid fixed-caller binding admitted");
+#elif defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
    require(!lie_qualify_hc_down_half_only(&v,own.stream),"Invalid half-only binding admitted");
 #elif defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
    require(!lie_qualify_hc_down_tile32x64(&v,own.stream),"Invalid tile binding admitted");
@@ -232,6 +255,9 @@ int main(int argc,char**argv){
   auto v=valid;v.weights=nullptr;refuse(v);v=valid;v.input=nullptr;refuse(v);v=valid;v.activated=nullptr;refuse(v);v=valid;v.half=nullptr;refuse(v);
   v=valid;v.weight_bytes--;refuse(v);v=valid;v.input_bytes--;refuse(v);v=valid;v.activated_bytes--;refuse(v);v=valid;v.half_bytes--;refuse(v);
   for(unsigned n:{0u,1u,95u,8193u}){v=valid;v.rows=n;refuse(v);}
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+  for(unsigned n:{96u,97u,127u,128u,1023u,1024u,2047u,2049u,8192u}){v=valid;v.rows=n;refuse(v);}
+#endif
   v=valid;v.m=319;refuse(v);v=valid;v.k=10208;refuse(v);v=valid;v.streams=3;refuse(v);
   v=valid;v.half=v.activated;refuse(v);v=valid;v.input=v.weights;refuse(v);
   v=valid;v.weights=reinterpret_cast<const char*>(w+G)+2;refuse(v);
@@ -259,7 +285,12 @@ int main(int argc,char**argv){
    hipGraph_t graph=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));
    for(unsigned bank=0;bank<3;++bank)run(bw[bank]+G,bx[bank]+G,(mode?bb[bank]:ba[bank])+G,(mode?bhb[bank]:bha[bank])+G,2048,mode!=0);
    check(hipStreamEndCapture(own.stream,&graph));own.graphs.push_back(graph);
-#if defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+   std::vector<lie_qwen_hc_down_chain_bindings>bindings;
+   for(unsigned bank=0;bank<3;++bank)bindings.push_back(binding(bw[bank]+G,bx[bank]+G,(mode?bb[bank]:ba[bank])+G,(mode?bhb[bank]:bha[bank])+G,2048));
+   const std::string label="timing-"+std::to_string(mode);
+   hc_fixed_graph_check(graph,own.stream,label.c_str(),bindings,int(mode));
+#elif defined(LIE_HC_DOWN_HALF_ONLY_QUALIFICATION) && LIE_HC_DOWN_HALF_ONLY_QUALIFICATION
    std::vector<lie_qwen_hc_down_chain_bindings>bindings;
    for(unsigned bank=0;bank<3;++bank)bindings.push_back(binding(bw[bank]+G,bx[bank]+G,(mode?bb[bank]:ba[bank])+G,(mode?bhb[bank]:bha[bank])+G,2048));
    const std::string label="timing-"+std::to_string(mode);
@@ -294,5 +325,10 @@ int main(int argc,char**argv){
  }catch(const std::exception&e){std::fprintf(stderr,"HC down chain: %s\n",e.what());}
  bool retired=own.close();bool closed=gzclose(archive)==Z_OK;
  std::printf("{\"complete\":%s,\"cases\":%u,\"records\":%u,\"graph_replays\":%u,\"refusals\":%u,\"timed_complete_arrays\":%u,\"closed\":%s,\"archive_closed\":%s,\"performance_assessed\":true}\n",complete?"true":"false",cases,records,graphs,refusals,timed,retired?"true":"false",closed?"true":"false");
- return complete&&cases==15&&records==60&&graphs==3&&refusals==18&&timed==168&&retired&&closed?0:1;
+#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+ constexpr unsigned expected_refusals=27;
+#else
+ constexpr unsigned expected_refusals=18;
+#endif
+ return complete&&cases==15&&records==60&&graphs==3&&refusals==expected_refusals&&timed==168&&retired&&closed?0:1;
 }
