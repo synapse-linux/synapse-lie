@@ -1166,6 +1166,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         gain is not uniform across depths, and most256K contrary time is in
         other kernels. Full inventory/raw-trace/replay/ABBA remain pending;
         no fitted context selector, normal-default or model-speed claim.
+        Raw-trace reconciliation reader reprocesses18savedR421phase rows,
+        matches12cumulative/decode ledgers to the frozen review and all
+        6phase/111family/645kernel published table rows exactly, including
+        P95/means/busy/divisors; live no-terminal refusal is observed. CPU-only
+        method; current R463 final execution/attribution remains pending.
+        [Reader](validation/qwen-hc-closed-profile-attribution-method-2026-10-27.json).
       - [ ] Qualify R461 on original full-model256K PP2048/TG128 C1 AR walks,
         with same-binary OFF/ON, retained physical IDs/cache/warmup/ABBA policy,
         actual loaded/launch/other-dispatch witnesses and ordinary-AR guards

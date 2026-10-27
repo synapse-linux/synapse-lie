@@ -120,3 +120,22 @@ Local interim records are under this scope's evidence directory:
 They contain diagnostic/pending flags and source/summary/trace hashes;
 final strong inventory verification must reproduce them after retirement.
 NormalR420 and pausedMTP remain unchanged; no new GPU scope is admitted.
+
+## Prepared final raw-trace reconciliation
+
+The post-closure reader now requires actual terminal0, complete strong/release/
+inventory verification and exact frozen CPU replay before reprocessing R463.
+It must match all six interim summary hashes/content and trace bytes to the
+closed strong inventory. Cumulative prefill, final2048-token chunk and the
+single diagnostic decode step remain separate. Complete phase/family/kernel
+tables retain interval unions, busy/overlap/gap, call/token divisors, geometry,
+mean andP95. No diagnostic timing becomes unprofiled throughput.
+
+The same reader reprocesses18phase rows from six actual savedR421 traces,
+matches all12cumulative/decode interval ledgers to the frozen review, and
+matches its selected-build published6phase/111family/645kernel rows exactly,
+including mean/P95/busy/geometry/divisors. CPU exit0, maximum74.5C, GPU masked.
+The live pre-closure refusal is also observed: no terminal receipt means no
+R463 attribution output. This qualifies only the CPU method, not the current
+GPU window or model speed. Earlier CPU-pass records remain retained.
+[Reconciliation method](../../../../../development/validation/qwen-hc-closed-profile-attribution-method-2026-10-27.json).

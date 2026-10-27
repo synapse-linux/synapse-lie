@@ -1,0 +1,29 @@
+{
+  "schema": "synapse-lie.hc-closed-attribution-method.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_run": false,
+  "current_R463_attribution_executed": false,
+  "current_R463_window_qualified": false,
+  "actual_CPU_exit_code": 0,
+  "maximum_CPU_C": 74.5,
+  "six_actual_saved_R421_traces": true,
+  "all18phase_rows_reprocessed": true,
+  "all12cumulative_prefill_and_decode_intervals_match_saved_review": true,
+  "saved_selected_phase_cells_exact": 6,
+  "saved_selected_family_rows_exact": 111,
+  "saved_selected_kernel_rows_exact": 645,
+  "saved_mean_P95_busy_geometry_and_token_divisors_exact": true,
+  "preclosure_refusal_observed": true,
+  "no_output_before_terminal": true,
+  "regression_sha256": "0360c15a9f4a9e0a3af67cd907a9c64c23d87ed7ed02ae37eeafed610fc1deef",
+  "thermal_result_sha256": "8d90a8cf3f24da21ab81d2f9c996222cec9ea9f873342fc9297d10c03744da5c",
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r463-hc-fixed-surface-model256k/attribute-closed-profiles.py": "231f5fbfb470279ba517b004cda01e3a9caa4f835a132c75e8b5663c31dd9936",
+    "evidence/q2-ar-prefill-recovery-20261019/r463-hc-fixed-surface-model256k/test-closed-attribution.py": "b14a1f60284dbb04fcf28ee5361b4b71711950f2934bffdccae9fa4c0aa90513"
+  },
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R463 raw-trace reconciliation reader verified on closed data
+
+CPU-only preparation reprocesses18phase rows from all six savedR421 traces,
+matches12cumulative/decode interval ledgers to the frozen review, and exactly
+matches6published phase/111family/645kernel rows, including
+mean/P95/busy/geometry/divisors. CPU exit0/peak74.5C; live missing-terminal
+refusal emits no current R463 output. Full current collection/replay remains
+required before any diagnostic summary is marked finally verified. Both R463
+warmups now complete0; first unprofiled control-a is active in the same69110.
+No kernel/source/protocol/default/MTP change or new model throughput claim.
+[Method](development/validation/qwen-hc-closed-profile-attribution-method-2026-10-27.json).
+
 ## 2026-10-27 — R463 interim diagnostic attribution; ABBA still pending
 
 The same exec69110 remains live; all six diagnostic case gates and the full
