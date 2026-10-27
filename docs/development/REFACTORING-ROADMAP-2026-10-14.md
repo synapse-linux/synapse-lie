@@ -541,9 +541,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         Original archive-test failure retained; regular-member correction
         matches the unchanged launcher. No new binary/kernel/default change.
         [Plan](validation/qwen-q2-fixed-surface-same-binary256k-plan-2026-10-27.json).
-      - [ ] Execute R455 once under fresh live gates; collect all samples and
-        signed ledgers, exact CPU replay and external retirement before a new
-        guard/delivery decision. No inferred AR cause or promotion from freeze.
+      - [x] R455 completed: all 12 cases/774frontiers/768full unprofiled outputs,
+        216hashes, exact unchanged CPU review and external retirement pass.
+        Same-binary PP +0.047544% has opposing pair signs; AR +0.031105% has
+        both pairs positive. Prior consistent AR decrease does not reproduce;
+        cause remains unknown. Keep R420 selected for lack of coherent matched
+        PP evidence, not a minimum-gain veto. All signed ledgers close; the
+        cumulative 256K Q2 diagnostic is slower. No inferred module-count cause.
+        [Decision](validation/qwen-q2-fixed-surface-same-binary256k-decision-2026-10-27.json).
       - [x] R457 CPU-only same-module composition preparation: all42native
         and one private numerical functions/full metadata exact; shared model
         build keeps R449 executor/C17core and other34GPU images exact.
@@ -554,6 +559,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         observed extra loaded object requires a fresh matched composition
         comparison. Actual module/launch/model/performance gates remain;
         do not attribute the AR guard to module count without evidence.
+        R455 review now defers this GPU comparison: its AR decrease did not
+        reproduce. Retain R457 CPU preparation; prioritize the prepared HC gate.
   - [x] P03 cooperative palette publication R444: move exact original rounded
     four-half values from duplicated consumers to existing producer/eight-byte
     LDS slot. No new quantization/narrowing/global payload/allocation. Eight
@@ -1072,7 +1079,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     Separate caller/hidden fields; fail missing or ambiguous bindings. CPU-only,
     no kernel/profile/default/speed claim. Historical HC BK128/NBUF1 was already
     measured22.279%slower; do not repeat unchanged. R450 is closed; R455 is
-    the sole live comparison. Broader P05 and2300PP/37AR targets remain open.
+    now closed with mixed PP pair signs and a positive AR aggregate. Broader
+    P05 and2300PP/37AR targets remain open.
     [Evidence](validation/qwen-fixed-family-parameter-census-2026-10-27.json).
     - [x] R452 exact caller/ISA intake: SSM already removes M/K and unused
       outputs from loads; no redundant fixed-M/K repeat. HC still loads its six
@@ -1102,6 +1110,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         complete-operator timing gates, exact saved-array replay and retirement.
         Only after useful qualified results integrate shared ordinary-prefill
         model caller and original256K corpus-walk/AR guards. No static promotion.
+  - [x] P05 R458 selected ordinary-AR logical-byte ledger: seven Q8/F16
+    groups bind actual calls/grids and unique full ELF metadata to original
+    tensor descriptors. Their diagnostic kernel-time shares are
+    67.218/66.532/61.507% at 8K/16K/256K; unpriced time and cold-step gaps
+    remain explicit. No new GPU work, precision/default change, sustained
+    speed claim or measured DRAM ceiling. Use priced fixed-path costs to
+    prioritize operand/state delivery rather than infer a limit from a peak.
+    [Evidence](validation/qwen-current-ar-fixed-byte-ledger-2026-10-27.json).
   - [x] P05 CPU logical-price intake for current HC/Q8 families: original
     stored formats/shapes and actual calls resolve HC down/up as F16, distinct
     from Q8 SSM/attention stacks. Retained R396 qualification remains failed;

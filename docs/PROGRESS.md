@@ -1,4 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R455 same-binary full-curve comparison closed
+
+All 12 cases, 774 frontiers, 768 full unprofiled output vectors, 216 hashes,
+exact frozen CPU review replay and two external retirement scans pass.
+Same R449 executable OFF/ON: equal-token PP 1382.653369 to 1383.310733 t/s
+(+0.047544%), pairs -0.149274/+0.244613%; AR 26.582412 to 26.590680
+(+0.031105%), both pairs positive. PP has 88 positive mean cells, only 25
+positive in both pairs. Earlier R450's consistent AR decrease does not
+reproduce; no AR cause is identified. Keep R420 selected because matched PP
+signs are incoherent, not because the gain is small. All diagnostic ledgers
+close; cumulative 256K Q2 time worsens 1.641740%, other kernels also slow.
+Required HSA object-count differences are not a causal finding.
+Released 11:27:29.294320 UTC; peak CPU/GPU 96/84 C. R457 packaging test is
+deferred, not admitted; prioritize the prepared R456 HC numerical/operator
+gate. No new default/precision/MTP change or future grant. Original-F32/task
+quality and 2300 PP / 37 AR remain open.
+[Full curve](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455.md)
+and [decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-DECISION.md).
+
+## 2026-10-27 — R458 selected ordinary-AR logical weight ledger
+
+Retained R420 traces at 8K/16K/256K bind seven Q8/F16 groups to original
+tensor descriptors, actual calls/grids and unique full native ELF metadata.
+These groups account for 67.218/66.532/61.507% of diagnostic kernel time.
+All phase ledgers close; unpriced kernels and cold-step gaps remain explicit.
+No new GPU work, model payload read/hash, numerical/default/MTP change or
+throughput claim. Logical weight bytes per kernel duration are a read-cost
+proxy, not measured DRAM bandwidth, a ceiling or a bandwidth-bound verdict.
+CPU analysis exits 0, peak 80.875 C below 98 C, GPU masked. R455 remains the
+sole existing GPU comparison; this analysis grants no new window.
+[Cost ledger and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-AR-FIXED-BYTE-LEDGER-R458.md).
+
 ## 2026-10-27 — R457 existing Q2 functions co-located, CPU-only
 
 Separate model build embeds the exact42native functions and existing private

@@ -1,3 +1,32 @@
+## 2026-10-27 — R455 terminal, collected and exactly replayed
+
+The admission/progress entries below are historical. Actual foreground
+exec26137 terminated 0; all 12 cases and independent review pass. Full
+216-artifact hash verification, exact unchanged CPU review replay and two
+external ownership/KFD/model/ports/registry scans pass. Released
+`2026-10-27T11:27:29.294320+00:00`; strong SHA256
+`aa948aaae57bfaa177803a74391315ba280440cd9c72d4465aad8a17f48e535e`,
+release SHA256
+`210a356430337245274aa4fe5776fa23dedcf7f7e79c594dd0f8d900d71211f6`.
+No owned workload, waiter or reservation remains from this scope. This is
+retirement at the recorded time, not perpetual device availability. Standing
+leases=[]/owner-waived-five-fds; no waived-lock operation or future grant.
+R420 remains selected and MTP paused. R456 HC method is prepared but not
+frozen/admitted here; fresh live gates remain mandatory for the next scope.
+R457 packaging work stays CPU-only and receives no automatic GPU window.
+[Complete decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-DECISION.md).
+
+## 2026-10-27 — R458 local retained-trace byte analysis only
+
+GPU-masked CPU analysis reads existing tensor descriptors, saved traces and
+native ELF metadata. No new model payload read/hash, GPU command, stage,
+admission, FD/lease, waiter or reservation. No numerical/default/MTP change.
+This does not establish a physical bandwidth ceiling or grant a GPU window.
+R455 remains the sole existing admitted scope; complete its retirement and
+exact saved-review replay before any distinct new scope. Standing
+leases=[]/owner-waived-five-fds; no waived-lock operation or future grant.
+[Read-only evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-AR-FIXED-BYTE-LEDGER-R458.md).
+
 ## 2026-10-27 — R457 local module-composition build only
 
 GPU-masked local compilation/link/audit; no R457 .157 stage, GPU command,

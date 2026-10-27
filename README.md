@@ -49,11 +49,26 @@ uses the same retained R449 executable OFF/ON, keeping the full original256K
 corpus protocol.175method/19fresh-state refusals pass; no new kernel, precision
 or normal-default change. The frozen plan is not admission or a speed result.
 
+The [completed R455 comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455.md)
+passes all 12 cases, 216 hashes, exact CPU review replay and external retirement.
+PP changes +0.047544% with opposing pair signs; AR changes +0.031105% with
+both pairs positive. The earlier consistent AR decrease does not reproduce;
+its cause is not identified. R420 stays selected pending a coherent matched
+model gain, with no minimum-gain veto. [Decision and next HC gate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-DECISION.md).
+
+The [R458 ordinary-AR weight ledger](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-AR-FIXED-BYTE-LEDGER-R458.md)
+prices seven reached Q8/F16 groups against retained selected-build traces and
+original tensor descriptors. They account for 67.218% of 8K diagnostic kernel
+time; the remaining kernels/gaps stay visible. Logical read-cost proxies are
+not physical DRAM measurements or a throughput ceiling. No new GPU work,
+precision/default/MTP change or speed claim.
+
 The [R457 same-module preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-SAME-MODULE-PREPARATION-R457.md)
 co-locates the existing native/private Q2 functions in a separate shared model
 build. All43device functions/metadata are exact, other34GPU images and R449
 executor/core remain unchanged, and masked preflights pass. No GPU qualification,
-speed, AR-cause or normal-default claim; R455 remains the sole live scope.
+speed, AR-cause or normal-default claim. R455 is closed; no R457 GPU scope is
+admitted, and further packaging comparison is deferred.
 
 The [R452/R453 HC caller-surface preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R453.md)
 reuses the original numerical body with four pointers and fixed caller scalars.

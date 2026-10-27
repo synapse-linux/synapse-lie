@@ -1,0 +1,78 @@
+{
+  "schema": "synapse-lie.q2-fixed-surface-same-binary256k-result.v1",
+  "passed": true,
+  "plan_sha256": "fb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1",
+  "strong_sha256": "aa948aaae57bfaa177803a74391315ba280440cd9c72d4465aad8a17f48e535e",
+  "release_sha256": "210a356430337245274aa4fe5776fa23dedcf7f7e79c594dd0f8d900d71211f6",
+  "summary": {
+    "cells": 128,
+    "PP_positive_cells": 88,
+    "PP_negative_cells": 40,
+    "PP_both_pairs_positive": 25,
+    "full_curve_equal_token": {
+      "PP": {
+        "control_tps": 1382.6533685720988,
+        "candidate_tps": 1383.3107332992902,
+        "delta_percent": 0.04754371139819025,
+        "paired_delta_percent": [
+          -0.14927358829869286,
+          0.24461316991626347
+        ],
+        "equal_token_observations": 256,
+        "tokens_per_observation": 2048
+      },
+      "AR": {
+        "control_tps": 26.58241184724307,
+        "candidate_tps": 26.59068041649961,
+        "delta_percent": 0.031105414001020293,
+        "paired_delta_percent": [
+          0.05875399316206398,
+          0.003491708552783024
+        ],
+        "equal_token_observations": 256,
+        "tokens_per_observation": 128
+      }
+    },
+    "PP_delta_range": [
+      -0.750094362262943,
+      0.2984301038971626
+    ],
+    "AR_guard_delta_range": [
+      -0.07913664695469169,
+      0.11508173681293865
+    ],
+    "CPU_peak_C": 96.0,
+    "GPU_peak_C": 84.0
+  },
+  "outputs": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455.csv": "b873cd6e57d4d0997a8b390c8f0c31898bbda1423204def21a51a337bc3aa21f",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-SAMPLES.csv": "2c935acff69d0567cf484c39cea4a4273bea6588ef5d96edd18525b7837406ba",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-LAUNCHES.csv": "4367348c018632bd9e605d73aeaee785f8c1fce4a16b3a05fa50c318fe64beba",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-PROFILES.csv": "159948bf52d934de28a7099a2934e17ee6e233f435306c76c0f0af0bc19ddaa4",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-PROFILE-DELTAS.csv": "85039579483c71b8a34f7fd21cda4a27588ab7d5ddbd224fd587d97a54c5461d",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455.md": "59da2e296f2c051e18dc29ce55134ff1d645635e5da67ec40a1e4fc36d11d3b4"
+  },
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r455-q2-fixed-surface-same-binary256k/publish-result.py": "d3bb984db8538bb7dd6b88c4d8fbe24f0518d0705076ce1a9a2714c849040c28",
+    "evidence/q2-ar-prefill-recovery-20261019/r455-q2-fixed-surface-same-binary256k/test-publication.py": "800ba1a4536faf50794bf015b2bb1501523c1b39fdbf6fb3fedad5961d82d270",
+    "evidence/q2-ar-prefill-recovery-20261019/r455-q2-fixed-surface-same-binary256k/review.py": "48d72e3b6f48252351c47269404e81a57b9b633af5bfe43d20292b6d5242b28e",
+    "evidence/q2-ar-prefill-recovery-20261019/r455-q2-fixed-surface-same-binary256k/profile-review.py": "d99018b2e017247055ca931b5da61bd0fa06ced9c4dea4bc3421dbd2457cac2f",
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/publish-result.py": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948"
+  },
+  "all_frontiers": 774,
+  "measured_frontiers": 512,
+  "full_unprofiled_output_vectors": 768,
+  "artifact_hashes": 216,
+  "exact_frozen_replay": true,
+  "other_launch_geometry_unchanged": true,
+  "normal_default_changed": false,
+  "quality_assessed": false,
+  "same_binary": true,
+  "same_executable_path": false,
+  "binary_sha256": "1eefdf1951a15b4f9017994463aa0d5ee2ab1e3606073eeb5f1259869a6fe6c6",
+  "AR_guard_cause_identified": false,
+  "lease_policy": "owner-waived-five-fds",
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}
