@@ -1,4 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R463 admitted; first four diagnostic cases exit0
+
+Planf52c2ecc admitted14:07:31UTC, supervisor122743/start51117821, masked
+preflights0. OFF/ON8K and OFF/ON16K profiles and independent case gates0;
+selected-image correction works with the unchanged R461 binary. Foreground
+driver exec69110 remains the sole owner; no observation-timeout restart.
+Full256K profiles, two process warmups, four unprofiledABBA walks and final
+collection/review/retirement/release/external verification remain pending.
+No new model tok/s/default/MTP claim; R420 selected.
+[Active scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-PLAN.md).
+
 ## 2026-10-27 — R463 selected-image retry method passes
 
 Same R461 binary/core-case/trace reader and complete12case protocol; only

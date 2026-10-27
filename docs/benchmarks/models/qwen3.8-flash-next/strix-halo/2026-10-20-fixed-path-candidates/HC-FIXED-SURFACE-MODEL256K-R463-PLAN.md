@@ -42,3 +42,23 @@ No future grant or normal-default/MTP/precision change. This method is not yet
 GPU admission. R420 remains selected until original-model results qualify.
 
 [Method receipt](../../../../../development/validation/qwen-hc-fixed-surface-model256k-reached-images-method-2026-10-27.json).
+
+## Frozen scope
+
+Plan SHA256 `f52c2eccb9b27367a59851bd34f7588e96c52fe1da246e0b45f9f532d3cc6bca`, source commit `eb11d980eb41dac708e074c9cb7994653785c75f`.
+R462 failure retirement,50hashes and the exact reached-image diagnosis are
+verified; fresh registry/boot/KFD/model-stat/storage/profiler/library/RAM/CPU
+gates pass. CPU 39.125 C at freeze. No admission is inferred from
+that snapshot. The foreground driver owns repeated live gates and automatic
+closure; normalR420/MTP-paused policy and all original12cases remain.
+
+## Observed active execution
+
+Admitted `2026-10-27T14:07:31.119546+00:00`, supervisorPID122743/start51117821;
+both masked preflights exit0. Foreground driver exec69110 owns this exact
+window. The first four diagnostic cases (OFF/ON8K and OFF/ON16K) report0,
+including their independent per-case gates; the selected-image correction
+works without changing binaries or numerical kernels. Full256K profiles,
+process warmups and four unprofiled walks remain. Final collected hashes,
+full review, strong closure/release and external verification are pending.
+These are observed progress records, not completed-window performance evidence.

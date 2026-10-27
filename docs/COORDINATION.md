@@ -1,3 +1,15 @@
+## 2026-10-27 — R463 single admitted original-model window active
+
+Planf52c2eccb9b27367a59851bd34f7588e96c52fe1da246e0b45f9f532d3cc6bca,
+admitted2026-10-27T14:07:31.119546+00:00, supervisor122743/start51117821.
+Both masked preflights0, first four OFF/ON8K/16K diagnostic cases0. Actual
+foreground driver exec69110/localPID2923922/start13148367 owns the bounded
+13000s12case scope and automatic closure/release. Do not restart on an
+observer timeout. Full256K profiles/process warmups/unprofiled walks and
+final verification remain. No other owned GPU job/window or future grant;
+standing leases=[]/owner-waived-five-fds, none operated. R420/MTP unchanged.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-PLAN.md).
+
 ## 2026-10-27 — R463 reached-image scope CPU-verified, not admitted
 
 Same binary and full original12case HC protocol; selected-image-only mapping
