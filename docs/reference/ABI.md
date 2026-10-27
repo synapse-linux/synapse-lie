@@ -4767,3 +4767,13 @@ no plan-entry/info layout, existing IQ2 external signature or borrowed GPU-span
 contract changes. IQ2's existing context-scope type aliases the same two uint32
 fields. Normal/sanitized boundary tests and actual old/new object differential
 checks pass. This is selector reuse, not a complete live HC plan observer.
+
+## Private Q8 local product transport qualification
+
+The private R484 `lie_qualify_q8_local_owner` reuses the existing borrowed
+Q8 one-row binding: two valid K2560 output widths16384/13312,three device
+pointers,one64thread CTA per output row,no allocation/synchronization inside
+the entry. Only peer products/scales use LDS; all values remain F32 and the
+consumer preserves native source order. Sticky launch-error/refusal behavior
+and the normal public ABI are unchanged. This is not a normal model selector
+or GPU/performance qualification.

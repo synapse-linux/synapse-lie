@@ -17,12 +17,22 @@
 #endif
   const int lane=threadIdx.x&31,wave=threadIdx.x>>5;
   const int kqs=vdr*(lane%(QI8_0/vdr));
+#if defined(LIE_QWEN_Q8_K_LOCAL_OWNER) && LIE_QWEN_Q8_K_LOCAL_OWNER
+#if LIE_QWEN_Q8_K_PLANAR || (defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES) || (defined(LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED) && LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED)
+#error "Local-owner comparison is one native-AoS transport axis"
+#endif
+  // Wave0 keeps its own even groups; only wave1 crosses the CTA boundary.
+  // Values remain rounded F32 products/scales, not a narrower representation.
+  __shared__ float products[local_steps][32],scales[local_steps][32];
+  float own_products[local_steps],own_scales[local_steps];
+#else
   __shared__ float products[steps][32];
 #if defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES
   static_assert(blocks_per_iter==8 && QI8_0/vdr==4 && sizeof(half)==2);
   __shared__ half scales[steps][blocks_per_iter];
 #else
   __shared__ float scales[steps][32];
+#endif
 #endif
   int v[local_steps][vdr],u[local_steps][vdr];
   half dw[local_steps],dx[local_steps];
@@ -57,6 +67,11 @@
     int dot=0;
 #pragma unroll
     for(int i=0;i<vdr;++i)dot=ggml_hip_dp4a(v[j][i],u[j][i],dot);
+#if defined(LIE_QWEN_Q8_K_LOCAL_OWNER) && LIE_QWEN_Q8_K_LOCAL_OWNER
+    const float product=Q8Materialize(__half2float(dw[j])*static_cast<float>(dot));
+    const float scale=__half2float(dx[j]);
+    own_products[j]=product;own_scales[j]=scale;
+#else
     const int step=wave+j*producers;
     products[step][lane]=Q8Materialize(__half2float(dw[j])*static_cast<float>(dot));
 #if defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES
@@ -68,7 +83,18 @@
 #else
     scales[step][lane]=__half2float(dx[j]);
 #endif
+#endif
   }
+#if defined(LIE_QWEN_Q8_K_LOCAL_OWNER) && LIE_QWEN_Q8_K_LOCAL_OWNER
+  // Publish only the peer wave under one uniform wave mask. Keeping the
+  // register assignment unconditional avoids per-group register merges.
+  if(wave!=0) {
+#pragma unroll
+    for(int j=0;j<local_steps;++j) {
+      products[j][lane]=own_products[j];scales[j][lane]=own_scales[j];
+    }
+  }
+#endif
 #if defined(LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED) && LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED
   // Products have no dependency on the scale publication. All five values
   // are already loaded; one lane mask covers their independent LDS stores.
@@ -86,7 +112,13 @@
     float sum=0.0f;
 #pragma unroll
     for(int step=0;step<steps;++step) {
-#if defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES
+#if defined(LIE_QWEN_Q8_K_LOCAL_OWNER) && LIE_QWEN_Q8_K_LOCAL_OWNER
+      // Unrolled parity preserves the original even/odd ten-FMA sequence.
+      if((step&1)==0)
+        sum=Q8Materialize(__builtin_fmaf(own_products[step/2],own_scales[step/2],sum));
+      else
+        sum=Q8Materialize(__builtin_fmaf(products[step/2][lane],scales[step/2][lane],sum));
+#elif defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES
       const float scale=Q8Materialize(__half2float(scales[step][lane/(QI8_0/vdr)]));
       sum=Q8Materialize(__builtin_fmaf(products[step][lane],scale,sum));
 #else

@@ -7,7 +7,8 @@ spec=importlib.util.spec_from_file_location('q8_original_pair_oracle',
 original=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)
 SCHEMA='synapse-lie.q8-compact-scales-component.v1'
 SCOPES={SCHEMA:'mul_mat_vec_q8_k_compact_scales',
-    'synapse-lie.q8-scale-publication-component.v1':'mul_mat_vec_q8_k_scale_publication'}
+    'synapse-lie.q8-scale-publication-component.v1':'mul_mat_vec_q8_k_scale_publication',
+    'synapse-lie.q8-local-owner-component.v1':'mul_mat_vec_q8_k_local_owner'}
 def check(root,want):
     root=Path(root);raw=(root/'plan.json').read_bytes()
     assert hashlib.sha256(raw).hexdigest()==want

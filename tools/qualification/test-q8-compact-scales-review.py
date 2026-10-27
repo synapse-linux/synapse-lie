@@ -147,4 +147,24 @@ class ScaleReaderTests(unittest.TestCase):
                 candidate_threads=64,candidate_rows=1,conditioned=True,
                 transcript_name='fixture.stdout.jsonl',loaded_subdir='')
 
+    def test_local_owner_scope_rejects_previous_candidates(self):
+        schema='synapse-lie.q8-local-owner-component.v1'
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);p=dict(schema=schema,graph_symbols={
+                'native':'mul_mat_vec_q8_k_cooperative',
+                'candidate':'mul_mat_vec_q8_k_compact_scales'},staged_sha256={})
+            (root/'fixture-exit.json').write_text('{"actual_exit_code":0}')
+            for old in ['mul_mat_vec_q8_k_compact_scales','mul_mat_vec_q8_k_scale_publication','unselected-sibling']:
+                p['graph_symbols']['candidate']=old
+                raw=json.dumps(p).encode();(root/'plan.json').write_bytes(raw)
+                with self.subTest(old=old),self.assertRaises(AssertionError):
+                    review.check(root,hashlib.sha256(raw).hexdigest())
+            p['graph_symbols']['candidate']='mul_mat_vec_q8_k_local_owner'
+            raw=json.dumps(p).encode();(root/'plan.json').write_bytes(raw);want=hashlib.sha256(raw).hexdigest()
+            with patch.object(review.original,'check',return_value=dict(timing={}))as call:
+                review.check(root,want)
+            call.assert_called_once_with(root,want,component_schema=schema,
+                candidate_threads=64,candidate_rows=1,conditioned=True,
+                transcript_name='fixture.stdout.jsonl',loaded_subdir='')
+
 if __name__=='__main__':unittest.main()

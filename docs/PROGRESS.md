@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R484 Q8 local product transport prepared
+
+Private fixedK2560/two-wave Q8 retains wave0 products/scales in registers and
+publishes only peer groups. All96native GPU functions/full metadata stay exact.
+Static packets175→153,VGPR36→35,LDS2560→1280,no spills; one barrier and native
+encoded operands,ordered FMA/butterfly retained. Six CPU/sanitizer tests and
+three rejecting complete-qualifier reader groups pass. Initial wrong-mnemonic
+audit and269-packet implementation are preserved; no GPU result or speed claim.
+R482 remains selected,MTP paused;next is full numerical/graph/image/operator
+qualification before any shared model-caller integration.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-LOCAL-OWNER-PREPARATION-R484.md).
+
 ## 2026-10-27 — R483 normal attention delivery selected as R482
 
 Actual normal R467/R482 comparison0,8case gates/review0;148hashes,exact saved

@@ -16,6 +16,8 @@ with every contrary normal sample.148hashes,26frontiers/24full128-ID vectors,
 exact saved-review replay and external retirement pass. No new normal256Kcurve,
 additional precision reduction,HTTP/concurrency claim or MTP resumption.
 2300PP/37AR remain open;next priority is the larger measured Q8/HC work.
+The [R484 private Q8 transport candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-LOCAL-OWNER-PREPARATION-R484.md)
+passes CPU/sanitizer and ISA checks; actual GPU qualification/timing remain open.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

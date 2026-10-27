@@ -1,0 +1,93 @@
+{
+  "schema": "synapse-lie.q8-local-owner-preparation.v1",
+  "passed": true,
+  "state": "PRIVATE_CPU_ISA_COMPLETE_GPU_UNQUALIFIED",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "a85b55695b9cd23f6bf8b1e6c04fde44b019419931bd04be2c7e03ffe84666d5",
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "kernels/hip/qwen_flash/q8_local_owner.hpp": "17c7f5053fb4a2895f3822a3806be3fb8f23f8496b0ea2d1a50ca2378ac35606",
+    "kernels/hip/qwen_flash/q8_compact_scales_entry.inc": "1e9a37d5e4fb89743c8158c0ce3d1a9a4987cd5a96449acca3ab0994c7f40078",
+    "tools/qualification/q8-local-owner-probe.h": "119498a4cb51ec3e6836ce60a8c5b5602e52107cb4a0db08e12292e330d373fe",
+    "tools/qualification/q8-local-owner-probe.hip": "c75acf96d28b0161e3469dc06c0202c711cd47661822845a1d20ee1c02a0809e",
+    "tools/qualification/q8-compact-scales-binding.h": "c7f5a8e6a3d3622425ade50cb41f6577b7b0c472c44409839c07a0afd2c1bb40",
+    "tools/qualification/q8_local_owner/CMakeLists.txt": "6fa59c5c216cf02b74356e149c2f06cd6f4e185e8d1c184e31109a3a6db16c5e",
+    "tools/qualification/q8_local_owner_component/CMakeLists.txt": "69dbbfcacdede1c5baa53b4d34b7c925c8486dd3d5714275ef3ee816c7394834",
+    "tools/qualification/q8_compact_scales_component/CMakeLists.txt": "b91bc60a5e91014cb88ab139f68884b2b64346a33b77d50dcbf3c5a1f6e6dee6",
+    "tools/qualification/q8-k-row-pairs-gpu.cpp": "ff402c4b6a79fae896c56ad0f56dcb641b959bf609461ffc849a5eab5a509d8a",
+    "tools/qualification/q8-compact-scales-graph.h": "60eb0f4b304fca619bcc0c64b0d9359eb57225836483451a6dc9216e169b19e6",
+    "tools/qualification/review-q8-compact-scales.py": "c037c3a3d219523119798d4ad10004f0d0bfa161200237fa99d051083c4f3615",
+    "tools/qualification/review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "tools/qualification/test-q8-compact-scales-review.py": "2b66e9c75f0e1b2a13dd90346d445e525292fb869f29036adfdb098d17bbeafd",
+    "tests/test_qwen_q8_local_owner_transport.c": "dad2543fac3cc44c5264443456155fd18a20f1b77b6d64e575510417841a3a92",
+    "tests/test_qwen_q8_compact_scale_binding.cpp": "fa725b6118b57003923cef1e9181c3cd26436c40ecfeca0c1aa4103b956bbf54",
+    "tests/test_qwen_vector.c": "f9a127ec1ad411b601b39a488f987b72bc75388a61f70d81d619b024d2935cd7",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "include/lie/qwen_vector.h": "c2b8ce0aa8690c4f6b6854d1e929b8b6e35bc96ec5069e331deaa9dbc0ea0afd",
+    "third_party/gufo/qwen-q8-local-owner.json": "520a54a350198afda016944b2f60cf0654cf4a9d87ebd7f0f5dd144a70a47165"
+  },
+  "selected_native_functions_exact": 96,
+  "all_native_full_metadata_exact": true,
+  "added_private_functions": 1,
+  "native_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "candidate_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_local_ownerEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "metadata": {
+    "native": {
+      ".vgpr_count": 36,
+      ".sgpr_count": 11,
+      ".group_segment_fixed_size": 2560,
+      ".private_segment_fixed_size": 0,
+      ".vgpr_spill_count": 0,
+      ".sgpr_spill_count": 0,
+      ".kernarg_segment_size": 24,
+      ".wavefront_size": 32
+    },
+    "candidate": {
+      ".vgpr_count": 35,
+      ".sgpr_count": 11,
+      ".group_segment_fixed_size": 1280,
+      ".private_segment_fixed_size": 0,
+      ".vgpr_spill_count": 0,
+      ".sgpr_spill_count": 0,
+      ".kernarg_segment_size": 24,
+      ".wavefront_size": 32
+    }
+  },
+  "static_packets": [
+    175,
+    153
+  ],
+  "CPU_CTests": 6,
+  "ASan_UBSan_LSan": true,
+  "per_entry_refusals_per_mode": 40,
+  "transport_patterns": 65536,
+  "local_product_scale_reads": 20971520,
+  "cross_wave_reads": 20971520,
+  "cross_wave_writes": 20971520,
+  "original_codes_scales_products_FMA_and_barrier_unchanged": true,
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "actual_candidate_GPU_launch_verified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "normal_reference": "build/attention-fixed-surface-normal-r482",
+  "report_sha256": "d844eb069598238f3a653852bfcd368690752e86dbcb88d890470dd6d70f2487",
+  "ISA_audit_sha256": "d14f022a6e4861637509dad270c0d0d85ff166395fa112cc5037a7877cbbe1e4",
+  "component_build_sha256": "712bdb3dc3b12b24f084410e2056863eaf73efb55ea5b7dcaff9ed1a801ea837",
+  "CPU_result_sha256": "d592719f895d2497860a500ed4af07b34fa8b61b15f0bbae9cb48e8fb4ab51b7",
+  "initial_failures_retained": [
+    "ISA-audit-attempt-1-exit.json",
+    "ISA-audit-attempt-2-exit.json",
+    "ISA-attempt-2/retained-initial-implementation.json"
+  ],
+  "remaining": [
+    "GPU complete arrays/encoded FP64 witnesses/actual graphs/changed-input replay/loaded images",
+    "Matched native/private operator timing on both real shapes",
+    "Shared C17 ordinary-AR caller only after qualified positive component; model throughput then"
+  ]
+}
