@@ -1,0 +1,9 @@
+{
+  "adapters/gufo-state/qwen-hc-down-fixed-surface-candidate-edits.json": "e631701f2685021ccf7ef3ed1396dbec9285ddb2560fa36512e46e66121678e2",
+  "cmake/provider/Source.cmake": "f5070cba8ab6aada6d7a83f2bd162df24ee796324f0eea1eb5b3d4792dcb80e7",
+  "cmake/gufo-runtime/CMakeLists.txt": "95a9cc1155f7861572a1a9d819d74003aea2fa23c6c2cc650dbeb36af03a4260",
+  "include/lie/hip_qwen_matrix.h": "71f085ea6ecb4b192f1a71157bfb9282628b2b176d282a32de670ebc9e61672e",
+  "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "88a1fbf241986b91d9e09e9495028913ba8a7ce37acc3218c301d3bcf54de6c3",
+  "tests/qwen_hc_fixed_surface_recipe.cmake": "0ea8d26e1443e8517a9e0a75d0e7e28b5b3ad15882de5b0356845a5cc0f7444b",
+  "CMakeLists.txt": "32d66d3bdf6377bdd1efb213a7628c2f89f6bc8589cc33446353317b0e6d8023"
+}

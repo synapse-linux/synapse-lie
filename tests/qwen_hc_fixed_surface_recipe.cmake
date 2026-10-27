@@ -56,10 +56,14 @@ endif()
 string(JSON old GET "${recipe}" edits 0 old)
 string(JSON new GET "${recipe}" edits 0 new)
 string(REPLACE "${new}" "${old}" restored "${code}")
-if(NOT restored STREQUAL normal_code OR code STREQUAL normal_code)
-  message(FATAL_ERROR "HC comparison changed bytes beyond its enqueue selection")
+string(REPLACE "${new}" "${old}" normal_restored "${normal_code}")
+if(NOT restored STREQUAL normal_restored OR NOT code STREQUAL normal_code OR
+   restored STREQUAL code)
+  message(FATAL_ERROR "Normal and diagnostic HC must share one exact enqueue recipe")
 endif()
 foreach(fragment
+    "LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED"
+    "const bool enqueued=lie_hip_qwen_hc_down_fixed_surface(&binding,stream_);"
     "lie_qwen_hc_down_chain_eligible(&projection_request, ordinary_prefill)"
     "PrepareHalfInput(s_.xn, n_tokens, c.HcDim())"
     "static const bool fixed_surface_enabled=lie_kernel_variant_enabled(false,"
@@ -95,13 +99,12 @@ string(FIND "${code}" "? lie_hip_qwen_hc_down_fixed_surface(&binding,stream_)" e
 if(enqueue LESS prepare OR prepare LESS 0)
   message(FATAL_ERROR "HC fixed-entry input preparation order changed")
 endif()
-if(normal_code MATCHES "LIE_DIAG_HC_DOWN_FIXED_SURFACE")
-  message(FATAL_ERROR "Normal source acquired private fixed-entry switch")
-endif()
+# The private switch is in an excluded preprocessor branch in normal builds;
+# the executable selector fixture checks its actual absence and call behavior.
 if(DEFINED OUTPUT_EXECUTOR)
   file(WRITE "${OUTPUT_EXECUTOR}" "${code}")
   file(WRITE "${OUTPUT_HEADER}" "${candidate_header}")
-  file(WRITE "${OUTPUT_PARENT}" "${normal_code}")
+  file(WRITE "${OUTPUT_PARENT}" "${normal_restored}")
 endif()
 set(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC OFF)
 set(LIE_QWEN_Q2_OPTIMIZED OFF)
@@ -118,4 +121,4 @@ foreach(defect target format state half q2fixed q2live)
     message(FATAL_ERROR "HC unsupported/conflict refusal failed for ${defect}: ${error}")
   endif()
 endforeach()
-message(STATUS "HC fixed entry: one shared enqueue delta, unchanged C17 gate/session/fallback, six unsupported scopes refused; NOT-INFERENCE")
+message(STATUS "HC fixed entry: shared normal/diagnostic recipe, unchanged C17 gate/session/fallback, six unsupported scopes refused; NOT-INFERENCE")

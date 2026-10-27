@@ -33,8 +33,9 @@ bool lie_hip_qwen_hc_down_half_only(const lie_qwen_hc_down_chain_bindings *,
 bool lie_hip_qwen_hc_down_silu_half_retired(
     const lie_qwen_hc_down_chain_bindings *, void *stream);
 #endif
-#if defined(LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC
-/* Private caller constants only; unchanged tile, arithmetic and outputs. */
+#if (defined(LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED) && LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED) || \
+    (defined(LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC)
+/* Qualified caller constants only; unchanged tile, arithmetic and outputs. */
 bool lie_hip_qwen_hc_down_fixed_surface(
     const lie_qwen_hc_down_chain_bindings *,void *stream);
 #endif

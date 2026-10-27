@@ -1212,6 +1212,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       no unprofiled speedup/non-inferiority or historical-stall cause inferred.
       R463PP benefit stays retained; advance prefill-only normal delivery.
       [Result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466.md).
+    - [x] R467 normal shared HC source/build: one host executor object,
+      all36numerical images/C17core exact, three actual frontend links and
+      fixed-switch absence verified.5CTest/sanitizers,60compiled selector
+      cases and actual CMake five-mode/three-refusal matrix pass. Original
+      LSan ptrace/test-literal failures and old narrowing warning retained.
+      [Build](validation/qwen-hc-fixed-surface-normal-build-2026-10-27.json).
     - [ ] Build/qualify prefill-only normal HC delivery with existing C17
       shape/phase guards and native fallback before replacing R420. Preserve
       R463's contrary AR samples; do not repeat an unchanged full256Kcurve

@@ -1,4 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R467 normal HC source/build complete; model gate pending
+
+Normal shared bench/server/captured implementation uses the qualified fixed
+HC entry under the original C17 ordinary2048-row gate, with no new user switch.
+Only one executor host object changes; all36numerical images/other model
+members/C17core/external inputs are exact to R461. Actual three-front-end host
+relocations/disassembly and absence of the fixed-selector key pass.5focused
+CTest0,60selector/sanitizer cases and actual CMake five-mode/three-refusal
+matrix pass. Initial LSan ptrace/test-literal failures stay retained; checks
+are corrected without disabling LSan. Build/CTestCPU84.875/91.375C; GPU masked.
+R420 retained; original-model PP2048/TG128 end-of-delivery check through8K,
+collection/review/release/external verification remain. No new rate or admission.
+[Build](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL-R467.md).
+
 ## 2026-10-27 — R466 sustained AR completed, replayed and attributed
 
 All4profiles/512observed steps/four full128-ID vectors/92hashes, unchanged

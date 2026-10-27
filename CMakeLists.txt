@@ -2021,6 +2021,19 @@ if(BUILD_TESTING)
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_fixed_surface_recipe.cmake)
   set_tests_properties(qwen-hc-fixed-surface-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-hc-fixed-surface-selection-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/hc-fixed-selection
+    -DCXX=${CMAKE_CXX_COMPILER}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_fixed_surface_selection.cmake)
+  set_tests_properties(qwen-hc-fixed-surface-selection-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference;sanitizer")
+  add_test(NAME qwen-hc-fixed-surface-build-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/hc-fixed-build-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_fixed_surface_build_contract.cmake)
+  set_tests_properties(qwen-hc-fixed-surface-build-contract PROPERTIES TIMEOUT 60
+    LABELS "host;source-contract;not-inference")
   add_test(NAME qwen-q8-k-cooperative-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
   set_tests_properties(qwen-q8-k-cooperative-source-contract PROPERTIES TIMEOUT 180

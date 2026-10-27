@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Same ggml/GSQHalo algorithm and provenance/license as hc_down_f16.hip.
-// Private ordinary2048-row caller specialization; no representation change.
-#if !defined(LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC) || !LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC
-#error "The fixed HC caller surface is private and not numerically qualified"
+// Qualified ordinary2048-row caller specialization; no representation change.
+#if !((defined(LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED) && LIE_QWEN_HC_DOWN_FIXED_SURFACE_ENABLED) || \
+      (defined(LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC))
+#error "Enable the qualified fixed HC surface or its isolated comparison"
 #endif
 #if (defined(LIE_HC_DOWN_HALF_ONLY) && LIE_HC_DOWN_HALF_ONLY) || \
     (defined(LIE_HC_DOWN_RETIRE_FINAL) && LIE_HC_DOWN_RETIRE_FINAL)

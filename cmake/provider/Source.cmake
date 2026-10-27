@@ -307,9 +307,10 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-hc-next-inject-candidate-edits.json)
       # Last: carry final session semantics into the qualified HC epilogue.
       list(APPEND manifests qwen-hc-down-chain-owned-edits.json)
-      if(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC)
-        list(APPEND manifests qwen-hc-down-fixed-surface-candidate-edits.json)
-      endif()
+      # One shared enqueue recipe. Normal gfx1151 selects the qualified fixed
+      # entry; private comparison builds retain their process-static switch.
+      # Unsupported targets compile the unchanged native fallback branch.
+      list(APPEND manifests qwen-hc-down-fixed-surface-candidate-edits.json)
       # Actual stacked-input session semantics; numerical candidate remains
       # separately compiled and opt-in until original-model qualification.
       list(APPEND manifests qwen-q8-k-cooperative-candidate-edits.json)

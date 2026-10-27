@@ -17,6 +17,14 @@ The [delivery decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/202
 retains R406 as the previous reference. Original precision/task quality,
 serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
+
+The [R467 normal HC delivery build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL-R467.md)
+now reuses all36qualified numerical images and the same C17 core, changing
+only the shared executor's existing ordinary2048-row enqueue.5focused
+CTest/sanitizers,60compiled selector cases and actual CMake target/format
+fallbacks pass. No new fixed-entry runtime switch is exposed. The final
+canonical2K..8K PP2048/TG128 original-model check remains before replacing
+R420; no new throughput or deployment is claimed by this CPU build.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)
