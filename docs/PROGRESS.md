@@ -1,4 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R469 attention epilogue oracle and full-head discriminator
+
+The existing R464 qualifier now has a synthetic FP64 mathematical reference
+for all52projection heads: Q/gate/K/V layout, RMS normalization/gamma, first64
+RoPE dimensions, mRoPE prefix axes and signed delta, custom frequencies and
+attention scaling. Tests cover positions0/1/2/262144/270335, theta fallback,
+zero norms/gamma and signed gates/values; an asymmetric256-column witness
+uses independently known square sum1022 and denominator sqrt(8).
+Four C17/C++20 normal/ASan/UBSan/LSan tests each pass13312base head values,
+160rotary pairs and14invalid-parameter refusals. Full F32/F16 head checkers
+reject2048deliberately wrong arrays, including each column of all four roles;
+NaN/Inf and incorrect counts/tolerances refuse. Final CPU64.25C, all preparation
+peaks67C; GPU visibility masked. No model forward, numerical GPU source/default
+change or throughput claim. R467 selected and R468 release remain unchanged.
+This is a mathematical oracle, not a bit model for GPU rsqrt/sincos. Native
+error calibration, full actual GPU arrays/cache sentinels, native/candidate
+bit comparison, observed graph/module/replay and complete timing remain open.
+[Receipt and exact remaining work](development/validation/qwen-attention-fixed-shape-epilogue-oracle-2026-10-27.json).
+
 ## 2026-10-27 — R468 normal HC delivery qualified and selected
 
 All8cases/26frontiers/24full128-ID vectors/148hashes, exact saved-review replay

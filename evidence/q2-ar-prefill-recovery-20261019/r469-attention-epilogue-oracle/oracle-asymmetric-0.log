@@ -1,0 +1,12 @@
+[ 12%] Building C object CMakeFiles/lie-attention-oracle-c-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-fixed-shape-oracle.c.o
+[ 25%] Building C object CMakeFiles/lie-attention-oracle-c-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-fixed-shape-oracle.c.o
+[ 37%] Linking C executable lie-attention-oracle-c-normal
+[ 37%] Built target lie-attention-oracle-c-normal
+[ 50%] Building CXX object CMakeFiles/lie-attention-oracle-cpp-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-fixed-shape-oracle.cpp.o
+[ 62%] Linking C executable lie-attention-oracle-c-sanitized
+[ 62%] Built target lie-attention-oracle-c-sanitized
+[ 75%] Building CXX object CMakeFiles/lie-attention-oracle-cpp-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-fixed-shape-oracle.cpp.o
+[ 87%] Linking CXX executable lie-attention-oracle-cpp-normal
+[ 87%] Built target lie-attention-oracle-cpp-normal
+[100%] Linking CXX executable lie-attention-oracle-cpp-sanitized
+[100%] Built target lie-attention-oracle-cpp-sanitized

@@ -1270,9 +1270,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         dots and486changed-input witnesses. CPU79C, GPU masked. Normalization/
         RoPE/KV/complete GPU outputs and graph/module/timing remain open.
         [Data](validation/qwen-attention-fixed-shape-data-preparation-2026-10-27.json).
+      - [x] R469 synthetic FP64 epilogue/reference checker: all52Q/gate/K/V
+        heads,13312base values,160RoPE pairs and long/mRoPE/custom-frequency
+        boundaries. Asymmetric256-column norm/gamma witness with literal
+        sum1022/sqrt(8). Four C17/C++20 normal/ASan/UBSan/LSan tests each reject
+        2048wrong fullF32/F16 arrays and14bad reference parameters; CPU64.25C,
+        GPU masked. No native rsqrt/sincos bit-oracle or GPU acceptance claim.
+        [Oracle](validation/qwen-attention-fixed-shape-epilogue-oracle-2026-10-27.json).
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
-        changed-input graphs; measure the complete operator before a common
+        changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,
+        native FP64 error calibration and native/candidate bit comparisons,
+        observed graph/module identity and replay are still required. Measure
+        the complete operator before a common
         model selector. Do not repeat SSM fixed-M/K already present or infer
         throughput from the static packet reduction.
     - [x] R404 private implementation/CPU/ISA preparation: shared original

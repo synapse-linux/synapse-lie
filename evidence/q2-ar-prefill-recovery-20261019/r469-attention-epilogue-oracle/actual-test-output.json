@@ -1,0 +1,42 @@
+[
+  {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "heads": 52,
+    "full_head_values": 13312,
+    "rotation_pairs": 160,
+    "refusals": 14,
+    "wrong_full_arrays_rejected": 2048
+  },
+  {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "heads": 52,
+    "full_head_values": 13312,
+    "rotation_pairs": 160,
+    "refusals": 14,
+    "wrong_full_arrays_rejected": 2048
+  },
+  {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "heads": 52,
+    "full_head_values": 13312,
+    "rotation_pairs": 160,
+    "refusals": 14,
+    "wrong_full_arrays_rejected": 2048
+  },
+  {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "heads": 52,
+    "full_head_values": 13312,
+    "rotation_pairs": 160,
+    "refusals": 14,
+    "wrong_full_arrays_rejected": 2048
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_fixed_shape_oracle",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-fixed-shape-oracle-r469",
+      "-DCMAKE_BUILD_TYPE=Debug"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.2645561590034049
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-fixed-shape-oracle-r469",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.5648618199920747
+  },
+  {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-fixed-shape-oracle-r469",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_s": 0.03207489600754343
+  }
+]

@@ -26,6 +26,11 @@ as a new R467 full curve. Four-query indexer/native mark and accepted early
 IQ2/native-late policies remain unchanged. Original precision/task quality,
 serving/concurrency and2300PP/37AR remain open; MTP remains paused.
 The shared bench/server composition is qualified; no deployment is implied.
+The [attention epilogue qualification oracle](docs/development/validation/qwen-attention-fixed-shape-epilogue-oracle-2026-10-27.json)
+now covers all52synthetic Q/gate/K/V heads, normalization, long/mRoPE positions
+and full-head F32/F16 error checks, with2048wrong-array rejections in each
+C17/C++20 normal/sanitizer test. Actual GPU arrays/native error calibration,
+graph/module/replay and operator timing remain pending; no new speed claim.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)
