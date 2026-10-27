@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R431 full GPU component passes numerics, regresses latency
+
+The actual fixture, independent review and driver exit0. All23 records/
+101,117,952 elements, full FP64 cases, own replay/final-group/input/guard gates,
+three changed-input graphs and both complete loaded images pass. All96 samples
+are retained. Actual-mask complete-operator latency regresses44.569% at8K,
+20.226% at32K,2.425% at128K and5.875% at256K; every cell is slower in both ABBA
+pairs. Identical masks regress114.191%..151.991%. No cell selects the candidate.
+R420/indexer reuse remains selected, with unchanged model PP/TG and MTP pause.
+
+All30 hashes, unchanged exact CPU replay and two external scans pass. Admitted
+00:43:28.322477Z, supervisor113925/start46297258; released00:43:54.859135Z.
+Strong9a76e76a.../released2e5c2f4...; observed CPU/GPU69.625/59C. Workload is
+closed, leases=[] under waiver, no future grant or model qualification claim.
+The post-release transport hit900s; its exact541MB prefix was reused and40MB
+completed in three verified ranges. An extractor import error is preserved and
+corrected. Full raw/compressed archives, all samples and actual failures remain;
+no GPU rerun or numerical-source change occurred during transport recovery.
+
+Lower source WMMA counts/static registers did not lower latency. Next price
+native-reuse-preserving work removal and the two-query tradeoff on the actual
+masks before another variant. Do not assign a DRAM/occupancy cause from logical
+bytes or static metadata. Broader2300PP/37AR targets remain open.
+[Full result and samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431.md).
+
 ## 2026-10-27 — R431 complete component review and bounded scope frozen
 
 Plan3d34ca00... binds one R430 synthetic qualifier,23 complete GPU records,

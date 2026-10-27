@@ -37,15 +37,19 @@ The [R429 private one-query body](docs/benchmarks/models/qwen3.8-flash-next/stri
 now compiles against the shared numerical implementation. Two C17 CPU/sanitizer
 tests pass; all seven native kernels retain exact instructions and metadata.
 The candidate's lower static register/LDS allocation is not a measured speedup.
-GPU numerical/operator and original-model performance qualification remain open;
-the normal selector and R420 measured rates stay unchanged.
+Its subsequent GPU component result is below; original-model admission and
+normal selection do not follow compilation. R420 measured rates stay unchanged.
 
 The [R430 component qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-QUALIFIER-PREPARATION.md)
 is implemented and compiled with both exact images. Two CPU/sanitizer tests,
 independent C++/Python FP64 oracles and47 rejecting controls per mode pass;
-four real mask inputs through256K are hash-verified. Its23 GPU records and
-complete-operator timings still require a separately frozen execution scope.
-No new candidate speed or original-model qualification is claimed.
+four real mask inputs through256K are hash-verified.
+The [R431 actual GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431.md)
+passes23 numerical records/101,117,952 elements,96 device/wall samples, complete
+loaded images,30 hashes, exact local replay and external release checks. The
+one-query operator regresses44.569%/20.226%/2.425%/5.875% at8K/32K/128K/256K
+on actual masks, in both pairs. It is excluded from normal selection; R420 and
+the accepted indexer improvement remain unchanged. No new model PP/TG is claimed.
 
 The subsequent private [R409 HC fixed-width fixture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-FIXED-WIDTH-R409-FAILURE.md)
 stops at its first normalization-scale mismatch, before timings. It is not

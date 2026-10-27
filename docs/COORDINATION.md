@@ -1,3 +1,21 @@
+## 2026-10-27 — R431 actual START/FINE, full replay and release verified
+
+Plan3d34ca00a62a68d9e6139f19dd08bab8fbb97a9e1afe5884b462e3e9294e794b;
+admitted00:43:28.322477Z supervisor113925/start46297258, released00:43:54.859135Z.
+Fixture/review/driver exit0,23 full records/96 samples,30 hashes, exact unchanged
+CPU replay and two external scans pass. Strong SHA256
+9a76e76a4e37c3450a55db328c60767588cfa026f4229f98dcf109d58b28bd7e;
+release SHA256
+d2e5c2f4d8bd4bbf84ef60e10adcc6837c5e5ed5f156d86be6f3e78919a71f03.
+Owned PID/start/groups absent, KFD empty, model metadata unchanged and registry
+tail exact. No current R431 GPU job/waiter/reservation or future grant; leases=[]
+under owner waiver, no waived-lock operation. Post-release transport/extraction
+failures were recovered losslessly without a new GPU command. All native exec
+handles are terminal and consumed. A later scope needs fresh live checks.
+Numerics pass but the one-query operator is slower at every measured depth;
+normal R420 remains unchanged. No new model PP/TG or task-quality claim.
+[Result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431.md).
+
 ## 2026-10-27 — R431 single-query component scope frozen, not admitted
 
 Plan3d34ca00a62a68d9e6139f19dd08bab8fbb97a9e1afe5884b462e3e9294e794b

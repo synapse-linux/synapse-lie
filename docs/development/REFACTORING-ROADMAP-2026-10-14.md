@@ -1662,14 +1662,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 higher logical K/V requests; this prioritizes a private
                 candidate, without a speed or quality claim.
                 [Actual overlap](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-R428.md).
-        - [ ] Implement the private one-query shared-body prefill attention
+        - [x] Implement the private one-query shared-body prefill attention
           variant, preserving original arithmetic/storage and native fallback.
           Qualify full numerical/FP64 outputs, sparse/dense/empty/tail cases,
           actual launch/module identity, ISA/resources and complete operator
           timings, including extra compaction/K/V work. Then qualify model
           behavior and matched PP2048/TG128 across contexts before any normal
-          selector change. Ordinary decode/MTP remain unchanged; source-work
-          counts alone cannot select a context envelope.
+          selector change. R431 closes this candidate as numerically qualified
+          but slower in every measured cell; no model/selector admission follows.
+          Future positive candidates still need the original-model gates.
+          Ordinary decode/MTP remain unchanged; source-work counts alone cannot
+          select a context envelope. The larger family and targets stay open.
           - [x] R429 implements the private one-query early/late instances
             through an extracted shared numerical body and C17 span/geometry
             contract. Two CPU/sanitizer tests pass,76,680,365 ownership/contract
@@ -1684,14 +1687,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             Four complete real R428 masks through256K match retained hashes.
             No actual GPU numerical or timing claim follows preparation.
             [Fixture preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-QUALIFIER-PREPARATION.md).
-          - [ ] Execute the independent GPU full-output/FP64 fixture, sparse/
+          - [x] Execute the independent GPU full-output/FP64 fixture, sparse/
             dense/empty/tail and final-group cases, changed-input graph and
             loaded-image/argument checks, then numerical and complete-operator
-            latency gates. Original-model behavior and matched corpus-walk
-            qualification remain required before phase/context selection.
-            The23-record/96-timing fixture is compiled in R430; run-level
-            review/freeze, actual GPU execution and unchanged local replay
-            remain open against the latest R428 release.
+            latency gates. R431 closes this experiment as a negative result:
+            numerics pass, complete latency regresses at every measured depth.
+            No phase/context selection or original-model window follows; the
+            larger fixed-path family and model targets remain open.
             - [x] R431 implements the full run-level image/hash/exit envelope
               and freezes one bounded synthetic component scope.43 run-envelope,
               56 keeper and16 fresh-state refusal controls pass;18 owned
@@ -1699,6 +1701,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               release/replay and fresh live gates verify. No actual GPU result
               or model speed is claimed at freeze.
               [Scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431-PLAN.md).
+            - [x] R431 actual run passes23 full records/101,117,952 elements,
+              FP64/graph/loaded-image gates,30 hashes, exact unchanged CPU
+              replay and external release scans. All96 samples retained.
+              Actual-mask operator latency+44.569/+20.226/+2.425/+5.875%
+              at8K/32K/128K/256K; all eight mask/depth cells lose both pairs.
+              Native R420 retained. Transport/extraction recovery preserves
+              every original output and actual failure, without a GPU rerun.
+              Next price native K/V-reuse-preserving work removal and the
+              smaller grouping tradeoff; no new implementation is admitted.
+              [Result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-SINGLE-QUERY-R431.md).
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
