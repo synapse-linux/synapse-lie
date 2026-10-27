@@ -1,4 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R455 actual same-binary admission and first diagnostic gates
+
+Planfb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1
+admitted09:51:53.911366UTC after repeated live gates and both masked preflights0;
+supervisor119731/start49583052. First four8K/16KOFF/ON actual model traces,
+selected full modules and per-case dispatch checks exit0. The sole live handle
+is exec26137.256Kprofiles/full warmups/ABBA, paired ledgers, independent review,
+strong/release/external/replay remain pending; no new PP/TG or AR-cause claim.
+Normal R420/paused MTP and original targets stay; no second GPU scope/default
+change, waived-lock operation or future grant.
+
 ## 2026-10-27 — R455 same-binary AR-guard isolation frozen
 
 Identical retained R449 captured executable OFF/ON; full original128frontier

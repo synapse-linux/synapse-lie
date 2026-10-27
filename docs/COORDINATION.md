@@ -1,3 +1,14 @@
+## 2026-10-27 — R455 admitted; first four diagnostic cases pass
+
+Frozen plan`fb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1`,
+admitted09:51:53.911366UTC,supervisor119731/start49583052. Both GPU-masked
+preflights exit0. Actual OFF/ON8K/16K traces and their per-case loaded-module/
+dispatch gates exit0. The256Kprofiles, full warmups/ABBA and final paired
+ledger/review/strong closure/release/external/exact CPU replay remain pending.
+One live local foreground exec26137; do not restart on observation expiry.
+No unprofiled PP/TG, AR-cause or promotion claim yet. Leases=[]/owner-waived-
+five-fds; no waived-lock operation or future grant. No second GPU scope.
+
 ## 2026-10-27 — R455 same-binary Q2 scope frozen, not admitted
 
 Run`lie-q2-fixed-surface-same-binary256k-20261027-r455`,plan
