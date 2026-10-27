@@ -1111,13 +1111,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         Plan6dcc9906, eight prebuilt files, command900s/whole1800s/CPU100C.
         Freeze is not GPU admission or model performance evidence.
         [Scope](validation/qwen-hc-fixed-surface-frozen-window-2026-10-27.json).
-      - [ ] Execute the prepared qualifier after full R455 closure; numerical and
-        complete-operator timing gates, exact saved-array replay and retirement.
-        Only after useful qualified results integrate shared ordinary-prefill
-        model caller and original256K corpus-walk/AR guards. No static promotion.
-        R456 now exits0 remotely; full1.065GB array collection and local replay
-        remain pending. Original CPU transport exit125 is retained; identical
-        182571008-byte prefix resume changes no frozen verifier or GPU command.
+      - [x] R456 complete numerical/operator execution, full array collection,
+        exact frozen CPU replay and external retirement:120pairs/216FP64,
+        three graphs/actual modules/30hashes pass. Aggregate latency-1.878420%,
+        9/12favorable pairs; order strata-3.886318/+0.184627%. Positive result
+        retained with its interaction; no minimum-gain or algorithm veto.
+        Original CPU transfer exit125 and identical-prefix resume stay bound;
+        no frozen numerical reviewer or GPU command changed.
+        [Result](validation/qwen-hc-fixed-surface-result-2026-10-27.json).
+      - [ ] Resolve the measured HC order interaction with matched calibration
+        before a performance-default decision. Then integrate useful qualified
+        shared ordinary-prefill caller and original256K corpus-walk/AR guards.
+        No model PP/TG promotion from component numerics or aggregate alone.
   - [x] P05 R458 selected ordinary-AR logical-byte ledger: seven Q8/F16
     groups bind actual calls/grids and unique full ELF metadata to original
     tensor descriptors. Their diagnostic kernel-time shares are

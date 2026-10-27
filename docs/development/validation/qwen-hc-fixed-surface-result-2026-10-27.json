@@ -1,0 +1,206 @@
+{
+  "schema": "synapse-lie.hc-fixed-surface-result.v1",
+  "passed": true,
+  "plan_sha256": "6dcc9906340fccf03f6a6eac93aa647ab7d3a695dced646098ce3c0a0803fb5f",
+  "strong_sha256": "4bb2070fb6105c29462a7bea1a497b66e27c13f4b506f1b5cb29821c79f81414",
+  "release_sha256": "c42f7ac5050797bbe3410b7259bad7ec3f3780f81d598aeac1322d7dcc4051c9",
+  "released_at": "2026-10-27T11:37:41.409732+00:00",
+  "artifact_hashes_verified": 30,
+  "exact_frozen_CPU_replay": true,
+  "external_passed": true,
+  "actual_fixture_exit_code": 0,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "quality_assessed": false,
+  "complete_operator_numeric_passed": true,
+  "exact_to_selected_native": true,
+  "original_F16_operands_F32_and_F16_outputs": true,
+  "new_quantization": false,
+  "additional_precision_reduction": false,
+  "normal_default_changed": false,
+  "full_array_pairs": 120,
+  "private_candidate_array_pairs": 104,
+  "native_fallback_array_pairs": 16,
+  "FP64_witnesses": 216,
+  "graph": {
+    "actual_graphs": 3,
+    "kernel_nodes": 8,
+    "explicit_arguments": 56,
+    "dependency_edges": 5,
+    "distinct_timing_banks": 3
+  },
+  "actual_loaded_codeobjects": {
+    "parent": {
+      "expected_codeobject_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "expected_codeobject_bytes": 61544,
+      "actual_storage_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "actual_storage_bytes": 61544,
+      "actual_storage_suffix_bytes": 0
+    },
+    "candidate": {
+      "expected_codeobject_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "expected_codeobject_bytes": 49864,
+      "actual_storage_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "actual_storage_bytes": 49864,
+      "actual_storage_suffix_bytes": 0
+    }
+  },
+  "timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 36.2164574,
+        "fused_ms": 33.4625282
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 33.8802795,
+        "fused_ms": 35.1927681
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 35.4773598,
+        "fused_ms": 34.0041504
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 33.7396011,
+        "fused_ms": 34.4639435
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 35.1079292,
+        "fused_ms": 34.0371132
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.7230568,
+        "fused_ms": 34.4642639
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 36.5101357,
+        "fused_ms": 35.3297653
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 35.9656677,
+        "fused_ms": 35.8772736
+      },
+      {
+        "timing_round": 8,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 37.2976418,
+        "fused_ms": 35.4715996
+      },
+      {
+        "timing_round": 9,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 35.5465965,
+        "fused_ms": 36.0397072
+      },
+      {
+        "timing_round": 10,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 37.1500397,
+        "fused_ms": 34.9531326
+      },
+      {
+        "timing_round": 11,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 35.6159554,
+        "fused_ms": 35.9143906
+      },
+      {
+        "timing_round": 12,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 36.4742546,
+        "fused_ms": 35.7487526
+      },
+      {
+        "timing_round": 13,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 36.5984535,
+        "fused_ms": 35.8215103
+      }
+    ],
+    "parent_ms_per_call": 0.7468866177083333,
+    "fused_ms_per_call": 0.7328569493055556,
+    "latency_delta_percent": -1.8784201068998807,
+    "improving_pairs": 9,
+    "measured_pairs": 12,
+    "model_throughput_claim": false
+  },
+  "order_strata": {
+    "0": {
+      "parent_ms_per_call": 0.757004725,
+      "candidate_ms_per_call": 0.727585117013889,
+      "latency_delta_percent": -3.8863176165923052,
+      "improving_pairs": 6,
+      "pairs": 6
+    },
+    "1": {
+      "parent_ms_per_call": 0.7367685104166666,
+      "candidate_ms_per_call": 0.7381287815972222,
+      "latency_delta_percent": 0.18462667192253868,
+      "improving_pairs": 3,
+      "pairs": 6
+    }
+  },
+  "coherent_complete_operator_gain": false,
+  "positive_aggregate_latency_gain": true,
+  "timing_interpretation": "POSITIVE_AGGREGATE_WITH_ORDER_INTERACTION",
+  "minimum_gain_veto": false,
+  "next": "Retain the positive complete-operator aggregate and every timing pair. Order strata disagree: calibrate order/first-use behavior with matched controls before any performance-default decision; this is not a minimum-gain veto or a permanent algorithm rejection.",
+  "MTP_optimization_paused": true,
+  "original_F32_fidelity_and_task_quality_still_open": true,
+  "selected_build": "build/q2-indexer-query-reuse4-model-r420",
+  "future_grant": false,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/publish-result.py": "d17b24a2a58bf3b1b6ccc5b6ec053a4bba16f8f3ae247e534a7d535b7ab5a6a6",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/review.py": "23988da738c072c27260b4cca07dea573ae598f093e47b79c7da95f73b7de45f",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/review-hc-down-fixed-surface.py": "1983b1455be8c6bc1ea831cd1f333d0cfdf451ba35c7d656d1b986b87b185a57",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/review-hc-down-chain.py": "c81cb67c773379c7af4b5f2b93c363f6a065dcaad4f02d265ec0a61a09aa6df9",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/replay.py": "d9b3fc3e24a50cb40c73b6088c27f43c4047dd4ef401995af999fc3b2f1c17a9"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456.md",
+  "report_sha256": "4dd4511b90a102cd3270a54a344a7ff2611c516e00bc871ea6c363405b59a368",
+  "timings_csv": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456-TIMINGS.csv",
+  "timings_csv_sha256": "627bfbf70b7486abec92faf4ec371ddb6255e4e680ebda4ccdb15a590c595fb5"
+}

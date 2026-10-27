@@ -1,4 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R456 HC complete operator collected and exactly replayed
+
+All 120 complete output pairs (104 private/16 fallback), 216 FP64 witnesses,
+three actual graphs and full loaded-image bindings pass. All 30 collected
+hashes, two external retirement scans and the unchanged exact CPU array
+review pass. Complete operator 0.746886618 to 0.732856949 ms/call (-1.878420%),
+9/12 measured pairs favorable. Order strata differ: -3.886318% parent-first,
++0.184627% candidate-first. Retain the positive aggregate and every pair;
+calibrate the order interaction before a performance-default decision. No
+minimum-gain veto, permanent algorithm rejection, model PP/TG or new precision
+claim. R420 remains selected and MTP paused.
+The original post-retirement CPU transport exit125/child-15 remains; its
+182571008-byte prefix matches the resumed archive. Full archive846647015B,
+all frozen verifier assertions exact, no numerical/GPU restart. Resumed
+collection peak89.75C/local exact replay88.75C<98C.
+[Full result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456.md)
+and [transport proof](development/validation/qwen-hc-fixed-surface-transport-2026-10-27.json).
+
 ## 2026-10-27 — R459 private attention shape propagation, CPU-only
 
 The exact canonical attention body now has a private M13312/K2560 instance

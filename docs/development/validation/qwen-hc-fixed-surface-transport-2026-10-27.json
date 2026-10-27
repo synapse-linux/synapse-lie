@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.hc-frozen-artifact-transport.v1",
+  "passed": true,
+  "post_retirement_transport_only": true,
+  "GPU_rerun": false,
+  "original_transport": {
+    "argv": [
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/collect.py"
+    ],
+    "child_exit_code": -15,
+    "exit_code": 125,
+    "reason": "interrupted",
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 81.5
+    },
+    "elapsed_s": 806.4269560609973
+  },
+  "resumed_transport": {
+    "argv": [
+      "python3",
+      "-B",
+      "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/collect-resumed.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 52.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 89.75
+    },
+    "elapsed_s": 1580.1906171800074
+  },
+  "prefix_bytes": 182571008,
+  "prefix_sha256": "051e53261356b5320dbfffd2ca79b952fe27d883d0f8c7db2794b3f1a709accd",
+  "original_partial_archive_preserved": true,
+  "remote_prefix_verified_before_suffix_transfer": true,
+  "complete_archive_bytes": 846647015,
+  "complete_archive_sha256": "53265c90f459c9564f87dfcc912bd1320a1e265865c281541ed8e46e3ff84a93",
+  "all_frozen_local_assertions_exact": true,
+  "frozen_numerical_files_and_reviewer_changed": false,
+  "saved_review_exactly_reproduced": true,
+  "artifact_hashes_verified": 30,
+  "strong_sha256": "4bb2070fb6105c29462a7bea1a497b66e27c13f4b506f1b5cb29821c79f81414",
+  "release_sha256": "c42f7ac5050797bbe3410b7259bad7ec3f3780f81d598aeac1322d7dcc4051c9",
+  "resume_adapter_sha256": "1cf2ddc49b2a9557d77ad14027f45e9374ffaecd9ca556110a1ac95704074266",
+  "resume_method_sha256": "07b8a55e80a97d1a02ebf1bc3021f256c60d3e88359588f0fd21913f59b19032",
+  "resumed_verification_sha256": "0781b3885e9601382aa861f0d647a1c06aa35765b62412d2219ac8b3bbf2e95b",
+  "CPU_replay_sha256": "b600613eceb17bfa9dfac8659a8e028f4d5850d4dc78b75cef84e2b8bac32072",
+  "future_grant": false
+}

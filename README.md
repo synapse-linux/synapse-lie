@@ -89,9 +89,12 @@ after complete R455 retirement. This is not model inference, GPU admission or
 a speed result; normal R420 and paused MTP remain unchanged. The method
 adds82CPU refusal checks,16fresh-state checks and complete read-only archive
 replay coverage. It reuses R454 without rebuilding the kernel. The subsequent
-single GPU fixture/window exits0 remotely; full raw-array collection and exact
-local CPU replay remain pending. Its CPU transfer resumes an identical prefix;
-no GPU rerun or partial-array qualification is substituted.
+single GPU fixture/window and its full raw-array collection/exact local CPU
+replay now pass. All 120 output pairs/216 FP64/30 hashes and external scans
+verify. [Complete operator result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456.md):
+latency improves 1.878420% in aggregate, with opposing order-stratum signs.
+Retain the candidate for order calibration; no automatic model/default or
+PP/TG claim. Its resumed CPU transfer changes no frozen numerical verifier.
 
 The [R445 cooperative Q2 palette comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md)
 passes33complete guarded pairs/1056encoded FP64 witnesses, actual graph arguments/

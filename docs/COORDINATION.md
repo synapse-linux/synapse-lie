@@ -1,3 +1,21 @@
+## 2026-10-27 — R456 fully collected, replayed and externally retired
+
+The transport-progress notes below are historical. R456 is terminal0 with
+all 30 collected hashes, complete raw arrays, exact frozen CPU review replay
+and two final external scans verified. Strong SHA256
+`4bb2070fb6105c29462a7bea1a497b66e27c13f4b506f1b5cb29821c79f81414`,
+release SHA256
+`c42f7ac5050797bbe3410b7259bad7ec3f3780f81d598aeac1322d7dcc4051c9`;
+released `2026-10-27T11:37:41.409732+00:00`. Collection exec72343 is terminal0;
+no owned GPU or CPU transfer, waiter or reservation remains. The original
+transport exit125 is preserved; resume proves the complete archive and exact
+prefix with all frozen local assertions unchanged. No GPU rerun or numerical
+review edit. Standing leases=[]/owner-waived-five-fds; none operated.
+R420 remains selected, HC model promotion unqualified, MTP paused. Any future
+scope requires a fresh plan and live gates; no future grant. R459 is CPU-only.
+[Result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R456.md)
+and [transport proof](development/validation/qwen-hc-fixed-surface-transport-2026-10-27.json).
+
 ## 2026-10-27 — R456 GPU window terminal; CPU collection only
 
 The frozen R456 fixture, remote review and window exit0; no model inference
