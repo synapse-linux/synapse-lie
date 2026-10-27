@@ -1,5 +1,33 @@
 ## 2026-10-27 — R445 cooperative Q2 component closed/released/replayed
 
+## 2026-10-27 — R450 actual model admission and first four diagnostic gates pass
+
+Plan`733442b2b494d5f616338811502ef6f7131327f56eabcd25113e91f764c9e2db`;admitted`2026-10-27T07:20:20.277687+00:00`,
+supervisor117758/start48672023. Both masked preflights exit0. Actual8K/16K
+control/candidate traces exit0 and prove192/384complete private Q2 launches
+in candidate, exact per-case geometry and complete loaded images. Paired other-
+dispatch/signed-ledger checks remain mandatory in the final review.
+Scope remains active:256Kprofiles, full warmups/ABBA, review/owned strong closure,
+release/external/exact CPU replay pending. Same local exec50141; observation
+expiry must not restart or classify this workload terminal. No unprofiled PP/TG
+result yet. Leases=[]/owner-waived-five-fds,no waived-lock operation/future grant.
+No second .157 window, remote build/tuning/model mutation/default/MTP change.
+
+
+## 2026-10-27 — R450 canonical Q2 model comparison frozen, not admitted
+
+Plan`733442b2b494d5f616338811502ef6f7131327f56eabcd25113e91f764c9e2db`;run`lie-q2-fixed-surface-model256k-20261027-r450`.
+Selected R420 versus R449 private fixed-surface entry; six8K/16K/256Kprofiles,
+two full256Kwarmups and four full256KABBA walks. PP2048/chunk2048/TG128/C1AR/
+noMTP, same capacity/cache/reset/tokens.159method/19fresh-state refusals pass;
+R447 closure/full replay/external scans and current live metadata verify.
+14files,12commands,walk<=1500s,whole<=13000s,CPU100C. Live gates repeat before
+stage; owned group/strong/release/external/exact CPU replay remain. Leases=[]/
+owner-waived-five-fds,no waived-lock operation/future grant. No remote build/
+install/tuning/model hash/copy/mutation/foreign cleanup/service/default/MTP change.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450-PLAN.md).
+
+
 ## 2026-10-27 — R448 local shared-source preparation only
 
 GPU-masked source/object/CPU/ISA checks; no .157 stage/job/lease/waiter/

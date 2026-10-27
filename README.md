@@ -32,6 +32,11 @@ parameters.10normal/sanitizer tests,two current-composition contracts and exact
 R447 function/resources pass. Actual model relink/dispatch/throughput remain
 unqualified; normal R420 and paused MTP stay unchanged.
 
+The [R449 shared model build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL-R449.md)
+retains all35original GPU images and adds one R447-exact private numerical
+module. Bench/server/captured are linked to the same model archive. Model
+runtime/performance qualification is pending; no normal default changes.
+
 The [R445 cooperative Q2 palette comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md)
 passes33complete guarded pairs/1056encoded FP64 witnesses, actual graph arguments/
 dependency, both complete loaded images and28hashes/exact CPU replay/external

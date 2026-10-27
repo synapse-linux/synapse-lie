@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "model_performance_assessed": false,
+  "normal_reference_unchanged": true,
+  "selected_reference": "build/q2-indexer-query-reuse4-model-r420",
+  "base_commit": "3e71f4baa",
+  "normal_parent_source_exact": true,
+  "normal_header_exact": true,
+  "source_delta_is_three_shared_entry_edits": true,
+  "one_existing_immutable_phase_scope": true,
+  "model_archive": {
+    "sha256": "de1f965e7df7641be32ba5c3ba1642cf52090343de6847230e69123d8c274d1d",
+    "original_members": 46,
+    "changed": {
+      "executor.cpp.o": {
+        "parent_sha256": "de85de550790c4095d0ddfe249b3ad0ee8d396452d4e6d2c12c88970352d9d2f",
+        "candidate_sha256": "fc5887ec83bdb297ab03f7cb53bc590abcef5a1545b038168684729557045508"
+      }
+    },
+    "added": [
+      {
+        "member": "q2_fixed_surface.hip.o",
+        "sha256": "08f73fcb32f2c0fbc442b7bbd58e867fdfc59c41d9ab5185a2b97d2fa146087b"
+      }
+    ]
+  },
+  "C17_archive": {
+    "sha256": "8b155fdb8ed72f49c3d09d293e2f2cf34765bc3fb81cfbd74a59f2aa8a23fa7c",
+    "original_members": 116,
+    "changed": {
+      "qwen_routed.c.o": {
+        "parent_sha256": "fe773fd79348d5c8115b687af17ccc4da295a23479d2bdc467733844ab775097",
+        "candidate_sha256": "bd7478820ce788710a57bd63bb69cead8b7fc66e970ff5f1dffe35da9673e1cc"
+      }
+    },
+    "added": []
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/q2-fixed-surface-model-r449/synapse-lie-bench",
+      "sha256": "dc5b0a33ecc5598a936dd6e46701e329dc23b788aff205737f1bcb24511115e1"
+    },
+    "server": {
+      "path": "build/q2-fixed-surface-model-r449/synapse-lie-server",
+      "sha256": "f9b2f097c04c97e6664013003a65126ba2356fe8079791434dcc712da3a99b7d"
+    },
+    "captured": {
+      "path": "build/q2-fixed-surface-model-r449/synapse-lie-bench-captured",
+      "sha256": "1eefdf1951a15b4f9017994463aa0d5ee2ab1e3606073eeb5f1259869a6fe6c6"
+    }
+  },
+  "hip_fatbin_sha256": "03c53c3355f7d69adcf4f92e9db2b41c337a66757432089bf6296c0a21535554",
+  "all_35_parent_GPU_images_exact": true,
+  "added_private_GPU_images": 1,
+  "total_GPU_images": 36,
+  "shared_bench_server_capture_GPU_image": true,
+  "private_symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2FixedSurfaceKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_PS7_PKf",
+  "private_function_sha256": "7f92619f236a36a40d1e364772fd94dc74b3e8a3d7c47d57e5ac8db8caf4b95f",
+  "private_full_resource_metadata": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 24,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 32,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".address_space": "global",
+        ".offset": 40,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 48,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      }
+    ],
+    ".group_segment_fixed_size": 18560,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 56,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 256,
+    ".name": "_ZN3lie8qwen_hip6routed26RoutedQ2FixedSurfaceKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_PS7_PKf",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 29,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip6routed26RoutedQ2FixedSurfaceKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_PS7_PKf.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 96,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "private_function_and_full_metadata_exact_R447": true,
+  "private_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r449-q2-fixed-surface-model-build/candidate-model-images/co12.hsaco",
+    "sha256": "1ef38ea59542091d8b6f82bd1b91061a975aaf4eb7f22638b3384422e412a0f7",
+    "bytes": 87504
+  },
+  "source_preparation_receipt": "docs/development/validation/qwen-q2-fixed-surface-shared-preparation-2026-10-27.json",
+  "source_preparation_receipt_sha256": "c095e6ff6c35d92140ab91c8da994bf9975968455ed2779baf89a0cd6c014061",
+  "source_sha256": {
+    "CMakeLists.txt": "efedb0123222b58d73232ac1f626699fdbf2ab3df62b1bf5c4eba5ed61799cd9",
+    "cmake/qwen-matrix.cmake": "ffc1208b26254c1924121c9a5910371e4bfcd0ccc2680d6df27048b2c2c7b165",
+    "cmake/provider/Source.cmake": "bb8efc1e6686d3ce4ef0b7802f1af93a2e0837a7d0ea47f525884fe517778e98",
+    "cmake/provider/Build.cmake": "687c4408c6d382338c86525b8b72b5cbda1255e0c79f396dbdbfbb895f71d017",
+    "cmake/gufo-runtime/CMakeLists.txt": "d67c6ad7de6ed4fc4fa1cb9d75a4d13d7c59500e8a66bc475dbde8f81182934b",
+    "include/lie/qwen_routed.h": "2ebe52d88c0a727ae363fee0ba89a104c6bfb09ba48c21abced38f3f7808ac26",
+    "include/lie/hip_qwen_routed.h": "3e550dc8d3a0e6f5922997e546621884c67ba22c0ad12cb3e6e0dc59ab8b2a9b",
+    "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f",
+    "kernels/hip/qwen_flash/routed.hpp": "5f39f30b72786d3da3f5985bc24c7f43851c60ac2586fe1f955e0d521cc05411",
+    "kernels/hip/qwen_flash/q2_fixed_surface.hip": "0b00ae8b8285fa3fcfa2064c254e11fd51cdc5b5acc9225b4cf7b1ac227064a7",
+    "tools/qualification/q2-fixed-surface-probe.hip": "5dfd50a0c970c35f51bdb67ad70ccead81cb584b139c0e3dddf50f23bb44ddaa",
+    "tools/qualification/q2_fixed_surface/CMakeLists.txt": "e9be1b56711a5b03e29ee5eb6653ca37536050725433058b704768a752391f83",
+    "tests/test_qwen_q2_fixed_surface_binding.cpp": "e4950dee3a6083abdef68911f3101ff0ef015d1af6d5ecd8484c03193d2a194f",
+    "tests/test_qwen_q2_fixed_surface_selector.c": "2a7a75a847133b6dee5cc589ac9641f0a42c8a7174681a34bf3c9b46e1faabf2",
+    "adapters/gufo-state/qwen-q2-model-entry-candidate-edits.json": "ec90068c394f685e0896f0e9cc40c55ef7ed518cf981c67ac768cb4a744a61af",
+    "tests/qwen_q2_model_entry_recipe.cmake": "99061ce5dc93b0f19df859060bc8e9ac67d06361c9e7c8a40e816a0d256ecec4",
+    "tests/qwen_q2_fixed_surface_recipe.cmake": "6675ccf45fd329470b75dc1ae75914aadc31d891d6fa476dac1f6729213d8093",
+    "tests/qwen_q2_live_act_recipe.cmake": "d1a952dc9a2e89f579b51d69992c51d3afef166750c0d5706d0632283eb068d0",
+    "third_party/gufo/qwen-q2-fixed-surface.json": "49808d93dd6c35ef731b582234eafdf41fbb2ce72f12ad5fa971fd72eab12cba"
+  },
+  "fixed_gate_default_OFF": true,
+  "new_quantization": false,
+  "new_precision_narrowing": false,
+  "MTP_optimization_paused": true,
+  "remaining": [
+    "Fresh frozen model scope, actual launch/module identity and canonical original PP2048/chunk2048/TG128 corpus-walk plus ordinary-AR guards before default"
+  ],
+  "schema": "synapse-lie.q2-fixed-surface-model-build.v1",
+  "CPU_peak_C": 85.625,
+  "normal_sanitizer_CTests_from_R448": 10,
+  "provider_contracts_from_R448": 2,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r449-q2-fixed-surface-model-build",
+  "build_receipt_sha256": "a8a441c33bc9ab7e4a8886931f6ff2ebf8a2dd560a59c6152eb857756a5260c1",
+  "build_method_sha256": "2f25a94efef28ce312fe6c566919d2a3df082ed97595ee438554d7e9072b7830",
+  "thermal_result_sha256": "ffc03043e59886c94dfa29d3623dcb5ae8e93e8707c10bb4a14a17e2c837da89",
+  "normal_default_changed": false,
+  "operator_result": "R447 uniform latency-0.3846%,sparse-0.6050%; order signs oppose; model performance unverified"
+}

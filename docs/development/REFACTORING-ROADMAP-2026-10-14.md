@@ -516,6 +516,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       collisions and ptrace failures preserved/resolved; normal header unchanged.
       Actual model archive/relink/runtime still pending.
       [Preparation](validation/qwen-q2-fixed-surface-shared-preparation-2026-10-27.json).
+    - [x] R449 actual shared model library/bench/server/captured build: exact
+      selected source except three entry edits;35original GPU modules and all
+      other link inputs exact, one added private R447-exact function/module.
+      Correct C17/HIP owners proven by link maps; masked preflights pass.
+      [Build](validation/qwen-q2-fixed-surface-model-build-2026-10-27.json).
     - [ ] Qualify the retained small positive through the shared C17 ordinary
       2048-prefill model caller, exact module/dispatch and canonical corpus-walk/
       native AR guards before default delivery. No post-hoc cutoff or new

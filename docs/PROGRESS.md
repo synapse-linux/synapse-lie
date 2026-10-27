@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R449 actual shared Q2 model library and executables built
+
+Exact selected source/header after reversing only three entry edits. Actual
+retained compiler/ABI/other link inputs; one changed executor member, one added
+private HIP module and one changed selected C17 core member. All35original GPU
+images exact; added function/resources match R447, full private module pinned.
+Bench/server/captured share one GPU fatbin; masked preflights exit0,CPU85.625C.
+No model GPU launch/default/algorithm/precision/MTP change. Next canonical
+PP2048/chunk2048/TG128 original corpus-walk plus actual module/dispatch and AR
+guards through256K. R420/R421 remains selected;2300PP/37AR stays open.
+[Build and exact-input evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL-R449.md).
+
 ## 2026-10-27 — R448 shared Q2 entry/scope source and CPU/ISA preparation
 
 Canonical model/qualifier compile one body, exact R447 function/full metadata;
