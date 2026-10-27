@@ -1,4 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R483 normal attention delivery selected as R482
+
+Actual normal R467/R482 comparison0,8case gates/review0;148hashes,exact saved
+CPU review and two external retirement scans pass.26frontiers/24full128-ID
+vectors,complete loaded attention images/12calls perchunk,other geometry pass.
+Normal R482 selected;R467/R420/R406 retained. Automatic C17 exact2048-row
+ordinary-prefill route,gfx1151only,native other shapes/phases/targets,no user
+switch,new precision reduction or deployment. R482360sanitized selector cases
+and all24device/12host numerical bodies/C17archive match the qualified family.
+Current normal PP+0.010259%,pairs+0.035664/-0.015134%;2K/6Kmeans-0.066606/
+-0.029149%both paired signs negative,4K/8Kpositive means with opposing signs.
+Retain every loss;no all-cell non-inferiority or minimum-gain veto. Earlier
+R481same-binary+0.135917%and repeated target benefit support integration.
+AR guard+0.073790%,both pairs positive,dispatch unchanged;not an AR speed claim.
+Traced target saves3.989921ms,other+2.624676/gaps+0.571955,span-0.793290ms;
+signed closure0,separate from unprofiled rates. CPU/GPU86.875/77C.
+Driver0/291.681s,collection0/4.261s,replay/publication0/1.118s. Strong37ae4836,
+release4628e14d at21:09:24UTC;no owned job/transfer/waiter/reservation or future
+grant,waived locks unoperated,no ports configured/checked. Original-F32/task
+quality/HTTP and fresh normal256K remain open;MTP paused,2300PP/37AR not achieved.
+Next:the actual native two-wave fixed-K Q8 cooperative stack/HC cost dominates
+AR;do not retry the already superseded scalar fixed-K path or infer bandwidth
+limits. Source/operand-transport intake precedes a distinct measured hypothesis.
+[All current normal rates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NORMAL8K-R483.md).
+[Delivery decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NORMAL8K-R483-DECISION.md).
+
 ## 2026-10-27 — R482 automatic normal attention delivery prepared
 
 Normal gfx1151 uses the shared C17 ordinary2048-row attention selector without

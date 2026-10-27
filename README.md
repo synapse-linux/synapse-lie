@@ -2,7 +2,22 @@
 # Synapse LIE
 
 Current Qwen Halo qualification selects the shared normal build
-`build/hc-fixed-surface-normal-r467`, retaining R420/R406 as previous references.
+`build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.
+The [R483 actual normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NORMAL8K-R483.md)
+qualifies automatic exact2048-row ordinary-prefill attention with native other
+rows/phases/targets and no diagnostic switch. Canonical C1 AR/noMTP through8K,
+PP2048/chunk2048/TG128:1691.384PP/27.768AR at2K,1560.429/27.781at8K.
+Equal-token PP+0.010259%has opposing pairs;2K/6Kmeans are-0.066606/-0.029149%.
+Those losses stay explicit;all-cell non-inferiority is unproven. AR guard
++0.073790%with unchanged dispatch is not an attributed decode optimization.
+[The delivery decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NORMAL8K-R483-DECISION.md)
+retains the earlier R481same-binary PP+0.135917%and repeated operator benefit,
+with every contrary normal sample.148hashes,26frontiers/24full128-ID vectors,
+exact saved-review replay and external retirement pass. No new normal256Kcurve,
+additional precision reduction,HTTP/concurrency claim or MTP resumption.
+2300PP/37AR remain open;next priority is the larger measured Q8/HC work.
+
+The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)
 completes canonical C1 AR/noMTP PP2048/chunk2048/TG128 through8K:
 1690.954 PP/27.740 AR at2K and1560.796/27.754 at8K. Equal-token PP improves

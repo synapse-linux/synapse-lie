@@ -44,11 +44,15 @@ loaded-image selection and12calls perchunk on both arms,26frontiers and24full
 C1 AR/noMTP PP2048/chunk2048/TG128 through8K improves PP0.135917%; AR guard
 -0.024029%has opposing paired signs and is not proven non-inferiority.
 Original-F32 fidelity, task quality and HTTP serving remain separate gates.
-The selected normal R467 build remains unchanged pending automatic normal
-selection delivery. No new normal256K curve or operator-to-model extrapolation.
+At R481,the selected R467 build was retained pending the automatic normal
+delivery below. No operator-to-model extrapolation follows from that stage.
 
 R482 builds normal bench/server/captured with that automatic selection and no
 compiled diagnostic key. All24complete GPU bodies/metadata,12numerical host
 bodies and the C17 archive remain exact to the R481-qualified family. Normal
-runtime/throughput verification is the next gate; selected R467 stays unchanged
-until it passes. This does not claim a fresh normal256K or HTTP qualification.
+runtime/throughput verification subsequently passes in R483:all8cases,148hashes,
+26frontiers/24full outputs,exact saved review and external retirement. R482 is
+selected. Normal PP+0.010259%is mixed (2K/6Kmeans slightly negative),with no
+all-cell non-inferiority claim. AR guard+0.073790%does not prove an AR kernel
+gain. Earlier same-binary/operator gains are retained;R467stays as reference.
+This does not claim a fresh normal256K or HTTP qualification.
