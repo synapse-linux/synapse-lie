@@ -1,3 +1,18 @@
+## 2026-10-27 — R460 fully closed, collected and exactly replayed
+
+Plan473c8c34, one synthetic HC2x2calibration, actual window exit0 in66.643s.
+All31artifact hashes and exact frozen CPU replay pass; two external owned
+PID/group/KFD/model/registry scans pass. Strong SHA256
+`b13f71dbc941f44fd1f61cffe91bf9084f144f437354afdded9c28e3b350f749`,
+release SHA256
+`93dd895ec8282860b5639d369da2a5e063aaa4b1668001dc958417ef71580cbd`,
+released `2026-10-27T13:18:27.844602+00:00`. Driver57553 and CPU collection86914
+are terminal0; no owned GPU/CPU-transfer job, waiter or reservation remains.
+Standing leases=[]/owner-waived-five-fds; none operated. No future grant.
+Retain useful warmedHC component for model integration; R420 selected/MTP
+paused, no new model inference or PP/TG result. New work needs fresh gates.
+[Result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md).
+
 ## 2026-10-27 — R460 CPU calibration prepared, no admission
 
 One prebuilt HC AA/AB calibration is prepared: command900s/whole1800s,

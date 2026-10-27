@@ -1,4 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R460 HC order calibration complete
+
+All56AA/AB pairs,18literal full arrays,672timed full-array fingerprints,
+nine graph nodes/72arguments/six edges and actual complete numerical modules
+pass.31collected hashes, exact unchanged CPU review replay and two external
+retirement scans pass. Actual window66.643s/exit0; no CPU transfer remains.
+WarmedAB0.741620441to0.728201283ms/call (-1.809437%),12/12pairs favorable,
+both first-order means lower. Unwarmed identical-native controls show opposite
+order signs; warming reduces but does not remove A/A spread. No hardware cause
+identified. Retain for shared caller integration and original full-model
+PP2048/TG128 corpus/AR guards. No automatic default, throughput, quality,
+precision or MTP claim; R420 selected,2300PP/37AR still open.
+[All cells and raw samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md).
+
 ## 2026-10-27 — R460 HC calibration preparation complete
 
 Actual executable built; both complete native/private numerical modules and

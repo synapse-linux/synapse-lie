@@ -1125,10 +1125,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         16fresh-state refusals pass,19owner helpers and main flow preserved.
         No GPU timing/admission/model claim or normal-default change.
         [Method](validation/qwen-hc-order-calibration-method-2026-10-27.json).
-      - [ ] Resolve the measured HC order interaction with matched calibration
-        before a performance-default decision. Then integrate useful qualified
-        shared ordinary-prefill caller and original256K corpus-walk/AR guards.
-        No model PP/TG promotion from component numerics or aggregate alone.
+      - [x] R460 actual2x2GPU calibration, full collection/exact CPU replay
+        and external retirement:56pairs/18literal arrays/672fingerprints,
+        nine graph nodes/72arguments/six edges/31hashes pass. Identical-native
+        idle controls expose first-arm bias; warmedAB-1.809437%,12/12favorable
+        with both first-order means lower. Retain for model integration;
+        no hardware-cause, default or model throughput claim.
+        [Result](validation/qwen-hc-order-calibration-result-2026-10-27.json).
+      - [ ] Integrate the retained qualified HC fixed entry in the shared
+        ordinary-prefill caller for the exact2048-row shape; preserve native
+        fallback and unchanged decode. Measure original256K PP2048/TG128
+        corpus-walk/AR guards before a selected-build/default change.
   - [x] P05 R458 selected ordinary-AR logical-byte ledger: seven Q8/F16
     groups bind actual calls/grids and unique full ELF metadata to original
     tensor descriptors. Their diagnostic kernel-time shares are
