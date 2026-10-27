@@ -19,6 +19,15 @@ serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
 The shared bench/server code is qualified; no service deployment is implied.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
+The [R437 original-half Q8 scale preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-PREPARATION.md)
+prices the actual current ordinary-AR input shapes and implements one private
+transport-only instance: one original half-scale publication per K32 block,
+instead of four duplicate F32 values. Six CPU/sanitizer checks and96exact native
+GPU instruction/metadata invariants pass. LDS2560to1440/VGPR36to34 comes with
+175to218static packets; no speed is inferred. Full GPU numerical/graph/image,
+matched operator timing and common-model acceptance remain. Original encoded
+weights, products/FMA/butterfly, normal R420 and MTP pause stay unchanged.
+
 The [R435 current HC view publication preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-PREPARATION.md)
 adapts the retained parallel low/high accumulator publication to the normalized
 view actually used by48 prefill calls. The old private selector excludes that

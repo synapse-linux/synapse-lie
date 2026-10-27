@@ -1,3 +1,16 @@
+## 2026-10-27 — R437 local Q8 scale preparation, no GPU admission
+
+Only GPU-masked local compilation/CPU/ISA runs. One private current Q8 scale
+transport variant passes six CPU/sanitizer checks and96exact native function/
+metadata invariants; no .157 stage/job/FD/lease/waiter/reservation is created.
+Last actual release remains R436 strong
+`d48bd955652442bac04a1be7c20799c3a6e5edace5d4a994651ba09a1bb24ef1`,
+release `9b36452785f71cbc3100d34f479beaf8ec1e382bee09923369695d9685509669`.
+A complete operator fixture/reader and fresh frozen GPU scope remain pending;
+no default/PP/TG or future grant. Standing owner-waived-five-fds remains
+leases=[]; no waived-lock operation is claimed. Normal R420 and MTP pause stay.
+[Preparation and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-PREPARATION.md).
+
 ## 2026-10-27 — R436 actual current HC component closed/released/replayed
 
 `lie-hc-view-parallel-20261027-r436`, frozen plan

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared exact R161/R165 two-wave Q8 product/FMA/reduction body.
-// Includer binds only original AoS versus bit-identical planar weight loads.
+// Includer binds original AoS versus bit-identical planar weight loads.
+// A private scale-transport instance retains original half bits, not new math.
 #ifndef LIE_QWEN_Q8_K_PLANAR
 #error "Bind LIE_QWEN_Q8_K_PLANAR explicitly to 0 or 1"
 #endif
@@ -17,7 +18,12 @@
   const int lane=threadIdx.x&31,wave=threadIdx.x>>5;
   const int kqs=vdr*(lane%(QI8_0/vdr));
   __shared__ float products[steps][32];
+#if defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES
+  static_assert(blocks_per_iter==8 && QI8_0/vdr==4 && sizeof(half)==2);
+  __shared__ half scales[steps][blocks_per_iter];
+#else
   __shared__ float scales[steps][32];
+#endif
   int v[local_steps][vdr],u[local_steps][vdr];
   half dw[local_steps],dx[local_steps];
 #pragma unroll
@@ -53,14 +59,26 @@
     for(int i=0;i<vdr;++i)dot=ggml_hip_dp4a(v[j][i],u[j][i],dot);
     const int step=wave+j*producers;
     products[step][lane]=Q8Materialize(__half2float(dw[j])*static_cast<float>(dot));
+#if defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES
+    // The four K8 consumers address the same original K32 input block.
+    // One writer publishes its original half bits; all readers widen exactly.
+    if(kqs==0)scales[step][lane/(QI8_0/vdr)]=dx[j];
+#else
     scales[step][lane]=__half2float(dx[j]);
+#endif
   }
   __syncthreads();
   if(wave==0){
     float sum=0.0f;
 #pragma unroll
-    for(int step=0;step<steps;++step)
+    for(int step=0;step<steps;++step) {
+#if defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES
+      const float scale=Q8Materialize(__half2float(scales[step][lane/(QI8_0/vdr)]));
+      sum=Q8Materialize(__builtin_fmaf(products[step][lane],scale,sum));
+#else
       sum=Q8Materialize(__builtin_fmaf(products[step][lane],scales[step][lane],sum));
+#endif
+    }
     sum=native_q8::warp_reduce_sum<32>(sum);
     if(lane==0)output[blockIdx.x]=sum;
   }

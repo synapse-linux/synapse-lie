@@ -1,4 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R437 current AR Q8 typed scale transport prepared
+
+The exact selected R420/R421 trace prices36M16384/12M13312,K2560input calls
+at8.779094ms in one8K diagnostic decode step. Actual tensors/C17guards agree
+on2038824960logical weight bytes; the large vocabulary's same-trace byte/time
+proxy does not establish physical DRAM saturation or sustained AR throughput.
+Prior planar/sequential-pair/parallel-pair negatives remain in their scopes.
+
+One private current one-output/two-wave instance now publishes each original
+half activation scale once per K32 block, replacing four widened F32copies.
+The existing rounded products, ordered ten FMAs,32lane butterfly/global loads
+and single barrier stay. No model/activation requantization, additional
+precision conversion, mirror, allocation, prefill/MTP or normal selector change.
+
+All96native function extents/full metadata remain exact in normal and private
+objects. Added entry175to218static packets,36to34VGPR,11SGPR,2560to1440LDS,
+zero private/spills, unchanged24byte/three-pointer ABI. Six normal/sanitized
+CTests pass; per mode all65536half patterns per block,20971520scale reads,
+5242880unique writes, both actual launch grids/args/stream,40refusals and sticky
+error. Initial sandbox LSan/CTest8 is preserved; identical outside-sandbox
+ASan/UBSan/LSan checks pass. Local CPU peak80.25C, GPU masked,nice10/two jobs.
+
+Full GPU arrays/FP64/actual graph/image and both-shape steady operator timing
+remain, then common-model PP2048/TG128 gates only if beneficial. No speedup
+or numerical GPU success is claimed. R436 remains the latest verified release;
+normal R420/R421 rates and MTP pause stay. Broader2300PP/37AR remains open.
+[Current shapes, byte budget, source and remaining acceptance](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-PREPARATION.md).
+
 ## 2026-10-27 — R436 full current HC chain passes numerics, no admitted benefit
 
 Fixture, frozen review, keeper/SSH, foreground driver, external verifier and

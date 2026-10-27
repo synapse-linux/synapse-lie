@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Original-half Q8 scale preparation](Q8-COMPACT-SCALES-PREPARATION.md): R437
+retains the current one-output/two-wave math while deduplicating LDS scale
+publication. Six CPU/sanitizer tests and96native ISA/full-metadata invariants
+pass. Smaller LDS/registers have a higher static packet count; full GPU numerics,
+graphs/images and operator/model timing remain unqualified. No new quantization
+or normal default; selected R420/R421 throughput and MTP pause stay unchanged.
+
 [Current HC view parallel-publication preparation](HC-VIEW-PARALLEL-PREPARATION.md):
 R435 adapts the retained cooperation axis to the selected normalized-view
 representation. Eight CPU/sanitizer tests and23exact native instruction/metadata

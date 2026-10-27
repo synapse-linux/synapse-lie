@@ -254,6 +254,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       M13312+1.939%,0/12favorable each and both order strata lose. No model
       integration/default, benchmark or unchanged retry follows this instance.
       [All samples and closure](validation/qwen-q8-k-parallel-pairs-component-2026-10-25.json).
+  - [x] R437 distinct original-half Q8 scale transport source/CPU/ISA intake:
+    actual selected36/12ordinary-AR K2560calls priced; no bandwidth ceiling
+    inferred. One output/two waves retained; each original half-scale is
+    published once instead of four widened F32copies. Products/FMA/butterfly,
+    encoded weights/activations/global loads and barrier stay unchanged.
+    All96native functions/metadata exact; six CPU/sanitizer tests pass with
+    20971520scale reads/5242880unique writes per mode and40entry refusals.
+    LDS2560to1440/VGPR36to34 trades against175to218static packets,zero spills.
+    No GPU run, model selector, new precision conversion or speed claim.
+    [Preparation](validation/qwen-q8-compact-scales-preparation-2026-10-27.json).
+    - [ ] Full complete-output GPU/encoded FP64, changed-input actual graph/
+      argument/image and matched native/private operator gates at both shapes.
+      Retain all warm/slow samples/order strata with equal per-arm conditioning.
+    - [ ] If beneficial, shared C17/model caller and matched PP2048/TG128
+      corpus-walk/AR qualification before any automatic normal delivery.
   - [x] R378private current SSM direct-B fragment delivery: existing F16
     activation words bypass B LDS; native A/K16/convolution/tail/history and
     all23native bodies/ABI/resources stay exact. Two C17normal/sanitized
