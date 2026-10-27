@@ -1,3 +1,12 @@
+## 2026-10-27 — R465 pre-admission failure externally verified; R466 prepared
+
+Actual R465 exit1, no admission/preflight/model command or payload stage.
+Only plan/strong files; registry remains R463release and KFD empty in both
+external scans. R466 restores14-file transport, full archive/hash roundtrip
+and143CPU/19fresh-state refusals pass; not frozen/admitted yet. Same binary,
+four8K/254KTG128 diagnostics, CPU100C/whole3000s, no default/MTP change.
+No owned GPU work or future grant; standing waived locks remain unoperated.
+
 ## 2026-10-27 — R465 CPU preparation only, no admission
 
 Four original-Q2 same-binary8K/254KTG128 profiles are prepared, not frozen or

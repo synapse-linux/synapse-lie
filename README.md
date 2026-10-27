@@ -94,9 +94,11 @@ The AR guard remains the normal-delivery condition; R420 stays selected,
 MTP paused. These are measured small changes, not the2300PP/37AR target.
 
 The [R465 sustained-AR diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R465-PLAN.md)
-has134CPUrefusals/19fresh-state checks and an explicit full128step observer.
-Actual8K/254K profiles and stage attribution remain pending; the existing
-single-cold-step traces do not establish sustained decode cost or stall cause.
+stopped before GPU admission at a14/15-file transport mismatch. Its failure
+and two clean external scans are retained. [R466](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466-PLAN.md)
+restores14files and passes a complete real-binary archive roundtrip,143CPU
+refusals/19fresh-state checks. Actual8K/254KTG128 profiles remain pending;
+the existing cold-step traces do not establish sustained cost or stall cause.
 
 The [R460 HC calibration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md)
 now passes GPU execution, 31 hashes, exact CPU replay and external retirement.

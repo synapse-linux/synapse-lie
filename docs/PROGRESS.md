@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R465 pre-admission failure retired; R466 transport verified
+
+R465 driver1 in7.012s: the preserved14-file transport refuses the extra helper
+entry. No payload, preflight, model command or GPU admission starts; original
+frozen failure retained. Two external scans verify emptyKFD, unchanged model/
+registry and only plan/strong files. No release event or waived-lock operation.
+R466 retains the same four8K/254KTG128 scope and numerical binary, inlining five
+AST-exact interval helpers. Full real-binary14-file archive roundtrip,143CPU
+refusals and19fresh-state refusals pass,24owner functions unchanged; CPU77.25C.
+Fresh live admission/actual traces/collection/replay/stage ranking remain open.
+[Correction](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SUSTAINED-AR-PROFILE-R466-PLAN.md).
+
 ## 2026-10-27 — R465 sustained-AR review prepared, no GPU admission
 
 Four same-binary OFF/ON diagnostic profiles at8K/254K withTG128 are prepared;

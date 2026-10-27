@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R465 sustained ordinary-AR attribution preparation
 
+Actual-attempt update: R465 exits1 before payload staging, preflights or GPU
+admission because its15-file inventory differs from the preserved14-file
+transport. Both external scans pass; no registry event changes. This frozen
+failure is retained. [R466](SUSTAINED-AR-PROFILE-R466-PLAN.md) keeps the same
+measurement scope and corrects only helper packaging, with a full archive
+roundtrip and143 CPU refusals before any retry.
+
 R463 is closed and verified. Its existing six kernel traces observe one cold
 AR step each; they cannot rank sustained TG128 or explain the extra model
 decode time at254K. The matched full walk preserved451.629074ms extra AR,
