@@ -1,4 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R475 actual GPU isolates the native WMMA discrepancy
+
+Single synthetic probe,masked preflight,remote review0; all24hashes,exact
+frozen-reader CPU replay and external two-scan retirement pass.40960original
+Q8 reconstructed values and256scalar GPU F32-FMA outputs match the literal
+reference exactly. WMMA differs at5768/40960K16checkpoint values,first atK16;
+all256final values match the saved R473 native full operator bit-for-bit.
+Thus the scalar-exact-grid theorem does not establish exact native WMMA sums.
+No product arithmetic/default change or tolerance relaxation. Full seven-case
+exact-to-parent qualification and actual operator timing remain open; no new
+model rate or quality claim. Normal R467 selected/MTP paused. Driver0/15.010s;
+release19:36:43UTC,strong7beb5eae/release978f223b,no owned GPU work remains.
+[Actual discriminator and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WMMA-ARITHMETIC-R475.md).
+
 ## 2026-10-27 — R473 complete failed-pair diagnosis; isolated arithmetic probe prepared
 
 Actual R473 driver/fixture exit1; all22hashes and independent external retirement

@@ -1311,10 +1311,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         160K16 WMMA checkpoints and exact scalar-GPU-FMA control, with nine
         rejecting CPU reader controls. R475 bounded method checks75scope and
         17fresh-state defects, preserving20owner functions and six-file stage.
-      - [ ] Execute the isolated arithmetic discriminator, compare all saved
-        operands/intermediates with the literal reference and the R473 witness,
-        and resolve the incorrect/unproved raw-exactness assumption before
-        changing the full qualification contract. Preserve the original failure.
+      - [x] R475 actual arithmetic discriminator:40960decoded values and256
+        scalar-GPU controls exact;5768/40960WMMA checkpoints differ from scalar
+        integer references,starting atK16. All256final isolated values equal
+        the saved R473 native operator.24hashes,byte-identical reader replay,
+        loaded image and two-scan external retirement pass. This disproves
+        scalar-exactness as an automatic WMMA requirement,with no product
+        arithmetic/quality/default or performance claim.
+        [Actual result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WMMA-ARITHMETIC-R475.md).
+      - [ ] Correct the full fixture's exactness declaration to exact-to-parent,
+        retaining independent raw/FP64 deviations visibly as diagnostics and
+        preserving all seven cases/tails/replays/guards. Run full qualification
+        and actual complete-operator timing before any model integration.
       - [ ] After full HC collection/review, qualify the private attention entry
         on complete original-format QKV, gamma/RoPE/F16 KV, token tails and
         changed-input graphs. Full actual GPU arrays/untouched-cache sentinels,

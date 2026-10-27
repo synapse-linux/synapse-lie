@@ -1,0 +1,70 @@
+{
+  "artifact_hashes": {
+    "admission.json": "2e59c7cad0454e1b35058f6c1796d5b8886ffae6b0eb02ce2798eb766e7797d7",
+    "arithmetic.bin": "0101b9135cd7efcc8d3928777751b4f53ee8e856958623dde06053ceb35b9bda",
+    "case-0-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.observations.json": "6d42b9b3a39c2ce4e0bb30177d6fc09c16321f439dd2ea754de3c93283cfe721",
+    "case-0-fixture.usage.json": "71de6ad392ff8b5e5d5b494b9c174e3a65528278b6be426e7d4dfce7bc98f1ea",
+    "component.json": "0ec92e181764dbd1c2eaa8b105d928c5824a1b1323c3fef8adeea5cd3a0ca895",
+    "core-case.py": "0711972b655c3199961105da3d5cf57c4036a72f4d5e5e41c4858c40df2bd305",
+    "expected-parent.hsaco": "820033c790113e6e070a8b1df4adfac4c7630a61ebbbe2fe4900521e494909c2",
+    "fixture": "670b3811237774331c1ffe67b09f541fba0204e8f1832dfad12480b254319ecf",
+    "fixture-exit.json": "4e9fbefe0ba255ea768e471a8c8891f29c5a7dbacb3e6786727c81b9cd6c45fe",
+    "fixture-preflight.log": "105e396a8ad1917c3abae913b47c372945f7ef32653ac46f7a8ab5a3583e202b",
+    "fixture.jsonl": "2affa23033f022e1b39ccd8fe234d8ccd97e7104bd6ef50ab8c8fe7ba4c8e0ff",
+    "fixture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.json": "9fd23a7eb6672e06d2361d4a66816f36939a42d79bb1d850848fb40251024bf9",
+    "independent-review.log": "8efe24e8b772e4639637005eeeb6a87b8cdfdfb2b393944db38e18ae7c8eb2fa",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "f76862e693cfc93686266ea8dd729307e23ccabdefb7b344f6119625afa906ba",
+    "independent-review.usage.json": "e0a0a6050b409dbddf52d7740dd4494150f4b3bd4e64a2817216cccd50a90f53",
+    "loaded-codeobjects.json": "2736c8e14475684ba8a1181358b0003f8b87dbb5a1be498d80660e5149f78d3c",
+    "loaded-parent-storage.hsaco": "820033c790113e6e070a8b1df4adfac4c7630a61ebbbe2fe4900521e494909c2",
+    "plan.json": "f743feb7722deadce915b0ccf954083b0e526986990cc3bae9bc1c609b3b10da",
+    "review-attention-wmma-arithmetic.py": "04f853e3b99821f7ee9bc8f0e4072c2cfbfd58ba7f2431b7ef6551712e6d10fc",
+    "review.py": "16de3572796da542ad2c9d1209b7cd9e5986dabddc58fd60465080ec4be2e4db"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "fixture",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "9fd23a7eb6672e06d2361d4a66816f36939a42d79bb1d850848fb40251024bf9",
+  "label": "lie-attention-arithmetic-20261027-r475",
+  "owned_identities": [
+    {
+      "pid": 127535,
+      "process_group": 127535,
+      "start_ticks": 53097143
+    },
+    {
+      "pid": 127541,
+      "process_group": 127541,
+      "start_ticks": 53097194
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "f743feb7722deadce915b0ccf954083b0e526986990cc3bae9bc1c609b3b10da",
+  "scans": [
+    {
+      "groups": {
+        "127535": [],
+        "127541": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "127535": [],
+        "127541": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-27T19:36:43.069724+00:00"
+}

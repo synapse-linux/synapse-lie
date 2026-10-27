@@ -5,16 +5,19 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R467 normal shared HC source/build complete:1host executor compiled,36numeric images/C17core exact,3actual frontend links,no fixed runtime switch.5CTest/sanitizers/60selector cases/5CMake modes+3refusals pass; no GPU. R420 selected, canonical2K..8K PP2048/TG128 final model gate pending; R464GPUfixture and2300PP/37AR targets open.",
+  "latest_completed_block": "R475 isolated GPU WMMA arithmetic discriminator and exact offline replay",
   "selected": "Shared normal R467 bench/server: qualified prefill-only fixed HC caller with existing C17 guards and native fallback. R468 PP+0.082802%2K..8K; AR-0.043061% with opposite pair signs retained, non-inferiority not proven. Same numerical images as R463/R466; R420/R406 preserved. No new precision reduction, MTP paused;2300PP/37AR remain open.",
   "latest_release": {
-    "label": "lie-attention-gate-diagnostic-20261027-r473",
-    "plan_sha256": "d67388d72bcdd983816992b53fbbd7bc3850f727fda1dc4c75b14f4005adb5ea",
-    "strong_sha256": "f50df65f5f1c9fc2bfc19aca00bde568a706082ce978eaff5ebe1315097eaed5",
-    "release_sha256": "9ded72e94490f31bc704f30524527ff1fd689cf53013c8cf804eb9b0a867fe57",
-    "released_at": "2026-10-27T19:14:29.960434+00:00",
-    "artifact_hashes_verified": 22,
-    "workload_passed": false,
+    "label": "lie-attention-arithmetic-20261027-r475",
+    "plan_sha256": "f743feb7722deadce915b0ccf954083b0e526986990cc3bae9bc1c609b3b10da",
+    "strong_sha256": "7beb5eae01cabc7f2874e9b4964488933013a57a07a7c881ccea7fe8a4d542e1",
+    "release_sha256": "978f223bc2dab45259ec31431b5d7bf49de18ae81d75922a409862a5d5db0da2",
+    "released_at": "2026-10-27T19:36:43.069973+00:00",
+    "artifact_hashes_verified": 24,
+    "workload_passed": true,
+    "diagnostic_only": true,
+    "numerical_qualification_claimed": false,
+    "performance_assessed": false,
     "full_inventory_verified": true,
     "independent_retirement_verified": true,
     "external_passed": true,
@@ -24,7 +27,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze R475 against the actual failed-but-retired R473 receipt and fresh live gates; execute one bounded arithmetic probe, collect/review/replay/retire and compare first witness. No numerical acceptance or speed claim from preparation.",
+  "next": "Correct full synthetic attention contract to exact-to-parent,retain independent literal/FP64 errors as diagnostics and original failed receipts; preserve seven shapes/tails/long positions/changed-input graphs/full guards. Rebuild host-only with unchanged numerical object,qualify actual operator timings before any model integration. Then prioritize dominant ordinary-AR Q8/HC costs.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -51,13 +54,16 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-attention-gate-diagnostic-20261027-r473",
-    "plan_sha256": "d67388d72bcdd983816992b53fbbd7bc3850f727fda1dc4c75b14f4005adb5ea",
-    "strong_sha256": "f50df65f5f1c9fc2bfc19aca00bde568a706082ce978eaff5ebe1315097eaed5",
-    "release_sha256": "9ded72e94490f31bc704f30524527ff1fd689cf53013c8cf804eb9b0a867fe57",
-    "released_at": "2026-10-27T19:14:29.960434+00:00",
-    "artifact_hashes_verified": 22,
-    "workload_passed": false,
+    "label": "lie-attention-arithmetic-20261027-r475",
+    "plan_sha256": "f743feb7722deadce915b0ccf954083b0e526986990cc3bae9bc1c609b3b10da",
+    "strong_sha256": "7beb5eae01cabc7f2874e9b4964488933013a57a07a7c881ccea7fe8a4d542e1",
+    "release_sha256": "978f223bc2dab45259ec31431b5d7bf49de18ae81d75922a409862a5d5db0da2",
+    "released_at": "2026-10-27T19:36:43.069973+00:00",
+    "artifact_hashes_verified": 24,
+    "workload_passed": true,
+    "diagnostic_only": true,
+    "numerical_qualification_claimed": false,
+    "performance_assessed": false,
     "full_inventory_verified": true,
     "independent_retirement_verified": true,
     "external_passed": true,
@@ -65,11 +71,8 @@
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
-    "status": "CLOSED_FAILED_NUMERICAL_GATE_RETIRED",
-    "planned_output_pairs": 14,
-    "observed_output_pairs": 1,
-    "model_inference": false,
-    "performance_assessed": false
+    "status": "CLOSED_DIAGNOSTIC_REVIEWED_REPLAYED_RETIRED",
+    "model_inference": false
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -3226,7 +3229,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze R475 against the actual failed-but-retired R473 receipt and fresh live gates; execute one bounded arithmetic probe, collect/review/replay/retire and compare first witness. No numerical acceptance or speed claim from preparation.",
+  "next_action": "Correct full synthetic attention contract to exact-to-parent,retain independent literal/FP64 errors as diagnostics and original failed receipts; preserve seven shapes/tails/long positions/changed-input graphs/full guards. Rebuild host-only with unchanged numerical object,qualify actual operator timings before any model integration. Then prioritize dominant ordinary-AR Q8/HC costs.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3686,7 +3689,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R473 failed pair fully analyzed and externally retired. Independent raw reference differs in both identical native/private arms; isolate decoding/WMMA/scalar GPU FMA using prepared R474/R475 diagnostic. R467 remains selected; MTP paused.",
+  "current_work": "R475 actual GPU reproduces all256saved native gate witnesses with WMMA; original decoded operands and scalar FMA controls are exact. The raw scalar-exactness assumption is disproved for native WMMA. R467 selected; MTP paused; no current GPU work.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -9365,7 +9368,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "reason": "Actually analyzed every saved failed R473 output and loaded image; established V differences only at exact F16 midpoints, preserved numerical refusal; built isolated arithmetic diagnostic and passed rejecting CPU reader/scope/fresh-state controls."
+    "reason": "Completed actual bounded R475 GPU discriminator,24artifact hashes,byte-identical frozen reader replay and independent external retirement. WMMA reproduces256/256native witnesses while scalar and original reconstruction are exact, changing the next qualification action."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -12836,7 +12839,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-27T19:34:21.299997+00:00",
+  "updated_at": "2026-10-27T19:41:45.705568+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12990,6 +12993,23 @@
     "fresh_refusals": 17,
     "owner_functions_preserved": 20,
     "stage_files": 6,
-    "admitted": false
+    "admitted": true,
+    "completed": true
+  },
+  "r475_arithmetic_diagnostic_result": {
+    "source_commit": "ea2afc3c96831591d15fbb5ee4a4e0b97e028e05",
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r475-attention-arithmetic-gpu/verification.json",
+    "analysis": "evidence/q2-ar-prefill-recovery-20261019/r475-attention-arithmetic-gpu/native-witness-analysis.json",
+    "original_Q8_reconstructed_values_exact": 40960,
+    "scalar_GPU_values_exact": 256,
+    "WMMA_checkpoint_values": 40960,
+    "WMMA_nonliteral_bits": 5768,
+    "first_difference_K16": 16,
+    "native_full_operator_witness_values_identical": 256,
+    "raw_WMMA_path_discriminator_passed": true,
+    "hardware_internal_rounding_formula_derived": false,
+    "normal_default_changed": false,
+    "full_attention_qualification_passed": false,
+    "performance_assessed": false
   }
 }

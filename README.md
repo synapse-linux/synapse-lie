@@ -45,6 +45,11 @@ case, with the literal assertion still failed. Small raw-gate differences and
 F16 midpoint differences also occur in the native arm. Their arithmetic cause
 remains open; an isolated decoding/WMMA/scalar-GPU probe is locally prepared.
 This is numerical diagnosis, with no new model rate or accepted quality bound.
+The [R475 isolated GPU probe](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WMMA-ARITHMETIC-R475.md)
+now reproduces the native discrepancy in WMMA,while every reconstructed Q8
+operand and scalar GPU control is exact. All256final isolated values match
+the saved native full operator. Full seven-case specialization qualification
+and operator timing remain open; no product numerical change follows.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)
