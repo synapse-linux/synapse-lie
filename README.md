@@ -56,6 +56,11 @@ qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed
 is built and CPU-checked; GPU numerics, operator benefit and model integration
 remain unqualified. Normal R420 stays selected.
 
+The [R456 HC execution method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-WINDOW-METHOD-R456.md)
+adds82CPU refusal checks,16fresh-state checks and complete read-only archive
+replay coverage. It reuses R454 without rebuilding the kernel. No HC window
+is frozen or admitted while the sole R455 model comparison remains active.
+
 The [R445 cooperative Q2 palette comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PALETTE-STAGE-R445.md)
 passes33complete guarded pairs/1056encoded FP64 witnesses, actual graph arguments/
 dependency, both complete loaded images and28hashes/exact CPU replay/external

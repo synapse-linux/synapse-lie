@@ -1,3 +1,14 @@
+## 2026-10-27 — R456 local HC method only; R455 remains active
+
+R456 has no frozen GPU plan, stage, job, FD/lease, waiter or reservation.
+Only GPU-masked local CPU reader/transport/staging/lifecycle-method checks were
+performed:82method/16fresh-state refusals pass. The existing R454 numerical
+binary/modules are unchanged. R455 is the sole admitted .157 scope; wait for
+its complete strong/release/external/exact CPU replay before freezing a new
+HC scope. No second GPU run, default/MTP change or future grant. Standing
+leases=[]/owner-waived-five-fds; no waived-lock operation.
+[Local preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-WINDOW-METHOD-R456.md).
+
 ## 2026-10-27 — R455 admitted; first four diagnostic cases pass
 
 Frozen plan`fb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1`,

@@ -1061,8 +1061,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     to35actual native modules/1240metadata records and closed R421 traces.
     Separate caller/hidden fields; fail missing or ambiguous bindings. CPU-only,
     no kernel/profile/default/speed claim. Historical HC BK128/NBUF1 was already
-    measured22.279%slower; do not repeat unchanged. R450 remains the only live
-    GPU comparison; broader P05 and2300PP/37AR targets remain open.
+    measured22.279%slower; do not repeat unchanged. R450 is closed; R455 is
+    the sole live comparison. Broader P05 and2300PP/37AR targets remain open.
     [Evidence](validation/qwen-fixed-family-parameter-census-2026-10-27.json).
     - [x] R452 exact caller/ISA intake: SSM already removes M/K and unused
       outputs from loads; no redundant fixed-M/K repeat. HC still loads its six
@@ -1082,7 +1082,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         pass. New reader rejects213defects; graph validator57/mode. Scope keeps
         104private versus16fallback array pairs distinct. GPU masked; no launch
         or numerical/speed claim. [Preparation](validation/qwen-hc-fixed-surface-qualifier-2026-10-27.json).
-      - [ ] Execute the prepared qualifier after R450 closure; numerical and
+      - [x] R456 local execution/collection/replay method for the built R454
+        qualifier:82method/16fresh-state refusals; unchanged18owned helpers,
+        numerical readers and whole-image checker. Full sixty-record CPU
+        archive replays exactly through read-only ordinary/gzip input mapping.
+        No kernel rebuild, frozen HC window, admission or GPU claim while
+        R455 is live. [Method](validation/qwen-hc-fixed-surface-window-method-2026-10-27.json).
+      - [ ] Execute the prepared qualifier after full R455 closure; numerical and
         complete-operator timing gates, exact saved-array replay and retirement.
         Only after useful qualified results integrate shared ordinary-prefill
         model caller and original256K corpus-walk/AR guards. No static promotion.

@@ -1,0 +1,74 @@
+{
+  "schema": "synapse-lie.hc-fixed-surface-window-method-preparation.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "admitted": false,
+  "frozen_window": false,
+  "method_draft": "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/method-draft.json",
+  "method_sha256": "147a4f1b2bc3b17171a8e4467eb569b31c7137361b11b665512f0f806a2a1f55",
+  "pending_predecessor": "lie-q2-fixed-surface-same-binary256k-20261027-r455",
+  "pending_predecessor_plan_sha256": "fb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1",
+  "binary": {
+    "path": "build/hc-fixed-surface-component-r454/lie-hc-fixed-surface-qualify",
+    "sha256": "5be30174ba1cd25ff17bdeb204439c2d079a89d57085d30084636024fea8bcfa"
+  },
+  "new_binary_or_kernel": false,
+  "loaded_images": {
+    "candidate": {
+      "bytes": 49864,
+      "sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9"
+    },
+    "parent": {
+      "bytes": 61544,
+      "sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612"
+    }
+  },
+  "method_refusals": 82,
+  "fresh_state_refusals": 16,
+  "owned_helpers_preserved": 18,
+  "keeper_main_preserved_except_reviewer_name": true,
+  "full_CPU_archive_records": 60,
+  "full_array_pairs_exercised": 120,
+  "private_candidate_array_pairs": 104,
+  "native_fallback_array_pairs": 16,
+  "readonly_full_archive_transport_and_exact_result_exercised": true,
+  "typed_reader_and_loaded_module_helper_unchanged": true,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "model_PP_TG_assessed": false,
+  "original_F16_operands_two_F32_chains_and_both_publications_preserved": true,
+  "production_default_changed": false,
+  "MTP_optimization_paused": true,
+  "CPU_peak_C": 90.75,
+  "array_archive_uncompressed_bytes": 1144497672,
+  "raw_array_collection_complete_planned": true,
+  "future_grant": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/core-case.py": "f5c5dbde861066ab2f7c3c6b6654a61d93d81ac59d5665296172f8c4abe535c3",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/review.py": "23988da738c072c27260b4cca07dea573ae598f093e47b79c7da95f73b7de45f",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/prepare-method.py": "2d25bab186477e3d318b4807e8b0239f0bb284e2647af50d8dda15467aff084d",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/review-hc-down-chain.py": "c81cb67c773379c7af4b5f2b93c363f6a065dcaad4f02d265ec0a61a09aa6df9",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/review-hc-down-fixed-surface.py": "1983b1455be8c6bc1ea831cd1f333d0cfdf451ba35c7d656d1b986b87b185a57",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/window-runner.py": "6b7cc7c1930aa7b7d93b7fdb710547bc1bde4e2996d8c01406ae5ed9b2ffce22",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/external-check.py": "8e18f36dcd841d187cd32e17663fa4be297ac59976190e906e6cf76a401ec2cf",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/freeze-plan.py": "38ccdb90edeb21ac103777a690c281421b4c2d01bb38a38fc6fe7b1eb5dc59fc",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/test-freeze.py": "d3b86f0a914805be35c973eb09f2604ed7f0aeb6f5c264eec30c450b41246c6e",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/test-method.py": "27cdccee403259565a75724fd5c9f6b1c11712fec5099a51ebb15e29650e790a",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/replay-inputs.py": "8cea317bb33e8a71267a41d0efc30a006be95d2e8cc57d15f49271ed057c57ac",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/replay.py": "d9b3fc3e24a50cb40c73b6088c27f43c4047dd4ef401995af999fc3b2f1c17a9",
+    "evidence/q2-ar-prefill-recovery-20261019/r456-hc-fixed-surface-component/collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3"
+  },
+  "local_records_sha256": {
+    "method-draft.json": "147a4f1b2bc3b17171a8e4467eb569b31c7137361b11b665512f0f806a2a1f55",
+    "method-checks.json": "6a846318e79b1e0cb821edd6f11c6671609a4fae1ffd5b78a3db0316e8958721",
+    "method-complete-thermal/result.json": "e4debd654caa8449b350577cc4872048aa9425ae8e81289d3b37215af1b3b875",
+    "freeze-checks.json": "45d7549fbf7eb883faab00788da415d428d07afc223f20e995f593a2b394bd9c",
+    "freeze-verified-thermal/result.json": "ac71d9b14da2347a44d782f22cca87224a180f840e9f502bbed4c8d62c4d1f5e"
+  }
+}

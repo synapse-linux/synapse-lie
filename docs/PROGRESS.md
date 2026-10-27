@@ -1,4 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R456 HC execution/collection method prepared, CPU-only
+
+Reuse exact R454 qualifier/modules without numerical rebuild or model changes.
+82method/16fresh-state refusals pass;18owned lifecycle helpers and keeper main
+remain exact apart from reviewer name. Full sixty-record CPU archive verifies
+120pairs,104private/16fallback; read-only ordinary/gzip transport produces the
+exact same complete review. Writes/traversal, invalid whole images, staging,
+limits, preflight and actual child exit7 are exercised. CPU93.25/90.75C<98C;
+GPU masked. Collection and exact saved-review replay are prepared; no .157
+HC stage, admission or freeze. R455 remains the sole live comparison; freeze
+only after its complete closure/replay/external checks and fresh live gates.
+No HC GPU correctness/speed/model claim, default/MTP change or future grant.
+[Method and pending gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-WINDOW-METHOD-R456.md).
+
 ## 2026-10-27 — R455 actual same-binary admission and first diagnostic gates
 
 Planfb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1
