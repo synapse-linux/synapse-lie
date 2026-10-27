@@ -22,9 +22,12 @@
     "docs/development/validation/qwen-sustained-ar-assessment-2026-10-27.json"
   ],
   "normal_delivery_build": "build/hc-fixed-surface-normal-r467",
-  "normal_delivery_qualification_pending": true,
-  "actual_normal_model_launch_verified": false,
+  "normal_delivery_qualification_pending": false,
+  "actual_normal_model_launch_verified": true,
   "additional_weight_quantization": false,
   "additional_activation_narrowing": false,
-  "original_F32_fidelity_and_task_quality_open": true
+  "original_F32_fidelity_and_task_quality_open": true,
+  "normal_delivery_qualification": "docs/development/validation/qwen-hc-fixed-surface-normal8k-2026-10-27.json",
+  "normal_delivery_measured_through": 8192,
+  "full_256K_HC_assessment": "R463 exact numerical body; not a fresh normal R467256Kmeasurement"
 }

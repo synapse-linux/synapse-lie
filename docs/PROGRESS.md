@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R468 normal HC delivery qualified and selected
+
+All8cases/26frontiers/24full128-ID vectors/148hashes, exact saved-review replay
+and two external retirement scans pass. Fresh R420-versus-normal-R467 canonical
+PP2048/chunk2048/TG128 C1AR noMTP through8K: equal-token PP1598.120754to
+1599.444029(+0.082802%); all4cell means positive, pairs-0.029889/+0.195606%.
+AR27.761276to27.749322(-0.043061%), pairs+0.099503/-0.185165%; contrary samples
+stay published, with no non-inferiority or isolated AR cause claim.2Knormal
+1690.954PP/27.740AR,8K1560.796/27.754.8Kprofile HC-1.130531ms,other kernels
+-2.048804ms,gaps-1.506115ms,span-4.685450ms, exact signed closure.
+Select shared normal R467 prefill-only HC entry with existing C17 phase/shape
+gate and native fallback; retain R420/R406, R463 full256K small PP benefit and
+R466 sustained-AR assessment. Current R467 is measured through8K; long rates
+remain historical, not a new normal256Kcurve. Original precision/task quality,
+serving/concurrency/2300PP/37AR stay open; MTP paused. Driver0 in277.786s;
+collection/replay/publication/decision0. Remote CPU/GPU87.75/76C. Strong
+4f89ed953a792ef2e9ee5b4e09e9368a44011a6003bd235472931be6848cedaa;
+release d5afa08c426c7f93c80b35b1ae039da4a995db73ef43e9edc0b60808fd6f8f40
+at18:09:12.819497UTC. Waived locks unoperated; no ports configured/checked.
+No owned GPU process/collection/future grant remains; no merge or deployment.
+The initial publication-source pin lookup failure is retained/corrected using
+the qualified R463 publication manifest; no frozen reviewer or workload change.
+[All rates/samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md).
+[Delivery decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468-DECISION.md).
+
 ## 2026-10-27 — R468 short normal-delivery method prepared, no admission
 
 R420 versus normal R467 canonical2K/4K/6K/8K C1AR PP2048/TG128 scope:

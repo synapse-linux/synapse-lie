@@ -1223,11 +1223,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       166CPUrefusals/19fresh-state refusals/full14-file archive roundtrip pass,
      24owner functions unchanged. Actual model/closure/decision remain.
       [Method](validation/qwen-hc-fixed-surface-normal8k-method-2026-10-27.json).
-    - [ ] Build/qualify prefill-only normal HC delivery with existing C17
-      shape/phase guards and native fallback before replacing R420. Preserve
-      R463's contrary AR samples; do not repeat an unchanged full256Kcurve
-      merely to explain one spike. Larger AR work prioritizes measured fixed
-      Q8/HC operand and weight delivery; original precision/targets stay open.
+    - [x] Build/qualify prefill-only normal HC delivery: R468 completes8cases,
+      26frontiers/24full vectors/148hashes/exact replay/two external scans.
+      Normal R467 selected with existing C17 shape/phase guards/native fallback;
+      R420/R406 retained.2K..8K PP+0.082802%,all4means positive; AR-0.043061%
+      and opposite pair signs remain published, not declared non-inferior.
+      Preserve R463's contrary AR samples and full256K PP benefit/R466 guard;
+      no fresh normal-R467256Kcurve claimed. No unchanged fullcurve rerun merely
+      for one old spike. Larger AR work still prioritizes measured fixed Q8/HC
+      operand and weight delivery; original precision/targets remain open.
+      [Delivery](validation/qwen-hc-fixed-surface-normal-delivery-2026-10-27.json).
   - [x] P05 CPU logical-price intake for current HC/Q8 families: original
     stored formats/shapes and actual calls resolve HC down/up as F16, distinct
     from Q8 SSM/attention stacks. Retained R396 qualification remains failed;

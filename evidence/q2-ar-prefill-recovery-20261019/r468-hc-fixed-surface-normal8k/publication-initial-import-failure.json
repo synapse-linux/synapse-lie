@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "stage": "publication-import",
+  "exception": "KeyError: R421 publisher is a post-window analysis source, absent from its own frozen scope_source_sha256",
+  "source_sha256": "7c58cdd835e435323f1f194866f0ce4c901247a5a7f5f66f28c9d59acdf4fc03",
+  "workload_modified": false,
+  "saved_model_artifacts_modified": false
+}

@@ -49,19 +49,24 @@ The pre-existing HcProjection max_half_cols size_t-to-uint32_t narrowing warning
 is identical to the old native/R461 source and compiler log. It is recorded
 for a separate typed-boundary review; a cast is not added to conceal it.
 
-## Remaining end-of-delivery qualification
+## End-of-delivery qualification (completed later by R468)
 
 - [x] Normal shared source, unchanged numerical body and36complete images.
 - [x] Actual three-front-end host links, no fixed-entry runtime switch.
 - [x] Five focused CTest,60selector cases/sanitizers, real CMake selection matrix.
-- [ ] Fresh bounded original-model canonical C1 AR PP2048/chunk2048/TG128
+- [x] Fresh bounded original-model canonical C1 AR PP2048/chunk2048/TG128
   comparison at2K/4K/6K/8K, process warmups/ABBA, plus separate launch traces.
-- [ ] Full collection/hash/review/exact replay/strong closure/release/external
+- [x] Full collection/hash/review/exact replay/strong closure/release/external
   scans before changing the selected normal reference.
 
 The current selected R420 binaries are preserved byte-for-byte. No model
 inference, new throughput result, GPU admission, service deployment, MTP
 resumption or original-F32/task-quality acceptance follows from this build.
-R466 remains the latest verified release; no owned GPU job or future grant.
+Those are the original R467 CPU-build checkpoint limits. The subsequent
+[R468 actual delivery](HC-FIXED-SURFACE-NORMAL8K-R468.md) closes the two model
+checks with148hashes/exact replay/external verification. Its separate
+[decision](HC-FIXED-SURFACE-NORMAL8K-R468-DECISION.md) selects this build and
+retains every contrary AR sample; no fresh normal256Kcurve, task quality,
+HTTP/concurrency qualification, service deployment or future grant is inferred.
 
 [Machine receipt](../../../../../development/validation/qwen-hc-fixed-surface-normal-build-2026-10-27.json).

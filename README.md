@@ -2,29 +2,30 @@
 # Synapse LIE
 
 Current Qwen Halo qualification selects the shared normal build
-`build/q2-indexer-query-reuse4-model-r420`. Its [R421 full comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K.md)
-widens indexer query reuse from two to four inside the existing ordinary
-8K..256K guard. Native HC, accepted early IQ2/native-late policy, F32
-expressions and native rank/mark/masks stay qualified. PP2048/chunk2048/
-TG128/C1 AR measures 1693.491 PP/27.749 AR at 2K, 1374.380/26.625 at 128K
-and 1276.943/25.433 at 256K. Whole-curve PP gains 0.564%; the selected range
-gains 0.571% with both aggregate pairs favorable. All 125 selected cells have
-positive mean PP; 121 favor the candidate in both pairs. All 774 frontiers,
-768 full output vectors, 216 hashes, exact frozen CPU replay and two external
-scans pass. The contrary 256K whole-profile span and all slower samples stay
-visible. Early PP and AR use unchanged paths and remain guards.
-The [delivery decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K-DECISION.md)
-retains R406 as the previous reference. Original precision/task quality,
-serving/concurrency and 2300 PP/37 AR remain open. MTP remains paused.
-The shared bench/server code is qualified; no service deployment is implied.
+`build/hc-fixed-surface-normal-r467`, retaining R420/R406 as previous references.
+The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)
+completes canonical C1 AR/noMTP PP2048/chunk2048/TG128 through8K:
+1690.954 PP/27.740 AR at2K and1560.796/27.754 at8K. Equal-token PP improves
+0.082802%; all four cell means are positive, with opposing aggregate pair
+signs. The unchanged-decode guard moves-0.043061%, also with opposing pairs;
+it is retained rather than claimed as zero regression or proven non-inferiority.
+All26frontiers/24full128-ID vectors,148hashes, exact saved-review replay and
+two external scans pass. Actual automatic fixed-HC calls, complete selected
+images and unchanged other dispatch geometry pass. No new precision reduction.
 
-The [R467 normal HC delivery build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL-R467.md)
-now reuses all36qualified numerical images and the same C17 core, changing
-only the shared executor's existing ordinary2048-row enqueue.5focused
-CTest/sanitizers,60compiled selector cases and actual CMake target/format
-fallbacks pass. No new fixed-entry runtime switch is exposed. The final
-canonical2K..8K PP2048/TG128 original-model check remains before replacing
-R420; no new throughput or deployment is claimed by this CPU build.
+The [R467 shared build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL-R467.md)
+reuses all36qualified numerical images and the C17 core, changing only the
+existing ordinary2048-row HC enqueue.5CTest/sanitizers,60compiled selector
+cases and actual CMake target/format fallbacks pass; no new user switch.
+The [delivery decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468-DECISION.md)
+retains the R463 same-binary full256K PP benefit and R466 sustained-AR evidence.
+The normal R467 build is freshly measured through8K only. Long-context rates
+remain historical [R420/R421 measurements](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE4-MODEL256K.md):
+1374.380 PP/26.625 AR at128K and1276.943/25.433 at256K. They are not relabelled
+as a new R467 full curve. Four-query indexer/native mark and accepted early
+IQ2/native-late policies remain unchanged. Original precision/task quality,
+serving/concurrency and2300PP/37AR remain open; MTP remains paused.
+The shared bench/server composition is qualified; no deployment is implied.
 Earlier checkpoint paragraphs below retain their original historical scope.
 
 The [R447 fixed Q2 caller-surface comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-R447.md)
