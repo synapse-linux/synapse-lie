@@ -12,13 +12,25 @@
 #include <cstring>
 #include <stdexcept>
 #include <vector>
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
-#include "hc-q8-register-even-chain.h"
+#if (defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) || \
+    (defined(LIE_HC_VIEW_PARALLEL_QUALIFICATION) && LIE_HC_VIEW_PARALLEL_QUALIFICATION)
+#define LIE_HC_NATIVE_VIEW_BOTH_ARMS 1
+#else
+#define LIE_HC_NATIVE_VIEW_BOTH_ARMS 0
+#endif
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
 #include "hc-q8-register-even-graph.h"
-#include "hc-q8-register-even-symbols.h"
 #include "capture-loaded-hip-code.hpp"
 #include <cstdlib>
+#if defined(LIE_HC_VIEW_PARALLEL_QUALIFICATION) && LIE_HC_VIEW_PARALLEL_QUALIFICATION
+#include "hc-view-parallel-chain.h"
+#include "hc-view-parallel-symbols.h"
+#define lie_qualify_hc_q8_norm_view lie_qualify_hc_view_parallel_chain
+#else
+#include "hc-q8-register-even-chain.h"
+#include "hc-q8-register-even-symbols.h"
 #define lie_qualify_hc_q8_norm_view lie_qualify_hc_q8_register_even_chain
+#endif
 #endif
 namespace {
 constexpr size_t G=16,H=2560,D=10240,K=320;
@@ -26,12 +38,12 @@ using Bytes=std::vector<unsigned char>;
 // The model reuses the normalized half arena for mixed half after down. Check
 // that entire GPU allocation once, including both the rewritten prefix and the
 // untouched normalized tail; do not fabricate a second slice's guard bytes.
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
-constexpr bool kRegisterEven=true;
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
+constexpr bool kNativeViewBothArms=true;
 constexpr std::array<unsigned,8> published={LIE_HQV_RES,LIE_HQV_NORM_HALF,
     LIE_HQV_NEXT,LIE_HQV_LOW,LIE_HQV_LOW_HALF,LIE_HQV_MIX,LIE_HQV_Q8,LIE_HQV_SCALES};
 #else
-constexpr bool kRegisterEven=false;
+constexpr bool kNativeViewBothArms=false;
 constexpr std::array<unsigned,7> published={LIE_HQV_RES,LIE_HQV_NORM_HALF,
     LIE_HQV_NEXT,LIE_HQV_LOW,LIE_HQV_LOW_HALF,LIE_HQV_MIX,LIE_HQV_Q8};
 #endif
@@ -39,14 +51,14 @@ constexpr size_t kArrayPairs=published.size()+1;
 void record(unsigned serial,unsigned n,const char* kind,unsigned pattern=0,unsigned replay=0) {
     std::printf("{\"record\":%u,\"rows\":%u,\"kind\":\"%s\",\"full_array_pairs\":%zu,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true,\"shared_half_arena\":true",
         serial,n,kind,kArrayPairs);
-    if(pattern)std::printf(",\"pattern\":%u,\"replay\":%u,\"nodes\":6,\"bound_functions\":%u",pattern,replay,kRegisterEven?4u:5u);
-    if constexpr(kRegisterEven) {
+    if(pattern)std::printf(",\"pattern\":%u,\"replay\":%u,\"nodes\":6,\"bound_functions\":%u",pattern,replay,kNativeViewBothArms?4u:5u);
+    if constexpr(kNativeViewBothArms) {
         std::fputs(",\"GPU_full_array_pairs\":8,\"CPU_normalized_reconstruction_pairs\":1",stdout);
         if(pattern)std::fputs(",\"argument_bindings\":true,\"dependency_edges\":5",stdout);
     }
     std::puts("}");std::fflush(stdout);
 }
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
 void node_record(unsigned pattern,unsigned node,unsigned stage,const char*name,
                  const hipKernelNodeParams& p) {
     static_assert(sizeof(void*)==8&&sizeof(size_t)==8);
@@ -167,7 +179,7 @@ struct Fixture {
         d.put(allocation[arm][LIE_HQV_INJECT],input[LIE_HQV_INJECT]);
     }
     void launch(unsigned arm) {require(lie_qualify_hc_q8_norm_view(&binding[arm],arm!=0,d.stream),"HC chain enqueue failed");}
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
     Bytes normalized(unsigned arm,const Bytes& residual,const Bytes& scales) {
         require(d.get(allocation[arm][LIE_HQV_NORMAL],input[LIE_HQV_NORMAL].size())==
             input[LIE_HQV_NORMAL],"Omitted F32 output was written");
@@ -185,7 +197,7 @@ struct Fixture {
 #endif
     std::vector<Bytes> compare(gzFile archive,unsigned record,bool retain) {
         std::vector<Bytes> values;
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
         const Bytes native_res=d.get(allocation[0][LIE_HQV_RES],input[LIE_HQV_RES].size());
         const Bytes native_scales=d.get(allocation[0][LIE_HQV_SCALES],input[LIE_HQV_SCALES].size());
         const Bytes residual=d.get(allocation[1][LIE_HQV_RES],input[LIE_HQV_RES].size());
@@ -233,7 +245,7 @@ struct Fixture {
         if(retain) {
             pair(archive,record,n,LIE_HQV_NORMAL,material,reconstructed,4);
             // Retain the actual factors for independent saved-data F32 checks.
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
             const uint64_t proof[]={record,input[LIE_HQV_GAMMA].size(),scales.size(),
                 input[LIE_HQV_NEXT_W].size(),size_t(n)*D};
 #else
@@ -241,7 +253,7 @@ struct Fixture {
 #endif
             write(archive,proof,sizeof(proof));write(archive,input[LIE_HQV_GAMMA].data(),input[LIE_HQV_GAMMA].size());
             write(archive,scales.data(),scales.size());
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
             write(archive,input[LIE_HQV_NEXT_W].data(),input[LIE_HQV_NEXT_W].size());
 #endif
         }
@@ -254,7 +266,9 @@ struct Fixture {
 }
 int main(int argc,char** argv) {
     if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if defined(LIE_HC_VIEW_PARALLEL_QUALIFICATION) && LIE_HC_VIEW_PARALLEL_QUALIFICATION
+        std::puts("{\"operator\":\"hc-view-parallel\",\"target\":\"gfx1151\",\"model_inference\":false,\"native_view_both_arms\":true,\"mixer_only_delta\":true,\"selected_register_even_producer\":true,\"inject_inplace\":true,\"shared_half_arena\":true,\"full_chain_timing\":true,\"conditioning_calls\":8,\"timed_calls\":32}");return 0;
+#elif LIE_HC_NATIVE_VIEW_BOTH_ARMS
         std::puts("{\"operator\":\"hc-q8-register-even\",\"target\":\"gfx1151\",\"model_inference\":false,\"native_view_both_arms\":true,\"producer_only_delta\":true,\"inject_inplace\":true,\"shared_half_arena\":true,\"full_chain_timing\":true}");return 0;
 #else
         std::puts("{\"operator\":\"hc-q8-norm-view\",\"target\":\"gfx1151\",\"model_inference\":false,\"candidate_elides_F32_materialization\":true,\"F16_down_input_retained\":true,\"inject_inplace\":true,\"shared_half_arena\":true}");return 0;
@@ -266,7 +280,12 @@ int main(int argc,char** argv) {
         hipDeviceProp_t prop{};hip(hipGetDeviceProperties(&prop,0));
         require(!std::strncmp(prop.gcnArchName,"gfx1151",7)&&prop.warpSize==32,"GPU target mismatch");
         archive=gzopen(argv[2],"wb1x");require(archive,"Archive exists or unavailable");
-        const char *magic=kRegisterEven?"LIEHQE01":"LIEHQV02";write(archive,magic,8);
+#if defined(LIE_HC_VIEW_PARALLEL_QUALIFICATION) && LIE_HC_VIEW_PARALLEL_QUALIFICATION
+        const char *magic="LIEHVP01";
+#else
+        const char *magic=kNativeViewBothArms?"LIEHQE01":"LIEHQV02";
+#endif
+        write(archive,magic,8);
         unsigned record=0,graphs=0;
         for(unsigned n:{96u,97u,127u,128u,257u,1024u,2047u,2048u,2049u}) {
             Fixture f(n,0);
@@ -280,8 +299,16 @@ int main(int argc,char** argv) {
                 for(unsigned trial=0;trial<8;++trial) {
                     float elapsed[2]{};
                     for(unsigned index=0;index<2;++index) {
-                        unsigned arm=(trial+index)&1;f.reset(arm);hip(hipEventRecord(f.d.begin,f.d.stream));
-                        for(unsigned rep=0;rep<4;++rep)f.launch(arm);
+                        unsigned arm=(trial+index)&1;f.reset(arm);
+#if defined(LIE_HC_VIEW_PARALLEL_QUALIFICATION) && LIE_HC_VIEW_PARALLEL_QUALIFICATION
+                        constexpr unsigned calls=32;
+                        for(unsigned rep=0;rep<8;++rep)f.launch(arm);
+                        hip(hipStreamSynchronize(f.d.stream));
+#else
+                        constexpr unsigned calls=4;
+#endif
+                        hip(hipEventRecord(f.d.begin,f.d.stream));
+                        for(unsigned rep=0;rep<calls;++rep)f.launch(arm);
                         hip(hipEventRecord(f.d.end,f.d.stream));hip(hipEventSynchronize(f.d.end));
                         hip(hipEventElapsedTime(&elapsed[arm],f.d.begin,f.d.end));
                     }
@@ -290,7 +317,12 @@ int main(int argc,char** argv) {
                         ::record(record++,2048,"timing-reference");
                     } else require(values==reference,"Timed full arrays differ from retained reference");
                     require(std::isfinite(elapsed[0])&&std::isfinite(elapsed[1])&&elapsed[0]>0&&elapsed[1]>0,"Invalid complete-chain time");
-                    std::printf("{\"timing_trial\":%u,\"warmup\":%s,\"first\":%u,\"calls\":4,\"parent_ms\":%.9g,\"candidate_ms\":%.9g,\"full_array_pairs\":%zu,\"matches_retained_reference\":true}\n",trial,trial<2?"true":"false",trial&1,double(elapsed[0]),double(elapsed[1]),kArrayPairs);std::fflush(stdout);
+#if defined(LIE_HC_VIEW_PARALLEL_QUALIFICATION) && LIE_HC_VIEW_PARALLEL_QUALIFICATION
+                    std::printf("{\"timing_trial\":%u,\"warmup\":%s,\"first\":%u,\"calls\":32,\"conditioning_calls\":8,\"parent_ms\":%.9g,\"candidate_ms\":%.9g,\"full_array_pairs\":%zu,\"matches_retained_reference\":true}\n",trial,trial<2?"true":"false",trial&1,double(elapsed[0]),double(elapsed[1]),kArrayPairs);
+#else
+                    std::printf("{\"timing_trial\":%u,\"warmup\":%s,\"first\":%u,\"calls\":4,\"parent_ms\":%.9g,\"candidate_ms\":%.9g,\"full_array_pairs\":%zu,\"matches_retained_reference\":true}\n",trial,trial<2?"true":"false",trial&1,double(elapsed[0]),double(elapsed[1]),kArrayPairs);
+#endif
+                    std::fflush(stdout);
                 }
             }
             f.d.close();
@@ -301,10 +333,15 @@ int main(int argc,char** argv) {
             size_t nodes=0;hip(hipGraphGetNodes(f.d.graph,nullptr,&nodes));require(nodes==6,"Complete chain graph bindings");
             std::vector<hipGraphNode_t> graph_nodes(nodes);hip(hipGraphGetNodes(f.d.graph,graph_nodes.data(),&nodes));
             unsigned seen[2][3]{};
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
             unsigned node_ids[6]{};size_t node_index=0;
+#if defined(LIE_HC_VIEW_PARALLEL_QUALIFICATION) && LIE_HC_VIEW_PARALLEL_QUALIFICATION
+            const char *expected_names[2][3]={{LIE_HVP_PRODUCER_SYMBOL,LIE_HVP_DOWN_SYMBOL,LIE_HVP_NATIVE_SYMBOL},
+                {LIE_HVP_PRODUCER_SYMBOL,LIE_HVP_DOWN_SYMBOL,LIE_HVP_CANDIDATE_SYMBOL}};
+#else
             const char *expected_names[2][3]={{LIE_HQRE_NATIVE_SYMBOL,LIE_HQRE_DOWN_SYMBOL,LIE_HQRE_MIX_SYMBOL},
                 {LIE_HQRE_CANDIDATE_SYMBOL,LIE_HQRE_DOWN_SYMBOL,LIE_HQRE_MIX_SYMBOL}};
+#endif
             std::printf("{\"graph_bindings\":%u,\"rows\":128,\"arms\":[",pattern);
             for(unsigned arm=0;arm<2;++arm) {
                 std::printf("%s[",arm?",":"");
@@ -321,7 +358,7 @@ int main(int argc,char** argv) {
                 hipKernelNodeParams params{};hip(hipGraphKernelNodeGetParams(node,&params));
                 bool matched=false;
                 for(unsigned arm=0;arm<2&&!matched;++arm)for(unsigned stage=0;stage<3;++stage) {
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
                     const char *name=hipKernelNameRefByPtr(params.func,f.d.stream);
                     require(name,"Captured HC function name unavailable");
                     const uint32_t grid[]={params.gridDim.x,params.gridDim.y,params.gridDim.z};
@@ -344,12 +381,12 @@ int main(int argc,char** argv) {
 #endif
                 }
                 require(matched,"Graph selected the wrong producer/down/mixer function");
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
                 ++node_index;
 #endif
             }
             for(const auto& arm:seen)for(auto count:arm)require(count==1,"Missing graph function");
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
             size_t edge_count=0;hip(hipGraphGetEdges(f.d.graph,nullptr,nullptr,&edge_count));
             require(edge_count==5,"Complete chain graph edge count differs");
             std::vector<hipGraphNode_t>from(edge_count),to(edge_count);
@@ -382,11 +419,12 @@ int main(int argc,char** argv) {
             f.d.close();
         }
         require(gzclose(archive)==Z_OK,"Archive close");archive=nullptr;
-#if defined(LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION) && LIE_HC_Q8_REGISTER_EVEN_QUALIFICATION
+#if LIE_HC_NATIVE_VIEW_BOTH_ARMS
         const char*images=std::getenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
         require(images&&*images,"Expected HC producer/mixer/down images missing");
-        // Generic retained role filenames map to producer(native+candidate),
-        // unchanged mixer and unchanged down; all three complete images bind.
+        // Generic retained role filenames map to producer, mixer and down.
+        // Exactly one of producer/mixer varies in the selected private mode;
+        // all three complete images bind, including unchanged consumers.
         lie::qualify::capture_loaded_images(std::filesystem::path(images),true);
 #endif
         std::printf("{\"complete\":true,\"records\":%u,\"graph_replays\":%u,\"array_pairs\":%zu,\"timed_full_array_pairs\":%zu,\"retired\":true,\"archive_closed\":true,\"model_inference\":false}\n",record,graphs,record*kArrayPairs,8*kArrayPairs);return 0;

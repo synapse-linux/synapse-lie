@@ -1,4 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R436 exact current HC chain qualifier and scope ready
+
+The compiled fixture links the R435 combined mixer object with selected R420
+producer/down/activation/Q8 objects, without rebuilding numerical kernels.
+Three complete image roles and the reached functions pass static linkage;
+both arms use the same register-even producer/down, with distinct mixers.
+135full logical arrays,960FP64 producer summaries, actual six-node graph
+bindings/186arguments/five edges per graph, full loaded images and eight
+balanced timing pairs are mandatory. Each timing arm has eight equal untimed
+conditioning chains and32timed eager chains. All warm/slow samples remain.
+
+Two reader CTests pass;323new refusal controls and107legacy controls preserve
+the old producer-only contract. The keeper retains18ownership/live helpers
+and main flow;57scope/frame/archive/preflight refusals and child exit7 pass.
+Sixteen fresh-state refusals pass. CPU-only build/checks exit0, peak89.25C,
+GPU masked. Fresh read-only R434 closure/registry/KFD/boot/model-stat/resource
+checks pass; planfc12893c... freezes eight staged files,900sfixture/600sreview/
+1800swhole,CPU100C,leases=[] under standing owner waiver. No GPU admission yet.
+Actual full arrays/graphs/images/timing, hash/replay/strong/release/external
+verification remain. R420/R421 rates and MTP pause stay unchanged.
+[Frozen method and exact remaining acceptance](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-R436-PLAN.md).
+
 ## 2026-10-27 — R435 current HC normalized-view publication implemented privately
 
 Current selected-artifact R432 attribution prices48 normalized-view up/mix

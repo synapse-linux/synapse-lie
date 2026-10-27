@@ -1325,6 +1325,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         actual aliases, changed-input graph/argument/image proof and independent
         rejecting reader. Measure steady balanced complete-chain latency with
         equal per-arm conditioning, preserving all warm/slow/order observations.
+        - [x] R436 compiles the exact three-image chain; same selected producer/
+          down and distinct native/private mixers.323reader refusals,107legacy,
+          57scope and16fresh-state controls pass, preserving18owned helpers and
+          actual child exit7. Full135array/960FP64/186argument scope and balanced
+          eight-pair/32call timing are frozen against verified R434. No GPU
+          admission or throughput claim at this checkpoint.
+          [Frozen scope](validation/qwen-hc-view-parallel-component-plan-2026-10-27.json).
       - [ ] If beneficial, connect the current shared model caller and qualify
         PP2048/TG128 corpus-walk/AR guards before automatic normal delivery.
       Original R204/R207 scope remains retained; broader P05 stays open.

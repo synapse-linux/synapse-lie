@@ -23,8 +23,9 @@ def shape(n, slot):
     return (n * 4, 4) if slot == 7 else base.shape(n, slot)
 
 
-def graph_contract(logs, symbols):
-    if set(symbols) != {'native', 'candidate', 'down', 'mix'}:
+def graph_contract(logs, symbols, mixer_only=False):
+    roles = {'native', 'candidate', 'down', 'producer' if mixer_only else 'mix'}
+    if set(symbols) != roles:
         raise ValueError('Missing frozen graph symbols')
     if len(set(symbols.values())) != 4 or any(
             not v.startswith('_Z') for v in symbols.values()):
@@ -71,7 +72,9 @@ def graph_contract(logs, symbols):
             p = lambda slot: struct.pack('<Q', spans[slot][0]).hex()
             u = lambda v: struct.pack('<I', v).hex()
             f = lambda v: struct.pack('<f', v).hex()
-            names = [symbols['candidate' if arm else 'native'], symbols['down'], symbols['mix']]
+            names = ([symbols['producer'], symbols['down'], symbols['candidate' if arm else 'native']]
+                     if mixer_only else
+                     [symbols['candidate' if arm else 'native'], symbols['down'], symbols['mix']])
             args = [[p(0), p(1), p(2), u(3), p(3), p(5), p(6), u(H), f(1e-6), p(4), p(8), p(7)],
                     [p(9), p(6), p(11), u(320), u(D), u(n), u(D), u(D), p(12), f(.25)],
                     [p(10), p(12), p(13), struct.pack('<Q', n).hex(), p(0), p(14), p(15), p(3), p(7)]]
@@ -88,7 +91,7 @@ def graph_contract(logs, symbols):
             'in_place_injection': True}
 
 
-def transcript(logs):
+def transcript(logs, steady=False):
     records = [x for x in logs if 'record' in x]
     if len(records) != 15 or len(logs) != 60:
         raise ValueError('Incomplete complete-chain transcript')
@@ -111,16 +114,21 @@ def transcript(logs):
     timings = [x for x in logs if 'timing_trial' in x]
     if len(timings) != 8:
         raise ValueError('Missing timing pairs')
+    fields = {'timing_trial', 'warmup', 'first', 'calls', 'parent_ms',
+              'candidate_ms', 'full_array_pairs', 'matches_retained_reference'}
+    if steady:
+        fields.add('conditioning_calls')
+    calls = 32 if steady else 4
     for i, t in enumerate(timings):
-        if (set(t) != {'timing_trial', 'warmup', 'first', 'calls', 'parent_ms',
-                'candidate_ms', 'full_array_pairs', 'matches_retained_reference'} or
+        if (set(t) != fields or
                 t['timing_trial'] != i or type(t['warmup']) is not bool or
-                t['warmup'] != (i < 2) or t['first'] != i % 2 or t['calls'] != 4 or
+                t['warmup'] != (i < 2) or t['first'] != i % 2 or t['calls'] != calls or
+                (steady and t['conditioning_calls'] != 8) or
                 t['full_array_pairs'] != 9 or t['matches_retained_reference'] is not True or
                 any(not math.isfinite(t[k]) or t[k] <= 0 for k in ('parent_ms', 'candidate_ms'))):
             raise ValueError('Unmatched complete-chain timing')
-    a = sum(t['parent_ms'] for t in timings[2:]) / 24
-    b = sum(t['candidate_ms'] for t in timings[2:]) / 24
+    a = sum(t['parent_ms'] for t in timings[2:]) / (6*calls)
+    b = sum(t['candidate_ms'] for t in timings[2:]) / (6*calls)
     return dict(pairs=timings, parent_ms=a, candidate_ms=b,
         latency_delta_pct=100*(b/a-1), speed_delta_pct=100*(a/b-1),
         improving_pairs=sum(t['candidate_ms'] < t['parent_ms'] for t in timings[2:]))
@@ -166,17 +174,21 @@ def fp64(residual, normalized, scales, next_w, injection, n):
     return summaries
 
 
-def check(root, wanted):
+def check(root, wanted, mixer_only=False):
     if sys.byteorder != 'little':
         raise ValueError('Explicit little-endian host required')
     root = Path(root)
     if hashlib.sha256((root/'plan.json').read_bytes()).hexdigest() != wanted:
         raise ValueError('Frozen plan mismatch')
     plan = json.loads((root/'plan.json').read_text())
-    if plan['schema'] != 'synapse-lie.hc-q8-register-even-component.v1' or plan['cases'] != ['fixture']:
+    schema = ('synapse-lie.hc-view-parallel-component.v1' if mixer_only else
+              'synapse-lie.hc-q8-register-even-component.v1')
+    if plan['schema'] != schema or plan['cases'] != ['fixture']:
         raise ValueError('Wrong complete-chain scope')
-    logs = [json.loads(l) for l in (root/'fixture.jsonl').read_text().splitlines()]
-    timing, graphs = transcript(logs), graph_contract(logs, plan['graph_symbols'])
+    transcript_path = root/('fixture.stdout.jsonl' if mixer_only else 'fixture.jsonl')
+    logs = [json.loads(l) for l in transcript_path.read_text().splitlines()]
+    timing, graphs = transcript(logs, steady=mixer_only), graph_contract(
+        logs, plan['graph_symbols'], mixer_only=mixer_only)
     if json.loads((root/'fixture-exit.json').read_text())['actual_exit_code'] != 0:
         raise ValueError('Fixture failed')
     images = json.loads((root/'loaded-codeobjects.json').read_text())
@@ -193,7 +205,7 @@ def check(root, wanted):
             raise ValueError('Actual loaded complete numerical image differs')
     hashes, witnesses, proofs, total_bytes = [], [], 0, 0
     with gzip.open(root/'arrays.bin.gz', 'rb') as stream:
-        if base.read(stream, 8) != b'LIEHQE01':
+        if base.read(stream, 8) != (b'LIEHVP01' if mixer_only else b'LIEHQE01'):
             raise ValueError('Wrong register-delivery archive schema')
         for serial, n in enumerate(ROWS):
             retained = {}
@@ -230,7 +242,9 @@ def check(root, wanted):
         array_sha256=hashes, independent_F32_samples=proofs,
         FP64_summaries=sum(len(w['values']) for w in witnesses), FP64_witnesses=witnesses,
         captured_graphs=graphs, timing=timing, both_F32_materializations_elided=True,
-        complete_loaded_images=['producer_native_and_private', 'unchanged_mixer', 'unchanged_down'],
+        complete_loaded_images=(['unchanged_selected_producer', 'native_and_private_mixer', 'unchanged_down']
+                               if mixer_only else
+                               ['producer_native_and_private', 'unchanged_mixer', 'unchanged_down']),
         model_selected=False, quality_assessed=False, model_throughput_claim=False)
 
 

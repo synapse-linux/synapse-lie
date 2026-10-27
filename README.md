@@ -27,6 +27,10 @@ the added function has28to20 static barriers,256to252VGPR, larger24576to33280LDS
 and zero spills. Actual GPU arrays/graphs/images, balanced complete-chain timing
 and shared model delivery remain pending. No new PP/AR, quantization, normal
 default, GPU admission or MTP change is claimed.
+Its [R436 complete-chain qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-R436-PLAN.md)
+now compiles with three exact images;323reader/57scope/16fresh-state refusal
+controls and unchanged ownership helpers pass. One bounded synthetic scope is
+frozen against verified R434, without actual GPU qualification at this checkpoint.
 
 The private [R427 mask observer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-MASK-OBSERVER-PREPARATION.md)
 is implemented and CPU/static qualified: C17 ownership, ordered read-only

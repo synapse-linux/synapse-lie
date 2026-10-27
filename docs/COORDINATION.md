@@ -1,3 +1,19 @@
+## 2026-10-27 — R436 current HC component scope frozen, not admitted
+
+`lie-hc-view-parallel-20261027-r436`, plan
+`fc12893c29597e62b55f5e53a038c4d5abe5c3e7bc11d62aadfb11bbf4f2abec`,
+contains one saved synthetic complete producer/down/mix fixture, one masked
+build-info and independent CPU review. Only the current-view mixer changes;
+no model inference, build/install/tuning, payload hash/conversion or cleanup.
+Eight staged files/three exact images;900sfixture,600sreview,1800swhole,CPU100C.
+Fresh read-only R434 strong/release/registry/KFD/boot/model-stat/RAM/storage
+checks pass at freeze and repeat before stage/admission.18owned helpers and
+main flow remain;57scope and16fresh-state refusals plus child exit7 pass.
+Actual numerical GPU, collection/replay/strong/release and two external scans
+remain mandatory. Leases=[]/owner-waived-five-fds; no waived-lock claim,
+current GPU job, reservation or future grant. Normal R420 stays selected.
+[Frozen scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-R436-PLAN.md).
+
 ## 2026-10-27 — R435 local HC view preparation, no GPU admission
 
 Only GPU-masked local source/CPU/ISA work runs. The private current-view
