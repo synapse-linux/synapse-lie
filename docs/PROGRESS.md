@@ -1,4 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R450 full Q2 fixed-surface model comparison closed
+
+All774frontiers/768full unprofiled outputs, six actual-module/geometry profiles,
+four full ABBA walks,216hashes, exact saved-review CPU replay and external scans
+pass. Whole-curve PP1378.437to1385.175(+0.488861%),paired+0.667636/+0.310151%;
+123/128cell means improve. AR26.5870to26.5494(-0.141690%),all128means negative,
+117both-pair slower; total core-job elapsed-0.003327%,nearly unchanged. Preserve
+the PP benefit and all contrary samples/profile ledgers; normal R420 stays
+selected pending an AR-cause test with the same R449 binary OFF/ON. The hook
+never dispatches a Q2 matrix in AR and getenv is process-static; no speculative
+fix or claim of noise. Whole-case clocks cannot provide phase attribution.
+Released08:56:03.723649UTC;strongfaeb4dbd/release1a73b7a4,CPU/GPU97.75/84C,
+leases=[]/owner-waived, no waived lock operation/future grant. MTP remains paused;
+original-F32/task quality, normal delivery and2300PP/37AR stay open.
+[Full curve and samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450.md).
+[Guard/decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450-DECISION.md).
+
 ## 2026-10-27 — R454 complete HC fixed-surface qualifier built, CPU-only
 
 Link the exact selected native object and R453 private object; both complete

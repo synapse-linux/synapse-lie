@@ -37,6 +37,13 @@ retains all35original GPU images and adds one R447-exact private numerical
 module. Bench/server/captured are linked to the same model archive. Model
 runtime/performance qualification is pending; no normal default changes.
 
+The [R450 full model comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450.md)
+passes all774frontiers,768full unprofiled output vectors,216hashes and exact CPU
+replay. Whole-curve PP improves0.488861% with both pairs positive; the AR guard
+decreases0.141690% and total core-job elapsed is nearly unchanged. The benefit
+is retained for [same-binary diagnosis before delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450-DECISION.md).
+Normal R420 and paused MTP remain; the contrary long profile stays visible.
+
 The [R452/R453 HC caller-surface preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R453.md)
 reuses the original numerical body with four pointers and fixed caller scalars.
 CPU/sanitizer and exact parent-context ISA checks pass. The [R454 complete

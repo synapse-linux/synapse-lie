@@ -521,10 +521,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       other link inputs exact, one added private R447-exact function/module.
       Correct C17/HIP owners proven by link maps; masked preflights pass.
       [Build](validation/qwen-q2-fixed-surface-model-build-2026-10-27.json).
-    - [ ] Qualify the retained small positive through the shared C17 ordinary
-      2048-prefill model caller, exact module/dispatch and canonical corpus-walk/
-      native AR guards before default delivery. No post-hoc cutoff or new
-      algorithm/precision/transport change; broader P03 and2300PP/37AR stay open.
+    - [x] R450 complete shared C17 model comparison through256K:774frontiers,
+      768full output vectors, actual whole target modules/dispatch and matched
+      other prefill geometry.216hashes, exact frozen CPU replay and external
+      retirement pass. PP+0.488861% with both pairs positive;123/128positive
+      cell means. Retain the gain and contrary256K profile; no precision change.
+      [Full result](validation/qwen-q2-fixed-surface-model256k-2026-10-27.json).
+    - [ ] Resolve R450 AR guard before normal delivery:AR-0.141690%,all128cell
+      means negative/117both-pair slower; core-job elapsed nearly unchanged
+      (-0.003327%). No Q2 matrix in AR; hook is inside matrix admission and its
+      getenv is process-static. Cause unresolved. Compare same R449 binary
+      OFF/ON at unchanged corpus protocol; no speculative fix, small-gain veto
+      or fitted context cutoff. R420 stays selected; broader P03/2300PP/37AR open.
+      [Decision](validation/qwen-q2-fixed-surface-model256k-decision-2026-10-27.json).
   - [x] P03 cooperative palette publication R444: move exact original rounded
     four-half values from duplicated consumers to existing producer/eight-byte
     LDS slot. No new quantization/narrowing/global payload/allocation. Eight
