@@ -15,13 +15,19 @@ static int down_chain_contract(void) {
  lie_qwen_hc_down_chain_plan p,old;memset(&p,0xa5,sizeof p);old=p;
  CHECK(!lie_qwen_hc_down_chain_plan_make(NULL,&p));
  CHECK(!lie_qwen_hc_down_chain_plan_make(&b,NULL));
+ CHECK(!lie_qwen_hc_down_fixed_surface_plan_make(NULL,&p));
+ CHECK(!lie_qwen_hc_down_fixed_surface_plan_make(&b,NULL));
  CHECK(!memcmp(&p,&old,sizeof p));
  for(unsigned n=96;n<=8192;++n){b.rows=n;
   CHECK(lie_qwen_hc_down_chain_plan_make(&b,&p));
   CHECK(p.grid_x==5&&p.grid_y==(n+31)/32&&p.threads==256&&p.scale==0.25f);
+  p=old;
+  CHECK(lie_qwen_hc_down_fixed_surface_plan_make(&b,&p)==(n==2048));
+  if(n==2048)CHECK(p.grid_x==5&&p.grid_y==64&&p.threads==256&&p.scale==0.25f);
+  else CHECK(!memcmp(&p,&old,sizeof p));
  }
  b=good;
-#define REFUSE(field,value) do {b=good;b.field=(value);p=old;CHECK(!lie_qwen_hc_down_chain_plan_make(&b,&p));CHECK(!memcmp(&p,&old,sizeof p));}while(0)
+#define REFUSE(field,value) do {b=good;b.field=(value);p=old;CHECK(!lie_qwen_hc_down_chain_plan_make(&b,&p));CHECK(!memcmp(&p,&old,sizeof p));CHECK(!lie_qwen_hc_down_fixed_surface_plan_make(&b,&p));CHECK(!memcmp(&p,&old,sizeof p));}while(0)
  REFUSE(rows,0);REFUSE(rows,95);REFUSE(rows,8193);REFUSE(rows,UINT32_MAX);
  REFUSE(m,319);REFUSE(m,321);REFUSE(k,10208);REFUSE(streams,3);
  REFUSE(weights,NULL);REFUSE(input,NULL);REFUSE(activated,NULL);REFUSE(half,NULL);

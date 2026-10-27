@@ -1,4 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R461 actual shared HC model integration built
+
+One private HcMixPrepared enqueue edit reuses the existing C17 ordinary2048-row
+eligibility, staging, outputs, observer and failure contract. Bench/server/
+captured link the same archives; all three linked host call chains reach both
+native/private entries and C17 eligibility. All35native GPU images and the
+qualified private module are exact; no numerical GPU compile, format or math
+change. Normal/sanitized C17 tests,2CTest and six actual pinned-source refusal
+checks pass. No original-model GPU launch or PP/TG gain yet. R420 remains
+selected, MTP paused; proceed to one full256K original-model comparison.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL-R461.md).
+
 ## 2026-10-27 — R460 HC order calibration complete
 
 All56AA/AB pairs,18literal full arrays,672timed full-array fingerprints,

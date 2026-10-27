@@ -1132,10 +1132,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         with both first-order means lower. Retain for model integration;
         no hardware-cause, default or model throughput claim.
         [Result](validation/qwen-hc-order-calibration-result-2026-10-27.json).
-      - [ ] Integrate the retained qualified HC fixed entry in the shared
-        ordinary-prefill caller for the exact2048-row shape; preserve native
-        fallback and unchanged decode. Measure original256K PP2048/TG128
-        corpus-walk/AR guards before a selected-build/default change.
+      - [x] R461 shared HcMixPrepared entry built for bench/server/captured:
+        one existing enqueue edit, old C17 exact2048-row/session gate and
+        native fallback retained. All35native GPU images plus qualified
+        private module exact, no numerical GPU compile; actual linked host
+        call chains/2CTest/normal+sanitizers/six source-scope refusals pass.
+        No model GPU launch or throughput/default claim.
+        [Build](validation/qwen-hc-fixed-surface-model-preparation-2026-10-27.json).
+      - [ ] Qualify R461 on original full-model256K PP2048/TG128 C1 AR walks,
+        with same-binary OFF/ON, retained physical IDs/cache/warmup/ABBA policy,
+        actual loaded/launch/other-dispatch witnesses and ordinary-AR guards
+        before changing the selected build. Native fallback remains required.
   - [x] P05 R458 selected ordinary-AR logical-byte ledger: seven Q8/F16
     groups bind actual calls/grids and unique full ELF metadata to original
     tensor descriptors. Their diagnostic kernel-time shares are

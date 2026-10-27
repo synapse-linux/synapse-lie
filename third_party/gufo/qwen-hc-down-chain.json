@@ -174,5 +174,18 @@
     "MTP_optimization_paused": true,
     "MTP_performance_assessed": false,
     "scope": "gfx1151 originalF16 rawHC N2048/M320/K10240/fourstreams ordinary prefill only"
+  },
+  "fixed_caller_instance": {
+    "source": "kernels/hip/qwen_flash/hc_down_fixed_surface.hip",
+    "shared_body": "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+    "caller_recipe": "adapters/gufo-state/qwen-hc-down-fixed-surface-candidate-edits.json",
+    "arithmetic": "Same original F16 inputs, two F32 chains, scale/SiLU, F32 and RN-half outputs; only rows2048/M320/K10240/strides/scale bind to caller constants. No new quantization or precision reduction.",
+    "component_numeric_qualification": "docs/development/validation/qwen-hc-fixed-surface-result-2026-10-27.json",
+    "matched_order_calibration": "docs/development/validation/qwen-hc-order-calibration-result-2026-10-27.json",
+    "model_entry_build_option": "LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC",
+    "normal_default_enabled": false,
+    "original_model_launch_and_throughput_qualified": false,
+    "shared_C17_gate": "lie_qwen_hc_down_chain_eligible",
+    "scope": "Private shared HcMixPrepared enqueue; same immutable ordinary-prefill flag, original span validation/native fallback, no post-enqueue retry. Bench/server share the compiled model archive."
   }
 }

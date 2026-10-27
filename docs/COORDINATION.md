@@ -1,3 +1,14 @@
+## 2026-10-27 — R461 local shared model build only
+
+Actual bench/server/captured HC comparison binaries are built and CPU-verified,
+with qualified numerical objects reused and no numerical GPU compile. No R461
+frozen GPU plan, .157 stage/job/client/lease/waiter/reservation exists. R460
+remains the last verified strong/release; any original-model comparison needs
+fresh registry/boot/KFD/model-stat/storage/RAM/thermal checks and bounded own
+retirement/review/collection/release/external verification. Standing waived-lock
+policy remains; none operated. No default/MTP/precision change or future grant.
+[Build](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL-R461.md).
+
 ## 2026-10-27 — R460 fully closed, collected and exactly replayed
 
 Plan473c8c34, one synthetic HC2x2calibration, actual window exit0 in66.643s.

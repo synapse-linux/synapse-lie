@@ -77,6 +77,12 @@ qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed
 is built and CPU-checked; GPU numerics, operator benefit and model integration
 remain unqualified. Normal R420 stays selected.
 
+The [R461 shared HC model caller](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL-R461.md)
+is now built into bench/server/captured qualification binaries. Existing C17
+eligibility and native fallbacks remain; all35native GPU images are exact.
+Actual host links and focused tests pass, but original-model launch, full256K
+throughput and ordinary-AR guards remain unqualified. Normal R420 is unchanged.
+
 The [R460 HC calibration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-ORDER-CALIBRATION-R460.md)
 now passes GPU execution, 31 hashes, exact CPU replay and external retirement.
 Warmed complete-operator latency decreases 1.809437%, 12/12 pairs favorable

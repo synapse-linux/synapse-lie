@@ -185,6 +185,25 @@ set_property(SOURCE
   "LIE_QWEN_HC_DOWN_CHAIN_ENABLED=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 option(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC
   "Build the private exact HC half-only publication model comparison" OFF)
+option(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC
+  "Build the private qualified HC fixed-entry shared model comparison" OFF)
+if(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+      LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC OR
+      LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)
+    message(FATAL_ERROR "HC fixed-entry comparison requires isolated optimized gfx1151")
+  endif()
+  target_sources(gufo_qwen38_flash_next PRIVATE
+    "${LIE_ROOT}/kernels/hip/qwen_flash/hc_down_fixed_surface.hip")
+  set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/hc_down_fixed_surface.hip"
+    PROPERTIES LANGUAGE HIP)
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/hc_down_fixed_surface.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC=1"
+    "LIE_QWEN_HC_DOWN_FIXED_SURFACE_DIAGNOSTIC=1")
+endif()
 if(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "HC half-only model comparison requires optimized gfx1151")

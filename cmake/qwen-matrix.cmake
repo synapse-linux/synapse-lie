@@ -203,6 +203,9 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/hc_down_f16_body.inc
   adapters/gufo-state/qwen-hc-down-chain-owned-edits.json
   third_party/gufo/qwen-hc-down-chain.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  kernels/hip/qwen_flash/hc_down_fixed_surface.hip
+  adapters/gufo-state/qwen-hc-down-fixed-surface-candidate-edits.json)
 
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q8-k-cooperative-candidate-edits.json

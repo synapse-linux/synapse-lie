@@ -102,6 +102,14 @@ endfunction()
 # Every replacement must occur its declared exact count (default one);
 # no fuzzy patching is permitted.
 function(lie_variant_files state_access kvc out_files out_changed)
+  if(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+    lie_qwen_q2_optimized_selection("${state_access}" hc_fixed_optimized)
+    if(NOT hc_fixed_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+        LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC OR
+        LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)
+      message(FATAL_ERROR "HC fixed-entry comparison requires isolated optimized gfx1151")
+    endif()
+  endif()
   if(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC)
     lie_qwen_q2_optimized_selection("${state_access}" context_optimized)
     if(NOT context_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
@@ -299,6 +307,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-hc-next-inject-candidate-edits.json)
       # Last: carry final session semantics into the qualified HC epilogue.
       list(APPEND manifests qwen-hc-down-chain-owned-edits.json)
+      if(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC)
+        list(APPEND manifests qwen-hc-down-fixed-surface-candidate-edits.json)
+      endif()
       # Actual stacked-input session semantics; numerical candidate remains
       # separately compiled and opt-in until original-model qualification.
       list(APPEND manifests qwen-q8-k-cooperative-candidate-edits.json)

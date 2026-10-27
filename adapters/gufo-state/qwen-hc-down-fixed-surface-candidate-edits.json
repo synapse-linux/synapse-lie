@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private R461 shared bench/server HC entry comparison after R456 numerical and R460 warm timing qualification. Reuse existing C17 ordinary2048-row eligibility, input preparation, native fallback and no retry after accepted enqueue; no normal default change.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (!lie_hip_qwen_hc_down_silu_half(&binding, stream_)) {",
+      "new": "#if defined(LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC\n      static const bool fixed_surface_enabled=lie_kernel_variant_enabled(false,\n          std::getenv(\"LIE_DIAG_HC_DOWN_FIXED_SURFACE\"));\n      const bool enqueued=fixed_surface_enabled\n          ? lie_hip_qwen_hc_down_fixed_surface(&binding,stream_)\n          : lie_hip_qwen_hc_down_silu_half(&binding,stream_);\n#else\n      const bool enqueued=lie_hip_qwen_hc_down_silu_half(&binding,stream_);\n#endif\n      if (!enqueued) {"
+    }
+  ]
+}
