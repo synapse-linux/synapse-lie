@@ -1,3 +1,24 @@
+## 2026-10-27 — R463 reached-image scope CPU-verified, not admitted
+
+Same binary and full original12case HC protocol; selected-image-only mapping
+corrects R462's unused-native ON expectation.176method/19fresh-state controls
+pass. No new .157 stage/job/client/waiter/reservation; R462 latest release
+faf54bf4 independently verified. New freeze/live gates still precede stage;
+no model/default/MTP change, waived-lock operation or future grant.
+[Method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-PLAN.md).
+
+## 2026-10-27 — R462 failure strongly retired and fully collected
+
+Original window exits1 after second8K case: client completes, post-main wrapper
+requires an unused native HC image ON. No full warmup/unprofiled walk starts.
+All50hashes, exact control review/frozen trace replay and two external scans pass;
+frozen failure is preserved. Strongd268c81982774db5f354cfd710db6cb8936e1410ceda8dfbd59d62bfe44c1665,
+releasefaf54bf4cfe8ee40d2f29ead291441467175818189a3c7293a8cc73fb7486f28,
+released2026-10-27T13:54:11.598536+00:00. Driver56340 and collection21663 are
+terminal1; no owned GPU/CPU collection, waiter or reservation remains. R463
+requires fresh plan/gates; same binary with selected-image-only expectations.
+No waived locks operated, normal-default/MTP change or future grant.
+
 ## 2026-10-27 — R462 full-model HC method prepared, not frozen/admitted
 
 Original-model same-binary HC OFF/ON full256K PP2048/TG128 C1AR scope prepared;

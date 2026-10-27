@@ -51,3 +51,45 @@ frozen GPU plan or admission. Keep all slow/warm samples and per-context paired
 signs; no fitted cutoff or minimum-gain veto.
 
 [Method receipt](../../../../../development/validation/qwen-hc-fixed-surface-model256k-method-2026-10-27.json).
+
+## Frozen scope
+
+Plan SHA256 `38e513f97412a5c09f789b3f1da836fdc417793fcead78cc307ea5e960826f92`, source commit `88d7c5e03f62e7769689ff08f89a22882b644ed3`.
+Complete R460 closure/release/replay/external checks and fresh read-only
+registry/boot/KFD/model-stat/FIEMAP/storage/profiler/library/RAM/CPU gates pass.
+CPU 38.625 C at freeze; no admission is inferred from this read.
+The bounded foreground driver is responsible for repeated live admission,
+all12cases and automatic strong closure/release. Standing waived-lock policy
+remains; no future grant.
+
+## Actual R462 failure, preserved
+
+The control8K profile passes. The candidate original client completes its8K
+request internally with exit0 and the same one output token11; the post-main
+image wrapper returns1. Both final8K traces and all50collected artifacts are
+hash-verified. The unchanged trace gate proves384native HC calls OFF and384
+private HC calls ON, no wrong HC matrix in decode, identical normalized other
+prefill/decode geometry and a zero-residual signed timing ledger. These traced
+times are diagnostic, not model throughput or task quality.
+
+The ON wrapper required two distinct modules: native61544B and private49864B.
+It finds the exact complete private49864B module. The native module is unused
+in this arm and correctly remains unloaded; requiring it was a qualification
+scope defect inherited from a different operator. Do not preload it or run an
+extra kernel merely to satisfy evidence capture. The frozen failure and all
+actual return codes remain unchanged; no full-window review is claimed.
+
+R462 stops after the second case. No process warmup or unprofiled corpus walk
+starts. Two external retirement scans, empty KFD, unchanged model/storage and
+release are independently verified. Released2026-10-27T13:54:11.598536+00:00;
+strong SHA256d268c81982774db5f354cfd710db6cb8936e1410ceda8dfbd59d62bfe44c1665,
+release SHA256faf54bf4cfe8ee40d2f29ead291441467175818189a3c7293a8cc73fb7486f28.
+No owned GPU/collection job, waiter or reservation remains. R420 remains selected.
+
+A fresh R463 scope binds OFF to the selected native image and ON to the selected
+private image. Existing logical role aliases are allowed to name the same
+actually loaded module. Every selected full-image, launch, output, geometry,
+exit and throughput gate remains required. No kernel, binary, original bench,
+cache, timing or model option changes. No minimum-gain or algorithm veto.
+
+[Failure and retirement diagnosis](../../../../../development/validation/qwen-hc-fixed-surface-model256k-failure-2026-10-27.json).

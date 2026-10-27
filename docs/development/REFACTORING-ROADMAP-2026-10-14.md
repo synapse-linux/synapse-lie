@@ -1144,6 +1144,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         trace oracle exercised.18owner helpers/main flow and old walk/timing/
         storage protocol preserved. No frozen GPU plan or admission yet.
         [Method](validation/qwen-hc-fixed-surface-model256k-method-2026-10-27.json).
+      - [x] R462 actual8K HC model launch witness/retirement diagnosis:
+        384nativeOFF/384privateON, exact private whole image, same token11,
+        all other dispatch geometry and signed ledger verified;50hashes and
+        external retirement pass. Original wrapper1 retained: unused native
+        image required ON. No full walk/throughput result or algorithm veto.
+        [Failure](validation/qwen-hc-fixed-surface-model256k-failure-2026-10-27.json).
+      - [x] R463 reached-image retry method: same binary/core-case/walk/
+        trace/timing protocol, OFFnative/ONprivate logical roles;176method/
+        19fresh-state refusals pass. Old unused-image expectation refused;
+        no preload, new kernel or GPU admission. R462 failure preserved.
+        [Method](validation/qwen-hc-fixed-surface-model256k-reached-images-method-2026-10-27.json).
       - [ ] Qualify R461 on original full-model256K PP2048/TG128 C1 AR walks,
         with same-binary OFF/ON, retained physical IDs/cache/warmup/ABBA policy,
         actual loaded/launch/other-dispatch witnesses and ordinary-AR guards

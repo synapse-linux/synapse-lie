@@ -1,0 +1,161 @@
+{
+  "passed": true,
+  "GPU_started": false,
+  "label": "lie-hc-fixed-surface-model256k-20261027-r462",
+  "plan_sha256": "38e513f97412a5c09f789b3f1da836fdc417793fcead78cc307ea5e960826f92",
+  "source_commit": "88d7c5e03f62e7769689ff08f89a22882b644ed3",
+  "model_inference_planned": true,
+  "live_boot_registry_KFD_model_storage_profiler_CPU_verified": true,
+  "live_CPU_mC": [
+    38625
+  ],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-hc-order-calibration-20261027-r460",
+    "plan_sha256": "473c8c34ec9337d2969a9a17767b80ba238dbf4664fc826fe306a4b2116dc980",
+    "release_sha256": "93dd895ec8282860b5639d369da2a5e063aaa4b1668001dc958417ef71580cbd",
+    "strong_sha256": "b13f71dbc941f44fd1f61cffe91bf9084f144f437354afdded9c28e3b350f749",
+    "workload_passed": true
+  },
+  "cases": [
+    {
+      "binary": "qwen-control",
+      "candidate": false,
+      "maximum": 8192,
+      "measured": false,
+      "name": "profile-control-8192",
+      "profiled": true,
+      "start": 8192,
+      "tg": 1,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-candidate",
+      "candidate": true,
+      "maximum": 8192,
+      "measured": false,
+      "name": "profile-candidate-8192",
+      "profiled": true,
+      "start": 8192,
+      "tg": 1,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-control",
+      "candidate": false,
+      "maximum": 16384,
+      "measured": false,
+      "name": "profile-control-16384",
+      "profiled": true,
+      "start": 16384,
+      "tg": 1,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-candidate",
+      "candidate": true,
+      "maximum": 16384,
+      "measured": false,
+      "name": "profile-candidate-16384",
+      "profiled": true,
+      "start": 16384,
+      "tg": 1,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-control",
+      "candidate": false,
+      "maximum": 262144,
+      "measured": false,
+      "name": "profile-control-262144",
+      "profiled": true,
+      "start": 262144,
+      "tg": 1,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-candidate",
+      "candidate": true,
+      "maximum": 262144,
+      "measured": false,
+      "name": "profile-candidate-262144",
+      "profiled": true,
+      "start": 262144,
+      "tg": 1,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-control",
+      "candidate": false,
+      "maximum": 262144,
+      "measured": false,
+      "name": "control-warmup",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": true
+    },
+    {
+      "binary": "qwen-candidate",
+      "candidate": true,
+      "maximum": 262144,
+      "measured": false,
+      "name": "candidate-warmup",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": true
+    },
+    {
+      "binary": "qwen-control",
+      "candidate": false,
+      "maximum": 262144,
+      "measured": true,
+      "name": "control-a",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-candidate",
+      "candidate": true,
+      "maximum": 262144,
+      "measured": true,
+      "name": "candidate-a",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-candidate",
+      "candidate": true,
+      "maximum": 262144,
+      "measured": true,
+      "name": "candidate-b",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": false
+    },
+    {
+      "binary": "qwen-control",
+      "candidate": false,
+      "maximum": 262144,
+      "measured": true,
+      "name": "control-b",
+      "profiled": false,
+      "start": 2048,
+      "tg": 128,
+      "warmup": false
+    }
+  ],
+  "same_binary": true,
+  "cache_or_benchmark_contract_changed": false,
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false
+}

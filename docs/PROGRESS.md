@@ -1,4 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R463 selected-image retry method passes
+
+Same R461 binary/core-case/trace reader and complete12case protocol; only
+required reached-image mapping changes. OFF binds native/native, ON private/
+private logical roles.176method/19fresh-state refusals pass, including the
+old unused-native ON requirement. No preload, new kernel/build/bench/cache/
+timing change, GPU admission or new tok/s claim. Fresh R462 failure retirement
+and live gates remain required; R420 selected/MTP paused.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-PLAN.md).
+
+## 2026-10-27 — R462 reached HC model launches; unused-image gate failed
+
+Actual original8K control0; candidate client completes internally0/token11,
+then post-main image wrapper1. The unchanged trace gate proves384native versus
+384private HC launches and identical normalized other geometry. The wrapper
+incorrectly required the unused native HC module ON; the exact selected private
+image is present. All50hashes and two external retirement scans pass, original
+failure/exit1 retained. No unprofiled walks or model speed/quality claim.
+R463 may correct only selected-image expectations in a fresh scope; same binary,
+no preload/helper kernel, old output/trace/exit gates remain. R420 selected/MTP paused.
+[Diagnosis](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R462-PLAN.md).
+
 ## 2026-10-27 — R462 HC full-model method CPU-qualified
 
 Same R461 executable OFF/ON, original PP2048/chunk2048/TG128 C1AR through256K,
