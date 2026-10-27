@@ -44,6 +44,11 @@ decreases0.141690% and total core-job elapsed is nearly unchanged. The benefit
 is retained for [same-binary diagnosis before delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-MODEL256K-R450-DECISION.md).
 Normal R420 and paused MTP remain; the contrary long profile stays visible.
 
+The [R455 frozen guard-isolation scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-PLAN.md)
+uses the same retained R449 executable OFF/ON, keeping the full original256K
+corpus protocol.175method/19fresh-state refusals pass; no new kernel, precision
+or normal-default change. The frozen plan is not admission or a speed result.
+
 The [R452/R453 HC caller-surface preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-R453.md)
 reuses the original numerical body with four pointers and fixed caller scalars.
 CPU/sanitizer and exact parent-context ISA checks pass. The [R454 complete

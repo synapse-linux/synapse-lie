@@ -1,3 +1,33 @@
+## 2026-10-27 — R455 same-binary Q2 scope frozen, not admitted
+
+Run`lie-q2-fixed-surface-same-binary256k-20261027-r455`,plan
+`fb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1`.
+Both arms use retained R449 captured bytes OFF/ON; six8K/16K/256Kprofiles,
+two full256Kwarmups and four original256KABBA walks.175method/19fresh-state
+refusals pass; R450 retirement/exact CPU replay and fresh read-only device/
+registry/boot/model/storage/RAM/thermal checks pass. Fourteen files,twelve
+commands,walk<=1500s,whole<=13000s,CPU100C. Repeat live gates before stage;
+owned groups/hash/review/strong/release/external/replay remain mandatory.
+Leases=[]/owner-waived-five-fds,no waived-lock operation/future grant. No
+remote build/install/tuning/model hash/copy/mutation/service/foreign cleanup,
+normal default or MTP change. Freeze is not admission or device reservation.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-PLAN.md).
+
+## 2026-10-27 — R450 closed, collected and independently replayed
+
+The prior admission/progress notices below are historical. R450 is terminal0:
+all12cases,216artifact hashes, exact frozen CPU review and two external scans
+pass. Released2026-10-27T08:56:03.723649+00:00; strong
+`faeb4dbda9a211affb711aab1a5c5da85fd2a8eff7c3f25507274725b26a0c7a`,
+release`1a73b7a4eb1c9e57d05f82bd9c26918fb0acf707133ecca3b48a675af81901bb`.
+No owned GPU workload, waiter or reservation remains from R450. These checks
+establish retirement at the recorded time, not perpetual device availability.
+Normal R420 remains selected: retain PP+0.488861% while investigating the
+consistent AR-0.141690% guard with a fresh same-R449-binary OFF/ON scope.
+Standing leases=[]/owner-waived-five-fds; no waived-lock operation/future grant.
+Any new scope repeats fresh live registry/boot/KFD/model/storage/RAM/thermal
+checks and preserves bounded owned retirement. MTP remains paused.
+
 ## 2026-10-27 — R445 cooperative Q2 component closed/released/replayed
 
 ## 2026-10-27 — R450 actual model admission and first four diagnostic gates pass

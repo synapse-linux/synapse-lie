@@ -534,6 +534,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       OFF/ON at unchanged corpus protocol; no speculative fix, small-gain veto
       or fitted context cutoff. R420 stays selected; broader P03/2300PP/37AR open.
       [Decision](validation/qwen-q2-fixed-surface-model256k-decision-2026-10-27.json).
+      - [x] R455 freeze same-R449-executable OFF/ON isolation, preserving the
+        full128frontier PP2048/TG128 protocol and six separate profiles.
+        175method/19fresh-state refusals pass; native image required in both
+        arms, private additionally ON. OFF private residency is not proven.
+        Original archive-test failure retained; regular-member correction
+        matches the unchanged launcher. No new binary/kernel/default change.
+        [Plan](validation/qwen-q2-fixed-surface-same-binary256k-plan-2026-10-27.json).
+      - [ ] Execute R455 once under fresh live gates; collect all samples and
+        signed ledgers, exact CPU replay and external retirement before a new
+        guard/delivery decision. No inferred AR cause or promotion from freeze.
   - [x] P03 cooperative palette publication R444: move exact original rounded
     four-half values from duplicated consumers to existing producer/eight-byte
     LDS slot. No new quantization/narrowing/global payload/allocation. Eight

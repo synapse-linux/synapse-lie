@@ -1,4 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R455 same-binary AR-guard isolation frozen
+
+Identical retained R449 captured executable OFF/ON; full original128frontier
+PP2048/chunk2048/TG128 C1AR/noMTP corpus protocol, two full warmups/four ABBA
+walks and six separate8K/16K/256Kprofiles.175method/19fresh-state refusals pass;
+CPU92C<98C,GPU masked. Preserve the initial archive hard-link refusal and the
+correct regular-file test; actual runner/launcher archive protections remain.
+Verified R450 closure/replay/external checks and fresh read-only live gates.
+Planfb990cc0c935f252b45afb8ee48fec3510e778d7e5eadd15453aab6a6c0b36c1,
+not admission or throughput. Module requirements are explicit; same executable
+does not prove equal loaded-module sets. Normal R420 and paused MTP stay;
+R450 AR cause, original-F32/task quality and2300PP/37AR remain open.
+[Scope and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-PLAN.md).
+
 ## 2026-10-27 — R450 full Q2 fixed-surface model comparison closed
 
 All774frontiers/768full unprofiled outputs, six actual-module/geometry profiles,
