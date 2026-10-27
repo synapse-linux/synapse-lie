@@ -1,4 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R463 interim diagnostic attribution; ABBA still pending
+
+The same exec69110 remains live; all six diagnostic case gates and the full
+control warmup pass. Candidate warmup observed157696tokens. Read-only completed
+summaries classify all467088prefill dispatches into120family rows, with zero
+unknown time/count and exact signed interval closure. This precedes final
+collection/hash verification and is not completed-window qualification.
+The changed HC operator is6.833/6.717/5.853% of cumulative kernel time;
+its traced deltas+0.178/-1.116/+0.096% at8K/16K/256K do not uniformly
+reproduce the isolated warmed-operator gain. No sample/context selection,
+hardware-cause claim, model throughput or normal-default change follows.
+Complete stage ranking and contrary other-kernel time remain retained;
+finish the same unprofiledABBA/collection/replay before deciding. R420 selected,
+MTP paused. [Active diagnostic notes](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-MODEL256K-R463-PLAN.md).
+
 ## 2026-10-27 — R463 six diagnostic cases pass; complete publication prepared
 
 The same actual driver exec69110 remains live. All six OFF/ON8K/16K/256K

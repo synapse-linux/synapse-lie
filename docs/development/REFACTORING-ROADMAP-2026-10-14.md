@@ -1161,6 +1161,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         pass. No partial-window publication or context/sample filtering.
         Actual six diagnostic cases now0; full unprofiled run still pending.
         [Renderer](validation/qwen-hc-fixed-surface-model256k-publication-method-2026-10-27.json).
+        Interim completed-summary attribution classifies467088prefill dispatches
+        with zero unknown time/count; all signed deltas close. HC-only traced
+        gain is not uniform across depths, and most256K contrary time is in
+        other kernels. Full inventory/raw-trace/replay/ABBA remain pending;
+        no fitted context selector, normal-default or model-speed claim.
       - [ ] Qualify R461 on original full-model256K PP2048/TG128 C1 AR walks,
         with same-binary OFF/ON, retained physical IDs/cache/warmup/ABBA policy,
         actual loaded/launch/other-dispatch witnesses and ordinary-AR guards

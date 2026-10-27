@@ -79,3 +79,44 @@ All128cells, both pair signs, every raw sample and complete target/other/gap/
 overlap/span ledger will be published. No context filtering or minimum-gain
 threshold. These CPU checks add no original-model throughput evidence.
 [Publication method](../../../../../development/validation/qwen-hc-fixed-surface-model256k-publication-method-2026-10-27.json).
+
+## Interim read-only diagnostic attribution
+
+At14:37UTC all six independent diagnostic case gates are0. The complete
+control warmup subsequently passes256K; candidate warmup remains active.
+Only completed case summaries are read here; final strong inventory, raw
+trace collection and exact full replay remain pending. These observations
+do not qualify the window or publish unprofiled throughput.
+
+The retained source/geometry classifier covers all467088prefill dispatches
+in six summaries, producing120family rows with zero unknown duration/count.
+Both exact current indexer and private HC aliases are explicit. Per-family
+P95/interval union are deferred to raw dispatch collection, not reconstructed
+from means. Cumulative attribution includes every chunk up to the depth;
+it must not be compared directly to a final-chunk PP2048 frontier rate.
+
+| Cumulative depth | Native HC ms | Private HC ms | HC latency delta | Native HC share |
+|---:|---:|---:|---:|---:|
+| 8192 | 351.546921 | 352.171819 | +0.177757% | 6.833374% |
+| 16384 | 707.879769 | 699.978594 | -1.116175% | 6.717104% |
+| 262144 | 11340.834364 | 11351.668342 | +0.095531% | 5.852865% |
+
+At256K the complete routed family is24.916791%, complete HC projection/mixing
+20.589439%, attentionWMMA13.959067%, Q8SSM projection/convolution10.598911%,
+recurrent state8.079048%, indexer6.948633%, and generic Q8dense5.803651%.
+The changed HC down operator is only part of its complete family. Neither its
+isolated calibrated gain nor a static ISA saving establishes a model gain.
+
+The signed256K kernel delta is+4145.492164ms: HC+10.833978ms,
+all other kernels+4134.658186ms, gap+39.997169ms, overlap+0.003224ms,
+span+4185.486109ms; residual0. Contrary time is retained with no assigned
+cause or subtraction from future unprofiled results. At8K/16K the same
+full signed accounting also closes. Do not fit a context selector from these
+single traced pairs or promote/reject before completing the frozen ABBA.
+
+Local interim records are under this scope's evidence directory:
+`observe-profiles.py`, `completed-profiles-read-20261027T143718762457Z.json`,
+`triage-completed-profiles.py` and `diagnostic-triage-pending.json`.
+They contain diagnostic/pending flags and source/summary/trace hashes;
+final strong inventory verification must reproduce them after retirement.
+NormalR420 and pausedMTP remain unchanged; no new GPU scope is admitted.
