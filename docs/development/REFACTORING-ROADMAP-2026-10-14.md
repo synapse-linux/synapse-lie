@@ -271,11 +271,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       exit remain. Seven-file bounded two-shape scope frozen with equal per-arm
       conditioning and all warm/slow samples; GPU result still pending.
       [Plan](validation/qwen-q8-compact-scales-component-plan-2026-10-27.json).
-    - [ ] Full complete-output GPU/encoded FP64, changed-input actual graph/
-      argument/image and matched native/private operator gates at both shapes.
-      Retain all warm/slow samples/order strata with equal per-arm conditioning.
+    - [x] R438 full complete-output GPU/encoded FP64, changed-input actual
+      graph/argument/image and matched native/private operator gates at both
+      shapes.103exact pairs/76FP64/168timed arrays,14nodes/42rawargs/nineedges,
+      two complete loaded roles,26hashes/exact CPU replay/external retirement
+      pass. M16384+0.676%latency,M13312+0.575%,0/12favorable each; AB and BA
+      regress. All warm/slow samples retained; private candidate not promoted.
+      [All samples and closure](validation/qwen-q8-compact-scales-component-2026-10-27.json).
     - [ ] If beneficial, shared C17/model caller and matched PP2048/TG128
       corpus-walk/AR qualification before any automatic normal delivery.
+      R438 is ineligible after its measured regression; no unchanged model
+      benchmark/retry is required. Broader Q8 specialization remains open.
   - [x] R378private current SSM direct-B fragment delivery: existing F16
     activation words bypass B LDS; native A/K16/convolution/tail/history and
     all23native bodies/ABI/resources stay exact. Two C17normal/sanitized

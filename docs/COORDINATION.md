@@ -1,3 +1,18 @@
+## 2026-10-27 — R438 actual Q8 component closed/released/replayed
+
+Run `lie-q8-compact-scales-20261027-r438`, frozen plan
+`311ff07d83ad72cc2978e9078346a11a34bf406399b3634d255b2ef947107ebb`.
+Actual fixture/review/keeper/SSH/driver/external/full-array CPU replay all exit0;
+26hashes verify. Complete Q8 timing is negative on both shapes; no normal model
+or MTP change. Raw arrays remain hash-bound remotely,metadata/code local.
+Strong`4f52b3384a627dd9f3f711ad0903669fee2fc1b352a6845fd9976bdb0208ca5d`;
+release`6383aedf28f77c8ba5c52f52b0e536d4b7415095a8c35952a7b8a70e7115a81f`.
+Released03:58:53.845728Z. Two independent scans verify owned PID/start/groups
+absent,KFD empty,boot/model metadata unchanged and exact registry tail.
+Leases=[]/owner-waived-five-fds; no waived-lock operation/future grant.
+Both native tool handles are terminal; no owned GPU work remains.
+[Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-R438.md).
+
 ## 2026-10-27 — R438 current Q8 component scope frozen, not admitted
 
 Run `lie-q8-compact-scales-20261027-r438`, plan SHA256

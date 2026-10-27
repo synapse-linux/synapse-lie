@@ -32,6 +32,12 @@ now links the exact existing vector object. Three reader CTests,57scope and
 16fresh-state refusals pass;18ownership helpers stay exact. One bounded
 two-shape synthetic scope is frozen with equal conditioning and all timing
 samples. Actual GPU arrays/graphs/images and performance remain pending.
+The [actual R438 result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-R438.md)
+now passes103exact output pairs/76FP64 witnesses/168timed arrays, actual
+graphs/arguments/complete loaded images,26hashes, independent full-array CPU
+replay and external release checks. Complete Q8 latency regresses0.676%/
+0.575% on the two reached shapes,0/12favorable each and both orders slower.
+The private option stays unselected; normal R420/R421 throughput is unchanged.
 
 The [R435 current HC view publication preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-VIEW-PARALLEL-PREPARATION.md)
 adapts the retained parallel low/high accumulator publication to the normalized

@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "preparation": "third_party/gufo/qwen-q8-compact-scales.json",
+  "preparation_sha256": "bb3b5cb298de00031ad9d82c3b3f92860516c4d4e583a0a00b502a1b44a40a49",
+  "qualified_scope": "R438 synthetic complete current ordinary-AR Q8 operators at M16384/13312,K2560",
+  "GPU_numerically_qualified": true,
+  "actual_candidate_launch_verified": true,
+  "performance_benefit_qualified": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "normal_reference_unchanged": true,
+  "receipt": "docs/development/validation/qwen-q8-compact-scales-component-2026-10-27.json",
+  "receipt_sha256": "7557016129734b80ff6519164c2193c3294b53e6f837bc2f2b1f15eebec2477e",
+  "candidate_symbol": "_ZN3lie8qwen_hip6vectorL31mul_mat_vec_q8_k_compact_scalesEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+  "raw_arrays_sha256": "11b35c90c13910e85c1318bc01178a3cf01f6d21b88c780dd548dbdd53ea6714",
+  "fallback_reason": "Private/unselected: both actual shapes regress in12/12pairs and both order strata. No model/default change or unchanged retry."
+}

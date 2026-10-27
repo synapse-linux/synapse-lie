@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Actual Q8 scale result](Q8-COMPACT-SCALES-R438.md): full numerical/graph/image
+qualification and26hashes/exact full-array CPU replay/external release pass.
+Both actual shapes regress0.676%/0.575%,0/12favorable each and both order strata
+slower. The option remains private; selected R420/R421 rates stay unchanged.
+
 [Complete Q8 scale qualifier](Q8-COMPACT-SCALES-R438-PLAN.md): R438 links the
 exact prepared native/private module; three CPU reader groups and57scope/
 16fresh-state refusals pass. Two reached shapes, equal conditioning and all

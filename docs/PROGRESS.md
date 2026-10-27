@@ -1,4 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-27 — R438 current Q8 scale component closed negative
+
+Run `lie-q8-compact-scales-20261027-r438` completes its actual frozen GPU
+fixture, independent review and full-array masked CPU replay with exit0.
+All103 complete guarded output pairs are bit-identical;19encoded operand
+records/76FP64 witnesses/168timed outputs, five graphs/14nodes/42rawargs/nineedges
+and both roles of the exact whole loaded module pass. All26artifact hashes
+verify,25metadata/code locally and the719534664-byte full raw gzip remotely.
+
+M16384 complete Q8 latency0.191830019to0.193126344ms(+0.675768%);
+M13312 0.156866136to0.157767601ms(+0.574671%). Both shapes regress in12/12
+measured pairs and both AB/BA strata; all two warmups and slower samples remain.
+Keep this private half-storage option unselected. Its lower LDS/VGPR is not
+enough to justify a normal model run or unchanged retry. Normal bench/server/
+model-archive hashes remain exact; no normal PP/AR/precision/MTP change.
+
+Admitted03:58:44.556820Z,supervisor115986/start47469285,released03:58:53.845728Z.
+Strong`4f52b3384a627dd9f3f711ad0903669fee2fc1b352a6845fd9976bdb0208ca5d`;
+release`6383aedf28f77c8ba5c52f52b0e536d4b7415095a8c35952a7b8a70e7115a81f`.
+Independent two scans find owned PID/start/groups absent,KFD empty; boot/model
+metadata unchanged and registrytail exact. CPU/GPU peaks71/51C. Leases=[]/
+owner-waived-five-fds; no waived-lock operation or future grant. Both foreground
+and collection sessions are terminal. Broader2300PP/37AR objective remains open.
+[All samples and exact closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPACT-SCALES-R438.md).
+
 ## 2026-10-27 — R438 complete current Q8 scale qualifier frozen
 
 The exact R437 vector object now links into a complete one-output/two-wave
