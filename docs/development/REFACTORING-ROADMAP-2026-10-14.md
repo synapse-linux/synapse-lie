@@ -1333,6 +1333,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       - [ ] Qualify actual selected functions/loaded module and full256K canonical
         PP2048/TG128 before automatic model admission. Keep R509/four selected
         until this delivery gate closes; MTP/2300PP/37AR remain separate/open.
+        - [x] R518 full-context comparison method:171refusals,24unchanged owner
+          helpers/main,19fresh-state refusals and hash-bound actual R508 trace
+          replay pass. Same executable/path/module, two profiles, two complete
+          warmups and four ABBA walks; no GPU admission/result claimed.
+          [Method](validation/qwen-indexer-reuse8-model256k-method-2026-10-28.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

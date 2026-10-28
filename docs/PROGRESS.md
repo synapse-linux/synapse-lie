@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R518 full-context indexer model method verified
+
+One same-binary four/eight-query comparison is prepared for all128physical
+corpus frontiers through256K: PP2048/chunk2048/TG128, C1 AR/noMTP, RAM0/liveOFF/
+SSD0, capacity262273/YaRN2. Two fresh-process full warmups precede four ABBA
+walks; two separate continuous256K/TG1 profiles verify actual indexer selection
+and complete loaded images. No profile time enters throughput measurements.
+171scope/archive/command/complete-output/trace refusals and19fresh-state refusals
+pass. All24original owner helpers/main and the full walk/image oracles remain.
+The new trace oracle also passes the hash-bound real R508 control trace:
+6000four-query calls,96native prefill scores,6096marks and24native decode calls.
+That replay validates the instrument; it is not a new model speed result.
+No admission or GPU work yet. R509/four remains selected, MTP paused.
+[CPU method and exact scope](development/validation/qwen-indexer-reuse8-model256k-method-2026-10-28.json).
+
 ## 2026-10-28 — R517 shared indexer model comparison prepared
 
 Shared bench, server and captured bench now link the four/eight-query scorers

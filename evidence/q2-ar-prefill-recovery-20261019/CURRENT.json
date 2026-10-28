@@ -3201,7 +3201,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare fresh actual-model launch/module proof and warm matched same-binary four/eight ABBA canonical PP2048/TG128 physical2K..256K against R516 release; preserve selected R509/four until qualified. MTP paused;2300PP/37AR open.",
+  "next_action": "Fresh live R516 predecessor/KFD/boot/model/storage/memory/CPU/profile-tool gates, then one frozen full256K indexer model comparison with separate profiles, two warmups and four ABBA PP2048/TG128 walks. Keep R509/four selected until reviewed.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3661,7 +3661,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R517 shared C17 private four/eight-query model comparison built for bench/server/captured; exact R516 bodies/metadata and other35 images;14 CPU checks/32 CMake cases pass. No new GPU run or PP/TG result; normal R509/four-query remains selected.",
+  "current_work": "R518 full256K same-binary indexer comparison method CPU-qualified:171 refusals,24 unchanged owner helpers,19 fresh-state refusals,and immutable R508 real-trace oracle replay pass. Fresh live freeze and GPU admission are next.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4980,7 +4980,10 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no progress: status-only reads; resumed actual R502 integration and evidence",
+  "previous_goal_turn_classification": {
+    "classification": "progress",
+    "evidence": "71d331e09: shared C17 private model comparison built,14 CPU/sanitizer checks and32 CMake configurations; no new model throughput claimed"
+  },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -11564,7 +11567,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T08:10:22.105516+00:00",
+  "updated_at": "2026-10-28T08:22:03.084051+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14429,5 +14432,13 @@
     "artifact_hashes_verified": 102,
     "external_scans": 2,
     "receipt": "docs/development/validation/qwen-ssm-scale-register-component-2026-10-27.json"
+  },
+  "r518_indexer_reuse8_model256k_method": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-indexer-reuse8-model256k-method-2026-10-28.json",
+    "receipt_sha256": "2f6679595c76952f4245dc5cc49b0813e4dc7886b312ab42b227a9c68a1593ac",
+    "GPU_used": false,
+    "admitted": false,
+    "model_performance_assessed": false
   }
 }
