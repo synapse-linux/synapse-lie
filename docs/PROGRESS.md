@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R508 full-curve publication prepared while the keeper runs
+
+Independent renderer reproduces132qualified cells,792samples and all equal-token
+PP/AR/pair aggregates from R505/R463;28rejecting controls pass. Output keeps
+all128new cells, warm/measured timings and separate snapshot counters. Actual
+terminal0/collection/hash/exact replay/whole-image/external retirement gates
+are required; live-keeper publication is deliberately refused. No GPU rerun
+or frozen benchmark/reviewer edit. R508profiles both report0; control warmup
+is active at last observation. No final rates/default decision yet.
+
+
 ## 2026-10-28 — R508 matched HC full256K method prepared
 
 Two full process warmups/four measured ABBA walks keep all128suffixfrontiers,

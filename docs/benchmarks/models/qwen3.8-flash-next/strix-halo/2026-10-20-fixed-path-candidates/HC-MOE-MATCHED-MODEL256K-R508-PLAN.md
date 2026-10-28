@@ -44,3 +44,11 @@ Frozen plan SHA256 `b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec33392
 ## Observed admission
 
 Admitted `2026-10-28T04:19:12.445322+00:00`,supervisorPID134963/start56231638;both masked preflights exit0. Foreground local driver session85601/PID616188/start18262405 owns this exact window; first continuous control256Ktrace observed active. No terminal/throughput/default result is inferred. Poll the same handle and receipts; do not restart on observation timeouts. All six complete warm/measured walks and final review/retirement/collection/replay remain pending.
+
+## Post-closure publication prepared
+
+An independent readonly renderer reproduces all132cells and equal-token PP/AR/pair aggregates from qualified R505/R463, with792warm/measured samples retained.28malformed-input controls reject filtered tail cells, reorderedABBA, corrupt final outputs/prefixes, zero/bad durations, wrong divisors, nonfinite rates, false pair counts and unclosed profile ledgers. Active-keeper publication is deliberately refused without a terminal driver receipt.
+
+The result path requires complete collection/hashes/exact frozen review replay/16whole-image checks and final retirement before emitting all128new cells. No new GPU workload or frozen benchmark/reviewer edit. The initial CPU replay assumed the older receipt embedded its points; it returned1 and was corrected to verify the independently SHA-bound published CSV instead. No existing receipt or measurement changed.
+
+[Publication method](../../../../../development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json).

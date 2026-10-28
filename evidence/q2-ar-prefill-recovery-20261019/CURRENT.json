@@ -6349,7 +6349,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R508full256K method:166refusals/19fresh-state controls",
+  "last_completed_block": "R508publication reader132qualified cells/28refusals, active publication gate closed",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14181,5 +14181,13 @@
       "134984"
     ],
     "future_grant": false
+  },
+  "r508_publication_preparation": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
+    "sha256": "6a642542c05438908587e016ab086339cf851cd8b57caa435051443e6c12c62b",
+    "oracles": 132,
+    "refusals": 28,
+    "GPU_rerun": false
   }
 }
