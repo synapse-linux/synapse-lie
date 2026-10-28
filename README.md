@@ -51,7 +51,12 @@ adds a private 160-feature/64-token tile and a stage-matched control. The
 selected kernel remains byte-identical. Five CPU/sanitizer tests pass; the
 candidate uses 201 VGPR, 60,928 bytes LDS and no scratch or spills. Source
 address counts predict fewer repeated operand loads, not a measured speedup.
-Full GPU arrays, graph/image checks and three matched comparisons remain.
+The [R497 complete GPU comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-REUSE-R497.md)
+now passes all arrays, graphs, loaded images and independent saved-array replay.
+The tile loses 27.227% versus selected and 0.934% versus matched BK128; BK128
+itself loses 27.079% versus selected. Both private variants remain unselected.
+All 73 hashes and external retirement checks pass. R482 remains unchanged;
+separate selected HC substages before another geometry trial.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

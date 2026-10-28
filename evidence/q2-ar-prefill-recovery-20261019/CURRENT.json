@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R496 current HC boundary/reuse intake and selected-plus-two private kernel CPU/ISA preparation",
+  "latest_completed_block": "R497 complete three-way HCdown reuse GPU qualification,independent replay and external closure",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
-    "label": "lie-hc-moe-wave-scale-20261028-r495",
-    "plan_sha256": "1c0a12c628966c012569a1aa41eb001a7e8a21fdc0802ed22abb014c3f7322d4",
-    "strong_sha256": "942b1ebf7c1c7f75fed5c0adaa2ca77b06ac594791f15705dbd9d5d278a067e4",
-    "release_sha256": "687a4e9c3970a48d52874038bd69aee87948bd7c8d91787f5cb61aa3e6ecda3f",
-    "released_at": "2026-10-27T23:48:30.229396+00:00",
+    "label": "lie-hc-down-reuse-20261028-r497",
+    "plan_sha256": "5d4ab1cdf376f0b4db5aa43fc114ff648149e39c2cb8dd23a905788e3627e2a7",
+    "strong_sha256": "877b12f832449bac94a4346e2a93d454317571a17ffbdc5f0ff35a8e0972c0a8",
+    "release_sha256": "594d096c655908e7c9973ca0ca55c05808e75724c78d20c27c4cb5da9c0cb7d5",
+    "released_at": "2026-10-28T00:26:58.905066+00:00",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Build complete three-arm HCdown original-array/FP64/graph/image qualifier with actual32byte/four-pointer entries,real2048-row private cases and explicit unsupported-row fallbacks;measure selected/reuse,matched/reuse,selected/matched with equal conditioning;independent full replay/closure before model admission",
+  "next_action": "Separate current selected HC producer/update-normalization-next-injection or up/mix loop-versus-epilogue costs with calibrated-overhead diagnostics before another numerical mechanism. Keep accepted normal paths and the broader2300PP/37AR objective.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Complete HCdown160feature/64token reuse qualification on selected fixed-surface parent with separate BK128matched control;R482 remains selected",
+  "current_work": "Return to calibrated selected-HC substage attribution before another numerical mechanism;R497 reuse/BK128negative,normal R482 retained",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6355,7 +6355,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R496 current HC boundary/reuse intake and selected-plus-two private kernel CPU/ISA preparation",
+  "last_completed_block": "R497 complete three-way HCdown reuse GPU qualification,independent replay and external closure",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -13898,6 +13898,89 @@
     "logical_operand_read_reduction_percent": 53.333333333333336,
     "GPU_used": false,
     "model_selected": false,
+    "normal_default_changed": false
+  },
+  "r497_hc_down_reuse_component": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-hc-down-reuse-component-2026-10-28.json",
+    "receipt_sha256": "fed98c3a255634ded37beeaef918187405daf5f0274a4038a07da3106444d685",
+    "decision": "KEEP_SELECTED_FIXED_SURFACE_BK256",
+    "timings": [
+      {
+        "comparison": "selected-reuse",
+        "control_ms": 0.7307673428819444,
+        "candidate_ms": 0.9297364555555555,
+        "latency_change_percent": 27.227422600595673,
+        "improving_pairs": 0,
+        "measured_pairs": 12,
+        "order_strata": {
+          "AB": {
+            "pairs": 6,
+            "control_ms": 0.7316875857638888,
+            "candidate_ms": 0.9290592413194444,
+            "latency_change_percent": 26.974853666472654,
+            "improving_pairs": 0
+          },
+          "BA": {
+            "pairs": 6,
+            "control_ms": 0.7298471,
+            "candidate_ms": 0.9304136697916666,
+            "latency_change_percent": 27.480628448296464,
+            "improving_pairs": 0
+          }
+        }
+      },
+      {
+        "comparison": "matched-reuse",
+        "control_ms": 0.9273368185763888,
+        "candidate_ms": 0.9359953336805555,
+        "latency_change_percent": 0.9336968974723581,
+        "improving_pairs": 3,
+        "measured_pairs": 12,
+        "order_strata": {
+          "AB": {
+            "pairs": 6,
+            "control_ms": 0.9192375739583333,
+            "candidate_ms": 0.9371912611111112,
+            "latency_change_percent": 1.9531063199981435,
+            "improving_pairs": 0
+          },
+          "BA": {
+            "pairs": 6,
+            "control_ms": 0.9354360631944445,
+            "candidate_ms": 0.9347994062499999,
+            "latency_change_percent": -0.06805991018461466,
+            "improving_pairs": 3
+          }
+        }
+      },
+      {
+        "comparison": "selected-matched",
+        "control_ms": 0.7277087303819445,
+        "candidate_ms": 0.9247627126736112,
+        "latency_change_percent": 27.078688775417213,
+        "improving_pairs": 0,
+        "measured_pairs": 12,
+        "order_strata": {
+          "AB": {
+            "pairs": 6,
+            "control_ms": 0.7280126809027778,
+            "candidate_ms": 0.925878803125,
+            "latency_change_percent": 27.17893896804886,
+            "improving_pairs": 0
+          },
+          "BA": {
+            "pairs": 6,
+            "control_ms": 0.7274047798611112,
+            "candidate_ms": 0.9236466222222222,
+            "latency_change_percent": 26.9783548024775,
+            "improving_pairs": 0
+          }
+        }
+      }
+    ],
+    "full_saved_array_CPU_replay": true,
+    "artifact_hashes_verified": 73,
     "normal_default_changed": false
   }
 }

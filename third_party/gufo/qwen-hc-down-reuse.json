@@ -24,7 +24,7 @@
   "actual_private_entry": "lie_qualify_hc_down_reuse",
   "actual_model_caller": "Shared HcMixPrepared ordinary2048-row attention/FFN route,not yet wired to private candidate",
   "C17_borrowed_validation": "lie_qwen_hc_down_fixed_surface_plan_make",
-  "GPU_used": false,
+  "GPU_used": true,
   "model_selected": false,
   "default_enabled": false,
   "new_quantization": false,
@@ -44,9 +44,9 @@
       "variant_id": "hc.down.matched-bk128.v1",
       "compiled": true,
       "requested": true,
-      "launch_verified": false,
+      "launch_verified": true,
       "model_selected": false,
-      "fallback_reason": "private-GPU-qualification-pending",
+      "fallback_reason": "private-negative-operator-timing",
       "resources": {
         "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownReuseKernelILi64ELi32ELi16ELi16ELi128EEEvPKtS5_PfP6__half",
         "function_sha256": "05d2a390f83d8f73d01f87913504893c9ecd2ee4f1b1bc958d1a28f3cdfca556",
@@ -62,7 +62,7 @@
         "wave_size": 32,
         "packets": 484
       },
-      "fingerprint_sha256": "cbd6544a957d6aefbd07de7b9fa2c59ce3d34228105a10b386248198fdd19521"
+      "fingerprint_sha256": "eebfd58ee6b6c8507e4d5af3af95eab8017ebeae0f1e84ae8a19a822bd1a5dba"
     },
     {
       "operator": "HCdown",
@@ -76,9 +76,9 @@
       "variant_id": "hc.down.tile160x64-bk128.v1",
       "compiled": true,
       "requested": true,
-      "launch_verified": false,
+      "launch_verified": true,
       "model_selected": false,
-      "fallback_reason": "private-GPU-qualification-pending",
+      "fallback_reason": "private-negative-operator-timing",
       "resources": {
         "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownReuseKernelILi160ELi64ELi80ELi16ELi128EEEvPKtS5_PfP6__half",
         "function_sha256": "cb47e6de981f13978a371b0cc2a26fa0d475a2b928947ea656765a277d33a11c",
@@ -94,7 +94,42 @@
         "wave_size": 32,
         "packets": 1712
       },
-      "fingerprint_sha256": "dceec9e36ddfacbb8e7de910254e92b8d7adbb2050a4be8f04762f5c78881566"
+      "fingerprint_sha256": "010487a9765b69c7d2ba168f6b01541ceb31d70036c984d94561a300563d5619"
     }
-  ]
+  ],
+  "GPU_numerics_qualified": true,
+  "operator_performance_measured": true,
+  "GPU_receipt": "docs/development/validation/qwen-hc-down-reuse-component-2026-10-28.json",
+  "GPU_receipt_sha256": "fed98c3a255634ded37beeaef918187405daf5f0274a4038a07da3106444d685",
+  "GPU_source_sha256": {
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "c1d54a136f46085972fb262c423c29a71690ab1351758f6f0ae1ea4929cc8baa",
+    "kernels/hip/qwen_flash/hc_down_reuse.hpp": "a4f37558c06beff1e92fb554df59fe2839670ba99424fe4e60b5c5d290f3e8c2",
+    "src/models/qwen_hc.c": "bdc482fc47e3565cf69629b256d9f81a15f1e326b888d036bc19d66e9e92db96",
+    "tests/test_hc_down_reuse_entry.cpp": "b1f4a1a2d8790334f5ec9ddb3b32790e3a0d6dc2b9fa3a561673e2db35393347",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/hc-down-chain-gpu.cpp": "9999d737f1c541962837d22c30888c7c20327764e5ed1ac37b7f4e84b4d869cd",
+    "tools/qualification/hc-down-graph-inspect.hpp": "3b5c6e3d535dba4f1e0b485f3b391eec8719945caa381f8a5860b7417b399243",
+    "tools/qualification/hc-down-reuse-entry.inc": "2cc060576bb055d2650a9cf8d346c034c3f5be3f351c572f2497806ecd283f76",
+    "tools/qualification/hc-down-reuse-gpu.cpp": "cf855045accc456d754a22fc2e2396a9b2931eea4dc388e9a3cd581149fef0e2",
+    "tools/qualification/hc-down-reuse-graph.h": "873818e03fdedc7dd85cb02f4cb85629834da99d504585f34fdce3dcfae1cd3e",
+    "tools/qualification/hc-down-reuse-graph.hpp": "434edf3a62e98cecd2f27d142d5fa941301b947c5b791e5e5b3ebd874236ae82",
+    "tools/qualification/hc-down-reuse-map.h": "889e86690c904030ee03cc339fc8931e415beb6190bcbd7221af45a5d22ff0a2",
+    "tools/qualification/hc-down-reuse-probe.h": "90b0e5ac450b50854174aa5d2c2d5dabf23541923ae56cad8a66fe4009fc64c4",
+    "tools/qualification/hc-down-reuse-probe.hip": "ce9d9415c3d172423ca82c9bd651e6bd481317e17c192b3d033795a33bc731a4",
+    "tools/qualification/hc-graph-comparison.h": "7234e9285dd4524b385198506ecaac6317d0b6409afe41e1095b3f1468b15044",
+    "tools/qualification/hc_down_reuse/CMakeLists.txt": "76bf6b99159861025a0188c95a39fceb736d70bb8ce081ddd01f48eed3d95b2c",
+    "tools/qualification/hc_down_reuse_component/CMakeLists.txt": "1f96e39b8666a229b908358aee9d24964bee95b25ad9097a0088b513fcf77bac",
+    "tools/qualification/prove-hc-down-reuse.py": "34faa8f6f7a73d0743a0901077b1e3f6636a48daa4af2db896c3ea48d44eeb36",
+    "tools/qualification/review-hc-down-chain.py": "65976e4d48f78fe33bff2cc4fbb6f1beabd0b3d82f0d521ae56c1c79e20a87d3",
+    "tools/qualification/review-hc-down-reuse-window.py": "55c784b30ea9765fb2a9f2495ec04a0510b9b33ba1dee8de6dc75052d001f9f5",
+    "tools/qualification/review-hc-down-reuse.py": "73735cb998efa728ef7825586beace3953c927785c50567429e838f4b17de466",
+    "tools/qualification/test-hc-down-reuse-review.py": "4226e86c8f69781b441044761f0dbec91d4f277547074e927e2b21d69a595cf9",
+    "tools/qualification/test-hc-down-reuse-graph.c": "6cfd9c69a861fae353ba9b1e267b8f19b3d3c6cad759cde7926e01ce7b46ea4a",
+    "tools/qualification/hc_down_reuse_component/symbols.h.in": "2edc3555762b5c84fa829bd9de592686ea0a2223ad25376eaff9e7e1181d9b82"
+  },
+  "model_caller_integrated": false,
+  "decision": "KEEP_SELECTED_FIXED_SURFACE_BK256"
 }

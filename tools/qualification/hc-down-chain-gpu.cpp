@@ -34,7 +34,9 @@
 #if defined(LIE_HC_DOWN_TOKENS_QUALIFICATION) && LIE_HC_DOWN_TOKENS_QUALIFICATION
 #include "hc-down-tokens-graph.hpp"
 #endif
-#if defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
+#if defined(LIE_HC_DOWN_REUSE_QUALIFICATION) && LIE_HC_DOWN_REUSE_QUALIFICATION
+#include "hc-down-reuse-graph.hpp"
+#elif defined(LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION) && LIE_HC_DOWN_FIXED_SURFACE_QUALIFICATION
 #include "hc-down-fixed-surface-graph.hpp"
 #endif
 static uint32_t rng(uint32_t&x){x^=x<<13;x^=x>>17;x^=x<<5;return x;}
@@ -288,8 +290,17 @@ int main(int argc,char**argv){
    hipGraphExec_t exec=nullptr;check(hipGraphInstantiate(&exec,graph,nullptr,nullptr,0));own.execs.push_back(exec);chain[mode]=exec;
   }
   hipEvent_t begin=nullptr,end=nullptr;check(hipEventCreate(&begin));check(hipEventCreate(&end));own.events.push_back(begin);own.events.push_back(end);
+#if defined(LIE_HC_DOWN_REUSE_QUALIFICATION) && LIE_HC_DOWN_REUSE_QUALIFICATION
+  std::puts("{\"conditioning\":true,\"idle_ms_per_arm\":500,\"graph_replays_per_arm\":64,\"complete_calls_per_arm\":192,\"excluded_from_events\":true}");
+#endif
   for(unsigned round=0;round<14;++round){float ms[2]{};
    for(unsigned order=0;order<2;++order){unsigned mode=(round+order)%2;
+#if defined(LIE_HC_DOWN_REUSE_QUALIFICATION) && LIE_HC_DOWN_REUSE_QUALIFICATION
+    check(hipStreamSynchronize(own.stream));
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    for(unsigned repeat=0;repeat<64;++repeat)check(hipGraphLaunch(chain[mode],own.stream));
+    check(hipStreamSynchronize(own.stream));
+#endif
     check(hipEventRecord(begin,own.stream));for(unsigned repeat=0;repeat<16;++repeat)check(hipGraphLaunch(chain[mode],own.stream));
     check(hipEventRecord(end,own.stream));check(hipEventSynchronize(end));check(hipEventElapsedTime(&ms[mode],begin,end));
    }

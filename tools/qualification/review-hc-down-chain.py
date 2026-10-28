@@ -59,7 +59,8 @@ def log_check(logs,parent_kernels=3,*,fixed_surface=False):
 def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',parent_kernels=3,graph_validator=None):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
  token_schema=schema in ('synapse-lie.hc-down-tokens-native-component.v1','synapse-lie.hc-down-tokens-matched-component.v1')
- fixed_schema=schema=='synapse-lie.hc-down-fixed-surface-component.v1'
+ reuse_schema=schema=='synapse-lie.hc-down-reuse-component.v1'
+ fixed_schema=schema=='synapse-lie.hc-down-fixed-surface-component.v1' or reuse_schema
  graph_schema=token_schema or fixed_schema
  assert (schema,parent_kernels) in [('synapse-lie.hc-down-chain-component.v1',3),('synapse-lie.hc-down-retire-component.v1',1),('synapse-lie.hc-down-tile-component.v1',1),('synapse-lie.hc-down-stage-component.v1',1)] or (graph_schema and parent_kernels==1)
  assert graph_schema==(graph_validator is not None),'Missing or unexpected graph validator'
@@ -70,6 +71,9 @@ def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',pa
  if graph_schema:
   graph=graph_validator(logs)
   logs=[v for v in logs if not any(k in v for k in ('graph_bank','graph_node','graph_edge'))]
+ if reuse_schema:
+  assert [v for v in logs if 'conditioning'in v]==[dict(conditioning=True,idle_ms_per_arm=500,graph_replays_per_arm=64,complete_calls_per_arm=192,excluded_from_events=True)]
+  logs=[v for v in logs if 'conditioning'not in v]
  case_rows,rows=log_check(logs,parent_kernels,fixed_surface=fixed_schema)
  refs={};normal=0;timed=0;rejections=0;fp64=0;maxerror=0;compared=0
  private_records=private_witnesses=0
@@ -144,8 +148,9 @@ def half_only_arrays(a,b,h,hb,n,round_check=True):
  half_exact(a,a,h,hb,n,round_check)
 
 
-def publication_graph_check(logs,names,grids,*,candidate_four_pointer=False):
+def publication_graph_check(logs,names,grids,*,candidate_four_pointer=False,parent_four_pointer=False):
  assert type(candidate_four_pointer)is bool
+ assert type(parent_four_pointer)is bool and (not parent_four_pointer or candidate_four_pointer)
  assert len(names)==len(grids)==2 and names[0]!=names[1]
  all_nodes=[];all_banks=[];edges=0
  for label,size,mode in [('changed',2,None),('timing-0',3,0),('timing-1',3,1)]:
@@ -167,7 +172,7 @@ def publication_graph_check(logs,names,grids,*,candidate_four_pointer=False):
   for v in nodes:
    b=lookup[v['bank']];arm=v['bank'] if mode is None else mode
    expected_args=[b['weights'],b['input'],b['activated'],320,10240,2048,10240,10240,b['half'],1048576000]
-   if candidate_four_pointer and arm==1:expected_args=[b['weights'],b['input'],b['activated'],b['half']]
+   if (candidate_four_pointer and arm==1)or(parent_four_pointer and arm==0):expected_args=[b['weights'],b['input'],b['activated'],b['half']]
    assert v==dict(graph_node=label,bank=v['bank'],arm=arm,symbol=names[arm],grid=list(grids[arm]),block=[256,1,1],dynamic_lds=0,
      arguments=expected_args),'Graph explicit ABI/function'
   assert sorted((v['from'],v['to']) for v in links)==[(i,i+1) for i in range(size-1)],'Graph dependency'
@@ -200,7 +205,7 @@ def publication_graph_check(logs,names,grids,*,candidate_four_pointer=False):
    assert b<=c or d<=a or (a==c and b==d and key==other),'Cross-bank graph alias'
  assert len(all_nodes)==8 and edges==5
  assert len([v for v in logs if any(k in v for k in ('graph_bank','graph_node','graph_edge'))])==21,'Unexpected graph record'
- return dict(actual_graphs=3,kernel_nodes=8,explicit_arguments=56 if candidate_four_pointer else 80,dependency_edges=5,distinct_timing_banks=3)
+ return dict(actual_graphs=3,kernel_nodes=8,explicit_arguments=32 if parent_four_pointer else 56 if candidate_four_pointer else 80,dependency_edges=5,distinct_timing_banks=3)
 
 
 def half_graph_check(logs):

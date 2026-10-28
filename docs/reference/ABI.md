@@ -7,8 +7,12 @@ values. The private C17 plan reuses the existing fixed-surface span validator,
 rejects every row count except 2048 and selects exact grids 5x64 or 2x32 with
 256 threads. Actual included-entry CPU/sanitizer tests check all values,
 geometry, refusing inputs and launch-error propagation. No public executor
-ABI, state ownership, normal model selector or default changes. Actual GPU
-argument/image/numerical and performance qualification is pending.
+ABI, state ownership, normal model selector or default changes. R497 now
+verifies actual graphs for all three comparisons: 24 nodes, 96 four-pointer
+argument values and 15 edges, with both native-fallback and comparison images
+bound. Complete numerical arrays/replay pass, but both private variants lose
+to selected. The new four-pointer qualification policy is explicit; existing
+10/4 and 10/10 policies retain their original strict behavior.
 
 ## Private shared MoE final-scale fold — October 28, 2026
 

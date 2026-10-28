@@ -1,4 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R497 complete HC-down reuse qualification is negative
+
+All three original-F16 operator comparisons, masked preflights, frozen review,
+keeper and independent full saved-array CPU replay exit 0. Selected versus
+160x64 reuse measures 0.730767 to 0.929736 ms (+27.2274%), 0/12 improving pairs.
+Matched BK128 versus reuse is 0.927337 to 0.935995 ms (+0.9337%), 3/12 improving.
+Selected versus matched BK128 is 0.727709 to 0.924763 ms (+27.0787%), 0/12.
+All warm/slow pairs and AB/BA strata remain. Each arm has equal 500 ms idle
+and 192 conditioning calls outside events; each event covers 48 complete calls.
+Keep selected fixed-surface BK256 and R482; no model run or unchanged retry.
+
+360 complete F32/F16 pairs are exact: 312 actual selected/private shape pairs
+and 48 separately labelled native-fallback pairs. The same 18 encoded operand
+cases per comparison support 648 FP64 scalar checks across three identical raw
+archives; no claim of 648 distinct input problems. All 504 timed output checks,
+zero/subnormal/asymmetric patterns, guards, unsupported-row refusals and nine
+changed-input replays pass. Nine actual graphs bind 24 nodes, 96 argument
+values and 15 edges; both loaded modules are pinned, including all three
+comparison functions and two native fallback functions. Eleven CPU tests pass,
+including untraced ASan/UBSan/LSan with leak detection. Legacy graph policies
+stay strict; the four-pointer policy is explicitly scoped.
+
+73 hashes verify (70 local plus three retained remote raw archives, each
+1,065,569,544 bytes). Strong877b12f8/release594d096c at00:26:58UTC;
+two external retirement scans, KFD, boot/model-stat and registry checks pass.
+CPU/GPU peaks85.875/58.000C. Waived locks unoperated; ports not requested or
+checked; no owned job or future grant. Initial automatic approval timeout
+created no process; one identical local build retry passed.
+
+Lower logical operand/barrier counts do not explain physical DRAM, stalls or
+occupancy. Return to calibrated selected-HC substage attribution before another
+numerical mechanism, preserving all accepted defaults. P05 and the full
+2300PP/37ordinaryAR objective remain open; MTP stays paused.
+[All samples, control decomposition and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-REUSE-R497.md).
+
 ## 2026-10-28 — R496 larger HC-down operand reuse prepared
 
 The retained selected-R482 trace prices HC-down at 348.332584 ms across 384
