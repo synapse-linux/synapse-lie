@@ -12,5 +12,7 @@
   "actual_model_caller_selected": false,
   "GPU_numerics_qualified": false,
   "performance_assessed": false,
-  "default_enabled": false
+  "default_enabled": false,
+  "qualifier_record": "docs/development/validation/qwen-ssm-b-pingpong-qualifier-2026-10-28.json",
+  "qualifier_record_sha256": "2e74279331ed7c9cb9a2a2fdf989545e12b2cf5f46ec35d62914b8e8ece393ea"
 }

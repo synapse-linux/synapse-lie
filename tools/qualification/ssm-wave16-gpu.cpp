@@ -113,11 +113,28 @@ static_assert(!kScaleRegister && !kSmallTile && !kRegisterBProbe && !kCompactQ8 
 #else
 static constexpr bool kFullTokens=false;
 #endif
+#if defined(LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) && LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC
+#include "ssm-b-pingpong-probe.h"
+#include "ssm-probe-graph.h"
+#include "ssm-b-pingpong-symbols.h"
+static constexpr bool kBPingpong=true;
+static_assert(!kFullTokens && !kScaleRegister && !kSmallTile && !kRegisterBProbe &&
+              !kCompactQ8 && !kWavePartition && !kRegisterAProbe && !kTokenReuse &&
+              !kStage && !kRowSerial && !kBStriped);
+#else
+static constexpr bool kBPingpong=false;
+#endif
 static constexpr bool kFullKernelABI=kSmallTile || kScaleRegister || kFullTokens;
 
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) && LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_qualify_ssm_b_pingpong;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=1;
+static constexpr const char *kVariantField="b_pingpong";
+static constexpr const char *kOperator="ssm-b-pingpong";
+#elif defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_full_tokens;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
@@ -231,6 +248,7 @@ static void require(bool value,const char*message) {
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON) || defined(LIE_SSM_SCALE_REGISTER_COMPARISON) || \
+    (defined(LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) && LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC)
 static void compact_graph(hipGraph_t graph,hipStream_t stream,
                           const lie_scm_binding *bindings,unsigned chains,
@@ -577,7 +595,7 @@ int main(int argc,char**argv) {
         require(type==hipGraphNodeTypeKernel,"Unexpected SSM graph node");
         hipKernelNodeParams params{};check(hipGraphKernelNodeGetParams(node,&params));
         require(params.blockDim.y==1&&params.blockDim.z==1,"Unexpected SSM block shape");
-        if((kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe || kBStriped || kScaleRegister || kFullTokens) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
+        if((kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe || kBStriped || kBPingpong || kScaleRegister || kFullTokens) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
           require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
           projection_functions[projections++]=params.func;
 #if defined(LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE_PARTITION_DIAGNOSTIC
@@ -619,7 +637,7 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe || kBStriped || kSmallTile || kScaleRegister || kFullTokens){
+      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial || kRegisterAProbe || kWavePartition || kCompactQ8 || kRegisterBProbe || kBPingpong || kBStriped || kSmallTile || kScaleRegister || kFullTokens){
         require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
@@ -647,6 +665,7 @@ int main(int argc,char**argv) {
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON) || defined(LIE_SSM_SCALE_REGISTER_COMPARISON) || \
+    (defined(LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) && LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC)
       const lie_scm_binding graph_bindings[2]={
         {weights+G*4,input+G,conv+G,history+G,qa+G,va+G,2048},
@@ -731,6 +750,7 @@ int main(int argc,char**argv) {
 #if (defined(LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) && LIE_QWEN_SSM_COMPACT_Q8_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON) || defined(LIE_SSM_SCALE_REGISTER_COMPARISON) || \
+    (defined(LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) && LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC)
       lie_scm_binding timing_bindings[banks];
       for(unsigned bank=0;bank<banks;++bank)
@@ -745,7 +765,7 @@ int main(int argc,char**argv) {
       float elapsed[2]{};
       for(unsigned order=0;order<2;++order){
         const unsigned arm=(round+order)%2;
-        if constexpr(kBStriped || kSmallTile || kScaleRegister || kFullTokens) {
+        if constexpr(kBPingpong || kBStriped || kSmallTile || kScaleRegister || kFullTokens) {
           // Equal per-arm conditioning is outside the event interval. Preserve
           // the three complete operators and all subsequent full-output checks.
           for(unsigned replay=0;replay<8;++replay)

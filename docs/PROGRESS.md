@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R538 exact-object complete SSM qualifier built
+
+The shared original SSM fixture now has a distinct B-pingpong identity over the
+exact R537 numerical object. No shader is recompiled. All25full function bodies/
+metadata and complete1953304byte linked image match the audited object. Native
+and candidate runtime-image roles will require that entire image. Build-info
+is GPUmasked and remains explicit about synthetic/non-performance status.
+
+Eight CTests pass,including the435-refusal C17graph gate normally and under
+ASan/UBSan/LSan,previous dispatch/stage/loaded/B-owner/full-token readers and
+new alternate-B identity controls. Missing numerical files make the actual CLI
+exit1/passedfalse. Wrong/ambiguous/ill-typed variants and lost conditioning are
+rejected; all slow samples stay. Five wrong architecture/object/path/hash/symbol
+bindings refuse. The12 original numerical/timing/graph helper ASTs,whole-array/
+FP64 suffix,loaded checker and C++ full-output/witness lambda remain exact.
+Only explicit metadata/schema/caller binding extends the common fixture.
+
+Local peak81.625C under98C,nice10,max2jobs,GPUmasked;sanitizer outside sandbox.
+No hardware qualification or new speed/default/quality claim. NextR539 requires
+22full pairs/44FP64/3changed graphs/19enqueues/48timed array checks,16actual
+nodes/136arguments/13edges,actual complete image capture and balanced complete
+projection+boundary timing,then CPUreplay/owned closure/release/external scans.
+R509selected,MTPpaused;broader P01/2300PP/37ARstay open.
+[Qualifier and exact bindings](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-PINGPONG-QUALIFIER-R538.md).
+
 ## 2026-10-28 — R537 SSM input-lookahead lifetime prepared
 
 Existing P01 resumes on the paid original-Q8_0 SSM input projection/convolution,

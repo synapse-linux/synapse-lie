@@ -403,9 +403,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     nine old body modes token-exact,five compile refusals. Direct global-to-LDS
     LLVM probe compiler-exits1;retained,not part of candidate/no hardware claim.
     [Preparation](validation/qwen-ssm-b-pingpong-preparation-2026-10-28.json).
-    - [ ] R538 exact-object full projection+boundary numerical/FP64/changed
-      graph/module qualifier and complete balanced timing before shared model
-      admission. No R537GPU execution or normal selection;MTP stays paused.
+    - [x] R538 exact-object complete projection+boundary qualifier built;
+      all25functions/fullmetadata/whole1953304Bimage match R537,no numerical
+      recompilation. EightCPU/sanitizer/reader CTests,435C17graph refusals/mode,
+      real missing-numerics CLI1 and five invalid-build bindings pass. Twelve
+      original oracle helpers,full array/FP64 suffix/loaded checker/C++ witness
+      lambda remain exact. No numerical GPU/timing claim.
+      [Qualifier](validation/qwen-ssm-b-pingpong-qualifier-2026-10-28.json).
+      - [ ] R539 full GPU arrays/FP64/changed graphs/images and balanced complete
+        operator timing before any shared model admission. R509unchanged,MTPpaused.
   - [ ] P01 broader fragment reuse and an actual wider-K SSM implementation/
     device qualification remain open.64KiB is not a measured hardware ceiling.
     Large Q2-down/IQ2/HC mechanisms remain open.

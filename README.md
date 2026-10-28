@@ -7,6 +7,11 @@ original F16 input lookahead into alternate LDS panels:VGPR220to211, LDS48to64Ki
 no spills, unchanged WMMA/barriers. CPU lifetime/ASan/UBSan/LSan checks pass;
 extra waits and storage are charged. GPU numerics/complete timing remain pending,
 so R509 and MTP pause stay unchanged. No speed claim follows static resources.
+The [R538 complete exact-object qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-PINGPONG-QUALIFIER-R538.md)
+now links the existing numerical object, all25function/metadata records and the
+whole1953304-byte image exactly. Eight CPU/sanitizer/reader tests and five
+invalid-build refusals pass; original array/FP64/timing helpers stay unchanged.
+Actual GPU arrays, graphs, loaded modules and timing still require R539.
 
 The [R536 complete IQ2 producer-stage comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-R536.md)
 passes frozen GPU numerics/graphs/images, identical saved-array CPU replay and
