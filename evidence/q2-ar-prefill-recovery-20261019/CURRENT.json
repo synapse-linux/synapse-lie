@@ -13,7 +13,7 @@
     "release_sha256": "e90ea56e4ba0c25d01b11bc7994f780651dde73e1ad64ad76105d6454289ab8b",
     "external_passed": true
   },
-  "owned_gpu_work_remaining": false,
+  "owned_gpu_work_remaining": true,
   "next": "Integrate the qualified issue-boundary body through the shared C17 HC selector and existing numerical entry,build common bench/server archives,then canonical PP2048/chunk2048/TG128 C1 model comparison. NormalR482 remains selected until qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
@@ -3201,7 +3201,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Fresh live R516 predecessor/KFD/boot/model/storage/memory/CPU/profile-tool gates, then one frozen full256K indexer model comparison with separate profiles, two warmups and four ABBA PP2048/TG128 walks. Keep R509/four selected until reviewed.",
+  "next_action": "Poll exact driver session5115 and R518keeper137918/start57707143; preserve every sample and actual exit. On terminal closure collect/hash/exact CPU replay/whole loaded indexer image verification and two external retirement scans; assess all128points before promotion. Never restart on observation timeout.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3661,7 +3661,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R518 full256K same-binary indexer comparison method CPU-qualified:171 refusals,24 unchanged owner helpers,19 fresh-state refusals,and immutable R508 real-trace oracle replay pass. Fresh live freeze and GPU admission are next.",
+  "current_work": "R518 admitted08:25:04UTC; both masked preflights0 and first full256K control trace running. Same-binary four/eight comparison; keep normalR509/four until complete actual-launch/numerical/ABBA review.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6350,7 +6350,10 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
+  "current_goal_turn_classification": {
+    "classification": "progress",
+    "evidence": "R518171method refusals/19fresh-state refusals/real-trace oracle pass, commit624b0b23f, fresh live freeze and actual GPU admission observed"
+  },
   "last_completed_block": "R517 shared C17 private four/eight-query model comparison built for bench/server/captured; exact R516 bodies/metadata and other35 images;14 CPU checks/32 CMake cases pass. No new GPU run or PP/TG result; normal R509/four-query remains selected.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11567,7 +11570,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T08:22:03.084051+00:00",
+  "updated_at": "2026-10-28T08:27:01.443673+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11694,7 +11697,34 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": null,
+  "active_runtime": {
+    "label": "lie-indexer-reuse8-model256k-20261028-r518",
+    "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+    "state": "RUNNING_PROFILE_CONTROL",
+    "admission": {
+      "at": "2026-10-28T08:25:04.078267+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 137918,
+      "supervisor_start_ticks": 57707143
+    },
+    "current_case": "profile-control-262144",
+    "observed_KFD": [
+      "137944"
+    ],
+    "local_driver_exec_session": 5115,
+    "local_launcher_PID": 1479680,
+    "local_launcher_start_ticks": 19738112,
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T082539011038Z.json",
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "model_result_available": false
+  },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14142,7 +14172,34 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-indexer-reuse8-model256k-20261028-r518",
+    "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+    "state": "RUNNING_PROFILE_CONTROL",
+    "admission": {
+      "at": "2026-10-28T08:25:04.078267+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 137918,
+      "supervisor_start_ticks": 57707143
+    },
+    "current_case": "profile-control-262144",
+    "observed_KFD": [
+      "137944"
+    ],
+    "local_driver_exec_session": 5115,
+    "local_launcher_PID": 1479680,
+    "local_launcher_start_ticks": 19738112,
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T082539011038Z.json",
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "model_result_available": false
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -14438,7 +14495,35 @@
     "receipt": "docs/development/validation/qwen-indexer-reuse8-model256k-method-2026-10-28.json",
     "receipt_sha256": "2f6679595c76952f4245dc5cc49b0813e4dc7886b312ab42b227a9c68a1593ac",
     "GPU_used": false,
-    "admitted": false,
+    "admitted": true,
     "model_performance_assessed": false
+  },
+  "r518_indexer_reuse8_model256k_runtime": {
+    "label": "lie-indexer-reuse8-model256k-20261028-r518",
+    "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+    "state": "RUNNING_PROFILE_CONTROL",
+    "admission": {
+      "at": "2026-10-28T08:25:04.078267+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 137918,
+      "supervisor_start_ticks": 57707143
+    },
+    "current_case": "profile-control-262144",
+    "observed_KFD": [
+      "137944"
+    ],
+    "local_driver_exec_session": 5115,
+    "local_launcher_PID": 1479680,
+    "local_launcher_start_ticks": 19738112,
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T082539011038Z.json",
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "model_result_available": false
   }
 }

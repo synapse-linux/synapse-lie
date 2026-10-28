@@ -1,3 +1,17 @@
+## 2026-10-28 — R518 full-context indexer model comparison admitted
+
+Run `lie-indexer-reuse8-model256k-20261028-r518`, plan
+`389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423`.
+Fresh R516 strong/release/registry, boot, KFD, model metadata, memory, source
+storage and profiler gates pass. Admitted at08:25:04.078267UTC under supervisor
+137918/start57707143; both GPU-masked preflights exit0. The first separate
+full256K control trace is observed running. Same-binary four/eight comparison:
+two traces, two full warmups, four unprofiled ABBA walks through all128frontiers
+with PP2048/chunk2048/TG128, C1 AR/noMTP. Whole12000s, profile900s/walk1500s,
+CPU100C; owned automatic review/retirement/strong closure/release follow.
+Leases=[]/owner-waived-five-fds; no waived lock operated or future grant.
+Normal R509/four stays selected. This is admission, not a model result.
+
 ## 2026-10-28 — R517 local model preparation, no new GPU admission
 
 GPU-masked local compilation, CPU/sanitizer tests and shared-client linking only.
