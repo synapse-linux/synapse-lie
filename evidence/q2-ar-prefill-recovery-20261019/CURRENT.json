@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R495 complete HC MoE wave-scale arrays/graphs/images/operator comparison and independent closure",
+  "latest_completed_block": "R496 current HC boundary/reuse intake and selected-plus-two private kernel CPU/ISA preparation",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
     "label": "lie-hc-moe-wave-scale-20261028-r495",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Audit current HCdown and Q8up/mix producer-consumer materialization and last readers against retained R493/R486trace;choose a distinct larger-cost mechanism,avoiding unchanged negative tile/fold retries;qualify full original precision and actual shared caller before PP2048/TG128 model measurement",
+  "next_action": "Build complete three-arm HCdown original-array/FP64/graph/image qualifier with actual32byte/four-pointer entries,real2048-row private cases and explicit unsupported-row fallbacks;measure selected/reuse,matched/reuse,selected/matched with equal conditioning;independent full replay/closure before model admission",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Continue measured P05 HC projection/writeback and normalized-consumer optimization;R495 fold has no operator gain and remains private;normal R482 unchanged",
+  "current_work": "Complete HCdown160feature/64token reuse qualification on selected fixed-surface parent with separate BK128matched control;R482 remains selected",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6355,7 +6355,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R495 complete HC MoE wave-scale arrays/graphs/images/operator comparison and independent closure",
+  "last_completed_block": "R496 current HC boundary/reuse intake and selected-plus-two private kernel CPU/ISA preparation",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -13843,5 +13843,61 @@
     "model_default_changed": false,
     "full_array_CPU_replay": true,
     "artifact_hashes_verified": 29
+  },
+  "r496_hc_down_reuse_preparation": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-hc-down-reuse-preparation-2026-10-28.json",
+    "receipt_sha256": "7b584a4359a1eda9c9a06d0f2a11c742bdc03b3465453e3ef42bb98fa9dfda20",
+    "resources": {
+      "selected": {
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+        "function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+        "VGPR": 138,
+        "SGPR": 17,
+        "LDS_bytes": 50688,
+        "private_bytes": 0,
+        "VGPR_spills": 0,
+        "SGPR_spills": 0,
+        "kernarg_bytes": 32,
+        "arguments": 4,
+        "actual_threads": 256,
+        "wave_size": 32,
+        "packets": 598
+      },
+      "matched": {
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownReuseKernelILi64ELi32ELi16ELi16ELi128EEEvPKtS5_PfP6__half",
+        "function_sha256": "05d2a390f83d8f73d01f87913504893c9ecd2ee4f1b1bc958d1a28f3cdfca556",
+        "VGPR": 97,
+        "SGPR": 16,
+        "LDS_bytes": 26112,
+        "private_bytes": 0,
+        "VGPR_spills": 0,
+        "SGPR_spills": 0,
+        "kernarg_bytes": 32,
+        "arguments": 4,
+        "actual_threads": 256,
+        "wave_size": 32,
+        "packets": 484
+      },
+      "reuse": {
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownReuseKernelILi160ELi64ELi80ELi16ELi128EEEvPKtS5_PfP6__half",
+        "function_sha256": "cb47e6de981f13978a371b0cc2a26fa0d475a2b928947ea656765a277d33a11c",
+        "VGPR": 201,
+        "SGPR": 18,
+        "LDS_bytes": 60928,
+        "private_bytes": 0,
+        "VGPR_spills": 0,
+        "SGPR_spills": 0,
+        "kernarg_bytes": 32,
+        "arguments": 4,
+        "actual_threads": 256,
+        "wave_size": 32,
+        "packets": 1712
+      }
+    },
+    "logical_operand_read_reduction_percent": 53.333333333333336,
+    "GPU_used": false,
+    "model_selected": false,
+    "normal_default_changed": false
   }
 }

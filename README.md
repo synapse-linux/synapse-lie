@@ -46,6 +46,12 @@ FP64 witnesses,actual16argument graphs,loaded images and independent saved-array
 CPU replay pass.29hashes/two external retirement scans pass. Keep the selected
 kernel and R482;no model run or unchanged retry. Remaining HCprojection/
 writeback boundaries are next;2300PP/37AR remain open.
+The [R496 HC-down reuse preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-REUSE-PREPARATION-R496.md)
+adds a private 160-feature/64-token tile and a stage-matched control. The
+selected kernel remains byte-identical. Five CPU/sanitizer tests pass; the
+candidate uses 201 VGPR, 60,928 bytes LDS and no scratch or spills. Source
+address counts predict fewer repeated operand loads, not a measured speedup.
+Full GPU arrays, graph/image checks and three matched comparisons remain.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

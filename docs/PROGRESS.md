@@ -1,4 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R496 larger HC-down operand reuse prepared
+
+The retained selected-R482 trace prices HC-down at 348.332584 ms across 384
+calls in full 8K prefill. Source and C17 handoffs confirm that normalized F32
+materialization is already omitted on the selected Q8-view path; down/SiLU/
+half is already fused. Keep both outputs and last-reader behavior. R374's
+half-only and R436's current parallel-view negative results remain explicit.
+
+A private 160-feature/64-token tile now reuses the original numerical body,
+F16 inputs/weights, two ordered K16 chains, F32/SiLU/RN-half output and the
+four-pointer ABI. A fixed 64x32/BK128 control separates the required stage
+budget change from the larger output reuse. Selected control function bytes
+and complete metadata match R482. The three-function module compiles without
+scratch or spills: selected/matched/reuse VGPR 138/97/201 and LDS
+50,688/26,112/60,928 bytes. Logical W reads halve and X reads fall 60%; these
+are source counts, not physical DRAM measurements or predicted acceleration.
+The new tile has five times more work per CTA and a smaller grid; its larger
+resource footprint and extra K stages can offset reuse.
+
+Five focused CPU tests pass, including ownership, actual four-argument entry,
+unsupported-row/span/alias refusals, error propagation and untraced
+ASan/UBSan/LSan with leak detection. Initial host-test style build exit 1 is
+retained; formatting was corrected without weakening warnings or changing
+device code. Build CPU peak 81.500 C under 98 C; GPU remained masked.
+Full arrays/FP64, actual graph/image binding, three matched operator comparisons
+and independent closure remain before model integration or speed claims.
+No normal/default/MTP change; R482 and the 2300 PP/37 AR objective remain.
+[Scope and pending gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-REUSE-PREPARATION-R496.md).
+
 ## 2026-10-28 — R495 full HC MoE wave-scale qualification, no measured gain
 
 GPU fixture,frozen review,keeper and final independent CPU replay all0.

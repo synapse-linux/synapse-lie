@@ -1,5 +1,15 @@
 # Experimental transitional execution ABI 6
 
+## Private HC-down reuse qualification — October 28, 2026
+
+R496 keeps the selected 32-byte/four-pointer ABI and original F16/F32/RN-half
+values. The private C17 plan reuses the existing fixed-surface span validator,
+rejects every row count except 2048 and selects exact grids 5x64 or 2x32 with
+256 threads. Actual included-entry CPU/sanitizer tests check all values,
+geometry, refusing inputs and launch-error propagation. No public executor
+ABI, state ownership, normal model selector or default changes. Actual GPU
+argument/image/numerical and performance qualification is pending.
+
 ## Private shared MoE final-scale fold — October 28, 2026
 
 R494 retains selected register-even MoE112-byte/16argument ABI and the same
