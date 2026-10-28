@@ -1289,6 +1289,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             process-static C17 policy. Actual matched GPU comparison remains,
             with diagnostics over corpus suffix/TG128 phases rather than only
             continuous8K/TG1. [Preparation](validation/qwen-hc-moe-matched-preparation-2026-10-28.json).
+            R505now passes the matched same-path actual walk:32frontiers/full
+            128-ID vectors,148hashes/exact replay/16loaded HCimages. PP+0.226226%,
+            four positive cellmeans,6/8favorable pairs,opposing aggregate pair
+            signs. ARguard+0.086293%is not causal. R482stays selected;R503losses
+            retained. Actual PLEwait/upload gap localized,not causally explained.
+            Next readiness/HIP API/memcpy correlation and full-context/normal
+            delivery gates. [Result](validation/qwen-hc-moe-matched-model8k-2026-10-28.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

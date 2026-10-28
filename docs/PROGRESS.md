@@ -1,4 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R505 matched model benefit retained; PLE wait boundary localized
+
+Same exact executable/path/HCmodule/C17selector,OFF/ON process-static policy.
+Canonical C1 AR/noMTP PP2048/chunk2048/TG128 at2K/4K/6K/8K,unchanged snapshot
+protocol,capacity262273/YaRN2,RAM0/liveOFF/SSD0. Two process warmups and four
+unprofiled ABBA walks. PP1600.294to1603.914tok/s(+0.226226%);allfour cell
+means positive,6/8pairs favorable. Aggregate pairs-0.024374/+0.477552%;no
+all-cell noninferiority claim. ARguard27.7495to27.7735(+0.086293%),unchanged
+dispatch,no causal decode optimization. R503negative observations retained.
+
+Separate diagnostics now profile the actual four suffixes and each TG128,
+not a continuous8K/TG1substitute. All32frontiers/32full128-ID vectors pass,
+including24unprofiled and8profiled vectors. Each8Kwalk verifies184HC producer
+calls and512decode embeds;all8frontier PP/TG ledgers close. Interleaved decode/
+checkpoint gaps are excluded from PPspans. Same-path/full HCresidency is
+independently proved from16complete loaded images and both qualified functions;
+the generic frozen helper's conservative residency flag is not rewritten.
+
+Traced HC306.130to289.782ms is diagnostic. The larger traced span difference
+includes gaps101.995/105.422/82.800ms between HCcombine and PLE input narrowing
+at4K/6K/8K in OFF. Actual compiled source and following PLEkernels identify
+WaitPle/WaitRead plus H2Dupload before this boundary. Kernel-only traces omit
+memcpy-engine activity;CPU/driver/filesystem/profiler causes remain unproven.
+Existing C17completion timestamps exclude H2D/GPU. Next correlate readiness,
+HIP API and memcpy timing,then complete full-context/normal-delivery gates.
+
+All8cases/frozen review/driver/collector/replay/residency checker/publication0,
+148hashes and two external owned PID/group/KFD scans pass. CPU/GPU88/78C,
+boot/model-stat/registry receipts match. Strong1bb7bb77/releaseceba65dd.
+Original FDwaivers/unchecked empty port scope explicit;no owned job/future
+grant. NormalR482unchanged,MTPpaused,2300PP/37ARremain open.
+[Full result/all samples/phase ledgers](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505.md).
+
 ## 2026-10-28 — R504 same-binary HC diagnostic prepared
 
 Private build now selects OFF/ON in the same numerical entry through the same

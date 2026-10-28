@@ -14611,3 +14611,45 @@ registry receipts match. CPU/GPUpeaks86.875/77C. No ports assigned/checked,
 leases=[]/owner-waived-five-fds,no waived-lock operation or ownership claim.
 No owned job/transfer/waiter/reservation/future grant remains. A later scope
 requires a fresh frozen plan/live gate. No unchanged automatic retry.
+
+## October 28 — R505 same-executable HC corpus-walk isolation
+
+Frozen run `lie-hc-moe-matched-model8k-20261028-r505`, plan SHA256
+`bf70efb0ca6ca293b85c192930729841168dff4f0715a239e718c82ba5483a81`,
+uses one exact R504captured executable/path for both HC OFF/ON arms. The
+process-static diagnostic feeds the same C17 selector;both kernel functions
+and the whole HCmodule are identical/resident in both arms. All24device
+functions/full metadata and existing C17archives remain exact. No numerical
+change,normal-default promotion or speed claim is implied by this plan.
+
+Canonical shared-core C1 AR/noMTP PP2048/chunk2048/TG128 at2K/4K/6K/8K,
+capacity262273/YaRN2,RAM0/liveOFF/SSD0 and unchanged checkpoint/corpus policy.
+Two warmups/four unprofiled ABBA walks plus two separate profiled actual
+corpus walks,each four suffixes and four TG128phases. Every32frontiers/32full
+128-ID vectors must pass. Diagnostic PPspans are summed per frontier and
+exclude interleaved TG/checkpoint gaps;paired PP/TG ledgers must close.
+166method refusals/10phase-oracle refusals/19fresh-state refusals pass.
+All24protected keeper ownership/staging/thermal/retirement helpers unchanged.
+
+R503strong734417f3/releasefb042a04,148hashes/exact replay/external closure
+verified. Fresh boot/registry/KFD/model-stat/storage/profiler/library/memory/
+CPU checks pass and repeat before stage. Whole<=4800s,profile<=900s,other
+commands<=300s,CPU100C;first failure stops. Collection/hash/frozen review,
+strong owned-group closure/release/two independent external scans mandatory.
+Standing original-FD/peer waivers: leases=[],owner-waived-five-fds,no waived
+lock operation or ownership claim. No remote build/install/tuning/model hash/
+conversion/foreign cleanup/server/MTP resumption or future grant.
+
+R505 FINE: all8frozen cases/review/driver/collector/replay/residency check/
+publication exit0,148hashes verify. All32frontiers/32full128-ID vectors,184HC
+calls+512decode embeds per diagnostic walk,8paired PP/TG ledgers and16loaded
+HCimages pass. PP+0.226226%,4/4positive cellmeans,6/8pairs favorable,opposing
+aggregate PPpairs;ARguard+0.086293%unchanged dispatch. No normal promotion,
+R482retained,R503negatives preserved. PLEwait/upload boundary localized,not
+causally explained. Strong `1bb7bb77c68b6cd6184d954dcacb91167f4b32c6785aeaddd8fc372b46e12728`;
+release `ceba65dd6e033aa253220a3025ca79792ab9ab9c728f55b26291d64b61d7762e`.
+Two independent owned PID/start/group scans empty,KFDempty,boot/model-stat/
+registry receipts match. CPU/GPU88/78C. Leases=[]/owner-waived-five-fds,no
+waived-lock operation/ownership claim;ports unassigned/unchecked,no future
+grant. No owned GPUjob/transfer/waiter/reservation remains. Later diagnostic
+or performance scopes require fresh frozen plan/live checks.

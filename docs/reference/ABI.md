@@ -10,6 +10,11 @@ arms,invalid/empty/default values,all arguments/refusals/alias and stable policy
 after environment changes. All24device functions/full metadata and existing
 C17 archives remain exact. No new public CLI,session/KV/reactive ABI or GPU
 qualification. Same-executable actual-corpus-walk qualification is pending.
+R505now verifies that actual path through32frontiers/32full128-ID vectors and
+16whole loaded HCimages. PP+0.226226%has opposing aggregate pairs;normal R482
+remains selected until full-context/delivery qualification. Actual-walk ledgers
+separate each restored suffix and TG128;readiness timestamps remain CPU row
+completion data,not an H2D/GPU-ready signal. PLEwait/upload correlation is next.
 
 ## Private shared C17 HC variant selection — October 28, 2026
 

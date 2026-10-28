@@ -1,0 +1,422 @@
+{
+  "schema": "synapse-lie.hc-moe-matched-model8k-result.v1",
+  "passed": true,
+  "at": "2026-10-28T03:07:41.221393+00:00",
+  "label": "lie-hc-moe-matched-model8k-20261028-r505",
+  "plan_sha256": "bf70efb0ca6ca293b85c192930729841168dff4f0715a239e718c82ba5483a81",
+  "source_commit": "d708b2e67ef5490220d86113f527ec273dd04621",
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 148,
+    "strong_sha256": "1bb7bb77c68b6cd6184d954dcacb91167f4b32c6785aeaddd8fc372b46e12728",
+    "release_sha256": "ceba65dd6e033aa253220a3025ca79792ab9ab9c728f55b26291d64b61d7762e",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "0e6ed5efaa4054d0fba218e8741c85ef8859009bf90b97caa9614c51043ce9c2",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 31889552,
+      "archive_sha256": "8d1cf22880567d3bc24e3df0af7946ebceba0c535b2fee4ff4b7ed6e6e81fb9d",
+      "transfer_seconds": 7.882705328986049,
+      "extraction_seconds": 0.161467978003202,
+      "verification_seconds": 1.2989200169977266,
+      "frozen_workload_changed": false
+    }
+  },
+  "points": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1693.0956647152502,
+        "AR": 27.760434852750517
+      },
+      "candidate": {
+        "PP": 1697.7107923436938,
+        "AR": 27.776196984858686
+      },
+      "PP_delta_percent": 0.27258516601422755,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.056779125369521566,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1590.759654969699,
+        "AR": 27.733305295192793
+      },
+      "candidate": {
+        "PP": 1591.819413077567,
+        "AR": 27.756142957601863
+      },
+      "PP_delta_percent": 0.0666196244390127,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.08234742366979297,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1564.0797823930625,
+        "AR": 27.77593069044239
+      },
+      "candidate": {
+        "PP": 1567.3738166375038,
+        "AR": 27.79732831199615
+      },
+      "PP_delta_percent": 0.21060525693910037,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.0770365601507006,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1560.2503097992028,
+        "AR": 27.728449053452902
+      },
+      "candidate": {
+        "PP": 1565.8059534427914,
+        "AR": 27.76421513642763
+      },
+      "PP_delta_percent": 0.3560738689616816,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.1289869581446057,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "summary": {
+    "cells": 4,
+    "full_curve_equal_token": {
+      "PP": {
+        "control_tps": 1600.2938569287737,
+        "candidate_tps": 1603.9141455610518,
+        "delta_percent": 0.2262264906288003,
+        "paired_delta_percent": [
+          -0.024373612362971198,
+          0.47755211818252263
+        ],
+        "equal_token_observations": 8,
+        "tokens_per_observation": 2048
+      },
+      "AR": {
+        "control_tps": 27.749516248929584,
+        "candidate_tps": 27.773462186030322,
+        "delta_percent": 0.08629316953105981,
+        "paired_delta_percent": [
+          0.02864072144463936,
+          0.14396387610995376
+        ],
+        "equal_token_observations": 8,
+        "tokens_per_observation": 128
+      }
+    },
+    "PP_positive_cells": 4,
+    "PP_negative_cells": 0,
+    "PP_both_pairs_positive": 2,
+    "CPU_peak_C": 88.0,
+    "GPU_peak_C": 78.0
+  },
+  "all_samples_retained": true,
+  "actual_frontiers": 32,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 8,
+  "full_unprofiled_output_vectors": 24,
+  "actual_issue_fence_launches_verified": true,
+  "unchanged_other_dispatch_geometry_verified": true,
+  "exact_saved_review_reproduced": true,
+  "same_binary": true,
+  "same_executable_path": true,
+  "control_binary_sha256": "5e424d2b1f387b8dffd0c21e82b081eecf8dfa3e9562e6b1e3a284e55bded43b",
+  "candidate_binary_sha256": "5e424d2b1f387b8dffd0c21e82b081eecf8dfa3e9562e6b1e3a284e55bded43b",
+  "normal_selected_build_changed": false,
+  "delivery_decision_pending": true,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "original_precision_gate_open": true,
+  "task_quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505.md",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505.csv": "71e7fa5dbccd46da4e2bc4729e2b35ca9b760259bb487def0a2fcb8069c81275",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505-SAMPLES.csv": "34fb9db9ab71187847aac98b63d82123ec37f94dcb59e1610b1394c1be1270c3",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505-LAUNCHES.csv": "3f5a1a37f2a88650b651548df780ebb192948253107c0ede482ccc49644f7a59",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505-PROFILES.csv": "ece55a639e9f867b39e8fa0887f2146a4f7e3e9cf450cc1c488775c008da6b23",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505-PROFILE-DELTAS.csv": "715ac2f4e3aacf4ae4be7e15cb8d005580d6f6ced02faaeb384f96f618419e34",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505-FRONTIER-PHASES.csv": "343d007c1e0a427ed8be1e5ac725cfe138e610e75be763e0079fe95eaf6d80ee",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505.md": "0c525aa8302001d596b98dbfff87019626327b2c30d27f5f370ebe3b7ba7c269",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505-GAPS.csv": "53822c31b2eaa872562a08282c56262faffceca27fefcb84c1666c9b98ede53c"
+  },
+  "reused_publication_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/publish-result.py": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948"
+  },
+  "arithmetic_changes": "Only four-cell count assertions and equal-token observation count; PP2048/TG128 arithmetic unchanged.",
+  "publisher_sha256": "0ecdf62bb4e257d74ddc49e4f83623eebb0bcd7f0373514c6e8d3f01bde08b18",
+  "decision": "Retain the small matched benefit for full-context qualification; normal R482 remains selected. Opposing PP aggregate pairs and R503 negative observations remain explicit.",
+  "same_loaded_HC_residency": {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "plan_sha256": "bf70efb0ca6ca293b85c192930729841168dff4f0715a239e718c82ba5483a81",
+    "same_executable_path_verified": true,
+    "complete_shared_HC_module_verified_in_both_arms": true,
+    "both_qualified_functions_present": {
+      "parent": {
+        "symbol": "_ZN3lie8qwen_hip2hc27HcMoeHalfRegisterEvenKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+        "bytes": 15416,
+        "sha256": "9f79fe6ae79c6f6c2e025743fbe6a2e8188faa72bb6932b76c12f134cdd42b4a"
+      },
+      "candidate": {
+        "symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+        "bytes": 15468,
+        "sha256": "c12d82af62cad517509788334f1b9ad5887dbf79c61f7795b3167387abee187b"
+      }
+    },
+    "whole_loaded_image_checks": [
+      {
+        "case": "profile-control-8192",
+        "role": "parent",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "profile-control-8192",
+        "role": "candidate",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "profile-candidate-8192",
+        "role": "parent",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "profile-candidate-8192",
+        "role": "candidate",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "control-warmup",
+        "role": "parent",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "control-warmup",
+        "role": "candidate",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "candidate-warmup",
+        "role": "parent",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "candidate-warmup",
+        "role": "candidate",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "control-a",
+        "role": "parent",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "control-a",
+        "role": "candidate",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "candidate-a",
+        "role": "parent",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "candidate-a",
+        "role": "candidate",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "candidate-b",
+        "role": "parent",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "candidate-b",
+        "role": "candidate",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "control-b",
+        "role": "parent",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      },
+      {
+        "case": "control-b",
+        "role": "candidate",
+        "bytes": 1078456,
+        "sha256": "9f6ccdafbae14a1564f79469aec47cd0ac9c8694d19af53c1c8b9de5abeb6f12"
+      }
+    ],
+    "private_OFF_module_residency_proven": true,
+    "complete_other_module_inventory_proven": false,
+    "note": "Frozen generic storage helper conservatively reports no private-residency claim. This independent read-only gate proves that narrower claim from whole loaded HC bytes and both qualified functions; it does not claim all-module runtime inventory.",
+    "checker_sha256": "c4f035ff14f9a87148f79039a31ff6db493d1d9addbb2d70f495439e6f948a44"
+  },
+  "full_profiled_output_vectors": 8,
+  "all32_full_output_vectors_verified": true,
+  "all8_frontier_phase_ledgers_close": true,
+  "positive_PP_cell_pairs": 6,
+  "total_PP_cell_pairs": 8,
+  "PP_all_cell_noninferiority_proven": false,
+  "causal_AR_optimization": false,
+  "profile_target": {
+    "control_ns": 306130379,
+    "candidate_ns": 289782473,
+    "delta_percent": -5.340177624122699,
+    "performance_assessed": false
+  },
+  "traced_gap_localization": {
+    "rows": [
+      {
+        "arm": "OFF",
+        "context": 2048,
+        "gap_ns": 333221,
+        "predecessor": "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)",
+        "successor": "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)",
+        "predecessor_queue": "3",
+        "successor_queue": "3"
+      },
+      {
+        "arm": "OFF",
+        "context": 4096,
+        "gap_ns": 101994793,
+        "predecessor": "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)",
+        "successor": "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)",
+        "predecessor_queue": "3",
+        "successor_queue": "3"
+      },
+      {
+        "arm": "OFF",
+        "context": 6144,
+        "gap_ns": 105421716,
+        "predecessor": "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)",
+        "successor": "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)",
+        "predecessor_queue": "3",
+        "successor_queue": "3"
+      },
+      {
+        "arm": "OFF",
+        "context": 8192,
+        "gap_ns": 82799605,
+        "predecessor": "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)",
+        "successor": "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)",
+        "predecessor_queue": "3",
+        "successor_queue": "3"
+      },
+      {
+        "arm": "ON",
+        "context": 2048,
+        "gap_ns": 343302,
+        "predecessor": "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)",
+        "successor": "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)",
+        "predecessor_queue": "3",
+        "successor_queue": "3"
+      },
+      {
+        "arm": "ON",
+        "context": 4096,
+        "gap_ns": 5528821,
+        "predecessor": "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)",
+        "successor": "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)",
+        "predecessor_queue": "3",
+        "successor_queue": "3"
+      },
+      {
+        "arm": "ON",
+        "context": 6144,
+        "gap_ns": 2709463,
+        "predecessor": "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)",
+        "successor": "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)",
+        "predecessor_queue": "3",
+        "successor_queue": "3"
+      },
+      {
+        "arm": "ON",
+        "context": 8192,
+        "gap_ns": 319013,
+        "predecessor": "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)",
+        "successor": "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)",
+        "predecessor_queue": "3",
+        "successor_queue": "3"
+      }
+    ],
+    "diagnostic_only": true,
+    "causal_explanation_proven": false,
+    "boundary": "F32 HC combine immediately before PLE embedding input narrowing; not the final model head.",
+    "next": "Correlate the C17 row completion/owner wait with HIP API and memory-copy timing at the PLE boundary, retaining actual corpus-walk and all outputs before full-context/default admission."
+  },
+  "completion_publisher_sha256": "39029f7c526e7f2b4755208142536a13c902e2c1a7ebec2f84e7f669035d6957",
+  "PLE_boundary_intake": {
+    "passed": true,
+    "read_only": true,
+    "GPU_used": false,
+    "new_model_inference": false,
+    "actual_compiled_source": "build/attention-fixed-surface-normal-tests-r482/executor.cpp",
+    "source_sha256": "c14002eef37472c8581ad8f295dee99cdaa3831c0151e03d4b32ce7d5547a201",
+    "source_matches_selected_executor": true,
+    "model_executor_object_unchanged_R504": true,
+    "caller_chain": [
+      "Executor::Forward schedules PleFetch/StartRead",
+      "Executor::ForwardBody encounters c.IsPleLayer",
+      "Executor::Ple calls WaitPle/WaitRead then hipMemcpyAsync(n-gram upload)",
+      "Quantize/PrepareHalfInput narrows embeddings",
+      "Dense PLE key/value, RmsNorm, PleGate, PleConv, PleInject"
+    ],
+    "observed_boundary": "F32 HC combine immediately before PLE embedding input narrowing; not the final model head.",
+    "observed_following_kernels": [
+      "NarrowKernel<__half>",
+      "DenseF16GEMMKernel",
+      "DenseF16GEMMKernel",
+      "RmsNormKernel",
+      "RmsNormKernel",
+      "PleGateKernel",
+      "RmsNormKernel",
+      "PleConvKernel",
+      "HistoryShiftKernel",
+      "CopyKernel",
+      "PleInjectKernel"
+    ],
+    "existing_C17_readiness_contract": "lie_row_completion.submitted_ns/ready_ns are CLOCK_MONOTONIC; they exclude H2D/GPU work.",
+    "installed_profiler_help_path": "evidence/q2-ar-prefill-recovery-20261019/r505-hc-moe-matched-model8k/rocprofv3-help.log",
+    "installed_profiler_help_sha256": "c33bf75978ab3c3352926c8d064a51f87c17bc742b43787a9a6e716f99f2646a",
+    "available_trace_flags": [
+      "--hip-runtime-trace",
+      "--kernel-trace",
+      "--memory-copy-trace"
+    ],
+    "causal_explanation_proven": false,
+    "next": "Correlate the C17 row completion/owner wait with HIP API and memory-copy timing at the PLE boundary, retaining actual corpus-walk and all outputs before full-context/default admission.",
+    "C17_completion_contract_path": "include/lie/row_reader.h",
+    "C17_completion_contract_sha256": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1"
+  }
+}

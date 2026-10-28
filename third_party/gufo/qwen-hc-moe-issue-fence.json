@@ -50,7 +50,7 @@
     "compiled": true,
     "launch_verified": true,
     "model_selected": false,
-    "fallback_reason": "negative-distinct-build-model-observation-awaiting-matched-residency-isolation"
+    "fallback_reason": "small-matched-model-benefit-awaiting-full-context-and-normal-delivery"
   },
   "GPU_receipt": "docs/development/validation/qwen-hc-moe-issue-fence-component-2026-10-28.json",
   "GPU_receipt_sha256": "d6e1bece193f7fa614f0c7be85bab913d157c1ffe815a85533b53244b31307a9",
@@ -112,5 +112,10 @@
     "tests/test_hc_moe_model_entry.cpp": "76f343df6c74e4ef40b944ee9793d8eea885cf4ae11406cf737aca0056fe16c3",
     "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "6f4c300dc44c798efa933c6420472e5e40e9200859c0d6d2acc10ede3dc4ab7b"
   },
-  "matched_model_GPU_verified": false
+  "matched_model_GPU_verified": true,
+  "matched_model_result": "docs/development/validation/qwen-hc-moe-matched-model8k-2026-10-28.json",
+  "matched_model_result_sha256": "31ce202164fbcb410691c037375aed9bd21b7987bfea64ebd85a89ca45053daa",
+  "matched_model_PP_delta_percent": 0.2262264906288003,
+  "matched_model_all_cell_noninferiority_proven": false,
+  "matched_model_normal_default_promoted": false
 }

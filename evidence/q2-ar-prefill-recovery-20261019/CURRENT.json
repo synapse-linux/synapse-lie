@@ -8,9 +8,9 @@
   "latest_completed_block": "R501-HC-MoE-clock-free-component-qualified",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
-    "label": "lie-hc-moe-issue-fence-model8k-20261028-r503",
-    "strong_sha256": "734417f3c4df197c9b850f916b854b8fbaaad1694d56114d87711d6d9c0117bb",
-    "release_sha256": "fb042a0415ea3db96bd3c3aa490ef5fdf522629bcecc39105748a1e802b5e015",
+    "label": "lie-hc-moe-matched-model8k-20261028-r505",
+    "strong_sha256": "1bb7bb77c68b6cd6184d954dcacb91167f4b32c6785aeaddd8fc372b46e12728",
+    "release_sha256": "ceba65dd6e033aa253220a3025ca79792ab9ab9c728f55b26291d64b61d7762e",
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
@@ -3202,7 +3202,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Same-executable/path OFF/ON C1 PP2048/TG128 with separate actual-corpus-walk diagnostics, complete outputs and unchanged benchmark protocol.",
+  "next_action": "Correlate the C17 row completion/owner wait with HIP API and memory-copy timing at the PLE boundary, retaining actual corpus-walk and all outputs before full-context/default admission.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3662,7 +3662,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R504 matched-binary HC diagnostic prepared:28CPU/sanitizer tests,all24device functions/metadata and C17archives exact;normal R482 unchanged. Preparing actual-corpus-walk profile/model qualification.",
+  "current_work": "R505 same-executable/path comparison closes:PP+0.226%,4/4positive cellmeans,6/8positive cellpairs,opposing aggregate pair signs. All32vectors/148hashes/exact replay/16loadedHCimages pass. NormalR482 remains;R503 negatives preserved.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6349,7 +6349,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R504 same-binary HC selector/build preparation",
+  "last_completed_block": "R505 matched-binary actual-corpus-walk qualification and traced boundary localization",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14070,5 +14070,61 @@
         "sha256": "5e424d2b1f387b8dffd0c21e82b081eecf8dfa3e9562e6b1e3a284e55bded43b"
       }
     }
+  },
+  "r505_hc_moe_matched_model8k": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-hc-moe-matched-model8k-2026-10-28.json",
+    "sha256": "31ce202164fbcb410691c037375aed9bd21b7987bfea64ebd85a89ca45053daa",
+    "plan_sha256": "bf70efb0ca6ca293b85c192930729841168dff4f0715a239e718c82ba5483a81",
+    "PP_delta_percent": 0.2262264906288003,
+    "AR_guard_delta_percent": 0.08629316953105981,
+    "normal_promoted": false,
+    "same_module_residency_verified": true,
+    "actual_corpus_walk_profile_frontiers": 8,
+    "all32full_vectors": true,
+    "artifact_hashes_verified": 148
+  },
+  "PLE_boundary_intake_R505": {
+    "passed": true,
+    "read_only": true,
+    "GPU_used": false,
+    "new_model_inference": false,
+    "actual_compiled_source": "build/attention-fixed-surface-normal-tests-r482/executor.cpp",
+    "source_sha256": "c14002eef37472c8581ad8f295dee99cdaa3831c0151e03d4b32ce7d5547a201",
+    "source_matches_selected_executor": true,
+    "model_executor_object_unchanged_R504": true,
+    "caller_chain": [
+      "Executor::Forward schedules PleFetch/StartRead",
+      "Executor::ForwardBody encounters c.IsPleLayer",
+      "Executor::Ple calls WaitPle/WaitRead then hipMemcpyAsync(n-gram upload)",
+      "Quantize/PrepareHalfInput narrows embeddings",
+      "Dense PLE key/value, RmsNorm, PleGate, PleConv, PleInject"
+    ],
+    "observed_boundary": "F32 HC combine immediately before PLE embedding input narrowing; not the final model head.",
+    "observed_following_kernels": [
+      "NarrowKernel<__half>",
+      "DenseF16GEMMKernel",
+      "DenseF16GEMMKernel",
+      "RmsNormKernel",
+      "RmsNormKernel",
+      "PleGateKernel",
+      "RmsNormKernel",
+      "PleConvKernel",
+      "HistoryShiftKernel",
+      "CopyKernel",
+      "PleInjectKernel"
+    ],
+    "existing_C17_readiness_contract": "lie_row_completion.submitted_ns/ready_ns are CLOCK_MONOTONIC; they exclude H2D/GPU work.",
+    "installed_profiler_help_path": "evidence/q2-ar-prefill-recovery-20261019/r505-hc-moe-matched-model8k/rocprofv3-help.log",
+    "installed_profiler_help_sha256": "c33bf75978ab3c3352926c8d064a51f87c17bc742b43787a9a6e716f99f2646a",
+    "available_trace_flags": [
+      "--hip-runtime-trace",
+      "--kernel-trace",
+      "--memory-copy-trace"
+    ],
+    "causal_explanation_proven": false,
+    "next": "Correlate the C17 row completion/owner wait with HIP API and memory-copy timing at the PLE boundary, retaining actual corpus-walk and all outputs before full-context/default admission.",
+    "C17_completion_contract_path": "include/lie/row_reader.h",
+    "C17_completion_contract_sha256": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1"
   }
 }

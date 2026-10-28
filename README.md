@@ -99,6 +99,14 @@ Both private arms use one process-static C17 policy and the same numerical
 module;normal builds have no override. All28normal/sanitizer/entry/CMake tests
 pass. Next qualify the same executable/path, profiling actual corpus-walk
 suffixes/TG128 separately from throughput. No new GPU/model/default result.
+The [R505 matched actual-walk comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL8K-R505.md)
+now passes32frontiers/full128-ID vectors,148hashes,exact replay and16loaded
+HCimage checks. PP1600.294to1603.914tok/s(+0.226226%),4/4cell means positive,
+6/8cell pairs positive,but aggregate pair signs oppose. ARguard+0.086293%
+with unchanged dispatch is not a decode optimization. Retain the small benefit
+for full-context qualification;R482remains selected and R503negatives remain.
+Actual-walk traces localize long waits at PLEreadiness/upload before input
+narrowing;correlate reader/HIP/memcpy timing before claiming their cause.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)
