@@ -6349,7 +6349,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R509normal HCcandidate:39CPU tests/unchanged24numerical functions/sharedfrontends; no promotion",
+  "last_completed_block": "R510 private exact2048 SSM source/CPU/ISA preparation; no GPU timing or normal selection",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14196,6 +14196,17 @@
     "sha256": "43ce93da9f91e4e1bb9ed1dc452af80cc6697a80ec8233622f6fc93cb8821873",
     "CPU_tests": 39,
     "GPU_qualified": false,
+    "normal_promoted": false
+  },
+  "r510_SSM_full_token_preparation": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-ssm-full-token-preparation-2026-10-28.json",
+    "sha256": "4ae9dbe7e9c2faed6728a8cff7313556de8a460f4402bdd952799c27f52b538a",
+    "CPU_tests": 6,
+    "native_device_functions_exact": 24,
+    "native_host_entries_exact": 12,
+    "GPU_numerics_qualified": false,
+    "model_speedup_measured": false,
     "normal_promoted": false
   }
 }

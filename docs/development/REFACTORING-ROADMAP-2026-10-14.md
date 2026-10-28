@@ -5451,3 +5451,14 @@ normal policy independent of diagnostic environment;24numerical bodies/metadata,
 No root CMake activation or normal-default/new GPU result;R508full256K and
 normal delivery qualification remain. Receipt:
 `docs/development/validation/qwen-hc-moe-normal-delivery-preparation-2026-10-28.json`.
+
+
+R510 prepares an exact2048-token SSM projection variant without changing the
+normal selector or numerical formats. Six CPU tests (normal and ASan/UBSan/LSan)
+pass. All24 existing device functions/full metadata and12 native host entries
+are byte-identical. The private variant keeps48 KiB LDS/220 VGPR/no spills after
+correcting an initially observed compiler promotion to64 KiB LDS. Complete GPU
+arrays/FP64/graph/image and matched operator/model timing remain pending; fewer
+static instructions are not a measured speedup. R482 remains selected and the
+active R508 benchmark is unchanged. Receipt:
+`docs/development/validation/qwen-ssm-full-token-preparation-2026-10-28.json`.

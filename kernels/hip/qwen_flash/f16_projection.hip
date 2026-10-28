@@ -207,6 +207,29 @@ __launch_bounds__(512) __global__ void DenseF16SsmWave16Kernel(
 }
 #endif
 
+#if defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
+// Keep the full native160-byte argument frame. Only the already-admitted
+// complete token tiles remove tail predicates; all numerical work is shared.
+template<int BM=256,int BN=128,int BK=2,int WM=8,int WN=1,int kRowGroup=1,
+         bool kHcMix=false,bool kSsmConv=true,bool kAttention=false,
+         bool kHalfWeights=false,bool kHcUpChains=false,
+         bool kSsmScratchReuse=false,bool kPreparedSsmWeights=false,
+         bool kSsmSlidingEpilogue=false>
+__launch_bounds__(256) __global__ void DenseF16SsmFullTokensKernel(
+    const void* __restrict__ w,const __half* __restrict__ x,float* __restrict__ y,
+    std::size_t runtime_batch,std::size_t runtime_m,std::size_t runtime_k,
+    const __half* xn,__half* mixed_half,void* mixed_q8,
+    const float* conv_w,float* conv_out,AttentionProjectionOutput attention={}) {
+  (void)runtime_batch;
+  constexpr std::size_t batch=2048;
+#define LIE_QWEN_SSM_PLANAR 0
+#define LIE_QWEN_SSM_FULL_TOKENS 1
+#include "f16_projection_body.inc"
+#undef LIE_QWEN_SSM_FULL_TOKENS
+#undef LIE_QWEN_SSM_PLANAR
+}
+#endif
+
 #if defined(LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC) && LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC
 // Same tile, original Q8/F16 math and convolution. Only the current B panel
 // is loaded at commit; there is no B register lookahead across matrix work.
@@ -616,6 +639,10 @@ extern "C" bool lie_hip_qwen_f16_ssm_wave16(const void* w,const void* input,
       w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,
       channels,taps,static_cast<hipStream_t>(stream),p);
 }
+#endif
+
+#if defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
+#include "ssm_full_tokens_entry.inc"
 #endif
 
 #if defined(LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC) && LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC

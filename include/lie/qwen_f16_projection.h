@@ -22,7 +22,7 @@ typedef enum {
     LIE_QWEN_F16_CONV_ASPECT,LIE_QWEN_F16_OUTPUT_TILE128,
     LIE_QWEN_F16_CONV_SLIDING,LIE_QWEN_F16_CONV_WAVE16,
     LIE_QWEN_F16_CONV_GROUP4,LIE_QWEN_F16_CONV_INPUT_LATE,
-    LIE_QWEN_F16_CONV_FEATURE_REUSE
+    LIE_QWEN_F16_CONV_FEATURE_REUSE,LIE_QWEN_F16_CONV_FULL_TOKENS
 } lie_qwen_f16_projection_route;
 typedef struct {
     lie_qwen_f16_projection_route route;
@@ -67,6 +67,12 @@ bool lie_qwen_f16_ssm_input_late_plan_make(size_t rows,size_t m,size_t k,
 /* Diagnostic useful-output reuse:512feature rows x128tokens,one K32 stage,
  * sixteen waves. Native input/weight lookahead and arithmetic are retained. */
 bool lie_qwen_f16_ssm_feature_reuse_plan_make(size_t rows,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out);
+
+/* Private exact2048-token mask specialization, not a new arithmetic route.
+ * Complete token tiles make input/epilogue tail predicates redundant. Generic
+ * and ragged callers retain the native path; no model/default selection. */
+bool lie_qwen_f16_ssm_full_tokens_plan_make(size_t rows,size_t m,size_t k,
     lie_qwen_f16_projection_plan *out);
 
 #ifdef __cplusplus

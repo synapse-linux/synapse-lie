@@ -1,6 +1,16 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_FULL_TOKENS) && LIE_QWEN_SSM_FULL_TOKENS
+  constexpr bool kFullTokenTile = true;
+  static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue &&
+    LIE_QWEN_SSM_PLANAR==0);
+  static_assert(batch==2048);
+#else
+  constexpr bool kFullTokenTile = false;
+#endif
 #if defined(LIE_QWEN_SSM_SMALL_TILE) && LIE_QWEN_SSM_SMALL_TILE
   constexpr bool kQualifiedSsmSmallTile = true;
   static_assert(kSsmConv && BM==128 && BN==64 && (BK==2 || BK==4) &&
@@ -209,7 +219,7 @@
   for (int p = 0; p < kBPer; ++p) {
     const int idx = (p * kBlockThreads) + tid;
     const int t = t_block + (idx / BK);
-    b_ptr[p] = idx < kBUnits && t < static_cast<int>(batch)
+    b_ptr[p] = kFullTokenTile || (idx < kBUnits && t < static_cast<int>(batch))
                    ? x + (static_cast<std::size_t>(t) * k)
                    : nullptr;
   }
@@ -224,6 +234,11 @@
   std::uint32_t compact_d0, compact_d1;
   uint2 next_scale_bits, current_scale_bits;
   uint4 b_data[kBPer][4];
+  // The private full-token instance removes the conditional B load. Without
+  // named register values the compiler promotes its addressable lookahead
+  // array into another16 KiB of LDS. Preserve the native register staging,
+  // including the exact four word fetches and later swizzled stores.
+  uint4 full_b0, full_b1, full_b2, full_b3;
   // Register-A owns one complete feature row, both K32 blocks, per thread.
   // It retires these exact decoded values after the matrix loop's K64 stage.
   uint4 current_a[kRegisterA ? BK : 1][4];
@@ -322,10 +337,22 @@
       b_data[0][p]=ptr?*reinterpret_cast<const uint4*>(ptr+kb0*32):make_uint4(0u,0u,0u,0u);
     }
 #else
+    if constexpr (kFullTokenTile) {
+      static_assert(kBPer==1 && kBlockThreads==256 && BK==2);
+      const auto* src = reinterpret_cast<const uint4*>(b_ptr[0] +
+                                                      (kb0 + tid % BK) * 32);
+      full_b0=src[0];full_b1=src[1];full_b2=src[2];full_b3=src[3];
+      asm volatile("" : "+v"(full_b0.x), "+v"(full_b0.y),
+        "+v"(full_b0.z), "+v"(full_b0.w), "+v"(full_b1.x),
+        "+v"(full_b1.y), "+v"(full_b1.z), "+v"(full_b1.w),
+        "+v"(full_b2.x), "+v"(full_b2.y), "+v"(full_b2.z),
+        "+v"(full_b2.w), "+v"(full_b3.x), "+v"(full_b3.y),
+        "+v"(full_b3.z), "+v"(full_b3.w));
+    } else {
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
       const int kb = kb0 + (((p * kBlockThreads) + tid) % BK);
-      if (b_ptr[p] != nullptr && (kSsmConv || kb < num_kb)) {
+      if (kFullTokenTile || (b_ptr[p] != nullptr && (kSsmConv || kb < num_kb))) {
         const auto* src = reinterpret_cast<const uint4*>(b_ptr[p] + (kb * 32));
 #pragma unroll
         for (int c = 0; c < 4; ++c) {
@@ -337,6 +364,7 @@
           b_data[p][c] = make_uint4(0u, 0u, 0u, 0u);
         }
       }
+    }
     }
 #endif
 #endif
@@ -414,6 +442,13 @@
       s_b[task.k32][task.token][swizzle(task.token,task.word)]=b_data[0][p];
     }
 #else
+    if constexpr (kFullTokenTile) {
+      const int t=tid/BK,kk=tid%BK;
+      s_b[kk][t][swizzle(t,0)]=full_b0;
+      s_b[kk][t][swizzle(t,1)]=full_b1;
+      s_b[kk][t][swizzle(t,2)]=full_b2;
+      s_b[kk][t][swizzle(t,3)]=full_b3;
+    } else {
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
       const int idx = (p * kBlockThreads) + tid;
@@ -434,6 +469,7 @@
         s_b[kk][t][swizzle(t, c)] = b_data[p][c];
 #endif
       }
+    }
     }
 #endif
 #endif
@@ -964,14 +1000,14 @@
                             (BM == 128 && BN == 256 && BK == 2 && WM == 4 && WN == 2));
               static_assert(!kHcMix && (kRowGroup == 1 || kRowGroup == 4));
               constexpr std::uint32_t channels = 10240;
-              if (tok < batch) {
+              if (kFullTokenTile || tok < batch) {
 #pragma unroll
                 for (int v = 0; v < 4; ++v) {
                   const unsigned row = r0 + row_l + v * 4;
                   // Every float4 row fits the SSM M16384 grid.
                   const float4 current = src[v];
                   if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
-                      tok + 3 >= batch) {
+                      (!kFullTokenTile && tok + 3 >= batch)) {
                     *reinterpret_cast<float4*>(y + tok * m + row) = current;
                   }
                   if (row < channels && tok_l >= 3) {

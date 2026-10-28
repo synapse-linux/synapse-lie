@@ -1,0 +1,54 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "parent_provenance": [
+    "third_party/gufo/qwen-f16-projection-port.json"
+  ],
+  "base_commit": "46ad5b8cbf60c3643cbef79816fe5fef6e13b074",
+  "target": "gfx1151/wave32",
+  "candidate": "Exact2048 full token tiles remove redundant input/output tail predicates while retaining native B lookahead registers",
+  "shape": {
+    "rows": 2048,
+    "M": 16384,
+    "K": 2560,
+    "channels": 10240,
+    "taps": 4,
+    "BM": 256,
+    "BN": 128,
+    "BK": 2,
+    "WM": 8,
+    "WN": 1,
+    "threads": 256
+  },
+  "original_formats": {
+    "weights": "Q8_0",
+    "activation": "F16",
+    "accumulation_and_convolution": "F32"
+  },
+  "variant_id": "ssm.full.tokens2048.v1",
+  "regime": "ordinary prefill",
+  "source_sha256": {
+    "include/lie/qwen_f16_projection.h": "3845e6448151707334f6d356e51b82182159ebc5ebef425057ca2833d3d78bc9",
+    "include/lie/hip_qwen_f16_projection.h": "906c746dfb353b78467a8372cb4537213303e38cda8d22a52fed0382b9e4d216",
+    "src/models/qwen_f16_projection.c": "5cc3ef83a5cfd0f6baaf6cb236050a622d6cc9ad2402596a4db09bedf09da766",
+    "kernels/hip/qwen_flash/f16_projection.hip": "a0da3bd2ec80d56ea54ea1afeabd1a1b44a7a23f09ff63dd8809debdf6061dcb",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "1239810e77c615b5e0119e45ca4f1917f6c74ca7cc72e3c1a333413e76be220c",
+    "kernels/hip/qwen_flash/ssm_full_tokens_entry.inc": "e7eabc7389a42655eb330f6c993af755574f836b855b591d7b6553c68d32d932",
+    "tests/test_ssm_full_tokens.c": "53e50024453d571013c6f81e3ac37e0d5d65678d6e202db70db0abb375f4f6b7",
+    "tests/test_ssm_full_tokens_entry.cpp": "44a589dfe4cd7527d1a2b3b681e2b4bf56cd1d4dac9b8b482ff73b406946313e",
+    "tools/qualification/ssm_full_tokens/CMakeLists.txt": "f57fc428dd014e0a99eb5e90078ce40900a77ba6752b9f7f91945ccba1548612"
+  },
+  "qualification_receipt": "docs/development/validation/qwen-ssm-full-token-preparation-2026-10-28.json",
+  "qualification_receipt_sha256": "4ae9dbe7e9c2faed6728a8cff7313556de8a460f4402bdd952799c27f52b538a",
+  "all24_native_functions_and_metadata_exact": true,
+  "all12_native_host_entries_exact": true,
+  "new_quantization": false,
+  "new_activation_narrowing": false,
+  "actual_GPU_launch_verified": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "fallback_reason": "Private exact2048 preparation; complete GPU numerical, graph, image, timing and shared-model gates remain"
+}

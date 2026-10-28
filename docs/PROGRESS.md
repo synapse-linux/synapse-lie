@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R510 SSM full-token preparation, GPU qualification pending
+
+R510 prepares an exact2048-token SSM projection variant without changing the
+normal selector or numerical formats. Six CPU tests (normal and ASan/UBSan/LSan)
+pass. All24 existing device functions/full metadata and12 native host entries
+are byte-identical. The private variant keeps48 KiB LDS/220 VGPR/no spills after
+correcting an initially observed compiler promotion to64 KiB LDS. Complete GPU
+arrays/FP64/graph/image and matched operator/model timing remain pending; fewer
+static instructions are not a measured speedup. R482 remains selected and the
+active R508 benchmark is unchanged. Receipt:
+`docs/development/validation/qwen-ssm-full-token-preparation-2026-10-28.json`.
+
+
 ## 2026-10-28 — R509 normal HC delivery candidate prepared, not promoted
 
 Normal candidate uses the unchanged C17 selector/16argument enqueue without

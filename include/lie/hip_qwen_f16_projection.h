@@ -98,6 +98,13 @@ bool lie_hip_qwen_f16_ssm_feature_reuse(const void *weights,const void *half_inp
     const float *conv_weights,const float *history,float *qkv,float *convolved,
     uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);
 #endif
+#if defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
+/* Standalone exact2048-token mask qualification. Borrowed-buffer enqueue only;
+ * the generic/tail route and normal model selector remain unchanged. */
+bool lie_hip_qwen_f16_ssm_full_tokens(const void *weights,const void *half_input,
+    const float *conv_weights,const float *history,float *qkv,float *convolved,
+    uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);
+#endif
 #ifdef __cplusplus
 }
 #endif
