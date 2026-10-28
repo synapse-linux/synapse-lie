@@ -1,3 +1,22 @@
+## 2026-10-28 — R527 retained-count Q2 component closed/released
+
+Run`lie-q2-compact-real-counts-20261028-r527`,plan
+`eeec48c1a57893d2827bce6f07a62dffb5a4e9b23f633804919b694ac83bc273`,
+source`c285f781d84618804048da5f5ca4fb666c186496`. Admission15:46:37UTC,
+supervisor142497/start60356672. One fixture,masked preflight,frozen review,
+keeper/driver,collection and exact full-array CPU replay all exit0;29hashes
+verify,28metadata/code files local,full arrays retained remotely. No model
+inference/default change;new private cohort numerically qualified without a
+coherent gain. Strong
+`b003cd7a37221d92f2c30cc1dd3abcbec4b6ab8ebb161ae8a017950a8d81568c`;
+release`7aa6cb2da54be089ff9189a271e4ae9371e6b6aa426ac00d17042e847d0f68d4`
+at2026-10-28T15:48:39.174784UTC. Two external own PID/start/group/KFD scans
+pass before and again after replay;boot/model stat/exact registry tail match.
+CPU/GPU71.125/72C;leases=[]/owner-waived-five-fds,no waived lock operated,
+ports unassigned/unchecked. No owned job,FD,lease,waiter,reservation or future
+grant remains. R509 selected,MTP paused. Subsequent concrete scopes retain
+fresh live checks and automatic owned closure under standing user authorization.
+
 ## 2026-10-28 — R526 retained-count preparation is local only
 
 Source,CPU/sanitizer/reader checks and GPU-masked local client linking only.

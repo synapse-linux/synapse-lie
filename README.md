@@ -100,8 +100,13 @@ prefixes:28956descriptors/983040live slots,503..705tiles per bank. Weights,
 activations and row permutations remain synthetic;this is not a current R509
 route observation. Exact R525 numerical objects/images are reused without
 recompilation. Four CTests,one sanitizer executable and seven new reader tests
-pass. Actual new-cohort arrays/graphs/FP64/loaded images and complete timing
-still require a fresh bounded GPU scope;no model/default/performance claim.
+pass. The [completed R527 cohort](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-COMPACT-REAL-COUNTS-R527.md)
+now passes435full-array/exact-reference pairs(51unique),1632FP64,96nodes/
+95edges/1152args,both complete loaded images,29hashes and exact CPU replay.
+Full48operator duration143.416410to143.442429ms(+0.018143%),1/6faster with
+opposing order means;all slow/warm samples stay. No coherent gain or normal
+admission;R525's scoped skew benefit remains. R509 stays selected,MTP paused.
+Return to the larger retained first2K HC chain before a distinct source/ISA axis.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

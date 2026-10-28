@@ -630,11 +630,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Uniform duration+3.296371%,0/6faster;skew-1.800117%,6/6faster,both orders
       agree. All warm/slow samples retained,no new precision change.
       [Complete result](validation/qwen-q2-compact-code-stage-component-2026-10-28.json).
-    - [ ] Qualify retained actual-model route descriptors for this same transport;
-      keep the consistent skew benefit and native uniform without fitting a
-      selector from two synthetic distributions. Then shared ordinary-prefill
-      integration and canonical PP2048/TG128/AR guards for a useful measured
-      envelope. R509/MTP state stays unchanged;broader P03 remains open.
+    - [ ] Useful normal-model delivery for this transport remains unestablished:
+      keep R525's scoped skew benefit,native uniform and no fitted selector.
+      R527 qualifies the retained count/map cohort but supplies no coherent
+      gain. Shared ordinary-prefill integration/canonical PP2048/TG128/AR
+      guards follow a useful measured envelope. R509/MTP state unchanged;
+      broader P03 stays open,while next paid work returns to HC.
       - [x] R526 new real48count client/reader and portable data generator built:
         actual shared C17 encoder reproduces28956retained down descriptors/
         983040live slots. Four CTests,one sanitizer executable,seven reader
@@ -643,10 +644,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         Historical metadata/synthetic operands are explicit;no current-model
         gather-locality or GPU/timing claim. Original reader failure retained.
         [Preparation](validation/qwen-q2-compact-real-counts-preparation-2026-10-28.json).
-      - [ ] Freeze/CPU-verify bounded R527 actual cohort qualification with a
-        RAM floor covering26GBdevice+5GBCPU,51full pairs/384exact references,
-        1632FP64/96nodes/95edges/1152args and complete AB/BA timing. Then exact
-        CPU replay/external retirement before any shared normal admission.
+      - [x] R527 bounded actual cohort qualification:61method/16fresh-state
+        refusals,RAM floor64GiB;435full/reference pairs(51unique),1632FP64/
+        96nodes/95edges/1152args,18refusals,all AB/BA/warm/slow samples,
+        29hashes/exact CPU replay/external retirement pass. Complete duration
+        +0.018143%,1/6faster,opposing order means;no normal admission or fitted
+        selector. The old comparison description is fixed before freeze and
+        preserved. Do not rerun the unchanged cohort or normal curve.
+        [Result](validation/qwen-q2-compact-real-counts-component-2026-10-28.json).
     [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,

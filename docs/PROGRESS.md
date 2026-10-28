@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R527 real-count Q2 operator closes without a coherent gain
+
+R526 preparation committed`c285f781d`;R527 freezes the unchanged numerical
+objects over all48retained count/map sets.61CPUscope/archive/preflight refusals
+and16fresh-state refusals pass. The initial CPU draft's old two-pattern policy
+description is corrected and made strict before freeze;no GPU command used it.
+Plan`eeec48c1a57893d2827bce6f07a62dffb5a4e9b23f633804919b694ac83bc273`,
+admission15:46:37UTC,supervisor142497/start60356672. Fixture,masked preflight,
+frozen review,keeper/driver,collection and exact full-array CPU replay exit0.
+
+Complete48operator duration143.416410to143.442429ms(+0.018143%),1/6faster.
+AB+0.173838%,BA-0.136828%;the last slower native sample stays. No coherent
+component gain or minimum-gain cutoff. Retain R525's synthetic-skew6/6benefit
+as scoped evidence;do not fit a selector or repeat an unchanged model curve.
+435logical full-array/reference pairs include51unique full pairs and384exact
+references,1632FP64,three changed graphs including zero,18binding refusals,
+actual96nodes/95edges/1152args and exact loaded images.29hashes verify,
+28metadata/code files local;full arrays5611778793compressed bytes remain
+remote. Historical real counts/maps,synthetic weights/activations/permutations;
+no current-model gather-locality,task-quality or model PP/TG claim.
+
+Strong`b003cd7a37221d92f2c30cc1dd3abcbec4b6ab8ebb161ae8a017950a8d81568c`;
+release`7aa6cb2da54be089ff9189a271e4ae9371e6b6aa426ac00d17042e847d0f68d4`
+at15:48:39UTC. Two external own PID/start/group/KFD scans pass before and again
+after CPU replay;boot/model stat and exact registry tail match. CPU/GPU71.125/
+72C. Leases=[]/owner-waived-five-fds,no waived lock operated;ports unchecked.
+No owned job/FD/lease/waiter/reservation/future grant. R509 selected,MTP paused,
+2300PP/37AR open. Next audit current HC selected ISA/callers and retained
+experiments:historical first2K HC305.266ms/24.975%,not a fresh profile.
+[Full result and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-COMPACT-REAL-COUNTS-R527.md).
+
 ## 2026-10-28 — R526 complete retained-count Q2 qualifier prepared locally
 
 Previous turn is progress:R525 actual numerical/timing/replay/retirement result

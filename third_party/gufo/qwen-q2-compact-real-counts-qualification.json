@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "preparation": "third_party/gufo/qwen-q2-compact-real-counts.json",
+  "preparation_sha256": "1711f45f4ac89e9124310cbd492fded4a72e850e4f64127f5725b63c8e75a662",
+  "qualification": "docs/development/validation/qwen-q2-compact-real-counts-component-2026-10-28.json",
+  "qualification_sha256": "91ea4083f6da7d6a9b7548a09a3bca0010069b3f73aa3de1cdf28c6b9725d2a9",
+  "numerical_qualification_passed": true,
+  "runtime_caller": "Private lie_qualify_q2_compact_code_stage;normal native retained",
+  "normal_default_changed": false,
+  "component_gain_established": false,
+  "new_quantization": false
+}

@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R526 real48count Q2 qualifier built;4CTests,7reader tests,67refusals,exact2linked numerical images;no new GPU run",
+  "latest_completed_block": "R526 preparation committed c285f781d;R527 actual48count operator/review/replay/retirement pass;latency+0.0181425%,1/6faster,no normal admission",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-q2-compact-code-stage-20261028-r525",
-    "status": "CLOSED_NUMERIC_PASS_SKEW_BENEFIT_NATIVE_UNIFORM",
-    "plan_sha256": "a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465",
-    "strong_sha256": "49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3",
-    "release_sha256": "9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0",
+    "label": "lie-q2-compact-real-counts-20261028-r527",
+    "status": "CLOSED_NUMERIC_PASS_NO_COHERENT_COMPONENT_GAIN",
+    "plan_sha256": "eeec48c1a57893d2827bce6f07a62dffb5a4e9b23f633804919b694ac83bc273",
+    "strong_sha256": "b003cd7a37221d92f2c30cc1dd3abcbec4b6ab8ebb161ae8a017950a8d81568c",
+    "release_sha256": "7aa6cb2da54be089ff9189a271e4ae9371e6b6aa426ac00d17042e847d0f68d4",
     "external_passed": true,
     "external_passed_after_CPU_replay": true,
     "frozen_review_exit": 0,
@@ -47,11 +47,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-compact-code-stage-20261028-r525",
-    "status": "CLOSED_NUMERIC_PASS_SKEW_BENEFIT_NATIVE_UNIFORM",
-    "plan_sha256": "a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465",
-    "strong_sha256": "49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3",
-    "release_sha256": "9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0"
+    "label": "lie-q2-compact-real-counts-20261028-r527",
+    "status": "CLOSED_NUMERIC_PASS_NO_COHERENT_COMPONENT_GAIN",
+    "plan_sha256": "eeec48c1a57893d2827bce6f07a62dffb5a4e9b23f633804919b694ac83bc273",
+    "strong_sha256": "b003cd7a37221d92f2c30cc1dd3abcbec4b6ab8ebb161ae8a017950a8d81568c",
+    "release_sha256": "7aa6cb2da54be089ff9189a271e4ae9371e6b6aa426ac00d17042e847d0f68d4"
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze/CPU-verify R527 full real48count scope:51unique full pairs+384exact references,1632FP64,96nodes/95edges/1152args,8AB/BApairs;RAM floor accounts for26GBdevice+5GBCPU,bounded own keeper/full-array replay/external retirement. No unchanged model curve;R509 selected,MTP paused.",
+  "next_action": "Audit selected HcMixParallel<true> actual resources/ISA and strict C17 ordinary-prefill caller,retained HC negatives and F32 arithmetic. HC historicalfirst2K305.266ms/24.975%;do not repeat unchanged Q2 cohort or model curve. R509 selected,MTP paused;2300PP/37AR still open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Prepare one bounded R527 full real48count Q2 component qualification;retain R525 skew benefit without fitting a selector from two synthetic patterns.",
+  "current_work": "Return to paid first2K HC chain;source/ISA/caller audit of HcMixParallel<true> before a distinct specialization.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3804,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R526",
-    "receipt": "docs/development/validation/qwen-q2-compact-real-counts-preparation-2026-10-28.json"
+    "block": "R526/R527",
+    "receipt": "docs/development/validation/qwen-q2-compact-real-counts-component-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -6361,7 +6361,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R526 real48count Q2 qualifier built;4CTests,7reader tests,67refusals,exact2linked numerical images;no new GPU run",
+  "last_completed_block": "R526 preparation committed c285f781d;R527 actual48count operator/review/replay/retirement pass;latency+0.0181425%,1/6faster,no normal admission",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6415,11 +6415,11 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-q2-compact-code-stage-20261028-r525",
-    "status": "CLOSED_NUMERIC_PASS_SKEW_BENEFIT_NATIVE_UNIFORM",
-    "plan_sha256": "a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465",
-    "strong_sha256": "49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3",
-    "release_sha256": "9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0"
+    "label": "lie-q2-compact-real-counts-20261028-r527",
+    "status": "CLOSED_NUMERIC_PASS_NO_COHERENT_COMPONENT_GAIN",
+    "plan_sha256": "eeec48c1a57893d2827bce6f07a62dffb5a4e9b23f633804919b694ac83bc273",
+    "strong_sha256": "b003cd7a37221d92f2c30cc1dd3abcbec4b6ab8ebb161ae8a017950a8d81568c",
+    "release_sha256": "7aa6cb2da54be089ff9189a271e4ae9371e6b6aa426ac00d17042e847d0f68d4"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -11579,7 +11579,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T15:28:54.499920+00:00",
+  "updated_at": "2026-10-28T16:03:04.299761+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17187,5 +17187,15 @@
     "new_cohort_GPU_qualified": false,
     "numerical_objects_recompiled": false,
     "actual_model_route_distribution_unknown": true
+  },
+  "q2_compact_real_counts_component": {
+    "receipt": "docs/development/validation/qwen-q2-compact-real-counts-component-2026-10-28.json",
+    "sha256": "91ea4083f6da7d6a9b7548a09a3bca0010069b3f73aa3de1cdf28c6b9725d2a9",
+    "numerical_passed": true,
+    "latency_delta_percent": 0.01814250777392168,
+    "favorable_pairs": 1,
+    "normal_default_changed": false,
+    "raw_arrays_remote": true,
+    "full_array_CPU_replay": true
   }
 }
