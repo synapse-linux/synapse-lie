@@ -99,5 +99,18 @@
   "model_candidate_promoted": false,
   "model_GPU_receipt": "docs/development/validation/qwen-hc-moe-issue-fence-model8k-2026-10-28.json",
   "model_GPU_receipt_sha256": "5cf54e6219b9f9abe9c8c68daae052467d513ec94598ef3d98d03037630b6e49",
-  "observed_model_PP_delta_percent": -2.8699492798208714
+  "observed_model_PP_delta_percent": -2.8699492798208714,
+  "matched_model_preparation": "docs/development/validation/qwen-hc-moe-matched-preparation-2026-10-28.json",
+  "matched_model_preparation_sha256": "d3b7b51e5c2c5e77a919c969b65d14513ef577c302cb08e247bf50d21781464a",
+  "matched_model_source_sha256": {
+    "kernels/hip/qwen_flash/hc.hip": "9796ab38f72361c012c4b1797a3e2076ff4050f5fc28ce5fa994e6e398aa03e9",
+    "kernels/hip/qwen_flash/hc_moe_model_entry.inc": "d1413fe401298112899b9f2e9a555326f8934a287611872020c81fd3bd8a678c",
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "include/lie/qwen_hc_moe_next.h": "aa8297ff141be78ce8e120a3e5201408bc6620055a00632ff3cd46c3e1e4ae17",
+    "src/models/qwen_hc.c": "8fb1456e7c2d3b79619e6ad24d3915df5717bc5d9396fca42f3fb4f5694bcf08",
+    "tests/test_hc_moe_model_entry.cpp": "76f343df6c74e4ef40b944ee9793d8eea885cf4ae11406cf737aca0056fe16c3",
+    "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "6f4c300dc44c798efa933c6420472e5e40e9200859c0d6d2acc10ede3dc4ab7b"
+  },
+  "matched_model_GPU_verified": false
 }

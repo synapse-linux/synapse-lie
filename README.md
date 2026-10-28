@@ -93,6 +93,12 @@ PP-2.870%/ARguard-1.163%does not admit the private build. Separate traced target
 306.322to291.122ms(-4.962%)does not override that loss or identify its cause.
 Keep normalR482;isolate module/host routing with a same-binary control before
 another performance decision. No samples are filtered or quality narrowed.
+The [R504 matched-binary preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-PREPARATION-R504.md)
+now retains all24HC functions/full metadata and existing C17 archives exactly.
+Both private arms use one process-static C17 policy and the same numerical
+module;normal builds have no override. All28normal/sanitizer/entry/CMake tests
+pass. Next qualify the same executable/path, profiling actual corpus-walk
+suffixes/TG128 separately from throughput. No new GPU/model/default result.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

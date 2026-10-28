@@ -3202,7 +3202,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare a same-binary OFF/ON HC diagnostic over the selected shared owner, keeping module residency and host routing matched. Preserve R503 and separate unprofiled timings from complete-step diagnostic attribution before long-context/default admission.",
+  "next_action": "Same-executable/path OFF/ON C1 PP2048/TG128 with separate actual-corpus-walk diagnostics, complete outputs and unchanged benchmark protocol.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3662,7 +3662,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R503 model comparison closed/replayed:all26frontiers/24fullvectors/148hashes pass;PP-2.870%,ARguard-1.163%. Private R502 stays OFF,normal R482 retained. Separate trace target-4.962%;cause of unprofiled loss unproven.",
+  "current_work": "R504 matched-binary HC diagnostic prepared:28CPU/sanitizer tests,all24device functions/metadata and C17archives exact;normal R482 unchanged. Preparing actual-corpus-walk profile/model qualification.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6349,7 +6349,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R503 complete HC MoE model qualification and timing-boundary audit",
+  "last_completed_block": "R504 same-binary HC selector/build preparation",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14050,5 +14050,25 @@
     "full_saved_review_reproduced": true,
     "PP_delta_percent": -2.8699492798208714,
     "AR_guard_delta_percent": -1.16270791413986
+  },
+  "r504_hc_moe_matched_preparation": {
+    "receipt": "docs/development/validation/qwen-hc-moe-matched-preparation-2026-10-28.json",
+    "sha256": "d3b7b51e5c2c5e77a919c969b65d14513ef577c302cb08e247bf50d21781464a",
+    "passed": true,
+    "GPU_used": false,
+    "binaries": {
+      "bench": {
+        "path": "build/q2-hc-moe-matched-r504/synapse-lie-bench",
+        "sha256": "174e8131bac922957f4cee903f5d4509a636d387707c2c458ccaa79e8ef23240"
+      },
+      "server": {
+        "path": "build/q2-hc-moe-matched-r504/synapse-lie-server",
+        "sha256": "531e9a60f6048fa0090dafbdc3b9a11912892b91bbbb8128974beb6fd43250c7"
+      },
+      "captured": {
+        "path": "build/q2-hc-moe-matched-r504/synapse-lie-bench-captured",
+        "sha256": "5e424d2b1f387b8dffd0c21e82b081eecf8dfa3e9562e6b1e3a284e55bded43b"
+      }
+    }
   }
 }

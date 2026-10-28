@@ -27,7 +27,11 @@ extern "C" bool lie_hip_qwen_hc_moe_next_inject(
 extern "C" bool lie_hip_qwen_hc_moe_register_even(
     const lie_qwen_hc_moe_next_binding *b, float eps, void *stream_handle) {
 #if defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
-  const auto variant=lie_qwen_hc_moe_register_even_select(b,true);
+  // Private matched-binary qualification only. Read once, before any graph
+  // capture; both arms retain the same C17 selector and loaded device module.
+  static const bool issue_fence=lie_kernel_variant_enabled(
+      true,std::getenv("LIE_DIAG_HC_MOE_ISSUE_FENCE"));
+  const auto variant=lie_qwen_hc_moe_register_even_select(b,issue_fence);
   if (variant==LIE_QWEN_HMN_VARIANT_REFUSED) return false;
   if (variant==LIE_QWEN_HMN_VARIANT_ISSUE_FENCE)
     return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeHalfIssueFenceKernel);

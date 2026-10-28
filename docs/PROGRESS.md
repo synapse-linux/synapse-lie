@@ -1,4 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R504 same-binary HC diagnostic prepared
+
+Private build now selects OFF/ON in the same numerical entry through the same
+C17 selector. Existing exact-string policy reads the diagnostic once through
+thread-safe process-static initialization;later environment edits cannot change
+graph policy. Normal builds remove the override entirely and retain20public
+host bodies. No numerical operation,16argument ABI or model gate changes.
+
+All24R502device functions/full metadata and both C17 archives stay exact;
+other35GPU images unchanged. Shared bench/server/captured links/fatbin and
+actual getenv/C17/both-kernel references pass. All28normal/sanitizer/entry/
+context/CMake tests pass with leak detection,local CPUpeak89.875C. No GPU run.
+
+Next same-executable/path OFF/ON comparison, preserving canonical PP2048/
+chunk2048/TG128C1AR/noMTP. Separate diagnostic profiles must cover the actual
+four-frontier corpus walk,including each TG128 and restored prefix;R503's
+continuous8K/TG1trace is not a matched substitute for those suffix phases.
+R503negative observations remain;cause/default/long-context admission open.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-PREPARATION-R504.md).
+
 ## 2026-10-28 — R503 complete HC model comparison retained as negative evidence
 
 Canonical shared-core corpus-walk C1 AR/noMTP,PP2048/chunk2048/TG128,

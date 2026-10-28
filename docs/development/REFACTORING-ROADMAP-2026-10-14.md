@@ -1284,6 +1284,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             [Result](validation/qwen-hc-moe-issue-fence-model8k-2026-10-28.json).
             Remaining: same-binary residency/host-selection isolation before
             any long-context/default decision; keep R482 and all negative samples.
+            R504preparation now passes28CPU/sanitizer tests,all24device bodies/
+            metadata and unchanged C17archives;both private paths share the
+            process-static C17 policy. Actual matched GPU comparison remains,
+            with diagnostics over corpus suffix/TG128 phases rather than only
+            continuous8K/TG1. [Preparation](validation/qwen-hc-moe-matched-preparation-2026-10-28.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

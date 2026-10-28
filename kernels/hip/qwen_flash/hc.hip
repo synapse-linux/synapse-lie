@@ -13,6 +13,7 @@
 #include "hc_moe_register_even.hpp"
 #endif
 #if defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
+#include <cstdlib>
 #include "hc_moe_issue_fence.hpp"
 #endif
 using namespace lie::qwen_hip::hc;

@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 6
 
+## Private matched-binary HC policy — October 28, 2026
+
+R504 preserves the original binding and112byte/16argument kernel contracts.
+The private diagnostic reads its exact-string override once before capture and
+feeds the cached bool to the same C17 shape selector for either body. Normal
+mode excludes that override. Actual-entry CPU/sanitizer recorders verify both
+arms,invalid/empty/default values,all arguments/refusals/alias and stable policy
+after environment changes. All24device functions/full metadata and existing
+C17 archives remain exact. No new public CLI,session/KV/reactive ABI or GPU
+qualification. Same-executable actual-corpus-walk qualification is pending.
+
 ## Private shared C17 HC variant selection — October 28, 2026
 
 R502 adds an internal C17 enum/selector over the existing HC MoE binding;

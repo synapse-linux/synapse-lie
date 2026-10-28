@@ -5,6 +5,8 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <type_traits>
 #include <vector>
 struct __half{};
@@ -25,6 +27,9 @@ template<class...T>static void record(int kernel,dim3 grid,dim3 block,unsigned l
 #include "../kernels/hip/qwen_flash/hc_moe_model_entry.inc"
 #undef hipLaunchKernelGGL
 int main(){
+ const char* setting=std::getenv("LIE_DIAG_HC_MOE_ISSUE_FENCE");
+ const bool expected_issue=LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC&&
+     (!setting||std::strcmp(setting,"1")==0);
  auto ptr=[](uintptr_t at){return reinterpret_cast<void*>(at);};
  lie_qwen_hc_moe_next_binding b{};b.rows=2048;b.hidden=2560;b.streams=4;
  b.used=10;b.parts=3;b.gate_stride=513;
@@ -36,9 +41,14 @@ int main(){
  void* stream=ptr(0x50000000);const float eps=1e-6f;
  assert(lie_hip_qwen_hc_moe_register_even(&b,eps,stream));assert(launches.size()==1);
  const auto& l=launches[0];
- assert(l.symbol==(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC?23:19));
+ assert(l.symbol==(expected_issue?23:19));
  assert(l.grid.x==2048&&l.grid.y==1&&l.grid.z==1&&l.block.x==256&&l.block.y==1&&l.block.z==1&&l.stream==stream);
  assert((l.args==std::vector<uintptr_t>{at(0),at(1),at(2),at(3),at(4),513,10,at(5),3,at(6),at(7),2560,std::bit_cast<uint32_t>(eps),at(8),at(9),at(10)}));
+ const int original_symbol=l.symbol;
+ // Process-static policy cannot silently change after an environment edit.
+ assert(setenv("LIE_DIAG_HC_MOE_ISSUE_FENCE",expected_issue?"0":"1",1)==0);
+ assert(lie_hip_qwen_hc_moe_register_even(&b,eps,stream));
+ assert(launches.back().symbol==original_symbol);
  unsigned refusals=0;
  auto reject=[&](const lie_qwen_hc_moe_next_binding* bad,float e){
   const auto count=launches.size();assert(!lie_hip_qwen_hc_moe_register_even(bad,e,stream)&&launches.size()==count);++refusals;
@@ -56,5 +66,5 @@ int main(){
  assert(launches.back().args[7]==launches.back().args[15]);
  const auto count=launches.size();assert(lie_hip_qwen_hc_moe_next_inject(&b,eps,stream));
  assert(launches.size()==count+1&&launches.back().symbol==17);
- std::printf("{\"GPU_used\":false,\"model_candidate\":%s,\"actual_16_argument_entry\":true,\"pre_enqueue_refusals\":%u,\"native_next_entry_preserved\":true}\n",LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC?"true":"false",refusals);
+ std::printf("{\"GPU_used\":false,\"model_candidate\":%s,\"actual_16_argument_entry\":true,\"pre_enqueue_refusals\":%u,\"native_next_entry_preserved\":true,\"process_static_policy\":true}\n",expected_issue?"true":"false",refusals);
 }
