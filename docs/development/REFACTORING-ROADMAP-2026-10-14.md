@@ -1263,9 +1263,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           original112byte/16argument ABI,all11parent functions exact,
           12CPU/sanitizer tests;full numerical fixture linked. No GPU result.
           [Preparation](validation/qwen-hc-moe-issue-fence-preparation-2026-10-28.json).
-        - [ ] Complete matched GPU numerical/argument/image/operator timing,
-          full saved-array replay and external retirement; only then consider
-          shared C17 model selection and canonical performance qualification.
+        - [x] R501 matched GPU numerical/argument/image/operator timing,
+          full saved-array replay and external retirement:96arrays/737856FP64
+          values/32actual arguments/30hashes pass;latency-5.913%,6/6favorable.
+          No model PP/TG or automatic default claim.
+          [Result](validation/qwen-hc-moe-issue-fence-component-2026-10-28.json).
+        - [ ] Shared C17 model selection,actual bench/server/kernel wiring,
+          target/phase/shape fallbacks and canonical model performance qualification.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

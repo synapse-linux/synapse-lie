@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R500-HC-MoE-clock-free-control-preparation",
+  "latest_completed_block": "R501-HC-MoE-clock-free-component-qualified",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
-    "label": "lie-hc-moe-stages-20261028-r499",
-    "plan_sha256": "fc54d8e86123483e74efd6d47df7ff5523a0c54f3b71b831136f0564fb59e33e",
-    "strong_sha256": "34cf966e0966df6a8fc00f92e46b446b4b4c31105e5bc3c272455a913a5e12fb",
-    "release_sha256": "30892e4be97ff863cf747a32cd299838d2239623ca8f3940878583e92d52904b",
-    "released_at": "2026-10-28T01:10:28.293708+00:00",
+    "label": "lie-hc-moe-issue-fence-20261028-r501",
+    "plan_sha256": "e6b8072265e762826ec9380b6b13db95f3989ec07674ca7c2fd45b3159c1df5f",
+    "strong_sha256": "96bcc32d9a39e8cef7f7090f4347ea8be075c0e858dd016ed1360cf0a47ce8c6",
+    "release_sha256": "8e6031260b6c9443d7347c2fa73f29c554fcac8f430ccffda9bca05a235d6bfe",
+    "released_at": "2026-10-28T01:43:47.447659+00:00",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
@@ -20,7 +20,7 @@
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze and execute one full matched HC MoE issue-fence component against R499 release. Retain all original outputs,actual16argument bindings and whole images;only a favorable qualified operator proceeds to canonical shared model qualification.",
+  "next": "Integrate the qualified issue-boundary body through the shared C17 HC selector and existing numerical entry,build common bench/server archives,then canonical PP2048/chunk2048/TG128 C1 model comparison. NormalR482 remains selected until qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and execute one full matched HC MoE issue-fence component against R499 release. Retain all original outputs,actual16argument bindings and whole images;only a favorable qualified operator proceeds to canonical shared model qualification.",
+  "next_action": "Integrate the qualified issue-boundary body through the shared C17 HC selector and existing numerical entry,build common bench/server archives,then canonical PP2048/chunk2048/TG128 C1 model comparison. NormalR482 remains selected until qualification.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R499 intervals/closure complete. R500clock-free compiler-boundary control builds,has distinct ISA and12CPU/sanitizer tests pass;GPU numerics/operator timing remain pending.",
+  "current_work": "Clock-free HC component passes complete numerical/operator/graph/image qualification:latency-5.913%,6/6pairs. Shared C17 model integration and canonical model performance qualification remain.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3804,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R500",
-    "receipt": "docs/development/validation/qwen-hc-moe-issue-fence-preparation-2026-10-28.json"
+    "block": "R501",
+    "receipt": "docs/development/validation/qwen-hc-moe-issue-fence-component-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -14019,5 +14019,15 @@
     "GPU_used": false,
     "launch_verified": false,
     "operator_timing_pending": true
+  },
+  "r501_hc_moe_issue_fence_component": {
+    "receipt": "docs/development/validation/qwen-hc-moe-issue-fence-component-2026-10-28.json",
+    "receipt_sha256": "d6e1bece193f7fa614f0c7be85bab913d157c1ffe815a85533b53244b31307a9",
+    "plan_sha256": "e6b8072265e762826ec9380b6b13db95f3989ec07674ca7c2fd45b3159c1df5f",
+    "latency_change_percent": -5.912976117191226,
+    "favorable_pairs": 6,
+    "artifact_hashes": 30,
+    "normal_R482_unchanged": true,
+    "new_model_PP_TG": false
   }
 }

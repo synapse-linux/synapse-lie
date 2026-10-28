@@ -7,8 +7,11 @@ launch, shared C17 borrowed-span validator and exact INJECT/NEXT alias. No
 marker pointer, diagnostic buffer or hidden argument is added. Existing entry
 and actual graph validator are reused by symbol aliases;normal/sanitizer CPU
 recorders pass every original value/refusal. All11private-parent functions
-and metadata remain exact. Actual GPU numerical/graph/image/timing gates are
-pending; no public ABI, model caller, default, session/KV or reactive change.
+and metadata remain exact. R501now passes actual GPU numerical/graph/image/
+timing gates:32argument values/22pointers across2distinct native256thread
+nodes,whole12function loaded image,96complete arrays and exact CPUreplay.
+Component latency improves5.913%; no public ABI, model caller, default,
+session/KV or reactive change is inferred. Shared model integration is next.
 
 ## Private HC MoE issued-work diagnostic — October 28, 2026
 

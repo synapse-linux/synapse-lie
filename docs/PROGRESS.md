@@ -1,4 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R501 clock-free HC component qualifies with lower latency
+
+Complete HC MoE control1.812073to1.704926ms/call(-5.912976%);all6measured
+pairs favorable,ABandBAstrata both favorable. All2warmup/6measured pairs
+remain;two complete in-place continuations per event with identical resets.
+No timer/stamp buffer or stores in this candidate. This qualifies a distinct
+clock-free mechanism;it does not identify R499's cause or measure model PP/TG.
+
+All96complete arrays/737856independent FP64first-continuation values,
+three changed-input graphs,two in-place continuations,32timed output checks,
+guards/refusals and exact saved-review replay pass. Actual2graph nodes bind
+all32arguments/22pointers,native256threads and distinct functions. Loaded
+12function image matches;all11parent functions/full metadata stay exact.
+The complete1.669GBraw archive is byte-identical to R499's numerical archive.
+30artifact hashes verify;raw stays remote,29metadata/code files local.
+
+Fixture/review/driver/replay/external keeper exit0. Strong96bcc32d/release
+8e603126 at the saved release time;two external owned-PID/group scans empty,
+KFD/boot/model-stat/registry checks pass. Leases waived/unoperated,ports not
+assigned or checked,no owned job/future grant. Twelve preparation CPU/sanitizer
+cases and new loaded-image reader counterexamples pass. No new precision loss.
+
+Next connect through the shared C17 selector and existing HIP entry, preserving
+ordinary-prefill shape/context/target fallbacks, then qualify the original-Q2
+PP2048/chunk2048/TG128C1 corpus walk. Bench/server must share the same code/core.
+NormalR482 remains selected;MTP paused and2300PP/37AR remain open.
+[Full component result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-R501.md).
+
 ## 2026-10-28 — R500 clock-free HC control prepared
 
 To test the R499 instrumentation observation, retain only compiler issue/

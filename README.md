@@ -73,7 +73,13 @@ normal R482 and selected model PP/TG remain unchanged.
 The [R500 clock-free control](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-PREPARATION-R500.md)
 now builds with distinct ISA, original16argument ABI, no timer/stamp work and
 all11parent functions exact.12CPU/sanitizer tests pass; actual GPU numerical
-and operator timing qualification remain pending. It is not selected.
+and operator timing qualification now pass in the
+[R501 complete comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-R501.md):
+1.812073to1.704926ms/call(-5.913%),all6pairs favorable.96full arrays,
+737856FP64values,actual32argument graphs,loaded image,30hashes and exact
+saved-array CPUreplay/external retirement pass. Next shared C17 model
+integration and canonical model comparison; normalR482 remains selected.
+No new PP/TG gain is inferred from the component result.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)
