@@ -1,3 +1,24 @@
+## 2026-10-28 — R533 admitted and completed after consent reaffirmation
+
+The user reaffirmed the already-standing .157 test consent. Exact R533 inventory
+`902694aa...` is unchanged; fresh lookup exits 0 and frozen plan `af97e7df...`
+passes. Admission: 19:06:54 UTC, supervisor 143886/start 61557167. Fixture,
+preflight, review, driver, collection and exact CPU replay exit 0.
+Strong: `3b67741f6528f261e4d4b49ecc4db763d750f3065a64d2ad861f0a133eb7211c`;
+release: `30fe934b158aab7ff3e177023056790a8306199bd1333552cb71f27cdf365456`
+at 19:07:24 UTC. Two frozen external post-release scans pass before CPU replay:
+owned workload/reviewer identities and groups absent, KFD empty, boot/model-stat/
+registry receipts match. Leases=[] under `owner-waived-five-fds`; no waived lock
+operated. Ports were unassigned and unchecked. All handles are terminal.
+
+The separately added duplicate after CPU replay is rejected before process
+creation and stays unverified. No retry or alternate route; the frozen method's
+required release scans and replay are already complete. That optional rejection
+does not reopen completed original-scope gates or withdraw prior test consent.
+R530's historical extra check is not retried. R533 is a qualified negative,
+native retained; no normal model/default change. Any later scope uses fresh live
+gates and standing user authority, not a future grant from this release.
+
 ## 2026-10-28 — R533 fresh lookup rejected before process creation
 
 Only local method preparation/CPU tests occurred:65 scope/stage/frame refusals,

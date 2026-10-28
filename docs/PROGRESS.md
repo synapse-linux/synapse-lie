@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R533 actual GPU result: BM128 correct but 31.056% slower
+
+The owner reaffirmed the already-standing .157 test consent. Preserve earlier
+export rejection as history; actual fresh lookup then passes with the exact
+approved inventory. Plan `af97e7df...`, source `b06cb372e`, admission 19:06:54 UTC,
+supervisor 143886/start 61557167. One synthetic fixture, masked preflight, frozen
+review, driver, collection and exact saved-array CPU replay exit 0.
+No model inference or build was performed.
+
+All 102 full-array pairs, 544 FP64 witnesses, distinct poisons, zero cases 1/6,
+three changed graphs, 8 nodes/5 edges/88 arguments, 18 refusals and the complete
+loaded module pass. All 27 hashes verify; 26 files are local, with 2133001632
+compressed raw-array bytes retained remotely. Native 0.945534 ms/operator versus
+BM128 1.239176 ms means 31.055730% higher latency, with 0/6 faster pairs;
+AB +30.980055%, BA +31.131568%. All warm/slow samples are retained. Lower VGPR/LDS
+did not yield a speedup. Doubled CTAs and repeated low-rank delivery are source
+tradeoffs, not established traffic/occupancy causality. Native/R509 is retained.
+
+Strong `3b67741f...`, release `30fe934b...` at 19:07:24 UTC. Two frozen external
+release scans before CPU replay pass with owned identities/groups absent, KFD
+empty and boot/model-stat/registry matching. Leases=[] under
+`owner-waived-five-fds`; ports were unassigned.
+An optional duplicate scan added after the frozen method is rejected before
+process creation and stays unverified; it is not a missing original-plan check.
+The old R530 extra scan is not retried. CPU/GPU peaks: 78.25/50 C.
+Next audit the largest retained paid routed/fixed family and existing negatives;
+no unchanged BM128/fixed-surface/model curve. MTP is paused; 2300 PP / 37 AR
+remains open.
+[Complete result and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-R533.md).
+
 ## 2026-10-28 — R533 method ready; exact export rejected before fresh lookup
 
 R532 committedb06cb372e. Prepare the distinct R531 BM128/full11ABI component

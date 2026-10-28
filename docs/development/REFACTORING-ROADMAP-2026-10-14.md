@@ -1991,7 +1991,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       review rejects that exact read-only SSH payload twice. Resolve specific
       authorization without bypass;do not claim this extra scan passed.
     [Preparation](validation/qwen-hc-deferred-surface-preparation-2026-10-28.json).
-  - [ ] P05 distinct deferred-HC feature tile128,R531;original full11ABI.
+  - [x] P05 distinct deferred-HC feature tile128, R531–R533: qualified negative,
+    original full eleven-argument ABI. Broader paid-family performance work stays open.
     - [x] Source/CPU/ISA preparation:BM256to128 only,shared original arithmetic
       and dynamic shape fields.24native/25legacy device bodies/full metadata,
       20public host bodies exact;private global macro rejected twice. Actual
@@ -2007,17 +2008,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       full numerical loop/oracles/timing policy and old default expansions stay
       exact;distinct tile archive/schema. Five local CTests and static linked
       image/function audit pass. Planned8nodes/5edges/88arguments;no GPU claim.
-    - [ ] Fresh bounded GPU numerical/graph/loaded-image and balanced complete
-      operator timing qualification,all saved arrays and exact CPU replay.
-      R533 concrete method/eight-file scope prepared:65 local method refusals
-      and16 simulated live-state refusals pass;owned helpers unchanged. Exact
-      fresh read-only SSH export rejected before any process starts. Specific
-      R533-only outbound inventory/source/destination approval pending;no final
-      live plan,stage,GPU result or alternate execution route.
-    - [ ] Useful component followed by shared ordinary-prefill caller/canonical
-      full256K PP2048/TG128/AR guard;native other shapes/phases remain.
-    The separate R530 post-replay export rejection is not bypassed or retried.
-    [Preparation](validation/qwen-hc-deferred-tile128-preparation-2026-10-28.json).
+    - [x] R533 owner reaffirms standing consent. Fresh gates, actual GPU numerical/
+      graph/module/balanced timing, 27 hashes, exact saved-array CPU replay and
+      two frozen external release scans pass: 102 full pairs, 544 FP64 witnesses,
+      88 actual arguments. Native 0.945534 vs BM128 1.239176 ms/operator:
+      +31.055730%, 0/6 faster; both orders regress. All warm/slow samples retained;
+      no occupancy/traffic cause claimed.
+    - [x] Retain native/R509; do not add a normal caller/model curve for this
+      measured regression. Useful distinct variants still need shared caller
+      and full 256K PP2048/TG128/AR gates; broader P05 remains open.
+    A duplicate external scan added after the frozen method is rejected and
+    unverified; required original checks passed. No retry or R530 extra scan.
+    [Result](validation/qwen-hc-deferred-tile128-component-2026-10-28.json).
   - [x] Distinct P05 HC up/mix cooperative publication component(R203/R204):
     108exact arrays/576FP64witnesses per window,16actual graph bindings,
     96timed checks and20hashes with CPU replay pass. Identical native bodies;

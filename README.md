@@ -134,16 +134,19 @@ changing only BM256to128. Local source/CPU/ISA checks preserve all24native and
 25legacy fixed-surface functions;VGPR242to162,LDS24576to18432,no spills.
 Two normal/sanitizer tests verify all output indices and reject bad chain/ABI
 labels. Twice as many CTAs and repeated activation loads are explicit costs.
-GPU numerical and timing gates remain open;no speed or normal-default claim.
+These are preparation-only results; R533 below supplies the actual GPU result.
 The [R532 shared verifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-QUALIFIER-R532.md)
 now links the exact R531 object without numerical recompilation. Five local
 CTest/sanitizer checks and whole linked-image/default-path audits pass. The
-tile contract requires eleven arguments in both arms;actual GPU numerical,
-loaded-module and balanced timing checks remain pending.
-The [R533 bounded method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-METHOD-R533.md)
-passes65 local method and16 simulated live-state refusal controls. Automatic
-approval review rejected the exact SSH source export before any process started;
-specific R533-only authorization is pending. No new GPU result is claimed.
+tile contract requires eleven arguments in both arms; R533 below exercises the
+actual GPU numerical, loaded-module and balanced timing checks.
+The [R533 actual component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-R533.md)
+completes under the owner's reaffirmed standing test consent. All 102 full pairs,
+544 FP64 witnesses, 88 actual graph arguments, loaded image, 27 hashes and exact
+CPU replay pass. Native 0.945534 versus BM128 1.239176 ms/operator means
+31.055730% higher latency, with 0/6 faster pairs; native/R509 is retained.
+Two frozen external release scans pass before replay. An optional later
+duplicate scan is rejected and unverified; all required original-plan checks pass.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.
