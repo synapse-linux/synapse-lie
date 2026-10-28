@@ -1410,11 +1410,23 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               Two CTests including ASan/UBSan/LSan and four source controls
               pass. No GPU numerics,timing,occupancy or throughput claim.
               [Preparation](validation/qwen-iq2-feature-wave-output-preparation-2026-10-28.json).
-            - [ ] Explicit new mixed graph/reviewer contract:both wide arms
+            - [x] R522 explicit new mixed graph/reviewer contract:both wide arms
               use current128-feature grid.x=5;the old qualifier's native
               grid.x=10is not this control. Preserve all192nodes,2304args,
               191edges,three images,refusals and native BN64 tails before
               fresh full-array/FP64/changed-input graph and balanced timing.
+              Nine CPU/reader/sanitizer CTests,seven source controls,exact
+              three linked images and926actual legacy metadata records pass.
+              Original linked-container reference error1preserved;exact selected
+              control reference passes0without relaxed gates or GPU retry.
+              Numerical objects and original array/timing bodies are reused.
+              [Qualifier](validation/qwen-iq2-feature-wave-output-qualifier-2026-10-28.json).
+            - [ ] Fresh bounded GPU qualification of both gather modes:
+              all435full array/reference cases and1632encoded FP64 witnesses
+              per mode,changed-input graphs/21refusals,exact actual functions/
+              grids/three loaded images,balanced complete mixed48timing and
+              separate diagnostic ledgers. Original arrays/hash-bound independent
+              CPU replay and external retirement required before model work.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

@@ -64,6 +64,12 @@ reuses the shared arithmetic and replaces only epilogue output ownership.
 Native tokens/control ISA/metadata/tables remain exact;two CPU/sanitizer tests
 and four source checks pass. It is locally built,not GPU-qualified,selected
 or measured. Explicit mixed-graph/numerical/image and timing gates remain.
+The [R522 mixed qualifier](docs/development/validation/qwen-iq2-feature-wave-output-qualifier-2026-10-28.json)
+now builds with exact linked control/candidate images and explicit five-block
+wide arms/ten-block native tails. Nine CPU/reader/sanitizer tests and seven
+source controls pass;actual saved legacy metadata reproduces its old contract.
+This closes local preparation,not GPU numerics or timing. The initial wrong
+container reference failure is preserved and corrected without weaker gates.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

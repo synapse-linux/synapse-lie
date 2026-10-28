@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R520 full256K normal indexer comparison closed/released:148hashes,exact replay/16images/two external scans pass. PP-0.000988%,opposing pairs;retain R509. R521 private wave-output preparation complete;GPU qualifier/timing pending.",
+  "latest_completed_block": "R522 explicit mixed IQ2 wave-output qualifier built:9CPU/reader/sanitizer checks,7source controls,exact3linked images and926actual legacy metadata rows pass. GPU numerics/timing remain unmeasured.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-indexer-reuse8-normal256k-20261028-r520",
@@ -3200,7 +3200,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Commit the completed local preparation and closed R520 evidence,then implement the explicit R521 mixed graph/reviewer contract with grid.x=5 in both wide arms before a new bounded GPU qualification. No unchanged full-model rerun,post-hoc cutoff,precision change or MTP resumption.",
+  "next_action": "Freeze and CPU-qualify the new bounded component scope against R520 strong84af3819/releaseb5acac97,then fresh live admission for both numerical gathers and diagnostic traces. Keep original arrays/hash-bound remote CPU replay;no normal model rerun before useful component evidence.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3660,7 +3660,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "No active GPU scope. R520 published and not promoted;R521 private IQ2 wave-owned output built/CPU/static-qualified. Explicit mixed graph/reviewer and GPU numerics remain before timing.",
+  "current_work": "No active GPU scope. R522 qualifier ready for a new bounded component method with both gathers and separate traces;R509 remains selected.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8101,7 +8101,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "R520 completed8GPU cases/review,148hashes,exact replay/16images/external release. Preserved publication exit1;explicit normal-mode CPU repair resumes0 without changing statistics or rerunning GPU. Full result inconclusive;R509 retained. R521 private code/CPU/ISA preparation complete."
+    "evidence": "Implemented the explicit C17/current-wide graph and separate protocol schema;reused exact3numerical objects;9CPU/sanitizer/reader checks,7source controls,full linked image audit and926actual legacy metadata rows pass. Initial wrong-container reference failure1retained and corrected0 without weaker gates or GPU retry."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11572,7 +11572,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T12:06:56.457574+00:00",
+  "updated_at": "2026-10-28T12:47:35.368306+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17116,5 +17116,20 @@
     "all128points": true,
     "model_result_available": true,
     "normal_promoted": false
+  },
+  "r522_iq2_wave_output_qualifier": {
+    "receipt": "docs/development/validation/qwen-iq2-feature-wave-output-qualifier-2026-10-28.json",
+    "receipt_sha256": "05508f3f64540b576070eae57912cb9144ac46c234c03d5ef2280dbf23bf5ba3",
+    "passed": true,
+    "GPU_used": false,
+    "fixture": {
+      "path": "build/q2-iq2-feature-wave-output-qualifier-r522/fixture-build/lie-iq2-wave-output-qualify",
+      "sha256": "41a7896da4b8694aa6f362ceacfdf2a20def65bdc962d0d8b4f8cb858b5e87b3"
+    },
+    "distinct_CTests": 9,
+    "sanitizer_executions": 3,
+    "source_controls": 7,
+    "actual_GPU_numerics_timing_and_images_pending": true,
+    "normal_default_changed": false
   }
 }

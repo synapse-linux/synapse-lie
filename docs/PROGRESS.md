@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R522 mixed wave-output qualifier prepared with explicit roles
+
+The new private qualifier uses current128-feature/grid.x=5control and candidate
+wide arms,unchanged64-feature/grid.x=10native tails and the shared C17 actual
+graph contract. It observes192nodes/2304args/191edges and three exact functions.
+A separate schema makes old/new comparisons reject each other's records.
+Original complete-array/encoded-FP64 and balanced mixed48timing bodies remain
+shared and unchanged. Frozen gather names and the diagnostic trace reader
+check actual mode,roles,grids,order,nonoperator duration and exact signed closure.
+
+Nine distinct CTests pass,including three ASan/UBSan/LSan executions. New C17
+118refusals per mode,legacy156;1935owner cases/14,062,720checks per mode remain.
+Seven source controls pass:five actual CMake configuration refusals and exact
+legacy preprocessed helpers for both widths. All926actual saved R389metadata
+rows reproduce the saved graph contract and435case descriptors;no array/GPU
+replay is claimed by that metadata check. Maximum local CPU93.375C under98C.
+
+Three numerical objects are reused without recompilation. The linked fixture
+retains exact complete role images/functions/metadata and masked build-info.
+Initial audit1compared selected R509's wide container with a rebuilt R521
+container;function/metadata checks already passed. The corrected exact selected
+container reference passes0with no relaxed assertion or GPU retry. Both
+sources,error log and original extracts remain. No model/normal default change.
+
+Source/CPU preparation closes;both GPU gather modes,full arrays/FP64,changed
+graphs/21actualrefusals/images,balanced timings,separate traces and independent
+saved-array CPU replay/retirement remain. Fresh bounded scope/live checks next;
+no .157 stage/job/lease/waiter/reservation or future grant from this block.
+[Qualifier and exact remaining gates](development/validation/qwen-iq2-feature-wave-output-qualifier-2026-10-28.json).
+
 ## 2026-10-28 — R520 closes; retain selected normal four-query indexer
 
 All8GPU cases/frozen review/driver0.148collected hashes,exact frozen-review

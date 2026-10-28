@@ -15,14 +15,23 @@ mixed=module('mixed_iq2_numerics',HERE/'review-iq2-real-route.py')
 oracle=module('original_iq2_fp64',HERE/'review-iq2-halfwave.py')
 require=mixed.require
 
-def graph_contract(logs,routes,symbols,width):
+def graph_contract(logs,routes,symbols,width,*,control_features=64):
     require(type(width)is int and width in(64,128),'Unknown candidate token width')
+    require(type(control_features)is int and control_features in(64,128) and
+        (control_features==64 or width==128),'Unknown control feature geometry')
     require(set(symbols)=={'native64','native128','candidate'} and
         len(set(symbols.values()))==3,'Ambiguous reached symbols')
     binding=[row for row in logs if 'binding' in row]
-    require(binding==[dict(binding='iq2-feature-wide-real-graph-v1',nodes=192,
+    expected_binding=dict(binding='iq2-feature-wide-real-graph-v1',nodes=192,
         candidate_tile_rows=width,native64=symbols['native64'],native128=symbols['native128'],
-        candidate=symbols['candidate'],threads=256,explicit_arguments=2304,edges=191)],
+        candidate=symbols['candidate'],threads=256,explicit_arguments=2304,edges=191)
+    if control_features==128:
+        expected_binding.update(binding='iq2-feature-wave-output-real-graph-v1',
+            control_features=128,candidate_features=128)
+        require(len(binding)==1 and all(type(binding[0].get(k))is int for k in
+            ['nodes','candidate_tile_rows','control_features','candidate_features',
+             'threads','explicit_arguments','edges']),'Wrong wave-output binding integer type')
+    require(binding==[expected_binding],
         'Wrong actual graph binding')
     banks=[row for row in logs if 'graph_bank' in row]
     nodes=[row for row in logs if 'graph_node' in row]
@@ -65,7 +74,8 @@ def graph_contract(logs,routes,symbols,width):
             'Wrong reached numerical symbol')
         require(all(isinstance(node[k],list) and len(node[k])==3 and
             all(type(v)is int for v in node[k])for k in('grid','block')) and
-            node['grid']==[5 if changed else 10,bank['wide_tiles'if wide else'tail_tiles'],1] and
+            node['grid']==[5 if changed or (wide and control_features==128) else 10,
+                bank['wide_tiles'if wide else'tail_tiles'],1] and
             node['block']==[256,1,1] and type(node['dynamic_lds'])is int and node['dynamic_lds']==0,
             'Wrong actual graph geometry')
         tile=bank['tiles']+4*(bank['pair_offset']+(0 if wide else bank['wide_tiles']))
@@ -76,14 +86,19 @@ def graph_contract(logs,routes,symbols,width):
             'Actual borrowed argument differs')
     require(all(set(e)=={'graph_edge','to'} and all(type(v)is int for v in e.values())for e in edges) and
         edges==[dict(graph_edge=i,to=i+1)for i in range(191)],'Wrong actual dependencies')
-    return dict(graphs=1,nodes=192,explicit_arguments=2304,edges=191,
-        candidate_tile_rows=width,native_output_features_per_CTA=64,
+    result=dict(graphs=1,nodes=192,explicit_arguments=2304,edges=191,
+        candidate_tile_rows=width,native_output_features_per_CTA=control_features,
         candidate_output_features_per_CTA=128,threads=256,all_borrowed_spans_disjoint=True)
+    if control_features==128:
+        del result['native_output_features_per_CTA']
+        result.update(native_wide_output_features_per_CTA=128,
+            native_tail_output_features_per_CTA=64)
+    return result
 
-def metadata(logs,routes,source_sha,symbols,width):
+def metadata(logs,routes,source_sha,symbols,width,*,control_features=64):
     mixed.route_metadata(logs,routes,source_sha)
     cases=mixed.case_metadata(logs)
-    graph=graph_contract(logs,routes,symbols,width)
+    graph=graph_contract(logs,routes,symbols,width,control_features=control_features)
     require([x for x in logs if 'device_binding_refusals'in x]==[dict(device_binding_refusals=21,output_unchanged=True)],'Missing actual binding refusals')
     require(len(logs)==926,'Unknown or missing diagnostic records')
     return cases,graph
@@ -104,12 +119,20 @@ def loaded(root,plan):
         result[role]=dict(sha256=want['sha256'],bytes=len(actual))
     return result
 
-def check(root,want):
+def check(root,want,*,control_features=64):
     root=Path(root);raw=(root/'plan.json').read_bytes()
     require(hashlib.sha256(raw).hexdigest()==want,'Frozen plan digest differs')
     plan=json.loads(raw)
-    require(plan['schema']=='synapse-lie.iq2-feature-wide-mixed.v1' and
+    require(type(control_features)is int and control_features in(64,128),
+        'Unknown numerical comparison')
+    schema=('synapse-lie.iq2-feature-wave-output-mixed.v1'if control_features==128
+        else'synapse-lie.iq2-feature-wide-mixed.v1')
+    require(plan['schema']==schema and
         plan['model_inference']is False,'Wrong frozen numerical scope')
+    if control_features==128:
+        require(all(type(plan[k])is int and plan[k]==128 for k in
+            ['control_features','candidate_features','candidate_tile_rows']),
+            'Wrong wide output comparison')
     for name,digest in plan['staged_sha256'].items():
         with (root/name).open('rb')as f:require(hashlib.file_digest(f,'sha256').hexdigest()==digest,name)
     require(json.loads((root/'fixture-exit.json').read_text())['actual_exit_code']==0,'Fixture failed')
@@ -119,7 +142,8 @@ def check(root,want):
     route_reader=module('original_real_route_check',root/'route-review.py')
     for index,route in enumerate(routes,1):route_reader.check_record(route,index)
     logs=[json.loads(line)for line in(root/'fixture.jsonl').read_text().splitlines()]
-    cases,graph=metadata(logs,routes,plan['real_route_data_sha256'],plan['symbols'],plan['candidate_tile_rows'])
+    cases,graph=metadata(logs,routes,plan['real_route_data_sha256'],plan['symbols'],
+        plan['candidate_tile_rows'],control_features=control_features)
     grid=json.loads((root/'oracle-grid.json').read_text())
     require(len(grid)==256 and all(type(x)is int and 0<=x<2**64 and
         all((x>>(8*j))&255 in(8,25,43)for j in range(8))for x in grid),'Wrong original IQ2 grid')
