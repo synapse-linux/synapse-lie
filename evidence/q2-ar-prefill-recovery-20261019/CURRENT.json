@@ -3661,7 +3661,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R518 actual control/candidate full256K profile cases0 and1 exit0 with independent launch/module/numerical case checks. Candidate executes6000eight-query calls, native decode unchanged. Full warmups/ABBA throughput comparison running; normalR509/four remains selected.",
+  "current_work": "R518 measured control-a exited0 for all128frontiers; measured candidate-a running. Read-only indexer grid census identifies entirely empty workgroup issue as a separate unimplemented follow-up; no active workload or default change.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8102,7 +8102,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "Same GPU driver/keeper confirmed live; control full128point warmup0. Bound automatic CPU collection/replay/report pipeline validated and started as session30718, waiting for the existing driver; no new GPU scope."
+    "evidence": "Same driver/postprocessor live and first measured walk0.96,000integer-group census identifies a host/device-prefix-bound grid hypothesis; no source/kernel change or speed claim."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11573,7 +11573,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T08:54:09.247582+00:00",
+  "updated_at": "2026-10-28T09:19:41.871191+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11703,7 +11703,7 @@
   "active_runtime": {
     "label": "lie-indexer-reuse8-model256k-20261028-r518",
     "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_CONTROL_WARMUP",
+    "state": "RUNNING_MEASURED_CANDIDATE_A",
     "admission": {
       "at": "2026-10-28T08:25:04.078267+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -11715,14 +11715,14 @@
       "supervisor_pid": 137918,
       "supervisor_start_ticks": 57707143
     },
-    "current_case": "control-warmup",
+    "current_case": "candidate-a",
     "observed_KFD": [
-      "138122"
+      "138763"
     ],
     "local_driver_exec_session": 5115,
     "local_launcher_PID": 1479680,
     "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T083635631426Z.json",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T091802993476Z.json",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
@@ -11739,6 +11739,24 @@
         "case": "profile-candidate-262144",
         "event": "case_complete",
         "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
       }
     ]
   },
@@ -14192,7 +14210,7 @@
   "active_gpu_window": {
     "label": "lie-indexer-reuse8-model256k-20261028-r518",
     "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_CONTROL_WARMUP",
+    "state": "RUNNING_MEASURED_CANDIDATE_A",
     "admission": {
       "at": "2026-10-28T08:25:04.078267+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14204,14 +14222,14 @@
       "supervisor_pid": 137918,
       "supervisor_start_ticks": 57707143
     },
-    "current_case": "control-warmup",
+    "current_case": "candidate-a",
     "observed_KFD": [
-      "138122"
+      "138763"
     ],
     "local_driver_exec_session": 5115,
     "local_launcher_PID": 1479680,
     "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T083635631426Z.json",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T091802993476Z.json",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
@@ -14228,6 +14246,24 @@
         "case": "profile-candidate-262144",
         "event": "case_complete",
         "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
       }
     ]
   },
@@ -14532,7 +14568,7 @@
   "r518_indexer_reuse8_model256k_runtime": {
     "label": "lie-indexer-reuse8-model256k-20261028-r518",
     "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_CONTROL_WARMUP",
+    "state": "RUNNING_MEASURED_CANDIDATE_A",
     "admission": {
       "at": "2026-10-28T08:25:04.078267+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14544,14 +14580,14 @@
       "supervisor_pid": 137918,
       "supervisor_start_ticks": 57707143
     },
-    "current_case": "control-warmup",
+    "current_case": "candidate-a",
     "observed_KFD": [
-      "138122"
+      "138763"
     ],
     "local_driver_exec_session": 5115,
     "local_launcher_PID": 1479680,
     "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T083635631426Z.json",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T091802993476Z.json",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
@@ -14568,6 +14604,24 @@
         "case": "profile-candidate-262144",
         "event": "case_complete",
         "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
       }
     ]
   },
@@ -14615,5 +14669,15 @@
     "source_sha256": "43f8ad3fac7c93f0986fb8e6158281ef6727764543787c6ac7d1f1bc5ba2337a",
     "new_GPU_window_started": false,
     "default_promotion": false
+  },
+  "r518_indexer_grid_extent_intake": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-indexer-grid-extent-intake-2026-10-28.json",
+    "receipt_sha256": "92d637bf9c4598ef7bb49953579c2fcc26f306b60cc3b3f01cbd94c82bf834fe",
+    "status": "PROPOSAL_NOT_IMPLEMENTED",
+    "GPU_used": false,
+    "speedup_measured": false,
+    "active_R518_scope_changed": false,
+    "host_device_prefix_contract_pending": true
   }
 }

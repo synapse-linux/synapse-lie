@@ -1338,6 +1338,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           replay pass. Same executable/path/module, two profiles, two complete
           warmups and four ABBA walks; no GPU admission/result claimed.
           [Method](validation/qwen-indexer-reuse8-model256k-method-2026-10-28.json).
+      - [ ] Separate follow-up after R518: assess owner-bound score-grid extent.
+        The source-only96,000group census identifies entirely empty workgroups;
+        it changes no current kernel or acceptance gate and measures no speedup.
+        Resolve the typed host/device-prefix loan contract, then qualify exact
+        arrays/geometry and a separately frozen same-body comparison before use.
+        [Intake](validation/qwen-indexer-grid-extent-intake-2026-10-28.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "analysis_kind": "source-derived integer dispatch census; not a performance measurement",
+  "GPU_used": false,
+  "model_inference": false,
+  "production_source_changed": false,
+  "current_R518_workload_changed": false,
+  "logical_groups_checked": 96000,
+  "selected_points": [
+    {
+      "context": 8192,
+      "query_reuse": 4,
+      "current_y": 257,
+      "bounded_y_by_subcall": "7/7/8/8",
+      "current_workgroups": 1579008,
+      "useful_workgroups": 46080,
+      "bounded_workgroups": 46080,
+      "entirely_empty_workgroups": 1532928,
+      "removable_workgroup_fraction_percent": 97.08171206225681
+    },
+    {
+      "context": 32768,
+      "query_reuse": 4,
+      "current_y": 257,
+      "bounded_y_by_subcall": "31/31/32/32",
+      "current_workgroups": 1579008,
+      "useful_workgroups": 193536,
+      "bounded_workgroups": 193536,
+      "entirely_empty_workgroups": 1385472,
+      "removable_workgroup_fraction_percent": 87.7431906614786
+    },
+    {
+      "context": 65536,
+      "query_reuse": 4,
+      "current_y": 257,
+      "bounded_y_by_subcall": "63/63/64/64",
+      "current_workgroups": 1579008,
+      "useful_workgroups": 390144,
+      "bounded_workgroups": 390144,
+      "entirely_empty_workgroups": 1188864,
+      "removable_workgroup_fraction_percent": 75.29182879377431
+    },
+    {
+      "context": 131072,
+      "query_reuse": 4,
+      "current_y": 257,
+      "bounded_y_by_subcall": "127/127/128/128",
+      "current_workgroups": 1579008,
+      "useful_workgroups": 783360,
+      "bounded_workgroups": 783360,
+      "entirely_empty_workgroups": 795648,
+      "removable_workgroup_fraction_percent": 50.38910505836576
+    },
+    {
+      "context": 262144,
+      "query_reuse": 4,
+      "current_y": 257,
+      "bounded_y_by_subcall": "255/255/256/256",
+      "current_workgroups": 1579008,
+      "useful_workgroups": 1569792,
+      "bounded_workgroups": 1569792,
+      "entirely_empty_workgroups": 9216,
+      "removable_workgroup_fraction_percent": 0.5836575875486382
+    },
+    {
+      "context": 8192,
+      "query_reuse": 8,
+      "current_y": 257,
+      "bounded_y_by_subcall": "7/7/8/8",
+      "current_workgroups": 789504,
+      "useful_workgroups": 23040,
+      "bounded_workgroups": 23040,
+      "entirely_empty_workgroups": 766464,
+      "removable_workgroup_fraction_percent": 97.08171206225681
+    },
+    {
+      "context": 32768,
+      "query_reuse": 8,
+      "current_y": 257,
+      "bounded_y_by_subcall": "31/31/32/32",
+      "current_workgroups": 789504,
+      "useful_workgroups": 96768,
+      "bounded_workgroups": 96768,
+      "entirely_empty_workgroups": 692736,
+      "removable_workgroup_fraction_percent": 87.7431906614786
+    },
+    {
+      "context": 65536,
+      "query_reuse": 8,
+      "current_y": 257,
+      "bounded_y_by_subcall": "63/63/64/64",
+      "current_workgroups": 789504,
+      "useful_workgroups": 195072,
+      "bounded_workgroups": 195072,
+      "entirely_empty_workgroups": 594432,
+      "removable_workgroup_fraction_percent": 75.29182879377431
+    },
+    {
+      "context": 131072,
+      "query_reuse": 8,
+      "current_y": 257,
+      "bounded_y_by_subcall": "127/127/128/128",
+      "current_workgroups": 789504,
+      "useful_workgroups": 391680,
+      "bounded_workgroups": 391680,
+      "entirely_empty_workgroups": 397824,
+      "removable_workgroup_fraction_percent": 50.38910505836576
+    },
+    {
+      "context": 262144,
+      "query_reuse": 8,
+      "current_y": 257,
+      "bounded_y_by_subcall": "255/255/256/256",
+      "current_workgroups": 789504,
+      "useful_workgroups": 784896,
+      "bounded_workgroups": 784896,
+      "entirely_empty_workgroups": 4608,
+      "removable_workgroup_fraction_percent": 0.5836575875486382
+    }
+  ],
+  "aggregate": {
+    "4": {
+      "frontiers": 125,
+      "current_workgroups": 197376000,
+      "hypothetical_bounded_workgroups": 100992000,
+      "entirely_empty_workgroups": 96384000,
+      "removable_workgroup_fraction_percent": 48.83268482490272
+    },
+    "8": {
+      "frontiers": 125,
+      "current_workgroups": 98688000,
+      "hypothetical_bounded_workgroups": 50496000,
+      "entirely_empty_workgroups": 48192000,
+      "removable_workgroup_fraction_percent": 48.83268482490272
+    }
+  },
+  "scope": "Existing ordinary-prefill2048/512-row ratio4 selector at8K..256K; capacity262273/max_blocks65600",
+  "invariants": [
+    "Same admitted keys/scores and original F32 operations",
+    "The removed workgroups already return before all key loads",
+    "No claim of reduced valid memory traffic, occupancy or achieved bandwidth",
+    "Original score and mark buffers/strides and mark kernel unchanged in this proposal"
+  ],
+  "unmet_requirements": [
+    "A typed owner-bound host prefix must be proven equal to ordered device position before enqueue; the current borrowed binding intentionally contains only the device pointer",
+    "Reject overflow/mismatched prefix, unsupported shape/phase/capture and stale loan epochs; never read device position on CPU",
+    "New separate same-body control/candidate scope, full GPU arrays and actual geometry before a model performance claim",
+    "R518 tests only four/eight reuse; this range hypothesis is not part of that frozen comparison"
+  ],
+  "source_sha256": {
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "2f73c2dd77b6b995ff35a0ac0c70f08fa84f04d054d3d58e27ae131b22ed89cb",
+    "build/q2-indexer-carry-normal-r406/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "05fc58e63c931698199be401fd89e3c197a61211c10496218f0cef29fc913b2e",
+    "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/audit-grid-extent.py": "a6e7f2217b1eba0b8c99a9e620f7619c13faf9c2c9ad43dc22cc67ef43f0e4ff"
+  },
+  "output_csv_sha256": "35502d09d649559432fdd481a9778cc5c9ef9be06b87078f8d26f89ea531c1bc",
+  "speedup_measured": false,
+  "default_changed": false,
+  "schema": "synapse-lie.indexer-grid-extent-intake.v1",
+  "status": "PROPOSAL_NOT_IMPLEMENTED",
+  "observed_model_GPU_position_host_equality_proven": false,
+  "CPU_thermal": {
+    "argv": [
+      "python3",
+      "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/audit-grid-extent.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 43.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 52.625
+    },
+    "elapsed_s": 1.0272089059872087
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-GRID-EXTENT-INTAKE-R518.md",
+  "CSV": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-GRID-EXTENT-INTAKE-R518.csv",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-GRID-EXTENT-INTAKE-R518.md": "06448ba753e65e4ed6aecfdb1d7f32a8b84493af64b15bef2aeb91b8d2405d20",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-GRID-EXTENT-INTAKE-R518.csv": "35502d09d649559432fdd481a9778cc5c9ef9be06b87078f8d26f89ea531c1bc"
+  },
+  "publisher_sha256": "7fe274cd596746426e6487001405755dfd16316aacab5e5ef0b21ca0b90f397f"
+}

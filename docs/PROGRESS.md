@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R518 grid-extent source audit, no active experiment change
+
+The measured control-a walk exited0 across all128frontiers; candidate-a is
+running. A separate read-only integer census finds that the scorer still uses
+257grid-y groups from allocated65600blocks at every admitted context. Groups
+beyond the causal prefix exit before key loads. A hypothetical owner-bound
+extent removes97.082%entirely empty groups at8K,87.743%at32K,50.389%at128K and
+0.584%at256K;96,000integer-group checks preserve all accepted causal groups.
+These are logical dispatch counts, not speedups, reduced valid weight reads,
+occupancy or bandwidth measurements. No kernel, precision or active scope changed.
+
+The existing caller has host start_pos, but the HIP loan intentionally exposes
+only the device-position pointer. A typed prefix/generation equality contract,
+overflow/refusal checks and new GPU arrays/geometry/model measurement remain
+before implementation/admission. This is a follow-up hypothesis after R518,
+not a new acceptance dependency for its current four/eight comparison.
+[Audit and boundaries](development/validation/qwen-indexer-grid-extent-intake-2026-10-28.json).
+
 ## 2026-10-28 — R518 bounded post-closure processing attached
 
 The same GPU keeper remains active; its full128point control warmup exited0.
