@@ -1,5 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R525 Q2 compact-code qualification retains a consistent skew benefit
+
+Previous turn is progress:commit`55408934d`records the complete private R524
+preparation. R525 freezes the unchanged numerical objects/oracles,one bounded
+fixture and exact ownership helpers;57scope/archive/preflight refusals and16
+fresh-state refusals pass. Actual admission14:39:59UTC,supervisor142029/
+start59956725,plan`a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465`.
+Fixture,masked preflight,frozen reviewer,keeper/driver,collection and exact saved
+full-array CPU replay all exit0.33complete bit-identical pairs/1056FP64,
+three changed graphs/112refusals/twelve args/one edge/full loaded images pass;
+28hashes verify,27metadata/code artifacts local,raw arrays retained remotely.
+
+Complete operator uniform2.933302688to3.029995229ms(+3.296371%,0/6faster),
+skew2.934480000to2.881655937ms(-1.800117%,6/6faster). Both AB/BA strata
+agree in each distribution;all four warm and twelve measured pairs remain.
+Retain the consistent skew benefit,without globally enabling the slower uniform
+path or fitting a routing/context cutoff from two synthetic operand patterns.
+Next qualify retained actual-model route descriptors;shared C17 normal admission
+and canonical PP2048/TG128/AR guards remain. Normal R509 unchanged,MTP paused;
+2300PP/37AR remain open. No new quantization or precision narrowing.
+
+Strong`49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3`;
+release`9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0`
+at14:40:23UTC. Two external own-process/group/KFD scans pass before and again
+after replay;boot/model stat and registry release agree. CPU/GPU70.250/55C;
+leases=[]/owner-waived-five-fds,no waived lock operated,ports unassigned/unchecked.
+No owned job/FD/lease/waiter/reservation/future grant remains. The local report's
+first write failed with a nearly full filesystem;only obsolete R415 server/
+captured linked outputs were removed,retaining its measured bench/objects/library
+and all evidence. Selected/historical controls stay. Physical space reclaimed
+is not inferred from deleted logical bytes;exact cleanup observations retained.
+[Full result and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-COMPACT-CODE-STAGE-R525.md).
+
 ## 2026-10-28 — R524 distinct compact-code Q2 transport prepared
 
 Return to the paid first2K Q2-down body,historically151.127138ms/48calls in

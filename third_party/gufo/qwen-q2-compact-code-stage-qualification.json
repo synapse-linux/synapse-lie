@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "original_preparation": "third_party/gufo/qwen-q2-compact-code-stage.json",
+  "original_preparation_sha256": "30e51785501d612b2e9ab6166988362b11e4b0e4309203a2a80a469d45da59b6",
+  "source_commit": "55408934ddb28a46dabaa01209c271991258e15c",
+  "qualification": "docs/development/validation/qwen-q2-compact-code-stage-component-2026-10-28.json",
+  "qualification_sha256": "5e04999e9059810bbf17eb22574ba3240999616598eb78a2784b6d1f608761d9",
+  "numerical_qualification_passed": true,
+  "private_runtime_caller": "lie_qualify_q2_compact_code_stage",
+  "actual_normal_model_caller": false,
+  "normal_default_changed": false,
+  "consistent_skew_benefit_retained": true,
+  "uniform_regression_retained": true,
+  "new_quantization": false
+}

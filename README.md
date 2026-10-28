@@ -85,9 +85,15 @@ keeps original two-bit bytes in LDS until consumption,without new quantization.
 All42native functions/metadata stay exact. Candidate96to88VGPR,18560to14464LDS,
 zero scratch,unchanged WMMA/barriers;2641to2648static packets. Eight CPU/reader
 CTests including two sanitized executables pass;20,971,520integer comparisons
-and40,960changed-bit refusals per mode. The linked numerical qualifier is ready,
-but actual GPU arrays/FP64/graphs/images and timing are still unverified. R509
-stays selected;this resource reduction is not a speed or occupancy claim.
+and40,960changed-bit refusals per mode. That preparation did not include GPU
+execution;the resource reduction alone is not a speed or occupancy claim.
+The [R525 complete operator qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-COMPACT-CODE-STAGE-R525.md)
+now passes33full bit-identical pairs/1056FP64/three changed graphs/112refusals,
+actual arguments/edge/full images,28hashes and exact saved-array CPU replay.
+Uniform duration+3.2964%(0/6faster),skew-1.8001%(6/6faster);both order strata
+agree. Retain the skew benefit and native uniform path. Actual-model route
+qualification and shared admission remain;no threshold fitted from two synthetic
+patterns,no normal/model PP/TG claim. R509 stays selected,MTP paused.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

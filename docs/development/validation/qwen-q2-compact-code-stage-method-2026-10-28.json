@@ -1,0 +1,255 @@
+{
+  "schema": "synapse-lie.q2-compact-code-stage-method.v1",
+  "passed": true,
+  "plan_sha256": "a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465",
+  "frozen_scope": {
+    "MTP_optimization_paused": true,
+    "analysis_source_sha256": {
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/collect.py": "0a1bcaf67405ab2469fe82c9bdd88c751c0c90b082b36df7b2788c6d5673b4c9",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/external-check.py": "fc337b072dd2fb9a2fec9812a978cca4282eb577f8c98e4c7c2a2194173feb95",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/freeze-plan.py": "4c9c6d65dff21535d35b894c1cccf68f01633491d2f5f7eee60d9e41ebab5b5d",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/prepare-method.py": "be7c5f01cf0a1cb52452d7b0e0cd882fc4ebfbbf7522c7bbd8ea1618551b7ea9",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/test-freeze.py": "d3b86f0a914805be35c973eb09f2604ed7f0aeb6f5c264eec30c450b41246c6e",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/test-method.py": "153fdc13ab767418d55e78f6a2113227e2d1d64d73771b939c5f4dafafb4ab0f",
+      "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/window-runner.py": "ae05ea329b42a4763ea8e00a59da4c271ff657199f0c79e94ea52ece7fe7cbf1"
+    },
+    "array_archive_uncompressed_bytes": 3806766372,
+    "authorization": "Standing direct .157 authorization with owner-waived five FDs and repetitive declarations; fresh boot/registry/KFD/model-stat/resource gates remain mandatory. No locks claimed, foreign cleanup, future reservation, model payload access or model inference.",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "build_proof_sha256": "802dc2f8a7792bf7b41a1ed18c9fa332a78f0efa74698fe5337eee740cfb0d9f",
+    "case_seconds": {
+      "fixture": 900
+    },
+    "cases": [
+      "fixture"
+    ],
+    "comparison_contract": {
+      "calls_per_timing_arm": 8,
+      "conditioning_calls_per_arm": 2,
+      "discard_slow_samples": false,
+      "measured_pairs_per_pattern": 6,
+      "minimum_gain_threshold": null,
+      "patterns": [
+        7,
+        8
+      ],
+      "predeclared_warmups_per_pattern": 2,
+      "rounds_per_pattern": 8,
+      "timing_scope": "Same-process complete eager operator plus stream synchronization wall time; copies/oracles/archive/graphs/code capture excluded"
+    },
+    "cpu_limit_mc": 100000,
+    "expected_image_sha256": {
+      "candidate": "35816dc1e0ae43aa69b03dfef26e0e73e5ba89cc48b2337201aec40db4f26d76",
+      "parent": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+    },
+    "fixed_environment": {},
+    "fixture_argv": [
+      "./fixture",
+      "--qualify",
+      "arrays.bin.gz"
+    ],
+    "future_grant": false,
+    "graph_symbols": {
+      "candidate": "_ZN3lie8qwen_hip6routed30RoutedQ2CompactCodeStageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "parent": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+    },
+    "hypothesis": "R524 preserves original Q2_K storage, F32 affine/palette, F16 rounding and ordered K16 WMMA; adjacent producers publish disjoint raw halves, consumer extracts exact two-bit plane; code LDS8192 to4096, no numerical-format change. Complete matched operator timing decides.",
+    "installed_files": [],
+    "label": "lie-q2-compact-code-stage-20261028-r525",
+    "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "loaded_images": {
+      "candidate": {
+        "bytes": 107584,
+        "sha256": "35816dc1e0ae43aa69b03dfef26e0e73e5ba89cc48b2337201aec40db4f26d76"
+      },
+      "parent": {
+        "bytes": 2173616,
+        "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+      }
+    },
+    "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "local_inputs": {
+      "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/core-case.py",
+      "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r524-q2-compact-code-stage-preparation/expected-candidate.hsaco",
+      "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r524-q2-compact-code-stage-preparation/expected-parent.hsaco",
+      "fixture": "build/q2-compact-code-stage-r524/fixture/lie-q2-compact-code-qualify",
+      "q2-array-oracle.py": "tools/qualification/q2-array-oracle.py",
+      "review-attention-mask-union-run.py": "tools/qualification/review-attention-mask-union-run.py",
+      "review-q2-code-reuse.py": "tools/qualification/review-q2-code-reuse.py",
+      "review-q2-compact-code-stage.py": "tools/qualification/review-q2-compact-code-stage.py"
+    },
+    "method_checks_sha256": "5065423d9418906364eedc3b256b608fdf71011c0047b2a647697e049717edf6",
+    "method_only_draft": false,
+    "min_disk_free_bytes": 17179869184,
+    "min_memory_available_kib": 16777216,
+    "model_assets": {
+      "qwen": {
+        "exists": true,
+        "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+        "stat": {
+          "bytes": 147207127040,
+          "ctime_ns": 1790245042601989314,
+          "device": 52,
+          "inode": 3116203,
+          "mtime_ns": 1789830972390000000
+        }
+      }
+    },
+    "model_inference": false,
+    "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+    "numerical_contract": {
+      "fixture_binary_sha256": "0f7e4ee838098694b13ea8331d3d2d1ddf3f030b4dcceedecb887c6210f6c534",
+      "graph_grid": [
+        20,
+        657,
+        1
+      ],
+      "images": {
+        "candidate": {
+          "bytes": 107584,
+          "display_name": "void lie::qwen_hip::routed::RoutedQ2CompactCodeStageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "sha256": "35816dc1e0ae43aa69b03dfef26e0e73e5ba89cc48b2337201aec40db4f26d76",
+          "symbol": "_ZN3lie8qwen_hip6routed30RoutedQ2CompactCodeStageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+        },
+        "parent": {
+          "bytes": 2173616,
+          "display_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+          "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+          "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_"
+        }
+      },
+      "logical_k": 640,
+      "m": 2560,
+      "operator": "q2-compact-code-stage",
+      "physical_k": 768,
+      "target": "gfx1151",
+      "threads": 256,
+      "tile_rows": 48
+    },
+    "operation_contract": {
+      "BK": 2,
+      "BM": 128,
+      "BN": 48,
+      "FP64_witnesses": 1056,
+      "actual_graph_arguments": 12,
+      "actual_graph_dependency_edges": 1,
+      "calls_per_timing_arm": 8,
+      "changed_input_graph_replays": 3,
+      "conditioning_calls": 2,
+      "experts": 512,
+      "full_array_pairs": 33,
+      "invalid_refusals": 112,
+      "logical_k": 640,
+      "m": 2560,
+      "measured_pairs": 12,
+      "numerical_axis": "Private raw-code LDS transport only; consumer integer plane extraction",
+      "original_model_inference": false,
+      "physical_k": 768,
+      "predeclared_warmup_pairs": 4,
+      "storage_type": 10,
+      "threads": 256,
+      "timing_pairs": 16,
+      "wave": 32
+    },
+    "operator_performance_planned": true,
+    "per_command_seconds": 900,
+    "performance_assessed": false,
+    "ports": [],
+    "predecessor": {
+      "actual_exit_code": 1,
+      "independent_retirement_verified": true,
+      "label": "lie-q2-iq2-feature-wave-output-20261028-r523",
+      "plan_sha256": "4f8c3e678df317cfdd7c564d9e09ab84f575dbf17ed75bbf127684a85f15865b",
+      "release_sha256": "3adf26cfb77a25fc13d762798a6107a0bfbaf592e0536b3ac6f19a3033585c4f",
+      "strong_sha256": "c73e8e72eb11167c5812ddf08b10e1f67b872b27de8f04ba753a27fa50ada11b",
+      "workload_passed": false
+    },
+    "previous_registry_event": {
+      "at": "2026-10-28T13:20:39.203032+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-iq2-feature-wave-output-20261028-r523",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-iq2-feature-wave-output-20261028-r523/release.json",
+      "receipt_sha256": "3adf26cfb77a25fc13d762798a6107a0bfbaf592e0536b3ac6f19a3033585c4f",
+      "strong_closure_sha256": "c73e8e72eb11167c5812ddf08b10e1f67b872b27de8f04ba753a27fa50ada11b"
+    },
+    "previous_registry_sha256": "7929aadbe8665a7fed24565b40925e12b784abe03ebc75229fe6111db24535e0",
+    "prior_CPU_static_preparation_sha256": "88a76218f03d49c8311b1c2d97ed2790032e916626174b17f01ed4dba409bf15",
+    "production_default_changed": false,
+    "quality_assessed": false,
+    "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+    "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+    "runner_source_sha256": "ae05ea329b42a4763ea8e00a59da4c271ff657199f0c79e94ea52ece7fe7cbf1",
+    "runtime_min_memory_available_kib": 16777216,
+    "schema": "synapse-lie.q2-compact-code-stage.v1",
+    "source_commit": "55408934ddb28a46dabaa01209c271991258e15c",
+    "source_has_frozen_uncommitted_qualification_updates": true,
+    "source_sha256": {
+      "kernels/hip/qwen_flash/routed.hpp": "c14d77800c79aa2ca351d710380685259b99f37962a1d90d62f5f3a48c488b8f",
+      "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+      "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+      "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+      "tools/qualification/q2-compact-code-stage-map.h": "780f0d8f4bcf1c6b928517065c1ddf3831b80e17fecff67346b5ae7e086099ad",
+      "tools/qualification/q2-compact-code-stage-probe.h": "9daff3ed06659af4b855d01ecd2136e188d71a17b3c2db776e7383727bae6558",
+      "tools/qualification/q2-compact-code-stage-probe.hip": "84a2bae18c76ae1092a32ad08744a79a6c98f249ad7b385f30968a5cd25328c4",
+      "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+      "tools/qualification/q2-wave-gpu.cpp": "21698c380aa38fbebf78f3a911a288cd2f8a80d71bdbc2c40b2428d49c776a99",
+      "tools/qualification/q2_compact_code_stage/CMakeLists.txt": "8250d9db5e8801c91dea7db1d19e9e362f6fe5afa23c4fc40dbbc99d6a32d118",
+      "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "tools/qualification/review-q2-code-reuse.py": "1bf8ae13a6cb7b8276132784e990c75b053792ccf863c300df0854b9445098d6",
+      "tools/qualification/review-q2-compact-code-stage.py": "fe21b97f4a3cc1524f35f009459d611c0c59bfda4cc2fa8626f3e5d90c0b36e1",
+      "tools/qualification/test-q2-code-reuse-review.py": "e0acfc063a57904047f47479cefaabe15c1d9368b0f8b2384f1b9f9441768cc9",
+      "tools/qualification/test-q2-compact-code-binding.cpp": "915cace226ffcc988f3ead9cf3ae59ebac81778fb2d4f06c77744ac480a02c6f",
+      "tools/qualification/test-q2-compact-code-stage-review.py": "2ba8fe65ee3aff9f1687e71c31898871a7eb13031d6f1e9e0d9dbc8dbc8ca004",
+      "tools/qualification/test-q2-compact-code-stage.c": "84cfc6611ed39570dfd08ad275e646b642254927dd0f104f79fc5ebe3134f5c1",
+      "tools/qualification/test-q2-palette-stage-review.py": "a6c619dd53498a7cffcf58883a075e940089522876b8ab8a69d77f9cb954b8d0"
+    },
+    "staged_sha256": {
+      "core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+      "expected-candidate.hsaco": "35816dc1e0ae43aa69b03dfef26e0e73e5ba89cc48b2337201aec40db4f26d76",
+      "expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+      "fixture": "0f7e4ee838098694b13ea8331d3d2d1ddf3f030b4dcceedecb887c6210f6c534",
+      "q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+      "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "review-q2-code-reuse.py": "1bf8ae13a6cb7b8276132784e990c75b053792ccf863c300df0854b9445098d6",
+      "review-q2-compact-code-stage.py": "fe21b97f4a3cc1524f35f009459d611c0c59bfda4cc2fa8626f3e5d90c0b36e1"
+    },
+    "staged_sizes": {
+      "core-case.py": 1288,
+      "expected-candidate.hsaco": 107584,
+      "expected-parent.hsaco": 2173616,
+      "fixture": 3384656,
+      "q2-array-oracle.py": 2036,
+      "review-attention-mask-union-run.py": 8144,
+      "review-q2-code-reuse.py": 13782,
+      "review-q2-compact-code-stage.py": 1097
+    },
+    "whole_seconds": 1800
+  },
+  "CPU_method_negative_controls": 57,
+  "fresh_state_negative_controls": 16,
+  "actual_result": "docs/development/validation/qwen-q2-compact-code-stage-component-2026-10-28.json",
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/prepare-method.py": "be7c5f01cf0a1cb52452d7b0e0cd882fc4ebfbbf7522c7bbd8ea1618551b7ea9",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/window-runner.py": "ae05ea329b42a4763ea8e00a59da4c271ff657199f0c79e94ea52ece7fe7cbf1",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/test-freeze.py": "d3b86f0a914805be35c973eb09f2604ed7f0aeb6f5c264eec30c450b41246c6e",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/external-check.py": "fc337b072dd2fb9a2fec9812a978cca4282eb577f8c98e4c7c2a2194173feb95",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/freeze-plan.py": "4c9c6d65dff21535d35b894c1cccf68f01633491d2f5f7eee60d9e41ebab5b5d",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/test-method.py": "153fdc13ab767418d55e78f6a2113227e2d1d64d73771b939c5f4dafafb4ab0f",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/collect.py": "0a1bcaf67405ab2469fe82c9bdd88c751c0c90b082b36df7b2788c6d5673b4c9",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/replay-source.py": "c9b7a8840ecb7adc5ac6838098b36e1345d589250ff5693e8ec702a7a2324b55",
+    "evidence/q2-ar-prefill-recovery-20261019/r525-q2-compact-code-stage-component/publish-result.py": "a0201b969da5c8add67be9d28e7ce6d1b02f2a1103cbffaa996d894db0ec3935"
+  }
+}

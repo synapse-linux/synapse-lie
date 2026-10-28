@@ -624,11 +624,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       guards and five qualifier/oracle controls pass. Both linked images
       exact to retained numerical objects;original reader bodies reused.
       Initial interpreter and source-whitespace comparison failures retained.
-    - [ ] Fresh bounded actual GPU qualification:33full arrays/1056FP64,
-      three changed graphs/twelve args/one edge,112refusals,complete loaded
-      images,balanced uniform/skew timings and saved-array CPU replay with
-      hashes/retirement. Then shared ordinary-prefill integration and canonical
-      PP2048/TG128/AR guards only if useful;R509/MTP state stays unchanged.
+    - [x] R525 bounded actual GPU qualification:33full bit-identical pairs/
+      1056FP64,three changed graphs/twelve args/one edge,112refusals,complete
+      loaded images,28hashes/exact saved-array CPU replay and external retirement.
+      Uniform duration+3.296371%,0/6faster;skew-1.800117%,6/6faster,both orders
+      agree. All warm/slow samples retained,no new precision change.
+      [Complete result](validation/qwen-q2-compact-code-stage-component-2026-10-28.json).
+    - [ ] Qualify retained actual-model route descriptors for this same transport;
+      keep the consistent skew benefit and native uniform without fitting a
+      selector from two synthetic distributions. Then shared ordinary-prefill
+      integration and canonical PP2048/TG128/AR guards for a useful measured
+      envelope. R509/MTP state stays unchanged;broader P03 remains open.
     [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,

@@ -1,3 +1,21 @@
+## 2026-10-28 — R525 compact-code Q2 component closed/released
+
+Run`lie-q2-compact-code-stage-20261028-r525`,plan
+`a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465`,
+source`55408934ddb28a46dabaa01209c271991258e15c`. One bounded synthetic
+fixture,masked preflight,frozen CPU review,keeper/driver,collection and exact
+full-array CPU replay all exit0;28hashes verify,27metadata/code files local,
+complete raw arrays retained remotely. No model inference/default change.
+Strong`49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3`;
+release`9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0`
+at2026-10-28T14:40:23.171249UTC. Two external own PID/start/group and KFD scans
+pass before and again after CPU replay;boot/model stat and exact registry tail
+match. CPU/GPU70.250/55C. Leases=[]/owner-waived-five-fds,no waived lock operated;
+ports unassigned/unchecked. No owned GPU/CPU job,waiter/reservation or future
+grant remains. Consistent skew benefit retained,native uniform,R509 selected,
+MTP paused. Subsequent concrete scopes require fresh live checks and automatic
+owned closure under standing user authorization.
+
 ## 2026-10-28 — R520 normal full256K delivery scope admitted
 
 Run `lie-indexer-reuse8-normal256k-20261028-r520`, plan

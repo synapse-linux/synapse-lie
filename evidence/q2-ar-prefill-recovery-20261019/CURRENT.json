@@ -5,25 +5,19 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R522 explicit mixed IQ2 wave-output qualifier built:9CPU/reader/sanitizer checks,7source controls,exact3linked images and926actual legacy metadata rows pass. GPU numerics/timing remain unmeasured.",
+  "latest_completed_block": "R525 complete Q2 qualification:skew latency-1.8001%6/6;uniform+3.2964%0/6;no normal/default change",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-q2-iq2-feature-wave-output-20261028-r523",
-    "strong_sha256": "c73e8e72eb11167c5812ddf08b10e1f67b872b27de8f04ba753a27fa50ada11b",
-    "release_sha256": "3adf26cfb77a25fc13d762798a6107a0bfbaf592e0536b3ac6f19a3033585c4f",
+    "label": "lie-q2-compact-code-stage-20261028-r525",
+    "status": "CLOSED_NUMERIC_PASS_SKEW_BENEFIT_NATIVE_UNIFORM",
+    "plan_sha256": "a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465",
+    "strong_sha256": "49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3",
+    "release_sha256": "9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0",
     "external_passed": true,
-    "GPU_commands_exit_codes": [
-      0,
-      0,
-      0,
-      0
-    ],
-    "frozen_review_exit": 1,
-    "whole_runner_exit": 1,
-    "CPU_recovery_pending": false,
-    "corrected_CPU_review_passed": true,
-    "exact_second_replay": true,
-    "external_passed_after_CPU_replay": true
+    "external_passed_after_CPU_replay": true,
+    "frozen_review_exit": 0,
+    "whole_runner_exit": 0,
+    "exact_saved_CPU_replay": true
   },
   "owned_gpu_work_remaining": false,
   "next": "Follow existing driver21389 and CPU postprocessor15200. Wait for the actual R520 termination,then automatic collection/external check,exact frozen-review replay,normal module residency and full128cell report. No second GPU scope or restart on observation timeout.",
@@ -53,9 +47,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-indexer-reuse8-normal256k-20261028-r520",
-    "status": "RUNNING_MEASURED_CANDIDATE_A",
-    "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5"
+    "label": "lie-q2-compact-code-stage-20261028-r525",
+    "status": "CLOSED_NUMERIC_PASS_SKEW_BENEFIT_NATIVE_UNIFORM",
+    "plan_sha256": "a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465",
+    "strong_sha256": "49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3",
+    "release_sha256": "9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0"
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -3212,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and CPU-verify one bounded compact raw-code Q2 R525 operator scope after fresh R523 release/live checks;full arrays/FP64/actual graphs/loaded images/balanced uniform+skew timing and exact saved-array CPU replay before any shared model admission. R509 stays selected,MTP paused,no new normal/model benchmark yet.",
+  "next_action": "Qualify compact raw-code Q2 on retained real model route maps/counts;do not fit a routing/context cutoff from only uniform/skew. Preserve skew6/6 benefit,uniform regression and R509 selected;shared C17 normal admission/canonical PP2048/TG128 AR guards follow a useful measured envelope. MTP paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3672,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "No active GPU scope. R522 qualifier ready for a new bounded component method with both gathers and separate traces;R509 remains selected.",
+  "current_work": "Qualify compact Q2 on retained actual-model route descriptors;preserve consistent skew benefit and native uniform without fitting a cutoff.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3808,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R524",
-    "receipt": "docs/development/validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json"
+    "block": "R525",
+    "receipt": "docs/development/validation/qwen-q2-compact-code-stage-component-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4992,8 +4988,9 @@
     "preparation_commit": "2cca82548"
   },
   "previous_goal_turn_classification": {
-    "classification": "verified_wait",
-    "evidence": "Polled existing live driver21389/launcher2595776 and CPU owner15200;remote keeper139518/58421655 confirmed candidate-a running before its completed-case proof."
+    "classification": "progress",
+    "block": "R524",
+    "commit": "55408934d"
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -6363,11 +6360,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": {
-    "classification": "progress",
-    "evidence": "R518171method refusals/19fresh-state refusals/real-trace oracle pass, commit624b0b23f, fresh live freeze and actual GPU admission observed"
-  },
-  "last_completed_block": "R517 shared C17 private four/eight-query model comparison built for bench/server/captured; exact R516 bodies/metadata and other35 images;14 CPU checks/32 CMake cases pass. No new GPU run or PP/TG result; normal R509/four-query remains selected.",
+  "current_goal_turn_classification": "progress",
+  "last_completed_block": "R525 complete Q2 qualification:skew latency-1.8001%6/6;uniform+3.2964%0/6;no normal/default change",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6421,9 +6415,11 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-indexer-reuse8-normal256k-20261028-r520",
-    "status": "RUNNING_MEASURED_CANDIDATE_A",
-    "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5"
+    "label": "lie-q2-compact-code-stage-20261028-r525",
+    "status": "CLOSED_NUMERIC_PASS_SKEW_BENEFIT_NATIVE_UNIFORM",
+    "plan_sha256": "a1e40afcc44bf4d87345fddcec2d80039db5592388e589c3d03f8e2d303ad465",
+    "strong_sha256": "49615d9d4b1af4f4aa7e12fc5db91339a318fe51e084851527a738e0ba4057d3",
+    "release_sha256": "9b4b8e7e330c3d3dc158f315c5ea045ee541f5e3fc2f493c6fa06a2fd36178e0"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -8113,10 +8109,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": {
-    "classification": "progress",
-    "evidence": "Implemented the explicit C17/current-wide graph and separate protocol schema;reused exact3numerical objects;9CPU/sanitizer/reader checks,7source controls,full linked image audit and926actual legacy metadata rows pass. Initial wrong-container reference failure1retained and corrected0 without weaker gates or GPU retry."
-  },
+  "last_goal_turn_classification": "progress",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -11586,7 +11579,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T12:47:35.368306+00:00",
+  "updated_at": "2026-10-28T14:50:47.765613+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17159,5 +17152,30 @@
     "receipt": "docs/development/validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json",
     "sha256": "88a76218f03d49c8311b1c2d97ed2790032e916626174b17f01ed4dba409bf15",
     "actual_GPU_qualification_pending": true
+  },
+  "metadata_reconciliation_R525": {
+    "latest_remote_window": {
+      "label": "lie-indexer-reuse8-normal256k-20261028-r520",
+      "status": "RUNNING_MEASURED_CANDIDATE_A",
+      "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5"
+    },
+    "latest_window": {
+      "label": "lie-indexer-reuse8-normal256k-20261028-r520",
+      "status": "RUNNING_MEASURED_CANDIDATE_A",
+      "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5"
+    },
+    "latest_completed_block": "R522 explicit mixed IQ2 wave-output qualifier built:9CPU/reader/sanitizer checks,7source controls,exact3linked images and926actual legacy metadata rows pass. GPU numerics/timing remain unmeasured.",
+    "last_completed_block": "R517 shared C17 private four/eight-query model comparison built for bench/server/captured; exact R516 bodies/metadata and other35 images;14 CPU checks/32 CMake cases pass. No new GPU run or PP/TG result; normal R509/four-query remains selected.",
+    "current_work": "No active GPU scope. R522 qualifier ready for a new bounded component method with both gathers and separate traces;R509 remains selected."
+  },
+  "q2_compact_code_stage_component": {
+    "receipt": "docs/development/validation/qwen-q2-compact-code-stage-component-2026-10-28.json",
+    "sha256": "5e04999e9059810bbf17eb22574ba3240999616598eb78a2784b6d1f608761d9",
+    "numerical_passed": true,
+    "consistent_skew_benefit_retained": true,
+    "uniform_regression_retained": true,
+    "normal_default_changed": false,
+    "raw_arrays_remote": true,
+    "full_array_CPU_replay": true
   }
 }
