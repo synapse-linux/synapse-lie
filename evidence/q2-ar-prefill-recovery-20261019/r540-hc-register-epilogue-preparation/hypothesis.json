@@ -1,0 +1,52 @@
+{
+  "schema": "synapse-lie.hc-register-epilogue-hypothesis.v1",
+  "parent_commit": "b4c93e5c81f728c45323450c73e17b1ec5c880a9",
+  "recording_scope": "Hypothesis stated in commentary before source edit;record retained after initial edit,before build",
+  "axis": "Low-chain owner computes HC deferred mix from original registers and a half-wave exchange;only high chain published in LDS",
+  "shape": {
+    "rows": 2048,
+    "m": 10240,
+    "k": 320,
+    "threads": 512,
+    "BM": 256,
+    "BN": 128,
+    "BK": 1,
+    "WM": 4,
+    "WN": 2,
+    "row_group": 8,
+    "q8_output": false
+  },
+  "parent": "lie::qwen_hip::hc::HcMixDeferredNormKernel",
+  "candidate": "lie::qwen_hip::hc::HcMixRegisterEpilogueKernel",
+  "unchanged": [
+    "F16 stored weights and low input",
+    "separate K16 sums/order",
+    "F32 low+high add",
+    "four ordered F32 mix FMAs",
+    "deferred F32 norm reconstructions",
+    "F32/F16 output conversion",
+    "640 CTAs and full11argument ABI",
+    "matrix loop/barriers",
+    "native model selection and AR/MTP"
+  ],
+  "distinct_from": [
+    "R204/R436:both chains published into doubled LDS planes,then common consumer",
+    "R530:fixed ABI specialization only",
+    "R533:feature BM128 retile"
+  ],
+  "logical_request_budget": {
+    "epilogue_iterations_per_CTA": 8,
+    "native_LDS_gate_bytes_per_iteration": 65536,
+    "candidate_LDS_gate_bytes_per_iteration": 32768,
+    "native_epilogue_CTA_barriers": 24,
+    "candidate_epilogue_CTA_barriers": 16,
+    "candidate_wave32_exchanges": true,
+    "physical_memory_traffic_measured": false
+  },
+  "numerics_required": "exact full outputs and FP64 summaries over complete producer/mixer/down/injection chain;not proved by integer test",
+  "performance_required": "matched complete-chain event timing;qualification precedes model selection",
+  "GPU_used": false,
+  "normal_default_changed": false,
+  "new_precision_conversion": false,
+  "future_grant": false
+}

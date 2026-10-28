@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R540 distinct HC register epilogue prepared
+
+Existing P05 resumes at the actual selected deferred mixer:46calls/40.796161ms
+in the retained first2048-token diagnostic,not the separate48call Q8-view branch.
+Private BM256/BN128/BK1/full11argument variant retains the low K16 chain in
+registers,exchanges gate streams within wave32,and publishes only high to LDS.
+Both original accumulation chains,rounded low+high sum,F32 norm/mix and existing
+F32/F16 stores stay. No new conversion,quantization,model selector or MTP work.
+
+All24native GPU bodies/full metadata and20public host entries remain exact.
+Static barriers26to18,LDS24576unchanged,VGPR242to250,zero spills;packets3817to6883.
+Half as many writer lanes do more work;neither this resource change nor source
+LDS gate requests524288to262144bytes/CTA proves a speedup. Four CTests pass:
+5242880integer output owners/41943040chain-stream identities/four bad maps and
+8245borrowed-span refusals,normal and ASan/UBSan/LSan outside sandbox. First
+CPU link1(omitted existing C17owners)is retained;after adding them,all tests0
+without numerical recompilation. Local GPU masked,nice10,CPUpeak82.375C/limit98C.
+
+Next build exact-object rejecting full arrays/FP64/changed graph/whole-image
+and complete producer/down/mix/injection timing qualification. R204/R436/R530/
+R533 retain their own scopes;this is a distinct register-publication axis.
+No .157 command,model read,GPU run,performance/quality/default change or future
+grant. R539 remains the last release;R509/fullR520 curve and MTP pause remain.
+[Source and measured static tradeoffs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EPILOGUE-PREPARATION-R540.md).
+
 ## 2026-10-28 — R539 alternate SSM B-panel scope closes negative
 
 One complete original-object projection+convolution fixture,masked preflight,

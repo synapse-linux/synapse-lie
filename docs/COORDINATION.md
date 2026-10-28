@@ -1,3 +1,14 @@
+## 2026-10-28 — R540 HC preparation is local and GPU-masked only
+
+Private HIP source compilation,exact selected-body/ABI/ISA audit and C17 normal/
+ASan/UBSan/LSan checks only. No .157 command,stage,model read,GPU job,FD,lease,
+waiter,reservation or future grant. R539 remains the latest actual strong/release
+receipt;local preparation does not establish fresh remote availability. Any
+later bounded GPU scope retains live boot/registry/KFD/model-stat/RAM/storage/
+thermal checks and automatic owned closure/release/external verification.
+Leases=[]/owner-waived-five-fds;no waived lock operation is claimed. R509 and
+MTP pause remain;no remote build,install,tuning,foreign cleanup or model change.
+
 ## 2026-10-28 — R533 admitted and completed after consent reaffirmation
 
 The user reaffirmed the already-standing .157 test consent. Exact R533 inventory

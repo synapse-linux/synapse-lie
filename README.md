@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R540 private HC register-epilogue preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EPILOGUE-PREPARATION-R540.md)
+retains the low K16 chain in registers and publishes only the high chain to
+existing LDS. Four C17/sanitizer checks and the exact24native function/metadata
+and20host-entry audit pass. Static barriers26to18,VGPR242to250,packets3817to6883:
+extra writer work/shuffles are charged. GPU parity and complete-chain timing
+are pending;no default,PP/TG,precision or MTP change is claimed. R509 remains.
+
 The [R539 complete SSM alternate-B-panel comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-PINGPONG-R539.md)
 passes full GPU arrays/FP64/actual graphs/images,exact saved-array CPU replay and
 external retirement. Complete latency5.161032to7.476183ms regresses44.8583%,

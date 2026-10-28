@@ -2068,6 +2068,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     A duplicate external scan added after the frozen method is rejected and
     unverified; required original checks passed. No retry or R530 extra scan.
     [Result](validation/qwen-hc-deferred-tile128-component-2026-10-28.json).
+  - [ ] P05 distinct low-chain register epilogue, R540; no default admission.
+    - [x] Private original BM256/BN128/full11ABI source and exact24native
+      GPU functions/full metadata/20public host entries. Low-chain gate streams
+      exchange within wave32;only high publishes to original LDS. Original K16
+      accumulation/F32 rounding and stores remain. Four CTests/ASan/UBSan/LSan
+      verify5242880integer owners/41943040chain identities,four wrong maps and
+      8245span refusals. First CPU link1retained/fixed with existing C17owners.
+      Static barriers26to18,VGPR242to250,LDS24576unchanged/zero spills;packets
+      3817to6883. Charge extra lane work/shuffles;no GPU or speedup claim.
+    - [ ] Exact-object full arrays/FP64/actual11argument graphs/loaded image,
+      producer/down/mix/injection chain timing and independent rejecting replay.
+      A useful result still needs shared caller and full256K PP2048/TG128/AR
+      gates. Distinct from R204/R436 doubled-LDS publication,R530 fixed ABI and
+      R533 BM128 tile. R509 unchanged,MTPpaused,broader P05 remains open.
+    [Preparation](validation/qwen-hc-register-epilogue-preparation-2026-10-28.json).
   - [x] Distinct P05 HC up/mix cooperative publication component(R203/R204):
     108exact arrays/576FP64witnesses per window,16actual graph bindings,
     96timed checks and20hashes with CPU replay pass. Identical native bodies;

@@ -2087,3 +2087,23 @@ last256K chunk. R512 SSM is a verified negative under independent CPU analysis:
 Normal HC delivery and long-context indexer analysis remain. Results:
 `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-DECISION.md`;
 `docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json`.
+
+### P05 low-chain register epilogue preparation — R540
+
+The selected deferred HC mixer has46calls/40.796161ms in retained first2K
+attribution;the distinct48call normalized Q8-view route is unchanged. R540 keeps
+original low K16 gates in their owning wave registers,publishes only high to
+existing LDS,and exchanges the four streams within wave32 before native rounded
+low+high/F32 mix/F16 publication. This is not the old doubled-LDS R204/R436,
+fixed-ABI R530 or BM128 R533 mechanism. Numerical body/control remain shared;
+24native full functions/metadata and20host entries exact,full11ABI preserved.
+
+Four CPU/sanitizer tests pass,including all5242880output owners and deliberate
+wrong chain/stream/index/writer controls. Static barriers26to18,LDS24576stable,
+VGPR242to250/no spills,but static packets3817to6883 and fewer active writer
+lanes are material costs. Logical LDS gate requests halve;no physical traffic,
+occupancy,bandwidth ceiling or speed gain is measured. First CPU missing-owner
+link failure is retained;existing C17sources fix it without new HIP compilation.
+R509/MTPpause stay;next gate is exact-object complete arrays/FP64/actual graphs/
+loaded images and producer/down/mix/injection timing,before any model admission.
+[Full preparation and tradeoffs](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EPILOGUE-PREPARATION-R540.md).

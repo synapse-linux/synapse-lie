@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "parent_provenance": "third_party/gufo/qwen-hc-deferred-surface.json",
+  "reference_function": "lie::qwen_hip::hc::HcMixDeferredNormKernel",
+  "candidate_function": "lie::qwen_hip::hc::HcMixRegisterEpilogueKernel",
+  "actual_runtime_caller": "Private lie_qualify_hc_register_epilogue only;no model selection",
+  "adaptation": "Retain low K16 chain in registers;publish only high chain in existing LDS;preserve original rounding and full11ABI",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "fa655d8940cf475424956da0453843789a64a3293abcf7e95c9ad98963068ddc",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "23c506ae7050b0e9d8f400e8b3aa70e352d083562cf1f78cd990c1c54a13ac88",
+    "kernels/hip/qwen_flash/hc_register_epilogue.inc": "510b41e43d80e519c9b4d686f986e42a00ac798bc289215b05b6ce607bf7aa1b",
+    "kernels/hip/qwen_flash/hc_register_epilogue_map.h": "ca496a3e5140076acf4d199de250144fcc06e2d6980e811eae8b7310490ffab3",
+    "tools/qualification/hc-register-epilogue-probe.h": "ba0d356eaa6640024ad8a33a617a647ff96501ab70df5e67222c7e33d1fbdc23",
+    "tools/qualification/hc-register-epilogue-probe.hip": "e8b813b2d3af49b8ada6f66802560d2e15bc38eec64f2ed0bf9533f23acafec0",
+    "tools/qualification/test-hc-register-epilogue-map.c": "bf81570c60d332ba5e85ae6d950d38bce2b131372a9d07110e0b8b3e538a85f1",
+    "tools/qualification/hc_register_epilogue/CMakeLists.txt": "556a78cc5e9110173b766eed529b4ebe2bf7859ebaf4e1977ef24dc3539127a5"
+  },
+  "qualification_record": "docs/development/validation/qwen-hc-register-epilogue-preparation-2026-10-28.json",
+  "qualification_record_sha256": "ede68238a329c0a95ded1bf2b8e0e794a9aed83976420faadbed47c57f293259",
+  "GPU_qualified": false,
+  "performance_assessed": false,
+  "default_enabled": false
+}

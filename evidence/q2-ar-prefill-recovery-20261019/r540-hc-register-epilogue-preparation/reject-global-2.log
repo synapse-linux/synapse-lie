@@ -1,0 +1,28 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc.hip:6:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_deferred.hpp:228:2: error: "Private HC register epilogue must not alter the native translation unit"
+  228 | #error "Private HC register epilogue must not alter the native translation unit"
+      |  ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_deferred.hpp:235:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_mix_deferred_body.inc:6:2: error: "Unsupported private HC register epilogue qualification"
+    6 | #error "Unsupported private HC register epilogue qualification"
+      |  ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc.hip:6:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_deferred.hpp:235:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_mix_deferred_body.inc:270:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_register_epilogue.inc:40:51: error: use of undeclared identifier 'lie_hcr_owner_half'
+   40 |             if (static_cast<unsigned>(half_id) == lie_hcr_owner_half(i)) {
+      |                                                   ^~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_register_epilogue.inc:54:37: error: use of undeclared identifier 'lie_hcr_acc_index'
+   54 |                       __fadd_rn(low[lie_hcr_acc_index(stream, 0)], high.x),
+      |                                     ^~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_register_epilogue.inc:55:37: error: use of undeclared identifier 'lie_hcr_acc_index'
+   55 |                       __fadd_rn(low[lie_hcr_acc_index(stream, 1)], high.y),
+      |                                     ^~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_register_epilogue.inc:56:37: error: use of undeclared identifier 'lie_hcr_acc_index'
+   56 |                       __fadd_rn(low[lie_hcr_acc_index(stream, 2)], high.z),
+      |                                     ^~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_register_epilogue.inc:57:37: error: use of undeclared identifier 'lie_hcr_acc_index'
+   57 |                       __fadd_rn(low[lie_hcr_acc_index(stream, 3)], high.w)};
+      |                                     ^~~~~~~~~~~~~~~~~
+7 errors generated when compiling for host.

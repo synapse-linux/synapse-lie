@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R539 complete original SSM operator:qualified negative,all six measured pairs slower",
+  "latest_completed_block": "R540 private HC register epilogue source/CPU/ISA preparation;GPU parity and complete-chain timing pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-ssm-b-pingpong-20261028-r539",
@@ -21,7 +21,7 @@
     "exact_saved_CPU_replay": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Audit current selected HC projection/epilogue dependencies and remaining P05 mechanism against current-view R436 negative and exact R509 source/ISA before any new candidate. Do not retry unchanged SSM B-lifetime schemes;MTPpaused,2300PP/37ARopen.",
+  "next": "R541 exact-object HC register-epilogue qualifier:actual full11argument graphs,original arrays/FP64,complete producer/down/mix/injection timing. No unchanged R436/R530/R533 retry;MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3209,7 +3209,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Audit current selected HC projection/epilogue dependencies and remaining P05 mechanism against current-view R436 negative and exact R509 source/ISA before any new candidate. Do not retry unchanged SSM B-lifetime schemes;MTPpaused,2300PP/37ARopen.",
+  "next_action": "R541 exact-object HC register-epilogue qualifier:actual full11argument graphs,original arrays/FP64,complete producer/down/mix/injection timing. No unchanged R436/R530/R533 retry;MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3669,7 +3669,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R539 closed;native SSM/R509 retained. Return to current HC projection/epilogue source reconciliation;preserve R204/R207 and current-view R436 limits.",
+  "current_work": "R540 prepared;R509/native unchanged. Build exact-object rejecting full-array/FP64 and complete producer/down/mix/injection qualifier before GPU admission.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3805,8 +3805,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R539 actual complete SSM GPU qualification/exact CPU replay",
-    "receipt": "docs/development/validation/qwen-ssm-b-pingpong-component-2026-10-28.json"
+    "block": "R540 distinct selected deferred-HC register epilogue source/CPU/ISA preparation",
+    "receipt": "docs/development/validation/qwen-hc-register-epilogue-preparation-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4988,7 +4988,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress:R537 source committed3c33f49cf and R538 complete qualifier committedadca3e6aa",
+  "previous_goal_turn_classification": "no progress:status-only recap;revalidated clean b4c93e5c8 and took next available HC source/CPU/ISA action",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6358,7 +6358,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R539 complete original SSM operator:qualified negative,all six measured pairs slower",
+  "last_completed_block": "R540 private HC register epilogue source/CPU/ISA preparation;GPU parity and complete-chain timing pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -17343,6 +17343,13 @@
     "GPU_numerics_qualified": true,
     "operator_performance_assessed": true,
     "decision": "COMPLETE_NUMERIC_PASS_OPERATOR_REGRESSION_PRIVATE",
+    "normal_default_changed": false
+  },
+  "hc_register_epilogue_preparation": {
+    "receipt": "docs/development/validation/qwen-hc-register-epilogue-preparation-2026-10-28.json",
+    "sha256": "ede68238a329c0a95ded1bf2b8e0e794a9aed83976420faadbed47c57f293259",
+    "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r540-hc-register-epilogue-preparation",
+    "GPU_used": false,
     "normal_default_changed": false
   }
 }

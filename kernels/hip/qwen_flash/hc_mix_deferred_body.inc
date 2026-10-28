@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Exact shared native HC deferred body; caller binds pointers and m/k/batch.
+#if defined(LIE_QUALIFY_HC_REGISTER_EPILOGUE)
+#if LIE_QUALIFY_HC_REGISTER_EPILOGUE != 1 || defined(LIE_QUALIFY_HC_DEFERRED_BM128)
+#error "Unsupported private HC register epilogue qualification"
+#endif
+#endif
 #if defined(LIE_QUALIFY_HC_DEFERRED_BM128)
 #if LIE_QUALIFY_HC_DEFERRED_BM128 != 1
 #error "Unsupported private HC tile qualification"
@@ -261,6 +266,9 @@
   }
 
   if constexpr (kHcMix) {
+#if defined(LIE_QUALIFY_HC_REGISTER_EPILOGUE)
+#include "hc_register_epilogue.inc"
+#else
     static_assert((BM == 128 || BM == 256) && (BN == 64 || BN == 128) &&
                   BK == 1 && WM == 4 && WN == 2);
     constexpr unsigned kHiddenTile = BM / 4;
@@ -372,4 +380,5 @@
       }
     }
     return;
+#endif
   }
