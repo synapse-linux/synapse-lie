@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R513 normal HC delivery method prepared
+
+The actual R509 normal automatic candidate is ready for comparison against
+selected R482:168 CPU scope/archive/child-exit refusals and19 fresh-state
+refusals pass. All24 owner lifecycle helpers and complete-output oracles remain
+unchanged. Scope:two separate8K diagnostics,two process warmups,four unprofiled
+C1 AR PP2048/TG128 walks through8K. No GPU admission or throughput claim yet;
+R512 failure remains preserved and its clean release is the predecessor.
+Normal R482/MTP unchanged. Receipt:
+`docs/development/validation/qwen-hc-moe-normal8k-method-2026-10-28.json`.
+
 ## 2026-10-28 — R508 full256K closed; R512 SSM negative retained
 
 R508 passes all128 cells/768 full output vectors,148 hashes, exact CPU replay,
