@@ -1241,6 +1241,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     and requires native/matched-BK128 controls. R397/R399 are now complete;
     original precision and broader P05 remain open.
     [Pricing](validation/qwen-current-fixed-path-pricing-2026-10-26.json).
+    - [x] R498 selected MoE-HC phase instrumentation preparation: six marks,
+      unchanged numerical body/four barriers, all23normal HC/11parent functions
+      and complete metadata exact. Private ABI120bytes/17arguments, original
+      prefix112/16; thirteen CPU/sanitizer tests and all25legacy SSM diagnostic
+      functions/metadata pass. No GPU interval or model-speed claim.
+      [Preparation](validation/qwen-hc-moe-stages-preparation-2026-10-28.json).
+      - [ ] Complete original-array/FP64/actual-graph/image GPU qualification,
+        independent clock calibration and complete-operator perturbation,
+        then full replay/strong closure/release/external scans. Interpret each
+        wave cohort only if the predeclared instrument bounds pass. P05 open.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

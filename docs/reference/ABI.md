@@ -1,5 +1,21 @@
 # Experimental transitional execution ABI 6
 
+## Private HC MoE issued-work diagnostic — October 28, 2026
+
+R498 adds six private timestamps to the selected register-even producer through
+one explicit output pointer: original112-byte/16argument prefix is exact,
+marked120-byte/17argument ABI. Actual launch remains rows x256/wave32;
+metadata1024 is an inherited maximum. All numerical borrowed-span/alias/error
+checks remain; markers reject overlap and require rows16..2049/capacity98352
+64-bit words with external guards. Calibration uses actual12-byte/twoargument
+ABI and one32thread wave. No hidden grid arguments remain in the HC marker.
+All23normal HC functions/full metadata and11private-parent functions stay
+exact. Actual entry/graph CPU/sanitizer checks pass; device arguments, loaded
+image, numerical arrays and clock/perturbation qualification are still pending.
+Shared SSM file/span and marker helpers preserve its strict three-mark policy;
+all25old/new diagnostic function bodies and metadata match. No public ABI,
+state/session/KV, reactive owner, model caller or default change.
+
 ## Private HC-down reuse qualification — October 28, 2026
 
 R496 keeps the selected 32-byte/four-pointer ABI and original F16/F32/RN-half

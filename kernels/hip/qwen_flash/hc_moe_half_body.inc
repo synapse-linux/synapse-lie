@@ -15,6 +15,9 @@
   __shared__ float shared[kStreams][kThreads / 32];
   const std::uint32_t t = blockIdx.x;
   const std::size_t hc_dim = static_cast<std::size_t>(kStreams) * hidden;
+#ifdef LIE_HC_MOE_STAGE_MARK
+  LIE_HC_MOE_STAGE_MARK(0);
+#endif
   float w[kStreams];
 #pragma unroll
   for (std::uint32_t s = 0; s < kStreams; ++s) {
@@ -91,6 +94,9 @@
   }
   // All lanes finish the shared row before any stream reads it.
   __syncthreads();
+#ifdef LIE_HC_MOE_STAGE_MARK
+  LIE_HC_MOE_STAGE_MARK(1);
+#endif
   const float* src = moe;
   const std::uint32_t chunks = static_cast<std::uint32_t>(hc_dim / 4);
   float4 v[kMaxChunks];
@@ -141,6 +147,9 @@
   }
   __syncthreads();
   float scale[kStreams];
+#ifdef LIE_HC_MOE_STAGE_MARK
+  LIE_HC_MOE_STAGE_MARK(2);
+#endif
 #if defined(LIE_HC_MOE_WAVE_SCALE_PRIVATE) && LIE_HC_MOE_WAVE_SCALE_PRIVATE
 #if !defined(LIE_HC_MOE_REGISTER_EVEN_PRIVATE) || !defined(LIE_HC_MOE_NEXT_INJECT)
 #error "MoE wave-scale qualification requires the selected register-even body"
@@ -214,6 +223,9 @@
   }
 #if defined(LIE_HC_MOE_NEXT_INJECT)
   __syncthreads();
+#ifdef LIE_HC_MOE_STAGE_MARK
+  LIE_HC_MOE_STAGE_MARK(3);
+#endif
   // Match the three native injection CTAs: same lane-to-dimension map,
   // native stream/component dot order, WaveSum and ascending wave fold.
 #pragma unroll
@@ -265,6 +277,9 @@
     }
   }
   __syncthreads();
+#ifdef LIE_HC_MOE_STAGE_MARK
+  LIE_HC_MOE_STAGE_MARK(4);
+#endif
   if (threadIdx.x < 4) {
 #pragma unroll
     for (unsigned part = 0; part < 3; ++part) {
@@ -274,4 +289,7 @@
       next_inject[(std::size_t(t) * 4 + threadIdx.x) * 3 + part] = total;
     }
   }
+#ifdef LIE_HC_MOE_STAGE_MARK
+  LIE_HC_MOE_STAGE_MARK(5);
+#endif
 #endif

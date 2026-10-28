@@ -34,10 +34,17 @@ int main(){
     constexpr std::size_t active=8*64*8*3;
     for(std::size_t i=16;i<16+active;i+=3){data[i]=i;data[i+1]=i+1;data[i+2]=i+2;}
     capture.retain(0,0,1024);
+    data[17]=data[16];
+    bool invalid_order=false;
+    try{capture.retain(0,1,1024);}catch(const std::runtime_error&){invalid_order=true;}
+    require(invalid_order,"Legacy strict SSM timestamp order relaxed");
+    data[17]=data[16]+1;
     capture.retain_clock(0,0,65536,1.25,2000000,std::vector<uint64_t>(128,1));
     require(capture.close()&&capture.close(),"Close not idempotent");
     require(!capture.raw&&!capture.meta&&!capture.clock,"File ownership retained after close");
-    require(std::filesystem::file_size(path+".stages.bin")==32+data.size()*8,"Incomplete span archive");
+    // Retention precedes validation: the deliberately rejected ordering is
+    // preserved as a complete second span, including its guards and tail.
+    require(std::filesystem::file_size(path+".stages.bin")==2*(32+data.size()*8),"Incomplete span archive");
     require(std::filesystem::file_size(path+".clock.jsonl")>256,"Incomplete clock archive");
     SsmStageCapture existing;
     bool rejected=false;

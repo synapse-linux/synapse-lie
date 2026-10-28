@@ -58,6 +58,13 @@ itself loses 27.079% versus selected. Both private variants remain unselected.
 All 73 hashes and external retirement checks pass. R482 remains unchanged;
 separate selected HC substages before another geometry trial.
 
+The [R498 HC phase diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-STAGES-PREPARATION-R498.md)
+now builds over the complete selected-parent fixture. All 23 normal HC
+functions and metadata stay exact; 13 CPU/sanitizer checks pass. Five wave
+intervals retain the existing arithmetic and barriers. Actual numerical GPU,
+clock-calibration and instrumentation-perturbation gates remain pending;
+no new model rate or optimization admission is claimed.
+
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)
 completes canonical C1 AR/noMTP PP2048/chunk2048/TG128 through8K:

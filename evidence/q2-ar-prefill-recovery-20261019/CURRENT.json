@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R497 complete three-way HCdown reuse GPU qualification,independent replay and external closure",
+  "latest_completed_block": "R498-HC-MoE-stage-preparation",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
     "label": "lie-hc-down-reuse-20261028-r497",
@@ -20,7 +20,7 @@
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Reuse full HC MoEregister-even numerical/FP64/full-array/in-place continuation qualifier with new exact parent/candidate identities and112byte/16argument graph binding,then matched complete-operator timing and independent full replay/closure before model integration",
+  "next": "Freeze complete original HC array/FP64/graph/stamp/clock/perturbation qualification with fresh live gates, then strong closure/release/external scans. Interpret wave cohorts only if instrument bounds qualify. Keep R482 and broader2300PP/37AR objective.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Separate current selected HC producer/update-normalization-next-injection or up/mix loop-versus-epilogue costs with calibrated-overhead diagnostics before another numerical mechanism. Keep accepted normal paths and the broader2300PP/37AR objective.",
+  "next_action": "Freeze complete original HC array/FP64/graph/stamp/clock/perturbation qualification with fresh live gates, then strong closure/release/external scans. Interpret wave cohorts only if instrument bounds qualify. Keep R482 and broader2300PP/37AR objective.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Return to calibrated selected-HC substage attribution before another numerical mechanism;R497 reuse/BK128negative,normal R482 retained",
+  "current_work": "R498 phase instrumentation builds and CPU/ISA gates pass; complete GPU numerical/clock/perturbation qualification remains pending.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3804,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R428",
-    "receipt": "docs/development/validation/qwen-attention-mask-observer-model256k-2026-10-27.json"
+    "block": "R498",
+    "receipt": "docs/development/validation/qwen-hc-moe-stages-preparation-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4987,7 +4987,10 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: current native-output SSM BK4actually qualifies at64KiB,but all4matched operator comparisons regress;full evidence retained and native selected",
+  "previous_goal_turn_classification": {
+    "classification": "no progress",
+    "reason": "User performance status only; no authoritative implementation or evidence change."
+  },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -8104,10 +8107,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": {
-    "classification": "progress",
-    "reason": "Completed actual R477 six-case evidence and corrected fixture-only capacity bug with4normal/sanitizerCPU modes;freshR479 fully qualifies all7cases/14pairs and measures2048operator-2.309584%,with all contrary shape/pair data retained and exact replay/external retirement."
-  },
+  "last_goal_turn_classification": "progress",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -13982,5 +13982,18 @@
     "full_saved_array_CPU_replay": true,
     "artifact_hashes_verified": 73,
     "normal_default_changed": false
+  },
+  "r498_hc_moe_stage_preparation": {
+    "receipt": "docs/development/validation/qwen-hc-moe-stages-preparation-2026-10-28.json",
+    "receipt_sha256": "78793b8076597af4255a2be22f02e1b47178b46ca1f8056f075bf83fd50cf384",
+    "build": "build/q2-hc-moe-stages-r498",
+    "CPU_tests": 13,
+    "all23_normal_functions_exact": true,
+    "all11_private_parent_functions_exact": true,
+    "all25_SSM_diagnostic_functions_exact": true,
+    "normal_R482_unchanged": true,
+    "GPU_used": false,
+    "intervals_qualified": false,
+    "launch_verified": false
   }
 }

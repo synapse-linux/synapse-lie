@@ -1,4 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R498 selected HC phase instrumentation prepared
+
+The selected MoE half-output producer accounts for5.960591%of R482full8K
+prefill;HCtotal23.991765%. Six private wall-clock marks now delimit expert
+accumulation,residual/norm partials,scale/half publication,next-injection dots
+and final fold. Keep all original arithmetic and four barriers. The last fold
+is performed only by wave0;retain every wave-position cohort and zero-tick
+interval rather than treating idle waves as useful work or summing overlapping
+intervals into latency. Stores are issued,not independently drained.
+
+All23normal HC functions/full metadata and11private-parent functions stay
+exact. Private marked ABI120bytes/17arguments extends the original112/16;
+VGPR91to92,SGPR38to44,LDS20992/zero scratch/spills,actual256threads/wave32.
+Six timer reads add98static packets,not a measured overhead. Clock probe has
+actual12byte/twoargument ABI. Shared SSM marker/calibration/file owner retains
+strict ordering;all25old/new SSM function bytes/full metadata match.
+
+13CTest cases pass,including actual enqueue/graph refusals,file lifetimes,
+reader counterexamples and normal ASan/UBSan/LSan outside ptrace,leaks enabled.
+All98352marker indices are bijective. Initial hidden-grid ABI refusal and an
+incorrect SSM negative-test archive-size expectation are corrected and retained
+with actual exits. Build/tests are GPU-masked,nice10,max2jobs,CPU98C.
+
+GPU numerics/actual arguments/loaded module,independent clock slope and complete
+operator perturbation remain pending. Predeclared instrument bounds:5%aggregate,
+10%eachpair,10%clock-slope discrepancy. No new GPU/model run,normal default,
+dtype/quantization,PP/TG or MTP change. Next complete this bounded diagnostic
+before choosing another numerical mechanism. P05/2300PP/37AR stay open.
+[Preparation and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-STAGES-PREPARATION-R498.md).
+
 ## 2026-10-28 — R497 complete HC-down reuse qualification is negative
 
 All three original-F16 operator comparisons, masked preflights, frozen review,

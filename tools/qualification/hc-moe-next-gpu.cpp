@@ -74,6 +74,9 @@ int main(int argc,char**argv){
  gzFile arrays=nullptr;
  try{
  hipDeviceProp_t prop{};hip(hipGetDeviceProperties(&prop,0));require(!std::strncmp(prop.gcnArchName,"gfx1151",7)&&prop.warpSize==32,"Target mismatch");
+#ifdef LIE_HMN_STAGE_OPEN
+ LIE_HMN_STAGE_OPEN(argv[2]);
+#endif
  arrays=gzopen(argv[2],"wb1x");require(arrays,"Archive exists/unavailable");unsigned test=0;
  const unsigned sizes[]={16,17,95,96,127,128,2047,2048,2049};
  for(unsigned n:sizes){
@@ -102,6 +105,9 @@ int main(int argc,char**argv){
    for(unsigned i=0;i<LIE_HMN_BUFFERS;++i)b.buffer[i]={list[i]->ptr(),list[i]->bytes()};require(lie_hmn_plan(&b),"Binding refused");}
   auto reset=[&](unsigned v){for(auto*b:outputs[v])b->upload(d);};
   auto launch=[&](unsigned v){require(lie_qualify_hc_moe_next(&binding[v],v,d.s),"Launch refused");};
+#ifdef LIE_HMN_STAGE_RESET
+  LIE_HMN_STAGE_RESET(d.s);
+#endif
   unsigned refused=0;
   if(test==0){for(unsigned v=0;v<2;++v){auto bad=binding[v];bad.rows=8193;require(!lie_qualify_hc_moe_next(&bad,v,d.s),"Over-limit launch accepted");++refused;bad=binding[v];bad.parts=2;require(!lie_qualify_hc_moe_next(&bad,v,d.s),"Wrong partials accepted");++refused;for(unsigned i=0;i<LIE_HMN_BUFFERS;++i){bad=binding[v];bad.buffer[i].data=nullptr;require(!lie_qualify_hc_moe_next(&bad,v,d.s),"Null launch accepted");++refused;}}
 #if defined(LIE_HMN_FIXED_WIDTH_FIXTURE)
@@ -112,7 +118,11 @@ int main(int argc,char**argv){
 #endif
    std::printf("{\"invalid_bindings_refused\":%u}\n",refused);}
   reset(0);reset(1);uint64_t golden[2][4]{};
-  for(unsigned pass=0;pass<2;++pass){launch(0);launch(1);for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);golden[pass][slot]=compare(arrays,test,n,pass*4+slot,*outputs[0][slot],a,b,true);}}
+  for(unsigned pass=0;pass<2;++pass){launch(0);launch(1);for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);golden[pass][slot]=compare(arrays,test,n,pass*4+slot,*outputs[0][slot],a,b,true);}
+#ifdef LIE_HMN_STAGE_RETAIN
+   LIE_HMN_STAGE_RETAIN(0,test*2+pass,n);
+#endif
+  }
   std::printf("{\"case\":%u,\"rows\":%u,\"used\":%u,\"seed\":%u,\"zero\":%s,\"continuations\":2,\"array_pairs\":8,\"exact\":true%s,\"golden\":[[%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu]]}\n",test,n,used,seed,zero?"true":"false",kGateMetadata,(unsigned long long)golden[0][0],(unsigned long long)golden[0][1],(unsigned long long)golden[0][2],(unsigned long long)golden[0][3],(unsigned long long)golden[1][0],(unsigned long long)golden[1][1],(unsigned long long)golden[1][2],(unsigned long long)golden[1][3]);std::fflush(stdout);
   if(n==2048){
    hipGraph_t graph[2]{};hipGraphExec_t exec[2]{};
@@ -141,6 +151,9 @@ int main(int argc,char**argv){
     for(unsigned pass=0;pass<2;++pass){
      for(unsigned v=0;v<2;++v)hip(hipGraphLaunch(exec[v],d.s));
      for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);compare(arrays,graph_case,n,pass*4+slot,*outputs[0][slot],a,b,true);}
+#ifdef LIE_HMN_STAGE_RETAIN
+     LIE_HMN_STAGE_RETAIN(1,rep*2+pass,n);
+#endif
     }
     for(auto*b:{&expert,&weights,&shared,&gate,&gamma,&next_w})require(b->read(d)==b->host,"Graph input modified");
     std::printf("{\"case\":%u,\"rows\":%u,\"used\":%u,\"seed\":%u,\"zero\":false,\"continuations\":2,\"array_pairs\":8,\"exact\":true,\"graph_fixture\":true,\"gate_stride\":%u}\n",graph_case,n,used,graph_seed,kGateStride);
@@ -159,7 +172,11 @@ int main(int argc,char**argv){
     std::printf("{\"timing_round\":%u,\"warmup\":%s,\"fused\":%s,\"calls\":2,\"milliseconds\":%.9g}\n",round,round<2?"true":"false",v?"true":"false",double(ms));
 #endif
     }
-    for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);require(compare(arrays,test,n,slot,*outputs[0][slot],a,b,false)==golden[1][slot],"Timed output differs");}std::printf("{\"timed_output_round\":%u,\"complete_arrays_exact\":true,\"matches_saved_continuation\":true}\n",round);std::fflush(stdout);}
+    for(unsigned slot=0;slot<4;++slot){auto a=outputs[0][slot]->read(d),b=outputs[1][slot]->read(d);require(compare(arrays,test,n,slot,*outputs[0][slot],a,b,false)==golden[1][slot],"Timed output differs");}
+#ifdef LIE_HMN_STAGE_RETAIN
+    LIE_HMN_STAGE_RETAIN(2,round,n);
+#endif
+    std::printf("{\"timed_output_round\":%u,\"complete_arrays_exact\":true,\"matches_saved_continuation\":true}\n",round);std::fflush(stdout);}
   }
   // The input-only buffers, including padding, must remain unchanged.
   for(auto*b:{&expert,&weights,&shared,&gate,&gamma,&next_w})require(b->read(d)==b->host,"Input modified");
@@ -167,10 +184,17 @@ int main(int argc,char**argv){
   ++test;
  }
  require(gzclose(arrays)==Z_OK,"Archive close");arrays=nullptr;
+#ifdef LIE_HMN_STAGE_FINISH
+ LIE_HMN_STAGE_FINISH();
+#endif
 #if defined(LIE_HMN_REGISTER_EVEN_FIXTURE)
  std::puts("{\"passed\":true,\"cases\":12,\"array_pairs\":96,\"negative_controls\":96,\"model_inference\":false}");return 0;
 #else
  std::puts("{\"passed\":true,\"cases\":9,\"array_pairs\":72,\"negative_controls\":72,\"model_inference\":false}");return 0;
 #endif
- }catch(const std::exception&e){if(arrays)gzclose(arrays);std::fprintf(stderr,"HC MoE qualification failed: %s\n",e.what());return 1;}
+ }catch(const std::exception&e){if(arrays)gzclose(arrays);
+#ifdef LIE_HMN_STAGE_ABORT
+ LIE_HMN_STAGE_ABORT();
+#endif
+ std::fprintf(stderr,"HC MoE qualification failed: %s\n",e.what());return 1;}
 }

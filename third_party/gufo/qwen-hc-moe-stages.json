@@ -1,0 +1,73 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-moe-next.json",
+    "third_party/gufo/qwen-hc-moe-wave-scale.json"
+  ],
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "reference_functions": [
+    "HcMoeHalfRegisterEvenKernel",
+    "SsmStageMark",
+    "SsmClockScaleKernel"
+  ],
+  "private_functions": [
+    "HcMoeHalfStageKernel",
+    "HcMoeClockScaleKernel"
+  ],
+  "first_party_work": "Private issued-work instrumentation and shared qualification file/span owner; numerical algorithm retained.",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "tools/qualification/hc-moe-stage-probe.hip": "3be388c6f87dab457be3d1ffd01d29fc48b9b14e6af7cc7551fd529c39b5820b",
+    "tools/qualification/hc-moe-stage-probe.h": "8948178e5d69b85d562922e5e0996fecd8e49bb8f0284b7177919a2cd277207f",
+    "tools/qualification/hc-moe-stage-entry.inc": "026200bff49bb4dd7ee54677703123aa62a81ddedd6f4947eb2e030ed3e7f37b",
+    "tools/qualification/hc-moe-clock-entry.inc": "0d5fbda8bcf3309b10954c1f99fb98aa631549aac5db13cda7e2c7b22c6ca799",
+    "tools/qualification/test-ssm-stage-capture.cpp": "30b952d9a74c800fc013479f9ab00593e8c4589065c6c0d0e1ec33f79e1d9afd",
+    "tools/qualification/hc-moe-stage-capture.hpp": "6e75259427bfbe96a3b8d4ffa22a52480159c27b150173b6e853ac0d82947a38",
+    "tools/qualification/hc-moe-stage-graph.inc": "f5e29f7fb6b02d6f74b5ff375446f8cc44b003b9a22dd021b8bee797c887db0f",
+    "tools/qualification/hc-moe-stages-gpu.cpp": "2123b851bfbd43ea567fa0680bade0da61abb7866e54d47bbe6e547cd0ae48e0",
+    "tools/qualification/hc-moe-next-gpu.cpp": "43331c8593a61a492f2bfe02a43fca68062231c3f84b47450c310f61daab8c3c",
+    "tools/qualification/kernel-stage-capture.hpp": "6346816a4d8e8bcae3c4332488d05e92242aa622a5fceac86c2b3ee29b65b60e",
+    "tools/qualification/kernel-stage-mark.hpp": "c80b304d1b8478e3da6dbc2951c995895e58c2c54c7cfec08943781f3b683506",
+    "tools/qualification/clock-scale-body.inc": "5363396c20cd653dae664a6ab57958775ee20cebb9323d02672d7622f5bd7a01",
+    "tools/qualification/ssm-stage-probe.hip": "c84b45cea1daae4c8c21240756f4b92a7cf99ea966e80c6005cba40d946062fd",
+    "tools/qualification/ssm-stage-capture.hpp": "77dfa129d6f064f96251b2e0ac753dede6afdb06bd8822e3b5ffd23e19e41aaa",
+    "tools/qualification/review-hc-moe-stages.py": "aa4c68cbb976f9f9be3b893b77d8063f13e83d5a75067d4c636b560808780fad",
+    "tools/qualification/test-hc-moe-stages.py": "a1ac3bb3921467dd33f55a3e19b3f1704da3eb1ab32c89ce5adc60e8045fcd98",
+    "tests/test_hc_moe_stage_entry.cpp": "8c41c2942ad7344060ce3646180a3199a395700aac731116b26da2eb438d13a8",
+    "tests/test_hc_moe_stage_graph.cpp": "60d2decce6d6c16c33b31e062a352a92b9ea4c5ec929c2b5a0341948e67414a0",
+    "tools/qualification/test-hc-moe-stage-capture.cpp": "8992bb83f449a7086d8ccfe57334d72e01a62edb886b3bccba40f5dac5dfbced",
+    "tools/qualification/hc_moe_stages/CMakeLists.txt": "1294d27dca0ac596dc11b1b764b1849492c21ae930f86e270f9b50274ebd8251",
+    "tools/qualification/hc_moe_stages_gpu/CMakeLists.txt": "dce7789da218b162d3dd52c31599a8403b4084938a4542dd76d67c0327b699f1",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "tools/qualification/review-ssm-stages.py": "571f28dcc388a5903eeda1b264540a889be0800a0169ea0904d59a984117e028",
+    "tools/qualification/hc-moe-wave-scale-graph.inc": "625a85b51d6c8ae698c54db5cf44407c6ae6199c08d75de591a20869831c896f",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "receipt": "docs/development/validation/qwen-hc-moe-stages-preparation-2026-10-28.json",
+  "receipt_sha256": "78793b8076597af4255a2be22f02e1b47178b46ca1f8056f075bf83fd50cf384",
+  "GPU_numerics_qualified": false,
+  "clock_calibration_qualified": false,
+  "stage_intervals_qualified": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "new_weight_quantization": false,
+  "new_activation_narrowing": false,
+  "static_qualification_selection": {
+    "role": "hc.moe.norm.next.inject.phase-diagnostic",
+    "target": "gfx1151/wave32",
+    "phase": "ordinary-prefill",
+    "rows": 2048,
+    "hidden": 2560,
+    "streams": 4,
+    "used": 10,
+    "gate_stride": 513,
+    "requested": true,
+    "compiled": true,
+    "launch_verified": false,
+    "model_selected": false,
+    "fallback_reason": "qualification-only-pending-GPU-array-clock-and-perturbation-gates"
+  }
+}
