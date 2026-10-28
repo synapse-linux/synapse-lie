@@ -104,12 +104,32 @@ def statistics(review, plan):
         causal_AR_optimization=False, task_quality_assessed=False)
 
 
+def comparison_description(plan, variant, normal_delivery):
+    assert type(normal_delivery) is bool
+    if not normal_delivery:
+        assert plan['same_binary'] is True and plan['same_executable_path'] is True
+        return 'Same executable/path/module, private process-static ' + variant + ' OFF/ON.\n'
+    assert plan['same_binary'] is False and plan['same_executable_path'] is False
+    assert plan['normal_candidate_automatic'] is True
+    assert plan['normal_selected_runtime_unchanged'] is True
+    assert plan['selected_normal_build_unchanged'] is True
+    assert plan['candidate_is_normal_default'] is False
+    digests = [plan[k + '_binary_sha256'] for k in ['control', 'candidate']]
+    assert all(type(d) is str and len(d) == 64 and
+               all(c in '0123456789abcdef' for c in d) for d in digests)
+    assert digests[0] != digests[1]
+    paths = [plan['local_inputs']['qwen-' + role] for role in ['control', 'candidate']]
+    assert all(type(p) is str and p and '\n' not in p and '\r' not in p for p in paths)
+    assert paths[0] != paths[1]
+    return 'Distinct normal control/candidate executables, automatic ' + variant + ' selection.\n'
+
+
 def render(review, plan, directory, prefix, *, title='Matched HC corpus-walk results',
-           variant='HC'):
-    assert plan['same_binary'] is True and plan['same_executable_path'] is True
+           variant='HC', normal_delivery=False):
     assert plan['normal_default_changed'] is False
     assert all(type(value) is str and value and '\n' not in value and '\r' not in value
                for value in (title, variant))
+    comparison = comparison_description(plan, variant, normal_delivery)
     result = statistics(review, plan)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
@@ -136,9 +156,11 @@ def render(review, plan, directory, prefix, *, title='Matched HC corpus-walk res
         writer.writeheader(); writer.writerows(samples)
     text = '<!-- SPDX-License-Identifier: MIT -->\n# ' + title + '\n\n'
     text += 'C1 AR/noMTP, PP2048/chunk2048/TG128. All warm and measured cells retained.\n'
-    text += 'Same executable/path/module, private process-static ' + variant + ' OFF/ON.\n'
+    text += comparison
     text += 'Temporary snapshot transfer is outside suffix PP/TG and inside totals.\n\n'
-    text += '| Context | OFF PP | ON PP | PP delta | OFF AR | ON AR | PP positive pairs |\n'
+    text += ('| Context | Control PP | Candidate PP | PP delta | Control AR | Candidate AR | PP positive pairs |\n'
+             if normal_delivery else
+             '| Context | OFF PP | ON PP | PP delta | OFF AR | ON AR | PP positive pairs |\n')
     text += '|---:|---:|---:|---:|---:|---:|---:|\n'
     for x in rows:
         text += f"| {x['context']} | {x['control_PP']:.3f} | {x['candidate_PP']:.3f} | {x['PP_delta_percent']:+.6f}% | {x['control_AR']:.3f} | {x['candidate_AR']:.3f} | {x['PP_positive_pairs']}/2 |\n"

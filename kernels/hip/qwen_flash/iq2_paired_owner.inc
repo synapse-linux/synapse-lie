@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared original paired-projection arithmetic; includer binds only feature/CTA width.
+#if defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFICATION) && \
+    (!defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER)
+#error "Wave-owned IQ2 output is an isolated numerical qualifier only"
+#endif
   constexpr int BK=2,Chunks=4,TokenTiles=BN/16,ActStride=BN+1;
   constexpr int CodeBytes=CombinedRows*Chunks*16;
   constexpr int ScaleBytes=BK*CombinedRows*4;
@@ -132,7 +136,8 @@
     if(kb0+BK<K/32)fetch(kb0+BK);
     compute();__syncthreads();
   }
-  // Preserve the CTA-coalesced float2 output and both barriers per token tile.
+  // Preserve the native CTA-coalesced output unless the isolated qualifier
+  // explicitly selects wave-owned output. Neither branch changes the product.
   // Only the already-F32 product moves before LDS, which stores four planes
   // rather than separate gate/up planes. This is not dead-epilogue pruning.
   constexpr int Stride=18,Plane=16*Stride;
@@ -147,6 +152,27 @@
       float value=product*SigmoidF(gate[j][l]);asm volatile("" : "+v"(value));
       scratch[sub*Stride+2*l+half]=value;
     }
+#if defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFICATION)
+    static_assert(BN==128 && Rows==128 && Threads==256);
+    // The final compute CTA barrier above protects reuse of the stage LDS.
+    // This scratch plane is now read and overwritten by its own wave only.
+    // HIP's primitive supplies wavefront release/acquire memory fences too.
+    __syncwarp();
+#pragma unroll
+    for(int round=0;round<4;++round){
+      const int flat=(round*32+lane)*2,t=tile+j*16+flat/16;
+      const int r=wave*16+flat%16;
+      if(t<rows){
+        const int dst=rows_out[begin+t];
+        if(dst>=0){
+          const int idx=(flat/16)*Stride+flat%16;
+          const float2 value=*reinterpret_cast<const float2*>(scratch+idx);
+          *reinterpret_cast<float2*>(out+std::size_t(dst)*M+feature+r)=value;
+        }
+      }
+    }
+    __syncwarp();
+#else
     __syncthreads();
 #pragma unroll
     for(int round=0;round<4;++round){
@@ -161,4 +187,5 @@
       }
     }
     __syncthreads();
+#endif
   }

@@ -1,0 +1,95 @@
+{
+  "schema": "synapse-lie.iq2-feature-wave-output-preparation.v1",
+  "passed": true,
+  "at": "2026-10-28T11:57:30.323469+00:00",
+  "parent_commit": "ffad8205d",
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "new_throughput": false,
+  "normal_default_changed": false,
+  "private_kernel_implemented": true,
+  "private_objects_built": true,
+  "model_selected": false,
+  "production_CMake_changed": false,
+  "normal_include_tokens_exact": true,
+  "selected_control_full_function_bytes_metadata_and_tables_exact": true,
+  "arithmetic_changed": false,
+  "additional_precision_narrowing": false,
+  "C17_cases_per_mode": 1935,
+  "scalar_owner_comparisons_per_mode": 14062720,
+  "CTests_passed": 2,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "source_checks_passed": 4,
+  "maximum_local_CPU_C": 95.25,
+  "temperature_limit_C": 98,
+  "resources": {
+    "control": {
+      ".vgpr_count": 232,
+      ".sgpr_count": 36,
+      ".group_segment_fixed_size": 34944,
+      ".private_segment_fixed_size": 0,
+      ".vgpr_spill_count": 0,
+      ".sgpr_spill_count": 0,
+      "static_packets": 2367,
+      "static_CTA_barriers": 18
+    },
+    "candidate": {
+      ".vgpr_count": 233,
+      ".sgpr_count": 36,
+      ".group_segment_fixed_size": 34944,
+      ".private_segment_fixed_size": 0,
+      ".vgpr_spill_count": 0,
+      ".sgpr_spill_count": 0,
+      "static_packets": 2357,
+      "static_CTA_barriers": 2
+    }
+  },
+  "compute_CTA_barriers_per_source_CTA": 80,
+  "old_epilogue_CTA_barriers": 16,
+  "candidate_wave_sync_per_wave": 16,
+  "occupancy_measured": false,
+  "physical_traffic_measured": false,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "d7bbadc7f4c822090c2b3dfdc233f551416d293521c05f0e86d492e22399a427",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "0c67c0105840e674cb321aa5ada46ad584ae29860a97a4f009054f0af378527b",
+    "tools/qualification/iq2-feature-wave-output-probe.hip": "84bde5bb974beadccdd969a7b2478ecca2f6b90340204f13dd308ec01e2b32d6",
+    "tools/qualification/iq2-feature-wave-output-probe.h": "43c00b72934f6c31f360a2645f81e81aec418c612ef719a8bec42f681456fb21",
+    "tools/qualification/test-iq2-feature-wave-output.c": "394dc2584ca23a292ca9e13a2affe0f46c6c8cdafc6a50b1cf166d577247579d",
+    "tools/qualification/iq2_feature_wave_output/CMakeLists.txt": "e84928950f401bcd7070fa6b3735c063735b2b514d348cb8cda1a1b451fcfe07",
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/build.py": "ec86647642f4473cb2f36185d42be99f8345a82d89f8d05e0b0801ba2d02d974"
+  },
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/build-result.json": "c4bb2898af4a410070e5916e41a0b7f82ca8ff2d85552773c81786788c0930c6",
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/ISA-result.json": "61cf5bc28222ed629415144c025c0360fff231e6efe008e4e2ab95fd9a3e1e52",
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/source-contract-result.json": "929b59030f1ac2591bbcc95edc639cbb167e27e630c323aa8536a9a40672b04f",
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/commands.json": "68287eabb936d5d81757741e9c43950ae35b1391cacd5ec6dffe5831181bc605",
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/build-validation/result.json": "faf300f8ba351965a8ca509b606d1cc49a4428705313acf080517f10da90c13a",
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/sanitizer-validation/result.json": "2fc9caa1a4ee4f57c867360b98cf3a3194ac6f63ebc1e227026ecdd93c596c07",
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/ISA-validation/result.json": "9e85362a988c46e594945ba707d20f2ace0da3d8a93833cf1d441c3dd292ceb8",
+    "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/source-validation/result.json": "43a40fac401ffc430e3389c5cb398a23064a8dde3dcdbd1b9b13c7d47a1aff0c"
+  },
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WAVE-OUTPUT-PREPARATION-R521.md": "6ab23919d833d4f20abc213aa8e4ed8e02b3b436bc93cc2f1ae16feec38e3de8"
+  },
+  "pending": [
+    "new explicit mixed graph/reviewer contract with grid.x=5 in both wide arms",
+    "full GPU arrays/encoded FP64,changed-input graphs and loaded images",
+    "balanced complete mixed48-operator timing",
+    "canonical shared model delivery if useful"
+  ],
+  "normal_selected_binaries_unchanged": {
+    "qwen-candidate": "1b51d7382d8cf54ef3c3f11c4acdc6f2bf19e3173b56ce5e383df34cb5e2d650",
+    "qwen-control": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "future_grant": false,
+  "retained_parent_source_snapshot": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r521-iq2-feature-wave-output-preparation/parent-paired-owner.inc",
+    "sha256": "b0d7b648d584447fa344a64ddb09b3c1ff2e6efd9430771d0d7b66e218f55318",
+    "matches_prior_static_audit": true
+  }
+}

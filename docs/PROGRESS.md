@@ -1,5 +1,63 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R520 closes; retain selected normal four-query indexer
+
+All8GPU cases/frozen review/driver0.148collected hashes,exact frozen-review
+CPU replay,16whole loaded indexer images and two external retirement scans
+pass. All128cells/768full output vectors stay. Equal-token PP1386.167402to
+1386.153709tok/s(-0.000988%),pairs-0.295161/+0.294837%;60positive/68negative
+means,7both positive. Eligible8K..256K has60positive of125,7both positive and
+9both negative. ARguard26.571639to26.561358(-0.038690%),opposing pairs and
+unchanged dispatch. Retain256K+0.275218%with both pairs favorable;do not fit
+admission to that point or erase R518's earlier component/model findings.
+No coherent normal-model gain established,no minimum-gain cutoff. R509stays.
+
+The automatic CPU chain is preserved as0/0/0/1. Only publication failed:the
+old formatter enforced same-binary/path while R520 deliberately uses two
+normal executables. Add explicit validated normal mode;legacy strict mode
+and statistics AST stay unchanged. Three saved comparisons and39negative
+controls pass. A separately named publisher resumes0;all original failure
+logs,raw times,frozen reviewers and plans remain. No GPU retry or changed exit.
+
+Strong84af3819/releaseb5acac97at11:58:21.872399UTC;CPU/GPU93.875/85C.
+Two scans find owned PID/start/groups and KFD empty;boot/model metadata and
+registry tail match. Leases=[]/owner-waived-five-fds,ports unassigned/unchecked,
+no job/waiter/reservation/future grant. Return to the paid first2K families;
+R521's private output prototype still needs its new graph/numerical/image
+qualifier before timing. MTPpaused,2300PP/37AR open.
+[Complete curve,all samples and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-NORMAL256K-R520-DECISION.md).
+
+## 2026-10-28 — R521 private IQ2 wave-owned output prototype built
+
+The shared numerical include adds one qualification-only output branch. No
+reconstruction/compute body is copied;normal preprocessed tokens remain exact
+to ffad8205d for all includers. Native BN64,normal CMake/model callers and
+selected binaries stay unchanged. The existing shared C17 borrowed-span plan
+still validates the private entry. Both HIP/C++20 objects compile GPU-masked;
+actual rebuilt control instruction bytes,full metadata and IQ2 tables match
+the selected R509 function exactly. Candidate tables/12-argument ABI agree.
+
+Private candidate232to233VGPR,34944LDS/zero scratch/spills,2367to2357static
+packets and18to2static CTA-barrier sites. All80compute CTA barriers per source
+CTA remain;only16epilogue barriers become wave-scoped synchronization with
+HIP release/acquire fences. Four64-byte contiguous store runs replace one
+256-byte run per wave,so transaction cost may offset the change. These are
+static facts,not measured latency,bandwidth,occupancy or a speedup.
+
+Two focused CTests pass,including ASan/UBSan/LSan:1935cases/14,062,720owner
+comparisons per mode,all129tails,five feature blocks and three destination
+maps. Four source controls pass;three expected compiler refusals are saved.
+Maximum local CPU95.25C under98C;all build/test/audit commands0.
+
+Actual GPU arrays/FP64,changed-input graph synchronization/images and balanced
+mixed48-operator timing remain. The old feature-wide qualifier cannot be
+used unchanged:the new wide control and candidate both require grid.x=5,
+while the old control uses10. A separate explicit graph/reviewer contract
+must preserve its full192nodes/2304args/191edges and native BN64 tail checks.
+No new .157 stage/window or model gain/default claim. R520's active binaries
+and postprocessor are untouched;MTP stays paused,2300PP/37AR open.
+[Private preparation and remaining gates](development/validation/qwen-iq2-feature-wave-output-preparation-2026-10-28.json).
+
 ## 2026-10-28 — First2K routed machine-code audit and distinct output intake
 
 CPU-only audit binds all36 embedded R509/R520-control images and six uniquely

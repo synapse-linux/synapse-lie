@@ -14758,3 +14758,22 @@ R507 FINE: workload/review0;69hashes/exact CPUreplay/8full vectors/4whole HCimag
 ## 2026-10-28 — R508 matched HC full256K frozen
 
 Run `lie-hc-moe-matched-model256k-20261028-r508`, plan SHA256 `b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be`. Exactly two continuous256K/TG1 diagnostic kernel traces and six full2K..256K PP2048/TG128C1AR corpuswalks(two warmups/fourABBA). Same R504binary/pathOFF/ON;no PLEobserver. Bounds900s/profile,1500s/walk,12000swhole,CPU100C. Fresh R507strong14aafc2282f14374834968b1128f5df90951a4394a28f369d0af4c4f15196617/releasea46f62afac57b224338579538dc093ac9dd0241f0d57944f07a69486f1524867 verified;boot/registry/KFD/modelstat/RAM/storage/library gates repeat beforestage. Standing original-FD/peer waivers apply:leases=[],owner-waived-five-fds,no lock operation/ownership claim. Owned bounded groups,full output/hash/review/strong closure/release/two external scans/exact CPUreplay mandatory. No ports,remote build/install/tuning/modelhash/conversion/cleanup or futuregrant.
+## 2026-10-28 — R520 normal full256K scope closed/released
+
+Run `lie-indexer-reuse8-normal256k-20261028-r520`,plan
+`5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5`.
+All8cases/frozen review/driver0;148hashes,exact saved-review replay and16whole
+loaded indexer images pass. Strong
+`84af38193576fd44e599cfcd953434fc39748cd44e662906da2b5d91dbdfdd2c`;
+release `b5acac97ef2ad269722a932e674fc1f1060cb82f5ddb66c9ee010a1d44209cb1`
+at2026-10-28T11:58:21.872399UTC. Two external owned PID/start/group scans and
+KFD empty;boot/model metadata and registry release tail match. CPU/GPU93.875/
+85C. Leases=[]/owner-waived-five-fds,no waived lock operated,ports unassigned/
+unchecked. No GPU job,waiter,reservation,restart or future grant remains.
+
+Automatic postprocessing0/0/0/1is retained:only the formatter rejected the
+two-normal-executable protocol. Explicit normal mode/39CPU refusals and a
+separately named publisher resume0 on saved data;no GPU retry or altered
+frozen review. R509stays selected. R521is local GPU-masked preparation only,
+with no new .157 stage or admission. Any next scope needs fresh live checks
+and its own bounded owner/retirement protocol under standing authorization.

@@ -1307,8 +1307,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             Collector historical-root failure and CPU contract-test failures
             are retained. Numerical/ABI/C17guard sources remain unchanged.
             [Decision](validation/qwen-hc-moe-normal-delivery-2026-10-28.json).
-          - [ ] Fresh normal256Kdelivery curve,strict all-cell PP/AR
-            noninferiority and HTTP/serving assessment remain separate/open.
+          - [x] Fresh normal256Kcurve measured by the exact selected R509
+            control in R520;all128frontiers/full outputs retained below.
+          - [ ] Strict all-cell PP/AR noninferiority and HTTP/serving assessment
+            remain separate/open;R520's indexer image audit is not an HC
+            complete runtime module inventory or a serving qualification.
     - [x] P05 long-context indexer intake/private eight-query reuse R514:
       saved R508last256K chunk prices score142.023ms/mark80.174ms,48calls each.
       Rebuilt four-query body/full metadata exact;21,483integer ownership
@@ -1354,8 +1357,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         - [x] R520 full256K normal-delivery method:173scope/command/archive/
           complete-output/trace refusals,24unchanged owner helpers/main and
           19fresh-state refusals pass on CPU. No indexer override;two complete
-          warmups,four ABBA walks and two separate launch/module traces remain
-          GPU-pending. [Method](validation/qwen-indexer-reuse8-normal256k-method-2026-10-28.json).
+          warmups,four ABBA walks and two separate launch/module traces.
+          [Method](validation/qwen-indexer-reuse8-normal256k-method-2026-10-28.json).
+        - [x] R520 actual normal full256K comparison closes:148hashes,exact
+          frozen replay,16whole loaded indexer images,two external scans and
+          all128cells/768full vectors. PP-0.000988%,opposing pairs,60positive/
+          68negative means. ARguard-0.038690%is not causal. Keep256K+0.275218%
+          with both pairs positive;no post-hoc one-cell selector or minimum
+          gain cutoff. R509selected;automatic R519 remains prospective.
+          Original report1retained;explicit normal-mode formatter passes
+          39negative controls and resumes publication0 without changed raw
+          data,statistics,frozen assertion or GPU rerun. [Decision](validation/qwen-indexer-reuse8-normal-delivery-decision-2026-10-28.json).
       - [ ] Separate follow-up after R518: assess owner-bound score-grid extent.
         The source-only96,000group census identifies entirely empty workgroups;
         it changes no current kernel or acceptance gate and measures no speedup.
@@ -1380,7 +1392,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           verified. No compiler-reported spills;packing has five static128-bit
           input-load sites,no established second global input pass. Feature-wide
           IQ2 uses232VGPR/34944LDS bytes,not an occupancy measurement.
-          - [ ] Distinct wave-owned feature-wide output remains a proposal.
+          - [ ] Distinct wave-owned feature-wide output remains unqualified.
             CPU integer mapping1935cases/14,062,720output-owner comparisons
             passes with all129tails,five feature blocks and three destination
             maps. Wave-local reads could reduce epilogue block synchronization,
@@ -1390,6 +1402,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             and complete mixed-route timing gates precede model admission
             after R520. No kernel built,selected or measured by this intake.
             [Bound audit and remaining gates](validation/qwen-first2k-routed-isa-2026-10-28.json).
+            - [x] R521 private output branch/probe built GPU-masked,without
+              a copied reconstruction/compute body or normal selector change.
+              All-includer native tokens and actual selected control full ISA/
+              metadata/tables remain exact. Candidate233VGPR/34944LDS/0scratch,
+              2357static packets/2CTA-barrier sites;80compute barriers remain.
+              Two CTests including ASan/UBSan/LSan and four source controls
+              pass. No GPU numerics,timing,occupancy or throughput claim.
+              [Preparation](validation/qwen-iq2-feature-wave-output-preparation-2026-10-28.json).
+            - [ ] Explicit new mixed graph/reviewer contract:both wide arms
+              use current128-feature grid.x=5;the old qualifier's native
+              grid.x=10is not this control. Preserve all192nodes,2304args,
+              191edges,three images,refusals and native BN64 tails before
+              fresh full-array/FP64/changed-input graph and balanced timing.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

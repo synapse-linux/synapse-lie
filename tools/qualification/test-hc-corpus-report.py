@@ -92,5 +92,33 @@ for experiment, receipt in [
         ('unclosed profile interval',lambda q:q['profile_ledgers'][0]['interval_deltas_ns'].__setitem__('gap_ns',q['profile_ledgers'][0]['interval_deltas_ns']['gap_ns']+1))]:
         q=dict(review,runs=copy.deepcopy(review['runs']),points=copy.deepcopy(review['points']),profile_ledgers=copy.deepcopy(review['profile_ledgers']))
         edit(q);reject(experiment+': '+name,lambda q=q:m.statistics(q,p))
+h=R/'evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k'
+p=read(h/'window-plan.json');root=h/p['label'];strong=read(root/'strong-closure.json')
+path=root/'independent-review.json'
+assert hashlib.sha256(path.read_bytes()).hexdigest()==strong['artifact_hashes']['independent-review.json']
+review=read(path);expected=m.statistics(review,p)
+with tempfile.TemporaryDirectory(prefix='CPU-normal-corpus-publication-')as tmp:
+    reject('distinct normal binaries without explicit publication mode',lambda:m.render(review,p,tmp,'wrong-mode'))
+    rendered=m.render(review,p,tmp,'normal-delivery',normal_delivery=True)
+    for k in ['points','summary','samples_retained','measured_samples','warmup_samples']:
+        assert rendered[k]==expected[k]
+    assert rendered['samples_retained']==768 and len(rendered['points'])==128
+    text=(Path(tmp)/'normal-delivery.md').read_text()
+    assert 'Distinct normal control/candidate executables' in text
+    assert 'private process-static'not in text and '| Control PP | Candidate PP |'in text
+    for name,edit in [
+        ('mixed binary mode',lambda q:q.__setitem__('same_binary',True)),
+        ('same executable flag',lambda q:q.__setitem__('same_executable_path',True)),
+        ('not automatic',lambda q:q.__setitem__('normal_candidate_automatic',False)),
+        ('changed selected runtime',lambda q:q.__setitem__('normal_selected_runtime_unchanged',False)),
+        ('changed selected build',lambda q:q.__setitem__('selected_normal_build_unchanged',False)),
+        ('already promoted',lambda q:q.__setitem__('candidate_is_normal_default',True)),
+        ('same digest',lambda q:q.__setitem__('candidate_binary_sha256',q['control_binary_sha256'])),
+        ('bad digest',lambda q:q.__setitem__('candidate_binary_sha256','0'*63)),
+        ('same path',lambda q:q['local_inputs'].__setitem__('qwen-candidate',q['local_inputs']['qwen-control'])),
+        ('bad path type',lambda q:q['local_inputs'].__setitem__('qwen-control',None))]:
+        q=copy.deepcopy(p);edit(q)
+        reject('normal delivery: '+name,lambda q=q:m.comparison_description(q,'normal fixture',True))
+oracles.append(dict(experiment='r520-normal-delivery',cells=128,samples=768))
 print(json.dumps(dict(passed=True,CPU_only=True,new_GPU_work=False,oracles=oracles,negative_controls=refusals,
     all_published_cells_and_equal_token_aggregates_reproduced=True,no_unchanged_benchmark_rerun=True)))

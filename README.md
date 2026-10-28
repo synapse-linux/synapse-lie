@@ -44,10 +44,26 @@ runtime override. Both full instruction bodies/metadata match R516;other35
 GPU images and existing core/matrix archives remain byte-exact.24CPU checks,
 including sanitizers,and32actual CMake configurations pass. Original C17
 phase/context/span gates and native/four fallbacks remain. This is preparation;
-actual normal-delivery model qualification is pending and R509stays selected.
+the normal-delivery comparison now closes below and R509stays selected.
 The [R520 full256K method](docs/development/validation/qwen-indexer-reuse8-normal256k-method-2026-10-28.json)
 passes173CPU refusal checks and19fresh-state refusals,with24owner helpers
-unchanged. Its normal-client model measurements remain pending.
+unchanged. The [completed R520 normal comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-NORMAL256K-R520.md)
+retains all128cells/768full vectors,148hashes,exact replay and16loaded indexer
+images. PP1386.167to1386.154tok/s(-0.000988%),opposing pairs-0.295161/+0.294837%;
+60means improve,68regress. ARguard-0.038690%has unchanged dispatch. At256K,
+PP1276.868to1280.382(+0.275218%,both pairs positive)remains in the record.
+The [decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-NORMAL256K-R520-DECISION.md)
+keeps selected R509/four;the automatic source preparation remains prospective.
+The original report step exited1 because its formatter required one binary;
+an explicit normal mode passes39CPU refusal checks and resumes publication0
+without changing statistics or rerunning GPU work. Two external scans pass;
+CPU/GPU93.875/85C. No precision/default/MTP change or future grant.
+
+The [R521 private IQ2 output prototype](docs/development/validation/qwen-iq2-feature-wave-output-preparation-2026-10-28.json)
+reuses the shared arithmetic and replaces only epilogue output ownership.
+Native tokens/control ISA/metadata/tables remain exact;two CPU/sanitizer tests
+and four source checks pass. It is locally built,not GPU-qualified,selected
+or measured. Explicit mixed-graph/numerical/image and timing gates remain.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.
