@@ -3202,7 +3202,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Monitor exact R508driver85601 to completion; collect/hash/exact replay/whole-image/external checks and publish all128cells. R509normal build prepared locally; no activation or new GPU window until R508verdict.",
+  "next_action": "Monitor exact R508 driver85601 to terminal; collect/hash/replay/whole-image/external checks and publish all128cells. R509 normal delivery and R512 synthetic SSM method are prepared; no new GPU window until R508 closure and fresh admission.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6349,7 +6349,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R511 complete SSM verifier/15 CPU CTests; exact image and native-only tails distinguished; GPU gates pending",
+  "last_completed_block": "R512 synthetic SSM method:51 scope controls/16 fresh-state controls;18 ownership helpers exact to R508; predecessor pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14217,5 +14217,15 @@
     "numerical_image_exact": true,
     "GPU_qualified": false,
     "performance_measured": false
+  },
+  "r512_SSM_component_method_preparation": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-ssm-full-token-component-method-2026-10-28.json",
+    "sha256": "b203debd3d7a0f519a2364cf31aeddb96b45ff1f8e0edaf722bd505d27679604",
+    "method_draft_sha256": "584a6fc02b73c17870e8d70053ddd736d872bbfb31a8156960c647cc6e5b76c1",
+    "CPU_scope_refusals": 51,
+    "CPU_fresh_state_refusals": 16,
+    "GPU_admitted": false,
+    "predecessor_R508_pending": true
   }
 }

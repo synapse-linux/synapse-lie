@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R512 SSM component method ready, R508 predecessor pending
+
+One synthetic SSM comparison is CPU-method verified:51 scope/archive/child-exit
+refusals and16 fresh-state refusals. All18 shared owner/live/retirement helpers
+match R508. Complete private arrays, native-only tails, graph arguments, timing
+conditioning and remote full-array replay remain required. No SSM GPU stage,
+admission or speed claim; the draft cannot freeze before R508 strong/release,
+exact replay and external checks. Selected R482 is unchanged.
+[Method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-FULL-TOKEN-R512-METHOD.md).
+
+
 ## 2026-10-28 — R511 full SSM qualification harness ready
 
 R511 prepares the complete SSM verifier over the exact R510 image:15 CPU CTests

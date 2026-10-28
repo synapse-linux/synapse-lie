@@ -2072,3 +2072,9 @@ private2048 cases and six native-only tail controls are distinguished; all25
 invalid bindings will be checked on poisoned output buffers before timing.
 No GPU numeric/timing qualification or normal selection is claimed. Receipt:
 `docs/development/validation/qwen-ssm-full-token-qualifier-2026-10-28.json`.
+
+R512 prepares one SSM component method:51 CPU scope refusals,16 fresh-state
+refusals and18 owner helpers exact to R508. Actual GPU arrays, graph/image and
+matched operator timings remain unchecked. R508 closure/replay/external scans
+are mandatory before fresh admission. Method receipt:
+`docs/development/validation/qwen-ssm-full-token-component-method-2026-10-28.json`.
