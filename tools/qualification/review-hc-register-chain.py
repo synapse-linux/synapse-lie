@@ -151,13 +151,19 @@ def timings(samples):
     return dict(all=summarize(used),AB=summarize([r for r in used if r['first']==0]),
       BA=summarize([r for r in used if r['first']==1]),samples=samples)
 
-def check(root,expected_sha):
+def check(root,expected_sha,*,graph_checker=None,
+          component_schema='synapse-lie.hc-register-chain-component.v1',
+          operator_name='hc-register-chain',client_name=None):
     root=Path(root);need(sys.byteorder=='little','Explicit little endian host required')
     need(sha(root/'plan.json')==expected_sha,'Plan SHA differs')
     plan=strict.json_file(root,'plan.json')
-    need(plan['schema']=='synapse-lie.hc-register-chain-component.v1','Component schema differs')
-    need(plan['numerical_contract']['operator']=='hc-register-chain'and
-         plan['numerical_contract']['fixture_binary_sha256']==sha(root/'fixture'),'Numerical client differs')
+    need(plan['schema']==component_schema,'Component schema differs')
+    contract=plan['numerical_contract']
+    need(contract['operator']==operator_name,'Numerical operator differs')
+    if client_name is not None:
+        contract=contract['clients'][client_name]
+        need(contract['comparison']==client_name,'Numerical comparison differs')
+    need(contract['fixture_binary_sha256']==sha(root/'fixture'),'Numerical client differs')
     hashes=[];golden={};fp64=0;max_mix=max_down=0.
     with gzip.open(strict.plain(root,'arrays.bin.gz',16*1024**3),'rb')as stream:
         need(read(stream,8)==b'LIEHCR03','Archive schema differs')
@@ -238,7 +244,8 @@ def check(root,expected_sha):
         strict.exact_record(r,dict(record=i,kind=kind,bank=bank,pattern=pattern,seed=seed,
           iterations=40 if i>=10 else 1,GPU_full_array_pairs=8,shared_half_arena=True,
           shared_gate_arena=True,inplace_inject=True))
-    graphs([r for r in logs if 'node'in r],plan['graph_symbols'])
+    symbols=plan['graph_symbols']if client_name is None else plan['graph_symbols'][client_name]
+    (graphs if graph_checker is None else graph_checker)([r for r in logs if 'node'in r],symbols)
     need([r for r in logs if 'graph_edge'in r]==[dict(graph_edge=g,**{'from':i,'to':i+1})
          for g in [0,1,2]for i in range(5 if g==0 else 8)],'Graph edges differ')
     timing=timings([r for r in logs if 'timing_round'in r])

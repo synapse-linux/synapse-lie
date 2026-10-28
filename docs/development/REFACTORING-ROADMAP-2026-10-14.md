@@ -2103,10 +2103,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       All24native full functions/metadata and20host bodies remain exact.
       Initial88/76scratch-byte designs retained;final181VGPR/18KiBLDS/zero
       scratch/spills. More A+Brequests versus native are charged,not hidden.
-    - [ ] Exact-object full selected producer/injection/down/mix qualifier for
-      all three arms,actual aliases/full arrays/FP64/graphs/loaded images and
-      rejecting replay;then bounded balanced complete GPU timing against both
-      controls. Static resource changes alone do not admit a faster variant.
+    - [x] R544 exact-object complete selected producer/injection/down/mix clients
+      for both native/local and matched/local comparisons;39functions/four whole
+      images exact in both,original ten numerical/array/timing helper ASTs stay.
+      Ten normal/sanitizer/reader CTests,399C17refusals per new control and six
+      invalid-build checks pass. No numerical shader recompilation.
+      [Qualifier](validation/qwen-hc-local-chain-qualifier-2026-10-28.json).
+    - [ ] Actual GPU aliases/full arrays/FP64/graphs/loaded images and rejecting
+      replay;bounded balanced complete timing against both controls. Planned
+      544pairs/6256FP64/48nodes/592args/42edges/24refusals/cross-client full hashes.
+      Static resource changes alone do not admit a faster variant.
     - [ ] Only a useful qualified result proceeds through the shared model
       selector and full PP2048/TG128 context/AR gates. R509/R520 and MTPpause
       unchanged;broader P05/2300PP/37AR stay open.

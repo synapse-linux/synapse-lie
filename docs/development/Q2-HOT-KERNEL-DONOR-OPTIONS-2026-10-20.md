@@ -2142,3 +2142,12 @@ requests in local;these budgets are not measured traffic or a speedup. Complete
 three-arm producer/injection/down/mix GPU arrays/FP64/graphs/images/timing remain
 open. R509/R520 unchanged,MTPpaused,no new model/default or family closure.
 [Resources and exact next gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAINS-PREPARATION-R543.md).
+
+R544 links both complete native/local and matched/local clients over those exact
+objects:four images/39functions in each,ten original numerical/array/timing helper
+ASTs unchanged. Ten CPU/sanitizer/reader CTests and six invalid builds pass.
+Actual GPU544pairs/6256FP64/48nodes/592args/42edges,loaded images and balanced
+complete timing remain unverified;no native/matched cross-process timing edge
+is implied. R509/R520/MTPpause remain. This closes the qualifier build boundary,
+not the P05 numerical/performance or model integration gate.
+[Complete clients](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-QUALIFIER-R544.md).

@@ -21,5 +21,17 @@
   "qualification_record_sha256": "f965190c8480f9366399c50681ee405220a2f7e50053a9cf30c587267d2f41c5",
   "GPU_qualified": false,
   "performance_assessed": false,
-  "default_enabled": false
+  "default_enabled": false,
+  "qualifier_record": "docs/development/validation/qwen-hc-local-chain-qualifier-2026-10-28.json",
+  "qualifier_record_sha256": "7a34bb6edb6b69f82b1bd448baa2cfc211784a07e0d19355ba5531c3a1ecd278",
+  "qualifier_source_sha256": {
+    "tools/qualification/hc-local-chain.h": "6d5abdfccb74022152591a4858cf3cf29265369565478af9c12c83c0ccda1e63",
+    "tools/qualification/hc-local-chain.cpp": "7bf64902647b6261a9c0b673c9d97968ba3079a8d40e4a8d8868ad49ccf6eaf8",
+    "tools/qualification/hc-register-chain-gpu.cpp": "362bab156932f3511b04c1fb319c4cbae5a3fd4df40c84434339f61d34f2580f",
+    "tools/qualification/review-hc-register-chain.py": "d7e34c338b66935b93b87d1defddbbd4a49f6b9d0fb5c85eb1457f350be7961d",
+    "tools/qualification/review-hc-local-chain.py": "ffdd6e666d6e7b9954137ce919e1dd99f876767da324567bf7887d48130a3ad3",
+    "tools/qualification/test-hc-local-chain.c": "ad5fc596c9d48f40cabe5362cf96c726515e6a4600b2d16fff0de0e422a596cf",
+    "tools/qualification/test-hc-local-chain-review.py": "e4c30909bd43f583087fe937f04cc07a2445be64837f006dfc19c44ab2c96196",
+    "tools/qualification/hc_local_chain/CMakeLists.txt": "44ad1ae0ceac0473e8fe4750b17779ff11ea52a0c1caae723ce36aad9a1d8d4b"
+  }
 }

@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R544 exact-object complete HC local-chain clients linked
+
+The new native/local and matched/local clients reuse the original complete
+producer/injection/down/mix fixture,borrowed spans,actual shared arenas and
+numerical archive. Only typed launch/actual-geometry hooks differ;all ten old
+array/FP64/normalization/timing/graph helper ASTs remain exact. Both executables
+link the same four complete numerical images/39functions byte-exact,without
+shader recompilation. Masked build-info binds control0/1 and candidate2.
+
+All ten CTests pass:both new controls normal/ASan/UBSan/LSan,original C17 lifetime
+scope and four reader suites. Each new control has399wrong span/argument/geometry
+cases,37actual argument values per logical arm;the original241case scope stays.
+New reader checks actual geometry before shared alias/graph/argument validation.
+Six wrong CMake configurations refuse. First publisher-only CTest wording
+assertion failed1;actual test exits were0 and raw output is retained,then exact
+exit/count verification publishes successfully. No test result is rewritten.
+
+Future complete two-client scope retains544GPU pairs/6256FP64/48nodes/592args/
+42edges/6changed replays/24invalid enqueues;all warm and measured AB/BA samples
+and cross-client full-output hashes must agree. No cross-process native/matched
+timing edge may be inferred. Raw archive extent is derived independently.
+Local GPUmasked,nice10,max2jobs,peakCPU81.625C/limit98C;sanitizers outside sandbox.
+No GPU/model/remote execution,admission,FD/lease operation or future grant.
+R509/R520 retained,MTPpaused,R542latest release. Next freeze the exact bounded
+GPU scope and fresh live gates;broader P05/2300PP/37AR remain open.
+[Clients,shared oracles and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-QUALIFIER-R544.md).
+
 ## 2026-10-28 — R543 local HC K16 chains, source/CPU/ISA ready
 
 Existing P05 proceeds from the actual46call/40.796161ms deferred mixer in the

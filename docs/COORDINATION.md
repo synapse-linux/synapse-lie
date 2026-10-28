@@ -1,3 +1,15 @@
+## 2026-10-28 — R544 exact-object clients are local only
+
+Two HC clients linked to existing numerical objects;ten normal/sanitizer/reader
+tests and six invalid-build checks only. GPU masked locally,CPUpeak81.625Cunder
+98C,nice10,max2jobs. No .157 command,stage,model read,GPU job,FD/lease/waiter/
+reservation/future grant. Both original controls and full numerical oracles stay;
+actual GPU arrays/timing/loaded-image qualification is pending. R542 remains
+latest release,no fresh remote-idle claim. Later scope needs exact frozen
+inventory,fresh live boot/registry/KFD/model-stat/RAM/disk/thermal gates and
+owned strong closure/release/external verification. Waived five FDs are not
+claimed acquired/held/released;R509/MTPpause unchanged.
+
 ## 2026-10-28 — R543 source and CPU checks only
 
 Private HC local-chain source compilation,full function/ABI/ISA audit and four

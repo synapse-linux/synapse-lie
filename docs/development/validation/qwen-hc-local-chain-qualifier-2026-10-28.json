@@ -1,0 +1,218 @@
+{
+  "schema": "synapse-lie.hc-local-chain-qualifier.v1",
+  "passed": true,
+  "status": "EXACT_OBJECT_CLIENTS_CPU_READY_GPU_UNVERIFIED",
+  "scope": {
+    "schema": "synapse-lie.hc-local-chain-qualifier-intake.v1",
+    "existing_item": "P05",
+    "prior_preparation": "docs/development/validation/qwen-hc-local-chains-preparation-2026-10-28.json",
+    "prior_preparation_sha256": "f965190c8480f9366399c50681ee405220a2f7e50053a9cf30c587267d2f41c5",
+    "comparisons": [
+      "native-local",
+      "matched-local"
+    ],
+    "arrays_protocol": "Original LIEHCR03 per comparison,unchanged numerical/state/rounding helpers",
+    "planned_GPU_full_pairs": 544,
+    "planned_FP64_summaries": 6256,
+    "planned_actual_graph_nodes": 48,
+    "planned_actual_arguments": 592,
+    "planned_graph_edges": 42,
+    "planned_changed_input_replays": 6,
+    "planned_invalid_enqueues": 24,
+    "planned_array_uncompressed_bytes": 20900907056,
+    "control_policy": "Two independent same-process matched ABBA comparisons;do not infer a native/matched timing edge across processes",
+    "GPU_used": false,
+    "operator_performance_assessed": false,
+    "model_inference": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "objects": {
+    "HC": {
+      "path": "build/q2-hc-local-chains-r543/local-tok64.o",
+      "sha256": "ffb20edfe81bb850853190f53b262b23692755762681bdeebfd6e1e63a54e212"
+    },
+    "DOWN": {
+      "path": "build/q2-hc-local-chain-qualifier-r544/native-objects/hc_down_f16.hip.o",
+      "sha256": "67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+    },
+    "ACTIVATIONS": {
+      "path": "build/q2-hc-local-chain-qualifier-r544/native-objects/activations.hip.o",
+      "sha256": "f2eb4edb141cb5ab58746f0616f9327554cc59f04fc2b5b114e66dcf32df8d78"
+    },
+    "Q8_STAGE": {
+      "path": "build/q2-hc-local-chain-qualifier-r544/native-objects/q8_stage.hip.o",
+      "sha256": "cf1095d81388ac3a060b1274ba9d60eaff3e1b87f4fc643be1bb4af6043e8c77"
+    }
+  },
+  "fixtures": {
+    "native-local": {
+      "path": "build/q2-hc-local-chain-qualifier-r544/lie-hc-native-local-qualify",
+      "sha256": "96244d71020c063d16cff5993ebb32f4df68b9e00aec9b3f85243811b752930e",
+      "masked_preflight": {
+        "operator": "hc-local-chain",
+        "comparison": "native-local",
+        "control_arm": 0,
+        "candidate_arm": 2,
+        "target": "gfx1151",
+        "rows": 2048,
+        "selected_issue_fence_producer": true,
+        "shared_half_arena": true,
+        "shared_gate_arena": true,
+        "inplace_inject": true,
+        "full_chain_timing": true,
+        "warm_graphs": 8,
+        "timed_graphs": 32,
+        "banks": 3,
+        "model_inference": false
+      }
+    },
+    "matched-local": {
+      "path": "build/q2-hc-local-chain-qualifier-r544/lie-hc-matched-local-qualify",
+      "sha256": "685d6e14d1a38429f3132f87e1d34f3b6c7492b22f91a0b036e127b49426dbc7",
+      "masked_preflight": {
+        "operator": "hc-local-chain",
+        "comparison": "matched-local",
+        "control_arm": 1,
+        "candidate_arm": 2,
+        "target": "gfx1151",
+        "rows": 2048,
+        "selected_issue_fence_producer": true,
+        "shared_half_arena": true,
+        "shared_gate_arena": true,
+        "inplace_inject": true,
+        "full_chain_timing": true,
+        "warm_graphs": 8,
+        "timed_graphs": 32,
+        "banks": 3,
+        "model_inference": false
+      }
+    }
+  },
+  "functions": {
+    "PRODUCER": {
+      "symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r544-hc-local-chain-qualifier/final-input-HC-images/co00.hsaco",
+      "image_sha256": "d40c8f6b74dfc66e9897821d5cbb3e78b98f81f67716020fee694473bec24fc2",
+      "image_bytes": 1222360,
+      "function_sha256": "c12d82af62cad517509788334f1b9ad5887dbf79c61f7795b3167387abee187b",
+      "function_bytes": 15468
+    },
+    "NATIVE": {
+      "symbol": "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r544-hc-local-chain-qualifier/final-input-HC-images/co00.hsaco",
+      "image_sha256": "d40c8f6b74dfc66e9897821d5cbb3e78b98f81f67716020fee694473bec24fc2",
+      "image_bytes": 1222360,
+      "function_sha256": "93b79d6df906cd51f1368194fb3942419e81f0a49a5262f1edf7e165559cc214",
+      "function_bytes": 23296
+    },
+    "MATCHED": {
+      "symbol": "_ZN3lie8qwen_hip2hc31HcMixDeferredLocalMatchedKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r544-hc-local-chain-qualifier/final-input-HC-images/co00.hsaco",
+      "image_sha256": "d40c8f6b74dfc66e9897821d5cbb3e78b98f81f67716020fee694473bec24fc2",
+      "image_bytes": 1222360,
+      "function_sha256": "43845e1b779f3c8141efa40d143e8f46c3327e3117382463f5c26a671fcc4d5e",
+      "function_bytes": 10844
+    },
+    "CANDIDATE": {
+      "symbol": "_ZN3lie8qwen_hip2hc30HcMixDeferredLocalChainsKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r544-hc-local-chain-qualifier/final-input-HC-images/co00.hsaco",
+      "image_sha256": "d40c8f6b74dfc66e9897821d5cbb3e78b98f81f67716020fee694473bec24fc2",
+      "image_bytes": 1222360,
+      "function_sha256": "2b2256447158fd7fb5f37d50ecef41da964b5610579af86f3ebaf7573ad16db5",
+      "function_bytes": 9976
+    },
+    "DOWN": {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+      "module": "DOWN",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r544-hc-local-chain-qualifier/final-input-DOWN-images/co00.hsaco",
+      "image_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "image_bytes": 61544,
+      "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+      "function_bytes": 3924
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/hc-local-chain.h": "6d5abdfccb74022152591a4858cf3cf29265369565478af9c12c83c0ccda1e63",
+    "tools/qualification/hc-local-chain.cpp": "7bf64902647b6261a9c0b673c9d97968ba3079a8d40e4a8d8868ad49ccf6eaf8",
+    "tools/qualification/hc-register-chain-gpu.cpp": "362bab156932f3511b04c1fb319c4cbae5a3fd4df40c84434339f61d34f2580f",
+    "tools/qualification/review-hc-register-chain.py": "d7e34c338b66935b93b87d1defddbbd4a49f6b9d0fb5c85eb1457f350be7961d",
+    "tools/qualification/review-hc-local-chain.py": "ffdd6e666d6e7b9954137ce919e1dd99f876767da324567bf7887d48130a3ad3",
+    "tools/qualification/test-hc-local-chain.c": "ad5fc596c9d48f40cabe5362cf96c726515e6a4600b2d16fff0de0e422a596cf",
+    "tools/qualification/test-hc-local-chain-review.py": "e4c30909bd43f583087fe937f04cc07a2445be64837f006dfc19c44ab2c96196",
+    "tools/qualification/hc_local_chain/CMakeLists.txt": "44ad1ae0ceac0473e8fe4750b17779ff11ea52a0c1caae723ce36aad9a1d8d4b"
+  },
+  "all_four_complete_linked_images_exact": true,
+  "linked_function_count": 39,
+  "numerical_objects_recompiled": false,
+  "CPU_CTests": 10,
+  "ASan_UBSan_LSan_passed": true,
+  "new_C17_refusals_per_control": 399,
+  "retained_C17_refusals": 241,
+  "unchanged_numerical_helpers_AST": {
+    "passed": true,
+    "unchanged_original_functions_AST": [
+      "module",
+      "need",
+      "sha",
+      "read",
+      "pair",
+      "normalized_proof",
+      "down_witness",
+      "graph_record",
+      "graphs",
+      "timings"
+    ],
+    "unchanged_original_functions": 10,
+    "same_per_comparison_array_uncompressed_bytes": 10450453528,
+    "comparisons": 2,
+    "GPU_used": false,
+    "operator_performance_assessed": false
+  },
+  "build_refusals": 6,
+  "first_publisher_only_CTest_format_failure_retained": true,
+  "local_peak_CPU_C": 81.625,
+  "selected_artifacts_sha256_unchanged": {
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r544-hc-local-chain-qualifier",
+  "evidence_sha256": {
+    "scope.json": "cd75ee1fe62c13c2d3dea2bd9b3ac206785d581a0925ad2bd280804c5561bd51",
+    "shared-oracle-proof.json": "92dd94b5983602983fe58994705a79a0682be81855339ff63870b9e87155608f",
+    "build-result.json": "b7f33e9cadd12240cd597b3c90c638a961fde2a869ee4caa33f4ee863f0a8d9f",
+    "build-refusals.json": "abe43eb1c397519fb07ca4b09c106e4e342335ce0a4a0b716184856a220128b0",
+    "build.py": "d0fe0f53d43013774c4520f6e4d88bf0b046bedc8d9bbb5e46ce86799e6a77a1",
+    "finish.py": "73b01cada8d4aec40dc37399457ca2163e818680b3ed76c14a0bf9d3a4b26a2e",
+    "check-build-guards.py": "2fb7eb0d9e270085fa8e584692cbfd15fc43fdd524f812b953c8738c84507f2a",
+    "publish.py": "bc38a7f6b357fc8e574d092c524a744e14e45318fcdd870461dbba88c04f3dc1",
+    "publish-first-failure.json": "89456c16d6280d9bfa5070648065df4d959d0f1ae50ca3611879780befde4dd6",
+    "arena-commands.json": "7895431ef9c201d6836a51b94afc276d255c1d0510896e18b2a4250831273cad",
+    "final-commands.json": "7895431ef9c201d6836a51b94afc276d255c1d0510896e18b2a4250831273cad",
+    "final-CTest.log": "5fb59d01428160020918d6d82a8a69ab733b8c5c7520bcc50cd116ae12083996",
+    "final-native-local-masked-preflight.log": "c2ac3f7487d99d85fc67e38935bee43c74b6e35bc55ab864e6aceb292f1fae61",
+    "final-matched-local-masked-preflight.log": "5b9e4b97179b9de64bec0a5e63d058a3022b839a5a1b0074ac548c830346a369",
+    "final-CPU-0-normal.log": "a4e393467cbe5054c5a6363834b7225d387493cc5c95922b9260a8e88ff10bfc",
+    "final-CPU-0-sanitized.log": "a4e393467cbe5054c5a6363834b7225d387493cc5c95922b9260a8e88ff10bfc",
+    "final-CPU-1-normal.log": "306f7b73bb324b3745fb3e9557c36206c263db2b1b70c0b4c8ce5eb556577ab7",
+    "final-CPU-1-sanitized.log": "306f7b73bb324b3745fb3e9557c36206c263db2b1b70c0b4c8ce5eb556577ab7",
+    "build-run/result.json": "b447cf025bde7c5efce94e65752bbc4273d99f39ccfe3f96f44a04a2b817d72c",
+    "build-guard-run/result.json": "36f7e716bd24d82400e1f06020e79e96f336933ab5506f2dc4033119e0d18050",
+    "final-build-run/result.json": "ffb5bda67774b92bc1bf39c273518704084a8c636567fc785bee5c89bfbb8120"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-QUALIFIER-R544.md",
+  "report_sha256": "3711e5a1d9ae350abc2e8b84333e1c692311607484395c94842b3a3163b8e360",
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "MTP_resumed": false,
+  "new_remote_action": false,
+  "future_grant": false
+}

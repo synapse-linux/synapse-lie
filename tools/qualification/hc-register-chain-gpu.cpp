@@ -1,6 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Complete selected MoE/injection -> down -> deferred mixer, synthetic only.
-#include "hc-register-chain.h"
+#ifndef LIE_HCR_FIXTURE_TYPE_HEADER
+#define LIE_HCR_FIXTURE_TYPE_HEADER "hc-register-chain.h"
+#endif
+#include LIE_HCR_FIXTURE_TYPE_HEADER
+#ifndef LIE_HCR_FIXTURE_LAUNCH
+#define LIE_HCR_FIXTURE_LAUNCH lie_qualify_hc_register_chain
+#define LIE_HCR_FIXTURE_GRAPH(b,s,a,...) lie_hcr_graph_node(b,s,__VA_ARGS__)
+#endif
 #include "hc-register-chain-symbols.h"
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
@@ -122,7 +129,7 @@ struct Case {
     reset(0);reset(1);
   }
   void reset(unsigned arm){gate_arena[arm]->upload();for(auto& b:output[arm])b->upload();}
-  void launch(unsigned arm){require(lie_qualify_hc_register_chain(&binding[arm],arm,r.stream),"Chain enqueue refused");}
+  void launch(unsigned arm){require(LIE_HCR_FIXTURE_LAUNCH(&binding[arm],arm,r.stream),"Chain enqueue refused");}
   void immutable(){for(const auto& b:input)require(b->read()==b->host,"Immutable input or guard modified");}
   void retain(gzFile f,unsigned serial,unsigned kind,unsigned iterations,bool keep_golden) {
     const uint64_t header[]={serial,N,kind,bank,pattern,seed,iterations,8,16};write(f,header,sizeof(header));
@@ -174,7 +181,7 @@ void graph_check(hipGraph_t graph,unsigned serial,const std::vector<const Case*>
     const char* name=hipKernelNameRefByPtr(p.func,stream);
     require(name&&!std::strcmp(name,symbol(stage,arm))&&p.extra==nullptr,"Captured function differs");
     const uint32_t grid[]={p.gridDim.x,p.gridDim.y,p.gridDim.z},block[]={p.blockDim.x,p.blockDim.y,p.blockDim.z};
-    require(lie_hcr_graph_node(&b,stage,const_cast<const void*const*>(p.kernelParams),lie_hcr_argc(stage),grid,block,p.sharedMemBytes),"Captured argument values differ");
+    require(LIE_HCR_FIXTURE_GRAPH(&b,stage,arm,const_cast<const void*const*>(p.kernelParams),lie_hcr_argc(stage),grid,block,p.sharedMemBytes),"Captured argument values differ");
     std::printf("{\"graph\":%u,\"node\":%u,\"stage\":%u,\"arm\":%u,\"bank\":%u,\"symbol\":\"%s\",\"grid\":[%u,%u,%u],\"block\":[%u,%u,%u],\"dynamic_lds\":%u,\"spans\":[",
       serial,i,stage,arm,cases[i/3]->bank,name,grid[0],grid[1],grid[2],block[0],block[1],block[2],p.sharedMemBytes);
     for(unsigned j=0;j<16;++j) {
@@ -195,7 +202,7 @@ void graph_check(hipGraph_t graph,unsigned serial,const std::vector<const Case*>
 }
 unsigned refusals(Case& c) {
   unsigned n=0;
-  auto reject=[&](const lie_hcr_binding& b){require(!lie_qualify_hc_register_chain(&b,true,c.r.stream),"Invalid chain admitted");++n;};
+  auto reject=[&](const lie_hcr_binding& b){require(!LIE_HCR_FIXTURE_LAUNCH(&b,1,c.r.stream),"Invalid chain admitted");++n;};
   for(unsigned slot=0;slot<5;++slot){auto b=c.binding[1];b.extra[slot].data=nullptr;reject(b);}
   auto b=c.binding[1];b.producer.rows=2047;reject(b);
   b=c.binding[1];b.producer.buffer[10]=b.producer.buffer[0];reject(b);
@@ -212,7 +219,13 @@ unsigned refusals(Case& c) {
 }
 int main(int argc,char** argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
+#if defined(LIE_HCL_CONTROL_ARM)
+    std::printf("{\"operator\":\"hc-local-chain\",\"comparison\":\"%s\",\"control_arm\":%u,\"candidate_arm\":2,\"target\":\"gfx1151\",\"rows\":2048,\"selected_issue_fence_producer\":true,\"shared_half_arena\":true,\"shared_gate_arena\":true,\"inplace_inject\":true,\"full_chain_timing\":true,\"warm_graphs\":8,\"timed_graphs\":32,\"banks\":3,\"model_inference\":false}\n",
+      LIE_HCL_CONTROL_ARM==0?"native-local":"matched-local",unsigned(LIE_HCL_CONTROL_ARM));
+    return 0;
+#else
     std::puts("{\"operator\":\"hc-register-chain\",\"target\":\"gfx1151\",\"rows\":2048,\"selected_issue_fence_producer\":true,\"shared_half_arena\":true,\"shared_gate_arena\":true,\"inplace_inject\":true,\"full_chain_timing\":true,\"warm_graphs\":8,\"timed_graphs\":32,\"banks\":3,\"model_inference\":false}");return 0;
+#endif
   }
   if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
   const int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;

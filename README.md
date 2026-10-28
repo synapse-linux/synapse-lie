@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R544 complete HC clients](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-QUALIFIER-R544.md)
+reuse the numerical objects and complete array/FP64/timing protocol for native/
+local and matched/local comparisons. Both link the exact four images/39functions;
+ten CPU/sanitizer/reader tests and six wrong-build refusals pass. Actual GPU
+numerics and timing remain unverified;R509/R520/MTPpause stay unchanged.
+
 The [R543 local HC-chain preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAINS-PREPARATION-R543.md)
 keeps the two original K16 sums within one wave on a private BM128/BN64 tile.
 Final181VGPR/18KiBLDS/zero spills,full11ABI and four CPU/sanitizer tests pass;
