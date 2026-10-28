@@ -1,0 +1,7 @@
+[1/7] Building HIP object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-register-chain.cpp.o
+[2/7] Building C object CMakeFiles/hc-register-chain-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-register-chain.c.o
+[3/7] Building C object CMakeFiles/hc-register-chain-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-register-chain.c.o
+[4/7] Linking C executable hc-register-chain-normal
+[5/7] Linking C executable hc-register-chain-sanitized
+[6/7] Building HIP object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-register-chain-gpu.cpp.o
+[7/7] Linking HIP executable lie-hc-register-chain-qualify

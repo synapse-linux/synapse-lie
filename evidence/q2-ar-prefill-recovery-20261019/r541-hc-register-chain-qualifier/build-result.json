@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_objects_recompiled": false,
+  "objects": {
+    "HC": {
+      "path": "build/q2-hc-register-epilogue-r540/candidate.o",
+      "sha256": "490d836978832b3830a782a31cd783fe18503d02aa9bc69397c875d790581111"
+    },
+    "DOWN": {
+      "path": "build/q2-hc-register-chain-qualifier-r541/native-objects/hc_down_f16.hip.o",
+      "sha256": "67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+    },
+    "ACTIVATIONS": {
+      "path": "build/q2-hc-register-chain-qualifier-r541/native-objects/activations.hip.o",
+      "sha256": "f2eb4edb141cb5ab58746f0616f9327554cc59f04fc2b5b114e66dcf32df8d78"
+    },
+    "Q8_STAGE": {
+      "path": "build/q2-hc-register-chain-qualifier-r541/native-objects/q8_stage.hip.o",
+      "sha256": "cf1095d81388ac3a060b1274ba9d60eaff3e1b87f4fc643be1bb4af6043e8c77"
+    }
+  },
+  "symbols": {
+    "PRODUCER": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    "NATIVE": "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+    "CANDIDATE": "_ZN3lie8qwen_hip2hc27HcMixRegisterEpilogueKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+    "DOWN": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff"
+  },
+  "functions": {
+    "PRODUCER": {
+      "symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r541-hc-register-chain-qualifier/arena-input-HC-images/co00.hsaco",
+      "image_sha256": "962812ec14d322a7ec047a9fd9161b770c3a0919d1f0420a854f1d4bdf4c2e8f",
+      "image_bytes": 1252224,
+      "function_sha256": "c12d82af62cad517509788334f1b9ad5887dbf79c61f7795b3167387abee187b",
+      "function_bytes": 15468
+    },
+    "NATIVE": {
+      "symbol": "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r541-hc-register-chain-qualifier/arena-input-HC-images/co00.hsaco",
+      "image_sha256": "962812ec14d322a7ec047a9fd9161b770c3a0919d1f0420a854f1d4bdf4c2e8f",
+      "image_bytes": 1252224,
+      "function_sha256": "93b79d6df906cd51f1368194fb3942419e81f0a49a5262f1edf7e165559cc214",
+      "function_bytes": 23296
+    },
+    "CANDIDATE": {
+      "symbol": "_ZN3lie8qwen_hip2hc27HcMixRegisterEpilogueKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r541-hc-register-chain-qualifier/arena-input-HC-images/co00.hsaco",
+      "image_sha256": "962812ec14d322a7ec047a9fd9161b770c3a0919d1f0420a854f1d4bdf4c2e8f",
+      "image_bytes": 1252224,
+      "function_sha256": "c59c989abdd942538bad8a3618ca129133828b7a5b5464424778724146553a36",
+      "function_bytes": 41264
+    },
+    "DOWN": {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+      "module": "DOWN",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r541-hc-register-chain-qualifier/arena-input-DOWN-images/co00.hsaco",
+      "image_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "image_bytes": 61544,
+      "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+      "function_bytes": 3924
+    }
+  },
+  "all_four_complete_linked_images_exact": true,
+  "linked_function_count": 37,
+  "fixture": {
+    "path": "build/q2-hc-register-chain-qualifier-r541/lie-hc-register-chain-qualify",
+    "sha256": "408e9bbbf51d375a32b79090bc2d4260e1aa338548658d03b64d1951cc4b0688"
+  },
+  "masked_preflight": {
+    "operator": "hc-register-chain",
+    "target": "gfx1151",
+    "rows": 2048,
+    "selected_issue_fence_producer": true,
+    "shared_half_arena": true,
+    "shared_gate_arena": true,
+    "inplace_inject": true,
+    "full_chain_timing": true,
+    "warm_graphs": 8,
+    "timed_graphs": 32,
+    "banks": 3,
+    "model_inference": false
+  },
+  "CPU_CTests": 5,
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "tools/qualification/hc_register_chain",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DLIE_HCR_HC_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-epilogue-r540/candidate.o",
+        "-DLIE_HCR_HC_SHA256=490d836978832b3830a782a31cd783fe18503d02aa9bc69397c875d790581111",
+        "-DLIE_HCR_DOWN_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541/native-objects/hc_down_f16.hip.o",
+        "-DLIE_HCR_DOWN_SHA256=67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c",
+        "-DLIE_HCR_ACTIVATIONS_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541/native-objects/activations.hip.o",
+        "-DLIE_HCR_ACTIVATIONS_SHA256=f2eb4edb141cb5ab58746f0616f9327554cc59f04fc2b5b114e66dcf32df8d78",
+        "-DLIE_HCR_Q8_STAGE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541/native-objects/q8_stage.hip.o",
+        "-DLIE_HCR_Q8_STAGE_SHA256=cf1095d81388ac3a060b1274ba9d60eaff3e1b87f4fc643be1bb4af6043e8c77",
+        "-DLIE_HCR_PRODUCER_SYMBOL=_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+        "-DLIE_HCR_NATIVE_SYMBOL=_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+        "-DLIE_HCR_CANDIDATE_SYMBOL=_ZN3lie8qwen_hip2hc27HcMixRegisterEpilogueKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+        "-DLIE_HCR_DOWN_SYMBOL=_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541",
+        "--output-on-failure",
+        "--parallel",
+        "1"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "masked-preflight",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541/lie-hc-register-chain-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "CPU-normal",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541/hc-register-chain-normal"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "label": "CPU-sanitized",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-register-chain-qualifier-r541/hc-register-chain-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    }
+  ]
+}

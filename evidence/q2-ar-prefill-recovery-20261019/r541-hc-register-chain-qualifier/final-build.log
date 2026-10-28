@@ -1,0 +1,12 @@
+[1/12] Building HIP object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-register-chain.cpp.o
+[2/12] Building CXX object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[3/12] Building C object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc.c.o
+[4/12] Building HIP object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-register-chain-gpu.cpp.o
+[5/12] Building C object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_stage.c.o
+[6/12] Building C object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_token_ops.c.o
+[7/12] Building C object CMakeFiles/lie-hc-register-chain-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_planar.c.o
+[8/12] Building C object CMakeFiles/hc-register-chain-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-register-chain.c.o
+[9/12] Linking HIP executable lie-hc-register-chain-qualify
+[10/12] Linking C executable hc-register-chain-normal
+[11/12] Building C object CMakeFiles/hc-register-chain-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-register-chain.c.o
+[12/12] Linking C executable hc-register-chain-sanitized

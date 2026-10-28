@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R541 complete HC-chain qualifier linked
+
+The actual selected issue-fence MoE producer includes next injection;original
+down then native/private R540 mixer follow without duplicate injection work.
+Private C17 binding validates all borrowed spans,in-place injection and shared
+half-arena prefix. Source reconciliation additionally restores actual HC-gate
+low/scales backing at2621440byte offset;all inactive gap/physical guards are
+retained,not fabricated. Initial separate-allocation local scope stays evidence.
+
+No numerical kernel is recompiled. All four complete linked images/37functions
+match exact existing objects. Five final CTests pass,including241wrong C17loan/
+37argument refusals per normal/sanitized execution,six new reader methods and
+two retained oracle suites. Five wrong CMake configurations refuse. First
+compile1(missing existing down-declaration macro),then CTest8(wrong Python
+without NumPy),and zero-test discovery are retained. System Python/NumPy already
+installed;no install. Local masked CPUpeak80.875C/limit98C,nice10,max2jobs.
+
+The rejecting LIEHCR03 reader plans34records/272full GPU pairs/3128FP64,
+actual24nodes/296arguments/21edges,three changed replays and12refused enqueues.
+Eight balanced pairs use three banks,24conditioning/96timed complete chains per
+arm;all warm/slow outputs and continuations retained. Runtime loaded-image
+roles explicitly map combined HC and unchanged down. No GPU parity or timing
+claim yet. Next R542 is fresh bounded GPU qualification/exact CPU replay,
+not another source-only variant. R539 remains latest release,R509/R520 and
+MTPpause remain;no .157 command or future grant.
+[Qualifier,real aliases and failures](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-QUALIFIER-R541.md).
+
 ## 2026-10-28 — R540 distinct HC register epilogue prepared
 
 Existing P05 resumes at the actual selected deferred mixer:46calls/40.796161ms

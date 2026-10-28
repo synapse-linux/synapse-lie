@@ -2077,8 +2077,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       8245span refusals. First CPU link1retained/fixed with existing C17owners.
       Static barriers26to18,VGPR242to250,LDS24576unchanged/zero spills;packets
       3817to6883. Charge extra lane work/shuffles;no GPU or speedup claim.
-    - [ ] Exact-object full arrays/FP64/actual11argument graphs/loaded image,
-      producer/down/mix/injection chain timing and independent rejecting replay.
+    - [x] R541 complete selected producer/injection/down/mix client built over
+      exact original numerical objects. Four complete images/37functions exact;
+      original in-place injection/shared half and HC-gate low/scales arenas
+      retained. Five CTests/ASan/UBSan/LSan,241C17loan/argument refusals,six new
+      reader methods/two old oracles and five CMake refusals pass. Initial
+      compile1,reader CTest8 and zero-test discovery retained;no install or GPU.
+      [Qualifier](validation/qwen-hc-register-chain-qualifier-2026-10-28.json).
+    - [ ] Execute full arrays/FP64/actual11argument mixer graphs/loaded image,
+      complete producer/down/mix/injection timing and independent rejecting replay:
+      planned272GPU pairs/3128FP64/24nodes/296arguments/21edges/12refusals.
       A useful result still needs shared caller and full256K PP2048/TG128/AR
       gates. Distinct from R204/R436 doubled-LDS publication,R530 fixed ABI and
       R533 BM128 tile. R509 unchanged,MTPpaused,broader P05 remains open.

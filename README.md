@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R541 complete selected HC-chain qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-QUALIFIER-R541.md)
+links the exact R540 numerical object and selected producer/down:all four images/
+37functions stay exact. Five CPU/sanitizer/reader tests and five wrong-build
+refusals pass. It preserves in-place injection,the shared half arena and the
+HC-gate low/scales backing. Planned272full GPU pairs/3128FP64/296actual arguments
+are not yet executed. Next is the bounded complete-chain GPU qualification;
+R509/MTPpause remain,no new PP/TG or default claim.
+
 The [R540 private HC register-epilogue preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EPILOGUE-PREPARATION-R540.md)
 retains the low K16 chain in registers and publishes only the high chain to
 existing LDS. Four C17/sanitizer checks and the exact24native function/metadata

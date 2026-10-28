@@ -1,0 +1,7 @@
+configure 0
+build 0
+CTest 0
+masked-preflight 0
+CPU-normal 0
+CPU-sanitized 0
+{"passed": true, "fixture": {"path": "build/q2-hc-register-chain-qualifier-r541/lie-hc-register-chain-qualify", "sha256": "f8c6f34c3bf0192c439a467e1edada92ce12cffac431dc0abc973d25584f495f"}, "numerical_objects_recompiled": false, "full_images": 4}

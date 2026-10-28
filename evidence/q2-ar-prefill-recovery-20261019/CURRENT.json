@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R540 private HC register epilogue source/CPU/ISA preparation;GPU parity and complete-chain timing pending",
+  "latest_completed_block": "R541 exact-object complete HC chain client/CPU qualifier",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-ssm-b-pingpong-20261028-r539",
@@ -21,7 +21,7 @@
     "exact_saved_CPU_replay": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "R541 exact-object HC register-epilogue qualifier:actual full11argument graphs,original arrays/FP64,complete producer/down/mix/injection timing. No unchanged R436/R530/R533 retry;MTPpaused.",
+  "next": "Freeze/admit R542 complete selected HC producer/injection/down/mix qualification under fresh live checks;retain all arrays/FP64/actual graphs/images/warm/slow/ABBA pairs and exact independent replay.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3209,7 +3209,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "R541 exact-object HC register-epilogue qualifier:actual full11argument graphs,original arrays/FP64,complete producer/down/mix/injection timing. No unchanged R436/R530/R533 retry;MTPpaused.",
+  "next_action": "Freeze/admit R542 complete selected HC producer/injection/down/mix qualification under fresh live checks;retain all arrays/FP64/actual graphs/images/warm/slow/ABBA pairs and exact independent replay.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3669,7 +3669,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R540 prepared;R509/native unchanged. Build exact-object rejecting full-array/FP64 and complete producer/down/mix/injection qualifier before GPU admission.",
+  "current_work": "R541 built;exact numerical objects and all four images/37functions retained. Next R542 fresh bounded complete-chain GPU scope,not another source-only variant.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3805,8 +3805,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R540 distinct selected deferred-HC register epilogue source/CPU/ISA preparation",
-    "receipt": "docs/development/validation/qwen-hc-register-epilogue-preparation-2026-10-28.json"
+    "block": "R541 complete selected HC chain qualifier with actual shared arenas and rejecting CPU gates",
+    "receipt": "docs/development/validation/qwen-hc-register-chain-qualifier-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -6358,7 +6358,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R540 private HC register epilogue source/CPU/ISA preparation;GPU parity and complete-chain timing pending",
+  "last_completed_block": "R541 exact-object complete HC chain client/CPU qualifier",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -17351,5 +17351,15 @@
     "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r540-hc-register-epilogue-preparation",
     "GPU_used": false,
     "normal_default_changed": false
+  },
+  "hc_register_chain_qualifier": {
+    "receipt": "docs/development/validation/qwen-hc-register-chain-qualifier-2026-10-28.json",
+    "sha256": "5b0e83207ecd1d2c14c681b4c7af9a80f78102407831085370edd7434bb7df7d",
+    "GPU_used": false,
+    "fixture": {
+      "path": "build/q2-hc-register-chain-qualifier-r541/lie-hc-register-chain-qualify",
+      "sha256": "408e9bbbf51d375a32b79090bc2d4260e1aa338548658d03b64d1951cc4b0688"
+    },
+    "shared_gate_arena": true
   }
 }

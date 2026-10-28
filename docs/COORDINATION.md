@@ -1,3 +1,14 @@
+## 2026-10-28 — R541 exact-object HC chain qualification is local only
+
+GPU-masked client linking,C17 normal/ASan/UBSan/LSan and rejecting-reader checks.
+No .157 command,stage,model read,GPU job,FD,lease,waiter,reservation or future
+grant. Existing numerical objects stay exact;allfourlinkedimages/37functions
+match. The later R542 complete synthetic chain still needs its exact frozen
+scope and fresh live boot/registry/KFD/model-stat/RAM/disk/thermal gates before
+stage,and automatic owned closure/release/external verification. R539 remains
+latest actual release;no current remote-idle claim. Leases remain owner-waived,
+not acquired or released by these CPU checks. R509/MTPpause unchanged.
+
 ## 2026-10-28 — R540 HC preparation is local and GPU-masked only
 
 Private HIP source compilation,exact selected-body/ABI/ISA audit and C17 normal/

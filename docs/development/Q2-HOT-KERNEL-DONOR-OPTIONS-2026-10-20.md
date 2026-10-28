@@ -2107,3 +2107,15 @@ link failure is retained;existing C17sources fix it without new HIP compilation.
 R509/MTPpause stay;next gate is exact-object complete arrays/FP64/actual graphs/
 loaded images and producer/down/mix/injection timing,before any model admission.
 [Full preparation and tradeoffs](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-EPILOGUE-PREPARATION-R540.md).
+
+R541 completes the exact-object complete-chain client for the existing P05
+register-epilogue instance. It uses the selected MoE issue-fence producer with
+in-place injection,original down and native/private mixer. Both actual half and
+HC-gate low/scales arenas are preserved;the whole unused gap is checked. Four
+linked images/37functions remain exact,no numerical rebuild. Five final CPU/
+sanitizer/reader tests and five wrong CMake configurations pass;all local initial
+failures and the initial separate-arena specification remain. Actual272GPU
+pairs/3128FP64/296arguments/24nodes/21edges and balanced complete-chain timing
+are pending;R542fresh admission/retirement/replay comes next. R509 and MTPpause
+unchanged;no PP/TG/default or family closure inferred.
+[Complete qualifier](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-QUALIFIER-R541.md).
