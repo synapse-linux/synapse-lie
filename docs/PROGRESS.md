@@ -1,4 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R499 HC wave intervals qualify; normal model unchanged
+
+Frozen synthetic run, fixture, independent review, keeper and exact full-array
+CPU replay exit0.96complete output pairs/737856FP64witness values, two in-place
+continuations, three changed-input graphs and32timed full-output checks pass.
+Actual graph nodes bind33arguments/23pointers including the extra stamp pointer;
+whole13-function loaded image matches, with calibration co-resident. All32stamp
+records/guards/tails and512clock checksums pass. Long-minus-short slopes agree
+within0.405113%maximum against10%bound. Aggregate instrument delta-4.268963%
+and all six pair magnitudes pass the predeclared5%aggregate/10%individual
+bounds. Complete operator1.794242to1.717646ms is instrumentation,not an admitted
+speedup or model PP/TG. All warm/slow samples remain.
+
+Pooled measured wave-interval medians: expert preparation47.931us,
+residual/norm partials21.080,scale/half11.983,next-injection14.948,
+final fold1.002(wave0only). The first four include existing barrier waits;
+allwave/wave-position distributions remain separate. Never sum overlapping
+intervals into kernel/model time or call them physical traffic/stalls.
+First isolate a clock-free compiler-boundary control for the marked timing
+observation; expert preparation remains the largest source interval to inspect.
+
+34artifact hashes verify:33local plus remote1,669,204,888byte raw archive;
+no local raw copy.13CTest/sanitizers with leak detection and the new loaded-
+image reader counterexamples pass. Strong34cf966e/release30892e4b at01:10:28UTC;
+two external scans empty,KFD/boot/model-stat/registry checks pass. Leases waived
+and unoperated;ports not assigned or checked,no owned job/future grant.
+NormalR482 and all selected PP/TG remain unchanged;MTP paused. P05 and the
+2300PP/37AR objective remain open.
+[Intervals, instrument controls and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-STAGES-R499.md).
+
 ## 2026-10-28 — R498 selected HC phase instrumentation prepared
 
 The selected MoE half-output producer accounts for5.960591%of R482full8K

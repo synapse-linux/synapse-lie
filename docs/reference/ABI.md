@@ -11,7 +11,12 @@ checks remain; markers reject overlap and require rows16..2049/capacity98352
 ABI and one32thread wave. No hidden grid arguments remain in the HC marker.
 All23normal HC functions/full metadata and11private-parent functions stay
 exact. Actual entry/graph CPU/sanitizer checks pass; device arguments, loaded
-image, numerical arrays and clock/perturbation qualification are still pending.
+image, numerical arrays and clock/perturbation qualification now pass R499.
+Two actual graph nodes bind all33argument values/23pointers; original16and
+marked17remain explicit. Complete13-function loaded image includes the clock
+probe;512independent checksum values/actual12-byte clock entry qualify. All
+96complete numerical pairs/32stamp records and exact saved review replay pass.
+Qualified issued-work intervals do not admit a new product route/default.
 Shared SSM file/span and marker helpers preserve its strict three-mark policy;
 all25old/new diagnostic function bodies and metadata match. No public ABI,
 state/session/KV, reactive owner, model caller or default change.

@@ -1247,10 +1247,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       prefix112/16; thirteen CPU/sanitizer tests and all25legacy SSM diagnostic
       functions/metadata pass. No GPU interval or model-speed claim.
       [Preparation](validation/qwen-hc-moe-stages-preparation-2026-10-28.json).
-      - [ ] Complete original-array/FP64/actual-graph/image GPU qualification,
+      - [x] R499 complete original-array/FP64/actual-graph/image GPU qualification,
         independent clock calibration and complete-operator perturbation,
         then full replay/strong closure/release/external scans. Interpret each
-        wave cohort only if the predeclared instrument bounds pass. P05 open.
+        wave cohort only if the predeclared instrument bounds pass. All96pairs,
+        33graph arguments,32stamp spans,512clock checksums,34hashes,exact replay
+        and external closure pass. Instrument1.794242to1.717646ms(-4.269%)is
+        not a product optimization. Expert preparation47.931us is the largest
+        wave interval,not additive model latency. P05 remains open.
+        [Result](validation/qwen-hc-moe-stages-component-2026-10-28.json).
+      - [ ] Isolate the marked-kernel timing observation with a clock-free
+        compiler-boundary control; require current-parent numerical/operator
+        qualification before any model integration or performance claim.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

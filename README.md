@@ -61,9 +61,15 @@ separate selected HC substages before another geometry trial.
 The [R498 HC phase diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-STAGES-PREPARATION-R498.md)
 now builds over the complete selected-parent fixture. All 23 normal HC
 functions and metadata stay exact; 13 CPU/sanitizer checks pass. Five wave
-intervals retain the existing arithmetic and barriers. Actual numerical GPU,
-clock-calibration and instrumentation-perturbation gates remain pending;
-no new model rate or optimization admission is claimed.
+intervals retain the existing arithmetic and barriers. The
+[R499 complete GPU qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-STAGES-R499.md)
+now passes all96full array pairs, actual33graph arguments, clock calibration,
+instrument bounds and exact saved-array replay. Expert preparation is the
+largest wave interval,47.931us median; intervals overlap and are not additive
+model costs. Marked operator1.794242to1.717646ms(-4.269%)is an instrument
+observation. Test a clock-free compiler-boundary control before attributing
+that difference or promoting any path.34hashes/external retirement pass;
+normal R482 and selected model PP/TG remain unchanged.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

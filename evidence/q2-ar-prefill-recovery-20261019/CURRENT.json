@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R498-HC-MoE-stage-preparation",
+  "latest_completed_block": "R499-HC-MoE-qualified-stage-intervals",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
-    "label": "lie-hc-down-reuse-20261028-r497",
-    "plan_sha256": "5d4ab1cdf376f0b4db5aa43fc114ff648149e39c2cb8dd23a905788e3627e2a7",
-    "strong_sha256": "877b12f832449bac94a4346e2a93d454317571a17ffbdc5f0ff35a8e0972c0a8",
-    "release_sha256": "594d096c655908e7c9973ca0ca55c05808e75724c78d20c27c4cb5da9c0cb7d5",
-    "released_at": "2026-10-28T00:26:58.905066+00:00",
+    "label": "lie-hc-moe-stages-20261028-r499",
+    "plan_sha256": "fc54d8e86123483e74efd6d47df7ff5523a0c54f3b71b831136f0564fb59e33e",
+    "strong_sha256": "34cf966e0966df6a8fc00f92e46b446b4b4c31105e5bc3c272455a913a5e12fb",
+    "release_sha256": "30892e4be97ff863cf747a32cd299838d2239623ca8f3940878583e92d52904b",
+    "released_at": "2026-10-28T01:10:28.293708+00:00",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
@@ -20,7 +20,7 @@
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze complete original HC array/FP64/graph/stamp/clock/perturbation qualification with fresh live gates, then strong closure/release/external scans. Interpret wave cohorts only if instrument bounds qualify. Keep R482 and broader2300PP/37AR objective.",
+  "next": "Use a matched clock-free compiler-boundary control to test the marked-kernel timing observation without timestamps/stores. Keep source attribution focused on expert preparation, the largest wave interval. Do not infer model gain or resource cause before qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze complete original HC array/FP64/graph/stamp/clock/perturbation qualification with fresh live gates, then strong closure/release/external scans. Interpret wave cohorts only if instrument bounds qualify. Keep R482 and broader2300PP/37AR objective.",
+  "next_action": "Use a matched clock-free compiler-boundary control to test the marked-kernel timing observation without timestamps/stores. Keep source attribution focused on expert preparation, the largest wave interval. Do not infer model gain or resource cause before qualification.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R498 phase instrumentation builds and CPU/ISA gates pass; complete GPU numerical/clock/perturbation qualification remains pending.",
+  "current_work": "R499 GPU numerics,clock/perturbation and exact replay/closure pass. NormalR482 unchanged. Next isolate clock-free compiler-boundary effect before another numerical mechanism.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3804,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R498",
-    "receipt": "docs/development/validation/qwen-hc-moe-stages-preparation-2026-10-28.json"
+    "block": "R499",
+    "receipt": "docs/development/validation/qwen-hc-moe-stages-component-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -13995,5 +13995,16 @@
     "GPU_used": false,
     "intervals_qualified": false,
     "launch_verified": false
+  },
+  "r499_hc_moe_stages_component": {
+    "receipt": "docs/development/validation/qwen-hc-moe-stages-component-2026-10-28.json",
+    "receipt_sha256": "d9a2af6cf3d33a55f222beb38d09674ba1ee97e01f1a8519574654ffb84309fa",
+    "plan_sha256": "fc54d8e86123483e74efd6d47df7ff5523a0c54f3b71b831136f0564fb59e33e",
+    "stage_intervals_qualified": true,
+    "complete_arrays": 96,
+    "FP64_witness_values": 737856,
+    "artifact_hashes": 34,
+    "normal_R482_unchanged": true,
+    "new_model_PP_TG": false
   }
 }
