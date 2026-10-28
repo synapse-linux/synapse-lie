@@ -1,5 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-29 — R545 complete HC local-chain comparisons and release
+
+Both original synthetic full producer/injection/down/mix clients,masked
+preflights,frozen reviewer,driver,external verifier and exact saved-array CPU
+replay exit0. Complete544GPU pairs/6256FP64/48actual nodes/592arguments/42edges/
+6changed replays/24invalid enqueues pass;cross-client full output hashes match.
+All50artifact hashes verify before/after replay,48metadata/images collected
+locally. The two raw archives total20.600840368GBcompressed and stay remote;
+no model payload.
+
+The matched BM128/BN64 comparison improves3.823118to3.778427ms/chain(-1.168966%),
+6/6pairs favorable,AB-1.213570%/BA-1.124364%. Preserve this small positive
+ownership mechanism. The full nativeBM256/BN128 comparison regresses3.380164to
+3.719865ms(+10.049846%),0/6faster,AB+10.636443%/BA+9.466935%. The exact retile
+stays private OFF;no model/default caller or unchanged retry. Do not pool times
+or infer a direct native/matched edge across the two processes. All sixteen
+warm/measured samples and every slow point remain. No internal per-stage
+profile was in scope;extra requests and resource changes are not causal proof.
+
+Method79CPUrefusals/18unchanged owned helpers,16fresh-state refusal simulations
+and two actual childexit7 preservation checks pass. Fresh boot/registry/KFD/
+model-stat/RAM/disk/thermal gates pass. Actual UTC admission23:00:36.919925,
+supervisor146097/start62960482;release23:04:15.950919on2026-10-28. Two external
+post-GPU/pre-CPUreplay scans find all three owned identities/groups and KFD
+absent;boot/model-stat/registry match. CPU/GPUpeaks74.625/56CunderCPU100C.
+Leases=[]/owner-waived-five-fds,no waived-lock/port operations or future grant.
+
+R509 and full R520curve remain selected,no new PP/TG/quality/precision/MTP
+claim. Next price same-wave ownership while preserving native tile/traffic and
+qualify its accumulator/register budget before another candidate. This keeps
+the measured positive edge within P05 without admitting the losing geometry;
+broader P05/2300PP/37AR remain open.
+[All comparisons,samples and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-R545.md).
+
 ## 2026-10-28 — R544 exact-object complete HC local-chain clients linked
 
 The new native/local and matched/local clients reuse the original complete

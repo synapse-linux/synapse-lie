@@ -2095,7 +2095,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       PP2048/TG128/AR gates. R509 unchanged,MTPpaused,broader P05 remains open.
       [Complete result](validation/qwen-hc-register-chain-component-2026-10-28.json).
     [Preparation](validation/qwen-hc-register-epilogue-preparation-2026-10-28.json).
-  - [ ] P05 distinct same-wave K16-chain ownership,R543;no default admission.
+  - [ ] P05 same-wave K16-chain ownership,R543–R545;measured retile closed,
+    native-footprint positive-mechanism follow-up open;no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave
       control built;native BM256/BN128 and old R531BM128/BN128 stay exact.
       Four normal/ASan/UBSan/LSan CTests,15,728,640integer output owners,12bad
@@ -2109,10 +2110,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Ten normal/sanitizer/reader CTests,399C17refusals per new control and six
       invalid-build checks pass. No numerical shader recompilation.
       [Qualifier](validation/qwen-hc-local-chain-qualifier-2026-10-28.json).
-    - [ ] Actual GPU aliases/full arrays/FP64/graphs/loaded images and rejecting
-      replay;bounded balanced complete timing against both controls. Planned
-      544pairs/6256FP64/48nodes/592args/42edges/24refusals/cross-client full hashes.
-      Static resource changes alone do not admit a faster variant.
+    - [x] R545 actual GPU aliases/full arrays/FP64/graphs/loaded images and exact
+      independent replay:544pairs/6256FP64/48nodes/592args/42edges/24refusals,
+      cross-client full hashes and50artifact hashes/external closure pass.
+      Matched geometry3.823118to3.778427ms(-1.168966%),6/6favorable,both orders
+      improve. Against native3.380164to3.719865ms(+10.049846%),0/6faster. Retain
+      every warm/slow/ABBA sample;no cross-process native/matched timing edge.
+      [Complete result](validation/qwen-hc-local-chain-component-2026-10-29.json).
+    - [x] Preserve matched small benefit,keep this retile private OFF;no model
+      caller/unchanged rerun for the losing configuration. R509/R520 unchanged.
+    - [ ] Price a native-tile/traffic-preserving wave/chain-owner layout and its
+      complete accumulator/register budget before another variant;retain the
+      measured positive mechanism without claiming native-footprint speed.
     - [ ] Only a useful qualified result proceeds through the shared model
       selector and full PP2048/TG128 context/AR gates. R509/R520 and MTPpause
       unchanged;broader P05/2300PP/37AR stay open.

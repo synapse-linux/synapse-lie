@@ -1,3 +1,20 @@
+## 2026-10-29 — R545 FINE, complete HC comparisons released
+
+Run`lie-hc-local-chain-20261028-r545`,plan
+`3ad5c0c23ec7ad6df808b8e5ba9110ce4490a96095d590e2f38294a8600298b3`.
+Actual admission2026-10-28T23:00:36.919925UTC,supervisor146097/start62960482;
+release2026-10-28T23:04:15.950919UTC. Both clients/preflights/frozen reviewer/
+driver/external/CPUreplay exit0;50hashes verify. Matched geometry-1.169%,6/6;
+against native+10.050%,0/6faster. Retain matched signal,private OFF,R509unchanged.
+Strong`64611c2727ebf078b4aeed4a4183e9eab0ddad5ba537c89d18515f070246f8ba`;
+release`b93f889e32f10d0b4f1d5fdba4ccfc7aa5df805d4185c6ee57f575550be9fde1`.
+Two frozen external post-GPU/pre-CPUreplay scans find the three own PID/start/
+groups and KFD absent,boot/model-stat/registry match. No additional later scan
+or fresh availability claim. CPU/GPUpeak74.625/56C;leases=[]/owner-waived-five-fds,
+no waived-lock/port operation. No own GPU job/waiter/reservation/future grant,
+model inference/build/install/tuning/foreign cleanup or MTP resumption.
+[Complete receipt](development/validation/qwen-hc-local-chain-component-2026-10-29.json).
+
 ## 2026-10-28 — R544 exact-object clients are local only
 
 Two HC clients linked to existing numerical objects;ten normal/sanitizer/reader

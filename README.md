@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R545 complete HC comparisons](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-R545.md)
+pass544full GPU pairs/6256FP64,actual graphs/images,50hashes,identical CPU replay
+and external retirement. At equal geometry,local chains save1.169%(6/6pairs);
+the complete retiled candidate loses10.050%against selected native(0/6faster).
+Retain the positive mechanism;this configuration stays private OFF. R509/R520
+and MTPpause remain,no new model PP/TG or quality claim. This closes the actual
+GPU gates of the R543/R544 preparation notes below.
+
 The [R544 complete HC clients](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-QUALIFIER-R544.md)
 reuse the numerical objects and complete array/FP64/timing protocol for native/
 local and matched/local comparisons. Both link the exact four images/39functions;

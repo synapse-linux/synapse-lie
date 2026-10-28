@@ -2151,3 +2151,16 @@ complete timing remain unverified;no native/matched cross-process timing edge
 is implied. R509/R520/MTPpause remain. This closes the qualifier build boundary,
 not the P05 numerical/performance or model integration gate.
 [Complete clients](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-QUALIFIER-R544.md).
+
+R545 closes both actual GPU comparisons:544full pairs/6256FP64/48nodes/592args/
+42edges/cross-client full hashes pass;50artifact hashes,exact saved-array CPU
+replay and two frozen external release scans verify. At matched BM128/BN64,
+local chains improve3.823118to3.778427ms(-1.168966%),6/6favorable,both orders.
+This positive edge is retained despite its size. Against selected native,
+the whole candidate loses3.380164to3.719865ms(+10.049846%),0/6faster. Keep this
+retile OFF;no model caller,unchanged retry or native/matched cross-process edge.
+No internal profile identifies a resource/traffic cause. The next existing P05
+gate is a priced native-footprint owner layout/register budget that can retain
+the matched signal without the losing geometry. R509/R520/MTPpause stay;broader
+P05/2300PP/37AR remain open.
+[All samples and exact closure](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-R545.md).
