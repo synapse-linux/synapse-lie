@@ -5,9 +5,24 @@
     (!defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER)
 #error "Wave-owned IQ2 output is an isolated numerical qualifier only"
 #endif
+#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFICATION) && \
+    (!defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER)
+#error "Rounded IQ2 operand staging is an isolated numerical qualifier only"
+#endif
+#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFICATION) && \
+    defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFICATION)
+#error "IQ2 staging and output-ownership experiments must stay separate"
+#endif
   constexpr int BK=2,Chunks=4,TokenTiles=BN/16,ActStride=BN+1;
+#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFICATION)
+  static_assert(BN==128 && Rows==128 && CombinedRows==256 && Threads==256);
+  constexpr int StoredChunks=2*Chunks;
+  constexpr int CodeBytes=CombinedRows*StoredChunks*16;
+  constexpr int ScaleBytes=0;
+#else
   constexpr int CodeBytes=CombinedRows*Chunks*16;
   constexpr int ScaleBytes=BK*CombinedRows*4;
+#endif
   constexpr int ActBytes=BK*4*ActStride*16;
   constexpr int LdsBytes=CodeBytes+ScaleBytes+ActBytes;
   constexpr int Fetches=(BN*BK*4)/Threads;
@@ -43,7 +58,11 @@
     input[i]=src>=0?x+std::size_t(src)*K+quarter*8:nullptr;
     slot[i]=t<live*16?quarter*ActStride+t:-1;
   }
+#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFICATION)
+  const auto swizzle=[](int row,int chunk){return row*StoredChunks+(chunk^((row>>1)&7));};
+#else
   const auto swizzle=[](int row,int chunk){return row*Chunks+(chunk^((row>>1)&3));};
+#endif
   const auto fetch=[&](int kb0){
 #pragma unroll
     for(int u=0;u<2;++u){
@@ -61,6 +80,28 @@
     for(int u=0;u<2;++u){
       const uint2 group=prefetched[u];
       const int row=(tid>>1)+u*Rows;
+#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFICATION)
+      // Each producer owns one K32 group. Preserve the original rounded scale
+      // and packed-half FMA; publish each rounded operand once for both
+      // replicated WMMA half-waves. No persistent expanded weight copy exists.
+      const float scale=__half2float(prefetched_d[u])*float(2*(group.y>>28)+1)*0.125F;
+      const std::uint32_t sb=__builtin_bit_cast(std::uint16_t,__float2half_rn(scale));
+      const __half2 pair=__builtin_bit_cast(__half2,sb);
+      const __half2 scale2=__low2half2(pair),bias2=__high2half2(pair);
+#pragma unroll
+      for(int part=0;part<4;++part){
+        const unsigned code=(group.x>>(8*part))&255u,sign=(group.y>>(7*part))&127u;
+        const uint2 magnitude=reinterpret_cast<const uint2*>(kIq2HalfHighGrid)[code];
+        const uint2 mask=reinterpret_cast<const uint2*>(ksigns64)[sign];
+        const uint2 decoded=make_uint2(magnitude.x^(mask.x&0x80808080u),magnitude.y^(mask.y&0x80808080u));
+        __half2 halves[4];
+        Iq2HalfBytesToHalves(decoded.x,scale2,bias2,halves[0],halves[1]);
+        Iq2HalfBytesToHalves(decoded.y,scale2,bias2,halves[2],halves[3]);
+        uint4 rounded;
+        __builtin_memcpy(&rounded,halves,16);
+        codes[swizzle(row,4*group_k+part)]=rounded;
+      }
+#else
       if constexpr(BN==128){
         // Retain the accepted wide group-owned compact commit.
         uint2 decoded[4];
@@ -90,6 +131,7 @@
       }
       const float scale=__half2float(prefetched_d[u])*float(2*(group.y>>28)+1)*0.125F;
       scales[group_k*CombinedRows+row]=__builtin_bit_cast(std::uint16_t,__float2half_rn(scale));
+#endif
     }
 #pragma unroll
     for(int i=0;i<Fetches;++i)if(slot[i]>=0)act[slot[i]]=values[i];
@@ -98,6 +140,11 @@
 #pragma unroll
   for(int j=0;j<TokenTiles;++j){gate[j]=v8f{};up[j]=v8f{};}
   const auto operand=[&](int row,int kb,v16h&lo,v16h&hi){
+#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFICATION)
+    const uint4 rounded[4]={codes[swizzle(row,4*kb)],codes[swizzle(row,4*kb+1)],
+      codes[swizzle(row,4*kb+2)],codes[swizzle(row,4*kb+3)]};
+    __builtin_memcpy(&lo,&rounded[0],32);__builtin_memcpy(&hi,&rounded[2],32);
+#else
     const __half2 sb=__builtin_bit_cast(__half2,scales[kb*CombinedRows+row]);
     const __half2 scale=__low2half2(sb),bias=__high2half2(sb);
     const uint4 c0=codes[swizzle(row,2*kb)],c1=codes[swizzle(row,2*kb+1)];
@@ -107,6 +154,7 @@
     for(int i=0;i<8;++i)
       Iq2HalfBytesToHalves(words[i],scale,bias,halves[2*i],halves[2*i+1]);
     __builtin_memcpy(&lo,&halves[0],32);__builtin_memcpy(&hi,&halves[8],32);
+#endif
   };
   const auto compute=[&](){
 #pragma unroll

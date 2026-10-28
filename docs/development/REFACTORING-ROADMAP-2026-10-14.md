@@ -772,6 +772,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       [Shared model preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-MODEL-PREPARATION.md).
       [Component results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-RESULT.md).
       [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PAIRED-WAVE-PREPARATION.md).
+    - [x] P02 R534 current feature-wide producer-side rounded operand
+      preparation: original reconstruction/rounding and all compute/output
+      arithmetic retained. Normal and previous private-output tokens, selected
+      control full ISA/metadata/tables, two CTests with ASan/UBSan/LSan and four
+      invalid compilation modes pass. Static permutes 96 to 48 and half FMAs
+      64 to 32; WMMA/barriers/VGPR unchanged, no spills. LDS grows 34944 to
+      49280 bytes; extra LDS requests are charged, no speedup is assumed.
+      - [ ] Build the explicit same-128-feature real mixed48 qualifier, then
+        require GPU full arrays/FP64/changed graphs/loaded images and balanced
+        complete timing in both gathers before any model admission. Native
+        BN64 tails and R509 remain. MTP stays paused.
+      [Preparation](validation/qwen-iq2-feature-half-stage-preparation-2026-10-28.json).
     - [ ] P02 model-envelope diagnosis before another IQ2 variant: retain
       exact per-expert counts/mixed descriptors from the already synchronized
       CPU `counts_host_` path; reproduce the actual wide-before-tail envelope

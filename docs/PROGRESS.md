@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R534 IQ2 producer-side rounded operands prepared
+
+P02 resumes on the actual selected 128-feature IQ2 gate/up body. The private
+candidate moves the same rounded-scale/packed-half-FMA reconstruction from
+replicated consumer half-waves to their existing producer. Per source CTA/K64
+stage, reconstructed half values fall from 32768 to 16384. Extra LDS work is
+explicit: requested weight/scale bytes rise from 55296 to 98304 and allocation
+from 34944 to 49280 bytes. No persistent expanded weight copy or extra narrowing
+is introduced. The native BN64 tail and normal model selection remain.
+
+Actual selected-control function bytes, full metadata and both IQ2 tables
+reproduce exactly. Candidate static permutes fall 96 to 48, packed-half FMAs
+64 to 32 and full-function packets 2367 to 2274; WMMA 64, barrier sites 18,
+VGPR/SGPR 232/36 and zero scratch/spills remain. Default and earlier private
+output bodies retain their preprocessed tokens. The older generic halfstage,
+R178 half-wave and R523 output experiments remain distinct; none is rerun.
+
+Two focused CTests pass, including ASan/UBSan/LSan outside the sandbox. The
+independent integer oracle covers 16384 unique stores, 32768 replicated reads,
+1024 activation slots and four rejected broken mappings. Four invalid compile
+modes refuse. GPU-masked local preparation peaks at 79 C under the 98 C guard.
+This is implementation/static/CPU evidence, not GPU numerical or performance
+qualification. R509 and MTP pause stay unchanged. Next: explicit same-128-feature
+mixed48 qualifier, original full-array/FP64 and actual graph/module checks,
+then balanced complete-operator timing in both gather modes.
+[Preparation and costs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-PREPARATION-R534.md).
+
 ## 2026-10-28 — superseded local build outputs pruned
 
 Owner-requested cleanup removes 40 linked model executables from 14 superseded

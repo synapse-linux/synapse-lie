@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R534 private IQ2 operand-stage candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-PREPARATION-R534.md)
+reproduces the selected control's complete function/metadata and halves static
+permutation/packed-half reconstruction instructions. CPU/sanitizer and refusal
+checks pass. LDS rises from 34944 to 49280 bytes; VGPR, WMMA and barriers stay
+unchanged. GPU numerics and complete mixed-operator timing remain pending;
+there is no new speed result or default change. R509 and MTP pause remain.
+
 Current Qwen Halo qualification selects the shared normal build
 `build/q2-hc-moe-normal-candidate-r509`, retaining R482 and earlier controls.
 The [R513 normal HC comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513.md)

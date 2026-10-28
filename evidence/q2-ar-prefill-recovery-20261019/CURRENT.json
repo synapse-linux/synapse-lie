@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R533 BM128 numerically qualified but31.055730%slower,0/6faster;frozen review/replay/hash/required release scans pass;native retained",
+  "latest_completed_block": "R534 private IQ2 operand-stage source/CPU/ISA preparation; GPU numerical/timing gate remains open",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-hc-deferred-tile128-20261028-r533",
@@ -22,7 +22,7 @@
     "optional_post_replay_scan": "Rejected before process creation;not required by completed frozen scope"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Re-audit reached IQ2 gate/up operand-delivery bodies and prior qualified negatives from the retained first2K ledger before a distinct optimization. Do not repeat unchanged BM128/fixed-surface/model curves. R509 selected,MTP paused,2300PP/37AR open.",
+  "next": "Build the explicit same-128-feature real mixed IQ2 qualifier over the audited R534 objects; preserve original BN64 tails, arrays/FP64, actual graph and loaded-module checks before balanced timing.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Re-audit reached IQ2 gate/up operand-delivery bodies and prior qualified negatives from the retained first2K ledger before a distinct optimization. Do not repeat unchanged BM128/fixed-surface/model curves. R509 selected,MTP paused,2300PP/37AR open.",
+  "next_action": "Build the explicit same-128-feature real mixed IQ2 qualifier over the audited R534 objects; preserve original BN64 tails, arrays/FP64, actual graph and loaded-module checks before balanced timing.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R533 complete qualified negative;user consent reaffirmed,required original scope completed. R509 selected,no normal promotion. Optional duplicate post-replay scan rejected/unverified.",
+  "current_work": "R534 private candidate prepared; 96->48 permutes and64->32 packed-half FMAs, unchanged WMMA/barriers/VGPR, LDS34944->49280. R509 selected; no new speed result, MTP paused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3806,8 +3806,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R533 actual GPU numerical/timing/replay result",
-    "receipt": "docs/development/validation/qwen-hc-deferred-tile128-component-2026-10-28.json"
+    "block": "R534 IQ2 producer-side rounded operands: private implementation and exact native/static/CPU qualification",
+    "receipt": "docs/development/validation/qwen-iq2-feature-half-stage-preparation-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4989,7 +4989,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no progress:three resumed turns revalidated the export condition;owner now reaffirms consent and actual R533 completes",
+  "previous_goal_turn_classification": "no progress: preceding status/roadmap responses; current turn implements and verifies a distinct IQ2 producer-stage candidate",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6359,7 +6359,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R533 BM128 numerically qualified but31.055730%slower,0/6faster;frozen review/replay/hash/required release scans pass;native retained",
+  "last_completed_block": "R534 private IQ2 operand-stage source/CPU/ISA preparation; GPU numerical/timing gate remains open",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8161,7 +8161,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Re-audit reached IQ2 gate/up operand-delivery bodies and prior qualified negatives from the retained first2K ledger before a distinct optimization. Do not repeat unchanged BM128/fixed-surface/model curves. R509 selected,MTP paused,2300PP/37AR open.",
+  "next_available_safe_action": "Build the explicit same-128-feature real mixed IQ2 qualifier over the audited R534 objects; preserve original BN64 tails, arrays/FP64, actual graph and loaded-module checks before balanced timing.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17285,5 +17285,15 @@
     "historical_1570_missing_before_cleanup": true,
     "GPU_used": false,
     "remote_cleanup": false
+  },
+  "iq2_feature_half_stage_preparation": {
+    "record": "docs/development/validation/qwen-iq2-feature-half-stage-preparation-2026-10-28.json",
+    "sha256": "2024e4ba075cb0b718a8922260a613ac0f1750921eed81f126e93fa3e3fc09cd",
+    "implemented": true,
+    "built": true,
+    "CPU_static_qualified": true,
+    "GPU_numerics_qualified": false,
+    "performance_assessed": false,
+    "normal_default_changed": false
   }
 }
