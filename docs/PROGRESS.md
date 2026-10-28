@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R508 matched HC full256K method prepared
+
+Two full process warmups/four measured ABBA walks keep all128suffixfrontiers,
+PP2048/TG128,C1AR/noMTP,capacity262273/YaRN2,RAM0/liveOFF/SSD0. Exact R504
+binary/path/module with private process-static HCoverrideOFF/ON; R506observer
+absent. Two separate continuous256K/TG1 profiles qualify actual per-chunk
+selection and geometry; not a substitute for unprofiled frontier throughput.
+All166CPU record/trace/archive controls and19fresh-state controls pass;
+24ownership helpers/main stay exact. Frozen plan/predecessor gates ready.
+No new GPU/performance/default result. NormalR482selected;broader targets open.
+[Method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-PLAN.md).
+
+
 ## 2026-10-28 — R507 PLE waits/copies correlated; no long-gap reproduction
 
 Two actual diagnostic C1 PP2048/TG128 corpus walks pass8physical/full128-ID

@@ -2553,3 +2553,9 @@ and25rejecting controls. Owner waits are hidden before preceding GPU completion;
 observed0.328–0.335ms gap mostly H2Dcopy,12–15us residual. Historical long gaps
 not reproduced/cause open. No throughput/default change;normalR482selected.
 Receipt: `docs/development/validation/qwen-ple-wait-profile8k-2026-10-28.json`.
+
+R508full256K HCqualification method prepared:166CPUrefusals,19fresh-state
+controls,24unchanged ownerhelpers. Exact R504binary/pathOFF/ON,no PLEobserver.
+Two fullwarmups/fourABBA walks PP2048/TG128 atall128frontiers,plus separate
+continuous256K/TG1 profiles. No new performance/default result yet. See
+`docs/development/validation/qwen-hc-moe-matched-model256k-method-2026-10-28.json`.
