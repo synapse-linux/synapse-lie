@@ -12,5 +12,7 @@
   "GPU_numerics_qualified": false,
   "actual_launch_verified": false,
   "performance_assessed": false,
-  "default_enabled": false
+  "default_enabled": false,
+  "qualifier_record": "docs/development/validation/qwen-iq2-feature-half-stage-qualifier-2026-10-28.json",
+  "qualifier_record_sha256": "8859b4bf18044663e8f50473f62d6b2a37707b26392a9948d5a60f7b664d3b7f"
 }

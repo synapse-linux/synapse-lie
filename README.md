@@ -7,6 +7,11 @@ permutation/packed-half reconstruction instructions. CPU/sanitizer and refusal
 checks pass. LDS rises from 34944 to 49280 bytes; VGPR, WMMA and barriers stay
 unchanged. GPU numerics and complete mixed-operator timing remain pending;
 there is no new speed result or default change. R509 and MTP pause remain.
+The [R535 complete qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-QUALIFIER-R535.md)
+now reuses the exact numerical objects, full array/FP64/timing oracles and
+captured mixed48 route. Eight CPU/sanitizer/reader tests, five build refusals,
+legacy protocol checks and three complete embedded image bindings pass.
+Actual GPU execution, runtime image capture and timing are still unverified.
 
 Current Qwen Halo qualification selects the shared normal build
 `build/q2-hc-moe-normal-candidate-r509`, retaining R482 and earlier controls.

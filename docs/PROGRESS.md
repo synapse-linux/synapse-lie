@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R535 complete IQ2 producer-stage qualifier built
+
+The complete mixed48 qualifier now links the selected R509 native tail/wide
+objects and the exact R534 candidate without recompiling any numerical shader.
+Actual function bytes/full metadata and all three complete embedded images
+match their references. Masked build-info reports the distinct half-stage
+operator; this is not proof of a GPU launch or runtime-loaded image.
+
+The original array/encoded-FP64/timing/route/profile loops are unchanged. Both
+wide arms retain 128 features/grid.x=5; BN64 tails retain grid.x=10. The shared
+C17 graph validator and private CMake link contract are centralized. Explicit
+half-stage and wave-output protocol identities reject cross-use and unknown
+variants. All eight CTests pass, including two ASan/UBSan/LSan executions,
+118 graph refusals per C17 mode, original reader suites and missing-numerics
+CLI exit1. Five invalid build bindings fail; both old feature helper widths
+retain exact preprocessed tokens and the legacy target configures successfully.
+Local preparation peaks at 79.875 C under 98 C, GPU masked, max two jobs.
+
+Pending GPU requirements remain explicit: both gathers, 870 full array/reference
+pairs, 3264 FP64 witnesses, six changed-input graph replays, 384 actual nodes/
+4608 argument values/382 edges, 42 rejected enqueues, three whole loaded images
+per process and balanced complete mixed-operator timings. R509 and MTP pause
+remain; no new PP/TG or correctness/performance promotion. Next freeze the
+bounded two-gather/two-profile method against fresh .157 live state.
+[Qualifier and exact object records](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-QUALIFIER-R535.md).
+
 ## 2026-10-28 — R534 IQ2 producer-side rounded operands prepared
 
 P02 resumes on the actual selected 128-feature IQ2 gate/up body. The private

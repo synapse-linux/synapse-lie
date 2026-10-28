@@ -779,10 +779,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       invalid compilation modes pass. Static permutes 96 to 48 and half FMAs
       64 to 32; WMMA/barriers/VGPR unchanged, no spills. LDS grows 34944 to
       49280 bytes; extra LDS requests are charged, no speedup is assumed.
-      - [ ] Build the explicit same-128-feature real mixed48 qualifier, then
-        require GPU full arrays/FP64/changed graphs/loaded images and balanced
-        complete timing in both gathers before any model admission. Native
-        BN64 tails and R509 remain. MTP stays paused.
+      - [x] R535 explicit same-128-feature real mixed48 qualifier built over
+        the exact existing objects. Original numerical/timing oracles and
+        extracted C17 graph body remain exact. Eight CTests including two
+        sanitizer executions, five CMake refusals, both legacy preprocessing
+        widths and three full linked image/function/metadata bindings pass.
+        [Qualifier](validation/qwen-iq2-feature-half-stage-qualifier-2026-10-28.json).
+      - [ ] Fresh bounded GPU full arrays/FP64/changed graphs/loaded images and
+        balanced complete timing in both gathers before any model admission.
+        Native BN64 tails and R509 remain. MTP stays paused.
       [Preparation](validation/qwen-iq2-feature-half-stage-preparation-2026-10-28.json).
     - [ ] P02 model-envelope diagnosis before another IQ2 variant: retain
       exact per-expert counts/mixed descriptors from the already synchronized

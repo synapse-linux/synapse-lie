@@ -24,7 +24,12 @@ static void real_graph_binding(Device&d,const std::vector<RealBank>&banks,const 
   auto request=real_request(banks[ordinal],wide);auto b=real_bindings(banks[ordinal],x,arm,wide);
   uint32_t grid[3]={node.gridDim.x,node.gridDim.y,node.gridDim.z};
   uint32_t block[3]={node.blockDim.x,node.blockDim.y,node.blockDim.z};
-#if defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFIER)
+#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
+  bool binding=lie_iq2_same_shape_graph_node(&request,&b,candidate,
+      node.kernelParams,12,grid,block,node.sharedMemBytes);
+  need(name && !std::strcmp(name,expected) && binding,
+       "Producer-stage graph symbol/geometry/arguments differ");
+#elif defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFIER)
   bool binding=lie_iq2_wave_output_graph_node(&request,&b,candidate,
       node.kernelParams,12,grid,block,node.sharedMemBytes);
   need(name && !std::strcmp(name,expected) && binding,
@@ -42,7 +47,10 @@ static void real_graph_binding(Device&d,const std::vector<RealBank>&banks,const 
   if(next){hipGraphNode_t successor{};ck(hipGraphNodeGetDependentNodes(current,&successor,&next));
    std::printf("{\"graph_edge\":%u,\"to\":%u}\n",i,i+1);current=successor;}
  }
-#if defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFIER)
+#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
+ std::printf("{\"binding\":\"iq2-feature-half-stage-real-graph-v1\",\"nodes\":192,\"candidate_tile_rows\":128,\"control_features\":128,\"candidate_features\":128,\"native64\":\"%s\",\"native128\":\"%s\",\"candidate\":\"%s\",\"threads\":256,\"explicit_arguments\":2304,\"edges\":191}\n",
+  LIE_IQ2_FEATURE_NATIVE64_SYMBOL,LIE_REAL_WIDE_SYMBOL,LIE_IQ2_FEATURE_CANDIDATE_SYMBOL);
+#elif defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFIER)
  std::printf("{\"binding\":\"iq2-feature-wave-output-real-graph-v1\",\"nodes\":192,\"candidate_tile_rows\":128,\"control_features\":128,\"candidate_features\":128,\"native64\":\"%s\",\"native128\":\"%s\",\"candidate\":\"%s\",\"threads\":256,\"explicit_arguments\":2304,\"edges\":191}\n",
   LIE_IQ2_FEATURE_NATIVE64_SYMBOL,LIE_REAL_WIDE_SYMBOL,LIE_IQ2_FEATURE_CANDIDATE_SYMBOL);
 #else

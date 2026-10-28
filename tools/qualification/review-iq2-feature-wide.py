@@ -15,19 +15,30 @@ mixed=module('mixed_iq2_numerics',HERE/'review-iq2-real-route.py')
 oracle=module('original_iq2_fp64',HERE/'review-iq2-halfwave.py')
 require=mixed.require
 
-def graph_contract(logs,routes,symbols,width,*,control_features=64):
+def comparison_protocol(control_features,same_feature_variant):
+    require(type(control_features)is int and control_features in(64,128),'Unknown control features')
+    require(type(same_feature_variant)is str and
+        same_feature_variant in ('wave-output','half-stage'),'Unknown same-feature variant')
+    if control_features==64:
+        require(same_feature_variant=='wave-output','Variant requires same-feature control')
+        return 'synapse-lie.iq2-feature-wide-mixed.v1','iq2-feature-wide-real-graph-v1'
+    require(type(control_features)is int and control_features==128,'Unknown control features')
+    return (f'synapse-lie.iq2-feature-{same_feature_variant}-mixed.v1',
+            f'iq2-feature-{same_feature_variant}-real-graph-v1')
+
+def graph_contract(logs,routes,symbols,width,*,control_features=64,same_feature_variant='wave-output'):
     require(type(width)is int and width in(64,128),'Unknown candidate token width')
     require(type(control_features)is int and control_features in(64,128) and
         (control_features==64 or width==128),'Unknown control feature geometry')
     require(set(symbols)=={'native64','native128','candidate'} and
         len(set(symbols.values()))==3,'Ambiguous reached symbols')
     binding=[row for row in logs if 'binding' in row]
-    expected_binding=dict(binding='iq2-feature-wide-real-graph-v1',nodes=192,
+    _,binding_name=comparison_protocol(control_features,same_feature_variant)
+    expected_binding=dict(binding=binding_name,nodes=192,
         candidate_tile_rows=width,native64=symbols['native64'],native128=symbols['native128'],
         candidate=symbols['candidate'],threads=256,explicit_arguments=2304,edges=191)
     if control_features==128:
-        expected_binding.update(binding='iq2-feature-wave-output-real-graph-v1',
-            control_features=128,candidate_features=128)
+        expected_binding.update(control_features=128,candidate_features=128)
         require(len(binding)==1 and all(type(binding[0].get(k))is int for k in
             ['nodes','candidate_tile_rows','control_features','candidate_features',
              'threads','explicit_arguments','edges']),'Wrong wave-output binding integer type')
@@ -95,11 +106,12 @@ def graph_contract(logs,routes,symbols,width,*,control_features=64):
             native_tail_output_features_per_CTA=64)
     return result
 
-def metadata(logs,routes,source_sha,symbols,width,*,control_features=64,gather=0):
+def metadata(logs,routes,source_sha,symbols,width,*,control_features=64,gather=0,same_feature_variant='wave-output'):
     require(type(gather)is int and gather in(0,1),'Unknown numerical gather mode')
     mixed.route_metadata(logs,routes,source_sha,gather)
     cases=mixed.case_metadata(logs)
-    graph=graph_contract(logs,routes,symbols,width,control_features=control_features)
+    graph=graph_contract(logs,routes,symbols,width,control_features=control_features,
+        same_feature_variant=same_feature_variant)
     require([x for x in logs if 'device_binding_refusals'in x]==[dict(device_binding_refusals=21,output_unchanged=True)],'Missing actual binding refusals')
     require(len(logs)==926,'Unknown or missing diagnostic records')
     return cases,graph
@@ -120,14 +132,13 @@ def loaded(root,plan):
         result[role]=dict(sha256=want['sha256'],bytes=len(actual))
     return result
 
-def check(root,want,*,control_features=64,gather=0):
+def check(root,want,*,control_features=64,gather=0,same_feature_variant='wave-output'):
     root=Path(root);raw=(root/'plan.json').read_bytes()
     require(hashlib.sha256(raw).hexdigest()==want,'Frozen plan digest differs')
     plan=json.loads(raw)
     require(type(control_features)is int and control_features in(64,128),
         'Unknown numerical comparison')
-    schema=('synapse-lie.iq2-feature-wave-output-mixed.v1'if control_features==128
-        else'synapse-lie.iq2-feature-wide-mixed.v1')
+    schema,_=comparison_protocol(control_features,same_feature_variant)
     require(plan['schema']==schema and
         plan['model_inference']is False,'Wrong frozen numerical scope')
     if control_features==128:
@@ -144,7 +155,8 @@ def check(root,want,*,control_features=64,gather=0):
     for index,route in enumerate(routes,1):route_reader.check_record(route,index)
     logs=[json.loads(line)for line in(root/'fixture.jsonl').read_text().splitlines()]
     cases,graph=metadata(logs,routes,plan['real_route_data_sha256'],plan['symbols'],
-        plan['candidate_tile_rows'],control_features=control_features,gather=gather)
+        plan['candidate_tile_rows'],control_features=control_features,gather=gather,
+        same_feature_variant=same_feature_variant)
     grid=json.loads((root/'oracle-grid.json').read_text())
     require(len(grid)==256 and all(type(x)is int and 0<=x<2**64 and
         all((x>>(8*j))&255 in(8,25,43)for j in range(8))for x in grid),'Wrong original IQ2 grid')
