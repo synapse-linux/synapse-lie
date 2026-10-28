@@ -1,0 +1,283 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.hc-deferred-tile128-component-method.v1",
+  "date": "2026-10-28",
+  "status": "METHOD_READY_AUTO_REVIEW_EXPORT_REJECTED_PRE_FREEZE",
+  "passed_local_method": true,
+  "parent_source_commit": "b06cb372e3002b55f9600b37f66b8661d7b60476",
+  "label": "lie-hc-deferred-tile128-20261028-r533",
+  "method_draft_sha256": "3030271af34a87ce7a43a0716423ecb7b00030025467d6f277c2cdffd9adb325",
+  "method_checks_sha256": "bd7aa0a58ffc44374be4cc9a43960b0ccce8621a54bc834679a7083600760745",
+  "freeze_checks_sha256": "199ab89c307c606fe4dfa530292952a5f7bb105e56acbefaef47f07546da7909",
+  "CPU_refusal_controls": 65,
+  "simulated_fresh_state_refusals": 16,
+  "owned_helpers_and_main_flow_preserved": true,
+  "actual_nonzero_CPU_child_exit_preserved": true,
+  "staged_files": {
+    "core-case.py": {
+      "local_path": "evidence/q2-ar-prefill-recovery-20261019/r533-hc-deferred-tile128-component/core-case.py",
+      "sha256": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+      "bytes": 1288
+    },
+    "expected-candidate.hsaco": {
+      "local_path": "evidence/q2-ar-prefill-recovery-20261019/r531-hc-deferred-tile128-preparation/final-tile-images/co00.hsaco",
+      "sha256": "0115afc4ddae8c4a626b9e965626a9a8a0eea05673a8ba9fa5b62d392ef7f3f9",
+      "bytes": 1136360
+    },
+    "expected-parent.hsaco": {
+      "local_path": "evidence/q2-ar-prefill-recovery-20261019/r531-hc-deferred-tile128-preparation/final-tile-images/co00.hsaco",
+      "sha256": "0115afc4ddae8c4a626b9e965626a9a8a0eea05673a8ba9fa5b62d392ef7f3f9",
+      "bytes": 1136360
+    },
+    "fixture": {
+      "local_path": "build/q2-hc-deferred-tile-qualifier-r532/lie-hc-deferred-tile-qualify",
+      "sha256": "f6e8a67d974eaeba068966080143e68507f9d0b907e7fd57487c6126b2f83110",
+      "bytes": 2449664
+    },
+    "review-attention-mask-union-run.py": {
+      "local_path": "tools/qualification/review-attention-mask-union-run.py",
+      "sha256": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "bytes": 8144
+    },
+    "review-hc-deferred-surface.py": {
+      "local_path": "tools/qualification/review-hc-deferred-surface.py",
+      "sha256": "b3f3201815d66694e434b61c4c7c45e8a283a28daf6137e3e98fe10df3642737",
+      "bytes": 10165
+    },
+    "review-hc-deferred-tile.py": {
+      "local_path": "tools/qualification/review-hc-deferred-tile.py",
+      "sha256": "8b479aba8ee19ad942bc3ca73500ff538e37322a36bef3fc39fd9cfe29955889",
+      "bytes": 1151
+    },
+    "review-hc-mix-parallel.py": {
+      "local_path": "tools/qualification/review-hc-mix-parallel.py",
+      "sha256": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+      "bytes": 7121
+    }
+  },
+  "staged_file_count": 8,
+  "staged_total_bytes": 4750253,
+  "outbound_inventory_sha256": "902694aae93540eeea7e17468dfb50e8ed74383f8b6bf94f1f81f9ee0563b91d",
+  "exact_python_payloads": {
+    "proposed-freeze-source.py": {
+      "sha256": "4178480a4f8f9a016abccb98fb7f6e6d7c4d2985553449e8daaf8ca9bfc8310b",
+      "bytes": 1255
+    },
+    "window-runner.py": {
+      "sha256": "d1f39304d62b9d5ddb8be321cff7293af5fe1909859dd3a8f7a2df6af44061ba",
+      "bytes": 25537
+    },
+    "external-check.py": {
+      "sha256": "1ad013e4afcd7f502732df1e7c3860c4e6177a8976b70f5ad8c14802b1573729",
+      "bytes": 3389
+    },
+    "proposed-replay-source.py": {
+      "sha256": "fea35d7b1adf334787158e106eef488dd6b8da6c7b08cdde48382d8eb4d50437",
+      "bytes": 2186
+    }
+  },
+  "numerical_contract": {
+    "actual_arguments": {
+      "candidate": 11,
+      "parent": 11
+    },
+    "fixture_binary_sha256": "f6e8a67d974eaeba068966080143e68507f9d0b907e7fd57487c6126b2f83110",
+    "graph_edges": 5,
+    "graph_nodes": 8,
+    "grid": {
+      "candidate": [
+        16,
+        80,
+        1
+      ],
+      "parent": [
+        16,
+        40,
+        1
+      ]
+    },
+    "images": {
+      "candidate": {
+        "bytes": 1136360,
+        "function_bytes": 19948,
+        "function_sha256": "55db512b6e063110a0cf6f483c83f24320b4b81105500f0422abd88bec7ee98b",
+        "sha256": "0115afc4ddae8c4a626b9e965626a9a8a0eea05673a8ba9fa5b62d392ef7f3f9",
+        "symbol": "_ZN3lie8qwen_hip2hc26HcMixDeferredTile128KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_"
+      },
+      "parent": {
+        "bytes": 1136360,
+        "function_bytes": 23296,
+        "function_sha256": "93b79d6df906cd51f1368194fb3942419e81f0a49a5262f1edf7e165559cc214",
+        "sha256": "0115afc4ddae8c4a626b9e965626a9a8a0eea05673a8ba9fa5b62d392ef7f3f9",
+        "symbol": "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_"
+      }
+    },
+    "k": 320,
+    "m": 10240,
+    "operator": "hc-deferred-tile128",
+    "rows": 2048,
+    "target": "gfx1151",
+    "threads": 512,
+    "unique_combined_modules": 1,
+    "wave": 32
+  },
+  "comparison_contract": {
+    "cohort": "Three_distinct_synthetic_HC_deferred_banks",
+    "complete_operators_per_timing_arm": 96,
+    "conditioning_graphs_per_arm": 8,
+    "discard_slow_samples": false,
+    "measured_pairs": 6,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds": 8,
+    "timed_graphs_per_arm": 32,
+    "timing_scope": "Same-process complete3operator graphs,32passes,HIP events;copies/oracles/archive/image capture excluded"
+  },
+  "operation_contract": {
+    "BK": 1,
+    "BM": {
+      "candidate": 128,
+      "parent": 256
+    },
+    "BN": 128,
+    "FP64_witnesses": 544,
+    "WM": 4,
+    "WN": 2,
+    "actual_arguments": 88,
+    "cases": 34,
+    "distinct_active_output_poison": true,
+    "full_array_pairs": 102,
+    "full_zero_cases": [
+      1,
+      6
+    ],
+    "graph_edges": 5,
+    "graph_nodes": 8,
+    "graph_replays": 3,
+    "k": 320,
+    "m": 10240,
+    "numerical_axis": "R531 feature tile BM256to128 only;original full11ABI,K16/F32 order and stores unchanged",
+    "original_model_inference": false,
+    "refused_bindings": 18,
+    "row_group": 8,
+    "rows": 2048,
+    "saved_timed_array_pairs": 72,
+    "threads": 512,
+    "wave": 32
+  },
+  "local_peak_CPU_C": 43.25,
+  "local_CPU_limit_C": 98,
+  "planned_remote_CPU_limit_C": 100,
+  "planned_whole_seconds": 1800,
+  "planned_command_seconds": 900,
+  "local_predecessor_receipts_verified": true,
+  "predecessor": {
+    "passed": true,
+    "local_artifact_hashes_verified": 25,
+    "artifact_hashes_verified": 26,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "9821efed52af6af6bf674c1f0860a90be2e5bc048817ceae4cb396c3c1444ab6",
+    "release_sha256": "85aa33d04cd0d519e4ea78edf7b49ad2935a48883bd6ef05ead0134722c19bb8",
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "operator_performance_assessed": true,
+    "error": null
+  },
+  "old_R530_extra_post_replay_scan_remains_unverified": true,
+  "automatic_review_rejection": {
+    "action": "Fresh read-only pre-admission lookup for distinct R533 tile component on paperboy@192.168.5.157",
+    "automatic_approval_review_rejected": true,
+    "reason": "Il comando invia nuovo codice sorgente interno via SSH alla .157; l\u2019autorizzazione generica ai test non specifica questo payload e la destinazione, e il precedente rifiuto vieta di aggirare tale limite con un nuovo helper.",
+    "attempted_command": "python3 -B evidence/q2-ar-prefill-recovery-20261019/r533-hc-deferred-tile128-component/freeze-plan.py",
+    "exact_payload_sha256": "4178480a4f8f9a016abccb98fb7f6e6d7c4d2985553449e8daaf8ca9bfc8310b",
+    "outbound_inventory_sha256": "902694aae93540eeea7e17468dfb50e8ed74383f8b6bf94f1f81f9ee0563b91d",
+    "command_process_started": false,
+    "SSH_process_started": false,
+    "actual_exit_code": null,
+    "stage_started": false,
+    "GPU_started": false,
+    "workaround_or_retry_after_rejection": false,
+    "old_R530_extra_scan_not_retried": true,
+    "next_required": "Explicit authorization for the exact R533 outbound inventory and destination before any dependent SSH/stage/GPU work"
+  },
+  "authorization_question_pending": true,
+  "authorization_scope": "Exact R533 outbound inventory on paperboy@192.168.5.157 only",
+  "recurrent_block_audit": {
+    "condition": "Automatic approval review refuses internal source export to .157 without specific payload authorization",
+    "recorded_in_goal_turns": [
+      "R530",
+      "R531",
+      "R532",
+      "R533"
+    ],
+    "independent_CPU_progress_made": true,
+    "next_required_GPU_measurement_cannot_start": true,
+    "remaining_required_local_preparation_before_same_GPU_check": false
+  },
+  "final_live_plan_created": false,
+  "fresh_remote_state_observed": false,
+  "SSH_started": false,
+  "stage_started": false,
+  "GPU_started": false,
+  "actual_remote_exit_code": null,
+  "workarounds_or_retries_after_rejection": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "new_precision_conversion": false,
+  "new_quantization": false,
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "selected_build": "build/q2-hc-moe-normal-candidate-r509",
+  "selected_artifacts_sha256_unchanged": {
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r533-hc-deferred-tile128-component",
+  "evidence_sha256": {
+    "automatic-review-rejection.json": "e8ebdbe40c79a36d0e6af8f6df37fcad4f15999a6041fe793fa48b5797d19899",
+    "collect.py": "3577a4e4f0d38b373567d544d6c60cccd53f5fd4a565dc1c4c21efd8896d6170",
+    "core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+    "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "external-check.py": "1ad013e4afcd7f502732df1e7c3860c4e6177a8976b70f5ad8c14802b1573729",
+    "freeze-checks.json": "199ab89c307c606fe4dfa530292952a5f7bb105e56acbefaef47f07546da7909",
+    "freeze-plan.py": "4e2230a1cac55aad84f909a33e008364bb275a1d2a3a6cc0c4ff4c434e5c5137",
+    "freeze-verified-thermal/command.log": "a363b3bcb25acec201a5ab60eab81fdadb2e636dfc72b636b1e74ed91d6e852b",
+    "freeze-verified-thermal/plan.json": "5c84b36d2158c465f546e378b1e79a3a6e9ffc25ce7460f57a33b4122a1490ca",
+    "freeze-verified-thermal/result.json": "b11f8baa66c931848fc39624ca2add49125c57996e8e5e6166e33d73b7ba56a2",
+    "freeze-verified-thermal/temperatures.jsonl": "7619076ede3503e08ccaaf9728972e68f8de428e00c38f17fcb05552083ea979",
+    "inspect-export.py": "cc93c97799a275e9fae0a57189ecc12f6bca256d8d3c7a6ea8b6c2e8e8cc20e9",
+    "launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "method-checks.json": "bd7aa0a58ffc44374be4cc9a43960b0ccce8621a54bc834679a7083600760745",
+    "method-draft.json": "3030271af34a87ce7a43a0716423ecb7b00030025467d6f277c2cdffd9adb325",
+    "method-verified-thermal/command.log": "0e00586d8730c7ea98efeb83f39e7a7da13a0d34d76c444e66d71c5570f5ca8e",
+    "method-verified-thermal/plan.json": "27ea83c375a02871a3650adb61c4fd25aaa74d96f0663dba7aba75f0cb4719e3",
+    "method-verified-thermal/result.json": "2ffd70b7f6bad2d063c1e79991e37114613599a8cdc6cc6a0d4c0d84139df85c",
+    "method-verified-thermal/temperatures.jsonl": "b95adcbb1f281b580a1745c05b7f3235dc5312633fcbf27f98e83f34e1dc637a",
+    "outbound-inventory.json": "902694aae93540eeea7e17468dfb50e8ed74383f8b6bf94f1f81f9ee0563b91d",
+    "prepare-method.py": "4ee44e0f57a5fbf3a3b8c6900132eee16c6d12b26c79f4634a5dc65ff1f92701",
+    "proposed-freeze-source.py": "4178480a4f8f9a016abccb98fb7f6e6d7c4d2985553449e8daaf8ca9bfc8310b",
+    "proposed-replay-source.py": "fea35d7b1adf334787158e106eef488dd6b8da6c7b08cdde48382d8eb4d50437",
+    "publish-method.py": "6488b4bfda1efe486166e15b4ea5cb666d7fb2f44ce4403509a0d5cd9c2dfc8e",
+    "replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "test-freeze.py": "d3b86f0a914805be35c973eb09f2604ed7f0aeb6f5c264eec30c450b41246c6e",
+    "test-method.py": "4e8eb999408a28b6fd9a9e0405832d049f50ff8556b4708d821aaacd9fb829ee",
+    "window-runner.py": "d1f39304d62b9d5ddb8be321cff7293af5fe1909859dd3a8f7a2df6af44061ba"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-METHOD-R533.md",
+  "report_sha256": "93cd729ad04edc7298775c6b0bfdbcbcb958b5c6695eedb3f76ebb0f8982ee39",
+  "remaining": [
+    "Explicit authorization for exact R533 source export/destination",
+    "Fresh unchanged-method live checks and frozen plan before GPU admission",
+    "Complete numerical/graph/image/balanced operator qualification, CPU replay and owned closure",
+    "Useful result then shared model integration/canonical full256K PP2048/TG128 and AR guard"
+  ]
+}

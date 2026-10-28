@@ -2009,6 +2009,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       image/function audit pass. Planned8nodes/5edges/88arguments;no GPU claim.
     - [ ] Fresh bounded GPU numerical/graph/loaded-image and balanced complete
       operator timing qualification,all saved arrays and exact CPU replay.
+      R533 concrete method/eight-file scope prepared:65 local method refusals
+      and16 simulated live-state refusals pass;owned helpers unchanged. Exact
+      fresh read-only SSH export rejected before any process starts. Specific
+      R533-only outbound inventory/source/destination approval pending;no final
+      live plan,stage,GPU result or alternate execution route.
     - [ ] Useful component followed by shared ordinary-prefill caller/canonical
       full256K PP2048/TG128/AR guard;native other shapes/phases remain.
     The separate R530 post-replay export rejection is not bypassed or retried.

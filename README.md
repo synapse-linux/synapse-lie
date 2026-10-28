@@ -140,6 +140,10 @@ now links the exact R531 object without numerical recompilation. Five local
 CTest/sanitizer checks and whole linked-image/default-path audits pass. The
 tile contract requires eleven arguments in both arms;actual GPU numerical,
 loaded-module and balanced timing checks remain pending.
+The [R533 bounded method](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-METHOD-R533.md)
+passes65 local method and16 simulated live-state refusal controls. Automatic
+approval review rejected the exact SSH source export before any process started;
+specific R533-only authorization is pending. No new GPU result is claimed.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

@@ -1,3 +1,16 @@
+## 2026-10-28 — R533 fresh lookup rejected before process creation
+
+Only local method preparation/CPU tests occurred:65 scope/stage/frame refusals,
+16 simulated fresh-state refusals, GPU masked, no admission. Automatic approval
+review rejects the exact new read-only SSH payload4178480a... to .157, invoking
+the unresolved code-export authorization condition. Local freezer and SSH never
+start;actual exitnull. Do not retry,change route or claim a fresh live read.
+The requested R533-only approval binds outbound inventory SHA902694aa...;the
+draft SHA3030271a... cannot admit until fresh checks produce a final plan.
+No .157 stage/job/FD/lease/waiter/reservation or future grant is created. R530
+remains the last actual release;its additional post-replay scan stays unverified.
+R509 selected,MTP paused,no current remote-idle claim from these local checks.
+
 ## 2026-10-28 — R532 verifier build is local and GPU-masked only
 
 Exact-object client linking, five CPU CTests/sanitizers, masked build-info and

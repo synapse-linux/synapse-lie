@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R533 method ready; exact export rejected before fresh lookup
+
+R532 committedb06cb372e. Prepare the distinct R531 BM128/full11ABI component
+using the exact client and eight staged files/4750253bytes. Keep all original
+owned process/retirement helpers and main flow; only stage/scope/preflight pins
+and review name change.65 actual CPU refusal controls and16 simulated live-state
+defects reject. Both local processes exit0, GPU masked, peak43.250C/bound98C.
+
+Automatic approval review rejects the fresh read-only .157 lookup payload
+4178480a...before local freezer/SSH process creation. Actual exitnull;no final
+live plan,stage,GPU job or new numerical/performance result. No workaround or
+retry. A user question requests explicit R533-only source/destination approval
+against exact outbound inventory SHA902694aa... . Prior R530 extra scan remains
+unverified;its release and two pre-replay external scans are preserved. This
+same export condition has persisted across R530–R533; safe local preparation
+is now complete for the next needed GPU qualification. R509 selected,MTP paused,
+2300PP/37AR open. No unchanged benchmark/test repeat substitutes for approval.
+[Method, exact payload and authorization boundary](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-METHOD-R533.md).
+
 ## 2026-10-28 — R532 full-ABI HC tile verifier built; GPU measurement pending
 
 R531 preparation committed770d23623. Reuse its exact audited numerical object
