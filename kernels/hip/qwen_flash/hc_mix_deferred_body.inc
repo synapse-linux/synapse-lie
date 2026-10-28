@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Exact shared native HC deferred body; caller binds pointers and m/k/batch.
+#if defined(LIE_QUALIFY_HC_NATIVE_CHAINS)
+#if LIE_QUALIFY_HC_NATIVE_CHAINS < 1 || LIE_QUALIFY_HC_NATIVE_CHAINS > 3 || defined(LIE_QUALIFY_HC_LOCAL_CHAINS) || defined(LIE_QUALIFY_HC_DEFERRED_BM128) || defined(LIE_QUALIFY_HC_REGISTER_EPILOGUE)
+#error "Unsupported private native-footprint HC chain qualification"
+#endif
+#endif
 #if defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
 #if (LIE_QUALIFY_HC_LOCAL_CHAINS != 1 && LIE_QUALIFY_HC_LOCAL_CHAINS != 2) || defined(LIE_QUALIFY_HC_DEFERRED_BM128) || defined(LIE_QUALIFY_HC_REGISTER_EPILOGUE)
 #error "Unsupported private HC local-chain qualification"
@@ -11,7 +16,12 @@
 #error "Unsupported private HC register epilogue qualification"
 #endif
 #endif
-#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
+#if defined(LIE_QUALIFY_HC_NATIVE_CHAINS)
+  constexpr int BM = 256, BN = 128, BK = 1, kRowGroup = 8;
+  constexpr int WM = LIE_QUALIFY_HC_NATIVE_CHAINS == 1 ? 16 :
+                     LIE_QUALIFY_HC_NATIVE_CHAINS == 2 ? 8 : 4;
+  constexpr int WN = 16 / WM;
+#elif defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
   constexpr int BM = 128, BN = 64, BK = 1, WM = 4, WN = 2, kRowGroup = 8;
 #elif defined(LIE_QUALIFY_HC_DEFERRED_BM128)
 #if LIE_QUALIFY_HC_DEFERRED_BM128 != 1
@@ -23,12 +33,19 @@
 #endif
   constexpr bool kHcMix = true, kSsmConv = false, kAttention = false,
                  kHalfWeights = true,
-#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
+#if defined(LIE_QUALIFY_HC_NATIVE_CHAINS)
+                 kHcUpChains = false;
+#elif defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
                  kHcUpChains = LIE_QUALIFY_HC_LOCAL_CHAINS == 2;
 #else
                  kHcUpChains = true;
 #endif
+#if defined(LIE_QUALIFY_HC_NATIVE_CHAINS)
+  static_assert(WM * WN == 16 && !kHcUpChains &&
+                (BM/16/WM)*(BN/16/WN)*8*2 == 128);
+#else
   static_assert(WM * WN == 8, "256 threads is 8 waves");
+#endif
   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
   constexpr int kRowTiles = BM / 16;
   constexpr int kTokTiles = BN / 16;
@@ -46,7 +63,11 @@
   static_assert(!kHcUpChains ||
                 (kHalfWeights && kHcMix && BM == 256 && BN == 128));
 #endif
+#if defined(LIE_QUALIFY_HC_NATIVE_CHAINS)
+  constexpr int kBlockThreads = 512;
+#else
   constexpr int kBlockThreads = kHcUpChains ? 512 : 256;
+#endif
   constexpr int kAUnits = BM * BK;
   constexpr int kBUnits = BN * BK;
   constexpr int kAPer = (kAUnits + kBlockThreads - 1) / kBlockThreads;
@@ -231,7 +252,7 @@
     __builtin_amdgcn_sched_barrier(0);
 #pragma unroll
     for (int kb = 0; kb < BK; ++kb) {
-#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS) && LIE_QUALIFY_HC_LOCAL_CHAINS == 1
+#if (defined(LIE_QUALIFY_HC_LOCAL_CHAINS) && LIE_QUALIFY_HC_LOCAL_CHAINS == 1) || defined(LIE_QUALIFY_HC_NATIVE_CHAINS)
       // Keep each original K16 chain separate. Consume one operand half before
       // loading the other, rather than keeping both A/B halves live together.
       // This changes only independent-chain scheduling, not any dot-product
@@ -321,8 +342,12 @@
 #if defined(LIE_QUALIFY_HC_REGISTER_EPILOGUE)
 #include "hc_register_epilogue.inc"
 #else
+#if defined(LIE_QUALIFY_HC_NATIVE_CHAINS)
+    static_assert(BM == 256 && BN == 128 && BK == 1 && WM * WN == 16);
+#else
     static_assert((BM == 128 || BM == 256) && (BN == 64 || BN == 128) &&
                   BK == 1 && WM == 4 && WN == 2);
+#endif
     constexpr unsigned kHiddenTile = BM / 4;
     constexpr unsigned kStreamStride = kHiddenTile + 1;
     constexpr unsigned kPlane = 16 * kStreamStride;

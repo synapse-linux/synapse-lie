@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-29 — R546/R547 native-footprint HC source and qualifier
+
+The existing P05 follow-up retains native BM256/BN128/512threads/640CTAs,
+24KiBLDS and157286400A+Bpayload requests. Three logical wave layouts built;
+16x1 alone is zero-spill(244VGPR vs242native),static barriers26to18. Same
+ordered low/high K16 sums,final rounding,mix/norm and cooperative stores.
+Four CPU/map/binding normal+ASan/UBSan/LSan tests pass;all24native/27prior
+complete functions/metadata and20host bodies exact. R547 reuses the object,
+links all four whole images/42functions and keeps the whole numerical fixture
+except build-info plus11Python helper ASTs exact. Six CTests and five wrong
+CMake configurations pass/refuse as required. Local peak80.375C/98,GPUmasked.
+No remote command/admission/model access,leases,waiter/reservation/future grant.
+Actual GPU numerics/complete timing and model admission stay open;R509/R520
+selected,MTPpaused. [Receipt](development/validation/qwen-hc-native-chain-qualifier-2026-10-29.json).
+
 ## 2026-10-29 — R545 complete HC local-chain comparisons and release
 
 Both original synthetic full producer/injection/down/mix clients,masked

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R546/R547 native-footprint HC preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAINS-R546-R547.md)
+retains the original tile/traffic and separate ordered K16 sums. One private
+layout is spill-free;six complete-chain CPU/reader/sanitizer tests and exact
+four-image/42function linking pass. GPU numerics and timing are still open;
+R509/R520 and MTPpause stay,no new throughput/default claim.
+
 The [R545 complete HC comparisons](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-R545.md)
 pass544full GPU pairs/6256FP64,actual graphs/images,50hashes,identical CPU replay
 and external retirement. At equal geometry,local chains save1.169%(6/6pairs);

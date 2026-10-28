@@ -1,0 +1,31 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "parent_provenance": "third_party/gufo/qwen-hc-local-chains.json",
+  "reference_function": "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+  "candidate_functions": [
+    "_ZN3lie8qwen_hip2hc27HcMixNativeChainRow16KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+    "_ZN3lie8qwen_hip2hc26HcMixNativeChainRow8KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+    "_ZN3lie8qwen_hip2hc26HcMixNativeChainRow4KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_"
+  ],
+  "qualified_local_candidate": "_ZN3lie8qwen_hip2hc27HcMixNativeChainRow16KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+  "actual_runtime_caller": "Private lie_qualify_hc_native_chains through complete lie_qualify_hc_native_chain;no model selector",
+  "adaptation": "Native BM256/BN128/512 thread tile and traffic;co-locate separate original K16 chains in one wave,original rounding and cooperative writeback",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "25366144e947fa92959a422f9bc5b962e0a151b38bac228a080ac504c9e93129",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "4ce59d7f8f06917e18226cccb6846c50faab2792a66a0a3cb1d789478269c2db",
+    "tools/qualification/hc-native-chains-probe.h": "596a1bec98a2117399846cd74a6c69aa761a162209ebc9f82ba8228e44349086",
+    "tools/qualification/hc-native-chains-probe.hip": "bd2b1cfd5350d2cc8062c4189f4cd917cf65f39ea2477d614cb8c846a549eb68",
+    "tools/qualification/test-hc-native-chains.c": "58a2e8450ebfc892c010a3061afeb464ffe2064fa58a03602bea9e4d1d15c144",
+    "tools/qualification/hc_native_chains/CMakeLists.txt": "bdf72c62461b2f350c3189b2f7bc3cfcb727cfaabb16054c699c4c7841686249"
+  },
+  "preparation_record": "docs/development/validation/qwen-hc-native-chains-preparation-2026-10-29.json",
+  "preparation_sha256": "8f7d0462765a8876f283948b972c29cf07fc51ea61a7c636c314af0eceabe728",
+  "qualifier_record": "docs/development/validation/qwen-hc-native-chain-qualifier-2026-10-29.json",
+  "qualifier_sha256": "417b207ea728d8267fa18a2335684f89d9ed5f2cb1f49ab2fa1b031efd14e08b",
+  "GPU_qualified": false,
+  "performance_assessed": false,
+  "default_enabled": false
+}

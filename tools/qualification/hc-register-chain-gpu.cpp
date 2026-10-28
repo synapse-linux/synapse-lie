@@ -219,7 +219,10 @@ unsigned refusals(Case& c) {
 }
 int main(int argc,char** argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
-#if defined(LIE_HCL_CONTROL_ARM)
+#if defined(LIE_HCN_NATIVE_COMPARISON)
+    std::puts("{\"operator\":\"hc-native-chain\",\"target\":\"gfx1151\",\"rows\":2048,\"control_arm\":0,\"candidate_arm\":1,\"grid\":[16,40,1],\"threads\":512,\"selected_issue_fence_producer\":true,\"shared_half_arena\":true,\"shared_gate_arena\":true,\"inplace_inject\":true,\"full_chain_timing\":true,\"warm_graphs\":8,\"timed_graphs\":32,\"banks\":3,\"model_inference\":false}");
+    return 0;
+#elif defined(LIE_HCL_CONTROL_ARM)
     std::printf("{\"operator\":\"hc-local-chain\",\"comparison\":\"%s\",\"control_arm\":%u,\"candidate_arm\":2,\"target\":\"gfx1151\",\"rows\":2048,\"selected_issue_fence_producer\":true,\"shared_half_arena\":true,\"shared_gate_arena\":true,\"inplace_inject\":true,\"full_chain_timing\":true,\"warm_graphs\":8,\"timed_graphs\":32,\"banks\":3,\"model_inference\":false}\n",
       LIE_HCL_CONTROL_ARM==0?"native-local":"matched-local",unsigned(LIE_HCL_CONTROL_ARM));
     return 0;

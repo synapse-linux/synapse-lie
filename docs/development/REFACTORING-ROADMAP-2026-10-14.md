@@ -2119,9 +2119,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       [Complete result](validation/qwen-hc-local-chain-component-2026-10-29.json).
     - [x] Preserve matched small benefit,keep this retile private OFF;no model
       caller/unchanged rerun for the losing configuration. R509/R520 unchanged.
-    - [ ] Price a native-tile/traffic-preserving wave/chain-owner layout and its
-      complete accumulator/register budget before another variant;retain the
-      measured positive mechanism without claiming native-footprint speed.
+    - [x] R546 native BM256/BN128/512thread/640CTA ownership/resource follow-up:
+      same157286400A+Brequests/24KiBLDS,three128F32-chain layouts built;16x1
+      alone has zero spills(244VGPR),static barriers26to18. All24native/27prior
+      functions+metadata and20host bodies exact;four normal/sanitizer CTests,
+      20971520owner indices/8245binding refusals/four global refusals pass.
+      [Preparation](validation/qwen-hc-native-chains-preparation-2026-10-29.json).
+    - [x] R547 exact-object native/row16 complete-chain qualifier:four whole
+      images/42functions exact,six CPU/sanitizer/reader CTests and five wrong
+      builds refuse. Original entire numerical fixture except masked build-info
+      and all11Python helper ASTs exact;no graph-geometry normalization.
+      [Qualifier](validation/qwen-hc-native-chain-qualifier-2026-10-29.json).
+    - [ ] Actual native-footprint GPU arrays/FP64/graphs/images and complete
+      balanced timing,independent replay/closure;no speed inferred from ISA.
     - [ ] Only a useful qualified result proceeds through the shared model
       selector and full PP2048/TG128 context/AR gates. R509/R520 and MTPpause
       unchanged;broader P05/2300PP/37AR stay open.

@@ -1,0 +1,175 @@
+{
+  "schema": "synapse-lie.hc-native-chain-qualifier.v1",
+  "passed": true,
+  "scope": {
+    "schema": "synapse-lie.hc-native-chain-qualifier-intake.v1",
+    "existing_item": "P05",
+    "parent_commit": "5bd218cb2",
+    "prior_preparation": "evidence/q2-ar-prefill-recovery-20261019/r546-hc-native-chains-preparation/ISA-proof.json",
+    "prior_preparation_sha256": "19d2e7d3646094956fd530d91cfd14f73a154ff942fbf85a7c0bf7a3e93f3d0c",
+    "source_sha256": {
+      "tools/qualification/hc-native-chain.h": "183f02d26cc2b03352710e937117ab644a98faed5027799a692ad6fe187714e0",
+      "tools/qualification/hc-native-chain.cpp": "ea067d454c948163a230369ccde25b369246c050e3e009652b6dcfadfdefeb39",
+      "tools/qualification/hc-native-chains-probe.h": "596a1bec98a2117399846cd74a6c69aa761a162209ebc9f82ba8228e44349086",
+      "tools/qualification/hc-native-chains-probe.hip": "bd2b1cfd5350d2cc8062c4189f4cd917cf65f39ea2477d614cb8c846a549eb68",
+      "tools/qualification/hc-register-chain-gpu.cpp": "9db4239e3126dc7b42f4f84d863a0d01f794fae30378170f22ca85d99bd8335b",
+      "tools/qualification/hc-register-chain.h": "d795d4d386c72bcbe1eb697d8ea0253b1d109363a3bcac74f0ecbca4753ce092",
+      "tools/qualification/review-hc-register-chain.py": "d7e34c338b66935b93b87d1defddbbd4a49f6b9d0fb5c85eb1457f350be7961d",
+      "tools/qualification/review-hc-native-chain.py": "89a33acf047130032275ae5050b6a7bea7c0bfc6f8d20f715bf926fb9875febb",
+      "tools/qualification/test-hc-native-chain-review.py": "8a1ed2b43a4c0979731c8aace558bbd5b20f8cdc0d2435f8828eb3b6d3693b27",
+      "tools/qualification/hc_native_chain/CMakeLists.txt": "a81a4dc85c46908a0c825a40c9273237138bc014433123aec8a442ce5b18189e",
+      "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "4ce59d7f8f06917e18226cccb6846c50faab2792a66a0a3cb1d789478269c2db",
+      "kernels/hip/qwen_flash/hc_deferred.hpp": "25366144e947fa92959a422f9bc5b962e0a151b38bac228a080ac504c9e93129"
+    },
+    "control": "native BM256/BN128/512 threads",
+    "candidate": "row16 co-located chains at native tile/traffic/512 threads",
+    "planned_GPU_full_pairs": 272,
+    "planned_FP64_summaries": 3128,
+    "planned_actual_graph_nodes": 24,
+    "planned_actual_arguments": 296,
+    "planned_graph_edges": 21,
+    "planned_changed_input_replays": 3,
+    "planned_invalid_enqueues": 12,
+    "planned_array_uncompressed_bytes": 10450453528,
+    "GPU_used": false,
+    "operator_performance_assessed": false,
+    "model_inference": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "preparation_record": "docs/development/validation/qwen-hc-native-chains-preparation-2026-10-29.json",
+  "preparation_record_sha256": "8f7d0462765a8876f283948b972c29cf07fc51ea61a7c636c314af0eceabe728",
+  "fixture": {
+    "path": "build/q2-hc-native-chain-qualifier-r547/lie-hc-native-chain-qualify",
+    "sha256": "8079b45f017dd72e35c0034634b4f63a21f3cd49c68750d7eea20583a6913341"
+  },
+  "objects": {
+    "HC": {
+      "path": "build/q2-hc-native-chains-r546/candidate.o",
+      "sha256": "35d7daf3efa8e2ec51fc383f91e9a9b4170526225d0b53896059512a9d73f045"
+    },
+    "DOWN": {
+      "path": "build/q2-hc-native-chain-qualifier-r547/native-objects/hc_down_f16.hip.o",
+      "sha256": "67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+    },
+    "ACTIVATIONS": {
+      "path": "build/q2-hc-native-chain-qualifier-r547/native-objects/activations.hip.o",
+      "sha256": "f2eb4edb141cb5ab58746f0616f9327554cc59f04fc2b5b114e66dcf32df8d78"
+    },
+    "Q8_STAGE": {
+      "path": "build/q2-hc-native-chain-qualifier-r547/native-objects/q8_stage.hip.o",
+      "sha256": "cf1095d81388ac3a060b1274ba9d60eaff3e1b87f4fc643be1bb4af6043e8c77"
+    }
+  },
+  "functions": {
+    "PRODUCER": {
+      "symbol": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r547-hc-native-chain-qualifier/arena-input-HC-images/co00.hsaco",
+      "image_sha256": "1cb7c21b6c64087e9ec270ab3ce284eb885656562d50cd9c41bef666a4e092bb",
+      "image_bytes": 1442200,
+      "function_sha256": "c12d82af62cad517509788334f1b9ad5887dbf79c61f7795b3167387abee187b",
+      "function_bytes": 15468
+    },
+    "NATIVE": {
+      "symbol": "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r547-hc-native-chain-qualifier/arena-input-HC-images/co00.hsaco",
+      "image_sha256": "1cb7c21b6c64087e9ec270ab3ce284eb885656562d50cd9c41bef666a4e092bb",
+      "image_bytes": 1442200,
+      "function_sha256": "93b79d6df906cd51f1368194fb3942419e81f0a49a5262f1edf7e165559cc214",
+      "function_bytes": 23296
+    },
+    "CANDIDATE": {
+      "symbol": "_ZN3lie8qwen_hip2hc27HcMixNativeChainRow16KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "module": "HC",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r547-hc-native-chain-qualifier/arena-input-HC-images/co00.hsaco",
+      "image_sha256": "1cb7c21b6c64087e9ec270ab3ce284eb885656562d50cd9c41bef666a4e092bb",
+      "image_bytes": 1442200,
+      "function_sha256": "e5f53b4f9ca027db6042b4372044b378f9fbecab1c47ea3e6ce6d0e5021bf0b3",
+      "function_bytes": 17816
+    },
+    "DOWN": {
+      "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+      "module": "DOWN",
+      "image_path": "evidence/q2-ar-prefill-recovery-20261019/r547-hc-native-chain-qualifier/arena-input-DOWN-images/co00.hsaco",
+      "image_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+      "image_bytes": 61544,
+      "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+      "function_bytes": 3924
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/hc-native-chain.h": "183f02d26cc2b03352710e937117ab644a98faed5027799a692ad6fe187714e0",
+    "tools/qualification/hc-native-chain.cpp": "ea067d454c948163a230369ccde25b369246c050e3e009652b6dcfadfdefeb39",
+    "tools/qualification/hc-native-chains-probe.h": "596a1bec98a2117399846cd74a6c69aa761a162209ebc9f82ba8228e44349086",
+    "tools/qualification/hc-native-chains-probe.hip": "bd2b1cfd5350d2cc8062c4189f4cd917cf65f39ea2477d614cb8c846a549eb68",
+    "tools/qualification/hc-register-chain-gpu.cpp": "9db4239e3126dc7b42f4f84d863a0d01f794fae30378170f22ca85d99bd8335b",
+    "tools/qualification/hc-register-chain.h": "d795d4d386c72bcbe1eb697d8ea0253b1d109363a3bcac74f0ecbca4753ce092",
+    "tools/qualification/review-hc-register-chain.py": "d7e34c338b66935b93b87d1defddbbd4a49f6b9d0fb5c85eb1457f350be7961d",
+    "tools/qualification/review-hc-native-chain.py": "89a33acf047130032275ae5050b6a7bea7c0bfc6f8d20f715bf926fb9875febb",
+    "tools/qualification/test-hc-native-chain-review.py": "8a1ed2b43a4c0979731c8aace558bbd5b20f8cdc0d2435f8828eb3b6d3693b27",
+    "tools/qualification/hc_native_chain/CMakeLists.txt": "a81a4dc85c46908a0c825a40c9273237138bc014433123aec8a442ce5b18189e",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "4ce59d7f8f06917e18226cccb6846c50faab2792a66a0a3cb1d789478269c2db",
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "25366144e947fa92959a422f9bc5b962e0a151b38bac228a080ac504c9e93129"
+  },
+  "linked_whole_images_exact": 4,
+  "linked_function_count": 42,
+  "numerical_objects_recompiled": false,
+  "CPU_CTests": 6,
+  "CMake_refusals": 5,
+  "retained_C17_refusals": 241,
+  "original_numerical_helpers_proof": {
+    "passed": true,
+    "all_original_Python_helpers_AST_exact": [
+      "check",
+      "down_witness",
+      "graph_record",
+      "graphs",
+      "module",
+      "need",
+      "normalized_proof",
+      "pair",
+      "read",
+      "sha",
+      "timings"
+    ],
+    "original_helper_count": 11,
+    "whole_Cxx_numerical_array_graph_timing_fixture_exact_except_masked_build_info": true,
+    "original_graph_checker_used_without_callback": true,
+    "planned_per_client_array_bytes": 10450453528,
+    "GPU_used": false,
+    "operator_performance_assessed": false
+  },
+  "ASan_UBSan_LSan_passed": true,
+  "local_peak_C": 80.375,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r547-hc-native-chain-qualifier",
+  "evidence_sha256": {
+    "scope.json": "e1b9ae4259a4efd8bfa6804d46e16c95c98d95936526856ba66eab6743cca8c8",
+    "shared-oracle-proof.json": "82a171a30e3bb251915eed41471d15b84be868ec62b4126ad0e978197b2d08a0",
+    "build-result.json": "908efbb13a41453b1cfdff5559e2fe2115472cdac084146c6def5ecb1ef1135b",
+    "build-refusals.json": "edf6cbf478b9ff169be18b34202d1d26ab45781271f978256d741d94df89935d",
+    "build.py": "be3a3453179a319e24b52a9334f78ef06942c3f48b6aa5088f125a6f290ce3c7",
+    "check-build-guards.py": "0858587055d377907fe7a60f657d01ab67f8ed5213514e97fcac2dabd7d86ee8",
+    "publish.py": "2ba0404cc203724c56a399ae8bf8b828b534828f05291ca167995d5b4676b060",
+    "arena-commands.json": "7abd7792272b8b589a1496645e6fd4d5c31fc222fd0a9ff46ea1283d2e8855e7",
+    "arena-CTest.log": "d11474d3216cc36384aa2e84ebd9d5ba85c7869678cd6029ea6c91abad6544f1",
+    "arena-masked-preflight.log": "36690634a8b7b75b628e22cf3a7a34117b713da3bd1eec57b23ce388c6ce0449",
+    "arena-CPU-normal.log": "f768b91c1bcdaf37ca5c822780ecee39cf35e965deb66fabd77fb47b109e706e",
+    "arena-CPU-sanitized.log": "f768b91c1bcdaf37ca5c822780ecee39cf35e965deb66fabd77fb47b109e706e",
+    "build-run/result.json": "74974ad2bc5364a397383d9f453f7bd9cf84f80cd67997b7672cb43ba0ead944",
+    "build-guard-run/result.json": "7545896b13c24798cfc96cedb5320af17a18ef2502bb6beb3dc53677533516ef",
+    "publication-first-failure.json": "ad763cd701c1fdcc75bfa29d20397f6be471f3d2395e3bdf27609d43f16e0464",
+    "publication-run/result.json": "41f01200bda99c6172b3d5bf4faae9c728c71193094a30e7ef232a9fb9dd6cfb",
+    "publication-run/command.log": "14869442db2ce4170ce8e98b24f54f373b0feaf7524c59c313524ab64e189908"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAINS-R546-R547.md",
+  "report_sha256": "bf7598a79fa5fd01f5c4e6039d74ca9edd765208e680c032838f70c94d026962",
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "new_remote_action": false,
+  "future_grant": false
+}

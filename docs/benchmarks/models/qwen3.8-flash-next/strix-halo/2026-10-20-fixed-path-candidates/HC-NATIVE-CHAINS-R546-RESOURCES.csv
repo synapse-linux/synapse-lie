@@ -1,0 +1,5 @@
+arm,VGPR,SGPR,LDS,scratch,VGPR_spills,SGPR_spills,threads,kernarg_bytes,packets,barriers,WMMA
+native,242,33,24576,0,0,0,512,344,3817,26,16
+row16,244,34,24576,0,0,0,512,344,3028,18,16
+row8,256,33,24576,80,55,0,512,344,3144,18,16
+row4,256,33,24576,84,44,0,512,344,3272,18,16

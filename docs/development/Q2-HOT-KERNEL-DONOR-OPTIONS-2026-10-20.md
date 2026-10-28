@@ -2164,3 +2164,11 @@ gate is a priced native-footprint owner layout/register budget that can retain
 the matched signal without the losing geometry. R509/R520/MTPpause stay;broader
 P05/2300PP/37AR remain open.
 [All samples and exact closure](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAIN-R545.md).
+
+### P05 native-footprint same-wave ownership — R546/R547
+
+The R545 matched -1.169% mechanism is retained at native tile/traffic in three
+private layouts. Only16x1 is spill-free. [Source/CPU/ISA and exact-object
+qualifier](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAINS-R546-R547.md)
+pass;actual GPU numerical/complete timing and model/default admission remain
+open. R509/R520 and MTPpause stay. Smaller ISA is not speed evidence.

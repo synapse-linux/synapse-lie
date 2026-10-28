@@ -1,3 +1,13 @@
+## 2026-10-29 — R546/R547 local native-footprint HC qualification only
+
+No .157 command,stage,model read,GPU job,FD/lease/waiter/reservation occurs.
+GPU-masked local compile/CPU/sanitizer/ISA/exact-object linking only,nice10,
+max2jobs,80.375Cpeak/98. R545 remains the latest actual release;no fresh remote
+availability claim. Later scope needs frozen methods and fresh boot/registry/
+KFD/model-stat/RAM/disk/CPU gates,bounded own group,review,strong/release and
+external scans. Leases=[]/owner-waived-five-fds;no waived-lock operation claimed.
+R509/R520 and MTPpause stay. [Local receipt](development/validation/qwen-hc-native-chain-qualifier-2026-10-29.json).
+
 ## 2026-10-29 — R545 FINE, complete HC comparisons released
 
 Run`lie-hc-local-chain-20261028-r545`,plan
