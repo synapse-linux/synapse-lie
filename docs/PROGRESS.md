@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R537 SSM input-lookahead lifetime prepared
+
+Existing P01 resumes on the paid original-Q8_0 SSM input projection/convolution,
+M16384/K2560, native BM256/BN128/BK2/eight wave32. The distinct private candidate
+publishes next B into alternating LDS panels while preserving A lookahead,
+original F16 bits, per-output K16 order, convolution/tail/history and both loop
+barriers. No weight mirror, extra narrowing, native selection or CPU inference.
+The direct global-to-LDS LLVM probe fails compiler selection on gfx1151; its
+actual exit1 is retained and no such intrinsic is used by the candidate.
+
+Complete native24GPUfunction/fullmetadata and12host-entry equality pass against
+selectedR509. One private8-argument/64-byte entry is added; native12/160 remain.
+VGPR220to211,SGPR19to18,LDS49152to65536,zero scratch/spills;64WMMA/two barriers
+remain,packets3877to3906/waits272to276. Static metadata proves no speed or
+physical-traffic cause. An initial stale11-entry audit expectation fails and
+is corrected to the actual12-name census with all12bodies exact.
+
+Two C17 normal/sanitized tests pass20971520stores/consumer reads,1696000zero-tail
+words,128token tiles and four rejected broken mappings per mode. Nine native/
+legacy body preprocessing modes stay token-exact;five invalid/private/combined
+compile modes reject. GPUmasked preparation peaks83.5C under98C,nice10,max2jobs;
+ASan/UBSan/LSan execute outside sandbox. No GPU numerical/performance test yet.
+NextR538: exact-object original full-array/FP64/changed-graph/actual-module
+qualifier with distinct protocol,then balanced complete projection+boundary
+measurement. R509 selected,MTPpaused,broader P01/2300PP/37ARremain open.
+[Source,storage and actual ISA record](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-PINGPONG-PREPARATION-R537.md).
+
 ## 2026-10-28 — R536 IQ2 producer-stage qualification closes negative
 
 The exact prebuilt R534 candidate and selected R509 objects complete both

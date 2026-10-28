@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R537 private SSM B-panel lifetime candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-PINGPONG-PREPARATION-R537.md)
+builds with exact24native GPU bodies/full metadata and12host entries. It moves
+original F16 input lookahead into alternate LDS panels:VGPR220to211, LDS48to64KiB,
+no spills, unchanged WMMA/barriers. CPU lifetime/ASan/UBSan/LSan checks pass;
+extra waits and storage are charged. GPU numerics/complete timing remain pending,
+so R509 and MTP pause stay unchanged. No speed claim follows static resources.
+
 The [R536 complete IQ2 producer-stage comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-R536.md)
 passes frozen GPU numerics/graphs/images, identical saved-array CPU replay and
 external retirement. Complete mixed48 latency regresses +8.099/+8.092% in both

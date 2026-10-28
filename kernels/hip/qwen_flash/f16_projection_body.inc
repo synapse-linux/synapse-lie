@@ -64,6 +64,22 @@
 #endif
   static_assert(!kCompactA || !kRegisterA);
   static_assert(!kRegisterScaleA || (!kRegisterB && !kQualifiedSsmSmallTile));
+#if defined(LIE_QWEN_SSM_B_PINGPONG) && LIE_QWEN_SSM_B_PINGPONG
+#if !defined(LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER
+#error "SSM B ping-pong is an isolated numerical qualification only"
+#endif
+  static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue &&
+    !kCompactA && !kRegisterA && !kRegisterB && !kFullTokenTile &&
+    !kQualifiedSsmSmallTile && LIE_QWEN_SSM_PLANAR==0);
+#if (defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B) || \
+    (defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE) || \
+    (defined(LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) && LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) || \
+    (defined(LIE_QWEN_SSM_A_ROW_SERIAL) && LIE_QWEN_SSM_A_ROW_SERIAL)
+#error "SSM B ping-pong retains native fetch and matrix ownership"
+#endif
+#endif
 #if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
     kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
@@ -139,7 +155,11 @@
   constexpr int kAChunks = BK * (kRegisterA ? 0 : BM) * (kCompactA ? 2 : 4);
   constexpr int kAScaleChunks = kCompactA && !kRegisterScaleA
       ? (BK * BM * sizeof(std::uint16_t) + 15) / 16 : 0;
+#if defined(LIE_QWEN_SSM_B_PINGPONG) && LIE_QWEN_SSM_B_PINGPONG
+  constexpr int kLdsChunks = kAChunks + kAScaleChunks + 2 * BK * BN * 4;
+#else
   constexpr int kLdsChunks = kAChunks + kAScaleChunks + (kRegisterB ? 0 : BK * BN * 4);
+#endif
   constexpr int kTransposeChunks = 8 * 16 * 36 * sizeof(float) / sizeof(uint4);
   constexpr int kComputeStorage =
       kLdsChunks < kTransposeChunks ? kTransposeChunks : kLdsChunks;
@@ -233,7 +253,9 @@
   uint4 compact_a20, compact_a21, compact_a30, compact_a31;
   std::uint32_t compact_d0, compact_d1;
   uint2 next_scale_bits, current_scale_bits;
+#if !defined(LIE_QWEN_SSM_B_PINGPONG) || !LIE_QWEN_SSM_B_PINGPONG
   uint4 b_data[kBPer][4];
+#endif
   // The private full-token instance removes the conditional B load. Without
   // named register values the compiler promotes its addressable lookahead
   // array into another16 KiB of LDS. Preserve the native register staging,
@@ -330,7 +352,20 @@
     }
 #if (!defined(LIE_QWEN_SSM_INPUT_LATE) || !LIE_QWEN_SSM_INPUT_LATE) && \
     (!defined(LIE_QWEN_SSM_REGISTER_B) || !LIE_QWEN_SSM_REGISTER_B)
-#if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
+#if defined(LIE_QWEN_SSM_B_PINGPONG) && LIE_QWEN_SSM_B_PINGPONG
+    // Publish the next original B panel into a different arena before matrix
+    // work. The native end/entry barriers retire the old panel and publish the
+    // next one. Global-load completion before these stores is a charged cost;
+    // this is not a direct global-to-LDS asynchronous instruction.
+    static_assert(kBPer==1 && kBlockThreads==256);
+    const unsigned token=tid/BK, kk=tid%BK;
+    const unsigned slot=lie_ssm_b_pingpong_slot(kb0,kk);
+    const auto* src=b_ptr[0]?reinterpret_cast<const uint4*>(
+        b_ptr[0]+(kb0+kk)*32):nullptr;
+#pragma unroll
+    for(unsigned c=0;c<4;++c)
+      s_b[slot][token][swizzle(token,c)]=src?src[c]:make_uint4(0u,0u,0u,0u);
+#elif defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
 #pragma unroll
     for(unsigned p=0;p<4;++p) {
       const auto* ptr=b_word_ptr[p];
@@ -435,7 +470,9 @@
     }
     }
 #if !defined(LIE_QWEN_SSM_REGISTER_B) || !LIE_QWEN_SSM_REGISTER_B
-#if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
+#if defined(LIE_QWEN_SSM_B_PINGPONG) && LIE_QWEN_SSM_B_PINGPONG
+    // B was published by fetch_stage; no VGPR lookahead copy survives here.
+#elif defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
 #pragma unroll
     for(unsigned p=0;p<4;++p) {
       const lie_ssm_b_word_task task=lie_ssm_b_striped_task(tid,p);
@@ -649,7 +686,11 @@
           asm volatile("" : "+v"(raw.x), "+v"(raw.y), "+v"(raw.z), "+v"(raw.w));
           c[q] = input_live ? raw : make_uint4(0u,0u,0u,0u);
 #else
+#if defined(LIE_QWEN_SSM_B_PINGPONG) && LIE_QWEN_SSM_B_PINGPONG
+          c[q] = s_b[lie_ssm_b_pingpong_slot(kb0,kb)][t][swizzle(t,q)];
+#else
           c[q] = s_b[kb][t][swizzle(t, q + (kHcUpChains ? chain * 2 : 0))];
+#endif
 #endif
         }
         v16h b_lo;

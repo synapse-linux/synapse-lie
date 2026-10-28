@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "parent": "kernels/hip/qwen_flash/f16_projection.hip",
+  "shared_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "candidate": "tools/qualification/ssm-b-pingpong-probe.hip",
+  "adaptation": "Publish the same next F16 B panel in the alternate LDS arena; preserve native A lookahead/K16/convolution/tail/barriers",
+  "qualification_record": "docs/development/validation/qwen-ssm-b-pingpong-preparation-2026-10-28.json",
+  "qualification_record_sha256": "00b439d0494c1cab1be4c2efe465070e5ae07d6e558da205c887ed13aeb8b483",
+  "actual_model_caller_selected": false,
+  "GPU_numerics_qualified": false,
+  "performance_assessed": false,
+  "default_enabled": false
+}

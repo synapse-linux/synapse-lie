@@ -394,6 +394,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     compiler images measured in R157–R160. Exact full arrays/FP64/graphs pass;
     anchored+32.406%,unfenced+65.024%,both0/6favorable pairs. Both excluded;
     21hashes/full CPU replay/external retirement pass per window.
+  - [x] R537 distinct SSM B-panel lifetime prepared on the selected native
+    BM256/BN128/BK2:publish next original B to alternate LDS,retaining A
+    lookahead,K16order,all barriers,convolution and tails.24native GPU bodies/
+    fullmetadata and12host entries exact. VGPR220to211,LDS48to64KiB,zero spills,
+    packets3877to3906;extra waits charged,no speed claim. Two CTests including
+    ASan/UBSan/LSan cover20971520stores/reads,1696000zero tails and4mutants;
+    nine old body modes token-exact,five compile refusals. Direct global-to-LDS
+    LLVM probe compiler-exits1;retained,not part of candidate/no hardware claim.
+    [Preparation](validation/qwen-ssm-b-pingpong-preparation-2026-10-28.json).
+    - [ ] R538 exact-object full projection+boundary numerical/FP64/changed
+      graph/module qualifier and complete balanced timing before shared model
+      admission. No R537GPU execution or normal selection;MTP stays paused.
   - [ ] P01 broader fragment reuse and an actual wider-K SSM implementation/
     device qualification remain open.64KiB is not a measured hardware ceiling.
     Large Q2-down/IQ2/HC mechanisms remain open.
