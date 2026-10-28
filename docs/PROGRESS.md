@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — First2K routed machine-code audit and distinct output intake
+
+CPU-only audit binds all36 embedded R509/R520-control images and six uniquely
+matched routed functions. Full function extents, explicit ABI and resource
+metadata pass;all six have zero compiler-reported spills. Feature-wide IQ2
+uses232VGPR/34944LDS bytes,not a measured occupancy limit. Packing has five
+static128-bit global input-load sites and no scratch,consistent with its five
+retained source vectors;no second required input pass is established.
+
+A distinct wave-owned feature-wide output proposal now has an integer mapping
+proof:1935cases/14,062,720scalar output-owner comparisons,all129tail residues,
+five feature blocks and identity/permuted/negative destinations agree. A
+changed source owner is rejected. This proposes wave-local epilogue reads,
+without changing accumulation,SwiGLU order,precision or output bytes. Its
+four64-byte contiguous runs replace the current256-byte run per wave/store,
+so memory coalescing may offset reduced block synchronization. The last
+compute barrier remains necessary. No kernel implementation,build,GPU
+numerical result,speedup or default change is claimed. Both CPU commands0;
+publication CPU peak90.125C. Existing P01/P02/P05 qualification gates remain.
+[Audit and exact remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIRST2K-ROUTED-ISA-R520.md).
+
+R520 first measured pair is complete0:equal-token PP1386.377348to1382.285303
+(-0.295161%),AR26.582896to26.544628(-0.143958%). Seven PPpoints improve and
+121regress;all128raw cells remain. Candidate-b is running under the same
+keeper. These are provisional completed-case proofs before final collection,
+CPU replay and the reverse pair;not a final delivery decision. Selected
+normal R509/four stays. No second GPU scope or changed active binary.
+
 ## 2026-10-28 — First2K priority checked without changing active R520
 
 CPU-only re-read of the already-qualified R508 HC-candidate per-chunk table:

@@ -3200,7 +3200,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Follow existing driver21389 and CPU postprocessor15200. Wait for the actual R520 termination,then automatic collection/external check,exact frozen-review replay,normal module residency and full128cell report. No second GPU scope or restart on observation timeout.",
+  "next_action": "Follow existing GPU driver21389 and CPU postprocessor15200 through second pair,actual closure,collection/external checks,exact frozen-review replay and full128cell publication. Retain every negative sample;no early promotion,new GPU scope or restart on timeout.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3660,7 +3660,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R520 measured control-a/full128frontier case review exited0; candidate-a running under the same admitted keeper. Five cases complete0. Source/retained-data audit resolves the mixed routed paths and existing negative attempts;no frozen workload change or new throughput claim.",
+  "current_work": "R520 candidate-b running;first pair unfavorable and provisional. CPU-only routed ISA/output-ownership intake complete;private kernel implementation and GPU gates remain after current delivery.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4980,8 +4980,8 @@
     "preparation_commit": "2cca82548"
   },
   "previous_goal_turn_classification": {
-    "classification": "progress",
-    "evidence": "71d331e09: shared C17 private model comparison built,14 CPU/sanitizer checks and32 CMake configurations; no new model throughput claimed"
+    "classification": "verified_wait",
+    "evidence": "Polled existing live driver21389/launcher2595776 and CPU owner15200;remote keeper139518/58421655 confirmed candidate-a running before its completed-case proof."
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -8101,7 +8101,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "Observed same R520 keeper complete first measured control-a exit0 and begin candidate-a;reconciled all288first2K routed calls/six symbols to actual source paths and retained prior negative evidence. No duplicate GPU experiment or new kernel axis."
+    "evidence": "First measured R520 pair completed0 with PP-0.295161%/ARguard-0.143958%,all128rawpoints retained;candidate-b confirmed live. Six exact routed ISA extents/ABI/resources and1935-case epilogue output-owner proof published. No kernel/default/active-scope change."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11572,7 +11572,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T11:17:37.367374+00:00",
+  "updated_at": "2026-10-28T11:39:09.440457+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14937,7 +14937,7 @@
   "r520_indexer_reuse8_normal256k_runtime": {
     "label": "lie-indexer-reuse8-normal256k-20261028-r520",
     "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5",
-    "state": "RUNNING_MEASURED_CANDIDATE_A",
+    "state": "RUNNING_MEASURED_CANDIDATE_B",
     "admission": {
       "at": "2026-10-28T10:24:12.394355+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14949,15 +14949,15 @@
       "supervisor_pid": 139518,
       "supervisor_start_ticks": 58421655
     },
-    "current_case": "candidate-a",
+    "current_case": "candidate-b",
     "observed_KFD": [
-      "140342"
+      "140449"
     ],
     "local_driver_exec_session": 21389,
     "local_launcher_PID": 2595776,
     "local_launcher_start_ticks": 20452592,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/observation-20261028T111630409088Z.json",
-    "observation_sha256": "2a80fd0b5966ab0dbbc2ec4160b01dabb944d2d4741a23c04ebc6032bae3eafb",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/observation-20261028T113306926920Z.json",
+    "observation_sha256": "7b7eefebbec9aaba659023690e83daf0a6d1328533e0fd6dd18bb75722f9da79",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "model_result_available": false,
@@ -14992,10 +14992,17 @@
         "case": "control-a",
         "event": "case_complete",
         "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
       }
     ],
     "warmups_complete": true,
-    "measured_walks_complete": 1
+    "measured_walks_complete": 2,
+    "final_model_result_available": false
   },
   "r520_postprocessing": {
     "state": "WAITING_EXISTING_DRIVER",
@@ -15063,5 +15070,52 @@
     "unchanged_BN64_wide_already_regressed": true,
     "unchanged_Q2_fixed_surface_already_tested": true,
     "packing_second_global_read_established": false
+  },
+  "r520_first_measured_pair_provisional": {
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/measured-pairs-20261028T112952131693Z.json",
+    "observation_sha256": "1e7ecaaaa01f7fed5afa9c7ffb80cafc918e95ac6b1b952566c83c5893399f01",
+    "final_collection_replay_complete": false,
+    "normal_default_changed": false,
+    "full256K_equal_token": {
+      "PP": {
+        "control_tps": 1386.3773476261042,
+        "candidate_tps": 1382.2853028224688,
+        "delta_percent": -0.29516096830650707
+      },
+      "AR": {
+        "control_tps": 26.58289576562977,
+        "candidate_tps": 26.544627549164524,
+        "delta_percent": -0.143958042805592
+      }
+    },
+    "PP_positive_points": 7,
+    "PP_negative_points": 121,
+    "all128_points_retained": true
+  },
+  "r520_first2k_routed_ISA": {
+    "receipt": "docs/development/validation/qwen-first2k-routed-isa-2026-10-28.json",
+    "receipt_sha256": "ba23d1f2b4cc07db5c9d8886fa39afd17925f20c86c7bcc7037d4e732a6baac3",
+    "passed": true,
+    "CPU_only": true,
+    "new_GPU_work": false,
+    "new_kernel": false,
+    "new_throughput": false,
+    "complete_functions": 6,
+    "all36_embedded_images_bound": true,
+    "mapping_cases": 1935,
+    "scalar_output_owners_compared": 14062720,
+    "normal_default_changed": false,
+    "validation_results": {
+      "routed-isa-validation": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/routed-isa-validation/result.json",
+        "sha256": "9b82e0e1c357f464094fe5673049fd0c04e24e8a00d6abb8ae2b3b9457d3349d",
+        "exit_code": 0
+      },
+      "routed-publication-validation": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/routed-publication-validation/result.json",
+        "sha256": "8e1af13bf6c6611109ce3a086e6489fb54f3a33c7b899e4f6b3e6785cfd51f5a",
+        "exit_code": 0
+      }
+    }
   }
 }

@@ -1375,6 +1375,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         new axis. Packing's source values are already retained across its
         reduction/conversion. Actual ISA/load/pressure evidence must precede
         a distinct numerical proposal after the current delivery gate.
+        - [x] R520 CPU-only machine-code audit:all36 embedded control images,
+          six reached symbols/full byte extents/explicit ABI and resources
+          verified. No compiler-reported spills;packing has five static128-bit
+          input-load sites,no established second global input pass. Feature-wide
+          IQ2 uses232VGPR/34944LDS bytes,not an occupancy measurement.
+          - [ ] Distinct wave-owned feature-wide output remains a proposal.
+            CPU integer mapping1935cases/14,062,720output-owner comparisons
+            passes with all129tails,five feature blocks and three destination
+            maps. Wave-local reads could reduce epilogue block synchronization,
+            but four64-byte contiguous write runs replace one256-byte run.
+            Preserve the last compute barrier and exact arithmetic. Private
+            implementation/ISA,GPU full-array/FP64/changed-input graph/module
+            and complete mixed-route timing gates precede model admission
+            after R520. No kernel built,selected or measured by this intake.
+            [Bound audit and remaining gates](validation/qwen-first2k-routed-isa-2026-10-28.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads
