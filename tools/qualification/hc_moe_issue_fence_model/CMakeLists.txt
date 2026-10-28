@@ -64,3 +64,7 @@ add_test(NAME hc-issue-fence-policy-conflict COMMAND "${CMAKE_COMMAND}"
  "-DREPOSITORY=${LIE_ROOT}" "-DCXX=${CMAKE_CXX_COMPILER}"
  -P "${LIE_ROOT}/tests/qwen_hc_moe_issue_fence_policy_conflict.cmake")
 set_tests_properties(hc-issue-fence-policy-conflict PROPERTIES TIMEOUT 60)
+add_test(NAME hc-issue-fence-normal-delivery-policy COMMAND "${CMAKE_COMMAND}"
+ "-DREPOSITORY=${LIE_ROOT}"
+ -P "${LIE_ROOT}/tests/qwen_hc_moe_delivery_policy.cmake")
+set_tests_properties(hc-issue-fence-normal-delivery-policy PROPERTIES TIMEOUT 60)

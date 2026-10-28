@@ -1,5 +1,19 @@
 # Experimental transitional execution ABI 6
 
+## Normal HC delivery policy — October 28, 2026
+
+R513 qualifies the R509 automatic normal body and selects its shared artifacts.
+An internal build policy enables it only for optimized gfx1151 without either
+HC private comparison. The unchanged C17 owner retains phase/context/shape,
+borrowed spans,alias/epsilon validation and native fallback before enqueue.
+No16argument/112byte numerical ABI,session,KV,reactive or public CLI changes.
+Normal mode has no issue-fence environment read.32policy cases and7actual
+CMake configurations qualify build admission;existing normal/ASan/UBSan/LSan
+entry recorders retain all arguments/refusals. Actual normal runtime evidence
+is through8K;R508same-body256K evidence remains a separate lineage. No HTTP
+or all-cell AR noninferiority claim. R514's eight-query scorer is private
+preparation only;the four-query indexer ABI and automatic choice are unchanged.
+
 ## Private matched-binary HC policy — October 28, 2026
 
 R504 preserves the original binding and112byte/16argument kernel contracts.

@@ -1268,7 +1268,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           values/32actual arguments/30hashes pass;latency-5.913%,6/6favorable.
           No model PP/TG or automatic default claim.
           [Result](validation/qwen-hc-moe-issue-fence-component-2026-10-28.json).
-        - [ ] Shared C17 model selection,actual bench/server/kernel wiring,
+        - [x] Shared C17 model selection,actual bench/server/kernel wiring,
           target/phase/shape fallbacks and canonical model performance qualification.
           - [x] R502 C17 selection/shared numerical entry and bench/server/captured
             build wiring:12normal/sanitizer/entry/CMake tests,all23old HC functions,
@@ -1296,6 +1296,28 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             retained. Actual PLEwait/upload gap localized,not causally explained.
             Next readiness/HIP API/memcpy correlation and full-context/normal
             delivery gates. [Result](validation/qwen-hc-moe-matched-model8k-2026-10-28.json).
+          - [x] R508full256K matched qualification:128cells/768fullvectors,
+            148hashes/exact replay/whole HCimages and external closure pass.
+            PP+0.130773%with opposing pairs;all slow cells retained.
+          - [x] R513actual normal HC delivery and automatic build policy:
+            PP+0.209709%,both aggregate pairs favorable;all four means positive.
+            148hashes/exact frozen-review replay/two actual-run scans pass.
+            40CPU checks with sanitizers,32policy cases and7actual CMake
+            configurations. Select R509;retain R482 and historical R503loss.
+            Collector historical-root failure and CPU contract-test failures
+            are retained. Numerical/ABI/C17guard sources remain unchanged.
+            [Decision](validation/qwen-hc-moe-normal-delivery-2026-10-28.json).
+          - [ ] Fresh normal256Kdelivery curve,strict all-cell PP/AR
+            noninferiority and HTTP/serving assessment remain separate/open.
+    - [x] P05 long-context indexer intake/private eight-query reuse R514:
+      saved R508last256K chunk prices score142.023ms/mark80.174ms,48calls each.
+      Rebuilt four-query body/full metadata exact;21,483integer ownership
+      cases;164VGPR/82SGPR/no scratch/LDS for both widths. No F32 narrowing,
+      quantization or production indexer change. [Preparation](validation/qwen-indexer-query-reuse8-preparation-2026-10-28.json).
+      - [ ] Full GPU score+mark arrays and stable ranking at all tail residues,
+        empty/causal rows,ties/cancellation/subnormals,changed-input graphs,
+        exact loaded images;balanced complete-operator timing at8K/32K/128K/
+        256K before model wiring/automatic admission. Static counts are not speed.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

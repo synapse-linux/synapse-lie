@@ -1,3 +1,21 @@
+## 2026-10-28 — R513 normal HC model comparison closed/released
+
+Run `lie-hc-moe-normal8k-20261028-r513`,plan
+`7b02b20fd0b9204b72a5f73240ea7ccd646f9543a41ac93352bbb717e1154ace`.
+All8case gates,frozen reviewer and keeper/driver exit0;148hashes and exact
+frozen-review CPU replay pass. Strong
+`eb481ccd2b0f496865cfdec934cdcb0d9420cc6d53ceed879f30dcd04833d0d8`;
+release `b59c04ef80864d5b4dd658332ab76c9e221d2fe5a34cd4ee3138707a6060b469`.
+The initial collector1/historical-R483 checker result remain retained. A
+separately named `external-check-r513.py`,bound to the exact plan hash and
+actual R513root,passes two owned PID/start/group scans,KFDempty,boot/model
+metadata and registry release-tail checks;ports unconfigured/unchecked.
+Use `external-check-r513.json` through verification.external_result_path for
+this predecessor,not the retained failed `external-check.json`. No inference
+was repeated to repair post-release verification. No owned job/transfer/waiter/
+reservation/future grant;leases=[]/owner-waived-five-fds,no waived lock operated.
+Subsequent scopes retain fresh live checks and automatic owned retirement.
+
 ## 2026-10-27 — R492 four SSM comparisons fully closed/released
 
 Run`lie-ssm-scale-register-20261027-r492`,plan`575f19bc3702cfb7db13e5e8c97938f32bce3f10013b1816f83cf47c769d7455`,

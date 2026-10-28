@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Normal HC delivery R513](HC-MOE-NORMAL8K-R513.md) selects automatic shared
+R509 after+0.209709%equal-token PP,both pairs favorable,all four means positive.
+2K1695.372PP/27.730AR;8K1564.208/27.760. Unchanged-dispatch AR guard-0.052934%
+and slower pairs remain explicit.148hashes/exact replay/external closure pass;
+40CPU checks,32policy cases/7actual build configurations. R482 and all earlier
+results remain retained. [Private eight-query indexer preparation](INDEXER-QUERY-REUSE8-R514-PREPARATION.md)
+has an exact rebuilt control and static/ownership checks;GPU arrays,complete
+score+mark timings and model admission remain open.
+
 [Cooperative Q2 palette result](Q2-PALETTE-STAGE-R445.md): exact complete arrays/
 1056FP64/actual graph arguments+edge/whole images,28hashes/CPU replay/external
 retirement pass. Uniform latency+0.6008%, sparse-0.5330%aggregate but order

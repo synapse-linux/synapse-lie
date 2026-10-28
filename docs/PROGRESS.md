@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R513 normal HC delivery selected; R514 indexer preparation
+
+R513 normal R482 versus automatic R509 closes all26frontiers/24full128-ID
+vectors,148hashes,exact frozen-review CPU replay and two external retirement
+scans. PP+0.209709%,both aggregate pairs favorable;2K1695.372PP/27.730AR,
+8K1564.208/27.760. AR guard-0.052934%is unchanged-dispatch and opposing-pair;
+strict all-cell PP/AR noninferiority is unproven. Select the prepared normal
+R509 shared artifacts;retain R482 and every historical negative. Root build
+policy uses the same qualified body on optimized gfx1151,with native private/
+other-target controls and unchanged C17 guards.40distinct CPU checks including
+sanitizers,32policy cases and7actual configurations pass. The old extraction
+contract and intermediate CMake test comparison failures are retained;only
+the failed contract was rerun. No new numerical compile or normal256Kclaim.
+
+Initial collection1came from an inherited external checker pointing to R483.
+The original checker/result remain;separate exact-plan-bound read-only R513
+verification passes. GPU workload/reviewer0 and exact replay remain unchanged.
+Strong eb481ccd/release b59c04ef;no owned GPU job remains. No waived lock
+operated,no future grant. [Result and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513.md).
+
+R514 prepares four-to-eight-query key reuse only. Exact rebuilt current control,
+21,483integer ownership cases and unchanged numerical source pass;164VGPR/
+82SGPR/zero scratch/LDS remain,static packets2411to4603. No GPU numerics or
+speed claim;normal indexer stays at four queries. Complete score+mark arrays,
+stable ties/tails/changed-input graphs and timings at8K/32K/128K/256K are next.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE8-R514-PREPARATION.md).
+
 ## 2026-10-28 — R513 normal HC delivery method prepared
 
 The actual R509 normal automatic candidate is ready for comparison against

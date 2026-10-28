@@ -1,0 +1,256 @@
+{
+  "schema": "synapse-lie.hc-moe-normal8k-result.v1",
+  "passed": true,
+  "at": "2026-10-28T06:56:09.348368+00:00",
+  "label": "lie-hc-moe-normal8k-20261028-r513",
+  "plan_sha256": "7b02b20fd0b9204b72a5f73240ea7ccd646f9543a41ac93352bbb717e1154ace",
+  "source_commit": "a683cdccb69e865ffeaa9312f1e2b44099c54954",
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 148,
+    "strong_sha256": "eb481ccd2b0f496865cfdec934cdcb0d9420cc6d53ceed879f30dcd04833d0d8",
+    "release_sha256": "b59c04ef80864d5b4dd658332ab76c9e221d2fe5a34cd4ee3138707a6060b469",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "54d676910bce862b3897b0ff74f776bf54761da2d2ee4f510d0386b495fad4a3",
+    "initial_collection_exit": 1,
+    "post_release_checker_binding_sha256": "bef6fabd9ba9fac2f7c40e1d42ec350cd3e812c04882609923341a16d987353d",
+    "external_result_path": "external-check-r513.json",
+    "external_result_sha256": "f5b083cbd7185a09726579435b93a2ea4604a0e84e88f227df59e36cc431a1af"
+  },
+  "points": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1693.6159752801136,
+        "AR": 27.758722149953282
+      },
+      "candidate": {
+        "PP": 1695.3720465251497,
+        "AR": 27.7299629809457
+      },
+      "PP_delta_percent": 0.10368768780335547,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.10360408109647556,
+      "AR_positive_pairs": 0
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1591.2127328003762,
+        "AR": 27.766116237931897
+      },
+      "candidate": {
+        "PP": 1594.0833746165317,
+        "AR": 27.748216184352685
+      },
+      "PP_delta_percent": 0.18040591034633735,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.0644672572347682,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1562.5697840623204,
+        "AR": 27.76413852121256
+      },
+      "candidate": {
+        "PP": 1566.8323316820201,
+        "AR": 27.755877137846564
+      },
+      "PP_delta_percent": 0.27279086432978605,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.029755590506375107,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1559.9450977779852,
+        "AR": 27.76349762157111
+      },
+      "candidate": {
+        "PP": 1564.2084930979997,
+        "AR": 27.75965109008186
+      },
+      "PP_delta_percent": 0.27330419039024445,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.013854635830390372,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "summary": {
+    "cells": 4,
+    "full_curve_equal_token": {
+      "PP": {
+        "control_tps": 1600.0488158643225,
+        "candidate_tps": 1603.404256473195,
+        "delta_percent": 0.2097086398617165,
+        "paired_delta_percent": [
+          0.16046870184822648,
+          0.25893086600419224
+        ],
+        "equal_token_observations": 8,
+        "tokens_per_observation": 2048
+      },
+      "AR": {
+        "control_tps": 27.763118367022038,
+        "candidate_tps": 27.748422139839203,
+        "delta_percent": -0.052934353369660236,
+        "paired_delta_percent": [
+          -0.19229734611849736,
+          0.08668717448292451
+        ],
+        "equal_token_observations": 8,
+        "tokens_per_observation": 128
+      }
+    },
+    "PP_positive_cells": 4,
+    "PP_negative_cells": 0,
+    "PP_both_pairs_positive": 3,
+    "CPU_peak_C": 87.875,
+    "GPU_peak_C": 76.0
+  },
+  "all_samples_retained": true,
+  "actual_frontiers": 26,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "full_unprofiled_output_vectors": 24,
+  "actual_issue_fence_launches_verified": true,
+  "unchanged_other_dispatch_geometry_verified": true,
+  "exact_saved_review_reproduced": true,
+  "same_binary": false,
+  "same_executable_path": false,
+  "control_binary_sha256": "b824f3c4d4c43bd9942476f8cfd835c1fa1e1f3921b222f332667cdf7e45c1b1",
+  "candidate_binary_sha256": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f",
+  "normal_selected_build_changed": true,
+  "delivery_decision_pending": false,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "original_precision_gate_open": true,
+  "task_quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513.md",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513.csv": "72a6ce8c5d1aacb4a5573f4f98c88669ffb14edd2680a5509e9627e42accd993",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513-SAMPLES.csv": "a76eddd0e995e74c4cd031936693f1fb29108947e0e5b1505b3ad024f6faa05d",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513-LAUNCHES.csv": "6046b85d1d8c33bb101476b780e8f3dded3cdc3cbd6a5c6291a636b6a93b26f0",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513-PROFILES.csv": "020b0158e90ed09d2f664e255d29f6ada278b17c3a128d432e5cf034ee04ca9b",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513-PROFILE-DELTAS.csv": "fe1da88cb052660967abdb865700e1be659e87ea1b8cc4203d7007f9dcedd3de",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513.md": "8e4dfdba2090128adfc709e069ed7eda0f168dc6a7596659384682fe25b8522b"
+  },
+  "reused_publication_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/publish-result.py": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948"
+  },
+  "arithmetic_changes": "Only four-cell count assertions and equal-token observation count; PP2048/TG128 arithmetic unchanged.",
+  "publisher_sha256": "d9a3e0ebde296ff17387e2cd4f99b45d5b07e363b7fa4208c7929cf1f9f29dbf",
+  "normal_candidate_promoted": true,
+  "normal_default_enabled": true,
+  "selected_build": "build/q2-hc-moe-normal-candidate-r509",
+  "reference_build_retained": "build/attention-fixed-surface-normal-r482",
+  "normal_delivery_CPU_validation": {
+    "passed": true,
+    "GPU_used": false,
+    "tests": 40,
+    "all_current_tests_verified": true,
+    "ASan_UBSan_LSan": true,
+    "leak_detection_enabled": true,
+    "build_policy_cases": 32,
+    "actual_build_configurations": 7,
+    "initial_CTest_exit": 8,
+    "initial_outer_driver_exit": 1,
+    "initial_cutoff_contract_failure_preserved": true,
+    "intermediate_contract_test_exit": 8,
+    "corrected_contract_CTest_exit": 0,
+    "only_failed_contract_repeated": true,
+    "test_names": [
+      "hc-issue-fence-build-contract",
+      "hc-issue-fence-existing-owner-contract",
+      "hc-issue-fence-model-context-policy-normal",
+      "hc-issue-fence-model-context-policy-sanitized",
+      "hc-issue-fence-model-core-regression-normal",
+      "hc-issue-fence-model-core-regression-sanitized",
+      "hc-issue-fence-model-core-selector-normal",
+      "hc-issue-fence-model-core-selector-sanitized",
+      "hc-issue-fence-model-entry-candidate-normal",
+      "hc-issue-fence-model-entry-candidate-normal-override-0",
+      "hc-issue-fence-model-entry-candidate-normal-override-1",
+      "hc-issue-fence-model-entry-candidate-normal-override-empty",
+      "hc-issue-fence-model-entry-candidate-normal-override-invalid",
+      "hc-issue-fence-model-entry-candidate-sanitized",
+      "hc-issue-fence-model-entry-candidate-sanitized-override-0",
+      "hc-issue-fence-model-entry-candidate-sanitized-override-1",
+      "hc-issue-fence-model-entry-candidate-sanitized-override-empty",
+      "hc-issue-fence-model-entry-candidate-sanitized-override-invalid",
+      "hc-issue-fence-model-entry-parent-normal",
+      "hc-issue-fence-model-entry-parent-normal-override-0",
+      "hc-issue-fence-model-entry-parent-normal-override-1",
+      "hc-issue-fence-model-entry-parent-normal-override-empty",
+      "hc-issue-fence-model-entry-parent-normal-override-invalid",
+      "hc-issue-fence-model-entry-parent-sanitized",
+      "hc-issue-fence-model-entry-parent-sanitized-override-0",
+      "hc-issue-fence-model-entry-parent-sanitized-override-1",
+      "hc-issue-fence-model-entry-parent-sanitized-override-empty",
+      "hc-issue-fence-model-entry-parent-sanitized-override-invalid",
+      "hc-issue-fence-model-entry-qualified-normal",
+      "hc-issue-fence-model-entry-qualified-normal-override-0",
+      "hc-issue-fence-model-entry-qualified-normal-override-1",
+      "hc-issue-fence-model-entry-qualified-normal-override-empty",
+      "hc-issue-fence-model-entry-qualified-normal-override-invalid",
+      "hc-issue-fence-model-entry-qualified-sanitized",
+      "hc-issue-fence-model-entry-qualified-sanitized-override-0",
+      "hc-issue-fence-model-entry-qualified-sanitized-override-1",
+      "hc-issue-fence-model-entry-qualified-sanitized-override-empty",
+      "hc-issue-fence-model-entry-qualified-sanitized-override-invalid",
+      "hc-issue-fence-normal-delivery-policy",
+      "hc-issue-fence-policy-conflict"
+    ],
+    "source_sha256": {
+      "cmake/qwen-hc-delivery.cmake": "816932401fa3cedeee56cf2bb6e10d09c4bc03fb1848dc8f097d28fb5133f6ef",
+      "cmake/gufo-runtime/CMakeLists.txt": "313f1226358609ff7b9c5fb0f08e50e78d1e5a54e2c651be3d68a4538822c486",
+      "tests/qwen_hc_moe_delivery_policy.cmake": "10b09a1c8912a003cccb5018732237eb8420926cd9ab233267002e4eb79ed2dc",
+      "tests/qwen_hc_moe_issue_fence_build_contract.cmake": "ac0af9946f44eea31eb6b194d573ab602464b26724a8257bf2d6e0f41c1c962a",
+      "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "40526fdbf13a5008de9319ab95be9ddb3978b6aca4e1d3a736b1b3ff52caedc4"
+    }
+  },
+  "post_release_checker_correction": {
+    "passed": true,
+    "initial_collection_exit": 1,
+    "initial_external_result_preserved": true,
+    "actual_window_exit": 0,
+    "actual_frozen_review_exit": 0,
+    "old_checker_sha256": "49fff8abaf949aec44ffb5bfb5b0c852b07f4ede7f18a04db966ad14020469c9",
+    "new_checker_sha256": "54d676910bce862b3897b0ff74f776bf54761da2d2ee4f510d0386b495fad4a3",
+    "plan_sha256": "7b02b20fd0b9204b72a5f73240ea7ccd646f9543a41ac93352bbb717e1154ace",
+    "corrected_actual_root": "lie-hc-moe-normal8k-20261028-r513",
+    "frozen_workload_changed": false,
+    "frozen_review_changed": false,
+    "new_GPU_work": false
+  },
+  "new_normal_256K_curve": false,
+  "all_cell_PP_noninferiority_proven": false,
+  "ordinary_AR_dispatch_changed": false,
+  "unprofiled_AR_noninferiority_proven": false,
+  "numerical_source_changes_during_delivery_activation": false,
+  "delivery_activation_source_sha256": {
+    "cmake/qwen-hc-delivery.cmake": "816932401fa3cedeee56cf2bb6e10d09c4bc03fb1848dc8f097d28fb5133f6ef",
+    "cmake/gufo-runtime/CMakeLists.txt": "313f1226358609ff7b9c5fb0f08e50e78d1e5a54e2c651be3d68a4538822c486",
+    "tests/qwen_hc_moe_delivery_policy.cmake": "10b09a1c8912a003cccb5018732237eb8420926cd9ab233267002e4eb79ed2dc",
+    "tests/qwen_hc_moe_issue_fence_build_contract.cmake": "ac0af9946f44eea31eb6b194d573ab602464b26724a8257bf2d6e0f41c1c962a",
+    "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "40526fdbf13a5008de9319ab95be9ddb3978b6aca4e1d3a736b1b3ff52caedc4"
+  },
+  "completion_analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r513-hc-moe-normal8k/external-check-r513.py": "54d676910bce862b3897b0ff74f776bf54761da2d2ee4f510d0386b495fad4a3",
+    "evidence/q2-ar-prefill-recovery-20261019/r513-hc-moe-normal8k/publish-result.py": "d9a3e0ebde296ff17387e2cd4f99b45d5b07e363b7fa4208c7929cf1f9f29dbf",
+    "evidence/q2-ar-prefill-recovery-20261019/r513-hc-moe-normal8k/post-release-verify.py": "43e0d8bac54a81f41f73b57af351f957c156751c200480b5c4b95d350a1e0341",
+    "evidence/q2-ar-prefill-recovery-20261019/r513-hc-moe-normal8k/validate-delivery.py": "45233fcb1572365f6d5c08e72bd31dbf78f295b54c63e51d7ce55332e6ab5637"
+  }
+}

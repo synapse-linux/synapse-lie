@@ -1,0 +1,55 @@
+{
+  "schema": "synapse-lie.hc-moe-normal-delivery.v1",
+  "passed": true,
+  "at": "2026-10-28T07:05:32.171034+00:00",
+  "selected_build": "build/q2-hc-moe-normal-candidate-r509",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench",
+      "sha256": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd"
+    },
+    "server": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server",
+      "sha256": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0"
+    },
+    "captured": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured",
+      "sha256": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+    }
+  },
+  "actual_GPU_qualification": "docs/development/validation/qwen-hc-moe-normal8k-2026-10-28.json",
+  "actual_GPU_qualification_sha256": "c9ea5f012800179a00ce15e1f703aa087b9014b4b64e2b911200000d432525b2",
+  "full256K_same_binary_lineage": "docs/development/validation/qwen-hc-moe-matched-model256k-2026-10-28.json",
+  "normal_delivery_measured_through": 8192,
+  "new_normal256K_curve": false,
+  "supported_existing_context": [
+    2048,
+    262144
+  ],
+  "phase": "ordinary-prefill",
+  "default_enabled": true,
+  "original_C17_guards_unchanged": true,
+  "no_new_precision_narrowing": true,
+  "no_new_quantization": true,
+  "normal_override_absent": true,
+  "root_build_policy": {
+    "cmake/qwen-hc-delivery.cmake": "816932401fa3cedeee56cf2bb6e10d09c4bc03fb1848dc8f097d28fb5133f6ef",
+    "cmake/gufo-runtime/CMakeLists.txt": "313f1226358609ff7b9c5fb0f08e50e78d1e5a54e2c651be3d68a4538822c486",
+    "tests/qwen_hc_moe_delivery_policy.cmake": "10b09a1c8912a003cccb5018732237eb8420926cd9ab233267002e4eb79ed2dc",
+    "tests/qwen_hc_moe_issue_fence_build_contract.cmake": "ac0af9946f44eea31eb6b194d573ab602464b26724a8257bf2d6e0f41c1c962a",
+    "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "40526fdbf13a5008de9319ab95be9ddb3978b6aca4e1d3a736b1b3ff52caedc4"
+  },
+  "focused_CPU_tests": 40,
+  "ASan_UBSan_LSan": true,
+  "CPU_validation_sha256": "5247dcb9e88a5631dc4202a5d237c51832934712b72d1000f3c9e296d2cc0d9f",
+  "normal_PP_delta_percent": 0.2097086398617165,
+  "normal_paired_PP_delta_percent": [
+    0.16046870184822648,
+    0.25893086600419224
+  ],
+  "AR_guard_delta_percent": -0.052934353369660236,
+  "strict_all_cell_PP_and_AR_noninferiority_proven": false,
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "future_grant": false
+}

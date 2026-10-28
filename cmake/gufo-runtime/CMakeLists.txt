@@ -253,11 +253,21 @@ if(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC)
     message(FATAL_ERROR "HC issue-fence model qualification requires optimized gfx1151")
   endif()
 endif()
-set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
-  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-  "LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=$<BOOL:${LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC}>")
 option(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC
   "Build the private R325 HC normalized-row delivery model comparison" OFF)
+# R501 complete operator, R508 full256K same-binary and R513 actual normal
+# delivery qualify the prefill producer. Internal comparisons retain their
+# original control; no environment/public switch changes normal policy.
+include("${LIE_ROOT}/cmake/qwen-hc-delivery.cmake")
+lie_qwen_hc_moe_issue_fence_default(hc_moe_issue_fence_default_enabled
+  "${LIE_QWEN_Q2_OPTIMIZED}" "${LIE_HIP_ARCHITECTURE}"
+  "${LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC}"
+  "${LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC}")
+set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=$<BOOL:${hc_moe_issue_fence_default_enabled}>"
+  "LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=$<BOOL:${LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC}>")
+# HC normalized-row caller eligibility.
 if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
     LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")

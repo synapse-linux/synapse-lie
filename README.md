@@ -2,6 +2,26 @@
 # Synapse LIE
 
 Current Qwen Halo qualification selects the shared normal build
+`build/q2-hc-moe-normal-candidate-r509`, retaining R482 and earlier controls.
+The [R513 normal HC comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NORMAL8K-R513.md)
+measures C1 AR/noMTP, PP2048/chunk2048/TG128 through8K:1695.372PP/27.730AR
+at2K,1564.208/27.760at8K. Equal-token PP+0.209709%,paired+0.160469/+0.258931%;
+all four cell means improve. AR guard-0.052934%has unchanged dispatch and
+opposing pairs;strict all-cell noninferiority is not proven.148hashes,exact
+saved-review replay and two actual-run external scans pass. The first collector
+used a historical checker root;its failure is retained and a separately bound
+read-only verifier passes,without rerunning inference. Shared build policy now
+selects the same qualified body only for optimized gfx1151 ordinary prefill;
+the C17 phase/context/span gates remain unchanged.40distinct CPU checks,
+including ASan/UBSan/LSan,32policy cases and7actual CMake configurations pass.
+R508 remains the separate full256K same-binary envelope,not a new normal256Krun.
+No new precision reduction,HTTP qualification or MTP resumption.2300PP/37AR
+remain open. [Eight-query indexer preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE8-R514-PREPARATION.md)
+has an exact rebuilt control and static/ownership checks;GPU numerics and
+complete score+mark timing remain pending. Earlier records below retain their
+original selection decisions.
+
+Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.
 The [R483 actual normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NORMAL8K-R483.md)
 qualifies automatic exact2048-row ordinary-prefill attention with native other
