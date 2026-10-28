@@ -47,7 +47,7 @@ phase/context/span gates and native/four fallbacks remain. This is preparation;
 actual normal-delivery model qualification is pending and R509stays selected.
 The [R520 full256K method](docs/development/validation/qwen-indexer-reuse8-normal256k-method-2026-10-28.json)
 passes173CPU refusal checks and19fresh-state refusals,with24owner helpers
-unchanged. Its normal-client model measurements and live admission are pending.
+unchanged. Its normal-client model measurements remain pending.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

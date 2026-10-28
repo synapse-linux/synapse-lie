@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R520 normal full256K delivery comparison admitted
+
+Frozen plan5cb07818 passes fresh R518 receipt/registry,boot,KFD,model metadata,
+memory,storage,CPU and profiler checks. Actual admission10:24:12.394355UTC,
+keeper139518/start58421655;both GPU-masked preflights exit0. The separate
+normal-control256K/TG1 profile is observed running. Whole12000s,profiles900s,
+walks1500s,CPU100C;no build/model mutation,precision change or MTP resumption.
+Selected normal R509 stays;no new throughput result yet.
+
+An actual GPU-masked CPU postprocessor waits for driver21389/launcher2595776
+start20452592. After its terminal receipt only,it collects and hash-checks
+this scope,replays the exact frozen review,checks each actual normal indexer
+module and publishes every128cell and warm/measured sample. Actual processing
+exits and two external scans are required. It cannot launch inference or
+promote a default. CPU session15200 and source/identity pins are retained in
+CURRENT. No second GPU window or restart on a transient observation failure.
+The initial local metadata recorder exited1 because its sandbox process
+namespace could not see the existing escalated launcher. The same unchanged
+recorder verified that exact PID/start and CPU owner in the launcher namespace
+and exited0;the first error is retained. No workload restart or guard change.
+
 ## 2026-10-28 — R520 automatic normal full256K method CPU-verified
 
 The next normal-delivery comparison is prepared: selected R509/four versus

@@ -1,3 +1,17 @@
+## 2026-10-28 — R520 normal full256K delivery scope admitted
+
+Run `lie-indexer-reuse8-normal256k-20261028-r520`, plan
+`5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5`.
+Fresh R518 strong/release/registry,boot,KFD,model metadata,RAM,storage,CPU and
+profiler gates pass. Admission10:24:12.394355UTC,supervisor139518/start58421655;
+both GPU-masked preflights0. Initial separate normal-control profile observed.
+Only two256K/TG1 traces,two full-process warmups and four ABBA walks through
+all128physical frontiers,PP2048/chunk2048/TG128,C1 AR/noMTP. Normal R509/four
+versus automatic R519/eight,no indexer override. Whole12000s,profile900s,
+walk1500s,CPU100C;owned review/retirement/strong closure/release and external
+verification follow. Leases=[]/owner-waived-five-fds,no waived lock operated,
+no future grant. Normal R509 remains selected;this is admission,not a result.
+
 ## 2026-10-28 — R519 normal-client preparation is local only
 
 GPU-masked local compilation/linking and CPU/sanitizer/build-policy checks
