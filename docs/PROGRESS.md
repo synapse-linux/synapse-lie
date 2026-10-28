@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R507 PLE waits/copies correlated; no long-gap reproduction
+
+Two actual diagnostic C1 PP2048/TG128 corpus walks pass8physical/full128-ID
+vectors and4loaded whole HCimages. All69hashes, exact frozen-review replay,
+and25rejecting correlation controls pass. C17/marker/HIP arguments/HSA ancestry
+bind all eight20MiB uploads. Owner waits1.227–1.866ms return8.866–10.270ms
+before preceding GPU completion; zero owner-wait/enqueue intersection with the
+adjacent gap. That0.328–0.335ms gap is mostly0.315–0.322ms actual H2D,
+leaving12–15us with exact interval closure. Previous83–105ms gaps do not
+recur; instrumentation differs, so their cause remains open. No throughput
+claim or dominant PLE rewrite justified. NormalR482unchanged,MTPpaused.
+Two external scans/boot/modelstat/registry pass;leases=[],no lock/futuregrant.
+Next matched HC full256K qualification and major-kernel re-attribution.
+[Full result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PLE-WAIT-UPLOAD-PROFILE8K-R507.md).
+
+
 ## 2026-10-28 — R506 C17 PLE wait/upload diagnostic prepared
 
 A private link-time C17 observer timestamps existing row-reader/stage waits

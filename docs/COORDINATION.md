@@ -14653,3 +14653,9 @@ registry receipts match. CPU/GPU88/78C. Leases=[]/owner-waived-five-fds,no
 waived-lock operation/ownership claim;ports unassigned/unchecked,no future
 grant. No owned GPUjob/transfer/waiter/reservation remains. Later diagnostic
 or performance scopes require fresh frozen plan/live checks.
+
+## 2026-10-28 — R507 PLE wait/upload diagnostic, frozen
+
+Run `lie-ple-wait-profile8k-20261028-r507`, plan SHA256 `0ff93ffaa0056dd16bbdc540e5dbf5351f409ad553b3ba14d45cccf3acab06db`. Two actual C1 AR/noMTP corpus walks, physical2K/4K/6K/8K,PP2048/chunk2048/TG128,capacity262273/YaRN2,RAM0/liveOFF/SSD0. Same R506 private C17 observer binary and HCoverrideOFF in both. Kernel/HIP/HSA/async-copy/marker CSV plus ancestry JSON retained. No throughput or causal attribution claim; eight full output vectors, complete loaded HC images and storage policy required. CPU100C,900s/case,2400s/window. Fresh predecessorR505 strong1bb7bb77/releaseceba65dd,boot/registry/KFD/modelstat/RAM/storage/library identities pass. Standing original-FD/peer waivers:leases=[],owner-waived-five-fds,no lock operation or ownership claim. Bounded owned groups,collection/hash,independent CPU review,strong closure,release and two external scans mandatory. No remote build/install/tuning/model hash/mutation/cleanup/future grant.
+
+R507 FINE: workload/review0;69hashes/exact CPUreplay/8full vectors/4whole HCimages pass. Strong `14aafc2282f14374834968b1128f5df90951a4394a28f369d0af4c4f15196617`, release `a46f62afac57b224338579538dc093ac9dd0241f0d57944f07a69486f1524867`. Two external owned-PID/group/KFD scans clean,boot/modelstat/registry match; CPU/GPU88.375/70.0C. leases=[];no waived-lock operation/ownership claim,ports unassigned/unchecked,no future grant. Correlation25controls passes;no unprofiled performance or historical-cause claim.

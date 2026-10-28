@@ -2546,3 +2546,10 @@ in three normal/sanitizer/CPU-marker tests, original return/loan contracts
 and all36GPUimages unchanged. Actual-model HIP/memory-copy correlation remains
 open; no speed or GPU qualification claim. NormalR482 remains selected. See
 `docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json`.
+
+R507 actual PLE correlation passes8frontiers/69hashes/exact review replay.
+All eight20MiB transfers bound through real HIP→HSA ancestry, pointers/stream
+and25rejecting controls. Owner waits are hidden before preceding GPU completion;
+observed0.328–0.335ms gap mostly H2Dcopy,12–15us residual. Historical long gaps
+not reproduced/cause open. No throughput/default change;normalR482selected.
+Receipt: `docs/development/validation/qwen-ple-wait-profile8k-2026-10-28.json`.

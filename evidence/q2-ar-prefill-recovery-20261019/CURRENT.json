@@ -14132,5 +14132,14 @@
     "receipt": "docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json",
     "GPU_used": false,
     "next": "Actual read/wait/HIP/copy correlation"
+  },
+  "R507_PLE_correlation": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-ple-wait-profile8k-2026-10-28.json",
+    "plan_sha256": "0ff93ffaa0056dd16bbdc540e5dbf5351f409ad553b3ba14d45cccf3acab06db",
+    "strong_sha256": "14aafc2282f14374834968b1128f5df90951a4394a28f369d0af4c4f15196617",
+    "release_sha256": "a46f62afac57b224338579538dc093ac9dd0241f0d57944f07a69486f1524867",
+    "performance_assessed": false,
+    "next": "Matched HC full-context/default qualification; retain historical long-gap uncertainty"
   }
 }
