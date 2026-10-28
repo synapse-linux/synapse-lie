@@ -5,12 +5,12 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R513 normal HC delivery qualified and selected",
+  "latest_completed_block": "R516 complete indexer component qualified; model integration pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-hc-moe-normal8k-20261028-r513",
-    "strong_sha256": "eb481ccd2b0f496865cfdec934cdcb0d9420cc6d53ceed879f30dcd04833d0d8",
-    "release_sha256": "b59c04ef80864d5b4dd658332ab76c9e221d2fe5a34cd4ee3138707a6060b469",
+    "label": "lie-indexer-query-reuse8-20261028-r516",
+    "strong_sha256": "164b4ba3827f69b1b2728d6b53401c940625626dd49679bbc54fc5ffa9243188",
+    "release_sha256": "e90ea56e4ba0c25d01b11bc7994f780651dde73e1ad64ad76105d6454289ab8b",
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
@@ -41,11 +41,10 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-hc-moe-normal8k-20261028-r513",
-    "plan_sha256": "7b02b20fd0b9204b72a5f73240ea7ccd646f9543a41ac93352bbb717e1154ace",
-    "state": "CLOSED_VERIFIED_RELEASED",
+    "label": "lie-indexer-query-reuse8-20261028-r516",
+    "status": "CLOSED_VERIFIED_RELEASED",
     "actual_exit_code": 0,
-    "release_sha256": "b59c04ef80864d5b4dd658332ab76c9e221d2fe5a34cd4ee3138707a6060b469"
+    "release_sha256": "e90ea56e4ba0c25d01b11bc7994f780651dde73e1ad64ad76105d6454289ab8b"
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -3202,7 +3201,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze R516 after fresh .157 checks against R513 and run the prepared native/four/eight-query complete score+mark component; then hash/review/replay/strong closure/external retirement. No model test before numerical/operator benefit. MTP paused;2300PP/37AR remain open.",
+  "next_action": "Integrate the R516 GPU-qualified eight-query scorer with shared C17 borrowed-span/phase/context policy in a private matched same-binary four/eight comparison, preserving exact selected four/native bodies and all other GPU modules. Qualify actual launches and full256K canonical PP2048/TG128 before normal selection. MTP paused;2300PP/37AR open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3662,7 +3661,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R513 normal HC delivery qualified and selected; R514 private8-query indexer preparation has exact rebuilt control and static/ownership checks, GPU numerics/timing pending",
+  "current_work": "R516 eight-query indexer complete component qualified:all4depths/all48rounds favorable;29hashes/exact full-array CPU replay/external retirement pass. Actual shared C17 model integration is next; normalR509/four-query unchanged.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6403,11 +6402,9 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-hc-moe-normal8k-20261028-r513",
-    "plan_sha256": "7b02b20fd0b9204b72a5f73240ea7ccd646f9543a41ac93352bbb717e1154ace",
+    "label": "lie-indexer-query-reuse8-20261028-r516",
     "status": "CLOSED_VERIFIED_RELEASED",
-    "actual_exit_code": 0,
-    "future_grant": false
+    "actual_exit_code": 0
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -14328,7 +14325,8 @@
     "GPU_used": false,
     "matched_control_exact": true,
     "numerical_GPU_qualified": false,
-    "performance_assessed": false
+    "performance_assessed": false,
+    "subsequent_GPU_qualification_receipt": "docs/development/validation/qwen-indexer-query-reuse8-component-2026-10-28.json"
   },
   "r515_indexer_reuse8_qualifier": {
     "passed": true,
@@ -14336,7 +14334,8 @@
     "sha256": "3c2f581d0163cd4ef0cd7ebc41e3e1aa14ea57941dfd8acd933169d689ebf5d7",
     "CPU_tests": 7,
     "GPU_used": false,
-    "numerical_GPU_qualified": false
+    "numerical_GPU_qualified": false,
+    "subsequent_GPU_qualification_receipt": "docs/development/validation/qwen-indexer-query-reuse8-component-2026-10-28.json"
   },
   "r516_indexer_reuse8_component_method": {
     "passed": true,
@@ -14344,6 +14343,63 @@
     "sha256": "6b79e3913f28d9ef6b3566590d1667eb8d1443a5f7e66c9e119fd1fdc697052f",
     "scope_refusals": 61,
     "fresh_state_refusals": 16,
-    "GPU_admitted": false
+    "GPU_admitted": true,
+    "scope_closed": true,
+    "actual_window_exit": 0
+  },
+  "r516_indexer_reuse8_component_result": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-indexer-query-reuse8-component-2026-10-28.json",
+    "sha256": "b932d32e01951237a392046eecc56217b0558097765fe3b58c0637d251da95b3",
+    "measurements": [
+      {
+        "context": 8192,
+        "native_ms": 0.5036375853472221,
+        "reuse_four_ms": 0.2290923313888889,
+        "reuse_eight_ms": 0.1779915642361111,
+        "eight_vs_four_latency_delta_percent": -22.305751939829545,
+        "eight_vs_four_favorable_rounds": 12,
+        "measured_rounds": 12,
+        "four_first_delta_percent": -22.863177750375062,
+        "eight_first_delta_percent": -21.744479536795158
+      },
+      {
+        "context": 32768,
+        "native_ms": 0.8274958531250001,
+        "reuse_four_ms": 0.5651122066666666,
+        "reuse_eight_ms": 0.5155666802083334,
+        "eight_vs_four_latency_delta_percent": -8.767378561963678,
+        "eight_vs_four_favorable_rounds": 12,
+        "measured_rounds": 12,
+        "four_first_delta_percent": -6.6318734482126445,
+        "eight_first_delta_percent": -10.850815987842854
+      },
+      {
+        "context": 131072,
+        "native_ms": 2.446819503472222,
+        "reuse_four_ms": 2.1544861145833334,
+        "reuse_eight_ms": 2.086615297222222,
+        "eight_vs_four_latency_delta_percent": -3.1502090870628385,
+        "eight_vs_four_favorable_rounds": 12,
+        "measured_rounds": 12,
+        "four_first_delta_percent": -2.094302308541829,
+        "eight_first_delta_percent": -4.1955610287418565
+      },
+      {
+        "context": 262144,
+        "native_ms": 4.835606547916666,
+        "reuse_four_ms": 4.500386583333333,
+        "reuse_eight_ms": 4.414643975694444,
+        "eight_vs_four_latency_delta_percent": -1.9052276076999108,
+        "eight_vs_four_favorable_rounds": 12,
+        "measured_rounds": 12,
+        "four_first_delta_percent": -1.5886428936141006,
+        "eight_first_delta_percent": -2.2207956427426234
+      }
+    ],
+    "model_default_changed": false,
+    "all48_measured_rounds_improve": true,
+    "model_integrated": false,
+    "actual_window_exit": 0
   }
 }

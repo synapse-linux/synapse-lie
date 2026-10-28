@@ -1,3 +1,19 @@
+## 2026-10-28 — R516 complete indexer scope closed/released
+
+Run `lie-indexer-query-reuse8-20261028-r516`,plan
+`3889bd2ca7fe2b277cadaf120323fce6ff80c51a56c830c847d7b09ed3e7d0ba`.
+Fixture,frozen reviewer,keeper/driver and collection/replay0.29hashes pass:
+28local metadata/code files and one full remote raw archive. Complete unchanged
+CPU replay and both external PID/start/group scans pass,KFDempty,boot/model
+metadata and exact registry release tail unchanged. Strong
+`164b4ba3827f69b1b2728d6b53401c940625626dd49679bbc54fc5ffa9243188`;
+release `e90ea56e4ba0c25d01b11bc7994f780651dde73e1ad64ad76105d6454289ab8b`,
+at2026-10-28T07:32:18.886528Z. CPU/GPU84.750/65C. No owned GPU job,transfer,
+waiter,reservation or future grant;leases=[]/owner-waived-five-fds,none operated.
+Ports unconfigured/unchecked. Numerical operator benefit qualifies model
+preparation,not a model/default claim. Subsequent scope requires fresh live
+checks and owned automatic retirement under standing user authorization.
+
 ## 2026-10-28 — R513 normal HC model comparison closed/released
 
 Run `lie-hc-moe-normal8k-20261028-r513`,plan

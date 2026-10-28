@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Complete indexer eight-query R516](INDEXER-QUERY-REUSE8-R516.md) passes full
+GPU arrays/graphs/images,29hashes,exact CPU replay and external release.
+Score+mark latency-22.306/-8.767/-3.150/-1.905%at8K/32K/128K/256K,all48rounds
+favorable.43full operands/1008timed-array checks preserve original F32/stable
+ranking. Shared model integration and actual PP/TG remain pending;normal
+R509/four-query selection and MTP pause stay unchanged.
+
 [Normal HC delivery R513](HC-MOE-NORMAL8K-R513.md) selects automatic shared
 R509 after+0.209709%equal-token PP,both pairs favorable,all four means positive.
 2K1695.372PP/27.730AR;8K1564.208/27.760. Unchanged-dispatch AR guard-0.052934%

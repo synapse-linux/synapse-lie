@@ -1314,10 +1314,20 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Rebuilt four-query body/full metadata exact;21,483integer ownership
       cases;164VGPR/82SGPR/no scratch/LDS for both widths. No F32 narrowing,
       quantization or production indexer change. [Preparation](validation/qwen-indexer-query-reuse8-preparation-2026-10-28.json).
-      - [ ] Full GPU score+mark arrays and stable ranking at all tail residues,
+      - [x] Full GPU score+mark arrays and stable ranking at all tail residues,
         empty/causal rows,ties/cancellation/subnormals,changed-input graphs,
         exact loaded images;balanced complete-operator timing at8K/32K/128K/
         256K before model wiring/automatic admission. Static counts are not speed.
+        R516now passes28cases/43operands/172arrays/1008timed comparisons,
+        actual full graph arguments/edges,29hashes,exact unchanged CPU replay
+        and external retirement. Complete latency-22.306/-8.767/-3.150/-1.905%,
+        all48measured rounds and both order strata favorable. No new precision
+        loss or model/default claim. [Result](validation/qwen-indexer-query-reuse8-component-2026-10-28.json).
+      - [ ] Wire the qualified eight-query body through the shared C17 model
+        policy/borrowed spans with exact current-four/native controls;qualify
+        actual selected functions/loaded module and full256K canonical
+        PP2048/TG128before automatic model admission. Keep R509/four selected
+        until this delivery gate closes;MTP/2300PP/37ARremain separate/open.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

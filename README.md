@@ -16,10 +16,13 @@ the C17 phase/context/span gates remain unchanged.40distinct CPU checks,
 including ASan/UBSan/LSan,32policy cases and7actual CMake configurations pass.
 R508 remains the separate full256K same-binary envelope,not a new normal256Krun.
 No new precision reduction,HTTP qualification or MTP resumption.2300PP/37AR
-remain open. [Eight-query indexer preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE8-R514-PREPARATION.md)
-has an exact rebuilt control and static/ownership checks;GPU numerics and
-complete score+mark timing remain pending. Earlier records below retain their
-original selection decisions.
+remain open. The [R516 eight-query indexer result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE8-R516.md)
+qualifies complete score+mark with original F32 queries/stable ranking:latency
+-22.306/-8.767/-3.150/-1.905%at8K/32K/128K/256K,all48measured rounds improve.
+28cases/43complete operands/1008timed-array checks,three complete loaded images,
+29hashes and exact saved-array CPU replay/external retirement pass. Actual
+shared model wiring and PP2048/TG128qualification remain pending;normal indexer
+is still four-query. Earlier records below retain their original decisions.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

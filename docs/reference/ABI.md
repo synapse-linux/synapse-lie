@@ -1,5 +1,15 @@
 # Experimental transitional execution ABI 6
 
+## Private complete indexer graph qualification — October 28, 2026
+
+R516 keeps the9argument scorer and8argument mark ABI. The private C17 host
+checker compares all captured values and exact launch geometry without reading
+device pointers:51joint values/5edges,153timing values/15edges per context.
+GPU arrays,changed-input replay and complete image/review qualification pass;
+normal indexer selection and shared client/session/KV/reactive ABI are unchanged.
+The eight-query body is not yet model-integrated. Source/provenance:
+`third_party/gufo/qwen-indexer-query-reuse8.json`.
+
 ## Normal HC delivery policy — October 28, 2026
 
 R513 qualifies the R509 automatic normal body and selects its shared artifacts.

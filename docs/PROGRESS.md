@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R516 indexer complete operator qualified, model wiring next
+
+Native/current-four/private-eight comparison passes GPU/reviewer/driver0,
+29hashes,exact unchanged full-array CPU replay and two external retirement
+scans.28cases/43full operands/172complete-array comparisons/1008timed arrays,
+all tail residues,stable masks and changed-input graphs pass. Actual51joint
+argument values/5edges and153timing argument values/15edges per context pass.
+Complete score+mark latency improves22.306/8.767/3.150/1.905%at8K/32K/128K/
+256K;all48rounds and both order strata favorable. No new F32 narrowing,
+quantization,model throughput or automatic-indexer change. Accept shared C17
+model preparation;normalR509/four-query and MTP pause remain. Raw2.413GBgzip
+archive stays hash-verified remotely;no local full-array copy claim.
+Strong164b4ba3/releasee90ea56e;no owned GPU job remains,no future grant.
+[All context timings and samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE8-R516.md).
+
 ## 2026-10-28 — R516 component method CPU-verified
 
 61scope/transport/identity/image/failure refusals and16fresh-state refusals

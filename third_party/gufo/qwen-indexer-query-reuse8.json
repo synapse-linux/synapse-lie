@@ -1,0 +1,98 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "gufo-org/gufo@f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-indexer-query-pair.json",
+  "reference_function": "SelectScoreKernel / IndexerQueryFloatCarry4Score",
+  "candidate_function": "IndexerQueryFloatCarry8Score",
+  "adaptation": "Reuse each original pooled F16 key across eight adjacent F32 queries; preserve each query FMA/reduction tree and original rank/mark. Private generated body until model admission.",
+  "reference_qualifier": "tools/qualification/indexer-query-pair-gpu.cpp",
+  "new_graph_contract": "tools/qualification/indexer-reuse-graph.h",
+  "GPU_component_qualified": true,
+  "complete_operator_performance_measured": true,
+  "model_integrated": false,
+  "default_enabled": false,
+  "phase": "ordinary-prefill",
+  "contexts": [
+    8192,
+    32768,
+    131072,
+    262144
+  ],
+  "query_rows": 512,
+  "ratio": 4,
+  "dimensions": 128,
+  "heads": 4,
+  "new_weight_quantization": false,
+  "F32_narrowed": false,
+  "component_result": "docs/development/validation/qwen-indexer-query-reuse8-component-2026-10-28.json",
+  "component_result_sha256": "b932d32e01951237a392046eecc56217b0558097765fe3b58c0637d251da95b3",
+  "measurements": [
+    {
+      "context": 8192,
+      "native_ms": 0.5036375853472221,
+      "reuse_four_ms": 0.2290923313888889,
+      "reuse_eight_ms": 0.1779915642361111,
+      "eight_vs_four_latency_delta_percent": -22.305751939829545,
+      "eight_vs_four_favorable_rounds": 12,
+      "measured_rounds": 12,
+      "four_first_delta_percent": -22.863177750375062,
+      "eight_first_delta_percent": -21.744479536795158
+    },
+    {
+      "context": 32768,
+      "native_ms": 0.8274958531250001,
+      "reuse_four_ms": 0.5651122066666666,
+      "reuse_eight_ms": 0.5155666802083334,
+      "eight_vs_four_latency_delta_percent": -8.767378561963678,
+      "eight_vs_four_favorable_rounds": 12,
+      "measured_rounds": 12,
+      "four_first_delta_percent": -6.6318734482126445,
+      "eight_first_delta_percent": -10.850815987842854
+    },
+    {
+      "context": 131072,
+      "native_ms": 2.446819503472222,
+      "reuse_four_ms": 2.1544861145833334,
+      "reuse_eight_ms": 2.086615297222222,
+      "eight_vs_four_latency_delta_percent": -3.1502090870628385,
+      "eight_vs_four_favorable_rounds": 12,
+      "measured_rounds": 12,
+      "four_first_delta_percent": -2.094302308541829,
+      "eight_first_delta_percent": -4.1955610287418565
+    },
+    {
+      "context": 262144,
+      "native_ms": 4.835606547916666,
+      "reuse_four_ms": 4.500386583333333,
+      "reuse_eight_ms": 4.414643975694444,
+      "eight_vs_four_latency_delta_percent": -1.9052276076999108,
+      "eight_vs_four_favorable_rounds": 12,
+      "measured_rounds": 12,
+      "four_first_delta_percent": -1.5886428936141006,
+      "eight_first_delta_percent": -2.2207956427426234
+    }
+  ],
+  "qualification_plan": {
+    "variant": "indexer.query.reuse8.v1",
+    "target": "gfx1151/wave32",
+    "compiled": true,
+    "component_launch_verified": true,
+    "model_launch_verified": false,
+    "fallback_reason": "model-caller-and-full256K-throughput-qualification-pending"
+  },
+  "source_sha256": {
+    "build/q2-indexer-query-reuse8-r514/method/indexer-query-pair-gpu.cpp": "27777d6b1f88e4c14e8663e759689070d34f57756fb610d58737b671d129ddfc",
+    "build/q2-indexer-query-reuse8-r514/method/native-indexer.hip.o": "1f312543c2ff2d54f4038ddbf950ca5c8d782f480e10a18e87fae1023b1d2985",
+    "build/q2-indexer-query-reuse8-r514/method/probe.hip": "6193aca2e68f0029b33d406de939fd0e4f7ec4575c66728c7f6d9012777afb5c",
+    "build/q2-indexer-query-reuse8-r514/method/prove-indexer-query-pair.py": "6af958fb031dbb680ef7c2fbf53349ecf98cf56f6f0ee9ceff273c133abd8da0",
+    "build/q2-indexer-query-reuse8-r514/method/review-indexer-query-pair.py": "1285728e54cabacf8e81891dac0e6fc1c6d15b98cc88ab55a9dd1f2da04d9b65",
+    "build/q2-indexer-query-reuse8-r514/method/review-indexer-query-reuse8.py": "025b83681ab071ebdaf3458e001f75e3bf20c47334920f310f6467d89baf2ac6",
+    "build/q2-indexer-query-reuse8-r514/method/test-review.py": "ff1d20200d93626120229f44769adc2dd88737042ecc1f8cc42b5689c0e7ef24",
+    "evidence/q2-ar-prefill-recovery-20261019/r515-indexer-query-reuse8-qualifier/finalize-qualifier.py": "05b2125ae1f571c89da5f4f67bb0bd71ff3c10746c07d455902751c6eecf8377",
+    "evidence/q2-ar-prefill-recovery-20261019/r515-indexer-query-reuse8-qualifier/finish-build.py": "36e6c0dbc9784b6159aa7f8e7d137210f62dcfd7cce7c60cc5e89761888cb370",
+    "evidence/q2-ar-prefill-recovery-20261019/r515-indexer-query-reuse8-qualifier/prepare.py": "c38b040e9b5a30afcf4090f1ec79c0185baa5c2c15fdb5dd571e6897ae8ecb1c",
+    "tools/qualification/indexer-reuse-graph.h": "725328eb609fe266178e1fb705ee19294543d73eab0c31bc47888e33d23b0f6d",
+    "tools/qualification/indexer_reuse8_component/CMakeLists.txt": "b2083a727f1ffdc27389f40e310ac812112b0cef28d3132ca111a7ee21770228",
+    "tools/qualification/test-indexer-reuse-graph.c": "1f1591837a09ece37806d3ead1a182689079af1b1dfb10b0348babfba416ec15"
+  }
+}
