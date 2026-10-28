@@ -13,7 +13,7 @@
     "release_sha256": "ceba65dd6e033aa253220a3025ca79792ab9ab9c728f55b26291d64b61d7762e",
     "external_passed": true
   },
-  "owned_gpu_work_remaining": false,
+  "owned_gpu_work_remaining": true,
   "next": "Integrate the qualified issue-boundary body through the shared C17 HC selector and existing numerical entry,build common bench/server archives,then canonical PP2048/chunk2048/TG128 C1 model comparison. NormalR482 remains selected until qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
@@ -3202,7 +3202,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Launch only the frozen R508 scope with fresh repeated live gates; preserve all128frontiers and await exact closure/review before reporting rates.",
+  "next_action": "Poll exact running driver85601 and R508keeper; await profiles/twofullwarmups/fourABBA, then collect/replay/hash/externallyverify and publish all128cells. Prepare postprocessing locally while active.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3662,7 +3662,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R508 full256K matched HC method frozen; actual GPU admission not yet observed.",
+  "current_work": "R508 full256K HC window admitted and first control profile active; original foreground driver85601, do not restart.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -14147,6 +14147,39 @@
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-method-2026-10-28.json",
     "sha256": "d54839396b831d2e4c0f892193916be4dd3c2a8c046b11e94ae395e8cb640733",
     "plan_sha256": "b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be",
-    "GPU_started": false
+    "GPU_started": true,
+    "admission": {
+      "at": "2026-10-28T04:19:12.445322+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 134963,
+      "supervisor_start_ticks": 56231638
+    }
+  },
+  "active_gpu_window": {
+    "label": "lie-hc-moe-matched-model256k-20261028-r508",
+    "plan_sha256": "b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be",
+    "admission": {
+      "at": "2026-10-28T04:19:12.445322+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 134963,
+      "supervisor_start_ticks": 56231638
+    },
+    "local_driver_session": 85601,
+    "local_driver_PID": 616188,
+    "local_driver_start_ticks": 18262405,
+    "observed_KFD": [
+      "134984"
+    ],
+    "future_grant": false
   }
 }

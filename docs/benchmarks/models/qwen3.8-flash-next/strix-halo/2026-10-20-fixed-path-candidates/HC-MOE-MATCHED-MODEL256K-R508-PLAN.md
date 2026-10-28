@@ -40,3 +40,7 @@ install/tuning/foreign cleanup. Scope is one bounded window only.
 Frozen plan SHA256 `b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be`.
 
 [Method receipt](../../../../../development/validation/qwen-hc-moe-matched-model256k-method-2026-10-28.json).
+
+## Observed admission
+
+Admitted `2026-10-28T04:19:12.445322+00:00`,supervisorPID134963/start56231638;both masked preflights exit0. Foreground local driver session85601/PID616188/start18262405 owns this exact window; first continuous control256Ktrace observed active. No terminal/throughput/default result is inferred. Poll the same handle and receipts; do not restart on observation timeouts. All six complete warm/measured walks and final review/retirement/collection/replay remain pending.
