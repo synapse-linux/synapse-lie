@@ -410,10 +410,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       original oracle helpers,full array/FP64 suffix/loaded checker/C++ witness
       lambda remain exact. No numerical GPU/timing claim.
       [Qualifier](validation/qwen-ssm-b-pingpong-qualifier-2026-10-28.json).
-      - [ ] R539 full GPU arrays/FP64/changed graphs/images and balanced complete
-        operator timing before any shared model admission. R509unchanged,MTPpaused.
-  - [ ] P01 broader fragment reuse and an actual wider-K SSM implementation/
-    device qualification remain open.64KiB is not a measured hardware ceiling.
+      - [x] R539 actual GPU full22arrays/44FP64/3changed graphs/19refusals/
+        48timed array checks/16nodes/136args/13edges and full loaded image pass.
+        Frozen review/exact CPUreplay/keeper/external0;29hashes,owned retirement,
+        boot/modelstat/registry/KFD verify. Full latency5.161032to7.476183ms
+        regresses44.858290%,0/6favorable;AB/BA+44.086/+45.635%. Keep private OFF,
+        R509unchanged,MTPpaused;no model run or unchanged retry for this negative.
+        [All samples/result](validation/qwen-ssm-b-pingpong-component-2026-10-28.json).
+  - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
+    R492 already qualifies a wider-K instance and rejects its measured regression;
+    do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.
     Large Q2-down/IQ2/HC mechanisms remain open.
     - [x] R356compile-only resource probe, with parent flags/gfx1151:49152and
       65536bytes emit exact LDS metadata;98304bytes exits1with an explicit

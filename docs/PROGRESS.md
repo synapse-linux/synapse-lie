@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R539 alternate SSM B-panel scope closes negative
+
+One complete original-object projection+convolution fixture,masked preflight,
+frozen review,keeper,external verifier and exact saved-array CPU replay exit0.
+22full guarded arrays/44encoded FP64/3changed graphs/19invalid enqueues/48timed
+full-array checks and actual16nodes/136arguments/13edges pass. Both runtime
+roles match the complete1953304byte image;29hashes verify before/after replay.
+Seven pinned inputs,58actual method refusals/16simulated fresh-state refusals
+pass. Owned process/group/KFD/model-stat/boot/registry closure verifies.
+
+Complete matched latency5.161032to7.476183ms(+44.858290%),0/6measured pairs
+favorable;AB+44.085724%,BA+45.634694%. Both warm rounds and every slow sample
+stay. The lower register count and larger LDS do not deliver a benefit. No
+internal profile was planned;the run does not isolate an occupancy/bandwidth/
+load-stall cause. Original arithmetic remains bit-exact in all required arrays.
+
+Private option stays OFF;R509 bench/server/captured hashes remain. No model
+inference,new PP/TG,quality/default/precision change or MTP resumption. Keeper
+CPU/GPU77.125/63C under CPU100C;two external post-GPU/pre-CPUreplay scans empty,
+KFD/modelstat/boot/registry pass. Raw arrays stay remote;no port or waived-lock
+operation claimed,leases=[]/owner-waived-five-fds,no future grant. This closes
+one P01instance,not2300PP/37AR. Next reconcile current HC projection/epilogue
+work with preserved R204/R207 and current-view R436 negative evidence before
+another candidate;do not repeat unchanged SSM operand/lifetime variants.
+[All samples,ranges and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-PINGPONG-R539.md).
+
 ## 2026-10-28 — R538 exact-object complete SSM qualifier built
 
 The shared original SSM fixture now has a distinct B-pingpong identity over the
