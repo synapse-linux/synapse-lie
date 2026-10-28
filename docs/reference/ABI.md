@@ -1,5 +1,18 @@
 # Experimental transitional execution ABI 6
 
+## Private shared indexer model comparison — October 28, 2026
+
+R517 adds a C17 reuse planner over the unchanged borrowed-span binding. It
+validates the original binding once and changes only score-grid x for qualified
+512-row subcalls. The existing model selector still owns phase, context and
+native fallback. The private HIP entry retains nine score/eight mark arguments,
+one stream and two ordered enqueues, with no allocation or synchronization.
+Four/eight-query bodies share one module and exactly match R516 instructions
+and metadata. A private process-static diagnostic selects the arm; normal builds
+retain four queries without that override. No public CLI, session, KV, reactive
+or client ABI changes. CPU/sanitizer launch recorders pass; actual model GPU
+launch and throughput qualification are pending.
+
 ## Private complete indexer graph qualification — October 28, 2026
 
 R516 keeps the9argument scorer and8argument mark ABI. The private C17 host
@@ -7,7 +20,8 @@ checker compares all captured values and exact launch geometry without reading
 device pointers:51joint values/5edges,153timing values/15edges per context.
 GPU arrays,changed-input replay and complete image/review qualification pass;
 normal indexer selection and shared client/session/KV/reactive ABI are unchanged.
-The eight-query body is not yet model-integrated. Source/provenance:
+R517 subsequently builds the shared private model comparison; its actual
+model GPU launch and default admission remain pending. Source/provenance:
 `third_party/gufo/qwen-indexer-query-reuse8.json`.
 
 ## Normal HC delivery policy — October 28, 2026

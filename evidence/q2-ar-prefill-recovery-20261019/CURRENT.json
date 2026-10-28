@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R516 complete indexer component qualified; model integration pending",
+  "latest_completed_block": "R517 shared C17 private four/eight-query model comparison built for bench/server/captured; exact R516 bodies/metadata and other35 images;14 CPU checks/32 CMake cases pass. No new GPU run or PP/TG result; normal R509/four-query remains selected.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-indexer-query-reuse8-20261028-r516",
@@ -3201,7 +3201,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Integrate the R516 GPU-qualified eight-query scorer with shared C17 borrowed-span/phase/context policy in a private matched same-binary four/eight comparison, preserving exact selected four/native bodies and all other GPU modules. Qualify actual launches and full256K canonical PP2048/TG128 before normal selection. MTP paused;2300PP/37AR open.",
+  "next_action": "Prepare fresh actual-model launch/module proof and warm matched same-binary four/eight ABBA canonical PP2048/TG128 physical2K..256K against R516 release; preserve selected R509/four until qualified. MTP paused;2300PP/37AR open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3661,7 +3661,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R516 eight-query indexer complete component qualified:all4depths/all48rounds favorable;29hashes/exact full-array CPU replay/external retirement pass. Actual shared C17 model integration is next; normalR509/four-query unchanged.",
+  "current_work": "R517 shared C17 private four/eight-query model comparison built for bench/server/captured; exact R516 bodies/metadata and other35 images;14 CPU checks/32 CMake cases pass. No new GPU run or PP/TG result; normal R509/four-query remains selected.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6348,7 +6348,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R508 all128cells+exact replay/loaded images/external checks; R512 negative operator result from independent CPU reanalysis, original metadata-review failure preserved",
+  "last_completed_block": "R517 shared C17 private four/eight-query model comparison built for bench/server/captured; exact R516 bodies/metadata and other35 images;14 CPU checks/32 CMake cases pass. No new GPU run or PP/TG result; normal R509/four-query remains selected.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -11564,7 +11564,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-27T23:33:45.704649+00:00",
+  "updated_at": "2026-10-28T08:10:22.105516+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11691,28 +11691,7 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": {
-    "label": "lie-ssm-scale-register-20261027-r492",
-    "plan_sha256": "575f19bc3702cfb7db13e5e8c97938f32bce3f10013b1816f83cf47c769d7455",
-    "strong_sha256": "edad3f124cf14726ec6219a4290cc657734377a5f6a360d42f7bc688df60d1d8",
-    "release_sha256": "8a2f4ae7a312fba8d25cd4ba539f03dca0d5c3a5a97915ee1bbb22a414681ece",
-    "released_at": "2026-10-27T23:02:59.257784+00:00",
-    "leases": [],
-    "lease_policy": "owner-waived-five-fds",
-    "future_grant": false,
-    "state": "CLOSED_ALL_FOUR_NUMERICALLY_QUALIFIED_NATIVE_FASTER",
-    "foreground_exec_session": null,
-    "foreground_actual_exit_code": 0,
-    "collection_exec_session": null,
-    "collection_actual_exit_code": 0,
-    "independent_CPU_replay_exit_code": 0,
-    "actual_GPU_launch_proven": true,
-    "numerical_qualification_passed": true,
-    "normal_default_changed": false,
-    "artifact_hashes_verified": 102,
-    "external_scans": 2,
-    "receipt": "docs/development/validation/qwen-ssm-scale-register-component-2026-10-27.json"
-  },
+  "active_runtime": null,
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14160,28 +14139,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "label": "lie-hc-moe-matched-model256k-20261028-r508",
-    "plan_sha256": "b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be",
-    "admission": {
-      "at": "2026-10-28T04:19:12.445322+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 134963,
-      "supervisor_start_ticks": 56231638
-    },
-    "local_driver_session": 85601,
-    "local_driver_PID": 616188,
-    "local_driver_start_ticks": 18262405,
-    "observed_KFD": [
-      "134984"
-    ],
-    "future_grant": false
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -14401,5 +14359,75 @@
     "all48_measured_rounds_improve": true,
     "model_integrated": false,
     "actual_window_exit": 0
+  },
+  "r517_indexer_reuse8_model_preparation": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-indexer-query-reuse8-model-preparation-2026-10-28.json",
+    "receipt_sha256": "bb9300aed73cf1a2eca6ca9d6fd1f8c803ab50bf07cbceae13b7c1c2eb88edf6",
+    "GPU_used": false,
+    "model_performance_assessed": false,
+    "default_changed": false,
+    "binaries": {
+      "bench": {
+        "path": "build/q2-indexer-query-reuse8-model-r517/synapse-lie-bench",
+        "sha256": "6f365dda40d94501cdb8c8bcc8dc55cb327796eb75d0c5fbae30722dc4f0eb1d"
+      },
+      "server": {
+        "path": "build/q2-indexer-query-reuse8-model-r517/synapse-lie-server",
+        "sha256": "4fb6403ddb81259c0f073133541d5c1b9ffb0bff21db3b0f93c8c5fe7af4fcf9"
+      },
+      "captured": {
+        "path": "build/q2-indexer-query-reuse8-model-r517/synapse-lie-bench-captured",
+        "sha256": "1a2cc5b839ba708aa69a8db9bc2058db588b0ceaf56247629c4bcaf232bbb115"
+      }
+    },
+    "other35_images_exact": true,
+    "complete_bodies_metadata_exact": true,
+    "CPU_distinct_CTests": 14,
+    "CMake_cases": 32
+  },
+  "historical_active_gpu_window_before_R517": {
+    "label": "lie-hc-moe-matched-model256k-20261028-r508",
+    "plan_sha256": "b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be",
+    "admission": {
+      "at": "2026-10-28T04:19:12.445322+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "b520adfc1e775c87e1c6166f02702b99481a4fd08c5797e4b2e8bec3339266be",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 134963,
+      "supervisor_start_ticks": 56231638
+    },
+    "local_driver_session": 85601,
+    "local_driver_PID": 616188,
+    "local_driver_start_ticks": 18262405,
+    "observed_KFD": [
+      "134984"
+    ],
+    "future_grant": false
+  },
+  "historical_active_runtime_before_R517": {
+    "label": "lie-ssm-scale-register-20261027-r492",
+    "plan_sha256": "575f19bc3702cfb7db13e5e8c97938f32bce3f10013b1816f83cf47c769d7455",
+    "strong_sha256": "edad3f124cf14726ec6219a4290cc657734377a5f6a360d42f7bc688df60d1d8",
+    "release_sha256": "8a2f4ae7a312fba8d25cd4ba539f03dca0d5c3a5a97915ee1bbb22a414681ece",
+    "released_at": "2026-10-27T23:02:59.257784+00:00",
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "state": "CLOSED_ALL_FOUR_NUMERICALLY_QUALIFIED_NATIVE_FASTER",
+    "foreground_exec_session": null,
+    "foreground_actual_exit_code": 0,
+    "collection_exec_session": null,
+    "collection_actual_exit_code": 0,
+    "independent_CPU_replay_exit_code": 0,
+    "actual_GPU_launch_proven": true,
+    "numerical_qualification_passed": true,
+    "normal_default_changed": false,
+    "artifact_hashes_verified": 102,
+    "external_scans": 2,
+    "receipt": "docs/development/validation/qwen-ssm-scale-register-component-2026-10-27.json"
   }
 }

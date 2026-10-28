@@ -1,3 +1,12 @@
+## 2026-10-28 — R517 local model preparation, no new GPU admission
+
+GPU-masked local compilation, CPU/sanitizer tests and shared-client linking only.
+The private four/eight indexer comparison is built; actual model launches and
+full-context throughput remain unmeasured. No .157 stage, job, lease or window
+was created by R517. Latest qualified release remains R516 below; any next
+model scope requires a fresh live check and bounded owned retirement. Normal
+R509/four-query selection and the MTP pause are unchanged. No future grant.
+
 ## 2026-10-28 — R516 complete indexer scope closed/released
 
 Run `lie-indexer-query-reuse8-20261028-r516`,plan

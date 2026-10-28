@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R517 shared indexer model comparison prepared
+
+Shared bench, server and captured bench now link the four/eight-query scorers
+in a single private module. Both complete instruction bodies and metadata match
+the R516 GPU-qualified instances; the other 35 loaded-image candidates are
+byte-identical to selected R509. C17 validates the original borrowed spans once;
+the original ordinary-prefill phase/context gate and native fallbacks remain.
+The diagnostic choice is process-static and keeps all nine score/eight mark
+arguments. Fourteen distinct CPU checks pass, including ASan/UBSan/LSan,
+18,414 valid binding cases per mode and 32 actual CMake configurations.
+The initial old-owner test invocation omitted its required native signature;
+that failure remains, and only the corrected invocation was rerun successfully.
+
+No GPU or model execution occurred in R517. Normal R509/four-query remains
+selected. Actual launch/module verification and warm matched full-256K
+PP2048/TG128 remain before promotion. MTP stays paused; 2300 PP / 37 AR is open.
+[Build and validation receipt](development/validation/qwen-indexer-query-reuse8-model-preparation-2026-10-28.json).
+
 ## 2026-10-28 — R516 indexer complete operator qualified, model wiring next
 
 Native/current-four/private-eight comparison passes GPU/reviewer/driver0,

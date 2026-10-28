@@ -4,7 +4,7 @@
   "parent_provenance": "third_party/gufo/qwen-indexer-query-pair.json",
   "reference_function": "SelectScoreKernel / IndexerQueryFloatCarry4Score",
   "candidate_function": "IndexerQueryFloatCarry8Score",
-  "adaptation": "Reuse each original pooled F16 key across eight adjacent F32 queries; preserve each query FMA/reduction tree and original rank/mark. Private generated body until model admission.",
+  "adaptation": "Reuse each original pooled F16 key across eight adjacent F32 queries; preserve each query FMA/reduction tree and original rank/mark. The shared common body now builds a private same-module four/eight comparison; actual model qualification is pending.",
   "reference_qualifier": "tools/qualification/indexer-query-pair-gpu.cpp",
   "new_graph_contract": "tools/qualification/indexer-reuse-graph.h",
   "GPU_component_qualified": true,
@@ -78,7 +78,7 @@
     "compiled": true,
     "component_launch_verified": true,
     "model_launch_verified": false,
-    "fallback_reason": "model-caller-and-full256K-throughput-qualification-pending"
+    "fallback_reason": "actual-model-launch-and-full256K-throughput-qualification-pending"
   },
   "source_sha256": {
     "build/q2-indexer-query-reuse8-r514/method/indexer-query-pair-gpu.cpp": "27777d6b1f88e4c14e8663e759689070d34f57756fb610d58737b671d129ddfc",
@@ -94,5 +94,28 @@
     "tools/qualification/indexer-reuse-graph.h": "725328eb609fe266178e1fb705ee19294543d73eab0c31bc47888e33d23b0f6d",
     "tools/qualification/indexer_reuse8_component/CMakeLists.txt": "b2083a727f1ffdc27389f40e310ac812112b0cef28d3132ca111a7ee21770228",
     "tools/qualification/test-indexer-reuse-graph.c": "1f1591837a09ece37806d3ead1a182689079af1b1dfb10b0348babfba416ec15"
+  },
+  "private_model_build_integrated": true,
+  "model_GPU_execution_verified": false,
+  "model_preparation_result": "docs/development/validation/qwen-indexer-query-reuse8-model-preparation-2026-10-28.json",
+  "model_preparation_result_sha256": "bb9300aed73cf1a2eca6ca9d6fd1f8c803ab50bf07cbceae13b7c1c2eb88edf6",
+  "model_preparation_source_sha256": {
+    "include/lie/qwen_indexer_reuse.h": "f5424d75535d4478b96000016a3c1c45b0765490c0b051d8e4a39a9f3e82ba2f",
+    "src/models/qwen_indexer_reuse.c": "a668456f712a6e713405816198a7525655936190f5b449b1aa825fe61cca921d",
+    "kernels/hip/qwen_flash/indexer_reuse_model_entry.inc": "5666a84d630342d9a09506745951a201e4f6bb3e1f747a0dda175028fce7bbd7",
+    "tests/test_qwen_indexer_reuse.c": "1ff8ad780558261a86ce4e8ddfae58f56733358c47cf042ca83243b2ebf8c34a",
+    "tests/test_indexer_reuse_model_entry.cpp": "e38b2527298e2405a40da373fad83992ee7c75e6a94d398c0f940a92f0123ab5",
+    "tools/qualification/indexer_reuse_model/CMakeLists.txt": "913526b7dba27577706357d90b50cf46916ac16aeef58567a0e2bee0528e713a",
+    "tools/qualification/indexer_reuse_model/test-policy.py": "4ee099c9209bdda85c0614e6401cb1a7d2f8a5f03b92a03ea6cdf23ca504766b",
+    "src/models/qwen_indexer_pair.c": "3cd5468bd352af8fa436a0967023c08b054a6b6f60c27cc253bd366976582ccd",
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "2f73c2dd77b6b995ff35a0ac0c70f08fa84f04d054d3d58e27ae131b22ed89cb",
+    "kernels/hip/qwen_flash/indexer_float_carry.hip": "b95d91d3f055de1000d4bd05ca9c57fce4d27d56873173a39785b056aec0b767",
+    "kernels/hip/qwen_flash/indexer_reuse_compare.hip": "21fc3631696d6ef72447d60e07f1d334eb33c21b389e57ffcc8d7d3d15362cda",
+    "cmake/qwen-matrix.cmake": "7922f0460422650d15be3c6bbd3c354199638c4ffa82032768a02d256643ad80",
+    "cmake/gufo-runtime/CMakeLists.txt": "ffcecab256f2917e2fcfc4bca32d602847d361ff742d4d69899c45199200cf57",
+    "evidence/q2-ar-prefill-recovery-20261019/r517-indexer-query-reuse8-model-preparation/test-cpu.py": "0dc10811c170ffbec753a98b1a2cf8784e7170738c0cc351a3914638671211e7",
+    "evidence/q2-ar-prefill-recovery-20261019/r517-indexer-query-reuse8-model-preparation/complete-cpu.py": "10d75670ba3219157f486ee86a2f16b42d8e401664f7eba41b4afeb58394b617",
+    "evidence/q2-ar-prefill-recovery-20261019/r517-indexer-query-reuse8-model-preparation/build.py": "c2ac91e82506b7918e2e6f76483151a2d8a7e6d212fed859a699048145e4f7f7",
+    "evidence/q2-ar-prefill-recovery-20261019/r517-indexer-query-reuse8-model-preparation/publish-preparation.py": "961b2e4e408b85c80095a2232bb3fc2b5dbf279895b7e692992e199f6a23995c"
   }
 }

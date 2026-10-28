@@ -434,10 +434,15 @@ option(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC
   "Build the internal context-selected exact indexer model comparison" OFF)
 option(LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC
   "Build the internal exact indexer register-carry model comparison" OFF)
-if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+option(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC
+  "Build the private same-module four/eight-query indexer comparison" OFF)
+if((LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC) OR
+    (LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC AND
+      (LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)))
   message(FATAL_ERROR "Select only one diagnostic indexer instance")
 endif()
-if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR
+    LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "Indexer pair comparison requires optimized gfx1151")
   endif()
@@ -445,10 +450,19 @@ endif()
 set(indexer_carry_default_enabled OFF)
 if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" AND
     NOT LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND
-    NOT LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+    NOT LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC AND
+    NOT LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
   set(indexer_carry_default_enabled ON)
 endif()
-if(indexer_carry_default_enabled OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+if(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
+  set(indexer_instance indexer_reuse_compare.hip)
+  # The original shared caller/context gate remains automatic in both arms.
+  set(indexer_definition LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1
+    LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=0)
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/indexer_reuse_compare.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC=1")
+elseif(indexer_carry_default_enabled OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
   set(indexer_instance indexer_float_carry.hip)
   set(indexer_definition
     "LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=$<BOOL:${indexer_carry_default_enabled}>"
@@ -458,7 +472,7 @@ elseif(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC)
   set(indexer_definition LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC=1)
 endif()
 if(indexer_carry_default_enabled OR LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR
-    LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+    LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
   target_sources(gufo_qwen38_flash_next PRIVATE
     "${LIE_ROOT}/kernels/hip/qwen_flash/${indexer_instance}")
   set_property(SOURCE

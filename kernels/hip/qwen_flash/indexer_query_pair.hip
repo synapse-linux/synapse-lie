@@ -12,8 +12,8 @@
 #ifndef LIE_INDEXER_QUERY_REUSE
 #define LIE_INDEXER_QUERY_REUSE 2
 #endif
-#if LIE_INDEXER_QUERY_REUSE != 2 && LIE_INDEXER_QUERY_REUSE != 4
-#error "Indexer query reuse must be two or four"
+#if LIE_INDEXER_QUERY_REUSE != 2 && LIE_INDEXER_QUERY_REUSE != 4 && LIE_INDEXER_QUERY_REUSE != 8
+#error "Indexer query reuse must be two, four or eight"
 #endif
 #ifndef LIE_INDEXER_PLAN_MAKE
 #define LIE_INDEXER_PLAN_MAKE lie_qwen_indexer_pair_plan_make
@@ -56,7 +56,7 @@ __global__ void IndexerQueryPairScore(const float* __restrict__ q,
 #if LIE_INDEXER_QUERY_REUSE == 2
 #pragma unroll 2
 #else
-#pragma unroll 4
+#pragma unroll LIE_INDEXER_QUERY_REUSE
 #endif
   for(unsigned which=0;which<LIE_INDEXER_QUERY_REUSE;++which) {
     // The value is identical in every active lane, including divergent tails.
@@ -98,6 +98,7 @@ __global__ void IndexerQueryPairScore(const float* __restrict__ q,
 }
 }
 
+#if !defined(LIE_INDEXER_SCORE_ONLY) || !LIE_INDEXER_SCORE_ONLY
 extern "C" bool lie_hip_qwen_indexer_pair(const lie_qwen_indexer_pair_binding* b,
                                               void* stream_handle) {
   lie_qwen_indexer_plan p{};
@@ -111,3 +112,4 @@ extern "C" bool lie_hip_qwen_indexer_pair(const lie_qwen_indexer_pair_binding* b
       b->ratio,b->budget,b->mask_words,b->max_blocks);
   return true;
 }
+#endif

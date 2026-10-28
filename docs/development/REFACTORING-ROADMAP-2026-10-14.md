@@ -1323,11 +1323,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         and external retirement. Complete latency-22.306/-8.767/-3.150/-1.905%,
         all48measured rounds and both order strata favorable. No new precision
         loss or model/default claim. [Result](validation/qwen-indexer-query-reuse8-component-2026-10-28.json).
-      - [ ] Wire the qualified eight-query body through the shared C17 model
-        policy/borrowed spans with exact current-four/native controls;qualify
-        actual selected functions/loaded module and full256K canonical
-        PP2048/TG128before automatic model admission. Keep R509/four selected
-        until this delivery gate closes;MTP/2300PP/37ARremain separate/open.
+      - [x] Wire the qualified eight-query body through the shared C17 model
+        policy/borrowed spans in the private R517 comparison: same-module exact
+        current-four/eight instruction bodies and metadata, unchanged native
+        caller/fallback and other35 GPU images, shared bench/server/captured
+        build. Fourteen distinct CPU/sanitizer checks and32actual CMake cases
+        pass; initial test-signature failure retained and corrected invocation
+        alone rerun. [Preparation](validation/qwen-indexer-query-reuse8-model-preparation-2026-10-28.json).
+      - [ ] Qualify actual selected functions/loaded module and full256K canonical
+        PP2048/TG128 before automatic model admission. Keep R509/four selected
+        until this delivery gate closes; MTP/2300PP/37AR remain separate/open.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

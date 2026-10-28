@@ -253,12 +253,17 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-hc-q8-norm-view-candidate-edits.json
   adapters/gufo-state/qwen-hc-q8-register-even-candidate-edits.json)
-list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_indexer_pair.c)
-list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_indexer_pair.h)
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_indexer_pair.c
+  src/models/qwen_indexer_reuse.c)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_indexer_pair.h
+  include/lie/qwen_indexer_reuse.h)
 # The numerical instance/caller remain diagnostic-only until model admission.
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_indexer_pair.h
   src/models/qwen_indexer_pair.c kernels/hip/qwen_flash/indexer_query_pair.hip
   kernels/hip/qwen_flash/indexer_float_carry.hip
+  include/lie/qwen_indexer_reuse.h src/models/qwen_indexer_reuse.c
+  kernels/hip/qwen_flash/indexer_reuse_compare.hip
+  kernels/hip/qwen_flash/indexer_reuse_model_entry.inc
   adapters/gufo-state/qwen-indexer-pair-candidate-edits.json)
 
 # R323/R327-qualified BN128 producer: shared ordinary-prefill policy. The

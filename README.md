@@ -21,8 +21,13 @@ qualifies complete score+mark with original F32 queries/stable ranking:latency
 -22.306/-8.767/-3.150/-1.905%at8K/32K/128K/256K,all48measured rounds improve.
 28cases/43complete operands/1008timed-array checks,three complete loaded images,
 29hashes and exact saved-array CPU replay/external retirement pass. Actual
-shared model wiring and PP2048/TG128qualification remain pending;normal indexer
-is still four-query. Earlier records below retain their original decisions.
+shared model launch and PP2048/TG128 qualification remain pending; normal indexer
+is still four-query. [R517 private model preparation](docs/development/validation/qwen-indexer-query-reuse8-model-preparation-2026-10-28.json)
+now links both exact scorers in one module through the shared C17 owner for
+bench, server and captured bench. Fourteen distinct CPU checks, including
+ASan/UBSan/LSan, and 32 actual CMake configurations pass. All other 35 GPU
+images remain byte-identical. This is a built comparison, not a new model
+throughput result or default. Earlier records retain their original decisions.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.
