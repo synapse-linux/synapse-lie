@@ -785,9 +785,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         sanitizer executions, five CMake refusals, both legacy preprocessing
         widths and three full linked image/function/metadata bindings pass.
         [Qualifier](validation/qwen-iq2-feature-half-stage-qualifier-2026-10-28.json).
-      - [ ] Fresh bounded GPU full arrays/FP64/changed graphs/loaded images and
-        balanced complete timing in both gathers before any model admission.
-        Native BN64 tails and R509 remain. MTP stays paused.
+      - [x] R536 complete GPU scope and independent saved-array CPU replay:
+        870 full pairs/3264 FP64/6changed graphs/384nodes/4608arguments/382edges,
+        42refusals and three whole loaded images/process pass;150hashes verify.
+        Complete mixed48 latency221.634to239.585ms and222.311to240.301ms regresses
+        8.099/8.092%,0/12measured pairs favorable. Separate profile ledgers close
+        with zero residual. All4commands/review/keeper/replay exit0;external
+        two owned scans/KFD/boot/modelstat/registry pass,CPU/GPU85.125/78C.
+        Private candidate stays OFF;no unchanged retry or model admission.
+        Native BN64 tails and R509 remain;MTPpaused,broader P02 still open.
+        [Result and samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-R536.md).
       [Preparation](validation/qwen-iq2-feature-half-stage-preparation-2026-10-28.json).
     - [ ] P02 model-envelope diagnosis before another IQ2 variant: retain
       exact per-expert counts/mixed descriptors from the already synchronized

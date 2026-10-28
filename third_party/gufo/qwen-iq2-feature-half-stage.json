@@ -9,10 +9,15 @@
   "adaptation": "Move the same rounded F16 IQ2 reconstruction into the producer; retain the selected compute/output arithmetic and native fallback.",
   "qualification_record": "docs/development/validation/qwen-iq2-feature-half-stage-preparation-2026-10-28.json",
   "qualification_record_sha256": "2024e4ba075cb0b718a8922260a613ac0f1750921eed81f126e93fa3e3fc09cd",
-  "GPU_numerics_qualified": false,
-  "actual_launch_verified": false,
-  "performance_assessed": false,
+  "GPU_numerics_qualified": true,
+  "actual_launch_verified": true,
+  "performance_assessed": true,
   "default_enabled": false,
   "qualifier_record": "docs/development/validation/qwen-iq2-feature-half-stage-qualifier-2026-10-28.json",
-  "qualifier_record_sha256": "8859b4bf18044663e8f50473f62d6b2a37707b26392a9948d5a60f7b664d3b7f"
+  "qualifier_record_sha256": "8859b4bf18044663e8f50473f62d6b2a37707b26392a9948d5a60f7b664d3b7f",
+  "component_record": "docs/development/validation/qwen-iq2-feature-half-stage-component-2026-10-28.json",
+  "component_record_sha256": "909367c7019083569634cd704a99362af3d960a6d3e8127a8cdab5e76e2a4f09",
+  "component_decision": "NEGATIVE_KEEP_R509",
+  "normal_default_changed": false,
+  "performance_scope": "Complete synthetic mixed48 component only; no model throughput"
 }

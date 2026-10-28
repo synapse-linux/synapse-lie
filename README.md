@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R536 complete IQ2 producer-stage comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-R536.md)
+passes frozen GPU numerics/graphs/images, identical saved-array CPU replay and
+external retirement. Complete mixed48 latency regresses +8.099/+8.092% in both
+gathers, 0/12 measured pairs favorable; this private variant stays OFF. All150
+hashes verify. No new model PP/TG, default change, precision reduction or MTP
+resumption. R509 remains selected; broader performance targets stay open.
+
 The [R534 private IQ2 operand-stage candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-PREPARATION-R534.md)
 reproduces the selected control's complete function/metadata and halves static
 permutation/packed-half reconstruction instructions. CPU/sanitizer and refusal

@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R536 IQ2 producer-stage qualification closes negative
+
+The exact prebuilt R534 candidate and selected R509 objects complete both
+numerical gathers and separate profiles. All four frozen commands, masked
+preflight, independent review, keeper and exact saved-array CPU replay exit0.
+870 complete pairs/3264 FP64 witnesses, six changed graph replays,384 actual
+nodes/4608 arguments/382edges and42 invalid enqueues pass. Three complete
+runtime images per process match their pins; all150 hashes verify before/after
+CPU replay. The method has85 scope/archive/actual-exit refusals and18 simulated
+fresh-state refusals, with20 ownership helpers including main unchanged.
+
+Complete48-operator times221.634261to239.584873ms and222.311270to240.300908ms
+regress8.099204/8.092094%;all12 measured pairs lose. Warm samples are retained.
+Separate signed profile ledgers localize about20ms extra to the changed wide
+body and close with native-tail/gap changes at zero residual. This is no
+occupancy, physical traffic or bandwidth cause claim. Fewer static reconstruction
+instructions do not outweigh the complete cost in this measured envelope.
+
+Candidate stays OFF; R509 bench/server/captured hashes remain exact. No model
+inference or new PP/TG, precision narrowing, quality claim or MTP resumption.
+CPU/GPU peak85.125/78C under CPU100C. Strong/release and two external post-GPU
+owned-process scans pass;KFD empty,boot/model-stat/registry match. Arrays remain
+remote and CPU replay is identical. Leases=[] under owner waiver;no lock/port
+claim or future grant. This closes one P02 instance,not the family or2300PP/37AR.
+[All samples and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HALF-STAGE-R536.md).
+
 ## 2026-10-28 — R535 complete IQ2 producer-stage qualifier built
 
 The complete mixed48 qualifier now links the selected R509 native tail/wide
