@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R518 bounded post-closure processing attached
+
+The same GPU keeper remains active; its full128point control warmup exited0.
+A separate GPU-masked CPU process now waits for the actual existing driver
+receipt and identity. Only after termination does it run the retained
+collection/hash/external checker, exact frozen-review replay, whole-module
+residency checker and full128cell report. Each step is thermally bounded and
+stops on its real nonzero exit. It cannot start inference, another GPU window
+or promote a default. The source hashes, process identity and tool handles are
+retained in the local R518 owner record and CURRENT. No throughput result yet.
+
 ## 2026-10-28 — R518 both model traces pass; throughput still running
 
 Both full256K/TG1 cases exit0 with their independent case checks. The selected

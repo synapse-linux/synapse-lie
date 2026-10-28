@@ -3201,7 +3201,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Poll exact driver session5115 and R518keeper137918/start57707143; preserve every sample and actual exit. On terminal closure collect/hash/exact CPU replay/whole loaded indexer image verification and two external retirement scans; assess all128points before promotion. Never restart on observation timeout.",
+  "next_action": "Follow existing GPU driver5115 and CPU postprocessor30718. The latter waits for the actual R518 driver receipt then runs collection/external check, exact frozen-review replay, module residency and full report; no new GPU work/default promotion. Inspect actual exits and all128points before any delivery decision.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8102,7 +8102,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "Actual four/eight model launch/module case checks0; current indexer profile attribution read from frozen completed proofs; shared presentation-only report extension passed retained4/128cell oracles and28refusals, rate/divisor AST unchanged; exact driver5115 remains live."
+    "evidence": "Same GPU driver/keeper confirmed live; control full128point warmup0. Bound automatic CPU collection/replay/report pipeline validated and started as session30718, waiting for the existing driver; no new GPU scope."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11573,7 +11573,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T08:38:55.393292+00:00",
+  "updated_at": "2026-10-28T08:54:09.247582+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14570,5 +14570,50 @@
         "index": 1
       }
     ]
+  },
+  "r518_postprocessing": {
+    "state": "WAITING_EXISTING_DRIVER",
+    "exec_session": 30718,
+    "owner": {
+      "pid": 1804390,
+      "start_ticks": 19906324,
+      "existing_launcher_pid": 1479680,
+      "existing_launcher_start_ticks": 19738112,
+      "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+      "steps": [
+        [
+          "collection",
+          "collect.py",
+          1200
+        ],
+        [
+          "exact-replay",
+          "replay.py",
+          1800
+        ],
+        [
+          "module-residency",
+          "check-residency.py",
+          600
+        ],
+        [
+          "publication",
+          "complete-result.py",
+          600
+        ]
+      ],
+      "source_sha256": {
+        "collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+        "replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+        "check-residency.py": "904045e7051c7a07d9aad656cf46f183ed5d149ed650f07911d22df86651195f",
+        "complete-result.py": "1f525a11ca946580b9bc3b89bc1dbfe553c4302473752b828eb74ac260a92e4c"
+      },
+      "GPU_used": false,
+      "future_grant": false
+    },
+    "source_path": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/postprocess-after-close.py",
+    "source_sha256": "43f8ad3fac7c93f0986fb8e6158281ef6727764543787c6ac7d1f1bc5ba2337a",
+    "new_GPU_window_started": false,
+    "default_promotion": false
   }
 }
