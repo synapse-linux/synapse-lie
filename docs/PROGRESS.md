@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R531 private deferred HC tile prepared with original full ABI
+
+Prior turn made progress:R529 committed841b84fd7,R530actual negative/replay
+committed1923a59b9. Revalidate selected R509/closed R530 and retain its unresolved
+extra post-replay scan. Continue locally;no rejected SSH payload or new remote
+action is retried. The new hypothesis fixes only BM256to128,keeping eleven
+original arguments/dynamic batch/M/K,BN128/BK1/WM4/WN2,rowgroup8 and512threads.
+One shared numerical body;F32/K16/normalization/stores and original types stay.
+Global private geometry activation is rejected by two actual compiler exit1
+controls. Original body is restored byte-exactly after removing only new guards.
+
+Native24GPU bodies/full metadata,legacy fixed-surface25 and20public host bodies
+stay exact. Actual candidate VGPR242to162,SGPR33same,LDS24576to18432,zero
+scratch/spills,3817to3326static packets,26barriers unchanged. Static WMMA16to8
+reflects half the per-CTA work,not less total math. Source CTAs640to1280,
+CTA-barrier instances28160to56320 and low-rank assigned loads52.429to104.858MB
+are priced costs,not DRAM measurements. No occupancy or speed inference.
+
+Two C17 CTests/ASan/UBSan/LSan pass. Per mode:10485760complete output indices,
+distinct low/high chain tags,four rejecting label controls and88full-ABI/graph
+refusals. Final tag checks do not rebuild numerical objects. Initial Python
+audit syntax error/exit1 retained;corrected full ELF/resource audit passes.
+CPU peak79.625C,limit98C,GPU masked,nice10,sequential numerical compiles/max2CPU
+jobs,owned TMPDIR. No GPU execution,model/default change or new precision loss.
+Next complete exact-object GPU numerical/graph/module/ABBA verifier;R509selected,
+MTPpaused,2300PP/37AR and broader P05 stay open.
+[Preparation and resource tradeoffs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-PREPARATION-R531.md).
+
 ## 2026-10-28 — R530 HC fixed surface is correct but slower; native retained
 
 R529 source/client checkpoint committed`841b84fd7`.61scope/stage/frame/refusal

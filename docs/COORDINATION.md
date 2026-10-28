@@ -1,3 +1,12 @@
+## 2026-10-28 — R531 is local source/CPU/ISA preparation only
+
+No .157 stage,model access,remote command,GPU job,FD,lease,waiter or reservation
+is created. The rejected R530 additional post-replay helper is not retried;
+its specific authorization remains pending. Local masked numerical compilation,
+C17/sanitizer checks and static ELF inspection do not grant GPU admission or
+establish an idle remote device. R530 below remains the last actual release,
+including its explicit extra-scan gap. R509 selected,MTP paused,no future grant.
+
 ## 2026-10-28 — R530 released; additional post-replay scan unverified
 
 Run`lie-hc-deferred-surface-20261028-r530`,plan

@@ -128,6 +128,13 @@ The variant stays unselected.26hashes,exact saved-array CPU replay and two
 external scans before replay pass. An additional post-replay SSH scan is
 unverified after two automatic-review rejections;no successful extra check
 is claimed. No model/default change or unchanged model rerun follows.
+The [R531 private feature tile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-PREPARATION-R531.md)
+instead keeps the original full11argument HC ABI and shared arithmetic while
+changing only BM256to128. Local source/CPU/ISA checks preserve all24native and
+25legacy fixed-surface functions;VGPR242to162,LDS24576to18432,no spills.
+Two normal/sanitizer tests verify all output indices and reject bad chain/ABI
+labels. Twice as many CTAs and repeated activation loads are explicit costs.
+GPU numerical and timing gates remain open;no speed or normal-default claim.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

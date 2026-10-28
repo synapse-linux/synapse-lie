@@ -1,7 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Exact shared native HC deferred body; caller binds pointers and m/k/batch.
+#if defined(LIE_QUALIFY_HC_DEFERRED_BM128)
+#if LIE_QUALIFY_HC_DEFERRED_BM128 != 1
+#error "Unsupported private HC tile qualification"
+#endif
+  constexpr int BM = 128, BN = 128, BK = 1, WM = 4, WN = 2, kRowGroup = 8;
+#else
   constexpr int BM = 256, BN = 128, BK = 1, WM = 4, WN = 2, kRowGroup = 8;
+#endif
   constexpr bool kHcMix = true, kSsmConv = false, kAttention = false,
                  kHalfWeights = true, kHcUpChains = true;
   static_assert(WM * WN == 8, "256 threads is 8 waves");
@@ -12,8 +19,13 @@
   constexpr int kWaveTokTiles = kTokTiles / WN;
   // Weight and activation K blocks staged per thread; a unit past the
   // stage's block count is idle.
+#if defined(LIE_QUALIFY_HC_DEFERRED_BM128)
+  static_assert(kHcUpChains && kHalfWeights && kHcMix && BM==128 && BN==128 &&
+                BK==1 && WM==4 && WN==2 && kRowGroup==8);
+#else
   static_assert(!kHcUpChains ||
                 (kHalfWeights && kHcMix && BM == 256 && BN == 128));
+#endif
   constexpr int kBlockThreads = kHcUpChains ? 512 : 256;
   constexpr int kAUnits = BM * BK;
   constexpr int kBUnits = BN * BK;

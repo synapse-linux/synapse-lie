@@ -1991,6 +1991,23 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       review rejects that exact read-only SSH payload twice. Resolve specific
       authorization without bypass;do not claim this extra scan passed.
     [Preparation](validation/qwen-hc-deferred-surface-preparation-2026-10-28.json).
+  - [ ] P05 distinct deferred-HC feature tile128,R531;original full11ABI.
+    - [x] Source/CPU/ISA preparation:BM256to128 only,shared original arithmetic
+      and dynamic shape fields.24native/25legacy device bodies/full metadata,
+      20public host bodies exact;private global macro rejected twice. Actual
+      VGPR242to162,LDS24576to18432,zero spills;CTAs and repeated low-rank loads
+      double. No performance/occupancy claim or normal selector.
+    - [x] Two C17 normal/sanitized CTests:all10485760output indices,distinct
+      low/high chain provenance/four changed-label refusals and88full-ABI/graph
+      refusals per mode. Original source restored exactly without the guards;
+      final CPU refinements leave numerical objects unchanged. Initial Python
+      audit syntax error retained and corrected. No GPU run or model inference.
+    - [ ] Complete full-array/FP64/actual11argument graph/whole loaded-image
+      qualifier,then fresh bounded balanced operator timing and exact CPU replay.
+    - [ ] Useful component followed by shared ordinary-prefill caller/canonical
+      full256K PP2048/TG128/AR guard;native other shapes/phases remain.
+    The separate R530 post-replay export rejection is not bypassed or retried.
+    [Preparation](validation/qwen-hc-deferred-tile128-preparation-2026-10-28.json).
   - [x] Distinct P05 HC up/mix cooperative publication component(R203/R204):
     108exact arrays/576FP64witnesses per window,16actual graph bindings,
     96timed checks and20hashes with CPU replay pass. Identical native bodies;

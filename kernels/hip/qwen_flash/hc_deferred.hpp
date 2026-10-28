@@ -221,6 +221,9 @@ __global__ void HcInjectDeferredNormKernel(const XnT* xn, const float* gate,
   }
 }
 
+#if defined(LIE_QUALIFY_HC_DEFERRED_BM128)
+#error "Private HC tile selection must not alter the native translation unit"
+#endif
 __launch_bounds__(512) __global__ void HcMixDeferredNormKernel(
     const void* __restrict__ w, const __half* __restrict__ x,
     float* __restrict__ y, std::size_t batch, std::size_t m, std::size_t k,
