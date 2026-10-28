@@ -80,6 +80,14 @@ nested trace;two exact full-array reviews pass with145unchanged hashes.
 images pass. Complete-operator duration+1.113/+1.118%,all12pairs slower;
 private option stays OFF,R509 selected and MTP paused. Nine focused CTests
 including three sanitizer executions and final external retirement pass.
+The [R524 private Q2 raw-code transport](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-COMPACT-CODE-STAGE-PREPARATION-R524.md)
+keeps original two-bit bytes in LDS until consumption,without new quantization.
+All42native functions/metadata stay exact. Candidate96to88VGPR,18560to14464LDS,
+zero scratch,unchanged WMMA/barriers;2641to2648static packets. Eight CPU/reader
+CTests including two sanitized executables pass;20,971,520integer comparisons
+and40,960changed-bit refusals per mode. The linked numerical qualifier is ready,
+but actual GPU arrays/FP64/graphs/images and timing are still unverified. R509
+stays selected;this resource reduction is not a speed or occupancy claim.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

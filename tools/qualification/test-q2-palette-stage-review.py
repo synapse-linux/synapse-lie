@@ -15,7 +15,12 @@ scope={'r':original};exec(compile(ast.Module(body=[fn],type_ignores=[]),'<retain
 
 
 class PaletteReview(unittest.TestCase):
+    reader=review
+    schema='synapse-lie.q2-palette-stage.v1'
+    operator='q2-palette-stage'
+    reader_file='review-q2-palette-stage.py'
     def test_complete_scope_retains_original_oracle_and_rejects_wrong_edge_images(self):
+        review=self.reader;original=review.original
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);events,contract=scope['fixture']()
             edge=dict(dependency_binding=True,from_arm=0,to_arm=1,edges=1)
@@ -28,13 +33,13 @@ class PaletteReview(unittest.TestCase):
                 (root/('loaded-'+role+'-storage.hsaco')).write_bytes(code)
                 targets.append(dict(name=role,expected_prefix_bytes=len(code),loaded_storage_bytes=len(code)))
             (root/'loaded-codeobjects.json').write_text(json.dumps(dict(passed=True,memory_objects_observed=2,targets=targets)))
-            stage=original.STAGE|{'review-q2-palette-stage.py'}
+            stage=original.STAGE|{self.reader_file}
             for name in stage:
                 if not(root/name).exists():(root/name).write_bytes(('CPU-only '+name).encode())
             hashes={n:hashlib.sha256((root/n).read_bytes()).hexdigest()for n in stage}
-            plan=dict(schema='synapse-lie.q2-palette-stage.v1',cases=['fixture'],fixture_argv=original.ARGV,
+            plan=dict(schema=self.schema,cases=['fixture'],fixture_argv=original.ARGV,
                 staged_sha256=hashes,staged_sizes={n:(root/n).stat().st_size for n in stage},
-                numerical_contract=dict(images=pins,operator='q2-palette-stage',target='gfx1151',m=2560,
+                numerical_contract=dict(images=pins,operator=self.operator,target='gfx1151',m=2560,
                     logical_k=640,physical_k=768,tile_rows=48,threads=256,graph_grid=[20,657,1],fixture_binary_sha256=hashes['fixture']))
             def write_plan(value):
                 raw=json.dumps(value).encode();(root/'plan.json').write_bytes(raw)

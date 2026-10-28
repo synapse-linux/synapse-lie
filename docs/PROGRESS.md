@@ -1,5 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R524 distinct compact-code Q2 transport prepared
+
+Return to the paid first2K Q2-down body,historically151.127138ms/48calls in
+R508. This is retained attribution,not a fresh timing. A private branch in the
+same canonical body stages disjoint original raw halves rather than expanded
+byte codes;consumers apply the same plane extraction before the untouched
+F32 affine/palette,ordered K16 WMMA,inverse scaling and half output. Source
+code requests/stores halve;there is no new quantization,weight mirror or F16
+conversion. Previous DPP/temporal/palette/BM256/fixed-surface results remain.
+
+Actual selected control full ISA/metadata for42functions stays exact. Candidate
+VGPR96to88,LDS18560to14464,zero scratch/spills;WMMA/barriers12/8unchanged,
+2641to2648static packets,global128-load sites8to6. These are static facts,
+not measured physical traffic,occupancy,bandwidth or latency. No normal selector
+or root build option changes. Full and template-only default tokens stay exact;
+five actual unsupported private configurations refuse compilation.
+
+Eight distinct CTests pass,including two ASan/UBSan/LSan executables. Integer
+proof20,971,520codes/40,960changed-bit refusals per mode,all4096LDSbyte owners,
+all ten stages and logical640/stored768tail. Actual entry recorder checks all
+12arguments/grid/stream,18refusals and enqueue errors. The linked qualifier
+reuses numerical objects with both complete images exact;33full pairs,
+1056FP64,three changed graphs/112refusals/one edge and balanced complete
+uniform/skew timing remain pending actual GPU execution.
+
+Initial local writer assertion1and Python-reader CTest8are retained. Pinning
+the installed NumPy interpreter recovers0without installation. Two source
+comparison exits1are traced to an empty include line and a prototype comma
+space;final checks preserve nonblank lines/internal strings and normalize
+only the known declaration plus explicit entry/operator spellings. Original
+numeric/log/timing/image reader bodies remain AST-exact;no numerical gate is
+relaxed. Maximum local CPU83.875Cunder98C. No .157 stage/job/lease/waiter/
+reservation/future grant. R509selected,MTPpaused,2300PP/37AR open.
+[Preparation and precise remaining gates](development/validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
+
 ## 2026-10-28 — R523 negative output experiment closes with preserved review failure
 
 Both actual GPU gathers and both separate traces exit0. The frozen reviewer,

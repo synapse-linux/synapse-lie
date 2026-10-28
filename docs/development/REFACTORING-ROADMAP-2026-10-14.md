@@ -611,6 +611,25 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     R420 remains selected; no model/AR/MTP change or new throughput claim.
     [Preparation and cost](validation/qwen-q2-code-reuse-preparation-2026-10-27.json).
     [Full negative result](validation/qwen-q2-code-reuse-component-2026-10-27.json).
+  - [ ] P03 compact raw-code LDS transport,R524;model admission stays open.
+    - [x] Source/CPU/static preparation:same canonical Q2 body,original raw
+      halves staged before unchanged barrier;integer planes extracted at
+      consumption. No new quantization,affine/K16/scale/output change or
+      normal selector. All42native functions/full metadata and default tokens
+      exact;candidateVGPR96to88,LDS18560to14464,zero scratch,WMMA/barriers
+      unchanged,packets2641to2648. No measured speed/bandwidth/occupancy claim.
+    - [x] Eight distinct CPU/reader CTests,two sanitizer executables,
+      20,971,520code comparisons/40,960changed-bit refusals per mode;actual
+      twelve-argument entry and18binding refusals. Seven numerical source
+      guards and five qualifier/oracle controls pass. Both linked images
+      exact to retained numerical objects;original reader bodies reused.
+      Initial interpreter and source-whitespace comparison failures retained.
+    - [ ] Fresh bounded actual GPU qualification:33full arrays/1056FP64,
+      three changed graphs/twelve args/one edge,112refusals,complete loaded
+      images,balanced uniform/skew timings and saved-array CPU replay with
+      hashes/retirement. Then shared ordinary-prefill integration and canonical
+      PP2048/TG128/AR guards only if useful;R509/MTP state stays unchanged.
+    [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,
     42intact parentGPUbodies and unchanged96VGPR/18560LDS/0private. Both windows

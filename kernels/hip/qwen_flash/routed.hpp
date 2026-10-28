@@ -13,6 +13,16 @@
 #if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
 #include "q2_palette_stage.hpp"
 #endif
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+#error "Compact-code transport is private qualification only"
+#endif
+#if (defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC)
+#error "Do not combine private numerical axes"
+#endif
+#endif
 namespace lie::qwen_hip::routed {
 enum class WeightType:std::uint32_t {kQ5_1=LIE_GGUF_Q5_1,kQ8_0=LIE_GGUF_Q8_0,kQ2_K=LIE_GGUF_Q2_K,kQ4_K=LIE_GGUF_Q4_K,kQ5_K=LIE_GGUF_Q5_K,kIQ2_XXS=LIE_GGUF_IQ2_XXS};
 using scalar::kThreads;
@@ -1941,6 +1951,12 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
                 !kPairedCodeLoad && !kLiveActStores && !kWmmaBanks &&
                 !kTemporalCodeReuse, "One private parameter-surface axis only");
 #endif
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+  static_assert(BM == 128 && BN == 48 && BK == 2 && kQ2 && kScaled &&
+                !kPair && !kPacked && !kWmmaBanks && !kPairedCodeLoad &&
+                !kLiveActStores && !kTemporalCodeReuse,
+                "One private compact-code stage axis only");
+#endif
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
@@ -1955,7 +1971,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   // lane) covers all bank groups; the activation plane is
   // [kb][16-element quarter][token][16 B] so a fragment read is 256
   // contiguous bytes; the epilogue reuses it all.
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+  constexpr int kCodeBytes = BM * 2 * 16;
+#else
   constexpr int kCodeBytes = BM * kChunks * 16;
+#endif
   constexpr int kHighBytes = (kQ5 || kQ5K) ? BK * BM * 4 : 0;
   constexpr int kScaleBytes = (kQ2 ? 4 : 1) * BK * BM * 4;
   // One slot of padding per activation quarter plane: the eight chunks of
@@ -2082,8 +2102,12 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   }
 
   const auto swizzle = [](int row, int c) {
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+    return int(::lie_q2_compact_code_slot(unsigned(row), unsigned(c)));
+#else
     return (row * kChunks) +
            (c ^ (kChunks == 4 ? ((row >> 1) & 3) : ((row >> 2) & 1)));
+#endif
   };
 
   const auto fetch_stage = [&](int kb0) {
@@ -2115,6 +2139,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           const int sb32 = kb0 + 2 * pair + f_c;
           const auto* blk = f_ptr[u] + ((sb32 / 8) * 84);
           const auto* codes = blk + 16 + ((sb32 % 8) / 4) * 32;
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+          // Adjacent producers own disjoint raw halves. Publish before the
+          // original barrier;no inter-lane register exchange or new buffer.
+          __builtin_memcpy(&q2_codes[pair][u], codes + 16 * f_c, 16);
+#else
           if constexpr (kTemporalCodeReuse) {
             if ((kb0 & 3) == 0) {
               __builtin_memcpy(&q2_raw_cache[u][0], codes, 16);
@@ -2144,9 +2173,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
             __builtin_memcpy(&q2_codes[pair][u], codes, 16);
             __builtin_memcpy(&q2_codes_hi[pair][u], codes + 16, 16);
           }
+#endif
           __builtin_memcpy(&q2_dm[pair][u], blk + 80, 4);
           q2_high[pair][u] = blk[2 * (sb32 % 8)] |
                       (std::uint32_t(blk[2 * (sb32 % 8) + 1]) << 8U);
+#if !(defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC)
           const unsigned shift = 2U * unsigned(sb32 % 4);
           const auto unpack = [shift](uint4 v) {
             return make_uint4(
@@ -2155,6 +2186,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           };
           q2_codes[pair][u] = unpack(q2_codes[pair][u]);
           q2_codes_hi[pair][u] = unpack(q2_codes_hi[pair][u]);
+#endif
         }
       } else if constexpr (kQ8) {
         // block_q8_0 is 34 bytes, so the code loads are 2-byte aligned.
@@ -2287,9 +2319,13 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
       } else if constexpr (kQ2) {
 #pragma unroll
         for (int pair = 0; pair < kStagePairs; ++pair) {
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+          s_codes[swizzle(row, f_c)] = q2_codes[pair][u];
+#else
           const int column = 2 * pair + f_c;
           s_codes[swizzle(row, 2 * column)] = q2_codes[pair][u];
           s_codes[swizzle(row, 2 * column + 1)] = q2_codes_hi[pair][u];
+#endif
         }
       } else if constexpr (kSigned) {
         s_codes[swizzle(row, 2 * f_c)] = f_codes[u];
@@ -2387,7 +2423,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 
   const __half2 magic = __floats2half2_rn(kSigned ? -1152.0F : -1024.0F,
                                           kSigned ? -1152.0F : -1024.0F);
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+  const auto compute_stage = [&](int stage_kb) {
+#else
   const auto compute_stage = [&]() {
+#endif
     uint4 raw[kWaveRowTiles][BK];
     if constexpr (!kSigned && !kQ2) {
 #pragma unroll
@@ -2426,13 +2466,22 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           // Q8_0: the block's 32 signed bytes are chunks 2 kb and 2 kb + 1;
           // flipping the sign bit carries q + 128, which the 1152 magic
           // takes back out.
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+          const uint4 c0 = s_codes[swizzle(row, 0)];
+          const uint4 c1 = s_codes[swizzle(row, 1)];
+#else
           const uint4 c0 = s_codes[swizzle(row, 2 * kb)];
           const uint4 c1 = s_codes[swizzle(row, (2 * kb) + 1)];
+#endif
           const std::uint32_t words[8] = {c0.x, c0.y, c0.z, c0.w,
                                           c1.x, c1.y, c1.z, c1.w};
 #pragma unroll
           for (int i = 0; i < 8; ++i) {
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+            nib[i] = ::lie_q2_compact_code_word(words[i],unsigned(stage_kb),unsigned(kb));
+#else
             nib[i] = (kSigned && !kIQ2) ? words[i] ^ 0x80808080U : words[i];
+#endif
           }
         } else if constexpr (kQ5) {
           // Q5_1: K block kb's 16 bytes are chunk kb; elements 0-15 take
@@ -2586,7 +2635,11 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     if (kb0 + BK < num_kb) {
       fetch_stage(kb0 + BK);
     }
+#if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
+    compute_stage(kb0);
+#else
     compute_stage();
+#endif
     __syncthreads();
   }
 

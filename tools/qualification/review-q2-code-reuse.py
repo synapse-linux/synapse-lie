@@ -172,8 +172,9 @@ def archive_check(root):
 def check(root,expected_sha,*,schema=SCHEMA,operator="q2-code-reuse",image_hashes=None):
     palette=schema=="synapse-lie.q2-palette-stage.v1"
     fixed=schema=="synapse-lie.q2-fixed-surface.v1"
-    assert (schema,operator)in((SCHEMA,"q2-code-reuse"),("synapse-lie.q2-palette-stage.v1","q2-palette-stage"),("synapse-lie.q2-fixed-surface.v1","q2-fixed-surface"))
-    stage=STAGE|({"review-q2-palette-stage.py"}if palette else {"review-q2-fixed-surface.py"}if fixed else set())
+    compact=schema=="synapse-lie.q2-compact-code-stage.v1"
+    assert (schema,operator)in((SCHEMA,"q2-code-reuse"),("synapse-lie.q2-palette-stage.v1","q2-palette-stage"),("synapse-lie.q2-fixed-surface.v1","q2-fixed-surface"),("synapse-lie.q2-compact-code-stage.v1","q2-compact-code-stage"))
+    stage=STAGE|({"review-q2-compact-code-stage.py"}if compact else {"review-q2-palette-stage.py"}if palette else {"review-q2-fixed-surface.py"}if fixed else set())
     root=Path(root);assert re.fullmatch('[0-9a-f]{64}',expected_sha)
     plan=io.json_file(root,'plan.json');assert io.digest(root/'plan.json')==expected_sha
     assert plan['schema']==schema and plan['cases']==['fixture']and plan['fixture_argv']==ARGV
@@ -189,7 +190,7 @@ def check(root,expected_sha,*,schema=SCHEMA,operator="q2-code-reuse",image_hashe
     io.exact_record(io.json_file(root,'fixture-exit.json'),dict(actual_exit_code=0,timed_out=False,argv=ARGV))
     assert io.plain(root,'fixture.stderr.log',1024**2,minimum=0).read_bytes()==b''
     events=[io.decode(r)for r in io.plain(root,'fixture.stdout.jsonl',1024**2).read_bytes().splitlines()]
-    if palette or fixed:
+    if palette or fixed or compact:
         assert len(events)==58
         edges=[x for x in events if 'dependency_binding'in x]
         assert len(edges)==1
@@ -201,7 +202,7 @@ def check(root,expected_sha,*,schema=SCHEMA,operator="q2-code-reuse",image_hashe
       actual_GPU_launch_proven=True,full_loaded_storage_exact=True,exact_bits=True,
       model_inference=False,quality_assessed=False,production_default_changed=False,
       model_performance_assessed=False,performance_assessed=False,operator_performance_assessed=True)
-    if palette or fixed:result['graph_dependency_edges']=1
+    if palette or fixed or compact:result['graph_dependency_edges']=1
     return result
 
 if __name__=='__main__':
