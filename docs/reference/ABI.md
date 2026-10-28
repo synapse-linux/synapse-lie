@@ -1,5 +1,15 @@
 # Experimental transitional execution ABI 6
 
+## Private clock-free HC issue-boundary control — October 28, 2026
+
+R500 retains the original112byte/16argument HC MoE contract, actual256thread
+launch, shared C17 borrowed-span validator and exact INJECT/NEXT alias. No
+marker pointer, diagnostic buffer or hidden argument is added. Existing entry
+and actual graph validator are reused by symbol aliases;normal/sanitizer CPU
+recorders pass every original value/refusal. All11private-parent functions
+and metadata remain exact. Actual GPU numerical/graph/image/timing gates are
+pending; no public ABI, model caller, default, session/KV or reactive change.
+
 ## Private HC MoE issued-work diagnostic — October 28, 2026
 
 R498 adds six private timestamps to the selected register-even producer through

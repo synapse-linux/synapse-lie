@@ -70,6 +70,10 @@ model costs. Marked operator1.794242to1.717646ms(-4.269%)is an instrument
 observation. Test a clock-free compiler-boundary control before attributing
 that difference or promoting any path.34hashes/external retirement pass;
 normal R482 and selected model PP/TG remain unchanged.
+The [R500 clock-free control](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-PREPARATION-R500.md)
+now builds with distinct ISA, original16argument ABI, no timer/stamp work and
+all11parent functions exact.12CPU/sanitizer tests pass; actual GPU numerical
+and operator timing qualification remain pending. It is not selected.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

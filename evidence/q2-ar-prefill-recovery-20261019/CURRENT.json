@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R499-HC-MoE-qualified-stage-intervals",
+  "latest_completed_block": "R500-HC-MoE-clock-free-control-preparation",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
     "label": "lie-hc-moe-stages-20261028-r499",
@@ -20,7 +20,7 @@
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Use a matched clock-free compiler-boundary control to test the marked-kernel timing observation without timestamps/stores. Keep source attribution focused on expert preparation, the largest wave interval. Do not infer model gain or resource cause before qualification.",
+  "next": "Freeze and execute one full matched HC MoE issue-fence component against R499 release. Retain all original outputs,actual16argument bindings and whole images;only a favorable qualified operator proceeds to canonical shared model qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Use a matched clock-free compiler-boundary control to test the marked-kernel timing observation without timestamps/stores. Keep source attribution focused on expert preparation, the largest wave interval. Do not infer model gain or resource cause before qualification.",
+  "next_action": "Freeze and execute one full matched HC MoE issue-fence component against R499 release. Retain all original outputs,actual16argument bindings and whole images;only a favorable qualified operator proceeds to canonical shared model qualification.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R499 GPU numerics,clock/perturbation and exact replay/closure pass. NormalR482 unchanged. Next isolate clock-free compiler-boundary effect before another numerical mechanism.",
+  "current_work": "R499 intervals/closure complete. R500clock-free compiler-boundary control builds,has distinct ISA and12CPU/sanitizer tests pass;GPU numerics/operator timing remain pending.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3804,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R499",
-    "receipt": "docs/development/validation/qwen-hc-moe-stages-component-2026-10-28.json"
+    "block": "R500",
+    "receipt": "docs/development/validation/qwen-hc-moe-issue-fence-preparation-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4988,8 +4988,10 @@
     "preparation_commit": "2cca82548"
   },
   "previous_goal_turn_classification": {
-    "classification": "no progress",
-    "reason": "User performance status only; no authoritative implementation or evidence change."
+    "classification": "progress",
+    "block": "R498",
+    "commit": "69142e44e",
+    "receipt": "docs/development/validation/qwen-hc-moe-stages-preparation-2026-10-28.json"
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -14006,5 +14008,16 @@
     "artifact_hashes": 34,
     "normal_R482_unchanged": true,
     "new_model_PP_TG": false
+  },
+  "r500_hc_moe_issue_fence_preparation": {
+    "receipt": "docs/development/validation/qwen-hc-moe-issue-fence-preparation-2026-10-28.json",
+    "receipt_sha256": "f8e50dda5ca276cb074ea7fdd8ff04e7e4815e15166312752b837849bfd2d3c4",
+    "CPU_tests": 12,
+    "all11_parent_functions_exact": true,
+    "normal_R482_unchanged": true,
+    "candidate_body_distinct": true,
+    "GPU_used": false,
+    "launch_verified": false,
+    "operator_timing_pending": true
   }
 }

@@ -1,4 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R500 clock-free HC control prepared
+
+To test the R499 instrumentation observation, retain only compiler issue/
+memory boundaries at the six mark positions. No timer, stamp buffer/store,
+new hardware fence/barrier, dtype/quantization or numerical-source change.
+The existing original112byte/16argument entry and graph validator are reused
+with explicit symbol aliases;all11private-parent functions/full metadata match
+selected R482. Normal production sources/defaults and executable hashes remain
+unchanged;the earlier whole23function identity proof is R498.
+
+Private candidate static packets2945to2947,VGPR91/SGPR38to36/LDS20992,
+zero scratch/spills,four original CTA barriers,actual256threads/wave32.
+Distinct machine code supplies a testable control,not a speed prediction.
+Twelve focused CPU/sanitizer tests pass,including actual entry/graph values,
+refusals and old/new reader controls with every slow sample retained. Full
+96array/FP64/in-place/changed-input fixture links the audited12function image.
+Build/preflight GPU-masked,nice10,max2jobs,CPU98C. No GPU qualification yet.
+
+Next freeze one matched complete component against verified R499 release;
+require numerical/argument/image/timing/replay/closure gates before considering
+model integration. Normal R482/MTP pause/2300PP/37AR objective remain.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-PREPARATION-R500.md).
+
 ## 2026-10-28 — R499 HC wave intervals qualify; normal model unchanged
 
 Frozen synthetic run, fixture, independent review, keeper and exact full-array
