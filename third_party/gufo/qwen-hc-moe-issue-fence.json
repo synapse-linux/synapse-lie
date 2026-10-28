@@ -126,5 +126,18 @@
     "GPU_qualified": false,
     "normal_promoted": false,
     "root_CMake_activation": false
+  },
+  "full_context_matched_result": {
+    "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-2026-10-28.json",
+    "sha256": "c0be6539b658dfbb6dbfb5ff681a15eaf3aaee631875d199fbe734f417021976",
+    "PP_delta_percent": 0.13077314059293244,
+    "paired_PP_delta_percent": [
+      -0.09059120164334189,
+      0.3528042563830436
+    ],
+    "PP_positive_cell_means": 122,
+    "contexts": 128,
+    "normal_promoted": false,
+    "normal_delivery_qualification_pending": true
   }
 }

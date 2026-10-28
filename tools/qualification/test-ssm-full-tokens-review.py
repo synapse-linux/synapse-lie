@@ -96,7 +96,8 @@ class FullTokensReview(unittest.TestCase):
             root = Path(directory)
             _, symbols = logs()
             p = dict(schema=review.SCHEMA, cases=['fixture'], comparison_id=1,
-                     performance_assessed=True, array_encoding='interleaved-16k-v1',
+                     performance_assessed=False, operator_performance_planned=True,
+                     array_encoding='interleaved-16k-v1',
                      function_symbols=symbols)
             raw = json.dumps(p).encode()
             (root / 'plan.json').write_bytes(raw)
@@ -113,6 +114,15 @@ class FullTokensReview(unittest.TestCase):
 
             with patch.object(arrays, 'log_check', side_effect=inspect), self.assertRaises(ReachedArrayPhase):
                 arrays.check(root, hashlib.sha256(raw).hexdigest())
+            for field, value in [('performance_assessed', True),
+                                 ('performance_assessed', 0),
+                                 ('operator_performance_planned', False),
+                                 ('operator_performance_planned', 1)]:
+                wrong = dict(p, **{field: value})
+                raw = json.dumps(wrong).encode()
+                (root / 'plan.json').write_bytes(raw)
+                with self.subTest(field=field, value=value), self.assertRaises(AssertionError):
+                    arrays.check(root, hashlib.sha256(raw).hexdigest())
             for bad in [0, 2, True, 1.0]:
                 wrong = dict(p, comparison_id=bad)
                 raw = json.dumps(wrong).encode()
@@ -125,7 +135,8 @@ class FullTokensReview(unittest.TestCase):
             root = Path(directory)
             p, _, witnesses, write = storage_fixture.fixture(root)
             _, symbols = logs()
-            p.update(schema=review.SCHEMA, comparison_id=1, function_symbols=symbols)
+            p.update(schema=review.SCHEMA, comparison_id=1, function_symbols=symbols,
+                     performance_assessed=False, operator_performance_planned=True)
             raw = json.dumps(p).encode()
             (root / 'plan.json').write_bytes(raw)
             want = hashlib.sha256(raw).hexdigest()

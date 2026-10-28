@@ -59,5 +59,17 @@
     "complete_linked_image_exact": true,
     "actual_GPU_qualification": false,
     "performance_measured": false
+  },
+  "component_result": {
+    "receipt": "docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json",
+    "sha256": "ef833b467453ae7398e91461b4064184666c28f2e3e8385b70fb23a51642ee1a",
+    "original_frozen_review_exit": 1,
+    "independent_CPU_review_exit": 0,
+    "numerics_assessed": true,
+    "latency_delta_percent": 4.833713641059334,
+    "improving_pairs": 0,
+    "default_enabled": false,
+    "model_benchmark_required": false,
+    "reason": "Slower complete operator in all six pairs; preserve original metadata-review failure and independent read-only CPU analysis"
   }
 }

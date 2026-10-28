@@ -3202,7 +3202,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Monitor exact R508 driver85601 to terminal; collect/hash/replay/whole-image/external checks and publish all128cells. R509 normal delivery and R512 synthetic SSM method are prepared; no new GPU window until R508 closure and fresh admission.",
+  "next_action": "No GPU job active. Qualify the prepared R509 normal HC delivery against the latest R512 release; inspect current C17 indexer caller/shape and old variants using the R508 long-context stage table. SSM full-token remains OFF at+4.8337% operator latency. MTP paused; broader2300PP/37AR targets remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6349,7 +6349,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R512 synthetic SSM method:51 scope controls/16 fresh-state controls;18 ownership helpers exact to R508; predecessor pending",
+  "last_completed_block": "R508 all128cells+exact replay/loaded images/external checks; R512 negative operator result from independent CPU reanalysis, original metadata-review failure preserved",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14158,7 +14158,11 @@
       },
       "supervisor_pid": 134963,
       "supervisor_start_ticks": 56231638
-    }
+    },
+    "window_complete": true,
+    "actual_driver_exit": 0,
+    "closed_verified": true,
+    "current_GPU_job_active": false
   },
   "active_gpu_window": {
     "label": "lie-hc-moe-matched-model256k-20261028-r508",
@@ -14225,7 +14229,42 @@
     "method_draft_sha256": "584a6fc02b73c17870e8d70053ddd736d872bbfb31a8156960c647cc6e5b76c1",
     "CPU_scope_refusals": 51,
     "CPU_fresh_state_refusals": 16,
-    "GPU_admitted": false,
-    "predecessor_R508_pending": true
+    "GPU_admitted": true,
+    "predecessor_R508_pending": false,
+    "scope_closed": true,
+    "original_frozen_review_exit": 1
+  },
+  "r508_hc_moe_matched_model256k_result": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-2026-10-28.json",
+    "sha256": "c0be6539b658dfbb6dbfb5ff681a15eaf3aaee631875d199fbe734f417021976",
+    "cells": 128,
+    "full_output_vectors": 768,
+    "artifact_hashes": 148,
+    "PP_delta_percent": 0.13077314059293244,
+    "paired_PP_delta_percent": [
+      -0.09059120164334189,
+      0.3528042563830436
+    ],
+    "normal_promoted": false,
+    "normal_delivery_pending": true,
+    "strong_sha256": "fac733a3783aa29e089ed3ed1ce3d637df5a854752c45a6c24a0df24172003af",
+    "release_sha256": "6a09d1795c6f0201c64c0dc7cb96273389158d7e3b219d56f5f3ab15437d9511"
+  },
+  "r512_SSM_component_result": {
+    "receipt": "docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json",
+    "sha256": "ef833b467453ae7398e91461b4064184666c28f2e3e8385b70fb23a51642ee1a",
+    "original_window_exit": 1,
+    "original_fixture_exit": 0,
+    "original_frozen_review_exit": 1,
+    "read_only_CPU_analysis_exit": 0,
+    "numerics_assessed": true,
+    "latency_delta_percent": 4.833713641059334,
+    "improving_pairs": 0,
+    "default_enabled": false,
+    "external_passed": true,
+    "strong_sha256": "5ee68917f08f1c1038390afc7492becb2850d0c434593fe49ef58114aa0587d8",
+    "release_sha256": "dcfa1134ec54f955dfbd099b02caa4022544f090b534a7d808c66a3998e1c1f0",
+    "current_GPU_job_active": false
   }
 }

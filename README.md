@@ -2586,3 +2586,12 @@ private2048 cases and six native-only tail controls are distinguished; all25
 invalid bindings will be checked on poisoned output buffers before timing.
 No GPU numeric/timing qualification or normal selection is claimed. Receipt:
 `docs/development/validation/qwen-ssm-full-token-qualifier-2026-10-28.json`.
+
+
+R508 full256K is closed and verified:PP+0.130773% mean, paired signs oppose;
+retain for normal HC delivery, keep R482 selected. Indexer reaches13.19% of the
+last256K chunk. R512 SSM is a verified negative under independent CPU analysis:
++4.833714% latency/0of6 favorable, OFF; original metadata-review1 retained.
+Normal HC delivery and long-context indexer analysis remain. Results:
+`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-DECISION.md`;
+`docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json`.

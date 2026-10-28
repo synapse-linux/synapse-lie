@@ -4950,3 +4950,13 @@ private2048 cases and six native-only tail controls are distinguished; all25
 invalid bindings will be checked on poisoned output buffers before timing.
 No GPU numeric/timing qualification or normal selection is claimed. Receipt:
 `docs/development/validation/qwen-ssm-full-token-qualifier-2026-10-28.json`.
+
+SSM full-token qualification manifests now distinguish planned operator timing
+(operator_performance_planned=true) from a pre-run outcome flag
+(performance_assessed=false). Legacy numerical schemas retain their original
+contract. R512 froze the new flags but used the inherited old assertion; its
+review/window1 remains retained. A separate read-only CPU analysis uses the
+corrected metadata contract with every numerical helper and nonmetadata checker
+statement unchanged. This fixes qualification metadata only, with no executor,
+model, numerical ABI, precision or normal selection change. Receipt:
+`docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json`.

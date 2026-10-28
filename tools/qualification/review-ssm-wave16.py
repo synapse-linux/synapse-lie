@@ -198,7 +198,13 @@ def check(root,expected_sha):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
  p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1','synapse-lie.ssm-feature-reuse-component.v1','synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2','synapse-lie.ssm-row-serial-component.v1','synapse-lie.ssm-token-reuse-component.v1','synapse-lie.ssm-register-a-component.v1','synapse-lie.ssm-wave-partition-component.v1','synapse-lie.ssm-compact-q8-component.v1','synapse-lie.ssm-register-b-component.v1','synapse-lie.ssm-b-striped-component.v1','synapse-lie.ssm-small-tile-component.v1','synapse-lie.ssm-scale-register-component.v1','synapse-lie.ssm-full-tokens-component.v1') and p['cases']==['fixture']
  stage=p['schema'] in ('synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2')
- assert p['performance_assessed'] is (not stage)
+ if p['schema']=='synapse-lie.ssm-full-tokens-component.v1':
+  # This schema separates the planned operator measurement from the outcome.
+  # The outcome remains false in the frozen pre-run manifest. Actual arrays,
+  # complete graph bindings and all timing records are still checked below.
+  assert p['performance_assessed'] is False and p['operator_performance_planned'] is True
+ else:
+  assert p['performance_assessed'] is (not stage)
  group4=p['schema']=='synapse-lie.ssm-group4-component.v1'
  assert p['array_encoding']=='interleaved-16k-v1'
  logs=[json.loads(s)for s in(root/'fixture.jsonl').read_text().splitlines()]

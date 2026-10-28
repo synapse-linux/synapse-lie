@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R508 full256K closed; R512 SSM negative retained
+
+R508 passes all128 cells/768 full output vectors,148 hashes, exact CPU replay,
+16 whole HC images and two external retirement scans. Same-binary full-curve
+PP+0.130773%, paired -0.090591%/+0.352804%; AR guard -0.057065%. Candidate
+PP1377.010 at128K/1278.402 at256K; no800 PP collapse in this protocol. Retain the
+small HC benefit for normal delivery; R482 remains selected and targets stay open.
+Same-trace last-chunk indexer share grows0.80% at8K to13.19% at256K with96 calls.
+[Decision and full tables](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-DECISION.md).
+
+R512 fixture0/original frozen reviewer+window1 are preserved. The reviewer
+mismatched planned-versus-assessed metadata. New read-only CPU analysis changes
+only that schema contract, passes29 hashes/22 complete arrays/44 FP64 witnesses,
+and preserves every original artifact. Nine focused CPU tests pass. Full SSM
+operator4.861382 to5.096368ms(+4.833714%),0/6 favorable:OFF, no model rerun.
+Both retirement scans pass; no GPU job remains. No model/format/default change.
+[Negative result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-FULL-TOKEN-R512-RESULT.md).
+
+
 ## 2026-10-28 — R512 SSM component method ready, R508 predecessor pending
 
 One synthetic SSM comparison is CPU-method verified:51 scope/archive/child-exit
