@@ -224,6 +224,9 @@ __global__ void HcInjectDeferredNormKernel(const XnT* xn, const float* gate,
 #if defined(LIE_QUALIFY_HC_DEFERRED_BM128)
 #error "Private HC tile selection must not alter the native translation unit"
 #endif
+#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
+#error "Private HC local chains must not alter the native translation unit"
+#endif
 #if defined(LIE_QUALIFY_HC_REGISTER_EPILOGUE)
 #error "Private HC register epilogue must not alter the native translation unit"
 #endif

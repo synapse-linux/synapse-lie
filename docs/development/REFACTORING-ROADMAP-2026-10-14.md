@@ -2095,6 +2095,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       PP2048/TG128/AR gates. R509 unchanged,MTPpaused,broader P05 remains open.
       [Complete result](validation/qwen-hc-register-chain-component-2026-10-28.json).
     [Preparation](validation/qwen-hc-register-epilogue-preparation-2026-10-28.json).
+  - [ ] P05 distinct same-wave K16-chain ownership,R543;no default admission.
+    - [x] Private BM128/BN64/256thread local and matching512thread split-wave
+      control built;native BM256/BN128 and old R531BM128/BN128 stay exact.
+      Four normal/ASan/UBSan/LSan CTests,15,728,640integer output owners,12bad
+      chain maps,138ABI/geometry refusals and three global-flag refusals pass.
+      All24native full functions/metadata and20host bodies remain exact.
+      Initial88/76scratch-byte designs retained;final181VGPR/18KiBLDS/zero
+      scratch/spills. More A+Brequests versus native are charged,not hidden.
+    - [ ] Exact-object full selected producer/injection/down/mix qualifier for
+      all three arms,actual aliases/full arrays/FP64/graphs/loaded images and
+      rejecting replay;then bounded balanced complete GPU timing against both
+      controls. Static resource changes alone do not admit a faster variant.
+    - [ ] Only a useful qualified result proceeds through the shared model
+      selector and full PP2048/TG128 context/AR gates. R509/R520 and MTPpause
+      unchanged;broader P05/2300PP/37AR stay open.
+    [Preparation](validation/qwen-hc-local-chains-preparation-2026-10-28.json).
   - [x] Distinct P05 HC up/mix cooperative publication component(R203/R204):
     108exact arrays/576FP64witnesses per window,16actual graph bindings,
     96timed checks and20hashes with CPU replay pass. Identical native bodies;

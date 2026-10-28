@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R543 local HC-chain preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAINS-PREPARATION-R543.md)
+keeps the two original K16 sums within one wave on a private BM128/BN64 tile.
+Final181VGPR/18KiBLDS/zero spills,full11ABI and four CPU/sanitizer tests pass;
+all24native bodies/metadata,20host entries and the old tile function stay exact.
+Initial spilling designs are retained. More operand requests versus native are
+charged;GPU numerics and complete three-arm timing remain unverified. R509/R520
+and MTP pause stay unchanged;there is no new speed/default claim.
+
 The [R542 complete HC-chain comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-R542.md)
 closes the R540/R541 GPU gates below:272 full array pairs,3128 FP64 summaries,
 actual graphs/images,28 hashes,identical CPU replay and external retirement

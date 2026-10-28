@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R543 local HC K16 chains, source/CPU/ISA ready
+
+Existing P05 proceeds from the actual46call/40.796161ms deferred mixer in the
+retained first2K attribution,not the separate normalized-Q8 route or all HCtime.
+The new private variant co-locates the original independent K16 chains in one
+wave,keeps their ten-update orders and rounded final sum,and preserves native
+cooperative gate/mix/norm publication. Full11ABI and all shared span checks stay.
+
+Initial BM128/BN128 uses256VGPR/88scratch/57spills;shorter operand lifetimes alone
+leave76scratch/54spills. Both objects/source/ISA are retained,without GPU/timing
+claims. Final BM128/BN64 reduces accumulator state and compiles181VGPR/18KiBLDS/
+zero scratch/spills. A matched BM128/BN64 split-wave control is built separately
+inside the same object:114VGPR/512threads versus local181VGPR/256threads. The
+current BM256/BN128 control and the old R531BM128/BN128 function stay exact.
+
+Four CTests normal/ASan/UBSan/LSan pass outside sandbox:15,728,640integer output
+owners,12bad chain maps,138actual ABI/geometry refusals and retained strict-span
+checks. Three global private flags correctly compile-exit1. All24native full
+GPU functions/metadata and20public host bodies remain exact;source native body
+restores byte-exact by removing only private branches. Local GPU masked,nice10,
+max2jobs,peak CPU80.5C/limit98C. Selected R509 bench/server/captured hashes match.
+
+No GPU/model/remote execution or performance/default/precision/MTP change. The
+retile doubles total source-requested A+B bytes versus native,despite halving
+gate-LDS source requests;neither physical traffic nor speed is inferred. Next
+is exact-object full producer/injection/down/mix qualification of all three
+arms,including real aliases,arrays/FP64/graphs/loaded images,then balanced
+complete timing. R542 remains latest release;broader P05/2300PP/37AR stay open.
+[Stage costs,all static resources and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAINS-PREPARATION-R543.md).
+
 ## 2026-10-28 — R542 complete HC chain closes negative
 
 The actual original producer/injection/down/mix chain and frozen reviewer pass:

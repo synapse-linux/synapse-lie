@@ -1,3 +1,15 @@
+## 2026-10-28 — R543 source and CPU checks only
+
+Private HC local-chain source compilation,full function/ABI/ISA audit and four
+normal/ASan/UBSan/LSan tests only. All GPU visibility masked locally;CPU80.5Cpeak
+under98C,nice10,max2jobs. No .157 command,stage,model read,GPU job,FD,lease,waiter,
+reservation or future grant. Initial spills retained;final private tile has no
+scratch/spills,but GPU numerics/timing remain unverified. R509 unchanged,MTPpause
+retained. R542 is latest actual release;no fresh remote availability claim.
+Any later GPU scope still needs exact frozen inputs,fresh live boot/registry/
+KFD/model-stat/RAM/disk/CPU gates and automatic owned closure/release/external
+verification. Leases=[]/owner-waived-five-fds;no waived-lock operation claimed.
+
 ## 2026-10-28 — R542 FINE, complete HC chain released
 
 Run `lie-hc-register-chain-20261028-r542`,frozen plan

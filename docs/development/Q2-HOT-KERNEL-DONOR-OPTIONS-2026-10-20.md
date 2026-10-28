@@ -2129,3 +2129,16 @@ The fewer static barriers do not establish a useful variant;no internal profile
 isolates a dynamic resource cause. Keep private OFF/R509 selected;no unchanged
 retry or model/default caller. Broader P05 and other families stay open,MTPpaused.
 [Complete result and samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-R542.md).
+
+R543 prepares a distinct same-wave K16-chain instance within P05,using native
+cooperative writeback rather than R540's register epilogue. Original separate
+low/high WMMA orders and rounded final sum stay. Initial BM128/BN128 designs
+spill88then76scratch bytes;all source/objects/ISA are retained. Final matched
+BM128/BN64 split/local arms compile114/181VGPR,512/256threads,18KiBLDS,no spills.
+All24native full functions/metadata,20host entries and old R531tile remain exact;
+four normal/sanitizer checks and three expected global-flag refusals pass.
+Final retile doubles source-requested A+Bbytes versus native and halves gate-LDS
+requests in local;these budgets are not measured traffic or a speedup. Complete
+three-arm producer/injection/down/mix GPU arrays/FP64/graphs/images/timing remain
+open. R509/R520 unchanged,MTPpaused,no new model/default or family closure.
+[Resources and exact next gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAINS-PREPARATION-R543.md).

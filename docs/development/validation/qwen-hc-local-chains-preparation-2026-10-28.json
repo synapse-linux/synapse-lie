@@ -1,0 +1,324 @@
+{
+  "schema": "synapse-lie.hc-local-chains-preparation.v1",
+  "passed": true,
+  "status": "PRIVATE_SOURCE_CPU_ISA_READY_GPU_UNVERIFIED",
+  "parent_commit": "0aab83d1c23614a0e53ec23dc96afceda5ccfef4",
+  "existing_roadmap_item": "P05",
+  "hypothesis": {
+    "schema": "synapse-lie.hc-local-chains-intake.v1",
+    "parent_commit": "0aab83d1c23614a0e53ec23dc96afceda5ccfef4",
+    "existing_item": "P05 HC projection/writeback",
+    "axis": "Workgroup geometry:co-locate original separate K16 low/high accumulators within one wave;preserve rounded low+high and writer mapping",
+    "stage_source": "docs/development/validation/qwen-first2k-priority-check-2026-10-28.json",
+    "stage_source_sha256": "81ec28f3c1f4dcfe52b031f33ebee4cbbcd744773669f881f11a766899ee9963",
+    "phase": "prefill_chunk",
+    "physical_tokens": 2048,
+    "chunk": 2048,
+    "profile_role": "Retained R508 candidate numerical path bound to selected R509;no new profile or throughput claim",
+    "total_kernel_ms": 1222.283691,
+    "unclassified_dispatches": 0,
+    "family_HC_ms": 305.265933,
+    "target_selected_deferred_mixer_ms": 40.796161,
+    "target_selected_deferred_mixer_calls": 46,
+    "other_HC_consumers_not_targeted": "Other48call normalized Q8-view route,down,MoE producer stay unchanged",
+    "arms": [
+      {
+        "name": "selected",
+        "BM": 256,
+        "threads": 512,
+        "wave32_count": 16,
+        "separate_wave_chains": true,
+        "grid": [
+          16,
+          40,
+          1
+        ],
+        "accumulator_F32_per_thread": 128,
+        "operand_LDS_bytes": 24576,
+        "total_original_LDS_bytes": 24576
+      },
+      {
+        "name": "matched-tile",
+        "BM": 128,
+        "BN": 64,
+        "threads": 512,
+        "wave32_count": 16,
+        "separate_wave_chains": true,
+        "grid": [
+          32,
+          80,
+          1
+        ],
+        "accumulator_F32_per_thread": 32,
+        "total_original_LDS_bytes": 18432
+      },
+      {
+        "name": "local-chains",
+        "BM": 128,
+        "BN": 64,
+        "threads": 256,
+        "wave32_count": 8,
+        "separate_wave_chains": false,
+        "grid": [
+          32,
+          80,
+          1
+        ],
+        "accumulator_F32_per_thread": 64,
+        "total_original_LDS_bytes": 18432
+      }
+    ],
+    "logical_requested_bytes": {
+      "unique_up_F16": 6553600,
+      "unique_input_F16": 1310720,
+      "A_all_CTAs_all_arms": 104857600,
+      "B_selected": 52428800,
+      "B_each_BM128": 104857600,
+      "gate_LDS_requests_selected_or_matched": 335544320,
+      "gate_LDS_requests_local": 167772160,
+      "A_each_final_BN64": 209715200,
+      "B_each_final_BM128": 104857600
+    },
+    "source_barriers_per_CTA": {
+      "selected": 44,
+      "matched-tile": 32,
+      "local-chains": 28
+    },
+    "tradeoffs": [
+      "BM128 doubles CTA count and repeated B-panel requests versus native;matched tile charges same requests",
+      "Two accumulator arrays increase per-thread live values versus matched tile;compile/ISA may show spills",
+      "Native coalesced writer assignment retained;no low-wave token-strided epilogue from R540",
+      "No extra precision reduction,new packing/mirror,model payload or sidecar",
+      "FinalBM128/BN64 has4xCTAcount and2xtotal A+Brequested bytes versus native;matching arm pays same bytes,only actual timing can decide"
+    ],
+    "numerical_contract": [
+      "Same20 ordered K16 WMMA updates in two separate10-update F32 chains",
+      "Same final low+high F32 rounding before sigmoid",
+      "Same4 ordered F32 mix FMAs,norm reconstruction,F32/F16 stores",
+      "Same masks/tails/full11ABI/inplace injection/shared arenas at complete-chain gate"
+    ],
+    "current_source": "kernels/hip/qwen_flash/hc_mix_deferred_body.inc",
+    "current_source_sha256": "23c506ae7050b0e9d8f400e8b3aa70e352d083562cf1f78cd990c1c54a13ac88",
+    "prior_negatives": {
+      "R533": "Only BM128 with split wave chains,complete mixer+norm slower31.056%;retained as matched control",
+      "R542": "NativeBM256 low-chain register epilogue complete chain slower22.515%;not reused"
+    },
+    "planned_checks": [
+      "C17 integer ownership and all actual11argument/geometry/span refusal checks normal+ASan/UBSan/LSan",
+      "Native24functions/fullmetadata and20host entries byteexact to retained selected object",
+      "Matched BM128 body/fullmetadata exact to R531;new256thread function full ISA/ABI/resources",
+      "If resources viable:complete-chain3arm GPU full arrays/FP64/graphs/loaded objects/changed input/negative controls then matched complete timing",
+      "Only useful complete operator result proceeds to shared model caller and canonical PP2048/TG128 context curve"
+    ],
+    "GPU_used": false,
+    "GPU_numerics_qualified": false,
+    "performance_assessed": false,
+    "model_inference": false,
+    "normal_default_changed": false,
+    "physical_DRAM_traffic_measured": false,
+    "occupancy_measured": false,
+    "MTP_resumed": false,
+    "future_grant": false,
+    "initial_BN128_arms": [
+      {
+        "name": "selected",
+        "BM": 256,
+        "threads": 512,
+        "wave32_count": 16,
+        "separate_wave_chains": true,
+        "grid": [
+          16,
+          40,
+          1
+        ],
+        "accumulator_F32_per_thread": 128,
+        "operand_LDS_bytes": 24576,
+        "total_original_LDS_bytes": 24576
+      },
+      {
+        "name": "matched-tile",
+        "BM": 128,
+        "threads": 512,
+        "wave32_count": 16,
+        "separate_wave_chains": true,
+        "grid": [
+          16,
+          80,
+          1
+        ],
+        "accumulator_F32_per_thread": 64,
+        "operand_LDS_bytes": 16384,
+        "total_original_LDS_bytes": 18432
+      },
+      {
+        "name": "local-chains",
+        "BM": 128,
+        "threads": 256,
+        "wave32_count": 8,
+        "separate_wave_chains": false,
+        "grid": [
+          16,
+          80,
+          1
+        ],
+        "accumulator_F32_per_thread": 128,
+        "operand_LDS_bytes": 16384,
+        "total_original_LDS_bytes": 18432
+      }
+    ],
+    "initial_BN128_result": "Co-located128accumulators:256VGPR/88scratch/57spill;shortened operand lifetime76scratch/54spill;no GPU/timing",
+    "final_register_budget_adjustment": "UseBN64 for both new matched split-wave and local-chain arms;64F32accumulators in local arm. Preserve oldBN128 matched function for exact ISA audit. This is preparation,not a measured improvement."
+  },
+  "resources": {
+    "parent": {
+      "VGPR": 242,
+      "SGPR": 33,
+      "LDS": 24576,
+      "scratch": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "threads": 512,
+      "kernarg_bytes": 344,
+      "packets": 3817,
+      "barriers": 26,
+      "WMMA": 16
+    },
+    "legacy": {
+      "VGPR": 162,
+      "SGPR": 33,
+      "LDS": 18432,
+      "scratch": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "threads": 512,
+      "kernarg_bytes": 344,
+      "packets": 3326,
+      "barriers": 26,
+      "WMMA": 8
+    },
+    "matched": {
+      "VGPR": 114,
+      "SGPR": 34,
+      "LDS": 18432,
+      "scratch": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "threads": 512,
+      "kernarg_bytes": 344,
+      "packets": 1820,
+      "barriers": 14,
+      "WMMA": 4
+    },
+    "local": {
+      "VGPR": 181,
+      "SGPR": 34,
+      "LDS": 18432,
+      "scratch": 0,
+      "VGPR_spills": 0,
+      "SGPR_spills": 0,
+      "threads": 256,
+      "kernarg_bytes": 344,
+      "packets": 1703,
+      "barriers": 10,
+      "WMMA": 8
+    }
+  },
+  "objects": {
+    "native": {
+      "path": "build/q2-hc-local-chains-r543/native.o",
+      "sha256": "eff2b8bad18c0dd33edf61cea151d0951701d51211268d79ab8b563f9bf5da28"
+    },
+    "candidate": {
+      "path": "build/q2-hc-local-chains-r543/local-tok64.o",
+      "sha256": "ffb20edfe81bb850853190f53b262b23692755762681bdeebfd6e1e63a54e212"
+    }
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "8c9cdbd5ae1a670bce4e26bfd208336e714ceed3f0a820450a2d52316d09d01c",
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc": "a6de264016c8661a1598618b0fbbfa2af5c4ca507f090056094d284b343a093b",
+    "tools/qualification/hc-local-chains-probe.h": "490c7eafa4b9eb93b6ef42e62e6502de250a06b7e4505bb8f4edff7208629591",
+    "tools/qualification/hc-local-chains-probe.hip": "c0710a9401cced706a4896268a7417be90bb688e2e08ead6f7acb6adc4eeaf14",
+    "tools/qualification/test-hc-local-chains.c": "568e2c8c4b9501447bb9abe21068fd9ccba1255c9bd610f90dcf13d0e5bf03ac",
+    "tools/qualification/hc_local_chains/CMakeLists.txt": "8332f2425f1da3668a1b148f4420cded6cc003c65acc7161300c58430bc56f72"
+  },
+  "native_full_functions_metadata_exact": 24,
+  "public_host_bodies_exact": 20,
+  "legacy_BM128_BN128_function_and_metadata_exact": true,
+  "original_body_restored_byte_exact": true,
+  "full11argument_ABI_layout_exact": true,
+  "CPU_CTests": 4,
+  "ASan_UBSan_LSan_passed": true,
+  "CPU_integer_output_indices": 15728640,
+  "wrong_chain_map_controls": 12,
+  "graph_refusals": 138,
+  "final_global_compile_refusals": 3,
+  "initial_interleaved_scratch_bytes": 88,
+  "initial_short_lifetime_scratch_bytes": 76,
+  "final_scratch_bytes": 0,
+  "local_peak_CPU_C": 80.5,
+  "local_GPU_visibility_masked": true,
+  "selected_artifacts_sha256_unchanged": {
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r543-hc-local-chains-preparation",
+  "evidence_sha256": {
+    "hypothesis.json": "43ffd8ec4a2cad4a8e5d654cf14ccac384d3ebde8418fde30e228b4277c1d9a1",
+    "stage-intake.csv": "7bd9a71d14bfb4fca50110e28e94126e528bbc9221edd49994cc67f6b14fc613",
+    "initial-interleaved-ISA-proof.json": "1fec56b5081eeac31a2669c5458fb07c7b5d47fed13512d00607ba34a56026ff",
+    "initial-interleaved-body.inc": "28c6c61bf1544f20b94cc3404bc210a09ac63c634b4270332bf238e0bbb3b1e3",
+    "initial-parent.asm": "d3aa0c2b9c4c254e1ae303183cedf3152288c456a3ff6b62f393828626c18bbc",
+    "initial-matched.asm": "e9be645bbb6a925935130d053c8c38005aa9aaa9988971d6c8b273a1efdfb37b",
+    "initial-local.asm": "f607a90e9ca0099b8e501ed1c4b74e06946d1530c4fba13a4b9d0b2a8918d879",
+    "lifetime-ISA-proof.json": "d67b7f5fe942d21c9f5cd2f535a1957016255f5c89c50426c02e433c4256ac23",
+    "lifetime-body.inc": "d0d8ac1cfdc78b876d270e5b46eda0f4c2c56dfed7ee684112789950c6d09721",
+    "lifetime-parent.asm": "d3aa0c2b9c4c254e1ae303183cedf3152288c456a3ff6b62f393828626c18bbc",
+    "lifetime-matched.asm": "eca62aefe7beaef8dd7afb74ca3b5f865abdd753495ba96f9e4517880a3e71a2",
+    "lifetime-local.asm": "92aa6801c08e652d357cd94db0e88097ca7ab8af5dd007afae62c7ef2b115044",
+    "ISA-proof.json": "12a9f596faadfb775ab7300c01590c22abb0001776c50021ebacb7b4bcf7a41b",
+    "build.py": "273322c4232b0359ad86b7995c7b4d469355d00a0cde2c9ca1b939848f1a557a",
+    "audit.py": "6e0088004dbc95942835408e067107f4f2ee50df89ce3c35a65a2c33b8310999",
+    "compile-lifetime.py": "de879f321c6900a82d3892102af1133f8c861cd93b33648169542f50c7f7302b",
+    "compile-tok64.py": "a781e7e25f99ea3f9efe7399e630df18428047b414a6f3592c212dd8af12a89a",
+    "audit-tok64.py": "b630c5db8814486ffc0e2aab5bc4fc54a17abe6fbe1f8c2b041c6fae204e1c0a",
+    "final-refusals.py": "796599bdff449abb183c384a3b510a2cdcbd8aece2e0aafce28aa29436fe97d8",
+    "final-global-refusals.json": "048c38bd2bd0e0f11b0bb75b0af0233c2dcfdd4cd31b16e83ef2794bc2d40e8e",
+    "commands.json": "13606fce94fc64f0de4eadf1f8327123ab2dadc81ee79622da75a3e196ed1ba5",
+    "lifetime-command.json": "85d08a3fdaa5ee37fad413a9e33b18173221e2189b0822769036df9ec8651624",
+    "tok64-command.json": "981d558f663d08e99a77853b0a713028589d388d2b934d114959983f46f0fcb0",
+    "tok64-CPU-commands.json": "9db96f15a34fbf5f176de173fcc071cebe25eeea6b290e73bc53255d7984c8f3",
+    "tok64-CTest.log": "d77d08b06a942d1782a15a9d002820e91aab7ae89efadaaad3f10a8f4f3f3611",
+    "tok64-CPU-map-normal.json": "ef2ac0b0425370ed3f9541bc06c0f436f1617bfe91266f10ce6d9b547438a101",
+    "tok64-CPU-map-sanitized.json": "ef2ac0b0425370ed3f9541bc06c0f436f1617bfe91266f10ce6d9b547438a101",
+    "tok64-CPU-binding-normal.json": "71b6519d57d43a4c6457d4b362cb228c9ee4fce9c35d375f799a8561d864a7e4",
+    "tok64-CPU-binding-sanitized.json": "71b6519d57d43a4c6457d4b362cb228c9ee4fce9c35d375f799a8561d864a7e4",
+    "publish.py": "b3ac5c9b15a7bf81c0453ea889d5d9c95adb9589f1466843afeaa8d5039f914d",
+    "build-run/result.json": "ed57f6151a11a70490728ce9eabe8062164e9801a2a4c82da420e700ab3dc6dd",
+    "audit-run/result.json": "53bdd2d4f08a5cf9b77faf8aa1509317e03e1164771a3a282bd46ddb1198e403",
+    "lifetime-build-run/result.json": "5dcf76f963f25a8fe679789fe215af31df385f6a9ef8488fd2ac28b858f63b91",
+    "final-audit-run/result.json": "b1fbbb21d08ddd974d8d29f9024fe53ebc919facb5a6dd1651b97d82be1df018",
+    "tok64-build-run/result.json": "a3ea231d9c254ff584cdb6bb1e6b5523cd6f0c06c3b8e29f919ed2a52a761547",
+    "tok64-audit-run/result.json": "8a80288d04b4383bccf51d48d677ee3471faa7d02fb27dbc5f1d59cb33f21e55",
+    "final-refusal-run/result.json": "4d5f43ef71f2cec689100cd3ac7ef2432f4af4be76627fe53fe70bcd789dd6e7"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAINS-PREPARATION-R543.md",
+  "report_sha256": "2563b44b0c786875cc620d28f5eabf0f5ae7b7bd2ddfa596b92180a42736a789",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAINS-PREPARATION-R543-STAGES.csv": "7bd9a71d14bfb4fca50110e28e94126e528bbc9221edd49994cc67f6b14fc613",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LOCAL-CHAINS-PREPARATION-R543-RESOURCES.csv": "db3a9df9ad345d13962289bc55a941083282d4436986321f32a86a0df6e52662"
+  },
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "actual_candidate_launch_verified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "physical_DRAM_traffic_measured": false,
+  "occupancy_measured": false,
+  "new_precision_conversion": false,
+  "new_quantization": false,
+  "MTP_resumed": false,
+  "new_remote_action": false,
+  "future_grant": false
+}

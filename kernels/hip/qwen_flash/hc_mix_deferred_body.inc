@@ -1,12 +1,19 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Exact shared native HC deferred body; caller binds pointers and m/k/batch.
+#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
+#if (LIE_QUALIFY_HC_LOCAL_CHAINS != 1 && LIE_QUALIFY_HC_LOCAL_CHAINS != 2) || defined(LIE_QUALIFY_HC_DEFERRED_BM128) || defined(LIE_QUALIFY_HC_REGISTER_EPILOGUE)
+#error "Unsupported private HC local-chain qualification"
+#endif
+#endif
 #if defined(LIE_QUALIFY_HC_REGISTER_EPILOGUE)
 #if LIE_QUALIFY_HC_REGISTER_EPILOGUE != 1 || defined(LIE_QUALIFY_HC_DEFERRED_BM128)
 #error "Unsupported private HC register epilogue qualification"
 #endif
 #endif
-#if defined(LIE_QUALIFY_HC_DEFERRED_BM128)
+#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
+  constexpr int BM = 128, BN = 64, BK = 1, WM = 4, WN = 2, kRowGroup = 8;
+#elif defined(LIE_QUALIFY_HC_DEFERRED_BM128)
 #if LIE_QUALIFY_HC_DEFERRED_BM128 != 1
 #error "Unsupported private HC tile qualification"
 #endif
@@ -15,7 +22,12 @@
   constexpr int BM = 256, BN = 128, BK = 1, WM = 4, WN = 2, kRowGroup = 8;
 #endif
   constexpr bool kHcMix = true, kSsmConv = false, kAttention = false,
-                 kHalfWeights = true, kHcUpChains = true;
+                 kHalfWeights = true,
+#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
+                 kHcUpChains = LIE_QUALIFY_HC_LOCAL_CHAINS == 2;
+#else
+                 kHcUpChains = true;
+#endif
   static_assert(WM * WN == 8, "256 threads is 8 waves");
   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
   constexpr int kRowTiles = BM / 16;
@@ -24,7 +36,10 @@
   constexpr int kWaveTokTiles = kTokTiles / WN;
   // Weight and activation K blocks staged per thread; a unit past the
   // stage's block count is idle.
-#if defined(LIE_QUALIFY_HC_DEFERRED_BM128)
+#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS)
+  static_assert(kHalfWeights && kHcMix && BM==128 && BN==64 &&
+                BK==1 && WM==4 && WN==2 && kRowGroup==8);
+#elif defined(LIE_QUALIFY_HC_DEFERRED_BM128)
   static_assert(kHcUpChains && kHalfWeights && kHcMix && BM==128 && BN==128 &&
                 BK==1 && WM==4 && WN==2 && kRowGroup==8);
 #else
@@ -216,6 +231,42 @@
     __builtin_amdgcn_sched_barrier(0);
 #pragma unroll
     for (int kb = 0; kb < BK; ++kb) {
+#if defined(LIE_QUALIFY_HC_LOCAL_CHAINS) && LIE_QUALIFY_HC_LOCAL_CHAINS == 1
+      // Keep each original K16 chain separate. Consume one operand half before
+      // loading the other, rather than keeping both A/B halves live together.
+      // This changes only independent-chain scheduling, not any dot-product
+      // order or the rounded low+high publication below.
+#pragma unroll
+      for (int kc = 0; kc < 2; ++kc) {
+        v16h a[kWaveRowTiles];
+#pragma unroll
+        for (int i = 0; i < kWaveRowTiles; ++i) {
+          const int row = (((wave_row * kWaveRowTiles) + i) * 16) + sub_lane;
+          uint4 c[2];
+#pragma unroll
+          for (int q = 0; q < 2; ++q)
+            c[q] = s_a[kb][row][swizzle(row, q + kc * 2)];
+          __builtin_memcpy(&a[i], &c[0], 32);
+        }
+#pragma unroll
+        for (int j = 0; j < kWaveTokTiles; ++j) {
+          const int t = (((wave_tok * kWaveTokTiles) + j) * 16) + sub_lane;
+          uint4 c[2];
+#pragma unroll
+          for (int q = 0; q < 2; ++q)
+            c[q] = s_b[kb][t][swizzle(t, q + kc * 2)];
+          v16h b;
+          __builtin_memcpy(&b, &c[0], 32);
+#pragma unroll
+          for (int i = 0; i < kWaveRowTiles; ++i) {
+            if (kc == 0)
+              acc[i][j] = Wmma(a[i], b, acc[i][j]);
+            else
+              acc_high[i][j] = Wmma(a[i], b, acc_high[i][j]);
+          }
+        }
+      }
+#else
       v16h a_lo[kWaveRowTiles];
       v16h a_hi[kWaveRowTiles];
 #pragma unroll
@@ -252,6 +303,7 @@
             acc[i][j] = Wmma(a_hi[i], b_hi, acc[i][j]);
         }
       }
+#endif
     }
     __syncthreads();
   }
