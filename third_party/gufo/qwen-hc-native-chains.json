@@ -25,7 +25,16 @@
   "preparation_sha256": "8f7d0462765a8876f283948b972c29cf07fc51ea61a7c636c314af0eceabe728",
   "qualifier_record": "docs/development/validation/qwen-hc-native-chain-qualifier-2026-10-29.json",
   "qualifier_sha256": "417b207ea728d8267fa18a2335684f89d9ed5f2cb1f49ab2fa1b031efd14e08b",
-  "GPU_qualified": false,
-  "performance_assessed": false,
-  "default_enabled": false
+  "GPU_qualified": true,
+  "performance_assessed": true,
+  "default_enabled": false,
+  "component_record": "docs/development/validation/qwen-hc-native-chain-component-2026-10-29.json",
+  "component_sha256": "3ada3d45f164afed2347504dc07d42794e5c7fe0d2a6aed63875ff6a26f64060",
+  "component_state": "COMPLETE_NUMERIC_PASS_NO_STABLE_NATIVE_GAIN_PRIVATE",
+  "operator_performance_positive": false,
+  "GPU_qualified_variant": "_ZN3lie8qwen_hip2hc27HcMixNativeChainRow16KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+  "GPU_unqualified_variants": [
+    "_ZN3lie8qwen_hip2hc26HcMixNativeChainRow8KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+    "_ZN3lie8qwen_hip2hc26HcMixNativeChainRow4KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_"
+  ]
 }

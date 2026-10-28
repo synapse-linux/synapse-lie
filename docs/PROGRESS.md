@@ -1,3 +1,24 @@
+## 2026-10-29 — R548 native-footprint HC comparison completed
+
+Fixture,frozen review,driver,external checker and independent CPU replay exit0.
+Original272full pairs/3128FP64/24nodes/296arguments/21edges/3changed replays/
+12invalid enqueues and29artifact hashes pass. Complete latency3.369332to
+3.392798ms(+0.696445%),0/6faster;AB+0.921319%,BA+0.471433%. All two warm/six
+measured samples retained. No unchanged retry or model/default promotion.
+The R545 matched positive mechanism remains evidence for its own geometry;
+it does not override this measured native-footprint regression. All numerical
+rounding/formats and native tile/requests retained,not a precision tradeoff.
+
+Admitted2026-10-28T23:38:01.395380UTC,supervisor146521/start63185075;released
+23:39:50.604910UTC. Strong2929526065d338d69e182034a1e5fae8c28fe7822ebec893e700c2e03ae65cc7,
+releasea7437be40e762c255a2cc71d503ac6db7e4d5c4d63f23e868f6cefa5c5983bf6.
+Two frozen external post-GPU/pre-replay scans clear both own identities/groups
+and KFD;modelstat/boot/registry match. CPU73C/GPU54C,CPUlimit100C. Leases=[]/
+owner-waived-five-fds,no waived-lock or port check claimed;no current ownGPU
+work/waiter/reservation/future grant. The10.300420184GBcompressed raw archive
+stays remote,28metadata/image hashes locally;no model payload. R509/R520 and
+MTPpause stay. [Complete receipt](development/validation/qwen-hc-native-chain-component-2026-10-29.json).
+
 <!-- SPDX-License-Identifier: MIT -->
 
 ## 2026-10-29 — R546/R547 native-footprint HC source and qualifier

@@ -1,3 +1,29 @@
+## 2026-10-29 — R548 FINE, native-footprint HC released
+
+Plan c9958559e3cd5e5c9992db7f7fb7a12123318a25844f0dc2db61021f2f2cbefc.
+Actual admission2026-10-28T23:38:01.395380UTC,supervisor146521/start63185075;
+release23:39:50.604910UTC. Fixture/review/driver/external/exact CPU replay exit0,
+29hashes verified. Strong2929526065d338d69e182034a1e5fae8c28fe7822ebec893e700c2e03ae65cc7;
+releasea7437be40e762c255a2cc71d503ac6db7e4d5c4d63f23e868f6cefa5c5983bf6.
+Two external post-GPU/pre-CPUreplay scans clear own146526/start63185122/group146526
+and146540/start63192750/group146540,KFD,boot/modelstat/registry. CPU73C/GPU54C,
+CPUlimit100C. No later scan or current remote-idle claim. Leases=[] under owner
+waiver,no waived-lock or port operation claimed;no ownGPU job/lease/waiter/
+reservation/future grant. Native-footprint candidate regresses0.696%,privateOFF.
+[Receipt](development/validation/qwen-hc-native-chain-component-2026-10-29.json).
+
+## 2026-10-29 — R548 frozen native-footprint HC component
+
+Single authorized synthetic full-chain comparison,plan `c9958559e3cd5e5c9992db7f7fb7a12123318a25844f0dc2db61021f2f2cbefc`.
+Committed qualifier dbb13fa98,exact saved objects and original arithmetic.
+272full GPU pairs/3128FP64/24nodes/296args/21edges,balanced complete-chain
+timing,independent saved-array CPU replay. Fixture900s/review900s/whole1800s,
+CPU100C;no model inference/build/install/tuning. Fresh read-only freeze confirms
+R545release and matching boot/modelstat,KFDempty,RAM/disk/CPU gates;runtime
+rechecks before stage. Leases=[]/owner-waived-five-fds,no waived-lock claim.
+Owned strong closure/release and two external scans required,no future grant.
+Frozen scope is not admission;START only after actual runner receipt.
+
 ## 2026-10-29 — R546/R547 local native-footprint HC qualification only
 
 No .157 command,stage,model read,GPU job,FD/lease/waiter/reservation occurs.

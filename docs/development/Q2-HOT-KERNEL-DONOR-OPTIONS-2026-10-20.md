@@ -2172,3 +2172,13 @@ private layouts. Only16x1 is spill-free. [Source/CPU/ISA and exact-object
 qualifier](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAINS-R546-R547.md)
 pass;actual GPU numerical/complete timing and model/default admission remain
 open. R509/R520 and MTPpause stay. Smaller ISA is not speed evidence.
+
+### P05 native-footprint ownership result — R548
+
+[Complete chain](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAIN-R548.md)
+passes original272pairs/3128FP64/actual graphs and loaded images,29hashes and
+identical independent CPU replay/external closure. Native3.369332ms versus
+row16 3.392798ms(+0.696445%),0/6faster,both orders regress;privateOFF. The
+R545 matched gain remains scoped to that geometry. No new model/default
+caller or unchanged repeat. Return to larger paid HC/Q8/routed families;
+static barriers and instruction counts do not identify the remaining cause.

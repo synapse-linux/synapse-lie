@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R548 complete native-footprint HC comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAIN-R548.md)
+passes272full pairs/3128FP64,actual graphs/images,29hashes,identical independent
+CPU replay and external retirement. Complete latency3.369332to3.392798ms
+regresses0.696445%,0/6faster. Row16 stays private OFF;R509/R520 and MTPpause
+remain. This closes the GPU gates of R546/R547 below,no new model PP/TG claim.
+
 The [R546/R547 native-footprint HC preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAINS-R546-R547.md)
 retains the original tile/traffic and separate ordered K16 sums. One private
 layout is spill-free;six complete-chain CPU/reader/sanitizer tests and exact

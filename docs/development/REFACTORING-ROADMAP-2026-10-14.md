@@ -2130,8 +2130,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       builds refuse. Original entire numerical fixture except masked build-info
       and all11Python helper ASTs exact;no graph-geometry normalization.
       [Qualifier](validation/qwen-hc-native-chain-qualifier-2026-10-29.json).
-    - [ ] Actual native-footprint GPU arrays/FP64/graphs/images and complete
-      balanced timing,independent replay/closure;no speed inferred from ISA.
+    - [x] R548 actual native-footprint272full pairs/3128FP64/24nodes/296args/
+      21edges/3changed replays/12refusals,29hashes,identical saved CPU replay
+      and external retirement pass. Complete3.369332to3.392798ms(+0.696445%),
+      0/6faster,AB+0.921319%/BA+0.471433%;all warm/slow samples kept. Private
+      OFF,no unchanged retry or model caller;R509/R520 and MTPpause remain.
+      [Result](validation/qwen-hc-native-chain-component-2026-10-29.json).
     - [ ] Only a useful qualified result proceeds through the shared model
       selector and full PP2048/TG128 context/AR gates. R509/R520 and MTPpause
       unchanged;broader P05/2300PP/37AR stay open.
