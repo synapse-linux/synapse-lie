@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R518 both model traces pass; throughput still running
+
+Both full256K/TG1 cases exit0 with their independent case checks. The selected
+eight-query scorer executes6000times across the125qualified chunks; earlier
+native fallbacks,48score/48mark geometry per selected chunk and ordinary native
+decode pass. Complete loaded indexer storage matches the expected same module.
+This closes observed launch integration; final collected/hash/replay/retirement
+qualification and the unprofiled warmup/ABBA comparison remain pending.
+The control indexer accounts for13.253s/191.567s kernel sum,6.918%over the full
+profile. These diagnostic times are not throughput and do not replace ABBA.
+Normal R509/four-query stays selected; no new performance result is published.
+
+The shared corpus report now accepts explicit presentation labels for another
+kernel family; rate/divisor/sample/interval logic is unchanged. Retained4/128cell
+oracles and28malformed-input controls pass, with custom-label CSV/sample output
+identical to default output. This CPU reporting work changes no frozen runner,
+model binary or current GPU workload.
+
 ## 2026-10-28 — R518 full-context indexer model method verified
 
 One same-binary four/eight-query comparison is prepared for all128physical

@@ -62,6 +62,18 @@ for experiment, receipt in [
             with(Path(tmp)/'CPU-fixture-SAMPLES.csv').open()as stream:samples=list(csv.DictReader(stream))
             assert len(samples)==6*len(p['depths'])
             assert b'\r'not in f.read_bytes()
+            # Reporting labels cannot alter any rate, sample or default result.
+            custom=m.render(review,p,tmp,'CPU-indexer-fixture',
+                title='Matched indexer corpus-walk results',variant='indexer reuse8')
+            for key in ('points','summary','samples_retained','measured_samples','warmup_samples'):
+                assert custom[key]==rendered[key]
+            assert f.read_bytes()==(Path(tmp)/'CPU-indexer-fixture.csv').read_bytes()
+            assert (Path(tmp)/'CPU-fixture-SAMPLES.csv').read_bytes()==(Path(tmp)/'CPU-indexer-fixture-SAMPLES.csv').read_bytes()
+            original_text=(Path(tmp)/'CPU-fixture.md').read_text()
+            assert original_text.startswith('<!-- SPDX-License-Identifier: MIT -->\n# Matched HC corpus-walk results\n')
+            assert 'private process-static HC OFF/ON.' in original_text
+            custom_text=(Path(tmp)/'CPU-indexer-fixture.md').read_text()
+            assert custom_text==original_text.replace('Matched HC corpus-walk results','Matched indexer corpus-walk results').replace('private process-static HC OFF/ON.','private process-static indexer reuse8 OFF/ON.')
     # Copy small record branches only; raw full profile ledgers stay immutable.
     for name,edit in [
         ('exclude slow sample',lambda q:q.__setitem__('excluded_samples',1)),

@@ -104,9 +104,12 @@ def statistics(review, plan):
         causal_AR_optimization=False, task_quality_assessed=False)
 
 
-def render(review, plan, directory, prefix):
+def render(review, plan, directory, prefix, *, title='Matched HC corpus-walk results',
+           variant='HC'):
     assert plan['same_binary'] is True and plan['same_executable_path'] is True
     assert plan['normal_default_changed'] is False
+    assert all(type(value) is str and value and '\n' not in value and '\r' not in value
+               for value in (title, variant))
     result = statistics(review, plan)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
@@ -131,9 +134,9 @@ def render(review, plan, directory, prefix):
     with (directory / (prefix + '-SAMPLES.csv')).open('x', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(samples[0]), lineterminator='\n')
         writer.writeheader(); writer.writerows(samples)
-    text = '<!-- SPDX-License-Identifier: MIT -->\n# Matched HC corpus-walk results\n\n'
+    text = '<!-- SPDX-License-Identifier: MIT -->\n# ' + title + '\n\n'
     text += 'C1 AR/noMTP, PP2048/chunk2048/TG128. All warm and measured cells retained.\n'
-    text += 'Same executable/path/module, private process-static HC OFF/ON.\n'
+    text += 'Same executable/path/module, private process-static ' + variant + ' OFF/ON.\n'
     text += 'Temporary snapshot transfer is outside suffix PP/TG and inside totals.\n\n'
     text += '| Context | OFF PP | ON PP | PP delta | OFF AR | ON AR | PP positive pairs |\n'
     text += '|---:|---:|---:|---:|---:|---:|---:|\n'

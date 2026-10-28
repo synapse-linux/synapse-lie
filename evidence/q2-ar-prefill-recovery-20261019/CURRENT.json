@@ -3661,7 +3661,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R518 admitted08:25:04UTC; both masked preflights0 and first full256K control trace running. Same-binary four/eight comparison; keep normalR509/four until complete actual-launch/numerical/ABBA review.",
+  "current_work": "R518 actual control/candidate full256K profile cases0 and1 exit0 with independent launch/module/numerical case checks. Candidate executes6000eight-query calls, native decode unchanged. Full warmups/ABBA throughput comparison running; normalR509/four remains selected.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8100,7 +8100,10 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress",
+  "last_goal_turn_classification": {
+    "classification": "progress",
+    "evidence": "Actual four/eight model launch/module case checks0; current indexer profile attribution read from frozen completed proofs; shared presentation-only report extension passed retained4/128cell oracles and28refusals, rate/divisor AST unchanged; exact driver5115 remains live."
+  },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -11570,7 +11573,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T08:27:01.443673+00:00",
+  "updated_at": "2026-10-28T08:38:55.393292+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11700,7 +11703,7 @@
   "active_runtime": {
     "label": "lie-indexer-reuse8-model256k-20261028-r518",
     "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_PROFILE_CONTROL",
+    "state": "RUNNING_CONTROL_WARMUP",
     "admission": {
       "at": "2026-10-28T08:25:04.078267+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -11712,18 +11715,32 @@
       "supervisor_pid": 137918,
       "supervisor_start_ticks": 57707143
     },
-    "current_case": "profile-control-262144",
+    "current_case": "control-warmup",
     "observed_KFD": [
-      "137944"
+      "138122"
     ],
     "local_driver_exec_session": 5115,
     "local_launcher_PID": 1479680,
     "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T082539011038Z.json",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T083635631426Z.json",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
-    "model_result_available": false
+    "model_result_available": false,
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      }
+    ]
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14175,7 +14192,7 @@
   "active_gpu_window": {
     "label": "lie-indexer-reuse8-model256k-20261028-r518",
     "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_PROFILE_CONTROL",
+    "state": "RUNNING_CONTROL_WARMUP",
     "admission": {
       "at": "2026-10-28T08:25:04.078267+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14187,18 +14204,32 @@
       "supervisor_pid": 137918,
       "supervisor_start_ticks": 57707143
     },
-    "current_case": "profile-control-262144",
+    "current_case": "control-warmup",
     "observed_KFD": [
-      "137944"
+      "138122"
     ],
     "local_driver_exec_session": 5115,
     "local_launcher_PID": 1479680,
     "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T082539011038Z.json",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T083635631426Z.json",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
-    "model_result_available": false
+    "model_result_available": false,
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      }
+    ]
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -14501,7 +14532,7 @@
   "r518_indexer_reuse8_model256k_runtime": {
     "label": "lie-indexer-reuse8-model256k-20261028-r518",
     "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_PROFILE_CONTROL",
+    "state": "RUNNING_CONTROL_WARMUP",
     "admission": {
       "at": "2026-10-28T08:25:04.078267+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14513,17 +14544,31 @@
       "supervisor_pid": 137918,
       "supervisor_start_ticks": 57707143
     },
-    "current_case": "profile-control-262144",
+    "current_case": "control-warmup",
     "observed_KFD": [
-      "137944"
+      "138122"
     ],
     "local_driver_exec_session": 5115,
     "local_launcher_PID": 1479680,
     "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T082539011038Z.json",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T083635631426Z.json",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
-    "model_result_available": false
+    "model_result_available": false,
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      }
+    ]
   }
 }
