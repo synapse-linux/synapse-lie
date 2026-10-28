@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R509 normal HC delivery candidate prepared, not promoted
+
+Normal candidate uses the unchanged C17 selector/16argument enqueue without
+getenv or diagnostic override. Normal/diagnostic policies are mutually exclusive;
+root CMake activation remains absent while R508full256K runs.39CPU tests pass,
+including normal/private/candidate/refusal/alias/context and ASan/UBSan/LSan.
+Actual CTest0preserved; outer summary-parser1 independently diagnosed from
+all39names/CTestJSON without rerun. Bench/server/capture compile/link/preflight
+pass;24numerical bodies/metadata and35other images remain exact. Other19host
+entries/core/matrix/compiled executor remain unchanged. No new GPU/model
+result,normal activation or public switch. R482selected,full256K and actual
+normal-delivery gates pending.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-NORMAL-R509-PREPARATION.md).
+
+
 ## 2026-10-28 — R508 full-curve publication prepared while the keeper runs
 
 Independent renderer reproduces132qualified cells,792samples and all equal-token

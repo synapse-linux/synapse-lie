@@ -117,5 +117,14 @@
   "matched_model_result_sha256": "31ce202164fbcb410691c037375aed9bd21b7987bfea64ebd85a89ca45053daa",
   "matched_model_PP_delta_percent": 0.2262264906288003,
   "matched_model_all_cell_noninferiority_proven": false,
-  "matched_model_normal_default_promoted": false
+  "matched_model_normal_default_promoted": false,
+  "normal_delivery_preparation": {
+    "receipt": "docs/development/validation/qwen-hc-moe-normal-delivery-preparation-2026-10-28.json",
+    "sha256": "43ce93da9f91e4e1bb9ed1dc452af80cc6697a80ec8233622f6fc93cb8821873",
+    "all24_numerical_functions_exact": true,
+    "CPU_tests": 39,
+    "GPU_qualified": false,
+    "normal_promoted": false,
+    "root_CMake_activation": false
+  }
 }

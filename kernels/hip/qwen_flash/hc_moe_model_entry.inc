@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Shared production enqueue; numerical selection remains with the C17 owner.
+#if defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED) && LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED && \
+    defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
+#error "HC issue-fence normal and diagnostic policies are mutually exclusive"
+#endif
 template<class Kernel>
 static bool HcMoeNextEnqueue(const lie_qwen_hc_moe_next_binding *b, float eps,
                              void *stream_handle, Kernel kernel) {
@@ -26,11 +30,18 @@ extern "C" bool lie_hip_qwen_hc_moe_next_inject(
     (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
 extern "C" bool lie_hip_qwen_hc_moe_register_even(
     const lie_qwen_hc_moe_next_binding *b, float eps, void *stream_handle) {
+#if (defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED) && LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED)
 #if defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
   // Private matched-binary qualification only. Read once, before any graph
   // capture; both arms retain the same C17 selector and loaded device module.
   static const bool issue_fence=lie_kernel_variant_enabled(
       true,std::getenv("LIE_DIAG_HC_MOE_ISSUE_FENCE"));
+#else
+  // Set only by a qualified architecture-specific build. No environment read
+  // or public option changes the production policy after graph capture.
+  constexpr bool issue_fence=true;
+#endif
   const auto variant=lie_qwen_hc_moe_register_even_select(b,issue_fence);
   if (variant==LIE_QWEN_HMN_VARIANT_REFUSED) return false;
   if (variant==LIE_QWEN_HMN_VARIANT_ISSUE_FENCE)

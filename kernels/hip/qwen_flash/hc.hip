@@ -14,6 +14,9 @@
 #endif
 #if defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
 #include <cstdlib>
+#endif
+#if (defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED) && LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED)
 #include "hc_moe_issue_fence.hpp"
 #endif
 using namespace lie::qwen_hip::hc;

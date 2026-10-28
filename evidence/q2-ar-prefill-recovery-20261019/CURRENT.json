@@ -3202,7 +3202,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Poll exact running driver85601 and R508keeper; await profiles/twofullwarmups/fourABBA, then collect/replay/hash/externallyverify and publish all128cells. Prepare postprocessing locally while active.",
+  "next_action": "Monitor exact R508driver85601 to completion; collect/hash/exact replay/whole-image/external checks and publish all128cells. R509normal build prepared locally; no activation or new GPU window until R508verdict.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6349,7 +6349,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R508publication reader132qualified cells/28refusals, active publication gate closed",
+  "last_completed_block": "R509normal HCcandidate:39CPU tests/unchanged24numerical functions/sharedfrontends; no promotion",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14189,5 +14189,13 @@
     "oracles": 132,
     "refusals": 28,
     "GPU_rerun": false
+  },
+  "r509_normal_HC_delivery_preparation": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-hc-moe-normal-delivery-preparation-2026-10-28.json",
+    "sha256": "43ce93da9f91e4e1bb9ed1dc452af80cc6697a80ec8233622f6fc93cb8821873",
+    "CPU_tests": 39,
+    "GPU_qualified": false,
+    "normal_promoted": false
   }
 }

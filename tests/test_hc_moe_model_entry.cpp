@@ -28,8 +28,9 @@ template<class...T>static void record(int kernel,dim3 grid,dim3 block,unsigned l
 #undef hipLaunchKernelGGL
 int main(){
  const char* setting=std::getenv("LIE_DIAG_HC_MOE_ISSUE_FENCE");
- const bool expected_issue=LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC&&
-     (!setting||std::strcmp(setting,"1")==0);
+ const bool expected_issue=LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED||
+     (LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC&&
+      (!setting||std::strcmp(setting,"1")==0));
  auto ptr=[](uintptr_t at){return reinterpret_cast<void*>(at);};
  lie_qwen_hc_moe_next_binding b{};b.rows=2048;b.hidden=2560;b.streams=4;
  b.used=10;b.parts=3;b.gate_stride=513;

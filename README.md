@@ -2559,3 +2559,10 @@ controls,24unchanged ownerhelpers. Exact R504binary/pathOFF/ON,no PLEobserver.
 Two fullwarmups/fourABBA walks PP2048/TG128 atall128frontiers,plus separate
 continuous256K/TG1 profiles. No new performance/default result yet. See
 `docs/development/validation/qwen-hc-moe-matched-model256k-method-2026-10-28.json`.
+
+R509normal HCdelivery prepared only:39CPU tests,actual C17/16argument entry,
+normal policy independent of diagnostic environment;24numerical bodies/metadata,
+35other images and core/matrix unchanged. Shared bench/server/capture built.
+No root CMake activation or normal-default/new GPU result;R508full256K and
+normal delivery qualification remain. Receipt:
+`docs/development/validation/qwen-hc-moe-normal-delivery-preparation-2026-10-28.json`.
