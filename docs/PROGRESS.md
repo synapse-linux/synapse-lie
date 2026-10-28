@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R516 component method CPU-verified
+
+61scope/transport/identity/image/failure refusals and16fresh-state refusals
+pass. All19owner helpers/main match R512. The exact R513post-release report
+path/hash is explicit and the new external checker targets R516before freeze.
+One synthetic native/four/eight-query score+mark scope is prepared;no GPU
+admission yet.28cases/43full operands/1008timed arrays,full graph arguments/
+edges,CPU100C,fixture180s,whole1200s. Local preparation key-order assertion1
+is retained and corrected using parsed literals. No normal default or MTP change.
+Receipt:`docs/development/validation/qwen-indexer-query-reuse8-component-method-2026-10-28.json`.
+
+## 2026-10-28 — R515 complete indexer qualifier prepared
+
+Seven CPU CTests pass with ASan/UBSan/LSan,32reviewer defect refusals and
+4666argument/edge refusals per mode. Exact native/current-four/private-eight
+images are linked.28numeric cases cover every query tail residue;43full
+operands/1008timed arrays and changed-input graphs remain GPU-pending.
+Actual graph arguments/edges are checked;no width/format/normal-default change.
+Initial compiler warning and metadata filename failure remain retained.
+[Qualifier](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-REUSE8-R515-QUALIFIER.md).
+
 ## 2026-10-28 — R513 normal HC delivery selected; R514 indexer preparation
 
 R513 normal R482 versus automatic R509 closes all26frontiers/24full128-ID

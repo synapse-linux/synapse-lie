@@ -3202,7 +3202,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare full score+mark GPU qualifier for R514 eight-query indexer against selected four-query and native controls; cover every tail residue, stable masks, full F32 arrays and changed-input graphs before any timing/model promotion. Latest verified release is R513. Targets2300PP/37AR remain open.",
+  "next_action": "Freeze R516 after fresh .157 checks against R513 and run the prepared native/four/eight-query complete score+mark component; then hash/review/replay/strong closure/external retirement. No model test before numerical/operator benefit. MTP paused;2300PP/37AR remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -14329,5 +14329,21 @@
     "matched_control_exact": true,
     "numerical_GPU_qualified": false,
     "performance_assessed": false
+  },
+  "r515_indexer_reuse8_qualifier": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-indexer-query-reuse8-qualifier-2026-10-28.json",
+    "sha256": "3c2f581d0163cd4ef0cd7ebc41e3e1aa14ea57941dfd8acd933169d689ebf5d7",
+    "CPU_tests": 7,
+    "GPU_used": false,
+    "numerical_GPU_qualified": false
+  },
+  "r516_indexer_reuse8_component_method": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-indexer-query-reuse8-component-method-2026-10-28.json",
+    "sha256": "6b79e3913f28d9ef6b3566590d1667eb8d1443a5f7e66c9e119fd1fdc697052f",
+    "scope_refusals": 61,
+    "fresh_state_refusals": 16,
+    "GPU_admitted": false
   }
 }

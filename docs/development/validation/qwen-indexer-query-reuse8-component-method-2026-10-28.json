@@ -1,0 +1,39 @@
+{
+  "schema": "synapse-lie.indexer-reuse8-component-method.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "method_draft_sha256": "fda0d965312a166b7ddfc3b021ed7a80e9fab00e6ec0cf0c3ed98978dd75ec0d",
+  "scope_and_transport_refusals": 61,
+  "fresh_state_refusals": 16,
+  "owner_helpers_and_main_exact_to_R512": 19,
+  "predecessor": "R513 normal HC model window,successful frozen workload/review and exact replay; corrected actual-root external report explicitly selected by hash",
+  "external_checker_actual_root": "lie-indexer-query-reuse8-20261028-r516",
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/prepare-method.py": "37f3bc9c2c157dc8b896340a0f2ec82608f7926f29a10ec1fc929cc58d8a151f",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/core-case.py": "6437a7f5775ea0536f311f1b0d0026113e4fd7b49ede95c0075bc51f0a7449d3",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/review.py": "bd5956b20d5983fc7933d3d90937ac93ff9e7aa8d436c910be397fc3af3a5b55",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/review-indexer-query-reuse8.py": "025b83681ab071ebdaf3458e001f75e3bf20c47334920f310f6467d89baf2ac6",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/review-indexer-query-pair.py": "1285728e54cabacf8e81891dac0e6fc1c6d15b98cc88ab55a9dd1f2da04d9b65",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/prove-indexer-query-pair.py": "6af958fb031dbb680ef7c2fbf53349ecf98cf56f6f0ee9ceff273c133abd8da0",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/initial-prepare-method.py": "445dd05467d2eaf6562f70aef8499446210d8e37a3ef439944850b537e90c16e",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/window-runner.py": "36d0847a2675d916ff3b3ebb27ed15dbeafb22c8186751a95b5b12dc68b450d4",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/external-check.py": "bbfafb8cb943ec99137f5b1dba58b98cd4bf747d16393d4c199f6eddf544993b",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/collect.py": "7ba42078dd46d23be2798748d6225cfdacdbeeaef7586f72d6fb12e77d116471",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/replay-source.py": "12ad54dc7df4b96567e1581262e664493802188f171d0d91cfd08a52c6c3f391",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/test-method.py": "c63dbcdb912407caca9f70a355f259009f6450f2e3468cda2c188e763484bca8",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/test-freeze.py": "d3b86f0a914805be35c973eb09f2604ed7f0aeb6f5c264eec30c450b41246c6e",
+    "evidence/q2-ar-prefill-recovery-20261019/r516-indexer-query-reuse8-component/freeze-plan.py": "8dc2a1283fa6c373c82afabf719fef2e0f5203914f7e6a2160eaad9fbede9b3f"
+  },
+  "actual_initial_preparation_exit": 1,
+  "initial_literal_key_order_failure_preserved": true,
+  "scope": "One three-arm synthetic score+mark fixture;28numeric cases,43full operands,1008timed arrays;8K/32K/128K/256K. Original F32 and stable ranking,full graph arguments/edges;no model inference.",
+  "limits": {
+    "CPU_C": 100,
+    "fixture_seconds": 180,
+    "whole_seconds": 1200
+  },
+  "future_grant": false
+}
