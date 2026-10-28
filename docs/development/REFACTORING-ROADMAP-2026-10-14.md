@@ -5425,3 +5425,9 @@ This updates the existing performance follow-up; it does not renumber A–F.
 The owner accepts small measured improvements and requires independent phase
 selection: a losing decode path does not discard a beneficial prefill path.
 Detailed status remains in `evidence/q2-ar-prefill-recovery-20261019/CURRENT.json`.
+
+R506 PLE diagnostic preparation: private C17 wait/upload observer, ten cases
+in three normal/sanitizer/CPU-marker tests, original return/loan contracts
+and all36GPUimages unchanged. Actual-model HIP/memory-copy correlation remains
+open; no speed or GPU qualification claim. NormalR482 remains selected. See
+`docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json`.

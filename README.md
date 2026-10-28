@@ -2540,3 +2540,9 @@ The [private HC model route](docs/benchmarks/models/qwen3.8-flash-next/strix-hal
 now shares its exact numerical entry across the model and component qualifier.
 Both clients build with a default-OFF C17 observer/consumer gate. Original-model
 launch and performance acceptance remain pending; the selected product stays.
+
+R506 PLE diagnostic preparation: private C17 wait/upload observer, ten cases
+in three normal/sanitizer/CPU-marker tests, original return/loan contracts
+and all36GPUimages unchanged. Actual-model HIP/memory-copy correlation remains
+open; no speed or GPU qualification claim. NormalR482 remains selected. See
+`docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json`.

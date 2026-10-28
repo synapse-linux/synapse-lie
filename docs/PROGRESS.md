@@ -1,4 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+## 2026-10-28 — R506 C17 PLE wait/upload diagnostic prepared
+
+A private link-time C17 observer timestamps existing row-reader/stage waits
+and the matching H2D enqueue, with thread CPU time and ROCTX ranges. It keeps
+original statuses, borrowed buffers, retries and scheduling unchanged; nested
+metadata printing is deferred until the outer measured wait ends. It never
+reads float payloads. Ten ABI/error/state cases pass in each of normal,
+ASan/UBSan/LSan and real-CPU-marker fixtures (three CTests). Actual shared
+bench/server/captured links pass; all model/core/matrix archives and all36GPU
+images remain exact. Official HIP/ROCTX C17 headers define the ABI.
+
+This is preparation only: CPU mocks and marker-schema capture do not qualify
+GPU copies, original-weight inference or performance. Kernel-only R505 gaps
+remain unexplained. Next collect two actual corpus walks with HIP API, marker,
+async-copy and kernel tracing. NormalR482 unchanged; MTPpaused.
+Receipt: `docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json`.
+
 ## 2026-10-28 — R505 matched model benefit retained; PLE wait boundary localized
 
 Same exact executable/path/HCmodule/C17selector,OFF/ON process-static policy.

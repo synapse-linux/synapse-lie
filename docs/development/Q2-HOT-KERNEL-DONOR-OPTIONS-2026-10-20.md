@@ -2026,3 +2026,9 @@ A source extent check admits only the measured compressed gfx1151 table.
 Preparation consumes95.368GiB persistent disk and is reported separately;
 first-load AR variation is preserved, not discarded as warmup.
 [Complete normal curves and costs](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/NORMAL-ROW-STORAGE-MODEL256K.md).
+
+R506 PLE diagnostic preparation: private C17 wait/upload observer, ten cases
+in three normal/sanitizer/CPU-marker tests, original return/loan contracts
+and all36GPUimages unchanged. Actual-model HIP/memory-copy correlation remains
+open; no speed or GPU qualification claim. NormalR482 remains selected. See
+`docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json`.

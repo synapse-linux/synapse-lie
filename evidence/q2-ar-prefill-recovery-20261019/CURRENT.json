@@ -14126,5 +14126,11 @@
     "next": "Correlate the C17 row completion/owner wait with HIP API and memory-copy timing at the PLE boundary, retaining actual corpus-walk and all outputs before full-context/default admission.",
     "C17_completion_contract_path": "include/lie/row_reader.h",
     "C17_completion_contract_sha256": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1"
+  },
+  "R506_PLE_wait_preparation": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json",
+    "GPU_used": false,
+    "next": "Actual read/wait/HIP/copy correlation"
   }
 }

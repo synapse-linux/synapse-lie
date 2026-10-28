@@ -4910,3 +4910,9 @@ ceil(rows/64),grid_y to128;the existing32-token boundary grid remains exact.
 The two included entries select BK2orBK4 over BM128/BN64/WM4/WN2,then enqueue
 the same native boundary with sticky-error propagation. There is no allocation,
 model selection or production/public ABI change. GPU qualification remains open.
+
+R506 PLE diagnostic preparation: private C17 wait/upload observer, ten cases
+in three normal/sanitizer/CPU-marker tests, original return/loan contracts
+and all36GPUimages unchanged. Actual-model HIP/memory-copy correlation remains
+open; no speed or GPU qualification claim. NormalR482 remains selected. See
+`docs/development/validation/qwen-ple-wait-diagnostic-preparation-2026-10-28.json`.
