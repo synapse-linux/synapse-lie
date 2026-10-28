@@ -86,7 +86,13 @@ bench/server/captured builds. Twelve normal/sanitizer/entry/build-contract tests
 pass. All23existing HC functions/full metadata, the qualified candidate body,
 other35GPU images and original C17 bodies stay exact. The historical duplicate
 archive-owner link failure is preserved and corrected in the actual core member.
-Private build only; actual model launch/performance qualification remains next.
+The [R503 model comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503.md)
+now verifies actual184HC replacements,all26frontiers/24full128-ID vectors,
+148hashes,exact saved-review replay and external release. Observed unprofiled
+PP-2.870%/ARguard-1.163%does not admit the private build. Separate traced target
+306.322to291.122ms(-4.962%)does not override that loss or identify its cause.
+Keep normalR482;isolate module/host routing with a same-binary control before
+another performance decision. No samples are filtered or quality narrowed.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

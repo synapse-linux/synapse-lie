@@ -1,4 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R503 complete HC model comparison retained as negative evidence
+
+Canonical shared-core corpus-walk C1 AR/noMTP,PP2048/chunk2048/TG128,
+physical2K/4K/6K/8K,capacity262273/YaRN2,RAM0/liveOFF/SSD0. Two warmups,
+four measured ABBA walks and separate two8K/TG1profiles retain every sample.
+Distinct retained R482/private R502 binaries. PP1596.567to1550.746tok/s
+(-2.869949%,both aggregate pairs negative),ARguard27.696to27.374(-1.162708%).
+Allfour PPcell means are negative; candidate remains unselected.
+
+Actual184HC replacements/native256thread geometry,unchanged other dispatch,
+loaded complete images,all26frontiers/24full128-ID vectors,148hashes and exact
+frozen-review replay pass. Separate trace target306.322to291.122ms(-4.962%),
+other kernels-22.053ms/gap-1.532ms/span-38.786ms,closure0. That diagnostic
+does not replace unprofiled timings or identify why they differ. The boundary
+audit finds maximum10.330usPP/0.804msTG executor-to-walk differences, no prefix
+replay/persistent cache/MTP. Whole-process frequency samples are not aligned
+phase-causality evidence. No slow sample removed or hardware ceiling inferred.
+
+Workload/frozen review/driver/collector/replay/publication exit0. Strong734417f3,
+releasefb042a04,two independent owned PID/group/KFD scans pass,model metadata
+unchanged. Original FDwaivers explicit,ports unassigned/unchecked,no owned
+GPU job or future grant. Post-release checker independently binds actualR503
+root/plan;historical frozen checker/workload/reviewer stay preserved.
+
+Keep selected normalR482. Next same-binary HCcontrol to match loaded module
+and host selection before another model performance/long-context decision.
+The earlier R501operator result remains valid in its own scope;the discrepancy
+is not a permanent algorithm veto or a model-speed claim.2300PP/37AR remain open.
+[Complete result and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503.md).
+
 ## 2026-10-28 — R502 shared C17 HC model integration prepared
 
 Qualified R501 issue-boundary body now reaches the existing numerical entry

@@ -50,7 +50,7 @@
     "compiled": true,
     "launch_verified": true,
     "model_selected": false,
-    "fallback_reason": "qualified-component-shared-model-integrated-awaiting-model-qualification"
+    "fallback_reason": "negative-distinct-build-model-observation-awaiting-matched-residency-isolation"
   },
   "GPU_receipt": "docs/development/validation/qwen-hc-moe-issue-fence-component-2026-10-28.json",
   "GPU_receipt_sha256": "d6e1bece193f7fa614f0c7be85bab913d157c1ffe815a85533b53244b31307a9",
@@ -77,8 +77,8 @@
     "tools/qualification/test-hc-moe-issue-fence-review.py": "b0e7150c15da72719d33eaca6ec6fa6d446c1fd3c00602cbf235b2124c19bd54"
   },
   "component_latency_change_percent": -5.912976117191226,
-  "model_GPU_launch_verified": false,
-  "model_performance_measured": false,
+  "model_GPU_launch_verified": true,
+  "model_performance_measured": true,
   "model_integration_receipt": "docs/development/validation/qwen-hc-moe-issue-fence-model-preparation-2026-10-28.json",
   "model_integration_receipt_sha256": "c2f99d8541c6a68760c8b5219f737a36a0911c781bf005ab5f92c421414eae83",
   "model_integration_source_sha256": {
@@ -95,5 +95,9 @@
     "tests/test_hc_moe_model_entry.cpp": "d32610c10730cf9527355210fca03fcea50000b5554be86f473ef0d935c7cb52",
     "tests/qwen_hc_moe_issue_fence_build_contract.cmake": "4cbc70fb1068317cdf8dd1a6e81d26388f5388ee14773cab0b7f22148a6935b5",
     "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "72df4aa992d78e71b636ed6c53f420736a818cc16525e291a73e31bb99fbb2ca"
-  }
+  },
+  "model_candidate_promoted": false,
+  "model_GPU_receipt": "docs/development/validation/qwen-hc-moe-issue-fence-model8k-2026-10-28.json",
+  "model_GPU_receipt_sha256": "5cf54e6219b9f9abe9c8c68daae052467d513ec94598ef3d98d03037630b6e49",
+  "observed_model_PP_delta_percent": -2.8699492798208714
 }

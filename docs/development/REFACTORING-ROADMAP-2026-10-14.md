@@ -1276,8 +1276,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             Actual optimized core archive ownership/link verified;failed attempts
             retained. Private build only,normalR482 unchanged.
             [Integration](validation/qwen-hc-moe-issue-fence-model-preparation-2026-10-28.json).
-          - [ ] Runtime model launch/full output witnesses and canonical
-            PP2048/chunk2048/TG128 comparison before automatic default admission.
+          - [x] R503 runtime model launch/full output witnesses and canonical
+            PP2048/chunk2048/TG128 comparison:184actual replacements,26frontiers,
+            24full128-ID vectors,148hashes/exact replay/external closure pass.
+            Observed PP-2.870%/ARguard-1.163%;private path remains unselected.
+            Separate trace target-4.962%does not explain the unprofiled loss.
+            [Result](validation/qwen-hc-moe-issue-fence-model8k-2026-10-28.json).
+            Remaining: same-binary residency/host-selection isolation before
+            any long-context/default decision; keep R482 and all negative samples.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

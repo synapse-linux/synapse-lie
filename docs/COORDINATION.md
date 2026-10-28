@@ -14574,3 +14574,40 @@ ownership/release/reacquisition claim. No remote build/install/tuning,
 heavyweight model hash/copy/mutation, foreign cleanup, server/deployment,
 MTP resumption or future grant. The exact plan and method are retained in
 `evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/`.
+
+## October 28 — R503 shared HC MoE model comparison
+
+Frozen run `lie-hc-moe-issue-fence-model8k-20261028-r503`, plan SHA256
+`144fa636b6ff5670441577bf4f93cca1ddf662d3cdab6a0c35d5c9523394e5fd`,
+compares retained normal R482 with private shared R502. Canonical C1 AR/noMTP,
+physical2K/4K/6K/8K, PP2048/chunk2048/TG128,capacity262273/YaRN2,
+RAM0/liveOFF/SSD0; two process warmups and four measured ABBA walks, with
+two separate full8K/TG1 diagnostic traces. Same corpus/frontier/checkpoint
+protocol; no changed benchmark or model payload. All23old HC functions and
+full metadata, the R501-qualified new body and other35GPU images verify.
+Actual model replacement, full output witnesses and speed remain unverified.
+
+Predecessor R501 strong96bcc32d/release8e603126, independent replay and
+external closure verify. Fresh boot/registry/KFD/model-stat/storage/profiler/
+installed-library/memory/CPU checks pass and repeat before stage. Exact CPU
+method and fresh-state rejecting controls pass; all24protected keeper helpers,
+including child ownership, thermal monitoring and automatic retirement, stay
+unchanged. Whole<=2700s,each command<=300s,CPU100C; first failure stops.
+Collection/hash/frozen independent review,strong owned-group closure,release
+and two independent external scans remain mandatory. Standing original-FD/peer
+waivers apply: leases=[],owner-waived-five-fds; no waived-lock operation or
+ownership claim. No build/install/tuning/conversion/heavyweight model hash/
+foreign cleanup/server deployment/MTP resumption or future grant.
+
+R503 FINE: all8frozen cases/frozen review/driver/collector/CPUreplay exit0,
+148hashes verify,184actual HCproducer replacements and26frontiers/24full
+128-ID vectors pass. Observed PP-2.869949%/ARguard-1.162708%;privateR502
+not promoted,normalR482 retained. Complete target diagnostic-4.962336%
+is separate,not a causal explanation of unprofiled loss. No sample removed.
+Strong `734417f3c4df197c9b850f916b854b8fbaaad1694d56114d87711d6d9c0117bb`;
+release `fb042a0415ea3db96bd3c3aa490ef5fdf522629bcecc39105748a1e802b5e015`.
+Two independent owned PID/start/group scans empty,KFDempty,boot/model-stat/
+registry receipts match. CPU/GPUpeaks86.875/77C. No ports assigned/checked,
+leases=[]/owner-waived-five-fds,no waived-lock operation or ownership claim.
+No owned job/transfer/waiter/reservation/future grant remains. A later scope
+requires a fresh frozen plan/live gate. No unchanged automatic retry.

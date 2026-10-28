@@ -8,15 +8,9 @@
   "latest_completed_block": "R501-HC-MoE-clock-free-component-qualified",
   "selected": "R482 normal shared attention delivery accepted by R483; R467/R420/R406 retained unchanged",
   "latest_release": {
-    "label": "lie-hc-moe-issue-fence-20261028-r501",
-    "plan_sha256": "e6b8072265e762826ec9380b6b13db95f3989ec07674ca7c2fd45b3159c1df5f",
-    "strong_sha256": "96bcc32d9a39e8cef7f7090f4347ea8be075c0e858dd016ed1360cf0a47ce8c6",
-    "release_sha256": "8e6031260b6c9443d7347c2fa73f29c554fcac8f430ccffda9bca05a235d6bfe",
-    "released_at": "2026-10-28T01:43:47.447659+00:00",
-    "leases": [],
-    "lease_policy": "owner-waived-five-fds",
-    "future_grant": false,
-    "external_scans": 2,
+    "label": "lie-hc-moe-issue-fence-model8k-20261028-r503",
+    "strong_sha256": "734417f3c4df197c9b850f916b854b8fbaaad1694d56114d87711d6d9c0117bb",
+    "release_sha256": "fb042a0415ea3db96bd3c3aa490ef5fdf522629bcecc39105748a1e802b5e015",
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
@@ -3208,7 +3202,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Canonical C1 AR/noMTP PP2048/chunk2048/TG128 model comparison, actual HC replacements and full output/image witnesses; normal R482 remains selected.",
+  "next_action": "Prepare a same-binary OFF/ON HC diagnostic over the selected shared owner, keeping module residency and host routing matched. Preserve R503 and separate unprofiled timings from complete-step diagnostic attribution before long-context/default admission.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3662,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R502 private shared C17 HC issue-boundary model build passes12CPU/sanitizer/entry/CMake tests and full byte/metadata/link audit. Canonical GPU model comparison remains.",
+  "current_work": "R503 model comparison closed/replayed:all26frontiers/24fullvectors/148hashes pass;PP-2.870%,ARguard-1.163%. Private R502 stays OFF,normal R482 retained. Separate trace target-4.962%;cause of unprofiled loss unproven.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6355,7 +6349,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R502 shared C17 model integration/preparation",
+  "last_completed_block": "R503 complete HC MoE model qualification and timing-boundary audit",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14045,5 +14039,16 @@
         "sha256": "958dd74a1739d5bdbba52418aff1b9de4620ec9ea71ca92fb8b79b264a454384"
       }
     }
+  },
+  "r503_hc_moe_issue_fence_model8k": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-hc-moe-issue-fence-model8k-2026-10-28.json",
+    "receipt_sha256": "5cf54e6219b9f9abe9c8c68daae052467d513ec94598ef3d98d03037630b6e49",
+    "plan_sha256": "144fa636b6ff5670441577bf4f93cca1ddf662d3cdab6a0c35d5c9523394e5fd",
+    "candidate_promoted": false,
+    "all148hashes": true,
+    "full_saved_review_reproduced": true,
+    "PP_delta_percent": -2.8699492798208714,
+    "AR_guard_delta_percent": -1.16270791413986
   }
 }

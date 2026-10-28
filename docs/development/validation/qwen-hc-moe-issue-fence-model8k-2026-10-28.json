@@ -1,0 +1,248 @@
+{
+  "schema": "synapse-lie.hc-moe-issue-fence-model8k-result.v1",
+  "passed": true,
+  "at": "2026-10-28T02:38:19.233809+00:00",
+  "label": "lie-hc-moe-issue-fence-model8k-20261028-r503",
+  "plan_sha256": "144fa636b6ff5670441577bf4f93cca1ddf662d3cdab6a0c35d5c9523394e5fd",
+  "source_commit": "99c8900f9eaa9db00c75a1cd231420cfa4578c40",
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 148,
+    "strong_sha256": "734417f3c4df197c9b850f916b854b8fbaaad1694d56114d87711d6d9c0117bb",
+    "release_sha256": "fb042a0415ea3db96bd3c3aa490ef5fdf522629bcecc39105748a1e802b5e015",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false,
+    "external_checker_sha256": "c34cd7d19328b40f3458749712cf2ad709a55dfa29d9ee298487eaed44aa6cf2",
+    "collection_transport": {
+      "codec": "zstd3-long27-single-thread",
+      "archive_bytes": 1401572,
+      "archive_sha256": "78fc512a57964e8b76d596efa0d8c766386a5b31d0f50b8811ea968b6cc0951b",
+      "transfer_seconds": 4.304262621997623,
+      "extraction_seconds": 0.024698063993128017,
+      "verification_seconds": 1.392927779990714,
+      "frozen_workload_changed": false
+    }
+  },
+  "points": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1693.490819798779,
+        "AR": 27.733125868289775
+      },
+      "candidate": {
+        "PP": 1693.2104053925566,
+        "AR": 27.72061695423068
+      },
+      "PP_delta_percent": -0.016558365888030835,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.0451045948390405,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1580.382672232028,
+        "AR": 27.515202827500246
+      },
+      "candidate": {
+        "PP": 1530.3001495668889,
+        "AR": 26.394828475526495
+      },
+      "PP_delta_percent": -3.16901238827213,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -4.07183751832636,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1558.019981724943,
+        "AR": 27.77576568937634
+      },
+      "candidate": {
+        "PP": 1484.7688869649273,
+        "AR": 27.744265643075742
+      },
+      "PP_delta_percent": -4.701550404951583,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": -0.11340838143895082,
+      "AR_positive_pairs": 0
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1561.8131249018882,
+        "AR": 27.76158162105547
+      },
+      "candidate": {
+        "PP": 1510.9446396376377,
+        "AR": 27.685349670138063
+      },
+      "PP_delta_percent": -3.2570148408405775,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.27459512918958096,
+      "AR_positive_pairs": 0
+    }
+  ],
+  "summary": {
+    "cells": 4,
+    "full_curve_equal_token": {
+      "PP": {
+        "control_tps": 1596.5666394153186,
+        "candidate_tps": 1550.7459866455583,
+        "delta_percent": -2.8699492798208714,
+        "paired_delta_percent": [
+          -2.158744731988338,
+          -3.5747038341173987
+        ],
+        "equal_token_observations": 8,
+        "tokens_per_observation": 2048
+      },
+      "AR": {
+        "control_tps": 27.696013582288206,
+        "candidate_tps": 27.37398984046569,
+        "delta_percent": -1.16270791413986,
+        "paired_delta_percent": [
+          -0.07806867344618551,
+          -2.22736201600926
+        ],
+        "equal_token_observations": 8,
+        "tokens_per_observation": 128
+      }
+    },
+    "PP_positive_cells": 0,
+    "PP_negative_cells": 4,
+    "PP_both_pairs_positive": 0,
+    "CPU_peak_C": 86.875,
+    "GPU_peak_C": 77.0
+  },
+  "all_samples_retained": true,
+  "actual_frontiers": 26,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "full_unprofiled_output_vectors": 24,
+  "actual_issue_fence_launches_verified": true,
+  "unchanged_other_dispatch_geometry_verified": true,
+  "exact_saved_review_reproduced": true,
+  "same_binary": false,
+  "same_executable_path": false,
+  "control_binary_sha256": "b824f3c4d4c43bd9942476f8cfd835c1fa1e1f3921b222f332667cdf7e45c1b1",
+  "candidate_binary_sha256": "958dd74a1739d5bdbba52418aff1b9de4620ec9ea71ca92fb8b79b264a454384",
+  "normal_selected_build_changed": false,
+  "delivery_decision_pending": true,
+  "additional_weight_quantization": false,
+  "additional_activation_narrowing": false,
+  "original_precision_gate_open": true,
+  "task_quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503.md",
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503.csv": "afb49209cb1d0d54d77dcca5cef5db1389e2b9e891ab7ee4a4e0f2c46e811420",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503-SAMPLES.csv": "1926faf2ea8885b149890305b25a69e911357b64c9784535f5d3ee4f6a8540a8",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503-LAUNCHES.csv": "a8a1b6dd992ef60548ce9ebfee9d393deb91c1e0fe4dd6a97e25446418b96b83",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503-PROFILES.csv": "60a7e9f2402f120624cfe6a12711d9e4cb219ffd260315585495c0643d652cf9",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503-PROFILE-DELTAS.csv": "06893b47c738e85aa56b211888b8bc0362592f391fac426eb7f84dfa6224a677",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503.md": "bf9f3300820a87bf0a65a40218f1ed06204e5fc877094c7ca79f74c30bc090ea",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL8K-R503-BOUNDARIES.csv": "db6396d40c483c739d5972f5571b0bd7f44698aad98fb1e8f6ed1b6896ddd91e"
+  },
+  "reused_publication_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r407-indexer-carry-normal256k/publish-result.py": "53dcc0c4dba76d3a5c9f4c20db62d33537ecd100fa7d5d282060d12f80df76c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/publish-result.py": "a9bd966107ce2c89f9848c62a245cf9f31e00d531d527627f20200fe86d29948"
+  },
+  "arithmetic_changes": "Only four-cell count assertions and equal-token observation count; PP2048/TG128 arithmetic unchanged.",
+  "publisher_sha256": "0ff646f7db29c6cdc05abceca99ec2e38d5315da632f9d4d49c66db603aed621",
+  "model_candidate_promoted": false,
+  "decision": "Retain R482; private candidate remains OFF. Preserve negative model observation and isolate before another performance/default decision.",
+  "unprofiled_boundary_audit": {
+    "passed": true,
+    "read_only": true,
+    "new_GPU_work": false,
+    "no_samples_removed": true,
+    "full24_original_output_vectors_and26_frontiers_pass": true,
+    "no_checkpoint_replay_or_persistent_cache_or_MTP": true,
+    "maximum_PP_boundary_delta_ns": 10330,
+    "maximum_TG_boundary_delta_ns": 804099,
+    "queue_ns_max": 37269,
+    "telemetry": [
+      {
+        "case": "control-warmup",
+        "memory_available_kib_min": 71392156,
+        "CPU_peak_C": 82.0,
+        "GPU_peak_C": 73.0,
+        "GPU_frequency_observed_Hz_min": 1242000000,
+        "GPU_frequency_observed_Hz_max": 2899000000
+      },
+      {
+        "case": "candidate-warmup",
+        "memory_available_kib_min": 71369416,
+        "CPU_peak_C": 78.25,
+        "GPU_peak_C": 75.0,
+        "GPU_frequency_observed_Hz_min": 1345000000,
+        "GPU_frequency_observed_Hz_max": 2899000000
+      },
+      {
+        "case": "control-a",
+        "memory_available_kib_min": 71386904,
+        "CPU_peak_C": 79.625,
+        "GPU_peak_C": 77.0,
+        "GPU_frequency_observed_Hz_min": 1373000000,
+        "GPU_frequency_observed_Hz_max": 2898000000
+      },
+      {
+        "case": "candidate-a",
+        "memory_available_kib_min": 71397988,
+        "CPU_peak_C": 78.75,
+        "GPU_peak_C": 76.0,
+        "GPU_frequency_observed_Hz_min": 1401000000,
+        "GPU_frequency_observed_Hz_max": 2898000000
+      },
+      {
+        "case": "candidate-b",
+        "memory_available_kib_min": 71293080,
+        "CPU_peak_C": 79.875,
+        "GPU_peak_C": 75.0,
+        "GPU_frequency_observed_Hz_min": 1440000000,
+        "GPU_frequency_observed_Hz_max": 2897000000
+      },
+      {
+        "case": "control-b",
+        "memory_available_kib_min": 71349108,
+        "CPU_peak_C": 79.5,
+        "GPU_peak_C": 76.0,
+        "GPU_frequency_observed_Hz_min": 1215000000,
+        "GPU_frequency_observed_Hz_max": 2899000000
+      }
+    ],
+    "sample_scope": "Whole unprofiled process including model load/untimed checkpoint; not phase-aligned frequency attribution or a hardware ceiling.",
+    "inference": "The observed model loss remains. Small recorded executor/walk boundary differences do not explain the large slow samples. No causal host, clock or kernel explanation is established.",
+    "next": "Prepare a same-binary OFF/ON HC diagnostic over the selected shared owner, keeping module residency and host routing matched. Preserve R503 and separate unprofiled timings from complete-step diagnostic attribution before long-context/default admission."
+  },
+  "profile_target": {
+    "control_ns": 306322297,
+    "candidate_ns": 291121554,
+    "delta_percent": -4.962336450486982,
+    "diagnostic_not_unprofiled_model_gain": true
+  },
+  "post_release_transport_binding": {
+    "passed": true,
+    "plan_sha256": "144fa636b6ff5670441577bf4f93cca1ddf662d3cdab6a0c35d5c9523394e5fd",
+    "GPU_workload_or_frozen_review_changed": false,
+    "reason": "The inherited external reader hardcodes historical R483. Before collection, bind an independently named read-only checker to R503 and the supplied plan hash; preserve frozen files.",
+    "source": {
+      "external-check.py": "49fff8abaf949aec44ffb5bfb5b0c852b07f4ede7f18a04db966ad14020469c9",
+      "external-check-r503.py": "c34cd7d19328b40f3458749712cf2ad709a55dfa29d9ee298487eaed44aa6cf2",
+      "collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+      "collect-closed-r503.py": "8514f9f71184485b18ea370dcca69171fade52ca791d07032b5dbf43882757dc",
+      "replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949"
+    },
+    "benchmark_files_unedited": true
+  },
+  "completion_publisher_sha256": "45043ada2d866a8bb218237e900960f61796529f23dca41128e06d1b13d9ddb7"
+}

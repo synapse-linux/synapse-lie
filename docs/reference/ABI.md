@@ -12,6 +12,11 @@ error handling stays with the existing caller. No new scheduler/session/KV ABI.
 Private build diagnostic is optimized-gfx1151-only and defaults OFF. Bench,
 server and captured bench link identical numerical/core archives and fatbins;
 runtime model selection and speed still require the planned GPU comparison.
+R503 now verifies184actual replacements and unchanged other dispatch geometry,
+all26frontiers/full128-ID witnesses and loaded images. The model observation
+regresses PP2.870%/ARguard1.163%;the private path remains unselected. No ABI,
+session,KV,reactive or task-quality change is inferred;same-binary isolation
+is required before a further performance/default decision.
 
 ## Private clock-free HC issue-boundary control — October 28, 2026
 
