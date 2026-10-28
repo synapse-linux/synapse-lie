@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R511 full SSM qualification harness ready
+
+R511 prepares the complete SSM verifier over the exact R510 image:15 CPU CTests
+pass, including full-ABI graph/refusal parsers and ASan/UBSan/LSan. The shared
+complete-array/FP64/timing oracles and GPU helper source remain exact. Five
+private2048 cases and six native-only tail controls are distinguished; all25
+invalid bindings will be checked on poisoned output buffers before timing.
+No GPU numeric/timing qualification or normal selection is claimed. Receipt:
+`docs/development/validation/qwen-ssm-full-token-qualifier-2026-10-28.json`.
+
+
 ## 2026-10-28 — R510 SSM full-token preparation, GPU qualification pending
 
 R510 prepares an exact2048-token SSM projection variant without changing the

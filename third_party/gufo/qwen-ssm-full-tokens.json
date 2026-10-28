@@ -50,5 +50,14 @@
   "operator_performance_assessed": false,
   "model_caller_integrated": false,
   "default_enabled": false,
-  "fallback_reason": "Private exact2048 preparation; complete GPU numerical, graph, image, timing and shared-model gates remain"
+  "fallback_reason": "Private exact2048 preparation; complete GPU numerical, graph, image, timing and shared-model gates remain",
+  "qualifier_preparation": {
+    "receipt": "docs/development/validation/qwen-ssm-full-token-qualifier-2026-10-28.json",
+    "sha256": "0182d05c8e5fbed9a1a8173f033c48032398c6e082a422f90e6ed9c746fe1ff2",
+    "CPU_CTest_count": 15,
+    "numerical_object_rebuilt": false,
+    "complete_linked_image_exact": true,
+    "actual_GPU_qualification": false,
+    "performance_measured": false
+  }
 }

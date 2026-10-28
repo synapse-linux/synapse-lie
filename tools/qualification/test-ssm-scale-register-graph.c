@@ -4,6 +4,19 @@
 #include <assert.h>
 #include <stdio.h>
 
+#if defined(LIE_TEST_SSM_FULL_TOKENS) && LIE_TEST_SSM_FULL_TOKENS
+static bool graph_node(unsigned comparison,const lie_scm_binding *b,
+    unsigned arm,unsigned stage,const void *const *args,size_t nargs,
+    const uint32_t grid[3],const uint32_t block[3],size_t lds) {
+  return comparison==1 && lie_ssm_full_tokens_graph_node(
+      b,arm,stage,args,nargs,grid,block,lds);
+}
+enum { comparison_count=1 };
+#else
+#define graph_node lie_ssm_scale_register_graph_node
+enum { comparison_count=4 };
+#endif
+
 static lie_scm_binding binding(void) {
   lie_scm_binding b={(void *)(uintptr_t)0x100000000ULL,
       (void *)(uintptr_t)0x200000000ULL,(void *)(uintptr_t)0x300000000ULL,
@@ -15,7 +28,7 @@ static lie_scm_binding binding(void) {
 int main(void) {
   lie_scm_binding b=binding();assert(lie_scm_valid(&b));
   unsigned refused=0;
-  for(unsigned comparison=1;comparison<=4;comparison++)
+  for(unsigned comparison=1;comparison<=comparison_count;comparison++)
   for(unsigned arm=0;arm<2;arm++)for(unsigned stage=0;stage<2;stage++) {
     unsigned char values[12][72]={{0}};
     const void *args[12];for(unsigned i=0;i<12;i++)args[i]=values[i];
@@ -34,8 +47,15 @@ int main(void) {
     const bool small=false;
     uint32_t grid[3]={stage?40:small?32:16,stage?64:small?128:64,stage?3:1},block[3]={256,1,1};
     const size_t count=stage?7:12;
-#define VALID() lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count,grid,block,0)
+#define VALID() graph_node(comparison,&b,arm,stage,args,count,grid,block,0)
     assert(VALID());
+#if defined(LIE_TEST_SSM_FULL_TOKENS) && LIE_TEST_SSM_FULL_TOKENS
+    for(unsigned n=0;n<=8193;++n)if(n!=2048) {
+      lie_scm_binding neighbor=b;neighbor.rows=n;
+      assert(!graph_node(comparison,&neighbor,arm,stage,args,count,grid,block,0));
+      ++refused;
+    }
+#endif
     for(unsigned arg=0;arg<count;arg++) {
       const size_t bytes=stage&&arg>=4?4:!stage&&arg==11?72:8;
       for(size_t byte=0;byte<bytes;byte++) {
@@ -47,17 +67,17 @@ int main(void) {
       grid[i]++;assert(!VALID());refused++;grid[i]--;
       block[i]++;assert(!VALID());refused++;block[i]--;
     }
-    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count-1,grid,block,0));
-    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count+1,grid,block,0));
-    assert(!lie_ssm_scale_register_graph_node(comparison,&b,2,stage,args,count,grid,block,0));
-    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,2,args,count,grid,block,0));
-    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count,grid,block,16));
-    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,NULL,count,grid,block,0));
-    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count,NULL,block,0));
-    assert(!lie_ssm_scale_register_graph_node(comparison,&b,arm,stage,args,count,grid,NULL,0));
-    assert(!lie_ssm_scale_register_graph_node(comparison,NULL,arm,stage,args,count,grid,block,0));
-    assert(!lie_ssm_scale_register_graph_node(0,&b,arm,stage,args,count,grid,block,0));
-    assert(!lie_ssm_scale_register_graph_node(5,&b,arm,stage,args,count,grid,block,0));
+    assert(!graph_node(comparison,&b,arm,stage,args,count-1,grid,block,0));
+    assert(!graph_node(comparison,&b,arm,stage,args,count+1,grid,block,0));
+    assert(!graph_node(comparison,&b,2,stage,args,count,grid,block,0));
+    assert(!graph_node(comparison,&b,arm,2,args,count,grid,block,0));
+    assert(!graph_node(comparison,&b,arm,stage,args,count,grid,block,16));
+    assert(!graph_node(comparison,&b,arm,stage,NULL,count,grid,block,0));
+    assert(!graph_node(comparison,&b,arm,stage,args,count,NULL,block,0));
+    assert(!graph_node(comparison,&b,arm,stage,args,count,grid,NULL,0));
+    assert(!graph_node(comparison,NULL,arm,stage,args,count,grid,block,0));
+    assert(!graph_node(0,&b,arm,stage,args,count,grid,block,0));
+    assert(!graph_node(comparison_count+1,&b,arm,stage,args,count,grid,block,0));
     refused+=11;
 #undef VALID
   }
@@ -85,6 +105,6 @@ int main(void) {
   assert(!lie_scm_graph_chain(timing,4,6));
   assert(!lie_scm_graph_chain(timing,5,4));
   assert(!lie_scm_graph_chain(timing,5,7));refused+=3;
-  printf("SSM small-tile graph: twelve valid full-ABI nodes, %u refusals, no GPU work\n",refused);
+  printf("SSM full-ABI graph: exact node arguments, %u refusals, no GPU work\n",refused);
   return 0;
 }

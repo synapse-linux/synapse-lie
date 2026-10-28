@@ -102,6 +102,16 @@ static inline bool lie_ssm_scale_register_graph_node(unsigned comparison,
                                   true,false);
 }
 
+/* Both arms use the full native signature. Only complete2048-token chunks
+ * may enter this private qualification graph; ragged callers stay native. */
+static inline bool lie_ssm_full_tokens_graph_node(const lie_scm_binding *b,
+    unsigned arm,unsigned stage,const void *const *args,size_t nargs,
+    const uint32_t grid[3],const uint32_t block[3],size_t dynamic_lds) {
+  if (!b || b->rows!=2048) return false;
+  return lie_scm_graph_node_layout(b,arm,stage,args,nargs,grid,block,dynamic_lds,
+                                  true,false);
+}
+
 /* Both the two-arm diagnostic and three-bank timing graphs use one stream. */
 static inline bool lie_scm_graph_chain(const unsigned (*edges)[2],size_t n,
                                       unsigned nodes) {
