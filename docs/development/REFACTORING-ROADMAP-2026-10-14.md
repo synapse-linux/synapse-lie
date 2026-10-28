@@ -1330,14 +1330,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         build. Fourteen distinct CPU/sanitizer checks and32actual CMake cases
         pass; initial test-signature failure retained and corrected invocation
         alone rerun. [Preparation](validation/qwen-indexer-query-reuse8-model-preparation-2026-10-28.json).
-      - [ ] Qualify actual selected functions/loaded module and full256K canonical
-        PP2048/TG128 before automatic model admission. Keep R509/four selected
-        until this delivery gate closes; MTP/2300PP/37AR remain separate/open.
+      - [x] R518 actual selected functions/16whole loaded indexer images and
+        full256K canonical PP2048/TG128:all128cells/768full vectors,148hashes,
+        exact replay/external retirement pass. PP+0.353778%,all128means positive,
+        opposing pairs -0.134173/+0.843583%;ARguard+0.038838%,unchanged dispatch.
+        No strict noninferiority or causal decode claim;negative samples stay.
+        [Result](validation/qwen-indexer-reuse8-model256k-result-2026-10-28.json).
         - [x] R518 full-context comparison method:171refusals,24unchanged owner
           helpers/main,19fresh-state refusals and hash-bound actual R508 trace
           replay pass. Same executable/path/module, two profiles, two complete
           warmups and four ABBA walks; no GPU admission/result claimed.
           [Method](validation/qwen-indexer-reuse8-model256k-method-2026-10-28.json).
+      - [ ] Automatic normal shared bench/server/captured delivery: preserve
+        exact bodies,C17 phase/context/shape/native/four fallbacks;qualify
+        instructions/ABI,CPU/sanitizer/build policy and actual normal model
+        comparison before replacing selected R509/four. This is the next
+        delivery block;MTP/2300PP/37AR remain separate/open. [Decision](validation/qwen-indexer-reuse8-model-delivery-decision-2026-10-28.json).
       - [ ] Separate follow-up after R518: assess owner-bound score-grid extent.
         The source-only96,000group census identifies entirely empty workgroups;
         it changes no current kernel or acceptance gate and measures no speedup.

@@ -1,3 +1,18 @@
+## 2026-10-28 — R518 full-context indexer scope closed/released
+
+Run `lie-indexer-reuse8-model256k-20261028-r518`, plan
+`389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423`.
+All eight cases, frozen reviewer, keeper/driver, collection, exact saved CPU
+replay,16whole-module checks and publication exit0;148hashes verified.
+Strong `8763a2859b342c6196ca7e1eb71a69b660a17fdbdf95fccefb61cf164ef10d0d`;
+release `51f6a0a28db9ca02c365315c67efef5972ee21318006ccda8b582176148dad17`
+at2026-10-28T09:59:14.555130Z. Two external owned PID/start/group scans empty,
+KFD empty,boot/model metadata unchanged and registry tail matches release.
+CPU/GPU95.625/85C. Leases=[]/owner-waived-five-fds; no waived lock operated.
+Ports unassigned/unchecked. No owned GPU job,transfer,waiter,reservation or
+future grant. Normal R509/four remains selected; subsequent GPU work requires
+its own bounded scope and fresh live gates. Historical admission follows.
+
 ## 2026-10-28 — R518 full-context indexer model comparison admitted
 
 Run `lie-indexer-reuse8-model256k-20261028-r518`, plan

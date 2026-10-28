@@ -5,16 +5,16 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R517 shared C17 private four/eight-query model comparison built for bench/server/captured; exact R516 bodies/metadata and other35 images;14 CPU checks/32 CMake cases pass. No new GPU run or PP/TG result; normal R509/four-query remains selected.",
+  "latest_completed_block": "R518 shared four/eight indexer full256K model comparison closed: PP+0.353778% with opposing pairs, all128means positive;148hashes/exact replay/16images/external retirement pass. Normal R509/four remains selected pending automatic delivery qualification.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-indexer-query-reuse8-20261028-r516",
-    "strong_sha256": "164b4ba3827f69b1b2728d6b53401c940625626dd49679bbc54fc5ffa9243188",
-    "release_sha256": "e90ea56e4ba0c25d01b11bc7994f780651dde73e1ad64ad76105d6454289ab8b",
+    "label": "lie-indexer-reuse8-model256k-20261028-r518",
+    "strong_sha256": "8763a2859b342c6196ca7e1eb71a69b660a17fdbdf95fccefb61cf164ef10d0d",
+    "release_sha256": "51f6a0a28db9ca02c365315c67efef5972ee21318006ccda8b582176148dad17",
     "external_passed": true
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Integrate the qualified issue-boundary body through the shared C17 HC selector and existing numerical entry,build common bench/server archives,then canonical PP2048/chunk2048/TG128 C1 model comparison. NormalR482 remains selected until qualification.",
+  "owned_gpu_work_remaining": false,
+  "next": "Normal automatic gfx1151 ordinary-prefill build, original C17 phase/context/span fallback, no private runtime override; complete instruction/ABI identity, focused CPU/sanitizer/build checks and actual normal model comparison.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3201,7 +3201,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Follow existing GPU driver5115 and CPU postprocessor30718. The latter waits for the actual R518 driver receipt then runs collection/external check, exact frozen-review replay, module residency and full report; no new GPU work/default promotion. Inspect actual exits and all128points before any delivery decision.",
+  "next_action": "Normal automatic gfx1151 ordinary-prefill build, original C17 phase/context/span fallback, no private runtime override; complete instruction/ABI identity, focused CPU/sanitizer/build checks and actual normal model comparison.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3661,7 +3661,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R518 measured control-a exited0 for all128frontiers; measured candidate-a running. Read-only indexer grid census identifies entirely empty workgroup issue as a separate unimplemented follow-up; no active workload or default change.",
+  "current_work": "Prepare automatic normal shared-client delivery of the qualified eight-query body; preserve original C17 phase/context/shape and native/four fallbacks. No new GPU scope admitted.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8102,7 +8102,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "Same driver/postprocessor live and first measured walk0.96,000integer-group census identifies a host/device-prefix-bound grid hypothesis; no source/kernel change or speed claim."
+    "evidence": "Existing R518 driver and all four CPU postprocessing steps terminated0. Full128cell report, exact frozen replay,16module checks and external release checks inspected; delivery decision recorded without dropping opposite-pair observations."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11573,7 +11573,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T09:19:41.871191+00:00",
+  "updated_at": "2026-10-28T10:03:39.418886+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11700,66 +11700,7 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": {
-    "label": "lie-indexer-reuse8-model256k-20261028-r518",
-    "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_MEASURED_CANDIDATE_A",
-    "admission": {
-      "at": "2026-10-28T08:25:04.078267+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 137918,
-      "supervisor_start_ticks": 57707143
-    },
-    "current_case": "candidate-a",
-    "observed_KFD": [
-      "138763"
-    ],
-    "local_driver_exec_session": 5115,
-    "local_launcher_PID": 1479680,
-    "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T091802993476Z.json",
-    "leases": [],
-    "lease_policy": "owner-waived-five-fds",
-    "future_grant": false,
-    "model_result_available": false,
-    "completed_cases": [
-      {
-        "actual_exit_code": 0,
-        "case": "profile-control-262144",
-        "event": "case_complete",
-        "index": 0
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "profile-candidate-262144",
-        "event": "case_complete",
-        "index": 1
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-warmup",
-        "event": "case_complete",
-        "index": 2
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-warmup",
-        "event": "case_complete",
-        "index": 3
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-a",
-        "event": "case_complete",
-        "index": 4
-      }
-    ]
-  },
+  "active_runtime": null,
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14207,66 +14148,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "label": "lie-indexer-reuse8-model256k-20261028-r518",
-    "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_MEASURED_CANDIDATE_A",
-    "admission": {
-      "at": "2026-10-28T08:25:04.078267+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 137918,
-      "supervisor_start_ticks": 57707143
-    },
-    "current_case": "candidate-a",
-    "observed_KFD": [
-      "138763"
-    ],
-    "local_driver_exec_session": 5115,
-    "local_launcher_PID": 1479680,
-    "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T091802993476Z.json",
-    "leases": [],
-    "lease_policy": "owner-waived-five-fds",
-    "future_grant": false,
-    "model_result_available": false,
-    "completed_cases": [
-      {
-        "actual_exit_code": 0,
-        "case": "profile-control-262144",
-        "event": "case_complete",
-        "index": 0
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "profile-candidate-262144",
-        "event": "case_complete",
-        "index": 1
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-warmup",
-        "event": "case_complete",
-        "index": 2
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-warmup",
-        "event": "case_complete",
-        "index": 3
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-a",
-        "event": "case_complete",
-        "index": 4
-      }
-    ]
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -14568,7 +14450,7 @@
   "r518_indexer_reuse8_model256k_runtime": {
     "label": "lie-indexer-reuse8-model256k-20261028-r518",
     "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
-    "state": "RUNNING_MEASURED_CANDIDATE_A",
+    "state": "CLOSED_REVIEWED_RELEASED",
     "admission": {
       "at": "2026-10-28T08:25:04.078267+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14580,18 +14462,16 @@
       "supervisor_pid": 137918,
       "supervisor_start_ticks": 57707143
     },
-    "current_case": "candidate-a",
-    "observed_KFD": [
-      "138763"
-    ],
+    "current_case": null,
+    "observed_KFD": [],
     "local_driver_exec_session": 5115,
     "local_launcher_PID": 1479680,
     "local_launcher_start_ticks": 19738112,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T091802993476Z.json",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T094518140432Z.json",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "future_grant": false,
-    "model_result_available": false,
+    "model_result_available": true,
     "completed_cases": [
       {
         "actual_exit_code": 0,
@@ -14622,11 +14502,27 @@
         "case": "control-a",
         "event": "case_complete",
         "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-b",
+        "event": "case_complete",
+        "index": 6
       }
-    ]
+    ],
+    "postprocessing_complete": true,
+    "driver_actual_exit_code": 0,
+    "release_sha256": "51f6a0a28db9ca02c365315c67efef5972ee21318006ccda8b582176148dad17",
+    "strong_sha256": "8763a2859b342c6196ca7e1eb71a69b660a17fdbdf95fccefb61cf164ef10d0d"
   },
   "r518_postprocessing": {
-    "state": "WAITING_EXISTING_DRIVER",
+    "state": "COMPLETE",
     "exec_session": 30718,
     "owner": {
       "pid": 1804390,
@@ -14668,7 +14564,10 @@
     "source_path": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/postprocess-after-close.py",
     "source_sha256": "43f8ad3fac7c93f0986fb8e6158281ef6727764543787c6ac7d1f1bc5ba2337a",
     "new_GPU_window_started": false,
-    "default_promotion": false
+    "default_promotion": false,
+    "all_steps_exit0": true,
+    "result_path": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/postprocess-result.json",
+    "result_sha256": "7d544b6cbc2c99b2359ae5f8d95df627e40e7d381995b86472e6d8256d74129c"
   },
   "r518_indexer_grid_extent_intake": {
     "passed": true,
@@ -14679,5 +14578,200 @@
     "speedup_measured": false,
     "active_R518_scope_changed": false,
     "host_device_prefix_contract_pending": true
+  },
+  "r518_first_pair_provisional": {
+    "provisional": true,
+    "final_collection_replay_complete": false,
+    "source": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/measured-pairs-20261028T093233156370Z.json",
+    "source_sha256": "d34abdcb1d6a83e34114d550f199ca14e61d4600bccae039efbabae76958dd2c",
+    "full256K_equal_token": {
+      "PP": {
+        "control_tps": 1387.6508715133054,
+        "candidate_tps": 1385.7890135955504,
+        "delta_percent": -0.13417336853069894
+      },
+      "AR": {
+        "control_tps": 26.601579199159634,
+        "candidate_tps": 26.59510522193696,
+        "delta_percent": -0.024336815398084966
+      }
+    },
+    "PP_positive_points": 24,
+    "PP_negative_points": 104,
+    "all128_points_retained": true,
+    "selected_points": [
+      {
+        "context": 2048,
+        "control_PP": 1694.686997716247,
+        "candidate_PP": 1690.5371251651814,
+        "PP_delta_percent": -0.2448754582207946,
+        "control_AR": 27.786006958299506,
+        "candidate_AR": 27.776585729446413,
+        "AR_delta_percent": -0.03390637908941008
+      },
+      {
+        "context": 8192,
+        "control_PP": 1563.7813135305964,
+        "candidate_PP": 1559.3608001301986,
+        "PP_delta_percent": -0.28268104767266156,
+        "control_AR": 27.787341664590265,
+        "candidate_AR": 27.772931274700994,
+        "AR_delta_percent": -0.05185954836275375
+      },
+      {
+        "context": 32768,
+        "control_PP": 1482.506048231972,
+        "candidate_PP": 1481.3270040637783,
+        "PP_delta_percent": -0.07953047946075431,
+        "control_AR": 27.584963070353762,
+        "candidate_AR": 27.57074499696253,
+        "AR_delta_percent": -0.05154284004283971
+      },
+      {
+        "context": 65536,
+        "control_PP": 1449.0628367943436,
+        "candidate_PP": 1444.3517930225826,
+        "PP_delta_percent": -0.32510969518637634,
+        "control_AR": 27.271670013224075,
+        "candidate_AR": 27.25235051991634,
+        "AR_delta_percent": -0.07084088835911384
+      },
+      {
+        "context": 131072,
+        "control_PP": 1379.2391887928745,
+        "candidate_PP": 1373.9400104811498,
+        "PP_delta_percent": -0.3842102482864318,
+        "control_AR": 26.62316395086558,
+        "candidate_AR": 26.613725772868662,
+        "AR_delta_percent": -0.03545100054350714
+      },
+      {
+        "context": 262144,
+        "control_PP": 1283.1853785818007,
+        "candidate_PP": 1279.1400533292476,
+        "PP_delta_percent": -0.315256495287064,
+        "control_AR": 25.428036465026427,
+        "candidate_AR": 25.436916374359814,
+        "AR_delta_percent": 0.034921726440040324
+      }
+    ],
+    "normal_default_changed": false,
+    "superseded_by_complete_result": "docs/development/validation/qwen-indexer-reuse8-model256k-result-2026-10-28.json"
+  },
+  "historical_active_gpu_window_R518": {
+    "label": "lie-indexer-reuse8-model256k-20261028-r518",
+    "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+    "state": "CLOSED_REVIEWED_RELEASED",
+    "admission": {
+      "at": "2026-10-28T08:25:04.078267+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "389da0e91a3040334117aaed0bd913887daf69a89b1e48b838b2fd8320b3d423",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 137918,
+      "supervisor_start_ticks": 57707143
+    },
+    "current_case": null,
+    "observed_KFD": [],
+    "local_driver_exec_session": 5115,
+    "local_launcher_PID": 1479680,
+    "local_launcher_start_ticks": 19738112,
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r518-indexer-reuse8-model256k/observation-20261028T094518140432Z.json",
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "model_result_available": true,
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-b",
+        "event": "case_complete",
+        "index": 6
+      }
+    ],
+    "postprocessing_complete": true,
+    "driver_actual_exit_code": 0,
+    "release_sha256": "51f6a0a28db9ca02c365315c67efef5972ee21318006ccda8b582176148dad17",
+    "strong_sha256": "8763a2859b342c6196ca7e1eb71a69b660a17fdbdf95fccefb61cf164ef10d0d"
+  },
+  "r518_indexer_reuse8_model256k_result": {
+    "receipt": "docs/development/validation/qwen-indexer-reuse8-model256k-result-2026-10-28.json",
+    "receipt_sha256": "709dcde8cf060bcee648b47f6596352ac605f60d9024c9bfeab836de065b0a20",
+    "summary": {
+      "cells": 128,
+      "full_curve_equal_token": {
+        "PP": {
+          "control_tps": 1383.522270567063,
+          "candidate_tps": 1388.4168630987976,
+          "delta_percent": 0.35377764679771495,
+          "paired_delta_percent": [
+            -0.13417336853069894,
+            0.8435827654172501
+          ],
+          "equal_token_observations": 256,
+          "tokens_per_observation": 2048
+        },
+        "AR": {
+          "control_tps": 26.586688634940185,
+          "candidate_tps": 26.59701434500302,
+          "delta_percent": 0.03883789442384877,
+          "paired_delta_percent": [
+            -0.024336815398084966,
+            0.10202167485882097
+          ],
+          "equal_token_observations": 256,
+          "tokens_per_observation": 128
+        }
+      },
+      "PP_positive_cells": 128,
+      "PP_negative_cells": 0,
+      "PP_positive_cell_pairs": 152,
+      "PP_both_pairs_positive": 24
+    },
+    "all_samples_retained": true,
+    "artifact_hashes_verified": 148,
+    "exact_replay_passed": true,
+    "external_passed": true,
+    "normal_promoted": false,
+    "decision_receipt": "docs/development/validation/qwen-indexer-reuse8-model-delivery-decision-2026-10-28.json",
+    "decision_sha256": "5f99e8b4474f5c8ac0976a5d954db9e30c6b1cbf5fa72cf3c4aaa4c77a6b3707"
   }
 }

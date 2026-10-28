@@ -21,13 +21,23 @@ qualifies complete score+mark with original F32 queries/stable ranking:latency
 -22.306/-8.767/-3.150/-1.905%at8K/32K/128K/256K,all48measured rounds improve.
 28cases/43complete operands/1008timed-array checks,three complete loaded images,
 29hashes and exact saved-array CPU replay/external retirement pass. Actual
-shared model launch and PP2048/TG128 qualification remain pending; normal indexer
+shared model launch and PP2048/TG128 were not measured by R516; normal indexer
 is still four-query. [R517 private model preparation](docs/development/validation/qwen-indexer-query-reuse8-model-preparation-2026-10-28.json)
 now links both exact scorers in one module through the shared C17 owner for
 bench, server and captured bench. Fourteen distinct CPU checks, including
 ASan/UBSan/LSan, and 32 actual CMake configurations pass. All other 35 GPU
 images remain byte-identical. This is a built comparison, not a new model
-throughput result or default. Earlier records retain their original decisions.
+throughput result or default. The [R518 complete model comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-MODEL256K-R518.md)
+now passes all128frontiers through256K,768full output vectors,148hashes,exact
+saved-review replay and16whole loaded indexer images. Full-curve PP is
+1383.522 to1388.417tok/s (+0.353778%); all128cell means improve,with opposing
+pairs -0.134173/+0.843583%. AR guard+0.038838%has unchanged dispatch. Negative
+pairs remain and strict all-cell noninferiority is unproven. The [delivery
+decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-MODEL256K-R518-DECISION.md)
+proceeds to automatic shared-client preparation and qualification; selected
+normal R509/four stays unchanged until that gate closes. CPU/GPU95.625/85C,
+two external retirement scans and release pass. No new precision narrowing,
+task-quality claim or MTP resumption. Earlier records retain their decisions.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

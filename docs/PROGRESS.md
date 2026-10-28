@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R518 full256K indexer comparison closed, normal delivery next
+
+All eight GPU cases, frozen reviewer, driver and four CPU processing steps
+exit0.148hashes,exact frozen-review replay,16whole loaded indexer images and
+two external retirement scans pass. All128frontiers and768full128-ID vectors
+remain. PP1383.522271 to1388.416863tok/s (+0.353778%),with pair changes
+-0.134173/+0.843583%; all128cell means improve,but only24have both pairs
+positive. AR26.586689 to26.597014 (+0.038838%),opposing pairs and unchanged
+decode dispatch. Preserve every contrary observation; no strict noninferiority
+or causal decode claim. Separate diagnostic ledger closes0ns and is not used
+to adjust throughput. CPU/GPU95.625/85C. Strong8763a285/release51f6a0a2;
+no owned GPU job or transfer remains,no future grant.
+
+Accept this small observed mean benefit for normal-delivery preparation;
+selected normal R509/four-query stays until actual automatic delivery passes
+its shared-client instruction/ABI/CPU/build and model gates. No new precision
+narrowing,task-quality qualification or MTP resumption. The broader P05 and
+2300PP/37AR objectives stay open. [All128cells](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-REUSE8-MODEL256K-R518.md)
+and [decision](development/validation/qwen-indexer-reuse8-model-delivery-decision-2026-10-28.json).
+
 ## 2026-10-28 — R518 grid-extent source audit, no active experiment change
 
 The measured control-a walk exited0 across all128frontiers; candidate-a is
