@@ -1,3 +1,20 @@
+## 2026-10-28 — R542 FINE, complete HC chain released
+
+Run `lie-hc-register-chain-20261028-r542`,frozen plan
+`260bc387e3fa7545eaec71214b93b88900f8521a79bfe1ef73402f338c88c341`.
+Admitted22:10:19.043993UTC,supervisor145728/start62658782;released22:12:08.760329UTC.
+Fixture,reviewer,driver,external verifier and exact CPU replay exit0;28 hashes
+verify before/after replay. Complete latency+22.515%,private OFF,R509unchanged.
+Strong `b426d6288ea56b8601e9105094468c1648cd26ad4a89e272aad9fb9dc7caeecb`;
+release `dc4d29329c20c9b2d9f58a4a196b514b286fe081c193534fad14a5e9ed495737`.
+Two frozen external post-GPU/pre-CPU-replay scans find owned PID/start/groups
+and KFD absent;boot/model-stat/registry match. No extra later scan or fresh
+remote-idle claim. CPU/GPU peaks73.125/53C;leases=[]/owner-waived-five-fds,
+no waived-lock/port operation. No owned GPU work,waiter,reservation,future grant,
+model inference/build/install/tuning/foreign cleanup or MTP resumption.
+[Complete receipt](development/validation/qwen-hc-register-chain-component-2026-10-28.json).
+The R540/R541 local-only preparation notes below precede this completed scope.
+
 ## 2026-10-28 — R541 exact-object HC chain qualification is local only
 
 GPU-masked client linking,C17 normal/ASan/UBSan/LSan and rejecting-reader checks.

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R542 complete HC-chain comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-R542.md)
+closes the R540/R541 GPU gates below:272 full array pairs,3128 FP64 summaries,
+actual graphs/images,28 hashes,identical CPU replay and external retirement
+pass. Complete latency3.384701 to4.146767ms regresses22.515%,0/6 measured pairs
+favorable. This private variant stays OFF;R509/R520 and MTP pause remain.
+No new model PP/TG or quality claim. The preparation notes below are historical.
+
 The [R541 complete selected HC-chain qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-QUALIFIER-R541.md)
 links the exact R540 numerical object and selected producer/down:all four images/
 37functions stay exact. Five CPU/sanitizer/reader tests and five wrong-build

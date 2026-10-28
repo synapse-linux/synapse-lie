@@ -2119,3 +2119,13 @@ pairs/3128FP64/296arguments/24nodes/21edges and balanced complete-chain timing
 are pending;R542fresh admission/retirement/replay comes next. R509 and MTPpause
 unchanged;no PP/TG/default or family closure inferred.
 [Complete qualifier](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-QUALIFIER-R541.md).
+
+R542 now closes this specific P05 instance:actual complete-chain GPU numerics,
+272 full pairs/3128 FP64 summaries/24 nodes/296 arguments/21 edges,28 hashes,
+identical saved-array CPU replay and two frozen external release scans pass.
+Complete producer/injection/down/mix latency3.384701to4.146767ms(+22.515006%),
+0/6measured pairs favorable;both AB/BA regress. Every warm/slow sample remains.
+The fewer static barriers do not establish a useful variant;no internal profile
+isolates a dynamic resource cause. Keep private OFF/R509 selected;no unchanged
+retry or model/default caller. Broader P05 and other families stay open,MTPpaused.
+[Complete result and samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-R542.md).

@@ -1,5 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R542 complete HC chain closes negative
+
+The actual original producer/injection/down/mix chain and frozen reviewer pass:
+272 full GPU pairs,3128 FP64 summaries,272 one-bit and612 common-mode rejection
+controls,24 actual graph nodes/296 arguments/21 edges and12 refused enqueues.
+Both actual loaded whole images match;the in-place injection,shared half tail,
+HC-gate subviews/backing and unused gap remain. Identical independent CPU
+saved-array replay and all28 artifact hashes verify before/after replay.
+
+Complete latency3.384701 to4.146767ms(+22.515006%),0/6 measured pairs favorable;
+AB+22.831735%,BA+22.199093%. Both warm rounds,every slow sample and ranges stay.
+The source/static barrier reduction did not help. No internal profile was in
+scope;occupancy,coalescing,shuffle/LDS/bandwidth causes are not established.
+Private variant stays OFF;no model caller or unchanged retry is justified.
+
+Fixture/frozen review/driver/external/CPU replay exit0;two external post-GPU/
+pre-CPU-replay scans empty,boot/model-stat/registry match. Keeper peaks CPU73.125C,
+GPU53C under CPU100C. Leases=[]/owner-waived-five-fds,no waived-lock/port claim,
+no owned GPU work or future grant. Two publisher-only schema mistakes exited1
+before any report write and are retained locally;corrected publication passes,
+with no frozen evidence or reviewer modification. No shader recompile,model
+inference,new PP/TG,quality/precision/default change or MTP resumption.
+
+R509 and full R520 curve remain selected. This closes the R540–R542 instance,
+not broader P05/2300PP/37AR. Next price a genuinely distinct reached HC/Q8/routed
+producer-consumer mechanism against retained stage costs and native ownership;
+do not repeat this register epilogue or unchanged SSM lifetime variants.
+[All samples,ranges,numerics and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-REGISTER-CHAIN-R542.md).
+
 ## 2026-10-28 — R541 complete HC-chain qualifier linked
 
 The actual selected issue-fence MoE producer includes next injection;original

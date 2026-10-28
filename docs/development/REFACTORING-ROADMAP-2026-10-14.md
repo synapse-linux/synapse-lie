@@ -2068,7 +2068,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     A duplicate external scan added after the frozen method is rejected and
     unverified; required original checks passed. No retry or R530 extra scan.
     [Result](validation/qwen-hc-deferred-tile128-component-2026-10-28.json).
-  - [ ] P05 distinct low-chain register epilogue, R540; no default admission.
+  - [x] P05 distinct low-chain register epilogue, R540–R542; qualified negative,
+    no default admission. Broader P05 remains open.
     - [x] Private original BM256/BN128/full11ABI source and exact24native
       GPU functions/full metadata/20public host entries. Low-chain gate streams
       exchange within wave32;only high publishes to original LDS. Original K16
@@ -2084,12 +2085,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       reader methods/two old oracles and five CMake refusals pass. Initial
       compile1,reader CTest8 and zero-test discovery retained;no install or GPU.
       [Qualifier](validation/qwen-hc-register-chain-qualifier-2026-10-28.json).
-    - [ ] Execute full arrays/FP64/actual11argument mixer graphs/loaded image,
+    - [x] R542 actual full arrays/FP64/actual11argument mixer graphs/loaded image,
       complete producer/down/mix/injection timing and independent rejecting replay:
-      planned272GPU pairs/3128FP64/24nodes/296arguments/21edges/12refusals.
-      A useful result still needs shared caller and full256K PP2048/TG128/AR
-      gates. Distinct from R204/R436 doubled-LDS publication,R530 fixed ABI and
-      R533 BM128 tile. R509 unchanged,MTPpaused,broader P05 remains open.
+      272GPU pairs/3128FP64/24nodes/296arguments/21edges/12refusals pass. All28
+      hashes and identical CPU replay/external closure verify. Complete latency
+      3.384701to4.146767ms(+22.515006%),0/6favorable,both orders regress;all warm/
+      slow samples stay. Private OFF;no unchanged retry or model caller for this
+      negative. A genuinely useful variant still needs shared caller/full256K
+      PP2048/TG128/AR gates. R509 unchanged,MTPpaused,broader P05 remains open.
+      [Complete result](validation/qwen-hc-register-chain-component-2026-10-28.json).
     [Preparation](validation/qwen-hc-register-epilogue-preparation-2026-10-28.json).
   - [x] Distinct P05 HC up/mix cooperative publication component(R203/R204):
     108exact arrays/576FP64witnesses per window,16actual graph bindings,

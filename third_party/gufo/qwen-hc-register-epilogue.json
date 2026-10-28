@@ -20,8 +20,8 @@
   },
   "qualification_record": "docs/development/validation/qwen-hc-register-epilogue-preparation-2026-10-28.json",
   "qualification_record_sha256": "ede68238a329c0a95ded1bf2b8e0e794a9aed83976420faadbed47c57f293259",
-  "GPU_qualified": false,
-  "performance_assessed": false,
+  "GPU_qualified": true,
+  "performance_assessed": true,
   "default_enabled": false,
   "qualifier_record": "docs/development/validation/qwen-hc-register-chain-qualifier-2026-10-28.json",
   "qualifier_record_sha256": "5b0e83207ecd1d2c14c681b4c7af9a80f78102407831085370edd7434bb7df7d",
@@ -42,5 +42,9 @@
     "tools/qualification/review-hc-q8-norm-view.py": "4a0f37a1de4ba9ebf239a302a0db62afd1b39af0b5a85594efa665baca7abe8c",
     "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3"
   },
-  "actual_model_caller_selected": false
+  "actual_model_caller_selected": false,
+  "component_record": "docs/development/validation/qwen-hc-register-chain-component-2026-10-28.json",
+  "component_record_sha256": "9e76985370ba860e9b851d4c219c7539641a8dcec20e46611863d4a51656a524",
+  "performance_scope": "Complete synthetic HC producer/injection/down/mix;not model PP/TG",
+  "component_decision": "COMPLETE_NUMERIC_PASS_OPERATOR_REGRESSION_PRIVATE"
 }
