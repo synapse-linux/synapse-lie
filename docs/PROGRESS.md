@@ -24,6 +24,18 @@ The initial staged-whitespace check exited2 on default CSV CRLF output and
 stopped the commit. Original files/check failure remain;LF regeneration
 preserves all19typed rows and exact totals. No GPU or measurement change.
 
+The retained per-symbol census now closes all288routed calls across six
+symbols:Q2 down151.127ms,IQ2 feature-wide BN128130.644ms,native fixed-bounds
+BN6481.638ms,scaled packing14.371ms,bounds0.234ms and scatter0.213ms.
+The mixed caller separates128-token groups and64-token tails;the first2K
+chunk does not use the cumulative direct-commit symbol. Both IQ2bodies already
+fix M640/K2560. R390 already tested feature-wide64on mixed48operators and
+regressed4.865803%in all6pairs/both orders;R447/R450/R455already cover Q2
+fixed-surface reduction. Retain those findings instead of calling them new
+axes. Packing source already retains five float4vectors;an extra required
+global input read is not established without ISA inspection. No new kernel
+proposal,source edit,model run or active-R520 change follows this audit.
+
 ## 2026-10-28 — R520 normal full256K delivery comparison admitted
 
 Frozen plan5cb07818 passes fresh R518 receipt/registry,boot,KFD,model metadata,

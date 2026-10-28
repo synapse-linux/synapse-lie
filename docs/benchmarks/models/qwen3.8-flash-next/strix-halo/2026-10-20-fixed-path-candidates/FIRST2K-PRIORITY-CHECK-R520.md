@@ -30,6 +30,36 @@ decision;it does not make the historical profile a fresh normal measurement.
 | Attention key/value pooling | 12 | 0.087755 | 0.007% |
 | Attention row storage and RoPE | 12 | 0.077878 | 0.006% |
 
+## Existing routed paths at the first chunk
+
+| Selected symbol | Calls | Kernel ms | Geometry buckets |
+|---|---:|---:|---:|
+| lie::qwen_hip::routed::RoutedQ2HalfStorageKernel | 48 | 151.127138 | 42 |
+| lie::qwen_hip::routed::RoutedIq2FeatureWideKernel | 48 | 130.644439 | 17 |
+| lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel | 48 | 81.638361 | 44 |
+| lie::qwen_hip::routed::PackQ2ScaledWaveRowsKernel | 48 | 14.371288 | 1 |
+| lie::qwen_hip::routed::RoutedPadBoundsKernel | 48 | 0.233837 | 1 |
+| lie::qwen_hip::routed::RoutedScatterKernel | 48 | 0.213431 | 1 |
+
+The mixed route uses BN128 feature-wide and BN64 native fixed-bounds,
+48calls each;the cumulative direct-commit cost must not be assigned to
+this first chunk. Both selected IQ2 bodies already fix M640/K2560.
+Propagating those constants again is not a new hypothesis. Q2 down remains
+the largest individual routed cost here. Its fixed-surface reduction was
+already qualified in R447 and tested through R450/R455;the R455 model
+decision retained native because the small result lacked sign coherence.
+Do not relabel that unchanged implementation as a new optimization.
+
+The wider BN64 replacement was already measured on the mixed48 operator
+replay in R390:latency+4.865803%,all6pairs and both order strata regress.
+Keep its negative evidence and native BN64;it is not an untested tail
+candidate. A distinct body needs a new source/ISA hypothesis before a run.
+
+Scaled packing already retains five float4 values between maximum
+reduction and conversion in its source. A second required input read
+has not been established. Verify the actual compiler loads/spills before
+pricing a proposed read removal or adding producer/consumer fusion.
+
 All19families close to 1222.283691ms/1539dispatches;unclassified0.
 These are kernel sums,not wall-clock phase latency or tok/s. No physical
 DRAM ceiling,bytes/s or occupancy is inferred. Q8-stored weights decoded

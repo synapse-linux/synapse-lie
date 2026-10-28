@@ -1,7 +1,7 @@
 {
   "schema": "synapse-lie.first2k-priority-check.v1",
   "passed": true,
-  "at": "2026-10-28T10:55:57.368944+00:00",
+  "at": "2026-10-28T11:15:09.283286+00:00",
   "CPU_only": true,
   "new_GPU_work": false,
   "new_throughput": false,
@@ -129,7 +129,49 @@
       "share_percent": 0.0063715159233029475
     }
   ],
+  "routed_symbol_rows": [
+    {
+      "symbol": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "calls": 48,
+      "kernel_ns": 151127138,
+      "geometry_buckets": 42
+    },
+    {
+      "symbol": "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "calls": 48,
+      "kernel_ns": 130644439,
+      "geometry_buckets": 17
+    },
+    {
+      "symbol": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "calls": 48,
+      "kernel_ns": 81638361,
+      "geometry_buckets": 44
+    },
+    {
+      "symbol": "lie::qwen_hip::routed::PackQ2ScaledWaveRowsKernel(float const*, __half*, float*, unsigned int)",
+      "calls": 48,
+      "kernel_ns": 14371288,
+      "geometry_buckets": 1
+    },
+    {
+      "symbol": "lie::qwen_hip::routed::RoutedPadBoundsKernel(unsigned int const*, int*, int*, unsigned int)",
+      "calls": 48,
+      "kernel_ns": 233837,
+      "geometry_buckets": 1
+    },
+    {
+      "symbol": "lie::qwen_hip::routed::RoutedScatterKernel(int const*, int const*, int*, int*, int*, unsigned int, unsigned int)",
+      "calls": 48,
+      "kernel_ns": 213431,
+      "geometry_buckets": 1
+    }
+  ],
   "original_indexer_admitted_from": 8192,
+  "both_IQ2_paths_already_shape_specialized": true,
+  "unchanged_BN64_wide_candidate_previously_regressed_percent": 4.865803,
+  "unchanged_Q2_fixed_surface_model_gate_previously_incoherent": true,
+  "packing_second_global_read_established": false,
   "actual_R520_first2k_indexer_calls": 0,
   "R520_final_collection_replay_pending": true,
   "first2k_indexer_causal_speedup_claim_permitted": false,
@@ -139,12 +181,17 @@
     "docs/development/validation/qwen-hc-moe-matched-model256k-attribution-2026-10-28.json": "4a1a3834930f5fc1eee9577fed33a8951f49ba78489a259d61ec5dc6ac325cb9",
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-STAGES.csv": "2a5a1c2f3854b620ee14bb34298cfc3853a320461e3aa8bb61bdb313bbd7f9a4",
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-STAGE-PHASES.csv": "ffd974caf4817eb99418aabf4ff0b78ddcead13f6d71a1767739640cdb2d0c17",
+    "evidence/q2-ar-prefill-recovery-20261019/r508-hc-moe-matched-model256k/HC-MOE-MATCHED-MODEL256K-R508-KERNELS.csv": "596c2524a038dc5aa82b8c42b6525d779312cf4c91e749c1cbd487a79b080652",
     "src/models/qwen_indexer_pair.c": "3cd5468bd352af8fa436a0967023c08b054a6b6f60c27cc253bd366976582ccd",
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "d7bbadc7f4c822090c2b3dfdc233f551416d293521c05f0e86d492e22399a427",
+    "kernels/hip/qwen_flash/routed.hpp": "5f39f30b72786d3da3f5985bc24c7f43851c60ac2586fe1f955e0d521cc05411",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WIDE64-COMPONENT.md": "44700fc73754c4ac834b51c706d1bcd57acdde341791b5868a04c2486145ef96",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FIXED-SURFACE-SAME-BINARY256K-R455-DECISION.md": "439ec9b0571487b3567c54adb48d516a74c414a85a6fd00353c4757cc8d57482",
     "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/actual-normal-traces-provisional.json": "88e1f374e6462e373c23e0a935aa263056dd70641123231cd1446b0a4dd15c9c",
-    "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/check-first2k-priorities.py": "34b1f579bb10328e9a1ac8ed8a151a02bb5be0ca047b8fce8cc1ae4556de95b5"
+    "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/check-first2k-priorities.py": "81914d307bb455027966c52c6bfdf198aa888cc594f082ae232e4933e1a8c773"
   },
   "published_sha256": {
-    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIRST2K-PRIORITY-CHECK-R520.md": "2c3f9e83db0cee9c741650f350c89b4c76d1d1ec8492ca0e60444ec28effa659",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIRST2K-PRIORITY-CHECK-R520.md": "b72dfab6c4aafacf2aa165219945454391d1ec1f66d38a08a23cdfde909caca7",
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIRST2K-PRIORITY-CHECK-R520.csv": "7bd9a71d14bfb4fca50110e28e94126e528bbc9221edd49994cc67f6b14fc613"
   },
   "frozen_R508_narrative_staleness_retained": true,

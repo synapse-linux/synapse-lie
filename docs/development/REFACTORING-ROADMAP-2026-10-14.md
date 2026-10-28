@@ -1369,6 +1369,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         R508 first2K attribution closes all19families:30.944/24.975/12.750%
         for those three families. Historical diagnostics are not fresh R520
         throughput. [Evidence](validation/qwen-first2k-priority-check-2026-10-28.json).
+        The routed audit resolves the real mixed BN128/BN64 paths and already
+        constant IQ2M/K. Preserve R390's six-pair feature-wide64regression and
+        R447/R450/R455Q2fixed-surface results;neither unchanged instance is a
+        new axis. Packing's source values are already retained across its
+        reduction/conversion. Actual ISA/load/pressure evidence must precede
+        a distinct numerical proposal after the current delivery gate.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads
