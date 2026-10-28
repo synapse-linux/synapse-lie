@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R526 preparation committed c285f781d;R527 actual48count operator/review/replay/retirement pass;latency+0.0181425%,1/6faster,no normal admission",
+  "latest_completed_block": "R528 actual-selected HC correction and private fixed-caller source/CPU/sanitizer/native-equivalence/ISA preparation complete;no candidate GPU run or normal admission",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-compact-real-counts-20261028-r527",
@@ -20,7 +20,7 @@
     "exact_saved_CPU_replay": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Follow existing driver21389 and CPU postprocessor15200. Wait for the actual R520 termination,then automatic collection/external check,exact frozen-review replay,normal module residency and full128cell report. No second GPU scope or restart on observation timeout.",
+  "next": "Complete exact R528 deferred-surface full-output/FP64,7/11argument graph/loaded-image qualifier,then bounded balanced operator qualification. R509 selected;MTP paused;no unchanged Q2/model rerun.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Audit selected HcMixParallel<true> actual resources/ISA and strict C17 ordinary-prefill caller,retained HC negatives and F32 arithmetic. HC historicalfirst2K305.266ms/24.975%;do not repeat unchanged Q2 cohort or model curve. R509 selected,MTP paused;2300PP/37AR still open.",
+  "next_action": "Complete exact R528 deferred-surface full-output/FP64,7/11argument graph/loaded-image qualifier,then bounded balanced operator qualification. R509 selected;MTP paused;no unchanged Q2/model rerun.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Return to paid first2K HC chain;source/ISA/caller audit of HcMixParallel<true> before a distinct specialization.",
+  "current_work": "R528 fixes actual deferred2048/M10240/K320/null-Q8 caller;GPU numerical/operator/model qualification pending. Old HcMixParallel target corrected to actual HcMixDeferredNormKernel.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3804,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R526/R527",
-    "receipt": "docs/development/validation/qwen-q2-compact-real-counts-component-2026-10-28.json"
+    "block": "R528",
+    "receipt": "docs/development/validation/qwen-hc-deferred-surface-preparation-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4987,11 +4987,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": {
-    "classification": "progress",
-    "block": "R525",
-    "commit": "d5b0dae91"
-  },
+  "previous_goal_turn_classification": "no progress: status-only; selected state and last release revalidated before implementation",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6361,7 +6357,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R526 preparation committed c285f781d;R527 actual48count operator/review/replay/retirement pass;latency+0.0181425%,1/6faster,no normal admission",
+  "last_completed_block": "R528 actual-selected HC correction and private fixed-caller source/CPU/sanitizer/native-equivalence/ISA preparation complete;no candidate GPU run or normal admission",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8163,7 +8159,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Audit the actually selected two-wave fixed-K Q8 cooperative AR stack atK2560/M16384or13312, prior scale/publication negatives and possible wave0-owned product retention. Do not repeat the unselected scalar fixed-K idea; preserve native64threads/global encoded loads/FMA order/reduction/barrier and original formats. No new GPU admission or speed claim yet.",
+  "next_available_safe_action": "Complete exact R528 deferred-surface full-output/FP64,7/11argument graph/loaded-image qualifier,then bounded balanced operator qualification. R509 selected;MTP paused;no unchanged Q2/model rerun.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11579,7 +11575,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T16:03:04.299761+00:00",
+  "updated_at": "2026-10-28",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17197,5 +17193,14 @@
     "normal_default_changed": false,
     "raw_arrays_remote": true,
     "full_array_CPU_replay": true
+  },
+  "hc_deferred_surface_preparation": {
+    "record": "docs/development/validation/qwen-hc-deferred-surface-preparation-2026-10-28.json",
+    "sha256": "6cd2f4c3d4af7e95cf561e4f83adf965cde38d1b716274dd95a11dbeed35f5ad",
+    "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r528-hc-deferred-surface-preparation",
+    "GPU_used": false,
+    "numerical_qualified": false,
+    "operator_performance_assessed": false,
+    "normal_default_changed": false
   }
 }

@@ -1,3 +1,15 @@
+## 2026-10-28 — R528 is local preparation only
+
+Actual selected HC code/host audit, GPU-masked local numerical compilation and
+C17/sanitizer checks only. No .157 stage,model read,GPU job,FD,lease,waiter or
+reservation is created. The private fixed deferred caller is not admitted or
+numerically/performance qualified. R527 below remains the last verified GPU
+release; this is not a fresh claim that the remote host is idle. A later concrete
+component scope must refresh boot/registry/KFD/model-stat/RAM/storage/thermal
+gates and preserve owned bounded closure/release/external verification.
+Leases remain owner-waived; no waived lock is said to have operated. No future
+grant,remote build,installation,tuning or foreign cleanup. R509 selected,MTP paused.
+
 ## 2026-10-28 — R527 retained-count Q2 component closed/released
 
 Run`lie-q2-compact-real-counts-20261028-r527`,plan

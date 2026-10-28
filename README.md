@@ -108,6 +108,15 @@ opposing order means;all slow/warm samples stay. No coherent gain or normal
 admission;R525's scoped skew benefit remains. R509 stays selected,MTP paused.
 Return to the larger retained first2K HC chain before a distinct source/ISA axis.
 
+The [R528 deferred-HC preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-SURFACE-PREPARATION-R528.md)
+binds the actual selected deferred mixer, rather than the absent old parallel
+instance. One private fixed2048-row caller shares its exact original numerical
+body. All24 native GPU functions/full metadata and20 public host entries remain
+exact. Two C17/sanitizer tests pass with8245 refusals per mode. Static packets
+3817 to2890 and arguments11 to7 accompany higher VGPR242 to254; these are not
+GPU speed or occupancy measurements. Numerical, complete-operator and shared
+model gates remain open. R509 stays selected; MTP stays paused.
+
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.
 The [R483 actual normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-NORMAL8K-R483.md)

@@ -1957,6 +1957,24 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.
+  - [ ] P05 selected deferred-HC fixed caller surface,R528;model admission open.
+    - [x] Bind actual R509 function images/host entry and historical first2K
+      call attribution. The pending old HcMixParallel target is absent;actual
+      deferred mixer is HcMixDeferredNormKernel,46calls/40.796161ms. Preserve
+      distinct48call normalized-view branch and R436 negative evidence.
+    - [x] Share the exact360-line native body;private2048/M10240/K320/null-Q8
+      wrapper only. All24native GPU functions/full metadata and20public host
+      bodies exact,one added kernel. C17 normal/sanitizer tests pass8245refusals/
+      640tile mapping per mode. Static3817to2890packets/11to7args,but242to254VGPR;
+      no GPU/numerical/performance/occupancy claim. Selected R509 unchanged.
+    - [ ] Full-output/encoded FP64 rejecting reviewer,actual graph function/
+      all7or11arguments/edges and whole loaded-image qualifier over exact objects.
+    - [ ] Fresh bounded complete-operator numerical/ABBA timing and saved-array
+      CPU replay/external release. Keep both order strata and every slow sample.
+    - [ ] Useful component result followed by shared ordinary-prefill caller
+      delivery and canonical PP2048/TG128 corpus-walk through256K/AR guards;
+      preserve native other shapes/phases/targets and no new precision loss.
+    [Preparation](validation/qwen-hc-deferred-surface-preparation-2026-10-28.json).
   - [x] Distinct P05 HC up/mix cooperative publication component(R203/R204):
     108exact arrays/576FP64witnesses per window,16actual graph bindings,
     96timed checks and20hashes with CPU replay pass. Identical native bodies;

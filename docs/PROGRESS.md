@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R528 selected deferred HC surface prepared without arithmetic changes
+
+The preceding status-only turn made no implementation progress. Revalidate
+clean selected R509 and R527 closure, then audit actual selected code before
+editing. All36 code images bind to R509: `HcMixParallelKernel` is absent;
+the paid deferred target is `HcMixDeferredNormKernel`,46 historical first2K
+calls/40.796161ms,distinct from the48 current-view calls. The selected host
+entry/C17 plan and complete instruction bytes are verified. This corrects
+the pending target description without changing old measurements.
+
+One private wrapper fixes the actual2048/M10240/K320/null-Q8 caller surface.
+The exact360-line native body becomes a shared include; no numerical algorithm,
+storage, K16 chain, rounding, tile, barrier topology or output is edited.
+All24 original GPU functions/full metadata and20 public host bodies remain
+exact in native/combined rebuilds. One added function: arguments11to7,
+packets3817to2890,SGPR33to22,but VGPR242to254,LDS24576 unchanged,zero scratch.
+Static barriers26to28 are preserved as compiler output,not a claimed sync gain.
+No dynamic instruction,bandwidth,occupancy or performance conclusion follows.
+
+Both focused C17 CTests/ASan/UBSan/LSan pass:8245 rejecting bindings and640-tile
+bijection per mode. Local GPU-masked compilation/CPU audits peak75.875C under
+98C,nice10,max two CPU jobs. Global /tmp remains full; only an owned TMPDIR
+is used. Initial read-only missing-path/msgpack lookups are retained;no install.
+The initial CPU publisher exits1on old CTest success-text spelling;retain it,
+bind actual five command exits/current transcript and resume publication only.
+No .157 stage,GPU execution,model read or admission;R527 remains latest release.
+R509 remains selected,MTP paused,2300PP/37AR open. Next complete full-output,
+FP64,actual graph ABI and loaded-image qualifier,then balanced complete-operator
+timing before any shared model/default delivery.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-SURFACE-PREPARATION-R528.md).
+
 ## 2026-10-28 — R527 real-count Q2 operator closes without a coherent gain
 
 R526 preparation committed`c285f781d`;R527 freezes the unchanged numerical
