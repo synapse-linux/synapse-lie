@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R519 automatic shared-client indexer preparation complete
+
+Normal bench/server/captured now build the same four/eight score bodies and
+original mark path through the existing C17 owner. Automatic eight-query
+selection applies only inside the already-qualified ordinary-prefill and
+512-row subcall envelope;original native/four fallbacks remain. Normal entry
+ignores the private override;the private process-static comparison remains.
+Both complete instruction bodies and metadata match R516,all35other GPU
+images are byte-identical and core/matrix archives are unchanged from R517.
+No mathematical body,precision,model file,decode or MTP change.
+
+24focused CPU checks pass,including ASan/UBSan/LSan,18,414valid binding cases
+per mode,actual nine score/eight mark arguments and ten normal-entry
+environment/refusal cases.32actual CMake configurations verify architecture,
+format-only and diagnostic isolation. Only the indexer object was recompiled;
+three clients link the same fatbin and masked identities match the parent.
+CPU/build peak81.25/73.25C,all commands exit0. No GPU/model run in R519.
+Selected normal R509/four remains until an actual normal-delivery comparison
+and launch/image verification. [Preparation receipt](development/validation/qwen-indexer-reuse8-normal-preparation-2026-10-28.json).
+
 ## 2026-10-28 — R518 full256K indexer comparison closed, normal delivery next
 
 All eight GPU cases, frozen reviewer, driver and four CPU processing steps

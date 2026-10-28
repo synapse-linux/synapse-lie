@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: MIT
-// Same-module comparison over the single original F32 scoring body.
-#if !defined(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC) || !LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC
-#error "The unqualified eight-query model delivery is private only"
+// Shared normal/private module over the single original F32 scoring body.
+#if defined(LIE_QWEN_INDEXER_REUSE8_NORMAL) && LIE_QWEN_INDEXER_REUSE8_NORMAL && \
+    defined(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC) && LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC
+#error "Select normal delivery or private comparison, not both"
+#endif
+#if !(defined(LIE_QWEN_INDEXER_REUSE8_NORMAL) && LIE_QWEN_INDEXER_REUSE8_NORMAL) && \
+    !(defined(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC) && LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
+#error "The shared indexer requires an explicit normal or diagnostic build"
 #endif
 #include "lie/qwen_indexer_reuse.h"
 #include "lie/kernel_plan.h"

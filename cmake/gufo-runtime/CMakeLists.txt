@@ -462,7 +462,17 @@ if(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
   set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/indexer_reuse_compare.hip"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
     "LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC=1")
-elseif(indexer_carry_default_enabled OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
+elseif(indexer_carry_default_enabled)
+  # Same qualified numerical bodies and original shared caller as R518.
+  # Normal clients have no private runtime override; C17 retains four/native
+  # fallbacks outside the qualified subcall/ordinary-prefill envelope.
+  set(indexer_instance indexer_reuse_compare.hip)
+  set(indexer_definition LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1
+    LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=0)
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/indexer_reuse_compare.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_INDEXER_REUSE8_NORMAL=1")
+elseif(LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)
   set(indexer_instance indexer_float_carry.hip)
   set(indexer_definition
     "LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=$<BOOL:${indexer_carry_default_enabled}>"

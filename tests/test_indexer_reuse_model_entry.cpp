@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Actual private model enqueue with a CPU recorder; no model/GPU execution.
+// Actual shared normal/private enqueue; CPU recorder, no model/GPU execution.
 #include "lie/qwen_indexer_reuse.h"
 #include "lie/kernel_plan.h"
 #include <cassert>
@@ -29,8 +29,12 @@ template<class...T>static void record(int symbol,dim3 grid,dim3 block,
 #undef hipLaunchKernelGGL
 
 int main(){
+#if defined(LIE_QWEN_INDEXER_REUSE8_NORMAL) && LIE_QWEN_INDEXER_REUSE8_NORMAL
+    const bool eight=true;
+#else
     const char*setting=std::getenv("LIE_DIAG_INDEXER_QUERY_REUSE8");
     const bool eight=!setting||std::strcmp(setting,"1")==0;
+#endif
     lie_qwen_indexer_pair_binding b{
         reinterpret_cast<const float*>(0x100000000ULL),
         reinterpret_cast<const void*>(0x200000000ULL),

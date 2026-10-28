@@ -1346,6 +1346,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         instructions/ABI,CPU/sanitizer/build policy and actual normal model
         comparison before replacing selected R509/four. This is the next
         delivery block;MTP/2300PP/37AR remain separate/open. [Decision](validation/qwen-indexer-reuse8-model-delivery-decision-2026-10-28.json).
+        - [x] R519 normal clients built: no private override,exact four/eight
+          instructions/metadata,35unchanged GPU images and existing core/matrix
+          archives;24CPU/sanitizer checks and32actual CMake configurations pass.
+          Original C17 phase/context/span/native/four fallback remains. No
+          GPU/model run or selected-build change. [Preparation](validation/qwen-indexer-reuse8-normal-preparation-2026-10-28.json).
       - [ ] Separate follow-up after R518: assess owner-bound score-grid extent.
         The source-only96,000group census identifies entirely empty workgroups;
         it changes no current kernel or acceptance gate and measures no speedup.

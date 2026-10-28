@@ -38,6 +38,13 @@ proceeds to automatic shared-client preparation and qualification; selected
 normal R509/four stays unchanged until that gate closes. CPU/GPU95.625/85C,
 two external retirement scans and release pass. No new precision narrowing,
 task-quality claim or MTP resumption. Earlier records retain their decisions.
+The [R519 normal-client preparation](docs/development/validation/qwen-indexer-reuse8-normal-preparation-2026-10-28.json)
+builds the automatic shared bench/server/captured module without the private
+runtime override. Both full instruction bodies/metadata match R516;other35
+GPU images and existing core/matrix archives remain byte-exact.24CPU checks,
+including sanitizers,and32actual CMake configurations pass. Original C17
+phase/context/span gates and native/four fallbacks remain. This is preparation;
+actual normal-delivery model qualification is pending and R509stays selected.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

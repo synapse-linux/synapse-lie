@@ -2,8 +2,15 @@
 // Enqueue only; C17 owns validation and the original model owns sticky errors.
 extern "C" bool lie_hip_qwen_indexer_float_carry(
     const lie_qwen_indexer_pair_binding* binding,void* stream_handle) {
+#if defined(LIE_QWEN_INDEXER_REUSE8_NORMAL) && LIE_QWEN_INDEXER_REUSE8_NORMAL
+  // C17 selects eight only within the qualified borrowed-span envelope.
+  constexpr bool requested=true;
+#elif defined(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC) && LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC
   static const bool requested=lie_kernel_variant_enabled(
       true,std::getenv("LIE_DIAG_INDEXER_QUERY_REUSE8"));
+#else
+#error "The enqueue policy needs an explicit normal or diagnostic build"
+#endif
   lie_qwen_indexer_plan plan{};
   const auto variant=lie_qwen_indexer_reuse_plan_make(binding,requested,&plan);
   if(variant==LIE_QWEN_INDEXER_REUSE_REFUSED) return false;

@@ -59,7 +59,11 @@ for optimized, arch, flags in itertools.product((False, True), ('gfx1100', 'gfx1
             assert sources.endswith('/indexer_reuse_compare.hip')
             assert definitions == 'LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1;LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=0'
             assert private_definition == 'LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC=1'
-        elif flags[1] or (not any(flags) and optimized and arch == 'gfx1151'):
+        elif not any(flags) and optimized and arch == 'gfx1151':
+            assert sources.endswith('/indexer_reuse_compare.hip')
+            assert definitions == 'LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1;LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=0'
+            assert private_definition == 'LIE_QWEN_INDEXER_REUSE8_NORMAL=1'
+        elif flags[1]:
             assert sources.endswith('/indexer_float_carry.hip')
             assert definitions == ('LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=' + str(int(not flags[1])) +
                                    ';LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=' + str(int(flags[1])))
@@ -68,10 +72,10 @@ for optimized, arch, flags in itertools.product((False, True), ('gfx1100', 'gfx1
             assert definitions == 'LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC=1'
         else:
             assert sources == 'empty.c' and definitions == 'NOTFOUND'
-        if not flags[2]:
+        if not flags[2] and not (not any(flags) and optimized and arch == 'gfx1151'):
             assert private_definition == 'NOTFOUND'
     records.append(dict(argv=argv, actual_exit_code=result.returncode,
                         expected_refusal=conflict or ineligible))
 (output / 'result.json').write_text(json.dumps(dict(passed=True, GPU_used=False,
     configurations=len(records), actual_configures=records), indent=2) + '\n')
-print('Actual indexer policy: 32 configurations; normal four-query default preserved; no GPU execution')
+print('Actual indexer policy: 32 configurations; shared normal eight-query candidate and diagnostic isolation; no GPU execution')

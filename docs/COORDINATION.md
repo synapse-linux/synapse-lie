@@ -1,3 +1,12 @@
+## 2026-10-28 — R519 normal-client preparation is local only
+
+GPU-masked local compilation/linking and CPU/sanitizer/build-policy checks
+only. No .157 stage,model run,lease,waiter or reservation from R519. The
+latest qualified predecessor remains R518 below. A normal-delivery model
+comparison still requires a separately frozen bounded scope and fresh live
+registry/KFD/boot/model/resource checks under standing owner authorization.
+Selected normal R509/four remains unchanged;no future grant.
+
 ## 2026-10-28 — R518 full-context indexer scope closed/released
 
 Run `lie-indexer-reuse8-model256k-20261028-r518`, plan

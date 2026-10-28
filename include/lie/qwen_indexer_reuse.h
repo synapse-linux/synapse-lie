@@ -12,7 +12,7 @@ typedef enum {
 } lie_qwen_indexer_reuse;
 /* Called only after the existing shared model selector admits ordinary
  * PP2048 at8K..256K. Validate the original borrowed spans exactly once.
- * The private eight-query choice additionally requires the qualified512-row
+ * The eight-query choice additionally requires the qualified512-row
  * subcall. Other valid bindings retain four-query geometry. Refusal writes
  * nothing; no position contents are read and no GPU work is submitted. */
 lie_qwen_indexer_reuse lie_qwen_indexer_reuse_plan_make(
