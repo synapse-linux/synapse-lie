@@ -246,6 +246,16 @@ if(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC)
 endif()
 option(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
   "Build the internal original-product Q8 K-cooperation comparison" OFF)
+option(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
+  "Build the internal R501 clock-free HC MoE model comparison" OFF)
+if(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "HC issue-fence model qualification requires optimized gfx1151")
+  endif()
+endif()
+set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=$<BOOL:${LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC}>")
 option(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC
   "Build the private R325 HC normalized-row delivery model comparison" OFF)
 if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR

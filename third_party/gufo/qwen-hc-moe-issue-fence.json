@@ -31,7 +31,7 @@
   "receipt_sha256": "f8e50dda5ca276cb074ea7fdd8ff04e7e4815e15166312752b837849bfd2d3c4",
   "GPU_numerics_qualified": true,
   "operator_performance_measured": true,
-  "model_caller_integrated": false,
+  "model_caller_integrated": true,
   "default_enabled": false,
   "new_weight_quantization": false,
   "new_activation_narrowing": false,
@@ -50,7 +50,7 @@
     "compiled": true,
     "launch_verified": true,
     "model_selected": false,
-    "fallback_reason": "qualified-component-awaiting-shared-model-integration"
+    "fallback_reason": "qualified-component-shared-model-integrated-awaiting-model-qualification"
   },
   "GPU_receipt": "docs/development/validation/qwen-hc-moe-issue-fence-component-2026-10-28.json",
   "GPU_receipt_sha256": "d6e1bece193f7fa614f0c7be85bab913d157c1ffe815a85533b53244b31307a9",
@@ -76,5 +76,24 @@
     "tools/qualification/review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
     "tools/qualification/test-hc-moe-issue-fence-review.py": "b0e7150c15da72719d33eaca6ec6fa6d446c1fd3c00602cbf235b2124c19bd54"
   },
-  "component_latency_change_percent": -5.912976117191226
+  "component_latency_change_percent": -5.912976117191226,
+  "model_GPU_launch_verified": false,
+  "model_performance_measured": false,
+  "model_integration_receipt": "docs/development/validation/qwen-hc-moe-issue-fence-model-preparation-2026-10-28.json",
+  "model_integration_receipt_sha256": "c2f99d8541c6a68760c8b5219f737a36a0911c781bf005ab5f92c421414eae83",
+  "model_integration_source_sha256": {
+    "include/lie/qwen_hc_moe_next.h": "aa8297ff141be78ce8e120a3e5201408bc6620055a00632ff3cd46c3e1e4ae17",
+    "src/models/qwen_hc.c": "8fb1456e7c2d3b79619e6ad24d3915df5717bc5d9396fca42f3fb4f5694bcf08",
+    "kernels/hip/qwen_flash/hc.hip": "e596219eabd9633864a39bab6fe1afd242f824342dcb1d12cb99b2772c20a113",
+    "kernels/hip/qwen_flash/hc_moe_model_entry.inc": "ccddff429409a395bb2db74e7a313c700fedaa0954c6a7fb6fc4fdb9cee21844",
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "kernels/hip/qwen_flash/hc_moe_register_even.hpp": "5b3503ef2ecf2545d1808d00a8c554ea929ebfccb54e0ff0340374623d6a8a09",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "cmake/gufo-runtime/CMakeLists.txt": "99593c4d8c561b5107e1a9ccc83a49d3a42f1147b218635314c9e0fcee42472c",
+    "cmake/qwen-matrix.cmake": "07cc99065ec962d6ac92ff7543048ce0757ba96642c48950cce95b1c637ac70c",
+    "tests/test_qwen_hc_moe_variant.c": "c08e5d19e46309ad0028a0c47c29596846d27539c00e980b301e678c85ce362b",
+    "tests/test_hc_moe_model_entry.cpp": "d32610c10730cf9527355210fca03fcea50000b5554be86f473ef0d935c7cb52",
+    "tests/qwen_hc_moe_issue_fence_build_contract.cmake": "4cbc70fb1068317cdf8dd1a6e81d26388f5388ee14773cab0b7f22148a6935b5",
+    "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "72df4aa992d78e71b636ed6c53f420736a818cc16525e291a73e31bb99fbb2ca"
+  }
 }

@@ -55,6 +55,22 @@ static inline bool lie_qwen_hc_moe_register_even_shape(
   return b && b->rows == 2048 && b->hidden == 2560 && b->streams == 4 &&
          b->used == 10 && b->parts == 3 && b->gate_stride == 513;
 }
+/* Additive internal kernel choice. The existing model owner still supplies
+ * phase/context/storage eligibility; enqueue independently checks all loans.
+ * Qualification is a build/target capability, never inferred from a pointer. */
+typedef enum {
+  LIE_QWEN_HMN_VARIANT_REFUSED = 0,
+  LIE_QWEN_HMN_VARIANT_REGISTER_EVEN,
+  LIE_QWEN_HMN_VARIANT_ISSUE_FENCE
+} lie_qwen_hc_moe_register_even_variant;
+#ifdef __cplusplus
+extern "C" {
+#endif
+lie_qwen_hc_moe_register_even_variant lie_qwen_hc_moe_register_even_select(
+    const lie_qwen_hc_moe_next_binding *binding, bool issue_fence_qualified);
+#ifdef __cplusplus
+}
+#endif
 static inline bool lie_qwen_hc_moe_register_even_enabled(
     bool qualified_default, const char *override) {
   return lie_kernel_variant_enabled(qualified_default, override);

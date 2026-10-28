@@ -1270,6 +1270,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           [Result](validation/qwen-hc-moe-issue-fence-component-2026-10-28.json).
         - [ ] Shared C17 model selection,actual bench/server/kernel wiring,
           target/phase/shape fallbacks and canonical model performance qualification.
+          - [x] R502 C17 selection/shared numerical entry and bench/server/captured
+            build wiring:12normal/sanitizer/entry/CMake tests,all23old HC functions,
+            exact qualified candidate,other35GPU images and original C17 bodies.
+            Actual optimized core archive ownership/link verified;failed attempts
+            retained. Private build only,normalR482 unchanged.
+            [Integration](validation/qwen-hc-moe-issue-fence-model-preparation-2026-10-28.json).
+          - [ ] Runtime model launch/full output witnesses and canonical
+            PP2048/chunk2048/TG128 comparison before automatic default admission.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

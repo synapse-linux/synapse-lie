@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_hc.h"
+#include "lie/qwen_hc_moe_next.h"
 #include "lie/gguf.h"
 #include "lie/qwen_token_ops.h"
 #include <limits.h>
@@ -199,4 +200,12 @@ bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *r,
  return ordinary_prefill&&r&&r->rows==2048&&r->hc_dim==10240&&
    r->max_half_cols>=r->hc_dim&&
    lie_qwen_hc_projection_route_make(r,&route)&&route.fused_raw_projection;
+}
+
+lie_qwen_hc_moe_register_even_variant lie_qwen_hc_moe_register_even_select(
+    const lie_qwen_hc_moe_next_binding *binding, bool issue_fence_qualified) {
+  if (!lie_qwen_hc_moe_register_even_shape(binding))
+    return LIE_QWEN_HMN_VARIANT_REFUSED;
+  return issue_fence_qualified ? LIE_QWEN_HMN_VARIANT_ISSUE_FENCE
+                               : LIE_QWEN_HMN_VARIANT_REGISTER_EVEN;
 }

@@ -1,4 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
+## 2026-10-28 — R502 shared C17 HC model integration prepared
+
+Qualified R501 issue-boundary body now reaches the existing numerical entry
+through the actual C17 selector. Original model phase/context/format eligibility,
+16argument ABI, span/alias/refusal and HIP error ownership remain. Private
+gfx1151/optimized build diagnostic defaults OFF; no runtime user switch.
+
+Shared bench/server/captured archives and HIP fatbins verify. All23old HC
+functions/full metadata, added qualified function/full metadata,20normal public
+host bodies, other35GPU images and original10optimized/9matrix C17 functions
+stay exact. Actual Executor::CombinePrepared to entry to selector/kernel
+relocations and link maps verify. The selected normal R482 artifacts stay exact.
+
+All12normal/sanitizer/CMake/actual-entry tests pass, leak detection enabled.
+Initial fixture-state dependency failure, caller/lambda audit refusals and
+duplicate-archive link failure stay retained. Rebuild the actual optimized core
+member using its retained flags; no duplicate-symbol suppression or math change.
+Local compile/audit/preflight only, CPU peak88.25C, no GPU/model run. Canonical
+model comparison and runtime launch proof remain; no new PP/TG/default claim.
+
+[Integration](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL-R502.md).
+
 ## 2026-10-28 — R501 clock-free HC component qualifies with lower latency
 
 Complete HC MoE control1.812073to1.704926ms/call(-5.912976%);all6measured

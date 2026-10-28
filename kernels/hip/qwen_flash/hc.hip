@@ -12,6 +12,9 @@
     (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
 #include "hc_moe_register_even.hpp"
 #endif
+#if defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
+#include "hc_moe_issue_fence.hpp"
+#endif
 using namespace lie::qwen_hip::hc;
 using lie::qwen_hip::hc_mix::HcMixEpilogueF16Kernel;
 using lie::qwen_hip::hc_mix::HcMixEpilogueVec4Kernel;
@@ -445,34 +448,4 @@ extern "C" bool lie_hip_qwen_hc_deferred_half(float* res, const void* expert_out
   return hipGetLastError() == hipSuccess;
 }
 
-template<class Kernel>
-static bool HcMoeNextEnqueue(const lie_qwen_hc_moe_next_binding *b, float eps,
-                             void *stream_handle, Kernel kernel) {
-  if (!lie_qwen_hc_moe_next_plan(b) || eps != 1.0e-6f) return false;
-  const auto f = [&](unsigned i) { return static_cast<float*>(b->buffer[i].data); };
-  hipLaunchKernelGGL(kernel, dim3(b->rows), dim3(256), 0,
-      static_cast<hipStream_t>(stream_handle),
-      f(LIE_QWEN_HMN_RES),
-      static_cast<const __half*>(b->buffer[LIE_QWEN_HMN_EXPERT].data),
-      f(LIE_QWEN_HMN_WEIGHTS), f(LIE_QWEN_HMN_SHARED), f(LIE_QWEN_HMN_GATE),
-      b->gate_stride, b->used, f(LIE_QWEN_HMN_INJECT), b->parts,
-      f(LIE_QWEN_HMN_GAMMA), f(LIE_QWEN_HMN_SCALES), b->hidden, eps,
-      static_cast<__half*>(b->buffer[LIE_QWEN_HMN_HALF].data),
-      f(LIE_QWEN_HMN_NEXT_W), f(LIE_QWEN_HMN_NEXT));
-  return true;
-}
-
-extern "C" bool lie_hip_qwen_hc_moe_next_inject(
-    const lie_qwen_hc_moe_next_binding *b, float eps, void *stream_handle) {
-  return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeHalfNextInjectKernel);
-}
-
-#if (defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED) || \
-    (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
-extern "C" bool lie_hip_qwen_hc_moe_register_even(
-    const lie_qwen_hc_moe_next_binding *b, float eps, void *stream_handle) {
-  if (!lie_qwen_hc_moe_register_even_shape(b)) return false;
-  // Refusal precedes enqueue; accepted work retains the owner's HIP checks.
-  return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeHalfRegisterEvenKernel);
-}
-#endif
+#include "hc_moe_model_entry.inc"

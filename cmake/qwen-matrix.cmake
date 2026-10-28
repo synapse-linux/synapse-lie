@@ -276,6 +276,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_iq2_commit.h
   third_party/gufo/qwen-iq2-direct-commit.json)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/hc_moe_register_even.hpp
+  kernels/hip/qwen_flash/hc_moe_issue_fence.hpp
+  kernels/hip/qwen_flash/hc_moe_model_entry.inc
   kernels/hip/qwen_flash/hc_moe_register_even_map.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-hc-moe-register-even-candidate-edits.json)

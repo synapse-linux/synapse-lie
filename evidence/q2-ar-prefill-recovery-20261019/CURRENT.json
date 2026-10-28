@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Integrate the qualified issue-boundary body through the shared C17 HC selector and existing numerical entry,build common bench/server archives,then canonical PP2048/chunk2048/TG128 C1 model comparison. NormalR482 remains selected until qualification.",
+  "next_action": "Canonical C1 AR/noMTP PP2048/chunk2048/TG128 model comparison, actual HC replacements and full output/image witnesses; normal R482 remains selected.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Clock-free HC component passes complete numerical/operator/graph/image qualification:latency-5.913%,6/6pairs. Shared C17 model integration and canonical model performance qualification remain.",
+  "current_work": "R502 private shared C17 HC issue-boundary model build passes12CPU/sanitizer/entry/CMake tests and full byte/metadata/link audit. Canonical GPU model comparison remains.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4987,12 +4987,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": {
-    "classification": "progress",
-    "block": "R498",
-    "commit": "69142e44e",
-    "receipt": "docs/development/validation/qwen-hc-moe-stages-preparation-2026-10-28.json"
-  },
+  "previous_goal_turn_classification": "no progress: status-only reads; resumed actual R502 integration and evidence",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6360,7 +6355,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact selected HCstage/typed-role/ISA intake identifies MoE4vsQ8one final-root instruction;private shared-fold kernel compiles with77vs91VGPR,all23normal functions exact and6CPU/sanitizer checks pass;GPU gate not yet run",
-  "last_completed_block": "R497 complete three-way HCdown reuse GPU qualification,independent replay and external closure",
+  "last_completed_block": "R502 shared C17 model integration/preparation",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -14029,5 +14024,26 @@
     "artifact_hashes": 30,
     "normal_R482_unchanged": true,
     "new_model_PP_TG": false
+  },
+  "r502_hc_moe_issue_fence_model_preparation": {
+    "receipt": "docs/development/validation/qwen-hc-moe-issue-fence-model-preparation-2026-10-28.json",
+    "sha256": "c2f99d8541c6a68760c8b5219f737a36a0911c781bf005ab5f92c421414eae83",
+    "passed": true,
+    "GPU_used": false,
+    "default_changed": false,
+    "binaries": {
+      "bench": {
+        "path": "build/q2-hc-moe-issue-fence-model-r502/synapse-lie-bench",
+        "sha256": "8e4bc411687892e839b9993d422a7a80703cdd6a7ad1be331734734c299e5751"
+      },
+      "server": {
+        "path": "build/q2-hc-moe-issue-fence-model-r502/synapse-lie-server",
+        "sha256": "b2173f70b018bfe8031c1154cc2ae0b1e7e1157440615b12e0b5cdbd52a63bb8"
+      },
+      "captured": {
+        "path": "build/q2-hc-moe-issue-fence-model-r502/synapse-lie-bench-captured",
+        "sha256": "958dd74a1739d5bdbba52418aff1b9de4620ec9ea71ca92fb8b79b264a454384"
+      }
+    }
   }
 }

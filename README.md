@@ -80,6 +80,13 @@ and operator timing qualification now pass in the
 saved-array CPUreplay/external retirement pass. Next shared C17 model
 integration and canonical model comparison; normalR482 remains selected.
 No new PP/TG gain is inferred from the component result.
+The [R502 shared model integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-ISSUE-FENCE-MODEL-R502.md)
+now links the qualified body through the actual C17 selector and HIP entry in
+bench/server/captured builds. Twelve normal/sanitizer/entry/build-contract tests
+pass. All23existing HC functions/full metadata, the qualified candidate body,
+other35GPU images and original C17 bodies stay exact. The historical duplicate
+archive-owner link failure is preserved and corrected in the actual core member.
+Private build only; actual model launch/performance qualification remains next.
 
 The following earlier delivery records keep their original measured scope.
 The [R468 normal-delivery comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-FIXED-SURFACE-NORMAL8K-R468.md)

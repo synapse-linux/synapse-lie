@@ -1,5 +1,18 @@
 # Experimental transitional execution ABI 6
 
+## Private shared C17 HC variant selection — October 28, 2026
+
+R502 adds an internal C17 enum/selector over the existing HC MoE binding;
+no binding layout or16argument numerical ABI changes. The model caller owns
+phase/context/storage eligibility. Shape selection does not validate GPU loans;
+the unchanged shared enqueue separately checks spans, aliases and epsilon.
+Actual model C entry and native256thread launch are preserved. Both build modes
+exercise that production entry in normal/sanitizer CPU recorders. HIP sticky
+error handling stays with the existing caller. No new scheduler/session/KV ABI.
+Private build diagnostic is optimized-gfx1151-only and defaults OFF. Bench,
+server and captured bench link identical numerical/core archives and fatbins;
+runtime model selection and speed still require the planned GPU comparison.
+
 ## Private clock-free HC issue-boundary control — October 28, 2026
 
 R500 retains the original112byte/16argument HC MoE contract, actual256thread
