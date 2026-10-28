@@ -1351,6 +1351,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           archives;24CPU/sanitizer checks and32actual CMake configurations pass.
           Original C17 phase/context/span/native/four fallback remains. No
           GPU/model run or selected-build change. [Preparation](validation/qwen-indexer-reuse8-normal-preparation-2026-10-28.json).
+        - [x] R520 full256K normal-delivery method:173scope/command/archive/
+          complete-output/trace refusals,24unchanged owner helpers/main and
+          19fresh-state refusals pass on CPU. No indexer override;two complete
+          warmups,four ABBA walks and two separate launch/module traces remain
+          GPU-pending. [Method](validation/qwen-indexer-reuse8-normal256k-method-2026-10-28.json).
       - [ ] Separate follow-up after R518: assess owner-bound score-grid extent.
         The source-only96,000group census identifies entirely empty workgroups;
         it changes no current kernel or acceptance gate and measures no speedup.

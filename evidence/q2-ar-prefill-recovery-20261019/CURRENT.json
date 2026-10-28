@@ -14,7 +14,7 @@
     "external_passed": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare one fresh normal delivery comparison against R518 release; exact original corpus-walk PP2048/chunk2048/TG128 and all relevant actual launch/image checks. No new GPU window admitted.",
+  "next": "R520 actual normal full256K delivery method verified on CPU:173negative controls,24unchanged helpers,19fresh-state refusals. Next freeze against actual R518 release and fresh live gates; no admission yet.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3201,7 +3201,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare one fresh normal delivery comparison against R518 release; exact original corpus-walk PP2048/chunk2048/TG128 and all relevant actual launch/image checks. No new GPU window admitted.",
+  "next_action": "R520 actual normal full256K delivery method verified on CPU:173negative controls,24unchanged helpers,19fresh-state refusals. Next freeze against actual R518 release and fresh live gates; no admission yet.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3661,7 +3661,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Prepare one fresh normal delivery comparison against R518 release; exact original corpus-walk PP2048/chunk2048/TG128 and all relevant actual launch/image checks. No new GPU window admitted.",
+  "current_work": "R520 actual normal full256K delivery method verified on CPU:173negative controls,24unchanged helpers,19fresh-state refusals. Next freeze against actual R518 release and fresh live gates; no admission yet.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8102,7 +8102,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "Closed R518 and built/validated actual automatic normal shared clients in R519;24CPUchecks/32CMakecases/fullinstruction and module checks pass. No GPU model run or default selection claimed for R519."
+    "evidence": "R520 complete normal-delivery method passes CPU full128frontier/output oracles,archive/child-failure checks and173refusals;19fresh-state refusals pass. No new GPU job claimed."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11573,7 +11573,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T10:11:55.107027+00:00",
+  "updated_at": "2026-10-28T10:22:05.619998+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14798,5 +14798,17 @@
       "Fresh bounded normal model delivery comparison and actual image/launch verification",
       "Delivery decision with all paired/negative observations retained"
     ]
+  },
+  "r520_indexer_reuse8_normal256k_method": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-indexer-reuse8-normal256k-method-2026-10-28.json",
+    "receipt_sha256": "339aeaa938d0a9ff3e66de6e6995c90e505a4eb17cf253b84023ccec536966ce",
+    "GPU_used": false,
+    "admitted": false,
+    "normal_promoted": false,
+    "normal_client_paths": {
+      "qwen-control": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured",
+      "qwen-candidate": "build/q2-indexer-reuse8-normal-r519/synapse-lie-bench-captured"
+    }
   }
 }

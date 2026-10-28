@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R520 automatic normal full256K method CPU-verified
+
+The next normal-delivery comparison is prepared: selected R509/four versus
+automatic R519/eight through all128physical corpus frontiers,PP2048/chunk2048/
+TG128,C1 AR/noMTP,RAM0/liveOFF/SSD0,capacity262273/YaRN2. No indexer override;
+distinct normal executables keep the original shared C17 caller and all other
+numerical dispatches. Two full-process warmups precede ABBA;two separate
+continuous256K/TG1 traces check actual scorer/mark geometry and the complete
+loaded indexer module appropriate to each executable.
+
+173scope/command/archive/full-output/trace defects are refused;all24original
+owned helpers/main remain AST-identical.19fresh-state refusals and the shared
+full128cell report reader pass. Actual child exit7 is preserved in the CPU
+failure fixture. These are synthetic CPU method checks,not model/numerical
+or performance results. No GPU admission yet;freeze against actual R518
+strong/release and fresh live registry/KFD/boot/model/resource gates next.
+Normal R509 stays selected;MTP paused,broader2300PP/37AR open.
+[Method receipt](development/validation/qwen-indexer-reuse8-normal256k-method-2026-10-28.json).
+
 ## 2026-10-28 — R519 automatic shared-client indexer preparation complete
 
 Normal bench/server/captured now build the same four/eight score bodies and
