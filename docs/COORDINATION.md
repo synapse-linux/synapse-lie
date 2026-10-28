@@ -1,3 +1,24 @@
+## 2026-10-28 — R530 released; additional post-replay scan unverified
+
+Run`lie-hc-deferred-surface-20261028-r530`,plan
+`23a80f18d2139c668ca607e80623d8eb6e1aca4fb68f6ee0a18ffab82a2c5fc3`,
+source`841b84fd7e7f107373d6404c7988e70cfada9244`. Admitted17:05:20UTC,
+supervisor143081/start60828864;masked preflight,fixture,frozen review,
+keeper/driver,collection and exact CPU replay exit0.26hashes verify.
+Strong`9821efed52af6af6bf674c1f0860a90be2e5bc048817ceae4cb396c3c1444ab6`;
+release`85aa33d04cd0d519e4ea78edf7b49ad2935a48883bd6ef05ead0134722c19bb8`
+at2026-10-28T17:05:50.539526UTC. Two external owned child PID/start/group/KFD
+scans before CPU replay pass,boot/model stat/registry match. Leases=[]/
+owner-waived-five-fds,no waived lock operated;ports unassigned/unchecked.
+Driver and exact CPU replay are terminal;no new model/default or future grant.
+
+Automatic approval review rejected twice the additional post-replay SSH helper
+export. That process never starts;this extra check remains unverified. Preserve
+the exact payload SHA and both reasons in the R530 evidence. Do not bypass the
+restriction;resolve its specific authorization before executing the rejected
+action. Already-completed release/verification/replay are not rewritten as
+failures. No new .157 window is started. R509 selected,MTP paused.
+
 ## 2026-10-28 — R529 qualifier is local preparation only
 
 GPU-masked local client linking,CPU/sanitizer/reader tests and exact module

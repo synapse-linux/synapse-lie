@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R530 HC fixed surface is correct but slower; native retained
+
+R529 source/client checkpoint committed`841b84fd7`.61scope/stage/frame/refusal
+controls and16fresh-state controls pass with unchanged owned keeper helpers.
+Frozen plan`23a80f18d2139c668ca607e80623d8eb6e1aca4fb68f6ee0a18ffab82a2c5fc3`;
+fresh boot/registry/KFD/model-stat/RAM/storage/CPU gates pass. Admission17:05:20UTC,
+supervisor143081/start60828864. Masked preflight,fixture,frozen independent
+review,keeper/driver,collection and exact saved-array CPU replay all exit0.
+
+102full-array pairs/544encodedFP64,all timed outputs against full baselines,
+distinct poisons,zero cases1/6,three changed graphs,8nodes/5edges/72arguments,
+18invalid bindings and one complete loaded combined module pass.26artifact
+hashes verify;25local files,raw2133001632compressed bytes retained remotely.
+Complete operator0.939137to0.959562ms(+2.174943%),0/6faster;AB+1.696039%,
+BA+2.655900%. All warm/slow samples stay. Fewer static instructions did not
+improve timing;no register/clock/occupancy/traffic cause is established.
+
+Strong`9821efed52af6af6bf674c1f0860a90be2e5bc048817ceae4cb396c3c1444ab6`;
+release`85aa33d04cd0d519e4ea78edf7b49ad2935a48883bd6ef05ead0134722c19bb8`
+at17:05:50UTC. Strong retirement and two external child PID/start/group/KFD
+scans before CPU replay pass;model stat,boot and registry match. The additional
+post-replay read-only SSH helper is rejected twice by automatic approval review:
+it requires specific payload-export authorization despite standing .157 tests.
+The process never starts;retain both rejections and mark this extra scan
+unverified. Do not bypass the restriction or claim a final post-replay scan.
+
+R509 remains selected,MTP paused,2300PP/37AR open. No new quantization,precision
+reduction,model inference/default or future grant. Do not repeat this unchanged
+fixed surface/model curve;next work needs a distinct measured-cost HC axis.
+[All timings and qualification boundaries](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-SURFACE-R530.md).
+
 ## 2026-10-28 — R529 exact deferred HC full-output/graph verifier built
 
 R528 is committed`de67bbee2`; its exact numerical objects are reused. A complete

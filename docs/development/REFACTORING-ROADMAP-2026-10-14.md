@@ -1957,7 +1957,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.
-  - [ ] P05 selected deferred-HC fixed caller surface,R528;model admission open.
+  - [ ] P05 selected deferred-HC optimization;R528–R530 fixed surface rejected,
+    additional post-replay scan unverified and broader HC remains open.
     - [x] Bind actual R509 function images/host entry and historical first2K
       call attribution. The pending old HcMixParallel target is absent;actual
       deferred mixer is HcMixDeferredNormKernel,46calls/40.796161ms. Preserve
@@ -1976,11 +1977,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       One combined module contains both functions. Initial static audit failures
       retained;no GPU run or numerical/timing qualification yet.
       [Qualifier](validation/qwen-hc-deferred-surface-qualifier-2026-10-28.json).
-    - [ ] Fresh bounded complete-operator numerical/ABBA timing and saved-array
-      CPU replay/external release. Keep both order strata and every slow sample.
-    - [ ] Useful component result followed by shared ordinary-prefill caller
-      delivery and canonical PP2048/TG128 corpus-walk through256K/AR guards;
-      preserve native other shapes/phases/targets and no new precision loss.
+    - [x] R530 bounded actual numerical/operator timing:102full pairs/544FP64,
+      every timed output,distinct poisons,zero1/6,three changed graphs,
+      8nodes/5edges/72args,18refusals and loaded image pass.26hashes/exact CPU
+      replay/strong release/two external scans before replay pass. All8samples
+      retained:duration+2.174943%,0/6faster,AB+1.696039%,BA+2.655900%.
+      [Complete negative result](validation/qwen-hc-deferred-surface-component-2026-10-28.json).
+    - [x] Retain native/R509;no unchanged model comparison or fitted selector
+      for this negative instance. No added precision loss or MTP resumption.
+      Distinct useful HC variants still need shared caller and canonical
+      PP2048/TG128 full256K/AR gates;broader P05 stays open.
+    - [ ] Additional post-replay external scan is unverified:automatic approval
+      review rejects that exact read-only SSH payload twice. Resolve specific
+      authorization without bypass;do not claim this extra scan passed.
     [Preparation](validation/qwen-hc-deferred-surface-preparation-2026-10-28.json).
   - [x] Distinct P05 HC up/mix cooperative publication component(R203/R204):
     108exact arrays/576FP64witnesses per window,16actual graph bindings,

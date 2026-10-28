@@ -114,14 +114,20 @@ instance. One private fixed2048-row caller shares its exact original numerical
 body. All24 native GPU functions/full metadata and20 public host entries remain
 exact. Two C17/sanitizer tests pass with8245 refusals per mode. Static packets
 3817 to2890 and arguments11 to7 accompany higher VGPR242 to254; these are not
-GPU speed or occupancy measurements. Numerical, complete-operator and shared
-model gates remain open. R509 stays selected; MTP stays paused.
+GPU speed or occupancy measurements. Those were preparation-only results;
+R530below supplies the actual component result. R509 stays selected,MTP paused.
 The [R529 complete HC verifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-SURFACE-QUALIFIER-R529.md)
 now reuses those exact numerical objects,shared original archive/FP64 helpers
 and one combined loaded-image contract. Four CPU/sanitizer/reader CTests pass.
 Its planned34records/102full pairs/544FP64,actual8node/72argument graphs,
-changed inputs/distinct poisons and balanced operator timings still require
-GPU execution; no new speed or model-default claim follows from compilation.
+changed inputs/distinct poisons and balanced timings are exercised in
+[R530](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-SURFACE-R530.md).
+All numerical/graph/loaded-image checks pass,but native0.939137versus private
+0.959562ms/operator is+2.174943%latency,0/6faster;both order strata regress.
+The variant stays unselected.26hashes,exact saved-array CPU replay and two
+external scans before replay pass. An additional post-replay SSH scan is
+unverified after two automatic-review rejections;no successful extra check
+is claimed. No model/default change or unchanged model rerun follows.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.
