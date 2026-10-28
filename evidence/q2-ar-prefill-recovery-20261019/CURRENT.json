@@ -8,10 +8,22 @@
   "latest_completed_block": "R522 explicit mixed IQ2 wave-output qualifier built:9CPU/reader/sanitizer checks,7source controls,exact3linked images and926actual legacy metadata rows pass. GPU numerics/timing remain unmeasured.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-indexer-reuse8-normal256k-20261028-r520",
-    "strong_sha256": "84af38193576fd44e599cfcd953434fc39748cd44e662906da2b5d91dbdfdd2c",
-    "release_sha256": "b5acac97ef2ad269722a932e674fc1f1060cb82f5ddb66c9ee010a1d44209cb1",
-    "external_passed": true
+    "label": "lie-q2-iq2-feature-wave-output-20261028-r523",
+    "strong_sha256": "c73e8e72eb11167c5812ddf08b10e1f67b872b27de8f04ba753a27fa50ada11b",
+    "release_sha256": "3adf26cfb77a25fc13d762798a6107a0bfbaf592e0536b3ac6f19a3033585c4f",
+    "external_passed": true,
+    "GPU_commands_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frozen_review_exit": 1,
+    "whole_runner_exit": 1,
+    "CPU_recovery_pending": false,
+    "corrected_CPU_review_passed": true,
+    "exact_second_replay": true,
+    "external_passed_after_CPU_replay": true
   },
   "owned_gpu_work_remaining": false,
   "next": "Follow existing driver21389 and CPU postprocessor15200. Wait for the actual R520 termination,then automatic collection/external check,exact frozen-review replay,normal module residency and full128cell report. No second GPU scope or restart on observation timeout.",
@@ -3200,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and CPU-qualify the new bounded component scope against R520 strong84af3819/releaseb5acac97,then fresh live admission for both numerical gathers and diagnostic traces. Keep original arrays/hash-bound remote CPU replay;no normal model rerun before useful component evidence.",
+  "next_action": "R523 is a preserved negative component result (+1.113/+1.118% duration,0/12favorable pairs),not a model regression. Keep selected R509 and MTP paused. Return to paid first2K routed/HC source/lifetime work;exclude already tested mechanisms before any distinct private qualifier. No unchanged full-curve rerun.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3796,8 +3808,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R501",
-    "receipt": "docs/development/validation/qwen-hc-moe-issue-fence-component-2026-10-28.json"
+    "block": "R523",
+    "receipt": "docs/development/validation/qwen-iq2-feature-wave-output-component-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -6107,8 +6119,8 @@
     "numerical_preparation_commit": "46ad5b8cb",
     "qualification": "docs/development/validation/qwen-hc-moe-normal8k-2026-10-28.json",
     "delivery_decision": "docs/development/validation/qwen-hc-moe-normal-delivery-2026-10-28.json",
-    "normal_GPU_delivery_measured_through": 8192,
-    "fresh_normal_256K_curve": false,
+    "normal_GPU_delivery_measured_through": 262144,
+    "fresh_normal_256K_curve": true,
     "full_256K_HC_envelope_evidence": "R508 exact same24numerical functions/metadata; all128frontiers,768full vectors; not a normal-delivery256Krun",
     "ordinary_AR_dispatch_changed": false,
     "unprofiled_AR_noninferiority_proven": false,
@@ -6121,7 +6133,9 @@
       "tests/qwen_hc_moe_delivery_policy.cmake": "10b09a1c8912a003cccb5018732237eb8420926cd9ab233267002e4eb79ed2dc",
       "tests/qwen_hc_moe_issue_fence_build_contract.cmake": "ac0af9946f44eea31eb6b194d573ab602464b26724a8257bf2d6e0f41c1c962a",
       "tools/qualification/hc_moe_issue_fence_model/CMakeLists.txt": "40526fdbf13a5008de9319ab95be9ddb3978b6aca4e1d3a736b1b3ff52caedc4"
-    }
+    },
+    "fresh_normal_256K_curve_receipt": "docs/development/validation/qwen-indexer-reuse8-normal256k-result-2026-10-28.json",
+    "fresh_normal_256K_curve_role": "R509 selected control in R520;R519 candidate not promoted"
   },
   "r334": {
     "status": "CPU_qualified_normal_shared_delivery",
@@ -17131,5 +17145,14 @@
     "source_controls": 7,
     "actual_GPU_numerics_timing_and_images_pending": true,
     "normal_default_changed": false
+  },
+  "iq2_feature_wave_output_method": {
+    "receipt": "docs/development/validation/qwen-iq2-feature-wave-output-method-2026-10-28.json",
+    "sha256": "44e515d5d468b3ef5620212007811561da350645ab48da3f2b68ba08418af465"
+  },
+  "iq2_feature_wave_output_component": {
+    "receipt": "docs/development/validation/qwen-iq2-feature-wave-output-component-2026-10-28.json",
+    "sha256": "015d4f5711b4307315b1ebbde13e5dc52fff8e96808ea170102384b88022dfe4",
+    "decision": "RETAIN_R509_WAVE_OUTPUT_PRIVATE_OFF"
   }
 }

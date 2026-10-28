@@ -1392,7 +1392,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           verified. No compiler-reported spills;packing has five static128-bit
           input-load sites,no established second global input pass. Feature-wide
           IQ2 uses232VGPR/34944LDS bytes,not an occupancy measurement.
-          - [ ] Distinct wave-owned feature-wide output remains unqualified.
+          - [ ] Model admission of wave-owned feature-wide output remains
+            unqualified;R523 closes its component experiment negative below.
             CPU integer mapping1935cases/14,062,720output-owner comparisons
             passes with all129tails,five feature blocks and three destination
             maps. Wave-local reads could reduce epilogue block synchronization,
@@ -1421,12 +1422,29 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               control reference passes0without relaxed gates or GPU retry.
               Numerical objects and original array/timing bodies are reused.
               [Qualifier](validation/qwen-iq2-feature-wave-output-qualifier-2026-10-28.json).
-            - [ ] Fresh bounded GPU qualification of both gather modes:
+            - [x] Fresh bounded GPU qualification of both gather modes:
               all435full array/reference cases and1632encoded FP64 witnesses
               per mode,changed-input graphs/21refusals,exact actual functions/
               grids/three loaded images,balanced complete mixed48timing and
               separate diagnostic ledgers. Original arrays/hash-bound independent
               CPU replay and external retirement required before model work.
+              - [x] R523 explicit bounded method CPU-verified:13frozen inputs,
+                four exact commands,85negative controls,unchanged owner helpers
+                and byte-exact launcher/driver. Initial missing-file harness
+                exception mismatch retained before corrected verification.
+                Plan4f8c3e67admitted13:16:15UTC after fresh live metadata gates;
+                numerical/image/timing/replay/retirement result still pending.
+                [Method](validation/qwen-iq2-feature-wave-output-method-2026-10-28.json).
+              - [x] R523 result:four GPU commands0,frozen reviewer/runner/
+                collector1preserved. Explicit gather forwarding and unique
+                recursive trace selection recover the same saved data on CPU;
+                corrected review0and exact second replay,145unchanged hashes,
+                870full pairs/3264FP64/graphs/refusals/12loaded images pass.
+                Nine CTests including three sanitizer runs pass. Full mixed
+                duration+1.113/+1.118%,0/12favorable pairs:keep private OFF,
+                no model run/default/precision change. External retirement
+                before/after replay passes;return to paid first2K routed/HC.
+                [Result](validation/qwen-iq2-feature-wave-output-component-2026-10-28.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

@@ -37,6 +37,38 @@ def check(data,**kwargs):
     return review.graph_contract(data,routes,symbols,128,control_features=128,**kwargs)
 
 class WaveOutputReviewTests(unittest.TestCase):
+    def test_actual_r523_metadata_modes_and_all_existing_guards(self):
+        base=ROOT/'evidence/q2-ar-prefill-recovery-20261019/r523-iq2-feature-wave-output-component'
+        actual=base/'lie-q2-iq2-feature-wave-output-20261028-r523'
+        if not actual.exists():self.skipTest('Actual R523 evidence is not locally collected')
+        plan=json.loads((actual/'plan.json').read_text())
+        for mode in(0,1):
+            logs=[json.loads(x)for x in(actual/f'gather{mode}'/'fixture.jsonl').read_text().splitlines()]
+            cases,graph=review.metadata(logs,routes,plan['real_route_data_sha256'],
+                plan['symbols'],128,control_features=128,gather=mode)
+            self.assertEqual(len(cases),435);self.assertEqual(graph['explicit_arguments'],2304)
+            for wrong in(1-mode,False,float(mode),2):
+                with self.subTest(mode=mode,wrong=wrong),self.assertRaises(ValueError):
+                    review.metadata(logs,routes,plan['real_route_data_sha256'],
+                        plan['symbols'],128,control_features=128,gather=wrong)
+            bad=copy.deepcopy(logs);next(x for x in bad if x.get('route')is True)['gather_mode']=1-mode
+            with self.assertRaises(ValueError):
+                review.metadata(bad,routes,plan['real_route_data_sha256'],
+                    plan['symbols'],128,control_features=128,gather=mode)
+
+    def test_validated_gather_reaches_full_numerical_reader(self):
+        import unittest.mock
+        with tempfile.TemporaryDirectory()as directory:
+            root=Path(directory)/'owned-run'/'gather1';root.mkdir(parents=True)
+            raw=json.dumps(dict(label='owned-run',case_gather_modes={'gather0':0,'gather1':1})).encode()
+            (root/'plan.json').write_bytes(raw)
+            (root/'fixture.jsonl').write_text(json.dumps(dict(workload='scope-only',gather_mode=1))+'\n')
+            digest=hashlib.sha256(raw).hexdigest()
+            # Assert the actual call contract,not a fabricated numerical pass.
+            with unittest.mock.patch.object(wave.feature,'check',side_effect=RuntimeError('Numerics deliberately absent'))as reader:
+                with self.assertRaisesRegex(RuntimeError,'Numerics deliberately absent'):wave.check(root,digest)
+                reader.assert_called_once_with(root,digest,control_features=128,gather=1)
+
     def test_frozen_gather_scope_only(self):
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory)/'owned-run'/'gather0';root.mkdir(parents=True)

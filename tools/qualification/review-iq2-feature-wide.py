@@ -95,8 +95,9 @@ def graph_contract(logs,routes,symbols,width,*,control_features=64):
             native_tail_output_features_per_CTA=64)
     return result
 
-def metadata(logs,routes,source_sha,symbols,width,*,control_features=64):
-    mixed.route_metadata(logs,routes,source_sha)
+def metadata(logs,routes,source_sha,symbols,width,*,control_features=64,gather=0):
+    require(type(gather)is int and gather in(0,1),'Unknown numerical gather mode')
+    mixed.route_metadata(logs,routes,source_sha,gather)
     cases=mixed.case_metadata(logs)
     graph=graph_contract(logs,routes,symbols,width,control_features=control_features)
     require([x for x in logs if 'device_binding_refusals'in x]==[dict(device_binding_refusals=21,output_unchanged=True)],'Missing actual binding refusals')
@@ -119,7 +120,7 @@ def loaded(root,plan):
         result[role]=dict(sha256=want['sha256'],bytes=len(actual))
     return result
 
-def check(root,want,*,control_features=64):
+def check(root,want,*,control_features=64,gather=0):
     root=Path(root);raw=(root/'plan.json').read_bytes()
     require(hashlib.sha256(raw).hexdigest()==want,'Frozen plan digest differs')
     plan=json.loads(raw)
@@ -143,7 +144,7 @@ def check(root,want,*,control_features=64):
     for index,route in enumerate(routes,1):route_reader.check_record(route,index)
     logs=[json.loads(line)for line in(root/'fixture.jsonl').read_text().splitlines()]
     cases,graph=metadata(logs,routes,plan['real_route_data_sha256'],plan['symbols'],
-        plan['candidate_tile_rows'],control_features=control_features)
+        plan['candidate_tile_rows'],control_features=control_features,gather=gather)
     grid=json.loads((root/'oracle-grid.json').read_text())
     require(len(grid)==256 and all(type(x)is int and 0<=x<2**64 and
         all((x>>(8*j))&255 in(8,25,43)for j in range(8))for x in grid),'Wrong original IQ2 grid')

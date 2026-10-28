@@ -1,5 +1,53 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R523 negative output experiment closes with preserved review failure
+
+Both actual GPU gathers and both separate traces exit0. The frozen reviewer,
+whole keeper/driver and original collector exit1are retained. The mode wrapper
+checked gather1but failed to forward it through the shared reader,defaulting
+route checks to0. A second latent direct-glob assumption missed ROCm's hostname
+subdirectory. Separately pinned CPU-only readers pass the typed mode and
+require exactly one recursive trace;no GPU rerun or weaker numerical assertion.
+Corrected review0and identical second replay validate870full array/reference
+pairs,3264FP64 witnesses,384graph nodes/4608args/382edges,six changed-input
+replays,42actual refusals and12complete loaded role-image checks. All145hashes
+agree before/between/after;143metadata artifacts are local,two5.715GB total
+raw archives remain verified on.157. Nine CTests,including three sanitizer
+runs,pass;926actual legacy records reproduce graph/timing. Explicit CSV close
+removes the nonfatal reader ResourceWarning;original math/oracle bodies stay.
+
+Full48operator duration221.864506to224.334724ms(+1.113390%)for gather0and
+222.417019to224.903188ms(+1.117796%)for gather1;all12balanced measured pairs
+regress. Retain all16warm/measured pairs and signed wide/tail/gap ledgers.
+This synthetic result is not model PP/TG. Keep candidate private OFF and
+selected R509;MTPpaused,2300PP/37AR open. Return to the paid first2K routed/HC
+families without rerunning the unchanged component or normal full curve.
+
+Strongc73e8e72/release3adf26cf;external checks before/after CPU replay pass:
+two scans find own PID/start/groups and KFD empty,boot/model stat/registry
+match. GPU-window CPU/GPU83.125/77C;local CTest95.125Cunder98C.
+Leases=[]/owner-waived-five-fds,no locks/port checks claimed,no job/waiter/
+reservation/future grant. [Complete result,all samples and exact failures](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WAVE-OUTPUT-R523.md).
+
+## 2026-10-28 — R523 bounded wave-output GPU qualification admitted
+
+The explicit four-case method stages13frozen inputs and uses two original
+numerical gathers followed by two separate rocprof kernel traces. All85scope,
+typed-field,command,masked-identity and archive negative controls pass;owner
+helpers remain AST-identical to the completed R389 keeper,launcher/driver
+byte-identical. An initial CPU negative-test harness omitted the expected
+missing-file exception;its exit1/source/log are retained. Only that harness
+exception list was corrected before freezing;no GPU failure or relaxed oracle.
+
+Plan4f8c3e67admitted13:16:15.752118UTC,supervisor141394/start59454538 after
+fresh R520 predecessor/boot/KFD/model-stat/RAM/storage/profiler checks and masked
+fixture preflight0. Leases=[]/owner-waived-five-fds,CPU100C,whole4800s.
+Full arrays,FP64,changed graphs,three actual loaded images,balanced complete
+operator samples and signed trace ledgers remain subject to frozen independent
+review and exact saved-array CPU replay. No new model throughput/default claim;
+selected R509 stays,MTP paused. This entry records admission,not completion.
+[Method and pending gates](development/validation/qwen-iq2-feature-wave-output-method-2026-10-28.json).
+
 ## 2026-10-28 — R522 mixed wave-output qualifier prepared with explicit roles
 
 The new private qualifier uses current128-feature/grid.x=5control and candidate

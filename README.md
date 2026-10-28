@@ -70,6 +70,16 @@ wide arms/ten-block native tails. Nine CPU/reader/sanitizer tests and seven
 source controls pass;actual saved legacy metadata reproduces its old contract.
 This closes local preparation,not GPU numerics or timing. The initial wrong
 container reference failure is preserved and corrected without weaker gates.
+The [R523 bounded method](docs/development/validation/qwen-iq2-feature-wave-output-method-2026-10-28.json)
+passes85CPU negative controls with four exact commands and unchanged owner
+helpers. The [completed component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-WAVE-OUTPUT-R523.md)
+has four GPU process exits0,but its frozen reviewer/runner/collector exit1
+remains preserved. Corrected CPU readers forward gather1and locate the unique
+nested trace;two exact full-array reviews pass with145unchanged hashes.
+870array/reference pairs,3264FP64 witnesses,graphs/refusals and12loaded role
+images pass. Complete-operator duration+1.113/+1.118%,all12pairs slower;
+private option stays OFF,R509 selected and MTP paused. Nine focused CTests
+including three sanitizer executions and final external retirement pass.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

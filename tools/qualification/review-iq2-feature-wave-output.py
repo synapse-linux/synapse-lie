@@ -31,8 +31,8 @@ def gather_scope(root,want):
     return mode
 
 def check(root,want):
-    gather_scope(root,want)
-    return feature.check(root,want,control_features=128)
+    gather=gather_scope(root,want)
+    return feature.check(root,want,control_features=128,gather=gather)
 
 def kernel_key(name):
     at=name.find('>(')
@@ -44,7 +44,8 @@ def profile(path,routes,kernel_names):
     require(set(kernel_names)=={'parent','carry','candidate'},'Wrong profile roles')
     keys={kernel_key(name):role for role,name in kernel_names.items()}
     require(len(keys)==3 and len(routes)==48,'Ambiguous profile functions')
-    raw=list(csv.DictReader(Path(path).open()))
+    with Path(path).open(newline='')as stream:
+        raw=list(csv.DictReader(stream))
     for row in raw:
         require(int(row['End_Timestamp'])>int(row['Start_Timestamp'])>=0,
             'Invalid profile timestamp')
