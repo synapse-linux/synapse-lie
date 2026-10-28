@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — First2K priority checked without changing active R520
+
+CPU-only re-read of the already-qualified R508 HC-candidate per-chunk table:
+first2K kernel sum1222.283691ms/1539dispatches,all19families and interval
+ledgers close. Routed experts/preparation30.944%,HC24.975%,Q8-stored SSM
+projection12.750%,GDN state10.126%. These are retained diagnostic costs,
+not fresh R520 timings,tok/s,physical bandwidth or an expected speedup.
+
+The original C17 carry selector starts at8K;both completed actual R520 profile
+case proofs observe zero indexer score/mark calls at2K. Query-reuse/grid-extent
+work cannot explain a causal first2K improvement. Finish R520 normal delivery,
+then target the paid first2K routed/HC/SSM families in existing P01/P05,using
+their retained negative evidence and arithmetic contracts before a new axis.
+Long-context indexer work remains useful but does not close2300PP at2K.
+
+The frozen R508 source_policy narrative still names an inherited older
+attention comparison. Preserve it and use qualified binary/image/HC-lineage
+receipts as source evidence. The new receipt records this limitation rather
+than silently repairing the frozen plan. No kernel,precision,default or active
+benchmark change. [All19families and boundaries](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIRST2K-PRIORITY-CHECK-R520.md).
+The initial staged-whitespace check exited2 on default CSV CRLF output and
+stopped the commit. Original files/check failure remain;LF regeneration
+preserves all19typed rows and exact totals. No GPU or measurement change.
+
 ## 2026-10-28 — R520 normal full256K delivery comparison admitted
 
 Frozen plan5cb07818 passes fresh R518 receipt/registry,boot,KFD,model metadata,

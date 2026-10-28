@@ -1,0 +1,157 @@
+{
+  "schema": "synapse-lie.first2k-priority-check.v1",
+  "passed": true,
+  "at": "2026-10-28T10:55:57.368944+00:00",
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "new_throughput": false,
+  "normal_default_changed": false,
+  "source_case": "profile-candidate-262144",
+  "source_phase": "prefill_chunk",
+  "frontier": 2048,
+  "source_run": "lie-hc-moe-matched-model256k-20261028-r508",
+  "total_kernel_ns": 1222283691,
+  "calls": 1539,
+  "unclassified_dispatches": 0,
+  "ranked_families": [
+    {
+      "family": "routed experts and preparation",
+      "calls": 288,
+      "kernel_ns": 378228494,
+      "share_percent": 30.944411414878317
+    },
+    {
+      "family": "HC projection and mixing",
+      "calls": 292,
+      "kernel_ns": 305265933,
+      "share_percent": 24.975047548106406
+    },
+    {
+      "family": "Q8-stored SSM input projection/convolution",
+      "calls": 36,
+      "kernel_ns": 155835859,
+      "share_percent": 12.749565436196269
+    },
+    {
+      "family": "GDN PLE recurrent state",
+      "calls": 257,
+      "kernel_ns": 123767526,
+      "share_percent": 10.125924686006467
+    },
+    {
+      "family": "Q8-stored generic dense projections",
+      "calls": 86,
+      "kernel_ns": 85666701,
+      "share_percent": 7.008741230107765
+    },
+    {
+      "family": "Q8-stored attention projections",
+      "calls": 12,
+      "kernel_ns": 46782612,
+      "share_percent": 3.827475760698831
+    },
+    {
+      "family": "Attention WMMA",
+      "calls": 12,
+      "kernel_ns": 44078081,
+      "share_percent": 3.6062070797932293
+    },
+    {
+      "family": "Q8 dense projection",
+      "calls": 72,
+      "kernel_ns": 43176377,
+      "share_percent": 3.5324350081670195
+    },
+    {
+      "family": "F16-stored dense projections",
+      "calls": 84,
+      "kernel_ns": 19804996,
+      "share_percent": 1.6203272731060272
+    },
+    {
+      "family": "Q8 activation quantization",
+      "calls": 25,
+      "kernel_ns": 5545424,
+      "share_percent": 0.453693691639055
+    },
+    {
+      "family": "normalization",
+      "calls": 6,
+      "kernel_ns": 4595848,
+      "share_percent": 0.3760050169891369
+    },
+    {
+      "family": "Q8 vocabulary projection",
+      "calls": 1,
+      "kernel_ns": 3075765,
+      "share_percent": 0.25164084431852246
+    },
+    {
+      "family": "expert router",
+      "calls": 48,
+      "kernel_ns": 2990281,
+      "share_percent": 0.24464705060030126
+    },
+    {
+      "family": "activation and casts",
+      "calls": 4,
+      "kernel_ns": 1355808,
+      "share_percent": 0.11092416678576136
+    },
+    {
+      "family": "expert combine and counts",
+      "calls": 49,
+      "kernel_ns": 800662,
+      "share_percent": 0.0655054146509102
+    },
+    {
+      "family": "embedding",
+      "calls": 1,
+      "kernel_ns": 576546,
+      "share_percent": 0.04716957317235447
+    },
+    {
+      "family": "runtime buffer operations",
+      "calls": 242,
+      "kernel_ns": 571145,
+      "share_percent": 0.04672769539555281
+    },
+    {
+      "family": "Attention key/value pooling",
+      "calls": 12,
+      "kernel_ns": 87755,
+      "share_percent": 0.007179593464771183
+    },
+    {
+      "family": "Attention row storage and RoPE",
+      "calls": 12,
+      "kernel_ns": 77878,
+      "share_percent": 0.0063715159233029475
+    }
+  ],
+  "original_indexer_admitted_from": 8192,
+  "actual_R520_first2k_indexer_calls": 0,
+  "R520_final_collection_replay_pending": true,
+  "first2k_indexer_causal_speedup_claim_permitted": false,
+  "next_scope": "Finish R520 delivery;then existing P01/P05 paid first2K routed/HC/SSM source and ISA intake before a new numerical axis",
+  "normal_HC_lineage": "docs/development/validation/qwen-hc-moe-normal-delivery-2026-10-28.json",
+  "source_sha256": {
+    "docs/development/validation/qwen-hc-moe-matched-model256k-attribution-2026-10-28.json": "4a1a3834930f5fc1eee9577fed33a8951f49ba78489a259d61ec5dc6ac325cb9",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-STAGES.csv": "2a5a1c2f3854b620ee14bb34298cfc3853a320461e3aa8bb61bdb313bbd7f9a4",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-STAGE-PHASES.csv": "ffd974caf4817eb99418aabf4ff0b78ddcead13f6d71a1767739640cdb2d0c17",
+    "src/models/qwen_indexer_pair.c": "3cd5468bd352af8fa436a0967023c08b054a6b6f60c27cc253bd366976582ccd",
+    "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/actual-normal-traces-provisional.json": "88e1f374e6462e373c23e0a935aa263056dd70641123231cd1446b0a4dd15c9c",
+    "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/check-first2k-priorities.py": "34b1f579bb10328e9a1ac8ed8a151a02bb5be0ca047b8fce8cc1ae4556de95b5"
+  },
+  "published_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIRST2K-PRIORITY-CHECK-R520.md": "2c3f9e83db0cee9c741650f350c89b4c76d1d1ec8492ca0e60444ec28effa659",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIRST2K-PRIORITY-CHECK-R520.csv": "7bd9a71d14bfb4fca50110e28e94126e528bbc9221edd49994cc67f6b14fc613"
+  },
+  "frozen_R508_narrative_staleness_retained": true,
+  "measured_DRAM_ceiling": false,
+  "measured_occupancy": false,
+  "new_precision_narrowing": false,
+  "MTP_optimization_paused": true,
+  "broader_targets_open": true,
+  "future_grant": false
+}

@@ -42,7 +42,7 @@
   },
   "latest_remote_window": {
     "label": "lie-indexer-reuse8-normal256k-20261028-r520",
-    "status": "RUNNING_PROFILE_CONTROL",
+    "status": "RUNNING_CANDIDATE_WARMUP",
     "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5"
   },
   "retained_positive_followup": {
@@ -3660,7 +3660,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R520 admitted normal full256K delivery comparison; both masked preflights0, initial control profile observed under keeper139518/start58421655. Distinct normal R509/R519 executables and no indexer override. No new throughput result or default promotion.",
+  "current_work": "R520 first full128frontier control warmup/case review exited0; automatic normal candidate warmup running under the same admitted keeper. Both profiles also exit0. Four measured ABBA walks,overall review and postprocessing remain; no new throughput result or default promotion.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6408,7 +6408,7 @@
   },
   "latest_window": {
     "label": "lie-indexer-reuse8-normal256k-20261028-r520",
-    "status": "RUNNING_PROFILE_CONTROL",
+    "status": "RUNNING_CANDIDATE_WARMUP",
     "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5"
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -8101,7 +8101,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "R520 CPU method and19fresh-state refusals passed; actual fresh freeze and live admission observed with two masked preflights0. Existing driver/postprocessor identities verified; no model-performance claim before completion."
+    "evidence": "Revalidated all19first2K attribution families and exact1222.283691ms/1539call ledger from qualified R508 data. Confirmed current selector/profile absence of2K indexer work and documented first2K priority boundary without changing active R520. Driver21389/postprocessor15200 remain live."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11572,7 +11572,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T10:27:20.365290+00:00",
+  "updated_at": "2026-10-28T10:54:06.296271+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11702,7 +11702,7 @@
   "active_runtime": {
     "label": "lie-indexer-reuse8-normal256k-20261028-r520",
     "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5",
-    "state": "RUNNING_PROFILE_CONTROL",
+    "state": "RUNNING_CANDIDATE_WARMUP",
     "admission": {
       "at": "2026-10-28T10:24:12.394355+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -11714,20 +11714,39 @@
       "supervisor_pid": 139518,
       "supervisor_start_ticks": 58421655
     },
-    "current_case": "profile-control-262144",
+    "current_case": "candidate-warmup",
     "observed_KFD": [
-      "139545"
+      "139921"
     ],
     "local_driver_exec_session": 21389,
     "local_launcher_PID": 2595776,
     "local_launcher_start_ticks": 20452592,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/observation-20261028T102501759301Z.json",
-    "observation_sha256": "d6db5d9b2a9e5e43db028dbdc52c9b1fede80d8a2b2c1db322903d438938c720",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/observation-20261028T104553310103Z.json",
+    "observation_sha256": "b3b788f276694cb8111c3043f15c21f02089b009733f6009afc973509f55b201",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "model_result_available": false,
     "future_grant": false,
-    "completed_cases": []
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      }
+    ]
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14179,7 +14198,7 @@
   "active_gpu_window": {
     "label": "lie-indexer-reuse8-normal256k-20261028-r520",
     "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5",
-    "state": "RUNNING_PROFILE_CONTROL",
+    "state": "RUNNING_CANDIDATE_WARMUP",
     "admission": {
       "at": "2026-10-28T10:24:12.394355+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14191,20 +14210,39 @@
       "supervisor_pid": 139518,
       "supervisor_start_ticks": 58421655
     },
-    "current_case": "profile-control-262144",
+    "current_case": "candidate-warmup",
     "observed_KFD": [
-      "139545"
+      "139921"
     ],
     "local_driver_exec_session": 21389,
     "local_launcher_PID": 2595776,
     "local_launcher_start_ticks": 20452592,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/observation-20261028T102501759301Z.json",
-    "observation_sha256": "d6db5d9b2a9e5e43db028dbdc52c9b1fede80d8a2b2c1db322903d438938c720",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/observation-20261028T104553310103Z.json",
+    "observation_sha256": "b3b788f276694cb8111c3043f15c21f02089b009733f6009afc973509f55b201",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "model_result_available": false,
     "future_grant": false,
-    "completed_cases": []
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      }
+    ]
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -14871,7 +14909,7 @@
   "r520_indexer_reuse8_normal256k_runtime": {
     "label": "lie-indexer-reuse8-normal256k-20261028-r520",
     "plan_sha256": "5cb07818edd8432f48848919db50c9b63ab001ccfb2385481f9effbf48b8aeb5",
-    "state": "RUNNING_PROFILE_CONTROL",
+    "state": "RUNNING_CANDIDATE_WARMUP",
     "admission": {
       "at": "2026-10-28T10:24:12.394355+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14883,20 +14921,39 @@
       "supervisor_pid": 139518,
       "supervisor_start_ticks": 58421655
     },
-    "current_case": "profile-control-262144",
+    "current_case": "candidate-warmup",
     "observed_KFD": [
-      "139545"
+      "139921"
     ],
     "local_driver_exec_session": 21389,
     "local_launcher_PID": 2595776,
     "local_launcher_start_ticks": 20452592,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/observation-20261028T102501759301Z.json",
-    "observation_sha256": "d6db5d9b2a9e5e43db028dbdc52c9b1fede80d8a2b2c1db322903d438938c720",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/observation-20261028T104553310103Z.json",
+    "observation_sha256": "b3b788f276694cb8111c3043f15c21f02089b009733f6009afc973509f55b201",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "model_result_available": false,
     "future_grant": false,
-    "completed_cases": []
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      }
+    ]
   },
   "r520_postprocessing": {
     "state": "WAITING_EXISTING_DRIVER",
@@ -14942,5 +14999,23 @@
     "source_sha256": "1351c884392de187385ae4fa67b70d1291463f47a62b1d03040f5c27ec2d75a1",
     "new_GPU_window_started": false,
     "default_promotion": false
+  },
+  "r520_completed_profile_proofs": {
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r520-indexer-reuse8-normal256k/actual-normal-traces-provisional.json",
+    "receipt_sha256": "88e1f374e6462e373c23e0a935aa263056dd70641123231cd1446b0a4dd15c9c",
+    "automatic_reuse8_observed": true,
+    "final_collection_replay_complete": false,
+    "model_performance_assessed": false
+  },
+  "r520_first2k_priority_check": {
+    "passed": true,
+    "receipt": "docs/development/validation/qwen-first2k-priority-check-2026-10-28.json",
+    "receipt_sha256": "756cf47ec29ae7e48df4d988c06776d8efef295f6b593fa0e2a16758765f1778",
+    "CPU_only": true,
+    "new_GPU_work": false,
+    "new_throughput": false,
+    "first2k_indexer_calls": 0,
+    "after_delivery": "Existing P01/P05 paid first2K routed/HC/SSM intake; long-context indexer/grid work is separate",
+    "CSV_LF_data_identical": true
   }
 }

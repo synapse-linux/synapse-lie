@@ -1362,6 +1362,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         Resolve the typed host/device-prefix loan contract, then qualify exact
         arrays/geometry and a separately frozen same-body comparison before use.
         [Intake](validation/qwen-indexer-grid-extent-intake-2026-10-28.json).
+        Priority boundary:the first2K block has no indexer score/mark work.
+        After current normal delivery,existing P01/P05 selection returns to
+        the paid first2K routed/HC/SSM families;grid tuning is a separate
+        long-context opportunity,not the2300PP first2K solution. Retained
+        R508 first2K attribution closes all19families:30.944/24.975/12.750%
+        for those three families. Historical diagnostics are not fresh R520
+        throughput. [Evidence](validation/qwen-first2k-priority-check-2026-10-28.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads
