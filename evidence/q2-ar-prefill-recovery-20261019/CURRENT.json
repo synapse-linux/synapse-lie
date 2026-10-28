@@ -17269,5 +17269,21 @@
     "frozen_scope_complete": true,
     "direct_user_consent_reaffirmed": true,
     "normal_default_changed": false
+  },
+  "local_build_cleanup_20261028": {
+    "record": "docs/development/validation/qwen-local-build-cleanup-2026-10-28.json",
+    "sha256": "3293d4ebe9b94fbfad3deaddf1e403e0ca292ddd0243cb586d5391ee5d3efeb0",
+    "completed": true,
+    "removed_executables": 40,
+    "build_directories_affected": 14,
+    "allocated_bytes_removed": 2201583616,
+    "free_bytes_observed_change": 1046011904,
+    "protected_files_unchanged": 1821,
+    "selected_build_unchanged": true,
+    "link_inputs_retained": true,
+    "evidence_deleted": false,
+    "historical_1570_missing_before_cleanup": true,
+    "GPU_used": false,
+    "remote_cleanup": false
   }
 }

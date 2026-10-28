@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — superseded local build outputs pruned
+
+Owner-requested cleanup removes 40 linked model executables from 14 superseded
+R391–R480 build directories in this worktree only. Sources, build/link metadata,
+all numerical objects/archives/codeobjects, measurements and evidence remain.
+All 1,821 protected files retain their hashes, including selected R509, retained
+R482, recovered R361 and the recovery/build inputs. No local process used a
+candidate; no process was terminated and no GPU or remote cleanup occurred.
+
+Removed file allocations total 2,201,583,616 bytes; observed filesystem available
+space rises from 10,670,354,432 to 11,716,366,336 bytes. Btrfs sharing/compression
+and concurrent host writes prevent treating summed allocations as exclusive
+physical reclaimed space. The historical 1570 PP product was already missing
+locally before cleanup, as also recorded on October 25; no restoration or new
+loss is claimed. Removed executable paths require rebuilding before reuse.
+
+This closes maintenance only. R509 selection, the R533 negative, remaining
+performance roadmap and MTP pause are unchanged.
+[Inventory and verification](development/validation/qwen-local-build-cleanup-2026-10-28.json).
+
 ## 2026-10-28 — R533 actual GPU result: BM128 correct but 31.056% slower
 
 The owner reaffirmed the already-standing .157 test consent. Preserve earlier
