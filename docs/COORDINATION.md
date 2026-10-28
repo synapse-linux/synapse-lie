@@ -1,3 +1,15 @@
+## 2026-10-28 — R526 retained-count preparation is local only
+
+Source,CPU/sanitizer/reader checks and GPU-masked local client linking only.
+No .157 stage,model read,inference,job,FD,lease,waiter or reservation is created.
+Both linked R525 numerical images/objects stay exact;new48count GPU execution
+and timing are still pending. R525 below remains the latest verified GPU
+release. A subsequent bounded scope must freeze that fresh live predecessor,
+boot,KFD,model metadata,RAM/storage and thermal checks under standing user
+authorization,then retain automatic owned closure/release/external verification.
+Planned fixture memory is about26GBdevice plus5GBCPU outputs;source budgeting
+is not actual memory-fit evidence. No future grant,R509 selected,MTP paused.
+
 ## 2026-10-28 — R525 compact-code Q2 component closed/released
 
 Run`lie-q2-compact-code-stage-20261028-r525`,plan

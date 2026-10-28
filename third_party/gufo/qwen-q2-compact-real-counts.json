@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "recorded_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license_notice": "third_party/gufo-NOTICE",
+  "numerical_source": "kernels/hip/qwen_flash/routed.hpp;unchanged from R525",
+  "routing_provenance": "third_party/gufo/qwen-route-port.json",
+  "qualification_host": "tools/qualification/q2-compact-real-counts-gpu.cpp",
+  "runtime_caller": "Private lie_qualify_q2_compact_code_stage;no normal model caller",
+  "retained_capture_metadata_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+  "synthetic_weights_activations_and_row_permutations": true,
+  "new_quantization": false,
+  "numerical_objects_recompiled": false,
+  "GPU_qualification_for_new_cohort": false,
+  "preparation": "docs/development/validation/qwen-q2-compact-real-counts-preparation-2026-10-28.json",
+  "preparation_sha256": "6ca14b80f2c63d62159328029e28132cbdfab0bdd9085ca4386d3b21446f5c98"
+}

@@ -635,6 +635,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       selector from two synthetic distributions. Then shared ordinary-prefill
       integration and canonical PP2048/TG128/AR guards for a useful measured
       envelope. R509/MTP state stays unchanged;broader P03 remains open.
+      - [x] R526 new real48count client/reader and portable data generator built:
+        actual shared C17 encoder reproduces28956retained down descriptors/
+        983040live slots. Four CTests,one sanitizer executable,seven reader
+        methods/67refusals plus actual missing-numerics exit1pass. Both complete
+        R525 numerical images stay exact;no numerical object recompiles.
+        Historical metadata/synthetic operands are explicit;no current-model
+        gather-locality or GPU/timing claim. Original reader failure retained.
+        [Preparation](validation/qwen-q2-compact-real-counts-preparation-2026-10-28.json).
+      - [ ] Freeze/CPU-verify bounded R527 actual cohort qualification with a
+        RAM floor covering26GBdevice+5GBCPU,51full pairs/384exact references,
+        1632FP64/96nodes/95edges/1152args and complete AB/BA timing. Then exact
+        CPU replay/external retirement before any shared normal admission.
     [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,

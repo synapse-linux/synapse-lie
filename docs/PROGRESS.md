@@ -1,5 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R526 complete retained-count Q2 qualifier prepared locally
+
+Previous turn is progress:R525 actual numerical/timing/replay/retirement result
+committed`d5b0dae91`. Retain its consistent skew benefit and uniform regression.
+R526 prepares the same compact transport on all48historical captured count
+sets,without a fitted routing cutoff or another numerical variant. Each set
+has20480slots/512experts,503..705down tiles;the maximum expert spans1024..2046
+live rows,not the97-row upper case in R525's synthetic skew. This is historical
+metadata,not a fresh R509 route observation. Weights,activations and reverse
+slot permutations stay synthetic;actual model gather locality is unknown.
+
+The original C17 route encoder and retained fixture reproduce all28956down
+descriptors/983040live slots. Four final CTests pass,including ASan/UBSan/LSan
+and seven new reader test methods.67parser/graph/header refusals pass;an actual
+reviewer process exits1as expected when numerical artifacts are absent. Fake
+CPU graph metadata is explicitly not GPU proof. Both complete linked images
+equal the exact reused R525 numerical objects;neither object recompiles.
+The native Q2 decoder/full-array writer/bulk checker/FP64 oracle remain exact.
+Initial reader-test exit1(route-string/event-selector collision) and initial
+CMake build recipe are retained;the corrected boolean event discriminator does
+not change numerical assertions. Final reader registration leaves the fixture
+binary byte-identical. Local CPU peak84.750C,limit98C,two compile jobs,masked GPU.
+
+Next bounded scope prices48complete operators/distinct encoded banks,with
+51unique full pairs+384explicit exact references,1632FP64,96graph nodes/95edges/
+1152arguments,three changed-input replays including zero,and18binding refusals.
+Eight balanced pairs include2warm/6measured,2conditioning passes/3timed passes.
+Source budgets:25.958GBdevice allocations,5.036GBCPU canonical outputs,
+10.702GBuncompressed archive;not a measured fit,bandwidth or speed claim.
+Keep arrays remote and require exact saved-array CPU replay/owned retirement.
+No new .157 stage/job/FD/lease/waiter/reservation/future grant. Latest GPU
+release is R525;R509 stays selected,MTP paused,2300PP/37AR remain open.
+[Preparation,recipe and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-COMPACT-REAL-COUNTS-PREPARATION-R526.md).
+
 ## 2026-10-28 — R525 Q2 compact-code qualification retains a consistent skew benefit
 
 Previous turn is progress:commit`55408934d`records the complete private R524

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R525 complete Q2 qualification:skew latency-1.8001%6/6;uniform+3.2964%0/6;no normal/default change",
+  "latest_completed_block": "R526 real48count Q2 qualifier built;4CTests,7reader tests,67refusals,exact2linked numerical images;no new GPU run",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-compact-code-stage-20261028-r525",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Qualify compact raw-code Q2 on retained real model route maps/counts;do not fit a routing/context cutoff from only uniform/skew. Preserve skew6/6 benefit,uniform regression and R509 selected;shared C17 normal admission/canonical PP2048/TG128 AR guards follow a useful measured envelope. MTP paused.",
+  "next_action": "Freeze/CPU-verify R527 full real48count scope:51unique full pairs+384exact references,1632FP64,96nodes/95edges/1152args,8AB/BApairs;RAM floor accounts for26GBdevice+5GBCPU,bounded own keeper/full-array replay/external retirement. No unchanged model curve;R509 selected,MTP paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Qualify compact Q2 on retained actual-model route descriptors;preserve consistent skew benefit and native uniform without fitting a cutoff.",
+  "current_work": "Prepare one bounded R527 full real48count Q2 component qualification;retain R525 skew benefit without fitting a selector from two synthetic patterns.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3804,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R525",
-    "receipt": "docs/development/validation/qwen-q2-compact-code-stage-component-2026-10-28.json"
+    "block": "R526",
+    "receipt": "docs/development/validation/qwen-q2-compact-real-counts-preparation-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4989,8 +4989,8 @@
   },
   "previous_goal_turn_classification": {
     "classification": "progress",
-    "block": "R524",
-    "commit": "55408934d"
+    "block": "R525",
+    "commit": "d5b0dae91"
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -6361,7 +6361,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R525 complete Q2 qualification:skew latency-1.8001%6/6;uniform+3.2964%0/6;no normal/default change",
+  "last_completed_block": "R526 real48count Q2 qualifier built;4CTests,7reader tests,67refusals,exact2linked numerical images;no new GPU run",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -11579,7 +11579,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-28T14:50:47.765613+00:00",
+  "updated_at": "2026-10-28T15:28:54.499920+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17177,5 +17177,15 @@
     "normal_default_changed": false,
     "raw_arrays_remote": true,
     "full_array_CPU_replay": true
+  },
+  "q2_compact_real_counts_preparation": {
+    "receipt": "docs/development/validation/qwen-q2-compact-real-counts-preparation-2026-10-28.json",
+    "sha256": "6ca14b80f2c63d62159328029e28132cbdfab0bdd9085ca4386d3b21446f5c98",
+    "source_prepared": true,
+    "fixture_built": true,
+    "CPU_checks_passed": true,
+    "new_cohort_GPU_qualified": false,
+    "numerical_objects_recompiled": false,
+    "actual_model_route_distribution_unknown": true
   }
 }

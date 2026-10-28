@@ -94,6 +94,14 @@ Uniform duration+3.2964%(0/6faster),skew-1.8001%(6/6faster);both order strata
 agree. Retain the skew benefit and native uniform path. Actual-model route
 qualification and shared admission remain;no threshold fitted from two synthetic
 patterns,no normal/model PP/TG claim. R509 stays selected,MTP paused.
+The [R526 retained-count qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-COMPACT-REAL-COUNTS-PREPARATION-R526.md)
+now builds over all48historical count sets and exact original C17 down-map
+prefixes:28956descriptors/983040live slots,503..705tiles per bank. Weights,
+activations and row permutations remain synthetic;this is not a current R509
+route observation. Exact R525 numerical objects/images are reused without
+recompilation. Four CTests,one sanitizer executable and seven new reader tests
+pass. Actual new-cohort arrays/graphs/FP64/loaded images and complete timing
+still require a fresh bounded GPU scope;no model/default/performance claim.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.
