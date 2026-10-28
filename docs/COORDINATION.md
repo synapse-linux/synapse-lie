@@ -1,3 +1,13 @@
+## 2026-10-28 — R529 qualifier is local preparation only
+
+GPU-masked local client linking,CPU/sanitizer/reader tests and exact module
+checks only. No .157 stage,model read,job,FD,lease,waiter or reservation.
+R527 remains the latest verified GPU release;fresh live state is required
+before a separately frozen component scope. Planned full arrays remain remote
+after actual collection. Standing test authority/owner-waived locks do not
+imply an idle device,successful numerical qualification or a future grant.
+R509 selected,MTP paused;no remote build,install,tuning or foreign cleanup.
+
 ## 2026-10-28 — R528 is local preparation only
 
 Actual selected HC code/host audit, GPU-masked local numerical compilation and

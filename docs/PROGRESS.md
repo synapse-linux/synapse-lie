@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R529 exact deferred HC full-output/graph verifier built
+
+R528 is committed`de67bbee2`; its exact numerical objects are reused. A complete
+private up/mix client and strict independent reviewer now share legacy input,
+full-array writer/checker and original FP64 oracle. Legacy main/Case unchanged,
+nonblank preprocessed default lines exact. Initial helper-return-schema and
+blank-line audit failures stay retained;final module/function/default checks0.
+Both native/private functions are in one exact combined module,not two images.
+
+Four final CTests pass: normal/sanitized C17 graph contracts with62 refusals
+per mode,six reader methods and retained oracle controls. Actual missing-GPU
+review exits1and writes passed=false. Cross-arm input/output checks leave
+the built client byte-identical. Local build peak63.750C,limit98C,nice10,
+two build jobs,owned TMPDIR. No numerical recompilation or GPU execution.
+
+Planned34complete records/102full pairs/544FP64 include every timed bank output,
+distinct active native/private poisons,three changed graphs including zero,
+actual8nodes/5edges/72arguments,18invalid enqueues and complete loaded module.
+Eight balanced rounds use2warm/6measured pairs,24conditioning/96timed complete
+operators per arm;retain every sample. Uncompressed archive2541964040bytes
+stays remote after a future actual scope. This is component preparation,not
+model PP/TG. R509 selected,R527 last release,MTP paused,2300PP/37AR open.
+[Qualifier](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-SURFACE-QUALIFIER-R529.md).
+
 ## 2026-10-28 — R528 selected deferred HC surface prepared without arithmetic changes
 
 The preceding status-only turn made no implementation progress. Revalidate

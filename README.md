@@ -116,6 +116,12 @@ exact. Two C17/sanitizer tests pass with8245 refusals per mode. Static packets
 3817 to2890 and arguments11 to7 accompany higher VGPR242 to254; these are not
 GPU speed or occupancy measurements. Numerical, complete-operator and shared
 model gates remain open. R509 stays selected; MTP stays paused.
+The [R529 complete HC verifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-SURFACE-QUALIFIER-R529.md)
+now reuses those exact numerical objects,shared original archive/FP64 helpers
+and one combined loaded-image contract. Four CPU/sanitizer/reader CTests pass.
+Its planned34records/102full pairs/544FP64,actual8node/72argument graphs,
+changed inputs/distinct poisons and balanced operator timings still require
+GPU execution; no new speed or model-default claim follows from compilation.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

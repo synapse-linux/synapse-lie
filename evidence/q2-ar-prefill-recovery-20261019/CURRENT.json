@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R528 actual-selected HC correction and private fixed-caller source/CPU/sanitizer/native-equivalence/ISA preparation complete;no candidate GPU run or normal admission",
+  "latest_completed_block": "R529 complete HC deferred component client,CPU graph/refusal reader/oracle and exact linked module proof prepared;GPU pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-compact-real-counts-20261028-r527",
@@ -20,7 +20,7 @@
     "exact_saved_CPU_replay": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Complete exact R528 deferred-surface full-output/FP64,7/11argument graph/loaded-image qualifier,then bounded balanced operator qualification. R509 selected;MTP paused;no unchanged Q2/model rerun.",
+  "next": "Freeze one R530 HC deferred-surface component scope against fresh R527 release/registry/KFD/model-stat/resource gates;actual full-output/review/balanced operator timing,then external closure and exact saved-array CPU replay. R509 selected,MTP paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Complete exact R528 deferred-surface full-output/FP64,7/11argument graph/loaded-image qualifier,then bounded balanced operator qualification. R509 selected;MTP paused;no unchanged Q2/model rerun.",
+  "next_action": "Freeze one R530 HC deferred-surface component scope against fresh R527 release/registry/KFD/model-stat/resource gates;actual full-output/review/balanced operator timing,then external closure and exact saved-array CPU replay. R509 selected,MTP paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R528 fixes actual deferred2048/M10240/K320/null-Q8 caller;GPU numerical/operator/model qualification pending. Old HcMixParallel target corrected to actual HcMixDeferredNormKernel.",
+  "current_work": "Exact R528 numerical object linked into R529 full-output/FP64/graph/image/timing client;ready for fresh bounded component scope.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3804,8 +3804,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R528",
-    "receipt": "docs/development/validation/qwen-hc-deferred-surface-preparation-2026-10-28.json"
+    "block": "R529",
+    "receipt": "docs/development/validation/qwen-hc-deferred-surface-qualifier-2026-10-28.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4987,7 +4987,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no progress: status-only; selected state and last release revalidated before implementation",
+  "previous_goal_turn_classification": "progress:R528 source/CPU/ISA preparation committed de67bbee2",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6357,7 +6357,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R528 actual-selected HC correction and private fixed-caller source/CPU/sanitizer/native-equivalence/ISA preparation complete;no candidate GPU run or normal admission",
+  "last_completed_block": "R529 complete HC deferred component client,CPU graph/refusal reader/oracle and exact linked module proof prepared;GPU pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8159,7 +8159,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Complete exact R528 deferred-surface full-output/FP64,7/11argument graph/loaded-image qualifier,then bounded balanced operator qualification. R509 selected;MTP paused;no unchanged Q2/model rerun.",
+  "next_available_safe_action": "Freeze one R530 HC deferred-surface component scope against fresh R527 release/registry/KFD/model-stat/resource gates;actual full-output/review/balanced operator timing,then external closure and exact saved-array CPU replay. R509 selected,MTP paused.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17201,6 +17201,16 @@
     "GPU_used": false,
     "numerical_qualified": false,
     "operator_performance_assessed": false,
+    "normal_default_changed": false
+  },
+  "hc_deferred_surface_qualifier": {
+    "record": "docs/development/validation/qwen-hc-deferred-surface-qualifier-2026-10-28.json",
+    "sha256": "ad3d463239e1c743c8096faaa1e88a293507aa3d1d3f41c608333c541cca1878",
+    "fixture": {
+      "path": "build/q2-hc-deferred-surface-qualifier-r529/lie-hc-deferred-surface-qualify",
+      "sha256": "ebc28a14f36aa18f6949a860a090e17abd8736578b7f3afd75aed5f1c267cd09"
+    },
+    "GPU_used": false,
     "normal_default_changed": false
   }
 }

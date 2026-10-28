@@ -1967,8 +1967,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       bodies exact,one added kernel. C17 normal/sanitizer tests pass8245refusals/
       640tile mapping per mode. Static3817to2890packets/11to7args,but242to254VGPR;
       no GPU/numerical/performance/occupancy claim. Selected R509 unchanged.
-    - [ ] Full-output/encoded FP64 rejecting reviewer,actual graph function/
-      all7or11arguments/edges and whole loaded-image qualifier over exact objects.
+    - [x] R529 full-output/encoded FP64 rejecting reviewer,actual graph function/
+      all7or11argument/edge contract and whole loaded-image client built over
+      exact numerical objects. Four final CTests pass,62graph refusals per mode,
+      six reader methods and retained oracle controls;missing numerics CLI1.
+      Planned34records/102full pairs/544FP64 save all timed outputs,distinct
+      active poisons,three changed graphs,8nodes/5edges/72args and18refusals.
+      One combined module contains both functions. Initial static audit failures
+      retained;no GPU run or numerical/timing qualification yet.
+      [Qualifier](validation/qwen-hc-deferred-surface-qualifier-2026-10-28.json).
     - [ ] Fresh bounded complete-operator numerical/ABBA timing and saved-array
       CPU replay/external release. Keep both order strata and every slow sample.
     - [ ] Useful component result followed by shared ordinary-prefill caller
