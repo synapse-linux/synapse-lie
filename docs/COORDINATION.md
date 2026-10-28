@@ -1,3 +1,13 @@
+## 2026-10-28 — R532 verifier build is local and GPU-masked only
+
+Exact-object client linking, five CPU CTests/sanitizers, masked build-info and
+static whole-image/default-path audit only. No .157 command, model access,
+stage, GPU job, FD, lease, waiter or reservation is created. R530 remains the
+last actual release with the additional post-replay scan still unverified.
+The rejected helper is not retried or bypassed. A future GPU component needs
+its own exact frozen scope and fresh live gates; build success is not admission
+or numerical/performance qualification. R509 selected, MTP paused, no future grant.
+
 ## 2026-10-28 — R531 is local source/CPU/ISA preparation only
 
 No .157 stage,model access,remote command,GPU job,FD,lease,waiter or reservation

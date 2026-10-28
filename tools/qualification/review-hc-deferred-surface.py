@@ -13,20 +13,20 @@ def need(condition,message):
 def sha(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 
-def graph_record(row):
+def graph_record(row,*,tile128=False):
     need(set(row)=={'graph','node','arm','symbol','grid','block','dynamic_lds','spans','arguments'},'Graph fields differ')
     g,i,arm=row['graph'],row['node'],row['arm']
     need(type(g)is int and type(i)is int and type(arm)is int,'Graph index types')
     need(g in (0,1,2) and 0<=i<(2 if g==0 else 3),'Graph index scope')
     need(arm==([0,1][i] if g==0 else g-1),'Graph arm differs')
-    need(row['grid']==[16,40,1] and row['block']==[512,1,1] and row['dynamic_lds']==0,'Graph geometry differs')
+    need(row['grid']==[16,80 if tile128 and arm else 40,1] and row['block']==[512,1,1] and row['dynamic_lds']==0,'Graph geometry differs')
     need(all(type(v)is int for a in [row['grid'],row['block']] for v in a) and type(row['dynamic_lds'])is int,'Graph geometry types differ')
     sizes=[6553600,1310720,83886080,32768,40960,20971520,10485760]
     p=row['spans'];need(type(p)is list and len(p)==7,'Graph spans missing')
     for j,value in enumerate(p):
         need(type(value)is int and 0<value<=2**64-1-sizes[j] and value%16==0,'Invalid graph address')
         for k in range(j):need(value+sizes[j]<=p[k] or p[k]+sizes[k]<=value,'Graph spans alias')
-    expected=[p[0],p[1],p[5]]+([p[2],p[6],p[3],p[4]] if arm else [2048,10240,320,p[2],p[6],0,p[3],p[4]])
+    expected=[p[0],p[1],p[5]]+([p[2],p[6],p[3],p[4]] if arm and not tile128 else [2048,10240,320,p[2],p[6],0,p[3],p[4]])
     need(type(row['arguments'])is list and row['arguments']==expected and all(type(x)is int for x in row['arguments']),'Graph arguments differ')
     return g,i,arm
 
@@ -46,8 +46,8 @@ def timing_stats(samples):
     return dict(all=stats(used),AB=stats([x for x in used if x['first']==0]),
                 BA=stats([x for x in used if x['first']==1]),samples=samples)
 
-def graph_join(graph):
-    keys=[graph_record(x) for x in graph]
+def graph_join(graph,*,tile128=False):
+    keys=[graph_record(x,tile128=tile128) for x in graph]
     need(keys==[(0,0,0),(0,1,1),(1,0,0),(1,1,0),(1,2,0),(2,0,1),(2,1,1),(2,2,1)],'Missing/extra graph nodes')
     for native,candidate in [(graph[0],graph[1]),*zip(graph[2:5],graph[5:8],strict=True)]:
         a,b=native['spans'],candidate['spans']
@@ -57,17 +57,18 @@ def graph_join(graph):
                 need(a[i]+n<=b[j] or b[j]+m<=a[i],'Native/candidate graph output ranges alias')
     need(len({tuple(x['spans'][:5]) for x in graph[2:5]})==3,'Timing graph banks share inputs')
 
-def check(root,expected_plan_sha):
+def check(root,expected_plan_sha,*,tile128=False):
     root=Path(root)
     need(sha(root/'plan.json')==expected_plan_sha,'Plan digest differs')
     plan=strict.json_file(root,'plan.json')
-    need(plan['schema']=='synapse-lie.hc-deferred-surface-component.v1','Wrong component schema')
-    need(plan['numerical_contract']['operator']=='hc-deferred-surface','Wrong operator contract')
+    operator='hc-deferred-tile128' if tile128 else 'hc-deferred-surface'
+    need(plan['schema']=='synapse-lie.'+operator+'-component.v1','Wrong component schema')
+    need(plan['numerical_contract']['operator']==operator,'Wrong operator contract')
     need(plan['numerical_contract']['fixture_binary_sha256']==sha(root/'fixture'),'Wrong numerical client')
     need(sys.byteorder=='little','Little-endian archive host required')
     rows=[];refs={};max_error=0.
     with gzip.open(strict.plain(root,'arrays.bin.gz',8*1024**3),'rb') as stream:
-        need(old.read_exact(stream,8)==b'LIEHDS01','Wrong full-array schema')
+        need(old.read_exact(stream,8)==(b'LIEHDT01' if tile128 else b'LIEHDS01'),'Wrong full-array schema')
         for case in range(34):
             header=struct.unpack('<8Q',old.read_exact(stream,64))
             pattern=case if case<4 else 0;n=2048
@@ -99,7 +100,7 @@ def check(root,expected_plan_sha):
     actual=[x for x in events if 'case' in x]
     need(len(actual)==len(rows),'Full-array transcript inventory differs')
     for a,b in zip(actual,rows,strict=True):strict.exact_record(a,b)
-    graph=[x for x in events if 'node' in x];graph_join(graph)
+    graph=[x for x in events if 'node' in x];graph_join(graph,tile128=tile128)
     for row in graph:
         need(row['symbol']==plan['graph_symbols']['candidate' if row['arm'] else 'parent'],'Loaded graph symbol differs')
     edges=[x for x in events if 'graph_edge' in x]
@@ -126,7 +127,7 @@ def check(root,expected_plan_sha):
     return dict(passed=True,plan_sha256=expected_plan_sha,full_array_pairs=102,FP64_witnesses=544,
         corrupt_array_controls=102,corrupt_numerical_controls=544,FP64_max_absolute_error=max_error,
         required_stores_with_distinct_active_poison=True,full_zero_cases=[1,6],
-        saved_timed_array_pairs=72,graph_nodes=8,graph_edges=5,actual_arguments=72,
+        saved_timed_array_pairs=72,graph_nodes=8,graph_edges=5,actual_arguments=88 if tile128 else 72,
         unique_loaded_combined_images=1,full_loaded_storage_exact=True,
         timing=timing,full_array_archive_sha256=sha(root/'arrays.bin.gz'),
         model_inference=False,model_performance_claim=False,quality_assessed=False)

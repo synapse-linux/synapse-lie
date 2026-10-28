@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-28 — R532 full-ABI HC tile verifier built; GPU measurement pending
+
+R531 preparation committed770d23623. Reuse its exact audited numerical object
+and selected ancillary objects; no numerical recompilation or algorithm change.
+One shared fixture/oracle/writer now supports the private BM128 mode with its
+own archive/operator schema, native16x40/private16x80 grids and eleven arguments
+per node. Planned8nodes/5edges expose88arguments. Original Case byte-exact,
+34case numerical loop/timing-policy AST exact, both old default preprocessed
+expansions and whole expected combined image/reached function bytes exact.
+
+Five CTests pass, including C17 normal/sanitized mapping/ABI controls, original
+reader/oracle and six new reader methods. Actual missing GPU artifacts exit1
+and record passed=false; no fabricated GPU success. Masked build-info exit0,
+CPU peak68.625C/bound98C, nice10/max2jobs/owned TMPDIR. No new remote action,
+model read, GPU execution or throughput claim. Rejected R530 extra SSH scan
+is not retried. Next separately admit full-array/FP64/graph/loaded-module and
+balanced operator qualification; useful result then shared model/full256K gates.
+R509 selected, MTP paused, approximately2300PP/37AR remains open.
+[Verifier and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-QUALIFIER-R532.md).
+
 ## 2026-10-28 — R531 private deferred HC tile prepared with original full ABI
 
 Prior turn made progress:R529 committed841b84fd7,R530actual negative/replay

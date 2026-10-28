@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Fixed HC up/mix operands; synthetic numerical qualification only.
-#if defined(LIE_HC_DEFERRED_SURFACE_FIXTURE) && LIE_HC_DEFERRED_SURFACE_FIXTURE
+#if defined(LIE_HC_DEFERRED_TILE_FIXTURE) && LIE_HC_DEFERRED_TILE_FIXTURE
+#include "hc-deferred-tile-probe.h"
+static bool lie_qualify_hc_mix_parallel(const lie_qwen_hmp_binding* b,
+    bool candidate,void* stream) {
+  return lie_qualify_hc_deferred_tile(b,candidate,stream);
+}
+static void* lie_qualify_hc_mix_function(bool candidate,bool deferred) {
+  return deferred ? lie_qualify_hc_deferred_tile_function(candidate) : nullptr;
+}
+#elif defined(LIE_HC_DEFERRED_SURFACE_FIXTURE) && LIE_HC_DEFERRED_SURFACE_FIXTURE
 #include "hc-deferred-surface-probe.h"
 static bool lie_qualify_hc_mix_parallel(const lie_qwen_hmp_binding* b,
     bool candidate,void* stream) {

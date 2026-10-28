@@ -2002,8 +2002,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       refusals per mode. Original source restored exactly without the guards;
       final CPU refinements leave numerical objects unchanged. Initial Python
       audit syntax error retained and corrected. No GPU run or model inference.
-    - [ ] Complete full-array/FP64/actual11argument graph/whole loaded-image
-      qualifier,then fresh bounded balanced operator timing and exact CPU replay.
+    - [x] R532 exact-object complete-array/FP64/actual11argument graph/whole
+      loaded-image verifier built,without numerical recompilation. Shared Case,
+      full numerical loop/oracles/timing policy and old default expansions stay
+      exact;distinct tile archive/schema. Five local CTests and static linked
+      image/function audit pass. Planned8nodes/5edges/88arguments;no GPU claim.
+    - [ ] Fresh bounded GPU numerical/graph/loaded-image and balanced complete
+      operator timing qualification,all saved arrays and exact CPU replay.
     - [ ] Useful component followed by shared ordinary-prefill caller/canonical
       full256K PP2048/TG128/AR guard;native other shapes/phases remain.
     The separate R530 post-replay export rejection is not bypassed or retried.

@@ -1,0 +1,218 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_objects_recompiled": false,
+  "fixture": {
+    "path": "build/q2-hc-deferred-tile-qualifier-r532/lie-hc-deferred-tile-qualify",
+    "sha256": "f6e8a67d974eaeba068966080143e68507f9d0b907e7fd57487c6126b2f83110"
+  },
+  "combined_object": {
+    "path": "build/q2-hc-deferred-tile128-r531/tile.o",
+    "sha256": "49211b3e0cb524ed5d6edad6a20cf7f0e4bdf3dc0b190a408170766b98ce0c6a"
+  },
+  "ancillary": {
+    "activations.hip.o": {
+      "path": "build/q2-hc-deferred-tile-qualifier-r532/native-objects/activations.hip.o",
+      "sha256": "f2eb4edb141cb5ab58746f0616f9327554cc59f04fc2b5b114e66dcf32df8d78"
+    },
+    "q8_stage.hip.o": {
+      "path": "build/q2-hc-deferred-tile-qualifier-r532/native-objects/q8_stage.hip.o",
+      "sha256": "cf1095d81388ac3a060b1274ba9d60eaff3e1b87f4fc643be1bb4af6043e8c77"
+    }
+  },
+  "masked_preflight": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "hc-deferred-tile128",
+    "rows": 2048,
+    "warmup_graphs_per_arm": 8,
+    "timed_graphs_per_arm": 32,
+    "banks": 3,
+    "performance_assessed": false
+  },
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "tools/qualification/hc_deferred_surface_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-deferred-tile-qualifier-r532",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DLIE_HDS_TILE128=ON",
+        "-DLIE_HDS_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-deferred-tile128-r531/tile.o",
+        "-DLIE_HDS_OBJECT_SHA256=49211b3e0cb524ed5d6edad6a20cf7f0e4bdf3dc0b190a408170766b98ce0c6a",
+        "-DLIE_HDS_NATIVE_OBJECT_DIR=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-deferred-tile-qualifier-r532/native-objects"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-deferred-tile-qualifier-r532",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-deferred-tile-qualifier-r532",
+        "--output-on-failure",
+        "--parallel",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "masked-preflight",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-deferred-tile-qualifier-r532/lie-hc-deferred-tile-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "CPU_CTest_count": 5,
+  "original_FP64_oracle_unchanged": true,
+  "original_writer_and_input_generator_shared": true,
+  "source_sha256": {
+    "tools/qualification/hc-mix-fixture.hpp": "71f74e73cdc1596b1ee6559611e00de17abe3390ffd74260cdc60707c07b6978",
+    "tools/qualification/hc-deferred-surface-gpu.cpp": "cd9060e4f15310cccc23e7668c3ede96030d6dab52c659e312ffece076b08fe4",
+    "tools/qualification/hc-deferred-tile-graph.h": "30b1804e7c513d5bc0b7b9ef5566aefe14f9dc83478cf4c7f04f12e2ce9e6ff2",
+    "tools/qualification/test-hc-deferred-tile.c": "bce9f2dd1dd0811df9054f73cc73b49b7516161e131482a7aadf2450822aa7e4",
+    "tools/qualification/review-hc-deferred-tile.py": "8b479aba8ee19ad942bc3ca73500ff538e37322a36bef3fc39fd9cfe29955889",
+    "tools/qualification/test-hc-deferred-tile-review.py": "f92880804cc00c5b90bc33f4cf36164455d3eb2191e401bd490bf2487659a631",
+    "tools/qualification/review-hc-deferred-surface.py": "b3f3201815d66694e434b61c4c7c45e8a283a28daf6137e3e98fe10df3642737",
+    "tools/qualification/hc_deferred_surface_component/CMakeLists.txt": "05594987134d81b345282ddbcf73ed6e5b9a5640ed92c554ff6a4aad72b4f233",
+    "tools/qualification/review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.hc-deferred-tile-qualifier-preparation.v1",
+  "date": "2026-10-28",
+  "status": "PRIVATE_QUALIFIER_BUILT_GPU_UNQUALIFIED",
+  "parent_commit": "770d236233e059778709a8fc6034319f7cfecbf5",
+  "linked_module_roles": {
+    "parent": {
+      "expected_image_sha256": "0115afc4ddae8c4a626b9e965626a9a8a0eea05673a8ba9fa5b62d392ef7f3f9",
+      "expected_image_bytes": 1136360,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r532-hc-deferred-tile128-qualifier/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip2hc23HcMixDeferredNormKernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "function_sha256": "93b79d6df906cd51f1368194fb3942419e81f0a49a5262f1edf7e165559cc214",
+      "function_bytes": 23296
+    },
+    "candidate": {
+      "expected_image_sha256": "0115afc4ddae8c4a626b9e965626a9a8a0eea05673a8ba9fa5b62d392ef7f3f9",
+      "expected_image_bytes": 1136360,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r532-hc-deferred-tile128-qualifier/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip2hc26HcMixDeferredTile128KernelEPKvPK6__halfPfmmmPKfPS4_PvS9_S9_",
+      "function_sha256": "55db512b6e063110a0cf6f483c83f24320b4b81105500f0422abd88bec7ee98b",
+      "function_bytes": 19948
+    }
+  },
+  "unique_expected_combined_images": 1,
+  "shared_input_writer_and_Case_byte_exact": true,
+  "retained_full34case_array_and_FP64_loop_AST_exact": true,
+  "retained_timing_policy_AST_exact": true,
+  "surface_default_nonblank_preprocessed_exact": true,
+  "helper_default_nonblank_preprocessed_exact": true,
+  "expected": {
+    "cases": 34,
+    "full_array_pairs": 102,
+    "FP64_witnesses": 544,
+    "graph_nodes": 8,
+    "graph_edges": 5,
+    "actual_arguments": 88,
+    "timing_rounds": 8,
+    "warm_rounds": 2,
+    "measured_pairs": 6,
+    "complete_timed_operator_calls_per_arm_round": 96,
+    "conditioning_operator_calls_per_arm_round": 24
+  },
+  "planned_archive_uncompressed_bytes": 2541964040,
+  "local_peak_CPU_C": 68.625,
+  "local_CPU_limit_C": 98,
+  "max_build_jobs": 2,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r532-hc-deferred-tile128-qualifier",
+  "evidence_sha256": {
+    "CTest.log": "66d29b73989cb2b6a9cf47a9330a1c7998652826e56394c96ee882082954ea48",
+    "audit-linked.py": "a88e483b036b33d196e9dade5c9ea3b063f75979bc23d1169f1d233527261479",
+    "audit-run/command.log": "829b389bffaa57a6ee48bda62ac119c6f4525d090dd4ab37110e003cb975263a",
+    "audit-run/plan.json": "5b0928896a16c4e08d2c7f6808779ba39180464ab585d9fe980f5ea1bfc83fbf",
+    "audit-run/result.json": "5a6b4f575b387a8a8ab015521f98f4d7fe8ced1f509a7ebc46c56cfef2822301",
+    "audit-run/temperatures.jsonl": "d26e1aa093035512e0a5c647b9a06b01872a37b338d650ebcd2724d8b53f7282",
+    "build-result.json": "ce2ddbd6f45dc340b1c9051197a90e528547f36a02cc9086b1b35c682ad9bff8",
+    "build-run/command.log": "d2115c6dcb0e3b395a40e2e49df1f00863b39dd87ddac1b1a88862ff16bf98b6",
+    "build-run/plan.json": "c88cd8fecfc04ff08aa10340cf82da3f59bbfc4cb3c84995eaa17424dbb7415c",
+    "build-run/result.json": "76471e325a84ffc159b53de37b3191f1f02f196530bf8804053ef849fc175d69",
+    "build-run/temperatures.jsonl": "efaa16598763feeb3be123b8a42bd51fb5d3d249b0082170a799640fec0a4b8e",
+    "build.log": "665e584a1ecff5f2cd87cdcd971e140c153348cad23eddb7e7c2c860f8186e68",
+    "build.py": "15b285ba2615b1165c892dffa286767d304f2ef75beecb056f11a4cba21d09b7",
+    "commands.json": "54abff8fe255ab146a3747e9cadd621a206e1be2b7305a1aae20d2ebc4211292",
+    "configure.log": "003b70efe173f727406c769e8f8b9ce5cdc2e47e243ef4f0fc216917e1eacfd4",
+    "current-helper-preprocess.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "current-helper.ii": "52b00c2e70129206102621a05e9a44a9659e79e07092758f487ecc5f4e5719a2",
+    "current-surface-preprocess.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "current-surface.ii": "e028630ab0faccc0b44d13b6a35b74e5befa6d444a65df5188424a9a94baa6ab",
+    "hypothesis-before-source.json": "212f86f19a21f7e186ab9f0a0084c08142181313e3464cd707de3f56bccff462",
+    "linked-proof.json": "00846a2c40fdd0312f4f22fdee10c233fb8771d5e2427637ab285e054ebb56e9",
+    "masked-preflight.log": "9beaa57a8744b4e62c7e5a0b14f4c9be229d9829529061ded25e3d8385be3278",
+    "original-CMakeLists.txt": "31aa3c15ab03fea3bcd1de3520a33cdc0d9f922b12428769d8f4195c2d12a5c2",
+    "original-hc-deferred-surface-gpu.cpp": "067d4eabfc8dd0b4a0777b60efb7a52de471c1e7d58de567b8a8b6a5ae4c4d0e",
+    "original-hc-mix-fixture.hpp": "a5a2fb651b74a08d387f4168fbeaa4a80cde8325167dc748de2c01dd9201f7b5",
+    "original-helper-preprocess.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original-helper.ii": "52b00c2e70129206102621a05e9a44a9659e79e07092758f487ecc5f4e5719a2",
+    "original-review-hc-deferred-surface.py": "44c2c789b7cd0cc1b0bd5a614a5c6273fe7df84f48394f5cc69c8f2a595a8d43",
+    "original-surface-preprocess.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original-surface.ii": "d39f5580cb4fcd8e6847d06f4fdc156b237a9889ea68defceeac8ed9d7a7439f",
+    "preprocess-commands.json": "bbb3f5fbe63dcc1135ede0d7b13e71b17ac0b3b1116bc4c5f70e5269c5d8a3fa",
+    "publish.py": "7d9f879d676acfe9ae017f67820cdf15253cdf63f79da4615ed08a2bef051cc8"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-QUALIFIER-R532.md",
+  "report_sha256": "70168a62e069175c958a3ccde0f41f3c7f4c97620b9f15708e69660c8bae965e",
+  "selected_artifacts_sha256_unchanged": {
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "normal_reference": "build/q2-hc-moe-normal-candidate-r509",
+  "last_complete_model_curve": "R520 unchanged",
+  "GPU_numerics_qualified": false,
+  "actual_candidate_launch_verified": false,
+  "actual_loaded_module_verified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "new_precision_conversion": false,
+  "new_quantization": false,
+  "new_remote_action": false,
+  "rejected_R530_helper_retried": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "remaining": [
+    "Separately admitted complete GPU numerical/graph/module and balanced operator timing qualification",
+    "Independent full saved-array CPU replay and owned closure/external verification",
+    "Useful result then shared ordinary-prefill integration and canonical PP2048/TG128 corpus-walk/AR guard through256K"
+  ]
+}

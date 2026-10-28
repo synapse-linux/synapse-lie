@@ -135,6 +135,11 @@ changing only BM256to128. Local source/CPU/ISA checks preserve all24native and
 Two normal/sanitizer tests verify all output indices and reject bad chain/ABI
 labels. Twice as many CTAs and repeated activation loads are explicit costs.
 GPU numerical and timing gates remain open;no speed or normal-default claim.
+The [R532 shared verifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DEFERRED-TILE128-QUALIFIER-R532.md)
+now links the exact R531 object without numerical recompilation. Five local
+CTest/sanitizer checks and whole linked-image/default-path audits pass. The
+tile contract requires eleven arguments in both arms;actual GPU numerical,
+loaded-module and balanced timing checks remain pending.
 
 Previous Qwen Halo qualification selected the shared normal build
 `build/attention-fixed-surface-normal-r482`, retaining R467/R420/R406 unchanged.

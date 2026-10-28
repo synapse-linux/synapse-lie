@@ -3,7 +3,14 @@
 #define LIE_HC_DEFERRED_SURFACE_FIXTURE 1
 #define LIE_HMP_STEADY_TIMING 1
 #include "hc-mix-fixture.hpp"
+#if defined(LIE_HC_DEFERRED_TILE_FIXTURE) && LIE_HC_DEFERRED_TILE_FIXTURE
+#include "hc-deferred-tile-graph.h"
+#define lie_qualify_hc_deferred_function lie_qualify_hc_deferred_tile_function
+#define lie_qualify_hc_deferred_surface lie_qualify_hc_deferred_tile
+#define lie_hds_graph_node lie_hdt_graph_node
+#else
 #include "hc-deferred-surface-graph.h"
+#endif
 
 static void poison_publications(Case& c,unsigned arm) {
   // Different active poison makes a missing store fail the full-array pair.
@@ -29,15 +36,28 @@ static unsigned checked_graph(hipGraph_t graph,unsigned serial,
     hipKernelNodeParams p{};hip(hipGraphKernelNodeGetParams(node,&p));
     need(p.func==lie_qualify_hc_deferred_function(arms[i]),"Captured function differs");
     const char* name=hipKernelNameRefByPtr(p.func,stream);
+#if defined(LIE_HC_DEFERRED_TILE_FIXTURE) && LIE_HC_DEFERRED_TILE_FIXTURE
+    need(name&&std::strstr(name,arms[i]?"HcMixDeferredTile128Kernel":"HcMixDeferredNormKernel"),"Wrong captured symbol");
+#else
     need(name&&std::strstr(name,arms[i]?"HcMixDeferredSurfaceKernel":"HcMixDeferredNormKernel"),"Wrong captured symbol");
+#endif
     uint32_t grid[]={p.gridDim.x,p.gridDim.y,p.gridDim.z};
     uint32_t block[]={p.blockDim.x,p.blockDim.y,p.blockDim.z};
+#if defined(LIE_HC_DEFERRED_TILE_FIXTURE) && LIE_HC_DEFERRED_TILE_FIXTURE
+    const unsigned nargs=11;
+#else
     const unsigned nargs=arms[i]?7:11;
+#endif
     need(lie_hds_graph_node(bindings[i],arms[i],
         const_cast<const void*const*>(p.kernelParams),nargs,grid,block,p.sharedMemBytes),"Captured ABI differs");
     const auto& b=*bindings[i];
+#if defined(LIE_HC_DEFERRED_TILE_FIXTURE) && LIE_HC_DEFERRED_TILE_FIXTURE
+    std::printf("{\"graph\":%u,\"node\":%u,\"arm\":%u,\"symbol\":\"%s\",\"grid\":[16,%u,1],\"block\":[512,1,1],\"dynamic_lds\":0,\"spans\":[",
+        serial,i,arms[i],name,p.gridDim.y);
+#else
     std::printf("{\"graph\":%u,\"node\":%u,\"arm\":%u,\"symbol\":\"%s\",\"grid\":[16,40,1],\"block\":[512,1,1],\"dynamic_lds\":0,\"spans\":[",
         serial,i,arms[i],name);
+#endif
     for(unsigned j=0;j<7;++j)std::printf("%s%llu",j?",":"",(unsigned long long)(uintptr_t)b.span[j].data);
     std::printf("],\"arguments\":[");
     for(unsigned a=0;a<nargs;++a) {
@@ -82,7 +102,11 @@ static unsigned bad_bindings(Case& c,Device& d) {
 
 int main(int argc,char** argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
+#if defined(LIE_HC_DEFERRED_TILE_FIXTURE) && LIE_HC_DEFERRED_TILE_FIXTURE
+    std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-deferred-tile128\",\"rows\":2048,\"warmup_graphs_per_arm\":8,\"timed_graphs_per_arm\":32,\"banks\":3,\"performance_assessed\":false}");return 0;
+#else
     std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-deferred-surface\",\"rows\":2048,\"warmup_graphs_per_arm\":8,\"timed_graphs_per_arm\":32,\"banks\":3,\"performance_assessed\":false}");return 0;
+#endif
   }
   if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
   int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;
@@ -91,7 +115,11 @@ int main(int argc,char** argv) {
   try {
     hipDeviceProp_t prop{};hip(hipGetDeviceProperties(&prop,0));
     need(!std::strncmp(prop.gcnArchName,"gfx1151",7)&&prop.warpSize==32,"Unexpected GPU");
+#if defined(LIE_HC_DEFERRED_TILE_FIXTURE) && LIE_HC_DEFERRED_TILE_FIXTURE
+    write(archive,"LIEHDT01",8);
+#else
     write(archive,"LIEHDS01",8);
+#endif
     for(unsigned pattern=0;pattern<4;++pattern) {
       Device d;hip(hipStreamCreateWithFlags(&d.stream,hipStreamNonBlocking));
       Case c(d,2048,1,pattern,cases++);
