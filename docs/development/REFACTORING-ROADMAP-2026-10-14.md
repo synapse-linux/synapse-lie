@@ -479,8 +479,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       refusals pass. Initial opaque-resource initializer build1 retained,
       corrected build/actual ISA audit0. No GPU/performance/default claim.
       [Actual shader preparation](validation/qwen-ssm-q8-native-address-preparation-2026-10-29.json).
-      - [ ] Qualify actual raw bytes/alignment, full outputs/FP64/graphs and
-        complete timing. Normal delivery and model PP/AR remain pending.
+      - [x] R577complete clients linked to exact R575raw/R576numerical objects,
+        no numerical recompilation. Both27function numerical images and
+        2function raw image/fullmetadata exact. Eight CTests and one raw-reader
+        test pass;normal/sanitizer graph checker rejects1057mutations per mode.
+        Original numerical helpers/full-array FP64 suffix/C++ verify lambda
+        and loaded-module checker stay literal. GPU remains pending.
+        [Client preparation](validation/qwen-ssm-q8-address-qualifier-2026-10-29.json).
+        - [ ] Qualify actual raw bytes/alignment, full outputs/FP64/graphs and
+          complete timing. Normal delivery and model PP/AR remain pending.
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;
     do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.

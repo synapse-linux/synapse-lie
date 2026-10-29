@@ -34592,3 +34592,23 @@ Next is the complete raw-byte/alignment/full-array/FP64/graph qualifier and
 charged timing of the actual three paths. R573 remains latest GPU release;
 normalR509/R520 and MTPpause unchanged.
 [Source/ISA result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-NATIVE-ADDRESS-R576.md).
+
+## 2026-10-29 — R577 complete SSM address clients prepared without recompilation
+
+Link original R575raw/R576numerical objects into raw-byte, native64/global32
+and native64/buffer32 clients. Every complete image/function/metadata stays
+exact:27numerical functions in each client,2raw transport functions. No new
+numerical compilation, precision/layout change or default selection.
+
+Eight focused CTests and one additional raw-byte reader test pass; normal and
+ASan/UBSan/LSan graph checks each reject1057argument/layout mutations. Original
+full-array/FP64/timing helper ASTs, full numerical suffix, C++ numerical verify
+lambda and loaded-module checker are unchanged. New schema discriminates
+address mode, full160byte ABI, conditioning, missing full checks and wrong names.
+
+Actual GPU scope remains pending:16integer byte/alignment cases with all half
+scale bit patterns, then two complete operators with11numerical cases/22array
+pairs/44FP64 witnesses/threechanged-input replays/eighttiming pairs per variant.
+Local GPUmasked,nice10,max2jobs,CPUpeak85Cunder98limit. No .157 action/model
+run or throughput claim;R573 is latest actual release,R509/R520/MTPpause stay.
+[Exact-object clients](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-ADDRESS-QUALIFIER-R577.md).

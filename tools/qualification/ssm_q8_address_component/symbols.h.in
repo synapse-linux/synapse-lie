@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: MIT */
+/* Exact full-ABI symbols from the R576 immutable numerical object. */
+#define LIE_SCM_NATIVE_SYMBOL "@LIE_SSM_NATIVE_SYMBOL@"
+#define LIE_SCM_BOUNDARY_SYMBOL "@LIE_SSM_BOUNDARY_SYMBOL@"
+#if LIE_SSM_Q8_ADDRESS_COMPARISON == 1
+#define LIE_SCM_CANDIDATE_SYMBOL "@LIE_SSM_GLOBAL_SYMBOL@"
+#elif LIE_SSM_Q8_ADDRESS_COMPARISON == 2
+#define LIE_SCM_CANDIDATE_SYMBOL "@LIE_SSM_BUFFER_SYMBOL@"
+#else
+#error "An exact original-Q8 address comparison is required"
+#endif

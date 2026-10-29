@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R576actual SSM native/global32/buffer32 source-host-ISA qualification;all160byteABI;220to211VGPR,zero spills;GPU pending",
+  "latest_completed_block": "R577exact R575/R576 object clients linked;8CTest+raw-reader test pass;actual GPU numerics/timing pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-tile32-20261029-r573",
@@ -19,7 +19,7 @@
     "status": "NUMERICAL_PASS_COMPONENT_REGRESSION_PRIVATE_ONLY"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Complete raw-byte alignment and full-array/FP64/graph numerical qualifier; time all three complete SSM operators only after correctness. No model/default inference from static resources.",
+  "next": "Freeze one bounded raw/global32/buffer32 synthetic GPU window; stop first failure; check full raw/numerical arrays, exact modules/graphs and complete event times before any shared model/default delivery.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Complete raw-byte alignment and full-array/FP64/graph numerical qualifier; time all three complete SSM operators only after correctness. No model/default inference from static resources.",
+  "next_action": "Freeze one bounded raw/global32/buffer32 synthetic GPU window; stop first failure; check full raw/numerical arrays, exact modules/graphs and complete event times before any shared model/default delivery.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R576actual address variants compiled;complete raw-byte/full-array/FP64/graph qualifier next",
+  "current_work": "Freeze one original-Q8 byte/global32/buffer32 full SSM qualification scope",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:committedR575andimplemented actual native-ABI SSM offset32 arms;full24native/12host equality and four CPU tests pass",
+  "current_goal_turn_classification": "progress:three exact-object clients linked;original numerical/loaded-reader oracles preserved;CPU/sanitizer/refusal gates pass",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8166,7 +8166,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Complete raw-byte alignment and full-array/FP64/graph numerical qualifier; time all three complete SSM operators only after correctness. No model/default inference from static resources.",
+  "next_available_safe_action": "Freeze one bounded raw/global32/buffer32 synthetic GPU window; stop first failure; check full raw/numerical arrays, exact modules/graphs and complete event times before any shared model/default delivery.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17843,6 +17843,11 @@
   "r576": {
     "receipt": "docs/development/validation/qwen-ssm-q8-native-address-preparation-2026-10-29.json",
     "sha256": "d02b0d4d992730249e38e9c78d3406974ac1bc141ac320231fc484792f887ff0",
+    "GPU_used": false
+  },
+  "r577": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-address-qualifier-2026-10-29.json",
+    "sha256": "8cb472daa4543e8f85c75cb6dc1c7cc96d09f61056b1ca5bd2827b2868fad214",
     "GPU_used": false
   }
 }

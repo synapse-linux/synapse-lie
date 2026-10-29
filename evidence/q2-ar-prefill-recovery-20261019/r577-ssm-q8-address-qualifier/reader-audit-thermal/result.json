@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "nice",
+    "-n",
+    "10",
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import subprocess,sys; subprocess.run([sys.executable,\"-B\",\"tools/qualification/test-ssm-q8-byte-transport-review.py\"],check=True); subprocess.run([sys.executable,\"-B\",\"tools/qualification/ssm-q8-address-qualifier-audit.py\"],check=True)"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 26.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 26.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 44.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 80.25
+  },
+  "elapsed_s": 1.1001104090246372
+}

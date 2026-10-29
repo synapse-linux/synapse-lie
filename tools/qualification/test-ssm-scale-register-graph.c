@@ -12,6 +12,14 @@ static bool graph_node(unsigned comparison,const lie_scm_binding *b,
       b,arm,stage,args,nargs,grid,block,lds);
 }
 enum { comparison_count=1 };
+#elif defined(LIE_TEST_SSM_Q8_ADDRESS) && LIE_TEST_SSM_Q8_ADDRESS
+static bool graph_node(unsigned comparison,const lie_scm_binding *b,
+    unsigned arm,unsigned stage,const void *const *args,size_t nargs,
+    const uint32_t grid[3],const uint32_t block[3],size_t lds) {
+  return (comparison==1 || comparison==2) && lie_scm_graph_node_layout(
+      b,arm,stage,args,nargs,grid,block,lds,true,false);
+}
+enum { comparison_count=2 };
 #else
 #define graph_node lie_ssm_scale_register_graph_node
 enum { comparison_count=4 };
