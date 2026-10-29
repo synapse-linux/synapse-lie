@@ -1,0 +1,200 @@
+{
+  "schema": "synapse-lie.pending-delivery-reconciliation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_run": false,
+  "numerical_qualification_repeated": false,
+  "new_performance_measurement": false,
+  "cases": [
+    {
+      "record": "docs/development/validation/qwen-q8-compact-scales-component-2026-10-27.json",
+      "record_sha256": "7557016129734b80ff6519164c2193c3294b53e6f837bc2f2b1f15eebec2477e",
+      "checked_local_evidence": {
+        "window-plan.json": "311ff07d83ad72cc2978e9078346a11a34bf406399b3634d255b2ef947107ebb",
+        "verification.json": "53a1fc4c23142648bf0b9d835a22211e5363fe9b37f1d7e2c415251ba12fe8de",
+        "external-check.json": "0435799434cb9dede349bcf3a9369f79c6905969999d877861948e683d7e227c",
+        "external-check-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+        "remote-full-array-replay.json": "38fae8c1e82dfb2bb04d47387005cf00d9b227859767896c3164b097b789241e",
+        "remote-full-array-replay-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+        "actual-window-driver-result.json": "13be193abb3b483da553ad44cfcf1bb0e226ffe4deecdc792ec35990be876cdd",
+        "timing-summary.json": "a006b4ee834f2f19512d61d4d9428c50d4feb37481994871fc44d0c49af0b279",
+        "collect.py": "3e953a421a28b740452fc93b7758e21bc97fc9fa9ef6734b432d8f1b20507ab5",
+        "publish-result.py": "7d2d813ffc9afecf217b8864019c388af5c09232c4b85592ec6a124ea4ba03e7"
+      },
+      "metadata_artifacts_rehashed": 25,
+      "raw_arrays_rehashed_in_this_audit": false,
+      "remote_only_artifacts": [
+        "arrays.bin.gz"
+      ],
+      "strong_sha256": "4f52b3384a627dd9f3f711ad0903669fee2fc1b352a6845fd9976bdb0208ca5d",
+      "release_sha256": "6383aedf28f77c8ba5c52f52b0e536d4b7415095a8c35952a7b8a70e7115a81f",
+      "shapes": {
+        "16384": {
+          "parent_ms": 0.19183001909722222,
+          "candidate_ms": 0.19312634409722224,
+          "latency_delta_percent": 0.6757675394605478,
+          "improving_pairs": 0,
+          "measured_pairs": 12,
+          "order_deltas_percent": {
+            "0": 0.6846808856884046,
+            "1": 0.6668586673487242
+          }
+        },
+        "13312": {
+          "parent_ms": 0.15686613585069445,
+          "candidate_ms": 0.15776760052083333,
+          "latency_delta_percent": 0.5746713050909236,
+          "improving_pairs": 0,
+          "measured_pairs": 12,
+          "order_deltas_percent": {
+            "0": 0.5822679422464505,
+            "1": 0.5670782417934062
+          }
+        }
+      },
+      "decision": "INSTANCE_CLOSED_NEGATIVE_MODEL_DELIVERY_INELIGIBLE",
+      "shared_model_integration_pending": false,
+      "broader_family_closed": false
+    },
+    {
+      "record": "docs/development/validation/qwen-q8-scale-publication-component-2026-10-27.json",
+      "record_sha256": "73ce7ff990133aa8aec340bb6e70b315713d43a668a351012db37c1f258ff6f7",
+      "checked_local_evidence": {
+        "window-plan.json": "1b129288a56bf503dd5b52b266fbc39d818e8e1a27c8b4d665561e084d7dd7cb",
+        "verification.json": "812a0d8c97cc19c78f0cd43208c95834d9a061f527fb1031d1f8dd269bc0a925",
+        "external-check.json": "1b3e68c0fb76ef803c12c99832187bb11f88a954298e37db8699d1066c308155",
+        "external-check-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+        "remote-full-array-replay.json": "a573c34cd3d934df70b09f721d95ecc83f94eefbc60796c4f014dbb323d0ba11",
+        "remote-full-array-replay-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+        "actual-window-driver-result.json": "9ac5b2e3fb38f699e050cef07e1e8da0b1e0640f34c9673b8a049d6968f42ca5",
+        "timing-summary.json": "3470ec2edb39d860528503d2a560c754544780b927bd99a15342bc674463df79",
+        "collect.py": "3e953a421a28b740452fc93b7758e21bc97fc9fa9ef6734b432d8f1b20507ab5",
+        "publish-result.py": "cee1e22d66ff26eb7f6ad458e7e508ebe02370abfb5d19536e243f6147c09584"
+      },
+      "metadata_artifacts_rehashed": 25,
+      "raw_arrays_rehashed_in_this_audit": false,
+      "remote_only_artifacts": [
+        "arrays.bin.gz"
+      ],
+      "strong_sha256": "86ad1403ac659832251083f4991e01402de06edf5bfd75dc73fde2ae24830c65",
+      "release_sha256": "6bdc1aef1d0f3896ee587801d02408b25b3d1751ac3e8edfb74c878ab6845e76",
+      "shapes": {
+        "16384": {
+          "parent_ms": 0.1917081625,
+          "candidate_ms": 0.19337017170138887,
+          "latency_delta_percent": 0.8669475413645378,
+          "improving_pairs": 0,
+          "measured_pairs": 12,
+          "order_deltas_percent": {
+            "0": 0.8492187488613023,
+            "1": 0.8846881548936647
+          }
+        },
+        "13312": {
+          "parent_ms": 0.1565701806423611,
+          "candidate_ms": 0.15806410208333332,
+          "latency_delta_percent": 0.954154510675731,
+          "improving_pairs": 0,
+          "measured_pairs": 12,
+          "order_deltas_percent": {
+            "0": 0.9719761595156307,
+            "1": 0.9363373829528454
+          }
+        }
+      },
+      "decision": "INSTANCE_CLOSED_NEGATIVE_MODEL_DELIVERY_INELIGIBLE",
+      "shared_model_integration_pending": false,
+      "broader_family_closed": false
+    }
+  ],
+  "q2_single_layout_intake": {
+    "evidence_level": "HASH_BOUND_SAVED_SOURCE_INTAKE_ONLY",
+    "record": "docs/development/validation/qwen-q2-panel-short-policy-2026-10-29.json",
+    "record_sha256": "285edb913ca9ed49300e9b0f21a074471edf502127dec3d399c67dfbe54f58dc",
+    "tracked_implementation_rehashed": {
+      "include/lie/qwen_q2_panel_model.h": "e05150a6e3381170c81b2b88efb03a1c5a785e03184d6c3992cac612da81f5b9",
+      "src/models/qwen_q2_panel_model.c": "791028f71e30092c95cb05740644935da3ca49e839ddd220978bc2c3f7e93812",
+      "adapters/hip/qwen-q2-panel-model.inc": "78a03bc5b1ff4a696213d5210fbef59b75d1cd916f2be3bad1eb1eab3f5224b2",
+      "adapters/hip/qwen-q2-panel-executor.inc": "2ab9553443acd06562a26e4f705820c9df9122154bcb7fd956dc031456000d0c",
+      "adapters/gufo-state/qwen-q2-weight-panel-model-candidate-edits.json": "6b24f37ddfb489f4a98db5b7ebcec6ad3700016d545c2b70bf19aa56c53aeedd",
+      "tests/test_qwen_q2_panel_model.cpp": "db745ebdd6df8c95649ad2613862ed566b479c370d5b069dec5d9516fbc25e6a",
+      "include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a"
+    },
+    "compiled_executor": "build/q2-panel-short-policy-r558/source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+    "compiled_executor_sha256": "71f8ddb09ac548ca7036c75333c3e2dcd7945e44bc9b90b39dcafeb81b5dba53",
+    "source_binding_receipt": "evidence/q2-ar-prefill-recovery-20261019/r558-q2-panel-short-policy/bound-source-delta.json",
+    "source_binding_receipt_sha256": "075ce77f384f5b0feda63ad0cc450ea4b6d4b8f9bb01b60b51c0d2951d7f8d35",
+    "consumers": [
+      {
+        "name": "compact_scaled_half",
+        "line": 2741,
+        "source_excerpt": "                          c.expert_ff, stream_) ||\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n        !LieQ2PanelDown(l,admission.compact_down,scaled,inverse,n_tokens,\n            iq2_scope,error_msg)) {\n#else\n        !(admission.compact_down\n              ? RoutedQ2ScaledHalfGemm(\n                    l.ffn_down_exps.data, scaled, inverse, s_.routed_tiles,\n",
+        "source_excerpt_sha256": "263cceee4b8e41af4d75ea1cefea7b12ac1e02909d3df7c4499160fa87a5cfb7",
+        "remaining": "Private panel consumer qualified by R559 only within its context/phase gate.",
+        "new_runtime_observation": false
+      },
+      {
+        "name": "scaled_float_fallback",
+        "line": 2750,
+        "source_excerpt": "                    s_.rows_slot, reinterpret_cast<__half*>(s_.down_e),\n                    c.hidden_size, c.expert_ff, stream_)\n              : RoutedQ2ScaledGemm(l.ffn_down_exps.data, scaled, inverse,\n                                   s_.routed_tiles, route_.down_tiles,\n                                   route_.tile_rows, s_.routed_bounds,\n                                   s_.rows_slot, s_.down_e, c.hidden_size,\n                                   c.expert_ff, stream_))) {\n#endif\n",
+        "source_excerpt_sha256": "a31a10fd6005700ff23d2da904b241abe52073ab609b1036e0ba92b7a8e2d8e9",
+        "remaining": "The panel adapter's noncompact fallback still reads original row-major weights.",
+        "new_runtime_observation": false
+      },
+      {
+        "name": "generic_residual_matrix",
+        "line": 2832,
+        "source_excerpt": "                    s_.routed_cursors, s_.rows_token, s_.rows_slot, n_tokens,\n                    used, c.num_experts, stream_);\n      if (!RoutedQ2Gemm(l.ffn_down_exps.data, s_.gate_e, s_.routed_tiles,\n                        route_.down_tiles, route_.tile_rows, s_.routed_bounds,\n                        s_.rows_slot, s_.down_e, c.hidden_size, c.expert_ff,\n                        stream_)) {\n        AssignError(error_msg, \"routed Q2 F16 down GEMM failed\");\n        return false;\n",
+        "source_excerpt_sha256": "35a2fe6910d339921dbfb8eb722a16dc974a7b0c2329ead7fb3318b96a719b9f",
+        "remaining": "A separate residual matrix consumer requires a layout adapter or qualified original-layout fallback.",
+        "new_runtime_observation": false
+      },
+      {
+        "name": "expert_dispatch",
+        "line": 2841,
+        "source_excerpt": "    } else {\n      // The down projection sees one (token, slot) row per expert id.\n      if (!Experts(l.ffn_down_exps, s_.gate_e, s_.ids, s_.down_e, slots, 1,\n                   n_tokens, error_msg)) {\n        return false;\n      }\n    }\n  }\n",
+        "source_excerpt_sha256": "c8215c5d0da5e3cffbed9e93337fb61bbec6ca0030f2ee4b2821ae8755c38481",
+        "remaining": "Source fallback enters the shared Experts dispatcher; do not replace its weight pointer globally.",
+        "new_runtime_observation": false
+      },
+      {
+        "name": "fixed_rows4",
+        "line": 1313,
+        "source_excerpt": "  int rc = -1;\n  if (expert_route == LIE_QWEN_EXPERTS_FIXED_Q2_DOWN) {\n    rc = Q2DecodeDownRows4(mmq_scratch_, w.data, x, ids, out, stream_, n_tokens);\n  } else if (expert_route == LIE_QWEN_EXPERTS_VECTOR) {\n    rc = lie_qwen_mmq_moe_vec(mmq_scratch_, static_cast<int>(w.type), w.data, x, ids, out, M, K, T,\n                         E, U, stream_, nullptr, nullptr,\n                         w.type == GgmlType::kQ2_K ? config().expert_ff : K);\n  } else {\n",
+        "source_excerpt_sha256": "26cb2b53e081bde713c85dddfac8c7a1ff522997906491824e83e25e4110ee77",
+        "remaining": "R563/R565 qualify a private scalar panel adapter but its complete operator is slower.",
+        "new_runtime_observation": false
+      },
+      {
+        "name": "generic_vector",
+        "line": 1315,
+        "source_excerpt": "    rc = Q2DecodeDownRows4(mmq_scratch_, w.data, x, ids, out, stream_, n_tokens);\n  } else if (expert_route == LIE_QWEN_EXPERTS_VECTOR) {\n    rc = lie_qwen_mmq_moe_vec(mmq_scratch_, static_cast<int>(w.type), w.data, x, ids, out, M, K, T,\n                         E, U, stream_, nullptr, nullptr,\n                         w.type == GgmlType::kQ2_K ? config().expert_ff : K);\n  } else {\n    switch (w.type) {\n      case GgmlType::kIQ2_XXS:\n",
+        "source_excerpt_sha256": "dd1ff3aa29d54f93ccd75ff939ded5707110cf5e02c7f72f445ffac8c798ba9f",
+        "remaining": "Other admitted vector shapes remain on the original layout; scalar Rows4 evidence does not cover them.",
+        "new_runtime_observation": false
+      },
+      {
+        "name": "generic_tiled_mmq",
+        "line": 1325,
+        "source_excerpt": "        break;\n      case GgmlType::kQ2_K:\n        rc = lie_qwen_mmq_q2_K_moe_raw(mmq_scratch_, w.data, x, ids, out, M, K, T, E, U, stream_,\n                                  config().expert_ff, limits);\n        break;\n      case GgmlType::kQ4_K:\n        rc = lie_qwen_mmq_q4_K_moe_raw(mmq_scratch_, w.data, x, ids, out, M, K, T, E, U, stream_, limits);\n        break;\n",
+        "source_excerpt_sha256": "3e241ecb1ebc8db0da049cbbfa82ce6a0e50704dc34fb7b37b244c276bdcb5c6",
+        "remaining": "A statically supported guarded fallback, not a newly observed runtime branch.",
+        "new_runtime_observation": false
+      },
+      {
+        "name": "batched_exact_rows4",
+        "line": 2634,
+        "source_excerpt": "    const char* exact_down = std::getenv(\"LIE_QWEN_MTP_EXACT_DOWN\");\n    const bool down_ready = exact_down && std::strcmp(exact_down, \"1\") == 0;\n    if (down_ready && Q2DecodeDownRows4(mmq_scratch_, l.ffn_down_exps.data,\n                                       s_.gate_e, s_.ids, s_.down_e,\n                                       stream_, rows) != 0) {\n      AssignError(error_msg, \"exact batched Q2 down failed\");\n      return false;\n    }\n",
+        "source_excerpt_sha256": "5b97ac2d0a308bfd6a101c43cb079d1613fd87adbc166ae77159b05954e30e49",
+        "remaining": "Optional multirow verifier caller remains a separate regime; MTP optimization is paused.",
+        "new_runtime_observation": false
+      }
+    ],
+    "mirror_bytes": 15854469120,
+    "model_bytes_removed": 0,
+    "complete_runtime_consumer_census": false,
+    "remaining": "Resolve scalar delivery and other supported consumers before single-copy upload; retain typed layout, generation/graph lifetime and native fallback contracts."
+  },
+  "normal_default_changed": false,
+  "next": "Finish the live R570 full-context model envelope; retain broader P01/P03/P05 work."
+}

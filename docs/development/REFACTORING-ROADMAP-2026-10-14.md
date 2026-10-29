@@ -278,10 +278,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       pass. M16384+0.676%latency,M13312+0.575%,0/12favorable each; AB and BA
       regress. All warm/slow samples retained; private candidate not promoted.
       [All samples and closure](validation/qwen-q8-compact-scales-component-2026-10-27.json).
-    - [ ] If beneficial, shared C17/model caller and matched PP2048/TG128
-      corpus-walk/AR qualification before any automatic normal delivery.
-      R438 is ineligible after its measured regression; no unchanged model
-      benchmark/retry is required. Broader Q8 specialization remains open.
+    - [x] R438 model-delivery decision closed: this instance is ineligible
+      after its measured regression. No shared caller, model benchmark or
+      unchanged retry is pending for it. This does not close broader Q8
+      specialization. October29 saved-metadata hashes and all24 measured pairs
+      were independently rechecked without GPU work or repeating array replay;
+      see [delivery reconciliation](../../evidence/q2-ar-prefill-recovery-20261019/pending-delivery-audit/result.json).
     - [x] R439 distinct writer-mask placement implemented/CPU/ISA verified:
       five existing half stores share one condition after product publication;
       same values/indices/FMA/barrier,97existing functions/full metadata exact.
@@ -301,10 +303,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         favorable each and both AB/BA slower; all warm/slow samples retained.
         Private option unselected; no normal model benchmark/unchanged retry.
         [Full result](validation/qwen-q8-scale-publication-component-2026-10-27.json).
-      - [ ] Only a qualified positive proceeds to common C17/model caller and
-        canonical PP2048/TG128 corpus-walk/ordinary-AR confirmation.
-        R440 is not eligible after its measured regression. Broader Q8 and
-        current prefill fixed-path/SSM specialization remain open.
+      - [x] R440 model-delivery decision closed: the measured regression makes
+        this instance ineligible for a shared caller or model benchmark.
+        October29 metadata/hash and all24 measured-pair checks confirm the
+        retained negative in both orders; no unchanged retry is pending.
+        Broader Q8 and current prefill fixed-path/SSM specialization remain open.
   - [x] R378private current SSM direct-B fragment delivery: existing F16
     activation words bypass B LDS; native A/K16/convolution/tail/history and
     all23native bodies/ABI/resources stay exact. Two C17normal/sanitized
@@ -864,6 +867,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       duplicate resident upload through bounded source/graph ownership and
       typed shared-plan registration. Preserve original fallback,decoder/K
       order and metadata. The CPUaddress map alone removes zero model bytes.
+      October29 source intake rehashes the compiled R558 executor against its
+      retained build receipt and all seven tracked integration dependencies.
+      Eight source paths are recorded: compact scaled-half, scaled-F32 fallback,
+      residual matrix, shared expert dispatch, fixed Rows4, general vector,
+      raw tiled MMQ and optional multirow Rows4. This identifies coverage work,
+      not a new runtime census or qualification of every fallback. The private
+      panel borrow serves only its gated compact consumer; changing the model
+      pointer globally would also affect the unadapted callers. No resident
+      bytes were removed; the 15854469120-byte mirror remains. Existing negative
+      scalar address variants need no unchanged model retry. Current dominant
+      stage priorities and live R570 remain unchanged.
+      [Hash-bound source excerpts and closed Q8 decisions](../../evidence/q2-ar-prefill-recovery-20261019/pending-delivery-audit/result.json).
     - [ ] Resolve normal performance admission using the qualified short residency
       comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the

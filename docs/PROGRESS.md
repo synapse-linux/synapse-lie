@@ -34336,3 +34336,29 @@ This is GPUmasked CPUtool qualification only,not current R570evidence. The
 collector/exact frozen replay and neutral full-table publisher are prepared;
 no active benchmark,checker,command or assertion was changed. The bounded
 progress reader reads at most32KiB of the current output and verifies PID/start.
+
+
+## 2026-10-29 — pending delivery reconciliation during R570
+
+Rehash the retained R438/R440 metadata and closure receipts, all20 bound local
+evidence files and50 archived metadata artifacts. Recompute all48 measured
+timing pairs from the original fixture JSONL; both shapes and both orders
+regress in both instances. Close their conditional model-delivery decisions as
+ineligible; broader P01 remains open. This is CPU metadata arithmetic, not
+repeated GPU qualification or a new full-array replay. The original large
+array archives remain remotely retained and were not rehashed by this audit.
+
+P03 intake binds the saved compiled R558 executor and seven integration source
+hashes. Eight source paths show why the qualified compact-half consumer and
+slower scalar adapter do not yet permit a single-copy global weight replacement:
+scaled-F32, residual matrix, general vector, raw MMQ and optional multirow
+callers still require appropriate layout contracts and qualification. Source
+excerpts are retained, with no claim that every guarded path ran. The existing
+15854469120-byte mirror is unchanged; no new kernel, model run or default.
+[Audit](../evidence/q2-ar-prefill-recovery-20261019/pending-delivery-audit/result.json).
+
+The same R570 supervisor155576/start67478100 remains live. Both full256K
+diagnostic profiles and both full warmups exited0; control-a is observed at
+36864tokens(point17). All four measured walks, final review and closure remain
+pending as applicable. CPU82.625C; the observation is partial progress only.
+No restart, second GPU window, promotion, new quality claim or MTPresumption.
