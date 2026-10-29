@@ -34388,3 +34388,26 @@ R570 same-window observation:control-a completed0;candidate-a at131072tokens
 (point63),CPU82.625C. Both profiles/warmups remain complete0. Candidate-a,
 candidate-b,control-b and final acceptance/closure remain pending as applicable;
 no partial throughput or promotion is published.
+
+
+## 2026-10-29 — prospective normal balanced-HC entry prepared in isolation
+
+An unapplied six-file proposal connects the existing C17 selector to a constant
+normal-build capability, retaining private diagnostics and all original enqueue
+arguments/guards.32distinct host CTests,normal/sanitizers,64policy combinations,
+six real definition configurations,three compiler conflicts and the existing
+updated build contract pass. No numerical shader or model build/run;canonical
+sources and the running R570 inputs remain unchanged. Peak local90.625C/98limit,
+GPUmasked,nice10,max2jobs.
+
+Initial CMake test exit8 and reporting exit1 are retained. Ten initially green
+diagnostic labels had the wrong define and were not accepted;only their two
+executables and affected11tests were rebuilt/rechecked. Unaffected checks were
+reused;report correction replayed saved results without repeating tests. The
+proposal is apply-checked,not applied. R570decision and actual normal shared
+products/images/launches remain pending.
+[Preparation and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-BALANCED-NORMAL-DELIVERY-PREPARATION.md).
+
+R570same-supervisor continuation:both candidate walks and control-a completed0;
+the last control-b is observed at133120tokens(point64),CPU81.375C. Collection,
+full frozen review and strong/release/external verification remain pending.

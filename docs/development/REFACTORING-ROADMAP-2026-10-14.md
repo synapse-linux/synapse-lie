@@ -2358,6 +2358,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       fallbacks. Short inconclusive evidence does not close the wider envelope. R570
       now freezes that complete scope after200full-method/19fresh-state controls,
       exact R569closure and fresh read-only gates;GPU/model results pending.
+    - [x] Prospective normal automatic entry/build-policy preparation during
+      R570:32distinct host CTests accepted with normal/sanitizers,actual16args,
+      native-next/refusal/process-static checks,64target-policy combinations,
+      six source-definition configurations,three compiler conflicts and the
+      existing updated build contract. Initial CMake8and reporter1are preserved;
+      ten misconfigured diagnostic labels were excluded until their two targets
+      and affected11tests were corrected. Other checks were reused. Six-file
+      patch apply-check passes but remains unapplied;canonical C17/numerical
+      sources and R570binaries stay exact. No normal/GPU/performance admission.
+      [Prospective host preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-BALANCED-NORMAL-DELIVERY-PREPARATION.md).
   - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
     instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave

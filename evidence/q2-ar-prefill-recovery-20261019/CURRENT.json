@@ -3807,8 +3807,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "P03encoded code-load ownership source/address/ISA intake completed;actual kernel and timing remain unimplemented",
-    "receipt": "evidence/q2-ar-prefill-recovery-20261019/q2-panel-code-owner-intake/result.json"
+    "block": "Prospective automatic HC delivery host qualification complete;GPU/default admission remains pending",
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/hc-balanced-normal-delivery-preparation/result.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4990,7 +4990,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: closed two stale negative delivery decisions and bound eight Q2 source caller paths;committed8fe3f1c3b",
+  "previous_goal_turn_classification": "verified_wait: same R570driver45383/supervisor155576start67478100 confirmed live;first measured pair complete",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: priced encoded source-load locality against rehashed actual ISA;qualified a distinct register-label ownership proposal at122880word owners with3wrong networks and4invalid address controls;no new kernel/GPU/default",
+  "current_goal_turn_classification": "progress: unapplied automatic HC entry/build-policy proposal host-qualified;32distinct tests with normal/sanitizers,actual compile scopes and existing build contract;initial CMake/reporter failures and focused corrections retained;R570unchanged",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8110,8 +8110,8 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/q2-panel-code-owner-intake/result.json",
-    "live_window": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T123128236279Z.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/hc-balanced-normal-delivery-preparation/result.json",
+    "live_window": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T130525393808Z.json"
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11716,11 +11716,11 @@
     "supervisor_pid": 155576,
     "supervisor_start_ticks": 67478100,
     "local_driver_session": 45383,
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T123128236279Z.json",
-    "current_case": "candidate-a",
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T130525393808Z.json",
+    "current_case": "control-b",
     "last_complete_live_point": {
-      "point": 63,
-      "prompt_tokens": 131072,
+      "point": 107,
+      "prompt_tokens": 221184,
       "prefill_tokens": 2048,
       "output_tokens": 128,
       "prefill_scope": "core_sync_elapsed"
@@ -14180,11 +14180,11 @@
     "supervisor_pid": 155576,
     "supervisor_start_ticks": 67478100,
     "local_driver_session": 45383,
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T123128236279Z.json",
-    "current_case": "candidate-a",
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T130525393808Z.json",
+    "current_case": "control-b",
     "last_complete_live_point": {
-      "point": 63,
-      "prompt_tokens": 131072,
+      "point": 107,
+      "prompt_tokens": 221184,
       "prefill_tokens": 2048,
       "output_tokens": 128,
       "prefill_scope": "core_sync_elapsed"
@@ -17793,7 +17793,7 @@
     "normal_default_changed": false
   },
   "r570": {
-    "status": "PROFILES_WARMUPS_AND_CONTROL_A_PASS_CANDIDATE_A_ACTIVE",
+    "status": "FIRST_THREE_MEASURED_WALKS_PASS_FINAL_CONTROL_ACTIVE",
     "record": "docs/development/validation/qwen-hc-moe-balanced-model256k-method-2026-10-29.json",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/window-plan.json",
     "plan_sha256": "2a230d57293e440c423a29b62ce55acc23ca8ab19387807a970b12c56b11230b",
@@ -17810,7 +17810,7 @@
       "supervisor_pid": 155576,
       "supervisor_start_ticks": 67478100
     },
-    "last_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T123128236279Z.json"
+    "last_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T130525393808Z.json"
   },
   "pending_delivery_reconciliation": {
     "record": "evidence/q2-ar-prefill-recovery-20261019/pending-delivery-audit/result.json",
@@ -17835,5 +17835,16 @@
     "normal_default_changed": false,
     "model_bytes_removed": 0,
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-CODE-OWNERSHIP-INTAKE.md"
+  },
+  "hc_balanced_normal_delivery_preparation": {
+    "record": "evidence/q2-ar-prefill-recovery-20261019/hc-balanced-normal-delivery-preparation/result.json",
+    "sha256": "ff6b8adb9ebf8c8539dd6fc22b0c459e66753b0fadd07c21b9a3797907001665",
+    "state": "PROSPECTIVE_NORMAL_ENTRY_HOST_QUALIFIED_MODEL_DECISION_AND_GPU_DELIVERY_PENDING",
+    "accepted_distinct_host_CTests": 32,
+    "patch_applied": false,
+    "GPU_images_compiled": false,
+    "actual_GPU_launch_verified": false,
+    "normal_default_changed": false,
+    "R570_decision_pending": true
   }
 }

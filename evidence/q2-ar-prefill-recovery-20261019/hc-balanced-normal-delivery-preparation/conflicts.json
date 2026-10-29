@@ -1,0 +1,65 @@
+[
+  {
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-fsyntax-only",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_BALANCED_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=1",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC=0",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp"
+    ],
+    "actual_exit_code": 1,
+    "stdout": "",
+    "stderr": "In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp:27:\n/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry.inc:4:2: error: #error \"HC balanced normal and diagnostic policies are mutually exclusive\"\n    4 | #error \"HC balanced normal and diagnostic policies are mutually exclusive\"\n      |  ^~~~~\n",
+    "expected_refusal": "HC balanced normal and diagnostic policies are mutually exclusive",
+    "passed": true
+  },
+  {
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-fsyntax-only",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_BALANCED_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=0",
+      "-DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC=0",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp"
+    ],
+    "actual_exit_code": 1,
+    "stdout": "",
+    "stderr": "In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp:27:\n/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry.inc:13:2: error: #error \"HC balanced qualification requires the selected issue-fence parent\"\n   13 | #error \"HC balanced qualification requires the selected issue-fence parent\"\n      |  ^~~~~\n",
+    "expected_refusal": "HC balanced qualification requires the selected issue-fence parent",
+    "passed": true
+  },
+  {
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-fsyntax-only",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_BALANCED_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC=1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp"
+    ],
+    "actual_exit_code": 1,
+    "stdout": "",
+    "stderr": "In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry-test.cpp:27:\n/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-balanced-delivery-prospective-attempt1/prospective/prospective-entry.inc:16:2: error: #error \"HC balanced and register-even diagnostic policies are mutually exclusive\"\n   16 | #error \"HC balanced and register-even diagnostic policies are mutually exclusive\"\n      |  ^~~~~\n",
+    "expected_refusal": "HC balanced and register-even diagnostic policies are mutually exclusive",
+    "passed": true
+  }
+]
