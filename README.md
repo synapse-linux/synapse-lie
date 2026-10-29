@@ -4,8 +4,10 @@
 The [balanced HC producer](docs/development/validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json)
 now has a shared C17 selector and common bench/server numerical entry. The
 complete GPU operator improves latency by1.6775%;51host/sanitizer checks and
-exact qualified machine-body/other-image checks pass. Original-model launch
-and PP2048/TG128 acceptance remain pending;normal R509/R520 and MTPpause stay.
+exact qualified machine-body/other-image checks pass. R569also qualifies actual
+2K..8Kmodel calls,complete outputs/loaded images and canonical PP2048/TG128.
+Short PP timing is inconclusive(-0.0156%aggregate,opposing pairs);full-context
+and normal admission remain open. Normal R509/R520 and MTPpause stay.
 
 The [R558 private short-prefill candidate](docs/development/validation/qwen-q2-panel-short-policy-2026-10-29.json)
 uses shared C17 actual-context admission and the same qualified numerical images.

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "original_model_gate_complete": true,
+  "independent_CSV_rate_recalculation": true,
+  "all32samples_preserved": true,
+  "short_model_gain_unproven": true,
+  "component_positive_retained": true,
+  "full_context_and_normal_admission_open": true,
+  "record_sha256": "14e4432459d9e426768ef6d60a5a0572e9b013cc6e0a62b78f686bebe5785ed8"
+}

@@ -34267,3 +34267,30 @@ leases=[],no waived-lock/port verification or futuregrant. The frozen method
 is preparation,not model performance or admission evidence. NormalR509/R520
 and MTPpause stay;actual model results/closure are pending.
 [Method receipt](development/validation/qwen-hc-moe-balanced-model8k-method-2026-10-29.json).
+
+
+## 2026-10-29 — R569 actual balanced HC model gate complete; short timing inconclusive
+
+Same exact R568binary/path/image,all8canonical model processes and frozen review
+exit0. Every physical prefix/full128output vector at32frontiers,184actual selected
+HCproducers/profile,whole loaded modules and unchanged other phase geometry pass.
+148hashes,exact unchanged saved-review CPUreplay and external two-scan closure
+verify. NormalR509/R520 and MTPpause remain;no task-quality/default claim.
+
+Equal-token2K..8KPP1603.313207to1603.063259t/s(-0.015589%);ordinaryAR27.771895to
+27.761103t/s(-0.038859%). Every context has one positive and one negative pair;
+all warm/measured/diagnostic samples remain. This does not demonstrate a model
+speedup and is not a minimum-gain rejection of the positive R567component.
+Ordered traces show HC+1.260365ms versus total PPkernels+8.835689ms,with exact
+signed phase closure;they do not establish the hardware/cache cause of the
+component/model difference. Do not fit a2K-only cutoff from these mixed pairs.
+The already-required full2K..256Ksame-binary model envelope remains open,next.
+[Complete table/samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-BALANCED-MODEL8K-R569.md),
+[receipt](development/validation/qwen-hc-moe-balanced-model8k-2026-10-29.json).
+
+Strongdcf15f6d6d9aacd49a039bb23e0a61ed519ae950d19085ca0759441400a1b500;
+release2b7f88dc8f1725aa53bf934e2d9e5ecb85d802ebff1d1b95abe5a341165165e8.
+Sampled CPU/GPU86.125/77C;leases=[]under waiver,no port or waived-lock claim.
+No ownGPUjob/waiter/reservation/futuregrant remains. The preserved method-test
+mutation failure and staged-whitespace failure retain their original exits;
+no model command or reviewer was rerun or relaxed.

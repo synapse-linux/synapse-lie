@@ -2320,12 +2320,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       normal/sanitizer/entry/CMake tests pass. Two reporter-only failures kept;
       no repeated GPU or host tests. NormalR509/R520 and MTPpause unchanged.
       [Model preparation](validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json).
-    - [ ] Original-model canonical PP2048/chunk2048/TG128/AR comparison,
-      actual balanced launches/loaded-image/full-output witnesses and normal
-      delivery qualification. No model throughput/default claim from R567/R568. R569now freezes the
-      first canonical same-binary8Kscope after200method/10phase/19fresh-state
-      controls and verified R567closure plus fresh live reads. GPUgate pending;
-      no active/admitted model process is inferred from a plan.
+    - [x] R569 canonical shared-model8Kgate:all8processes/32full output/input
+      frontiers,184actual selected HC calls/profile,whole images/other phase
+      geometry pass. Frozen review,148hashes,exact CPUreplay and two external
+      scans close. Aggregate PP-0.015589%,AR-0.038859%;each context has one
+      favorable/one unfavorable pair. No demonstrated model gain,minimum-gain
+      veto or fitted2Kcutoff;retain the positive component and every sample.
+      Ordered diagnostic traces do not isolate a hardware/cache cause.
+      [Model result](validation/qwen-hc-moe-balanced-model8k-2026-10-29.json).
+    - [ ] Already-required complete2K..256Kcanonical model envelope and normal
+      automatic delivery;reuse immutable R568,all physical frontiers and original
+      fallbacks. Short inconclusive evidence does not close the wider envelope.
   - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
     instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave

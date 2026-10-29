@@ -1,0 +1,32 @@
+{
+  "model_PP_gain_demonstrated": false,
+  "short_model_timing": "inconclusive: one favorable and one unfavorable pair at every context",
+  "aggregate_pairs": [
+    {
+      "pair": "a",
+      "PP_change_percent": -0.04781977729365616,
+      "AR_change_percent": -0.14300074798462292
+    },
+    {
+      "pair": "b",
+      "PP_change_percent": 0.016620021816970976,
+      "AR_change_percent": 0.06556862909570249
+    }
+  ],
+  "component_benefit_retained": true,
+  "minimum_gain_cutoff": null,
+  "automatic_default_changed": false,
+  "full_context_gate_required": true,
+  "diagnostic": {
+    "profiled_not_throughput": true,
+    "HC_control_ms": 289.878326,
+    "HC_candidate_ms": 291.138691,
+    "HC_latency_change_percent": 0.434791044018934,
+    "total_PP_kernel_delta_ms": 8.835689,
+    "HC_delta_ms": 1.260365,
+    "other_kernel_delta_ms": 7.575324,
+    "HC_share_of_signed_kernel_delta_percent": 14.264478978379614,
+    "causal_hardware_reason_established": false
+  },
+  "next": "Complete the already-required distinct full2K..256K canonical model scope with the same immutable R568 executable and no new kernel variant;retain every intermediate cell and native fallback. Do not fit a2K-only cutoff from mixed short pairs."
+}
