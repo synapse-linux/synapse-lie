@@ -1,0 +1,14 @@
+[
+  {
+    "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-MODEL256K-R555.csv",
+    "original_sha256": "5ea181aa64da7a4273e266489e6cc48accfd2a610fe1235ff0ead529b020d43a",
+    "expected_LF_sha256": "8a19f6c6bb77c9b211e397799f504c00b3bcebfc236784af7ccddc396fedcb84",
+    "records": 128
+  },
+  {
+    "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-MODEL256K-R555-SAMPLES.csv",
+    "original_sha256": "99d67a62ec80b58f611a9118c54a203932d5da8d7c4c370c0bdc6596cffe5d76",
+    "expected_LF_sha256": "68f5a1fabae11b5333876b49216a77fb6512a79593cb97a08cbac0bd36ed5c45",
+    "records": 768
+  }
+]

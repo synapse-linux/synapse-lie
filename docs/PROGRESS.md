@@ -1,3 +1,24 @@
+## 2026-10-29 — R555 complete model scope passes; delivery not promoted
+
+Two diagnostic profiles,two complete warmups,four full256KABBA walks,frozen
+review,collector,external verifier and exact saved CPU replay all exit0;148hashes
+verify. Actual48one-time packs/6144panel consumers/full loaded images and all
+768full128-ID walk vectors and2diagnostic first tokens pass. Mirror15.854GB,full-context budget and
+load/preparation charged;successful close/two external own-group/KFD scans pass.
+
+Equal-token PP1345.462369->1323.005911(-1.669051%);AR26.582349->26.593517
+(+0.042010%,unchanged dispatch guard). PP pair signs disagree;55/128mean
+cells improve but none improves in both pairs. No fitted context cutoff. The
+actual down consumer improves6.034% in the diagnostic trace;other kernels
+add7.647340s and signed interval closure is exact. Do not infer the cause or
+normalize clocks. Preserve that component signal;normal R509/R520 stays.
+Next add a matched prepared-native resident-memory control before any further
+model performance decision;no unchanged numerical rebuild,MTP remains paused.
+Strong`0c968273ebcd6aa84a3c161f18f6572baddf3dfe29459e5b5ec78c291b4a5466`,release`78ee6b58abcbf661f72ffcd0ee6f2c50c2fad5752c581c09010fc29e74c018a0` at2026-10-29T04:11:13.477030+00:00.
+Leases=[]/owner-waived-five-fds,no waived-lock operation,no own GPU work or
+future grant. [All128cells and samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-MODEL256K-R555.md),
+[receipt](development/validation/qwen-q2-panel-model256k-result-2026-10-29.json).
+
 ## 2026-10-29 — R555 per-arm model-image expectation corrected
 
 R554 wrapper failure is retained. R555 requires the actual native image in OFF

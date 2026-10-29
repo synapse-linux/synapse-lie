@@ -21,7 +21,7 @@
     "exact_saved_CPU_replay": true
   },
   "owned_gpu_work_remaining": false,
-  "next": "Fresh bounded R555 admission;real candidate launches,preparation/memory/full-model PP/TG remain unverified.",
+  "next": "Build a matched resident-prepared-native control over the same panel owner and saved kernel;separate footprint/preparation from consumer selection before any new full-curve comparison. No unchanged numerical build or speculative context cutoff.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3209,7 +3209,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Fresh bounded R555 admission;real candidate launches,preparation/memory/full-model PP/TG remain unverified.",
+  "next_action": "Build a matched resident-prepared-native control over the same panel owner and saved kernel;separate footprint/preparation from consumer selection before any new full-curve comparison. No unchanged numerical build or speculative context cutoff.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3669,7 +3669,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R555 corrected per-arm image method ready;fresh read-only R554 failure-release/boot/registry/KFD/modelstat/memory/storage/library gates pass. Same R553 binary and full256K scope. Next fresh bounded admission.",
+  "current_work": "R555 full original-Q2 scope passes8cases/frozen review/148hashes/exact CPUreplay/strong-release/two external scans. Equal-token PP1345.462->1323.006(-1.669%);paired signs disagree. Actual Q2 down trace improves6.034%,but other stages slower;retain component,do not promote whole-model integration. R509/R520/MTPpause stay.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8108,7 +8108,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "Verified actual R554 terminal exit and collected33hashes/external closure;actual loaded-image inventory proves OFF verifier assumption wrong. No restart or altered evidence;fresh per-arm qualification correction next."
+    "evidence": "Complete R555 model/launch/memory/lifecycle/curve qualified and all samples published;full-model observed regression and opposite pair directions change next action to matched memory control. No work remains in that released window."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -8163,7 +8163,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Fresh bounded R555 admission;real candidate launches,preparation/memory/full-model PP/TG remain unverified.",
+  "next_available_safe_action": "Build a matched resident-prepared-native control over the same panel owner and saved kernel;separate footprint/preparation from consumer selection before any new full-curve comparison. No unchanged numerical build or speculative context cutoff.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17509,10 +17509,10 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q2-panel-model256k-20261029-r554",
-    "strong_sha256": "7f6bdc2e0f964f6f3c744a54003366cd0f7dc784237121413a84d3080ea8ea49",
-    "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73",
-    "workload_passed": false,
+    "label": "lie-q2-panel-model256k-20261029-r555",
+    "strong_sha256": "0c968273ebcd6aa84a3c161f18f6572baddf3dfe29459e5b5ec78c291b4a5466",
+    "release_sha256": "78ee6b58abcbf661f72ffcd0ee6f2c50c2fad5752c581c09010fc29e74c018a0",
+    "workload_passed": true,
     "independent_retirement_verified": true
   },
   "q2_panel_model256k_revised_method": {
@@ -17521,6 +17521,26 @@
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r555-q2-panel-model256k/window-plan.json",
     "plan_sha256": "c8942f83c019438561b3bba9931f5fd8d31b186af20ce13fd9ca30d36f5e30d6",
     "GPU_used": false,
-    "admitted": false
+    "admitted": true,
+    "admission": {
+      "at": "2026-10-29T02:35:45.271411+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "c8942f83c019438561b3bba9931f5fd8d31b186af20ce13fd9ca30d36f5e30d6",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 147988,
+      "supervisor_start_ticks": 64248263
+    }
+  },
+  "q2_panel_model256k_result": {
+    "record": "docs/development/validation/qwen-q2-panel-model256k-result-2026-10-29.json",
+    "sha256": "ea7ab0181f9d66e2dedab4daf809f381ba54a1db5a00da46288495ea6f198d6b",
+    "passed": true,
+    "decision": "NOT_PROMOTED_MATCHED_MEMORY_CONTROL_NEXT",
+    "PP_delta_percent": -1.6690513838406251,
+    "AR_delta_percent": 0.042010164250871895,
+    "normal_default_changed": false
   }
 }

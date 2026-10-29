@@ -738,10 +738,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       and two empty external scans verify. Correct per-arm expectations in
       a fresh R555 scope;no normal promotion or throughput claim.
       [Failure](validation/qwen-q2-panel-model256k-interrupted-2026-10-29.json).
-    - [ ] Charge actual preparation/load and peak memory,verify actual model
-      allocations and native fallback on the GPU. Prove original-model caller/
-      launch and route envelope,canonical PP2048/TG128 through256K/AR guards
-      before normal admission. No fitted context cutoff or model PP/TG claim;
+    - [x] R555 actual original-model scope:48real source packs/6144panel
+      consumers per256Kprofile,768full128-ID walk vectors/2diagnostic first
+      tokens,load/mirror
+      budget/successful retirement verified;148hashes/exact CPUreplay/two
+      external scans pass. PP1345.462->1323.006(-1.669%);pair signs disagree,
+      no context cell wins both pairs. Down trace-6.034% retained;other
+      kernels+7.647340s,no established cause. Normal delivery is not promoted.
+      [Complete result](validation/qwen-q2-panel-model256k-result-2026-10-29.json).
+    - [ ] Matched prepared-native residency control:hold the same mirror
+      owner/preparation/bytes in native and panel arms to separate footprint
+      cost from consumer selection,then resolve model admission. No fitted
+      context cutoff or unchanged full-curve retry.
+    - [ ] Resolve normal performance admission after the matched residency
+      control;retain the useful operator variant and qualify changed policies
+      explicitly. Exact device high-water and real fault/retry beyond the
+      successful R555 scope remain unverified. No fitted context cutoff;
       R509/R520 and MTPpause stay.
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,
