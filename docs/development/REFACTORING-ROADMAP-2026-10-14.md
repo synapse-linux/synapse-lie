@@ -1867,6 +1867,20 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             a separate private compiler/byte/ABI gate precede any numerical
             qualification. Active R580 stays unchanged.
             [Intake](validation/qwen-iq2-weight-address-intake-2026-10-29.json).
+            - [x] R582 private address readers/C17/compiler preparation:
+              one shared original numerical body,global32and typed buffer32,
+              unchanged normal and retained private preprocessing. Native
+              complete instructions/fullmetadata and tables reproduce the
+              selected control. Both variants228VGPR versus232native,
+              same34944LDS/zero scratch/64WMMA/18barrier sites/96byte ABI.
+              Global32changes8actual address forms;buffer32emits8buffer loads
+              and further compiler addressing changes. Two normal/sanitized
+              CTests per-mode51200coords/2048000absolute/alignment comparisons/
+              682unchanged-output refusals pass;three include modes exact,
+              seven invalid compiler scopes refused. No GPU/model/default
+              qualification or speed claim;raw bytes/full arrays/FP64/actual
+              graph and image/mixed-route timing remain. Active R580 intact.
+              [Preparation](validation/qwen-iq2-weight-address-preparation-2026-10-29.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

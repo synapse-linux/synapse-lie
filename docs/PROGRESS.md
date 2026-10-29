@@ -34733,3 +34733,30 @@ reads,activation gathers,arithmetic/order/LDS/tails and native BN64;no repeat
 of negative R523/R536/R390. Exact dataflow/compiler/byte/ABI gates remain
 before any new numerical or model window. MTPpaused,no futuregrant.
 [Source/ISA intake](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-INTAKE-R581.md).
+
+## 2026-10-29 — R582 original-IQ2 private address readers built
+
+Two private global32/buffer32 readers share the canonical paired IQ2 body;
+original block layout,scale/code bits,K16/WMMA order,LDS,mask,activation gather,
+SwiGLU and native fallback remain. The expert base remains64-bit;only bounded
+relative offsets use32bits. No normal caller/default/product CMake changes.
+
+Native control complete instructions/fullmetadata and both magnitude/sign
+tables match selected R509. Global32/buffer32reduce232to228VGPR;SGPR36to39/40,
+same34944LDS/zero scratch/64WMMA/18CTA sites/96byte12argument ABI. Packets
+2367to2355/2334. Actual global scalar-base sites8to16;buffer has8typed loads.
+These static facts are not dynamic traffic,occupancy or speed measurements.
+
+Two normal/ASan/UBSan/LSan CTests each pass51200original-byte coordinates,
+2048000absolute/alignment comparisons and682refusals preserving output.
+Three original include modes preprocess identically;seven invalid ownership/
+width/mode/axis/target compilations are refused. All accepted build/audit/source
+commands0;expected refusals1. Local GPUmasked,nice10,max2jobs,CPUpeak89.125C
+under98C. R580sources/binaries stay hash-identical and its first measured
+control walk is running after both profiles/full warmups passed.
+
+Raw alignment/scale/code bytes,complete mixed-route arrays/FP64,actual graph
+frames/changed inputs/loaded images and charged operator timing remain before
+a new model window. Allocation ownership is not proved by integer addresses.
+No new GPU admission,normal selection,precision narrowing,MTP or futuregrant.
+[Compiler preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-PREPARATION-R582.md).

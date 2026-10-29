@@ -1,6 +1,18 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared original paired-projection arithmetic; includer binds only feature/CTA width.
+#if defined(LIE_IQ2_FEATURE_ADDRESS_QUALIFICATION)
+#if !defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER
+#error "IQ2 address ownership is an isolated numerical qualifier only"
+#endif
+#if LIE_IQ2_WEIGHT_ADDRESS_MODE != 1 && LIE_IQ2_WEIGHT_ADDRESS_MODE != 2
+#error "Invalid private IQ2 weight address mode"
+#endif
+#if defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFICATION) || defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFICATION)
+#error "Do not combine IQ2 addressing with another numerical axis"
+#endif
+  static_assert(BN==128 && Rows==128 && CombinedRows==256 && Threads==256);
+#endif
 #if defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFICATION) && \
     (!defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER)
 #error "Wave-owned IQ2 output is an isolated numerical qualifier only"
@@ -39,12 +51,28 @@
   const int live=std::min(TokenTiles,(rows-tile+15)/16);
   const int feature=int(blockIdx.x)*Rows;
   constexpr std::size_t RowBytes=K/256*66;
+#if defined(LIE_IQ2_FEATURE_ADDRESS_QUALIFICATION)
+  const std::uint8_t* expert_weight[2];
+  const std::uint32_t row_offset=lie_iq2_weight_row_offset(feature,tid);
+#if LIE_IQ2_WEIGHT_ADDRESS_MODE == 2
+  __amdgpu_buffer_rsrc_t weight_resources[2];
+#endif
+#pragma unroll
+  for(int u=0;u<2;++u){
+    const auto* base=static_cast<const std::uint8_t*>(u?w_up:w);
+    expert_weight[u]=base+std::size_t(expert)*M*RowBytes;
+#if LIE_IQ2_WEIGHT_ADDRESS_MODE == 2
+    weight_resources[u]=lie_iq2_weight_buffer(expert_weight[u]);
+#endif
+  }
+#else
   const std::uint8_t* weight[2];
 #pragma unroll
   for(int u=0;u<2;++u){
     const auto* base=static_cast<const std::uint8_t*>(u?w_up:w);
     weight[u]=base+(std::size_t(expert)*M+feature+(tid>>1))*RowBytes;
   }
+#endif
   uint2 prefetched[2];
   __half prefetched_d[2];
   const __half* input[Fetches];
@@ -67,9 +95,22 @@
 #pragma unroll
     for(int u=0;u<2;++u){
       const int k32=kb0+group_k;
+#if defined(LIE_IQ2_FEATURE_ADDRESS_QUALIFICATION)
+      const std::uint32_t scale_offset=lie_iq2_weight_scale_offset(row_offset,k32);
+      const std::uint32_t code_offset=lie_iq2_weight_code_offset(scale_offset,k32);
+#if LIE_IQ2_WEIGHT_ADDRESS_MODE == 1
+      __builtin_memcpy(&prefetched[u],expert_weight[u]+code_offset,8);
+      __builtin_memcpy(&prefetched_d[u],expert_weight[u]+scale_offset,2);
+#else
+      prefetched[u]=lie_iq2_weight_buffer_codes(weight_resources[u],code_offset);
+      const std::uint16_t scale_bits=lie_iq2_weight_buffer_scale(weight_resources[u],scale_offset);
+      __builtin_memcpy(&prefetched_d[u],&scale_bits,2);
+#endif
+#else
       const auto* block=weight[u]+(k32/8)*66;
       __builtin_memcpy(&prefetched[u],block+2+(k32%8)*8,8);
       __builtin_memcpy(&prefetched_d[u],block,2);
+#endif
     }
 #pragma unroll
     for(int i=0;i<Fetches;++i)

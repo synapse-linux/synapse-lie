@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "checks": [
+    {
+      "test": "normal-original-token-identity",
+      "passed": true,
+      "sha256": "f5113c4076b0ff4c01db3c80a537d1e5816e606a2db216ba2f4e4db9d7864055"
+    },
+    {
+      "test": "retained-wave-output-original-token-identity",
+      "passed": true,
+      "sha256": "3d9fef7546313c98cc10322b74876cb699ca7d2ca553c096034aa8b0a178f8bb"
+    },
+    {
+      "test": "retained-half-stage-original-token-identity",
+      "passed": true,
+      "sha256": "e1146117c0ed08288f4463f1a8ac46df35b1eec2a15e3e391bb1d789fc57c2bf"
+    },
+    {
+      "test": "missing-private",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "BN64",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "mode-zero",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "combined-output",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "combined-half-stage",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "unsupported-target",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "unowned-include",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    }
+  ],
+  "native_and_retained_private_tokens_exact": true,
+  "normal_CMake_and_selected_model_unchanged": true,
+  "active_R580_protected_sources_unchanged": true,
+  "normal_default_changed": false,
+  "source_sha256": "701f37d7cdb52ae754bbcce5851ee6382179b3183dbacada10e29967d8374ab3",
+  "future_grant": false
+}

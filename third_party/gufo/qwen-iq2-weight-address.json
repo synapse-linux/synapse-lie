@@ -1,0 +1,27 @@
+{
+  "license": "MIT",
+  "upstream_repository": "https://github.com/gufo-org/gufo",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "original_shared_body": "kernels/hip/qwen_flash/iq2_paired_owner.inc",
+  "parent_source_record": "evidence/q2-ar-prefill-recovery-20261019/r582-iq2-weight-address-preparation/parent-source.raw.json",
+  "private_reader": "tools/qualification/iq2-weight-address-probe.hip",
+  "C17_address_owner": "include/lie/qwen_iq2_weight_address.h",
+  "typed_GPU_helper": "kernels/hip/qwen_flash/iq2_weight_buffer.hpp",
+  "algorithm": "Unchanged original IQ2_XXS code/sign/scale decode, paired ordered K16 WMMA, F32 SwiGLU and stage/output ownership. Private addressing only; no codebook or precision change.",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "d7bbadc7f4c822090c2b3dfdc233f551416d293521c05f0e86d492e22399a427",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "b2f7cb8d82faa622230036545866a291a5933ea1e296f60c481fbf082f8ee333",
+    "include/lie/qwen_iq2_weight_address.h": "d59168ad063ea8c4a7e10653bb2319d2a03f07e61bdb59a22ddcbff71be32575",
+    "kernels/hip/qwen_flash/iq2_weight_buffer.hpp": "c51b9383f27c31219b6a9359f9a608cc5b1a1a4d6adbc23dcaa25a9105454495",
+    "tools/qualification/iq2-weight-address-probe.hip": "a5987e1b9701ad0628de915463f6b2e812190cb5ebe745e340bb9528d03264c6",
+    "tools/qualification/iq2-weight-address-probe.h": "09fa3477380831161881b0caae863cf11b96200d0af2edb7ab4ce977f43e0405",
+    "tools/qualification/test-iq2-weight-address.c": "cd413e41358fba6ecf3a1ef6c7269208e198f90b79daf6f38f8f838860f031e8",
+    "tools/qualification/iq2_weight_address/CMakeLists.txt": "01bfd365f318b684a7c52dd5c0a2ea2d9d62712dde0a4dab881a4ac3ef7ba4bf",
+    "evidence/q2-ar-prefill-recovery-20261019/r582-iq2-weight-address-preparation/build.py": "37b7a54eb9e72641ec15e811f0c277668385f2f944beb0b2e25fad4efe45fa1a"
+  },
+  "receipt": "docs/development/validation/qwen-iq2-weight-address-preparation-2026-10-29.json",
+  "receipt_sha256": "e7240b4c0f219bd2793fcee847b3b4441bbdd5b6a135872bfda8d5589cf12e73",
+  "GPU_qualified": false,
+  "model_selected": false,
+  "future_grant": false
+}
