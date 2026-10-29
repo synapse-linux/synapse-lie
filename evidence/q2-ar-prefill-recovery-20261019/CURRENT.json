@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R570 full256Kmodel scope live:admitted11:33:57UTC,supervisor155576/start67478100,two masked preflights0,profile-control262144 active. Driver45383 is the only current owned GPUwindow;poll it rather than restart.",
+  "current_work": "R570 both full256Kprofiles completed0;last bounded live observation shows control-warmup at194560tokens/95of128frontiers,supervisor155576/start67478100. Driver45383 remains live. These partial points are not performance qualification.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4990,7 +4990,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: committed R567 and completed/committed R568 shared C17 model integration and51host/sanitizer/build checks",
+  "previous_goal_turn_classification": "progress: completed/committed R569original-model8Kmeasurement and admitted the distinct full-context R570scope",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R569 actual model8Kcomparison committed;R570 full-context scope CPU-qualified,frozen,committed and admitted under live gates",
+  "current_goal_turn_classification": "progress: verified continued R570execution and qualified full128cell/768sample publication arithmetic with12negative controls on immutable historical data",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11581,7 +11581,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-29T11:36:29.830539+00:00",
+  "updated_at": "2026-10-29T11:53:39.013417+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11715,8 +11715,15 @@
     "supervisor_pid": 155576,
     "supervisor_start_ticks": 67478100,
     "local_driver_session": 45383,
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/observation-20261029T113509229166Z.json",
-    "current_case": "profile-control-262144"
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T115133272733Z.json",
+    "current_case": "control-warmup",
+    "last_complete_live_point": {
+      "point": 94,
+      "prompt_tokens": 194560,
+      "prefill_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_scope": "core_sync_elapsed"
+    }
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14172,8 +14179,15 @@
     "supervisor_pid": 155576,
     "supervisor_start_ticks": 67478100,
     "local_driver_session": 45383,
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/observation-20261029T113509229166Z.json",
-    "current_case": "profile-control-262144"
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T115133272733Z.json",
+    "current_case": "control-warmup",
+    "last_complete_live_point": {
+      "point": 94,
+      "prompt_tokens": 194560,
+      "prefill_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_scope": "core_sync_elapsed"
+    }
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -17778,7 +17792,7 @@
     "normal_default_changed": false
   },
   "r570": {
-    "status": "ADMITTED_FULL256K_PROFILE_CONTROL_ACTIVE",
+    "status": "FULL_PROFILES_PASS_CONTROL_WARMUP_ACTIVE",
     "record": "docs/development/validation/qwen-hc-moe-balanced-model256k-method-2026-10-29.json",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/window-plan.json",
     "plan_sha256": "2a230d57293e440c423a29b62ce55acc23ca8ab19387807a970b12c56b11230b",
@@ -17794,6 +17808,7 @@
       },
       "supervisor_pid": 155576,
       "supervisor_start_ticks": 67478100
-    }
+    },
+    "last_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T115133272733Z.json"
   }
 }

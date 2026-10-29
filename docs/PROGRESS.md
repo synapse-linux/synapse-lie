@@ -34320,3 +34320,19 @@ keeper and local driver45383. This is the only owned GPUwindow;its eight-process
 full scope and closure remain pending. Poll that same driver after an observation
 timeout;no restart or additional benchmark is inferred. Original-FD/peerwaiver,
 CPU100C/1500spercase/12000swhole and automatic strong/release stay unchanged.
+
+
+R570 continuation:both full256Kdiagnostic cases exit0. Bounded read-only tail
+observation verifies the same supervisor155576/start67478100 and control-warmup
+at194560tokens(point94,95of128);CPU78.750C. This is partial live progress,not
+model performance/quality acceptance. Driver45383 is still the one current
+owned window;all warmups,ABBA/review/closure remain pending as applicable.
+
+Post-retirement publication now has pure saved-record arithmetic for all128cells
+and768warm/measured samples. Hash-verified historical R508data exercise the
+positive path;12wrong-data cases reject,including lost final context,zero times,
+wrong roles,warmup inclusion,altered rates/signs and a substituted short scope.
+This is GPUmasked CPUtool qualification only,not current R570evidence. The
+collector/exact frozen replay and neutral full-table publisher are prepared;
+no active benchmark,checker,command or assertion was changed. The bounded
+progress reader reads at most32KiB of the current output and verifies PID/start.
