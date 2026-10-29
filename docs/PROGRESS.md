@@ -31,6 +31,14 @@ all128context stage rows perarm,independent colddecode/initial preparation and
 interchunk spans;no bandwidth/throughput conclusion from profiled time.
 [Method check](../../evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/attribution-method-check.json).
 
+CPU-only completion controller now waits on the exact existing local launcher
+identity and terminal driver receipt. It then runs collection/external checks,
+exact CPUreplay,publication and saved-trace attribution in order,each under the
+local98Cthermal guard,stopping at the first real nonzero exit. One exclusive
+start record and script hashes prevent duplicate collection or changed helpers.
+No new GPUwindow,workload restart or normal-default decision is made. Original
+driver2194remains active;postprocessing session7926is waiting for its closure.
+
 Method CPU oracle covers all8cases/full128frontiers/complete output vectors;
 201protocol refusals and19fresh-state refusals pass. Original23ownership helpers,
 main/stage,canonical walk/complete-array helpers are unchanged. All390R557hashes

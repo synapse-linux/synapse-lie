@@ -19,7 +19,7 @@
     "status": "COMPLETE_THREE_STATE_DIAGNOSTIC_NO_DEFAULT_CHANGE"
   },
   "owned_gpu_work_remaining": true,
-  "next": "Poll the same live R559driver until terminal;then collect/hash/frozen review/strong-release/two external scans/exact saved CPU replay. Publish all128cells and768warm/measured samples;run the prepared post-closure phase/context attribution. Assess early consumer/native-late resource/AR guards and preparation costs before normal-product admission.",
+  "next": "Poll existing R559driver2194 and CPU-only completion controller7926. After driver termination the controller collects/hash-verifies/externally checks,exactly replays,publishes all128cells/768warm-measured samples and attributes saved traces,stopping on firstfailure. Inspect actual results/resources/AR/preparation costs before normal-product admission;no new GPU window.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -14182,7 +14182,10 @@
       "new_prefill_tokens": 2048,
       "output_tokens": 128
     },
-    "last_observed_frontier": 8192
+    "last_observed_frontier": 8192,
+    "postprocess_session_id": 7926,
+    "postprocess_start_record": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/postprocess-start.json",
+    "postprocessor_pid": 902975
   },
   "r508_publication_preparation": {
     "passed": true,

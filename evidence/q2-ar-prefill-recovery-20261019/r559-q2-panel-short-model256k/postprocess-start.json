@@ -1,0 +1,20 @@
+{
+  "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
+  "existing_launcher": {
+    "pid": 821076,
+    "start_ticks": 27479674
+  },
+  "postprocessor_pid": 902975,
+  "source_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/finish-window.py": "e3d6695799eee3f816dfea1671064ca34653f710aa9945cd3215f473441d2dbe",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/thermal-run.py": "17c0582bc6c6a15ba53fee2824b407cc62f46f5c3d2c6723e52317bf6f88f670",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/external-check.py": "153f3cb37ccd88d05282a54e868bef1df84d454afb6cf17ecbd6d2f5166af4d6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/replay.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/publish-result.py": "201cf3c2868f031d9cf1d5bac1c7e12c02a833cad05da40fafb70565e85f02b2",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/attribute-result.py": "fd7baa3c745f898fc3dbfb058ab13adf299fda3e5820b4857230fb7d1372e2ba"
+  },
+  "new_GPU_work": false,
+  "new_window": false,
+  "future_grant": false
+}
