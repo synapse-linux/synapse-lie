@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R562 exact-object scalar Q2panel qualifier built:3fullimages/2graph CTests/5rejecting reader tests/3wrongbuild refusals. Full729GPU pairs/4560FP64/changedgraphs/48bank timing remain pending;no GPUwindow admitted.",
+  "latest_completed_block": "R563 full native-panel scalar GPU gate:729exact fullpairs/4560FP64/3changed graphs/3images/30hashes/exact CPUreplay/external closure pass. Consumer44.245852to47.004061us(+6.233826%,0/12faster);private only,no normal uploader/default change.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-q2-panel-short-model256k-20261029-r559",
-    "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
-    "strong_sha256": "380acd5c17258c77fa9a453fc81ff3b27b6ef381bec37769aca56fb912adfd78",
-    "release_sha256": "8dc3f613e753d08edd97192b1a72adc7759ab41adb0a06bee0ef284c0f1e9e4b",
+    "label": "lie-q2-panel-native-20261029-r563",
+    "plan_sha256": "86e6e1e497367a2442d989f733758f7d8d3ea1cd67f53fbb541386745f900fb0",
+    "strong_sha256": "09eba0b1dcf2bc4ba6d621f388fae82e0fb87958deb340dbfadb9c7caa0b1fbc",
+    "release_sha256": "6dfe940d9d155cebda31cfc6474bab4a1d48b026e9850945377e1c3fdbfaa5cc",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "SHORT_BENEFIT_RETAINED_NORMAL_ADMISSION_OPEN"
+    "status": "SCALAR_PANEL_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Existing P03:full GPU native-panel scalar numerics/graphs/refresh/refusals/timing with rejecting oracles and loaded-image proof;then other reached Q2consumers before bounded single-copy upload/common-plan admission. NormalR509/R520 unchanged,MTPpaused,no GPUwindow admitted.",
+  "next": "Existing P03:resolve the measured scalar panel delivery/address penalty before single-layout model admission;cover other reached Q2consumers/source+graph lifetime/common plan. Retain short-prefill benefit,R509/R520normal,MTPpause. No unchanged model rerun/new GPUadmission.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,15 +46,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-panel-short-model256k-20261029-r559",
-    "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
-    "strong_sha256": "380acd5c17258c77fa9a453fc81ff3b27b6ef381bec37769aca56fb912adfd78",
-    "release_sha256": "8dc3f613e753d08edd97192b1a72adc7759ab41adb0a06bee0ef284c0f1e9e4b",
+    "label": "lie-q2-panel-native-20261029-r563",
+    "plan_sha256": "86e6e1e497367a2442d989f733758f7d8d3ea1cd67f53fbb541386745f900fb0",
+    "strong_sha256": "09eba0b1dcf2bc4ba6d621f388fae82e0fb87958deb340dbfadb9c7caa0b1fbc",
+    "release_sha256": "6dfe940d9d155cebda31cfc6474bab4a1d48b026e9850945377e1c3fdbfaa5cc",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "SHORT_BENEFIT_RETAINED_NORMAL_ADMISSION_OPEN"
+    "status": "SCALAR_PANEL_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -17692,5 +17692,13 @@
     "sha256": "7e8a8a759ee51f4258dc9f626f0d50cbb88105559b9aa82c742353dc97e1b263",
     "GPU_used": false,
     "full_model_memory_saving_bytes": 0
+  },
+  "r563": {
+    "status": "SCALAR_PANEL_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION",
+    "record": "docs/development/validation/qwen-q2-panel-native-component-2026-10-29.json",
+    "sha256": "29c11e4a175be7ecf5687d5f8016107ed4aefff52460db5782a23a72206db0a4",
+    "GPU_qualified": true,
+    "normal_default_changed": false,
+    "copied_weight_bytes_removed": 0
   }
 }

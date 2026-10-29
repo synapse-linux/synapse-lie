@@ -1,3 +1,20 @@
+## 2026-10-29 — R563 FINE, scalar Q2 panel scope released
+
+Runlie-q2-panel-native-20261029-r563,plan86e6e1e497367a2442d989f733758f7d8d3ea1cd67f53fbb541386745f900fb0.
+Actual admission09:13:35.328328UTC,supervisor153776/start66638503;release
+09:13:48.186890UTC. Fixture/review/driver/collection/exact saved-array CPUreplay0,
+30hashes verified. Strong09eba0b1dcf2bc4ba6d621f388fae82e0fb87958deb340dbfadb9c7caa0b1fbc;
+release6dfe940d9d155cebda31cfc6474bab4a1d48b026e9850945377e1c3fdbfaa5cc.
+Two external owned153780/start66638515/group153780 and
+153790/start66639369/group153790
+PID/start/group scans are empty,KFDempty,boot/modelstat/registry linkage passes.
+CPU/GPU75.875/50C,CPUlimit100C. Leases=[]/owner-waived-five-fds,ports=[];
+no waived-lock/port operation claimed. No owned GPUjob/waiter/reservation or
+futuregrant. A later10byte header/footer-only CPU read verifies the retained
+synthetic gzip length;no extra GPU or model work. No later availability scan
+is claimed. Scalar numerics pass but timing+6.233826%,private only,R509/R520/
+MTPpause unchanged. [Receipt](development/validation/qwen-q2-panel-native-component-2026-10-29.json).
+
 ## 2026-10-29 — R551 FINE, complete Q2 panel released
 
 Plan 36d737414a69e1cf110afde52f4e2f2b571dd38809de28d93c4edde92b9994d0. Actual admission2026-10-29T00:27:53.861178+00:00,

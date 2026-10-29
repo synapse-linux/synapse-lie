@@ -834,7 +834,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       graphs/99nodes/1374arguments/48bank timing are not yet executed. GPUmasked
       only;no model/default/memorysaving or GPUadmission claim.
       [Receipt](validation/qwen-q2-panel-native-qualifier-2026-10-29.json).
-    - [ ] P03single-layout delivery:qualify actual native scalar and adapt other reached
+    - [x] R563actual scalar GPU gate:729full exact pairs/4560FP64/3changed
+      graphs/99nodes/1374args/3complete images pass;30hashes/exact CPUreplay/
+      external owned closure pass. Consumer44.245852to47.004061us(+6.233826%),
+      0/12fasterpairs in bothorders;correct private adapter retained,no normal
+      admission. Original-model/memory-saving/real-device-fault claims remain
+      unproven,R559shortprefill positive preserved. No unchanged model retry.
+      [Receipt](validation/qwen-q2-panel-native-component-2026-10-29.json).
+    - [ ] P03single-layout delivery:resolve native scalar transport timing and adapt other reached
       Q2consumers,qualify fullGPU numerics/graphs/failures/timings,then replace
       duplicate resident upload through bounded source/graph ownership and
       typed shared-plan registration. Preserve original fallback,decoder/K

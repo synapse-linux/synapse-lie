@@ -1,3 +1,35 @@
+## 2026-10-29 — R563 scalar-panel parity passes, native timing stays selected
+
+The exact R562fixture ran under plan86e6e1e4,admitted09:13:35.328328UTC,
+supervisor153776/start66638503,and released09:13:48.186890UTC. Fixture/frozen
+review/driver/collector/exact saved-array CPUreplay all exit0;30artifact hashes
+verify. All729complete F32 pairs,4560encoded FP64 witnesses,one complete512
+expert byte-pack pair,three changed activation/route/weight graph refreshes,
+99nodes/96edges/1374arguments and allthree complete loaded images pass.
+PhysicalK768/inactive slots/tail waves/guards and refused output preservation
+remain exact. This qualifies the private scalar transport,not original-model
+quality or actual device-error recovery.
+
+Matched48bank captured consumer timing has12measured balanced pairs aftertwo
+declared warmup pairs. Native44.245852us versus panel47.004061us,+6.233826%
+latency;all12pairs are slower,in both orders. Retain the correct compatibility
+adapter privately;no scalar/default/uploader promotion and no unchanged model
+retry. Static473/527packets and78/79VGPR are context,not a causal attribution
+or bandwidth measurement. The existing R559short-prefill positive is preserved;
+broaderP03/single-copy upload needs a better native transport and allother
+reached-consumer/lifetime/shared-plan gates. No duplicate model bytes removed;
+normalR509/R520 and MTPpause stay.
+
+Strong09eba0b1dcf2bc4ba6d621f388fae82e0fb87958deb340dbfadb9c7caa0b1fbc;
+release6dfe940d9d155cebda31cfc6474bab4a1d48b026e9850945377e1c3fdbfaa5cc.
+Two external own PID/start/group scans and KFD are empty;boot/modelstat/registry
+linkage passes. CPU/GPU sampled peaks75.875/50C,CPUlimit100C. Leases=[]under
+owner waiver,no waived-lock/port check claimed. Raw810,856,004uncompressed
+bytes remain remotely hash-bound and replayed;one later10byte header/footer
+read independently verifies its declared length. No further GPUjob or future
+grant. [Full report/pairs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-NATIVE-COMPONENT-R563.md),
+[receipt](development/validation/qwen-q2-panel-native-component-2026-10-29.json).
+
 ## 2026-10-29 — R562 complete scalar-panel GPU qualifier is locally ready
 
 The private qualifier links the exact R561native/panel scalar objects and the

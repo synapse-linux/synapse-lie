@@ -1,0 +1,249 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/collect.py": "81d03f9dec2973aa68574d083f504683ec2f22e587fe3ecdd97d573d1fd816d2",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/external-check.py": "b9ded697470ec5d64a3cc294a9bf72005b404767e13819f47a35cc0f177e7c56",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/freeze-plan.py": "1dc1f817e2f6b6395bac29a1871d4b4afdb95aa4c8819f97dca3cd32da687702",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/prepare-method.py": "185aa22b5da4840f1416ecd19d84c5cc54a712c57ae920e6337e9cb08362e402",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/test-freeze.py": "890c5dcbe3975ae18ef04b8cf048a3d3ef1b0ff5ae8d82acefacc614da4bf4ae",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/test-method.py": "d51ab2cf5964529e9c75e641cb6451c0ee48b062e6d5b16a3f3bef26b44343e6",
+    "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/window-runner.py": "c2112d95e7b5abcd559fd7d58c66d172b9c471d6d8455a7486d1577941252589"
+  },
+  "array_archive_uncompressed_bytes": 810856004,
+  "authorization": "Standing user authorization for .157 optimization tests; five original-FD and repetitive peer gates waived; fresh registry/boot/KFD/model-stat/RAM/storage/thermal checks and own strong closure remain mandatory.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "39248c8eef533832a1e9d3343a8524c5a7ddfc45331917669089e4527697c003",
+  "case_seconds": {
+    "fixture": 900
+  },
+  "cases": [
+    "fixture"
+  ],
+  "comparison_contract": {
+    "calls_per_sample": 192,
+    "conditioning_graphs": 2,
+    "discard_slow_samples": false,
+    "measured_pairs": 12,
+    "minimum_gain_threshold": null,
+    "mirror_bytes": 330301440,
+    "model_throughput_assessed": false,
+    "pack_and_upload_in_consumer_timing": false,
+    "repeats": 4,
+    "route": "two complete48-bank captured consumer chains",
+    "warmup_pairs": 2
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "candidate": "8decbae2779ac4db105c808435d80fcda6c0ed5e0e3241a689d7de826762fbc0",
+    "carry": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+    "parent": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c"
+  },
+  "fixed_environment": {},
+  "fixture_argv": [
+    "./fixture",
+    "--qualify",
+    "arrays.bin.gz"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip10moe_vectorL27Q2PanelNativeDownRowsKernelILNS1_9QuantTypeE10ELi4ELb0EEEvPKvS5_PKiPfjjjjjjjjjS5_",
+    "pack": "_ZN12_GLOBAL__N_123Q2WeightPanelPackKernelEPKjPj",
+    "parent": "_ZN3lie8qwen_hip10moe_vectorL29Q2PanelRowmajorDownRowsKernelILNS1_9QuantTypeE10ELi4ELb0EEEvPKvS5_PKiPfjjjjjjjjjS5_"
+  },
+  "hypothesis": "Original scalar Q2/Q8 Rows4 body and arithmetic;only raw weight fields load from the existing lossless panel. Full physical768 output/graph refresh and matched native/panel consumer timing;no model/default/memory-saving claim.",
+  "image_role_purpose": {
+    "candidate": "panel scalar consumer",
+    "carry": "unchanged qualified integer pack",
+    "parent": "row-major scalar control"
+  },
+  "installed_files": [],
+  "label": "lie-q2-panel-native-20261029-r563",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "live_state_verified_for_new_scope": true,
+  "loaded_images": {
+    "candidate": {
+      "bytes": 78856,
+      "sha256": "8decbae2779ac4db105c808435d80fcda6c0ed5e0e3241a689d7de826762fbc0"
+    },
+    "carry": {
+      "bytes": 111168,
+      "sha256": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44"
+    },
+    "parent": {
+      "bytes": 76656,
+      "sha256": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r563-q2-panel-native-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r562-q2-panel-native-qualifier/attempt3/candidate-images/co00.hsaco",
+    "expected-carry.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r562-q2-panel-native-qualifier/attempt3/pack-images/co00.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r562-q2-panel-native-qualifier/attempt3/control-images/co00.hsaco",
+    "fixture": "build/q2-panel-native-qualifier-r562-attempt3/lie-q2-panel-native-qualify",
+    "q2-array-oracle.py": "tools/qualification/q2-array-oracle.py",
+    "review-attention-mask-union-run.py": "tools/qualification/review-attention-mask-union-run.py",
+    "review-q2-code-reuse.py": "tools/qualification/review-q2-code-reuse.py",
+    "review-q2-panel-native.py": "tools/qualification/review-q2-panel-native.py",
+    "review-q2-weight-panel.py": "tools/qualification/review-q2-weight-panel.py"
+  },
+  "method_checks_sha256": "9e4327b5788cf8ff2dbf4ce77e2499504e8f7c70cc98128ea102305e1fcd477e",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 8589934592,
+  "min_memory_available_kib": 8388608,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "actual_arguments": {
+      "candidate": 14,
+      "pack": 2,
+      "parent": 14
+    },
+    "fixture_binary_sha256": "4133c521abf14f5d8c8e235a678af2f28d972d402b58f616dc56c3e895efa6e9",
+    "graph_grid": [
+      640,
+      1,
+      2
+    ],
+    "images": {
+      "candidate": {
+        "bytes": 78856,
+        "sha256": "8decbae2779ac4db105c808435d80fcda6c0ed5e0e3241a689d7de826762fbc0"
+      },
+      "carry": {
+        "bytes": 111168,
+        "sha256": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44"
+      },
+      "parent": {
+        "bytes": 76656,
+        "sha256": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c"
+      }
+    },
+    "logical_k": 640,
+    "m": 2560,
+    "operator": "q2-native-panel",
+    "physical_k": 768,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "captured_raw_arguments": 1374,
+    "changed_graph_replays": 3,
+    "conditioning_graphs": 2,
+    "edges": 96,
+    "encoded_FP64_witnesses": 4560,
+    "full_array_pairs": 729,
+    "full_pack_pairs": 1,
+    "graphs": 3,
+    "kernel_nodes": 99,
+    "measured_pairs": 12,
+    "normal_cases": 6,
+    "raw_array_uncompressed_bytes": 810856004,
+    "refused_launches": 4,
+    "repeats": 4,
+    "source_bytes": 330301440,
+    "source_patches": 3,
+    "timed_full_array_pairs": 672,
+    "timing_graph_calls": 48,
+    "warmup_pairs": 2
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-q2-panel-short-model256k-20261029-r559",
+    "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
+    "release_sha256": "8dc3f613e753d08edd97192b1a72adc7759ab41adb0a06bee0ef284c0f1e9e4b",
+    "strong_sha256": "380acd5c17258c77fa9a453fc81ff3b27b6ef381bec37769aca56fb912adfd78",
+    "workload_passed": true
+  },
+  "previous_registry_event": {
+    "at": "2026-10-29T07:29:32.850962+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-panel-short-model256k-20261029-r559",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-panel-short-model256k-20261029-r559/release.json",
+    "receipt_sha256": "8dc3f613e753d08edd97192b1a72adc7759ab41adb0a06bee0ef284c0f1e9e4b",
+    "strong_closure_sha256": "380acd5c17258c77fa9a453fc81ff3b27b6ef381bec37769aca56fb912adfd78"
+  },
+  "previous_registry_sha256": "fb166cceaa55ba0bf6b3d55f936c67604346801882db143ce7dac6c8fedcc53e",
+  "prior_CPU_static_preparation_sha256": "7e8a8a759ee51f4258dc9f626f0d50cbb88105559b9aa82c742353dc97e1b263",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "c2112d95e7b5abcd559fd7d58c66d172b9c471d6d8455a7486d1577941252589",
+  "runtime_min_memory_available_kib": 4194304,
+  "schema": "synapse-lie.q2-panel-native.v1",
+  "source_commit": "5428b70ac5822973fc082cdf20c9f61a4126f783",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-three-main.cpp": "d633c1e8474e8c9149941eb189fd469a1c6b2000c170e05274abfc6346fa8b4c",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/q2-panel-native-gpu.cpp": "301dbc1fa94a72127316f4b4f0eb3437312f6e165792d2f9b849654e8dd8d1cd",
+    "tools/qualification/q2-panel-native-graph.h": "ae67786ef12619ebce352ebe8aeac8e3c0bcb7e00205d79d643b290cd50cadd3",
+    "tools/qualification/q2_panel_native_gpu/CMakeLists.txt": "a1e27f6d0473c7f903b7301d7de61a66e2fe1b24b444900bcc246036df9bb862",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/review-q2-panel-native.py": "0cc3dedcffc98377308587d0a7253800f5dfad0fd83de4966117a71b0bc53af3",
+    "tools/qualification/review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853",
+    "tools/qualification/test-q2-panel-native-graph.c": "075c4b409d7da25c5234489896abe4ab6001281e136da53bc066cbd934f2d622",
+    "tools/qualification/test-q2-panel-native-review.py": "46ef97a5ad0769e2ebd980562fc53fdb847ce6d0155199b6434a5ab45f48b688"
+  },
+  "staged_sha256": {
+    "core-case.py": "3be8d25e3ab79b81d1dee29d5fb87d7a8bbb8cc7809d11de772f31cdfa8e1704",
+    "expected-candidate.hsaco": "8decbae2779ac4db105c808435d80fcda6c0ed5e0e3241a689d7de826762fbc0",
+    "expected-carry.hsaco": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+    "expected-parent.hsaco": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c",
+    "fixture": "4133c521abf14f5d8c8e235a678af2f28d972d402b58f616dc56c3e895efa6e9",
+    "q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "review-q2-panel-native.py": "0cc3dedcffc98377308587d0a7253800f5dfad0fd83de4966117a71b0bc53af3",
+    "review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853"
+  },
+  "staged_sizes": {
+    "core-case.py": 1288,
+    "expected-candidate.hsaco": 78856,
+    "expected-carry.hsaco": 111168,
+    "expected-parent.hsaco": 76656,
+    "fixture": 1459528,
+    "q2-array-oracle.py": 2036,
+    "review-attention-mask-union-run.py": 8144,
+    "review-q2-code-reuse.py": 13858,
+    "review-q2-panel-native.py": 13287,
+    "review-q2-weight-panel.py": 11180
+  },
+  "whole_seconds": 2400
+}

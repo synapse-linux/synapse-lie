@@ -2379,3 +2379,13 @@ and3wrongbuild refusals pass with GPUmasked. Planned729full output pairs,
 4560FP64,changed input/routes/weight graph refreshes and balanced48bank graph
 timings remain unexecuted. This closes qualifier preparation only,not P03,
 scalar GPU parity,normal-default admission or removal of resident duplication.
+
+R563 [actual scalar qualification](validation/qwen-q2-panel-native-component-2026-10-29.json)
+now passes729full bit-identical pairs/4560FP64,three changed graph refreshes,
+99nodes/1374arguments and allthree loaded images;30hashes/exact CPUreplay/
+external closure pass. Resident native44.245852us versus panel47.004061us,
+candidate+6.233826%latency,all12measured pairs slower. Retain compatibility,
+keep native default and normal uploader. Static extra instructions and changed
+address delivery remain hypotheses,not measured causal counters. No new model
+run,precision change,memory saving or MTPresumption. Resolve this transport
+penalty before single-layout admission;the short-prefill gain remains retained.
