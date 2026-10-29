@@ -541,13 +541,38 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 wrapper remains exact. Initial audit1retained,three accepted
                 compilations reused. Selected R509unchanged;GPUgate pending.
                 [Normal preparation](validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json).
-          - [ ] Deliver the R580accepted buffer32 through automatic normal
+                - [x] R586focused normal-delivery method:208CPU rejecting
+                  controls,19fresh-state refusals,complete archive/full-vector
+                  oracle pass. R585withdrawn beforestage for a reviewer deadline
+                  mismatch;R586enforces300s,retains original retirement and all
+                  failures. SavedR509versus automaticR584,private overrideOFF
+                  in both,two8Kprofiles,two warmups,four PP2048/TG128ABBAwalks.
+                  Fresh R580closure/live gates pass;actual R586admitted at
+                  23:30:06.193641UTC,supervisor162065/start71776704. Normal
+                  selection/outputs/timing/retirement acceptance remains open.
+                  [Frozen method](validation/qwen-ssm-q8-buffer-normal8k-method-2026-10-30.json).
+                  - [x] R586actual normal delivery:all8commands/review0,
+                    26physical-prefix/full-output frontiers,24complete128-ID
+                    vectors,144selected projection+144boundary calls/profile,
+                    whole loaded images and unchanged other geometry pass.
+                    148hashes/exact CPUreplay/two external scans verify.
+                    First collector1used withdrawnR585path;original failure
+                    retained,a scope-path-only read-only correction passes.
+                    Normal8KPPguard+0.016082%has opposing pairs;2K/6Kboth-pair
+                    negatives stay visible,no new8Kspeedup/all-cell claim.
+                    Accepted R580full256Ksmall positive and exact body/normal
+                    delivery admit automaticR584. Native AR/fallbacks stay;
+                    no newHTTP/MTP/task-quality/DRAM claim.
+                    [Normal selection decision](validation/qwen-ssm-q8-buffer-normal-delivery-2026-10-30.json).
+          - [x] Deliver the R580accepted buffer32 through automatic normal
             shared C17 bench/server/captured prefill selection,retaining
             native AR/shape/alignment fallbacks. R579/R580close private
             integration and complete model measurement;normal product
-            build/body/ABI/fallback proof closes in R584;focused actual
-            normal-caller qualification remains. Reuse the full256Kevidence;no unchanged
-            complete ABBA retry or fitted context gate is required.
+            build/body/ABI/fallback proof closes in R584and focused actual
+            normal-caller qualification closes in R586. Normal delivery is
+            measured through8K;reuse accepted full256Ksame-body evidence,
+            not a new normal256Krun. No unchanged full-curve retry or fitted
+            context gate is required. Broader P01/targets remain open.
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;
     do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.

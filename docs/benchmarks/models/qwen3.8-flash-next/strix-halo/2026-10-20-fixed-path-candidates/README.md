@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Automatic normal SSM delivery R586](SSM-Q8-BUFFER-NORMAL-DELIVERY-R586.md)
+selects the normal R584bench/server/captured products after actual automatic
+caller/images/full-output qualification,148hashes,exact CPUreplay and two
+external scans. R580full256Ksmall PPbenefit+0.132272%is retained. Normal8Kguard
+is+0.016082%with opposing pairs and explicit2K/6Klosses;not a new8Kspeedup or
+all-context noninferiority proof. Native AR/fallbacks stay,MTPpaused. All
+[four contexts and24samples](SSM-Q8-BUFFER-NORMAL8K-R586.md)remain. Normal
+delivery is measured through8K;R580same-body256Kevidence is separate. Earlier
+entries below describe their recorded checkpoints and do not override this
+selected artifact. IQ2R583raw/full mixed GPUqualification is next.
+
 [Normal SSM buffer preparation R584](SSM-Q8-BUFFER-NORMAL-PREPARATION-R584.md)
 builds automatic prefill selection without an environment override.33CPU/
 sanitizer tests,actual CMake owner binding,and exact accepted numerical bodies/

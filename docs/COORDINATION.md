@@ -15426,3 +15426,33 @@ waiter,reservation,cleanup or futuregrant. This records point-in-time closure,
 not admission for a later scope. Shared-model PP+0.132272%,both pairs positive;
 retain small prefill benefit for normal delivery,which remains pending.
 [Complete result](development/validation/qwen-ssm-q8-buffer-model256k-2026-10-29.json).
+
+## 2026-10-30 — R586 focused automatic normal SSM delivery
+
+R585plan0eb0adfe is withdrawn before admission/stage;its exact frozen files stay.
+R586plan a55dae6d02d11a410d7d36ec7f125a9b576b5f6b4dfc66aef5ad3ffa30aea31e
+enforces the declared300sreview bound. CPUmethod208refusals/19fresh-state
+checks pass;prior failures/interruption retained. Fresh R580strong8eb5a1fa/
+release07e253d6,148hashes/exact replay and boot/registry/KFD/modelstat/storage/
+resources pass before freeze and again before stage. SavedR509versus automatic
+normalR584;two8Kdiagnostic profiles,two warmups,four canonical PP2048/TG128
+C1AR/noMTP2K..8Kwalks. Profiles180s,walk/review300s,whole2400s,CPU100C.
+Admitted2026-10-29T23:30:06.193641UTC,supervisor162065/start71776704;both
+GPU-masked preflights0. Standing FD/peerwaiver:leases=[],no lock or port claim.
+One own runner through collection/hash/review/strong/release/two external
+scans/exact CPUreplay;no second window,remote build/install/tuning/payload
+hash/cleanup/model mutation or futuregrant. NormalR509selected until acceptance.
+
+## 2026-10-30 — R586 strong closure and normal delivery complete
+
+Same admitted runner completes all8commands/frozen review/driver0;released
+2026-10-29T23:34:33.074591UTC. Strong02f53712100d3a01b04541e0eb9462211d90076d4a0ed1144739f9f52a4e4ebd;
+release36a6b87c845dd77b6b06782ac4b6b4fa8e0c08c251ea0298b1392590caea1994.
+148collected hashes/exact CPUreplay verify. First collector1after archive transfer0
+looked for withdrawnR585receipt;frozen checker/error preserved. Separate read-only
+checker changes only scope path and passes two owned PID/start/group scans,KFD
+empty,boot/modelstat/registry receipt linkage. CPU/GPU86.875/76C,CPU100C.
+Leases=[]under existing waiver;no waived-lock or port claim. NormalR584selected
+with all signed2K..8Kguards retained;no new full256Knormal/HTTP/task-quality/MTP
+claim. No owned job/FD/lease/waiter/reservation/futuregrant. IQ2qualification
+needs its own fresh frozen method/admission;none is claimed here.

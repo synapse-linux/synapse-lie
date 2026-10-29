@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "state": "NORMAL_PREFILL_DELIVERED",
+  "normal_selected_artifact_changed": true,
+  "selected_build": "build/q2-ssm-q8-buffer-normal-r584",
+  "normal_preparation_receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json",
+  "normal_preparation_receipt_sha256": "82d4d7026edc44f909154ca5fbbbc464dc57541698aadce08c36165a12d1e3b1",
+  "normal_delivery_receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal8k-2026-10-30.json",
+  "normal_delivery_receipt_sha256": "f83b06ffea064178a62e7a4d91b3357ef834dd8ce9f89d89b0114de1ff08aa38",
+  "normal_delivery_plan_sha256": "a55dae6d02d11a410d7d36ec7f125a9b576b5f6b4dfc66aef5ad3ffa30aea31e",
+  "accepted_full256K_comparison": "R580: exact accepted numerical body;private diagnostic integration",
+  "full256K_decision_sha256": "cd39ebc1d16850615b20db4b6f164193a39ea7169672291472e57bd828d602ae",
+  "full256K_PP_delta_percent": 0.13227235495631984,
+  "full256K_aggregate_pairs": [
+    {
+      "pair": "a",
+      "PP_delta_percent": 0.14624866820531768,
+      "AR_delta_percent": 0.1877848279450367
+    },
+    {
+      "pair": "b",
+      "PP_delta_percent": 0.1182984919464447,
+      "AR_delta_percent": -0.1158025626069703
+    }
+  ],
+  "normal8K_guard": {
+    "PP": {
+      "control_tps": 1604.9825845797573,
+      "candidate_tps": 1605.2406984401455,
+      "delta_percent": 0.016082034962128233,
+      "paired_delta_percent": [
+        -0.12404784092062693,
+        0.15627712616106404
+      ],
+      "equal_token_observations": 8,
+      "tokens_per_observation": 2048
+    },
+    "AR": {
+      "control_tps": 27.75685087789009,
+      "candidate_tps": 27.768638670142312,
+      "delta_percent": 0.04246804619183475,
+      "paired_delta_percent": [
+        0.17096677709640407,
+        -0.08577334440896811
+      ],
+      "equal_token_observations": 8,
+      "tokens_per_observation": 128
+    }
+  },
+  "normal8K_both_negative_PP_cells": [
+    {
+      "context": 2048,
+      "OFF_PP_tps": 1699.7250130844486,
+      "OFF_PP_min": 1698.6188638669787,
+      "OFF_PP_max": 1700.832603900654,
+      "OFF_AR_tps": 27.751091122875106,
+      "OFF_AR_min": 27.74724911382337,
+      "OFF_AR_max": 27.75493419603793,
+      "ON_PP_tps": 1698.3837221427445,
+      "ON_PP_min": 1696.5247231151536,
+      "ON_PP_max": 1700.2467997061028,
+      "ON_AR_tps": 27.749555125256645,
+      "ON_AR_min": 27.71136392797014,
+      "ON_AR_max": 27.78785173637223,
+      "PP_delta_percent": -0.07891223176565987,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": -0.005534908921811521,
+      "AR_positive_pairs": 1,
+      "pairs": 2,
+      "control_selected_R509": true,
+      "candidate_automatic_R584": true
+    },
+    {
+      "context": 6144,
+      "OFF_PP_tps": 1570.265263147422,
+      "OFF_PP_min": 1569.0236739233426,
+      "OFF_PP_max": 1571.5088188996513,
+      "OFF_AR_tps": 27.769199406248045,
+      "OFF_AR_min": 27.76844232636408,
+      "OFF_AR_max": 27.769956527415246,
+      "ON_PP_tps": 1568.2641004283128,
+      "ON_PP_min": 1568.1126137623398,
+      "ON_PP_max": 1568.4156163656874,
+      "ON_AR_tps": 27.783764069513623,
+      "ON_AR_min": 27.760516357385118,
+      "ON_AR_max": 27.807050751313305,
+      "PP_delta_percent": -0.12744106146105327,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": 0.05244898512377638,
+      "AR_positive_pairs": 1,
+      "pairs": 2,
+      "control_selected_R509": true,
+      "candidate_automatic_R584": true
+    }
+  ],
+  "normal8K_speedup_established": false,
+  "decision_basis": [
+    "R578complete operator improves0.689177%with original values and full arrays.",
+    "R580complete original-model256Kcomparison improves0.132272%with both full-curve pairs positive;every signed cell retained.",
+    "R584normal products preserve every accepted numerical instruction/metadata and35other complete images;only shared normal host choice changes.",
+    "R586actual automatic selection works with overrideOFF;all full native outputs/images/geometry/closure/replay verify.",
+    "Normal8Kguard aggregate+0.016082%has opposing pairs;2K/6Kboth-pair negatives remain visible. It is delivery evidence,not a second independently established speedup."
+  ],
+  "minimum_gain_cutoff": null,
+  "post_hoc_context_fit": false,
+  "unchanged_full_curve_retry_required": false,
+  "all_context_PP_noninferiority_proven": false,
+  "all_context_AR_noninferiority_proven": false,
+  "ordinary_AR_dispatch_unchanged": true,
+  "causal_AR_gain_established": false,
+  "actual_normal_GPU_delivery_measured_through": 8192,
+  "accepted_same_body_model_envelope_through": 262144,
+  "supported_regime": "optimized gfx1151;existing C17exact2048-row/M16384/K2560/channels10240/taps4/tile32/alignment gate",
+  "original_native_AR_tail_unsupported_fallbacks_preserved": true,
+  "task_quality_assessed": false,
+  "HTTP_qualification_new": false,
+  "MTP_optimization_paused": true,
+  "original_formats_and_arithmetic_preserved": true,
+  "new_precision_narrowing": false,
+  "strong_sha256": "02f53712100d3a01b04541e0eb9462211d90076d4a0ed1144739f9f52a4e4ebd",
+  "release_sha256": "36a6b87c845dd77b6b06782ac4b6b4fa8e0c08c251ea0298b1392590caea1994",
+  "initial_collector_exit1_retained": true,
+  "external_scope_path_only_corrected": true,
+  "independent_frozen_review_unchanged": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "broader_targets_open": true,
+  "next": "R583original-IQ2 raw-byte/alignment and complete same-feature mixed-route GPUqualification;no new model timing before numeric/graph/image gate."
+}

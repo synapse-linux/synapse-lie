@@ -34855,3 +34855,62 @@ loaded image,output/frontier and canonical8Kdelivery qualification closes.
 Reuse R580full256Kevidence;do not rerun that unchanged whole curve. IQ2R583GPU
 qualification and broader priorities remain,MTPpaused,no futuregrant.
 [Normal product preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-NORMAL-PREPARATION-R584.md).
+
+## 2026-10-30 — R586 focused automatic normal SSM delivery admitted
+
+R585frozen method is preserved but withdrawn before admission/stage:the inherited
+reviewer used600s despite its declared300s. R586changes only that bound and
+scope identity;original stage/retirement and complete walk oracle remain.
+The initial overly strict main-AST test1,premature dependent check1 and later
+interrupted fixture(no exit status,no PASS)remain. Completed GPU-masked method
+and fresh-state tests exit0:208refusals,19altered live states,complete archive,
+all26synthetic frontiers/24full vectors and actual child exit7checked. CPU64.75C.
+
+Frozen plan a55dae6d02d11a410d7d36ec7f125a9b576b5f6b4dfc66aef5ad3ffa30aea31e:
+saved R509versus normal automaticR584,SSMprivate overrideOFF in both;C1AR/noMTP,
+PP2048/chunk2048/TG128,2/4/6/8K,capacity262273,RAM0/liveOFF/SSD0. Two separate
+8K/TG1profiles,two process warmups and four unprofiled ABBAwalks. Reuse accepted
+R580full256Kevidence;no repeated unchanged curve or new precision choice.
+
+Fresh R580retirement/148hashes/exact replay and remote live gates pass. Actual
+admission2026-10-29T23:30:06.193641UTC,supervisor162065/start71776704,both masked
+preflights0. One bounded runner only:profiles180s,walks/review300s,whole2400s,
+CPU100C. Standing FD/peerwaivers,leases=[],no port/lock claim;strong/release,
+two external scans and exact CPUreplay remain required. Selected normalR509
+unchanged pending actual automatic caller/images/outputs/timing acceptance.
+[Method and immutable pins](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-NORMAL8K-R586-METHOD.md).
+
+## 2026-10-30 — R586 automatic normal SSM delivery selected
+
+All8commands/frozen review/driver exit0;release23:34:33.074591UTC. All26original
+physical-prefix/full-output frontiers,24complete128-ID warm/measured vectors,
+actual144selected SSMprojections+144unchanged convolution boundaries/profile,
+whole loaded images and other reached phase/count/geometry verify. Independent
+CPUreplay exactly reproduces the frozen review;148collected hashes and two
+external owned PID/start/group scans,KFD/modelstat/boot/registry linkage pass.
+CPU/GPUpeak86.875/76C within CPU100C. No owned job/lease/waiter/futuregrant.
+
+The first collection exits1after successful archive transfer0:its frozen external
+checker still names withdrawnR585. No GPUrun or frozen assertion is changed.
+A separately retained read-only checker changes only the scope path;all external
+conditions pass. Initial error/source/logs and actual exits remain. The first
+local record writer's asserted207 count also remains;actual complete list is208.
+
+Normal R509versus automaticR584,canonical C1AR/noMTP PP2048/chunk2048/TG128:
+equal-token PP1604.982585to1605.240698(+0.016082%),pairs-0.124048/+0.156277%.
+2K1699.725to1698.384(-0.078912%)and6K1570.265to1568.264(-0.127441%)have both
+pairs negative;4K/8Kmeans improve+0.083295/+0.181022%. All24samples remain.
+AR27.756851to27.768639(+0.042468%)is unchanged-dispatch guard,not a causal gain.
+This does not establish a new8Kspeedup or all-context noninferiority.
+
+Retain accepted R580complete256K+0.132272%(both aggregate pairs positive)and
+R578complete-operator benefit;R584preserves the exact numerical instructions/
+metadata and35other images. R586closes actual normal caller/default/image/output
+qualification with private overrideOFF in both arms. Select normalR584bench/
+server/captured;keep R509as historical control. Native AR/tails/unsupported
+fallbacks remain,no new precision choice,user option,HTTP/task-quality run or
+MTPresumption. NormalR584is measured through8K;R580is separate same-body256K
+evidence. Next R583original-IQ2 raw/alignment/full mixed numerical GPUgate.
+Strong02f53712100d3a01b04541e0eb9462211d90076d4a0ed1144739f9f52a4e4ebd;
+release36a6b87c845dd77b6b06782ac4b6b4fa8e0c08c251ea0298b1392590caea1994.
+[All timings and delivery decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-NORMAL-DELIVERY-R586.md).

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "normal_product_prepared": true,
+  "shared_frontends": true,
+  "accepted_numerical_functions_and_metadata_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "original_C17_owner_archives_reused_exact": true,
+  "normal_has_no_private_environment_override": true,
+  "actual_host_call_chain_verified": true,
+  "control_is_saved_selected_R509": true,
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "82d4d7026edc44f909154ca5fbbbc464dc57541698aadce08c36165a12d1e3b1",
+  "control_binary_sha256": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f",
+  "candidate_binary_sha256": "fc39545f2b31ed47a769fb1b92b1acbf861a07707a09a65963188587c937e94f",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "expected_image": {
+    "parent": {
+      "sha256": "0ffe19ab8fb119d5123d3f77f0fd59e84ff98ad72df11dc53fddeb6f0f282766",
+      "bytes": 1813840
+    },
+    "candidate": {
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "bytes": 1953848
+    }
+  },
+  "native_ssm_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_ssm_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8AddressKernel<2, 256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "boundary_ssm_kernel": "lie::qwen_hip::f16_projection::(anonymous namespace)::SsmConvBoundaryKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int)"
+}

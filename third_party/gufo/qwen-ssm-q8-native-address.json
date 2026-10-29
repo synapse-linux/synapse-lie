@@ -31,5 +31,19 @@
     "selected_normal_artifact_changed": false,
     "actual_normal_GPU_caller_pending": true,
     "algorithm_and_original_formats_unchanged": true
+  },
+  "normal_delivery_qualification": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-delivery-2026-10-30.json",
+    "sha256": "722b4cf8a9792bece563c14e87e671ae56f6524d4d15debf7f00ad4d28b797d0",
+    "GPU_used": true,
+    "normal_selected_artifact_changed": true,
+    "automatic_normal_prefill_enabled": true,
+    "actual_normal_GPU_caller_pending": false,
+    "normal_delivery_measured_through": 8192,
+    "accepted_same_body_model_envelope_through": 262144,
+    "algorithm_and_original_formats_unchanged": true,
+    "native_AR_and_unsupported_fallbacks_preserved": true,
+    "current_selected_build": "build/q2-ssm-q8-buffer-normal-r584",
+    "historical_preparation_fields_above_retained": true
   }
 }
