@@ -2287,6 +2287,24 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       PP2048/TG128/AR gates. R509 unchanged,MTPpaused,broader P05 remains open.
       [Complete result](validation/qwen-hc-register-chain-component-2026-10-28.json).
     [Preparation](validation/qwen-hc-register-epilogue-preparation-2026-10-28.json).
+  - [ ] P05 balanced expert-value preparation,R566:current normal HC producer
+    has two waves with512values and six with256 before its first barrier.
+    - [x] Rehash complete selected R559phase/source costs:HC20.476%of full
+      prefill;reached issue-fence producer9297.521ms/5888calls,4.852%of total.
+      This is existing F16expert activation/F32shared/residual work,not another
+      Q2weight decoder. Actual tensor read/write footprints remain unchanged.
+    - [x] Private eight-plus-two ownership covers all2560values once,320per
+      wave;expert/shared FMA order per value and all later residual/norm/half/
+      next-injection source remain. Eight normal/sanitizer CTests,four reader
+      CTests,4wrong maps and actual borrowed16argument/graph controls pass.
+      All12oldfunctions/fullmetadata and selectedR509producer are exact;
+      VGPR91/LDS20992/scratch0/fourbarriers unchanged. Complete96pair/737856FP64/
+      changed-graph qualifier and exact-image object archive built,GPUpending.
+      Historical host-CMake test-only append reconciled;first audit1retained.
+      [Preparation](validation/qwen-hc-moe-balanced-preparation-2026-10-29.json).
+    - [ ] Qualify complete GPU arrays/FP64/changed graphs/loaded image and
+      balanced whole-operator timing,then shared model admission only if
+      useful. No numerical/speed/default claim follows CPU/static preparation.
   - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
     instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave

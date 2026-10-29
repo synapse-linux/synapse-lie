@@ -1,0 +1,51 @@
+[
+  {
+    "label": "configure-fixture",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "tools/qualification/hc_moe_balanced_gpu",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/gpu",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_HC_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/candidate.o",
+      "-DLIE_HC_SHA256=fed1013ddeb672e7f0c1934d96057cc6a62733130239eb45dd7979ca3f2d0cd8"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-fixture",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/gpu",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "reader-CTest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/gpu",
+      "-V",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "masked-preflight",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/gpu/lie-hc-moe-balanced-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

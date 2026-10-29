@@ -34146,3 +34146,38 @@ KFDempty,boot/modelstat/registry links pass. CPU/GPUpeak75.25/50C,CPUlimit100C.
 Leases=[]under waiver,no waived-lock or port claim. No own job/waiter/
 reservation/futuregrant. Raw854031217Barchive stays remotely hash-bound and
 fully CPUreplayed;29nonraw original artifacts are archived locally.
+
+
+## 2026-10-29 — P05 balanced HC expert preparation, R566
+
+Return from the resolved P03scalar address instance to current dominant-family
+work. R559trace/review/attribution hashes reverify;complete phase sums and zero
+unclassified coverage close. HCaccounts20.476%of full256Kprefill and24.938%at
+first2K. Selected HcMoeHalfIssueFenceKernel contributes9297.521ms/5888calls,
+4.852%of full kernel time. It consumes existing F16expert activations plus F32
+shared/routing/residual data;the original quantized expert weights are not read
+by this producer. This is diagnostic source attribution,not new model PP/TG.
+
+Original first-stage ownership assigns512values to each of two waves and256
+to each of six waves before the first CTAbarrier. One new private ownership axis
+assigns eight main values plus two tail values per thread:320per wave,exactly
+one owner for all2560values. Original ordered expert/shared FMAs,all residual/
+norm/half/next-injection math,alias rules and four barriers remain. No precision
+change,requantization or additional tensor traffic is introduced.
+
+Eight normal/ASan/UBSan/LSan CTests and four rejecting reader CTests pass. Maps,
+actual borrowed16argument entry and graph parameters are checked. Complete ISA
+binds all12previous functions/fullmetadata and the actual selectedR509producer
+exactly. Native/candidate packets2947/2952;both91VGPR/36SGPR/20992LDS,zero
+scratch/spills. Logical work balance and unchanged resources do not establish
+speedup. A historical sourcehash mismatch refuses initially;git-bound evidence
+reconciles exactly four appended CMake test lines from accepted0dda4dbc9,with
+all numerical/model source and machine bytes unchanged. That failure is kept.
+
+The full inherited96array/737856FP64/three changed-input graph/32argument
+qualifier links the complete exact new image. Frozen object/fixture/composed
+sources are archived and stream-verified. GPUoutputs/timing remain pending;
+no .157action/modelread/stage/admission or normalbuild change. Local preparation
+is GPUmasked,nice10,max2jobs,CPU85.750Cpeak under98C. R565remains latest actual
+strong/release;R509/R520/MTPpause unchanged,no futuregrant.
+[Receipt](development/validation/qwen-hc-moe-balanced-preparation-2026-10-29.json).

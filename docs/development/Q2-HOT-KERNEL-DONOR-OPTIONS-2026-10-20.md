@@ -2418,3 +2418,23 @@ consumer gain. No unchanged model retry;R559short-prefill positive and broader
 P03single-layout work remain. Revisit current dominant P01/P02/P05/P07 priced
 costs before further transport variants. R509/R520/MTPpause preserved.
 [Receipt](validation/qwen-q2-panel-row-component-2026-10-29.json).
+
+
+### P05 within-CTA expert-value balance — R566
+
+Current R559source-bound full-phase HCshare20.476%;the selected issue-fence MoE
+producer is4.852%of all prefill kernel time. Its first preparation assigns512
+values to waves0/1 and256to the other six. The new private hypothesis balances
+this to320per wave by retaining eight main values and two final-row values per
+thread. Original expert/shared FMA order per value and all later norm/half/
+injection/barrier math stay. Logical tensor footprints stay unchanged;this is
+not a compression or Q2decoder proposal. Eight normal/sanitizer plus four reader
+CTests pass,all12oldfunctions and the selectedR509body/fullmetadata are exact,
+VGPR91/LDS20992/scratch0/fourbarriers unchanged. Complete GPU numerical/graph/
+image and whole-operator timing remain pending;no gain/default/occupancy claim.
+[Receipt](validation/qwen-hc-moe-balanced-preparation-2026-10-29.json).
+
+The balance has a charged cost:per expert/token,source typed loads change from
+320x16B to256x16B+256x4B;shared reads and MoE stores from640x16B to512x16B+
+256x8B. Bytes are identical,but narrower request counts increase. These are
+source budgets,not issued instructions/DRAMtransactions or a predicted gain.

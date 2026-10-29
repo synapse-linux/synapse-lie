@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R565 row-coordinate Q2panel full GPU gate:729exactpairs/4560FP64/3changedgraphs/3images/30hashes/exact CPUreplay/external closure pass. Native44.225359 versus panel45.766708us,+3.485216%,0/12favorable;private only,R509/R520/MTPpause preserved.",
+  "latest_completed_block": "R566 P05 balanced HC expert producer built:8normal/sanitizer +4reader CTests,all2560owners exact,selectedR509body/all12parentfunctions exact,91VGPR/20992LDS/4barriers unchanged;complete96pair/FP64/graph qualifier ready,GPU pending.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-panel-row-20261029-r565",
@@ -19,7 +19,7 @@
     "status": "ROW_COORDINATE_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
   },
   "owned_gpu_work_remaining": false,
-  "next": "P03single-layout compatibility remains open after exact but slower row-coordinate instance. No unchanged model retry. Revisit current dominant P01/P02/P05/P07 priced stages and new memory-delivery hypotheses before another private variant;retain R559shortprefill positive and normalR509/R520.",
+  "next": "P05:freeze and run the complete R566 balanced HC GPU numerical/graph/image/FP64/timing gate against the selected issue-fence control. No model comparison before component evidence;normalR509/R520 and MTPpause stay.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -17715,5 +17715,12 @@
     "GPU_qualified": true,
     "normal_default_changed": false,
     "copied_weight_bytes_removed": 0
+  },
+  "r566": {
+    "status": "BALANCED_HC_PRODUCER_HOST_ISA_QUALIFIER_READY_GPU_PENDING",
+    "record": "docs/development/validation/qwen-hc-moe-balanced-preparation-2026-10-29.json",
+    "sha256": "f91b67f879d10f06af01c93b3fa10a34924eba185c85971de864647daac20f5a",
+    "GPU_used": false,
+    "normal_default_changed": false
   }
 }

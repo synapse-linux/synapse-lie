@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "actual_exit_code": 1,
+  "stage": "ISA-audit",
+  "GPU_used": false,
+  "error": "Historical R509 host-test CMake source hash no longer matches current file; numerical source hashes pass. Reconcile accepted policy-test additions before resuming audit.",
+  "expected_sha256": "41474ef5c8d15f7c8493c6044345fa8068bff8795ad863eee6fa75311d56f03d",
+  "actual_sha256": "40526fdbf13a5008de9319ab95be9ddb3978b6aca4e1d3a736b1b3ff52caedc4"
+}

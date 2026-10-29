@@ -15243,3 +15243,16 @@ at2026-10-29T09:56:14.220780UTC. Two external ownedPID/start/group scans and
 KFDempty,boot/modelstat/registry links pass;CPU/GPUpeak75.25/50C. Leases=[]under
 waiver,no waived-lock or port claim. No own job/waiter/reservation/futuregrant.
 Any later scope needs fresh exact plan and live checks;no unchanged modelretry.
+
+
+## R566 balanced HC preparation is local only — 2026-10-29
+
+Eight normal/sanitizer and four reader CTests,all original source/function/ABI/
+image gates pass. Complete96pair/FP64/graph qualifier is built but unexecuted.
+GPUvisibilitymasked,nice10,max2jobs,CPU85.750Cpeak/98limit. No SSH,.157stage,
+model read,GPUjob,FD,lease,waiter,reservation/admission. Latest actual owned
+release remains R565strong14f07c89/release7abf873f;no fresh remote-idle claim.
+Any later exact component scope retains fresh boot/registry/KFD/modelstat/RAM/
+storage/CPUchecks,bounded owned retirement,strong/release,two external scans
+and full independent CPUreplay. Standing original-FD/peerwaiver:leases=[],
+no waived-lock or port-verification claim. No futuregrant;R509/R520/MTPpause stay.

@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "normal_default_changed": false,
+  "fixture": {
+    "path": "build/q2-hc-moe-balanced-r566/gpu/lie-hc-moe-balanced-qualify",
+    "sha256": "e4e5549ce459a9a71afea484808f0c2865290bf49065ac84628b68832009c581"
+  },
+  "object": {
+    "path": "build/q2-hc-moe-balanced-r566/candidate.o",
+    "sha256": "fed1013ddeb672e7f0c1934d96057cc6a62733130239eb45dd7979ca3f2d0cd8"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r566-hc-moe-balanced-preparation/candidate-images2/co00.hsaco",
+    "sha256": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09"
+  },
+  "complete_linked_image_exact": true,
+  "numerical_object_recompiled": false,
+  "host_CTests": 8,
+  "reader_CTests": 4,
+  "normal_ASan_UBSan_LSan": true,
+  "masked_preflight": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "hc-moe-balanced-prepare",
+    "gate_stride": 513,
+    "performance_assessed": false
+  },
+  "commands": [
+    {
+      "label": "configure-fixture",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "tools/qualification/hc_moe_balanced_gpu",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/gpu",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DLIE_HC_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/candidate.o",
+        "-DLIE_HC_SHA256=fed1013ddeb672e7f0c1934d96057cc6a62733130239eb45dd7979ca3f2d0cd8"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build-fixture",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/gpu",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "reader-CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/gpu",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "masked-preflight",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-balanced-r566/gpu/lie-hc-moe-balanced-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "symbols": {
+    "parent": "_ZN3lie8qwen_hip2hc25HcMoeHalfIssueFenceKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_",
+    "candidate": "_ZN3lie8qwen_hip2hc26HcMoeBalancedPrepareKernelEPfPK6__halfPKfS7_S7_jjS7_jS7_S2_jfPS3_S7_S2_"
+  },
+  "original_complete_array_FP64_and_timing_fixture_reused": true,
+  "actual_GPU_numerics_qualified": false,
+  "performance_measured": false,
+  "source_sha256": {
+    "tools/qualification/hc-moe-balanced-map.h": "cce3b094a86b5dca16551695bfd4e18c58431a78fa5e367d74f4483d8dcf442e",
+    "tools/qualification/hc-moe-balanced-prepare.inc": "0a5296f9f7a1e9e459671d84d853af598ddada335fa5594a55b5faef470541da",
+    "tools/qualification/hc-moe-balanced-probe.h": "9df9dabc4681cc06fa54eb66f853618c7024ad4b99364c5153c296cd724dddf8",
+    "tools/qualification/hc-moe-balanced-probe.hip": "0a130bb7840fc15d5ede6aadbdd020728d746e39b9acfb9f3ec0721dcc3a83d9",
+    "tools/qualification/prepare-hc-moe-balanced.py": "6279769a5f7cab73c7e92807f75f3d43aa65e72a8286ce5255230965d8906af1",
+    "tools/qualification/test-hc-moe-balanced-map.c": "8afe1d70e764533ff62d090b4a829779bb4e2ef2f13f07ad24e7b3071a548ee1",
+    "tools/qualification/hc_moe_balanced/CMakeLists.txt": "5a63b0c23bf028ead5159f13153ec4687e99094ee010c7a7d883e632053999bc",
+    "kernels/hip/qwen_flash/hc_moe_issue_fence.hpp": "ceb923dbe34fe04669be96f4f097a08e8f539209666cfd05acfd0686c369e4a5",
+    "tools/qualification/hc-moe-issue-fence-probe.h": "43a88d7f49d66f070a3fc7a971767635cf04b7fb0d288550a08072861ded5796",
+    "tools/qualification/hc-moe-issue-fence-probe.hip": "624f63fc63c029e37150b2f72e4044a33cc80c962aa0e1ff0906dc644bb8bb3a",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "7e59fc2d8eab8304065d799c368d14a3718f0e4e350a0ce73930f0a201cd88fa",
+    "tools/qualification/hc-moe-wave-scale-entry.inc": "ae7fb337732352140c6a7a20f25cf1a977d92ce440c6ed2fcf80abc83f410ce6",
+    "tools/qualification/hc-moe-balanced-gpu.cpp": "ceb83e6b774f9eff257b45057dbab9a4a5c0e8487a0ffcf031390e8fb21e9ef2",
+    "tools/qualification/review-hc-moe-balanced.py": "e15e0221861c1a741eda21e3ff4634cadfa019e9fc7bc6ec353f195a8eb99477",
+    "tools/qualification/test-hc-moe-balanced-review.py": "c21c708b50ab3ddc6f711319636da1f78880a02ab01eb4eee4972001d985f2e6",
+    "tools/qualification/hc_moe_balanced_gpu/CMakeLists.txt": "484173dfdc7af74c83ea65816220b2dcf1c8374a980eb9fe624bb4d8053ddaac",
+    "tools/qualification/hc-moe-register-even-gpu.cpp": "efe8d4eef4cc49dd139287ec9cc39059600d4d12ac785365978c440fa5c589ac",
+    "tools/qualification/hc-moe-next-gpu.cpp": "43331c8593a61a492f2bfe02a43fca68062231c3f84b47450c310f61daab8c3c",
+    "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "tools/qualification/review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/hc-moe-wave-scale-graph.inc": "625a85b51d6c8ae698c54db5cf44407c6ae6199c08d75de591a20869831c896f"
+  },
+  "future_grant": false
+}

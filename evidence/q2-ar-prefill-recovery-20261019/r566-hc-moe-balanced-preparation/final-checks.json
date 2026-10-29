@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "source_artifact_and_original_CTest_exits_verified": true,
+  "local_source_and_binary_hashes_verified": true,
+  "CPU_peak_c": 85.75,
+  "CPU_limit_c": 98,
+  "logical_typed_request_budget": {
+    "scope": "Logical typed source requests per HC token row,one expert;not issued instructions or physical transactions.",
+    "native_expert_loads": {
+      "vector16": 320,
+      "vector4": 0,
+      "bytes": 5120
+    },
+    "balanced_expert_loads": {
+      "vector16": 256,
+      "vector4": 256,
+      "bytes": 5120
+    },
+    "native_shared_F32_loads": {
+      "vector16": 640,
+      "vector8": 0,
+      "bytes": 10240
+    },
+    "balanced_shared_F32_loads": {
+      "vector16": 512,
+      "vector8": 256,
+      "bytes": 10240
+    },
+    "native_shared_MoE_stores": {
+      "vector16": 640,
+      "vector8": 0,
+      "bytes": 10240
+    },
+    "balanced_shared_MoE_stores": {
+      "vector16": 512,
+      "vector8": 256,
+      "bytes": 10240
+    },
+    "extra_narrow_requests_charged": true,
+    "expected_speedup": null
+  },
+  "validation_record_sha256": "f91b67f879d10f06af01c93b3fa10a34924eba185c85971de864647daac20f5a",
+  "GPU_numerics_and_performance_pending": true,
+  "normal_default_changed": false,
+  "future_grant": false
+}
