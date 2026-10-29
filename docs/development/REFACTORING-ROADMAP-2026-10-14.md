@@ -677,7 +677,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         preserved. Do not rerun the unchanged cohort or normal curve.
         [Result](validation/qwen-q2-compact-real-counts-component-2026-10-28.json).
     [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
-  - [ ] P03 global original-byte weight panels,R549–R551;component qualified,model gate open.
+  - [ ] P03 global original-byte weight panels,R549–R552;component and host owner qualified,model gate open.
     - [x] Record paid151.127138ms/48Q2-down calls and native M2560/K640stored768
       shape before source. Distinct global layout;R433 temporal/R524LDS/R446
       argument results stay scoped. Preserve every original byte,including
@@ -709,9 +709,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       versus2.938797/2.936655native(+122.250/+126.418%),0/12faster. All32warm/
       measured pairs retained,preparation/memory charged,no cold admission.
       [Result](validation/qwen-q2-weight-panel-component-2026-10-29.json).
-    - [ ] Bind the useful resident view to bounded shared C17 model/mirror
-      ownership,charge actual preparation/load and peak memory,keep exact native
-      fallback when unavailable/unqualified. Prove actual original-model caller/
+    - [x] R552 shared C17 mirror lifetime: bounded48-slot/byte owner over the
+      existing GPU resource roots,source ownership check,complete-before-publish,
+      immutable seal/generation,executor/graph tickets and close-only fault retry.
+      Seven focused CTests include normal/ASan/UBSan/LSan and unchanged GPU/Q8
+      owner regressions;C++20 header and shared source/receipt binding pass.
+      Synthetic48-slot memory accounting is not actual model fit or residency.
+      No numerical rebuild/default change or model call in this block.
+      [Host receipt](validation/qwen-q2-panel-owner-2026-10-29.json).
+    - [ ] Bind that owner to actual model load/executor/graph retirement,
+      charge actual preparation/load and peak memory,keep exact native fallback
+      when unavailable/unqualified. Prove actual original-model caller/
       launch and route envelope,canonical PP2048/TG128 through256K/AR guards
       before normal admission. No fitted context cutoff or model PP/TG claim;
       R509/R520 and MTPpause stay.

@@ -140,6 +140,25 @@ lie_status lie_gpu_resources_array(lie_gpu_resources *r,size_t count,size_t elem
     if(rc)refused(r);
     r->busy=false;return rc;
 }
+static resource_node *find_span(lie_gpu_resources *r,lie_gpu_resource_kind kind,
+    const void *address,size_t bytes) {
+    const uintptr_t start=(uintptr_t)address;
+    if(!start||!bytes||start>UINTPTR_MAX-bytes)return NULL;
+    for(resource_group *g=r->groups;g;g=g->next)for(resource_node *n=g->head;n;n=n->next)
+        if(n->kind==kind&&start>=(uintptr_t)n->address&&
+           start-(uintptr_t)n->address<=n->bytes&&
+           bytes<=n->bytes-(start-(uintptr_t)n->address))return n;
+    return NULL;
+}
+lie_status lie_gpu_resources_validate_span(lie_gpu_resources *r,
+    lie_gpu_resource_kind kind,const void *address,size_t bytes,lie_error *e) {
+    lie_status rc=enter(r,e);if(rc)return rc;
+    rc=active(r,e);
+    if(!rc&&((kind!=LIE_GPU_DEVICE&&kind!=LIE_GPU_PINNED)||
+       !find_span(r,kind,address,bytes)))
+        rc=fail(e,LIE_INVALID,"GPU span is outside owned storage");
+    r->busy=false;return rc;
+}
 static lie_status zero(lie_gpu_resources *r,void *address,size_t bytes,void *stream,bool asynchronous,lie_error *e) {
     lie_status rc=enter(r,e);if(rc)return rc;rc=active(r,e);if(rc)goto done;
     if(asynchronous&&stream!=r->info.stream){rc=fail(e,LIE_INVALID,"GPU zero queue binding differs");goto done;}

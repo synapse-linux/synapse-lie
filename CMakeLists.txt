@@ -1148,6 +1148,12 @@ if(BUILD_TESTING)
   add_executable(test-qwen-q8-planar-owner tests/test_qwen_q8_planar_owner.c)
   target_link_libraries(test-qwen-q8-planar-owner PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q8-planar-owner-contract COMMAND test-qwen-q8-planar-owner)
+  add_executable(test-qwen-q2-panel-owner tests/test_qwen_q2_panel_owner.c)
+  target_link_libraries(test-qwen-q2-panel-owner PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-q2-panel-owner-contract COMMAND test-qwen-q2-panel-owner)
+  add_test(NAME qwen-q2-panel-owner-build-contract COMMAND ${CMAKE_COMMAND}
+    -DLIE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q2_panel_owner_build_contract.cmake)
   add_executable(test-qwen-ssm-operand tests/test_qwen_ssm_operand.c)
   target_link_libraries(test-qwen-ssm-operand PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-ssm-operand-contract COMMAND test-qwen-ssm-operand)

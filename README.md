@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R552 shared C17 Q2 panel owner](docs/development/validation/qwen-q2-panel-owner-2026-10-29.json)
+adds bounded mirror storage,completion-before-publication and executor/graph
+lifetime tickets. Seven focused host/build-contract tests pass,including
+ASan/UBSan/LSan and existing resource-owner regressions. Actual model binding,
+memory fit and whole-model PP/TG remain open;R509/R520 and MTPpause stay.
+
 The [R551 complete Q2 panel comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-R551.md)
 passes49full output pairs/1568FP64,three whole pack pairs,actual graphs/images,
 32hashes and independent replay/closure. Resident consumer improves10.19–11.36%

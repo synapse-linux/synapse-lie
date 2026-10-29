@@ -2217,3 +2217,22 @@ no free preparation or cold-path admission. Normal model caller/mirror memory
 and lifetime remain open,not a fitted context cutoff. Next shared C17 bounded
 view and canonical whole-model PP2048/TG128/AR through256K. R509/R520/MTPpause
 stay;source address bins are not a proven hardware cause.
+
+### P03 bounded shared model-mirror owner — R552
+
+The [C17 lifetime receipt](validation/qwen-q2-panel-owner-2026-10-29.json)
+closes the host ownership prerequisite. A separately owned mirror resource root
+pins the original model root;48 fixed slots and an explicit byte budget bound
+preparation. Source spans must belong to that root. Publish only after pack
+and drain,seal before capture,and retain generation-bound tickets for the entire
+executor/graph lifetime. Failed preparation publishes nothing;failed drain/free
+retains the exact resources for close-only retry. Unprepared slots report an
+unsupported view for native fallback;backend failure is not hidden as fallback.
+
+Seven focused normal/sanitizer/build-contract checks pass,including the original
+GPU and planar-Q8 owner regressions. No model caller is bound yet,no numerical
+object rebuilt and no new GPU/model/performance evidence is inferred. The R551
+resident benefit remains retained. Next bind actual load/retirement and the
+qualified saved consumer,charge model memory/load,and qualify original-model
+PP2048/chunk2048/TG128 through256K with ordinary AR guards. R509/R520/MTPpause
+remain;this does not close the broader P03 family.

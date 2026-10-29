@@ -80,6 +80,11 @@ lie_status lie_gpu_resources_zero_async(lie_gpu_resources *, void *, size_t,
  * and address for retry; new allocations/zero are refused after backend faults. */
 lie_status lie_gpu_resources_release(lie_gpu_resources *, void *, bool drain, lie_error *);
 lie_status lie_gpu_resources_inspect(lie_gpu_resources *, lie_gpu_resource_info *, lie_error *);
+/* Device-free ownership check for a nonempty subspan of a registered device or
+ * pinned allocation. Does not establish accessibility, immutability or GPU
+ * completion. Refuses integer overflow and bytes beyond the registered extent. */
+lie_status lie_gpu_resources_validate_span(lie_gpu_resources *,
+    lie_gpu_resource_kind, const void *, size_t, lie_error *);
 /* Checked child-root retirement can call prepare_close before closing matrix/
  * scratch children. All graphs/readers must first retire. Closing refuses new
  * work, drains once, and retains every failed resource for retry. */

@@ -1,5 +1,15 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The private Q2 panel owner's introspection reports additional allocated bytes,
+budget,ready publications,pack/reuse counts,borrowers and preparation wall ns.
+Allocation accounting includes failed partial allocations and remaining storage
+after a partial close. Ready publications are historical once closing begins;
+they are not accessible views or a live-memory counter. Preparation includes
+allocation/enqueue/drain,including failed attempts;it is not GPU kernel time or
+PP/TG. A failed/nonmonotonic host clock invalidates preparation timing explicitly.
+These fields are not yet exported as HTTP/Prometheus metrics or measured on the
+original model. Existing public metric names and timing boundaries are unchanged.
+
 Actuator metric registration and projections are owned by
 `src/http/telemetry.c`. Its reactor-owned state holds metric handles,
 publication cursors and debug observation flags. `server.c` reports response,

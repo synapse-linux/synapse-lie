@@ -1,5 +1,23 @@
 # Experimental transitional execution ABI 6
 
+## Private Q2 panel lifetime contract — October29,2026
+
+`lie/qwen_q2_panel_owner.h` defines an additive,version1 C17 host contract.
+An empty matching-device/queue child resource root transfers only on successful
+open;the owner pins the original model root until all mirror cleanup succeeds.
+Original Q2_K2560x640/stored768/512expert descriptors retain330301440bytes per
+mirror;no numerical arguments,coefficient representation or decode order change.
+Preparation publishes a view only after successful pack and queue completion.
+Seal freezes pointers and generations. Owner/generation/ticket loans outlive
+every executor/graph use;close refuses them and retains failed cleanup for retry.
+The additive resource-span query validates registered device/pinned extents
+without reading their contents or establishing GPU accessibility/completion.
+
+The common C17 source is in both the product and transitional-provider source
+and fingerprint lists. Normal numerical selection and all public CLI/HTTP,
+session/KV/reactive ABIs remain unchanged. R552 qualifies host behavior only;
+actual model/root/caller binding and product performance remain open.
+
 ## Private shared indexer model comparison — October 28, 2026
 
 R517 adds a C17 reuse planner over the unchanged borrowed-span binding. It

@@ -1,3 +1,24 @@
+## 2026-10-29 — R552 bounded C17 Q2 panel lifetime
+
+Shared C17 model-mirror ownership now uses the existing GPU resource machinery:
+an explicit byte budget and48-slot bound,pinned source root,owned mirror child,
+owned source-span validation,pack/drain-before-publication and immutable seal.
+Generation/owner/ticket identity protects executor/graph loans;close refuses live
+borrowers. Failed pack/drain/free retains allocations and allows close-only retry,
+including partial release. Duplicate preparation reuses the ready view. Unsupported
+slots/phases/targets retain native eligibility;backend errors remain visible.
+
+Seven focused CTests pass:source/budget/lifetime/fault host fixture,shared-build
+contract and unchanged GPU/Q8 owner regressions,with ASan/UBSan/LSan. C++20 header
+compatibility passes. All original resource-function bodies and retained Q2
+numerical sources/objects stay exact;selected bench/server/captured hashes match.
+Local GPU masked,nice10/max2jobs,CPU limit98C. No remote/GPU/model work or new
+PP/TG claim;synthetic48-slot accounting is not model memory-fit evidence.
+
+Actual model load,executor/graph retirement binding and the original-model
+PP2048/TG128 through256K gate remain next. R551 remains the latest actual release;
+R509/R520 and MTPpause are preserved. [Receipt](development/validation/qwen-q2-panel-owner-2026-10-29.json).
+
 ## 2026-10-29 — R551 complete original-Q2 panel result and release
 
 Fixture/frozen review/driver/external/independent saved CPU replay all exit0.

@@ -1,0 +1,45 @@
+{
+  "schema": "synapse-lie.q2-panel-owner-source-proof.v1",
+  "prior_commit": "ee97a5420f5b4b1a12b2a8ff836ced7c3c82abff",
+  "all_original_GPU_resource_function_bodies_byte_exact": true,
+  "source_only_added_span_query": true,
+  "retained_numerical_source_sha256": {
+    "tools/qualification/q2-weight-panel-fixture.hpp": "ef049188ede104cc3f5d1468d59d60b135c36e85c6d7c5378a6eb69531dc1dce"
+  },
+  "numerical_objects_unchanged": {
+    "control": {
+      "path": "build/q2-weight-panel-r549/control.o",
+      "sha256": "e3705d8e21be1ac84de64a192e7e3c622e528096ba8bbad26d25011510d844e1"
+    },
+    "candidate": {
+      "path": "build/q2-weight-panel-r549/candidate.o",
+      "sha256": "675f226d0a5e1ef1218947ea635fc083f6e45d6df741fe2f3378006bc80ba836"
+    }
+  },
+  "selected_products_unchanged": {
+    "bench": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench",
+      "sha256": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd"
+    },
+    "server": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server",
+      "sha256": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0"
+    },
+    "captured": {
+      "path": "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured",
+      "sha256": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+    }
+  },
+  "C17_owner_compiled": true,
+  "CPP20_header_compiled": true,
+  "no_GPU_or_model_work": true,
+  "retained_R549_source_sha256": {
+    "kernels/hip/qwen_flash/routed.hpp": "bea51b4f9c2b70c0288886b9b1cef5be6b306d6c702149fbd96cf27e890f1e54",
+    "tools/qualification/q2-weight-panel-map.h": "cad262e2d6ee87fb2ec5ec25727d2c0d91e8277d4b95d35f4ebbfa242489f6cd",
+    "tools/qualification/q2-weight-panel-probe.h": "fa15f3dcddbb7bb2c000e2ecd6460c45b7ee4c6a1a3e8bdb2b03e04ff742d40b",
+    "tools/qualification/q2-weight-panel-probe.hip": "05d72e09906d9fd38e6bc5ad801797d37b303495e2f7a9afb247424c32287a39",
+    "tools/qualification/test-q2-weight-panel.c": "4230ef4d985f61b44cd8238de44b7b309f9db6f51a9b4c2d0075a7ea97eb6e7b",
+    "tools/qualification/test-q2-weight-panel-binding.cpp": "7e23c2e0baa8ac009a041864101f7becc894e49e948f037f5601c99722e6dcd8",
+    "tools/qualification/q2_weight_panel/CMakeLists.txt": "dadd3995986490d721f26f69a3a76442f305666e809a9ceb948e53d1dc9df145"
+  }
+}

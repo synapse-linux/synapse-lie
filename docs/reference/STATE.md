@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state, RAM cache and optional SSD
 
+## Immutable Q2 weight panels
+
+The private C17 Q2 panel owner is model weight state,not a KV/RAM/SSD prefix
+cache. It changes no session snapshot bytes or cache identity. The source root
+owns the immutable original weights;the panel child owns additional GPU storage.
+The caller supplies a nonzero model generation,and source/owner/generation
+identities cannot be rebound after sealing. Original weight immutability remains
+a model contract;holding an allocation does not detect arbitrary external writes.
+
+An executor/graph keeps its borrow ticket until all consumers on every queue
+retire and every captured graph is destroyed. Dropping after enqueue alone is
+invalid. Close drains the mirror queue and releases its resources before unpinning
+the source root;the parent must close afterward. Faults retain the exact owner
+and allocations for close-only retry. R552 host fixtures cover this contract;
+real model lifecycle and real-device failure qualification are still pending.
+
 ## Adjacent HC normalized-view scratch
 
 `lie/qwen_hc_q8_norm_view.h` owns the internal C17 borrowed-span contract and
