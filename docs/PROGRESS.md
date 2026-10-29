@@ -34523,3 +34523,25 @@ pass. Leases=[]under waiver,no waived-lock/port claim. No ownGPUjob/waiter/
 reservation/futuregrant remains;normalR509/R520/MTPpause stay. Existing P01
 continues with current Q8SSM153.688ms operand/source intake before another shader.
 [All timings/limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-TILE32-R573-COMPONENT.md).
+
+## 2026-10-29 — R574 SSM compiler-fence hypothesis checked before GPU work
+
+Implement matched native-tile fenced/unfenced private instances over the same
+Q8/F16 body,K16order,two CTA barriers and convolution. Local GPU-masked build,
+normal/ASan/UBSan/LSan actual-entry CTests pass;per execution16shapes/304refusals/
+32sticky errors.16legacy preprocess modes and7invalid combinations pass;
+all24native device bodies/fullmetadata and12host entries are exact to R568.
+Both private variants and native stay220VGPR/49152LDS/0scratch/3877packets.
+
+Full instruction comparison,not byte hashes alone,shows only one scalar loop
+increment moving across15instructions. All global/LDS loads retain relative
+order;the intended prefetch reorder is not realized. Native/private ABI differs
+at one argument-load offset160/64byte frame;do not attribute this to the fence.
+No actual GPU numerics/performance claim or new GPU scope;the unmeasured scalar
+variant is retained privately,not rejected as slow. CPUpeak91.750Cunder98limit,
+GPUmasked,nice10,max2jobs. A13-to15instruction report transcription is corrected
+from the same saved ISA;first writer/result retained,no compilation/test rerun.
+R573 remains latest actual release;R509/R520/MTPpause unchanged. Next existing
+P01intake is bounded original-Q8 weight addressing and actual compiler support,
+preserving code/scale bits and true2byte alignment before any new GPU scope.
+[Static result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PREFETCH-FENCE-R574.md).

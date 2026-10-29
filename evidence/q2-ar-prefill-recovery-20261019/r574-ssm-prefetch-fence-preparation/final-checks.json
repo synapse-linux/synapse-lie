@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "receipt_sha256": "208e27b7ef74f8d4b61df2f1eacf003b08a5e5f494ad8be92ea15cce055f8074",
+  "all_sources_rehashed": true,
+  "actual_instruction_order_checked": true,
+  "unmeasured_scalar_variant_retained": true,
+  "new_GPU_work": false,
+  "normal_default_changed": false
+}

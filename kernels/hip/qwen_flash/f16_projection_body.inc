@@ -538,7 +538,29 @@
     // Keeps the next stage's loads ahead of the matrix work: scheduled
     // freely, the compiler sinks them below it and the commit waits on
     // the full memory latency.
+#if defined(LIE_QWEN_SSM_PREFETCH_FENCE_QUALIFIER) && LIE_QWEN_SSM_PREFETCH_FENCE_QUALIFIER
+    // Private matched compiler-scheduling experiment only. The two CTA
+    // barriers, loads/stores, arithmetic and their memory lifetime stay.
+#if !defined(LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER
+#error "SSM prefetch fence comparison requires the private qualifier"
+#endif
+#if (defined(LIE_QWEN_SSM_B_PINGPONG) && LIE_QWEN_SSM_B_PINGPONG) || \
+    (defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B) || \
+    (defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE) || \
+    (defined(LIE_QWEN_SSM_A_ROW_SERIAL) && LIE_QWEN_SSM_A_ROW_SERIAL) || \
+    (defined(LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) && LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) || \
+    defined(LIE_QWEN_SSM_STAGE_MARK)
+#error "SSM prefetch fence comparison preserves native stage/fragment ownership"
+#endif
+    static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+      kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+      !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue &&
+      !kCompactA && !kRegisterA && !kRegisterB && !kFullTokenTile &&
+      !kQualifiedSsmSmallTile && !kWave16 && LIE_QWEN_SSM_PLANAR==0);
+    if constexpr (!RelaxPrefetchFence) __builtin_amdgcn_sched_barrier(0);
+#else
     __builtin_amdgcn_sched_barrier(0);
+#endif
 #pragma unroll
     for (int kb = 0; kb < BK; ++kb) {
 #if defined(LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) && LIE_QWEN_SSM_K16_FRAGMENT_SERIAL

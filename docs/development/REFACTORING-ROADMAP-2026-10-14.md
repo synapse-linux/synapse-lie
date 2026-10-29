@@ -448,6 +448,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         regresses44.858290%,0/6favorable;AB/BA+44.086/+45.635%. Keep private OFF,
         R509unchanged,MTPpaused;no model run or unchanged retry for this negative.
         [All samples/result](validation/qwen-ssm-b-pingpong-component-2026-10-28.json).
+  - [x] R574native-tile prefetch-fence source/host/ISA intake:matched private
+    fenced/unfenced instances preserve originalQ8/F16/K16/CTA/convolution.
+    24selected native functions/fullmetadata/12host entries exact;16legacy
+    preprocess modes,7compile refusals and2normal/sanitizer entry CTests pass.
+    All3instances remain220VGPR/48KiBLDS/0scratch/3877packets. Complete order
+    audit finds only one scalar loop increment moving across15instructions;
+    all operand loads keep relative order. The intended prefetch reorder is
+    not realized;no GPUwindow or performance verdict/admission follows.
+    Retain the unmeasured scalar variant and actual ABI distinction160/64bytes.
+    [Static result](validation/qwen-ssm-prefetch-fence-preparation-2026-10-29.json).
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;
     do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.
