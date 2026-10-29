@@ -405,10 +405,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         4edges/3changed graphs and separate prepared/charged timings required.
         No GPUlaunch or performance claim;normalR509/R520/MTPpause unchanged.
         [Qualifier](validation/qwen-q2-tile32-qualifier-2026-10-29.json).
-      - [ ] Qualify the complete native48/private32 operator,full encoded
-        arrays/FP64/changed graphs/actual module and balanced timing including
-        descriptor preparation. No GPU scope or normal/model selection yet.
-        Model delivery remains conditional on a useful qualified component.
+      - [x] R573complete native48/private32 GPU operator qualification:
+        48fullpairs/1536encoded FP64,3changed graphs,11actual nodes/108args/
+        4edges,3whole loaded images,104refusals and3invalid-map snapshots pass.
+        Frozen review/exact CPUreplay/33hashes/two external retirement scans0.
+        Both prepared/charged regimes regress in both AB/BAorders;charged
+        uniform+48.017727%,skew+18.245806%latency,0/24measured pairs faster.
+        Keep native48;no unchanged modelretry or normal/default admission.
+        This closes the BN32instance,not broader P01or2300PP/37ARtargets.
+        [Complete result](validation/qwen-q2-tile32-component-2026-10-29.json).
     [Source-bound intake](validation/qwen-q2-down-envelope-intake-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.

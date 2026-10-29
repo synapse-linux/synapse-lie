@@ -34506,3 +34506,20 @@ lookup passes. One fixture900s/CPUreview600s/whole2400s/CPU100C,stop firstfailur
 full6,773,614,272uncompressed output bytes and independent exact CPUreplay.
 Leases=[]under owner waiver,no waived-lock/port claim. Frozen preparation is
 not admission;actual GPU correctness/timing/strong/release remain pending.
+
+R573FINE:admitted15:05:40.774023UTC,supervisor157658/start68750990,
+released15:06:20.907696UTC. Fixture/preflight/frozenreview/driver/collection/
+exact CPUreplay0;33artifact hashes verify.48full output pairs are bit-identical,
+1536encoded FP64witnesses/3changed graphs/11nodes/108args/4edges/3images pass.
+All24measured timingpairs lose,with both orders slower:uniform prepared/charged
++47.496883/+48.017727%,skew+18.110366/+18.245806%latency. Keep native48;
+no unchanged modelretry,min-gain veto,new precision change or default update.
+Full6,773,614,272uncompressed output bytes remain hash-verified remotely;all
+metadata and every sample are retained locally. No task-quality/PP/TGclaim.
+Strong e7d8e71c5aa7507034813ffe54a7ecac01e689f6f9483524de8f366b84e6607f;
+release dead10da35e8477794ebfd48c0c7e2715acb9e058e58fba2dd63d695484bc365.
+Two external owned PID/start/group/KFDscans and boot/modelstat/registry links
+pass. Leases=[]under waiver,no waived-lock/port claim. No ownGPUjob/waiter/
+reservation/futuregrant remains;normalR509/R520/MTPpause stay. Existing P01
+continues with current Q8SSM153.688ms operand/source intake before another shader.
+[All timings/limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-TILE32-R573-COMPONENT.md).

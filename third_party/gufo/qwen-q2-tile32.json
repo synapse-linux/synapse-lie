@@ -9,11 +9,15 @@
   "scope": "gfx1151 wave32; Q2_K down M2560 Klogical640 Kphysical768 BM128 BN32 BK2; synthetic qualifier only",
   "default_enabled": false,
   "model_selector": false,
-  "numerical_GPU_qualified": false,
+  "numerical_GPU_qualified": true,
   "performance_claim": false,
   "source_host_ISA_qualification": "docs/development/validation/qwen-q2-tile32-preparation-2026-10-29.json",
   "qualification_sha256": "b944286ce07e21d106d4e5c5c134d817813cdc9a381e3c45dcf81fb411e70e2a",
   "complete_operator_qualifier": "docs/development/validation/qwen-q2-tile32-qualifier-2026-10-29.json",
   "complete_operator_qualifier_sha256": "d688e93f63c7083341907200d4cbeaf126ce7813522e2457ed96bd237901dbf1",
-  "integer_map_preparation": "tools/qualification/q2-tile32-device-map.hip; Synapse MIT integer retiling only"
+  "integer_map_preparation": "tools/qualification/q2-tile32-device-map.hip; Synapse MIT integer retiling only",
+  "operator_timing_measured": true,
+  "operator_timing_result": "Regression in both prepared and charged uniform/skew regimes; native48 retained",
+  "component_qualification": "docs/development/validation/qwen-q2-tile32-component-2026-10-29.json",
+  "component_qualification_sha256": "43fb1f9f4a5ea8574a1e772fa798a1018b4689ce12fd9ff1b92e565846e025be"
 }

@@ -1,0 +1,139 @@
+{
+  "schema": "synapse-lie.q2-tile32-component.v1",
+  "passed": true,
+  "decision": "NUMERICAL_PASS_COMPONENT_REGRESSION_PRIVATE_ONLY",
+  "model_inference": false,
+  "numerical_GPU_qualified": true,
+  "quality_assessed": false,
+  "operator_performance_assessed": true,
+  "model_performance_assessed": false,
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "measured_rows": [
+    {
+      "pattern": 7,
+      "routing": "uniform40",
+      "scope": "prepared",
+      "native_ms": 2.985120852786667,
+      "candidate_ms": 4.402960220973333,
+      "latency_delta_percent": 47.49688331254953,
+      "favorable_pairs": 0,
+      "measured_pairs": 6,
+      "minimum_pair_delta_percent": 46.0943173023548,
+      "maximum_pair_delta_percent": 48.37829428171438,
+      "AB_delta_percent": 48.20503402398546,
+      "BA_delta_percent": 46.794517999859764
+    },
+    {
+      "pattern": 7,
+      "routing": "uniform40",
+      "scope": "complete",
+      "native_ms": 2.992592295011667,
+      "candidate_ms": 4.4295670986183335,
+      "latency_delta_percent": 48.0177271725905,
+      "favorable_pairs": 0,
+      "measured_pairs": 6,
+      "minimum_pair_delta_percent": 47.6520279260922,
+      "maximum_pair_delta_percent": 48.348508495858475,
+      "AB_delta_percent": 48.31410229405826,
+      "BA_delta_percent": 47.723440045580844
+    },
+    {
+      "pattern": 8,
+      "routing": "skewed",
+      "scope": "prepared",
+      "native_ms": 2.9851383368183333,
+      "candidate_ms": 3.5257578293483336,
+      "latency_delta_percent": 18.11036647320712,
+      "favorable_pairs": 0,
+      "measured_pairs": 6,
+      "minimum_pair_delta_percent": 17.045673201775948,
+      "maximum_pair_delta_percent": 18.819816569899217,
+      "AB_delta_percent": 17.530233021427776,
+      "BA_delta_percent": 18.69502874322777
+    },
+    {
+      "pattern": 8,
+      "routing": "skewed",
+      "scope": "complete",
+      "native_ms": 2.9889432191833336,
+      "candidate_ms": 3.5343000094116666,
+      "latency_delta_percent": 18.245806301310076,
+      "favorable_pairs": 0,
+      "measured_pairs": 6,
+      "minimum_pair_delta_percent": 17.33564614368266,
+      "maximum_pair_delta_percent": 19.250803191783916,
+      "AB_delta_percent": 17.421178705117015,
+      "BA_delta_percent": 19.07305811153204
+    }
+  ],
+  "all_samples_retained": true,
+  "samples": 32,
+  "no_minimum_gain_threshold": true,
+  "full_array_pairs": 48,
+  "encoded_FP64_witnesses": 1536,
+  "actual_graph_nodes": 11,
+  "actual_graph_arguments": 108,
+  "actual_graph_edges": 4,
+  "changed_graph_replays": 3,
+  "independent_full_array_CPU_replay": true,
+  "array_archive_uncompressed_bytes": 6773614272,
+  "artifact_hashes_verified": 33,
+  "raw_arrays_retained_remote": {
+    "arrays.bin.gz": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-tile32-20261029-r573/arrays.bin.gz"
+  },
+  "raw_array_compressed_bytes": {
+    "arrays.bin.gz": 3619719205
+  },
+  "raw_array_sha256": "9eebc9724b04622ebdc1eb7d71a72ea9570148e158b29829a9ae50e5b8e1d597",
+  "preparation_cost_scope": "Complete includes the extra GPU descriptor preparation; both arms borrow the already prepared common routing bounds/native map. Prepared timings exclude extra preparation.",
+  "geometry_cost": {
+    "uniform": {
+      "native_descriptors": 512,
+      "candidate_descriptors": 1024
+    },
+    "skewed": {
+      "native_descriptors": 657,
+      "candidate_descriptors": 803
+    }
+  },
+  "causal_hardware_reason_proven": false,
+  "static_resource_report": "Q2-TILE32-R571-PREPARATION.md",
+  "CPU_peak_C": 75.25,
+  "GPU_peak_C": 55.0,
+  "CPU_limit_C": 100,
+  "plan_sha256": "169f3f531df8f57743bcf0fd8bd74a60beb15395a11248a63c93a831ef4e0054",
+  "strong_sha256": "e7d8e71c5aa7507034813ffe54a7ecac01e689f6f9483524de8f366b84e6607f",
+  "release_sha256": "dead10da35e8477794ebfd48c0c7e2715acb9e058e58fba2dd63d695484bc365",
+  "external_retirement_passed": true,
+  "released_at": "2026-10-29T15:06:20.907696+00:00",
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports_checked": false,
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "source_sha256": {
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-three-main.cpp": "d633c1e8474e8c9149941eb189fd469a1c6b2000c170e05274abfc6346fa8b4c",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/q2-full-array-proof.hpp": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-tile32-device-map.h": "2b0799f4401394a4ceeade17daa6981417e9af2ccb386ce82856dcd16406e0f9",
+    "tools/qualification/q2-tile32-device-map.hip": "fc7fb4dd8c56e6b876ee2785c4b1b23ba0846ac94fda42f9e47f0ae9643fdd14",
+    "tools/qualification/q2-tile32-fixture-prepare.py": "5ae6677564904428aed574cad2a1a399ca55a44dd1b58ad43ad0a0100d5a6cb8",
+    "tools/qualification/q2-tile32-gpu.cpp": "d5fc94dede743f144afcb3d67e1a9aa8115e806da64c563a39da406f1f3385e7",
+    "tools/qualification/q2-tile32-graph.h": "64aa4013035d768dd31a7be84a4116e73eeff28f648a4073c4ae77cda72b42e4",
+    "tools/qualification/q2-tile32-map-prepare.py": "ecd34a3b4291f0915e113dd57863ab955ccc1cbdbb0f0a27c6d8cb43f7d00530",
+    "tools/qualification/q2-tile32-qualifier-publish.py": "8979e4c75aec423aecd3aedb01c13d221a3137e6b5e9d671f5099acd63c6825f",
+    "tools/qualification/q2_tile32_component/CMakeLists.txt": "5b348d34f1ea9a803ee08c89bbb67d8b652973aae1f53ed5edd38749e50a188c",
+    "tools/qualification/review-q2-tile32.py": "e7b1b773b86b5bd594fb58a4afc4eb1d9f2d5700d2e674381b63375d2a9dddf2",
+    "tools/qualification/test-q2-tile32-graph.c": "6114134a8e5c4f92675c5ccd0b74f52ddacc230496215ac6ef33f3dfb9573c39",
+    "tools/qualification/test-q2-tile32-review.py": "ae461e286b1441b92461a9278eb63a92983866f72d69cc2a184516925a7dbcff"
+  },
+  "review_sha256": "4a20e17180ad8cd912b862b8e1aa23f9a72683f14ad46ff9c22bd289c4524c05",
+  "metadata_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r573-q2-tile32-component/metadata.tar.gz",
+    "sha256": "7170ee212f882cce979d6e864f364acfad00a436df565c9350a77e60f7c79020"
+  },
+  "next": "Retain native BN48; no unchanged BN32 model retry. Return to existing P01 current Q8-stored SSM projection intake, using retained tests and current153.688ms source/ISA/shape evidence to identify a distinct untested operand mechanism; no new GPU scope admitted."
+}

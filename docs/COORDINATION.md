@@ -15339,3 +15339,20 @@ case,12000swhole,CPU100C,stopfirstfailure. Keeper owns strong retirement/release
 external two scans and exact frozen CPUreplay. Standing FD/peerwaiver:leases=[],
 no lock/port-verification claim. No remote build/install/tuning/payloadhash/
 conversion/foreigncleanup/MTPresumption/defaultchange/task-quality/futuregrant.
+
+
+## 2026-10-29 — R573 FINE, Q2 tile32 complete operator
+
+Runlie-q2-tile32-20261029-r573,plan169f3f531df8f57743bcf0fd8bd74a60beb15395a11248a63c93a831ef4e0054.
+Admitted15:05:40.774023UTC,supervisor157658/start68750990;released15:06:20.907696UTC.
+Fixture/preflight/frozenreview/driver/collection/exact saved-array CPUreplay0;
+33hashes. Strong e7d8e71c5aa7507034813ffe54a7ecac01e689f6f9483524de8f366b84e6607f;
+release dead10da35e8477794ebfd48c0c7e2715acb9e058e58fba2dd63d695484bc365.
+Two external owned157666/start68751060/group157666 and157680/start68753569/
+group157680 scans empty,KFDempty,boot/modelstat/registry linkage pass.
+CPU/GPUpeak75.25/55.0C,CPUlimit100C. Leases=[]/owner-waived-five-fds;
+no waived-lock/port operation claimed. No ownGPUjob/waiter/reservation/futuregrant.
+The subsequent exact CPUreplay is GPUmasked;no later remote availability scan
+is claimed. Full48array pairs/1536FP64/3changed graphs/3loaded images pass;
+prepared and charged timings regress in every measured pair. Native48/R509/
+R520remain,MTPpaused,no model or unchanged retry. [Receipt](development/validation/qwen-q2-tile32-component-2026-10-29.json).
