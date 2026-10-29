@@ -34567,3 +34567,28 @@ Previous status-only goal turn classified no progress; this continuation
 consolidates the qualified block before numerical integration. R573 remains
 the latest actual GPU release; normalR509/R520 and MTPpause are unchanged.
 [Compiler result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-ADDRESS-R575.md).
+
+## 2026-10-29 — R576 actual native-ABI SSM address variants prepared
+
+Bind native64/global32/buffer32 to the canonical SSM Q8 numerical body, preserving
+the original160byte/12argument ABI, Q8decode/F16operands/K16matrix order, B-stage,
+convolution/history/tails and CTA barriers. Matched native64 is byte-identical
+to native; all24selected device bodies/fullmetadata and12public host entries
+match R568. Original/default products stay unchanged.
+
+Actual global32 and buffer32 use211VGPR versus220native, same49152LDS and zero
+scratch/spills. Packets3862/3868versus3877; SGPR21/23versus19. All preserve64WMMA
+and two K-stage barrier sites. Weight loads actually change from vector64bit
+addresses to scalar-base/32bit offsets; buffer adds its own setup. Static counts
+are not occupancy, DRAM or performance measurements.
+
+Four normal/ASan/UBSan/LSan CTests pass:192shape/alignment/arm bindings,
+3840pre-enqueue refusals,384sticky errors and1,310,720reached offsets checked
+against independent64bit and checked C17 coordinates per mode.17legacy source
+modes and8compile refusals pass. Initial compile1from nullptr initialization
+of the opaque compiler resource type is retained; corrected build/CTest/ISA
+exit0, CPUpeak83Cunder98limit, local GPUmasked. No .157 stage/job or model run.
+Next is the complete raw-byte/alignment/full-array/FP64/graph qualifier and
+charged timing of the actual three paths. R573 remains latest GPU release;
+normalR509/R520 and MTPpause unchanged.
+[Source/ISA result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-NATIVE-ADDRESS-R576.md).

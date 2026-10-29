@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "Gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "source": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "private_entry": "tools/qualification/ssm-q8-native-address-entry.inc",
+  "scope": "Original Gufo numerical body with isolated Synapse original-Q8 address delivery; no CK dependency or copied SDK implementation",
+  "qualification": "docs/development/validation/qwen-ssm-q8-native-address-preparation-2026-10-29.json",
+  "qualification_sha256": "d02b0d4d992730249e38e9c78d3406974ac1bc141ac320231fc484792f887ff0",
+  "GPU_used": false,
+  "default_enabled": false
+}

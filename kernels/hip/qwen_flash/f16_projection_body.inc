@@ -1,6 +1,24 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER
+#if !defined(LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER
+#error "SSM Q8 addressing requires the private numerical qualifier"
+#endif
+#if (defined(LIE_QWEN_SSM_B_PINGPONG) && LIE_QWEN_SSM_B_PINGPONG) || \
+    (defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B) || \
+    (defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE) || \
+    (defined(LIE_QWEN_SSM_A_ROW_SERIAL) && LIE_QWEN_SSM_A_ROW_SERIAL) || \
+    (defined(LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) && LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) || \
+    (defined(LIE_QWEN_SSM_PREFETCH_FENCE_QUALIFIER) && LIE_QWEN_SSM_PREFETCH_FENCE_QUALIFIER) || \
+    defined(LIE_QWEN_SSM_STAGE_MARK)
+#error "SSM Q8 addressing preserves native operand/stage/matrix ownership"
+#endif
+  static_assert(AddressMode>=0 && AddressMode<=2 && kSsmConv && BM==256 &&
+    BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1 && !kHcMix &&
+    !kAttention && !kHalfWeights && !kHcUpChains && !kSsmScratchReuse &&
+    !kPreparedSsmWeights && !kSsmSlidingEpilogue && LIE_QWEN_SSM_PLANAR==0);
+#endif
 #if defined(LIE_QWEN_SSM_FULL_TOKENS) && LIE_QWEN_SSM_FULL_TOKENS
   constexpr bool kFullTokenTile = true;
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
@@ -130,6 +148,10 @@
   constexpr bool kWave16 = false;
 #endif
   static_assert(WM * WN == (kWave16 ? 16 : 8), "qualified wave ownership");
+#if defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER
+  static_assert(!kCompactA && !kRegisterA && !kRegisterB && !kFullTokenTile &&
+                !kQualifiedSsmSmallTile && !kWave16);
+#endif
   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
   constexpr int kRowTiles = BM / 16;
   constexpr int kTokTiles = BN / 16;
@@ -224,6 +246,17 @@
                    static_cast<std::size_t>(num_kb) *
                    (kStoredHalf ? 64 : (LIE_QWEN_SSM_PLANAR ? 32 : 34));
   }
+#if defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER
+  std::uint32_t q8_row_offset[kAPer];
+  if constexpr(AddressMode!=0) {
+#pragma unroll
+    for(int p=0;p<kAPer;++p)
+      q8_row_offset[p]=lie_ssm_q8_native_row_offset(r_block,tid,p);
+  }
+  // The compiler's resource type is opaque, not a nullable C++ pointer.
+  // Nonbuffer arms never consume it; the full native ISA audit checks DCE.
+  const auto q8_resource=lie_ssm_q8_buffer(w);
+#endif
 #if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
   static_assert(kBPer==1 && kBlockThreads==256);
   const __half* b_word_ptr[4];
@@ -324,6 +357,22 @@
         a_codes[p][1]=codes[1];
       }
 #else
+#if defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER
+      else if constexpr(AddressMode!=0) {
+        const std::uint32_t offset=lie_ssm_q8_native_stage_offset(
+            q8_row_offset[p],static_cast<std::uint32_t>(kb0),tid);
+        if constexpr(AddressMode==2) {
+          a_d[p]=lie_ssm_q8_buffer_scale(q8_resource,offset);
+          a_codes[p][0]=lie_ssm_q8_buffer_codes(q8_resource,offset+2);
+          a_codes[p][1]=lie_ssm_q8_buffer_codes(q8_resource,offset+18);
+        } else {
+          const std::uint8_t *blk=w_bytes+offset;
+          a_d[p]=*reinterpret_cast<const std::uint16_t *>(blk);
+          __builtin_memcpy(&a_codes[p][0],blk+2,16);
+          __builtin_memcpy(&a_codes[p][1],blk+18,16);
+        }
+      }
+#endif
       else {
         const std::uint8_t* blk =
             a_ptr[p] +

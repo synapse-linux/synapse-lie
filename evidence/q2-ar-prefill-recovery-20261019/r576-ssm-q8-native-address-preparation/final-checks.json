@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "receipt_sha256": "d02b0d4d992730249e38e9c78d3406974ac1bc141ac320231fc484792f887ff0",
+  "source_files": 15,
+  "archive_members_verified": 6,
+  "selected_native_bytes_exact": true,
+  "all_24_native_functions_and_12_host_entries_exact": true,
+  "normal_unchanged": true
+}

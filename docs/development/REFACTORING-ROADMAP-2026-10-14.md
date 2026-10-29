@@ -469,9 +469,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     setup. Actual SSM uses vector64bit addresses, so compare native/global32/
     buffer32 with the same160byte ABI before claiming an addressing benefit.
     [Compiler gate](validation/qwen-ssm-q8-address-preparation-2026-10-29.json).
-    - [ ] Bind those three paths to the original SSM numerical body; qualify
-      exact raw bytes/alignment, full outputs/FP64/graphs and complete timing.
-      Normal delivery and actual model PP/AR remain pending.
+    - [x] R576bind all three actual SSM paths to the original numerical body
+      and160byte/12argument ABI. Native matched control is byte-exact; all
+      24selected device bodies/fullmetadata and12host entries stay exact.
+      Global32/buffer32 use211VGPR versus220native,zero spills/same48KiBLDS,
+      3862/3868versus3877static packets. Same64WMMA/two K-stage barriers.
+      Four normal/sanitizer CTests cover192bindings/3840refusals/384sticky
+      errors and1,310,720reached offsets per mode;17legacy modes/8compile
+      refusals pass. Initial opaque-resource initializer build1 retained,
+      corrected build/actual ISA audit0. No GPU/performance/default claim.
+      [Actual shader preparation](validation/qwen-ssm-q8-native-address-preparation-2026-10-29.json).
+      - [ ] Qualify actual raw bytes/alignment, full outputs/FP64/graphs and
+        complete timing. Normal delivery and model PP/AR remain pending.
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;
     do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.
