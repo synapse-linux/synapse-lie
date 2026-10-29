@@ -15178,3 +15178,9 @@ owned collection/review/retirement/strong/release/two external scans/exactCPUrep
 Standing FD/peer waivers:leases=[],owner-waived-five-fds,no lock operation or
 ownership claim. No remote build/install/tuning/conversion/model payload hash/
 mutation/foreign cleanup/normal default/MTPresumption/futuregrant.
+
+R559partial update:both256K/TG1diagnostic profiles/case reviews0. Actual early192
+panel/late5952native versus6144control native and48candidate packs verify.
+Paired saved trace geometry/counts and signed interval closure0 recheckedCPU-only.
+The same live driver2194/supervisor151422continues full warmups/ABBA. No release
+or final throughput claim;no second window,new GPUstage or futuregrant.

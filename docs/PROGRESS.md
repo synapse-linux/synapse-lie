@@ -1,5 +1,14 @@
 ## 2026-10-29 — R559 bounded full-context short-policy comparison admitted
 
+Partial actual-model launch gate now passes:both256K/TG1profiles/case reviews0.
+Saved traces rehashed and frozen paired geometry/count/closure oracle replayed
+read-only:control6144native/0packs,candidate48packs/192panel calls through8K,
+5952native from10Kthrough256K. Allother normalized counts/geometries match;
+signed closure0. Full selected images and profile outputfirsttoken checks pass.
+Full warmups/ABBA and final review/collection/release remain active under the
+same driver2194/supervisor151422;no unprofiled throughput or normal admission
+claim. [Exact partial proof](../../evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json).
+
 Method CPU oracle covers all8cases/full128frontiers/complete output vectors;
 201protocol refusals and19fresh-state refusals pass. Original23ownership helpers,
 main/stage,canonical walk/complete-array helpers are unchanged. All390R557hashes

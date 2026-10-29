@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R559full256Kshort-policy comparison admitted;watch existing local driver2194/supervisor151422 only. No second window;normalR509/R520,MTPpause stay.",
+  "current_work": "R559same live driver2194/supervisor151422:both full256Kdiagnostic profiles0;actual192early panel/5952late native,6144control native,whole selected images and paired normalized counts/geometries pass with signed closure0. Full warmup/corpus measurements in progress;no final throughput/admission result.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8110,7 +8110,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "R559full-context method/201refusals/19fresh states/390priorhashes pass;new bounded model comparison admitted with bothmaskedpreflights0."
+    "evidence": "Actual original-model full256Kprofiles prove C17automatic8Kcutover and allother normalized geometry/counts;two traces/hashrechecks and signed closure0. Same live driver continues full warmups/ABBA;whole scope not complete."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -14172,7 +14172,9 @@
     },
     "local_driver_session_id": 2194,
     "method": "docs/development/validation/qwen-q2-panel-short-model256k-method-2026-10-29.json",
-    "status": "ADMITTED_FIRST_CONTROL_PROFILE_RUNNING"
+    "status": "DIAGNOSTIC_PROFILES_PASS_FULL_WARMUPS_IN_PROGRESS",
+    "completed_cases_observed": 2,
+    "profile_boundary_proof": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -17651,6 +17653,9 @@
     "sha256": "8c5a198b5f1a77ba9d3b3a7206b23da967b2492f5db268eb46d206f6ae7f8aea",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/window-plan.json",
     "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
-    "model_result_pending": true
+    "model_result_pending": true,
+    "actual_profile_consumer_boundary_verified": true,
+    "paired_geometry_and_counts_verified": true,
+    "partial_proof_sha256": "3428c3fae423c1b07933673626fe0e59f339d47f05c0dbf5ba8a3ec8c080cbc5"
   }
 }
