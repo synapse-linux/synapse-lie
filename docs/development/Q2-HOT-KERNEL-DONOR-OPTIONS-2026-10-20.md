@@ -2261,3 +2261,15 @@ compiles. Normal R509/R520 remains selected,MTP stays paused. Actual GPU model
 launch/fit/load/peak-memory and PP2048/TG128 through256K remain mandatory before
 normal admission. Static symbols and a model-ready host fixture are not launch
 or throughput evidence.
+
+### R554 native256K diagnostic cost boundary — 2026-10-29
+
+The saved full native trace prices Q2-down at18.665757s/6144calls out of
+192.127843s summed prefill kernel time,9.715279%. All128physical2048row chunks
+and complete native consumer geometry pass the partial CPU trace oracle. The
+overall R554 scope failed its unused-OFF-image capture expectation;this is
+retained diagnostic evidence,not a successful comparison or unprofiled PP.
+The resident component gain cannot be copied to whole-model throughput. R555
+retains actual load/memory charges and canonical through256K OFF/ON gates.
+Other paid families remain open;no achieved-bandwidth ceiling is established.
+[Hash-bound cost rows](validation/qwen-q2-panel-native256k-cost-2026-10-29.json).
