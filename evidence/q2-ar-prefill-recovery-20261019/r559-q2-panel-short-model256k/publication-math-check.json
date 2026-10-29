@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "only_historical_R555_data": true,
+  "no_R559_result_claim": true,
+  "publisher_functions_only": true,
+  "regions": {
+    "whole": {
+      "context": [
+        2048,
+        262144
+      ],
+      "CSV_independent_counts_and_timing_sums_match": true,
+      "full_recorded_parent_result_matches": true
+    },
+    "early": {
+      "context": [
+        2048,
+        8192
+      ],
+      "CSV_independent_counts_and_timing_sums_match": true,
+      "full_recorded_parent_result_matches": false
+    },
+    "late": {
+      "context": [
+        10240,
+        262144
+      ],
+      "CSV_independent_counts_and_timing_sums_match": true,
+      "full_recorded_parent_result_matches": false
+    }
+  },
+  "independent_CSV_sha256": "68f5a1fabae11b5333876b49216a77fb6512a79593cb97a08cbac0bd36ed5c45",
+  "publisher_sha256": "201cf3c2868f031d9cf1d5bac1c7e12c02a833cad05da40fafb70565e85f02b2"
+}

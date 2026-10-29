@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R559same live driver2194/supervisor151422:both full256Kdiagnostic profiles0;actual192early panel/5952late native,6144control native,whole selected images and paired normalized counts/geometries pass with signed closure0. Full warmup/corpus measurements in progress;no final throughput/admission result.",
+  "current_work": "R559same live driver2194/supervisor151422:both diagnostic profiles and full256Kcontrol warmup0;candidate full warmup progressing. Final ABBA/review/collection/retirement still pending. New observer is read-only and publisher math reproduces all three regions from independently hash-verified historicalR555CSV.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8109,8 +8109,8 @@
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
   "last_goal_turn_classification": {
-    "classification": "progress",
-    "evidence": "Actual original-model full256Kprofiles prove C17automatic8Kcutover and allother normalized geometry/counts;two traces/hashrechecks and signed closure0. Same live driver continues full warmups/ABBA;whole scope not complete."
+    "classification": "verified_wait",
+    "evidence": "Existing driver2194 and exact supervisor identity confirmed live;read-only frontier metadata advances through the same bounded R559,first full256Kwarmup completed0. No restart or new GPU window."
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -14172,9 +14172,16 @@
     },
     "local_driver_session_id": 2194,
     "method": "docs/development/validation/qwen-q2-panel-short-model256k-method-2026-10-29.json",
-    "status": "DIAGNOSTIC_PROFILES_PASS_FULL_WARMUPS_IN_PROGRESS",
-    "completed_cases_observed": 2,
-    "profile_boundary_proof": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json"
+    "status": "FULL_WARMUPS_IN_PROGRESS",
+    "completed_cases_observed": 3,
+    "profile_boundary_proof": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json",
+    "current_case_observed": "candidate-warmup",
+    "latest_completed_frontier_observed": {
+      "point": 35,
+      "physical_context": 73728,
+      "new_prefill_tokens": 2048,
+      "output_tokens": 128
+    }
   },
   "r508_publication_preparation": {
     "passed": true,

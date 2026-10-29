@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"plan_sha256\": \"85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129\", \"supervisor_identity_live\": true, \"completed_cases\": 3, \"current_case\": \"candidate-warmup\", \"current_is_warmup\": true, \"current_is_measured\": false, \"latest_completed_frontier\": null, \"jsonl_bytes\": 2414, \"release_exists\": false, \"actual_kfd_clients\": [\"151884\"], \"observer_started_GPU_work\": false, \"read_only_metadata\": true, \"final_review_pending\": true}\n",
+  "stderr": "",
+  "metadata_only": true
+}
