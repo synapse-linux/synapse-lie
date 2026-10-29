@@ -34706,3 +34706,30 @@ No new throughput result or normal promotion yet. Preserve the same handle
 through the two profiles/full warmups/ABBA and mandatory closure;an observation
 timeout does not authorize restarting. Latest completed GPU release is R578;
 MTPpaused,no second scope/futuregrant. Method committed704eaca8c.
+
+R580 both full256K diagnostic cases now exit0with frozen per-case guards;
+the first complete unprofiled control warmup is running under the same
+session7602/supervisor158579. Actual buffer selection at all128chunks is
+checked; no unprofiled model throughput decision is available yet.
+
+## 2026-10-29 — R581 actual IQ2 weight-address intake
+
+CPU-only audit binds the reached paired feature-wide IQ2 module to both
+immutable R580executables/fullfatbins. Sixty static global reads use vector64
+addresses and eight already use scalar-base/vector32offsets. Four source-
+corresponding code reads and four scale reads remain vector64;whole-function
+87carry pairs are not a measured weight-only cost. No new kernel or build.
+
+Exhaustive51200row/group coordinates cover all422400original expert bytes
+without overread;256000comparisons at five conceptual expert IDs preserve
+the native64-bit absolute address with a uniform64-bit expert base and
+bounded32-bit relative offset. Actual tensor span/count is not inferred.
+Original codes/scales are not read,decoded or narrowed. Local GPUmasked,
+nice10,CPUpeak77.625Cunder98C;no .157action or change to active R580.
+
+Retain one distinct compiler hypothesis for original paired-weight addressing,
+with scalar-resource overhead explicitly unresolved. Preserve existing table
+reads,activation gathers,arithmetic/order/LDS/tails and native BN64;no repeat
+of negative R523/R536/R390. Exact dataflow/compiler/byte/ABI gates remain
+before any new numerical or model window. MTPpaused,no futuregrant.
+[Source/ISA intake](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-INTAKE-R581.md).

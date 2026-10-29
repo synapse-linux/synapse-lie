@@ -1854,6 +1854,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 no model run/default/precision change. External retirement
                 before/after replay passes;return to paid first2K routed/HC.
                 [Result](validation/qwen-iq2-feature-wave-output-component-2026-10-28.json).
+          - [x] R581 distinct original-IQ2 address intake,CPU-only: exact
+            reached module bound to both actual R580 fatbins. Static global
+            loads comprise60vector64and8already-scalar-base/vector32sites;
+            eight source-corresponding weight code/scale sites remain vector64.
+            Whole-function87carry pairs are not a weight-only time estimate.
+            All422400original expert bytes are covered by51200integer
+            coordinates;256000uniform-base comparisons preserve full64-bit
+            expert bases and bounded32-bit offsets. No model payload read,
+            new kernel,build,GPU scope or speed claim. R523/R536/R390 remain
+            measured negatives,not new variants. Exact address dataflow and
+            a separate private compiler/byte/ABI gate precede any numerical
+            qualification. Active R580 stays unchanged.
+            [Intake](validation/qwen-iq2-weight-address-intake-2026-10-29.json).
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads
