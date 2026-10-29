@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_reviewer_repeated": false,
+  "raw_timing_points_checked": 768,
+  "measured_points": 512,
+  "warmup_points": 256,
+  "complete_depths_checked": 128,
+  "all_raw_timing_and_rate_fields_match": true,
+  "sample_CSV_sha256": "633bada64c501575298132ec05cb6bfc873bb0f60bba79dbe02a0b76d800b33e",
+  "numeric_scope_sha256": "a69d4d133de9c050462c1d5dfe54bfaca007994d855a9f951ad7b7d253273561",
+  "raw_JSONL_sha256": {
+    "2-control-warmup.jsonl": "e832453cc57bf8560d2f8c1f0ac41bf64308fefaa14fe810dbe85e88d887cd0b",
+    "3-candidate-warmup.jsonl": "379c6783a6a589f27ec19e1f569153a68f2dc23a0721742b28a6bfa497985f74",
+    "4-control-a.jsonl": "7ee9fd21a4e5183d7aee34fbc9c3ead3c7192415a4afc354f81a9a4d16433df7",
+    "5-candidate-a.jsonl": "66af27c01b51293f0fa7ba43ef9861ace1b89f5101bca98038a7dd5a0ff4ae81",
+    "6-candidate-b.jsonl": "2a9ce8b02b781e0b0e0c261aee2a9246b413361966bc7f4c75d2089ceb259ebb",
+    "7-control-b.jsonl": "e5c3a65532c8e8ec612742634ad5f1325079e8b216fabb597dbe42cefe2f2cc2"
+  },
+  "paired_signs": {
+    "PP": {
+      "both_positive": 32,
+      "both_negative": 31,
+      "mixed_or_zero": 65
+    },
+    "AR": {
+      "both_positive": 79,
+      "mixed_or_zero": 47,
+      "both_negative": 2
+    }
+  },
+  "source_sha256": "d17affca91b5be45ed68ba216da5f2701122a772a1777891230dfb5831abae46"
+}

@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "measurement_complete": true,
+  "state": "COMPONENT_POSITIVE_RETAINED_MODEL_PP_INCONCLUSIVE_NORMAL_NOT_ADMITTED",
+  "normal_default_changed": false,
+  "accepted_normal_delivery": false,
+  "positive_component_retained": true,
+  "component_latency_change_percent": -1.6774953052303143,
+  "model_PP_delta_percent": -0.011165034764992754,
+  "model_AR_guard_delta_percent": 0.08073706810225456,
+  "ordinary_AR_dispatch_unchanged": true,
+  "causal_AR_gain_established": false,
+  "aggregate_pairs": [
+    {
+      "pair": "a",
+      "PP_delta_percent": -0.05807448433611251,
+      "AR_delta_percent": 0.00734946397893399
+    },
+    {
+      "pair": "b",
+      "PP_delta_percent": 0.035748909863331235,
+      "AR_delta_percent": 0.1542565452994582
+    }
+  ],
+  "per_context_pair_signs": {
+    "PP": {
+      "both_positive": 32,
+      "both_negative": 31,
+      "mixed_or_zero": 65
+    },
+    "AR": {
+      "both_positive": 79,
+      "mixed_or_zero": 47,
+      "both_negative": 2
+    }
+  },
+  "decision_basis": "Whole-curve PP pairs oppose;31depths lose PP in both pairs,32win and65are mixed. Do not enable this instance globally or fit a context cutoff from this run.",
+  "minimum_gain_cutoff": null,
+  "unchanged_model_retry_required": false,
+  "prospective_normal_patch_applied": false,
+  "numeric_scope_sha256": "a69d4d133de9c050462c1d5dfe54bfaca007994d855a9f951ad7b7d253273561",
+  "final_check_sha256": "aa4dd2d755780d13478bd195d8d708df1940bd232ebc7aa5b5d9ba818277c1a8",
+  "next": "Retain positive R567and all complete model evidence;rank the current dominant prefill families before a distinct next mechanism. No unchanged short/full-curve retry or post-hoc selector.",
+  "strong_sha256": "ccd1e75ad254dbca0049c38ee5ccaa749e497faaa434005b6e8fda8803298425",
+  "release_sha256": "18fc46718e33fc05c19974a0bbcf8f2df435aa1b61fd01ed7e92b0cd2116b0b6",
+  "future_grant": false
+}

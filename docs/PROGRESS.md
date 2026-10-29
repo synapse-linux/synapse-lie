@@ -34411,3 +34411,34 @@ products/images/launches remain pending.
 R570same-supervisor continuation:both candidate walks and control-a completed0;
 the last control-b is observed at133120tokens(point64),CPU81.375C. Collection,
 full frozen review and strong/release/external verification remain pending.
+
+
+## 2026-10-29 — R570 full context envelope closed and assessed
+
+All8original-model processes and frozen review exit0. Full770output/input
+frontiers,5888selected HC calls/profile,whole images/unchanged other geometry
+and signed timing closure pass.148hashes,exact unchanged CPUreview replay and
+two external scans verify. Independent raw JSONL/CSV arithmetic checks all128
+depths and every768warm/measured sample;zero measured samples excluded.
+
+Equal-token PP1386.327672to1386.172888t/s(-0.011165%);paired curves-0.058074/
++0.035749%.32depths win both pairs,31lose both,65mixed.2K1693.252to1694.582PP,
+128K1378.016to1379.172,256K1277.344to1278.755. Canonical4K/16K/32K/64K lose in
+both pairs. Keep the reproducible R567operator-1.677495%and all model samples;
+do not apply the global normal proposal or fit a context policy from this run.
+No minimum-gain threshold and no unchanged short/full curve retry. Ordinary AR
+26.589517to26.610984t/s(+0.080737%)is an unchanged-dispatch guard,not a causal
+decode optimization. NormalR509/R520 and MTPpause remain;broader targets open.
+[All128cells/samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-BALANCED-MODEL256K-R570.md).
+
+Current saved control-profile costs close with zero unclassified dispatches:
+at first2K,routed30.927%/HC25.096%/Q8SSM12.709%/GDN10.110%;over full256K,
+routed24.988%/HC20.504%/WMMAattention13.976%/Q8SSM10.610%/GDN8.131%/indexer6.961%.
+Classifiers are hash-bound pure retained functions,not a new GPU trace. All256
+profile chunks and phase/union/gap totals close;TG1remains diagnostic only.
+No measured DRAMbandwidth/ceiling,occupancy or task-quality claim.
+
+Strongccd1e75ad254dbca0049c38ee5ccaa749e497faaa434005b6e8fda8803298425;
+release18fc46718e33fc05c19974a0bbcf8f2df435aa1b61fd01ed7e92b0cd2116b0b6
+at13:08:06UTC. Sampled remoteCPU/GPU92.125/88Cwithin100CPUlimit;leases=[]under
+waiver,ports not assigned/verified. No ownGPUjob/waiter/reservation/futuregrant.

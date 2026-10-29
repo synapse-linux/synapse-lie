@@ -5,7 +5,7 @@
   "patch_applied": false,
   "canonical_source_changed": false,
   "normal_default_changed": false,
-  "state": "PROSPECTIVE_NORMAL_ENTRY_HOST_QUALIFIED_MODEL_DECISION_AND_GPU_DELIVERY_PENDING",
+  "state": "PROSPECTIVE_HOST_PREPARATION_RETAINED_R570_NORMAL_NOT_ADMITTED",
   "initial_CTest_exit": 8,
   "initial_CTests_passed": 31,
   "initial_CTests_failed": 1,
@@ -223,5 +223,8 @@
     "evidence/q2-ar-prefill-recovery-20261019/hc-balanced-normal-delivery-preparation/thermal-existing-contract": 0,
     "evidence/q2-ar-prefill-recovery-20261019/hc-balanced-normal-delivery-preparation/thermal-policy-recheck": 1,
     "evidence/q2-ar-prefill-recovery-20261019/hc-balanced-normal-delivery-preparation/thermal-report-replay": 0
-  }
+  },
+  "R570_model_decision": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/decision.json",
+  "R570_model_decision_sha256": "d95d0d9c6384076c9722923c6fe617f0a0a9c46079ea29be37efddb0d1962058",
+  "normal_delivery_eligible_for_R570": false
 }

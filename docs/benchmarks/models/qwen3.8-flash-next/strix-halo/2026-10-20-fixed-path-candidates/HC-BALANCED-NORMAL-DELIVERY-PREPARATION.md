@@ -52,4 +52,10 @@ complete R570 comparison supports admission, apply the reviewed changes, verify
 the actual shared bench/server numerical images and selected launches, then run
 the normal-delivery milestone. No new GPU window is frozen or granted here.
 
+R570 subsequently completed its full context envelope. Whole-curve PP remains
+inconclusive with opposing paired signs and31depths losing in both pairs. Normal
+admission of this exact instance is not accepted;the proposal stays unapplied.
+The positive component and this host preparation remain retained for a distinct
+useful qualified mechanism,not an unchanged model retry or a fitted cutoff.
+
 [Host result and preserved failures](../../../../../../evidence/q2-ar-prefill-recovery-20261019/hc-balanced-normal-delivery-preparation/result.json).

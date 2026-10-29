@@ -2312,7 +2312,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       PP2048/TG128/AR gates. R509 unchanged,MTPpaused,broader P05 remains open.
       [Complete result](validation/qwen-hc-register-chain-component-2026-10-28.json).
     [Preparation](validation/qwen-hc-register-epilogue-preparation-2026-10-28.json).
-  - [ ] P05 balanced expert-value preparation,R566:current normal HC producer
+  - [x] P05 exact balanced expert-value experiment,R566–R570:component/model
+    qualification closed,positive component retained,normal default not admitted.
+    The current normal HC producer
     has two waves with512values and six with256 before its first barrier.
     - [x] Rehash complete selected R559phase/source costs:HC20.476%of full
       prefill;reached issue-fence producer9297.521ms/5888calls,4.852%of total.
@@ -2353,11 +2355,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       veto or fitted2Kcutoff;retain the positive component and every sample.
       Ordered diagnostic traces do not isolate a hardware/cache cause.
       [Model result](validation/qwen-hc-moe-balanced-model8k-2026-10-29.json).
-    - [ ] Already-required complete2K..256Kcanonical model envelope and normal
-      automatic delivery;reuse immutable R568,all physical frontiers and original
-      fallbacks. Short inconclusive evidence does not close the wider envelope. R570
-      now freezes that complete scope after200full-method/19fresh-state controls,
-      exact R569closure and fresh read-only gates;GPU/model results pending.
+    - [x] R570 complete2K..256Kcanonical model envelope:all8processes/frozen
+      review0,770full output/input frontiers,5888selected HC calls/profile,
+      whole images/other phase geometry,signed timing closure,148hashes/exact
+      CPUreplay/two external scans pass.512measured and256warmup frontiers
+      retained;independent raw JSONL/CSV arithmetic checks all128depths.
+      Equal-token PP-0.011165%,pairs-0.058074/+0.035749%;32depths win both,
+      31lose both,65mixed. AR+0.080737%is an unchanged-dispatch guard,not a
+      causal decode gain. Component-1.677495%remains retained;normal selection
+      stays R509/R520. No minimum-gain veto,fitted context cutoff or unchanged
+      short/full-curve retry. This closes the instance,not broader P05or the
+      2300PP/37AR objectives.
+      [Complete model curve](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-BALANCED-MODEL256K-R570.md).
     - [x] Prospective normal automatic entry/build-policy preparation during
       R570:32distinct host CTests accepted with normal/sanitizers,actual16args,
       native-next/refusal/process-static checks,64target-policy combinations,
@@ -2368,6 +2377,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       patch apply-check passes but remains unapplied;canonical C17/numerical
       sources and R570binaries stay exact. No normal/GPU/performance admission.
       [Prospective host preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-BALANCED-NORMAL-DELIVERY-PREPARATION.md).
+      R570now closes the normal-admission decision as not admitted;this
+      prospective patch remains unapplied and retained. No GPU/default
+      qualification or repeated unchanged benchmark is pending for this instance.
   - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
     instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave
