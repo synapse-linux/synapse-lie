@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "source_sha256": "2be936796d9960ae1023f30c2d21119de90e7a14760787477cf454e26976e408",
+  "failure": "The copied mutation test assigned None to the newly frozen backing=None field, leaving it unchanged.",
+  "correction": "Mutate nullable frozen values to 0; the strict keeper equality check is unchanged. Preserve the first method source and actual exit; no remote work occurred."
+}

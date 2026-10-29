@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Canonical original-Q2 C1 AR/noMTP PP2048/chunk2048/TG128 corpus-walk comparison with actual balanced launches and loaded-image/output witnesses. Normal R509/R520 remains until model delivery qualifies.",
+  "next_action": "Run only the frozen R569 scope through fresh live admission;collect/hash/unchanged frozen review/strong closure/release/two external scans/exact CPU replay. Keep all measured and warm samples.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R568 shared C17 balanced-HC model integration built and verified: 51 host/sanitizer tests, all old functions/images exact, actual 16-argument entries and common three-client archives. Original-model launch/performance gate next.",
+  "current_work": "R569 same-binary balanced HC model8K scope frozen after 200method/10phase/19fresh-state controls and current R567release/boot/KFD/modelstat/storage/library verification. Live model admission is next.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: committed R567 positive qualification and completed R568 common-core/model source, host, sanitizer, machine-body and three-client build gates",
+  "current_goal_turn_classification": "progress: R569 canonical shared-model comparison prepared, CPU-oracle qualified and frozen against current released predecessor",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8165,7 +8165,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Canonical original-Q2 C1 AR/noMTP PP2048/chunk2048/TG128 corpus-walk comparison with actual balanced launches and loaded-image/output witnesses. Normal R509/R520 remains until model delivery qualifies.",
+  "next_available_safe_action": "Run only the frozen R569 scope through fresh live admission.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17751,5 +17751,13 @@
         "sha256": "ac943fdfdfcabff7972b9e379997d9bb36246f0448b88836d4209c2dd1699ed7"
       }
     }
+  },
+  "r569": {
+    "status": "FROZEN_BALANCED_HC_MODEL_METHOD_CPU_GATES_PASS",
+    "record": "docs/development/validation/qwen-hc-moe-balanced-model8k-method-2026-10-29.json",
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r569-hc-moe-balanced-model8k/window-plan.json",
+    "plan_sha256": "34586478cd60eac19414af6da7b75ff20bddabb87654af4d5f7bb31b40c52fa4",
+    "GPU_used": false,
+    "admitted": false
   }
 }

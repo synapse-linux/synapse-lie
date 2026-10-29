@@ -2322,7 +2322,10 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       [Model preparation](validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json).
     - [ ] Original-model canonical PP2048/chunk2048/TG128/AR comparison,
       actual balanced launches/loaded-image/full-output witnesses and normal
-      delivery qualification. No model throughput/default claim from R567/R568.
+      delivery qualification. No model throughput/default claim from R567/R568. R569now freezes the
+      first canonical same-binary8Kscope after200method/10phase/19fresh-state
+      controls and verified R567closure plus fresh live reads. GPUgate pending;
+      no active/admitted model process is inferred from a plan.
   - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
     instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave

@@ -34244,3 +34244,26 @@ Next: canonical original-Q2 C1 AR/noMTP PP2048/chunk2048/TG128 corpuswalks,actua
 balanced launches and complete loaded-image/output witnesses. R567 remains latest
 actual strong/release;normalR509/R520 and MTPpause stay. Component latency is not
 a model throughput claim;no new quality,real-device-fault or futuregrant claim.
+
+
+## 2026-10-29 — R569 canonical balanced HC model comparison frozen
+
+Plan34586478cd60eac19414af6da7b75ff20bddabb87654af4d5f7bb31b40c52fa4
+binds one exact R568captured binary/path/whole HC image,private balanced OFF0/ON1.
+Two separate profiled8Kwalks,two declared process warmups and four ABBAwalks
+share original physical2K/4K/6K/8Kinputs,PP2048/chunk2048/TG128/C1 AR/noMTP,
+RAM0/liveOFF/SSD0 and262273capacity. Full128ID outputs/all32frontiers,loaded
+images,184selected HCproducers/profile and unchanged other phase geometry
+are required. Traced samples remain separate from ordinary throughput.
+
+200rejecting method controls,10phase-ledger controls and19fresh-state controls
+pass. First nullable frozen-field mutation test failure1is retained and fixed
+without weakening keeper equality;no remote work arose from it. R567strong/
+release/31hash exact saved-array replay/two external scans bind the predecessor.
+Fresh read-only .157boot/registry/KFD/modelstat,source FIEMAP/cacheinventory,
+profiler/library,RAM/disk/CPU pass beforefreeze;all repeat beforestage.
+Limits900s/case,4800swhole,CPU100C;stopfirstfailure. Five-FD/peerwaiver remains,
+leases=[],no waived-lock/port verification or futuregrant. The frozen method
+is preparation,not model performance or admission evidence. NormalR509/R520
+and MTPpause stay;actual model results/closure are pending.
+[Method receipt](development/validation/qwen-hc-moe-balanced-model8k-method-2026-10-29.json).

@@ -15286,3 +15286,25 @@ at2026-10-29T10:30:37.244815UTC. Two external ownedPID/start/group scans and KFD
 empty,boot/modelstat/registry links match. Leases=[]under waiver,no waived-lock/
 port-check claim. No own GPUjob/waiter/reservation/futuregrant. Shared model
 preparation is next;any later GPUscope needs fresh exact plan/live checks.
+
+
+## R569 balanced HC shared-model comparison — 2026-10-29
+
+Frozen run lie-hc-moe-balanced-model8k-20261029-r569,plan34586478cd60eac19414af6da7b75ff20bddabb87654af4d5f7bb31b40c52fa4.
+Same exact R568captured executable/path/module,original Q2 physical corpus and
+shared C17 caller;private balanced OFF0/ON1. Two separate profiled8Kcorpuswalks,
+two declared process warmups and four ABBA2K/4K/6K/8Kwalks,all PP2048/chunk2048/
+TG128/C1 AR/noMTP/RAM0/liveOFF/SSD0,capacity262273. Require every complete128ID
+output/physicalprefix and loaded module,184selected producers per profile,
+identical other-kernel phase counts/geometry and exact signed timing closure.
+No model-quality claim. Method200negative controls,10phase controls and19fresh-
+state controls pass;the initial nullable-value test mutation failure is kept.
+
+R567strongd1040f2b/release4e0774a9 and31hash/full saved-array CPUreplay/two
+external scans verify. Fresh read-only boot/registry/KFD/modelstat,FIEMAP/cache
+inventory,RAM/disk/CPU and installed profiler/library checks pass beforefreeze;
+repeat live gates beforestage. Original-FD/peerwaiver remains:leases=[],no lock
+or port-verification claim. Limits900s/case/4800swhole/CPU100C,stopfirstfailure.
+Keeper owns process groups,hash/independent review,two strong-retirement scans,
+release and external verification/exact CPUreplay. No remote build/install/
+modelpayloadhash/conversion/tuning/foreigncleanup/defaultchange/futuregrant.
