@@ -34625,3 +34625,27 @@ No accepted test is repeated. Fresh read-only R573release/boot/modelstat/
 registry/KFD/RAM/disk/CPU/numpy freeze checks pass. Three synthetic cases only,
 raw180s,each complete operator900s,whole3000s,CPU100C. Admission pending;
 no normal selection/MTP/model throughput claim.
+
+R578FINE: admitted16:17:24.790204UTC supervisor158202/start69181362;
+all3clients/review/driver/collection and exact independent CPU replay exit0.
+71hashes verified,16full integer byte/alignment cases(all half-scale patterns),
+44complete numerical array pairs/88encoded FP64/6changed-input replays and
+32graph nodes/304arguments/26edges pass. All10,314,300,288uncompressed synthetic
+bytes remain remotely in hash-verified archives; metadata is collected locally.
+
+Complete native/global32 latency4.819809to4.843995ms(+0.501805%),bothorders
+regress;private OFF. Native/buffer32 latency4.874299to4.840707ms(-0.689177%),
+5/6measured pairs favorable,AB/BA-0.829449/-0.548685%. Retain this small benefit
+for the shared model prefill caller;no arbitrary minimum-gain rejection or
+unchanged global32 retry. All16warm/measured samples are retained. Component
+timing includes buffer setup, original projection and convolution boundary;
+it does not establish model PP/TG,occupancy or DRAM bandwidth. The shared
+model PP2048/TG128/AR/context/resource gates remain before normal selection.
+
+Strongaa1734d539b3bff9184fa489b187b7f2afd154343563108e0734619b8056f49a;
+releaseab2d4051936ecebba94d9a5f36ce7bee5eac57b8325582e8fcda896e26a0abd5
+at16:18:35.924900UTC. Two external owned PID/start/group scans are empty,
+KFDempty,boot/modelstat/registry linkage verifies. Leases=[]underwaiver,no
+lock/port operation. No owned GPUjob/waiter/reservation/futuregrant;R509/R520/
+MTPpause unchanged.
+[Actual GPU result/all pairs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-ADDRESS-R578.md).

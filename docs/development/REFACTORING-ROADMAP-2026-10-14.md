@@ -486,8 +486,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         Original numerical helpers/full-array FP64 suffix/C++ verify lambda
         and loaded-module checker stay literal. GPU remains pending.
         [Client preparation](validation/qwen-ssm-q8-address-qualifier-2026-10-29.json).
-        - [ ] Qualify actual raw bytes/alignment, full outputs/FP64/graphs and
-          complete timing. Normal delivery and model PP/AR remain pending.
+        - [x] R578actual GPU byte/numerical/timing gate:16integer byte/alignment
+          cases with all65536half-scale bit patterns;44full paired numerical
+          arrays/88FP64/6changed-input replays/32nodes/304args/26edges pass.
+          All71hashes/exact CPUreplay/two external retirement scans0. Global32
+          complete latency+0.501805%,private OFF;buffer32-0.689177%,5/6pairs,
+          bothAB/BA-0.829449/-0.548685%. Retain the small buffer benefit;
+          no minimum-gain veto, unchanged global retry or model throughput claim.
+          [All pairs/result](validation/qwen-ssm-q8-address-component-2026-10-29.json).
+          - [ ] Deliver only qualified buffer32 in the shared C17/model
+            prefill caller with native AR/shape fallbacks; measure canonical
+            PP2048/TG128 C1 AR/resource guards through256K before selection.
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;
     do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.

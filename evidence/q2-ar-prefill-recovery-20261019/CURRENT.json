@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R577exact R575/R576 object clients linked;8CTest+raw-reader test pass;actual GPU numerics/timing pending",
+  "latest_completed_block": "R578actual Q8 byte/alignment/full SSM numerics and paired timing;buffer32-0.689177%retained,global32+0.501805%privateOFF",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-q2-tile32-20261029-r573",
-    "plan_sha256": "169f3f531df8f57743bcf0fd8bd74a60beb15395a11248a63c93a831ef4e0054",
-    "strong_sha256": "e7d8e71c5aa7507034813ffe54a7ecac01e689f6f9483524de8f366b84e6607f",
-    "release_sha256": "dead10da35e8477794ebfd48c0c7e2715acb9e058e58fba2dd63d695484bc365",
+    "label": "lie-ssm-q8-address-20261029-r578",
+    "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
+    "strong_sha256": "aa1734d539b3bff9184fa489b187b7f2afd154343563108e0734619b8056f49a",
+    "release_sha256": "ab2d4051936ecebba94d9a5f36ce7bee5eac57b8325582e8fcda896e26a0abd5",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "NUMERICAL_PASS_COMPONENT_REGRESSION_PRIVATE_ONLY"
+    "status": "BUFFER32_SMALL_COMPONENT_GAIN_RETAINED_GLOBAL32_REGRESSION_NOT_SELECTED_MODEL_DELIVERY_PENDING"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze one bounded raw/global32/buffer32 synthetic GPU window; stop first failure; check full raw/numerical arrays, exact modules/graphs and complete event times before any shared model/default delivery.",
+  "next": "Integrate only buffer32 through the shared C17/model prefill caller for the qualified native geometry, preserve original AR/fallback, then measure canonical PP2048/TG128 C1 AR through256K. Retain every small gain if whole-model/resource guards pass; no unchanged global32 retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze one bounded raw/global32/buffer32 synthetic GPU window; stop first failure; check full raw/numerical arrays, exact modules/graphs and complete event times before any shared model/default delivery.",
+  "next_action": "Integrate only buffer32 through the shared C17/model prefill caller for the qualified native geometry, preserve original AR/fallback, then measure canonical PP2048/TG128 C1 AR through256K. Retain every small gain if whole-model/resource guards pass; no unchanged global32 retry.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R578frozen raw/global32/buffer32 exact SSM comparison;fresh live admission next",
+  "current_work": "Deliver qualified small buffer32 SSM prefill benefit through shared C17/model caller;normal model/AR/context guards pending",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R577linked and qualified;R57870method/16freeze refusal checks and fresh read-only state passed",
+  "current_goal_turn_classification": "progress:R578actual GPU complete-byte/numerical/timing/replay/retirement qualified;small buffer gain retained",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8166,7 +8166,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Freeze one bounded raw/global32/buffer32 synthetic GPU window; stop first failure; check full raw/numerical arrays, exact modules/graphs and complete event times before any shared model/default delivery.",
+  "next_available_safe_action": "Integrate only buffer32 through the shared C17/model prefill caller for the qualified native geometry, preserve original AR/fallback, then measure canonical PP2048/TG128 C1 AR through256K. Retain every small gain if whole-model/resource guards pass; no unchanged global32 retry.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17512,15 +17512,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-hc-moe-balanced-model256k-20261029-r570",
-    "plan_sha256": "2a230d57293e440c423a29b62ce55acc23ca8ab19387807a970b12c56b11230b",
-    "strong_sha256": "ccd1e75ad254dbca0049c38ee5ccaa749e497faaa434005b6e8fda8803298425",
-    "release_sha256": "18fc46718e33fc05c19974a0bbcf8f2df435aa1b61fd01ed7e92b0cd2116b0b6",
+    "label": "lie-ssm-q8-address-20261029-r578",
+    "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
+    "strong_sha256": "aa1734d539b3bff9184fa489b187b7f2afd154343563108e0734619b8056f49a",
+    "release_sha256": "ab2d4051936ecebba94d9a5f36ce7bee5eac57b8325582e8fcda896e26a0abd5",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "COMPONENT_POSITIVE_RETAINED_MODEL_PP_INCONCLUSIVE_NORMAL_NOT_ADMITTED"
+    "status": "BUFFER32_SMALL_COMPONENT_GAIN_RETAINED_GLOBAL32_REGRESSION_NOT_SELECTED_MODEL_DELIVERY_PENDING"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -17851,8 +17851,10 @@
     "GPU_used": false
   },
   "r578": {
-    "plan": "evidence/q2-ar-prefill-recovery-20261019/r578-ssm-q8-address-component/window-plan.json",
-    "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
-    "GPU_started": false
+    "receipt": "docs/development/validation/qwen-ssm-q8-address-component-2026-10-29.json",
+    "sha256": "9c7aa82e7a1bcee05874c0ac2d69bfc6cd39ae68e051c81e11b82eed8946bd8d",
+    "GPU_used": true,
+    "passed": true,
+    "normal_default_changed": false
   }
 }

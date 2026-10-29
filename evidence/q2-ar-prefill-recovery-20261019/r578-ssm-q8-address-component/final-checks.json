@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "receipt_sha256": "9c7aa82e7a1bcee05874c0ac2d69bfc6cd39ae68e051c81e11b82eed8946bd8d",
+  "all16pair_samples_recomputed": true,
+  "local_metadata_hashes_verified": 68,
+  "exact_remote_CPU_replay_artifacts": 71,
+  "owned_identities": [
+    {
+      "pid": 158210,
+      "process_group": 158210,
+      "start_ticks": 69181461
+    },
+    {
+      "pid": 158218,
+      "process_group": 158218,
+      "start_ticks": 69181613
+    },
+    {
+      "pid": 158231,
+      "process_group": 158231,
+      "start_ticks": 69182718
+    },
+    {
+      "pid": 158245,
+      "process_group": 158245,
+      "start_ticks": 69183824
+    }
+  ],
+  "actual_driver_exit": 0,
+  "actual_collection_exit": 0,
+  "normal_unchanged": true
+}

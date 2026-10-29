@@ -8,5 +8,12 @@
   "qualification": "docs/development/validation/qwen-ssm-q8-native-address-preparation-2026-10-29.json",
   "qualification_sha256": "d02b0d4d992730249e38e9c78d3406974ac1bc141ac320231fc484792f887ff0",
   "GPU_used": false,
-  "default_enabled": false
+  "default_enabled": false,
+  "GPU_component_qualification": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-address-component-2026-10-29.json",
+    "sha256": "9c7aa82e7a1bcee05874c0ac2d69bfc6cd39ae68e051c81e11b82eed8946bd8d",
+    "buffer_latency_delta_pct": -0.6891768979483515,
+    "normal_default_changed": false,
+    "model_performance_assessed": false
+  }
 }

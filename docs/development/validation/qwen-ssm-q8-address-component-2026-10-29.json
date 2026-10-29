@@ -1,0 +1,94 @@
+{
+  "schema": "synapse-lie.ssm-q8-address-component.v1",
+  "passed": true,
+  "GPU_used": true,
+  "label": "lie-ssm-q8-address-20261029-r578",
+  "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
+  "admission": {
+    "at": "2026-10-29T16:17:24.790204+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
+    "preflight_exits": {
+      "fixture-buffer32": 0,
+      "fixture-global32": 0,
+      "fixture-raw": 0
+    },
+    "supervisor_pid": 158202,
+    "supervisor_start_ticks": 69181362
+  },
+  "decision": "BUFFER32_SMALL_COMPONENT_GAIN_RETAINED_GLOBAL32_REGRESSION_NOT_SELECTED_MODEL_DELIVERY_PENDING",
+  "numerical_qualification_passed": true,
+  "original_Q8_bytes_exact": true,
+  "all_65536_scale_bit_patterns": true,
+  "raw_byte_alignment_cases": 16,
+  "raw_byte_alignment_phases": 8,
+  "full_array_pairs": 44,
+  "encoded_FP64_witnesses": 88,
+  "changed_input_graph_replays": 6,
+  "graph_nodes": 32,
+  "graph_arguments": 304,
+  "graph_edges": 26,
+  "timing": {
+    "global32": {
+      "native_ms": 4.8198091666666665,
+      "candidate_ms": 4.8439952,
+      "latency_delta_pct": 0.5018047913722734,
+      "improving_pairs": 2,
+      "measured_pairs": 6,
+      "order_latency_delta_pct": {
+        "AB": 0.15240825959945692,
+        "BA": 0.8538071068620923
+      },
+      "all_samples_retained": true,
+      "selected_for_model_followup": false
+    },
+    "buffer32": {
+      "native_ms": 4.874299261111111,
+      "candidate_ms": 4.840706716666666,
+      "latency_delta_pct": -0.6891768979483515,
+      "improving_pairs": 5,
+      "measured_pairs": 6,
+      "order_latency_delta_pct": {
+        "AB": -0.8294489321846288,
+        "BA": -0.5486853479862663
+      },
+      "all_samples_retained": true,
+      "selected_for_model_followup": true
+    }
+  },
+  "timing_scope": "Complete SSM Q8 projection plus four-tap convolution boundary in captured GPU events; typed buffer descriptor setup included; equal per-arm conditioning; CPU copy/oracle excluded",
+  "minimum_gain_threshold": null,
+  "model_inference": false,
+  "quality_assessed": false,
+  "model_throughput_assessed": false,
+  "normal_default_changed": false,
+  "all_16_pair_samples": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-ADDRESS-R578-SAMPLES.csv",
+  "all_16_pair_samples_sha256": "118e7754a66baa20ed381259560b28a3b7d8c878fe10531780294724aab7fa78",
+  "artifact_hashes_verified": 71,
+  "local_metadata_hashes_verified": 68,
+  "exact_independent_CPU_replay": true,
+  "strong_sha256": "aa1734d539b3bff9184fa489b187b7f2afd154343563108e0734619b8056f49a",
+  "release_sha256": "ab2d4051936ecebba94d9a5f36ce7bee5eac57b8325582e8fcda896e26a0abd5",
+  "released_at": "2026-10-29T16:18:35.924900+00:00",
+  "external_verification_passed": true,
+  "external_owned_process_scans": 2,
+  "KFD_empty_at_external_scans": true,
+  "model_metadata_unchanged": true,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "future_grant": false,
+  "archive_uncompressed_bytes": 10314300288,
+  "raw_archives_retained_remote": {
+    "raw": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-q8-address-20261029-r578/raw/arrays.bin.gz",
+    "global32": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-q8-address-20261029-r578/global32/arrays.bin.gz",
+    "buffer32": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-q8-address-20261029-r578/buffer32/arrays.bin.gz"
+  },
+  "raw_archives_compressed_bytes": {
+    "raw": 208631265,
+    "global32": 1462789143,
+    "buffer32": 1462789143
+  },
+  "next": "Integrate only buffer32 through the shared C17/model prefill caller for the qualified native geometry, preserve original AR/fallback, then measure canonical PP2048/TG128 C1 AR through256K. Retain every small gain if whole-model/resource guards pass; no unchanged global32 retry."
+}

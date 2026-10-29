@@ -1,3 +1,19 @@
+## 2026-10-29 — R578 FINE, original-Q8 SSM scope released
+
+Plan5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989,
+admitted16:17:24.790204UTC,supervisor158202/start69181362;released16:18:35.924900UTC.
+All3synthetic clients/review/driver/collection/exact CPUreplay exit0.71artifact
+hashes,16raw byte/alignment cases,44numeric array pairs/88FP64/6graph replays
+verify. Strongaa1734d539b3bff9184fa489b187b7f2afd154343563108e0734619b8056f49a;
+releaseab2d4051936ecebba94d9a5f36ce7bee5eac57b8325582e8fcda896e26a0abd5.
+Two independent external owned PID/start/group scans empty,KFDempty,boot/
+modelstat/registry receipts match. Leases=[]/owner-waived-five-fds,ports=[];
+no waived-lock or port operation claimed. No own GPUjob/waiter/reservation/
+futuregrant. Buffer component-0.689177% retained for later model qualification;
+global32+0.501805% stays private OFF. NormalR509/R520/MTPpause unchanged.
+No later availability scan or automatic next-window admission is claimed.
+[Receipt](development/validation/qwen-ssm-q8-address-component-2026-10-29.json).
+
 ## 2026-10-29 — R578 frozen original-Q8 SSM address comparison
 
 Plan5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989,

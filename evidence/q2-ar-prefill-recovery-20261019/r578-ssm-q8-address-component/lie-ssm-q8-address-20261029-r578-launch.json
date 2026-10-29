@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
+  "runner_source_sha256": "09b7bb9c37a7e2a83c6c8fbc7b18c78e7bd61216bfca9093c35b8640718e7a85",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r578-ssm-q8-address-component/lie-ssm-q8-address-20261029-r578-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}
