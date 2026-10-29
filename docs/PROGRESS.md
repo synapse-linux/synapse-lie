@@ -34612,3 +34612,16 @@ pairs/44FP64 witnesses/threechanged-input replays/eighttiming pairs per variant.
 Local GPUmasked,nice10,max2jobs,CPUpeak85Cunder98limit. No .157 action/model
 run or throughput claim;R573 is latest actual release,R509/R520/MTPpause stay.
 [Exact-object clients](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-ADDRESS-QUALIFIER-R577.md).
+
+R578three-case method frozen at plan
+5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989.
+Seventy scope/frame/stage/preflight negative controls and actual child7exit
+preservation pass; sixteen simulated fresh-state refusals pass. All owned
+process/retirement helpers and main flow stay exact except selecting three
+GPUmasked preflights. Initial combined command1is retained: freezer test ran
+before parent thermal result publication. The method subprocess had passed0;
+only that dependent check is rerun after correcting the ordering dependency.
+No accepted test is repeated. Fresh read-only R573release/boot/modelstat/
+registry/KFD/RAM/disk/CPU/numpy freeze checks pass. Three synthetic cases only,
+raw180s,each complete operator900s,whole3000s,CPU100C. Admission pending;
+no normal selection/MTP/model throughput claim.

@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Freeze one original-Q8 byte/global32/buffer32 full SSM qualification scope",
+  "current_work": "R578frozen raw/global32/buffer32 exact SSM comparison;fresh live admission next",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:three exact-object clients linked;original numerical/loaded-reader oracles preserved;CPU/sanitizer/refusal gates pass",
+  "current_goal_turn_classification": "progress:R577linked and qualified;R57870method/16freeze refusal checks and fresh read-only state passed",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -17849,5 +17849,10 @@
     "receipt": "docs/development/validation/qwen-ssm-q8-address-qualifier-2026-10-29.json",
     "sha256": "8cb472daa4543e8f85c75cb6dc1c7cc96d09f61056b1ca5bd2827b2868fad214",
     "GPU_used": false
+  },
+  "r578": {
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r578-ssm-q8-address-component/window-plan.json",
+    "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
+    "GPU_started": false
   }
 }

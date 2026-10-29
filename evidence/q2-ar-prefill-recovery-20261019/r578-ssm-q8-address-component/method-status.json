@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "actual_method_exit_code": 0,
+  "actual_combined_thermal_exit_code": 1,
+  "reason": "method subprocess check=True passed; subsequent freezer control ran before the parent thermal result was written",
+  "accepted_method_checks_sha256": "c409b85a54bfe293c630285c067af2625555ba8150e972c1ae79d58ce0fb31ab",
+  "combined_thermal_log_sha256": "1adf422d46ee3ca88673b539ab463e6271f78bbb6b74e37b306ef0f50a0e6280",
+  "GPU_used": false
+}

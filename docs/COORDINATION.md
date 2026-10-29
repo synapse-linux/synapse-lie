@@ -1,3 +1,17 @@
+## 2026-10-29 — R578 frozen original-Q8 SSM address comparison
+
+Plan5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989,
+runlie-ssm-q8-address-20261029-r578. Exactly three sequential synthetic clients:
+original-byte/alignment transport, complete native64/global32 SSM and complete
+native64/buffer32 SSM. Exact R575/R576 numerical objects, no recompilation.
+Raw180s,each numerical900s,whole3000s,CPU100C; stop first failure. Full raw/
+numerical arrays,FP64,graphs/loaded modules,independent review/CPUreplay and
+owned strong/release/two external scans required. No model inference/hash,
+build/install/tuning/foreign cleanup or futuregrant. Leases=[] under owner
+waiver; no lock/port operation claimed. Fresh read-only freeze verifies actual
+R573 strong/release,boot/modelstat/registry,KFDempty,RAM/disk/CPU/numpy. Runtime
+rechecks before stage; frozen plan alone is not GPU admission.
+
 ## 2026-10-29 — R563 FINE, scalar Q2 panel scope released
 
 Runlie-q2-panel-native-20261029-r563,plan86e6e1e497367a2442d989f733758f7d8d3ea1cd67f53fbb541386745f900fb0.

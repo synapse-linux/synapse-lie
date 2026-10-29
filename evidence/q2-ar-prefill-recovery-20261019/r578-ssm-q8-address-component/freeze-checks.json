@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "SSH_used": false,
+  "admission": false,
+  "local_method_sources_verified": true,
+  "simulated_live_data": true,
+  "invalid_fresh_states_rejected": [
+    "boot_id",
+    "kfd",
+    "strong_sha256",
+    "release_sha256",
+    "model_stat",
+    "CPU_mC",
+    "CPU_mC",
+    "memory_available_kib",
+    "disk_free_bytes",
+    "tail.boot_id",
+    "tail.event",
+    "tail.label",
+    "tail.strong_closure_sha256",
+    "tail.receipt_sha256",
+    "tail.receipt",
+    "tail.future_grant"
+  ],
+  "source_sha256": {
+    "freeze-plan.py": "9d65545897a3494edf5d94e260da45f0c03a6592ab0340fcef78a3cf919e1f41",
+    "test-freeze.py": "890c5dcbe3975ae18ef04b8cf048a3d3ef1b0ff5ae8d82acefacc614da4bf4ae"
+  }
+}
