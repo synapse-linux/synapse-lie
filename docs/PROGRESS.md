@@ -34545,3 +34545,25 @@ R573 remains latest actual release;R509/R520/MTPpause unchanged. Next existing
 P01intake is bounded original-Q8 weight addressing and actual compiler support,
 preserving code/scale bits and true2byte alignment before any new GPU scope.
 [Static result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PREFETCH-FENCE-R574.md).
+
+## 2026-10-29 — R575 original-Q8 address compiler gate retained
+
+The C17 coordinate oracle covers all1,310,720native blocks and3,932,160scale/
+code reads over44,564,480original bytes, including eight2byte alignment phases,
+overflow and13invalid coordinates. Normal/ASan/UBSan/LSan CTests pass. Typed
+ROCm7.2.4builtins compile to actual gfx1151buffer reads with no CK dependency
+or fabricated alignment. This is compiler/CPU evidence, not GPU transport,
+SSM numerical equivalence or performance evidence.
+
+The first checker1 assumed a16byte complete argument frame. Retain that failure
+and validate all15records of the actual272byte frame, including HIP implicit
+arguments, against the same object/IR and accepted tests. Minimal global and
+buffer copy probes both use10VGPR; global uses4SGPR/22packets, buffer8/26.
+The global probe already uses a scalar base plus32bit offsets, whereas actual
+SSM uses vector64bit addresses. Prepare three actual160byteABI SSM arms to
+separate address arithmetic from buffer-load effects; no timing claim yet.
+
+Previous status-only goal turn classified no progress; this continuation
+consolidates the qualified block before numerical integration. R573 remains
+the latest actual GPU release; normalR509/R520 and MTPpause are unchanged.
+[Compiler result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-ADDRESS-R575.md).

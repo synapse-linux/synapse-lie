@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R574SSM fence source/host/ISA gate:24native functions/12entries exact,2normal/sanitizer tests;only scalar increment moves,prefetch hypothesis not realized",
+  "latest_completed_block": "R575typed buffer compiler/C17 address gate;1.310720Mblocks/2normal-sanitizer tests;device transport/numerics/timing pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-tile32-20261029-r573",
@@ -19,7 +19,7 @@
     "status": "NUMERICAL_PASS_COMPONENT_REGRESSION_PRIVATE_ONLY"
   },
   "owned_gpu_work_remaining": false,
-  "next": "P01 next distinct operand intake: original Q8 weight-load addressing with bounded raw buffer resources/32-bit offsets, preserving scale/code bits and alignment2. Validate compiler support and current ISA cost before a shader or GPU plan.",
+  "next": "Prepare matched actual SSM arms with unchanged160byteABI,all original numerical operations and64/32-bit address comparison. Charge buffer setup and validate exact whole arrays/graphs before timing; no current GPU scope.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "P01 next distinct operand intake: original Q8 weight-load addressing with bounded raw buffer resources/32-bit offsets, preserving scale/code bits and alignment2. Validate compiler support and current ISA cost before a shader or GPU plan.",
+  "next_action": "Prepare matched actual SSM arms with unchanged160byteABI,all original numerical operations and64/32-bit address comparison. Charge buffer setup and validate exact whole arrays/graphs before timing; no current GPU scope.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R574actual instruction order audited;no new GPU window. P01 Q8 weight-addressing intake next.",
+  "current_work": "R575compiler gate passed;prepare actual160byteABI native/global32/buffer32 SSM comparison",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:implemented and compiled matched SSM fence controls;complete ISA refutes intended operand change before a GPU run",
+  "current_goal_turn_classification": "progress:implemented typed original-Q8 address probes and exhaustive C17 coordinates;actual compiler lowering/implicit ABI verified",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8166,7 +8166,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "P01 next distinct operand intake: original Q8 weight-load addressing with bounded raw buffer resources/32-bit offsets, preserving scale/code bits and alignment2. Validate compiler support and current ISA cost before a shader or GPU plan.",
+  "next_available_safe_action": "Prepare matched actual SSM arms with unchanged160byteABI,all original numerical operations and64/32-bit address comparison. Charge buffer setup and validate exact whole arrays/graphs before timing; no current GPU scope.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17834,5 +17834,10 @@
     "sha256": "4a3f3d22fc4678cf64fe855f11e2a3b94b7a46ed59dacaa9e4cdb2c40ec9515e",
     "GPU_used": false,
     "shader_implemented": false
+  },
+  "r575": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-address-preparation-2026-10-29.json",
+    "sha256": "1b407c798d286b52866ff43267ac0be938506d16969809616e7a7c06f9a7e95e",
+    "GPU_used": false
   }
 }

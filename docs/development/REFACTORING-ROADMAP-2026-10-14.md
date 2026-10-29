@@ -458,6 +458,20 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
     not realized;no GPUwindow or performance verdict/admission follows.
     Retain the unmeasured scalar variant and actual ABI distinction160/64bytes.
     [Static result](validation/qwen-ssm-prefetch-fence-preparation-2026-10-29.json).
+  - [x] R575 original-Q8 address compiler/C17 preparation: all1,310,720native
+    blocks/3,932,160scale-code loads/exact44,564,480byte extent and eight2byte
+    alignment phases pass normal/ASan/UBSan/LSan checks. Installed typed ROCm
+    resource builtins emit two128bit buffer reads plus one16bit scale read;
+    no CK dependency, fabricated alignment, model payload or GPU execution.
+    Full272byte HIP argument metadata and all15records verified; initial
+    checker1 retained and corrected against the same saved object/IR/tests.
+    Minimal global probe already uses32bit lane offsets; buffer adds scalar
+    setup. Actual SSM uses vector64bit addresses, so compare native/global32/
+    buffer32 with the same160byte ABI before claiming an addressing benefit.
+    [Compiler gate](validation/qwen-ssm-q8-address-preparation-2026-10-29.json).
+    - [ ] Bind those three paths to the original SSM numerical body; qualify
+      exact raw bytes/alignment, full outputs/FP64/graphs and complete timing.
+      Normal delivery and actual model PP/AR remain pending.
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;
     do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.
