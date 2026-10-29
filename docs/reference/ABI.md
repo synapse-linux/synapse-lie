@@ -1,5 +1,20 @@
 # Experimental transitional execution ABI 6
 
+## Private shared Q2 model binding — October29,2026
+
+`qwen_q2_panel_model.h` separates stored tensor K768 from logical consumer FF640.
+Its C17 validator and memory plan refuse before allocation on swapped dimensions,
+unknown observations,overflow or insufficient headroom. Reserve calculation uses
+the existing `memory_live` contract. No original kernel arguments or numerical
+body change;the saved R551 pack/consumer C ABI is reused directly.
+
+The private model adapter prepares/seals once after executor allocation. Five
+C++ class users are rebuilt together. The executor acquires the view loan at
+finish and drops it only after successful resource close;the original Model
+live-session guard closes sessions/graphs before executor/model retirement.
+Normal builds do not select this private path. Public CLI/HTTP,session/KV and
+reactive ABIs are unchanged;actual GPU launch and normal admission remain open.
+
 ## Private Q2 panel lifetime contract — October29,2026
 
 `lie/qwen_q2_panel_owner.h` defines an additive,version1 C17 host contract.

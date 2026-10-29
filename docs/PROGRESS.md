@@ -1,3 +1,32 @@
+## 2026-10-29 — R553 shared private Q2 panel model binding
+
+Private bench/server/captured clients share the original model loader/executor
+with the bounded C17 mirror owner. Preparation occurs once after normal executor
+allocation,before sessions/graphs. C17 reserves full requested-context sessions,
+deferred scratch and the existing shared memory reserve. All48source shapes are
+checked before allocating;stored K768 and logical FF640 are separate inputs.
+An early unqualified draft conflated them;source/catalogue audit corrected it
+before GPU use,and both swapped-width refusal tests now pass.
+
+The executor's loan lasts through successful resource retirement. The original
+live-session Model close guard and executor-before-model order remain. Unsupported
+phase/shape/target/budget uses native;accepted consumer failure does not retry it.
+The exact actual-body CPU fixture passes normal and ASan/UBSan/LSan,including
+48pack identities,all consumer bindings,load-once choice,fallbacks,partial open,
+failed pack and failed close. Five C++ class users compile consistently;207owned
+source dependencies and14static call edges verify. The actual optimized close
+uses a local tail clone;initial relocation-only/demangled-name reader refusals
+are preserved and resolved using the exact section/address disassembly.
+
+All three clients link the same37images:36old images unchanged and one saved
+R551 image. No numerical/shader rebuild. Initial fixture missing-header failure,
+overstrict unchanged-adapter assertion and audit destination/dependency errors
+remain in evidence;all final checks pass. No remote/GPU/model inference or new
+PP/TG/memory-fit claim. Normal R509/R520 and MTPpause remain. Next fresh bounded
+original-model qualification must charge load/pack/peak memory,prove real launches
+and compare canonical PP2048/TG128 through256K with ordinary AR guards.
+[Receipt](development/validation/qwen-q2-panel-model-preparation-2026-10-29.json).
+
 ## 2026-10-29 — R552 bounded C17 Q2 panel lifetime
 
 Shared C17 model-mirror ownership now uses the existing GPU resource machinery:

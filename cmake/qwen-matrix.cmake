@@ -68,6 +68,13 @@ list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q2_panel_owner.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q2_panel_owner.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   src/models/qwen_q2_panel_owner.c include/lie/qwen_q2_panel_owner.h)
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q2_panel_model.c)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q2_panel_model.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  src/models/qwen_q2_panel_model.c include/lie/qwen_q2_panel_model.h
+  src/memory_live.c include/lie/memory_live.h
+  adapters/hip/qwen-q2-panel-model.inc adapters/hip/qwen-q2-panel-executor.inc
+  adapters/gufo-state/qwen-q2-weight-panel-model-candidate-edits.json)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q8_planar_owner.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_q8_planar_owner.h
   src/models/qwen_q8_planar_owner.c

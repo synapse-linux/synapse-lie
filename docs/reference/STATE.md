@@ -3,6 +3,15 @@
 
 ## Immutable Q2 weight panels
 
+R553's private model binding prepares/seals the48views once after normal executor
+allocation and before inference/capture. Its executor keeps the loan through
+successful execution-resource retirement;the original Model live-session guard
+and close order retire session graphs first. Source validation distinguishes
+physical K768 and logical FF640. Memory admission reserves full requested-context
+session state and deferred scratch before considering additional mirror bytes.
+This is compiled/host-qualified integration;actual GPU model/fault/fit acceptance
+is still pending. No snapshot or automatic-prefix-cache representation changes.
+
 The private C17 Q2 panel owner is model weight state,not a KV/RAM/SSD prefix
 cache. It changes no session snapshot bytes or cache identity. The source root
 owns the immutable original weights;the panel child owns additional GPU storage.

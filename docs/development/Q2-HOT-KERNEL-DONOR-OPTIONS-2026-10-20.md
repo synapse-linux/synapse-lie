@@ -2236,3 +2236,28 @@ resident benefit remains retained. Next bind actual load/retirement and the
 qualified saved consumer,charge model memory/load,and qualify original-model
 PP2048/chunk2048/TG128 through256K with ordinary AR guards. R509/R520/MTPpause
 remain;this does not close the broader P03 family.
+
+### P03 shared original-model caller preparation — R553
+
+The [private model binding](validation/qwen-q2-panel-model-preparation-2026-10-29.json)
+now connects the C17 owner to load,forward and retirement in the same provider
+archive used by bench/server/captured. Prepare after normal executor allocations,
+reserve complete requested-context sessions plus deferred scratch and the shared
+host reserve,then seal all48views before any inference. One executor ticket lasts
+until successful execution-resource retirement. The original model live-session
+guard and executor-before-model close order stay. Native paths remain for
+unsupported target/shape/phase or unavailable budget;an accepted failed panel
+consumer is never retried natively.
+
+The stored down width is768 while logical FF is640. A dedicated C17 source-plan
+validator prevents their conflation;the original unqualified draft was corrected
+before any GPU/model request. Both actual-body CPU/sanitizer checks pass,
+including all48pack bindings,the complete consumer binding,immutable choice,
+fallbacks and partial-close/failure retention. All five C++ class users were
+compiled consistently,207project dependencies pinned and14static call edges
+verified,including the compiler's resolved close-tail clone. Three clients share
+all36old whole GPU images plus the exact R551 saved numerical image;zero shader
+compiles. Normal R509/R520 remains selected,MTP stays paused. Actual GPU model
+launch/fit/load/peak-memory and PP2048/TG128 through256K remain mandatory before
+normal admission. Static symbols and a model-ready host fixture are not launch
+or throughput evidence.

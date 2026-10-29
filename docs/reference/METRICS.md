@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The R553 private model comparison emits one `LIE_Q2_PANEL_MODEL` JSON diagnostic
+at load:ready slots/pack calls,additional mirror bytes,preparation wall ns and
+validity,full future-session/deferred scratch reservation and observed memory
+headroom. A native reason is explicit for unsupported or unavailable views.
+This is not a public metric or a token-throughput denominator. CPU fake-SDK
+fixture values are not model load,pack performance or physical memory evidence.
+
 The private Q2 panel owner's introspection reports additional allocated bytes,
 budget,ready publications,pack/reuse counts,borrowers and preparation wall ns.
 Allocation accounting includes failed partial allocations and remaining storage

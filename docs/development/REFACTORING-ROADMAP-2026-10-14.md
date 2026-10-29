@@ -677,7 +677,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         preserved. Do not rerun the unchanged cohort or normal curve.
         [Result](validation/qwen-q2-compact-real-counts-component-2026-10-28.json).
     [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
-  - [ ] P03 global original-byte weight panels,R549–R552;component and host owner qualified,model gate open.
+  - [ ] P03 global original-byte weight panels,R549–R553;component and shared host binding qualified,model GPU gate open.
     - [x] Record paid151.127138ms/48Q2-down calls and native M2560/K640stored768
       shape before source. Distinct global layout;R433 temporal/R524LDS/R446
       argument results stay scoped. Preserve every original byte,including
@@ -717,9 +717,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Synthetic48-slot memory accounting is not actual model fit or residency.
       No numerical rebuild/default change or model call in this block.
       [Host receipt](validation/qwen-q2-panel-owner-2026-10-29.json).
-    - [ ] Bind that owner to actual model load/executor/graph retirement,
-      charge actual preparation/load and peak memory,keep exact native fallback
-      when unavailable/unqualified. Prove actual original-model caller/
+    - [x] R553 private shared model binding:prepare once after executor scratch,
+      reserve full requested-context sessions/deferred scratch with the existing
+      C17 memory policy,publish48 immutable views and hold the executor ticket
+      through retirement. Tensor K768 and logical FF640 are explicit separate
+      C17 inputs;the initial unqualified logical-as-stored draft is corrected
+      before GPU use. Actual-binding normal/sanitizer tests pass;five C++ class
+      users rebuilt,207source dependencies pinned,14static call edges verified.
+      Bench/server/captured link the same owner and saved R551 consumer;all36
+      old GPU images and the extra qualified image stay exact,no shader rebuild.
+      [Private binding](validation/qwen-q2-panel-model-preparation-2026-10-29.json).
+    - [ ] Charge actual preparation/load and peak memory,verify actual model
+      allocations and native fallback on the GPU. Prove original-model caller/
       launch and route envelope,canonical PP2048/TG128 through256K/AR guards
       before normal admission. No fitted context cutoff or model PP/TG claim;
       R509/R520 and MTPpause stay.

@@ -1,0 +1,62 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private original-Q2 panel comparison. Shared C17 fit/owner with load-once model preparation after executor allocation; executor-lifetime loan and exact native forward fallback. Reuse R551 saved numerical object; no normal/default activation.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "#include \"lie/qwen_q8_planar_owner.h\"",
+      "new": "#include \"lie/qwen_q8_planar_owner.h\"\n#include \"lie/qwen_q2_panel_model.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  const Config& config() const noexcept { return config_; }",
+      "new": "#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  bool LiePrepareQ2Panels(std::uint64_t session_bytes,std::uint32_t sessions,\n      std::uint64_t deferred_scratch,bool vision,std::string* error);\n  bool LieCloseQ2Panels(std::string* error);\n  lie_qwen_q2_panel_owner* LieQ2PanelOwner() const noexcept { return lie_q2_panels_; }\n#endif\n  const Config& config() const noexcept { return config_; }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  std::size_t max_q8_cols_{32};",
+      "new": "  std::size_t max_q8_cols_{32};\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  lie_qwen_q2_panel_owner* lie_q2_panels_{nullptr};\n  lie_gpu_resources* lie_q2_panel_pending_{nullptr};\n  bool lie_q2_panel_attempted_{false};\n  std::size_t lie_q2_panel_accounted_{0};\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "#include \"lie/hip_gpu_resources.hpp\"",
+      "new": "#include \"lie/hip_gpu_resources.hpp\"\n#include \"lie/memory_live.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "bool DeviceModel::LieCloseResources(std::string* error) {",
+      "new": "#include \"hip/qwen-q2-panel-model.inc\"\n\nbool DeviceModel::LieCloseResources(std::string* error) {\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  if(!LieCloseQ2Panels(error))return false;\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      case LIE_QWEN_BUILD_FINISH:\n        m->options_.lie_steering_values={};",
+      "new": "      case LIE_QWEN_BUILD_FINISH:\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n        if(!m->device_->LiePrepareQ2Panels(\n              m->SessionBytes(core::SessionMode::kAutoregressive,options.max_context),\n              options.decode_concurrency,m->DeferredScratchBytes(),\n              static_cast<bool>(m->vision_ && *m->vision_),error_msg) ||\n           !m->executor_->LieBindQ2Panels(error_msg))return LIE_BACKEND_FAILED;\n#endif\n        m->options_.lie_steering_values={};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool LieCloseResources(std::string* error);\n  void LieBindAttentionDispatch",
+      "new": "  bool LieCloseResources(std::string* error);\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  bool LieBindQ2Panels(std::string* error);\n  bool LieDropQ2Panels(std::string* error);\n#endif\n  void LieBindAttentionDispatch"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  mutable lie_qwen_stage_cache stage_cache_{};",
+      "new": "  mutable lie_qwen_stage_cache stage_cache_{};\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  lie_qwen_q2_panel_borrow lie_q2_panel_borrow_{};\n  bool LieQ2PanelDown(const DeviceLayer&,bool,const __half*,const float*,\n      std::uint32_t,bool,std::string*) const;\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::LieCloseResources(std::string* error) {",
+      "new": "#include \"hip/qwen-q2-panel-executor.inc\"\n\nbool Executor::LieCloseResources(std::string* error) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  stream_=nullptr;counts_ready_=nullptr;return true;",
+      "new": "  stream_=nullptr;counts_ready_=nullptr;\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  if(!LieDropQ2Panels(error))return false;\n#endif\n  return true;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        !(admission.compact_down\n              ? RoutedQ2ScaledHalfGemm(\n                    l.ffn_down_exps.data, scaled, inverse, s_.routed_tiles,\n                    route_.down_tiles, route_.tile_rows, s_.routed_bounds,\n                    s_.rows_slot, reinterpret_cast<__half*>(s_.down_e),\n                    c.hidden_size, c.expert_ff, stream_)\n              : RoutedQ2ScaledGemm(l.ffn_down_exps.data, scaled, inverse,\n                                   s_.routed_tiles, route_.down_tiles,\n                                   route_.tile_rows, s_.routed_bounds,\n                                   s_.rows_slot, s_.down_e, c.hidden_size,\n                                   c.expert_ff, stream_))) {",
+      "new": "#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n        !LieQ2PanelDown(l,admission.compact_down,scaled,inverse,n_tokens,\n            iq2_scope && iq2_scope->ordinary_prefill,error_msg)) {\n#else\n        !(admission.compact_down\n              ? RoutedQ2ScaledHalfGemm(\n                    l.ffn_down_exps.data, scaled, inverse, s_.routed_tiles,\n                    route_.down_tiles, route_.tile_rows, s_.routed_bounds,\n                    s_.rows_slot, reinterpret_cast<__half*>(s_.down_e),\n                    c.hidden_size, c.expert_ff, stream_)\n              : RoutedQ2ScaledGemm(l.ffn_down_exps.data, scaled, inverse,\n                                   s_.routed_tiles, route_.down_tiles,\n                                   route_.tile_rows, s_.routed_bounds,\n                                   s_.rows_slot, s_.down_e, c.hidden_size,\n                                   c.expert_ff, stream_))) {\n#endif"
+    }
+  ]
+}

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R553 private model binding](docs/development/validation/qwen-q2-panel-model-preparation-2026-10-29.json)
+connects the bounded C17 Q2 panel owner to shared load/forward/retirement.
+Host/sanitizer and three-client link/source checks pass;all36old GPU images and
+the additional R551 image stay exact without shader recompilation. Stored K768
+and logical FF640 are validated separately. Actual model GPU/memory/PP/TG gates
+remain open;R509/R520 and MTPpause stay selected.
+
 The [R552 shared C17 Q2 panel owner](docs/development/validation/qwen-q2-panel-owner-2026-10-29.json)
 adds bounded mirror storage,completion-before-publication and executor/graph
 lifetime tickets. Seven focused host/build-contract tests pass,including
