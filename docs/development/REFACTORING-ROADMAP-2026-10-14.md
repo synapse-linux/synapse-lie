@@ -727,6 +727,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Bench/server/captured link the same owner and saved R551 consumer;all36
       old GPU images and the extra qualified image stay exact,no shader rebuild.
       [Private binding](validation/qwen-q2-panel-model-preparation-2026-10-29.json).
+    - [x] R554 same-binary full256K qualification method:183CPU refusals,
+      23unchanged owner helpers,19fresh-state refusals;one-time48pack and
+      per-chunk consumer/whole-image/full-output oracles. Fresh live freeze
+      passes,no GPU admission from method checks.
+      [Method](validation/qwen-q2-panel-model256k-method-2026-10-29.json).
     - [ ] Charge actual preparation/load and peak memory,verify actual model
       allocations and native fallback on the GPU. Prove original-model caller/
       launch and route envelope,canonical PP2048/TG128 through256K/AR guards

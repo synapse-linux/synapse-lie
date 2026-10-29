@@ -20,8 +20,8 @@
     "whole_runner_exit": 0,
     "exact_saved_CPU_replay": true
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Fresh bounded original-Q2 model admission using the bound R553 clients. Verify48real model packs/borrowed consumer launches,load/preparation/peak memory and normal closure;compare canonical C1 AR/noMTP PP2048/chunk2048/TG128 through256K before normal promotion. Retain every warm/slow sample and the R551 resident benefit.",
+  "owned_gpu_work_remaining": true,
+  "next": "Poll the existing R554 launcher/remote keeper;verify actual admission and first traced native/panel model cases;continue exact frozen scope without restart.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3209,7 +3209,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Fresh bounded original-Q2 model admission using the bound R553 clients. Verify48real model packs/borrowed consumer launches,load/preparation/peak memory and normal closure;compare canonical C1 AR/noMTP PP2048/chunk2048/TG128 through256K before normal promotion. Retain every warm/slow sample and the R551 resident benefit.",
+  "next_action": "Poll the existing R554 launcher/remote keeper;verify actual admission and first traced native/panel model cases;continue exact frozen scope without restart.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3669,7 +3669,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Fresh bounded original-Q2 model admission using the bound R553 clients. Verify48real model packs/borrowed consumer launches,load/preparation/peak memory and normal closure;compare canonical C1 AR/noMTP PP2048/chunk2048/TG128 through256K before normal promotion. Retain every warm/slow sample and the R551 resident benefit.",
+  "current_work": "R554 exact frozen launcher active;metadata observation shows remote plan present but no admission/GPU client yet. Do not restart on an observation timeout. Same-binary model256K scope remains bounded and automatic own closure/release is required.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8106,7 +8106,10 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: R553 actual shared model binding built and host/source-qualified;explicit physical/logical K corrected before GPU;original-model GPU performance gate remains",
+  "last_goal_turn_classification": {
+    "classification": "progress",
+    "evidence": "R553 committed72b5c98e5;R554 complete canonical full256K method and actual nonzero/array/launch/pack/lifecycle negative checks pass;fresh live freeze without GPU stage."
+  },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -8160,7 +8163,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Fresh bounded original-Q2 model admission using the bound R553 clients. Verify48real model packs/borrowed consumer launches,load/preparation/peak memory and normal closure;compare canonical C1 AR/noMTP PP2048/chunk2048/TG128 through256K before normal promotion. Retain every warm/slow sample and the R551 resident benefit.",
+  "next_available_safe_action": "Poll the existing R554 launcher/remote keeper;verify actual admission and first traced native/panel model cases;continue exact frozen scope without restart.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -14151,7 +14154,16 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-q2-panel-model256k-20261029-r554",
+    "plan_sha256": "b119edb87a848ad477b2a43807ace314c42192fc2e911d6a3e9e0adb5d2afda4",
+    "state": "local_launcher_running_remote_admission_not_yet_observed",
+    "local_exec_session_id": 57982,
+    "local_launcher_pid": 382739,
+    "local_launcher_start_ticks": 26211370,
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds"
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -17478,5 +17490,13 @@
       }
     },
     "normal_default_changed": false
+  },
+  "q2_panel_model256k_method": {
+    "record": "docs/development/validation/qwen-q2-panel-model256k-method-2026-10-29.json",
+    "sha256": "a4c5ccf6542537f7967f43cf42a56d5e01a5aa99a37b162284f8de149218d9be",
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r554-q2-panel-model256k/window-plan.json",
+    "plan_sha256": "b119edb87a848ad477b2a43807ace314c42192fc2e911d6a3e9e0adb5d2afda4",
+    "GPU_used": false,
+    "admitted": false
   }
 }

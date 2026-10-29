@@ -1,3 +1,16 @@
+## 2026-10-29 — R554 original-model comparison ready
+
+Same exact R553 captured executable OFF/ON;two separate256K/TG1 traces,
+two full-process warmups and four full2K..256K unprofiled ABBA walks.
+Canonical C1 AR/noMTP PP2048/chunk2048/TG128,RAM0/liveOFF/SSD0.
+One-time48pack/6144per-profile consumers,full outputs and other launch
+geometry,loaded whole images,load/preparation and observed memory are required.
+183synthetic method refusals,23unchanged keeper helpers,19fresh-state
+refusals and actual nonzero child/archive checks pass. Fresh read-only .157
+R551 release/boot/KFD/modelstat/storage/library/RAM/thermal gates pass;
+no admission or GPU work yet. Full source/plan hashes freeze exact scope.
+[Method](development/validation/qwen-q2-panel-model256k-method-2026-10-29.json).
+
 ## 2026-10-29 — R553 shared private Q2 panel model binding
 
 Private bench/server/captured clients share the original model loader/executor
