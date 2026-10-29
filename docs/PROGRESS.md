@@ -9,6 +9,18 @@ Full warmups/ABBA and final review/collection/release remain active under the
 same driver2194/supervisor151422;no unprofiled throughput or normal admission
 claim. [Exact partial proof](../../evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json).
 
+Source-only normal-admission audit now identifies the remaining shared-plan
+boundary:the public Qwen snapshot contains the dense observer,while the actual
+private panel caller has no public successful-launch observation. Preserve dense
+indices,static fingerprint and host-call/device-launch distinction;compose a
+bounded C17 routed entry through the existing core/bench/actuator path. Frozen
+R559inputs rehash unchanged. Closed R557means separately price one-time packing
+439.936ms versus44.851ms saved PP per four-frontier walk;their ratio9.809is
+arithmetic,not a measured server break-even. Retain the small benefit and memory
+charge without a normal-default decision. Both full warmups have completed;
+four measured walks remain in progress. No running implementation was edited.
+[Source/cost audit](development/validation/qwen-q2-panel-normal-admission-audit-2026-10-29.json).
+
 Method CPU oracle covers all8cases/full128frontiers/complete output vectors;
 201protocol refusals and19fresh-state refusals pass. Original23ownership helpers,
 main/stage,canonical walk/complete-array helpers are unchanged. All390R557hashes

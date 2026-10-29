@@ -2302,3 +2302,17 @@ normal/sanitizer/restore/overflow/fault tests pass;three clients/207dependencies
 16staticedges verify,all37GPUimages unchanged with no shader compile. This closes
 the host/client boundary,not original-model whole256K/AR or normal-plan admission.
 [Receipt](validation/qwen-q2-panel-short-policy-2026-10-29.json).
+
+The [normal-admission source/cost audit](validation/qwen-q2-panel-normal-admission-audit-2026-10-29.json)
+now bounds the remaining catalog work without editing the live R559inputs.
+`lie_model_kernel_plan_snapshot` exports the existing dense-only observer;
+`LieQ2PanelDown` calls the qualified consumer but does not publish successful
+host dispatches there. Keep the dense validator and immutable indices;compose
+a bounded C17 routed entry with stable policy/fingerprint and explicit native
+fallback through the same core/bench/actuator projection. Host launcher returns
+remain distinct from actual graph-replayed GPU calls. No new registry or normal
+default is implemented by this audit. Separately,R557saved means show439.936ms
+one-time preparation and44.851ms PP saved per four-frontier walk;ratio9.809is
+not a measured server break-even. Preserve the positive consumer and full
+15.854GBmemory charge. Whole-context R559/AR/resource guards and normal source/
+sanitizer/client/affected-model acceptance remain open;MTP stays paused.

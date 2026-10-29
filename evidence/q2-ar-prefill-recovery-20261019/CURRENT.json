@@ -14172,10 +14172,10 @@
     },
     "local_driver_session_id": 2194,
     "method": "docs/development/validation/qwen-q2-panel-short-model256k-method-2026-10-29.json",
-    "status": "FULL_WARMUPS_IN_PROGRESS",
-    "completed_cases_observed": 3,
+    "status": "MEASURED_ABBA_IN_PROGRESS",
+    "completed_cases_observed": 4,
     "profile_boundary_proof": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json",
-    "current_case_observed": "candidate-warmup",
+    "current_case_observed": "control-a",
     "latest_completed_frontier_observed": {
       "point": 35,
       "physical_context": 73728,
@@ -17664,5 +17664,12 @@
     "actual_profile_consumer_boundary_verified": true,
     "paired_geometry_and_counts_verified": true,
     "partial_proof_sha256": "3428c3fae423c1b07933673626fe0e59f339d47f05c0dbf5ba8a3ec8c080cbc5"
+  },
+  "normal_panel_admission_source_audit": {
+    "path": "docs/development/validation/qwen-q2-panel-normal-admission-audit-2026-10-29.json",
+    "evidence_level": "source plus closed R557 cost arithmetic",
+    "normal_product_admitted": false,
+    "frozen_R559_inputs_unchanged": true,
+    "implementation_remaining": "bounded C17 routed observer/composition through common core plan; static selection/fingerprint and successful host counters; actual GPU trace remains separate"
   }
 }

@@ -784,6 +784,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       candidate calls,full memory/lifetime and ordinaryAR guards required.
       Fresh scope admitted;model result remains pending,no default admission.
       [Method](validation/qwen-q2-panel-short-model256k-method-2026-10-29.json).
+    - [x] Bound the normal-admission source gap while the same R559runs:
+      the public Qwen plan is dense-only;the actual panel caller is linked but
+      has no public host-dispatch record. Reuse the common C17/core/actuator
+      contract with immutable selection/fingerprint and distinct successful
+      host-call counts;device traces remain separate. Allfrozen R559inputs
+      unchanged. R557packing439.936ms and PPsaving44.851ms/four-frontier walk
+      are separately priced;ratio9.809is not a measured serving break-even.
+      Source/cost audit only;implementation and normal admission stay open.
+      [Audit](validation/qwen-q2-panel-normal-admission-audit-2026-10-29.json).
     - [ ] Resolve normal performance admission using the qualified short residency
       comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the
