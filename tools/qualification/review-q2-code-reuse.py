@@ -86,7 +86,7 @@ def fixed_argument_check(rows):
     return dict(parent_arguments=12,candidate_arguments=7,exact_borrowed_values=True,
                 distinct_outputs=True,aliases_and_constants_checked=True)
 
-def log_check(events,contract,*,fixed_surface=False):
+def log_check(events,contract,*,fixed_surface=False,argument_checker=None):
     assert len(events)==57
     io.exact_record(events[-1],dict(complete=True,cases=33,graph_replays=3,refusals=112,
       closed=True,archive_closed=True,performance_assessed=True))
@@ -113,7 +113,7 @@ def log_check(events,contract,*,fixed_surface=False):
         assert r['kernel_binding']is True and type(r['arm'])is int
         assert r['name']in(pin['symbol'],pin['display_name'])
         assert r['grid']==[20,657,1]and r['threads']==256
-    args=(fixed_argument_check if fixed_surface else argument_check)([r for r in events if r.get('argument_binding')])
+    args=(argument_checker if argument_checker is not None else fixed_argument_check if fixed_surface else argument_check)([r for r in events if r.get('argument_binding')])
     timing=timing_check([r for r in events if r.get('timing')])
     assert sum(len([r for r in events if flag in r])for flag in
                ['case','descriptors','kernel_binding','argument_binding','complete'])==57

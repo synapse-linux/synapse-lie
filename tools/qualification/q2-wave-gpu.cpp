@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Synthetic exact-provider Q2_K operand qualification; no model throughput.
 #include "q2-probe-common.hpp"
-#if defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#include "q2-full-array-proof.hpp"
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+#include "q2-weight-panel-probe.h"
+constexpr auto kCandidate = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
+constexpr auto kOperatorName = "q2-weight-panel";
+#elif (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
 #include "q2-compact-code-stage-probe.h"
 constexpr auto kCandidate = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
 constexpr auto kOperatorName = "q2-compact-code-stage";
@@ -44,9 +49,14 @@ constexpr unsigned kTimingRepeats = 64;
 #else
 constexpr unsigned kTimingRepeats = 8;
 #endif
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+#include "q2-weight-panel-fixture.hpp"
+#endif
 static bool route(bool candidate, const lie_qwen_routed_request* request,
                   const lie_qwen_routed_bindings* bindings, void* stream) {
-#if defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+ if(candidate){if(q2_panel_fixture::capture_pack)q2_panel_fixture::pack(static_cast<hipStream_t>(stream));return lie_qualify_q2_weight_panel(request,bindings,q2_panel_fixture::mirror,q2_panel_fixture::Payload,stream);}
+#elif (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
  if(candidate)return lie_qualify_q2_compact_code_stage(request,bindings,stream);
 #elif defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
  if(candidate)return lie_qualify_q2_fixed_surface(request,bindings,stream);
@@ -80,10 +90,13 @@ int main(int argc,char**argv){
    std::memcpy(b+80,&d,2);std::memcpy(b+82,&mn,2);
   }
   auto*dw=weights.take<unsigned char>(hw.size());put(dw,hw);
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+  q2_panel_fixture::setup(weights,dw,hw);
+#endif
   std::vector<std::vector<unsigned>>patterns={{0,1},{15,16,17},{31,32,33},{47,48,49},{63,64,65},{95,96,97},{1,129,3,64,0}};
   patterns.push_back(std::vector<unsigned>(Experts,40));std::vector<unsigned>skew(Experts);const unsigned bands[]={0,1,15,17,33,49,97};for(unsigned e=0;e<Experts;++e)skew[e]=bands[e%7];patterns.push_back(skew);
   patterns.push_back({1,17,49}); patterns.push_back({1,17,49});
-#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
   // Also exercise non-padded descriptors: the last live16fragment must
   // receive explicit zeros even for rows beyond the actual bucket bound.
   patterns.push_back({1,17,33});patterns.push_back({47,49});patterns.push_back({15,31});
@@ -92,7 +105,7 @@ int main(int argc,char**argv){
    const auto&counts=patterns[index];unsigned slots=std::accumulate(counts.begin(),counts.end(),0u);
    std::vector<int32_t>bounds(counts.size()+1),tiles,map,slot_expert(slots);unsigned cursor=0;
    for(unsigned e=0;e<counts.size();++e){unsigned padded=(counts[e]+15)/16*16;
-#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
     if(index>=11)padded=counts[e];
 #endif
     bounds[e+1]=bounds[e]+padded;
@@ -100,7 +113,7 @@ int main(int argc,char**argv){
     for(unsigned t=0;t<padded;++t){int32_t slot=t<counts[e]?int32_t(slots-1-cursor++):-1;map.push_back(slot);if(slot>=0)slot_expert[slot]=e;}
    }
    need(cursor==slots&&!tiles.empty(),"Invalid fixture map");
-#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
    if(index>=11){
     std::printf("{\"descriptors\":true,\"pattern\":%u,\"first_case\":%u,\"counts\":[",index,cases);
     for(size_t j=0;j<counts.size();++j)std::printf("%s%u",j?",":"",counts[j]);
@@ -124,33 +137,46 @@ int main(int argc,char**argv){
     auto blank=[&]{ck(hipMemset(a,0x7f,count*2));ck(hipMemset(b,0x7f,count*2));};
     auto launch=[&]{need(lie_hip_qwen_routed(&ref,&ba,d.stream),"Parent refused");need(route(true,&candidate,&bb,d.stream),"Candidate refused");ck(hipGetLastError());};
     auto verify=[&](bool graph){
-     auto va=get(a,count),vb=get(b,count);pair(out,cases,slots,va,vb);need(va==vb,"Q2 output differs");float peak=0;
-     for(size_t i=0;i<count;++i){if(i<offset||i>=offset+size_t(slots)*M)need(va[i]==0x7f7f,"Inactive/guard write");else{need(va[i]!=0x7f7f&&std::isfinite(value(va[i])),"Required half output unwritten/nonfinite");peak=std::max(peak,std::abs(value(va[i])));}}
-     double err=0,norm=0,maxerr=0;for(unsigned j=0;j<32;++j){unsigned slot=(j*9973u)%slots,row=(j*67u+13)%M;const auto*w=hw.data()+G+(size_t(slot_expert[slot])*M+row)*RowBytes;double expected=0;
-      for(unsigned k=0;k<K;++k)expected+=double(decode(w,k))*double(value(hx[size_t(slot)*K+k]));expected*=inv[slot];witness<<"{\"case\":"<<cases<<",\"slot\":"<<slot<<",\"row\":"<<row<<",\"offset\":"<<offset<<",\"inverse\":"<<inv[slot]<<",\"output_bits\":"<<va[offset+size_t(slot)*M+row]<<",\"weights\":[";
-      for(unsigned q=0;q<RowBytes;++q){if(q)witness<<",";witness<<unsigned(w[q]);}witness<<"],\"input_bits\":[";
-      for(unsigned q=0;q<K;++q){if(q)witness<<",";witness<<hx[size_t(slot)*K+q];}witness<<"]}\n";
-      double error=double(value(va[offset+size_t(slot)*M+row]))-expected;err+=error*error;norm+=expected*expected;maxerr=std::max(maxerr,std::abs(error));}
-     double rms=std::sqrt(err/std::max(norm,1e-30)),rel=maxerr/std::max(double(peak),1e-30);need(rms<=.002&&rel<=.002,"Independent FP64 Q2 oracle rejected");
+     const auto proof=q2_full_array_proof(out,witness,a,b,count,offset,slots,slot_expert,hw,hx,inv,cases);const double rms=proof[0],rel=proof[1];
      std::printf("{\"case\":%u,\"slots\":%u,\"experts\":%zu,\"tiles\":%zu,\"graph\":%s,\"values\":%zu,\"exact_bits\":true,\"guards\":true,\"required_stores\":true,\"fp64_samples\":32,\"fp64_relative_rms\":%.12g,\"fp64_relative_peak\":%.12g}\n",cases,slots,counts.size(),tiles.size(),graph?"true":"false",count,rms,rel);++cases;graphs+=graph;
     };
     blank();launch();ck(hipStreamSynchronize(d.stream));verify(false);
     if(index==8){
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+     q2_panel_fixture::capture_pack=true;
+#endif
      blank();ck(hipStreamBeginCapture(d.stream,hipStreamCaptureModeGlobal));launch();ck(hipStreamEndCapture(d.stream,&d.graph));
-#if defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
-     size_t node_count=0;ck(hipGraphGetNodes(d.graph,nullptr,&node_count));need(node_count==2,"Expected exactly two captured kernels");
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+     q2_panel_fixture::capture_pack=false;
+#endif
+#if defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
+     size_t node_count=0;ck(hipGraphGetNodes(d.graph,nullptr,&node_count));
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+     need(node_count==3,"Expected native/pack/panel graph");
+#else
+     need(node_count==2,"Expected exactly two captured kernels");
+#endif
      std::vector<hipGraphNode_t> nodes(node_count);ck(hipGraphGetNodes(d.graph,nodes.data(),&node_count));unsigned bound[2]{};void* functions[2]{};
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
      hipGraphNode_t arm_nodes[2]{};
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+     hipGraphNode_t pack_node{};
+#endif
 #endif
      lie_qwen_routed_plan expected{};need(lie_qwen_routed_plan_make(&ref,&expected),"Captured plan refused");
      for(auto node:nodes){
       hipGraphNodeType type{};ck(hipGraphNodeGetType(node,&type));need(type==hipGraphNodeTypeKernel,"Unexpected captured node type");
       hipKernelNodeParams param{};ck(hipGraphKernelNodeGetParams(node,&param));
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+      const char *packed_name=hipKernelNameRefByPtr(param.func,d.stream);
+      if(packed_name&&std::strstr(packed_name,"Q2WeightPanelPackKernel")){need(!pack_node,"Duplicate pack node");pack_node=node;q2_panel_fixture::inspect_pack(node,d.stream,"matrix");continue;}
+#endif
       need(param.func&&param.gridDim.x==expected.grid.x&&param.gridDim.y==expected.grid.y&&param.gridDim.z==expected.grid.z&&param.blockDim.x==expected.grid.threads&&param.blockDim.y==1&&param.blockDim.z==1&&param.sharedMemBytes==0,"Captured kernel geometry differs");
       const char* name=hipKernelNameRefByPtr(param.func,d.stream);need(name,"Captured kernel name unavailable");
       unsigned arm=2;
-#if defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+      if(std::strstr(name,"RoutedQ2WeightPanelKernel"))arm=1;
+#elif (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
       if(std::strstr(name,"RoutedQ2CompactCodeStageKernel"))arm=1;
 #elif defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
       if(std::strstr(name,"RoutedQ2FixedSurfaceKernel"))arm=1;
@@ -163,11 +189,11 @@ int main(int argc,char**argv){
 #endif
       else if(std::strstr(name,"RoutedQ2HalfStorageKernel"))arm=0;
       need(arm<2&&bound[arm]++==0,"Wrong or duplicate captured numerical entry");functions[arm]=param.func;
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
       arm_nodes[arm]=node;
 #endif
       std::printf("{\"kernel_binding\":true,\"arm\":%u,\"name\":\"%s\",\"grid\":[%u,%u,%u],\"threads\":%u}\n",arm,name,param.gridDim.x,param.gridDim.y,param.gridDim.z,param.blockDim.x);
-#if defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
       const auto& binding=arm?bb:ba;
 #if defined(LIE_Q2_CANDIDATE_FIXED_SURFACE)
       const std::vector<std::uintptr_t> values=arm?
@@ -182,7 +208,12 @@ int main(int argc,char**argv){
           0,M,K,reinterpret_cast<std::uintptr_t>(binding.inverse)};
 #else
       const std::array<std::uintptr_t,12> values{
-       reinterpret_cast<std::uintptr_t>(binding.weights),reinterpret_cast<std::uintptr_t>(binding.input),
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+       reinterpret_cast<std::uintptr_t>(arm?static_cast<const void*>(q2_panel_fixture::mirror):binding.weights),
+#else
+       reinterpret_cast<std::uintptr_t>(binding.weights),
+#endif
+       reinterpret_cast<std::uintptr_t>(binding.input),
        reinterpret_cast<std::uintptr_t>(binding.tiles),reinterpret_cast<std::uintptr_t>(binding.bounds),
        reinterpret_cast<std::uintptr_t>(binding.rows_out),reinterpret_cast<std::uintptr_t>(binding.rows_out),
        0,reinterpret_cast<std::uintptr_t>(binding.output_half),0,M,K,
@@ -207,12 +238,16 @@ int main(int argc,char**argv){
 #endif
      }
      need(bound[0]==1&&bound[1]==1&&functions[0]!=functions[1],"Captured variants share a function");
-#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+     q2_panel_fixture::graph_dependencies(d.graph,arm_nodes[0],pack_node,arm_nodes[1]);
+#else
      size_t edge_count=0;ck(hipGraphGetEdges(d.graph,nullptr,nullptr,&edge_count));
      need(edge_count==1,"Captured Q2 dependency count differs");
      hipGraphNode_t from{},to{};ck(hipGraphGetEdges(d.graph,&from,&to,&edge_count));
      need(from==arm_nodes[0]&&to==arm_nodes[1],"Captured Q2 dependency differs");
      std::puts("{\"dependency_binding\":true,\"from_arm\":0,\"to_arm\":1,\"edges\":1}");
+#endif
 #endif
 #endif
      ck(hipGraphInstantiate(&d.replay,d.graph,nullptr,nullptr,0));
@@ -239,6 +274,21 @@ int main(int argc,char**argv){
       std::printf("{\"timing\":true,\"pattern\":%u,\"sample\":%u,\"warmup\":%s,\"order\":\"%s\",\"native_ms\":%.12g,\"candidate_ms\":%.12g,\"repeats\":%u,\"case\":%u,\"route\":\"%s\",\"conditioning_calls\":%u}\n",index,sample,sample<2?"true":"false",sample&1?"BA":"AB",native_ms,candidate_ms,kTimingRepeats,check_case,kTimingRoute,kConditioningCalls);
      }
     }
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+    if(index==7||index==8){
+     auto cold_verify=[&](unsigned ordinal){
+      const auto proof=q2_full_array_proof(q2_panel_fixture::cold_archive,q2_panel_fixture::cold_witness,a,b,count,offset,slots,slot_expert,hw,hx,inv,ordinal);
+      std::fprintf(q2_panel_fixture::meta,"{\"cold_case\":%u,\"pattern\":%u,\"slots\":%u,\"values\":%zu,\"offset\":%u,\"fp64_relative_rms\":%.12g,\"fp64_relative_peak\":%.12g}\n",ordinal,index,slots,count,offset,proof[0],proof[1]);
+     };
+     auto native_timed=[&]{
+      ck(hipStreamSynchronize(d.stream));for(unsigned i=0;i<kConditioningCalls;++i)need(route(false,&ref,&ba,d.stream),"Cold control refused");ck(hipStreamSynchronize(d.stream));
+      const auto start=std::chrono::steady_clock::now();for(unsigned i=0;i<kTimingRepeats;++i)need(route(false,&ref,&ba,d.stream),"Cold control timed refusal");ck(hipStreamSynchronize(d.stream));
+      return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count()/kTimingRepeats;
+     };
+     auto panel_launch=[&]{need(route(true,&candidate,&bb,d.stream),"Cold consumer refused");};
+     q2_panel_fixture::cold_timings(index,d.stream,native_timed,panel_launch,cold_verify,blank);
+    }
+#endif
     need(get(x,hx.size())==hx&&get(inverse,inv.size())==inv&&get(dt,tiles.size())==tiles&&get(db,bounds.size())==bounds&&get(dm,map.size())==map,"Borrowed input/map mutated");
     auto refuse=[&](lie_qwen_routed_request r,lie_qwen_routed_bindings binding){need(!route(true,&r,&binding,d.stream),"Invalid Q2 stage admitted");++refusals;};
     blank();auto invalid=candidate;invalid.m=M-1;refuse(invalid,bb);invalid=candidate;invalid.k=768;refuse(invalid,bb);invalid=candidate;invalid.tile_rows=16;refuse(invalid,bb);invalid=candidate;invalid.tile_rows=64;refuse(invalid,bb);invalid=candidate;invalid.packed=true;refuse(invalid,bb);invalid=candidate;invalid.tiles=0;refuse(invalid,bb);auto missing=bb;missing.inverse=nullptr;refuse(candidate,missing);missing=bb;missing.output_half=nullptr;refuse(candidate,missing);
@@ -247,12 +297,15 @@ int main(int argc,char**argv){
    }catch(...){if(!retirement_attempted)all_closed=d.close()&&all_closed;throw;}
   }
   need(get(dw,hw.size())==hw,"Encoded weights changed");witness.flush();need(bool(witness),"Witness write failed");
-#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT) || defined(LIE_Q2_CANDIDATE_HALF_FRAGMENT) || defined(LIE_Q2_CANDIDATE_CODE_REUSE) || defined(LIE_Q2_CANDIDATE_PALETTE_STAGE) || defined(LIE_Q2_CANDIDATE_FIXED_SURFACE) || (defined(LIE_Q2_CANDIDATE_COMPACT_CODE_STAGE) || defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL))
   passed=cases==33&&graphs==3&&refusals==112&&timings==16;
 #else
   passed=cases==30&&graphs==3&&refusals==88&&timings==16;
 #endif
  }catch(const std::exception&e){std::fprintf(stderr,"Q2 stage fixture: %s\n",e.what());}
+#if defined(LIE_Q2_CANDIDATE_WEIGHT_PANEL)
+ all_closed=q2_panel_fixture::close()&&all_closed;
+#endif
  all_closed=weights.close()&&all_closed;bool archive=gzclose(out)==Z_OK;
  std::printf("{\"complete\":%s,\"cases\":%u,\"graph_replays\":%u,\"refusals\":%u,\"closed\":%s,\"archive_closed\":%s,\"performance_assessed\":true}\n",passed?"true":"false",cases,graphs,refusals,all_closed?"true":"false",archive?"true":"false");return passed&&all_closed&&archive?0:1;
 }

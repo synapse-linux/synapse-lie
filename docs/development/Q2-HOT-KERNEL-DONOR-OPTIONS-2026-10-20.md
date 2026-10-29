@@ -2195,3 +2195,13 @@ graph/image gate must measure cold pack+operator and resident consumer
 separately;shared bounded mirror lifetime/model PP2048/TG128/AR gates remain.
 This is distinct from earlier temporal/compact-LDS/fixed-argument experiments;
 R509/R520/MTPpause remain.
+
+### P03 complete pack/resident/cold qualifier — R550
+
+[Local qualifier](validation/qwen-q2-weight-panel-qualifier-2026-10-29.json)
+reuses both R549 numerical objects/two whole images. The original complete
+33pair/1056FP64 oracle is shared with16additional cold pairs/512FP64. Three
+full byte-pack source/mirror states,actual pack/consumer graph arguments and
+charged pack-only/cold/resident timings stay required GPU gates. Five reader
+CTest groups/five bad builds/fresh legacy client pass locally;no GPU admission,
+numeric or performance claim. R509/R520/MTPpause remain.

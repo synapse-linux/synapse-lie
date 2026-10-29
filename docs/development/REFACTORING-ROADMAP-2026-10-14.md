@@ -691,6 +691,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       matrix100vs96VGPR,same18560LDS/8barriers/12WMMA,zero spills. CPU source
       address-bin reduction is not physical traffic or speed evidence.
       [Preparation](validation/qwen-q2-weight-panel-preparation-2026-10-29.json).
+    - [x] R550 exact-object full resident/cold/pack qualifier linked:two whole
+      images stay exact,no shader rebuild. Original entire array/guard/FP64
+      body shared byte-exact and eight Python helpers unchanged;old argument
+      branch retained by default,new actual-view callback performs no value
+      normalization. Five reader CTests/five bad-build refusals and fresh legacy
+      client masked preflight pass. Initial new-reader type/scope refusals stay.
+      Planned49full output pairs/1568FP64 plus3full source/mirror pairs;no GPU
+      result inferred from small CPU fixtures or linking.
+      [Qualifier](validation/qwen-q2-weight-panel-qualifier-2026-10-29.json).
     - [ ] Exact-object full GPU pack/source/mirror/guard integrity and original
       array/FP64 oracle,changed-input pack-consumer graph dependency and full
       loaded-image/12+2actual-argument checks;separate charged cold pack+operator

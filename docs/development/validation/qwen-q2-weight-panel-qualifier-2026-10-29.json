@@ -1,0 +1,132 @@
+{
+  "schema": "synapse-lie.q2-weight-panel-qualifier.v1",
+  "passed": true,
+  "scope": {
+    "schema": "synapse-lie.q2-weight-panel-qualifier-intake.v1",
+    "existing_item": "P03",
+    "preparation": "docs/development/validation/qwen-q2-weight-panel-preparation-2026-10-29.json",
+    "preparation_sha256": "f0d48cffbf3c1b1bd2ccbeab31153a5a64cead169468e06ab9837d2ac8047795",
+    "original_fixture_source_sha256": "21698c380aa38fbebf78f3a911a288cd2f8a80d71bdbc2c40b2428d49c776a99",
+    "original_numerical_proof_body_sha256": "353b30f82a17624f0d5d92d161ae0648f6c15a013b5f90872862eff4a719dd52",
+    "original_full_pairs": 33,
+    "original_FP64_witnesses": 1056,
+    "extra_cold_full_pairs": 16,
+    "extra_cold_FP64_witnesses": 512,
+    "pack_graph_states": 3,
+    "pack_graph_source_mutation": "Original/code-bit changed/original;no floating-point field mutation",
+    "pack_source_bytes_including_guards": 330301472,
+    "pack_mirror_bytes_including_guards": 330301472,
+    "pack_mirror_payload_bytes": 330301440,
+    "extra_raw_pack_bytes": 1981808832,
+    "required_timing_modes": [
+      "resident_consumer_vs_native",
+      "cold_pack_plus_consumer_vs_native",
+      "pack_only"
+    ],
+    "all_slow_and_warm_samples_retained": true,
+    "no_numerical_objects_recompiled": true,
+    "GPU_used": false,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "fixture": {
+    "path": "build/q2-weight-panel-qualifier-r550/lie-q2-weight-panel-qualify",
+    "sha256": "53902ccb55b75e93686f56fba6e4838a20db0e4142b1afb9576bd2f7d5b11af3"
+  },
+  "objects": {
+    "PARENT": {
+      "path": "build/q2-weight-panel-r549/control.o",
+      "sha256": "e3705d8e21be1ac84de64a192e7e3c622e528096ba8bbad26d25011510d844e1"
+    },
+    "CANDIDATE": {
+      "path": "build/q2-weight-panel-r549/candidate.o",
+      "sha256": "675f226d0a5e1ef1218947ea635fc083f6e45d6df741fe2f3378006bc80ba836"
+    }
+  },
+  "images": {
+    "PARENT": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r550-q2-weight-panel-qualifier/parent-images/co00.hsaco",
+      "sha256": "15bb7e573cf13ae44c944ee26291f0e323e9fa1ccfd4bab2601564b489fa9046",
+      "bytes": 2173832
+    },
+    "CANDIDATE": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r550-q2-weight-panel-qualifier/candidate-images/co00.hsaco",
+      "sha256": "f903e46bbdcc5cd8535c22a88757100cb164e462850250eb056f45fe24921f44",
+      "bytes": 111168
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/q2-wave-gpu.cpp": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+    "tools/qualification/q2-full-array-proof.hpp": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+    "tools/qualification/q2-weight-panel-fixture.hpp": "ef049188ede104cc3f5d1468d59d60b135c36e85c6d7c5378a6eb69531dc1dce",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853",
+    "tools/qualification/test-q2-weight-panel-review.py": "c81e7de0f9ff244655566c190eef321e6019d5142b19cb918e9086c09fec2762",
+    "tools/qualification/q2_weight_panel_qualifier/CMakeLists.txt": "fe799846b09f99ceee271ef9461176beadfd31d0b4e54733a11be1e081bf490c"
+  },
+  "source_and_oracle_proof": {
+    "passed": true,
+    "original_entire_Cxx_full_array_guard_FP64_body_byte_exact": true,
+    "original_reader_unchanged_helpers_AST": [
+      "archive_check",
+      "argument_check",
+      "check",
+      "fixed_argument_check",
+      "loaded_check",
+      "module",
+      "number",
+      "timing_check"
+    ],
+    "only_reader_extension": "Optional actual-argument checker;default None retains literal old branch",
+    "reader_restores_byte_exact": true,
+    "original_archive_checker_AST_exact": true,
+    "GPU_used": false
+  },
+  "numerical_objects_recompiled": false,
+  "complete_linked_images_exact": true,
+  "reader_CTests": 5,
+  "build_refusals": 5,
+  "fresh_legacy_client_masked_passed": true,
+  "initial_reader_negative_control_failures_retained": true,
+  "local_peak_C": 80.375,
+  "selected_artifacts_sha256_unchanged": {
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench": "667b95208d14900faf0103b84d53ec442a2357dc7f1b5bf66887aa14b77bdebd",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-server": "37c8e4a3b251e3521f91c12804b4be507e1606328e040def1cc6829c5b519dd0",
+    "build/q2-hc-moe-normal-candidate-r509/synapse-lie-bench-captured": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f"
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r550-q2-weight-panel-qualifier",
+  "evidence_sha256": {
+    "scope.json": "55cdfc4b3ea12980f9f2d48410fd585cc2e2e43d8ba99c333d50eefaf11adbf0",
+    "original-numerical-proof-body.inc": "353b30f82a17624f0d5d92d161ae0648f6c15a013b5f90872862eff4a719dd52",
+    "shared-oracle-proof.json": "9756b22cb0736fe9bd36e087aa855778706f814d2cc6349133a8daff3caa05f1",
+    "images.json": "ce3f18d06e2fc94f1415ab68ae187b437f00975bcc591989d102c91e7538d7a9",
+    "build.py": "7f38d1702e3588cbeef9e34ae6b45fde49f7419e125122e7cfa4cc3ec4a9e133",
+    "publish.py": "5ae0c81249fa3880466f2ff455669d4464f5c10e7936b86fe923e494d275fcde",
+    "check-builds.py": "a6ed9e2fa63b343b7621f2491618cfb84b816fb29b7f72d017a140e77fb38da1",
+    "build-result.json": "5104f6814df3badbf07b00d693b76d68f7e63ed4375d98e28be9ba7f17d2ef68",
+    "build-refusals.json": "85099f0a524d516a8b5a8510631d4fa9f0f2f5dbc7512a32c8ba5ebc37a08eea",
+    "commands.json": "95aa7cd81616a08a7f0978ea7d75ff20e227de06ddb38be431d5fad243fe17d2",
+    "CTest.log": "8b25e1c9d32b9043e37dc1b38b7adfab6a52a36d5cedff4d076cc137321e94b2",
+    "masked-preflight.log": "8c4b10f4e2732277fcc6d6079622f1f0230663506cb737fd20221646b875af12",
+    "legacy-commands.json": "0a536f9ed6bdafb8052d621ce5b2fcbc804bd281d1277223b9fce34e6d096bf0",
+    "legacy-masked-preflight.log": "66287097f7929dd293700f94c6cf8c545de51d7fc7dad9bcfcb7315cb577e05f",
+    "build-run/result.json": "73140d4f083ae4d878c8d38b59efc1ed47b87e1bc4255107ab0da3420a33c8ba",
+    "build-guards-run/result.json": "ad6d42f3da66526303e3301788662905ecc96ff3ceb46ca8357aa95662a154ce",
+    "final-CTest-run/result.json": "6f8ac950919efc27c43f06cbfd067e89d073b2e797bdd7471cae2f2b7e0ca9b7",
+    "final-CTest-run/command.log": "b666f397e8b46df1d89cd3473e55e6fcdac61dcb40d2c5191e83dfe616e49b68",
+    "reader-final-run/result.json": "dcdc03a16530d8ffbac7fc7f8f0c9e41b23a4a2c18e6a97f5181757569c2b10f",
+    "reader-final-run/command.log": "9f47a52e62ed9fe582fe04977763dad5049f142c2f9413afbf201dbb5a6cbaa9",
+    "reader-corrected-run/result.json": "25b673722f06ff74e008392b2a90a1939cf8e39650909e1492bc816f9a34ba08",
+    "reader-corrected-run/command.log": "9e0f37f67a00c113cbccd68905420533ac66b1f5d5c1a2ec221dc1aad77afb3a"
+  },
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-QUALIFIER-R550.md",
+  "report_sha256": "0ef04d9539fccbe5321459617aa786de1d892667b82fa3de285e40df28a2f9e5",
+  "GPU_used": false,
+  "GPU_numerics_qualified": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

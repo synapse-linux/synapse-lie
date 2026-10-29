@@ -1,3 +1,26 @@
+## 2026-10-29 — R550 full Q2 pack/cold/resident qualifier
+
+Both R549 numerical objects and two whole images reused byte-exact,no shader
+rebuild. Fixture53902ccb55b75e93686f56fba6e4838a20db0e4142b1afb9576bd2f7d5b11af3.
+The entire original C++ full-array/guard/encoded FP64 body is extracted/shared
+byte-exact;all eight other Python reader helpers remain exact. The optional
+actual-argument callback checks different source/mirror pointers directly,
+without rewriting observed values;default reader branch restores byte-exact.
+Original33pairs/1056FP64/sparse/tail/zero/changed-input and resident timing stay.
+
+Added planned checks:3full original/changed-code/original GPU source+mirror
+pairs including all padding/guards;one pack-only graph and native->pack->matrix
+chain,actual2pack/12matrix args and full loaded modules. Six invalid pack views
+must leave storage unchanged. Cold pack+consumer and pack-only measured separately
+with all16cold output pairs/512FP64saved;no hidden preparation or free residency.
+Total planned49output pairs/1568FP64 plus3raw-pack pairs. Five CTest reader groups,
+five wrong-build refusals and a fresh legacy shared-proof client pass locally.
+Two new-reader negative-control failures(type/scope) are preserved and corrected
+before GPU. Local80.375C/98,nice10/max2jobs,GPUmasked. R549sanitizer receipts stay;
+no new device lifetime/fault claim. No remote action,GPU/model access/admission,
+FD/lease/waiter/reservation/future grant;R548 remains latest actual release.
+R509/R520 selected,MTPpaused. [Receipt](development/validation/qwen-q2-weight-panel-qualifier-2026-10-29.json).
+
 ## 2026-10-29 — R549 global original-Q2 weight-panel preparation
 
 The existing P03 panel-delivery item targets reached Q2-down151.127138ms/48calls

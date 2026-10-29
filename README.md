@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R550 full Q2 panel qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-QUALIFIER-R550.md)
+reuses both numerical objects and the original complete array/FP64 proof.
+Additional raw-pack and cold-path checks charge preparation explicitly. Five
+local reader groups/build-refusal gates pass;actual GPU correctness and timing
+remain unverified. R509/R520/MTPpause stay,no new speed/default claim.
+
 The [R549 original-code Q2 panel preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-R549.md)
 changes global byte layout without requantization. Four CPU/sanitizer tests
 and all42native function/metadata identities pass;GPU numerics and performance

@@ -1,3 +1,14 @@
+## 2026-10-29 — R550 local full Q2 qualifier only
+
+Exact-object link,CPU reader/build refusal/legacy compatibility gates only;
+GPUmasked,nice10/max2jobs,peak80.375C/98. No .157 command,stage,GPU/model read,
+FD/lease/waiter/reservation or future grant. R548 remains the latest actual
+strong29295260/releasea7437be4;no fresh remote-idle claim. A later bounded scope
+needs frozen methods and fresh boot/registry/KFD/modelstat/RAM/disk/CPU gates,
+actual full pack/matrix/graph/image review,strong closure/release/external.
+Leases=[]/owner-waived-five-fds,no waived-lock operation claimed. R509/R520 and
+MTPpause stay. [Local receipt](development/validation/qwen-q2-weight-panel-qualifier-2026-10-29.json).
+
 ## 2026-10-29 — R549 is local GPU-masked preparation only
 
 Private Q2 global byte-panel source/CPU/sanitizer/ISA checks only,nice10/max2jobs,

@@ -23,5 +23,16 @@
   "default_enabled": false,
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "notice": "third_party/gufo-NOTICE",
-  "scope": "Private gfx1151 original Q2_K down,M2560/logicalK640/physicalK768,BM128/BN48/BK2,wave32;no model selector"
+  "scope": "Private gfx1151 original Q2_K down,M2560/logicalK640/physicalK768,BM128/BN48/BK2,wave32;no model selector",
+  "qualifier_record": "docs/development/validation/qwen-q2-weight-panel-qualifier-2026-10-29.json",
+  "qualifier_sha256": "b42b2a19cd885fdbf3eeff9be4262e5d8864904433b0dac61a45559c4320e55c",
+  "qualifier_source_sha256": {
+    "tools/qualification/q2-wave-gpu.cpp": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+    "tools/qualification/q2-full-array-proof.hpp": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+    "tools/qualification/q2-weight-panel-fixture.hpp": "ef049188ede104cc3f5d1468d59d60b135c36e85c6d7c5378a6eb69531dc1dce",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853",
+    "tools/qualification/test-q2-weight-panel-review.py": "c81e7de0f9ff244655566c190eef321e6019d5142b19cb918e9086c09fec2762",
+    "tools/qualification/q2_weight_panel_qualifier/CMakeLists.txt": "fe799846b09f99ceee271ef9461176beadfd31d0b4e54733a11be1e081bf490c"
+  }
 }
