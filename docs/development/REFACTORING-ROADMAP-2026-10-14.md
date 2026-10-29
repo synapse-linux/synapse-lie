@@ -677,7 +677,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         preserved. Do not rerun the unchanged cohort or normal curve.
         [Result](validation/qwen-q2-compact-real-counts-component-2026-10-28.json).
     [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
-  - [ ] P03 global original-byte weight panels,R549;GPU/model gates open.
+  - [ ] P03 global original-byte weight panels,R549–R551;component qualified,model gate open.
     - [x] Record paid151.127138ms/48Q2-down calls and native M2560/K640stored768
       shape before source. Distinct global layout;R433 temporal/R524LDS/R446
       argument results stay scoped. Preserve every original byte,including
@@ -700,12 +700,21 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Planned49full output pairs/1568FP64 plus3full source/mirror pairs;no GPU
       result inferred from small CPU fixtures or linking.
       [Qualifier](validation/qwen-q2-weight-panel-qualifier-2026-10-29.json).
-    - [ ] Exact-object full GPU pack/source/mirror/guard integrity and original
-      array/FP64 oracle,changed-input pack-consumer graph dependency and full
-      loaded-image/12+2actual-argument checks;separate charged cold pack+operator
-      and resident consumer timings with original route cohorts. Useful result
-      then needs bounded shared C17 mirror ownership and canonical model/AR
-      through256K before normal admission. No GPU result or speed claim yet.
+    - [x] R551 actual full GPU source/mirror/guard/graph/image gate and exact
+      independent CPU replay pass:49output pairs/1568FP64+3full pack pairs,
+      4observed nodes/28args/2matrix edges/112consumer+6pack refusals,32hashes
+      and external closure. Resident uniform2.935219to2.636019ms(-10.193449%),
+      sparse2.938908to2.604942ms(-11.363584%);12/12faster,both orders. Retain
+      the positive. Pack-only4.165282/4.161635ms;full cold6.531484/6.649126ms
+      versus2.938797/2.936655native(+122.250/+126.418%),0/12faster. All32warm/
+      measured pairs retained,preparation/memory charged,no cold admission.
+      [Result](validation/qwen-q2-weight-panel-component-2026-10-29.json).
+    - [ ] Bind the useful resident view to bounded shared C17 model/mirror
+      ownership,charge actual preparation/load and peak memory,keep exact native
+      fallback when unavailable/unqualified. Prove actual original-model caller/
+      launch and route envelope,canonical PP2048/TG128 through256K/AR guards
+      before normal admission. No fitted context cutoff or model PP/TG claim;
+      R509/R520 and MTPpause stay.
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,
     42intact parentGPUbodies and unchanged96VGPR/18560LDS/0private. Both windows

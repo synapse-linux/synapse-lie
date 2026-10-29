@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R551 complete Q2 panel comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-R551.md)
+passes49full output pairs/1568FP64,three whole pack pairs,actual graphs/images,
+32hashes and independent replay/closure. Resident consumer improves10.19–11.36%
+in all12pairs;full cold preparation+consumer regresses122–126%. Retain the
+resident benefit;bounded model mirror ownership and whole-model PP/TG gates
+remain open. R509/R520 and MTPpause stay,no normal default change.
+
 The [R550 full Q2 panel qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-QUALIFIER-R550.md)
 reuses both numerical objects and the original complete array/FP64 proof.
 Additional raw-pack and cold-path checks charge preparation explicitly. Five

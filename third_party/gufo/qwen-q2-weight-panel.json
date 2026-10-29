@@ -18,8 +18,8 @@
   },
   "preparation_record": "docs/development/validation/qwen-q2-weight-panel-preparation-2026-10-29.json",
   "preparation_sha256": "f0d48cffbf3c1b1bd2ccbeab31153a5a64cead169468e06ab9837d2ac8047795",
-  "GPU_qualified": false,
-  "performance_assessed": false,
+  "GPU_qualified": true,
+  "performance_assessed": true,
   "default_enabled": false,
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "notice": "third_party/gufo-NOTICE",
@@ -34,5 +34,11 @@
     "tools/qualification/review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853",
     "tools/qualification/test-q2-weight-panel-review.py": "c81e7de0f9ff244655566c190eef321e6019d5142b19cb918e9086c09fec2762",
     "tools/qualification/q2_weight_panel_qualifier/CMakeLists.txt": "fe799846b09f99ceee271ef9461176beadfd31d0b4e54733a11be1e081bf490c"
-  }
+  },
+  "component_record": "docs/development/validation/qwen-q2-weight-panel-component-2026-10-29.json",
+  "component_sha256": "6b7169b91c29ea64d7afdabdced6d7f900fd8e36ef1a60e03559335d79aeff03",
+  "component_state": "COMPLETE_NUMERIC_PASS_RESIDENT_POSITIVE_COLD_COST_MODEL_PENDING",
+  "resident_component_positive": true,
+  "cold_preparation_charged": true,
+  "model_selector_qualified": false
 }

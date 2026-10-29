@@ -1,3 +1,28 @@
+## 2026-10-29 — R551 complete original-Q2 panel result and release
+
+Fixture/frozen review/driver/external/independent saved CPU replay all exit0.
+49full output pairs/1568encoded FP64 plus3full raw-source/mirror pairs pass,
+including code mutation/restore and all padding/guards. Actual4nodes/28args/
+2matrix edges,3changed matrix inputs/3pack source states,112invalid consumer/
+6pack view refusals and both full loaded images pass. All32hashes verified
+before/after replay,29metadata/images collected;three raw archives stay remote.
+
+Resident uniform2.935219->2.636019ms(-10.193449%),sparse2.938908->2.604942ms
+(-11.363584%),all12measured pairs faster,both orders;retain the benefit. Pack
+alone4.165282/4.161635ms. Full cold6.531484/6.649126vsnative2.938797/2.936655ms
+(+122.250/+126.418%),0/12faster. All32warm/measured pairs kept. No free mirror,
+new precision or inferred hardware cause. The315MiB/layer mirror needs bounded
+shared C17 model ownership and measured load/preparation/peak memory;original
+model/route and PP2048/TG128 through256K/AR gates precede normal promotion.
+
+Admission2026-10-29T00:27:53.861178+00:00,supervisor146894/start63483295;
+release2026-10-29T00:28:52.952387+00:00. Strong53f9d13aeec97cb8178e4fd571e162599023b68a3d22f6dd6d62d09bba8112c3;
+releaseb7897cff3e7a4fd0aba2c647001971f35a776921adf0457eb258818387e2fc43. Two external post-GPU/pre-replay own PID/group/KFD
+scans clear,modelstat/boot/registry match;CPU71.5C/GPU56C,CPUlimit100C.
+Leases=[]/owner-waived-five-fds,no waived-lock or port operation claimed.
+No own GPU work/waiter/reservation/future grant remains. R509/R520/MTPpause stay,
+no model PP/TG or task-quality claim. [Receipt](development/validation/qwen-q2-weight-panel-component-2026-10-29.json).
+
 ## 2026-10-29 — R550 full Q2 pack/cold/resident qualifier
 
 Both R549 numerical objects and two whole images reused byte-exact,no shader

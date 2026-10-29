@@ -2205,3 +2205,15 @@ full byte-pack source/mirror states,actual pack/consumer graph arguments and
 charged pack-only/cold/resident timings stay required GPU gates. Five reader
 CTest groups/five bad builds/fresh legacy client pass locally;no GPU admission,
 numeric or performance claim. R509/R520/MTPpause remain.
+
+### P03 original-byte panel full result — R551
+
+[Full component](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-R551.md)
+passes49output pairs/1568FP64/3whole pack pairs,actual graphs/images/args,
+32hashes and identical independent replay/external retirement. Resident
+consumer uniform-10.193449%/sparse-11.363584%,all12pairs faster;retain the
+positive. Full cold pack+consumer+122.250/+126.418%,0/12faster,pack about4.16ms;
+no free preparation or cold-path admission. Normal model caller/mirror memory
+and lifetime remain open,not a fitted context cutoff. Next shared C17 bounded
+view and canonical whole-model PP2048/TG128/AR through256K. R509/R520/MTPpause
+stay;source address bins are not a proven hardware cause.
