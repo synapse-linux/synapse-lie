@@ -819,7 +819,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       2.248583ms/6.032847%;logical ten-slot source span309657600bytes is not
       measured DRAMtraffic. No GPUdecoder/normal selection or memory saving.
       [Receipt](validation/qwen-q2-panel-native-layout-2026-10-29.json).
-    - [ ] P03single-layout delivery:adapt actual native scalar and other reached
+    - [x] R561private native scalar loader host/HIP/ISA preparation:reuse original
+      Rows4/dot/reduction with four reversible weight-load edits. Four normal/
+      sanitizer tests pass70,778,880all-tensor addresses/737280actual argument
+      pairs/three mutants/48refusals/14launch arguments. Actual parent function/
+      metadata and measured-client image bind exactly. Both gfx1151objects
+      compile;bounded u32map reduces initial1742packets to527(native473),
+      same scalar arithmetic slots,zero LDS/barriers/scratch/spills. No GPU
+      output/graph/timing or model-memory saving;normalR509/R520/MTPpause stay.
+      [Receipt](validation/qwen-q2-panel-native-decode-preparation-2026-10-29.json).
+    - [ ] P03single-layout delivery:qualify actual native scalar and adapt other reached
       Q2consumers,qualify fullGPU numerics/graphs/failures/timings,then replace
       duplicate resident upload through bounded source/graph ownership and
       typed shared-plan registration. Preserve original fallback,decoder/K

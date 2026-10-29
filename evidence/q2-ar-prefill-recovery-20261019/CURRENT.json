@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R560 C17native Q2panel field addressing CPU-qualified:2normal/sanitizer tests,4.423680Mfields/all512expert boundaries/K768padding;old numerical/model sources unchanged. No GPU/native loader or memory saving yet.",
+  "latest_completed_block": "R561 actual native Q2 loader host/HIP/ISA prepared:4normal/sanitizer tests,70.778880Maddresses/737280argument pairs;selected scalar body/metadata exact,compact panel527vs473packets,no spills. GPUfull-output/graph/timing and single-copy model upload remain pending.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-panel-short-model256k-20261029-r559",
@@ -19,7 +19,7 @@
     "status": "SHORT_BENEFIT_RETAINED_NORMAL_ADMISSION_OPEN"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Existing P03single-layout delivery:adapt actual scalar Q2dot loads without changing arithmetic,then other reached Q2consumers;qualify GPU numerics/graphs/faults/timing before bounded single-copy model upload and common-plan admission. Keep R559short benefit/R509normal/MTPpause;no GPUwindow frozen or admitted.",
+  "next": "Existing P03:full GPU native-panel scalar numerics/graphs/refresh/refusals/timing with rejecting oracles and loaded-image proof;then other reached Q2consumers before bounded single-copy upload/common-plan admission. NormalR509/R520 unchanged,MTPpaused,no GPUwindow admitted.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -17677,5 +17677,13 @@
     "GPU_used": false,
     "normal_default_changed": false,
     "actual_duplicated_model_bytes_removed": 0
+  },
+  "r561": {
+    "status": "PRIVATE_NATIVE_LOADER_HOST_AND_ISA_QUALIFIED_GPU_PENDING",
+    "record": "docs/development/validation/qwen-q2-panel-native-decode-preparation-2026-10-29.json",
+    "sha256": "bc14c0cbf40892a523489733c37520c31f62f684afac076c6ab9ffe42f68efd5",
+    "GPU_used": false,
+    "GPU_numerics_qualified": false,
+    "model_memory_saving_bytes": 0
   }
 }

@@ -2354,3 +2354,20 @@ not an independent claim of ARdominance or speed. Actual GPUloader adaptation,
 allother reached Q2consumers,full numerical/graph/failure/timing gates and
 single-copy model upload/ownership/shared-plan admission remain. No extra
 allocation is removed by the CPUmap;normalR509/R520 and MTPpause stay.
+
+### P03 actual scalar native loader preparation — R561
+
+[Matched loader preparation](validation/qwen-q2-panel-native-decode-preparation-2026-10-29.json)
+reuses the unchanged original Rows4/Q2-Q8 dot/reduction source and real C17
+planner,adapting only four weight-field loads. Four normal/sanitizer tests pass
+70,778,880full-tensor address checks,737280actual loader input pairs/three
+mutants and48entry refusals/14actual arguments per binding test. This is host
+transport testing,not CPU inference or GPU numerics. Both private HIP objects
+compile;control scalar body/fullmetadata and measured-parent image are exact.
+Same integer/floating arithmetic operation counts include both VOPD slots.
+The initial generic map costs1742static packets;the exhaustively equivalent
+bounded u32map costs527versus473native,79versus78VGPR,zero LDS/scratch/spills.
+These are compile-level costs,not observed speed or effective bandwidth.
+Full GPU numerical/graph/failure/timing checks and allother reached consumers
+remain necessary before a single-copy upload. No model memory was removed,
+normal selection changed or MTPoptimization resumed.

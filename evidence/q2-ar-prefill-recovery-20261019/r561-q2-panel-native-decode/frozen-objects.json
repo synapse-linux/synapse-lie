@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "path": "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/native-loader-objects.tar.zst",
+  "sha256": "fac7a9102221b373d9ba9542b2d0ac73b17a9ff2e4a826ad4842ef61168cb6e5",
+  "bytes": 469109,
+  "members": {
+    "build/q2-panel-native-decode-r561-hip2/control.o": {
+      "sha256": "47c99970d2f7e2a3debabc372d2ae98958560845b2135e5b0ef408b94dc7f941",
+      "bytes": 172928
+    },
+    "build/q2-panel-native-decode-r561-hip2/candidate.o": {
+      "sha256": "6cb1f400efdd51c050ee4d4a88f1acd3a1321d7d5b92c7cddfa48ab3c32526fa",
+      "bytes": 175112
+    },
+    "build/q2-panel-native-decode-r561-hip2/selected-parent.o": {
+      "sha256": "4df564b9daeb87e9c3caa2ed214a9dd4a459dc63d576c8adea38d8671d0b6843",
+      "bytes": 1570392
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/ISA-hip2-final/control-images/co00.hsaco": {
+      "sha256": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c",
+      "bytes": 76656
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/ISA-hip2-final/candidate-images/co00.hsaco": {
+      "sha256": "8decbae2779ac4db105c808435d80fcda6c0ed5e0e3241a689d7de826762fbc0",
+      "bytes": 78856
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/ISA-hip2-final/selected_parent-images/co00.hsaco": {
+      "sha256": "2f2debc89277cedebe0c84cf4dc6bb811398f58015dd70f1961f6fef470f51af",
+      "bytes": 1350640
+    },
+    "build/q2-panel-native-decode-r561-hip2/q2-panel-native-dot-body.inc": {
+      "sha256": "0e19785ae18a55aa5dc942f3367cddcea6a4a5b52c7c2d30da7fca4a3e01c583",
+      "bytes": 1083
+    },
+    "build/q2-panel-native-decode-r561-hip2/q2-panel-rowmajor-dot-body.inc": {
+      "sha256": "84104bd1003ae67930902abcc6af73c9b21c47a7f2638900f88ef961199825f1",
+      "bytes": 876
+    },
+    "build/q2-panel-native-decode-r561-hip2/q2-panel-dot-source.json": {
+      "sha256": "74f8ed7c8b88a78fd4eb4e9bde3575695b61adaf2eee5d787b901a8bfc4ae7aa",
+      "bytes": 687
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r561-q2-panel-native-decode/candidate-images/co00.hsaco": {
+      "sha256": "cbfc1764c85eec83b7b317213cc40fe332fc7704cdeb1862d1086c87e9fad650",
+      "bytes": 87712
+    },
+    "build/q2-panel-native-decode-r561-hip1/q2-panel-native-dot-body.inc": {
+      "sha256": "ca9f88f4d3ff6d85db680978b5d15ea9387b2933ab74c8687df29ba02fa5b38e",
+      "bytes": 1120
+    }
+  },
+  "stream_verified": true,
+  "model_payload": false
+}

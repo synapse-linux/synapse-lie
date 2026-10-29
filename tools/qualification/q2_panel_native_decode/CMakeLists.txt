@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+project(lie_q2_panel_native_decode LANGUAGES C CXX)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+execute_process(COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../prepare-q2-panel-native-dot.py" "${CMAKE_CURRENT_BINARY_DIR}"
+  RESULT_VARIABLE generated)
+if(NOT generated EQUAL 0)
+  message(FATAL_ERROR "Could not bind exact original Q2 dot source")
+endif()
+file(READ "${CMAKE_CURRENT_LIST_DIR}/../q2-panel-native-decode-probe.hip" entry_source)
+string(FIND "${entry_source}" [=[extern "C" bool LIE_Q2_ENTRY(]=] entry_start)
+if(entry_start LESS 0)
+  message(FATAL_ERROR "Missing actual Q2 panel-native entry")
+endif()
+string(SUBSTRING "${entry_source}" ${entry_start} -1 entry_body)
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/actual-q2-panel-native-entry.inc" "${entry_body}")
+enable_testing()
+foreach(mode normal sanitized)
+  add_executable(q2-panel-native-dot-${mode} ../test-q2-panel-native-dot.cpp)
+  target_include_directories(q2-panel-native-dot-${mode} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+  target_compile_options(q2-panel-native-dot-${mode} PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+  # The exact HIP function includes its original device-only unroll pragma.
+  # This host argument recorder neither compiles nor exercises GPU arithmetic.
+  target_compile_options(q2-panel-native-dot-${mode} PRIVATE -Wno-unknown-pragmas)
+  if(mode STREQUAL "sanitized")
+    target_compile_options(q2-panel-native-dot-${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+    target_link_options(q2-panel-native-dot-${mode} PRIVATE -fsanitize=address,undefined -no-pie)
+  endif()
+  add_test(NAME q2-panel-native-dot-${mode} COMMAND q2-panel-native-dot-${mode})
+  set_tests_properties(q2-panel-native-dot-${mode} PROPERTIES
+    ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:abort_on_error=1;UBSAN_OPTIONS=halt_on_error=1")
+  add_executable(q2-panel-native-binding-${mode} ../test-q2-panel-native-binding.cpp
+    "${LIE_ROOT}/src/models/qwen_moe_vector.c" "${LIE_ROOT}/src/models/qwen_hc_state.c")
+  target_include_directories(q2-panel-native-binding-${mode} PRIVATE
+    "${CMAKE_CURRENT_BINARY_DIR}" "${LIE_ROOT}/include")
+  target_compile_options(q2-panel-native-binding-${mode} PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+  if(mode STREQUAL "sanitized")
+    target_compile_options(q2-panel-native-binding-${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+    target_link_options(q2-panel-native-binding-${mode} PRIVATE -fsanitize=address,undefined -no-pie)
+  endif()
+  add_test(NAME q2-panel-native-binding-${mode} COMMAND q2-panel-native-binding-${mode})
+  set_tests_properties(q2-panel-native-binding-${mode} PROPERTIES
+    ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:abort_on_error=1;UBSAN_OPTIONS=halt_on_error=1")
+endforeach()

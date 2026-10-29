@@ -1,3 +1,39 @@
+## 2026-10-29 — R561 actual scalar Q2 panel loader is host/HIP/ISA prepared
+
+The private ordinary ten-slot Q2 down entry now calls the original Rows4
+kernel and Q2/Q8 dot/reduction body with only encoded weight-field addresses
+adapted to the existing lossless panel. Four normal/ASan/UBSan/LSan CTests pass:
+70,778,880 addresses over the complete 512-expert tensor,737,280 actual loader
+argument pairs and three wrong-field mutants per transport case;48 refusals,
+eight recorded launches and all14 actual arguments per entry case. The recorder
+does not execute a CPU dot product or qualify GPU numerical outputs. Original
+planner requires Q8 stride32;the fixture retains that contract.
+
+Both private HIP objects compile using the actual selected-parent gfx1151/
+C++20 flags. The row-major control's complete scalar machine body and metadata
+are exact to the retained R558/R559 measured client's embedded parent image.
+Candidate and control retain identical integer-dot and floating arithmetic
+operation counts,including both slots of VOPD packets,and the same14argument
+ABI/wave32/workgroup256,zero LDS/barriers/scratch/spills. Original float
+association still needs executed full-output GPU verification.
+
+The initial generic size_t permutation inflated the candidate from473to1742
+static packets. A bounded u32 field adapter factors the same qualified byte
+permutation;exhaustive host address checks pass and its compiled candidate has
+527packets/79VGPR versus473/78for native. This is not a timing gain. First
+compiler/link/checker failures and both compiled variants remain retained;
+the corrected ISA counter includes both arithmetic slots of dual packets.
+Local GPU masked,nice10/max2jobs,98Cguard,93.875Cpeak across preparation;
+no remote stage or GPU/model request. One stream-verified archive freezes all
+numerical objects/images and generated loader sources.
+
+No product default or uploader changed;duplicated model bytes removed=0.
+Next:full GPU outputs/encoded FP64,graphs/changed data/failures/timing and loaded
+images,then other reached Q2 consumers before bounded single-copy upload and
+typed common-plan admission. Retain R559's short benefit,R509/R520normal and
+the MTPpause. Broader P03 and2300PP/37AR targets remain open.
+[Preparation receipt](development/validation/qwen-q2-panel-native-decode-preparation-2026-10-29.json).
+
 ## 2026-10-29 — R560 native Q2 panel addresses are CPU-qualified
 
 The retained P03 panel benefit still pays a second complete weight allocation.
