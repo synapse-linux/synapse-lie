@@ -1,0 +1,49 @@
+[
+  {
+    "label": "configure-fixture",
+    "argv": [
+      "cmake",
+      "-S",
+      "tools/qualification/q2_tile32_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572/qualifier",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+      "-DLIE_Q2_TILE32_COMPONENT=ON",
+      "-DLIE_Q2_T32_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r572-q2-tile32-qualifier/q2-tile32-symbols.h",
+      "-DLIE_Q2_T32_HEADER_SHA256=c4dc80768aaf073b39f5d7e58d5d07528d9be619c2b492e441b5dd2da52569dc",
+      "-DLIE_Q2_T32_PARENT_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/isolated-audit/selected-routed.hip.o",
+      "-DLIE_Q2_T32_PARENT_SHA256=be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c",
+      "-DLIE_Q2_T32_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-r571/CMakeFiles/q2_tile32_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-probe.hip.o",
+      "-DLIE_Q2_T32_CANDIDATE_SHA256=3273bb990772265ad44a32ee587e8bc6d0e91705ace936095aa353e4843f2a96",
+      "-DLIE_Q2_T32_MAP_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572/CMakeFiles/q2_tile32_map.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-device-map.hip.o",
+      "-DLIE_Q2_T32_MAP_SHA256=a5ca8cd70a8df7ac7cac2cbcf003d20322cc185b54fc2ba5b119c2d60098b7cc"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-fixture",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572/qualifier",
+      "--target",
+      "lie-q2-tile32-qualify",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "masked-preflight",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572/qualifier/lie-q2-tile32-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

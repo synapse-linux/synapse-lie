@@ -398,6 +398,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       LDS18560to16512,butVGPR96to108,zero spills. Historical descriptor count
       +33.889%,same68667live16steps;not a WMMA-work/occupancy/speed saving.
       [Preparation](validation/qwen-q2-tile32-preparation-2026-10-29.json).
+      - [x] R572local complete-operator qualifier prepared:reuse exactR571
+        numerical objects,link all3whole images,and add integer-only GPU map
+        preparation over borrowed bounds.2normal/sanitizer graph CTests and5
+        rejecting CPUreader groups pass.48fullpairs/1536FP64/11nodes/108args/
+        4edges/3changed graphs and separate prepared/charged timings required.
+        No GPUlaunch or performance claim;normalR509/R520/MTPpause unchanged.
+        [Qualifier](validation/qwen-q2-tile32-qualifier-2026-10-29.json).
       - [ ] Qualify the complete native48/private32 operator,full encoded
         arrays/FP64/changed graphs/actual module and balanced timing including
         descriptor preparation. No GPU scope or normal/model selection yet.

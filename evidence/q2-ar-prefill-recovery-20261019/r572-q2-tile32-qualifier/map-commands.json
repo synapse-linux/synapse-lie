@@ -1,0 +1,41 @@
+[
+  {
+    "label": "configure-map",
+    "argv": [
+      "cmake",
+      "-S",
+      "tools/qualification/q2_tile32_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DLIE_Q2_TILE32_MAP_OBJECT=ON",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-map",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CTest-graph",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-component-r572",
+      "-V",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 0
+  }
+]

@@ -34473,3 +34473,25 @@ Strongccd1e75ad254dbca0049c38ee5ccaa749e497faaa434005b6e8fda8803298425;
 release18fc46718e33fc05c19974a0bbcf8f2df435aa1b61fd01ed7e92b0cd2116b0b6
 at13:08:06UTC. Sampled remoteCPU/GPU92.125/88Cwithin100CPUlimit;leases=[]under
 waiver,ports not assigned/verified. No ownGPUjob/waiter/reservation/futuregrant.
+
+## 2026-10-29 — R572 complete Q2 BN32 qualifier prepared locally
+
+Link exact R571 native48/private32 numerical objects without recompilation and
+verify all three complete embedded images and function bodies. An isolated
+integer-only wave32 map prepares32-row descriptors from existing compact bounds;
+static25VGPR/24SGPR/0LDS/0scratch is not an occupancy or timing result.
+Two actual graph CTests pass normal and ASan/UBSan/LSan;five independent CPU
+reader groups reject altered full arrays,encoded FP64 witnesses,guards/poison,
+nonfinite outputs,missing writes,wrong graph arguments/edges,timing protocol and
+whole-image substitution. Initial source review corrects event inventory/types
+before execution. All actual preparation/test commands exit0,GPUvisibility
+masked,nice10,max2jobs,CPUpeak95.250Cunder98local limit.
+
+The built scope requires48fullpairs/1536FP64,three changed graph replays,
+11nodes/108arguments/four edges,104candidate refusals and three invalid-map
+snapshots. Prepared consumer and GPU map-plus-consumer timings stay separate;
+every warmup,measured AB/BA pair and full output remains. Invalid-map controls
+without a consumer do not establish device-error recovery. No .157stage,
+GPUlaunch,numerical/performance acceptance,model/default change or future grant.
+Freeze/live gates and actual device qualification remain next;R509/R520 and
+MTPpause stay. [Receipt](development/validation/qwen-q2-tile32-qualifier-2026-10-29.json).

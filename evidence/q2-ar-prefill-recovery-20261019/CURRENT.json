@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R571current-kernel pricing/privateBN32 source+2CPU-sanitizer tests+42native exact-function/metadata audit;GPU operator qualification pending",
+  "latest_completed_block": "R572local complete BN32 operator qualifier links exact3images;2normal/sanitizer CTests and5reader groups pass;actualGPU pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-hc-moe-balanced-model256k-20261029-r570",
@@ -19,7 +19,7 @@
     "status": "COMPONENT_POSITIVE_RETAINED_MODEL_PP_INCONCLUSIVE_NORMAL_NOT_ADMITTED"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare complete native48/private32 numerical/FP64/graph/loaded-image qualifier and balanced full operator timing, charging descriptor preparation separately and in the combined scope. No model window before a qualified useful component result.",
+  "next": "Freeze bounded full synthetic operator scope, verify live ownership/state, then measure numerical validity and prepared/charged timing. Model integration remains conditional.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare complete native48/private32 numerical/FP64/graph/loaded-image qualifier and balanced full operator timing, charging descriptor preparation separately and in the combined scope. No model window before a qualified useful component result.",
+  "next_action": "Freeze bounded full synthetic operator scope, verify live ownership/state, then measure numerical validity and prepared/charged timing. Model integration remains conditional.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R571private Q2BN32 source/host/ISA prepared; actual VGPR rises despite smaller accumulator/LDS. Full numerical/operator result remains unverified.",
+  "current_work": "R572complete numerical/graph/loaded-image/timing client ready locally;GPU qualification and charged timing remain",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: committed R570closure, repriced638kernel/context rows from both current profiles, implemented private BN32 and passed host/ISA with first audit failure preserved",
+  "current_goal_turn_classification": "progress: completed and verified R572exact-object qualifier and rejecting CPU reader controls",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8166,7 +8166,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Prepare complete native48/private32 numerical/FP64/graph/loaded-image qualifier and balanced full operator timing, charging descriptor preparation separately and in the combined scope. No model window before a qualified useful component result.",
+  "next_available_safe_action": "Freeze bounded full synthetic operator scope, verify live ownership/state, then measure numerical validity and prepared/charged timing. Model integration remains conditional.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17813,5 +17813,10 @@
     "sha256": "b944286ce07e21d106d4e5c5c134d817813cdc9a381e3c45dcf81fb411e70e2a",
     "GPU_used": false,
     "normal_default_changed": false
+  },
+  "r572": {
+    "receipt": "docs/development/validation/qwen-q2-tile32-qualifier-2026-10-29.json",
+    "sha256": "d688e93f63c7083341907200d4cbeaf126ce7813522e2457ed96bd237901dbf1",
+    "GPU_used": false
   }
 }

@@ -12,5 +12,8 @@
   "numerical_GPU_qualified": false,
   "performance_claim": false,
   "source_host_ISA_qualification": "docs/development/validation/qwen-q2-tile32-preparation-2026-10-29.json",
-  "qualification_sha256": "b944286ce07e21d106d4e5c5c134d817813cdc9a381e3c45dcf81fb411e70e2a"
+  "qualification_sha256": "b944286ce07e21d106d4e5c5c134d817813cdc9a381e3c45dcf81fb411e70e2a",
+  "complete_operator_qualifier": "docs/development/validation/qwen-q2-tile32-qualifier-2026-10-29.json",
+  "complete_operator_qualifier_sha256": "d688e93f63c7083341907200d4cbeaf126ce7813522e2457ed96bd237901dbf1",
+  "integer_map_preparation": "tools/qualification/q2-tile32-device-map.hip; Synapse MIT integer retiling only"
 }
