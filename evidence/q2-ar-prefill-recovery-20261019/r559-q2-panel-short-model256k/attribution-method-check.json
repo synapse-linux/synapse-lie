@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_only": true,
+  "new_model_measurements": false,
+  "qualification_source": "CLOSED_R555_SAVED_TRACES_NOT_R559_RESULTS",
+  "prior_strong_sha256": "0c968273ebcd6aa84a3c161f18f6572baddf3dfe29459e5b5ec78c291b4a5466",
+  "prior_release_sha256": "78ee6b58abcbf661f72ffcd0ee6f2c50c2fad5752c581c09010fc29e74c018a0",
+  "actual_closed_traces": [
+    {
+      "trace_sha256": "5701df9face94f80af5055feacaa0c28689ac1c5824323ceb2b79026a903d0b8",
+      "case": "profile-control-262144",
+      "chunks": 128,
+      "dispatches": 216971,
+      "interchunk_span_delta_ns": 968243,
+      "diagnostic_decode_steps": 1,
+      "sha256": "5701df9face94f80af5055feacaa0c28689ac1c5824323ceb2b79026a903d0b8",
+      "classified_families": 23,
+      "all_frozen_phase_durations_and_call_counts_exact": true
+    },
+    {
+      "trace_sha256": "571584c6d9dc26fac07fe1f55cd356afb007ef0a45137c430c525facb1bafebf",
+      "case": "profile-candidate-262144",
+      "chunks": 128,
+      "dispatches": 217019,
+      "interchunk_span_delta_ns": 1037885,
+      "diagnostic_decode_steps": 1,
+      "sha256": "571584c6d9dc26fac07fe1f55cd356afb007ef0a45137c430c525facb1bafebf",
+      "classified_families": 24,
+      "all_frozen_phase_durations_and_call_counts_exact": true
+    }
+  ],
+  "refusal_controls": [
+    "unknown symbol",
+    "unqualified wider score alias",
+    "fixed alias wrong tile",
+    "fixed alias wrong role",
+    "fixed alias missing argument",
+    "empty CSV",
+    "wrong depth",
+    "non-frontier depth",
+    "invalid Dispatch_Id",
+    "invalid Start_Timestamp",
+    "invalid End_Timestamp",
+    "invalid Kernel_Name",
+    "invalid Grid_Size_X",
+    "invalid Workgroup_Size_X",
+    "missing CSV field",
+    "prefill after decode",
+    "duplicate decode boundary",
+    "changed CSV bytes"
+  ],
+  "unclassified_dispatches": 0,
+  "R559_inputs_unchanged": true,
+  "source_sha256": {
+    "test-attribution.py": "e7cbf9c8296e55089b557f04e889716d48fe023703fc978bfde94f2b95af2c46",
+    "attribute-result.py": "fd7baa3c745f898fc3dbfb058ab13adf299fda3e5820b4857230fb7d1372e2ba",
+    "analyze.py": "72c2e1550481a2e4820caa379edab094a9d5c271407fb8ccab1a8db605e0be42"
+  }
+}

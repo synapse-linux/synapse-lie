@@ -19,7 +19,7 @@
     "status": "COMPLETE_THREE_STATE_DIAGNOSTIC_NO_DEFAULT_CHANGE"
   },
   "owned_gpu_work_remaining": true,
-  "next": "Poll the same live R559driver until terminal;then collect/hash/frozen review/strong-release/two external scans/exact saved CPU replay. Publish all128cells and768warm/measured samples;assess early consumer and native-late resource/AR guards before any normal-product admission.",
+  "next": "Poll the same live R559driver until terminal;then collect/hash/frozen review/strong-release/two external scans/exact saved CPU replay. Publish all128cells and768warm/measured samples;run the prepared post-closure phase/context attribution. Assess early consumer/native-late resource/AR guards and preparation costs before normal-product admission.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -14173,15 +14173,16 @@
     "local_driver_session_id": 2194,
     "method": "docs/development/validation/qwen-q2-panel-short-model256k-method-2026-10-29.json",
     "status": "MEASURED_ABBA_IN_PROGRESS",
-    "completed_cases_observed": 4,
+    "completed_cases_observed": 5,
     "profile_boundary_proof": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json",
-    "current_case_observed": "control-a",
+    "current_case_observed": "candidate-a",
     "latest_completed_frontier_observed": {
       "point": 35,
       "physical_context": 73728,
       "new_prefill_tokens": 2048,
       "output_tokens": 128
-    }
+    },
+    "last_observed_frontier": 8192
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -17671,5 +17672,13 @@
     "normal_product_admitted": false,
     "frozen_R559_inputs_unchanged": true,
     "implementation_remaining": "bounded C17 routed observer/composition through common core plan; static selection/fingerprint and successful host counters; actual GPU trace remains separate"
+  },
+  "panel_postclosure_attribution": {
+    "tool": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/attribute-result.py",
+    "method_check": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/attribution-method-check.json",
+    "status": "METHOD_PASS_ACTUAL_R559_ATTRIBUTION_PENDING_COLLECTION_REPLAY",
+    "closed_historical_dispatches_classified": 433990,
+    "refusal_controls": 18,
+    "new_GPU_run": false
   }
 }

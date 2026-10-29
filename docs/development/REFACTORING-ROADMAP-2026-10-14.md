@@ -793,6 +793,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       are separately priced;ratio9.809is not a measured serving break-even.
       Source/cost audit only;implementation and normal admission stay open.
       [Audit](validation/qwen-q2-panel-normal-admission-audit-2026-10-29.json).
+    - [x] Prepare post-closure phase/context attribution without another GPU
+      run:two hash-bound R555traces/433990dispatches/256frontiers reproduce
+      complete phase/count/duration and union/gap/overlap totals;18invalid
+      inputs rejected,zero unclassified dispatches. Normal/sourceinputs
+      unchanged. Current R559attribution waits for collection/exact replay;
+      this closes the reporting method only,not new timing or a kernel gate.
+      [Method check](../../evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/attribution-method-check.json).
     - [ ] Resolve normal performance admission using the qualified short residency
       comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the

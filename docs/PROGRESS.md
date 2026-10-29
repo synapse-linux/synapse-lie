@@ -21,6 +21,16 @@ charge without a normal-default decision. Both full warmups have completed;
 four measured walks remain in progress. No running implementation was edited.
 [Source/cost audit](development/validation/qwen-q2-panel-normal-admission-audit-2026-10-29.json).
 
+Post-closure attribution tool is prepared separately from all frozen workload
+inputs. Reuses qualified phase/parser/statistics;explicit current score/fixed-QKV
+aliases cover all433,990dispatches in the two closed R555traces,256frontiers,
+with exact frozen phase durations/counts,union/overlap/gap closure and18refusals.
+Local GPUmasked check0,CPU92.5Cpeak. This is reporting-method qualification,
+not current R559timing. After R559collection/exact replay,the tool will retain
+all128context stage rows perarm,independent colddecode/initial preparation and
+interchunk spans;no bandwidth/throughput conclusion from profiled time.
+[Method check](../../evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/attribution-method-check.json).
+
 Method CPU oracle covers all8cases/full128frontiers/complete output vectors;
 201protocol refusals and19fresh-state refusals pass. Original23ownership helpers,
 main/stage,canonical walk/complete-array helpers are unchanged. All390R557hashes
