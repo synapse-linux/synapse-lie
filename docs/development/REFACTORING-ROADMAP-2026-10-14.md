@@ -828,6 +828,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       same scalar arithmetic slots,zero LDS/barriers/scratch/spills. No GPU
       output/graph/timing or model-memory saving;normalR509/R520/MTPpause stay.
       [Receipt](validation/qwen-q2-panel-native-decode-preparation-2026-10-29.json).
+    - [x] R562exact-object scalar qualifier linked:allthreecomplete images exact,
+      2normal/sanitizer graph CTests(40refusals each),5rejecting reader tests and
+      3wrongbuild refusals pass. Planned729GPU fullpairs/4560FP64/3changed
+      graphs/99nodes/1374arguments/48bank timing are not yet executed. GPUmasked
+      only;no model/default/memorysaving or GPUadmission claim.
+      [Receipt](validation/qwen-q2-panel-native-qualifier-2026-10-29.json).
     - [ ] P03single-layout delivery:qualify actual native scalar and adapt other reached
       Q2consumers,qualify fullGPU numerics/graphs/failures/timings,then replace
       duplicate resident upload through bounded source/graph ownership and

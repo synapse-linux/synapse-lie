@@ -2371,3 +2371,11 @@ These are compile-level costs,not observed speed or effective bandwidth.
 Full GPU numerical/graph/failure/timing checks and allother reached consumers
 remain necessary before a single-copy upload. No model memory was removed,
 normal selection changed or MTPoptimization resumed.
+
+R562 now links a [complete scalar qualifier](validation/qwen-q2-panel-native-qualifier-2026-10-29.json)
+to those exact two objects and the existing qualified integer pack. Allthree
+images match;2normal/sanitizer graph CTests,5independent rejecting-reader tests
+and3wrongbuild refusals pass with GPUmasked. Planned729full output pairs,
+4560FP64,changed input/routes/weight graph refreshes and balanced48bank graph
+timings remain unexecuted. This closes qualifier preparation only,not P03,
+scalar GPU parity,normal-default admission or removal of resident duplication.

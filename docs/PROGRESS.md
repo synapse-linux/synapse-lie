@@ -1,3 +1,29 @@
+## 2026-10-29 — R562 complete scalar-panel GPU qualifier is locally ready
+
+The private qualifier links the exact R561native/panel scalar objects and the
+unchanged qualified R549integer pack object. Allthree complete embedded images
+match their object images;no numerical object was recompiled. Two normal and
+ASan/UBSan/LSan graph CTests pass40refusals each. Five independent reader tests
+reject corrupted full outputs/inactive stores,affine/tail oracle errors,all14
+graph arguments/wrong geometry/dependencies/types,and invalid timing or missing
+actual GPU evidence. Three actual wrong-architecture/object-path/digest CMake
+configurations fail as required. LocalGPUmasked,nice10/max2jobs;build/test peak
+95.125C,publication95.25C,all under98C.
+
+Planned GPU scope is one synthetic original-code fixture:729full scalar-output
+pairs,4560encoded FP64 witnesses over physicalK768,one complete512expert byte
+pack pair,three captured refreshes changing activation/routes/weight words,
+99actual graph nodes/96edges/1374arguments and balanced48bank consumer timings.
+No future prompt/model input is used. The source/panel allocations and packing
+are separate from resident-consumer timing;no model speed or memory saving is
+claimed. Full raw source/panel/output arrays remain required by the reviewer.
+
+Only host/build/oracle readiness is complete;GPU outputs,graphs,timings and
+device failures remain unverified until a separately frozen bounded window.
+All numerical objects and the exact fixture are retained;R509/R520normal,
+R559latest release and MTPpause remain. No remote stage/admission or GPUjob.
+[Qualifier receipt](development/validation/qwen-q2-panel-native-qualifier-2026-10-29.json).
+
 ## 2026-10-29 — R561 actual scalar Q2 panel loader is host/HIP/ISA prepared
 
 The private ordinary ten-slot Q2 down entry now calls the original Rows4

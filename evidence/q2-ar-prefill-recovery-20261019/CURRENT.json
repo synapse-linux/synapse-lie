@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R561 actual native Q2 loader host/HIP/ISA prepared:4normal/sanitizer tests,70.778880Maddresses/737280argument pairs;selected scalar body/metadata exact,compact panel527vs473packets,no spills. GPUfull-output/graph/timing and single-copy model upload remain pending.",
+  "latest_completed_block": "R562 exact-object scalar Q2panel qualifier built:3fullimages/2graph CTests/5rejecting reader tests/3wrongbuild refusals. Full729GPU pairs/4560FP64/changedgraphs/48bank timing remain pending;no GPUwindow admitted.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-panel-short-model256k-20261029-r559",
@@ -17685,5 +17685,12 @@
     "GPU_used": false,
     "GPU_numerics_qualified": false,
     "model_memory_saving_bytes": 0
+  },
+  "r562": {
+    "status": "EXACT_OBJECT_SCALAR_QUALIFIER_HOST_REVIEW_READY_GPU_PENDING",
+    "record": "docs/development/validation/qwen-q2-panel-native-qualifier-2026-10-29.json",
+    "sha256": "7e8a8a759ee51f4258dc9f626f0d50cbb88105559b9aa82c742353dc97e1b263",
+    "GPU_used": false,
+    "full_model_memory_saving_bytes": 0
   }
 }
