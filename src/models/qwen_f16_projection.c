@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_f16_projection.h"
+#include "lie/qwen_ssm_q8_address.h"
 #include <limits.h>
 bool lie_qwen_f16_projection_plan_make(lie_qwen_f16_projection_kind kind,
     size_t n,size_t m,size_t k,lie_qwen_f16_projection_plan *out) {
@@ -128,4 +129,13 @@ bool lie_qwen_f16_ssm_full_tokens_plan_make(size_t n,size_t m,size_t k,
             LIE_QWEN_F16_SSM,n,m,k,&p))return false;
     p.route=LIE_QWEN_F16_CONV_FULL_TOKENS;
     *out=p;return true;
+}
+
+bool lie_qwen_f16_ssm_buffer_select(const lie_qwen_f16_projection_plan *p,
+    size_t rows,const void *weights,bool qualified) {
+    return qualified && p && rows==2048 && p->route==LIE_QWEN_F16_CONV &&
+        p->grid_x==16 && p->grid_y==64 && p->threads==256 &&
+        !p->inject_parts && !p->inject_threads &&
+        p->boundary_grid_x==40 && p->boundary_grid_y==64 &&
+        lie_ssm_q8_source_span(weights,LIE_SSM_Q8_BYTES);
 }

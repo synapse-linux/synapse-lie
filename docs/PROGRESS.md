@@ -34649,3 +34649,28 @@ KFDempty,boot/modelstat/registry linkage verifies. Leases=[]underwaiver,no
 lock/port operation. No owned GPUjob/waiter/reservation/futuregrant;R509/R520/
 MTPpause unchanged.
 [Actual GPU result/all pairs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-ADDRESS-R578.md).
+
+## 2026-10-29 — R579 shared-model SSM Q8 buffer preparation complete
+
+The positive R578 buffer32 path now reaches the actual model's shared SSM
+variant entry. A C17 selector accepts the qualified2048-row prefill shape;
+native decode, tails, alternate tiles and unaligned callers retain their
+fallback. Bench, server and captured products share the same C17 owner and
+fatbin. Original weight formats, arithmetic, convolution/history and state
+remain unchanged. Centralized address helpers and the numerical body serve
+both model and qualification callers.
+
+All22normal/ASan/UBSan/LSan CTests pass, including the actual160byte enqueue
+arguments, sticky failures and1,310,720source offsets. All24native device
+functions/fullmetadata, the exact R578 buffer kernel,35other complete GPU
+images and existing C17 functions verify unchanged. Three initial audit
+failures and their corrections are retained; accepted compilations/tests
+were reused. Local GPU visibility stayed masked; CPU peak95.25Cunder98C.
+
+This closes preparation only: no new .157/model run, PP/TG result or normal
+default change. The next milestone compares saved selected R509 with R579
+at canonical PP2048/chunk2048/TG128 C1 AR through256K, with separate traces
+for actual dispatch and original output/resource guards. The R578 component
+latency gain0.689% is not a whole-model speed claim. R509/R520 remain selected,
+R578 is the latest actual GPU release and MTP remains paused.
+[Preparation and pending model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-MODEL-PREPARATION-R579.md).

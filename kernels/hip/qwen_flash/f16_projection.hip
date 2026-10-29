@@ -10,6 +10,11 @@
 #include "rope.hpp"
 #include "scalar.hpp"
 #include <type_traits>
+#if defined(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC) && LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC
+#include "ssm_q8_buffer.hpp"
+#include "lie/kernel_plan.h"
+#include <cstdlib>
+#endif
 namespace lie::qwen_hip::f16_projection {
 using namespace f16_math;
 using namespace q8_layout;
@@ -96,6 +101,10 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
 #include "f16_projection_body.inc"
 #undef LIE_QWEN_SSM_PLANAR
 }
+
+#if defined(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC) && LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC
+#include "ssm_q8_address_kernel.inc"
+#endif
 
 __device__ __forceinline__ float4 NormViewLoad4(const float* r,const float* g,float scale) {
   const float4 value=Load4(r),gamma=Load4(g);
@@ -582,14 +591,7 @@ extern "C" bool lie_hip_qwen_f16_ssm(const void* w,const void* input,const float
   return lie_hip_qwen_f16_ssm_variant(false,w,input,conv_w,history,qkv,convolved,
                                     n,m,k,channels,taps,stream);
 }
-extern "C" bool lie_hip_qwen_f16_ssm_variant(bool tile128,const void* w,const void* input,
-    const float* conv_w,const float* history,float* qkv,float* convolved,
-    uint32_t n,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void* stream) {
-  lie_qwen_f16_projection_plan p{};
-  if(!w||!input||!conv_w||!history||!qkv||!convolved||channels!=10240||taps!=4||
-    !lie_qwen_f16_ssm_variant_plan_make(tile128,n,m,k,&p))return false;
-  return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned(w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,channels,taps,static_cast<hipStream_t>(stream),p);
-}
+#include "ssm_q8_model_entry.inc"
 
 extern "C" bool lie_hip_qwen_f16_ssm_schedule(lie_qwen_ssm_schedule schedule,
     const void* w,const void* input,const float* conv_w,const float* history,

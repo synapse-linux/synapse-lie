@@ -494,9 +494,23 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           bothAB/BA-0.829449/-0.548685%. Retain the small buffer benefit;
           no minimum-gain veto, unchanged global retry or model throughput claim.
           [All pairs/result](validation/qwen-ssm-q8-address-component-2026-10-29.json).
+          - [x] R579 shared C17/model buffer32 preparation: the actual model
+            variant entry is shared by bench/server/captured products. One
+            C17 selector preserves native AR, tails, alternate tiles and
+            unaligned callers. All22normal/sanitizer CTests pass;24native
+            functions/fullmetadata, the exact R578 buffer kernel and35other
+            complete GPU images are retained. Address helpers and numerical
+            body are shared with qualification rather than duplicated.
+            Three failed audit assertions and their corrections remain;
+            accepted compilations/tests were not repeated. No new model
+            measurement or normal-default selection is claimed.
+            [Shared-model preparation](validation/qwen-ssm-q8-buffer-model-preparation-2026-10-29.json).
           - [ ] Deliver only qualified buffer32 in the shared C17/model
-            prefill caller with native AR/shape fallbacks; measure canonical
-            PP2048/TG128 C1 AR/resource guards through256K before selection.
+            prefill caller with native AR/shape fallbacks. R579 completes
+            local integration; next measure the saved selected R509 reference
+            against the candidate at canonical PP2048/chunk2048/TG128 C1 AR
+            through256K, with separate dispatch traces and resource/output
+            guards. Automatic selection remains pending that model result.
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;
     do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.

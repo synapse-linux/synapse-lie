@@ -75,6 +75,12 @@ bool lie_qwen_f16_ssm_feature_reuse_plan_make(size_t rows,size_t m,size_t k,
 bool lie_qwen_f16_ssm_full_tokens_plan_make(size_t rows,size_t m,size_t k,
     lie_qwen_f16_projection_plan *out);
 
+/* Qualified original-Q8 addressing only. Accept an unchanged native SSM plan
+ * and exact2048-row prefill geometry; never retile, narrow precision or mutate
+ * a plan. False retains native, including every decode/tail/alternate route. */
+bool lie_qwen_f16_ssm_buffer_select(const lie_qwen_f16_projection_plan *native,
+    size_t rows,const void *weights,bool qualified);
+
 #ifdef __cplusplus
 }
 #endif

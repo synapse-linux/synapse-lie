@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "all_old_CPU_functions_exact": true,
+  "added_core": [
+    "lie_qwen_f16_ssm_buffer_select",
+    "lie_qwen_f16_ssm_full_tokens_plan_make"
+  ],
+  "added_matrix": [
+    "lie_qwen_f16_ssm_buffer_select",
+    "lie_qwen_f16_ssm_full_tokens_plan_make",
+    "lie_ssm_q8_source_span"
+  ],
+  "explanation": "Full-token planner is the existing R510 CPU-only diagnostic; O0 matrix additionally retains the inline span helper. Neither adds a selected numerical algorithm."
+}

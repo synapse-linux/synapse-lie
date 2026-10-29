@@ -15,5 +15,13 @@
     "buffer_latency_delta_pct": -0.6891768979483515,
     "normal_default_changed": false,
     "model_performance_assessed": false
+  },
+  "shared_model_preparation": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-model-preparation-2026-10-29.json",
+    "sha256": "b74cf6f8a69a0b155d833730a15d561883841c6748442eb372f3cd3150ba45e9",
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "C17_owner": "src/models/qwen_f16_projection.c",
+    "HIP_entry": "kernels/hip/qwen_flash/ssm_q8_model_entry.inc"
   }
 }

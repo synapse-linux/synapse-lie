@@ -1,0 +1,27 @@
+{
+  "actual_exit_code": 1,
+  "compiled_commands_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reason": "Actual candidate wrapper also inlines the variant body; normal12exports exact, selected24kernels exact, qualifiedbuffer exact",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "d24ab5bad08392ae3296935123495944f477a8d73af7ce3515c0e32a43d3da80",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "1c6c032d3ad9418ac829b7ff687027b3569080263e160cec133472b57273d8dc",
+    "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "3964e43bc4c4d479c1e3ab2004cd8d07f35c4f71fb0a272ce8f8b1cd63f562c3",
+    "kernels/hip/qwen_flash/ssm_q8_address_kernel.inc": "49df8e8c78d5c0a30d37a38314061c2a08ad8eb2fd08686522e5a90e5831d2f2",
+    "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2",
+    "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a",
+    "include/lie/qwen_f16_projection.h": "007747b8471c217d309d34c45b268c206b8684fd68be4ab1e5687b1bb732cb66",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878"
+  },
+  "object_sha256": {
+    "build/q2-ssm-q8-buffer-model-r579/normal-f16.hip.o": "3466561201d26bae793f4958788603a357654344bdc4a33c4af3cf005061d945",
+    "build/q2-ssm-q8-buffer-model-r579/f16_projection.hip.o": "8d08645951a427c1251dd86f0bc9babfba2aec99cd227d0e4c901368d1fe3055",
+    "build/q2-ssm-q8-buffer-model-r579/core/qwen_f16_projection.c.o": "155dc18ec7ba849100f1c757407db52cb343f813d0d51ebd6e0366186eafdb14",
+    "build/q2-ssm-q8-buffer-model-r579/matrix/qwen_f16_projection.c.o": "7be75440c600c650379061769a2ca65f7a355e2cbbb8cd3fd562b0ec96c3e0d8"
+  },
+  "correction": "Disassembly proves the wrapper delegates once to the variant; the compiler no longer inlines this larger body. The wrapper itself does not call the selector; the variant calls it once. Initial inline explanation was speculative."
+}

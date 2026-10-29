@@ -1,0 +1,8 @@
+{
+  "source_archive": "build/q2-hc-moe-normal-candidate-r509/libgufo_qwen38_flash_next.a",
+  "undefined_calls": [
+    "build/q2-hc-moe-normal-candidate-r509/libgufo_qwen38_flash_next.a:kernels.hip.cpp.o:                 U lie_hip_qwen_f16_ssm_schedule",
+    "build/q2-hc-moe-normal-candidate-r509/libgufo_qwen38_flash_next.a:kernels.hip.cpp.o:                 U lie_hip_qwen_f16_ssm_variant"
+  ],
+  "wrapper_source_unchanged": true
+}
