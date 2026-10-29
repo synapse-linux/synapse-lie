@@ -2302,9 +2302,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       changed-graph qualifier and exact-image object archive built,GPUpending.
       Historical host-CMake test-only append reconciled;first audit1retained.
       [Preparation](validation/qwen-hc-moe-balanced-preparation-2026-10-29.json).
-    - [ ] Qualify complete GPU arrays/FP64/changed graphs/loaded image and
-      balanced whole-operator timing,then shared model admission only if
-      useful. No numerical/speed/default claim follows CPU/static preparation.
+    - [x] R567complete GPU gate:96full exact pairs/737856FP64/three changed
+      graphs/two nodes/32arguments/22pointers/two whole image roles pass.
+      All31artifact hashes/independent exact CPUreplay/two external scans
+      verify;all actual exits0. Complete operator1.704276to1.675687ms,
+      -1.677495%,6/6favorable,bothorders;candidate range below parent range.
+      Allwarm/slow samples retained. Keep this reproducible positive;no
+      minimumgain cutoff or new model/default claim.
+      [Result](validation/qwen-hc-moe-balanced-component-2026-10-29.json).
+    - [ ] Connect the qualified balanced producer through shared C17
+      ordinary-prefill phase/shape/target selection and the common numerical
+      entry;preserve decode/MTP/other-shape fallbacks. Then original-model
+      canonical PP2048/chunk2048/TG128/AR and normal delivery qualification.
   - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
     instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave

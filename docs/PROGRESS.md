@@ -34181,3 +34181,34 @@ no .157action/modelread/stage/admission or normalbuild change. Local preparation
 is GPUmasked,nice10,max2jobs,CPU85.750Cpeak under98C. R565remains latest actual
 strong/release;R509/R520/MTPpause unchanged,no futuregrant.
 [Receipt](development/validation/qwen-hc-moe-balanced-preparation-2026-10-29.json).
+
+
+## 2026-10-29 — R567 balanced HC producer qualifies as a positive component
+
+The R566value-ownership axis passes the complete current issue-fence comparison:
+96full F32/F16 pairs,737856FP64witnesses,three changed-input graph replays,
+32timed full-output checks,two actual nodes/32arguments/22pointers and complete
+co-resident images. Frozenreview/fixture/driver/collection/exact independent
+CPUreplay all exit0;31hashes verify. Thirty metadata/code artifacts are archived
+locally;the full1669204888Braw archive remains remotely hash-bound and replayed.
+
+Complete operator1.704276007to1.675686857ms/call(-1.677495%),6/6measured pairs
+favorable in both AB/BAorders;every candidate sample is below every parent
+sample. Two declared warmup pairs and all six measured pairs remain. Timing
+covers two in-place continuations after identical resets;transfer/oracle/graph/
+HSA work stays outside events. Original mathematical values,per-value expert
+order and all later norm/half/injection/barriers are unchanged. Identical91VGPR/
+20992LDS/zero scratch and added narrow requests are charged,not called a measured
+occupancy or physical-traffic improvement. No model PP/TG prediction is made.
+
+Retain the positive operator variant and proceed to shared C17 model entry and
+phase/shape/target integration,then canonical PP2048/TG128 corpuswalk/ordinaryAR
+guards. No minimumgain veto;normalR509/R520 stay until delivery qualifies and
+MTP remains paused. [Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-BALANCED-R567.md),
+[receipt](development/validation/qwen-hc-moe-balanced-component-2026-10-29.json).
+
+Strongd1040f2b054d16c5791a7cc02214520bb42ef1c9b691b936f6e1769591097aaa;
+release4e0774a9c619791df9ccf98f0f4ebd2f6df536189c1365ba2d26d64c7cb0a404
+at2026-10-29T10:30:37.244815UTC. Two external ownedPID/start/group scans and KFD
+empty,boot/modelstat/registry links pass. Leases=[]under waiver,no waived-lock/
+port claim. No own job/waiter/reservation/futuregrant remains.

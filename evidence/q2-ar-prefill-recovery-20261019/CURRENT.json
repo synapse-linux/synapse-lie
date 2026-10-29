@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R566 P05 balanced HC expert producer built:8normal/sanitizer +4reader CTests,all2560owners exact,selectedR509body/all12parentfunctions exact,91VGPR/20992LDS/4barriers unchanged;complete96pair/FP64/graph qualifier ready,GPU pending.",
+  "latest_completed_block": "R567balanced HC completeGPU96pairs/737856FP64/graphs/wholeimage/31hashes/exactCPUreplay/external closure pass. Operator1.704276to1.675687ms(-1.677495%),6/6favorable,bothorders;positive retained,sharedmodel delivery pending.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-q2-panel-row-20261029-r565",
-    "plan_sha256": "845f062560ead80739134773082e2fdf710b79d20397abc494711acaec14daf2",
-    "strong_sha256": "14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd",
-    "release_sha256": "7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9",
+    "label": "lie-hc-moe-balanced-20261029-r567",
+    "plan_sha256": "9d6d83f83fb3adf9de479af682d27c59787d659b5b5c52cb7a25d8c7338026c9",
+    "strong_sha256": "d1040f2b054d16c5791a7cc02214520bb42ef1c9b691b936f6e1769591097aaa",
+    "release_sha256": "4e0774a9c619791df9ccf98f0f4ebd2f6df536189c1365ba2d26d64c7cb0a404",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "ROW_COORDINATE_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
+    "status": "BALANCED_HC_GPU_EXACT_COMPONENT_POSITIVE_MODEL_DELIVERY_PENDING"
   },
   "owned_gpu_work_remaining": false,
-  "next": "P05:freeze and run the complete R566 balanced HC GPU numerical/graph/image/FP64/timing gate against the selected issue-fence control. No model comparison before component evidence;normalR509/R520 and MTPpause stay.",
+  "next": "P05:integrate the R567qualified balanced HC producer through shared C17 phase/shape/target selection and common bench/server numerical entry,then canonical originalmodel PP2048/TG128 delivery. No minimumgain veto;normalR509/R520 and MTPpause stay until qualified.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,15 +46,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-panel-row-20261029-r565",
-    "plan_sha256": "845f062560ead80739134773082e2fdf710b79d20397abc494711acaec14daf2",
-    "strong_sha256": "14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd",
-    "release_sha256": "7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9",
+    "label": "lie-hc-moe-balanced-20261029-r567",
+    "plan_sha256": "9d6d83f83fb3adf9de479af682d27c59787d659b5b5c52cb7a25d8c7338026c9",
+    "strong_sha256": "d1040f2b054d16c5791a7cc02214520bb42ef1c9b691b936f6e1769591097aaa",
+    "release_sha256": "4e0774a9c619791df9ccf98f0f4ebd2f6df536189c1365ba2d26d64c7cb0a404",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "ROW_COORDINATE_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
+    "status": "BALANCED_HC_GPU_EXACT_COMPONENT_POSITIVE_MODEL_DELIVERY_PENDING"
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Poll the same live R559driver until terminal;then collect/hash/frozen review/strong-release/two external scans/exact saved CPU replay. Publish all128cells and768warm/measured samples;assess early consumer and native-late resource/AR guards before any normal-product admission.",
+  "next_action": "P05:integrate the R567qualified balanced HC producer through shared C17 phase/shape/target selection and common bench/server numerical entry,then canonical originalmodel PP2048/TG128 delivery. No minimumgain veto;normalR509/R520 and MTPpause stay until qualified.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R559same live driver2194/supervisor151422:both diagnostic profiles and full256Kcontrol warmup0;candidate full warmup progressing. Final ABBA/review/collection/retirement still pending. New observer is read-only and publisher math reproduces all three regions from independently hash-verified historicalR555CSV.",
+  "current_work": "R567 GPU component, exact saved-array CPU replay and external closure complete. Retain -1.677495% complete-operator latency; common C17/model integration and original-model performance acceptance remain.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4990,7 +4990,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: R552 bounded shared C17 mirror owner implemented,qualified and committed bd60e22ca",
+  "previous_goal_turn_classification": "no progress: status-only recap; current worktree and R567 qualification were revalidated before continuing integration",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6349,7 +6349,7 @@
     "normal_model_selected": false,
     "source_commit": "9858fbb334991b940d9bdb2b3002f8ed9f7220f7"
   },
-  "historical_state_notice": "All per-experiment records remain historical evidence at their stated build/inputs/time. Current top-level selected product remains normalR334/R335; latest owned window is R347, not the earlier retained experiment statuses. Registry and current live checks, never this file, authorize new admission.",
+  "historical_state_notice": "Per-experiment records retain the build/input/time scope of their original evidence. Current selected normal product is R509/R520; latest owned release is R567, with no active runtime. Historical pending/live text is not a current job or admission.",
   "r338": {
     "status": "preparation-closed_successor-tests-closed-negative",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-preparation-2026-10-25.json",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R553 actual shared model binding built and host/source-qualified;explicit physical/logical K corrected before GPU;original-model GPU performance gate remains",
+  "current_goal_turn_classification": "progress: completed independent R567 publication audit; all original archived metadata and closure receipts verify; positive shared-model integration is next",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8165,7 +8165,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Poll the same live R559driver until terminal;then collect/hash/frozen review/strong-release/two external scans/exact saved CPU replay. Publish all128cells and768warm/measured samples;assess early consumer and native-late resource/AR guards before any normal-product admission.",
+  "next_available_safe_action": "P05:integrate the R567qualified balanced HC producer through shared C17 phase/shape/target selection and common bench/server numerical entry,then canonical originalmodel PP2048/TG128 delivery. No minimumgain veto;normalR509/R520 and MTPpause stay until qualified.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11581,7 +11581,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-29T02:03:51.145848+00:00",
+  "updated_at": "2026-10-29T10:40:38.821208+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17511,15 +17511,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q2-panel-residency8k-20261029-r557",
-    "plan_sha256": "ea19d9eb9039721deba4b553324e474d14cb3a4bc657a0b31cd39be1d2855f7f",
-    "strong_sha256": "059f5d6dcb9b8aacfb9482d4bd086ed5f05adb9550d206242c24fb44320b7660",
-    "release_sha256": "fc30faa80a9e10fad1a19a85cfbca56cee7505f1ee8a9fcfd4854b53efc199d9",
+    "label": "lie-hc-moe-balanced-20261029-r567",
+    "plan_sha256": "9d6d83f83fb3adf9de479af682d27c59787d659b5b5c52cb7a25d8c7338026c9",
+    "strong_sha256": "d1040f2b054d16c5791a7cc02214520bb42ef1c9b691b936f6e1769591097aaa",
+    "release_sha256": "4e0774a9c619791df9ccf98f0f4ebd2f6df536189c1365ba2d26d64c7cb0a404",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "COMPLETE_THREE_STATE_DIAGNOSTIC_NO_DEFAULT_CHANGE"
+    "status": "BALANCED_HC_GPU_EXACT_COMPONENT_POSITIVE_MODEL_DELIVERY_PENDING"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -17721,6 +17721,14 @@
     "record": "docs/development/validation/qwen-hc-moe-balanced-preparation-2026-10-29.json",
     "sha256": "f91b67f879d10f06af01c93b3fa10a34924eba185c85971de864647daac20f5a",
     "GPU_used": false,
+    "normal_default_changed": false
+  },
+  "r567": {
+    "status": "BALANCED_HC_GPU_EXACT_COMPONENT_POSITIVE_MODEL_DELIVERY_PENDING",
+    "record": "docs/development/validation/qwen-hc-moe-balanced-component-2026-10-29.json",
+    "sha256": "ca10c98bd8497d8b690b65ad2917c2886df48a0db405ae275558b17be6d05e7d",
+    "GPU_qualified": true,
+    "component_positive": true,
     "normal_default_changed": false
   }
 }

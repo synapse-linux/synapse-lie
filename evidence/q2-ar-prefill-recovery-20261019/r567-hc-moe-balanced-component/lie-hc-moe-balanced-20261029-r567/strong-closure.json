@@ -1,0 +1,77 @@
+{
+  "artifact_hashes": {
+    "admission.json": "2c2a7701d4eca68f89a4560bb7b808869d9181cdb43a7aa8caa49218f0133917",
+    "arrays.bin.gz": "df60b7efe5dc6d2870e105c6755b2ea1ff7fa890e01680a8f07c132bf8673b48",
+    "case-0-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.observations.json": "6f92aa5853429a1fceb6e0bb2b611408b759b1acf67596afceb643b2e80cd9df",
+    "case-0-fixture.usage.json": "c170baabdd4b2dbee8bc82a0f440078a7b32f9d598c821c4dbbb0f87d2a647b9",
+    "core-case.py": "e78d245c0397b658fc778ff75d062e198756abfb6a07dbed2cd21dcaef96a188",
+    "expected-candidate.hsaco": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+    "expected-parent.hsaco": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+    "fixture": "e4e5549ce459a9a71afea484808f0c2865290bf49065ac84628b68832009c581",
+    "fixture-exit.json": "0dc939f831e79388aba0fbbf5726602b7ebf68c569ff91ea8f0f11573d8e4790",
+    "fixture-preflight.log": "d950a48a710d82f42ff63967623f28cfc3c81b19b7eef14d1c533018a45a4313",
+    "fixture.jsonl": "457673f02edffbdf66af2ff07157b8f6d68f40c27176bf935431b358efd8a75d",
+    "fixture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.json": "313576d9d93c9c03ce8c01580f8f986d8a3825c247127e9550c6b54d38aff1b1",
+    "independent-review.log": "d15a52e3d366f61615e1f0abea5685519ebea8fa20faf2ac7bc235ef9a39b714",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "d9cefd95e1b5c62dd60476b1f94d2d6f6f6cb7d013f57da0e65b1417d0669cf4",
+    "independent-review.usage.json": "0576636b91b6544402a2177bd0b85c303adb66a677a4b34a174b710bd24b9f85",
+    "loaded-images/expected-candidate.hsaco": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+    "loaded-images/expected-parent.hsaco": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+    "loaded-images/loaded-candidate-storage.hsaco": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+    "loaded-images/loaded-codeobjects.json": "8cf0606ab49c47ce5a93d6e20805e81ab51bd620612acdebe19c263eee3fb03b",
+    "loaded-images/loaded-parent-storage.hsaco": "7937eb12398f5760f9f6e8e3142f7ea2219e1bf175f07d6ef20a3db846dd3c09",
+    "plan.json": "9d6d83f83fb3adf9de479af682d27c59787d659b5b5c52cb7a25d8c7338026c9",
+    "review-hc-moe-balanced.py": "e15e0221861c1a741eda21e3ff4634cadfa019e9fc7bc6ec353f195a8eb99477",
+    "review-hc-moe-issue-fence-window.py": "82bacebe1c81da48933a1d6ddbb390fa4f53458e57b4d331d47ecf96d8db2167",
+    "review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+    "review.py": "b55353cdb10a33118c5a0cf04c45adeffc27a2d3e77463c04ca1633edfa500d5"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "fixture",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "313576d9d93c9c03ce8c01580f8f986d8a3825c247127e9550c6b54d38aff1b1",
+  "label": "lie-hc-moe-balanced-20261029-r567",
+  "owned_identities": [
+    {
+      "pid": 154580,
+      "process_group": 154580,
+      "start_ticks": 67097730
+    },
+    {
+      "pid": 154588,
+      "process_group": 154588,
+      "start_ticks": 67099036
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "9d6d83f83fb3adf9de479af682d27c59787d659b5b5c52cb7a25d8c7338026c9",
+  "scans": [
+    {
+      "groups": {
+        "154580": [],
+        "154588": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "154580": [],
+        "154588": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-29T10:30:37.244618+00:00"
+}

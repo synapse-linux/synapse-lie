@@ -2438,3 +2438,18 @@ The balance has a charged cost:per expert/token,source typed loads change from
 320x16B to256x16B+256x4B;shared reads and MoE stores from640x16B to512x16B+
 256x8B. Bytes are identical,but narrower request counts increase. These are
 source budgets,not issued instructions/DRAMtransactions or a predicted gain.
+
+
+### P05 balanced HC complete-operator result — R567
+
+Numerics/graphs/images pass96full pairs/737856FP64/three changed-input replays/
+32actual arguments/22pointers;31hashes/exact CPUreplay/external closure pass.
+The current issue-fence control1.704276ms improves to1.675687ms(-1.677495%),
+6/6favorable pairs,both orders,with nonoverlapping measured ranges. All eight
+warm/measured pairs retained. Original per-value FMA and later norm/half/
+injection/barriers remain;91VGPR/20992LDS/no scratch unchanged. Extra narrower
+source requests are charged. This qualifies the component,not physical bandwidth,
+occupancy or model PP/TG. Retain the reproducible small positive and connect
+shared C17 bench/server model admission next;normalR509/R520/MTPpause stay until
+canonical model/phase/fallback guards pass. No minimum-gain cutoff.
+[Result](validation/qwen-hc-moe-balanced-component-2026-10-29.json).

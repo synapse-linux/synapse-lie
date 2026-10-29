@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "plan_sha256": "9d6d83f83fb3adf9de479af682d27c59787d659b5b5c52cb7a25d8c7338026c9",
+  "model_inference": false,
+  "quality_assessed": false,
+  "performance_assessed": true,
+  "scope": "Selected HC MoE issue-fence versus balanced expert value ownership",
+  "exact_parent_array_pairs": 96,
+  "fp64_witnesses": [
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 3.33212939462868e-08,
+        "scales": 4.3919234471445634e-07,
+        "half": 0.0009751744562769282,
+        "injection": 3.358017908183797e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 6.709388200576427e-08,
+        "scales": 2.594599157745847e-07,
+        "half": 0.0009760353055709992,
+        "injection": 3.541662279005209e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 0.0,
+        "scales": 0.0,
+        "half": 0.0,
+        "injection": 0.0
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 4.45496779466481e-08,
+        "scales": 2.086448818161557e-07,
+        "half": 0.0009763050043058996,
+        "injection": 3.083826634053821e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 7.276433655611925e-08,
+        "scales": 2.4433703460502443e-07,
+        "half": 0.0009756389284349964,
+        "injection": 3.1121672439127224e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 6.817440245665551e-08,
+        "scales": 2.483760916938138e-07,
+        "half": 0.0009762718238044421,
+        "injection": 3.262202692422278e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 6.538320473925552e-08,
+        "scales": 2.4663368725086343e-07,
+        "half": 0.0009745515471326627,
+        "injection": 4.057122275913372e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 5.609158404418224e-08,
+        "scales": 2.3175522612106647e-07,
+        "half": 0.0009767236658682066,
+        "injection": 4.6184965984963355e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 6.624299087043539e-08,
+        "scales": 1.9205899537411142e-07,
+        "half": 0.0009759282216732501,
+        "injection": 3.248144262446573e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 4.095508288060046e-08,
+        "scales": 1.9163427023016766e-07,
+        "half": 0.0009757745195293488,
+        "injection": 2.886087847597807e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 4.258524399780583e-08,
+        "scales": 2.33146750794333e-07,
+        "half": 0.000976611542863548,
+        "injection": 2.1699189145518716e-07
+      }
+    },
+    {
+      "witness_values": 61488,
+      "max_absolute_error": {
+        "residual": 4.7925163837447826e-08,
+        "scales": 2.578257034535625e-07,
+        "half": 0.0009752039808152979,
+        "injection": 2.515682115955542e-07
+      }
+    }
+  ],
+  "changed_input_graph_replays": 3,
+  "graph_continuations": 2,
+  "timed_complete_array_checks": 32,
+  "in_place_injection": true,
+  "arrays_sha256": "df60b7efe5dc6d2870e105c6755b2ea1ff7fa890e01680a8f07c132bf8673b48",
+  "default_promoted": false,
+  "samples_ms": {
+    "native": [
+      1.71087599,
+      1.710315465,
+      1.688176515,
+      1.70199597,
+      1.71117604,
+      1.70311606
+    ],
+    "candidate": [
+      1.671597005,
+      1.677176475,
+      1.67379701,
+      1.67531705,
+      1.67479706,
+      1.68143654
+    ]
+  },
+  "means_ms": {
+    "native": 1.7042760066666667,
+    "candidate": 1.6756868566666667
+  },
+  "latency_change_percent": -1.6774953052303143,
+  "paired_change_percent": [
+    -2.29584056527673,
+    -1.9375951792612756,
+    -0.8517773391723882,
+    -1.567507824357539,
+    -2.125963615058568,
+    -1.2729326267993724
+  ],
+  "favorable_pairs": 6,
+  "discarded_samples": 0,
+  "graph_argument_values_checked": 32,
+  "graph_pointer_values_checked": 22,
+  "graph_block_threads": 256,
+  "original_gate_stride": 513,
+  "actual_loaded_images_exact": true,
+  "shared_parent_candidate_image": true,
+  "capture_after_timed_work": true
+}

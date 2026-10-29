@@ -15256,3 +15256,33 @@ Any later exact component scope retains fresh boot/registry/KFD/modelstat/RAM/
 storage/CPUchecks,bounded owned retirement,strong/release,two external scans
 and full independent CPUreplay. Standing original-FD/peerwaiver:leases=[],
 no waived-lock or port-verification claim. No futuregrant;R509/R520/MTPpause stay.
+
+
+## R567 bounded balanced HC producer component — 2026-10-29
+
+Run lie-hc-moe-balanced-20261029-r567,plan9d6d83f83fb3adf9de479af682d27c59787d659b5b5c52cb7a25d8c7338026c9.
+One complete synthetic HCproducer/normalization/half/next-injection comparison,
+selected issue-fence versus balanced8+2value ownership;unchanged original math,
+16argument112byteABI/fourbarriers,charge narrower requests.96complete pairs/
+737856FP64/three changed-input graphs/32arguments/22pointers/whole shared image
+and all8warm/measured pairs required.64scope/frame/archive/preflight controls,
+16fresh-state controls and original loaded-image refusals pass. R565strong/
+release/30hash exactCPUreplay/two external scans verify;fresh boot/registry/KFD/
+modelstat/RAM/disk/CPU/numpy reads pass beforefreeze and repeat beforestage.
+Limits900s/command,2400swhole,CPU100C,stopfirstfailure. Standing FD/peerwaivers:
+leases=[],no lock operation/waived-ownership/port-check claim. Bounded own strong
+closure/release,two external scans and independent full-array CPUreplay required.
+No modelinference/quality/newPP-TG,remote build/install/tuning/modelpayloadhash/
+conversion/mutation/foreigncleanup/defaultchange/MTPresumption/futuregrant.
+
+
+R567 FINE:fixture/preflight/frozenreview/driver/collection/exactCPUreplay0,
+31hashes;96fullpairs/737856FP64/three changed graphs/32arguments/22pointers/
+two whole image roles pass. Complete operator1.704276to1.675687ms(-1.677495%),
+6/6favorable,both orders;positive component retained,no model/default change.
+Strongd1040f2b054d16c5791a7cc02214520bb42ef1c9b691b936f6e1769591097aaa;
+release4e0774a9c619791df9ccf98f0f4ebd2f6df536189c1365ba2d26d64c7cb0a404
+at2026-10-29T10:30:37.244815UTC. Two external ownedPID/start/group scans and KFD
+empty,boot/modelstat/registry links match. Leases=[]under waiver,no waived-lock/
+port-check claim. No own GPUjob/waiter/reservation/futuregrant. Shared model
+preparation is next;any later GPUscope needs fresh exact plan/live checks.

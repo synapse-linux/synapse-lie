@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_remote_work": false,
+  "original_metadata_artifacts_verified": 30,
+  "frozen_inventory_count": 31,
+  "remote_raw_array_replay_preserved": true,
+  "publication_sha256": "ca10c98bd8497d8b690b65ad2917c2886df48a0db405ae275558b17be6d05e7d",
+  "positive_component_pending_model_delivery": true
+}
