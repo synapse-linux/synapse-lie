@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Original-IQ2 address clients R583](IQ2-WEIGHT-ADDRESS-QUALIFIER-R583.md) link
+the exact R582private objects without numerical recompilation. Nine CPU CTests,
+six complete image/function/metadata roles,four unchanged prior preprocessing
+modes and full raw-array reader fixtures pass. Actual GPU bytes/numerics/graphs/
+loaded images/operator timing remain. R580model256K remains active;normal R509
+and MTPpause are unchanged. Compiler and CPU fixtures are not speed evidence.
+
 [Complete indexer eight-query R516](INDEXER-QUERY-REUSE8-R516.md) passes full
 GPU arrays/graphs/images,29hashes,exact CPU replay and external release.
 Score+mark latency-22.306/-8.767/-3.150/-1.905%at8K/32K/128K/256K,all48rounds

@@ -1,0 +1,1 @@
+{"passed": true, "CPU_only": true, "receipt": "docs/development/validation/qwen-iq2-weight-address-qualifier-2026-10-29.json", "receipt_sha256": "3205a416706e9bd529b019a231a20de12655e0a17db41ecffe8d99fb2d1c7972", "CPU_CTests": 9, "qualified_archive_bytes": 2579269, "R580_current_case": "candidate-b"}

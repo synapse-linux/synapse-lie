@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "normal_default_changed": false,
+  "checks": [
+    {
+      "test": "wrong-architecture",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "wrong-native-object",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "relative-control",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "wrong-global32-object",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "wrong-buffer32-object",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "wrong-control-symbol",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "relative-route-header",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "test": "legacy64-preprocessed-tokens",
+      "passed": true,
+      "sha256": "0fa81464775adc6ce0e9a1ae5684d20ead86ab88b23311c674a660b7bbe83f1b"
+    },
+    {
+      "test": "legacy128-preprocessed-tokens",
+      "passed": true,
+      "sha256": "970fdd7a1246e38aa519be25f89dda0ccd544bdfef7cc70d6dc84f16509ae423"
+    },
+    {
+      "test": "wave128-preprocessed-tokens",
+      "passed": true,
+      "sha256": "1e3f5136d56c224071ac4ddf418643e222d6c8493ae995f05683f1d4b3cc6fab"
+    },
+    {
+      "test": "half128-preprocessed-tokens",
+      "passed": true,
+      "sha256": "7376b8110ecaf8c64070fd59653f4eaf5f56e0ba7646b6b67f98b2f7c3054bdc"
+    },
+    {
+      "test": "full-numerical-FP64-graph-timing-oracles-exact",
+      "passed": true,
+      "unchanged_feature_functions": [
+        "module",
+        "graph_contract",
+        "metadata",
+        "loaded",
+        "check"
+      ]
+    }
+  ],
+  "old_modes_token_exact": true,
+  "full_numerical_readers_unchanged": true,
+  "source_sha256": "2779b5c594279b292ba0f9c951741a5a3c986dda26811a22ac801958f8f88f8e",
+  "future_grant": false
+}

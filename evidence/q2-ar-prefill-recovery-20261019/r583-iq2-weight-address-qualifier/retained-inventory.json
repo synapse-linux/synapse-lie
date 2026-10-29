@@ -1,0 +1,361 @@
+{
+  "schema": "synapse-lie.local-qualifier-evidence-inventory.v1",
+  "GPU_used": false,
+  "files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/audit-linked.py",
+      "bytes": 5379,
+      "sha256": "66ecb2c539afdee6bdbb5b871ce07da262eda72c361f9a635850181a18311661"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build-result.json",
+      "bytes": 5123,
+      "sha256": "cf541b014e440407ffca8067934927f434b6d6addb5d4f7219ec0f4ef3b01fc0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build-thermal/command.log",
+      "bytes": 96,
+      "sha256": "15e1e5d4fb5be84595ced5bb7fbbfaa85091fe404d107334f045705d5b8c67f8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build-thermal/plan.json",
+      "bytes": 954,
+      "sha256": "6bdee4a56e28f95eed35957dc013c25dc0a8d985b015e186b39b3d053fa66508"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build-thermal/result.json",
+      "bytes": 446,
+      "sha256": "0844e430c356b72392b518c5d014294bdbd0df4c129d8435edf26f2e34f078c8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build-thermal/temperatures.jsonl",
+      "bytes": 20041,
+      "sha256": "6c0a7dacbc2d5d6193ef9efb2aa5f4dd01a93c619a91601188d4ef246f9ce08d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build.log",
+      "bytes": 4687,
+      "sha256": "83e51b9fb2f7318c4953c00d472fdcc797f669264fca858e00b73223f90a1aba"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build.py",
+      "bytes": 5138,
+      "sha256": "05c15b6caece72cf3a854ccb6df21dcf74d83622eb489970b0aefae2927b1c98"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/check-source-contracts.py",
+      "bytes": 5191,
+      "sha256": "2779b5c594279b292ba0f9c951741a5a3c986dda26811a22ac801958f8f88f8e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/commands.json",
+      "bytes": 3542,
+      "sha256": "42653bf83eecf70b04a290519a0a298a121a4692e13e81e550665b15e4b1a4d4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/configure.log",
+      "bytes": 1194,
+      "sha256": "7acba2340378caa30457be3f6aef298fbafaccc28c988150ced039066e083810"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/correct-interpreter-and-finish.py",
+      "bytes": 4370,
+      "sha256": "1786558b7bcd1a6c8fb151a08a55a4ca7336e37ec840cf6f9803c96255a424b1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/correct-interpreter-configure.log",
+      "bytes": 333,
+      "sha256": "72b5ea25cb662e3db7e64fa74ff65ad3b0a075df65df6ea03bc7b3fc75a611c6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/half128-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/half128-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/initial-build-source.raw.json",
+      "bytes": 7111,
+      "sha256": "2d7a08e01b33818f19d279a773893ee1d8adb9cc7c97f990239da9118a432d78"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/initial-source-checker.raw.json",
+      "bytes": 7146,
+      "sha256": "37437e9d50705a09613470673a575ca086b855bf2b81d242a826811bd9ac02b2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/legacy128-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/legacy128-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/legacy64-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/legacy64-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/linked-audit-thermal/command.log",
+      "bytes": 106,
+      "sha256": "780b0996ef0583889afa61ff4f4b770e39fb5c7e4019f84caf637bbd12c4498a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/linked-audit-thermal/plan.json",
+      "bytes": 960,
+      "sha256": "6863cf4551288a8a97aa3f5bc5fc600c776e13537c97db5d53c8dac143ede2a6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/linked-audit-thermal/result.json",
+      "bytes": 455,
+      "sha256": "458ece7f64dfa8ceda48e240fd84cb6c3e4a72843d2a60f37400085804e2b28c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/linked-audit-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "sha256": "0878f4cb30d33b1c1e31fe61a1cab123b07efa9707253279a108a13bcb5c0033"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/linked-audit.json",
+      "bytes": 34552,
+      "sha256": "973cc77deb9c3a6940283cbf2902fb03ad50898045c6062056cf70f47668e31d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/masked-build-info-buffer32.log",
+      "bytes": 292,
+      "sha256": "3d46aaaeffec6782cc09c0784f487ff6faef68d43fe96ce00cdafeac9ed0a08f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/masked-build-info-global32.log",
+      "bytes": 292,
+      "sha256": "131c1d5fabbb618a799aa9d4ee5e5c2d1414d9aca10eafdb97f8445f3eb51549"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/masked-build-info-raw.log",
+      "bytes": 218,
+      "sha256": "a19aa70f40d22f7ad4aa5dbeed17e9fefc62ce78f936d9b75f9be4f7343cbd9d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/normal-and-reader-tests.log",
+      "bytes": 2215,
+      "sha256": "0c68d37e296d18dc89123dea0a60183ed0b03a986dc801588b7e30ac9e398765"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/parent-qualifier-sources.raw.json",
+      "bytes": 50675,
+      "sha256": "653a8d60800a766e6750cbef6d43b46e749e132f1fe083243b0ee16750442e0b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/publication-thermal/command.log",
+      "bytes": 302,
+      "sha256": "7c25b74fa725effd83ee031aa20ba2429836e0fba72c126ce3231e90b2719851"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/publication-thermal/plan.json",
+      "bytes": 955,
+      "sha256": "0b4b3d073a491d096c3eb7d909ada968cf58e9904ffce25a5e65b52f6904c4d8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/publication-thermal/result.json",
+      "bytes": 449,
+      "sha256": "8274317e37e33b83f81dcd8b1c756642011b4988dbf84f8b5ce1bf3b0f2e16c0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/publication-thermal/temperatures.jsonl",
+      "bytes": 1825,
+      "sha256": "2f99bdf2ddad201cd6b45ac1197fd36044755069810d507047da1b82ec4ad01b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/publish.py",
+      "bytes": 7305,
+      "sha256": "88fba0bb2df4a9c34c2b4f7cce6ebbd5e36168603f0721e8bf3ea32c1f78b635"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/qualified-clients.tar.zst",
+      "bytes": 2579269,
+      "sha256": "973c59768bc02140e2034d1bb7fdfd8b298f766b4330d875f3dbc101b399147a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/raw-reader-retest.log",
+      "bytes": 343,
+      "sha256": "c30e0958b10a7f255ad27a07bf835ba0e27e4baac199ffcdde277a5d05594d2e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/relative-control.log",
+      "bytes": 1149,
+      "sha256": "b1749e13b4edb29d59194003fed5c5bb4ccb2122e340919f1ef50705f3d83857"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/relative-route-header.log",
+      "bytes": 1152,
+      "sha256": "a73936dac45b45b5c22f3d904443091e7662f5212edd5bbf58e210a808d03669"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/result.json",
+      "bytes": 216,
+      "sha256": "c9d7c20c88978174f7c4f4163510c6c189abe386e62643f62da62d837f6cd86b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/resume-commands.json",
+      "bytes": 4253,
+      "sha256": "9a9a06b7b168fbd313959fc7d55677f7a6caadddbf105ddb265ae13b98263b25"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/resume-thermal/command.log",
+      "bytes": 472,
+      "sha256": "dcf6e060ba48d4c9cae5d727fd4a13728e4035724d117e050eff286bd9f597b8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/resume-thermal/plan.json",
+      "bytes": 984,
+      "sha256": "d3bba672cf97607dac3cd41f9424015f1448d004f8992953619fc3efc22a4efc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/resume-thermal/result.json",
+      "bytes": 470,
+      "sha256": "d6434c7dca70d17f3d2d2170eb5163d38eed23af8afd9737f32debd6cbbf2ce8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/resume-thermal/temperatures.jsonl",
+      "bytes": 2435,
+      "sha256": "2be870c223c5eb628797a6fd59f28b68e0cfb328089f72cbd25d9211073cf70c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/sanitized-tests.log",
+      "bytes": 472,
+      "sha256": "08c0c0a3462b37b842bcbbd4f3d99fefc512c249d7657633f1b9a74eb61d7cdc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-audit-thermal/command.log",
+      "bytes": 735,
+      "sha256": "d91bb0258777b1430662323b5ac9f720020c82f40635474ab994a09c5a1b922a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-audit-thermal/plan.json",
+      "bytes": 970,
+      "sha256": "3df43a405b0dfac7491926bd854da6de0277ddeaaa3a74d3e302556a6c52404f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-audit-thermal/result.json",
+      "bytes": 463,
+      "sha256": "07d7f575687ad9d5d11ae39088042fb0d0fd75139bcb635664f702009e76d6c8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-audit-thermal/temperatures.jsonl",
+      "bytes": 6082,
+      "sha256": "af6f9d575c6dee5b5f4696370f20a8ff68e32bdb8a2513e97f21761e9cbc92eb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-audit-thermal-v2/command.log",
+      "bytes": 49,
+      "sha256": "867f9f3924ab2b74f528a133eb3c9969851e95b959ab070540a94c6e87a555f9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-audit-thermal-v2/plan.json",
+      "bytes": 970,
+      "sha256": "3df43a405b0dfac7491926bd854da6de0277ddeaaa3a74d3e302556a6c52404f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-audit-thermal-v2/result.json",
+      "bytes": 463,
+      "sha256": "461895be83d9e024d2c5abedac40e348ab2166daf2fe254ca5414125a9638bfe"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-audit-thermal-v2/temperatures.jsonl",
+      "bytes": 5477,
+      "sha256": "8d1ecab2f9e3661478422ca25532673a84d4cda8452d85e048644a2cf33e3bfd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-check-progress.json",
+      "bytes": 706,
+      "sha256": "d034dbfd81cc5d0e7134d036a11b1a3cbd2e9abd3135936002f9430cfcd38975"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/source-contract-result.json",
+      "bytes": 1976,
+      "sha256": "544eeafcb79154ba589b0773557dfb48317343f7b08c29c4eb3a64741abde579"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/v2-relative-control.log",
+      "bytes": 1149,
+      "sha256": "b1749e13b4edb29d59194003fed5c5bb4ccb2122e340919f1ef50705f3d83857"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/v2-relative-route-header.log",
+      "bytes": 1152,
+      "sha256": "a73936dac45b45b5c22f3d904443091e7662f5212edd5bbf58e210a808d03669"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/v2-wrong-architecture.log",
+      "bytes": 142,
+      "sha256": "7c00da9b76b85efdde8f8fe76b242e14374af3c8b622cb44abc9201f4b5022da"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/v2-wrong-buffer32-object.log",
+      "bytes": 1206,
+      "sha256": "b965627189912b57107ceada71d91ce8e47326b1915ca5082691f1cef6d037da"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/v2-wrong-control-symbol.log",
+      "bytes": 1149,
+      "sha256": "9d59fcb944cc0e6d9031a2efa1a275aae9e9c4da6c0b58f816748999d3a914e8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/v2-wrong-global32-object.log",
+      "bytes": 1150,
+      "sha256": "86855bae7b84f7372ef5e8a1602a4fe830b9bc2a83f0b0076858594ace4c5c93"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/v2-wrong-native-object.log",
+      "bytes": 1147,
+      "sha256": "0ed20d995e6145ace92b97653356a729cd0037778cfb5e9567c7354102af7e48"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/wave128-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/wave128-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/wrong-architecture.log",
+      "bytes": 142,
+      "sha256": "7c00da9b76b85efdde8f8fe76b242e14374af3c8b622cb44abc9201f4b5022da"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/wrong-buffer32-object.log",
+      "bytes": 1206,
+      "sha256": "b965627189912b57107ceada71d91ce8e47326b1915ca5082691f1cef6d037da"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/wrong-control-symbol.log",
+      "bytes": 1149,
+      "sha256": "9d59fcb944cc0e6d9031a2efa1a275aae9e9c4da6c0b58f816748999d3a914e8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/wrong-global32-object.log",
+      "bytes": 1150,
+      "sha256": "86855bae7b84f7372ef5e8a1602a4fe830b9bc2a83f0b0076858594ace4c5c93"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/wrong-native-object.log",
+      "bytes": 1147,
+      "sha256": "0ed20d995e6145ace92b97653356a729cd0037778cfb5e9567c7354102af7e48"
+    }
+  ]
+}

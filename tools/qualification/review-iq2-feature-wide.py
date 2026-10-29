@@ -18,7 +18,7 @@ require=mixed.require
 def comparison_protocol(control_features,same_feature_variant):
     require(type(control_features)is int and control_features in(64,128),'Unknown control features')
     require(type(same_feature_variant)is str and
-        same_feature_variant in ('wave-output','half-stage'),'Unknown same-feature variant')
+        same_feature_variant in ('wave-output','half-stage','weight-global32','weight-buffer32'),'Unknown same-feature variant')
     if control_features==64:
         require(same_feature_variant=='wave-output','Variant requires same-feature control')
         return 'synapse-lie.iq2-feature-wide-mixed.v1','iq2-feature-wide-real-graph-v1'

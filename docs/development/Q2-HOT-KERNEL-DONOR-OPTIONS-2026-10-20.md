@@ -2462,3 +2462,20 @@ rounding/order/storage;complete qualified candidate machine bytes/metadata,
 CMake checks pass. Original-model actual launch,PP2048/TG128 and normal delivery
 remain open;no another marginal kernel variant before this positive's model
 gate. [Receipt](validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json).
+
+### P02 original-IQ2 address-reader qualifier preparation — R583
+
+R581/R582 identify and compile one distinct address-delivery hypothesis over
+the selected paired numerical body. R583 now links both exact private objects
+with native BN128control/BN64tails and the unchanged complete mixed-route
+numerical/FP64/graph/timing oracle. Nine CPU CTests including sanitizers pass;
+all4608single graph-argument mutations refuse. Six complete linked numerical
+image roles/functions/metadata and four previous preprocessed host modes verify;
+seven invalid link scopes refuse. The separate integer raw client and full
+reader cover every scale/code group,all65536scale bit patterns,eight alignment
+phases/three arms. CPU archives do not establish GPU numerics or loaded modules.
+Retain interpreter8and base64-record-key1failures plus corrected passing checks.
+No numerical object rebuild,precision change,normal selection or speed claim.
+Actual raw/complete mixed GPUarrays,FP64,graphs,loadedimages and operator timing
+remain before a model gate. Active R580unchanged;no concurrent second GPU scope.
+[Preparation](validation/qwen-iq2-weight-address-qualifier-2026-10-29.json).

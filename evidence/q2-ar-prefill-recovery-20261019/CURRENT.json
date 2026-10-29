@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Poll the same live R580 session7602/supervisor158579 through warmups and ABBA, then collect and exactly replay the frozen review after terminal state; no second GPU window or restart from observation timeout.",
+  "next_action": "Finish the same R580 session7602 through exact review/strong closure/release/collection and CPU replay; R583 GPU numerical/timing admission needs a fresh later frozen scope. No second concurrent model window.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R580 full256K measured control-a running; R582 private IQ2 readers compiled/CPU/ISA/source gates complete without changing active sources or executables",
+  "current_work": "R580 candidate-b active; R583 exact-object IQ2 clients complete locally, nine CPU CTests and linked-image/old-mode gates pass",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,8 +6359,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:actual private IQ2 address variants built through the shared numerical body;native/fullABI/tables and C17/refusal gates verify while original R580 continues unchanged",
-  "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
+  "current_goal_turn_classification": "progress",
+  "last_completed_block": "R583 exact-object IQ2 raw/mixed numerical qualifier preparation",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8166,7 +8166,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Poll the same live R580 session7602/supervisor158579 through warmups and ABBA, then collect and exactly replay the frozen review after terminal state; no second GPU window or restart from observation timeout.",
+  "next_available_safe_action": "Assemble raw-byte/alignment and complete same-feature mixed-route numerical clients over exact R582 objects locally, while retaining the same live R580 session7602; no new GPU scope until closure/release.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11582,7 +11582,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-29T11:53:39.013417+00:00",
+  "updated_at": "2026-10-29T18:25:31.252638+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11712,7 +11712,7 @@
   "active_runtime": {
     "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
     "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
-    "state": "RUNNING_MEASURED_CONTROL_A",
+    "state": "RUNNING_CANDIDATE_B",
     "admission": {
       "at": "2026-10-29T17:07:27.026876+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -11724,15 +11724,15 @@
       "supervisor_pid": 158579,
       "supervisor_start_ticks": 69477129
     },
-    "current_case": "control-a",
+    "current_case": "candidate-b",
     "observed_KFD": [
-      "159147"
+      "159512"
     ],
     "local_driver_exec_session": 7602,
     "local_launcher_PID": 1956716,
     "local_launcher_start_ticks": 31507865,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/observation-20261029T175215936543Z.json",
-    "observation_sha256": "f2176312779fbf317a950e8af2e34af73a1316332090f0d94e4e5f451780aa68",
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/observation-20261029T182451755071Z.json",
+    "observation_sha256": "3c5bccfed899414bf75422304e8a8e8fca35a45a7a15d208c3b597e5f2d531c1",
     "leases": [],
     "lease_policy": "owner-waived-five-fds",
     "model_result_available": false,
@@ -11761,13 +11761,25 @@
         "case": "candidate-warmup",
         "event": "case_complete",
         "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
       }
     ],
-    "last_complete_frontier_context_provisional": null,
-    "frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/frontier-observation-20261029T172813545993Z.json",
-    "frontier_observation_sha256": "133c7b8dfe2215d4b896dbd1c3c02614cce87ff11d7bc681870f32e77de303cd",
+    "frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/frontier-observation-20261029T175608989681Z.json",
+    "frontier_observation_sha256": "8ad36481d9ec9a9f8d37c134996ca6991c6e8a3857989617a284589ba764acf5",
     "both_profile_guards_passed": true,
-    "warmups_complete": true
+    "warmups_complete": true,
+    "measured_walks_complete": 2
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -17946,7 +17958,7 @@
     "GPU_used": false
   },
   "r580": {
-    "status": "PROFILES_AND_FULL_WARMUPS_PASSED_MEASURED_CONTROL_A_RUNNING",
+    "status": "RUNNING_CANDIDATE_B",
     "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
     "receipt": "docs/development/validation/qwen-ssm-q8-buffer-model256k-method-2026-10-29.json",
     "sha256": "a404d2ce4aeea2ff3802b741243eb1142668242c81b73bd0e23e334845d8df0a",
@@ -17963,6 +17975,13 @@
   "r582": {
     "receipt": "docs/development/validation/qwen-iq2-weight-address-preparation-2026-10-29.json",
     "sha256": "e7240b4c0f219bd2793fcee847b3b4441bbdd5b6a135872bfda8d5589cf12e73",
+    "GPU_used": false,
+    "model_selected": false
+  },
+  "r583": {
+    "status": "EXACT_OBJECT_QUALIFIER_PREPARATION_COMPLETE_GPU_PENDING",
+    "receipt": "docs/development/validation/qwen-iq2-weight-address-qualifier-2026-10-29.json",
+    "sha256": "3205a416706e9bd529b019a231a20de12655e0a17db41ecffe8d99fb2d1c7972",
     "GPU_used": false,
     "model_selected": false
   }

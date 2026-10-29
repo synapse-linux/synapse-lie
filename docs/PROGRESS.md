@@ -34760,3 +34760,30 @@ frames/changed inputs/loaded images and charged operator timing remain before
 a new model window. Allocation ownership is not proved by integer addresses.
 No new GPU admission,normal selection,precision narrowing,MTP or futuregrant.
 [Compiler preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-PREPARATION-R582.md).
+
+## 2026-10-29 — R583 exact-object IQ2 qualification clients prepared
+
+Both private address readers now have complete same-feature mixed-route clients
+over the exact R582objects,selected native BN64tails and original full numerical/
+FP64/changed-graph/timing oracles. No numerical object recompiles. Six complete
+linked module/function/metadata roles verify;raw integer transport has three
+exact linked functions. Nine CPU CTests pass including ASan/UBSan/LSan,
+4608graph-argument mutation refusals,seven CMake refusals,four old host modes
+preprocess identically,and existing reader bodies remain exact.
+
+Raw client/full reader retain every original66byte scale/code group at eight
+alignment phases/three arms,all65536scale bit patterns,24full guarded records.
+CPU full-archive fixtures and a deep last-record corruption are discriminating;
+they are not GPU numerical evidence. First CTest8from an unintended Python
+interpreter and source-audit1from a misnamed retained-base64 key are preserved.
+Existing system Python and the correct typed record resolve them;only failed
+or unrecorded checks repeat,all numerical thresholds remain. Local GPUmasked,
+nice10,max2build jobs,CPUpeak95Cunder98C. Exact clients/objects/images retained
+in roundtrip-verified compressed archive.
+
+R580 remains active on the same .157session7602:both full256Kprofiles,full
+warmups,control-a and candidate-a exit0;candidate-b is running. All protected
+R580source/executable pins remain exact. Raw/full mixed GPUqualification,
+loaded images,independent array replay and operator timing remain before any
+IQ2model run. No new GPU scope,normal R509selection,PP/TG claim or MTP work.
+[Preparation and exact remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-QUALIFIER-R583.md).

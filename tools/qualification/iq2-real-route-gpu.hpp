@@ -21,6 +21,10 @@ static_assert(LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128);
 #include "iq2-feature-same-shape-graph.h"
 static_assert(LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128);
 #endif
+#if defined(LIE_IQ2_WEIGHT_ADDRESS_QUALIFIER)
+#include "iq2-feature-same-shape-graph.h"
+static_assert(LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128);
+#endif
 #if defined(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
 constexpr const char *RealNative=LIE_IQ2_FEATURE_NATIVE64_SYMBOL;
 constexpr const char *RealCandidate=LIE_IQ2_FEATURE_CANDIDATE_SYMBOL;
@@ -67,7 +71,11 @@ static lie_qwen_routed_request real_request(const RealBank&b,bool wide) {
 static void real_launch(const RealBank&b,const __half*x,unsigned arm,hipStream_t stream) {
  auto wide=real_request(b,true),tail=real_request(b,false);
  auto wb=real_bindings(b,x,arm,true),tb=real_bindings(b,x,arm,false);
-#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
+#if defined(LIE_IQ2_WEIGHT_ADDRESS_QUALIFIER)
+ need(arm?LIE_IQ2_WEIGHT_ENTRY(&wide,&wb,stream):
+      lie_hip_qwen_iq2_feature_wide128(&wide,&wb,stream),"Wide weight-address route refused");
+ need(lie_hip_qwen_routed(&tail,&tb,stream),"Native tail refused");
+#elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
  need(arm?lie_qualify_iq2_feature_half_stage(&wide,&wb,stream):
       lie_hip_qwen_iq2_feature_wide128(&wide,&wb,stream),"Wide producer-stage route refused");
  need(lie_hip_qwen_routed(&tail,&tb,stream),"Native tail refused");
@@ -119,7 +127,10 @@ static void real_graph_binding(Device&d,const std::vector<RealBank>&banks,const 
 #endif
 
 int main(int argc,char**argv) {
-#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
+#if defined(LIE_IQ2_WEIGHT_ADDRESS_QUALIFIER)
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){
+  std::printf("{\"synthetic\":true,\"model_inference\":false,\"real_route_records\":48,\"operator\":\"%s\",\"target\":\"gfx1151\",\"candidate_tile_rows\":128,\"candidate_features\":128,\"native_features\":128,\"native_tail_features\":64,\"threads\":256,\"weight_banks\":48,\"performance_assessed\":false}\n",LIE_IQ2_WEIGHT_OPERATOR);return 0;}
+#elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
   std::printf("{\"synthetic\":true,\"model_inference\":false,\"real_route_records\":48,\"operator\":\"iq2-feature-half-stage-real\",\"target\":\"gfx1151\",\"candidate_tile_rows\":128,\"candidate_features\":128,\"native_features\":128,\"native_tail_features\":64,\"threads\":256,\"weight_banks\":48,\"performance_assessed\":false}\n");return 0;}
 #elif defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFIER)
@@ -223,7 +234,9 @@ int main(int argc,char**argv) {
      case 16:rp=nullptr;break;case 17:bp=nullptr;break;
      case 18:request.m=0;break;case 19:request.k=0;break;case 20:request.tile_rows=32;break;
     }
-#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
+#if defined(LIE_IQ2_WEIGHT_ADDRESS_QUALIFIER)
+    need(!LIE_IQ2_WEIGHT_ENTRY(rp,bp,d.stream),"Invalid weight-address binding admitted");
+#elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
     need(!lie_qualify_iq2_feature_half_stage(rp,bp,d.stream),"Invalid producer-stage binding admitted");
 #elif defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFIER)
     need(!lie_qualify_iq2_feature_wave_output(rp,bp,d.stream),"Invalid wave-output binding admitted");

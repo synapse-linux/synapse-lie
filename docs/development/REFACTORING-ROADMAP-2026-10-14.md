@@ -1881,6 +1881,24 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               qualification or speed claim;raw bytes/full arrays/FP64/actual
               graph and image/mixed-route timing remain. Active R580 intact.
               [Preparation](validation/qwen-iq2-weight-address-preparation-2026-10-29.json).
+              - [x] R583 exact-object qualification clients prepared locally:
+                global32/buffer32 reuse the exact R582numerical objects and
+                selected native BN64tail;no numerical recompile. Six complete
+                image roles/functions/fullmetadata verify. Nine CPU CTests,
+                including ASan/UBSan/LSan,4608graph-argument mutation refusals,
+                seven CMake refusals and four unchanged old preprocessing
+                modes pass. Raw transport/client and full archive reader cover
+                every scale/code group,65536scale patterns/eight phases/three
+                arms;CPU fixture correctness is not GPU evidence. Original
+                full numerical/FP64/graph/timing oracles remain unchanged.
+                First interpreter8/base64-key1failures and exact source are
+                retained;corrected checks pass. Active R580unchanged.
+                [Qualifier preparation](validation/qwen-iq2-weight-address-qualifier-2026-10-29.json).
+              - [ ] Run actual raw/alignment and complete mixed-route GPU
+                qualification for both address modes/gathers,including loaded
+                images,changed graphs,full saved arrays and operator timing;
+                then decide whether a model comparison is warranted. No new
+                admission/default or speed claim follows from R583compilation.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

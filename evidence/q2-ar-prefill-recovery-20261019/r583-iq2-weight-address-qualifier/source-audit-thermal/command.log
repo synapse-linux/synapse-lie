@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/check-source-contracts.py", line 36, in <module>
+    content=base64.b64decode(item.get('base64',item.get('source_base64')))
+  File "/usr/lib/python3.14/base64.py", line 80, in b64decode
+    s = _bytes_from_decode_data(s)
+  File "/usr/lib/python3.14/base64.py", line 42, in _bytes_from_decode_data
+    raise TypeError("argument should be a bytes-like object or ASCII "
+                    "string, not %r" % s.__class__.__name__) from None
+TypeError: argument should be a bytes-like object or ASCII string, not 'NoneType'

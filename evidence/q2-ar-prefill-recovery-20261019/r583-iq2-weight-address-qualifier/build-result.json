@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "numerical_objects_recompiled": false,
+  "active_R580_unchanged": true,
+  "reused_numerical_objects": {
+    "ROUTED": {
+      "path": "build/q2-iq2-weight-address-qualifier-r583/routed.hip.o",
+      "sha256": "be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c"
+    },
+    "WIDE": {
+      "path": "build/q2-iq2-weight-address-r582/control.o",
+      "sha256": "3e676c77aff8da7a4d8ce419fc7dd0d528727420256c53152d34f284d47b60e1"
+    },
+    "GLOBAL32": {
+      "path": "build/q2-iq2-weight-address-r582/global32.o",
+      "sha256": "023d54c6efe0be5d2f6b1a15f3cc76acf50d981f69b0ccdafab02047d157c01a"
+    },
+    "BUFFER32": {
+      "path": "build/q2-iq2-weight-address-r582/buffer32.o",
+      "sha256": "609fccd6bb7b322fe370cdd0a0b0509b170e2f3c5bd1f5fee4f5eb4e3c5ed2a4"
+    }
+  },
+  "numerical_symbols": {
+    "NATIVE64": "_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+    "CONTROL": "_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+    "GLOBAL32": "_ZN3lie8qwen_hip6routed29RoutedIq2WeightGlobal32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+    "BUFFER32": "_ZN3lie8qwen_hip6routed29RoutedIq2WeightBuffer32KernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_"
+  },
+  "fixtures": {
+    "global32": {
+      "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-1-qualify",
+      "sha256": "0627d6bc91f9c71894d2ded241542749c8a71cba1e5d0fbf60faf84d4e019bd6"
+    },
+    "buffer32": {
+      "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-2-qualify",
+      "sha256": "bff2f7f17f7a8b45f93b561c0925157fc8ab9aba7c4264d9ee3ce74eaf623951"
+    },
+    "raw": {
+      "path": "build/q2-iq2-weight-address-qualifier-r583/fixture-build/lie-iq2-weight-transport",
+      "sha256": "cb7b7c064ddcb7e53d64664b37c2144b89fe12801bf744b710cab2fa9de5ee58"
+    }
+  },
+  "route_header_sha256": "649c996ab9b939fe67c4265da745a9af58643711a5c81749d1ce49a736a262bb",
+  "real_route_source_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+  "source_sha256": {
+    "tools/qualification/iq2-weight-address-probe.h": "09fa3477380831161881b0caae863cf11b96200d0af2edb7ab4ce977f43e0405",
+    "tools/qualification/iq2-weight-address-probe.hip": "a5987e1b9701ad0628de915463f6b2e812190cb5ebe745e340bb9528d03264c6",
+    "tools/qualification/test-iq2-weight-address.c": "cd413e41358fba6ecf3a1ef6c7269208e198f90b79daf6f38f8f838860f031e8",
+    "tools/qualification/iq2-weight-qualification.h": "8e5effe93ade19e427bfc72950aea7091cca57342e49e632e726ade185c54c8c",
+    "tools/qualification/iq2-weight-address-gpu.cpp": "af6730355c274755f85386660eaffb0d3ef36330d2744ba83c9884e47dd92b0c",
+    "tools/qualification/review-iq2-weight-address.py": "7ad12c76e1f6a8879d701b2833e49f3b5f0a34d6958ecf3e2f56ca4a19a9bcef",
+    "tools/qualification/iq2-weight-raw-probe.hip": "6dcc587c90efe11046460a0bfce739bafc3080ddf5b06dddf637b9f243cb9986",
+    "tools/qualification/iq2-weight-byte-transport.cpp": "3386b2a543436eab68eedd003c12eb0d81fb28c275bdde61f2e301bbee08773f",
+    "tools/qualification/test-iq2-weight-address-review.py": "b21d5a0c11596748924a953c147fbc088a66041070c960b86159c86c4f90d05c",
+    "tools/qualification/review-iq2-weight-raw.py": "5197aefc7b917dc4dc394a026bf7471c30198354b62f4db4715f21a6cb2d7273",
+    "tools/qualification/test-iq2-weight-raw-review.py": "715dbad2a68d9870dc8990e3406de16fcd9d926a37bdbe211617abc77bf0eca1",
+    "tools/qualification/iq2-real-route-gpu.hpp": "7fdbecf8c59bcfe18affc7870d86c9d013a217980b96a9c37097a3e8c44e88b4",
+    "tools/qualification/iq2-feature-wide-real-graph.hpp": "adfff6b689e82a90629ab4e7a3254011b14ab6cdc77844329b50ffeede9847ab",
+    "tools/qualification/review-iq2-feature-wide.py": "47fcd71dc955d63cfe46d9118f97a313dab4d08920effceb343ed6dd44730fd1",
+    "tools/qualification/iq2-same-feature-qualifier.cmake": "59c3a775b5afdb56b5507372b77820340dcf800f73cdb4720e4c2dce1c54427c",
+    "tools/qualification/iq2_weight_address_component/CMakeLists.txt": "467646d6a77cb52a35ccc64220382abd3ee1d0be25cf0bc49614cac85455bad4",
+    "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/build.py": "05c15b6caece72cf3a854ccb6df21dcf74d83622eb489970b0aefae2927b1c98",
+    "evidence/q2-ar-prefill-recovery-20261019/r583-iq2-weight-address-qualifier/correct-interpreter-and-finish.py": "1786558b7bcd1a6c8fb151a08a55a4ca7336e37ec840cf6f9803c96255a424b1"
+  },
+  "CPU_CTests_passed": 9,
+  "accepted_initial_CTests_reused": 6,
+  "only_failed_reader_retested": true,
+  "initial_build_and_test_exit_codes": [
+    0,
+    0,
+    8
+  ],
+  "Python_executable": "/usr/bin/python3",
+  "numpy_version": "2.5.4",
+  "sanitizer_execution_pending": false,
+  "linked_image_audit_pending": true,
+  "actual_GPU_numerics_and_timing_pending": true,
+  "future_grant": false
+}
