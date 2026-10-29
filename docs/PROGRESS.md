@@ -34674,3 +34674,26 @@ for actual dispatch and original output/resource guards. The R578 component
 latency gain0.689% is not a whole-model speed claim. R509/R520 remain selected,
 R578 is the latest actual GPU release and MTP remains paused.
 [Preparation and pending model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-MODEL-PREPARATION-R579.md).
+
+## 2026-10-29 — R580 actual-reference full-model method frozen
+
+R579 is committed at b382ee293. R580 compares immutable selected R509 with
+the shared-model buffer candidate, including integration overhead. Preserve
+the canonical original corpus, C1 AR PP2048/chunk2048/TG128, RAM/live/SSD0,
+temporary checkpoint accounting and all128frontiers through256K. Two separate
+256K/TG1profiles verify actual SSM and unchanged other dispatch; two complete
+warmups precede four full ABBA walks. No throughput samples are excluded.
+
+204CPU method refusals and19fresh-state refusals pass, with unchanged24owner
+helpers/main/stage/retirement, complete original walk/output oracle, timing
+arithmetic and archive roundtrip. The actual child7status is preserved. First
+local method1from raw build-info text versus decoded identity is retained;
+the corrected identities equal saved R509. No executable or kernel changed.
+Local CPUpeak95.5Cunder98C;GPUmasked. Fresh read-only R578release/boot/KFD/
+modelstat/storage/memory/disk/CPU/profiler checks pass; no GPU job started.
+
+Plan a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a;
+900s/profile,1500s/walk,12000swhole,CPU100C,stopfirstfailure. Standing owner
+FD/peer waiver applies; retain bounded owned closure/release/two external
+scans/exact CPUreplay. No normal selection or new PP/TG claim;MTPpaused.
+[Frozen comparison](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-MODEL256K-R580-METHOD.md).

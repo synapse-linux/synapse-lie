@@ -15386,3 +15386,24 @@ The subsequent exact CPUreplay is GPUmasked;no later remote availability scan
 is claimed. Full48array pairs/1536FP64/3changed graphs/3loaded images pass;
 prepared and charged timings regress in every measured pair. Native48/R509/
 R520remain,MTPpaused,no model or unchanged retry. [Receipt](development/validation/qwen-q2-tile32-component-2026-10-29.json).
+
+## R580 original-Q8 SSM shared-model envelope — 2026-10-29
+
+Frozen plan a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a
+compares saved selected R509 with prepared R579. Two separate256K/TG1traces,
+two full warmups and four original-corpus C1 AR PP2048/chunk2048/TG128 ABBA
+walks at every2048-token frontier through256K. MTPpaused, RAM/live/SSD0,
+original temporary checkpoint/restore and complete output guards unchanged.
+204CPU method refusals,19fresh-state refusals and24unchanged keeper helpers
+pass;actual child7exit preserved. Initial raw-build-info identity assertion1
+is retained;decoded identities match selected R509;no GPU/model action occurred.
+
+R578strongaa1734d539b3bff9184fa489b187b7f2afd154343563108e0734619b8056f49a/
+releaseab2d4051936ecebba94d9a5f36ce7bee5eac57b8325582e8fcda896e26a0abd5,
+71hashes/full saved-array CPUreplay/two external scans verify. Fresh read-only
+boot/registry/KFD/modelstat/storage/RAM/disk/CPU/profiler checks pass;repeat
+runtime checks before stage. No admission yet. Limits900s/profile,1500s/walk,
+12000swhole,CPU100C;stopfirstfailure. Owner FD/peerwaiver remains leases=[]/
+owner-waived-five-fds;no lock or port operation claimed. Bounded owned strong
+closure/release/two external scans/exact CPUreplay remain required. No remote
+build/install/tuning/model hash/conversion/cleanup/futuregrant.

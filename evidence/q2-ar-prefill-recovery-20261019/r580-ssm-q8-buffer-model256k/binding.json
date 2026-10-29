@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "old24_GPU_functions_and_full_metadata_exact": true,
+  "buffer_GPU_function_and_metadata_exact_to_R578": true,
+  "other35_complete_GPU_images_exact": true,
+  "old_C17_core_and_matrix_functions_exact": true,
+  "all12_normal_public_numerical_entries_exact": true,
+  "matched_public_entry_changes": [
+    "lie_hip_qwen_f16_ssm",
+    "lie_hip_qwen_f16_ssm_variant"
+  ],
+  "actual_host_call_chain_verified": true,
+  "private_build_only": true,
+  "build_receipt_sha256": "b74cf6f8a69a0b155d833730a15d561883841c6748442eb372f3cd3150ba45e9",
+  "control_binary_sha256": "b7cc8bf8303d2abf0ab1e2a2e906c3c2d9c45f9d80e956e0eafc532f655b3a8f",
+  "candidate_binary_sha256": "5e79228f75bab7e7bb97ac3242e0aeec8ba12a09fbced43753e4a39fb7d0d9ec",
+  "native_ssm_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_ssm_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8AddressKernel<2, 256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "boundary_ssm_kernel": "lie::qwen_hip::f16_projection::(anonymous namespace)::SsmConvBoundaryKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int)",
+  "expected_image": {
+    "parent": {
+      "sha256": "0ffe19ab8fb119d5123d3f77f0fd59e84ff98ad72df11dc53fddeb6f0f282766",
+      "bytes": 1813840
+    },
+    "candidate": {
+      "sha256": "0ebf69a1f0739e89d18248aacdea1b92df58d75ac8e8765ac79c661fb80c871b",
+      "bytes": 1953848
+    }
+  },
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "same_executable_and_path": false,
+  "process_static_C17_policy": true,
+  "control_is_saved_selected_R509": true,
+  "complete_model_overhead_included": true
+}

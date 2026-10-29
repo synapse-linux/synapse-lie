@@ -19,7 +19,7 @@
     "status": "BUFFER32_SMALL_COMPONENT_GAIN_RETAINED_GLOBAL32_REGRESSION_NOT_SELECTED_MODEL_DELIVERY_PENDING"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Compare saved selected R509 control with this shared candidate at canonical PP2048/chunk2048/TG128 C1 AR/noMTP through256K; trace resolved original/buffer SSM calls separately. Include complete model overhead, memory and original frontier/output guards; no minimum-gain cutoff.",
+  "next": "One bounded fresh live-admission attempt for this exact plan, then actual loaded-module/SSM dispatch verification, full warmups and ABBA, collection/replay/strong/release/two external owned retirement scans.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Compare saved selected R509 control with this shared candidate at canonical PP2048/chunk2048/TG128 C1 AR/noMTP through256K; trace resolved original/buffer SSM calls separately. Include complete model overhead, memory and original frontier/output guards; no minimum-gain cutoff.",
+  "next_action": "One bounded fresh live-admission attempt for this exact plan, then actual loaded-module/SSM dispatch verification, full warmups and ABBA, collection/replay/strong/release/two external owned retirement scans.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Freeze selected-R509 versus shared SSM-buffer candidate full256K canonical comparison",
+  "current_work": "R580 full256K saved selected R509 versus R579 SSM buffer model method frozen; GPU admission pending",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:qualified buffer path integrated through shared C17/model bench/server,default unchanged;GPU curve next",
+  "current_goal_turn_classification": "progress: R579 committed; distinct-reference R580 complete method and live predecessor/state gates qualified; no new model-rate result",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8166,7 +8166,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Compare saved selected R509 control with this shared candidate at canonical PP2048/chunk2048/TG128 C1 AR/noMTP through256K; trace resolved original/buffer SSM calls separately. Include complete model overhead, memory and original frontier/output guards; no minimum-gain cutoff.",
+  "next_available_safe_action": "One bounded fresh live-admission attempt for this exact plan, then actual loaded-module/SSM dispatch verification, full warmups and ABBA, collection/replay/strong/release/two external owned retirement scans.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17860,6 +17860,13 @@
   "r579": {
     "receipt": "docs/development/validation/qwen-ssm-q8-buffer-model-preparation-2026-10-29.json",
     "sha256": "b74cf6f8a69a0b155d833730a15d561883841c6748442eb372f3cd3150ba45e9",
+    "GPU_used": false
+  },
+  "r580": {
+    "status": "FROZEN_METHOD_ONLY_NOT_ADMITTED",
+    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-model256k-method-2026-10-29.json",
+    "sha256": "a404d2ce4aeea2ff3802b741243eb1142668242c81b73bd0e23e334845d8df0a",
     "GPU_used": false
   }
 }

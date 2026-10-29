@@ -505,6 +505,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
             accepted compilations/tests were not repeated. No new model
             measurement or normal-default selection is claimed.
             [Shared-model preparation](validation/qwen-ssm-q8-buffer-model-preparation-2026-10-29.json).
+            - [x] R580 complete shared-model method frozen against saved
+              selected R509:204CPU scope/record/trace/archive refusals,
+              19fresh-state refusals,24keeper helpers unchanged. Original
+              full128frontier/output walk oracle and timing arithmetic remain.
+              Two separate full256K/TG1SSM traces, two complete warmups and
+              four canonical PP2048/TG128 walks; distinct executables include
+              integration overhead. Initial raw-stdout identity assertion1
+              retained; decoded identities match. Fresh read-only R578
+              release/boot/KFD/modelstat/storage/resources verify. Method
+              only; actual GPU admission and model outcome remain pending.
+              [Frozen model method](validation/qwen-ssm-q8-buffer-model256k-method-2026-10-29.json).
           - [ ] Deliver only qualified buffer32 in the shared C17/model
             prefill caller with native AR/shape fallbacks. R579 completes
             local integration; next measure the saved selected R509 reference
