@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R558 shared C17short consumer policy and private automatic bench/server/captured clients host-qualified;2normal/sanitizer groups,207dependencies/16staticedges/all37savedGPUimages exact. No new GPU/model result.",
+  "latest_completed_block": "R559 full256K short-policy comparison,148hashes/exact CPU replay/external retirement/all128cells and768samples independently verified. ShortPP+0.840904% retained;wholePP-0.024972%,native-late-0.048839%,ARguard-0.164657%;normal admission remains open.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-q2-panel-residency8k-20261029-r557",
-    "plan_sha256": "ea19d9eb9039721deba4b553324e474d14cb3a4bc657a0b31cd39be1d2855f7f",
-    "strong_sha256": "059f5d6dcb9b8aacfb9482d4bd086ed5f05adb9550d206242c24fb44320b7660",
-    "release_sha256": "fc30faa80a9e10fad1a19a85cfbca56cee7505f1ee8a9fcfd4854b53efc199d9",
+    "label": "lie-q2-panel-short-model256k-20261029-r559",
+    "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
+    "strong_sha256": "380acd5c17258c77fa9a453fc81ff3b27b6ef381bec37769aca56fb912adfd78",
+    "release_sha256": "8dc3f613e753d08edd97192b1a72adc7759ab41adb0a06bee0ef284c0f1e9e4b",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "COMPLETE_THREE_STATE_DIAGNOSTIC_NO_DEFAULT_CHANGE"
+    "status": "SHORT_BENEFIT_RETAINED_NORMAL_ADMISSION_OPEN"
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Poll existing R559driver2194 and CPU-only completion controller7926. After driver termination the controller collects/hash-verifies/externally checks,exactly replays,publishes all128cells/768warm-measured samples and attributes saved traces,stopping on firstfailure. Inspect actual results/resources/AR/preparation costs before normal-product admission;no new GPU window.",
+  "owned_gpu_work_remaining": false,
+  "next": "Complete R559 result checkpoint;retain qualified short benefit and R509/R520normal. Follow existing P03normal-plan/lifetime/resource gates and current measured/priced P01/P02/P05/P07families;no unchanged full256Krerun or fitted context cutoff. MTPremains paused;new GPU window needs fresh frozen scope/live gates.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,15 +46,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-panel-residency8k-20261029-r557",
-    "plan_sha256": "ea19d9eb9039721deba4b553324e474d14cb3a4bc657a0b31cd39be1d2855f7f",
-    "strong_sha256": "059f5d6dcb9b8aacfb9482d4bd086ed5f05adb9550d206242c24fb44320b7660",
-    "release_sha256": "fc30faa80a9e10fad1a19a85cfbca56cee7505f1ee8a9fcfd4854b53efc199d9",
+    "label": "lie-q2-panel-short-model256k-20261029-r559",
+    "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
+    "strong_sha256": "380acd5c17258c77fa9a453fc81ff3b27b6ef381bec37769aca56fb912adfd78",
+    "release_sha256": "8dc3f613e753d08edd97192b1a72adc7759ab41adb0a06bee0ef284c0f1e9e4b",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "COMPLETE_THREE_STATE_DIAGNOSTIC_NO_DEFAULT_CHANGE"
+    "status": "SHORT_BENEFIT_RETAINED_NORMAL_ADMISSION_OPEN"
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -14156,37 +14156,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "label": "lie-q2-panel-short-model256k-20261029-r559",
-    "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
-    "admission": {
-      "at": "2026-10-29T05:55:20.616710+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 151422,
-      "supervisor_start_ticks": 65448824
-    },
-    "local_driver_session_id": 2194,
-    "method": "docs/development/validation/qwen-q2-panel-short-model256k-method-2026-10-29.json",
-    "status": "MEASURED_ABBA_IN_PROGRESS",
-    "completed_cases_observed": 5,
-    "profile_boundary_proof": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json",
-    "current_case_observed": "candidate-a",
-    "latest_completed_frontier_observed": {
-      "point": 35,
-      "physical_context": 73728,
-      "new_prefill_tokens": 2048,
-      "output_tokens": 128
-    },
-    "last_observed_frontier": 8192,
-    "postprocess_session_id": 7926,
-    "postprocess_start_record": "evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/postprocess-start.json",
-    "postprocessor_pid": 902975
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -17683,5 +17653,21 @@
     "closed_historical_dispatches_classified": 433990,
     "refusal_controls": 18,
     "new_GPU_run": false
+  },
+  "r559": {
+    "status": "SHORT_BENEFIT_RETAINED_NORMAL_ADMISSION_OPEN",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-SHORT-MODEL256K-R559.md",
+    "result": "docs/development/validation/qwen-q2-panel-short-model256k-result-2026-10-29.json",
+    "decision": "docs/development/validation/qwen-q2-panel-short-model256k-decision-2026-10-29.json",
+    "profile_attribution": "docs/development/validation/qwen-q2-panel-short-profile-attribution-2026-10-29.json",
+    "actual_cases": 8,
+    "artifact_hashes_verified": 148,
+    "measured_frontiers": 512,
+    "warmup_frontiers": 256,
+    "diagnostic_frontiers": 2,
+    "normal_default_changed": false,
+    "all_outputs_and_raw_samples_preserved": true,
+    "frozen_clients_archive": "evidence/q2-ar-prefill-recovery-20261019/r558-q2-panel-short-policy/qualified-clients.tar.zst",
+    "frozen_clients_archive_sha256": "36d283011d31d342f47a9986b6f26c0a6de7a82e447f03a6c741c948431b7c4a"
   }
 }

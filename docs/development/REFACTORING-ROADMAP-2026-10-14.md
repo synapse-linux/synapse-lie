@@ -800,6 +800,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       unchanged. Current R559attribution waits for collection/exact replay;
       this closes the reporting method only,not new timing or a kernel gate.
       [Method check](../../evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/attribution-method-check.json).
+    - [x] R559complete original-model through256Kcomparison:8cases/review/
+      148hashes/exact CPUreplay/two external scans pass. Independent128cell/
+      768sample arithmetic verified;alloutputs/actual48packs/192early panel/
+      5952laternativecalls/images match. ShortPP+0.840904%,allfourcells/both
+      pairs favorable;wholePP-0.024972%,native-late-0.048839%,ARguard-0.164657%
+      with opposing ARpair signs. Retain short benefit;full mirror/startup/
+      plan/resource guards remain,no normal promotion or minimum-gain veto.
+      Source-stage attribution covers256profiled chunks with zero unclassified
+      work and exact interval closure;no measured bandwidth/causal claim.
+      [Result](validation/qwen-q2-panel-short-model256k-result-2026-10-29.json),
+      [decision](validation/qwen-q2-panel-short-model256k-decision-2026-10-29.json).
     - [ ] Resolve normal performance admission using the qualified short residency
       comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the

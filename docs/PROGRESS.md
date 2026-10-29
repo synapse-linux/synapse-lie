@@ -1,3 +1,49 @@
+## 2026-10-29 — R559 complete: short benefit retained, normal admission open
+
+All8cases/frozen review/launcher/collection/exact CPUreplay/external retirement
+pass;148artifact hashes verified. Independent publication arithmetic reproduces
+all128contexts/768warm-measured rows with no omitted samples. Same-binary
+automatic short policy improves2K..8K PP1602.368336to1615.842718(+0.840904%);
+allfourcells positive in bothABBApairs. At2K1694.893to1705.273PP,at8K1562.065to
+1577.234PP. Full2K..256K PP1387.369672to1387.023220(-0.024972%);native-late
+10K..256K-0.048839%,both aggregatepairs slightlynegative. OrdinaryARguard
+26.620939to26.577106(-0.164657%),with opposing paired signs and unchanged decode
+dispatch;no causal decode-kernel claim. Keep the reproducible short benefit;
+normalR509/R520 stays until shared-plan/lifetime/resource/AR guards close.
+This is not rejection by a minimum gain threshold or a fitted context cutoff.
+
+Actual control6144native/0pack versus candidate48packs/192early panel/5952later
+native calls and allother normalized geometry are verified. Allphysical prefixes,
+full128-IDwalk vectors,profilefirsttokens and selected loaded images pass.
+Mirror15,854,469,120bytes remains for the complete executor/graph lifetime;
+candidate measured preparation447.067/448.595ms is charged separately. Sampled
+hostavailable minima are about60.73GiBcontrol/45.82GiBcandidate;remote CPU93C/
+GPU86Cpeaks,local postprocessing95.375Cpeak. No new precision,model mutation,
+quality/full-logit/highwater or real-device-fault claim. MTP stays paused.
+
+Saved-trace attribution now classifies all256profiled frontiers with exact
+counts/durations/union/gap/overlap closure. Controlprefill191.596356s summed
+kernels:routed24.993%,HC20.476%,WMMA13.973%,Q8SSM10.579%,GDN8.118%,indexer6.959%.
+Candidate full kernel sum+5.343175s,targetdown+0.448970s on the mostly native
+long path;sequential profiles are not the unprofiled throughput result or a
+causal clock/residency diagnosis. Allstage rows remain available. No new GPUrun
+was needed for the CPU attribution/publication checks.
+
+Strong `380acd5c17258c77fa9a453fc81ff3b27b6ef381bec37769aca56fb912adfd78`;
+release `8dc3f613e753d08edd97192b1a72adc7759ab41adb0a06bee0ef284c0f1e9e4b`
+at07:29:32.850925UTC. Two external own-process/group scans and KFD are empty;
+boot/modelstat/registry links pass. Leases=[]under owner-waived-five-fds;
+no waived-lock/port verification claim. No owned GPUjob/waiter/futuregrant.
+One13.824MBarchive retains raw evidence without duplicate binaries/raw JSONLs.
+The exact R558 bench/server/captured clients are also retained in one separate
+17.886MBarchive,stream-verified against their original binary hashes;only the
+captured client was measured here. Future build cleanup cannot erase the
+measured executable. No binary/source/model content changed during archiving.
+[Complete curve/samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-SHORT-MODEL256K-R559.md),
+[result](development/validation/qwen-q2-panel-short-model256k-result-2026-10-29.json),
+[decision](development/validation/qwen-q2-panel-short-model256k-decision-2026-10-29.json),
+[attribution](development/validation/qwen-q2-panel-short-profile-attribution-2026-10-29.json).
+
 ## 2026-10-29 — R559 bounded full-context short-policy comparison admitted
 
 Partial actual-model launch gate now passes:both256K/TG1profiles/case reviews0.

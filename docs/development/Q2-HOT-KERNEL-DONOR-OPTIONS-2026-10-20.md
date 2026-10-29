@@ -2316,3 +2316,27 @@ one-time preparation and44.851ms PP saved per four-frontier walk;ratio9.809is
 not a measured server break-even. Preserve the positive consumer and full
 15.854GBmemory charge. Whole-context R559/AR/resource guards and normal source/
 sanitizer/client/affected-model acceptance remain open;MTP stays paused.
+
+### P03 complete short-policy context comparison — R559
+
+The [full comparison](validation/qwen-q2-panel-short-model256k-result-2026-10-29.json)
+now closes8case exits/review/148hashes/exact CPUreplay/external retirement and
+independent all128cell/768sample publication. Short2K..8KPP+0.840904%,allfour
+cells and both pairs positive. FullcurvePP-0.024972%,native-late-0.048839%with
+both aggregate pairs slightly negative;ARguard-0.164657%has opposite paired
+signs on unchanged decode dispatch. Actual48packs/192early panel/5952later
+native calls and selected images/fullvectors pass. Full mirror15.854GBand
+447.067/448.595mspreparation remain;the context gate does not free residency.
+[Decision](validation/qwen-q2-panel-short-model256k-decision-2026-10-29.json):
+retain the reproducible short gain,keep R509/R520normal pending shared-plan/
+lifetime/resource/AR acceptance,no fitted winning-cell cutoff or unchanged
+fullcurve retry. This is not a small-gain veto.
+
+The [saved actual attribution](validation/qwen-q2-panel-short-profile-attribution-2026-10-29.json)
+classifies all256profiled chunks. Controlprefill191.596356ssum:routed24.993%,
+HC20.476%,attentionWMMA13.973%,Q8SSM10.579%,GDN8.118%,indexer6.959%.
+Candidate full kernel delta+5.343175scloses exactly;targetdown+0.448970son the
+mostly native long path. These sequential profile times are not the separate
+unprofiled PPresult or evidence of a hardware ceiling/residency cause. Preserve
+the existing P01/P02/P05/P07 priorities and price actual operators before a
+distinct next design;no new proposal family or MTPresumption.
