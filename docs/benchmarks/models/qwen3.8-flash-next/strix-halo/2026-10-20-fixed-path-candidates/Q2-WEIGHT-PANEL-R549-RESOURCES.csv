@@ -1,0 +1,4 @@
+arm,VGPR,SGPR,LDS,scratch,VGPR_spills,SGPR_spills,packets,barriers,WMMA,kernarg,arguments,wave
+native,96,38,18560,0,0,0,2641,8,12,96,12,32
+panel,100,42,18560,0,0,0,2665,8,12,96,12,32
+pack,20,11,0,0,0,0,147,0,0,16,2,32

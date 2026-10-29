@@ -2182,3 +2182,16 @@ row16 3.392798ms(+0.696445%),0/6faster,both orders regress;privateOFF. The
 R545 matched gain remains scoped to that geometry. No new model/default
 caller or unchanged repeat. Return to larger paid HC/Q8/routed families;
 static barriers and instruction counts do not identify the remaining cause.
+
+### P03 original global weight-panel preparation — R549
+
+[Private source/CPU/ISA record](validation/qwen-q2-weight-panel-preparation-2026-10-29.json)
+changes only global original Q2 byte layout,not arithmetic/LDS/precision.
+All42native complete functions/metadata stay exact;four normal/sanitizer
+tests and five bad-build refusals pass. The315MiB/layer mirror and at least
+660602880logical cold-pack bytes are charged. Logical64-byte address bins
+are not actual transactions or a speed claim. Next full GPU integrity/FP64/
+graph/image gate must measure cold pack+operator and resident consumer
+separately;shared bounded mirror lifetime/model PP2048/TG128/AR gates remain.
+This is distinct from earlier temporal/compact-LDS/fixed-argument experiments;
+R509/R520/MTPpause remain.

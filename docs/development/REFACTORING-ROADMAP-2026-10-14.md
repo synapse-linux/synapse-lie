@@ -677,6 +677,26 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         preserved. Do not rerun the unchanged cohort or normal curve.
         [Result](validation/qwen-q2-compact-real-counts-component-2026-10-28.json).
     [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
+  - [ ] P03 global original-byte weight panels,R549;GPU/model gates open.
+    - [x] Record paid151.127138ms/48Q2-down calls and native M2560/K640stored768
+      shape before source. Distinct global layout;R433 temporal/R524LDS/R446
+      argument results stay scoped. Preserve every original byte,including
+      tail padding;mirror315MiB/layer,48layer upper14.765625GiB,cold660602880B
+      logical pack traffic charged. No fewer-payload-request-byte claim.
+    - [x] Private C17 map/extent/bindings and HIP integer pack+consumer compile;
+      four normal/ASan/UBSan/LSan CTests,1290240bijective bytes/1228800fetches,
+      all512expert boundaries,actual12consumer/2pack args,27refusals/bothGPU
+      launch-error propagation and five global/mixed-axis refusals pass.
+      All42native full functions/metadata and default header byte-exact;
+      matrix100vs96VGPR,same18560LDS/8barriers/12WMMA,zero spills. CPU source
+      address-bin reduction is not physical traffic or speed evidence.
+      [Preparation](validation/qwen-q2-weight-panel-preparation-2026-10-29.json).
+    - [ ] Exact-object full GPU pack/source/mirror/guard integrity and original
+      array/FP64 oracle,changed-input pack-consumer graph dependency and full
+      loaded-image/12+2actual-argument checks;separate charged cold pack+operator
+      and resident consumer timings with original route cohorts. Useful result
+      then needs bounded shared C17 mirror ownership and canonical model/AR
+      through256K before normal admission. No GPU result or speed claim yet.
   - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
     qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,
     42intact parentGPUbodies and unchanged96VGPR/18560LDS/0private. Both windows
@@ -2095,8 +2115,8 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       PP2048/TG128/AR gates. R509 unchanged,MTPpaused,broader P05 remains open.
       [Complete result](validation/qwen-hc-register-chain-component-2026-10-28.json).
     [Preparation](validation/qwen-hc-register-epilogue-preparation-2026-10-28.json).
-  - [ ] P05 same-wave K16-chain ownership,R543–R545;measured retile closed,
-    native-footprint positive-mechanism follow-up open;no default admission.
+  - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
+    instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave
       control built;native BM256/BN128 and old R531BM128/BN128 stay exact.
       Four normal/ASan/UBSan/LSan CTests,15,728,640integer output owners,12bad

@@ -1,3 +1,13 @@
+## 2026-10-29 — R549 is local GPU-masked preparation only
+
+Private Q2 global byte-panel source/CPU/sanitizer/ISA checks only,nice10/max2jobs,
+peak84.25C/98. No .157 command,GPU/model access,stage,FD/lease/waiter/reservation
+or future grant. R548 strong29295260/releasea7437be4 remains latest actual
+receipt;no fresh remote availability claim. Future scope must freeze exact
+methods and fresh boot/registry/KFD/model-stat/RAM/disk/CPU checks,own strong
+closure/release/external verification. Leases=[]/owner-waived-five-fds,no
+waived-lock claim. R509/R520 and MTPpause stay. [Local receipt](development/validation/qwen-q2-weight-panel-preparation-2026-10-29.json).
+
 ## 2026-10-29 — R548 FINE, native-footprint HC released
 
 Plan c9958559e3cd5e5c9992db7f7fb7a12123318a25844f0dc2db61021f2f2cbefc.

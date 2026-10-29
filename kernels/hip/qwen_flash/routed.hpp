@@ -23,6 +23,14 @@
 #error "Do not combine private numerical axes"
 #endif
 #endif
+#if defined(LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) && LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
+#error "Global Q2 weight panels are private qualification only"
+#endif
+#if (defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) || (defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) || (defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) || (defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC)
+#error "Do not combine private global-panel and numerical axes"
+#endif
+#endif
 namespace lie::qwen_hip::routed {
 enum class WeightType:std::uint32_t {kQ5_1=LIE_GGUF_Q5_1,kQ8_0=LIE_GGUF_Q8_0,kQ2_K=LIE_GGUF_Q2_K,kQ4_K=LIE_GGUF_Q4_K,kQ5_K=LIE_GGUF_Q5_K,kIQ2_XXS=LIE_GGUF_IQ2_XXS};
 using scalar::kThreads;
@@ -1957,6 +1965,12 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
                 !kLiveActStores && !kTemporalCodeReuse,
                 "One private compact-code stage axis only");
 #endif
+#if defined(LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) && LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC
+  static_assert(BM == 128 && BN == 48 && BK == 2 && kQ2 && kScaled &&
+                !kPair && !kPacked && !kWmmaBanks && !kPairedCodeLoad &&
+                !kLiveActStores && !kTemporalCodeReuse,
+                "One private original-byte global-panel axis only");
+#endif
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
@@ -2137,6 +2151,20 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 #pragma unroll
         for (int pair = 0; pair < kStagePairs; ++pair) {
           const int sb32 = kb0 + 2 * pair + f_c;
+#if defined(LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) && LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC
+          const unsigned weight_row = unsigned(r_block) + unsigned(tid >> 1);
+          // Only source addresses change. The exact original raw words,
+          // affine construction, shifts, LDS, WMMA and epilogue stay below.
+          __builtin_memcpy(&q2_codes[pair][u],w_expert +
+              lie_q2_weight_panel_code(weight_row,unsigned(sb32),0),16);
+          __builtin_memcpy(&q2_codes_hi[pair][u],w_expert +
+              lie_q2_weight_panel_code(weight_row,unsigned(sb32),1),16);
+          __builtin_memcpy(&q2_dm[pair][u],w_expert +
+              lie_q2_weight_panel_dm(weight_row,unsigned(sb32)),4);
+          const auto* packed_scale = w_expert +
+              lie_q2_weight_panel_scale(weight_row,unsigned(sb32));
+          q2_high[pair][u] = packed_scale[0] | (std::uint32_t(packed_scale[1]) << 8U);
+#else
           const auto* blk = f_ptr[u] + ((sb32 / 8) * 84);
           const auto* codes = blk + 16 + ((sb32 % 8) / 4) * 32;
 #if defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC
@@ -2177,6 +2205,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           __builtin_memcpy(&q2_dm[pair][u], blk + 80, 4);
           q2_high[pair][u] = blk[2 * (sb32 % 8)] |
                       (std::uint32_t(blk[2 * (sb32 % 8) + 1]) << 8U);
+#endif
 #if !(defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC)
           const unsigned shift = 2U * unsigned(sb32 % 4);
           const auto unpack = [shift](uint4 v) {

@@ -1,0 +1,27 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected Q2_K routed WMMA numerical family",
+  "parent_provenance": "third_party/gufo/qwen-q2-code-reuse.json",
+  "reference_function": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+  "candidate_function": "_ZN3lie8qwen_hip6routed25RoutedQ2WeightPanelKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+  "pack_function": "_ZN12_GLOBAL__N_123Q2WeightPanelPackKernelEPKjPj",
+  "actual_runtime_caller": "Private lie_qualify_q2_weight_panel_pack and lie_qualify_q2_weight_panel;no model selector",
+  "adaptation": "Original Q2 block global byte permutation into128feature-row panels;native decoding/matrix/LDS/store math retained",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/routed.hpp": "bea51b4f9c2b70c0288886b9b1cef5be6b306d6c702149fbd96cf27e890f1e54",
+    "tools/qualification/q2-weight-panel-map.h": "cad262e2d6ee87fb2ec5ec25727d2c0d91e8277d4b95d35f4ebbfa242489f6cd",
+    "tools/qualification/q2-weight-panel-probe.h": "fa15f3dcddbb7bb2c000e2ecd6460c45b7ee4c6a1a3e8bdb2b03e04ff742d40b",
+    "tools/qualification/q2-weight-panel-probe.hip": "05d72e09906d9fd38e6bc5ad801797d37b303495e2f7a9afb247424c32287a39",
+    "tools/qualification/test-q2-weight-panel.c": "4230ef4d985f61b44cd8238de44b7b309f9db6f51a9b4c2d0075a7ea97eb6e7b",
+    "tools/qualification/test-q2-weight-panel-binding.cpp": "7e23c2e0baa8ac009a041864101f7becc894e49e948f037f5601c99722e6dcd8",
+    "tools/qualification/q2_weight_panel/CMakeLists.txt": "dadd3995986490d721f26f69a3a76442f305666e809a9ceb948e53d1dc9df145"
+  },
+  "preparation_record": "docs/development/validation/qwen-q2-weight-panel-preparation-2026-10-29.json",
+  "preparation_sha256": "f0d48cffbf3c1b1bd2ccbeab31153a5a64cead169468e06ab9837d2ac8047795",
+  "GPU_qualified": false,
+  "performance_assessed": false,
+  "default_enabled": false,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "scope": "Private gfx1151 original Q2_K down,M2560/logicalK640/physicalK768,BM128/BN48/BK2,wave32;no model selector"
+}

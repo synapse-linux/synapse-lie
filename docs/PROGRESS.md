@@ -1,3 +1,27 @@
+## 2026-10-29 — R549 global original-Q2 weight-panel preparation
+
+The existing P03 panel-delivery item targets reached Q2-down151.127138ms/48calls
+in the retained first2K profile. Permute all original codes/scales/d-min/padding
+into128feature-row panels;no new precision,coefficient rounding,LDS/barrier/
+WMMA/store or model change. Source760B/row payload requests stay;source64-byte
+address bins improve,but physical traffic/occupancy/speed are unmeasured.
+Mirror315MiB/layer and cold660602880logical read+write bytes are charged;full
+48layer14.765625GiB is an unqualified upper bound,not automatic residency.
+
+Four CPU map/binding normal+ASan/UBSan/LSan CTests pass,1290240bijective bytes/
+1228800independent fetch checks/512expert boundaries,actual12consumer/2pack
+arguments,27refusals and both launch errors. Five global/mixed-axis builds
+refuse. All42selected complete functions/metadata and original default header
+byte-exact;normal launcher/C17selector unchanged. Candidate100vs96VGPR,42vs38SGPR,
+same18560LDS/8barriers/12WMMA/zero spills;pack20VGPR/noLDS. First CPU recorder
+alias failure remains;successful completion peak84.25C/98,nice10/max2jobs,GPUmasked.
+
+No remote action/model payload/GPU result. R548 remains latest release;R509/R520
+selected,MTPpaused. Next exact-object full pack/integer integrity and original
+Q2 numerical/FP64/graph/image qualifier must separate charged cold and resident
+consumer timings. Bounded shared model mirror ownership and full corpus/AR
+remain gates. [Receipt](development/validation/qwen-q2-weight-panel-preparation-2026-10-29.json).
+
 ## 2026-10-29 — R548 native-footprint HC comparison completed
 
 Fixture,frozen review,driver,external checker and independent CPU replay exit0.

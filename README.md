@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R549 original-code Q2 panel preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-R549.md)
+changes global byte layout without requantization. Four CPU/sanitizer tests
+and all42native function/metadata identities pass;GPU numerics and performance
+remain unverified. Charge the315MiB/layer mirror and cold preparation;R509/R520
+and MTPpause stay. No new speed/default claim.
+
 The [R548 complete native-footprint HC comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NATIVE-CHAIN-R548.md)
 passes272full pairs/3128FP64,actual graphs/images,29hashes,identical independent
 CPU replay and external retirement. Complete latency3.369332to3.392798ms
