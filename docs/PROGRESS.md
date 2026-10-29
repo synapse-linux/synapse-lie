@@ -1,3 +1,34 @@
+## 2026-10-29 — R560 native Q2 panel addresses are CPU-qualified
+
+The retained P03 panel benefit still pays a second complete weight allocation.
+Native `Q2DownRowsKernel`/`vec_dot_q2_K_q8_1` consumers expect row-major84byte
+blocks;the panel consumer expects the qualified lossless permutation. New
+private C17 address helpers reuse that exact permutation to expose original
+code words,scale bytes and half2bits directly,without reconstructing full
+blocks or changing the existing dot/reduction body. The checked entry preserves
+its output on refusal. Old decoder,packer,numerical sources and allR559inputs
+remain unchanged;no existing product caller or selection was changed.
+
+Two normal/ASan/UBSan/LSan CTests pass:737280coordinates/4423680field reads in
+three asymmetric synthetic banks,196608boundary coordinates across all512
+experts,allthree physical Kblocks (stored768/logical640),wrong-field witnesses
+and invalid/refusal cases. GPUmasked,nice10/max2jobs,local94.625Cpeak. These
+are encoded-byte tests,not a CPUmodel forward or a GPU numerical qualification.
+The saved hash-bound R559control prices the reached48nativeQ2calls at2.248583ms,
+6.032847%of one cold37.272337msdecode diagnostic. Original requested weight
+span is309657600bytes per complete ten-slot step,including padding;this is
+source arithmetic,not physical DRAMtraffic or a bandwidth ceiling. The adapter
+is a compatibility/lifetime enabler for P03,not a claim that this is the largest
+ordinary-AR bottleneck.
+
+Remaining:adapt the actual scalar Q2load entry while preserving its arithmetic;
+cover generic/scaled/native prefill consumers and fallback regimes;qualify full
+GPU outputs/graphs/refresh/failures/timings;then implement a bounded single-copy
+upload with correct source/graph ownership and shared-plan visibility. The
+current `Uploader::Copy` still uploads the original layout,so actual duplicated
+resident bytes removed=0. R509/R520normal and the MTPpause remain unchanged.
+[Source,price and CPU receipt](development/validation/qwen-q2-panel-native-layout-2026-10-29.json).
+
 ## 2026-10-29 — R559 complete: short benefit retained, normal admission open
 
 All8cases/frozen review/launcher/collection/exact CPUreplay/external retirement

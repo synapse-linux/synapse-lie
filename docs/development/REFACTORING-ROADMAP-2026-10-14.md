@@ -811,6 +811,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       work and exact interval closure;no measured bandwidth/causal claim.
       [Result](validation/qwen-q2-panel-short-model256k-result-2026-10-29.json),
       [decision](validation/qwen-q2-panel-short-model256k-decision-2026-10-29.json).
+    - [x] R560source/CPU native-layout compatibility:reuse the original panel
+      permutation for scalar Q2code/scale/half2field addresses. Two C17normal/
+      sanitizer tests pass737280coordinates/4423680fields/196608all512expert
+      boundaries,physicalK768padding and refusing cases. Olddecoder/packer/
+      GPU/product sources unchanged. Saved actual48call cold-decode cost
+      2.248583ms/6.032847%;logical ten-slot source span309657600bytes is not
+      measured DRAMtraffic. No GPUdecoder/normal selection or memory saving.
+      [Receipt](validation/qwen-q2-panel-native-layout-2026-10-29.json).
+    - [ ] P03single-layout delivery:adapt actual native scalar and other reached
+      Q2consumers,qualify fullGPU numerics/graphs/failures/timings,then replace
+      duplicate resident upload through bounded source/graph ownership and
+      typed shared-plan registration. Preserve original fallback,decoder/K
+      order and metadata. The CPUaddress map alone removes zero model bytes.
     - [ ] Resolve normal performance admission using the qualified short residency
       comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the

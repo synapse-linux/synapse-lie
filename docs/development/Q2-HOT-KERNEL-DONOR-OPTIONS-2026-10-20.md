@@ -2340,3 +2340,17 @@ mostly native long path. These sequential profile times are not the separate
 unprofiled PPresult or evidence of a hardware ceiling/residency cause. Preserve
 the existing P01/P02/P05/P07 priorities and price actual operators before a
 distinct next design;no new proposal family or MTPresumption.
+
+### P03 single-layout compatibility boundary — R560
+
+[Native address adapter](validation/qwen-q2-panel-native-layout-2026-10-29.json)
+reuses the existing original-byte permutation for the scalar Q2dot's code,
+affine-scale and half2loads. Two C17normal/sanitizer tests cover4.423680million
+fields,all512expert boundaries and allphysicalKpadding;old decoder/packer/
+arithmetic bodies remain untouched. Current saved cold-decode target is48calls/
+2.248583ms (6.032847%);the309.657600MBten-slot requested source span is logical,
+not a measured DRAMcounter or a new ceiling. This is a P03compatibility enabler,
+not an independent claim of ARdominance or speed. Actual GPUloader adaptation,
+allother reached Q2consumers,full numerical/graph/failure/timing gates and
+single-copy model upload/ownership/shared-plan admission remain. No extra
+allocation is removed by the CPUmap;normalR509/R520 and MTPpause stay.

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R559 full256K short-policy comparison,148hashes/exact CPU replay/external retirement/all128cells and768samples independently verified. ShortPP+0.840904% retained;wholePP-0.024972%,native-late-0.048839%,ARguard-0.164657%;normal admission remains open.",
+  "latest_completed_block": "R560 C17native Q2panel field addressing CPU-qualified:2normal/sanitizer tests,4.423680Mfields/all512expert boundaries/K768padding;old numerical/model sources unchanged. No GPU/native loader or memory saving yet.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-q2-panel-short-model256k-20261029-r559",
@@ -19,7 +19,7 @@
     "status": "SHORT_BENEFIT_RETAINED_NORMAL_ADMISSION_OPEN"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Complete R559 result checkpoint;retain qualified short benefit and R509/R520normal. Follow existing P03normal-plan/lifetime/resource gates and current measured/priced P01/P02/P05/P07families;no unchanged full256Krerun or fitted context cutoff. MTPremains paused;new GPU window needs fresh frozen scope/live gates.",
+  "next": "Existing P03single-layout delivery:adapt actual scalar Q2dot loads without changing arithmetic,then other reached Q2consumers;qualify GPU numerics/graphs/faults/timing before bounded single-copy model upload and common-plan admission. Keep R559short benefit/R509normal/MTPpause;no GPUwindow frozen or admitted.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -17669,5 +17669,13 @@
     "all_outputs_and_raw_samples_preserved": true,
     "frozen_clients_archive": "evidence/q2-ar-prefill-recovery-20261019/r558-q2-panel-short-policy/qualified-clients.tar.zst",
     "frozen_clients_archive_sha256": "36d283011d31d342f47a9986b6f26c0a6de7a82e447f03a6c741c948431b7c4a"
+  },
+  "r560": {
+    "status": "RAW_BYTE_ADDRESS_ADAPTER_CPU_QUALIFIED_GPU_AND_MODEL_PENDING",
+    "receipt": "docs/development/validation/qwen-q2-panel-native-layout-2026-10-29.json",
+    "C17_tests": 2,
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "actual_duplicated_model_bytes_removed": 0
   }
 }
