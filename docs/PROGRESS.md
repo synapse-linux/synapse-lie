@@ -34311,3 +34311,12 @@ installedlibrary/RAM/disk/CPU reads bind freeze. Runtime repeats live checks;
 1500s/case/12000swhole/CPU100C. This records preparation,not admission or results.
 [Method](development/validation/qwen-hc-moe-balanced-model256k-method-2026-10-29.json).
 No futuregrant;normalR509/R520 and MTPpause remain.
+
+
+R570 START:admitted2026-10-29T11:33:57.938674UTC,supervisor155576/start67478100,
+plan2a230d57293e440c423a29b62ce55acc23ca8ab19387807a970b12c56b11230b.
+Both masked preflights0;profile-control262144 is observed live under the exact
+keeper and local driver45383. This is the only owned GPUwindow;its eight-process
+full scope and closure remain pending. Poll that same driver after an observation
+timeout;no restart or additional benchmark is inferred. Original-FD/peerwaiver,
+CPU100C/1500spercase/12000swhole and automatic strong/release stay unchanged.
