@@ -34294,3 +34294,20 @@ Sampled CPU/GPU86.125/77C;leases=[]under waiver,no port or waived-lock claim.
 No ownGPUjob/waiter/reservation/futuregrant remains. The preserved method-test
 mutation failure and staged-whitespace failure retain their original exits;
 no model command or reviewer was rerun or relaxed.
+
+
+## 2026-10-29 — R570 full-context shared-model method frozen
+
+The required full2K..256Kbalanced-HC envelope uses the same immutable R568client,
+module,physical corpus and native fallback as R569. No new shader/build/selector
+or fitted short cutoff. Two full256K/TG1diagnostic profiles,two full-process
+warmups and four full128frontier ABBAwalks retain canonical C1 AR/noMTP,
+PP2048/chunk2048/TG128,RAM0/liveOFF/SSD0,capacity262273. Full output/input vectors,
+5888selected producers/profile,whole modules and signed phase closure required.
+200method controls exercise all128frontiers/complete outputs;19fresh-state
+controls pass. Local CPU95.250Cpeak/98limit,GPUmasked,nice10. Verified R569
+closure/148hash exact replay and fresh .157boot/registry/KFD/modelstat/storage/
+installedlibrary/RAM/disk/CPU reads bind freeze. Runtime repeats live checks;
+1500s/case/12000swhole/CPU100C. This records preparation,not admission or results.
+[Method](development/validation/qwen-hc-moe-balanced-model256k-method-2026-10-29.json).
+No futuregrant;normalR509/R520 and MTPpause remain.

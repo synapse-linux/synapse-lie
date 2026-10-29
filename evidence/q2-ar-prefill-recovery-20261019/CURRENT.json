@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Complete the already-required distinct full2K..256K canonical model scope with the same immutable R568 executable and no new kernel variant;retain every intermediate cell and native fallback. Do not fit a2K-only cutoff from mixed short pairs.",
+  "next_action": "Admit only the frozen R570scope through repeated live checks,then poll its exact driver. All128physical frontiers and every warm/measured sample must be retained;no other GPU window.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R569 original-model8Kcomparison,all32outputs/inputs,actual balanced calls/full images,frozen review and exact CPUreplay/retirement complete. Review measured PP/TG before a distinct full-context/normal-delivery gate.",
+  "current_work": "R570 full256Ksame-binary balanced HC scope frozen after 200full-method/19fresh-state controls and exact R569retirement/current live checks. No new kernel;runtime admission remains.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8165,7 +8165,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Complete the already-required distinct full2K..256K canonical model scope with the same immutable R568 executable and no new kernel variant;retain every intermediate cell and native fallback. Do not fit a2K-only cutoff from mixed short pairs.",
+  "next_available_safe_action": "Admit only frozen R570through repeated live checks.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17758,5 +17758,13 @@
     "sha256": "14e4432459d9e426768ef6d60a5a0572e9b013cc6e0a62b78f686bebe5785ed8",
     "GPU_used": true,
     "normal_default_changed": false
+  },
+  "r570": {
+    "status": "FULL256K_BALANCED_HC_MODEL_METHOD_FROZEN_GPU_PENDING",
+    "record": "docs/development/validation/qwen-hc-moe-balanced-model256k-method-2026-10-29.json",
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/window-plan.json",
+    "plan_sha256": "2a230d57293e440c423a29b62ce55acc23ca8ab19387807a970b12c56b11230b",
+    "GPU_used": false,
+    "admitted": false
   }
 }

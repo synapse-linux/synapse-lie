@@ -15319,3 +15319,23 @@ KFDempty,modelstat/boot/registry match. Leases=[]under waiver,no port/waived-loc
 claim. Sampled CPU/GPU86.125/77C under CPU100C. No own job/waiter/reservation/
 futuregrant. Short PP-0.015589%,opposing paired signs;positive R567component
 retained,but no normal promotion. A later scope needs fresh exact plan/live gates.
+
+
+## R570 complete balanced HC model envelope — 2026-10-29
+
+Run lie-hc-moe-balanced-model256k-20261029-r570,plan2a230d57293e440c423a29b62ce55acc23ca8ab19387807a970b12c56b11230b.
+Same immutable R568binary/path/full HC image,private balanced OFF0/ON1,no new
+kernel. Two separate full256K/TG1profiles,two full-process warmups and four
+complete ABBA2K..256Kwalks:PP2048/chunk2048/TG128/C1 AR/noMTP/RAM0/liveOFF/SSD0,
+262273capacity. Require all128physical frontiers/full128IDvectors per walk,
+5888selected HC calls/profile,unchanged other kernel geometry/ordinaryAR,
+whole loaded-image storage and exact signed timing closure. 200rejecting method
+controls exercise all128frontiers/complete outputs;19fresh-state controls pass.
+
+R569strongdcf15f6d/release2b7f88dc and148hashes/exact CPUreplay/two external
+scans verify. Fresh read-only boot/registry/KFD/modelstat,FIEMAP/cacheinventory,
+profiler/library,RAM/disk/CPU pass beforefreeze;repeat beforestage. Bound1500s/
+case,12000swhole,CPU100C,stopfirstfailure. Keeper owns strong retirement/release,
+external two scans and exact frozen CPUreplay. Standing FD/peerwaiver:leases=[],
+no lock/port-verification claim. No remote build/install/tuning/payloadhash/
+conversion/foreigncleanup/MTPresumption/defaultchange/task-quality/futuregrant.

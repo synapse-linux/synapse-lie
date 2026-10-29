@@ -2330,7 +2330,9 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       [Model result](validation/qwen-hc-moe-balanced-model8k-2026-10-29.json).
     - [ ] Already-required complete2K..256Kcanonical model envelope and normal
       automatic delivery;reuse immutable R568,all physical frontiers and original
-      fallbacks. Short inconclusive evidence does not close the wider envelope.
+      fallbacks. Short inconclusive evidence does not close the wider envelope. R570
+      now freezes that complete scope after200full-method/19fresh-state controls,
+      exact R569closure and fresh read-only gates;GPU/model results pending.
   - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
     instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave

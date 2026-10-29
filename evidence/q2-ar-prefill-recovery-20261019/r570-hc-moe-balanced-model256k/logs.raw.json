@@ -1,0 +1,18 @@
+{
+  "freeze-tests-thermal/command.log": {
+    "sha256": "ac972f93c33a346c8bdbc5a9810335e5a2c01a6f14b9145419767da4c9f248a7",
+    "base64": "eyJwYXNzZWQiOiB0cnVlLCAiaW52YWxpZF9mcmVzaF9zdGF0ZXMiOiAxOSwgIkdQVV91c2VkIjogZmFsc2UsICJTU0hfdXNlZCI6IGZhbHNlfQo="
+  },
+  "freeze-thermal/command.log": {
+    "sha256": "f60f13b4686578fcf8afa03c60899771ba21eb1a2782077709f081c4295b15aa",
+    "base64": "eyJsYWJlbCI6ICJsaWUtaGMtbW9lLWJhbGFuY2VkLW1vZGVsMjU2ay0yMDI2MTAyOS1yNTcwIiwgInBsYW5fc2hhMjU2IjogIjJhMjMwZDU3MjkzZTQ0MGM0MjNhMjliNjJjZTU1YWNjMjNjYThhYjE5Mzg3ODA3YTk3MGIxMmM1NmIxMTIzMGIiLCAiR1BVX3N0YXJ0ZWQiOiBmYWxzZSwgInByZWRlY2Vzc29yX3JlbGVhc2VfdmVyaWZpZWQiOiB0cnVlLCAiY2FzZXMiOiBbInByb2ZpbGUtY29udHJvbC0yNjIxNDQiLCAicHJvZmlsZS1jYW5kaWRhdGUtMjYyMTQ0IiwgImNvbnRyb2wtd2FybXVwIiwgImNhbmRpZGF0ZS13YXJtdXAiLCAiY29udHJvbC1hIiwgImNhbmRpZGF0ZS1hIiwgImNhbmRpZGF0ZS1iIiwgImNvbnRyb2wtYiJdfQo="
+  },
+  "method-thermal/command.log": {
+    "sha256": "4b86b597c7e7d8b63994f4e69425bbeead6c5deec0f0935747aebaaab46a7d03",
+    "base64": "eyJwYXNzZWQiOiB0cnVlLCAiR1BVX3VzZWQiOiBmYWxzZSwgInN5bnRoZXRpYyI6IHRydWUsICJyZWZ1c2FscyI6IDIwMCwgInVuY2hhbmdlZF9vd25lcl9oZWxwZXJzIjogMjQsICJmdWxsOGNhc2Vfb3JhY2xlX2NoZWNrZWQiOiB0cnVlfQo="
+  },
+  "prepare-thermal/command.log": {
+    "sha256": "73812671e84bacde632af737fa11d689578ce5d7047567eb3167548d15599e0c",
+    "base64": "eyJwcmVwYXJlZCI6IHRydWUsICJHUFVfdXNlZCI6IGZhbHNlLCAiY2FzZXMiOiA4LCAic2FtZV9iaW5hcnkiOiB0cnVlLCAib3JpZ2luYWxfZnVuY3Rpb25fY291bnRzIjogeyJjb3JlIjogMTEsICJtYXRyaXgiOiAxMn0sICJub3JtYWxfZGVmYXVsdF9jaGFuZ2VkIjogZmFsc2V9Cg=="
+  }
+}
