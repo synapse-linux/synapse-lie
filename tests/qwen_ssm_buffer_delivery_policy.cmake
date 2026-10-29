@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+include("${LIE_ROOT}/cmake/qwen-ssm-delivery.cmake")
+# Explicit qualified/unqualified build contracts, independent of GPU legality.
+set(cases
+  "ON|gfx1151|OFF|OFF|ON"
+  "OFF|gfx1151|OFF|OFF|OFF"
+  "ON|gfx1150|OFF|OFF|OFF"
+  "ON|gfx1100|OFF|OFF|OFF"
+  "ON|gfx942|OFF|OFF|OFF"
+  "ON|gfx1151,gfx1100|OFF|OFF|OFF"
+  "ON|gfx1151|ON|OFF|OFF"
+  "ON|gfx1151|OFF|ON|OFF"
+  "ON|gfx1151|ON|ON|OFF"
+  "OFF|gfx1151|ON|OFF|OFF"
+  "ON|gfx1100|ON|OFF|OFF")
+foreach(row IN LISTS cases)
+  string(REPLACE "|" ";" fields "${row}")
+  list(GET fields 0 optimized)
+  list(GET fields 1 arch)
+  list(GET fields 2 diagnostic)
+  list(GET fields 3 attention)
+  list(GET fields 4 expected)
+  lie_qwen_ssm_buffer_default(actual "${optimized}" "${arch}" "${diagnostic}" "${attention}")
+  if(NOT actual STREQUAL expected)
+    message(FATAL_ERROR "Unqualified SSM buffer default for ${row}: ${actual}")
+  endif()
+endforeach()

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R580 full256K model comparison: small PP positive accepted for normal-prefill delivery; product gate pending",
+  "latest_completed_block": "R584automatic normal SSMprefill source/products built;33CPUtests and exact accepted GPU body/35images verified;actual normal caller gate remains",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
@@ -60,7 +60,8 @@
     "label": "R580 original-Q8 SSM buffer",
     "component": "R578-0.689177%latency",
     "model_PP_delta_percent": 0.13227235495631984,
-    "normal_delivery_pending": true
+    "normal_delivery_pending": true,
+    "normal_preparation_receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json"
   },
   "prefill_boundary_diagnosis": {
     "source": "r73-prefill-stall-diagnostic/REPORT.md",
@@ -3207,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare automatic normal shared SSM prefill delivery with exact R580accepted device body/other modules/C17 fallback proof and focused actual normal-caller qualification;then admit the R583IQ2raw/full mixed numerical scope. No unchanged full-model curve retry or MTP resumption.",
+  "next_action": "Freeze one focused normal-delivery scope against R580release,verify actual automatic selection/loaded normal image/native outputs and canonical PP2048/TG128 through8K. Reuse R580complete256Kevidence;no unchanged full-curve retry. Keep R509selected until this normal product gate closes.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3667,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R580 full256Kcomparison/independent raw timing/replay/closure complete;small PP positive retained for automatic normal delivery. R509still selected;R583IQ2GPU numerics pending.",
+  "current_work": "R580small PP positive retained;R584normal bench/server/captured built and local gates complete. R509remains selected pending focused actual normal qualification;R583IQ2GPU gate stays pending.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6356,7 +6357,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R580 model PP+0.132272%,both pairs positive; all148hashes/replay/external scans pass",
+  "last_completed_block": "R584normal product preparation",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -11578,7 +11579,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-29T18:52:06.629605+00:00",
+  "updated_at": "2026-10-29T19:09:21.748419+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17888,5 +17889,12 @@
     "sha256": "3205a416706e9bd529b019a231a20de12655e0a17db41ecffe8d99fb2d1c7972",
     "GPU_used": false,
     "model_selected": false
+  },
+  "r584": {
+    "status": "NORMAL_SOURCE_PRODUCTS_PREPARED_ACTUAL_NORMAL_GPU_GATE_PENDING",
+    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json",
+    "sha256": "82d4d7026edc44f909154ca5fbbbc464dc57541698aadce08c36165a12d1e3b1",
+    "GPU_used": false,
+    "selected_normal_artifact_changed": false
   }
 }

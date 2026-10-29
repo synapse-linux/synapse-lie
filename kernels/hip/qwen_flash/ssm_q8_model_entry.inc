@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Shared model enqueue; numerical policy remains in the C17 owner.
-#if defined(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC) && LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC
+#if (defined(LIE_QWEN_SSM_Q8_BUFFER_ENABLED) && LIE_QWEN_SSM_Q8_BUFFER_ENABLED) || \
+    (defined(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC) && LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC)
 static bool LieSsmQ8BufferEnqueue(const void *w,const void *input,
     const float *conv_w,const float *history,float *qkv,float *convolved,
     uint32_t n,uint32_t m,uint32_t k,uint32_t channels,void *stream,
@@ -26,11 +27,16 @@ extern "C" bool lie_hip_qwen_f16_ssm_variant(bool tile128,const void* w,const vo
   lie_qwen_f16_projection_plan p{};
   if(!w||!input||!conv_w||!history||!qkv||!convolved||channels!=10240||taps!=4||
     !lie_qwen_f16_ssm_variant_plan_make(tile128,n,m,k,&p))return false;
+#if (defined(LIE_QWEN_SSM_Q8_BUFFER_ENABLED) && LIE_QWEN_SSM_Q8_BUFFER_ENABLED) || \
+    (defined(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC) && LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC)
 #if defined(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC) && LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC
-  // Private comparison only; resolved once before capture, shared by bench
-  // and server. Unset/invalid keeps native; normal builds have no override.
+  // Private comparison stays OFF when unset/invalid. Normal products have no
+  // environment override; target eligibility and shape policy are independent.
   static const bool buffer32=lie_kernel_variant_enabled(
       false,std::getenv("LIE_DIAG_SSM_Q8_BUFFER"));
+#else
+  constexpr bool buffer32=true;
+#endif
   if(lie_qwen_f16_ssm_buffer_select(&p,n,w,buffer32) &&
       lie_ssm_q8_io_aligned(input,conv_w,history,qkv,convolved))
     return LieSsmQ8BufferEnqueue(w,input,conv_w,history,qkv,convolved,

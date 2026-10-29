@@ -56,6 +56,8 @@ int main() {
   void *stream=ptr(0x70000000);
 #if defined(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC) && LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC
   const bool enabled=lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_SSM_Q8_BUFFER"));
+#elif defined(LIE_QWEN_SSM_Q8_BUFFER_ENABLED) && LIE_QWEN_SSM_Q8_BUFFER_ENABLED
+  const bool enabled=true;
 #else
   const bool enabled=false;
 #endif

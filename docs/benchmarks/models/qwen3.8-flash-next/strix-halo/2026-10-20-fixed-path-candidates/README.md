@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Normal SSM buffer preparation R584](SSM-Q8-BUFFER-NORMAL-PREPARATION-R584.md)
+builds automatic prefill selection without an environment override.33CPU/
+sanitizer tests,actual CMake owner binding,and exact accepted numerical bodies/
+35other GPUimages pass;bench/server/captured share one fatbin. Actual normal
+GPUcaller qualification remains before selected-artifact replacement. No new
+throughput claim or repeated unchanged256Kcurve;R509andMTPpause remain.
+
 [SSM buffer full256K R580](SSM-Q8-BUFFER-MODEL256K-R580.md) completes the
 saved-R509 versus R579model comparison:PP+0.132272%,both whole-curve pairs
 positive;85cells improve in both,6lose and37mixed. All768warm/measured samples,
@@ -12,7 +19,7 @@ families slow and do not explain throughput. Normal R509/MTPpause remain.
 the exact R582private objects without numerical recompilation. Nine CPU CTests,
 six complete image/function/metadata roles,four unchanged prior preprocessing
 modes and full raw-array reader fixtures pass. Actual GPU bytes/numerics/graphs/
-loaded images/operator timing remain. R580model256K remains active;normal R509
+loaded images/operator timing remain. R580model256K result is recorded above;normal R509
 and MTPpause are unchanged. Compiler and CPU fixtures are not speed evidence.
 
 [Complete indexer eight-query R516](INDEXER-QUERY-REUSE8-R516.md) passes full

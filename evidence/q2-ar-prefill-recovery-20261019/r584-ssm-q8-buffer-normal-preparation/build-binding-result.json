@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "production_binding_block_executed": true,
+  "generated_owner_commands_inspected": true,
+  "HIP_compilation_executed": false,
+  "canonical_full_product_configure": false,
+  "cases": [
+    {
+      "case": "normal",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1"
+      ],
+      "unrelated_source_has_no_definition": true,
+      "HIP_compilation_executed": false
+    },
+    {
+      "case": "unoptimized",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=0"
+      ],
+      "unrelated_source_has_no_definition": true,
+      "HIP_compilation_executed": false
+    },
+    {
+      "case": "other-device",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=0"
+      ],
+      "unrelated_source_has_no_definition": true,
+      "HIP_compilation_executed": false
+    },
+    {
+      "case": "private",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=0",
+        "-DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=1"
+      ],
+      "unrelated_source_has_no_definition": true,
+      "HIP_compilation_executed": false
+    },
+    {
+      "case": "attention-private",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=0"
+      ],
+      "unrelated_source_has_no_definition": true,
+      "HIP_compilation_executed": false
+    },
+    {
+      "case": "invalid-private",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    }
+  ],
+  "root_CMake_source_sha256": "bf9f00b325293eaf14d0858afa54e011f526b4b15cb53455c4e974ab8ff37f5c",
+  "source_sha256": "992fe63113f95b764edbde58ceff5e08de4df90f19b2097de305fef4688bb1fe",
+  "future_grant": false
+}

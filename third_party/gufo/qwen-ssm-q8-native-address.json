@@ -23,5 +23,13 @@
     "normal_default_changed": false,
     "C17_owner": "src/models/qwen_f16_projection.c",
     "HIP_entry": "kernels/hip/qwen_flash/ssm_q8_model_entry.inc"
+  },
+  "normal_delivery_preparation": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json",
+    "sha256": "82d4d7026edc44f909154ca5fbbbc464dc57541698aadce08c36165a12d1e3b1",
+    "source_automatic_prefill_enabled": true,
+    "selected_normal_artifact_changed": false,
+    "actual_normal_GPU_caller_pending": true,
+    "algorithm_and_original_formats_unchanged": true
   }
 }

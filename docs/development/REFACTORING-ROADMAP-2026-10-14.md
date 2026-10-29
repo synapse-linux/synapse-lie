@@ -529,12 +529,24 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 closure/selection proofs are not throughput or a resource
                 explanation. No normal default change yet.
                 [Full curve and decision](validation/qwen-ssm-q8-buffer-model256k-2026-10-29.json).
+              - [x] R584automatic normal preparation:owning optimized gfx1151
+                CMake binding and C17exact-shape fallback;no normal environment
+                override.33normal/sanitizer CTests and11eligibility contracts
+                pass. Six configurations execute the actual production CMake
+                block and inspect generated owner flags;not a full product
+                configure. All24native/accepted buffer GPUfunctions/fullmetadata,
+                diagnostic/native-fallback public host functions and35other
+                complete GPUmodules remain exact. Normal bench/server/captured
+                share fatbin/C17archives. Only the shared host variant changes;
+                wrapper remains exact. Initial audit1retained,three accepted
+                compilations reused. Selected R509unchanged;GPUgate pending.
+                [Normal preparation](validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json).
           - [ ] Deliver the R580accepted buffer32 through automatic normal
             shared C17 bench/server/captured prefill selection,retaining
             native AR/shape/alignment fallbacks. R579/R580close private
             integration and complete model measurement;normal product
-            build/body/ABI/fallback proof and focused actual normal-caller
-            qualification remain. Reuse the full256Kevidence;no unchanged
+            build/body/ABI/fallback proof closes in R584;focused actual
+            normal-caller qualification remains. Reuse the full256Kevidence;no unchanged
             complete ABBA retry or fitted context gate is required.
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;

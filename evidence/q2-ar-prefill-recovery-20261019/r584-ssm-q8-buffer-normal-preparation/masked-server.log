@@ -1,0 +1,26 @@
+Usage: synapse-lie-server [--host IPv4] [--port N] [--management-host IPv4] [--management-port N]
+  [--model FIRST-SHARD.gguf] [--mtp] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context 128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk 1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] [--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] [--debug-request-dir PRIVATE-DIRECTORY] [--loop-detection off|report|stop] [--loop-max-period 256] [--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] [--response-store-records 128] [--response-store-ttl-seconds 3600] [--kv-live-session-cache on|off] [--kv-cache-ram-mb auto|N] [--kv-cache-policy ds4|legacy]
+  [--kv-cache-min-tokens 512] [--kv-cache-cold-max-tokens 30000] [--kv-cache-continued-interval-tokens 10000]
+  [--kv-cache-boundary-trim-tokens 32] [--kv-cache-boundary-align-tokens 2048] [--kv-cache-text-prefix on|off] [--kv-cache-capture-finish on|off]
+  [--kv-disk-dir ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb N]
+  [--dir-steering-file LAYER-MAJOR.f32 --dir-steering-ffn -100..100 --dir-steering-attn -100..100]
+Steering uses fixed initial model-wide scales (defaults FFN 1, attention 0), a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. Live scale changes and numerical GPU qualification remain pending.
+Without --model: management only. Embedded Gufo requires an opt-in HIP build.
+AR, explicit MTP and vision (also combined) with per-sequence sampling and configurable reasoning. OpenAI function tools (execution by client). Credit-driven native decode batching. Idle live-KV retention is on by default and bounded by max-active; --kv-live-session-cache off disables it. Serialized RAM snapshots default to zero; KV disk persistence is opt-in. MTP requires an explicit predictor; KV reuse requires complete admitted predictor state. Prefix restore uses fresh request sampling; no exact-session resume.
+Cache budget MB units are binary MiB (1048576 bytes). Legacy --prefix-* and --cache-* aliases remain accepted.
+Model execution on shared hardware requires the coordination lease.
+--build-info reports the compiled provider without opening a model.
+--request-timeout-ms bounds HTTP receipt and then complete-request execution separately (default 600000). Receipt time does not consume the execution budget. Receipt expiry returns HTTP 408; timeout logs contain phase, elapsed/idle time and byte counts, not request content.
+--debug-timings prints human-readable prefill/decode rates to stdout from the same core snapshot and rate function as the management API. Chunk and lifetime mean use completed executor time, excluding waits.
+--diagnostics enables optional shared-core pipeline counters in API/Prometheus. --debug-pipeline also prints readable summaries, including prefill input sizes, executor gaps, output-credit waits and cache work. Both are off by default; compare enabled/disabled runs to measure observation cost. Gaps and blocking can overlap.
+Token-loop detection defaults to report: exact consecutive output IDs, periods 1..256 (maximum 512), at least 4 copies and 128 tokens. --debug-loops or --debug-pipeline prints the shared core observations. Explicit stop cancels the affected job after a completed decode burst; it never fabricates an answer or EOS. Repetitions can be legitimate.
+  --repeat-penalty N          Repetition penalty (default 1, disabled)
+  --repeat-last-n N           Repetition window (default 64; 0 disables)
+  --frequency-penalty N       Generated-token frequency penalty (default 0)
+  --presence-penalty N        Generated-token presence penalty (default 0)
+  --dry-multiplier N          DRY strength (default 0, disabled)
+  --dry-base N                DRY exponential base (default 1.75, minimum 1)
+  --dry-allowed-length N      Unpenalized sequence length (default 2)
+  --dry-penalty-last-n N      DRY window (default 64; 0 disables)
+  --dry-sequence-breaker STR  Repeatable; first replaces defaults, none clears
+  Windows: 0..1048576; frequency/presence: -2..2. Default breakers: newline, colon, quote, asterisk.

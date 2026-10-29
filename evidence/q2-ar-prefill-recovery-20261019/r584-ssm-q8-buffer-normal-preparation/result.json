@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "receipt": "docs/development/validation/qwen-ssm-q8-buffer-normal-preparation-2026-10-29.json",
+  "sha256": "82d4d7026edc44f909154ca5fbbbc464dc57541698aadce08c36165a12d1e3b1"
+}

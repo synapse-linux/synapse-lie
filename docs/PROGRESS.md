@@ -34826,3 +34826,32 @@ Next:exact accepted-body automatic normal delivery/focused caller qualification,
 then R583IQ2raw/full mixed numerical gate. No repeated unchanged full256Kcurve,
 precision change,task-quality claim or MTP resumption.
 [All128contexts and768samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-MODEL256K-R580.md).
+
+## 2026-10-29 — R584 automatic normal SSM prefill products prepared
+
+The retained R580benefit now has automatic normal source/build selection for
+qualified optimized gfx1151. The existing C17row/shape/alignment gate remains
+authoritative;native AR,tail,alternate geometry and unsupported builds fall
+back. Normal products ignore the private environment override;the original
+private comparison remains available separately. No weight,arithmetic,history,
+convolution/state change or new user-facing option.
+
+All33normal/ASan/UBSan/LSan enqueue/policy/lifetime cases and11explicit build
+contracts pass. Six isolated configurations execute the exact production CMake
+binding block:five generated owner-source command checks and one expected
+refusal. This is source binding,not a canonical full configure/GPU compile.
+All24native plus accepted-buffer device functions/fullmetadata remain exact;
+native-fallback/diagnostic public host entries stay exact. Only the shared
+normal host variant changes;normal wrapper remains identical. The initial
+audit1expected both to differ;exact source/log/failure remain and allthree
+accepted compilations are reused for the corrected audit.
+
+Normal bench/server/captured products link one shared C17owner and fatbin;
+other35complete GPUmodules/core/matrixarchives/member order stay exact.
+Normal object has no private override string. Nice10/GPUmasked,CPUpeak89.625C
+under98C;roundtrip-verified product/object archive retained. No new model/GPU
+run or PP/TG claim. Selected R509remains until focused normal-caller selection,
+loaded image,output/frontier and canonical8Kdelivery qualification closes.
+Reuse R580full256Kevidence;do not rerun that unchanged whole curve. IQ2R583GPU
+qualification and broader priorities remain,MTPpaused,no futuregrant.
+[Normal product preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-NORMAL-PREPARATION-R584.md).
