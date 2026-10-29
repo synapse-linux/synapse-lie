@@ -746,6 +746,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       no context cell wins both pairs. Down trace-6.034% retained;other
       kernels+7.647340s,no established cause. Normal delivery is not promoted.
       [Complete result](validation/qwen-q2-panel-model256k-result-2026-10-29.json).
+    - [x] R556 matched residency control host/client boundary:strict C17
+      load-once state,identical48pack/budget/loan in both resident arms,
+      original native versus panel consumer. Actual-body normal/sanitizer
+      tests and3coherent clients/207dependencies/15static edges pass;all37
+      saved GPUimages exact. No new GPU or performance claim.
+      [Control preparation](validation/qwen-q2-panel-residency-control-2026-10-29.json).
     - [ ] Matched prepared-native residency control:hold the same mirror
       owner/preparation/bytes in native and panel arms to separate footprint
       cost from consumer selection,then resolve model admission. No fitted

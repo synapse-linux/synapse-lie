@@ -3,6 +3,14 @@
 #include "lie/gguf.h"
 #include "lie/memory_live.h"
 #include <stdio.h>
+#include <string.h>
+lie_qwen_q2_panel_model_mode lie_qwen_q2_panel_model_mode_parse(const char *setting) {
+    if(setting && strcmp(setting,"1")==0)
+        return LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL;
+    if(setting && strcmp(setting,"prepared-native")==0)
+        return LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_NATIVE;
+    return LIE_QWEN_Q2_PANEL_MODEL_DISABLED;
+}
 static lie_status fail(lie_error *e,lie_status rc,const char *message) {
     if(e)snprintf(e->message,sizeof e->message,"%s",message);
     return rc;

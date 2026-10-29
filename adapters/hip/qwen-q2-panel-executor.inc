@@ -21,7 +21,8 @@ bool Executor::LieQ2PanelDown(const DeviceLayer& l,bool compact,
     const __half* scaled,const float* inverse,std::uint32_t rows,
     bool ordinary_prefill,std::string* error) const {
   const auto& c=config();
-  if(compact&&lie_q2_panel_borrow_.ticket&&ordinary_prefill&&rows==2048) {
+  if(compact&&lie_q2_panel_borrow_.ticket&&model_->LieQ2PanelConsume()&&
+     ordinary_prefill&&rows==2048) {
     const auto& layers=model_->layers();
     const auto layer=std::find_if(layers.begin(),layers.end(),
         [&](const auto& item){return &item==&l;});

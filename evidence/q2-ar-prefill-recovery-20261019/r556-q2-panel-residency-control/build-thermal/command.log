@@ -1,0 +1,24 @@
+compile-device_model.cpp 0
+compile-executor.cpp 0
+compile-batch.cpp 0
+compile-engine.cpp 0
+compile-gufo.cpp 0
+compile-C17-gpu_resources 0
+compile-C17-qwen_q2_panel_owner 0
+compile-C17-qwen_q2_panel_model 0
+copy-qualified-numerical 0
+copy-model_archive 0
+replace-model_archive 0
+copy-core_archive 0
+replace-core_archive 0
+copy-matrix_archive 0
+replace-matrix_archive 0
+copy-adapter_archive 0
+replace-adapter_archive 0
+link-bench 0
+masked-bench 0
+link-server 0
+masked-server 0
+link-captured 0
+masked-captured 0
+R556 shared private residency-control clients built;all36 old images and one reused qualified image exact;no GPU/model run

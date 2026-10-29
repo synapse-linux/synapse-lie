@@ -9,8 +9,15 @@ successful execution-resource retirement;the original Model live-session guard
 and close order retire session graphs first. Source validation distinguishes
 physical K768 and logical FF640. Memory admission reserves full requested-context
 session state and deferred scratch before considering additional mirror bytes.
-This is compiled/host-qualified integration;actual GPU model/fault/fit acceptance
-is still pending. No snapshot or automatic-prefix-cache representation changes.
+R555 qualifies original-model launch/fit/successful retirement through256K.
+Exact device high-water and real-device fault acceptance remain separate.
+No snapshot or automatic-prefix-cache representation changes.
+
+R556 adds a private C17 prepared-native control. It holds the same48sealed
+mirrors and loan while deliberately using native consumers;the choice is fixed
+at model finish,including after environment changes. This is not a production
+cache or normal optimization policy. The real three-state GPU comparison is
+pending;CPU/host fixtures alone do not establish that equivalence on device.
 
 The private C17 Q2 panel owner is model weight state,not a KV/RAM/SSD prefix
 cache. It changes no session snapshot bytes or cache identity. The source root
@@ -24,7 +31,8 @@ retire and every captured graph is destroyed. Dropping after enqueue alone is
 invalid. Close drains the mirror queue and releases its resources before unpinning
 the source root;the parent must close afterward. Faults retain the exact owner
 and allocations for close-only retry. R552 host fixtures cover this contract;
-real model lifecycle and real-device failure qualification are still pending.
+R555 covers successful original-model lifecycle;real-device failure/retry
+qualification remains pending.
 
 ## Adjacent HC normalized-view scratch
 

@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Private original-Q2 panel comparison. Shared C17 fit/owner with load-once model preparation after executor allocation; executor-lifetime loan and exact native forward fallback. Reuse R551 saved numerical object; no normal/default activation.",
+  "purpose": "Private original-Q2 panel comparison with matched prepared-native residency control. Shared C17 strict load-once choice,fit/owner,executor-lifetime loan and exact native fallback. Reuse R551 saved numerical object;no normal/default activation.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
@@ -11,12 +11,12 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
       "old": "  const Config& config() const noexcept { return config_; }",
-      "new": "#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  bool LiePrepareQ2Panels(std::uint64_t session_bytes,std::uint32_t sessions,\n      std::uint64_t deferred_scratch,bool vision,std::string* error);\n  bool LieCloseQ2Panels(std::string* error);\n  lie_qwen_q2_panel_owner* LieQ2PanelOwner() const noexcept { return lie_q2_panels_; }\n#endif\n  const Config& config() const noexcept { return config_; }"
+      "new": "#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  bool LiePrepareQ2Panels(std::uint64_t session_bytes,std::uint32_t sessions,\n      std::uint64_t deferred_scratch,bool vision,std::string* error);\n  bool LieCloseQ2Panels(std::string* error);\n  lie_qwen_q2_panel_owner* LieQ2PanelOwner() const noexcept { return lie_q2_panels_; }\n  bool LieQ2PanelConsume() const noexcept {\n    return lie_q2_panels_ && lie_q2_panel_mode_==LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL;\n  }\n#endif\n  const Config& config() const noexcept { return config_; }"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
       "old": "  std::size_t max_q8_cols_{32};",
-      "new": "  std::size_t max_q8_cols_{32};\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  lie_qwen_q2_panel_owner* lie_q2_panels_{nullptr};\n  lie_gpu_resources* lie_q2_panel_pending_{nullptr};\n  bool lie_q2_panel_attempted_{false};\n  std::size_t lie_q2_panel_accounted_{0};\n#endif"
+      "new": "  std::size_t max_q8_cols_{32};\n#if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC\n  lie_qwen_q2_panel_owner* lie_q2_panels_{nullptr};\n  lie_gpu_resources* lie_q2_panel_pending_{nullptr};\n  bool lie_q2_panel_attempted_{false};\n  lie_qwen_q2_panel_model_mode lie_q2_panel_mode_{LIE_QWEN_Q2_PANEL_MODEL_DISABLED};\n  std::size_t lie_q2_panel_accounted_{0};\n#endif"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",

@@ -5,6 +5,8 @@ R555 qualifies the private Q2 panel model lifecycle and full256K comparison.
 The observed aggregate prefill change is-1.669%,so the normal build stays
 unchanged;the component benefit is retained for matched-memory investigation.
 [Complete measured curve](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-MODEL256K-R555.md).
+The matched-residency diagnostic is now host-qualified across bench/server;
+its new GPU comparison remains pending.
 
 The [R553 private model binding](docs/development/validation/qwen-q2-panel-model-preparation-2026-10-29.json)
 connects the bounded C17 Q2 panel owner to shared load/forward/retirement.

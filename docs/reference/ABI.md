@@ -1,5 +1,17 @@
 # Experimental transitional execution ABI 6
 
+## Private matched Q2 residency control — R556
+
+The additive C17 model-mode parser accepts disabled,prepared-native and panel
+qualification states,with strict unknown inputs disabled. Model finish reads
+the private environment choice once. Both resident states use the same typed
+source validation,48packs,byte budget,immutable owner and executor loan. Only
+the eligible consumer differs. Bench/server/captured rebuild all class users
+against this one binding;no public CLI/HTTP or external ABI version changes.
+The new prepared-native control is host-qualified;its real GPU comparison is
+pending. R555 actual panel launches/successful model retirement are qualified,
+but that observed whole-model performance does not admit a normal default.
+
 ## Private shared Q2 model binding — October29,2026
 
 `qwen_q2_panel_model.h` separates stored tensor K768 from logical consumer FF640.
@@ -13,7 +25,8 @@ C++ class users are rebuilt together. The executor acquires the view loan at
 finish and drops it only after successful resource close;the original Model
 live-session guard closes sessions/graphs before executor/model retirement.
 Normal builds do not select this private path. Public CLI/HTTP,session/KV and
-reactive ABIs are unchanged;actual GPU launch and normal admission remain open.
+reactive ABIs are unchanged. R555 verifies panel model launches/fit/successful
+retirement;normal performance admission and real-device fault gates remain open.
 
 ## Private Q2 panel lifetime contract — October29,2026
 
@@ -31,7 +44,8 @@ without reading their contents or establishing GPU accessibility/completion.
 The common C17 source is in both the product and transitional-provider source
 and fingerprint lists. Normal numerical selection and all public CLI/HTTP,
 session/KV/reactive ABIs remain unchanged. R552 qualifies host behavior only;
-actual model/root/caller binding and product performance remain open.
+R553/R555 extend actual model/root/caller qualification. Normal performance
+admission and real-device fault/retry qualification remain open.
 
 ## Private shared indexer model comparison — October 28, 2026
 

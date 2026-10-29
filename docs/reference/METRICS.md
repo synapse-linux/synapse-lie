@@ -1,5 +1,10 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+R556 adds the explicit `consumer` field (`native` or `panel`) to the private
+ready diagnostic. Prepared-native pays the same allocation/preparation/loan
+accounting but does not claim a panel consumer launch. The field is metadata,
+not a new public metric or throughput denominator;actual launch requires a trace.
+
 The R553 private model comparison emits one `LIE_Q2_PANEL_MODEL` JSON diagnostic
 at load:ready slots/pack calls,additional mirror bytes,preparation wall ns and
 validity,full future-session/deferred scratch reservation and observed memory
@@ -14,8 +19,9 @@ after a partial close. Ready publications are historical once closing begins;
 they are not accessible views or a live-memory counter. Preparation includes
 allocation/enqueue/drain,including failed attempts;it is not GPU kernel time or
 PP/TG. A failed/nonmonotonic host clock invalidates preparation timing explicitly.
-These fields are not yet exported as HTTP/Prometheus metrics or measured on the
-original model. Existing public metric names and timing boundaries are unchanged.
+These fields are not exported as HTTP/Prometheus metrics. R555 records actual
+model preparation/allocation and sampled memory;an exact device high-water
+claim is separate. Existing public metric names/timing boundaries are unchanged.
 
 Actuator metric registration and projections are owned by
 `src/http/telemetry.c`. Its reactor-owned state holds metric handles,

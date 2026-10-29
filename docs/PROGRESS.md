@@ -1,3 +1,19 @@
+## 2026-10-29 — R556 matched resident-native control is host-qualified
+
+Strict C17 process-load choice adds private `prepared-native`:same48packs,
+charged mirror/budget/immutable owner and executor loan as panel1,but original
+native consumer. Both choices remain fixed after environment changes. Actual
+.inc bodies pass normal/ASan/UBSan/LSan for both resident states,all48bindings,
+phase fallbacks,accepted failure handling,partial preparation and close retry.
+Five C++ class users and C17 bindings compile coherently;207dependencies and
+15static call edges verify. Bench/server/captured share exact37saved GPUimages;
+no shader/numerical rebuild. CPUpeak95.375C/98,nice10,GPUmasked.
+No original-model/GPU work or new performance result in this block;prepared-
+native actual launch/memory/canonical model comparison remains pending. Public
+CLI/HTTP/session/KV/reactive contracts and normal R509/R520 remain;MTPpaused.
+Next fresh bounded diagnostic separates footprint from consumer effect before
+any further full-curve decision. [Host/client receipt](development/validation/qwen-q2-panel-residency-control-2026-10-29.json).
+
 ## 2026-10-29 — R555 complete model scope passes; delivery not promoted
 
 Two diagnostic profiles,two complete warmups,four full256KABBA walks,frozen

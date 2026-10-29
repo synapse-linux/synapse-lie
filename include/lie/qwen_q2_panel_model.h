@@ -5,6 +5,15 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+/* Private qualification choice,read once when the shared model finishes.
+ * The resident-native control pays the same immutable preparation/loan cost
+ * as the panel arm while retaining the original numerical consumer. */
+typedef enum {
+    LIE_QWEN_Q2_PANEL_MODEL_DISABLED = 0,
+    LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_NATIVE = 1,
+    LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL = 2
+} lie_qwen_q2_panel_model_mode;
+lie_qwen_q2_panel_model_mode lie_qwen_q2_panel_model_mode_parse(const char *);
 /* Fresh observations AFTER ordinary weights/executor scratch are allocated.
  * Session bytes are the existing model's full requested-context estimate,not
  * current prefix size. Unknown host memory cannot admit additional mirrors. */

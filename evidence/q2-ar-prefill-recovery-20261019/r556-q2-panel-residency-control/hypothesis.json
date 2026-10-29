@@ -1,0 +1,22 @@
+{
+  "schema": "synapse-lie.q2-panel-residency-control-hypothesis.v1",
+  "axis": "Matched model mirror residency/preparation with native versus panel consumer",
+  "parent_result": "docs/development/validation/qwen-q2-panel-model256k-result-2026-10-29.json",
+  "parent_sha256": "ea7ab0181f9d66e2dedab4daf809f381ba54a1db5a00da46288495ea6f198d6b",
+  "parent_commit": "e3122ad80",
+  "observation": "R555 actual down consumer18.385703->17.276351s but other profile kernels+7.647340s;matched unprofiled PP-1.669% with opposite pair signs. Cause remains unproven.",
+  "change": "Add strict C17 private model mode prepared-native:exact same48pack/mirror/budget/loan/retirement as1,but original native down consumer. Mode read once at model finish;no public CLI,mid-forward environment read or numerical change.",
+  "unchanged": "Original model bytes,quantization,arithmetic,all numerical code objects/native fallbacks,core corpus-walk/R509 normal default and MTP pause.",
+  "qualification": "Actual-body CPU normal/ASan/UBSan/LSan with both resident modes,immutable choice,48source/pack identities,all native/panel call bindings and shared failed-pack/close behavior. Then fresh host-only private-client build and exact module/source audit before a separately frozen bounded GPU comparison.",
+  "states": [
+    "disabled",
+    "prepared-native",
+    "prepared-panel"
+  ],
+  "mirror_bytes": 15854469120,
+  "numerical_object_sha256": "675f226d0a5e1ef1218947ea635fc083f6e45d6df741fe2f3378006bc80ba836",
+  "GPU_used": false,
+  "GPU_window_admitted": false,
+  "leases": [],
+  "future_grant": false
+}
