@@ -15214,3 +15214,32 @@ requires its own frozen plan,fresh boot/registry/KFD/modelstat/resource gates,
 bounded owned retirement,strong/release,two external scans and independent CPU
 replay. Standing original-FD/peer waiver applies:leases=[],no lock-operation,
 waived-lock ownership or port-verification claim. No futuregrant.
+
+
+## R565 bounded row-coordinate scalar component — 2026-10-29
+
+Run lie-q2-panel-row-20261029-r565,plan845f062560ead80739134773082e2fdf710b79d20397abc494711acaec14daf2.
+One complete synthetic original-Q2/Q8 scalar fixture,native row-major versus
+row-coordinate panel consumer. Six normal/sanitizer CTests,five rejecting reader
+tests,three wrongbuild checks and exact source/objects/images bind locally.
+Required729full pairs/4560FP64/three changed graphs/99nodes/1374arguments and
+48bank chains with two warmup/twelve balanced measured pairs. Model inference,
+new PP/TG,precision/routing/reduction changes and normal defaults are excluded.
+R563 strong09eba0b1/release6dfe940d/30hash exact replay and two external scans
+verify;fresh boot/registry/KFD/modelstat/RAM/disk/CPU/numpy lookup passes before
+freeze and is repeated before stage. Bounds900s percommand/2400s whole/CPU100C,
+stop firstfailure. Standing original-FD/peer waivers:leases=[],no lock operation,
+waived ownership or port claim. Bounded own strong closure/release,two external
+scans and exact independent CPU replay are mandatory. No remote build/install/
+tuning/model payload hash/conversion/mutation/foreign cleanup/futuregrant.
+
+
+R565 FINE:fixture/preflight/frozenreview/driver/collection/exactCPUreplay0,
+30hashes;729fullpairs/4560FP64/3changedgraphs/3images pass. Native44.225359us
+versus row-coordinate45.766708us,+3.485216%latency,0/12favorable;private only,
+no normal/model/uploader change. Strong14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd;
+release7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9
+at2026-10-29T09:56:14.220780UTC. Two external ownedPID/start/group scans and
+KFDempty,boot/modelstat/registry links pass;CPU/GPUpeak75.25/50C. Leases=[]under
+waiver,no waived-lock or port claim. No own job/waiter/reservation/futuregrant.
+Any later scope needs fresh exact plan and live checks;no unchanged modelretry.

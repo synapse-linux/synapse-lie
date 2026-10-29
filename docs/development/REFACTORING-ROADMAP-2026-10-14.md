@@ -851,6 +851,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       GPUoutputs/graphs/timing remain unexecuted. No normal change or model
       memory saving;R509/R520/MTPpause preserved.
       [Receipt](validation/qwen-q2-panel-row-coordinate-preparation-2026-10-29.json).
+    - [x] R565 row-coordinate actual GPU gate:729full exact pairs/4560FP64/
+      3changed graphs/99nodes/1374arguments/3complete loaded images pass.
+      Thirty artifact hashes,independent exact CPUreplay and two external
+      retirement scans pass. Native44.225359 versus panel45.766708us,
+      +3.485216%latency,0/12favorable in bothorders. Retain private correct
+      addressing variant;no normal decode/uploader admission or unchanged
+      model retry. This resolves the address-axis instance,not broader P03.
+      [Receipt](validation/qwen-q2-panel-row-component-2026-10-29.json).
     - [ ] P03single-layout delivery:resolve native scalar transport timing and adapt other reached
       Q2consumers,qualify fullGPU numerics/graphs/failures/timings,then replace
       duplicate resident upload through bounded source/graph ownership and

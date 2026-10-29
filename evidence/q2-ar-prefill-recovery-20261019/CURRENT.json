@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R564 row-coordinate-only Q2panel preparation:6normal/sanitizer CTests/5rejecting reader tests/3wrongbuild refusals;exact original addresses/math,ISA527to515packets/VGPR79to83. Exact-object qualifier ready;GPU numerics/timing pending,normalR509/R520/MTPpause unchanged.",
+  "latest_completed_block": "R565 row-coordinate Q2panel full GPU gate:729exactpairs/4560FP64/3changedgraphs/3images/30hashes/exact CPUreplay/external closure pass. Native44.225359 versus panel45.766708us,+3.485216%,0/12favorable;private only,R509/R520/MTPpause preserved.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-q2-panel-native-20261029-r563",
-    "plan_sha256": "86e6e1e497367a2442d989f733758f7d8d3ea1cd67f53fbb541386745f900fb0",
-    "strong_sha256": "09eba0b1dcf2bc4ba6d621f388fae82e0fb87958deb340dbfadb9c7caa0b1fbc",
-    "release_sha256": "6dfe940d9d155cebda31cfc6474bab4a1d48b026e9850945377e1c3fdbfaa5cc",
+    "label": "lie-q2-panel-row-20261029-r565",
+    "plan_sha256": "845f062560ead80739134773082e2fdf710b79d20397abc494711acaec14daf2",
+    "strong_sha256": "14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd",
+    "release_sha256": "7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "SCALAR_PANEL_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
+    "status": "ROW_COORDINATE_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Existing P03:qualify R564 complete native/row-coordinate GPU outputs/graphs and matched48bank timing,then decide on single-layout compatibility;no model retry before component evidence.",
+  "next": "P03single-layout compatibility remains open after exact but slower row-coordinate instance. No unchanged model retry. Revisit current dominant P01/P02/P05/P07 priced stages and new memory-delivery hypotheses before another private variant;retain R559shortprefill positive and normalR509/R520.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,15 +46,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-panel-native-20261029-r563",
-    "plan_sha256": "86e6e1e497367a2442d989f733758f7d8d3ea1cd67f53fbb541386745f900fb0",
-    "strong_sha256": "09eba0b1dcf2bc4ba6d621f388fae82e0fb87958deb340dbfadb9c7caa0b1fbc",
-    "release_sha256": "6dfe940d9d155cebda31cfc6474bab4a1d48b026e9850945377e1c3fdbfaa5cc",
+    "label": "lie-q2-panel-row-20261029-r565",
+    "plan_sha256": "845f062560ead80739134773082e2fdf710b79d20397abc494711acaec14daf2",
+    "strong_sha256": "14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd",
+    "release_sha256": "7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "SCALAR_PANEL_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
+    "status": "ROW_COORDINATE_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION"
   },
   "retained_positive_followup": {
     "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
@@ -17707,5 +17707,13 @@
     "sha256": "a49df62777c6ed53464018e4c5ff2569be08bbf7227a955305a43928229e3e62",
     "GPU_used": false,
     "full_model_memory_saving_bytes": 0
+  },
+  "r565": {
+    "status": "ROW_COORDINATE_GPU_EXACT_BUT_SLOWER_NO_NORMAL_ADMISSION",
+    "record": "docs/development/validation/qwen-q2-panel-row-component-2026-10-29.json",
+    "sha256": "c560f8a7390109051b2927ace568609ffc23ed708625b6c475e7bd9a7749cccf",
+    "GPU_qualified": true,
+    "normal_default_changed": false,
+    "copied_weight_bytes_removed": 0
   }
 }

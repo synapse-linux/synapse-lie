@@ -2404,3 +2404,17 @@ compatibility work,not a claim that this roughly6% cold-decode component is the
 largest current cost. Current stage priorities and R559 short-prefill benefit
 remain;normalR509/R520/MTPpause unchanged.
 [Receipt](validation/qwen-q2-panel-row-coordinate-preparation-2026-10-29.json).
+
+
+### P03 row-coordinate component result — R565
+
+Full729GPU pairs/4560FP64/3changed graphs/99nodes/1374arguments/3images,
+30hashes,exact CPUreplay and external closure pass. Matched native44.225359us
+versus row-coordinate panel45.766708us,+3.485216%latency,0/12favorable pairs.
+The correct private address variant is retained;normal decode/uploader remain
+native. R563's old panel numbers are a separate window,not a matched third arm
+or causal attribution. Static instruction savings do not establish a complete
+consumer gain. No unchanged model retry;R559short-prefill positive and broader
+P03single-layout work remain. Revisit current dominant P01/P02/P05/P07 priced
+costs before further transport variants. R509/R520/MTPpause preserved.
+[Receipt](validation/qwen-q2-panel-row-component-2026-10-29.json).

@@ -34114,3 +34114,35 @@ and balanced48bank timing remain pending before any delivery decision.
 [Preparation receipt](development/validation/qwen-q2-panel-row-coordinate-preparation-2026-10-29.json).
 R509/R520 remain selected,MTP stays paused and actual model bytes removed remain0.
 R563 remains the latest actual strong/release;no new GPUadmission or futuregrant.
+
+
+## 2026-10-29 — R565 scalar row-coordinate GPU result retained privately
+
+One bounded component window tests the R564 address-only variant against the
+original native scalar consumer. Fixture/preflight/frozenreview/driver/collection
+and independent exact CPUreplay exit0;30hashes verify. All729complete output
+pairs,672timed pairs,4560encoded FP64witnesses,three changed graphs,99nodes/
+96edges/1374raw arguments and three complete loaded images pass. Source/panel
+full bytes,guards,physicalK768,inactive slots and four rejected entry calls pass.
+
+Native44.225359us versus row-coordinate panel45.766708us,+3.485216%latency;
+all12balanced measured pairs favor native. All14samples including warmups are
+retained. Static527to515packets with79to83VGPR is not an admitted speedup.
+The old R563panel timing is historical,not a third matched arm or proof of
+address-cost causation. Complete48bank timing charges the resident consumer;
+pack/upload/allocation remain outside it. No new model PP/TG is claimed.
+
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-ROW-COMPONENT-R565.md),
+[receipt](development/validation/qwen-q2-panel-row-component-2026-10-29.json).
+R559short-prefill positive is preserved;normalR509/R520,MTPpause and actual
+model bytes removed0remain. No unchanged full-model retry. Single-layout
+compatibility and original-source/graph/shared-plan lifetime stay open;prioritize
+current priced dominant families before another unmeasured transport axis.
+
+Strong14f07c8990510a5891c3c313b78955ff14c75c8676d95259e010f8d188f919cd;
+release7abf873fa84618e211249a9f5bb3d41f12f429ffc3709a76e591b908c26f0aa9
+at2026-10-29T09:56:14.220780UTC. Two external scans ownPID/start/groups absent,
+KFDempty,boot/modelstat/registry links pass. CPU/GPUpeak75.25/50C,CPUlimit100C.
+Leases=[]under waiver,no waived-lock or port claim. No own job/waiter/
+reservation/futuregrant. Raw854031217Barchive stays remotely hash-bound and
+fully CPUreplayed;29nonraw original artifacts are archived locally.
