@@ -15161,3 +15161,20 @@ and actual-launch/normal integration gates remain before normal admission.
 Any new window needs its exact frozen scope and fresh live gates. Standing FD/
 peer waivers:leases=[],owner-waived-five-fds,no lock-operation/ownership claim.
 R509/R520selected,MTPpaused,no futuregrant.
+
+## R559 bounded automatic short-policy full256K comparison — 2026-10-29
+
+Plan `85928c49ae1bf7b27635743655a4d7ad77b6d4fb6c0a04ea39705a06aac32129`,
+run `lie-q2-panel-short-model256k-20261029-r559`. Same exact R558saved client,
+controlOFF0 versus automatic candidate with selector absent. Two256K/TG1profiles,
+twowarmups,four canonical full2K..256KABBAwalks,C1 AR/noMTP,PP2048/chunk2048/
+TG128,RAM0/liveOFF/SSD0,capacity262273. Expected192panel consumers in first4
+chunks/5952native later,48one-time packs;unchanged ordinarydecode and allother
+geometry/outputs/source/image/load/memory gates.201CPUrefusals/19fresh-state
+refusals/390predecessor hashes verify. Fresh live freeze and pre-stage gates pass.
+Actual admission2026-10-29T05:55:20.616710+00:00,supervisor151422/start65448824,
+bothmaskedpreflights0. CPU100C/profile900s/walk1800s/whole14400s,stopfirstfailure;
+owned collection/review/retirement/strong/release/two external scans/exactCPUreplay.
+Standing FD/peer waivers:leases=[],owner-waived-five-fds,no lock operation or
+ownership claim. No remote build/install/tuning/conversion/model payload hash/
+mutation/foreign cleanup/normal default/MTPresumption/futuregrant.

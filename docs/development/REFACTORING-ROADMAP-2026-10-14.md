@@ -777,6 +777,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       No GPU/model or new performance claim;full-context/AR guards and normal
       registry/fingerprint/caller integration remain before product admission.
       [Host policy](validation/qwen-q2-panel-short-policy-2026-10-29.json).
+    - [x] R559full256Kmethod:201CPUprotocol/19fresh-state refusals,all128
+      frontier/fulloutput oracles and390predecessor hashes pass. SameR558
+      binary/path,explicitOFF versus automaticdefault with selector absent.
+      Two256K/TG1profiles,twowarmups/fourABBAwalks;actual192panel/5952native
+      candidate calls,full memory/lifetime and ordinaryAR guards required.
+      Fresh scope admitted;model result remains pending,no default admission.
+      [Method](validation/qwen-q2-panel-short-model256k-method-2026-10-29.json).
     - [ ] Resolve normal performance admission using the qualified short residency
       comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the

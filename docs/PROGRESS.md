@@ -1,3 +1,20 @@
+## 2026-10-29 — R559 bounded full-context short-policy comparison admitted
+
+Method CPU oracle covers all8cases/full128frontiers/complete output vectors;
+201protocol refusals and19fresh-state refusals pass. Original23ownership helpers,
+main/stage,canonical walk/complete-array helpers are unchanged. All390R557hashes
+and its exact replay/strong/release verified. Same exact R558captured executable
+and path;control explicitlyOFF versus candidate with no selector override,using
+its compiled automatic short default. Two separate256K/TG1profiles,two complete
+warmups,four full2K..256KABBAwalks,C1 AR/noMTP PP2048/chunk2048/TG128,capacity
+262273/YaRN2,RAM0/liveOFF/SSD0. Actual48packs/192panel calls through8K/5952native
+later calls required in candidate,6144native/0pack in control. Other normalized
+geometry/full loaded images/physical inputs/full128-IDvectors/AR guards and
+load/memory costs stay mandatory. Profile900s/walk1800s/whole14400s,CPU100C;
+stop firstfailure,bounded own groups,collection/hash/frozen review/strong/release/
+two external scans/exact CPUreplay. No new default/performance result yet.
+[Method and exact admission](development/validation/qwen-q2-panel-short-model256k-method-2026-10-29.json).
+
 ## 2026-10-29 — R558 shared automatic short-prefill candidate is host-qualified
 
 C17 now resolves the private build's load-once default/strict overrides and

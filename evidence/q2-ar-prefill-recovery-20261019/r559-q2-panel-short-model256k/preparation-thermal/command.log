@@ -1,0 +1,1 @@
+{"prepared": true, "GPU_used": false, "model_processes": 8, "measured_frontiers": 512, "warmup_frontiers": 256, "diagnostic_frontiers": 2, "automatic_default_without_override": true}
