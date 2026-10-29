@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected Q2_K routed WMMA numerical family",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "upstream_family": "qwen38_flash_next/kernels/rocm/q2_down_half_storage.inc: RoutedQ2HalfStorageKernel",
+  "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
+  "candidate": "tools/qualification/q2-tile32-probe.hip: lie_qualify_q2_tile32",
+  "adapter": "Qualification-only C17 descriptor stride32 over existing compact bounds/rows. Original decoder, rounding, ordered K16 products and F16 output retained. Private new module; selected native object reused.",
+  "scope": "gfx1151 wave32; Q2_K down M2560 Klogical640 Kphysical768 BM128 BN32 BK2; synthetic qualifier only",
+  "default_enabled": false,
+  "model_selector": false,
+  "numerical_GPU_qualified": false,
+  "performance_claim": false,
+  "source_host_ISA_qualification": "docs/development/validation/qwen-q2-tile32-preparation-2026-10-29.json",
+  "qualification_sha256": "b944286ce07e21d106d4e5c5c134d817813cdc9a381e3c45dcf81fb411e70e2a"
+}

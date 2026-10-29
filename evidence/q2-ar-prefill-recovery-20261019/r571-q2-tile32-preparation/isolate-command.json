@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-r571",
+    "--target",
+    "q2_tile32_candidate",
+    "--parallel",
+    "2"
+  ],
+  "actual_exit_code": 0
+}

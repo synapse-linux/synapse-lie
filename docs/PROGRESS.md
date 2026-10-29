@@ -1,3 +1,34 @@
+## 2026-10-29 — R571 current operator pricing and private Q2 BN32 preparation
+
+The closed R570 traces are rehashed and repriced by exact symbol at2/8/16/128/
+256K and whole256K:638rows,exact full count/duration closure. At first2K the
+individual SSM/Q2-down/IQ2-wide/HC-down costs are153.688/148.939/129.790/
+86.385ms. Source-level weight/input request budgets are explicit;neither
+measured DRAM traffic nor a bandwidth ceiling is inferred.
+
+A distinct private Q2 BN32 instantiates the same original matrix/decoder/
+epilogue body. C17 borrows compact bounds/rows and builds explicit32-stride
+descriptors;normal admission still rejects BN32. Two CTests pass normal and
+ASan/UBSan/LSan over2,197,344rows/two gather modes,with1966080live assignments,
+231264padding entries,empty/capacity/overflow/overlap and borrowed-entry guards.
+Source/header/weight formats and normal R509/R520 remain unchanged.
+
+The first module audit exits1 because adding the kernel moves lookup-table
+PC-relative immediates in the first rejected old IQ2 function. Its source,
+object,image and actual failure are retained. Only the new candidate is rebuilt
+as an isolated module;the selected object and all42native functions/full
+metadata are preserved. LDS18560to16512bytes,but compiler VGPR96to108;
+zero scratch/spills. Historical real48map descriptors grow28956to38769
+(+33.889%weight reconstruction),with68667live16-row steps unchanged. These
+costs qualify no acceleration or occupancy claim. Local GPU visibility masked,
+nice10/max2jobs,maximum sampled CPU90.5C under98C.
+
+No GPU command/model inference or numerical/performance/default admission.
+Next gate is the complete synthetic output/FP64/changed-graph/loaded-image
+qualifier and balanced combined timing,including descriptor preparation. MTP
+stays paused;broaderP01/P04 and2300PP/37AR remain open.
+[Preparation](development/validation/qwen-q2-tile32-preparation-2026-10-29.json).
+
 ## 2026-10-29 — R563 scalar-panel parity passes, native timing stays selected
 
 The exact R562fixture ran under plan86e6e1e4,admitted09:13:35.328328UTC,

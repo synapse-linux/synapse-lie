@@ -384,8 +384,24 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       +5.825..+7.524%latency;all24measured pairs and all order strata lose.
       Keep native48policy; helper unselected, no model test or unchanged retry.
       Existing native16other-shape selection remains; no extra quantization.
-      This closes this instance, not P01; BN32 remains deferred.
+      This closes this instance, not P01; BN32 remains unqualified (R571below).
       [All samples/result](validation/qwen-q2-native-tail16-component-2026-10-25.json).
+    - [x] R571distinct BN32 source/host/ISA preparation:both closed R570traces
+      rehashed,638exact-symbol/context rows and complete timing/count closure.
+      First2K SSM/Q2down/IQ2wide/HCdown153.688/148.939/129.790/86.385ms;
+      explicit source byte budgets,no measured DRAM or ceiling claim. Reuse
+      the canonical Q2decoder/K16/epilogue;C17borrows compact bounds/rows and
+      creates32-stride descriptors. Two normal/sanitizer CTests pass2197344
+      rows/two gather modes and refusal guards. Isolated module retains all42
+      selected native functions/fullmetadata. Initial complete-module audit1
+      on relocated lookup-table immediates preserved;only new candidate rebuilt.
+      LDS18560to16512,butVGPR96to108,zero spills. Historical descriptor count
+      +33.889%,same68667live16steps;not a WMMA-work/occupancy/speed saving.
+      [Preparation](validation/qwen-q2-tile32-preparation-2026-10-29.json).
+      - [ ] Qualify the complete native48/private32 operator,full encoded
+        arrays/FP64/changed graphs/actual module and balanced timing including
+        descriptor preparation. No GPU scope or normal/model selection yet.
+        Model delivery remains conditional on a useful qualified component.
     [Source-bound intake](validation/qwen-q2-down-envelope-intake-2026-10-25.json).
   R155/R156 close one distinct SSM operand-lifetime experiment: defer only
   activation loads to current LDS commit while retaining weight lookahead.

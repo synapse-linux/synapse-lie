@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_CTests": 2,
+  "ASan_UBSan_LSan": true,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "launch_verified": false,
+  "normal_default_changed": false,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/routed.hpp": "bea51b4f9c2b70c0288886b9b1cef5be6b306d6c702149fbd96cf27e890f1e54",
+    "kernels/hip/qwen_flash/routed.hip": "85b2a2ffe2248fc8b8942804fd81fe3cb19fc4726cd1f4d16ff815bbd85aebf4",
+    "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+    "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f",
+    "tools/qualification/q2-tile32-map.h": "8f0d15210f79b826dc7a1c6bbc7f26e22c17422957e18c93213f66cca0834512",
+    "tools/qualification/q2-tile32-probe.h": "2c69604b4d88a2539a2a57d3a32831296c27b84750201f3506817f7f2d4bb975",
+    "tools/qualification/q2-tile32-probe.hip": "5079ce390c2d48c07ecf024614013b9646eaa2462ed887e2cd95ff995dfb6ba3",
+    "tools/qualification/test-q2-tile32.c": "00d9a6bc23800480b48c1c9f08ee140033eaaee38ffbf57d6333a1e5b90da4bf",
+    "tools/qualification/q2_tile32/CMakeLists.txt": "c319e4f8471cef1132c14ebc16917ee029e8b1abe524ba97dff735b89368126e",
+    "tools/qualification/q2-tile32-prepare.py": "fc01bccfc972e3b8351995619e88d778ff38a54aa3d3451ca10ffdc868dbe7e0"
+  },
+  "objects": {
+    "original": {
+      "path": "build/q2-tile32-r571/CMakeFiles/q2_tile32_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hip.o",
+      "sha256": "3b9e851e952ec3a91cf7fcf3fc314aa2b3db3f75a43f73a3a569a1773ee5ff1d"
+    },
+    "candidate": {
+      "path": "build/q2-tile32-r571/CMakeFiles/q2_tile32_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-probe.hip.o",
+      "sha256": "3273bb990772265ad44a32ee587e8bc6d0e91705ace936095aa353e4843f2a96"
+    }
+  },
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/q2_tile32",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-r571",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DLIE_Q2_TILE32_BUILD_NUMERICAL=ON",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DLIE_Q2_DATA_DIR=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-compact-real-counts-r526"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-r571",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-r571",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "rebuild-only-isolated-candidate",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-tile32-r571",
+        "--target",
+        "q2_tile32_candidate",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "future_grant": false,
+  "first_audit_failure_retained": true,
+  "first_audit_exit_code": 1,
+  "CPU_sources_and_accepted_tests_unchanged": true,
+  "first_build_receipt_sha256": "4e3fbcae6ffecf4f1d77c23c7a2934958c083bf46e2e1ce32631cce9c4309d76",
+  "correction": "Compile only BN32 in a separate module; reuse selected native object unchanged. First complete-module audit rejected shifted lookup-table PC-relative immediates. No GPU execution occurred."
+}

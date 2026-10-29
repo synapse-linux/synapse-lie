@@ -1,0 +1,107 @@
+{
+  "schema": "synapse-lie.q2-tile32-preparation.v1",
+  "passed": true,
+  "state": "PRIVATE_SOURCE_HOST_ISA_READY_COMPLETE_GPU_OPERATOR_GATE_PENDING",
+  "GPU_used": false,
+  "original_model_inference": false,
+  "numerical_GPU_qualified": false,
+  "model_performance_measured": false,
+  "actual_launch_verified": false,
+  "normal_default_changed": false,
+  "private_qualification_only": true,
+  "canonical_routed_source_unchanged": true,
+  "selected_native_functions_reused_unchanged": 42,
+  "shared_original_numerical_template": true,
+  "new_precision_conversion": false,
+  "extra_model_weight_mirror_bytes": 0,
+  "actual_CTests": 2,
+  "ASan_UBSan_LSan": true,
+  "CPU_integer_checks": {
+    "passed": true,
+    "CPU_integer_only": true,
+    "banks": 48,
+    "gather_modes": 2,
+    "rows_checked": 2197344,
+    "live_checked": 1966080,
+    "padding_checked": 231264,
+    "native48_descriptors": 28956,
+    "candidate32_descriptors": 38769
+  },
+  "CPU_peak_C": 90.5,
+  "local_CPU_limit_C": 98,
+  "resource_scope": "Static code-object metadata and byte-complete ISA; not occupancy or dynamic memory counters",
+  "resources": {
+    "native48": {
+      "VGPR": 96,
+      "SGPR": 38,
+      "LDS": 18560,
+      "scratch": 0,
+      "packets": 2641
+    },
+    "candidate32": {
+      "VGPR": 108,
+      "SGPR": 32,
+      "LDS": 16512,
+      "scratch": 0,
+      "packets": 2097
+    }
+  },
+  "hypothesis_tradeoff": "Smaller per-lane accumulator and LDS footprint but actual VGPR allocation rises, and the historical descriptor/weight-reconstruction count rises33.889%. No acceleration is established.",
+  "first_audit_exit_code": 1,
+  "first_audit_failure_preserved": true,
+  "first_publication_writer_exit_code": 1,
+  "first_publication_source_retained": true,
+  "corrected_only_new_candidate_rebuilt": true,
+  "accepted_CPU_checks_not_repeated": true,
+  "intake": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/intake.json",
+  "intake_sha256": "75811c6ade77b3e72e0e3fc4765e9b154e203b74c96ce19c12660cff9bb3c0e5",
+  "ISA_proof": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/ISA-proof.json",
+  "ISA_proof_sha256": "c250603a1cfb384230dfbacd1794991c2c47ec47647b8c8ab5e9064c24f31169",
+  "build_receipt_sha256": "49135271ff420beeed849deb8801e50f2291825394269c0985e54bcd9b4374ed",
+  "retained_objects": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/qualified-objects.tar.zst",
+    "sha256": "91db8b2402b290a52c6d927a0447882bfe0c2c1842d4d058431f71491b47db25",
+    "bytes": 1643630,
+    "members": [
+      {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/isolated-audit/selected-routed.hip.o",
+        "sha256": "be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c"
+      },
+      {
+        "path": "build/q2-tile32-r571/CMakeFiles/q2_tile32_candidate.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-tile32-probe.hip.o",
+        "sha256": "3273bb990772265ad44a32ee587e8bc6d0e91705ace936095aa353e4843f2a96"
+      },
+      {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/isolated-audit/selected-images/co00.hsaco",
+        "sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+      },
+      {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/isolated-audit/candidate-images/co00.hsaco",
+        "sha256": "f5c018e87e310ff319d43474dceb2a12b9f4324594c8d8d00d90562ee3e19dd7"
+      },
+      {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/first-candidate.o",
+        "sha256": "3f392cad33bd1266ac38feecaf9f38c5f04f16c7b2da6c133e04b2d7a145798c"
+      },
+      {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r571-q2-tile32-preparation/candidate-images/co00.hsaco",
+        "sha256": "48fbc218a4d50a4b9dffec030e501c4389a3dcc8cf5ac0c34d3ed6899285a2f9"
+      }
+    ]
+  },
+  "source_sha256": {
+    "tools/qualification/q2-tile32-audit.py": "9fd57365458562e8a7b00f3dc4c5cba2024af47cda9e7d1026ca3e03e5c0a335",
+    "tools/qualification/q2-tile32-isolate.py": "39c9445945276276250f8f5ed1734e28269860e4c5d2c81fcf7580055b46b480",
+    "tools/qualification/q2-tile32-map.h": "8f0d15210f79b826dc7a1c6bbc7f26e22c17422957e18c93213f66cca0834512",
+    "tools/qualification/q2-tile32-prepare.py": "fc01bccfc972e3b8351995619e88d778ff38a54aa3d3451ca10ffdc868dbe7e0",
+    "tools/qualification/q2-tile32-probe.h": "2c69604b4d88a2539a2a57d3a32831296c27b84750201f3506817f7f2d4bb975",
+    "tools/qualification/q2-tile32-probe.hip": "5079ce390c2d48c07ecf024614013b9646eaa2462ed887e2cd95ff995dfb6ba3",
+    "tools/qualification/q2-tile32-publish.py": "99a7beaadc6d0cb5d7b654b27811436cda040dc38b965fe4676d767f4310eecc",
+    "tools/qualification/q2_tile32/CMakeLists.txt": "c319e4f8471cef1132c14ebc16917ee029e8b1abe524ba97dff735b89368126e",
+    "tools/qualification/qwen-current-operator-intake.py": "7ac60a55893bcd6e138bd302ff97f6cf3ab562d2254363b15aaf6f5f91f6f87d",
+    "tools/qualification/test-q2-tile32.c": "00d9a6bc23800480b48c1c9f08ee140033eaaee38ffbf57d6333a1e5b90da4bf"
+  },
+  "next": "Prepare complete native48/private32 numerical/FP64/graph/loaded-image qualifier and balanced full operator timing, charging descriptor preparation separately and in the combined scope. No model window before a qualified useful component result.",
+  "MTP_paused": true,
+  "future_grant": false
+}
