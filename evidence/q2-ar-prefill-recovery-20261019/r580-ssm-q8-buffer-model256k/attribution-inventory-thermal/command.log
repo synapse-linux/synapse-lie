@@ -1,0 +1,4 @@
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/test-attribution-inventory.py", line 17
+    assert [type(n).__name__for n in statements]==['Assign','If','Assign']
+                                ^
+SyntaxError: invalid syntax. Did you mean 'not'?

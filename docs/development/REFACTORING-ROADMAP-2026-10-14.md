@@ -516,12 +516,26 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
               release/boot/KFD/modelstat/storage/resources verify. Method
               only; actual GPU admission and model outcome remain pending.
               [Frozen model method](validation/qwen-ssm-q8-buffer-model256k-method-2026-10-29.json).
-          - [ ] Deliver only qualified buffer32 in the shared C17/model
-            prefill caller with native AR/shape fallbacks. R579 completes
-            local integration; next measure the saved selected R509 reference
-            against the candidate at canonical PP2048/chunk2048/TG128 C1 AR
-            through256K, with separate dispatch traces and resource/output
-            guards. Automatic selection remains pending that model result.
+              - [x] R580 actual full256K comparison complete:all8commands,
+                frozen review,148hashes,exact independent CPUreplay and two
+                external scans pass. All770input/output frontiers,9216SSM
+                projection/boundary calls per profile and unchanged other
+                geometry verify. Whole-curve PP+0.132272%,both pairs
+                +0.146249/+0.118298%;85cells win in both,6lose and37mixed.
+                Retain the small positive without a cutoff or context fit;
+                all768warm/measured samples remain. OrdinaryAR dispatch is
+                unchanged;observed guard+0.035896%is not a causal gain.
+                Instrumented SSM/other families are slower;their signed
+                closure/selection proofs are not throughput or a resource
+                explanation. No normal default change yet.
+                [Full curve and decision](validation/qwen-ssm-q8-buffer-model256k-2026-10-29.json).
+          - [ ] Deliver the R580accepted buffer32 through automatic normal
+            shared C17 bench/server/captured prefill selection,retaining
+            native AR/shape/alignment fallbacks. R579/R580close private
+            integration and complete model measurement;normal product
+            build/body/ABI/fallback proof and focused actual normal-caller
+            qualification remain. Reuse the full256Kevidence;no unchanged
+            complete ABBA retry or fitted context gate is required.
   - [ ] P01 broader useful fragment reuse/wider-K model delivery remains open.
     R492 already qualifies a wider-K instance and rejects its measured regression;
     do not repeat it as unimplemented.64KiB is not a measured hardware ceiling.

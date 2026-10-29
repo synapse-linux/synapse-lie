@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[SSM buffer full256K R580](SSM-Q8-BUFFER-MODEL256K-R580.md) completes the
+saved-R509 versus R579model comparison:PP+0.132272%,both whole-curve pairs
+positive;85cells improve in both,6lose and37mixed. All768warm/measured samples,
+770input/output frontiers,148hashes,exact CPUreplay and external release pass.
+Retain small benefit for automatic normal prefill delivery;that product gate
+remains. Unchanged AR guard+0.035896%is not a causal gain;instrumented SSM/other
+families slow and do not explain throughput. Normal R509/MTPpause remain.
+
 [Original-IQ2 address clients R583](IQ2-WEIGHT-ADDRESS-QUALIFIER-R583.md) link
 the exact R582private objects without numerical recompilation. Nine CPU CTests,
 six complete image/function/metadata roles,four unchanged prior preprocessing

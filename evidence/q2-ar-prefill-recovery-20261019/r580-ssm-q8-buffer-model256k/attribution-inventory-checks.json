@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "current_trace_qualified": false,
+  "retained_control_profile_geometry_pairs": 63,
+  "retained_families": 20,
+  "retained_unclassified": 0,
+  "declared_new_SSM_role_correct": true,
+  "unqualified_SSM_alias_refused": true,
+  "exact_current_classification_loop_exercised": true,
+  "source_sha256": "631b1e57f69cc80f677e4096412cdea58a3f6f59498f0236330fd0a9ceca9da4",
+  "retained_review_sha256": "782b2c5d954df23f860fe2f654e95060b98a7848f930cfeafd567304f61b9595",
+  "retained_review_path": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/lie-hc-moe-balanced-model256k-20261029-r570/independent-review.json",
+  "test_source_sha256": "acd8a1022e3403a9fcc2a98eee0618dcc755b6c510b86bd7aa49010260c147ff",
+  "future_grant": false
+}

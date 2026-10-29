@@ -5,20 +5,20 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R582 original-IQ2 private global32/buffer32 readers compiled; native exact; C17 and ISA gates pass; GPU numerics/performance pending",
+  "latest_completed_block": "R580 full256K model comparison: small PP positive accepted for normal-prefill delivery; product gate pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-ssm-q8-address-20261029-r578",
-    "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
-    "strong_sha256": "aa1734d539b3bff9184fa489b187b7f2afd154343563108e0734619b8056f49a",
-    "release_sha256": "ab2d4051936ecebba94d9a5f36ce7bee5eac57b8325582e8fcda896e26a0abd5",
+    "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
+    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+    "strong_sha256": "8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1",
+    "release_sha256": "07e253d6f1e786c65f5c5081084f5cddec356c7cab895cba03a53b9de84d2463",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "BUFFER32_SMALL_COMPONENT_GAIN_RETAINED_GLOBAL32_REGRESSION_NOT_SELECTED_MODEL_DELIVERY_PENDING"
+    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
   },
-  "owned_gpu_work_remaining": true,
+  "owned_gpu_work_remaining": false,
   "next": "Poll the same live R580 session7602/supervisor158579 through warmups and ABBA, then collect and exactly replay the frozen review after terminal state; no second GPU window or restart from observation timeout.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
@@ -46,25 +46,21 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-tile32-20261029-r573",
-    "plan_sha256": "169f3f531df8f57743bcf0fd8bd74a60beb15395a11248a63c93a831ef4e0054",
-    "strong_sha256": "e7d8e71c5aa7507034813ffe54a7ecac01e689f6f9483524de8f366b84e6607f",
-    "release_sha256": "dead10da35e8477794ebfd48c0c7e2715acb9e058e58fba2dd63d695484bc365",
+    "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
+    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+    "strong_sha256": "8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1",
+    "release_sha256": "07e253d6f1e786c65f5c5081084f5cddec356c7cab895cba03a53b9de84d2463",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "NUMERICAL_PASS_COMPONENT_REGRESSION_PRIVATE_ONLY"
+    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
   },
   "retained_positive_followup": {
-    "source_audit": "r43-planar-vocabulary-source-audit/audit.json",
-    "historical_component_vocabulary_latency_delta_pct": -2.425197,
-    "improving_pairs": "6/6",
-    "admission": "R75 verifies actual cold pack +1semanticPP/128AR consumers, model fit, exact output witnesses,31hashes and external closure. R76 unprofiled composed comparison is active.",
-    "current_component_report": "r54-planar-vocabulary-ordered/REPORT.md",
-    "current_native_component_latency_delta_pct": -2.2599554466147476,
-    "current_pairs": "6/6",
-    "model_launch_report": "r75-planar-model-profile/REPORT.md"
+    "label": "R580 original-Q8 SSM buffer",
+    "component": "R578-0.689177%latency",
+    "model_PP_delta_percent": 0.13227235495631984,
+    "normal_delivery_pending": true
   },
   "prefill_boundary_diagnosis": {
     "source": "r73-prefill-stall-diagnostic/REPORT.md",
@@ -3211,7 +3207,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Finish the same R580 session7602 through exact review/strong closure/release/collection and CPU replay; R583 GPU numerical/timing admission needs a fresh later frozen scope. No second concurrent model window.",
+  "next_action": "Prepare automatic normal shared SSM prefill delivery with exact R580accepted device body/other modules/C17 fallback proof and focused actual normal-caller qualification;then admit the R583IQ2raw/full mixed numerical scope. No unchanged full-model curve retry or MTP resumption.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3667,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R580 candidate-b active; R583 exact-object IQ2 clients complete locally, nine CPU CTests and linked-image/old-mode gates pass",
+  "current_work": "R580 full256Kcomparison/independent raw timing/replay/closure complete;small PP positive retained for automatic normal delivery. R509still selected;R583IQ2GPU numerics pending.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6349,7 +6345,7 @@
     "normal_model_selected": false,
     "source_commit": "9858fbb334991b940d9bdb2b3002f8ed9f7220f7"
   },
-  "historical_state_notice": "Per-experiment records retain the build/input/time scope of their original evidence. Current selected normal product is R509/R520; latest owned release is R567, with no active runtime. Historical pending/live text is not a current job or admission.",
+  "historical_state_notice": "Per-experiment records retain their original build/input/time scope. Use authoritative_current_fields and the current active_gpu_window/active_runtime plus fresh owned PID/start observations for current state; older pending/live/default/release text is historical, not a current admission.",
   "r338": {
     "status": "preparation-closed_successor-tests-closed-negative",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-preparation-2026-10-25.json",
@@ -6360,7 +6356,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress",
-  "last_completed_block": "R583 exact-object IQ2 raw/mixed numerical qualifier preparation",
+  "last_completed_block": "R580 model PP+0.132272%,both pairs positive; all148hashes/replay/external scans pass",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8110,7 +8106,7 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "docs/development/validation/qwen-hc-moe-balanced-model256k-2026-10-29.json",
+    "evidence": "docs/development/validation/qwen-ssm-q8-buffer-model256k-2026-10-29.json",
     "owned_window_closed": true
   },
   "r352": {
@@ -11582,7 +11578,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-29T18:25:31.252638+00:00",
+  "updated_at": "2026-10-29T18:52:06.629605+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11709,78 +11705,7 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": {
-    "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
-    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
-    "state": "RUNNING_CANDIDATE_B",
-    "admission": {
-      "at": "2026-10-29T17:07:27.026876+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 158579,
-      "supervisor_start_ticks": 69477129
-    },
-    "current_case": "candidate-b",
-    "observed_KFD": [
-      "159512"
-    ],
-    "local_driver_exec_session": 7602,
-    "local_launcher_PID": 1956716,
-    "local_launcher_start_ticks": 31507865,
-    "observation": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/observation-20261029T182451755071Z.json",
-    "observation_sha256": "3c5bccfed899414bf75422304e8a8e8fca35a45a7a15d208c3b597e5f2d531c1",
-    "leases": [],
-    "lease_policy": "owner-waived-five-fds",
-    "model_result_available": false,
-    "future_grant": false,
-    "completed_cases": [
-      {
-        "actual_exit_code": 0,
-        "case": "profile-control-262144",
-        "event": "case_complete",
-        "index": 0
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "profile-candidate-262144",
-        "event": "case_complete",
-        "index": 1
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-warmup",
-        "event": "case_complete",
-        "index": 2
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-warmup",
-        "event": "case_complete",
-        "index": 3
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-a",
-        "event": "case_complete",
-        "index": 4
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-a",
-        "event": "case_complete",
-        "index": 5
-      }
-    ],
-    "frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/frontier-observation-20261029T175608989681Z.json",
-    "frontier_observation_sha256": "8ad36481d9ec9a9f8d37c134996ca6991c6e8a3857989617a284589ba764acf5",
-    "both_profile_guards_passed": true,
-    "warmups_complete": true,
-    "measured_walks_complete": 2
-  },
+  "active_runtime": null,
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14228,31 +14153,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
-    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
-    "admission_at": "2026-10-29T17:07:27.026876+00:00",
-    "supervisor_pid": 158579,
-    "supervisor_start_ticks": 69477129,
-    "local_driver_session": 7602,
-    "local_launcher_pid": 1956716,
-    "local_launcher_start_ticks": 31507865,
-    "cases": [
-      "profile-control-262144",
-      "profile-candidate-262144",
-      "control-warmup",
-      "candidate-warmup",
-      "control-a",
-      "candidate-a",
-      "candidate-b",
-      "control-b"
-    ],
-    "lease_policy": "owner-waived-five-fds",
-    "leases": [],
-    "whole_seconds": 12000,
-    "CPU_limit_mC": 100000,
-    "future_grant": false
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -17607,15 +17508,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-q8-address-20261029-r578",
-    "plan_sha256": "5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989",
-    "strong_sha256": "aa1734d539b3bff9184fa489b187b7f2afd154343563108e0734619b8056f49a",
-    "release_sha256": "ab2d4051936ecebba94d9a5f36ce7bee5eac57b8325582e8fcda896e26a0abd5",
+    "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
+    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+    "strong_sha256": "8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1",
+    "release_sha256": "07e253d6f1e786c65f5c5081084f5cddec356c7cab895cba03a53b9de84d2463",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "BUFFER32_SMALL_COMPONENT_GAIN_RETAINED_GLOBAL32_REGRESSION_NOT_SELECTED_MODEL_DELIVERY_PENDING"
+    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -17958,12 +17859,15 @@
     "GPU_used": false
   },
   "r580": {
-    "status": "RUNNING_CANDIDATE_B",
-    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
-    "receipt": "docs/development/validation/qwen-ssm-q8-buffer-model256k-method-2026-10-29.json",
-    "sha256": "a404d2ce4aeea2ff3802b741243eb1142668242c81b73bd0e23e334845d8df0a",
+    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY",
+    "record": "docs/development/validation/qwen-ssm-q8-buffer-model256k-2026-10-29.json",
+    "sha256": "ed208b6e777ac74855035488a5837bca4fe20a324b61c64bb513a8e0475b8e70",
     "GPU_used": true,
-    "session_id": 7602
+    "normal_default_changed": false,
+    "decision": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/decision.json",
+    "decision_sha256": "cd39ebc1d16850615b20db4b6f164193a39ea7169672291472e57bd828d602ae",
+    "profile_attribution": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/profile-attribution.json",
+    "profile_attribution_sha256": "8520128e9204422bc76231a57638f7e955f1d1711ad5c930c3f848984b50ca37"
   },
   "r581": {
     "receipt": "docs/development/validation/qwen-iq2-weight-address-intake-2026-10-29.json",

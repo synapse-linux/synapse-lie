@@ -1,0 +1,193 @@
+{
+  "passed": true,
+  "measurement_complete": true,
+  "state": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY",
+  "accepted_for_normal_prefill_delivery": true,
+  "normal_default_changed": false,
+  "normal_product_delivery_still_pending": true,
+  "positive_component_retained": true,
+  "component_latency_change_percent": -0.6891768979483515,
+  "model_PP_delta_percent": 0.13227235495631984,
+  "model_AR_guard_delta_percent": 0.0358964756126845,
+  "aggregate_pairs": [
+    {
+      "pair": "a",
+      "PP_delta_percent": 0.14624866820531768,
+      "AR_delta_percent": 0.1877848279450367
+    },
+    {
+      "pair": "b",
+      "PP_delta_percent": 0.1182984919464447,
+      "AR_delta_percent": -0.1158025626069703
+    }
+  ],
+  "per_context_pair_signs": {
+    "PP": {
+      "mixed_or_zero": 37,
+      "both_positive": 85,
+      "both_negative": 6
+    },
+    "AR": {
+      "mixed_or_zero": 125,
+      "both_positive": 2,
+      "both_negative": 1
+    }
+  },
+  "both_negative_PP_cells_retained": [
+    {
+      "context": 14336,
+      "PP_delta_percent": -0.008586531758880689,
+      "pairs": [
+        -0.007069137026971539,
+        -0.010105074514066281
+      ]
+    },
+    {
+      "context": 47104,
+      "PP_delta_percent": -0.15292750874775773,
+      "pairs": [
+        -0.27782317293783,
+        -0.027971325024145344
+      ]
+    },
+    {
+      "context": 49152,
+      "PP_delta_percent": -0.10076612805021146,
+      "pairs": [
+        -0.18713622414284758,
+        -0.014309690422542598
+      ]
+    },
+    {
+      "context": 131072,
+      "PP_delta_percent": -0.0353593765307747,
+      "pairs": [
+        -0.010243602732207258,
+        -0.060495941462823666
+      ]
+    },
+    {
+      "context": 165888,
+      "PP_delta_percent": -0.07271388472510631,
+      "pairs": [
+        -0.018220279552083607,
+        -0.12723883394990532
+      ]
+    },
+    {
+      "context": 174080,
+      "PP_delta_percent": -0.05666073050568654,
+      "pairs": [
+        -0.06802219791764985,
+        -0.0452769244169815
+      ]
+    }
+  ],
+  "both_positive_PP_contexts": [
+    4096,
+    6144,
+    8192,
+    10240,
+    18432,
+    26624,
+    28672,
+    30720,
+    32768,
+    34816,
+    36864,
+    40960,
+    43008,
+    45056,
+    51200,
+    53248,
+    55296,
+    57344,
+    59392,
+    61440,
+    63488,
+    65536,
+    67584,
+    69632,
+    71680,
+    73728,
+    75776,
+    77824,
+    79872,
+    81920,
+    83968,
+    86016,
+    88064,
+    90112,
+    92160,
+    96256,
+    98304,
+    100352,
+    102400,
+    104448,
+    106496,
+    108544,
+    110592,
+    114688,
+    118784,
+    120832,
+    122880,
+    124928,
+    133120,
+    135168,
+    137216,
+    139264,
+    147456,
+    151552,
+    153600,
+    155648,
+    159744,
+    161792,
+    169984,
+    172032,
+    176128,
+    178176,
+    180224,
+    182272,
+    184320,
+    186368,
+    190464,
+    194560,
+    196608,
+    200704,
+    202752,
+    204800,
+    206848,
+    210944,
+    215040,
+    217088,
+    219136,
+    225280,
+    227328,
+    229376,
+    231424,
+    239616,
+    253952,
+    260096,
+    262144
+  ],
+  "all_context_PP_noninferiority_proven": false,
+  "all_context_AR_noninferiority_proven": false,
+  "ordinary_AR_dispatch_unchanged": true,
+  "causal_AR_gain_established": false,
+  "traced_SSM_target_change_percent": 3.186323511877198,
+  "traced_times_used_for_throughput": false,
+  "profile_family_signed_time_closure": true,
+  "decision_basis": "Both full-curve PP pairs improve and85of128cells improve in both;retain the small benefit without a minimum-gain cutoff. Six slightly negative cells and37mixed cells remain. Keep the predeclared2048-row prefill envelope,not a fitted context selector. Decode code/dispatch unchanged;do not claim causal AR improvement.",
+  "profiling_limit": "The separately instrumented candidate trace is slower in SSM and several unchanged families. It proves actual selection/geometry and signed time closure,not the unprofiled throughput improvement or a resource cause.",
+  "minimum_gain_cutoff": null,
+  "post_hoc_context_fit": false,
+  "unchanged_full_model_retry_required": false,
+  "required_next_gate": "Build automatic normal bench/server/captured delivery;verify exact accepted GPU body/ABI,old functions/images,shared C17 selector and fallback,then focused real normal-path qualification. R509remains selected until delivery.",
+  "strong_sha256": "8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1",
+  "release_sha256": "07e253d6f1e786c65f5c5081084f5cddec356c7cab895cba03a53b9de84d2463",
+  "independent_timing_check_sha256": "b15ed99f7568480f9ab7a5f802a7ce9ec3ad1ba45cf88f60d5861e69cacf5b93",
+  "profile_attribution_sha256": "8520128e9204422bc76231a57638f7e955f1d1711ad5c930c3f848984b50ca37",
+  "source_sha256": "c5e66ab582f85d86f48fcb530604462d96bd38f2b0cb0bc1b194d7f77ec8e2d4",
+  "MTP_optimization_paused": true,
+  "future_grant": false
+}

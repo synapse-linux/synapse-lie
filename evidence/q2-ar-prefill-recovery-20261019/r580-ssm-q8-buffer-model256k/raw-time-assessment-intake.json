@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "source_reference": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/assess-result.py",
+  "source_reference_sha256": "d17affca91b5be45ed68ba216da5f2701122a772a1777891230dfb5831abae46",
+  "source_sha256": "69022f8edbbd5b31b417eacc472b4da94ef1568f5bf681878ed7d3e0a582ef3d",
+  "change": "Keep independent raw time/rate arithmetic and closure checks; remove only R570-specific observed signs and its retrospective decision. No current outcome or new threshold is assumed.",
+  "execution_requires_closed_R580_collection_and_replay": true,
+  "current_result_not_available": true
+}

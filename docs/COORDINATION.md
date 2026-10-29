@@ -15414,3 +15414,15 @@ first selected-R509 full256K diagnostic trace is running;local driver7602,
 launcher1956716/start31507865 remains live. No new PP/TG result or release.
 Retain this same bounded scope through profiles,warmups,ABBA,review and owned
 strong/release/external scans;no second window,lock/port claim or futuregrant.
+
+R580FINE: all8commands, frozen review,local driver,collection and exact CPUreplay
+exit0;148artifact hashes and final journal verify. Released18:41:38.487114UTC.
+Strong8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1;
+release07e253d6f1e786c65f5c5081084f5cddec356c7cab895cba03a53b9de84d2463.
+Two external owned PID/start/group scans are empty,KFDempty,boot/modelstat and
+registry linkage verify. CPU/GPUpeak93.875/86C,CPUlimit100C. Leases=[]/
+owner-waived-five-fds;no waived lock or port check claimed. No owned GPUjob,
+waiter,reservation,cleanup or futuregrant. This records point-in-time closure,
+not admission for a later scope. Shared-model PP+0.132272%,both pairs positive;
+retain small prefill benefit for normal delivery,which remains pending.
+[Complete result](development/validation/qwen-ssm-q8-buffer-model256k-2026-10-29.json).

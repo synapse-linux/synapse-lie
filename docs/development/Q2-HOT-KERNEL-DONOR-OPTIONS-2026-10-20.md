@@ -2479,3 +2479,19 @@ No numerical object rebuild,precision change,normal selection or speed claim.
 Actual raw/complete mixed GPUarrays,FP64,graphs,loadedimages and operator timing
 remain before a model gate. Active R580unchanged;no concurrent second GPU scope.
 [Preparation](validation/qwen-iq2-weight-address-qualifier-2026-10-29.json).
+
+### P01 original-Q8 SSM full-model result — R580
+
+The retained R578component benefit now survives the complete model comparison
+against saved selected R509,including integration overhead. Whole-curve
+PP+0.132272%,both pairs+0.146249/+0.118298%,85/128cells favorable in both;
+6both-negative and37mixed cells remain. All768warm/measured samples,770output/
+input frontiers,actual SSM selection/other geometry,148hashes,exact CPUreplay
+and owned external release pass. Retain the small positive for automatic normal
+prefill delivery;native AR/shape/alignment fallback and product/caller proof
+remain before default selection. No minimum-gain cutoff,post-hoc context fit
+or unchanged full256Kretry. Separate instrumented SSM/unchanged families slow,
+with exact signed closure;not throughput,physical-bandwidth or occupancy proof.
+Ordinary AR dispatch unchanged;guard+0.035896%is not causal decode acceleration.
+P01broader fragment reuse and R583IQ2GPU gates remain;MTPpaused.
+[Complete curve/decision](validation/qwen-ssm-q8-buffer-model256k-2026-10-29.json).

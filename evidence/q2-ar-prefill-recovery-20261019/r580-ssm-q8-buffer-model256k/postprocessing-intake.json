@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "source_recipes": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/model-tables.py",
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/model-tables.py",
+      "sha256": "5c9cb8985c0448592228aedf196de65116ceb5e79f8b014073c5aa6abd0ecc77",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/collect-and-replay.py",
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/collect-and-replay.py",
+      "sha256": "dc9d939e5465f74569bfb1cd2af8f9c95d8d3e3203e2f95904bc51aeaea08c31",
+      "unchanged": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/publish-result.py",
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/publish-result.py",
+      "source_sha256": "e728aa6e00719263dadf41e5b2307ea6159c5dcde60a6840208ed3ac87681790",
+      "sha256": "d30095a5756418b1cf151b640bece076f867de224a4ddfc1cd255be5aaf50538",
+      "replacements": [
+        [
+          "HC-MOE-BALANCED-MODEL256K-R570",
+          "SSM-Q8-BUFFER-MODEL256K-R580"
+        ],
+        [
+          "qwen-hc-moe-balanced-model256k-2026-10-29.json",
+          "qwen-ssm-q8-buffer-model256k-2026-10-29.json"
+        ],
+        [
+          "actual_balanced_launches_verified",
+          "actual_buffer_ssm_launches_verified"
+        ],
+        [
+          "5888",
+          "9216"
+        ],
+        [
+          "BALANCED_HC_FULL256K_MODEL_QUALIFIED_NORMAL_ADMISSION_UNDECIDED",
+          "SSM_Q8_BUFFER_FULL256K_MODEL_QUALIFIED_NORMAL_ADMISSION_UNDECIDED"
+        ],
+        [
+          "same_immutable_R568_binary=True",
+          "control_saved_selected_R509=True,complete_model_integration_overhead_included=True,same_binary_comparison=False"
+        ],
+        [
+          "-1.6774953052303143",
+          "-0.6891768979483515"
+        ],
+        [
+          "# Balanced HC complete model curve \u2014 R570",
+          "# SSM Q8 buffer complete model curve \u2014 R580"
+        ],
+        [
+          "Same immutable R568 executable/path/module,private balanced OFF/ON.",
+          "Saved selected R509 control versus R579 candidate;complete integration overhead included."
+        ],
+        [
+          "9216selected HC calls/profile",
+          "9216selected SSM projection/convolution calls/profile"
+        ],
+        [
+          "R570 full256Kmodel qualification,all770frontiers/actual balanced calls/whole images",
+          "R580 full256Kmodel qualification,all770frontiers/actual SSM buffer calls/whole images"
+        ],
+        [
+          "Assess the complete R570curve",
+          "Assess the complete R580curve"
+        ],
+        [
+          "c['r570']",
+          "c['r580']"
+        ]
+      ]
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/attribute-result.py",
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/attribute-result.py",
+      "source_sha256": "1ae3f7a8e4b311b5c9e5f9b51a46060ef4f2595661b433770bb85c36f732f8ff",
+      "sha256": "631b1e57f69cc80f677e4096412cdea58a3f6f59498f0236330fd0a9ceca9da4",
+      "change": "Explicit frozen SSM address symbol maps to original SSM role; same family/time closure functions"
+    }
+  ],
+  "table_arithmetic_exact": true,
+  "reused_accepted_table_refusals": 12,
+  "current_result_not_available": true,
+  "execution_requires_closed_verified_R580_and_exact_CPU_replay": true,
+  "future_grant": false,
+  "post_preparation_revisions": [
+    {
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/publish-result.py",
+      "old_sha256": "d30095a5756418b1cf151b640bece076f867de224a4ddfc1cd255be5aaf50538",
+      "new_sha256": "0d57edbc5ab778a344a1618861f93737d940d119f4b827b01e49ea2b5971b012",
+      "change": "Separate result log archive; do not overwrite frozen method logs",
+      "child_previously_executed": false
+    }
+  ]
+}

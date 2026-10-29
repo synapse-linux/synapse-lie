@@ -34787,3 +34787,42 @@ R580source/executable pins remain exact. Raw/full mixed GPUqualification,
 loaded images,independent array replay and operator timing remain before any
 IQ2model run. No new GPU scope,normal R509selection,PP/TG claim or MTP work.
 [Preparation and exact remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-QUALIFIER-R583.md).
+
+## 2026-10-29 — R580 full256K SSM model result: small prefill benefit retained
+
+The same admitted scope completes all8commands,frozen review,owned strong
+closure/release at18:41:38.487114UTC,collection and exact independent CPUreplay.
+All148hashes,770physical input/full native output frontiers,whole expected
+loaded images and9216SSM projection/convolution calls/profile verify. Two
+external owned PID/start/group scans are empty,KFDempty,boot/modelstat/registry
+linkage pass. CPU/GPUpeak93.875/86Cwithin100C. Leases=[]underwaiver;no lock/port
+claim,foreign cleanup,futuregrant or remaining owned GPUscope.
+
+Saved selected R509 versus R579includes complete integration overhead at
+canonical original C1AR/noMTP PP2048/chunk2048/TG128,RAM0/liveOFF/SSD0,
+all128frontiers through256K. Equal-token PP1385.105to1386.937t/s(+0.132272%),
+both whole-curve pairs+0.146249/+0.118298%. Both pairs improve85cells,lose6,
+and37are mixed;every signed cell,slow sample and both full warmups remain.
+2K1695.912to1697.137PP;8K1561.468to1564.128;128K1378.204to1377.716;
+256K1277.580to1278.910. Retain this small positive for automatic normal
+prefill delivery without a minimum-gain cutoff or post-hoc context fit.
+Normal R509remains selected until that product/caller gate passes.
+
+AR dispatch is unchanged;observed whole-curve26.58631to26.59586(+0.035896%)
+has opposing paired signs and is not an isolated decode speedup. Separate
+instrumented SSM and unchanged families slow;exact phase/family signed closure
+passes,but neither physical bandwidth/occupancy nor a resource cause is measured.
+All768warm/measured raw timing numerators recheck independently. Reused table
+arithmetic/12accepted refusals remain exact;63retained geometry pairs/20families
+classify with no unmatched symbol and an unknown private alias refuses.
+The result-publication wrapper's initial path-collision1occurred before child
+spawn;existing method evidence stays unchanged and a fresh output directory
+passes. The initial attribution fixture's syntax1and exact source are retained;
+the corrected fixture passes. Frozen GPU commands and reviewer are unchanged.
+
+Strong8eb5a1fa3a62c5371fb3b7cf73b19e5bcafc114a9f800669cfdd9c00425b50c1;
+release07e253d6f1e786c65f5c5081084f5cddec356c7cab895cba03a53b9de84d2463.
+Next:exact accepted-body automatic normal delivery/focused caller qualification,
+then R583IQ2raw/full mixed numerical gate. No repeated unchanged full256Kcurve,
+precision change,task-quality claim or MTP resumption.
+[All128contexts and768samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-MODEL256K-R580.md).
