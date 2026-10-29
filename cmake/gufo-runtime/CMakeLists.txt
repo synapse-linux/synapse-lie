@@ -268,6 +268,18 @@ set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
   "LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=$<BOOL:${hc_moe_issue_fence_default_enabled}>"
   "LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=$<BOOL:${LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC}>")
 # HC normalized-row caller eligibility.
+option(LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC
+  "Build the private qualified HC balanced-producer model comparison" OFF)
+if(LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+      LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC OR LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
+    message(FATAL_ERROR "HC balanced model qualification requires isolated optimized gfx1151")
+  endif()
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC=1")
+endif()
+# HC balanced model qualification end.
 if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
     LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")

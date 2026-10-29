@@ -2310,10 +2310,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       Allwarm/slow samples retained. Keep this reproducible positive;no
       minimumgain cutoff or new model/default claim.
       [Result](validation/qwen-hc-moe-balanced-component-2026-10-29.json).
-    - [ ] Connect the qualified balanced producer through shared C17
-      ordinary-prefill phase/shape/target selection and the common numerical
-      entry;preserve decode/MTP/other-shape fallbacks. Then original-model
-      canonical PP2048/chunk2048/TG128/AR and normal delivery qualification.
+    - [x] R568 shared C17 model integration prepared: additive variant ID and
+      selector,actual borrowed16argument entry,process-static private comparison,
+      existing ordinary-prefill/phase/context/shape/fallback ownership retained.
+      One shared numerical body/map/producer;full composed source and candidate
+      instructions/fullmetadata match R567. All24old HC functions/metadata,
+      all20normal public entries,old C17 functions and other35GPUimages exact.
+      Bench/server/captured share the same core/numerical archives;51focused
+      normal/sanitizer/entry/CMake tests pass. Two reporter-only failures kept;
+      no repeated GPU or host tests. NormalR509/R520 and MTPpause unchanged.
+      [Model preparation](validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json).
+    - [ ] Original-model canonical PP2048/chunk2048/TG128/AR comparison,
+      actual balanced launches/loaded-image/full-output witnesses and normal
+      delivery qualification. No model throughput/default claim from R567/R568.
   - [ ] P05 same-wave K16-chain ownership,R543–R548;retile and native-footprint
     instances measured/closed;broader useful delivery open,no default admission.
     - [x] Private BM128/BN64/256thread local and matching512thread split-wave

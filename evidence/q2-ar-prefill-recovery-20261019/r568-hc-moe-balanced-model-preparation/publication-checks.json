@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "receipt_sha256": "d7ab1a300e0abcf749710d34a3be67cd57bf4a5cf765ace2252a05bfcc8b92fd",
+  "source_and_binaries_verified": true,
+  "actual_CTests": 51,
+  "full_composed_body_exact": true,
+  "source_provenance": "bf94e9d96d83f29fe2f92e48bf43721b15e081ad586a3af71d7db48dfba27502",
+  "normal_default_unchanged": true,
+  "frozen_products_archive_sha256": "e4f3ff06233135cdeaf1e9f509224c919c105704b8d783403eac97ac758d89b1"
+}

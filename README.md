@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [balanced HC producer](docs/development/validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json)
+now has a shared C17 selector and common bench/server numerical entry. The
+complete GPU operator improves latency by1.6775%;51host/sanitizer checks and
+exact qualified machine-body/other-image checks pass. Original-model launch
+and PP2048/TG128 acceptance remain pending;normal R509/R520 and MTPpause stay.
+
 The [R558 private short-prefill candidate](docs/development/validation/qwen-q2-panel-short-policy-2026-10-29.json)
 uses shared C17 actual-context admission and the same qualified numerical images.
 Source/host/sanitizer and three-client checks pass;full-context GPU/AR guards

@@ -61,13 +61,18 @@ static inline bool lie_qwen_hc_moe_register_even_shape(
 typedef enum {
   LIE_QWEN_HMN_VARIANT_REFUSED = 0,
   LIE_QWEN_HMN_VARIANT_REGISTER_EVEN,
-  LIE_QWEN_HMN_VARIANT_ISSUE_FENCE
+  LIE_QWEN_HMN_VARIANT_ISSUE_FENCE,
+  LIE_QWEN_HMN_VARIANT_BALANCED_PREPARE
 } lie_qwen_hc_moe_register_even_variant;
 #ifdef __cplusplus
 extern "C" {
 #endif
 lie_qwen_hc_moe_register_even_variant lie_qwen_hc_moe_register_even_select(
     const lie_qwen_hc_moe_next_binding *binding, bool issue_fence_qualified);
+/* The balanced producer inherits the selected issue-fence envelope. This
+ * additive selector does not change existing enum values or phase/loan gates. */
+lie_qwen_hc_moe_register_even_variant lie_qwen_hc_moe_balanced_select(
+    const lie_qwen_hc_moe_next_binding *binding, bool balanced_qualified);
 #ifdef __cplusplus
 }
 #endif

@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "failure": "The publication regex omitted the CTest padding after # for single-digit test numbers.",
+  "correction": "Accept only that padding and require all 51 original Passed records plus each of the ten named balanced-entry normal/sanitized cases. No source implementation, CTest execution or GPU work was repeated."
+}

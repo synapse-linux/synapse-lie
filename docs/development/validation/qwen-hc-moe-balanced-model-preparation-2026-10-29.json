@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "state": "SHARED_C17_HC_BALANCED_MODEL_HOST_ISA_PASS_GPU_MODEL_PENDING",
+  "source_base_commit": "1bfa391b77edefba3c99750e03c4dd46d9dda05d",
+  "GPU_used": false,
+  "model_inference": false,
+  "original_model_GPU_launch_verified": false,
+  "model_performance_measured": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "common_C17_variant_selector": true,
+  "actual_borrowed_16_argument_entry_tested": true,
+  "process_static_private_comparison_only": true,
+  "original_phase_context_and_shape_gates": true,
+  "source_and_qualified_machine_body_exact": true,
+  "all_old24_GPU_functions_exact": true,
+  "all_other35_complete_images_exact": true,
+  "shared_bench_server_captured_archives": true,
+  "actual_CTests": 51,
+  "ASan_UBSan_LSan": true,
+  "CPU_thermal": {
+    "CPU-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r568-hc-moe-balanced-model-preparation/host-check.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 66.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 95.25
+      },
+      "elapsed_s": 54.94595224095974
+    },
+    "build-thermal": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r568-hc-moe-balanced-model-preparation/build-model.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 65.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 95.125
+      },
+      "elapsed_s": 13.629094073025044
+    }
+  },
+  "source_sha256": {
+    "include/lie/qwen_hc_moe_next.h": "f06a29a87a01b462b5b5c000862336c85d146296da44eeda6c4e9ecc60d6bf2a",
+    "src/models/qwen_hc.c": "7f2d8f63f5b3ed8dacacd0b6a812faaf9000a3b7ccfc00ceeb628a926583f0d4",
+    "kernels/hip/qwen_flash/hc.hip": "a38b4aac00d9bc5ced74154ebeddeeacc3f877d06304719cf0ab35f749fd0aa0",
+    "kernels/hip/qwen_flash/hc_moe_model_entry.inc": "60c92ddd8525669453cddc7fd51ab2d08feb706594fa1ea3bf4945dd85172f22",
+    "kernels/hip/qwen_flash/hc_moe_half_body.inc": "a2e2e9f564e245111880a663e86c9d83b8da1da4f16554090041bc9c2f5b77c2",
+    "kernels/hip/qwen_flash/hc_moe_balanced.hpp": "28b61a114a8ece644393cfd85858179b7da706f0a1e50b9b904d48cb87f0805b",
+    "kernels/hip/qwen_flash/hc_moe_balanced_map.h": "1b744a98ba6f5fae340f18e0faf9372e112c00f29bda7b870a88d708a11859c5",
+    "kernels/hip/qwen_flash/hc_moe_balanced_prepare.inc": "0a5296f9f7a1e9e459671d84d853af598ddada335fa5594a55b5faef470541da",
+    "cmake/gufo-runtime/CMakeLists.txt": "89840c06f41ff59c52fb5139306b280194e9d2932ab15176bda626de920e9664",
+    "cmake/qwen-matrix.cmake": "1a4c45cd954db6fd68a33cb956d2e890bb7402fa80ae3ec41b7b22e94f40d7e6",
+    "tools/qualification/hc-moe-balanced-map.h": "5b1873ea691748c7cf4490ef80d497e690ba0dc3ae0bdf633901c84f82aef13d",
+    "tools/qualification/hc-moe-balanced-prepare.inc": "b3bfcc718c1c8ad082a020a0e15f4d8f1f00f09fae434242684f896bc0fd3808",
+    "tools/qualification/hc-moe-balanced-probe.hip": "c294e5a01305d095f0407781032347e6cf4ead5b064178abcc586a2e00ba5189",
+    "tools/qualification/prepare-hc-moe-balanced.py": "f6b7b30a5758d89df3eef36d873976f2efa538328febced6e0ee1d23e2e51f62",
+    "tools/qualification/hc_moe_balanced_model/CMakeLists.txt": "4122b3d4c59bd746315e5aab13e8db40a6405aa3c0584ff6bcc809d821d718fc",
+    "tests/test_hc_moe_model_entry.cpp": "3585fdbc261bd085f8336c959fd2fad727216aa204a30e04fe7a350855fe55eb",
+    "tests/test_qwen_hc_moe_variant.c": "3c473b8de7a8575df00c8c9bf4018a5e4ad08a9066cfd7c3bd525dda2f2b6f5d",
+    "tests/qwen_hc_moe_balanced_build_contract.cmake": "ebce93edd3c960757f9f3dcbab136681e57743fc4de8f659fbb5bb5cdd0c08c5"
+  },
+  "build_receipt": "evidence/q2-ar-prefill-recovery-20261019/r568-hc-moe-balanced-model-preparation/build-receipt.json",
+  "build_receipt_sha256": "dbf6ea93bd9768481edf6e030c7faf288f1b7eaad8d6958f243ccb6f068094b4",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-hc-moe-balanced-model-r568/synapse-lie-bench",
+      "sha256": "62129df2f4ccc84bd6784fdb8eb897f2ae8a174cc35dcfc3227aab2dfce8af8e"
+    },
+    "server": {
+      "path": "build/q2-hc-moe-balanced-model-r568/synapse-lie-server",
+      "sha256": "efa2f575446c304d2ee7766fd8dd0426b655c56d22086f8fc4195b9693858bf1"
+    },
+    "captured": {
+      "path": "build/q2-hc-moe-balanced-model-r568/synapse-lie-bench-captured",
+      "sha256": "ac943fdfdfcabff7972b9e379997d9bb36246f0448b88836d4209c2dd1699ed7"
+    }
+  },
+  "archives": {
+    "model": {
+      "path": "build/q2-hc-moe-balanced-model-r568/libgufo_qwen38_flash_next.a",
+      "sha256": "729eb8551e6beada6d26772601428230bb4e59af1ff1ced0010e70eedb60d9cb",
+      "changed_members": [
+        "hc.hip.o"
+      ]
+    },
+    "core": {
+      "path": "build/q2-hc-moe-balanced-model-r568/libgufo_core.a",
+      "sha256": "78993dbc27087a07dab264c2836cd643f68b154483e8e3e2156fe90c0c81fe8c",
+      "changed_members": [
+        "qwen_hc.c.o"
+      ]
+    },
+    "matrix": {
+      "path": "build/q2-hc-moe-balanced-model-r568/liblie_qwen_matrix.a",
+      "sha256": "b56beec26605755410b748932d73b2d8e2b180101ae35bcb47e3a9609404bf10",
+      "changed_members": [
+        "qwen_hc.c.o"
+      ]
+    }
+  },
+  "qualified_GPU_component": "R567",
+  "inherited_component_latency_change_percent": -1.6774953052303143,
+  "original_enum_values_preserved": true,
+  "borrowed_structure_layout_unchanged": true,
+  "state_HTTP_metrics_unchanged": true,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "numerical_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r568-hc-moe-balanced-model-preparation/qualified-clients.tar.zst",
+    "sha256": "e4f3ff06233135cdeaf1e9f509224c919c105704b8d783403eac97ac758d89b1",
+    "bytes": 52228232,
+    "members": 28
+  },
+  "next": "Canonical original-Q2 C1 AR/noMTP PP2048/chunk2048/TG128 corpus-walk comparison with actual balanced launches and loaded-image/output witnesses. Normal R509/R520 remains until model delivery qualifies."
+}

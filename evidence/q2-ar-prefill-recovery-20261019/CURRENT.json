@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R567balanced HC completeGPU96pairs/737856FP64/graphs/wholeimage/31hashes/exactCPUreplay/external closure pass. Operator1.704276to1.675687ms(-1.677495%),6/6favorable,bothorders;positive retained,sharedmodel delivery pending.",
+  "latest_completed_block": "R568 shared C17 balanced HC model preparation; original-model GPU gate pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-hc-moe-balanced-20261029-r567",
@@ -19,7 +19,7 @@
     "status": "BALANCED_HC_GPU_EXACT_COMPONENT_POSITIVE_MODEL_DELIVERY_PENDING"
   },
   "owned_gpu_work_remaining": false,
-  "next": "P05:integrate the R567qualified balanced HC producer through shared C17 phase/shape/target selection and common bench/server numerical entry,then canonical originalmodel PP2048/TG128 delivery. No minimumgain veto;normalR509/R520 and MTPpause stay until qualified.",
+  "next": "Canonical original-Q2 C1 AR/noMTP PP2048/chunk2048/TG128 corpus-walk comparison with actual balanced launches and loaded-image/output witnesses. Normal R509/R520 remains until model delivery qualifies.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "P05:integrate the R567qualified balanced HC producer through shared C17 phase/shape/target selection and common bench/server numerical entry,then canonical originalmodel PP2048/TG128 delivery. No minimumgain veto;normalR509/R520 and MTPpause stay until qualified.",
+  "next_action": "Canonical original-Q2 C1 AR/noMTP PP2048/chunk2048/TG128 corpus-walk comparison with actual balanced launches and loaded-image/output witnesses. Normal R509/R520 remains until model delivery qualifies.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R567 GPU component, exact saved-array CPU replay and external closure complete. Retain -1.677495% complete-operator latency; common C17/model integration and original-model performance acceptance remain.",
+  "current_work": "R568 shared C17 balanced-HC model integration built and verified: 51 host/sanitizer tests, all old functions/images exact, actual 16-argument entries and common three-client archives. Original-model launch/performance gate next.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: completed independent R567 publication audit; all original archived metadata and closure receipts verify; positive shared-model integration is next",
+  "current_goal_turn_classification": "progress: committed R567 positive qualification and completed R568 common-core/model source, host, sanitizer, machine-body and three-client build gates",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8165,7 +8165,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "P05:integrate the R567qualified balanced HC producer through shared C17 phase/shape/target selection and common bench/server numerical entry,then canonical originalmodel PP2048/TG128 delivery. No minimumgain veto;normalR509/R520 and MTPpause stay until qualified.",
+  "next_available_safe_action": "Canonical original-Q2 C1 AR/noMTP PP2048/chunk2048/TG128 corpus-walk comparison with actual balanced launches and loaded-image/output witnesses. Normal R509/R520 remains until model delivery qualifies.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17730,5 +17730,26 @@
     "GPU_qualified": true,
     "component_positive": true,
     "normal_default_changed": false
+  },
+  "r568": {
+    "status": "SHARED_C17_HC_BALANCED_MODEL_HOST_ISA_PASS_GPU_MODEL_PENDING",
+    "record": "docs/development/validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json",
+    "sha256": "d7ab1a300e0abcf749710d34a3be67cd57bf4a5cf765ace2252a05bfcc8b92fd",
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "binaries": {
+      "bench": {
+        "path": "build/q2-hc-moe-balanced-model-r568/synapse-lie-bench",
+        "sha256": "62129df2f4ccc84bd6784fdb8eb897f2ae8a174cc35dcfc3227aab2dfce8af8e"
+      },
+      "server": {
+        "path": "build/q2-hc-moe-balanced-model-r568/synapse-lie-server",
+        "sha256": "efa2f575446c304d2ee7766fd8dd0426b655c56d22086f8fc4195b9693858bf1"
+      },
+      "captured": {
+        "path": "build/q2-hc-moe-balanced-model-r568/synapse-lie-bench-captured",
+        "sha256": "ac943fdfdfcabff7972b9e379997d9bb36246f0448b88836d4209c2dd1699ed7"
+      }
+    }
   }
 }

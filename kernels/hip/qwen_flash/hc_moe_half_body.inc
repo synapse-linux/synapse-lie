@@ -49,6 +49,9 @@
   // hidden2560 and eight-value ownership preserve all per-value FMA chains.
   const bool aligned_experts =
       reinterpret_cast<std::uintptr_t>(expert_out) % 16 == 0;
+#if defined(LIE_HC_MOE_BALANCED_PREPARE)
+#include "hc_moe_balanced_prepare.inc"
+#else
   for (std::uint32_t i = threadIdx.x * 8; i < hidden; i += kThreads * 8) {
     float4 lo{0.0F, 0.0F, 0.0F, 0.0F}, hi{0.0F, 0.0F, 0.0F, 0.0F};
     const __half* rows =
@@ -92,6 +95,7 @@
     *reinterpret_cast<float4*>(moe + i) = lo;
     *reinterpret_cast<float4*>(moe + i + 4) = hi;
   }
+#endif
   // All lanes finish the shared row before any stream reads it.
   __syncthreads();
 #ifdef LIE_HC_MOE_STAGE_MARK

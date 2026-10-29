@@ -2453,3 +2453,12 @@ occupancy or model PP/TG. Retain the reproducible small positive and connect
 shared C17 bench/server model admission next;normalR509/R520/MTPpause stay until
 canonical model/phase/fallback guards pass. No minimum-gain cutoff.
 [Result](validation/qwen-hc-moe-balanced-component-2026-10-29.json).
+
+
+R568 connects the positive R567HC producer to shared C17 model selection and the
+common bench/server numerical entry. One canonical body retains original FMA/
+rounding/order/storage;complete qualified candidate machine bytes/metadata,
+24native HC functions and35other images stay exact. All51host/sanitizer/entry/
+CMake checks pass. Original-model actual launch,PP2048/TG128 and normal delivery
+remain open;no another marginal kernel variant before this positive's model
+gate. [Receipt](validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json).

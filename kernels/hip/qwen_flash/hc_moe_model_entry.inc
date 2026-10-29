@@ -4,6 +4,14 @@
     defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
 #error "HC issue-fence normal and diagnostic policies are mutually exclusive"
 #endif
+#if defined(LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC
+#if !defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED) || !LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED
+#error "HC balanced qualification requires the selected issue-fence parent"
+#endif
+#if defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC
+#error "HC balanced and register-even diagnostic policies are mutually exclusive"
+#endif
+#endif
 template<class Kernel>
 static bool HcMoeNextEnqueue(const lie_qwen_hc_moe_next_binding *b, float eps,
                              void *stream_handle, Kernel kernel) {
@@ -42,7 +50,17 @@ extern "C" bool lie_hip_qwen_hc_moe_register_even(
   // or public option changes the production policy after graph capture.
   constexpr bool issue_fence=true;
 #endif
+#if defined(LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC
+  // Private same-image comparison. Resolve once before graph capture; model
+  // acceptance must precede normal automatic admission.
+  static const bool balanced=lie_kernel_variant_enabled(
+      true,std::getenv("LIE_DIAG_HC_MOE_BALANCED"));
+  const auto variant=lie_qwen_hc_moe_balanced_select(b,balanced&&issue_fence);
+  if (variant==LIE_QWEN_HMN_VARIANT_BALANCED_PREPARE)
+    return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeBalancedPrepareKernel);
+#else
   const auto variant=lie_qwen_hc_moe_register_even_select(b,issue_fence);
+#endif
   if (variant==LIE_QWEN_HMN_VARIANT_REFUSED) return false;
   if (variant==LIE_QWEN_HMN_VARIANT_ISSUE_FENCE)
     return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeHalfIssueFenceKernel);

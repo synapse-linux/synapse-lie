@@ -34212,3 +34212,35 @@ release4e0774a9c619791df9ccf98f0f4ebd2f6df536189c1365ba2d26d64c7cb0a404
 at2026-10-29T10:30:37.244815UTC. Two external ownedPID/start/group scans and KFD
 empty,boot/modelstat/registry links pass. Leases=[]under waiver,no waived-lock/
 port claim. No own job/waiter/reservation/futuregrant remains.
+
+
+## 2026-10-29 — R568 balanced HC enters the shared C17 model path
+
+The R567 positive now has an additive C17 variant/selector and uses the existing
+shared 16-argument numerical enqueue. Existing variant values/borrowed layouts,
+ordinary-prefill2048/adjacent/no-steering/no-MTP/context eligibility,alias rules
+and error/lifetime behavior remain. A private same-binary process-static option
+compares balanced ownership against the selected issue-fence control. The normal
+build stays unchanged until original-model acceptance;no public tuning option.
+
+The former qualification-only body/map/producer now forwards to one canonical
+numerical definition. Its entire composed source and the balanced function's
+instructions/fullmetadata match R566/R567 exactly. All24original HC functions/
+metadata,20normal public entries,old C17 core/matrix functions and other35complete
+GPUimages stay exact. Bench,server and captured bench link the same new core/
+numerical archives;all masked preflights exit0. The inherited build-info profile
+is explicitly not claimed as the new numerical source identity;binary,source,
+complete code-object and link-map hashes bind this preparation separately.
+
+All51host/ASan/UBSan/LSan/actual-entry/build-policy CTests pass once. Two initial
+publication-only regex failures are retained;CTest's single-digit padding was
+inspected before the corrected reporter accepted all51unique named records and
+all ten new entry cases. No host tests or GPU workloads were repeated. Local
+CPUpeak95.250C under98C,nice10/two jobs/GPUmasked. No .157 stage or admission.
+The three clients,archives,objects and changed source are archived with SHA256.
+[Preparation receipt](development/validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json).
+
+Next: canonical original-Q2 C1 AR/noMTP PP2048/chunk2048/TG128 corpuswalks,actual
+balanced launches and complete loaded-image/output witnesses. R567 remains latest
+actual strong/release;normalR509/R520 and MTPpause stay. Component latency is not
+a model throughput claim;no new quality,real-device-fault or futuregrant claim.

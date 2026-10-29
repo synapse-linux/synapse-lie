@@ -5055,3 +5055,13 @@ corrected metadata contract with every numerical helper and nonmetadata checker
 statement unchanged. This fixes qualification metadata only, with no executor,
 model, numerical ABI, precision or normal selection change. Receipt:
 `docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json`.
+
+
+### Qwen HC balanced-producer qualification
+
+The internal HC variant enum appends `BALANCED_PREPARE`;existing values remain
+0/1/2. The new C17 selector and private model comparison reuse the original
+borrowed-span structure and16argument HIP enqueue. Public structure layouts,
+persisted State,HTTP and metrics contracts are unchanged. Core and numerical
+consumers must rebuild together to resolve the additive C symbol. Host/link and
+component evidence do not establish original-model dispatch or serving parity.

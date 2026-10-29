@@ -7,11 +7,17 @@ import sys
 R=Path(__file__).resolve().parents[2];B=Path(sys.argv[1]).resolve()
 B.mkdir(parents=True,exist_ok=True)
 path=R/'kernels/hip/qwen_flash/hc_moe_half_body.inc';original=path.read_text()
+switch = '#if defined(LIE_HC_MOE_BALANCED_PREPARE)\n#include "hc_moe_balanced_prepare.inc"\n#else\n'
+assert original.count(switch) == 1
+original = original.replace(switch, '', 1)
+end_switch = '  }\n#endif\n  // All lanes finish the shared row before any stream reads it.'
+assert original.count(end_switch) == 1
+original = original.replace(end_switch, '  }\n  // All lanes finish the shared row before any stream reads it.', 1)
 begin=original.index('  for (std::uint32_t i = threadIdx.x * 8; i < hidden; i += kThreads * 8) {')
 end=original.index('  // All lanes finish the shared row before any stream reads it.',begin)
 old=original[begin:end]
 assert old.count('__fmaf_rn(')==16 and old.count('for (std::uint32_t s = 0; s < used; ++s)')==1
-new=(R/'tools/qualification/hc-moe-balanced-prepare.inc').read_text()
+new=(R/'kernels/hip/qwen_flash/hc_moe_balanced_prepare.inc').read_text()
 assert new.count('__fmaf_rn(')==20 and new.count('for (std::uint32_t s = 0; s < used; ++s)')==1
 candidate=original[:begin]+new+original[end:]
 assert candidate.replace(new,old,1)==original

@@ -1,25 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Same original HC expert order, normalization, injection and four barriers.
-#include "../../kernels/hip/qwen_flash/hc_moe_issue_fence.hpp"
-#include "hc-moe-balanced-map.h"
+#include "../../kernels/hip/qwen_flash/hc_moe_balanced.hpp"
 #include "hc-moe-balanced-probe.h"
-namespace lie::qwen_hip::hc {
-__global__ void HcMoeBalancedPrepareKernel(
-    float* res,const __half* expert_out,const float* weights,
-    const float* shared_out,const float* gate,std::uint32_t gate_stride,
-    std::uint32_t used,const float* inject,std::uint32_t inject_parts,
-    const float* gamma,float* norm_scales,std::uint32_t hidden,float eps,
-    __half* norm_half,const float* next_inject_w,float* next_inject) {
-#define LIE_HC_MOE_NEXT_INJECT 1
-#define LIE_HC_MOE_REGISTER_EVEN_PRIVATE 1
-#define LIE_HC_MOE_STAGE_MARK(index) HcMoeIssueFence()
-#include "hc-moe-balanced-body.inc"
-#undef LIE_HC_MOE_STAGE_MARK
-#undef LIE_HC_MOE_REGISTER_EVEN_PRIVATE
-#undef LIE_HC_MOE_NEXT_INJECT
-}
-}
 extern "C" const void* lie_qualify_hc_moe_balanced_kernel(bool candidate) {
   using namespace lie::qwen_hip::hc;
   return candidate?reinterpret_cast<const void*>(HcMoeBalancedPrepareKernel)

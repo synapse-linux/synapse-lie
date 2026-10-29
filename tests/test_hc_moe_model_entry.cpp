@@ -12,7 +12,7 @@
 struct __half{};
 using hipStream_t=void*;
 struct dim3{unsigned x,y,z;explicit dim3(unsigned a=1,unsigned b=1,unsigned c=1):x(a),y(b),z(c){}};
-enum {HcMoeHalfNextInjectKernel=17,HcMoeHalfRegisterEvenKernel=19,HcMoeHalfIssueFenceKernel=23};
+enum {HcMoeHalfNextInjectKernel=17,HcMoeHalfRegisterEvenKernel=19,HcMoeHalfIssueFenceKernel=23,HcMoeBalancedPrepareKernel=29};
 struct Launch{int symbol;dim3 grid,block;void* stream;std::vector<uintptr_t> args;};
 static std::vector<Launch> launches;
 template<class T>static uintptr_t argument(T value){
@@ -31,6 +31,12 @@ int main(){
  const bool expected_issue=LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED||
      (LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC&&
       (!setting||std::strcmp(setting,"1")==0));
+#if defined(LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC) && LIE_QWEN_HC_MOE_BALANCED_MODEL_DIAGNOSTIC
+ const char* balanced_setting=std::getenv("LIE_DIAG_HC_MOE_BALANCED");
+ const bool expected_balanced=!balanced_setting||std::strcmp(balanced_setting,"1")==0;
+#else
+ const bool expected_balanced=false;
+#endif
  auto ptr=[](uintptr_t at){return reinterpret_cast<void*>(at);};
  lie_qwen_hc_moe_next_binding b{};b.rows=2048;b.hidden=2560;b.streams=4;
  b.used=10;b.parts=3;b.gate_stride=513;
@@ -42,12 +48,13 @@ int main(){
  void* stream=ptr(0x50000000);const float eps=1e-6f;
  assert(lie_hip_qwen_hc_moe_register_even(&b,eps,stream));assert(launches.size()==1);
  const auto& l=launches[0];
- assert(l.symbol==(expected_issue?23:19));
+ assert(l.symbol==(expected_balanced?29:expected_issue?23:19));
  assert(l.grid.x==2048&&l.grid.y==1&&l.grid.z==1&&l.block.x==256&&l.block.y==1&&l.block.z==1&&l.stream==stream);
  assert((l.args==std::vector<uintptr_t>{at(0),at(1),at(2),at(3),at(4),513,10,at(5),3,at(6),at(7),2560,std::bit_cast<uint32_t>(eps),at(8),at(9),at(10)}));
  const int original_symbol=l.symbol;
  // Process-static policy cannot silently change after an environment edit.
  assert(setenv("LIE_DIAG_HC_MOE_ISSUE_FENCE",expected_issue?"0":"1",1)==0);
+ assert(setenv("LIE_DIAG_HC_MOE_BALANCED",expected_balanced?"0":"1",1)==0);
  assert(lie_hip_qwen_hc_moe_register_even(&b,eps,stream));
  assert(launches.back().symbol==original_symbol);
  unsigned refusals=0;
