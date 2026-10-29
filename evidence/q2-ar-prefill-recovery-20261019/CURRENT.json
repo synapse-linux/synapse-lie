@@ -18,8 +18,8 @@
     "external_passed": true,
     "status": "BUFFER32_SMALL_COMPONENT_GAIN_RETAINED_GLOBAL32_REGRESSION_NOT_SELECTED_MODEL_DELIVERY_PENDING"
   },
-  "owned_gpu_work_remaining": false,
-  "next": "One bounded fresh live-admission attempt for this exact plan, then actual loaded-module/SSM dispatch verification, full warmups and ABBA, collection/replay/strong/release/two external owned retirement scans.",
+  "owned_gpu_work_remaining": true,
+  "next": "Poll the same live session7602/owned R580 runner; after terminal state collect and replay the unchanged frozen review, strong/release and two external scans. Do not relaunch on an observation timeout.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3211,7 +3211,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "One bounded fresh live-admission attempt for this exact plan, then actual loaded-module/SSM dispatch verification, full warmups and ABBA, collection/replay/strong/release/two external owned retirement scans.",
+  "next_action": "Continue the admitted R580 only; no second GPU scope or MTP resumption.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3671,7 +3671,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R580 full256K saved selected R509 versus R579 SSM buffer model method frozen; GPU admission pending",
+  "current_work": "R580 admitted; first original selected-R509 full256K diagnostic trace running",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R579 committed; distinct-reference R580 complete method and live predecessor/state gates qualified; no new model-rate result",
+  "current_goal_turn_classification": "progress: R579 integration and R580 method committed; fresh actual-reference GPU comparison admitted and verified live",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11709,7 +11709,36 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": null,
+  "active_runtime": {
+    "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
+    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+    "state": "RUNNING_CONTROL_PROFILE",
+    "admission": {
+      "at": "2026-10-29T17:07:27.026876+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 158579,
+      "supervisor_start_ticks": 69477129
+    },
+    "current_case": "profile-control-262144",
+    "observed_KFD": [
+      "158610"
+    ],
+    "local_driver_exec_session": 7602,
+    "local_launcher_PID": 1956716,
+    "local_launcher_start_ticks": 31507865,
+    "observation": "evidence/q2-ar-prefill-recovery-20261019/r580-ssm-q8-buffer-model256k/observation-20261029T171019932391Z.json",
+    "observation_sha256": "a6a3d076a6b1f85dc97e4b45b5a1ff1f79f1a09fff5035784460edbf1b1ce38c",
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "model_result_available": false,
+    "future_grant": false,
+    "completed_cases": []
+  },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14157,7 +14186,31 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-ssm-q8-buffer-model256k-20261029-r580",
+    "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
+    "admission_at": "2026-10-29T17:07:27.026876+00:00",
+    "supervisor_pid": 158579,
+    "supervisor_start_ticks": 69477129,
+    "local_driver_session": 7602,
+    "local_launcher_pid": 1956716,
+    "local_launcher_start_ticks": 31507865,
+    "cases": [
+      "profile-control-262144",
+      "profile-candidate-262144",
+      "control-warmup",
+      "candidate-warmup",
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "whole_seconds": 12000,
+    "CPU_limit_mC": 100000,
+    "future_grant": false
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -17863,10 +17916,11 @@
     "GPU_used": false
   },
   "r580": {
-    "status": "FROZEN_METHOD_ONLY_NOT_ADMITTED",
+    "status": "ADMITTED_RUNNING_CONTROL_PROFILE",
     "plan_sha256": "a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a",
     "receipt": "docs/development/validation/qwen-ssm-q8-buffer-model256k-method-2026-10-29.json",
     "sha256": "a404d2ce4aeea2ff3802b741243eb1142668242c81b73bd0e23e334845d8df0a",
-    "GPU_used": false
+    "GPU_used": true,
+    "session_id": 7602
   }
 }

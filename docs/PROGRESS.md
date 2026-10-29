@@ -34697,3 +34697,12 @@ Plan a3d05d3ba5bc5d14e6d85a44d8364edbf29815b09fa057eee7e19eeaa553da8a;
 FD/peer waiver applies; retain bounded owned closure/release/two external
 scans/exact CPUreplay. No normal selection or new PP/TG claim;MTPpaused.
 [Frozen comparison](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-MODEL256K-R580-METHOD.md).
+
+R580 START: admitted2026-10-29T17:07:27.026876UTC,supervisor158579/start69477129;
+both GPUmasked preflights0. Original selected-R509 full256K control profile
+is running;local driver session7602/launcher1956716/start31507865 is live.
+Fresh runtime gates passed before stage;KFD158610belongs to the owned scope.
+No new throughput result or normal promotion yet. Preserve the same handle
+through the two profiles/full warmups/ABBA and mandatory closure;an observation
+timeout does not authorize restarting. Latest completed GPU release is R578;
+MTPpaused,no second scope/futuregrant. Method committed704eaca8c.

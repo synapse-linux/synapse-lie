@@ -15407,3 +15407,10 @@ runtime checks before stage. No admission yet. Limits900s/profile,1500s/walk,
 owner-waived-five-fds;no lock or port operation claimed. Bounded owned strong
 closure/release/two external scans/exact CPUreplay remain required. No remote
 build/install/tuning/model hash/conversion/cleanup/futuregrant.
+
+R580 START under the above plan:admitted2026-10-29T17:07:27.026876UTC,
+supervisor158579/start69477129;both GPUmasked identity preflights0. Owned
+first selected-R509 full256K diagnostic trace is running;local driver7602,
+launcher1956716/start31507865 remains live. No new PP/TG result or release.
+Retain this same bounded scope through profiles,warmups,ABBA,review and owned
+strong/release/external scans;no second window,lock/port claim or futuregrant.
