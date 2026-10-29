@@ -1,0 +1,18 @@
+{
+  "axis": "Shared consumer phase/context admission over unchanged lossless R551 panel arithmetic",
+  "basis": "R557 same-binary three-state data:whole short-walk PP+0.885790%,all6pairs/all4frontiers positive in all6pairs;R555 full256K remains negative/inconclusive.",
+  "change": "C17 selects panel only for actual ordinary2048-token prefill with physical frontier2K..8K;uses original core prefix/chunk/capacity metadata;native beyond8K,decode,MTP,vision,batch and unsupported paths. Candidate-only automatic default plus exact private overrides.",
+  "lifetimes": "Same48pack/mirror owner and executor borrow retained until successful retirement;no graph pointer invalidation or early free. Short scope does not eliminate the resource cost of longer sessions.",
+  "invariants": [
+    "Original model readonly",
+    "All37GPUimages/saved numerical object reused",
+    "No narrowing/requantization",
+    "No normal default before actual full context/AR guard",
+    "Accepted backend error never native retry",
+    "No new public CLI/HTTP/session/KV/reactive ABI"
+  ],
+  "GPU_used": false,
+  "MTP_optimization_paused": true,
+  "normal_default_changed": false,
+  "future_grant": false
+}

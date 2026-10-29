@@ -3,6 +3,12 @@
 
 ## Immutable Q2 weight panels
 
+R558 adds private consumer selection at ordinary2048-token physical frontiers
+through8192,including restored prefixes. Later contexts retain native while the
+same immutable48views and executor/graph loan remain alive. No early free,
+repreparation or snapshot mutation occurs at the boundary. C1candidate-only
+selection is host-qualified;full-context GPU/AR/resource admission remains open.
+
 R553's private model binding prepares/seals the48views once after normal executor
 allocation and before inference/capture. Its executor keeps the loan through
 successful execution-resource retirement;the original Model live-session guard

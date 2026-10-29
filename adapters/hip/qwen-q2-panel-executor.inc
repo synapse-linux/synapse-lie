@@ -19,10 +19,11 @@ bool Executor::LieDropQ2Panels(std::string* error) {
 }
 bool Executor::LieQ2PanelDown(const DeviceLayer& l,bool compact,
     const __half* scaled,const float* inverse,std::uint32_t rows,
-    bool ordinary_prefill,std::string* error) const {
+    const lie_qwen_iq2_prefill_scope* scope,std::string* error) const {
   const auto& c=config();
-  if(compact&&lie_q2_panel_borrow_.ticket&&model_->LieQ2PanelConsume()&&
-     ordinary_prefill&&rows==2048) {
+  if(compact&&lie_q2_panel_borrow_.ticket&&scope&&scope->chunk_tokens==rows&&
+     lie_qwen_q2_panel_model_context_allowed(model_->LieQ2PanelMode(),
+        scope->prefix_tokens,rows,scope->context_capacity,scope->ordinary_prefill)) {
     const auto& layers=model_->layers();
     const auto layer=std::find_if(layers.begin(),layers.end(),
         [&](const auto& item){return &item==&l;});
@@ -36,7 +37,7 @@ bool Executor::LieQ2PanelDown(const DeviceLayer& l,bool compact,
       lie_qwen_q2_panel_view view{};lie_error detail{};
       const auto status=lie_qwen_q2_panel_lookup(model_->LieQ2PanelOwner(),
           &lie_q2_panel_borrow_,static_cast<std::uint32_t>(layer-layers.begin()),
-          l.ffn_down_exps.data,&request,rows,ordinary_prefill,true,&view,&detail);
+          l.ffn_down_exps.data,&request,rows,scope->ordinary_prefill,true,&view,&detail);
       if(status==LIE_OK) {
         // Accepted consumer failure is sticky; never enqueue native as retry.
         const bool ok=lie_qualify_q2_weight_panel(&request,&binding,view.mirror,

@@ -767,6 +767,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       verified,no decodepanel work. Normal policy and R555long cause remain
       open;no extrapolation to256K,no fittedcutoff or unchangedcurve retry.
       [Actual complete result](validation/qwen-q2-panel-residency8k-result-2026-10-29.json).
+    - [x] R558 source/shared-client bounded policy:reuse actual core prefix/
+      chunk/capacity/ordinary metadata,C17 overflow-safe2K..8Kconsumer gate,
+      private automatic default and strict load-once overrides. C1only;native
+      later/decode/MTP/vision/batch fallbacks. Same48mirrors/budget/executor-
+      graph loan retained,no early free. Actual-body normal/sanitizer tests,
+      all128frontiers/threecapacityscenarios/restore/fault/retirement pass;
+      threeclients/207dependencies/16staticedges,all37savedGPUimages exact.
+      No GPU/model or new performance claim;full-context/AR guards and normal
+      registry/fingerprint/caller integration remain before product admission.
+      [Host policy](validation/qwen-q2-panel-short-policy-2026-10-29.json).
     - [ ] Resolve normal performance admission using the qualified short residency
       comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the

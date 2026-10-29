@@ -1,0 +1,39 @@
+[
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "tools/qualification/q2_panel_model",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-short-tests-r558",
+      "-DCMAKE_BUILD_TYPE=Debug"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-short-tests-r558",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "ctest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-short-tests-r558",
+      "--output-on-failure",
+      "--parallel",
+      "1"
+    ],
+    "actual_exit_code": 0
+  }
+]

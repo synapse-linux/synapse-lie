@@ -1,5 +1,15 @@
 # Experimental transitional execution ABI 6
 
+## Private short-prefill Q2 policy — R558
+
+Additive C17 mode resolution and consumer-context eligibility reuse the shared
+kernel_plan frontier/overflow contract. Inputs are the existing actual core
+prefix,chunk,capacity and ordinary-prefill facts;no retained duplicate counter.
+A private build may select short-prefill by default;normal builds remain OFF.
+Explicit diagnostic full/prepared-native/short overrides are strict and read
+only at model finish. Allfive C++class users rebuild coherently;no class-layout
+or public ABI version change. Actual model/launch/normal-plan guards are pending.
+
 ## Private matched Q2 residency control — R556
 
 The additive C17 model-mode parser accepts disabled,prepared-native and panel

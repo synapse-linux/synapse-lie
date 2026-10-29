@@ -1,3 +1,25 @@
+## 2026-10-29 — R558 shared automatic short-prefill candidate is host-qualified
+
+C17 now resolves the private build's load-once default/strict overrides and
+selects the panel consumer using the existing core prefix/chunk/capacity/ordinary
+metadata. Chunk2048 and actual restored physical frontier2K..8K are eligible;
+later contexts and unsupported/nonordinary scopes keep native. No duplicate
+session/context counter. Candidate-only automatic default;C1admission retains
+native for concurrency>1,MTP/vision/unsupported source/target/memory. Same48packs,
+mirror budget and executor/graph borrow persist through successful retirement;
+no pointer invalidation or early release at8K. Memory cost is not eliminated.
+Actual.inc normal and ASan/UBSan/LSan fixtures pass,including128frontiers/three
+capacities,restore after a long prefix,invalid/missing/mismatched scope,overflow,
+immutable choice,sticky accepted consumer failure and original close retry.
+Five class users recompiled consistently;bench/server/captured link,207source
+dependencies/16static edges/original close guards verified. All37GPUimages equal
+R556,no shader compile;localGPUmasked/nice10/max2jobs,CPU85.25Cpeak/98limit.
+No new GPU/model run,normal default or performance claim. R557short benefit is
+retained;new policy needs full256Koriginal-model/ordinaryAR/resource and actual
+launch/normal-plan integration gates. R509/R520selected,MTPpaused,R557latest
+actual release;no own GPUwork or futuregrant.
+[Source/client receipt](development/validation/qwen-q2-panel-short-policy-2026-10-29.json).
+
 ## 2026-10-29 — R557 short-context panel benefit repeats in six pairs
 
 All24cases,frozen review,390artifact hashes,exact independent CPUreplay and two

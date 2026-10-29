@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // CPU-only actual binding bodies with fake SDK/queues. No model forward.
 #include "lie/qwen_q2_panel_model.h"
+#include "lie/qwen_iq2_commit.h"
 #include "lie/hip_gpu_resources.hpp"
 #include "lie/memory_live.h"
 #include "lie/gguf.h"
@@ -15,6 +16,7 @@
 #include <vector>
 using __half=std::uint16_t;
 static constexpr std::uint64_t GiB=UINT64_C(1073741824),Bytes=330301440;
+static bool short_default=false;
 struct Backend {
   std::uintptr_t next=UINT64_C(0x4000000000);
   unsigned live=0,packs=0,consumers=0,native_half=0,native_float=0;
@@ -118,8 +120,10 @@ public:
   const auto& layers() const{return layers_;}
   const auto& config() const{return config_;}
   auto* LieQ2PanelOwner() const{return lie_q2_panels_;}
+  lie_qwen_q2_panel_model_mode LieQ2PanelMode() const{return lie_q2_panel_mode_;}
   bool LieQ2PanelConsume() const noexcept {
-    return lie_q2_panels_&&lie_q2_panel_mode_==LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL;
+    return lie_q2_panels_&&(lie_q2_panel_mode_==LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL||
+        lie_q2_panel_mode_==LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL);
   }
   bool LiePrepareQ2Panels(std::uint64_t,std::uint32_t,std::uint64_t,bool,std::string*);
   bool LieCloseQ2Panels(std::string*);
@@ -137,9 +141,17 @@ public:
   bool LieBindQ2Panels(std::string*);
   bool LieDropQ2Panels(std::string*);
   bool LieQ2PanelDown(const DeviceLayer&,bool,const __half*,const float*,
-      std::uint32_t,bool,std::string*) const;
+      std::uint32_t,const lie_qwen_iq2_prefill_scope*,std::string*) const;
+  // Preserve the existing fixture scenarios while testing the actual pointer
+  // boundary. Production forwards its original synchronous core metadata.
+  bool LieQ2PanelDown(const DeviceLayer& l,bool compact,const __half* scaled,
+      const float* inverse,std::uint32_t rows,bool ordinary,std::string* error) const {
+    const lie_qwen_iq2_prefill_scope scope{0,rows,262273,ordinary};
+    return LieQ2PanelDown(l,compact,scaled,inverse,rows,&scope,error);
+  }
 };
 #define LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC 1
+#define LIE_QWEN_Q2_PANEL_SHORT_DEFAULT short_default
 #include "../adapters/hip/qwen-q2-panel-model.inc"
 #include "../adapters/hip/qwen-q2-panel-executor.inc"
 static void setup(DeviceModel& d) {
@@ -189,6 +201,35 @@ static void modes() {
     assert(lie_qwen_q2_panel_model_mode_parse(s)==LIE_QWEN_Q2_PANEL_MODEL_DISABLED);
   assert(lie_qwen_q2_panel_model_mode_parse("1")==LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL);
   assert(lie_qwen_q2_panel_model_mode_parse("prepared-native")==LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_NATIVE);
+  assert(lie_qwen_q2_panel_model_mode_parse("short-prefill")==LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL);
+  assert(lie_qwen_q2_panel_model_mode_resolve(true,nullptr)==LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL);
+  assert(lie_qwen_q2_panel_model_mode_resolve(false,nullptr)==LIE_QWEN_Q2_PANEL_MODEL_DISABLED);
+  for(const char* value:{"","0","short-prefill ","SHORT-PREFILL","false","unknown"})
+    assert(lie_qwen_q2_panel_model_mode_resolve(true,value)==LIE_QWEN_Q2_PANEL_MODEL_DISABLED);
+  for(bool selected:{false,true}) {
+    assert(lie_qwen_q2_panel_model_mode_resolve(selected,"1")==LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL);
+    assert(lie_qwen_q2_panel_model_mode_resolve(selected,"prepared-native")==LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_NATIVE);
+  }
+}
+static void context_policy() {
+  const auto short_mode=LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL;
+  for(std::uint32_t frontier=2048;frontier<=262144;frontier+=2048) {
+    const auto prefix=frontier-2048;
+    for(std::uint32_t capacity:{frontier,262273u,1048576u}) {
+      assert(lie_qwen_q2_panel_model_context_allowed(short_mode,prefix,2048,capacity,true)==(frontier<=8192));
+      assert(lie_qwen_q2_panel_model_context_allowed(LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL,prefix,2048,capacity,true));
+      for(auto mode:{LIE_QWEN_Q2_PANEL_MODEL_DISABLED,LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_NATIVE})
+        assert(!lie_qwen_q2_panel_model_context_allowed(mode,prefix,2048,capacity,true));
+      assert(!lie_qwen_q2_panel_model_context_allowed(short_mode,prefix,2048,capacity,false));
+      assert(!lie_qwen_q2_panel_model_context_allowed(short_mode,prefix,2047,capacity,true));
+      assert(!lie_qwen_q2_panel_model_context_allowed(short_mode,prefix,2048,frontier-1,true));
+    }
+  }
+  assert(lie_qwen_q2_panel_model_context_allowed(short_mode,6144,2048,8192,true));
+  assert(!lie_qwen_q2_panel_model_context_allowed(short_mode,6145,2048,262273,true));
+  assert(!lie_qwen_q2_panel_model_context_allowed(short_mode,UINT32_MAX,2048,UINT32_MAX,true));
+  assert(!lie_qwen_q2_panel_model_context_allowed(short_mode,0,2048,0,true));
+  assert(!lie_qwen_q2_panel_model_context_allowed(static_cast<lie_qwen_q2_panel_model_mode>(127),0,2048,262273,true));
 }
 static void native_paths() {
   for(unsigned mode=0;mode<7;++mode) {
@@ -255,10 +296,51 @@ static void partial_prepare(const char* setting) {
   assert(!partial.LieQ2PanelOwner()&&partial.lie_q2_panel_pending_&&!gpu.packs&&gpu.live==48);
   close(partial);
 }
+static void short_model_boundary() {
+  short_default=true;unsetenv("LIE_DIAG_Q2_WEIGHT_PANEL");
+  DeviceModel d;setup(d);std::string error;
+  assert(d.LiePrepareQ2Panels(8*GiB,1,GiB,false,&error));
+  assert(d.LieQ2PanelMode()==LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL);
+  assert(gpu.packs==48&&gpu.live==96);
+  Executor e(d);assert(e.LieBindQ2Panels(&error));
+  const __half scaled[2]={1,2};const float inverse[2]={1,1};
+  std::int32_t tiles[2]={0,1},bounds[2]={0,1},slots[2]={1,0};float output[2]={};
+  e.s_={tiles,bounds,slots,output};
+  expected={d.layers_[0].ffn_down_exps.data,nullptr,scaled,inverse,nullptr,
+      tiles,bounds,slots,slots,nullptr,output};
+  // A changed environment/default cannot turn later contexts back into panel.
+  short_default=false;setenv("LIE_DIAG_Q2_WEIGHT_PANEL","1",1);
+  for(std::uint32_t frontier=2048;frontier<=262144;frontier+=2048) {
+    const lie_qwen_iq2_prefill_scope scope{frontier-2048,2048,262273,true};
+    assert(e.LieQ2PanelDown(d.layers_[0],true,scaled,inverse,2048,&scope,&error));
+  }
+  assert(gpu.consumers==4&&gpu.native_half==124&&gpu.packs==48&&gpu.live==96);
+  assert(!d.LieCloseQ2Panels(&error)&&gpu.live==96); // No early graph-loan release.
+  const lie_qwen_iq2_prefill_scope restored{6144,2048,262273,true};
+  assert(e.LieQ2PanelDown(d.layers_[0],true,scaled,inverse,2048,&restored,&error));
+  assert(gpu.consumers==5&&gpu.packs==48); // Reused view after restoring a short prefix.
+  auto wrong=restored;wrong.chunk_tokens=1024;
+  assert(e.LieQ2PanelDown(d.layers_[0],true,scaled,inverse,2048,&wrong,&error));
+  assert(e.LieQ2PanelDown(d.layers_[0],true,scaled,inverse,2048,nullptr,&error));
+  wrong=restored;wrong.ordinary_prefill=false;
+  assert(e.LieQ2PanelDown(d.layers_[0],true,scaled,inverse,2048,&wrong,&error));
+  assert(gpu.native_half==127&&gpu.consumers==5);
+  gpu.consumer_failure=true;
+  assert(!e.LieQ2PanelDown(d.layers_[0],true,scaled,inverse,2048,&restored,&error));
+  assert(gpu.native_half==127&&gpu.consumers==6); // Accepted error has no native retry.
+  assert(e.LieDropQ2Panels(&error));close(d);
+
+  short_default=true;unsetenv("LIE_DIAG_Q2_WEIGHT_PANEL");
+  DeviceModel concurrent;setup(concurrent);
+  assert(concurrent.LiePrepareQ2Panels(8*GiB,2,GiB,false,&error));
+  assert(!concurrent.LieQ2PanelOwner()&&!gpu.packs&&!gpu.child_opens);
+  close(concurrent);short_default=false;
+}
 int main() {
-  budgets();modes();native_paths();
+  budgets();modes();context_policy();native_paths();
   resident_and_retire(true);resident_and_retire(false);
-  partial_prepare("1");partial_prepare("prepared-native");
+  short_model_boundary();
+  partial_prepare("1");partial_prepare("prepared-native");partial_prepare("short-prefill");
   unsetenv("LIE_DIAG_Q2_WEIGHT_PANEL");
   std::puts("CPU-only actual Q2 model binding: fit,48-slot publication,immutable phase selection,sticky failures and retirement passed");
 }

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Private original-model binding; C17 owns fit,publication and resource lifetime.
 #if LIE_QWEN_Q2_WEIGHT_PANEL_MODEL_DIAGNOSTIC
+#ifndef LIE_QWEN_Q2_PANEL_SHORT_DEFAULT
+#define LIE_QWEN_Q2_PANEL_SHORT_DEFAULT 0
+#endif
 bool DeviceModel::LiePrepareQ2Panels(std::uint64_t session_bytes,
     std::uint32_t sessions,std::uint64_t deferred_scratch,bool vision,
     std::string* error) {
@@ -14,9 +17,12 @@ bool DeviceModel::LiePrepareQ2Panels(std::uint64_t session_bytes,
     return true;
   };
   const char* setting=std::getenv("LIE_DIAG_Q2_WEIGHT_PANEL");
-  lie_q2_panel_mode_=lie_qwen_q2_panel_model_mode_parse(setting);
+  lie_q2_panel_mode_=lie_qwen_q2_panel_model_mode_resolve(
+      LIE_QWEN_Q2_PANEL_SHORT_DEFAULT!=0,setting);
   if(lie_q2_panel_mode_==LIE_QWEN_Q2_PANEL_MODEL_DISABLED)return native("disabled");
   if(has_mtp_||vision||layers_.size()!=48)return native("model_scope");
+  if(lie_q2_panel_mode_==LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL&&sessions!=1)
+    return native("concurrency_scope");
   for(const auto& layer:layers_) {
     const auto& w=layer.ffn_down_exps;
     lie_qwen_q2_panel_plan plan{};
@@ -88,7 +94,8 @@ bool DeviceModel::LiePrepareQ2Panels(std::uint64_t session_bytes,
   lie_q2_panel_accounted_=static_cast<std::size_t>(info.allocated_bytes);
   bytes_+=lie_q2_panel_accounted_;
   std::fprintf(stderr,"LIE_Q2_PANEL_MODEL {\"state\":\"ready\",\"consumer\":\"%s\",\"slots\":%u,\"pack_calls\":%llu,\"mirror_bytes\":%llu,\"preparation_ns\":%llu,\"preparation_time_valid\":%s,\"future_session_bytes\":%llu,\"deferred_scratch_bytes\":%llu,\"reserve_bytes\":%llu,\"observed_available_bytes\":%llu}\n",
-      LieQ2PanelConsume()?"panel":"native",info.ready_slots,
+      lie_q2_panel_mode_==LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL?"short-prefill":
+        LieQ2PanelConsume()?"panel":"native",info.ready_slots,
       static_cast<unsigned long long>(info.pack_calls),
       static_cast<unsigned long long>(info.allocated_bytes),
       static_cast<unsigned long long>(info.preparation_ns),

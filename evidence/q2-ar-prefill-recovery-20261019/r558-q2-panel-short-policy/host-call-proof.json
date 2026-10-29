@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "candidate_only_automatic_short_policy": true,
+  "actual_core_scope_forwarded": true,
+  "all_five_class_users_agree_on_candidate_default": true,
+  "static_host_call_edges": [
+    {
+      "unit": "engine.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::Model::LieLoad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, gufo::models::qwen38_flash_next::ModelOptions const&, std::shared_ptr<gufo::models::qwen38_flash_next::Model>*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(void*, lie_qwen_build_stage)#1}::operator()(void*, lie_qwen_build_stage) const [clone .constprop.0]",
+      "callee": "gufo::models::qwen38_flash_next::rocm::DeviceModel::LiePrepareQ2Panels(unsigned long, unsigned int, unsigned long, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)"
+    },
+    {
+      "unit": "engine.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::Model::LieLoad(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, gufo::models::qwen38_flash_next::ModelOptions const&, std::shared_ptr<gufo::models::qwen38_flash_next::Model>*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)::{lambda(void*, lie_qwen_build_stage)#1}::operator()(void*, lie_qwen_build_stage) const [clone .constprop.0]",
+      "callee": "gufo::models::qwen38_flash_next::rocm::Executor::LieBindQ2Panels(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)"
+    },
+    {
+      "unit": "device_model.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::DeviceModel::LiePrepareQ2Panels(unsigned long, unsigned int, unsigned long, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+      "callee": "lie_qwen_q2_panel_model_mode_resolve"
+    },
+    {
+      "unit": "device_model.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::DeviceModel::LiePrepareQ2Panels(unsigned long, unsigned int, unsigned long, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+      "callee": "lie_qwen_q2_panel_model_source_plan"
+    },
+    {
+      "unit": "device_model.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::DeviceModel::LiePrepareQ2Panels(unsigned long, unsigned int, unsigned long, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+      "callee": "lie_qwen_q2_panel_budget_make"
+    },
+    {
+      "unit": "device_model.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::DeviceModel::LiePrepareQ2Panels(unsigned long, unsigned int, unsigned long, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+      "callee": "lie_qwen_q2_panel_prepare"
+    },
+    {
+      "unit": "device_model.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::DeviceModel::LiePrepareQ2Panels(unsigned long, unsigned int, unsigned long, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+      "callee": "lie_qwen_q2_panel_seal"
+    },
+    {
+      "unit": "device_model.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::DeviceModel::LieCloseResources(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+      "callee": "gufo::models::qwen38_flash_next::rocm::DeviceModel::LieCloseQ2Panels(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)"
+    },
+    {
+      "unit": "executor.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::Executor::LieQ2PanelDown(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, bool, __half const*, float const*, unsigned int, lie_qwen_iq2_prefill_scope const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const",
+      "callee": "lie_qwen_q2_panel_model_context_allowed"
+    },
+    {
+      "unit": "executor.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::Executor::LieQ2PanelDown(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, bool, __half const*, float const*, unsigned int, lie_qwen_iq2_prefill_scope const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const",
+      "callee": "lie_qwen_q2_panel_lookup"
+    },
+    {
+      "unit": "executor.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::Executor::LieQ2PanelDown(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, bool, __half const*, float const*, unsigned int, lie_qwen_iq2_prefill_scope const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const",
+      "callee": "lie_qualify_q2_weight_panel"
+    },
+    {
+      "unit": "executor.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::Executor::MoeExperts(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, float*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, bool, bool, lie_qwen_iq2_prefill_scope const*) const",
+      "callee": "gufo::models::qwen38_flash_next::rocm::Executor::LieQ2PanelDown(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, bool, __half const*, float const*, unsigned int, lie_qwen_iq2_prefill_scope const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const"
+    },
+    {
+      "unit": "executor.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::Executor::LieCloseResources(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)",
+      "callee": "lie_gpu_execution_resources_close"
+    },
+    {
+      "unit": "executor.cpp.o",
+      "caller": "gufo::models::qwen38_flash_next::rocm::Executor::LieDropQ2Panels(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) [clone .part.0]",
+      "callee": "lie_qwen_q2_panel_drop"
+    },
+    {
+      "unit": "executor.cpp.o",
+      "caller": "Executor::LieCloseResources",
+      "callee": "Executor::LieDropQ2Panels clone",
+      "evidence": "Actual resolved intra-object tail jump;no relocation fabricated"
+    },
+    {
+      "unit": "qwen_q2_panel_model.c.o",
+      "caller": "lie_qwen_q2_panel_budget_make",
+      "callee": "lie_memory_live_calculate"
+    }
+  ],
+  "actual_GPU_launch_verified": false,
+  "model_live_session_guard_retained": true,
+  "executor_retired_before_model_root": true,
+  "execution_drain_must_succeed_before_ticket_drop": true,
+  "stored_k": 768,
+  "logical_k": 640,
+  "catalog_source_sha256": "b8ad02974fe907cf1dcf2f7bbc15c68f64af06c04ac54563de4ecfa431c949aa",
+  "config_source_sha256": "4d8ad50ce2114f5aab688c93f68766fe240e5aac53b3200442f66645b9360c80"
+}

@@ -11,9 +11,22 @@ extern "C" {
 typedef enum {
     LIE_QWEN_Q2_PANEL_MODEL_DISABLED = 0,
     LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_NATIVE = 1,
-    LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL = 2
+    LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL = 2,
+    LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL = 3
 } lie_qwen_q2_panel_model_mode;
 lie_qwen_q2_panel_model_mode lie_qwen_q2_panel_model_mode_parse(const char *);
+/* A private candidate may qualify automatic short-prefill selection. Existing
+ * normal builds pass false. Explicit overrides remain strict and load-once;
+ * "1" retains full diagnostic selection, not normal full-context admission. */
+lie_qwen_q2_panel_model_mode lie_qwen_q2_panel_model_mode_resolve(
+    bool short_prefill_default,const char *);
+/* Actual physical frontier includes restored context. Reuses kernel_plan's
+ * overflow-safe context contract. Chunk2048 and ordinary prefill are required;
+ * the measured short envelope ends at8192. This chooses a consumer only:
+ * mirrors/borrowed graph resources retain their existing model lifetime. */
+bool lie_qwen_q2_panel_model_context_allowed(lie_qwen_q2_panel_model_mode,
+    uint32_t prefix_tokens,uint32_t chunk_tokens,uint32_t context_capacity,
+    bool ordinary_prefill);
 /* Fresh observations AFTER ordinary weights/executor scratch are allocated.
  * Session bytes are the existing model's full requested-context estimate,not
  * current prefix size. Unknown host memory cannot admit additional mirrors. */

@@ -1342,3 +1342,8 @@ R557records separate three-state load/preparation,72measured frontier timings,
 12predeclared warmup frontiers and3diagnostic profiles. Allsixpair samples and
 slow runs are retained. The measured short-context PP benefit does not change
 public timing fields,normal admission or claim exact device highwater.
+
+R558private load diagnostics may identify `consumer:short-prefill`. This declares
+the fixed context policy,not a claim that every later forward uses panels.
+Actual short and native-late call counts need separate GPU launch qualification.
+No public metric/timer field or numerical count definition changes.

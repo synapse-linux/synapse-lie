@@ -2290,3 +2290,15 @@ policy is still open;the short scope does not resolve R555long-context cause
 or admit the full256Kpanel path. No unchangedcurve retry,fittedposthoccutoff,
 newprecision/default,MTPresumption or hardware-ceiling claim.
 [Allstates and complete samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-RESIDENCY8K-R557.md).
+
+### P03 shared bounded consumer policy preparation — R558
+
+The retained six-pair-positive R557short delivery now has an actual C17context
+selector using existing prefix/chunk/capacity/ordinary facts. A private candidate
+uses automatic short default;native remains beyond8K and for unsupported or
+nonordinary paths. Model preparation/graph loans retain their original complete
+lifetime,so this does not remove15.854GBresidency from long sessions. Actual-body
+normal/sanitizer/restore/overflow/fault tests pass;three clients/207dependencies/
+16staticedges verify,all37GPUimages unchanged with no shader compile. This closes
+the host/client boundary,not original-model whole256K/AR or normal-plan admission.
+[Receipt](validation/qwen-q2-panel-short-policy-2026-10-29.json).

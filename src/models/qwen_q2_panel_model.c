@@ -2,14 +2,32 @@
 #include "lie/qwen_q2_panel_model.h"
 #include "lie/gguf.h"
 #include "lie/memory_live.h"
+#include "lie/kernel_plan.h"
 #include <stdio.h>
 #include <string.h>
 lie_qwen_q2_panel_model_mode lie_qwen_q2_panel_model_mode_parse(const char *setting) {
+    return lie_qwen_q2_panel_model_mode_resolve(false,setting);
+}
+lie_qwen_q2_panel_model_mode lie_qwen_q2_panel_model_mode_resolve(
+    bool short_default,const char *setting) {
+    if(!setting)return short_default?LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL:
+        LIE_QWEN_Q2_PANEL_MODEL_DISABLED;
     if(setting && strcmp(setting,"1")==0)
         return LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL;
     if(setting && strcmp(setting,"prepared-native")==0)
         return LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_NATIVE;
+    if(strcmp(setting,"short-prefill")==0)
+        return LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL;
     return LIE_QWEN_Q2_PANEL_MODEL_DISABLED;
+}
+bool lie_qwen_q2_panel_model_context_allowed(lie_qwen_q2_panel_model_mode mode,
+    uint32_t prefix,uint32_t rows,uint32_t capacity,bool ordinary) {
+    if(!ordinary||rows!=2048||
+       (mode!=LIE_QWEN_Q2_PANEL_MODEL_RESIDENT_PANEL&&
+        mode!=LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL))return false;
+    const lie_kernel_context_scope range={2048,
+        mode==LIE_QWEN_Q2_PANEL_MODEL_SHORT_PREFILL?8192u:UINT32_MAX};
+    return lie_kernel_context_allowed(&range,prefix,rows,capacity);
 }
 static lie_status fail(lie_error *e,lie_status rc,const char *message) {
     if(e)snprintf(e->message,sizeof e->message,"%s",message);

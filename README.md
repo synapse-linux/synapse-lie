@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R558 private short-prefill candidate](docs/development/validation/qwen-q2-panel-short-policy-2026-10-29.json)
+uses shared C17 actual-context admission and the same qualified numerical images.
+Source/host/sanitizer and three-client checks pass;full-context GPU/AR guards
+and normal product admission remain pending. The normal build is unchanged.
+
 R555 qualifies the private Q2 panel model lifecycle and full256K comparison.
 The observed aggregate prefill change is-1.669%,so the normal build stays
 unchanged;the component benefit is retained for matched-memory investigation.

@@ -15147,3 +15147,17 @@ owner-waived-five-fds,no waived-lock/port claim. No own GPUjob/waiter/reservatio
 futuregrant. Short2K..8Kpanel netPP+0.885790%,6/6pairs;normal policy and long
 causality remain open. R509/R520selected,MTPpaused. Future scope needs fresh
 exact frozen plan/live gates;this FINE confers no admission.
+
+## R558 automatic short policy is local-only — 2026-10-29
+
+Private C17 shared context/mode policy and actual-body normal/ASan/UBSan/LSan
+fixtures pass. Host-only five-class-user/three-client rebuild retains all37GPU
+images byte-exact;no shader compile. GPUvisibilitymasked,nice10,max2jobs,
+CPU85.25Cpeak/98limit. No .157 action/stage/model read/GPUjob/FD/lease/waiter/
+reservation/admission. R557 remains latest actual strong/release;no current
+remote-idle claim from local checks. Candidate-only automatic short2K..8Kconsumer
+choice retains full48mirror and executor/graph lifetime. Full256K/AR/resource
+and actual-launch/normal integration gates remain before normal admission.
+Any new window needs its exact frozen scope and fresh live gates. Standing FD/
+peer waivers:leases=[],owner-waived-five-fds,no lock-operation/ownership claim.
+R509/R520selected,MTPpaused,no futuregrant.
