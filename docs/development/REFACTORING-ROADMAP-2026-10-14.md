@@ -841,6 +841,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       admission. Original-model/memory-saving/real-device-fault claims remain
       unproven,R559shortprefill positive preserved. No unchanged model retry.
       [Receipt](validation/qwen-q2-panel-native-component-2026-10-29.json).
+    - [x] R564 row-coordinate-only preparation:encode the original expert/row
+      outside the unchanged Kloop,retaining all original panel addresses and
+      Q2/Q8 arithmetic. Six normal/sanitizer CTests,188743680field checks and
+      737280three-loader argument sets per map case,5rejecting reader tests
+      and3actual wrongbuild refusals pass. Exact native/pack images and other
+      private functions remain;panel ISA527to515packets,VGPR79to83,zero
+      LDS/scratch/spills/barriers. Exact-object729pair qualifier is built;
+      GPUoutputs/graphs/timing remain unexecuted. No normal change or model
+      memory saving;R509/R520/MTPpause preserved.
+      [Receipt](validation/qwen-q2-panel-row-coordinate-preparation-2026-10-29.json).
     - [ ] P03single-layout delivery:resolve native scalar transport timing and adapt other reached
       Q2consumers,qualify fullGPU numerics/graphs/failures/timings,then replace
       duplicate resident upload through bounded source/graph ownership and

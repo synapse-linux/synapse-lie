@@ -2389,3 +2389,18 @@ keep native default and normal uploader. Static extra instructions and changed
 address delivery remain hypotheses,not measured causal counters. No new model
 run,precision change,memory saving or MTPresumption. Resolve this transport
 penalty before single-layout admission;the short-prefill gain remains retained.
+
+
+### P03 scalar row-coordinate addressing — R564
+
+R563's correct panel scalar consumer costs+6.234% versus original row-major.
+R564 changes only address preparation:encode expert/row before the original K
+loop and recover row/superblock with shifts. Full tensor address checks and the
+actual three-loader argument recorder pass;original mathematical operations,
+loops,tails and inactive slots remain. Static instructions527to515 but VGPR79to83;
+zero LDS/scratch/spills/barriers. The exact-object complete GPU qualifier is
+linked;GPU outputs and performance remain unverified. This is single-layout
+compatibility work,not a claim that this roughly6% cold-decode component is the
+largest current cost. Current stage priorities and R559 short-prefill benefit
+remain;normalR509/R520/MTPpause unchanged.
+[Receipt](validation/qwen-q2-panel-row-coordinate-preparation-2026-10-29.json).

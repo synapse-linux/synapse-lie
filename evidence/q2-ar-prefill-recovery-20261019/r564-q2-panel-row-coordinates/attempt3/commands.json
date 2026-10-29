@@ -1,0 +1,93 @@
+[
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "tools/qualification/q2_panel_row_coordinates",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564-attempt3/cpu",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DPython3_EXECUTABLE=/usr/bin/python3"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-CPU",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564-attempt3/cpu",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CTest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564-attempt3/cpu",
+      "-V",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/attempt3/CTest.xml"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-candidate",
+    "argv": [
+      "/opt/rocm/lib/llvm/bin/clang++",
+      "-DENGINE_ENABLE_HIP=1",
+      "-DHIPBLASLT_USE_ROCROLLER",
+      "-DLIE_ATTENTION_DISPATCH_STATS=1",
+      "-DLIE_C17_ROW_READER=1",
+      "-DLIE_C17_SAMPLING=1",
+      "-DLIE_DIRECTIONAL_STEERING=1",
+      "-DLIE_LONG_CONTEXT_WMMA=1",
+      "-DLIE_QWEN_Q2_FORMATS=1",
+      "-DLIE_QWEN_Q2_OPTIMIZED=1",
+      "-DLIE_VISION_WEIGHT_DECODE=1",
+      "-DQFN_ROCM_BUILD=1",
+      "-DUSE_PROF_API=1",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-D__HIP_ROCclr__=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-feature-normal-r393/provider-source",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-isystem",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-feature-normal-r393/provider-source/src/models/qwen38_flash_next/kernels/rocm/mmq",
+      "-include",
+      "chrono",
+      "-O2",
+      "-g",
+      "-DNDEBUG",
+      "-std=c++20",
+      "--offload-arch=gfx1151",
+      "-O3",
+      "-ffast-math",
+      "-fno-finite-math-only",
+      "-Wno-unused-command-line-argument",
+      "-DWITH_GZFILEOP",
+      "-MD",
+      "-MT",
+      "candidate.o",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564-attempt3/candidate.d",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564-attempt3/candidate.o",
+      "-x",
+      "hip",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-panel-row-probe.hip",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564-attempt3/cpu",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash"
+    ],
+    "actual_exit_code": 0
+  }
+]

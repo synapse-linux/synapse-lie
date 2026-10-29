@@ -34084,3 +34084,33 @@ compression/shared extents mean logical reduction is not physical freed space.
 Observed available space22,032,039,936 to25,608,073,216 bytes includes concurrent
 filesystem activity. Active R374 inputs/workload are untouched.
 [Retention inventory and restoration](development/validation/qwen-closed-evidence-retention-cleanup-2026-10-25.json).
+
+
+## 2026-10-29 — P03 scalar panel row coordinates prepared, R564
+
+The next single addressing axis encodes the original expert/row before the
+unchanged K loop. Original panel code/scale/half2 addresses, Q2/Q8 dot products,
+reduction, inactive slots and tails remain. The full original vector source is
+recovered by reversing one address initializer; the actual numerical entry is
+unchanged. The generated complete qualifier changes only the candidate include,
+entry and kernel identity. Shared graph/timing and independent array/FP64 reader
+remain the qualified original source.
+
+Six normal/ASan/UBSan/LSan CTests pass, including188743680field comparisons and
+737280actual three-loader argument sets per map case; three wrong-field controls,
+five rejecting reader tests and three actual target/object/digest build refusals
+pass. Original typed block objects are constructed in the new host recorder.
+The initial missing-include build failure is retained. Local preparation is GPU
+masked,nice10,max2jobs;peak94.125C under98C. No SSH/model/GPU run occurred.
+
+Complete ISA audit expands both VOPD slots: numerical operation counts and14
+explicit arguments remain exact. Native473packets/78VGPR; prior panel527/79;
+row-coordinate panel515/83. All have zero LDS,scratch,spills and barriers.
+The original native and pack images plus the new candidate are linked byte-exact
+into a frozen fixture archive. Fewer instructions with four extra registers is
+not a speed claim. Actual729full GPU pairs,4560FP64witnesses,three changed graphs
+and balanced48bank timing remain pending before any delivery decision.
+
+[Preparation receipt](development/validation/qwen-q2-panel-row-coordinate-preparation-2026-10-29.json).
+R509/R520 remain selected,MTP stays paused and actual model bytes removed remain0.
+R563 remains the latest actual strong/release;no new GPUadmission or futuregrant.

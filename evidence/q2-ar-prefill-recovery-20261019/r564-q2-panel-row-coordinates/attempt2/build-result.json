@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "normal_default_changed": false,
+  "source_proof": {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "original_vector_source": "kernels/hip/qwen_flash/moe_vector.hpp",
+    "original_vector_sha256": "44bcd74f77afbe07988176ad6425fd9cee038df313e7770b02f3369a01128185",
+    "exact_reversible_vector_edit": true,
+    "vector_address_statements_changed": 1,
+    "loop_reduction_tail_inactive_math_unchanged": true,
+    "original_panel_dot_source_sha256": "0e19785ae18a55aa5dc942f3367cddcea6a4a5b52c7c2d30da7fca4a3e01c583",
+    "exact_reversible_dot_loader_edit": true,
+    "original_entry_source_sha256": "29351c4d5e2db8b22bab09a0d38593f54226ad345127576913be3e190b466870",
+    "actual_entry_unchanged": true,
+    "outputs": {
+      "q2-panel-row-dot-body.inc": "e01703cb2069a4d45d391fbd4d42e1664c9c497f51771c716612f76da7f8fc1b",
+      "q2-panel-row-vector.hpp": "785d4cf2ea3453cd8c999168efbb89c632c0072a4091a636c3d8854b50779e3e",
+      "actual-q2-panel-native-entry.inc": "29351c4d5e2db8b22bab09a0d38593f54226ad345127576913be3e190b466870",
+      "actual-dot-recorder.inc": "73dc377612c044c5a14f8395c9a57a65208886dbfd458768158977924d523e62",
+      "actual-row-binding.cpp": "dc4e50c32f6d97d1078ba85e15855bd76db9048852c9d2be462d9466f30e7db2"
+    }
+  },
+  "attempt": 2,
+  "build": "build/q2-panel-row-coordinates-r564-attempt2",
+  "numerical_math_changed": false,
+  "original_K_loop_and_reduction_unchanged": true,
+  "candidate": {
+    "path": "build/q2-panel-row-coordinates-r564-attempt2/candidate.o",
+    "sha256": "c9667df1ca418d60506e853f9ff0e7842e771fa03b8475069826b553c7c66498"
+  },
+  "parent_panel": {
+    "path": "build/q2-panel-native-decode-r561-hip2/candidate.o",
+    "sha256": "6cb1f400efdd51c050ee4d4a88f1acd3a1321d7d5b92c7cddfa48ab3c32526fa"
+  },
+  "actual_CTests": 4,
+  "full_tensor_address_fields_per_case": 188743680,
+  "actual_loader_argument_sets_per_case": 737280,
+  "GPU_numerics_qualified": false,
+  "source_sha256": {
+    "tools/qualification/q2-panel-row-coordinates.h": "9475dcbf1e339be8f0aaef019b33621c878b545c990c6ec6764110de5058c623",
+    "tools/qualification/q2-panel-row-probe.h": "20b5093e1ba5756fd115790ff2ac21aad183274b0954ee802566cb711a2dc522",
+    "tools/qualification/q2-panel-row-probe.hip": "fd6dccc2db4c26d9ebcba67abb17b8d97ff4db5c53885eca3125f337b53ec34b",
+    "tools/qualification/prepare-q2-panel-row-coordinates.py": "06b86389bd2001d06ca22f24f198265e2413f7e31e89dcb7cf688937b6ffa6bc",
+    "tools/qualification/test-q2-panel-row-coordinates.cpp": "42852ef12ad2ad51d800ab646db7f1f6dfa75920d55d8b2cf177a05e28561fb8",
+    "tools/qualification/q2_panel_row_coordinates/CMakeLists.txt": "1b4cd780ba308bc3b8e2c7be16ae6d6dafc275fe4d44866a53cadf78f0305fa3"
+  },
+  "retained_source_sha256": {
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "src/models/qwen_routed.c": "d6d5b3ce836f998afa4e67797604fdd789e908a7bfc37577bdcc3bc6dee3d75f",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-three-main.cpp": "d633c1e8474e8c9149941eb189fd469a1c6b2000c170e05274abfc6346fa8b4c",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/q2-panel-native-gpu.cpp": "301dbc1fa94a72127316f4b4f0eb3437312f6e165792d2f9b849654e8dd8d1cd",
+    "tools/qualification/q2-panel-native-graph.h": "ae67786ef12619ebce352ebe8aeac8e3c0bcb7e00205d79d643b290cd50cadd3",
+    "tools/qualification/q2_panel_native_gpu/CMakeLists.txt": "a1e27f6d0473c7f903b7301d7de61a66e2fe1b24b444900bcc246036df9bb862",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/review-q2-panel-native.py": "0cc3dedcffc98377308587d0a7253800f5dfad0fd83de4966117a71b0bc53af3",
+    "tools/qualification/review-q2-weight-panel.py": "36a9167a18ac8213387ff52d33033c7dd0341aa2ea647a5aa63221c0d2215853",
+    "tools/qualification/test-q2-panel-native-graph.c": "075c4b409d7da25c5234489896abe4ab6001281e136da53bc066cbd934f2d622",
+    "tools/qualification/test-q2-panel-native-review.py": "46ef97a5ad0769e2ebd980562fc53fdb847ce6d0155199b6434a5ab45f48b688"
+  },
+  "future_grant": false
+}

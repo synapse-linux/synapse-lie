@@ -1,0 +1,27 @@
+[
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "tools/qualification/q2_panel_row_coordinates",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564/cpu",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-CPU",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-panel-row-coordinates-r564/cpu",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 1
+  }
+]

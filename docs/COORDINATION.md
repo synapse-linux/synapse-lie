@@ -15201,3 +15201,16 @@ panel/late5952native versus6144control native and48candidate packs verify.
 Paired saved trace geometry/counts and signed interval closure0 recheckedCPU-only.
 The same live driver2194/supervisor151422continues full warmups/ABBA. No release
 or final throughput claim;no second window,new GPUstage or futuregrant.
+
+
+## R564 row-coordinate preparation is local only — 2026-10-29
+
+Six normal/sanitizer CTests,five rejecting reader tests,three wrongbuild
+refusals and full original-source/ISA/image checks pass. Exact-object scalar
+qualifier is built;no SSH,.157stage/model read/GPUjob/FD/lease/waiter/reservation
+or admission. R563 remains latest actual strong09eba0b1/release6dfe940d;
+no fresh remote-idle claim follows from local checks. Any later component scope
+requires its own frozen plan,fresh boot/registry/KFD/modelstat/resource gates,
+bounded owned retirement,strong/release,two external scans and independent CPU
+replay. Standing original-FD/peer waiver applies:leases=[],no lock-operation,
+waived-lock ownership or port-verification claim. No futuregrant.
