@@ -34362,3 +34362,29 @@ diagnostic profiles and both full warmups exited0; control-a is observed at
 36864tokens(point17). All four measured walks, final review and closure remain
 pending as applicable. CPU82.625C; the observation is partial progress only.
 No restart, second GPU window, promotion, new quality claim or MTPresumption.
+
+
+## 2026-10-29 — P03 code-load ownership intake
+
+The scalar panel layout keeps encoded values but changes address locality.
+Rehashed R564 metadata/three whole images retain the same global-load and math
+counts; more address instructions alone did not establish a causal explanation
+for R565's measured3.485216%regression. A C17host-only address oracle now reuses
+the qualified panel map and checks all640Rows4tiles/expert boundaries and122880
+code-word owners through a proposed two-stage register transpose. Three wrong
+networks and four invalid address calls reject; local compile/arithmetic exit0,
+CPU87Cpeak under98limit and GPUmasked.
+
+At symbolic32/64/128byte region sizes, current-panel per-source-load groups
+average108/108/108 versus proposed84/72/72. Whole-wave footprint is unchanged,
+and the modeled network adds four shuffles/twelve selections per active lane/K
+iteration. These are address/label counts, not measured memory transactions,
+new kernel timings, occupancy or a causal speedup. No new shader/model run,
+normal default, single-copy upload or mirror removal. Evaluate this existing
+P03 axis after R570 against current dominant-family priorities.
+[Analysis](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-CODE-OWNERSHIP-INTAKE.md).
+
+R570 same-window observation:control-a completed0;candidate-a at131072tokens
+(point63),CPU82.625C. Both profiles/warmups remain complete0. Candidate-a,
+candidate-b,control-b and final acceptance/closure remain pending as applicable;
+no partial throughput or promotion is published.

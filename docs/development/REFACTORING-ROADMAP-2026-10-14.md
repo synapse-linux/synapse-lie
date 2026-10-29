@@ -879,6 +879,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       scalar address variants need no unchanged model retry. Current dominant
       stage priorities and live R570 remain unchanged.
       [Hash-bound source excerpts and closed Q8 decisions](../../evidence/q2-ar-prefill-recovery-20261019/pending-delivery-audit/result.json).
+      A distinct code-load ownership intake now prices the original Rows4
+      address groups and a two-stage register transpose: all640row tiles,
+      122880original word owners and original padding agree; three wrong
+      networks/four invalid calls reject. Logical grouping may improve, but
+      whole-wave panel footprint stays and four shuffles/twelve selections
+      per active lane/K iteration are added. No shader is implemented or
+      measured; register/cache/scheduling costs remain. This is an existing
+      P03 source hypothesis, not normal delivery, a causal verdict, or a new
+      GPU plan while R570 runs.
+      [Source/ISA intake](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-CODE-OWNERSHIP-INTAKE.md).
     - [ ] Resolve normal performance admission using the qualified short residency
       comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the

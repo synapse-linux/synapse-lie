@@ -3807,8 +3807,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "Pending delivery reconciliation: R438/R440 decisions closed; P03 eight-source-path intake, no new kernel or model run",
-    "receipt": "evidence/q2-ar-prefill-recovery-20261019/pending-delivery-audit/result.json"
+    "block": "P03encoded code-load ownership source/address/ISA intake completed;actual kernel and timing remain unimplemented",
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/q2-panel-code-owner-intake/result.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -4990,7 +4990,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "verified_wait: exact live R570driver45383 and supervisor identity/frontier revalidated; no new window",
+  "previous_goal_turn_classification": "progress: closed two stale negative delivery decisions and bound eight Q2 source caller paths;committed8fe3f1c3b",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: independently rehashed/recomputed the two closed Q8 negatives, corrected their stale conditional checklist entries, and bound eight P03 source-consumer paths to the retained compiled executor; same R570 confirmed live",
+  "current_goal_turn_classification": "progress: priced encoded source-load locality against rehashed actual ISA;qualified a distinct register-label ownership proposal at122880word owners with3wrong networks and4invalid address controls;no new kernel/GPU/default",
   "last_completed_block": "R551 full Q2 pack/matrix/replay/closure pass;resident latency-10.193%/-11.364%,12/12favorable;cold+122.250%/+126.418%,model pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8110,8 +8110,8 @@
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/pending-delivery-audit/result.json",
-    "live_window": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T121203972373Z.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/q2-panel-code-owner-intake/result.json",
+    "live_window": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T123128236279Z.json"
   },
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
@@ -11716,11 +11716,11 @@
     "supervisor_pid": 155576,
     "supervisor_start_ticks": 67478100,
     "local_driver_session": 45383,
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T121203972373Z.json",
-    "current_case": "control-a",
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T123128236279Z.json",
+    "current_case": "candidate-a",
     "last_complete_live_point": {
-      "point": 17,
-      "prompt_tokens": 36864,
+      "point": 63,
+      "prompt_tokens": 131072,
       "prefill_tokens": 2048,
       "output_tokens": 128,
       "prefill_scope": "core_sync_elapsed"
@@ -14180,11 +14180,11 @@
     "supervisor_pid": 155576,
     "supervisor_start_ticks": 67478100,
     "local_driver_session": 45383,
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T121203972373Z.json",
-    "current_case": "control-a",
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T123128236279Z.json",
+    "current_case": "candidate-a",
     "last_complete_live_point": {
-      "point": 17,
-      "prompt_tokens": 36864,
+      "point": 63,
+      "prompt_tokens": 131072,
       "prefill_tokens": 2048,
       "output_tokens": 128,
       "prefill_scope": "core_sync_elapsed"
@@ -17793,7 +17793,7 @@
     "normal_default_changed": false
   },
   "r570": {
-    "status": "FULL_PROFILES_AND_BOTH_WARMUPS_PASS_CONTROL_A_ACTIVE",
+    "status": "PROFILES_WARMUPS_AND_CONTROL_A_PASS_CANDIDATE_A_ACTIVE",
     "record": "docs/development/validation/qwen-hc-moe-balanced-model256k-method-2026-10-29.json",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/window-plan.json",
     "plan_sha256": "2a230d57293e440c423a29b62ce55acc23ca8ab19387807a970b12c56b11230b",
@@ -17810,7 +17810,7 @@
       "supervisor_pid": 155576,
       "supervisor_start_ticks": 67478100
     },
-    "last_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T121203972373Z.json"
+    "last_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r570-hc-moe-balanced-model256k/point-observation-20261029T123128236279Z.json"
   },
   "pending_delivery_reconciliation": {
     "record": "evidence/q2-ar-prefill-recovery-20261019/pending-delivery-audit/result.json",
@@ -17823,5 +17823,17 @@
     "Q2_source_call_paths": 8,
     "new_GPU_work": false,
     "model_bytes_removed": 0
+  },
+  "q2_panel_code_owner_intake": {
+    "record": "evidence/q2-ar-prefill-recovery-20261019/q2-panel-code-owner-intake/result.json",
+    "sha256": "76a870fe8bba4757e663a31ca381610bfeb0598106acbeb9270bd22e4df7a848",
+    "state": "SOURCE_ADDRESS_GROUPS_AND_REGISTER_LABELS_ONLY",
+    "original_word_owners_checked": 122880,
+    "GPU_used": false,
+    "new_kernel_implemented": false,
+    "hardware_transactions_measured": false,
+    "normal_default_changed": false,
+    "model_bytes_removed": 0,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-CODE-OWNERSHIP-INTAKE.md"
   }
 }

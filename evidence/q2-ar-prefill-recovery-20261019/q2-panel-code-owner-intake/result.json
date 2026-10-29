@@ -1,0 +1,373 @@
+{
+  "schema": "synapse-lie.q2-panel-code-owner-intake.v1",
+  "passed": true,
+  "evidence_level": "SOURCE_ADDRESS_GROUPS_AND_REGISTER_LABELS_ONLY",
+  "GPU_used": false,
+  "CPU_model_forward": false,
+  "model_inference": false,
+  "new_kernel_implemented": false,
+  "performance_measured": false,
+  "hardware_transactions_measured": false,
+  "causal_timing_conclusion": false,
+  "rows": 2560,
+  "physical_K": 768,
+  "logical_K": 640,
+  "wave": 32,
+  "rows_per_wave": 4,
+  "row_tiles": 640,
+  "physical_superblocks": 3,
+  "experts_checked": [
+    0,
+    511
+  ],
+  "source_requested_bytes_per_wave": 2304,
+  "distinct_weight_bytes_per_wave": 1008,
+  "original_K_padding_retained": true,
+  "transposed_word_owners_checked": 122880,
+  "wrong_transpose_networks_rejected": 3,
+  "invalid_address_calls_rejected": 4,
+  "symbolic_group_sizes_bytes": [
+    32,
+    64,
+    128
+  ],
+  "address_groups": {
+    "native": {
+      "32": {
+        "total": {
+          "mean": 105.5,
+          "minimum": 105,
+          "maximum": 106
+        },
+        "whole_wave_union": {
+          "mean": 32,
+          "minimum": 32,
+          "maximum": 32
+        },
+        "code": {
+          "mean": 33.5,
+          "minimum": 33,
+          "maximum": 34
+        },
+        "dm": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 60,
+          "minimum": 60,
+          "maximum": 60
+        }
+      },
+      "64": {
+        "total": {
+          "mean": 86.75,
+          "minimum": 85,
+          "maximum": 89
+        },
+        "whole_wave_union": {
+          "mean": 16.5,
+          "minimum": 16,
+          "maximum": 17
+        },
+        "code": {
+          "mean": 20.75,
+          "minimum": 19,
+          "maximum": 23
+        },
+        "dm": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 54,
+          "minimum": 52,
+          "maximum": 56
+        }
+      },
+      "128": {
+        "total": {
+          "mean": 69.5,
+          "minimum": 58,
+          "maximum": 75
+        },
+        "whole_wave_union": {
+          "mean": 8.75,
+          "minimum": 8,
+          "maximum": 9
+        },
+        "code": {
+          "mean": 14.375,
+          "minimum": 12,
+          "maximum": 16
+        },
+        "dm": {
+          "mean": 10.625,
+          "minimum": 8,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 44.5,
+          "minimum": 32,
+          "maximum": 54
+        }
+      }
+    },
+    "current_panel": {
+      "32": {
+        "total": {
+          "mean": 108,
+          "minimum": 108,
+          "maximum": 108
+        },
+        "whole_wave_union": {
+          "mean": 33,
+          "minimum": 33,
+          "maximum": 33
+        },
+        "code": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        },
+        "dm": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        }
+      },
+      "64": {
+        "total": {
+          "mean": 108,
+          "minimum": 108,
+          "maximum": 108
+        },
+        "whole_wave_union": {
+          "mean": 18,
+          "minimum": 18,
+          "maximum": 18
+        },
+        "code": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        },
+        "dm": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        }
+      },
+      "128": {
+        "total": {
+          "mean": 108,
+          "minimum": 108,
+          "maximum": 108
+        },
+        "whole_wave_union": {
+          "mean": 18,
+          "minimum": 18,
+          "maximum": 18
+        },
+        "code": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        },
+        "dm": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        }
+      }
+    },
+    "proposed_code_owner": {
+      "32": {
+        "total": {
+          "mean": 84,
+          "minimum": 84,
+          "maximum": 84
+        },
+        "whole_wave_union": {
+          "mean": 33,
+          "minimum": 33,
+          "maximum": 33
+        },
+        "dm": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        },
+        "code": {
+          "mean": 24,
+          "minimum": 24,
+          "maximum": 24
+        }
+      },
+      "64": {
+        "total": {
+          "mean": 72,
+          "minimum": 72,
+          "maximum": 72
+        },
+        "whole_wave_union": {
+          "mean": 18,
+          "minimum": 18,
+          "maximum": 18
+        },
+        "dm": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        },
+        "code": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        }
+      },
+      "128": {
+        "total": {
+          "mean": 72,
+          "minimum": 72,
+          "maximum": 72
+        },
+        "whole_wave_union": {
+          "mean": 18,
+          "minimum": 18,
+          "maximum": 18
+        },
+        "dm": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        },
+        "scale": {
+          "mean": 48,
+          "minimum": 48,
+          "maximum": 48
+        },
+        "code": {
+          "mean": 12,
+          "minimum": 12,
+          "maximum": 12
+        }
+      }
+    }
+  },
+  "proposed_communication": {
+    "stages": 2,
+    "scalar_shuffle_operations_per_lane_per_K_iteration": 4,
+    "scalar_select_operations_per_lane_per_K_iteration": 12,
+    "scope": "Within each active16-lane superblock half; unchanged math needs the original lane/row word after the transpose.",
+    "compiled_cost_measured": false,
+    "risks": [
+      "Additional integer/shuffle instructions and temporaries",
+      "Longer live code fragments/register allocation",
+      "Cache reuse can erase source address-group differences"
+    ]
+  },
+  "existing_ISA": {
+    "native": {
+      "image_sha256": "a0026915f171150c6add705fd11272b5ab31a56326bf7c209c2632ce3808621c",
+      "resources": {
+        "VGPR": 78,
+        "SGPR": 22,
+        "LDS": 0,
+        "scratch": 0,
+        "kernarg": 336,
+        "packets": 473,
+        "operations": 481
+      },
+      "global_operations": {
+        "global_load_b32": 17,
+        "global_load_u8": 16,
+        "global_store_b32": 1
+      }
+    },
+    "panel": {
+      "image_sha256": "8decbae2779ac4db105c808435d80fcda6c0ed5e0e3241a689d7de826762fbc0",
+      "resources": {
+        "VGPR": 79,
+        "SGPR": 22,
+        "LDS": 0,
+        "scratch": 0,
+        "kernarg": 336,
+        "packets": 527,
+        "operations": 534
+      },
+      "global_operations": {
+        "global_load_b32": 17,
+        "global_load_u8": 16,
+        "global_store_b32": 1
+      }
+    },
+    "candidate": {
+      "image_sha256": "a7ec8dc3c7adfb68e50c8a500caa4f00e871c50c72378c454f654ff7f0235324",
+      "resources": {
+        "VGPR": 83,
+        "SGPR": 21,
+        "LDS": 0,
+        "scratch": 0,
+        "kernarg": 336,
+        "packets": 515,
+        "operations": 521
+      },
+      "global_operations": {
+        "global_load_b32": 17,
+        "global_load_u8": 16,
+        "global_store_b32": 1
+      }
+    }
+  },
+  "ISA_receipt": "evidence/q2-ar-prefill-recovery-20261019/r564-q2-panel-row-coordinates/ISA-proof.json",
+  "ISA_receipt_sha256": "ebad48453e2b03922e1ac1e0d79192963456d10bb41e8ef74838b5faf043e85b",
+  "preparation_receipt": "docs/development/validation/qwen-q2-panel-row-coordinate-preparation-2026-10-29.json",
+  "preparation_receipt_sha256": "a49df62777c6ed53464018e4c5ff2569be08bbf7227a955305a43928229e3e62",
+  "existing_component_receipt": "docs/development/validation/qwen-q2-panel-row-component-2026-10-29.json",
+  "existing_component_receipt_sha256": "c560f8a7390109051b2927ace568609ffc23ed708625b6c475e7bd9a7749cccf",
+  "existing_component_latency_delta_percent": 3.48521580408625,
+  "source_sha256": {
+    "tools/qualification/q2-panel-code-owner-addresses.c": "11089c86c0365e91bf226139c4b74fe0b4f75563df5845c563b6be335349ed9f",
+    "tools/qualification/q2-panel-code-owner-intake.py": "118cae00c93367e99e941dfa4ccc5913fd18e27999e971eb75c70e2e27dd9fa9",
+    "tools/qualification/q2-panel-row-coordinates.h": "9475dcbf1e339be8f0aaef019b33621c878b545c990c6ec6764110de5058c623",
+    "tools/qualification/q2-panel-native-load.h": "23e49f2062ec4d035aedfb44c834fb610a9e3a266342f9358c550185e6e5af58",
+    "tools/qualification/q2-weight-panel-map.h": "cad262e2d6ee87fb2ec5ec25727d2c0d91e8277d4b95d35f4ebbfa242489f6cd",
+    "kernels/hip/quantized_dot.hpp": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+    "kernels/hip/packed_dot.hpp": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
+    "kernels/hip/quantized_formats.hpp": "08e901a8861381becf577a4f447b24bcf20ed7732dcfd619b93a5861e703e1fb",
+    "kernels/hip/qwen_flash/moe_vector.hpp": "44bcd74f77afbe07988176ad6425fd9cee038df313e7770b02f3369a01128185",
+    "kernels/hip/qwen_flash/moe_layout.hpp": "fbc45ec82eaf52f287a350f4486dd316337ab40625beb250730b4eb317e68320"
+  },
+  "host_address_library_sha256": "733c8cffcab585ce2fc547215965b00eec1a02a1117fcd757c80ec3ac150c974",
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "next": "After R570 decision, assess this distinct encoded-load ownership axis against dominant-family priorities before any kernel/qualifier/GPU plan. Existing R563/R565 variants are not rerun."
+}
