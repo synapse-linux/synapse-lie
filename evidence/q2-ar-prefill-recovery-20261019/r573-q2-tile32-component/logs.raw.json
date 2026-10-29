@@ -1,0 +1,20 @@
+{
+  "freeze-tests-thermal/command.log": {
+    "sha256": "a363b3bcb25acec201a5ab60eab81fdadb2e636dfc72b636b1e74ed91d6e852b",
+    "bytes": 83,
+    "encoding": "base64",
+    "data": "eyJwYXNzZWQiOiB0cnVlLCAiaW52YWxpZF9mcmVzaF9zdGF0ZXMiOiAxNiwgIkdQVV91c2VkIjogZmFsc2UsICJTU0hfdXNlZCI6IGZhbHNlfQo="
+  },
+  "method-thermal/command.log": {
+    "sha256": "2da939a1d10c35e295bb6199a3d96ae80ef631bbba45ff6e5ed19bddeebc1210",
+    "bytes": 80,
+    "encoding": "base64",
+    "data": "eyJwYXNzZWQiOiB0cnVlLCAiR1BVX3VzZWQiOiBmYWxzZSwgIm5lZ2F0aXZlX2NvbnRyb2xzIjogNjQsICJzdGFnZWRfZmlsZXMiOiA5fQo="
+  },
+  "prepare-thermal/command.log": {
+    "sha256": "19afecbbd5cd3551140764c82f996d4f7ab1af5764a3788c818ba6d21c4c33ba",
+    "bytes": 79,
+    "encoding": "base64",
+    "data": "eyJwcmVwYXJlZCI6IHRydWUsICJzdGFnZWRfZmlsZXMiOiA5LCAiR1BVX3N0YXJ0ZWQiOiBmYWxzZSwgIlNTSF91c2VkIjogZmFsc2V9Cg=="
+  }
+}

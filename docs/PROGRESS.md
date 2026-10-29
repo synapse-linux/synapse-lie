@@ -34495,3 +34495,14 @@ without a consumer do not establish device-error recovery. No .157stage,
 GPUlaunch,numerical/performance acceptance,model/default change or future grant.
 Freeze/live gates and actual device qualification remain next;R509/R520 and
 MTPpause stay. [Receipt](development/validation/qwen-q2-tile32-qualifier-2026-10-29.json).
+
+R573complete synthetic operator method frozen at plan
+169f3f531df8f57743bcf0fd8bd74a60beb15395a11248a63c93a831ef4e0054.
+64actual scope/stage/frame/failure controls and16fresh-state refusal controls
+pass. Keeper process/retirement helpers,launcher and driver are reused unchanged;
+the staged client and three images are the exact R572linked artifacts. Fresh
+read-only boot/registry/R570strong-release/KFD/modelstat/RAM/disk/CPU/numpy
+lookup passes. One fixture900s/CPUreview600s/whole2400s/CPU100C,stop firstfailure,
+full6,773,614,272uncompressed output bytes and independent exact CPUreplay.
+Leases=[]under owner waiver,no waived-lock/port claim. Frozen preparation is
+not admission;actual GPU correctness/timing/strong/release remain pending.
