@@ -2273,3 +2273,20 @@ The resident component gain cannot be copied to whole-model throughput. R555
 retains actual load/memory charges and canonical through256K OFF/ON gates.
 Other paid families remain open;no achieved-bandwidth ceiling is established.
 [Hash-bound cost rows](validation/qwen-q2-panel-native256k-cost-2026-10-29.json).
+
+### P03 matched residency result — R555–R557
+
+R555actual full256Kmodel qualification passes148hashes/complete vectors and
+retirement,but aggregatePP-1.669%and opposite paired signs prevent whole-model
+promotion. Actual down trace-6.034%is retained;other kernels+7.647340s do not
+identify a cause. R556prepares an exact same-binary three-state memory/consumer
+control without numerical rebuild. R557closes that bounded2K..8Kdiagnostic:
+24cases/390hashes/exact CPUreplay/external retirement pass,sixsamples/state.
+Baseline1603.686549,resident-native1601.851276,resident-panel1617.891837PP;
+net+0.885790%,all6pairs/all4cells positive in all6pairs. Resident consumer edge
++1.001376%,all6pairs;short residency control-0.114441%. Retain the positive
+component/private model envelope. Normal shared phase/context/resource/lifetime
+policy is still open;the short scope does not resolve R555long-context cause
+or admit the full256Kpanel path. No unchangedcurve retry,fittedposthoccutoff,
+newprecision/default,MTPresumption or hardware-ceiling claim.
+[Allstates and complete samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-RESIDENCY8K-R557.md).

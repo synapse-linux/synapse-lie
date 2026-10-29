@@ -8,8 +8,8 @@ the private environment choice once. Both resident states use the same typed
 source validation,48packs,byte budget,immutable owner and executor loan. Only
 the eligible consumer differs. Bench/server/captured rebuild all class users
 against this one binding;no public CLI/HTTP or external ABI version changes.
-The new prepared-native control is host-qualified;its real GPU comparison is
-pending. R555 actual panel launches/successful model retirement are qualified,
+The prepared-native control is host-qualified and R557verifies the actual
+three-state GPU comparison through8K;R555panel launches/successful model retirement are qualified,
 but that observed whole-model performance does not admit a normal default.
 
 ## Private shared Q2 model binding — October29,2026

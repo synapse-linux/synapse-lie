@@ -677,7 +677,7 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         preserved. Do not rerun the unchanged cohort or normal curve.
         [Result](validation/qwen-q2-compact-real-counts-component-2026-10-28.json).
     [Preparation](validation/qwen-q2-compact-code-stage-preparation-2026-10-28.json).
-  - [ ] P03 global original-byte weight panels,R549–R553;component and shared host binding qualified,model GPU gate open.
+  - [ ] P03 global original-byte weight panels,R549–R557;component/private model qualified,normal performance admission open.
     - [x] Record paid151.127138ms/48Q2-down calls and native M2560/K640stored768
       shape before source. Distinct global layout;R433 temporal/R524LDS/R446
       argument results stay scoped. Preserve every original byte,including
@@ -752,12 +752,23 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       tests and3coherent clients/207dependencies/15static edges pass;all37
       saved GPUimages exact. No new GPU or performance claim.
       [Control preparation](validation/qwen-q2-panel-residency-control-2026-10-29.json).
-    - [ ] Matched prepared-native residency control:hold the same mirror
-      owner/preparation/bytes in native and panel arms to separate footprint
-      cost from consumer selection,then resolve model admission. No fitted
-      context cutoff or unchanged full-curve retry.
-    - [ ] Resolve normal performance admission after the matched residency
-      control;retain the useful operator variant and qualify changed policies
+    - [x] R557 bounded three-state method:complete24case CPU oracle/272refusals,
+      19fresh-state refusals and all148R555predecessor hashes verified. Same
+      R556binary/path/capacity,three8K/TG1profiles,threewarmups,eighteen walks,
+      six samples/state;separate resident-native footprint from panel consumer.
+      Full actual packs/launches/images/outputs/load/memory still required.
+      No new GPU/performance claim from these CPU checks.
+      [Method](validation/qwen-q2-panel-residency8k-method-2026-10-29.json).
+    - [x] R557 actual matched prepared-native residency diagnostic:24cases,
+      390hashes/exact CPUreplay/external retirement pass. Sixsamples/state,
+      allfour2K..8Kcells and allsixwalkpairs favor panel versus baseline;
+      netPP+0.885790%,consumer versus resident-native+1.001376%. Short native
+      residency control-0.114441%;48packs/192consumers/wholeimages/fullIDs
+      verified,no decodepanel work. Normal policy and R555long cause remain
+      open;no extrapolation to256K,no fittedcutoff or unchangedcurve retry.
+      [Actual complete result](validation/qwen-q2-panel-residency8k-result-2026-10-29.json).
+    - [ ] Resolve normal performance admission using the qualified short residency
+      comparison;retain the useful operator variant and qualify changed policies
       explicitly. Exact device high-water and real fault/retry beyond the
       successful R555 scope remain unverified. No fitted context cutoff;
       R509/R520 and MTPpause stay.

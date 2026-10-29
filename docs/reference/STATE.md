@@ -16,8 +16,10 @@ No snapshot or automatic-prefix-cache representation changes.
 R556 adds a private C17 prepared-native control. It holds the same48sealed
 mirrors and loan while deliberately using native consumers;the choice is fixed
 at model finish,including after environment changes. This is not a production
-cache or normal optimization policy. The real three-state GPU comparison is
-pending;CPU/host fixtures alone do not establish that equivalence on device.
+cache or normal optimization policy. R557verifies the three-state GPU
+comparison through8K,including actual48packs/selected consumers/loaded images,
+complete outputs and successful retirement. Normal selection and longer-context
+performance admission remain separate.
 
 The private C17 Q2 panel owner is model weight state,not a KV/RAM/SSD prefix
 cache. It changes no session snapshot bytes or cache identity. The source root

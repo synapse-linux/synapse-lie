@@ -1,3 +1,45 @@
+## 2026-10-29 — R557 short-context panel benefit repeats in six pairs
+
+All24cases,frozen review,390artifact hashes,exact independent CPUreplay and two
+external owned-retirement/KFD scans pass. Three matched states over the same
+R556binary/capacity/source:baseline PP1603.686549,resident-native1601.851276,
+resident-panel1617.891837t/s. Net panel+0.885790%,sixof6complete-walk pairs and
+allfour2K/4K/6K/8Kcells positive in allsixpairs. At identical residency,consumer
++1.001376%;resident-native versus baseline-0.114441%. AR27.737666/27.736413/
+27.748533t/sis unchanged-dispatch guard. TwoK1697.408to1708.948,eightK1563.954to
+1577.800PP. All87physical frontiers/fullwalk128-IDvectors/profilefirsttokens
+match;48pack calls in both resident states,192selected consumers perprofile,
+no panel/pack ordinarydecode and other normalized kernel counts/geometry exact.
+Actual loaded images pass. Diagnostic consumer599.028to543.352ms;other kernel
+changes+11.748805ms,signed closure0. Profiles are not unprofiled repeated timing.
+Keep positive component/private model envelope;normal selection/lifetime policy
+and R555long-context cause remain open. No fitted cutoff,new precision/default
+or MTPchange. Mirror15.854GB,load/preparation/memory costs and allslow samples
+published;exact device highwater/realfault acceptance remain separate.
+CPU/GPUpeak87.25/80C;strong059f5d6dcb9b8aacfb9482d4bd086ed5f05adb9550d206242c24fb44320b7660,
+releasefc30faa80a9e10fad1a19a85cfbca56cee7505f1ee8a9fcfd4854b53efc199d9
+at2026-10-29T05:21:36.859854+00:00. Leases=[]under waiver,no lock/port claim;
+no own GPUjob/waiter/reservation/futuregrant. NormalR509/R520/MTPpause stay.
+[Allstates,samples,chargedcosts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-RESIDENCY8K-R557.md),
+[result](development/validation/qwen-q2-panel-residency8k-result-2026-10-29.json).
+
+## 2026-10-29 — R557 three-state residency diagnostic frozen
+
+Same exact R556 captured executable/path and37saved GPUimages,no shader rebuild.
+Baseline,prepared-native and prepared-panel retain262273capacity at the four
+physical2K/4K/6K/8Kfrontiers,C1 AR/noMTP PP2048/chunk2048/TG128,RAM0/liveOFF/SSD0.
+Three separate diagnostic8K/TG1 profiles,three full-process warmups and eighteen
+unprofiled walks in balanced ABCCBA/CBAABC/ABCCBA order provide six samples/state.
+Actual48packs in both resident states,192selected profile consumers,no ordinary-
+decode panel work,complete loaded images/physical inputs/output vectors and
+charged load/memory are mandatory. CPU-only complete24case oracle and272bad
+protocols pass;19fresh-state refusals and all148R555predecessor hashes pass.
+The initial local freezer lookup failure is retained;no SSH or GPU preceded its
+correction. Final live freeze passed;this record is method readiness,not model
+performance/admission. Bound450s/case/2400swhole/CPU100C;standing FD/peer waivers,
+leases=[],no waived-lock claim. R509/R520 remain selected,MTPpaused.
+[Method receipt](development/validation/qwen-q2-panel-residency8k-method-2026-10-29.json).
+
 ## 2026-10-29 — R556 matched resident-native control is host-qualified
 
 Strict C17 process-load choice adds private `prepared-native`:same48packs,

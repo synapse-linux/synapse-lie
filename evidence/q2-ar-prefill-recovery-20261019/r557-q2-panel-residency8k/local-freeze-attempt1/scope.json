@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "failed_before_SSH": true,
+  "GPU_used": false,
+  "stage": false,
+  "reason": "The predecessor archive deliberately omits duplicate executables;resolve exactly those two identities against pinned local_inputs,as in the passed R555 CPU replay."
+}

@@ -1337,3 +1337,8 @@ publications or t/s: a plan below1024distinct rows is native at the reader.
 Lookahead records once at admission,not again on promotion. A later original-
 model qualification must reconcile owner choices and reader-effective counts;
 neither counter attributes physical I/O,wait time or phase hit rates by itself.
+
+R557records separate three-state load/preparation,72measured frontier timings,
+12predeclared warmup frontiers and3diagnostic profiles. Allsixpair samples and
+slow runs are retained. The measured short-context PP benefit does not change
+public timing fields,normal admission or claim exact device highwater.

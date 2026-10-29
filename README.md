@@ -5,28 +5,32 @@ R555 qualifies the private Q2 panel model lifecycle and full256K comparison.
 The observed aggregate prefill change is-1.669%,so the normal build stays
 unchanged;the component benefit is retained for matched-memory investigation.
 [Complete measured curve](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-MODEL256K-R555.md).
-The matched-residency diagnostic is now host-qualified across bench/server;
-its new GPU comparison remains pending.
+The matched-residency diagnostic now passes24original-model cases and exact
+CPUreplay:net2K..8Kprefill+0.886%,all six paired samples favorable. Additional
+residency/preparation is charged;normal policy and long-context cause remain
+open. [Complete three-state comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PANEL-RESIDENCY8K-R557.md).
 
 The [R553 private model binding](docs/development/validation/qwen-q2-panel-model-preparation-2026-10-29.json)
 connects the bounded C17 Q2 panel owner to shared load/forward/retirement.
 Host/sanitizer and three-client link/source checks pass;all36old GPU images and
 the additional R551 image stay exact without shader recompilation. Stored K768
-and logical FF640 are validated separately. Actual model GPU/memory/PP/TG gates
-remain open;R509/R520 and MTPpause stay selected.
+and logical FF640 are validated separately. R555/R557 subsequently verify actual model launch/fit/successful retirement
+and the reported model comparisons;normal performance admission and real-device
+fault/highwater gates remain open. R509/R520 and MTPpause stay selected.
 
 The [R552 shared C17 Q2 panel owner](docs/development/validation/qwen-q2-panel-owner-2026-10-29.json)
 adds bounded mirror storage,completion-before-publication and executor/graph
 lifetime tickets. Seven focused host/build-contract tests pass,including
-ASan/UBSan/LSan and existing resource-owner regressions. Actual model binding,
-memory fit and whole-model PP/TG remain open;R509/R520 and MTPpause stay.
+ASan/UBSan/LSan and existing resource-owner regressions. R553/R555 subsequently qualify actual model binding,fit and the full256K
+comparison;normal performance admission stays open. R509/R520 and MTPpause stay.
 
 The [R551 complete Q2 panel comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-R551.md)
 passes49full output pairs/1568FP64,three whole pack pairs,actual graphs/images,
 32hashes and independent replay/closure. Resident consumer improves10.19–11.36%
 in all12pairs;full cold preparation+consumer regresses122–126%. Retain the
-resident benefit;bounded model mirror ownership and whole-model PP/TG gates
-remain open. R509/R520 and MTPpause stay,no normal default change.
+resident benefit;later R552–R557qualify bounded ownership/model comparisons.
+Normal performance admission remains open. R509/R520 and MTPpause stay,no normal
+default change.
 
 The [R550 full Q2 panel qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-WEIGHT-PANEL-QUALIFIER-R550.md)
 reuses both numerical objects and the original complete array/FP64 proof.

@@ -15119,3 +15119,31 @@ R555 FINE:all8cases/frozenreview/launcher/collector/external/exactCPUreplay0;148
 ## R556 matched residency control is local only — 2026-10-29
 
 Strict C17 load-once prepared-native control,actual-body normal/ASan/UBSan/LSan and host-only5class-user/3client rebuild/static audit. All37saved GPUimages exact;no shader rebuild. GPUvisibilitymasked,nice10,max2jobs,CPU95.375Cpeak/98C. No .157 action/stage/model read/GPUjob/FD/lease/waiter/reservation/admission. R555 remains latest strong/release;no fresh remote availability claim from these local checks. Any later exact scope retains fresh boot/registry/KFD/model-stat/RAM/storage/thermal gates,bounded own retirement/strong/release/two external scans. Standing original-FD/peer waivers apply:leases=[],owner-waived-five-fds,no lock operation or ownership claim. R509/R520 and MTPpause stay;no future grant.
+
+## R557 frozen matched Q2 residency diagnostic — 2026-10-29
+
+Plan `ea19d9eb9039721deba4b553324e474d14cb3a4bc657a0b31cd39be1d2855f7f`,run
+`lie-q2-panel-residency8k-20261029-r557`. Same exact R556saved captured executable,
+three states baseline/prepared-native/prepared-panel. Three separate8K/TG1
+profiles,threewarmups,eighteen unprofiled2K/4K/6K/8Kwalks with six samples/state,
+PP2048/chunk2048/TG128,C1 AR/noMTP,RAM0/liveOFF/SSD0,full262273capacity retained.
+CPU100C/450spercase/2400swhole;stop firstfailure. Fresh R555strong/release and
+148artifacts verified,boot/registry/KFD/modelstat/storage/libraries/RAM/CPUlive
+freeze passes;runner repeats before workload. Standing FD/peer waiver:leases=[],
+owner-waived-five-fds,no waived-lock operation/ownership claim. Bounded own
+groups,fullpack/consumer/image/output/memory gates,collection/hash/frozen review,
+strong/release/two external scans/exact CPUreplay. No remote build/install/tuning/
+conversion/model payload hash/mutation/foreign cleanup/newdefault/MTP/futuregrant.
+Freeze readiness is not GPU admission;actual admission is recorded separately.
+
+R557 actual admission `2026-10-29T05:07:34.831058+00:00`,supervisor149609/start65157770;both masked preflights0. Three diagnostic profiles completed0;warmups and eighteen unprofiled walks remain within this same bounded keeper. Leases=[],no waived lock claim;no second window or futuregrant.
+
+R557 FINE:all24case/frozenreview/launcher/collector/exactCPUreplay0,390hashes.
+Strong `059f5d6dcb9b8aacfb9482d4bd086ed5f05adb9550d206242c24fb44320b7660`,
+release `fc30faa80a9e10fad1a19a85cfbca56cee7505f1ee8a9fcfd4854b53efc199d9`
+at2026-10-29T05:21:36.859854+00:00. Two external scans ownPID/start/groups absent,
+KFDempty,boot/modelstat/registry links match. CPU/GPUpeak87.25/80C. Leases=[],
+owner-waived-five-fds,no waived-lock/port claim. No own GPUjob/waiter/reservation/
+futuregrant. Short2K..8Kpanel netPP+0.885790%,6/6pairs;normal policy and long
+causality remain open. R509/R520selected,MTPpaused. Future scope needs fresh
+exact frozen plan/live gates;this FINE confers no admission.
