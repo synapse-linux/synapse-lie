@@ -732,6 +732,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
       per-chunk consumer/whole-image/full-output oracles. Fresh live freeze
       passes,no GPU admission from method checks.
       [Method](validation/qwen-q2-panel-model256k-method-2026-10-29.json).
+      Actual R554 stops after the native256K client:wrapper1 incorrectly
+      requires the unused panel image in OFF. Native6144calls/zero packs and
+      exact native image verify;candidate/ABBA not run.33hashes,strong/release
+      and two empty external scans verify. Correct per-arm expectations in
+      a fresh R555 scope;no normal promotion or throughput claim.
+      [Failure](validation/qwen-q2-panel-model256k-interrupted-2026-10-29.json).
     - [ ] Charge actual preparation/load and peak memory,verify actual model
       allocations and native fallback on the GPU. Prove original-model caller/
       launch and route envelope,canonical PP2048/TG128 through256K/AR guards

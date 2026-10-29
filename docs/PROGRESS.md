@@ -1,3 +1,27 @@
+## 2026-10-29 — R555 per-arm model-image expectation corrected
+
+R554 wrapper failure is retained. R555 requires the actual native image in OFF
+and native+panel images in ON;no eager preload or binary/numerical change.
+Same full256K original-model scope,one-time48packs,full-output/launch/memory
+and unchanged AR gates. 186synthetic method refusals,23unchanged keeper helpers,
+19fresh-state refusals pass;fresh R554 failed-release metadata verify. No
+admission from CPU/read-only checks. R509/R520 unchanged,MTPpaused.
+[Revised method](development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json).
+
+## 2026-10-29 — R554 stopped by an incorrect OFF image expectation
+
+Original-Q2 native256K client writes complete0,then capture wrapper exits1:
+23loaded memory objects include the exact2173616Bnative module;the separate
+111168Bpanel module is absent while its option is OFF. The method incorrectly
+required it in both arms. Actual trace validates128chunks/6144native consumers/
+zero packs;this diagnostic is not a successful full scope or throughput comparison.
+Candidate/warmups/ABBA never start. Preserve exit1 and frozen reviewer.
+33artifact hashes and two external scans/boot/modelstat/receipt links verify;
+strong`7f6bdc2e0f964f6f3c744a54003366cd0f7dc784237121413a84d3080ea8ea49`,release`39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73`. No own GPU work remains.
+Next fresh plan changes per-arm expected images only;ON retains full native/
+panel image and48pack checks. Same R553 binaries;R509/R520 selected,MTPpaused.
+[Failure/closure](development/validation/qwen-q2-panel-model256k-interrupted-2026-10-29.json).
+
 ## 2026-10-29 — R554 original-model comparison ready
 
 Same exact R553 captured executable OFF/ON;two separate256K/TG1 traces,

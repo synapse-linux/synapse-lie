@@ -1,0 +1,3 @@
+{"event":"admitted","label":"lie-q2-panel-model256k-20261029-r554","plan_sha256":"b119edb87a848ad477b2a43807ace314c42192fc2e911d6a3e9e0adb5d2afda4"}
+{"actual_exit_code":1,"case":"profile-control-262144","event":"case_complete","index":0}
+{"admitted":true,"error":"RuntimeError('case 0/profile-control-262144 exited 1')","event":"window_complete","passed":false}

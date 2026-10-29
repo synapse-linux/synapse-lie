@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.q2-panel-model256k-interrupted.v1",
+  "workload_passed": false,
+  "actual_launch_exit_code": 1,
+  "failure_reason": "Qualification wrapper required the unselected panel image in OFF;actual loader reports parent exact and candidate absent.",
+  "client_reported_complete_exit_code": 0,
+  "frozen_full_review_completed": false,
+  "candidate_started": false,
+  "throughput_comparison_completed": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "independent_retirement_verified": true,
+  "artifact_hashes_verified": 33,
+  "strong_sha256": "7f6bdc2e0f964f6f3c744a54003366cd0f7dc784237121413a84d3080ea8ea49",
+  "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73",
+  "release_at": "2026-10-29T02:28:18.241026+00:00",
+  "admission": {
+    "at": "2026-10-29T02:24:51.263123+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "b119edb87a848ad477b2a43807ace314c42192fc2e911d6a3e9e0adb5d2afda4",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 147798,
+    "supervisor_start_ticks": 64180686
+  },
+  "native_trace_diagnostic": {
+    "actual_prefill_chunks": 128,
+    "one_time_pack_calls": 0,
+    "target_calls": 6144,
+    "prefill": {
+      "kernel_ns": 192127843015,
+      "union_ns": 192127839086,
+      "span_ns": 193994688425,
+      "gap_ns": 1866849339,
+      "overlap_ns": 3929
+    },
+    "decode": {
+      "kernel_ns": 37356097,
+      "union_ns": 37356097,
+      "span_ns": 58299518,
+      "gap_ns": 20943421,
+      "overlap_ns": 0
+    }
+  },
+  "native_trace_sha256": "c7981ab1bbfb507dfc6da99cfc944501f845f462205b6c457fc129bbfc023cae",
+  "loaded_images": {
+    "passed": false,
+    "memory_objects_observed": 23,
+    "targets": [
+      {
+        "name": "parent",
+        "expected_prefix_bytes": 2173616,
+        "loaded_storage_bytes": 2173616
+      },
+      {
+        "name": "candidate",
+        "expected_prefix_bytes": 111168,
+        "loaded_storage_bytes": 0
+      }
+    ]
+  },
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "future_grant": false,
+  "next": "Fresh scope with OFF requiring only the actual native image;ON still requires native plus panel image and48actual packs. Preserve binaries and canonical benchmark."
+}
