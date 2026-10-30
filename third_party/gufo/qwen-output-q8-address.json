@@ -1,0 +1,30 @@
+{
+  "license": "MIT",
+  "upstream_repository": "https://github.com/gufo-org/gufo",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "original_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "parent_body_commit": "5e315009e",
+  "adaptation": "Private original-Q8 bounded weight-address delivery; all existing numerical tokens and selected function bodies preserved",
+  "C17_owner": "tools/qualification/output-q8-address.h",
+  "numerical_entry": "tools/qualification/output-q8-address-probe.hip",
+  "compiler_resource_API_reference": "third_party/gufo/qwen-ssm-q8-address.json",
+  "new_dependency": false,
+  "GPU_qualified": false,
+  "model_selected": false,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "9cc6f7ce3282c7cf16a5027e8b96303b0d6068b3983999038b4c4fec10976621",
+    "tools/qualification/output-q8-address.h": "aa7465256bc8adc714a3c3d3dfc0159e19d84c4745bbcab3a24fb2d68712c100",
+    "tools/qualification/output-q8-buffer.hpp": "84275dc650cb72758fd5fcbd288de0f2733211407439125ef9c1622daf0b4fd8",
+    "tools/qualification/output-q8-address-probe.h": "a634057054c023c2e861758a88fba562e80ca26746d027eb65943d5aade179d2",
+    "tools/qualification/output-q8-address-probe.hip": "beb1661d603ab35adafc96e3917966a03acb7eabbbdddaaa548a423eade39d7e",
+    "tools/qualification/output-q8-address-entry.inc": "45322760af98cbae14bd6d03513790c5f72c17470c2011cf0756aee05d9ae91e",
+    "tools/qualification/output_q8_address/CMakeLists.txt": "e4cac0e2f886b2cd0101e62fa0211a634e1e9a12effd09452e5ae380c55f23c8",
+    "tools/qualification/test-output-q8-address-entry.cpp": "52e93c155ed5b623a0bae2ac4cc8863fcf7b0a02f12acdeda3c55b82682bbf38",
+    "tools/qualification/test-output-q8-address-offset.c": "55b3d276c51c2cdfc445f70d8d34bdb6307a04769710a6c8fc921dfc3deb67a0",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878"
+  },
+  "receipt": "docs/development/validation/qwen-output-q8-address-preparation-2026-10-30.json",
+  "receipt_sha256": "e245cceb1c198e2f2dd1c7ab67d00a1a1d1b72f2f27c2a8ca4d90fd764376d3e",
+  "future_grant": false
+}

@@ -19,6 +19,21 @@
     !kAttention && !kHalfWeights && !kHcUpChains && !kSsmScratchReuse &&
     !kPreparedSsmWeights && !kSsmSlidingEpilogue && LIE_QWEN_SSM_PLANAR==0);
 #endif
+#if defined(LIE_QWEN_OUTPUT_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_OUTPUT_Q8_ADDRESS_QUALIFIER
+#if !defined(LIE_OUTPUT_Q8_PRIVATE_QUALIFICATION) || !LIE_OUTPUT_Q8_PRIVATE_QUALIFICATION
+#error "Q8 output addressing requires the private numerical qualifier"
+#endif
+#if defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) || \
+    defined(LIE_QWEN_SSM_B_PINGPONG) || defined(LIE_QWEN_SSM_STRIPED_B) || \
+    defined(LIE_QWEN_SSM_INPUT_LATE) || defined(LIE_QWEN_SSM_A_ROW_SERIAL) || \
+    defined(LIE_QWEN_SSM_K16_FRAGMENT_SERIAL) || defined(LIE_QWEN_SSM_STAGE_MARK)
+#error "Q8 output addressing preserves the original operand and stage ownership"
+#endif
+  static_assert(AddressMode >= 0 && AddressMode <= 1 && BM == 256 && BN == 128 &&
+    BK == 2 && WM == 8 && WN == 1 && kRowGroup == 1 && !kHcMix && !kSsmConv &&
+    !kAttention && !kHalfWeights && !kHcUpChains && !kSsmScratchReuse &&
+    !kPreparedSsmWeights && !kSsmSlidingEpilogue && LIE_QWEN_SSM_PLANAR == 0);
+#endif
 #if defined(LIE_QWEN_SSM_FULL_TOKENS) && LIE_QWEN_SSM_FULL_TOKENS
   constexpr bool kFullTokenTile = true;
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
@@ -257,6 +272,15 @@
   // Nonbuffer arms never consume it; the full native ISA audit checks DCE.
   const auto q8_resource=lie_ssm_q8_buffer(w);
 #endif
+#if defined(LIE_QWEN_OUTPUT_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_OUTPUT_Q8_ADDRESS_QUALIFIER
+  std::uint32_t output_q8_row_offset[kAPer];
+  if constexpr (AddressMode == 1) {
+#pragma unroll
+    for (int p = 0; p < kAPer; ++p)
+      output_q8_row_offset[p] = lie_output_q8_row_offset(r_block, tid, p);
+  }
+  const auto output_q8_resource = lie_output_q8_buffer(w);
+#endif
 #if defined(LIE_QWEN_SSM_STRIPED_B) && LIE_QWEN_SSM_STRIPED_B
   static_assert(kBPer==1 && kBlockThreads==256);
   const __half* b_word_ptr[4];
@@ -371,6 +395,15 @@
           __builtin_memcpy(&a_codes[p][0],blk+2,16);
           __builtin_memcpy(&a_codes[p][1],blk+18,16);
         }
+      }
+#endif
+#if defined(LIE_QWEN_OUTPUT_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_OUTPUT_Q8_ADDRESS_QUALIFIER
+      else if constexpr (AddressMode == 1) {
+        const std::uint32_t offset = lie_output_q8_stage_offset(
+            output_q8_row_offset[p], static_cast<std::uint32_t>(kb0), tid);
+        a_d[p] = lie_output_q8_buffer_scale(output_q8_resource, offset);
+        a_codes[p][0] = lie_output_q8_buffer_codes(output_q8_resource, offset + 2);
+        a_codes[p][1] = lie_output_q8_buffer_codes(output_q8_resource, offset + 18);
       }
 #endif
       else {

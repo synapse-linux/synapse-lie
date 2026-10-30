@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [private Q8 output preparation R596](docs/development/validation/qwen-output-q8-address-preparation-2026-10-30.json)
+implements matched original-weight address controls with unchanged numerical
+work. Native binding,25existing GPUfunctions and four host/sanitizer checks pass.
+GPU numerical and full-operator timing remain pending;R584stays selected,MTPpaused.
+
 The [fixed-path intake R595](docs/development/validation/qwen-dominant-fixed-path-intake-2026-10-30.json)
 reuses saved original-model traces: routed work28.727%,dense Q8/F16matrix23.362%,
 HC23.251% of prefill. A reached Q8recurrent output alone owns5.353%;its original

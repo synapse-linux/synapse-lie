@@ -1,3 +1,16 @@
+## 2026-10-30 — R596 private recurrent-output Q8 address controls
+
+Two private full-native-ABI entries share the original numerical body. All25
+selected GPUfunctions/fullmetadata and12host entries stay exact;matched native
+instructions match the actual normal output kernel. Buffer3218versus3198static
+packets,214versus221VGPR,49,152LDS/zero scratch;64WMMA/two barriers unchanged.
+Original Q8codes/scales,F16rounding,K16order,tails and F32output stay;no mirror
+or new narrowing. Four normal/sanitizer tests pass:128valid/2304refusals/128sticky
+failures and491520offsets per mode. Initial reader1for b16/u16naming retained;
+corrected full-ELFreader0,objects/tests not repeated. CPU87C<98,GPUmasked.
+No GPUarrays/timing/model caller/default admission. R584selected,MTPpaused.
+[Receipt](development/validation/qwen-output-q8-address-preparation-2026-10-30.json).
+
 ## 2026-10-30 — R595 dominant fixed-path intake
 
 Saved R593 native-control CSV/archive/review and actual executable reverify.

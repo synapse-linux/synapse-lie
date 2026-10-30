@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "exact_matched_native_and_existing_functions": true,
+  "CPU_and_sanitizer_tests_passed": 4,
+  "full_GPU_numerical_and_timing_gate_pending": true,
+  "selected_R584_unchanged": true,
+  "MTP_optimization_paused": true,
+  "broader_goal_complete": false
+}

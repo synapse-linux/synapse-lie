@@ -6454,8 +6454,21 @@ Normal HC delivery and long-context indexer analysis remain. Results:
   descriptors and288actual grid bindings;561.015ms/5.353%prefill.
 - [x] Bind exact complete native image/function/metadata in actual control;
   packed-half already exists,221VGPR/49,152LDS/zero scratch.
-- [ ] Build same-ABI/tile/rounding private buffer32weight-address comparison;
-  qualify full numerics/FP64/graphs/operator timing before model admission.
+- [x] R596builds same-ABI/tile/rounding private buffer32weight-address controls;
+  matched native/25old GPUfunctions/12host entries exact,four CPU/sanitizer tests pass.
+- [ ] Qualify full numerics/FP64/graphs/operator timing before model admission.
   No new quantization or unchanged IQ2retry. Broader P01/P05remain open;R584
   selected,MTPpaused,no E/Fclosure.
 [Receipt](validation/qwen-dominant-fixed-path-intake-2026-10-30.json).
+
+### P01 private recurrent-output Q8 control — R596
+
+Source/host/ISA preparation closes. Original34byte Q8data and packed F16operand
+rounding,ordered K16matrix products,tails,LDS/barriers,F32output stay. Buffer32
+has214versus221VGPR but3218versus3198static packets;no speed/occupancy verdict.
+All25old functions/metadata and matched native full instructions are exact.
+Four focused normal/sanitizer tests pass;initial reader1and exact correction
+remain. Actual GPUarrays,FP64,alignment,graph/image and full-operator timing
+are the next gate,not a default/model promotion. Broader P01/P05remain open;
+R584selected,MTPpaused,no E/Fclosure.
+[Receipt](validation/qwen-output-q8-address-preparation-2026-10-30.json).

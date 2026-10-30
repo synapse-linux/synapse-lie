@@ -1,3 +1,10 @@
+## 2026-10-30 — R596 local private numerical preparation
+
+GPU-masked local builds,CPU/sanitizer and complete native ISA checks only.
+No new .157stage/job/GPU/model command,FD/lease/waiter/reservation. Last actual
+remote release remains R593;R584selected,MTPpaused. No future grant or new
+admission. Full numerical fixture requires its own bounded frozen/live scope.
+
 ## 2026-10-30 — R595 saved-trace CPU intake only
 
 No new .157 stage/GPU/model/FD/lease/waiter/reservation. Saved R593native-control
