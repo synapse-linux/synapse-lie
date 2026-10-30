@@ -1,3 +1,23 @@
+## 2026-10-30 — R615 complete input-buffer qualifier ready; GPU gate pending R612
+
+Link the exact immutable R614 numerical object and full26-function image into
+the existing full-array SSM qualifier, without numerical kernel compilation.
+One shared component CMake entry now accepts explicit tap-cache/input-buffer
+roles; unknown roles refuse. Input-buffer gets its own C ABI dispatch, exact
+function names, metadata and schema. Original full-array/FP64/timing/conditioning
+oracles remain unchanged; existing original-oracle AST checks pass. Changed
+activations and all40960 F32 coefficients refresh in each of three graph
+replays. Complete operator timing includes the unchanged convolution boundary.
+
+Eleven focused CPU/sanitizer CTests,60 method controls and20 fresh-state
+controls pass. Nineteen owned lifecycle helpers remain exact. Local GPU masked,
+CPU peak75.5C<98C. No GPU numerical/performance claim, new admission, model
+caller/default, precision conversion or algorithm change. R612 still runs its
+original full256K ABBA; control-a has passed and candidate-a is active. Freeze
+R615 only after R612 terminal closure/148hash/exact saved CPU replay/two external
+scans, against the actual fresh release/live gates. R584selected,MTPpaused.
+[Method receipt](development/validation/qwen-ssm-input-buffer-qualifier-method-2026-10-30.json).
+
 ## 2026-10-30 — Latest test visibility and R614 private input-address preparation
 
 Publish one [latest experiment test table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)

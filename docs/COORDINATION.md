@@ -15858,3 +15858,17 @@ refusals pass; no .157 stage, GPU numerical qualification or timing for R614
 exists. All7 source and17 analysis hashes frozen by R612 remain exact. R614
 must receive a separate bounded qualification after R612 closes/releases;
 this entry grants no future window. R584 selection and MTP pause remain.
+
+### R615 complete qualifier method prepared, not frozen/admitted — 2026-10-30
+
+The R614 input-buffer numerical object/image are immutable and now linked into
+one complete synthetic qualifier. Eleven masked CPU/sanitizer tests,60 method
+refusals and20 fresh-state controls pass. One case is planned, full arrays/FP64/
+history/tails, changed activation/coefficient graph replays, loaded-code-object
+identity and complete-operator timing, with900s command/2400s whole/CPU100C.
+This is no GPU admission: no stage, lease, waiter or reservation exists for R615.
+R612 remains the sole current .157 scope. Only after its actual closure,148hash
+verification, exact CPU replay and two external scans may R615 freeze against
+that fresh receipt and current live state. Owner FD/port waivers remain; no
+waived check or future grant is claimed. No model inference, remote build,
+install, tuning, conversion or cleanup is in this synthetic scope.

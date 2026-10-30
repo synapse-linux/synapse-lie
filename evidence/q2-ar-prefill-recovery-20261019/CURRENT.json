@@ -18831,5 +18831,15 @@
     ],
     "R612_current_case": "control-a",
     "R614_GPU_test_pending": true
+  },
+  "r615": {
+    "receipt": "docs/development/validation/qwen-ssm-input-buffer-qualifier-method-2026-10-30.json",
+    "CPU_qualifier_ready": true,
+    "GPU_used": false,
+    "window_frozen": false,
+    "admission": false,
+    "predecessor_pending": "R612",
+    "numerical_object_recompiled": false,
+    "model_default_changed": false
   }
 }

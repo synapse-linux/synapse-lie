@@ -15,7 +15,7 @@ set(CMAKE_HIP_STANDARD_REQUIRED ON)
 set(CMAKE_HIP_EXTENSIONS OFF)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 if(NOT IS_ABSOLUTE "${LIE_SSM_OBJECT}" OR NOT EXISTS "${LIE_SSM_OBJECT}")
-  message(FATAL_ERROR "The immutable R609 numerical object is required")
+  message(FATAL_ERROR "The audited immutable numerical object is required")
 endif()
 file(SHA256 "${LIE_SSM_OBJECT}" actual_digest)
 if(NOT actual_digest STREQUAL LIE_SSM_OBJECT_SHA256)
@@ -27,25 +27,42 @@ foreach(role IN ITEMS NATIVE CANDIDATE BOUNDARY)
     message(FATAL_ERROR "The exact ${role} symbol is required")
   endif()
 endforeach()
-configure_file(../ssm_compact_q8/symbols.h.in ssm-tap-cache-symbols.h @ONLY)
+if(NOT DEFINED LIE_SSM_COMPONENT)
+  set(LIE_SSM_COMPONENT q8-tap-cache)
+endif()
+if(LIE_SSM_COMPONENT STREQUAL "q8-tap-cache")
+  set(LIE_SSM_COMPARISON LIE_SSM_TAP_CACHE_COMPARISON=1)
+  set(LIE_SSM_SYMBOL_HEADER ssm-tap-cache-symbols.h)
+elseif(LIE_SSM_COMPONENT STREQUAL "input-buffer")
+  set(LIE_SSM_COMPARISON LIE_SSM_INPUT_BUFFER_COMPARISON=1)
+  set(LIE_SSM_SYMBOL_HEADER ssm-input-buffer-symbols.h)
+else()
+  message(FATAL_ERROR "Unknown immutable SSM qualification component")
+endif()
+set(LIE_SSM_TARGET lie-ssm-${LIE_SSM_COMPONENT}-qualify)
+configure_file(../ssm_compact_q8/symbols.h.in ${LIE_SSM_SYMBOL_HEADER} @ONLY)
 find_package(ZLIB REQUIRED)
 find_path(LIE_HSA_INCLUDE hsa/hsa.h PATHS /opt/rocm/include REQUIRED)
 find_library(LIE_HSA_RUNTIME NAMES hsa-runtime64 PATHS /opt/rocm/lib REQUIRED)
-add_executable(lie-ssm-q8-tap-cache-qualify ../ssm-wave16-gpu.cpp
+add_executable(${LIE_SSM_TARGET} ../ssm-wave16-gpu.cpp
   ../capture-loaded-main.cpp "${LIE_SSM_OBJECT}"
   "${LIE_ROOT}/src/models/qwen_f16_projection.c"
   "${LIE_ROOT}/src/models/qwen_stage.c"
   "${LIE_ROOT}/src/models/qwen_ssm_operand.c"
   "${LIE_ROOT}/src/models/qwen_q8_planar.c")
-target_compile_definitions(lie-ssm-q8-tap-cache-qualify PRIVATE LIE_SSM_TAP_CACHE_COMPARISON=1)
-target_include_directories(lie-ssm-q8-tap-cache-qualify PRIVATE
+target_compile_definitions(${LIE_SSM_TARGET} PRIVATE ${LIE_SSM_COMPARISON})
+target_include_directories(${LIE_SSM_TARGET} PRIVATE
   "${LIE_ROOT}/include" "${CMAKE_CURRENT_BINARY_DIR}" "${LIE_HSA_INCLUDE}")
-target_link_libraries(lie-ssm-q8-tap-cache-qualify PRIVATE ZLIB::ZLIB dl "${LIE_HSA_RUNTIME}")
-target_link_options(lie-ssm-q8-tap-cache-qualify PRIVATE -no-pie -Wl,--wrap=main)
+target_link_libraries(${LIE_SSM_TARGET} PRIVATE ZLIB::ZLIB dl "${LIE_HSA_RUNTIME}")
+target_link_options(${LIE_SSM_TARGET} PRIVATE -no-pie -Wl,--wrap=main)
 set_source_files_properties(../ssm-wave16-gpu.cpp ../capture-loaded-main.cpp
   PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 enable_testing()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+if(LIE_SSM_COMPONENT STREQUAL "input-buffer")
+  add_test(NAME ssm-input-buffer-review COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-input-buffer-review.py")
+endif()
 foreach(test IN ITEMS ssm-reviewer-dispatch ssm-stages ssm-register-b-review
     ssm-b-pingpong-review ssm-scale-register-review ssm-q8-native-address-review
     ssm-q8-tile128-review ssm-q8-tap-cache-review)

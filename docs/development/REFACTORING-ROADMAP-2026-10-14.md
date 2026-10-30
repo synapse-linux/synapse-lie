@@ -6738,7 +6738,8 @@ R610's private model8K item only, not broad E/F or the2300PP/37AR objective.
 - [x] Pass206 CPU-method and21 live-state refusals; verify R611 predecessor.
 - [x] Freeze plan c3615658 and admit actual owned GPU scope with two preflights0.
 - [x] Complete both256K profiles and both full process warmups, all exit0.
-- [ ] Complete the four measured full ABBA walks; control-a is running.
+- [ ] Complete the four measured full ABBA walks; control-a passed, candidate-a
+  is running.
 - [ ] Collect all sample/hash/closure/release/external-scan records and replay
   the exact saved CPU reviewer before any admission decision.
 
@@ -6773,3 +6774,14 @@ full warmups have passed. Normal selection R584 and MTP pause remain.
   only if the numerical/component evidence justifies it. No new GPU scope yet.
 
 [Latest actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
+### 2026-10-30 — R615 links R614 to the complete qualifier
+
+- [x] Reuse the immutable R614 full numerical module and shared original-array/
+  FP64/graph/conditioning checker; keep all numerical oracle functions exact.
+- [x] Pass11 CPU/sanitizer tests,60 method refusals and20 live-state controls.
+- [ ] Verify completed R612 closure/replay, then freeze R615 against its actual
+  fresh release and live device state. No R615 admission yet.
+- [ ] Run full arrays/history/tails/changed activation and coefficient replays,
+  actual loaded image and complete-operator timings. This closes R614's pending
+  GPU gate only when actual results pass; no model/default is inferred.

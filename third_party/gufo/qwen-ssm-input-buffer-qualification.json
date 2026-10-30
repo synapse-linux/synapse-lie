@@ -1,0 +1,46 @@
+{
+  "schema": "lie.qwen.ssm-input-buffer.provenance.v1",
+  "license": "MIT",
+  "upstream": {
+    "project": "Gufo",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "canonical_adapted_body": "kernels/hip/qwen_flash/f16_projection_body.inc"
+  },
+  "original_selected_parent": "R584 native SSM Q8 buffer-mode2, as captured in R606",
+  "candidate": "Private gfx1151 F16 activation-address transport over unchanged original Q8/F16/F32 arithmetic",
+  "source_changes": "Reversible build-only projection of the single canonical body; no independently maintained numerical clone",
+  "original_quantized_values_and_F16_bits_preserved_by_source": true,
+  "new_precision_conversion": false,
+  "numerical_object": {
+    "path": "build/q2-ssm-input-buffer-r614/CMakeFiles/ssm_input_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-input-buffer-probe.hip.o",
+    "sha256": "d82f1e3f9a64d899daf4ecf5f9bc5e3585b7eddaf1fbbeb1c5020832dee10606"
+  },
+  "complete_GPU_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/candidate-images-final/co00.hsaco",
+    "sha256": "0e754a5c28f8cc0af860032b0d55433a76d4ea8f34cc88fdad6a5a18fef93c5a"
+  },
+  "exact_native_GPU_functions": 25,
+  "full_native_metadata_unchanged": true,
+  "CPU_static_preparation_receipt": "docs/development/validation/qwen-ssm-input-buffer-preparation-2026-10-30.json",
+  "CPU_qualifier_method_receipt": "docs/development/validation/qwen-ssm-input-buffer-qualifier-method-2026-10-30.json",
+  "qualifier_binary": {
+    "path": "build/q2-ssm-input-buffer-qualifier-r615/lie-ssm-input-buffer-qualify",
+    "sha256": "6af363cbbeba400135cad0e8ca6671f7bbe46f87deb014b6d00abaa61bed48e9",
+    "bytes": 2308936,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-input-buffer",
+      "full_kernel_ABI": true,
+      "performance_assessed": false
+    }
+  },
+  "numerical_object_recompiled_for_qualifier": false,
+  "actual_GPU_launch_verified": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "model_caller_integrated": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

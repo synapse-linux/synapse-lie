@@ -4,9 +4,12 @@
 The [latest experiment test table](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 separates actual GPU/model measurements from CPU/static preparation. R610 and
 R611 have measured results; R612 has passed both full256K profiles and both
-warmups and is running control-a. R613 introduces no new kernel. R614 passes
+warmups/control-a and is running candidate-a. R613 introduces no new kernel. R614 passes
 five CPU/sanitizer tests and four HIP-envelope refusals, but has no GPU numerical
 or speed qualification. R612 remains the sole active GPU scope, R584 selected.
+Its [complete qualifier R615](docs/development/validation/qwen-ssm-input-buffer-qualifier-method-2026-10-30.json)
+now links the immutable R614 object:11 CPU/sanitizer tests,60 method refusals
+and20 fresh-state refusals pass. No R615 GPU admission exists yet.
 
 The [full256K coefficient-reuse method R612](docs/development/validation/qwen-ssm-tap-cache-model256k-method-2026-10-30.json)
 is frozen and actually admitted. It reuses the R611 binaries for all128context
