@@ -1,3 +1,24 @@
+## 2026-10-30 — R623 full256K comparison admitted; results pending
+
+The same R622captured executable/path/module is reused OFF/ON without any
+product or numerical rebuild. All128frontiers2K..256K remain required under
+the canonical PP2048/chunk2048/TG128,C1AR,noMTP,cacheoff corpus-walk contract.
+Two256K/TG1profiles,two full warmup walks and four full ABBA walks are frozen
+under12000s whole/CPU100C.206CPU method refusals/24unchanged owned helpers and
+21fresh-state controls pass. R612native-control full output IDs are reference
+data only;no historical timing or short-result extrapolation.
+
+Actual admitted scope`lie-ssm-lds-colour-model256k-20261030-r623`,plan
+`be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e`.
+Admission16:32:30UTC,remote supervisor174759/start77909259,local existing
+driver48992/launcher1501476/start39939950. First256K control profiler is live;
+both masked preflights exit0. Poll that handle and exact owned scope;an
+observation timeout is not a reason to restart. Long model review/closure/
+release/external scans/saved replay and all128context results remain pending.
+R584selected,MTPpaused,no futuregrant;no completed long performance claim.
+
+[Frozen scope and actual admission](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL256K-R623.md).
+
 ## 2026-10-30 — R622 shared C17 caller and actual original-model8K comparison
 
 R621's exact immutable26-function image is linked into the common bench/server/

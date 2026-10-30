@@ -16123,3 +16123,25 @@ replay;no later scan claimed. CPU/GPU82.25/77.0C,limit100C.
 Owner-waived leases=[],ports=[];no waived check or futuregrant. No own
 GPUjob/FD/lease/waiter/reservation remains. Keep private for the full256K curve;
 R584selected,MTPpaused;new scope requires fresh bounded admission.
+
+### R623 frozen full256K LDS-layout model comparison — 2026-10-30
+
+Run`lie-ssm-lds-colour-model256k-20261030-r623`,SHA256
+`be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e`. Latest R622exact strong/release/148hashes/saved CPUreplay/two
+empty external scans and fresh registry/boot/KFD/model-stat/storage/CPU/RAM/
+disk/profiler gates pass. Same existing R622captured binary/path OFF/ON;only
+privateLIE_DIAG_SSM_LDS_COLOUR varies. No numerical or product rebuild.
+Original Qwen Q2,C1AR/noMTP,PP2048/chunk2048/TG128,RAM0/liveOFF/SSD0,
+capacity262273/yarn2/ignoreEOS/restoreauto. Every128frontier2K..256K is
+required;770actual model frontiers comprise512measured,256warmup and2
+diagnostic. Two256K/TG1profiles900s each,two full process warmup walks and
+four full ABBA walks1500s each;whole12000s/review300s/CPU100C,stop firstfailure.
+206CPU method refusals/24unchanged owned helpers and21fresh-state controls
+pass. R612original full control output IDs are SHA-bound reference data only;
+no historical timing reuse,no fitted context cutoff,no minimum gain floor.
+
+Bounded keeper owns groups through collection/hash/independent review,strong
+closure/release,then two external scans and exact saved CPU review.
+Owner-waived leases=[]/owner-waived-five-fds,ports=[];no waived check claim.
+No remote build/install/tuning/model payload hash/conversion/foreign cleanup.
+R584selected,MTPpaused;scope is not a future grant or a completed GPU result.

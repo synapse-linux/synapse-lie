@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R623 full256K follow-up](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL256K-R623.md)
+is actually admitted and running on `.157`,using the same R622binary OFF/ON.
+All128context frontiers are declared,with PP2048/chunk2048/TG128,C1AR,noMTP,
+cacheoff;206method refusals and21fresh-state controls pass. This is a live
+comparison,not a long-context performance result. R584selected,MTPpaused.
+
 The [actual original-model R622 corpus-walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL8K-R622.md)
 tests the qualified LDS layout through the common C17 bench/server caller.
 Same-binary PP2048/TG128,C1AR,noMTP,cacheoff,2K–8K ABBA measures aggregate

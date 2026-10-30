@@ -9,6 +9,8 @@ actual GPU test. R621's fixture exits0,frozen reviewer exits1;corrected saved-
 data CPU recovery qualifies the same output,with that original failure retained.
 R622 then tests that exact numerical module through the shared C17 model caller:
 two profiles,two warmups,four actual unprofiled8K corpus-walks and exact replay.
+R623 is the admitted full256K follow-up,currently live;it has no completed long
+result yet and does not replace the R622measurements with an extrapolation.
 "CPU/static" does not mean a GPU experiment was run. PP/AR rates below come
 only from unprofiled original-model corpus-walks. Operator milliseconds measure
 the complete isolated GPU operator and cannot be read as model tok/s.
@@ -29,6 +31,9 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R620 K32-dependent LDS address layout | Preparation:5 CPU/sanitizer tests,25 native bodies/metadata exact,736 source-model access profiles checked;actual GPU follow-up R621 | Preparation has no measured timing or bank-conflict result | Complete preparation;see R621 actual result |
 | R621 actual LDS address-layout comparison | GPU fixture0/frozen reviewer1(schema omission);corrected CPU recovery of the same34hash-verified artifacts passes22full-array/44FP64/3changed-graph checks;11CPU/sanitizer tests pass | 4.823040 to4.743649ms,-1.646083%latency;6/6pairs and both order strata improve | Small component gain;actual model follow-up R622 below;original frozen failure preserved |
 | R622 same layout,original-model2K–8K | 20CPU/sanitizer caller tests;two profiles/two warmups/four ABBA walks/review/148hashes/exact replay/two scans pass;144actual target calls | PP1605.361 to1612.198tok/s(+0.425908%),8/8observed PP pairs improve;AR-0.065419% has opposite order signs,unchanged GPU dispatch | Small prefill positive retained for full256K curve;R584selected,MTPpaused;instrumented profile counterevidence retained |
+| R623 same binary,full2K–256K follow-up | Actual GPU admission;control256K profile exits0,candidate profile live at checkpoint;206method refusals/21fresh-state controls pass;all128frontiers declared | Pending:long-model rates,review/closure/replay not complete | Live existing driver48992;no restart on observation timeout;R584selected,MTPpaused |
+
+[R623 live scope and admission receipt](SSM-LDS-COLOUR-MODEL256K-R623.md).
 
 [R622 full original-model report and every sample](SSM-LDS-COLOUR-MODEL8K-R622.md).
 Canonical C1AR/noMTP,PP2048/chunk2048/TG128,cacheoff:
