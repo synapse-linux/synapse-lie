@@ -1,3 +1,14 @@
+## 2026-10-30 — R636 full256Kcomparison admitted,not complete
+
+Same R632binary/no rebuild;all128C1AR PP2048/chunk2048/TG128frontiers through
+256K,normal R627selected/MTPpaused.49scope+6streaming+19liveCPUcontrols and
+saved full-frontier/native-trace reader replay pass. Fresh live gates/two masked
+preflights pass,admission`2026-10-30T21:43:58.428130+00:00`,supervisor179058/start79780153.
+Both actual256Kprofiles/gates0;two full warmups,four full ABBA
+walks,final review/replay/strong release/external scans remain. No new t/s or
+promotion claimed. Whole bound12000s,CPU100C,owner-waivedleases/ports.
+[Exact scope and checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md).
+
 ## 2026-10-30 — R635 original-Q2 global32 model test complete
 
 Eight actual model commands/two masked preflights/review/driver0;147hashes,

@@ -1,0 +1,59 @@
+<!-- SPDX-License-Identifier: MIT -->
+# R636: original-Q2 global32 full256K qualification in progress
+
+This is an admitted,live qualification,not a completed benchmark or promotion.
+The normal R627 product remains selected and MTP remains paused. The previous
+[R6358Kcomparison](Q2-CODE-GLOBAL32-MODEL8K-R635.md) retains PP+0.044945%with
+both orders positive,including6K/8Klosses and warmup counterevidence. No minimum
+gain floor or timing-fitted context cutoff is introduced.
+
+## Frozen scope
+
+Run`lie-q2-code-global32-model256k-20261030-r636`,planSHA256`323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613`.
+Same existing R632captured binary/path OFF/ON,SHA256
+`a499c5933850d8bfe9bca276dc7c25d03042eb1a1337c3bfde5b4578bf524cfc`. No numerical/host rebuild or new model layout.
+Original read-only QwenQ2,C1AR/noMTP,PP2048/chunk2048/TG128,all128frontiers
+2048..262144in steps2048,contextcapacity262273/Yarn2,RAM0/liveOFF/SSD0,
+existing auto/temporary-prefix snapshot method.
+
+Exactly two256K/TG1diagnostic profiles,two full256Kprocess warmups,and four
+unprofiled full256Kwalks in control/candidate/candidate/control order. All768
+warmup/measured samples are required and retained;profiles are diagnostic only.
+Each profile must show6144native/global32Q2down calls,48per2048chunk,required
+complete native+candidate loaded bytes in BOTH arms,and unchanged other launch
+geometry/ordinary AR counts. All770physical input frontiers and768full128-ID
+walk streams plus twoTG1outputs must be checked. This is not task-quality.
+
+Per-command bounds900s/profile and1500s/walk;review300s;whole window12000s;
+CPU100C. Stop first failed command or gate. The exercised keeper owns process
+identity/group checks,collection/hash/review,owned strong closure/release and
+post-release external verification. Leases=[]/ports=[]are owner-waived;no waived
+lock/port operation or peer notification is claimed. No model payload hash,
+remote build/install/tuning,foreign cleanup or future grant.
+
+## Checklist at this checkpoint
+
+- [x] R635strong/release/147hashes/exact CPUreplay/external retirement verified.
+- [x] Same binary,all current source pins and exact stage frames verified.
+- [x] 49scope,6streaming and19live refusal controls pass locally.
+- [x] New full-frontier reader checked on actual saved128frontier data and a
+  saved native6144-Q2-call trace. This CPU replay reuses no historical timings
+  as new performance evidence.
+- [x] Fresh boot/registry/KFD/modelstat/storage/RAM/CPU checks and two masked
+  preflights pass;admitted`2026-10-30T21:43:58.428130+00:00`,supervisor
+  `179058/79780153`.
+- [x] First native256Kprofile and its frozen gate exit0.
+- [x] Candidate256Kprofile and its frozen gate exit0;full review/replay remains.
+- [ ] Two full warmups and all four full measured ABBA walks.
+- [ ] Frozen independent review,all artifact hashes and exact CPUreplay.
+- [ ] Complete signed profile ledger and all128PP/ARcells/order strata.
+- [ ] Strong owned closure,release and two external scans.
+- [ ] Measured decision;normal product delivery remains separately open.
+
+The initial preparation script has one local syntax error before execution;
+its actual exit1/source is retained. It creates no stage,admission or GPUwork.
+The corrected preparation and all CPUcontrols pass before admission. The
+validated bench-event counts remain distinct from Q2dispatch counts,retaining
+the explicit correction established after R634.
+
+[Preparation/admission receipt](../../../../../development/validation/qwen-q2-code-global32-model256k-r636-preparation-2026-10-30.json).

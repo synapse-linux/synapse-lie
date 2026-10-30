@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+[R636 full256K qualification](Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)
+is admitted and running on the same binary. Both256Kdiagnostic profiles/gates
+exit0;full warmups/four ABBA walks and final qualification remain. No new
+full-curve speed/default claim. R635below is the latest completed comparison.
+
 The latest completed GPU/model test is [R635](Q2-CODE-GLOBAL32-MODEL8K-R635.md):
 eight commands/review0,147hashes,exact CPUreplay,two clean external scans.
 Global32 PP+0.044945%aggregate,both orders positive;2K+0.249154%,6K/8Kmeans

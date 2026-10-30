@@ -19,8 +19,8 @@
     "released_at": "2026-10-30T21:27:20.650569+00:00",
     "status": "GPU_MODEL_QUALIFIED"
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Prepare matched same-binary original-model C1 PP2048/chunk2048/TG128 global32 full256K qualification. Retain +0.044945%aggregate/both positive orders,all6K/8Klosses/warmup data; no fitted cutoff or minimum gain floor. R627 remains selected;buffer128OFF;MTPpaused.",
+  "owned_gpu_work_remaining": true,
+  "next": "Poll the same live R636 local driver/tool24343 and remote179058/start79780153. Do not restart on observation timeout. After terminal state,collect/hash/exact CPUreplay/external closure,compute all128PP/ARcells and both orders,retain every signed/warmup sample,then decide normal delivery. No new GPU scope in this active window.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare matched same-binary original-model C1 PP2048/chunk2048/TG128 global32 full256K qualification. Retain +0.044945%aggregate/both positive orders,all6K/8Klosses/warmup data; no fitted cutoff or minimum gain floor. R627 remains selected;buffer128OFF;MTPpaused.",
+  "next_action": "Poll the same live R636 local driver/tool24343 and remote179058/start79780153. Do not restart on observation timeout. After terminal state,collect/hash/exact CPUreplay/external closure,compute all128PP/ARcells and both orders,retain every signed/warmup sample,then decide normal delivery. No new GPU scope in this active window.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R635 private shared-core original-Q2 global32 model8K comparison complete,closed/released and exactly CPU replayed;small PP positive retained for full-context qualification;normal R627 selected,MTPpaused.",
+  "current_work": "R636 full2K-256K original-Q2 global32 same-binary comparison live:both256Kprofile/gates0;fullwarmups/ABBA/final qualification pending. No rebuild,normal R627selected,MTPpaused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no_progress",
+  "previous_goal_turn_classification": "progress",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -11711,7 +11711,15 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": null,
+  "active_runtime": {
+    "label": "lie-q2-code-global32-model256k-20261030-r636",
+    "local_driver_pid": 3710449,
+    "local_driver_start": 41811102,
+    "tool_session": 24343,
+    "remote_supervisor": 179058,
+    "remote_start": 79780153,
+    "maximum_seconds": 12000
+  },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14159,7 +14167,15 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-q2-code-global32-model256k-20261030-r636",
+    "local_driver_pid": 3710449,
+    "local_driver_start": 41811102,
+    "tool_session": 24343,
+    "remote_supervisor": 179058,
+    "remote_start": 79780153,
+    "maximum_seconds": 12000
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -19054,7 +19070,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Prepare matched same-binary original-model C1 PP2048/chunk2048/TG128 global32 full256K qualification. Retain +0.044945%aggregate/both positive orders,all6K/8Klosses/warmup data; no fitted cutoff or minimum gain floor. R627 remains selected;buffer128OFF;MTPpaused.",
+  "next_CPU_action": "Poll the same live R636 local driver/tool24343 and remote179058/start79780153. Do not restart on observation timeout. After terminal state,collect/hash/exact CPUreplay/external closure,compute all128PP/ARcells and both orders,retain every signed/warmup sample,then decide normal delivery. No new GPU scope in this active window.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19335,5 +19351,40 @@
       "AR_delta_percent": 0.10101026267073099
     }
   ],
-  "latest_diagnostic_C1_AR_points_R635_scope": "Same-binary private OFF/ON global32;not a newly selected normal product or full256Kmeasurement."
+  "latest_diagnostic_C1_AR_points_R635_scope": "Same-binary private OFF/ON global32;not a newly selected normal product or full256Kmeasurement.",
+  "r636": {
+    "status": "GPU_MODEL256K_SCOPE_ACTIVE",
+    "label": "lie-q2-code-global32-model256k-20261030-r636",
+    "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
+    "receipt": "docs/development/validation/qwen-q2-code-global32-model256k-r636-preparation-2026-10-30.json",
+    "receipt_sha256": "98ae056a67db80c26b8b0c52dd1c79b94c44febc06ab2ac271cd0958993a70d3",
+    "GPU_scope_complete": false,
+    "performance_comparison_complete": false,
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      }
+    ],
+    "admission": {
+      "at": "2026-10-30T21:43:58.428130+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 179058,
+      "supervisor_start_ticks": 79780153
+    },
+    "normal_default_changed": false
+  }
 }

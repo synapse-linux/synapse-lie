@@ -1,3 +1,16 @@
+## 2026-10-30 — R636 full256K START,active scope
+
+Run`lie-q2-code-global32-model256k-20261030-r636`,frozen planSHA256`323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613`.
+Admitted2026-10-30T21:43:58.428130UTC,supervisor179058/start79780153;
+two masked preflights0. Both256Kdiagnostic profile/gates0;two full256Kwarmups,
+four full2K-256KABBAwalks,independent review/hash/CPUreplay/strong closure/
+release/external scans remain. One saved binary/no rebuild,PP2048/chunk2048/
+TG128,C1AR/noMTP,CPU100C,whole12000s. Owner-waivedleases=[]/ports=[];
+no waived operation or peer notice is claimed. No future grant. No remote
+build/install/tuning/model payload hash/conversion/foreign cleanup.
+This is an active admitted scope,not a released GPU or completed benchmark.
+[Scope and checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md).
+
 ## 2026-10-30 — R635 original-model global32 FINE
 
 Run`lie-q2-code-global32-model8k-20261030-r635`,planSHA256`fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe`.

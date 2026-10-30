@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[R636 full256K qualification](Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)
+is admitted and running on the same binary. Both256Kdiagnostic profiles/gates
+exit0;full warmups/four ABBA walks and final qualification remain. No new
+full-curve speed/default claim. R635below is the latest completed comparison.
+
 [Actual original-Q2 model comparison R635](Q2-CODE-GLOBAL32-MODEL8K-R635.md)
 completes eight model commands/review/147hashes/exact CPUreplay/two external
 scans. PP2048/chunk2048/TG128,C1AR/noMTP,2K–8K,same binary/path ABBA.
