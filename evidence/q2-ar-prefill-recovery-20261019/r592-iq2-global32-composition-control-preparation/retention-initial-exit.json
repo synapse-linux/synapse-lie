@@ -1,0 +1,4 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Raw-source capsule producer mixed a relative child path and absolute root;the subsequent verifier refused the missing capsule. Capsule generation corrected by resolving the directory;verifier source unchanged,no tests/build/GPU repeated."
+}

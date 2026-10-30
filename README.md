@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [IQ2 composition control](docs/development/validation/qwen-iq2-global32-composition-preparation-2026-10-30.json)
+prepares paired clients with identical complete GPU images and all host functions
+except the intended prefill selector.58host/sanitizer/source checks pass.
+This is preparation for the R591ARguard,not a measured remedy or promotion;
+R584 remains selected and MTP optimization paused.
+
 The [automatic IQ2 delivery check R591](docs/development/validation/qwen-iq2-global32-normal8k-2026-10-30.json)
 passes actual early global32 selection, native tails/late fallback, complete
 outputs/images and saved-review CPU replay. PP improves 0.094274% in the matched

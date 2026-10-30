@@ -2023,6 +2023,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                   Retain the small PPbenefits;CPU-audit a composition-matched
                   native/global32control,then admit only a distinct warranted
                   scope. No fitted cutoff or unchanged comparison retry.
+                  - [x] R592 matched-composition preparation:production
+                    numerical/policy source unchanged;58host/sanitizer/source
+                    checks/five compile refusals. Default compiler CUID image
+                    mismatch1 retained;stable same-TU input now matches all
+                    37images in six clients. Native functions/metadata/tables,
+                    global32plus35other images exact. Between paired benches
+                    7312/7313host functions/addresses exact,only prefilldefault
+                    changes.14retained product streams verify,CPU95.25/98C.
+                    No GPU/model/performance/cause claim;R584selected.
+                    [Preparation](validation/qwen-iq2-global32-composition-preparation-2026-10-30.json).
+                  - [ ] Qualify the composition-matched model control and
+                    retain the complete PP/AR outcome before normal admission.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

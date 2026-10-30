@@ -10,7 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 enable_testing()
 foreach(mode IN ITEMS normal sanitized)
-  foreach(profile IN ITEMS native diagnostic selected)
+  foreach(profile IN ITEMS native diagnostic selected composition-native composition-global32)
     set(name iq2-global32-entry-${profile}-${mode})
     add_executable(${name} "${LIE_ROOT}/tests/test_iq2_global32_model_entry.cpp"
       "${LIE_ROOT}/src/models/qwen_iq2_commit.c" "${LIE_ROOT}/src/models/qwen_routed.c")
@@ -20,6 +20,18 @@ foreach(mode IN ITEMS normal sanitized)
       target_compile_definitions(${name} PRIVATE LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC=1)
     elseif(profile STREQUAL selected)
       target_compile_definitions(${name} PRIVATE LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED=1)
+    elseif(profile MATCHES "^composition-")
+      set(composition_arm 0)
+      if(profile STREQUAL composition-global32)
+        set(composition_arm 1)
+      endif()
+      target_compile_definitions(${name} PRIVATE
+        LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED=1
+        LIE_IQ2_PRIVATE_MODEL_COMPOSITION_QUALIFICATION=1
+        LIE_IQ2_GLOBAL32_COMPOSITION_ARM=${composition_arm}
+        LIE_TEST_EXPECT_GLOBAL32=${composition_arm})
+      target_compile_options(${name} PRIVATE
+        "$<$<COMPILE_LANGUAGE:CXX>:-include${LIE_ROOT}/tools/qualification/iq2-global32-composition-control.hpp>")
     endif()
     if(mode STREQUAL sanitized)
       target_compile_options(${name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)

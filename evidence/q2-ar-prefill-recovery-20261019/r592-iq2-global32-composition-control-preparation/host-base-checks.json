@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "unique_CTests_passed": 58,
+  "normal_and_sanitized": true,
+  "actual_12_argument_enqueue_verified": true,
+  "normal_ignores_private_environment": true,
+  "sticky_failure_verified": true,
+  "normal_C17_scope_and_shape_contracts_retained": true,
+  "model_inference": false,
+  "selected_normal_changed": false,
+  "actual_normal_GPU_gate_pending": true
+}

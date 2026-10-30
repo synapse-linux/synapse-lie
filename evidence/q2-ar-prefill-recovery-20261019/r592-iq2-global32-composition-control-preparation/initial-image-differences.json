@@ -1,0 +1,34 @@
+[
+  {
+    "section": ".dynstr",
+    "left_bytes": 232,
+    "right_bytes": 232,
+    "different_bytes": 16,
+    "left_sha": "b9885b82a4367463b981a1d81bb90983e97b7dc205b08476dd96faf02fd719ce",
+    "right_sha": "f7e64625c0409233fc5d7fd929f070aff5b91deee5f8cf3066b8355ffa7bd335"
+  },
+  {
+    "section": ".gnu.hash",
+    "left_bytes": 40,
+    "right_bytes": 40,
+    "different_bytes": 8,
+    "left_sha": "1daf10f22f0ff6b26bcc27c8a51ff22f8c73bbeec7e6618632bb73155e04566e",
+    "right_sha": "db40da31fb348041eced6ede14ce2c2112dd022b4f43e04e8d7c439cc9ae5ab4"
+  },
+  {
+    "section": ".hash",
+    "left_bytes": 40,
+    "right_bytes": 40,
+    "different_bytes": 3,
+    "left_sha": "c4cfad6c331a83976bc14af9dc2dd3ad074abeec779214d8d37dd6bc38d54f4b",
+    "right_sha": "7411b72060ade5f7e68d5f3c232b30a9f8e49bd7d886ed037644996094e1a4ac"
+  },
+  {
+    "section": ".strtab",
+    "left_bytes": 889,
+    "right_bytes": 889,
+    "different_bytes": 16,
+    "left_sha": "d5f4e0dc4fa65a66513b4f695d0fb5ec7726810e285274a8de81320cbf8cd39d",
+    "right_sha": "0c06952ecd6d9e9e2f01c296a32fc78731d041ab3da52c7ed45e074dfcbf9891"
+  }
+]

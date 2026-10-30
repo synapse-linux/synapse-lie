@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "scope": "CPU build/image-composition assertion;no GPU/model run",
+  "numerical_functions_and_metadata_passed": true,
+  "complete_image_gate_not_relaxed": true,
+  "reason": "Default Clang CUID hashes command options. The host-arm flag changed __hip_cuid and its hash/string sections only. Preserve both originals; recompile only this same TU using its recorded R590 -cuid, retaining all numeric flags and source.",
+  "compiler_help": "compiler-help-cuid.log",
+  "production_source_changed": false
+}

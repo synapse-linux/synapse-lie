@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R591 automatic normal functional model gate closed;PPpositive retained,ARguard unresolved;R584selected",
+  "latest_completed_block": "R592matched composition CPU/ISA/host/product preparation closed;model guard pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-iq2-global32-normal8k-20261030-r591",
@@ -18,7 +18,7 @@
     "external_result_file": "external-check-r591.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "CPU-audit a composition-matched native/global32control with identical numerical images;then qualify only a distinct warranted scope.",
+  "next": "Qualify one composition-matched original-model C1 PP2048/TG128scope;same37images and all host functions/addresses except the intended prefill Boolean argument.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain R589+0.078357% and R591+0.094274% PP without a floor;investigate R591AR-0.131488% in both orders before selected normal replacement.",
+  "next_action": "Bind new complete native image and unchanged R590global32image;retain every order/cell and original R591guard. No unchanged R584-vs-R590retry or fitted cutoff.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Resolve R591 ARguard with CPU source/image/composition discriminator;no unchanged model retry. R584selected,global32PPpositive retained,MTPpaused.",
+  "current_work": "Prepare distinct composition-matched native/global32model comparison;R584selected,R591ARguard pending,no current GPUjob.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3782,7 +3782,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R590source/products committed and R591actualmodel functional gate/results/release complete",
+    "closed": "R592private typed control,58CTests/fivecompile refusals,matched numerical images and linked hostlayout",
     "goal_complete": false
   },
   "r225": {
@@ -6356,7 +6356,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
-  "last_completed_block": "R591 full original-model evidence and release closed",
+  "last_completed_block": "R592same37images and7312unchanged linked host functions",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -18176,5 +18176,13 @@
         "AR_positive_pairs": 0
       }
     ]
+  },
+  "r592": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-composition-preparation-2026-10-30.json",
+    "sha256": "58e80f76ce59877430f506cec8646600a99a987b2a74047f3168220413ed712b",
+    "GPU_used": false,
+    "matched_composition_prepared": true,
+    "model_gate_pending": true,
+    "selected_normal_changed": false
   }
 }

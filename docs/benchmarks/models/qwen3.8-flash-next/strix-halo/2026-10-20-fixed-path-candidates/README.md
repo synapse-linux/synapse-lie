@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Composition control R592](IQ2-GLOBAL32-COMPOSITION-PREPARATION-R592.md)
+prepares six clients with identical37whole images;7312/7313host functions,
+including reached ARboundaries,match between arms.58focused checks pass.
+No new model/GPUresult,ARcause or promotion;R584selected,MTPpaused.
+
 [Automatic global32 model R591](IQ2-GLOBAL32-NORMAL8K-R591.md)passes actual
 normal selection/fallback/output/image/review gates,148hashes and external
 closure. Matched wholePP+0.094274%,both orders positive;ARguard-0.131488%,both

@@ -136,5 +136,15 @@
     "AR_guard_pending": true,
     "actual_automatic_early_and_native_fallbacks_verified": true,
     "model_selected": false
+  },
+  "composition_control_preparation": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-composition-preparation-2026-10-30.json",
+    "sha256": "58e80f76ce59877430f506cec8646600a99a987b2a74047f3168220413ed712b",
+    "GPU_used": false,
+    "matched_composition_prepared": true,
+    "model_gate_pending": true,
+    "selected_normal_changed": false,
+    "production_numerical_source_unchanged": true,
+    "model_selected": false
   }
 }

@@ -1,3 +1,13 @@
+## 2026-10-30 — R592 local composition preparation only
+
+Local GPU-masked host/ISA/product work only;no remote stage,model/GPU command,
+FD,lease,waiter or reservation. Last remote predecessor remains R591 strong
+328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4/
+release82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558.
+Private paired clients now have identical37whole GPUimages and preserve all
+other host-function bytes/addresses. Any model qualification needs a distinct
+bounded plan and fresh live checks;no future grant,R584selected,MTPpaused.
+
 ## 2026-10-30 — R591 FINE, automatic normal IQ2 scope released
 
 Plan504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6;8commands/frozen review/driver0. Strong

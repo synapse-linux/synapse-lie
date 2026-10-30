@@ -1,3 +1,22 @@
+## 2026-10-30 — R592 composition-matched IQ2 control prepared
+
+Production numerical/C17selector source and normal recipes remain unchanged.
+Private typed host binding supplies false/true to the normal C17default;no
+private environment,precision,packing,phase/scope or decode change.58focused
+normal/sanitizer/source CTests and five compile refusals pass. Original full
+image assertion1 is retained:only compiler CUID strings/hash sections differ.
+Stable same-TU CUID input yields identical37images/fatbin in all six products.
+Actual emitted ID differs from R590,which is explicit;no parent image equality
+is inferred. Global32plus35other whole images and native functions/fullmetadata/
+tables match R590. Qualified ONhost functions and linked text/rodata/data match
+R590. Between paired benches7312/7313functions have equal addresses/sizes/bytes;
+only the intended prefill-entry default differs,all reached ARboundaries exact.
+
+Fourteen product streams verify. CPU95.25C/98limit,GPUmasked. No model/GPUlaunch,
+performance or ARcause claim;new matched-model gate remains. R584selected,
+R589/R591PPpositives retained,R591ARguard unresolved,MTPpaused,no future grant.
+[Preparation](development/validation/qwen-iq2-global32-composition-preparation-2026-10-30.json).
+
 ## 2026-10-30 — R591 automatic IQ2 functional gate passes; AR guard open
 
 Eight original-model commands, two masked preflights, frozen review and driver
