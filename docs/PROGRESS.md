@@ -18,6 +18,11 @@ No own GPUjob/FD/lease/futuregrant;waived FD/port checks are not claimed.
 
 [Full numerical proof, all14timing pairs and negative decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md).
 
+The [current test index](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
+now explicitly maps preparation R625 to completed GPU test R626 and distinguishes
+it from the latest full-model curve R623. Earlier preparation entries below
+remain historical. The index refresh changes no result, default or GPU scope.
+
 ## 2026-10-30 — R623 full256K GPU comparison closed and replayed
 
 Complete2K–256K ABBA model comparison passes all8commands,148hashes,exact saved CPU replay and two external scans. PP1380.090to1388.938tok/s(+0.641131%);AR26.57920to26.58591(+0.025254%,unchanged dispatch). All128PPcontext means improve;101are positive in both pairs. PP whole-curve order changes+0.098363/+1.184540%. Control-b drift is retained;the single profiled pair moves the other way. No whole gain is causally attributed to the target kernel.

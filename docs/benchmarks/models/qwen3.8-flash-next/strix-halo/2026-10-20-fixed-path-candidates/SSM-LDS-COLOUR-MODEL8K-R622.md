@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R622: actual original-model LDS-layout comparison
 
+The subsequent [R623 full 2K–256K comparison](SSM-LDS-COLOUR-MODEL256K-R623.md)
+is complete. This report retains R622's separate short-model results and its
+decision at that checkpoint; current delivery status is in the
+[latest experiment/test checklist](LATEST-EXPERIMENT-TESTS.md).
+
 Matched PP aggregate and both whole-curve order pairs improve; retain for the full256K curve before any normal/context-specific admission. R584 remains selected,MTPpaused. No speed target is declared met.
 This is R621's actual shared-core model follow-up,not an isolated operator test.
 

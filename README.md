@@ -17,28 +17,30 @@ commands, 148 hashes, exact saved CPU replay and two external scans pass.
 Control-b drift and contrary profiled timings remain explicit. The prefill
 candidate is retained for normal shared-core delivery; that integration is
 pending, so R584 is still selected. MTP paused. R626 has since completed its independent
-+HC operator test above; no GPU work remains.
+HC operator test above; no own GPU work remains.
 
 The [latest experiment/test checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 separates completed GPU tests from analysis and untested drafts. R621 completes
 component qualification; R622 completes the original-model 2K–8K comparison.
-R623 now has complete verified 256K results above. R624 is CPU analysis; R625 now passes seven CPU/sanitizer
-tests and full native-control preservation, with GPU qualification still open.
-No default or precision change follows from static evidence.
+R623 now has complete verified 256K results above. R624 is CPU analysis; R625's
+seven CPU/sanitizer tests and full native-control preservation precede its
+actual R626 GPU qualification. R626 passes numerical checks but is slower and
+stays OFF. Normal integration of the separate R623 improvement remains pending.
 
 The [R626 complete HC-buffer qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md)
 is built from the unchanged numerical objects. Four CPU/sanitizer/reader tests,
 owned-method refusals and real outer/inner review checks pass. The original
 schema-omission failure is reproduced by a real reader test. Its actual R626 GPU result
-+is published above; this paragraph records the earlier preparation checkpoint.
+is published above; this paragraph records the earlier preparation checkpoint.
 
 The [R625 private HC-down operand variant](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-PREPARATION-R625.md)
 completes CPU/static preparation: all39.3million packet coordinates, raw half
 bits, actual four-pointer entry/refusals and seven normal/sanitizer/composition
 tests pass. Native control bytes/metadata remain exact. Raw buffer128 delivery
 reduces static packets598to577 and usedVGPR138to126, but reservedVGPR stays248
-and SGPR rises17to25. No GPU speedup or numerical qualification is claimed.
-R623 was the sole live scope at that preparation checkpoint. R584 selected, MTP paused.
+and SGPR rises17to25. Those static results alone do not qualify numerics or speed;
+the subsequent R626 test supplies numerical qualification and a negative timing
+result. R584 selected, MTP paused.
 
 The [R624 CPU fixed-path intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-INTAKE-R624.md)
 reuses closed R622traces to price the next work:HC and dense projections together

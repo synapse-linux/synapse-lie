@@ -157,7 +157,12 @@ The diagnostic signed interval ledger closes with zero residual: target delta +5
 
 CPU/GPU peaks 88.250/85.000 C; CPU limit100 C. Actual driver 5678.851s. Strong SHA256 `0d465ea8760b87b6ad9e28e1a45657d658fc7f77e65684e6b01fb295473a0518`; release SHA256 `4b4f2c648a763ee93e392ab0559db68e7771de80802b6a604a9e03e51137acce`. Both external scans precede exact CPU replay. Leases/ports are owner-waived and empty; no waived check is claimed. No own GPU workload or future grant remains.
 
-Assess normal/qualified-phase delivery from this complete curve, both order strata and the unchanged AR guard; retain every small positive with no gain floor. R626 complete HC-down buffer qualification is locally ready and may be frozen only after this verified release and fresh live checks. R584 remains selected and MTP paused until a verified delivery decision; no unchanged long benchmark retry is admitted here.
+Deliver the accepted prefill layout through the normal shared-core path and
+verify its actual selection before claiming default promotion. The subsequent
+[R626 HC-down GPU test](HC-DOWN-BUFFER-QUALIFIER-R626.md) has completed: numerical
+checks pass but latency increases4.505816%,so that separate candidate stays OFF.
+R584 remains selected and MTP paused while R623 normal delivery is pending;
+no unchanged long benchmark retry is admitted here.
 
 [Receipt](../../../../../development/validation/qwen-ssm-lds-colour-model256k-2026-10-30.json).
 
