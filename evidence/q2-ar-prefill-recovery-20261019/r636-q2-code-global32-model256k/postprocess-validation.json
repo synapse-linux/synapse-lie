@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "live_GPU_scope_unchanged": true,
+  "all_frozen_method_sources_rehashed": true,
+  "postprocessor_after_freeze_not_a_staged_GPU_input": true,
+  "postprocessor_source_sha256": "cd4af88bae4becdfbcf3515f68d64a87a6b0dae1ab539e485454d97b4f22d4c3",
+  "historical_metric_samples_checked": 768,
+  "matched_cells": 128,
+  "CSV_LF_rows": 769,
+  "corruption_controls": [
+    "missing-frontier",
+    "duplicate-frontier",
+    "zero-time",
+    "negative-time",
+    "boolean-time",
+    "float-time",
+    "nonfinite-time"
+  ],
+  "CPU_test_exit": 0,
+  "initial_fixture_policy_scope_failure_exit": 1,
+  "initial_duplicate_warmup_frontier_refusal_gap_exit": 1,
+  "earlier_CSV_escape_interpretation_wrong": true,
+  "CSV_writer_changed": false,
+  "change": "Reject missing/duplicate/misordered context frontiers in offline report export;no change to numerical GPU code or active frozen review",
+  "performance_comparison_complete": false
+}

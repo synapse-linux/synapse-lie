@@ -57,3 +57,22 @@ validated bench-event counts remain distinct from Q2dispatch counts,retaining
 the explicit correction established after R634.
 
 [Preparation/admission receipt](../../../../../development/validation/qwen-q2-code-global32-model256k-r636-preparation-2026-10-30.json).
+
+## Offline report check while the GPU scope is active
+
+The actual report arithmetic/CSV is exercised against768hash-verified historical
+samples and128matched cells. All rates and exported rows agree with the saved
+independent review,769LFterminated CSVlines including the header. Seven corrupt
+frontier/time inputs are refused;the offline exporter now explicitly rejects
+duplicate/misordered context frontiers. GPUcode,the active frozen inputs and
+reviewer are unchanged. These historical timings are not R636performance data.
+
+Two initial CPUfixture failures remain:historical SSMmodule policy metadata
+is not a Q2module witness,and the exporter initially permits a duplicate warmup
+frontier. The metric-only fixture scope is explicit,the frontier assertion is
+added,and the final CPUtest exits0. The initial suggestion of a CSVescape bug
+was incorrect:byte inspection confirms the writer already uses LF;it is unchanged.
+
+Read-only observation at2026-10-30T22:01:19UTC confirms the same supervisor live
+and control warmup through188416tokens(92/128frontiers). No partial warmup rates
+are reported;full review/replay/closure and a performance decision remain pending.

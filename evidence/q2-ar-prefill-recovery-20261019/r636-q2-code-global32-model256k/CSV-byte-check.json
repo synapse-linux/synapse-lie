@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "source_sha256": "1a5e9ae1ae346c1a7ec61082e8038ef12ffbee2a9a82fc2fe59d4647b83386e7",
+  "actual_terminator_codepoints": [
+    10
+  ],
+  "writer_changed": false,
+  "earlier_escape_interpretation_was_wrong": true,
+  "frozen_workload_changed": false
+}

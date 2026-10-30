@@ -20,7 +20,7 @@ runs=review['runs'];assert len(runs)==6
 samples=[];metrics={}
 for run in runs:
  arm='candidate'if run['candidate']else'control';points=run['points']
- assert len(points)==128
+ assert len(points)==128 and [x['context']for x in points]==p['depths']
  metrics[run['case']]={key:len(points)*n*1e9/sum(x[ns]for x in points)for key,n,ns in [('PP',2048,'prefill_ns'),('AR',128,'decode_ns')]}
  assert run['policy']['actual_image_roles']==['parent','candidate'] and run['policy']['private_OFF_module_residency_proven']
  for point in points:

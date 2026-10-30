@@ -1,3 +1,14 @@
+## 2026-10-30 — R636 live;offline report verification complete
+
+Same driver3710449/start41811102,remote179058/start79780153 remains active.
+Both256Kprofiles/gates0;control warmup92/128frontiers observed22:01:19UTC.
+No new model run or numeric change. Actual report arithmetic/CSV checked against
+768historical samples/128cells;seven corruption controls pass after one explicit
+frontier guard. Initial CPUfixture failures and incorrect CSVescape observation
+are preserved;CSVwriter unchanged. These are not R636throughput results.
+Full warmups/ABBA/review/replay/retirement remain;normalR627selected,MTPpaused.
+[Scope/checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md).
+
 ## 2026-10-30 — R636 full256Kcomparison admitted,not complete
 
 Same R632binary/no rebuild;all128C1AR PP2048/chunk2048/TG128frontiers through

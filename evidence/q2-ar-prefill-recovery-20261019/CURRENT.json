@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R636 full2K-256K original-Q2 global32 same-binary comparison live:both256Kprofile/gates0;fullwarmups/ABBA/final qualification pending. No rebuild,normal R627selected,MTPpaused.",
+  "current_work": "R636 live,profiles0/0;control warmup92/128frontiers observed22:01:19UTC. Numerical binary/frozen gates unchanged;full-curve report arithmetic/CSV validated on historical768samples,seven corrupt data refusals. No new R636rates/default change.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -19385,6 +19385,22 @@
       "supervisor_pid": 179058,
       "supervisor_start_ticks": 79780153
     },
-    "normal_default_changed": false
+    "normal_default_changed": false,
+    "last_warmup_observation": {
+      "at": "2026-10-30T22:01:19.360061+00:00",
+      "case": "control-warmup",
+      "completed_prompt_tokens": 188416,
+      "completed_frontiers": 92,
+      "total_frontiers": 128,
+      "supervisor_identity_live_at_observation": true
+    },
+    "postprocess_CPU_controls": {
+      "passed": true,
+      "samples": 768,
+      "matched_cells": 128,
+      "negative_controls": 7,
+      "actual_new_GPU_result": false,
+      "source_sha256": "cd4af88bae4becdfbcf3515f68d64a87a6b0dae1ab539e485454d97b4f22d4c3"
+    }
   }
 }
