@@ -1,0 +1,79 @@
+{
+  "artifact_hashes": {
+    "admission.json": "3e9fa5201868dd32c4c69b3d6b1984bee27d3b459a5f4c5b0632cef1a32ead82",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "442a5baacd32394a9cc2bf4073d94773e0e4fc400ddd8dc0239ce666e239eae7",
+    "case-0-numerical.usage.json": "4178f9fc7ca8487ae76853b4afb0d84154c85fda89e30f14ff2fa3d502b15bdc",
+    "core-case.py": "2add10cdb0b27187777b3d6e89f534efc6f536f46159612e41f81e09cb56343c",
+    "expected-numerical.hsaco": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "fixture-numerical": "dc0528b024e67621c653d7d662dd29e571a44da7c439469c187f6fa373d2706f",
+    "fixture-numerical-preflight.log": "b433975099800e51fd5dd99309e521c1c56a12d58d4372053fd9080453659f07",
+    "independent-review.json": "7f76381faebfa3c2205878448c9f6058f0be31598650ad056a0428312819b2be",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "8b464947cc2489f00a355e9caaf32f2ddd1e682d5354c11104974e3e248a52a6",
+    "independent-review.usage.json": "237bcfb5cb5648ac4c85db745b181bb8bfeb7e2a36d8a033fa153a2d3ed2a221",
+    "numerical/arrays.bin.gz": "e14efe6cdda6140fcebc5ead118592e0208e3d542f6998dab5c43e49965481b6",
+    "numerical/arrays.bin.gz.coefficients.bin": "1ea8876aee41a3d6bc235ce3f9c63ce42a3b5a1b421de2fcd79ff1df96e8a01b",
+    "numerical/arrays.bin.gz.witness.jsonl": "d24cf85be95a7adebbaedcad74579327fca0a2788262beadafe68cc45718014a",
+    "numerical/expected-candidate.hsaco": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "numerical/expected-parent.hsaco": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "numerical/fixture-exit.json": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+    "numerical/fixture.jsonl": "fa64bcd1b3db642f37828aa7ecb8627298a37a846c6d3cdf97961ad951cccf56",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/loaded-images/expected-candidate.hsaco": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "numerical/loaded-images/expected-parent.hsaco": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "numerical/loaded-images/loaded-candidate-storage.hsaco": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "numerical/loaded-images/loaded-codeobjects.json": "73ca1ffd2793592cb7979f0d5230023697f912210ae89f0fa9bd944ce8268d76",
+    "numerical/loaded-images/loaded-parent-storage.hsaco": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "numerical/plan.json": "42b00b714d7f88b2c07ff150b825a55666cbf54020326469285dd0a662bfc7d6",
+    "plan.json": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
+    "review-ssm-q8-tap-cache.py": "dad197b9f851ff63f087e036c25e7007f41aa3fd2e94976c8b015feba16ac012",
+    "review-ssm-register-b.py": "5488b17a731afe5248a25aa4fe117c33d62218e7c2611b5cf74f970322a2e496",
+    "review-ssm-wave16.py": "e6618c5e5367c9b012f7f656b3abec6fe1dc2a55b58c7aa1d889f2e6488f0a50",
+    "review.py": "2ea46545dec498f44a579defa6ef181ab91d2df2a444fa1b5561a9f24ee47bb3"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "7f76381faebfa3c2205878448c9f6058f0be31598650ad056a0428312819b2be",
+  "label": "lie-ssm-q8-tap-cache-20261030-r610",
+  "owned_identities": [
+    {
+      "pid": 170402,
+      "process_group": 170402,
+      "start_ticks": 75848085
+    },
+    {
+      "pid": 170414,
+      "process_group": 170414,
+      "start_ticks": 75849191
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
+  "scans": [
+    {
+      "groups": {
+        "170402": [],
+        "170414": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "170402": [],
+        "170414": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-30T10:49:05.733743+00:00"
+}

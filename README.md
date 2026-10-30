@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual coefficient-reuse GPU test R610](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-COMPONENT-R610.md) completes R609's device
+qualification: full arrays, FP64/history/tails, changed coefficients/activations,
+loaded module and graph ABI pass. Complete-operator time is4.801884 to4.776092ms
+(-0.537135%);5/6 pairs and both order means improve. The small gain is retained
+for the original-model comparison.33 hashes, exact saved CPU replay and two
+external release scans pass. R584 stays selected; MTP stays paused. Model PP/TG
+for this candidate has not yet been measured.
+
 The [SSM coefficient-reuse preparation R609](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-PREPARATION-R609.md)
 keeps native tiling and reuses original F32 convolution coefficients in4KiB
 of existing LDS. Four normal/sanitizer CPU tests and four wrong-HIP envelopes

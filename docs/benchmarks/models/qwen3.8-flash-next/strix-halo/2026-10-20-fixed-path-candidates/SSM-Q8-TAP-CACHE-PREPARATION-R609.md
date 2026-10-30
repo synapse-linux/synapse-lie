@@ -7,6 +7,10 @@ geometry remain unchanged. Four normal/sanitizer CPU tests and four wrong-HIP
 envelope refusals pass. **No GPU output or timing test has run for R609.**
 R584 remains selected;MTP stays paused.
 
+R610 subsequently completes the actual GPU gate and operator timing:
+[full result and all samples](SSM-Q8-TAP-CACHE-COMPONENT-R610.md). The no-GPU
+statement above describes this preparation checkpoint, not the later result.
+
 ## Motivation and one changed axis
 
 R606actual selected profiles spend155.273/158.258ms per2048input chunk in

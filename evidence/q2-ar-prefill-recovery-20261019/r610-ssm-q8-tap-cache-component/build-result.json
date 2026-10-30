@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "object": {
+    "path": "build/q2-ssm-q8-tap-cache-r609/CMakeFiles/ssm_q8_tap_cache.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tap-cache-probe.hip.o",
+    "sha256": "db2e6dbd6fce91104407b7be0b9955eeb4dc5d3c870d40e0fa5f3e31fca087d6"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r609-ssm-q8-tap-cache-preparation/candidate-images/co00.hsaco",
+    "sha256": "c0d8746c532948b3a50dbff6fb1f41379f5a045215f48e01a507ba0e1fb20a29",
+    "bytes": 2077624
+  },
+  "binary": {
+    "path": "build/q2-ssm-q8-tap-cache-qualifier-r610/lie-ssm-q8-tap-cache-qualify",
+    "sha256": "dc0528b024e67621c653d7d662dd29e571a44da7c439469c187f6fa373d2706f",
+    "bytes": 2295632,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-q8-tap-cache",
+      "full_kernel_ABI": true,
+      "performance_assessed": false
+    }
+  },
+  "symbols": {
+    "NATIVE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi2ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "CANDIDATE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_125DenseF16SsmTapCacheKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "BOUNDARY": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "CPU_CTests": 10,
+  "source_sha256": {
+    "tools/qualification/ssm-wave16-gpu.cpp": "57a7d6f56064d158e59b208edec3feca7cd40fa90f4870125697a78a8287072c",
+    "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d",
+    "tools/qualification/review-ssm-q8-tap-cache.py": "dad197b9f851ff63f087e036c25e7007f41aa3fd2e94976c8b015feba16ac012",
+    "tools/qualification/review-ssm-register-b.py": "5488b17a731afe5248a25aa4fe117c33d62218e7c2611b5cf74f970322a2e496",
+    "tools/qualification/review-ssm-wave16.py": "e6618c5e5367c9b012f7f656b3abec6fe1dc2a55b58c7aa1d889f2e6488f0a50",
+    "tools/qualification/ssm-q8-tap-cache-probe.h": "59130725ae109a150e81549299077b1d878f4782dcadc56e1e3c6f3170de457b",
+    "tools/qualification/test-ssm-q8-tap-cache-review.py": "65292f3b63926fdfe5f92f0a8e733aaece23f47ecf8b15f197f84f7de792f330",
+    "tools/qualification/test-ssm-scale-register-graph.c": "7d4eccdf0a85dd308073f21d6bde4b2e0c73273ce2e4f4471d1da295774a21a4",
+    "tools/qualification/ssm_q8_tap_cache_component/CMakeLists.txt": "e7c89c12d5b9e3b30eb9381e7fc4748e58f7a249b4e507250c0301c4c8537dc9"
+  },
+  "actual_GPU_numerics_qualified": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

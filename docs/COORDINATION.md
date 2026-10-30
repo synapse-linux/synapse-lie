@@ -15761,3 +15761,33 @@ post-replay scan claimed. CPU/GPU82.375/78C,CPU100C. Existing FD/peerwaiver:
 leases=[],no lock/port check claim. No own job/lease/waiter/reservation/futuregrant.
 Only global32small component positive retained for later model guards;
 normalR584unchanged. Any later GPUwindow needs a new frozen scope/live gates.
+
+### R610 frozen current-buffer coefficient reuse qualifier — 2026-10-30
+
+Run `lie-ssm-q8-tap-cache-20261030-r610`,plan SHA256
+`f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9`.
+Exact R609 numerical object,unchanged selected R584 buffer parent,one bounded
+synthetic complete-operator command;11cases,three changed-input/coefficient
+replays,full arrays/FP64/history/tails,loaded image/native160byte ABI and all
+8alternating timing rounds retained. Three coefficient snapshots add491520B.
+CPU100C,case900s,whole2400s;stop first failure. Fresh R608 release/boot/registry/
+KFD/model-stat/RAM/disk checks passed before freeze. Existing owner waiver:
+leases=[]/owner-waived-five-fds,ports=[];no lock or port checks claimed.
+Keeper owns workload retirement,strong closure,release and two external scans;
+CPU exact replay follows release. No model inference/build/install/tuning,
+model-payload hash,conversion,foreign cleanup or future grant. R584/MTP pause
+remain unchanged. Frozen sources and raw failure exits are retained under
+`evidence/q2-ar-prefill-recovery-20261019/r610-ssm-q8-tap-cache-component`.
+
+### R610 FINE — actual coefficient-reuse component complete
+
+Fixture/preflight/frozen review/driver0;33 hashes and exact saved CPU replay
+pass. Owned PID/start/groups absent in two external scans, KFD empty, model
+metadata and boot/registry receipt links exact. Strong `0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626`;
+release `097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b`, released `2026-10-30T10:49:05.733933+00:00`.
+32 small artifacts collected locally; full output arrays remain remotely under
+SHA. Scans precede CPU replay; no post-replay scan is claimed. Original F32
+coefficient transport and numerical gate pass; complete-operator latency
+-0.537135%,5/6 pairs improve. Retain for model qualification, R584 unchanged.
+Leases=[]/owner-waived-five-fds,ports=[];no waived-lock/port checks claimed.
+No owned GPU job or future grant remains; any later run needs a fresh plan.

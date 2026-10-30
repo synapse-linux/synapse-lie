@@ -6700,3 +6700,17 @@ R584selected,MTPpaused,no E/Fclosure.
   PP2048/TG128 and phase-specific normal admission. R584selected,MTPpaused;
   broader P01/P05/2300PP/37AR/E/F remain open.
 [Preparation record](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-PREPARATION-R609.md).
+
+### 2026-10-30 — R610 measured R609 coefficient reuse; model gate pending
+
+- [x] Link immutable R609 numerical object; actual loaded module/native graph ABI.
+- [x] Actual GPU full arrays/FP64/history/tails and changed-coefficient replay.
+- [x] Complete-operator timing, all samples retained:4.801884 to4.776092ms,
+  -0.537135%;5/6 favorable pairs and both order means favorable.
+- [x] Exact saved CPU replay,33 hashes, owned closure/release/two external scans.
+- [ ] Integrate private caller into the shared selected core and run the matched
+  original-model PP2048/TG128 corpus-walk comparison before default promotion.
+
+The small positive candidate is retained. R584 remains selected, MTP paused;
+no broad E/F completion or model throughput gain is claimed.
+[Result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-COMPONENT-R610.md).

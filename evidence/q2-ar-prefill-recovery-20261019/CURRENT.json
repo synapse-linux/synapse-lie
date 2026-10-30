@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R609private SSM coefficient-reuse CPU/static preparation;actual GPU gate remains open",
+  "latest_completed_block": "R610 actual R609 coefficient-reuse GPU qualification; numerical pass,operator latency -0.537135%,model gate open",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-q8-tile128-20261030-r608",
-    "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
-    "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
-    "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
+    "label": "lie-ssm-q8-tap-cache-20261030-r610",
+    "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
+    "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
+    "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 33,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Link this immutable R609object to the complete SSM qualifier. Refresh/retain coefficient values as well as activations between graph replays;verify raw coefficients,all arrays/FP64/history/tails,actual full native grids/arguments and loaded whole module. Freeze a fresh bounded GPU operator comparison against R608release before any speed or model claim.",
+  "next": "Retain the small positive operator candidate. Wire a private OFF/ON caller into the shared selected R584 core, prove the actual source/module/caller selection, then qualify matched original-model C1 AR corpus-walk PP2048/chunk2048/TG128, cache/reset policy unchanged. Report PP and AR separately; no model speed/default claim from R610. MTP remains paused; P01/P05 and 2300PP/37AR remain open.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,14 +46,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-q8-tile128-20261030-r608",
-    "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
-    "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
-    "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
+    "label": "lie-ssm-q8-tap-cache-20261030-r610",
+    "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
+    "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
+    "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 33,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Link this immutable R609object to the complete SSM qualifier. Refresh/retain coefficient values as well as activations between graph replays;verify raw coefficients,all arrays/FP64/history/tails,actual full native grids/arguments and loaded whole module. Freeze a fresh bounded GPU operator comparison against R608release before any speed or model claim.",
+  "next_action": "Retain the small positive operator candidate. Wire a private OFF/ON caller into the shared selected R584 core, prove the actual source/module/caller selection, then qualify matched original-model C1 AR corpus-walk PP2048/chunk2048/TG128, cache/reset policy unchanged. Report PP and AR separately; no model speed/default claim from R610. MTP remains paused; P01/P05 and 2300PP/37AR remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6357,8 +6357,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:implement current-buffer coefficient reuse in existing LDS;actual CPU/sanitizer/negative HIP tests;full native ELF preservation;global-load packets136to9 with no resource growth",
-  "last_completed_block": "R609private SSM coefficient-reuse CPU/static preparation;actual GPU gate remains open",
+  "current_goal_turn_classification": "progress:actual R610 GPU arrays/coefficient lifetime/complete operator timing,33hash exact CPU replay,owned closure/release/two external scans",
+  "last_completed_block": "R610 actual R609 coefficient-reuse GPU qualification; numerical pass,operator latency -0.537135%,model gate open",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6412,14 +6412,14 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-q8-tile128-20261030-r608",
-    "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
-    "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
-    "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
+    "label": "lie-ssm-q8-tap-cache-20261030-r610",
+    "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
+    "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
+    "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 33,
     "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Link this immutable R609object to the complete SSM qualifier. Refresh/retain coefficient values as well as activations between graph replays;verify raw coefficients,all arrays/FP64/history/tails,actual full native grids/arguments and loaded whole module. Freeze a fresh bounded GPU operator comparison against R608release before any speed or model claim.",
+  "next_available_safe_action": "Retain the small positive operator candidate. Wire a private OFF/ON caller into the shared selected R584 core, prove the actual source/module/caller selection, then qualify matched original-model C1 AR corpus-walk PP2048/chunk2048/TG128, cache/reset policy unchanged. Report PP and AR separately; no model speed/default claim from R610. MTP remains paused; P01/P05 and 2300PP/37AR remain open.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17510,14 +17510,14 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-q8-tile128-20261030-r608",
-    "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
-    "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
-    "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
+    "label": "lie-ssm-q8-tap-cache-20261030-r610",
+    "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
+    "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
+    "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 33,
     "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
@@ -18691,6 +18691,18 @@
     "GPU_used": false,
     "numerical_GPU_qualified": false,
     "performance_assessed": false,
+    "normal_default_changed": false,
+    "actual_GPU_qualification_result": "docs/development/validation/qwen-ssm-q8-tap-cache-component-2026-10-30.json"
+  },
+  "r610": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-tap-cache-component-2026-10-30.json",
+    "actual_GPU_test": true,
+    "passed": true,
+    "numerical_gate": true,
+    "latency_change_percent": -0.5371349525345903,
+    "improving_pairs": 5,
+    "decision": "Retain positive candidate for model qualification",
+    "model_caller_integrated": false,
     "normal_default_changed": false
   }
 }

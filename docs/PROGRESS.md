@@ -1,3 +1,24 @@
+## 2026-10-30 — R610 completes R609 GPU testing; small positive operator result
+
+Actual .157 fixture, frozen review and driver exit0. Eleven cases pass22 full
+output pairs,44 FP64 witnesses, three activation/coefficient graph replays and
+48 timed full-array comparisons. All122880 changed F32 coefficients are retained
+and independently checked. Exact R609 numerical object and loaded whole module
+bind to native grids/full ABI. No kernel recompilation or precision change.
+
+Complete projection plus boundary:4.801884494 to4.776091894ms/call,-0.537135%.
+Five of six measured pairs and both order means improve; one losing pair is
+retained. Keep the small positive candidate for original-model qualification.
+R584 is still selected; no new PP/TG/default claim. MTP remains paused.
+
+10 CPU CTests,61 method refusals and20 live-state refusals pass. Initial local
+scope-contract rejection1 is preserved; corrected method passes before freeze.
+33 artifact hashes, exact saved remote CPU replay and two external retirement
+scans pass.32 small artifacts including coefficient snapshots are collected;
+full arrays remain remotely hashed. Owned workload closed/released; no lock or
+port check claimed under owner waiver. P01/P05,2300PP/37AR and E/F remain open.
+[Full result and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-COMPONENT-R610.md).
+
 ## 2026-10-30 — R609 original-F32 coefficient reuse CPU/static preparation
 
 Keep native SSM BM256/BN128/BK2/WM8/WN1 and accepted buffer-mode2. New private
