@@ -68,6 +68,10 @@ template<class Protocol> struct KernelStageCapture {
   }
   void require_blank() {
     require(raw&&meta&&clock&&buffer,"Capture not open");
+    // reset() is queued on the owned nonblocking stream. A default-stream
+    // host copy does not retire that reset or a subsequent erroneous write.
+    // Propagate completion failure before interpreting any buffer contents.
+    check(hipStreamSynchronize(stream));
     for(auto value:get(buffer,words+2*guard))
       require(value==UINT64_MAX,"Rejected schedule wrote stage samples");
   }

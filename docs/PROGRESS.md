@@ -1,3 +1,33 @@
+## 2026-10-30 — R619 completion-order fix and actual GPU observation qualified
+
+The owned stage-buffer blank check now retires its nonblocking stream before
+reading an asynchronous reset. A deferred-reset CPU fixture reproduces the old
+R618 error; the correction still rejects subsequent writes and completion
+failures, without waiting for foreign streams. 19 CPU/sanitizer tests pass,
+covering legacy SSM and HC capture owners. No numerical object is rebuilt.
+
+Actual R619 fixture, frozen review, driver, collection and saved CPU replay
+exit0. 22 complete array pairs, 44 FP64 witnesses, three changed graph replays,
+48 timed output comparisons, full 160/168-byte graph ABIs and the immutable
+27-function loaded image pass. Clock calibration maximum relative error is
+0.225368%; observation perturbation is +0.933600%, within the frozen 5% mean
+and10% individual bounds. This is a diagnostic cost, not an optimization gain.
+All19 stage records are retained. Remaining-loop round medians are154.654–
+155.536us per wave; epilogue medians21.441–22.723us. These are not additive
+latencies, pure WMMA/reconstruction time, occupancy or a resource-cause verdict.
+
+38 hashes (37 local), exact saved CPU replay and two external retirement scans
+pass. Strong `f444a3220d0b10cb3b049d1ec41942976f1815d3b6c617f668a4ddbc568539f1`;
+release `7e92e8c4ba247370f2c5a5b0ebfe342f640477c5046c71a40d1187f2c531236c`.
+The frozen collector's mistaken performance-scope label is preserved and
+reconciled against the frozen review; no speed claim follows. An initially
+misrouted compile-only audit is retained and repeated on the correct R619
+configuration. GPU binary, numerical oracles and actual observations are exact.
+No own GPU work remains. R584 selected, MTP paused; full targets remain open.
+Next audit the current-buffer K-loop operand delivery, reconstruction, WMMA
+and waits against these qualified observations and retained negatives.
+[Result, all samples and provenance](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-COMPONENT-R619.md).
+
 ## 2026-10-30 — R618 actual GPU stage fixture failed;release verified
 
 The four-marker diagnostic actually runs on .157 after17 focused CPU/sanitizer

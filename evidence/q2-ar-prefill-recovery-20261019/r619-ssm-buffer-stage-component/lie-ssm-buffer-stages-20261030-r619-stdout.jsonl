@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-ssm-buffer-stages-20261030-r619", "plan_sha256": "7d02d384a5f9b46306c74698ced302e64f5260eed53fa3a90cf6094d7d9aab07"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-buffer-stages-20261030-r619", "error": null}

@@ -1,0 +1,684 @@
+{
+  "raw_artifacts_unchanged": true,
+  "full_arrays_retained_remote": true,
+  "full_arrays_CPU_replayed": true,
+  "actual_GPU_test": true,
+  "observation_qualified": true,
+  "optimization_speedup_claim": false,
+  "small_artifacts": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/actual-window-driver-result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/actual-window-driver-result.json",
+      "sha256": "1200ab2065fded70ef27c9ba10a516453b7a1bf41b7932018c7a260ebc1c2063",
+      "bytes": 216
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/actual-window-stderr.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/actual-window-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/actual-window-stdout.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/actual-window-stdout.log",
+      "sha256": "f51b9d0937fe0047dc5ba38a3dbc5d469a41695814c8790f3bca390af92f921a",
+      "bytes": 547
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-qualifier.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-qualifier.py",
+      "sha256": "29ba19f29f211c3d82960793f21f40ee5085ea3955bbfad93b1ef1d538052744",
+      "bytes": 4827
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-result.json",
+      "sha256": "b87f524d2ea9aa821986a38cc749040f380783e47a885c84e3d7439ffcca7046",
+      "bytes": 5326
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-thermal/command.log",
+      "sha256": "d5062c0060b52228beb64e6d33d0c03a68753b04ed88c9dd1bf783e789b5ff78",
+      "bytes": 205
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-thermal/plan.json",
+      "sha256": "ae90e4ed3fa0ba9096b856bae166a57f707b653f0746a89e3c94ba1009bfc46d",
+      "bytes": 1007
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-thermal/result.json",
+      "sha256": "e326273225b2674e7cff9998a178380862c47599478deb791b5f95dc87ac7bd8",
+      "bytes": 494
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/build-thermal/temperatures.jsonl",
+      "sha256": "8d499b97f0db514636e411cd2798aab5aba09738c2e4f322793f257e2776ccd7",
+      "bytes": 6689
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/check-failed-predecessor.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/check-failed-predecessor.py",
+      "sha256": "a2b863d50e7999a4ea22fe6ca17cbae432a75e1d3c8b745850be22f44a7f68f8",
+      "bytes": 1448
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/check-legacy-corrected.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/check-legacy-corrected.py",
+      "sha256": "54368573927d9fe741d57082834e0d6c337153376bc8893e79a0c6dc3b44f4ba",
+      "bytes": 1224
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/check-legacy-harness.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/check-legacy-harness.py",
+      "sha256": "40a740c04106ddb0856e7d7555fa827e4874016b03e9d55f6df5b1f98593e22b",
+      "bytes": 1224
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collect.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collect.py",
+      "sha256": "ecc48e129fe420863ffeedb930b9e31c4829428a66b27bcd151906704d51cf9d",
+      "bytes": 5431
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-scope-reconciliation.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-scope-reconciliation.json",
+      "sha256": "41353af7695df729a7f4b7201a43b218dd614ba401ac9e50b32c42e003bb6ed4",
+      "bytes": 711
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-thermal/command.log",
+      "sha256": "fec802fdff26a989740cbe6099a48537177449ceca6da5a27f60566c96818665",
+      "bytes": 526
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-thermal/plan.json",
+      "sha256": "bba16c0c67bce004ad5437b03e8be328ffad2a50a1f81cc73caf139b659f23e7",
+      "bytes": 999
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-thermal/result.json",
+      "sha256": "c4c76ed054001a58b44165a7f22ffd232c81918c5c7a47afbb9b5f9f0cea9d70",
+      "bytes": 489
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/collection-thermal/temperatures.jsonl",
+      "sha256": "bae3cba9effec64c620983eed68a3584327dc350b1ab113d50ac8884b87f27b1",
+      "bytes": 19448
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/core-case.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/core-case.py",
+      "sha256": "2add10cdb0b27187777b3d6e89f534efc6f536f46159612e41f81e09cb56343c",
+      "bytes": 1632
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/drive-window.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/drive-window.py",
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "bytes": 2771
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/external-check-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/external-check-exit.json",
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/external-check.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/external-check.json",
+      "sha256": "1c5ecb4456ca528014f3234d2d844d73e164ac74961e3d23195fc0e35f822fbe",
+      "bytes": 899
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/external-check.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/external-check.py",
+      "sha256": "bdfc382f4e372d0dd74c6d9ce1fbc6b5fd277e2675106ef91f01f7099391c971",
+      "bytes": 3456
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/external-check.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/external-check.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/failed-predecessor-checks.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/failed-predecessor-checks.json",
+      "sha256": "208859ab8729e2f70335d80937bfa4bf5fdfb6cd31eea9badd8f4606f221812b",
+      "bytes": 503
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-checks.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-checks.json",
+      "sha256": "3b7d3ae3a372743f7c4816c1912b032a16a715f4ebaab1d7e0ab57db6641e068",
+      "bytes": 846
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-live.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-live.json",
+      "sha256": "15fc2340caacd91eb0c9e95d5ea3c3548c7d703718fb1a8a068d53673edbc642",
+      "bytes": 1228
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-lookup.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-lookup.json",
+      "sha256": "b675313e8bbc5ab0fed1b2cd924740caa9fdd4e64669a6b5b494f4b89a37b650",
+      "bytes": 1268
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-plan.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-plan.py",
+      "sha256": "fceaee5e27b1c232b0a367dacc974a48cd485483702de45c4e9fdd7208613bfd",
+      "bytes": 9423
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-tests-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-tests-thermal/command.log",
+      "sha256": "42f8d622eb67d93cbf81347cd05880aacc70da4a75b8b2f736cc63afce8a35a1",
+      "bytes": 83
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-tests-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-tests-thermal/plan.json",
+      "sha256": "cca5e89af2a4f207c131e3ad6ac8fab91721c06bd6aca92dd2eaa11a1b80bf1c",
+      "bytes": 998
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-tests-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-tests-thermal/result.json",
+      "sha256": "d1088c81d7a2acbff6b25ec36d1a760e32377660afd9092bb523a7835b4e45c1",
+      "bytes": 491
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-tests-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-tests-thermal/temperatures.jsonl",
+      "sha256": "625f2001b06d369cc5511a490681099f6cb8e8c9a3c2b3a95b31b8bb6139552a",
+      "bytes": 1827
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-thermal/command.log",
+      "sha256": "2dce8128233a8be7da0fa6ee3a2370e8bd0fefa614c14d3311475fb940b03c28",
+      "bytes": 216
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-thermal/plan.json",
+      "sha256": "d7950f192709cb38bc78ef9212fc5fd6cdac35ba6788e864a47475cb55530ef7",
+      "bytes": 1002
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-thermal/result.json",
+      "sha256": "803fb9305e47478feb97ab90f03d20e95c243086aac92c16d2a70ee42c57ff89",
+      "bytes": 491
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/freeze-thermal/temperatures.jsonl",
+      "sha256": "17eda55cf30334beac0994ec2ba29ab07749002c24b6adf0572a799ae5fdb248",
+      "bytes": 7295
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/launch-window.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/launch-window.py",
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "bytes": 3524
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-corrected-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-corrected-thermal/command.log",
+      "sha256": "cdc4d79364824cd5c1168fb544b38f9db2b99e5279d8934f15f9827d69147a87",
+      "bytes": 59
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-corrected-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-corrected-thermal/plan.json",
+      "sha256": "17b59c47293f37d2b2bce8325522c54b81570a791196d7d824eabd25e7d03831",
+      "bytes": 1009
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-corrected-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-corrected-thermal/result.json",
+      "sha256": "98288117b4327d654a77205bbd9fb2a2ab73565c6c0d81707772e696c1bb7eab",
+      "bytes": 502
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-corrected-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-corrected-thermal/temperatures.jsonl",
+      "sha256": "c93e23e3dfff5f2dd59a57cb6af46e931a68a7ce3f5b884774a69ccaeacaea3b",
+      "bytes": 2433
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-harness-check.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-harness-check.json",
+      "sha256": "af11e2324a854a45d583b7806c123bd7152edb16b271c88ac2bb154baa5a0fb2",
+      "bytes": 774
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-harness.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-harness.stderr",
+      "sha256": "001c2409f21c727ebcdbe7776904a1ff23f95caaa11ee53edf62e48a575f566e",
+      "bytes": 905
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-harness.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/legacy-harness.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/admission.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/admission.json",
+      "sha256": "1471dd29b104b3d2ede6f4b782966d77ed494673d547e583846a9905e728f58b",
+      "bytes": 296
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/case-0-numerical.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/case-0-numerical.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/case-0-numerical.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/case-0-numerical.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/case-0-numerical.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/case-0-numerical.observations.json",
+      "sha256": "80d30fc3e6f18c447f99de2ce9f0def8168f9e7137f909868f321e92ffb7bdc7",
+      "bytes": 15989
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/case-0-numerical.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/case-0-numerical.usage.json",
+      "sha256": "943504c39c0bd2d7e4bc8d2bb91203e5ab7bf5d03a4ee1e819a7ea68e34afa1f",
+      "bytes": 225
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/core-case.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/core-case.py",
+      "sha256": "2add10cdb0b27187777b3d6e89f534efc6f536f46159612e41f81e09cb56343c",
+      "bytes": 1632
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/fixture-numerical-preflight.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/fixture-numerical-preflight.log",
+      "sha256": "e4be2410aee4c4865dd1eecbf3243c0f5ef035c56b1dac41e241149d9ef879ea",
+      "bytes": 174
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.json",
+      "sha256": "b2a47ae6ad3a3a7e205a74e7a56cd2cd98ab354ea51af1d9baa7b5c0ef2cbf31",
+      "bytes": 37225
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.log",
+      "sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "bytes": 32
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.log.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.observations.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.observations.json",
+      "sha256": "1ab9a760eecc70a06f136e59a72b970930ea80b6812f9f327c4bcf1023e23fdc",
+      "bytes": 31002
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.usage.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/independent-review.usage.json",
+      "sha256": "a5948148c798b7b58fdafe04688bff4d86baba698972489b571675d6c706321e",
+      "bytes": 245
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/arrays.bin.gz.clock.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/arrays.bin.gz.clock.jsonl",
+      "sha256": "ec29815ab54df586d7ad25d515049f9480d58ba68a45e181d75d7a315fa301e5",
+      "bytes": 33452
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/arrays.bin.gz.coefficients.bin",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/arrays.bin.gz.coefficients.bin.raw.json",
+      "sha256": "1ea8876aee41a3d6bc235ce3f9c63ce42a3b5a1b421de2fcd79ff1df96e8a01b",
+      "bytes": 491520
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/arrays.bin.gz.stages.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/arrays.bin.gz.stages.jsonl",
+      "sha256": "464df7c405a3e0e512f4df0251fc2c99da4152a729de1d14f700235ab5f1001b",
+      "bytes": 183
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/fixture-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/fixture-exit.json",
+      "sha256": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+      "bytes": 108
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/fixture.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/fixture.jsonl",
+      "sha256": "0d8ee0f1c2e529c904e525fa2872472336f1c1745281356a607504e5e75fbfe2",
+      "bytes": 16779
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/fixture.stderr.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/fixture.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/loaded-images/loaded-codeobjects.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/loaded-images/loaded-codeobjects.json",
+      "sha256": "8116b5fe12ed70dbad3ef135a34357727603d3fdd079238813cc9b252e09b0c3",
+      "bytes": 221
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/plan.json",
+      "sha256": "c7f79ed5a3e7f5f65352cc14f4b695f30ab99e44fa2ca3e8e12a61bf22ee0945",
+      "bytes": 1212
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/plan.json",
+      "sha256": "7d02d384a5f9b46306c74698ced302e64f5260eed53fa3a90cf6094d7d9aab07",
+      "bytes": 19416
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/release.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/release.json",
+      "sha256": "7e92e8c4ba247370f2c5a5b0ebfe342f640477c5046c71a40d1187f2c531236c",
+      "bytes": 322
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-buffer-stages.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-buffer-stages.py",
+      "sha256": "b7e12344ea1135cdc8f2428cc0be0a9ec0c87cd4b253d3739661739fb64e3f1a",
+      "bytes": 4986
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-q8-tap-cache.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-q8-tap-cache.py",
+      "sha256": "dad197b9f851ff63f087e036c25e7007f41aa3fd2e94976c8b015feba16ac012",
+      "bytes": 2172
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-register-b.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-register-b.py",
+      "sha256": "c143b750b629a6ac3fb02436aa38d950e8d377bcab9e164ec6cad7d051a37939",
+      "bytes": 3667
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-stages.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-stages.py",
+      "sha256": "571f28dcc388a5903eeda1b264540a889be0800a0169ea0904d59a984117e028",
+      "bytes": 9125
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-wave16.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review-ssm-wave16.py",
+      "sha256": "0d6781d06736ef7a9971d256f2f5cb627a0575f65afd6df1b3830cff661eb7eb",
+      "bytes": 24975
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/review.py",
+      "sha256": "7f6a8b8881969f838630bf32861750236d6f04379daf190bafde2ad6ce81feb7",
+      "bytes": 2542
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/strong-closure.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/strong-closure.json",
+      "sha256": "f444a3220d0b10cb3b049d1ec41942976f1815d3b6c617f668a4ddbc568539f1",
+      "bytes": 4914
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619-launch.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619-launch.json",
+      "sha256": "789b0bfac8fd88878ef0d28e0e9209d8c5d79286cbf582569fe4de6e736779da",
+      "bytes": 565
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619-stderr.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619-stdout.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619-stdout.jsonl",
+      "sha256": "0d7feb59c7b54b18debc39974d61f147dd3f0ff71ded52074dfe0825951848b9",
+      "bytes": 367
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/masked-build-info.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/masked-build-info.log",
+      "sha256": "e4be2410aee4c4865dd1eecbf3243c0f5ef035c56b1dac41e241149d9ef879ea",
+      "bytes": 174
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-checks.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-checks.json",
+      "sha256": "6fa23e51f8b775bf0dcb1269c33aec8e4fdf559efbd3e5aadf1b3ccfd0347ca5",
+      "bytes": 2961
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-draft.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-draft.json",
+      "sha256": "32d958a3348a5e2edd908c12004ac8a8b1b7a2303757d6115e05b60f23210c1f",
+      "bytes": 15807
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-thermal/command.log",
+      "sha256": "34d26dd263d794f98b3e3b0eac7734c084e7e907a43c8330c904db3586bf9f61",
+      "bytes": 188
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-thermal/plan.json",
+      "sha256": "5f3f77bd1a6b594d60c41c4790b2250e04f8371e6ad432f56c62d47bcc418d35",
+      "bytes": 1190
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-thermal/result.json",
+      "sha256": "e62de731656eb86ae1e6099623a5c45fdec326e4fe1012b0cf3c2ea88fbaaf7d",
+      "bytes": 683
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/method-thermal/temperatures.jsonl",
+      "sha256": "06b9f65ffafd01a831fcf07e38dfb54af47899c79a523f50980e8f69cb3ab8a5",
+      "bytes": 1827
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/old-owner-async-regression.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/old-owner-async-regression.json",
+      "sha256": "7c6636b0b5917f994886efc9c952f26b2e48bd41952bf234da400f6f69278c18",
+      "bytes": 270
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/old-owner-async-regression.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/old-owner-async-regression.stderr",
+      "sha256": "a4d1f0ccce84d35516dc4e0be0fd33e80399306581c01ae31b01565383a02ece",
+      "bytes": 117
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/old-owner-compile.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/old-owner-compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/preparation-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/preparation-thermal/command.log",
+      "sha256": "108a6c2b820caac672ccceaffff4db47370361c0cc7fa58e8ae34582fbff5f06",
+      "bytes": 512
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/preparation-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/preparation-thermal/plan.json",
+      "sha256": "1dab14fb5b009a95c7e0f3cae43a5ce8b84c1ac7ee0ee3cad3323174557c86bb",
+      "bytes": 1209
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/preparation-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/preparation-thermal/result.json",
+      "sha256": "6571e3297d31b69f32dcd58d5e9c5b6819c7e203f32ce2dc73bc96fd59585f21",
+      "bytes": 702
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/preparation-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/preparation-thermal/temperatures.jsonl",
+      "sha256": "6e44dbf2dd4504e53c853702d80ece4baba72751889d2f4d468759604c32863b",
+      "bytes": 2434
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/prepare-method.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/prepare-method.py",
+      "sha256": "cbf61567e497a2c6585cfbd77c69cb5fc1e4c13984c03872d0342b47c7db9eeb",
+      "bytes": 9000
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/publish-result.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/publish-result.py",
+      "sha256": "e165caae1de551e393949d8586d4c8efe0522e0f985dfd777fe64cbda57743be",
+      "bytes": 16230
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/qualifier-CTest.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/qualifier-CTest.log.raw.json",
+      "sha256": "831e38cf87e27b90658881da7d0a1eba1272e6e6787301b592561d11d846b916",
+      "bytes": 13436
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/qualifier-build-commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/qualifier-build-commands.json",
+      "sha256": "e77f9c54d0f2f7aaf124c9b789a0d0a7733f28461d432e19a1297808bb336f60",
+      "bytes": 2404
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/qualifier-build.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/qualifier-build.log",
+      "sha256": "d8a262a92333b4320a95625b88e643baabfbb33ab16e144f5846672d80fcb9d9",
+      "bytes": 7198
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/qualifier-configure.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/qualifier-configure.log",
+      "sha256": "852a7542bfd9e930b5649bb63575a6a9ae43a4c88466bc54dae6f227f03f4db3",
+      "bytes": 1154
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/remote-full-array-replay-exit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/remote-full-array-replay-exit.json",
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/remote-full-array-replay.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/remote-full-array-replay.json",
+      "sha256": "217825f5df0f0b600b1303158ec90ff74e295605d28f1568f4fa419de8162698",
+      "bytes": 30161
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/remote-full-array-replay.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/remote-full-array-replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/replay-source.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/replay-source.py",
+      "sha256": "c86cb29069b7814ff6e37c5ca68ee4f932819f833a77749804e480745463c87a",
+      "bytes": 2077
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/replay.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/replay.py",
+      "sha256": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+      "bytes": 104
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/retain-result.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/retain-result.py",
+      "sha256": "551a15460beedefce69fd62d946a12ea801c748e00576c462d6bb04acbdb780d",
+      "bytes": 3088
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/review.py",
+      "sha256": "7f6a8b8881969f838630bf32861750236d6f04379daf190bafde2ad6ce81feb7",
+      "bytes": 2542
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/staged-whitespace-correction.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/staged-whitespace-correction.json",
+      "sha256": "cd54a6cb2f0cc980021706871ea042d26938b70b5a837c887828de1fe61149ad",
+      "bytes": 204
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/test-freeze.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/test-freeze.py",
+      "sha256": "bd8195a714b96d331a08e8b7e0f7c1f2d297f47d7de1c37d5f8c2da977cca9ee",
+      "bytes": 3803
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/test-method.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/test-method.py",
+      "sha256": "14ca1a00a41860c8463e9f02662b853d3212403cab2f3a5e71708a22eef4c3a2",
+      "bytes": 6528
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/verification.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/verification.json",
+      "sha256": "31c4d8a94a0d4edd35b514d1dcbb34ffbd3a317d1bf12f919cde7bee7f42a101",
+      "bytes": 556
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/window-plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/window-plan.json",
+      "sha256": "7d02d384a5f9b46306c74698ced302e64f5260eed53fa3a90cf6094d7d9aab07",
+      "bytes": 19416
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/window-plan.sha256",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/window-plan.sha256",
+      "sha256": "cd0e47fd507fc8436c55c5d31b60a2ec6190ff954a04a86bb9e94d731901dc75",
+      "bytes": 65
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/window-runner.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/window-runner.py",
+      "sha256": "78609fa758314ab81716bfbdaf69aae327c14ce779020b1e0f39f27c851850ac",
+      "bytes": 27938
+    }
+  ],
+  "large_exact_metadata_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r619-ssm-buffer-stage-component/lie-ssm-buffer-stages-20261030-r619/numerical/arrays.bin.gz.witness.jsonl",
+      "bytes": 695369,
+      "sha256": "d24cf85be95a7adebbaedcad74579327fca0a2788262beadafe68cc45718014a",
+      "retained_locally": true
+    }
+  ]
+}

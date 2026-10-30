@@ -15989,3 +15989,46 @@ released`2026-10-30T14:50:41.713222+00:00`. Waived leases/ports empty;no waived
 check claimed. No own GPUjob/waiter/reservation/futuregrant remains. Preserve
 this exact failure before correcting the harness and freezing another scope.
 R584selected,MTPpaused;no model inference or new quality result.
+
+### R619 frozen SSM observation after completion-order correction — 2026-10-30
+
+Run`lie-ssm-buffer-stages-20261030-r619`,plan SHA256
+`7d02d384a5f9b46306c74698ced302e64f5260eed53fa3a90cf6094d7d9aab07`.
+R618 failed workload is preserved as exit1,not success. Its exact strong/
+release and independent two-scan empty retirement verify;fresh boot/registry/
+KFD/model-stat/CPU/RAM/disk gates pass. The correction retires the owned
+nonblocking stream before the stage-buffer blank assertion reads. Delayed-
+reset CPU regression fails the old owner and passes the correction;actual
+wrong writes and completion errors remain failures,foreign streams untouched.
+19CPU/sanitizer tests,60method/20fresh-state controls and8failed-predecessor
+controls pass. Immutable R617 numerical object/whole27-function image/symbols
+are unchanged. Only the host qualifier is relinked;no remote build.
+
+One synthetic complete numerical/observation command <=900s,whole2400s,CPU100C,
+stop firstfailure. Same11cases/22arraypairs/44FP64/3changedgraphs/48timedoutput
+checks,13argument private ABI,16clock calibrations,19stage records and original
+mean5%/individual10% observation perturbation bounds. No model inference,
+model payload hash,installation,tuning,conversion,cleanup or service changes.
+Owner waiver:leases=[]/owner-waived-five-fds,ports=[];no waived check claimed.
+Keeper owns process/group retirement through review,strong closure/release;
+external verification and exact saved CPU replay follow. No futuregrant.
+Numerical or observation failures stay retained;no performance/default claim.
+R584selected,MTPpaused.
+
+### R619 FINE — actual SSM observation qualified — 2026-10-30
+
+Run`lie-ssm-buffer-stages-20261030-r619`,plan
+`7d02d384a5f9b46306c74698ced302e64f5260eed53fa3a90cf6094d7d9aab07`.
+Fixture/preflight/frozen review/driver/collector exit0;38 inventory hashes
+(37local),exact saved remote full-array CPUreplay and two external scans pass.
+Strong`f444a3220d0b10cb3b049d1ec41942976f1815d3b6c617f668a4ddbc568539f1`;
+release`7e92e8c4ba247370f2c5a5b0ebfe342f640477c5046c71a40d1187f2c531236c`,
+released`2026-10-30T15:09:18.462846+00:00`. Owned PID/start/groups absent,
+KFDempty,boot/model-stat/registry links exact. Scans precede CPUreplay;no later
+scan claimed. Owner-waived leases=[],ports=[];no waived check or futuregrant.
+No model inference,remote build/install/tuning/conversion/foreign cleanup.
+Numerical and calibrated observation gates pass;0.933600% instrumentation
+cost is not an optimization gain. Frozen collector scope-label mistake is
+retained and reconciled to the frozen review's explicit no-performance claim.
+R584selected,MTPpaused;no own job/FD/lease/waiter/reservation remains. New GPU
+work needs a fresh bounded scope and live admission;this grants none.

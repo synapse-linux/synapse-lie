@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R619 SSM observation result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-COMPONENT-R619.md)
+fixes the diagnostic's asynchronous reset/read ordering. The old owner fails
+the delayed-reset regression; the correction passes 19 CPU/sanitizer tests
+and actual GPU full-array/FP64/graph qualification. Timer calibration passes;
+instrumentation costs 0.934%, within the declared observation bounds. The
+remaining K loop measures about 155us per wave, versus 22us for the epilogue;
+overlapping waves are not additive operator latency or a resource diagnosis.
+38 hashes, exact saved CPU replay and two external scans pass. This qualifies
+the diagnostic, not a faster kernel. R584 remains selected and MTP paused.
+
 The [actual SSM stage fixture R618](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-COMPONENT-R618.md)
 ran on GPU after 17 CPU/sanitizer tests passed. It stopped with
 `Rejected schedule wrote stage samples` after ten matching numerical cases;

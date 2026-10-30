@@ -12,6 +12,7 @@ using hipStream_t=void*;
 static constexpr int hipDeviceAttributeWallClockRate=0;
 static int hipDeviceGetAttribute(int* r,int,int){*r=1000;return 0;}
 static int hipMemsetAsync(void* p,int c,size_t n,hipStream_t){std::memset(p,c,n);return 0;}
+static int hipStreamSynchronize(hipStream_t){return 0;}
 static void require(bool b,const char* s){if(!b)throw std::runtime_error(s);}
 static void check(int c){require(c==0,"Fake HIP failure");}
 template<class T>static std::vector<T> get(const T* p,size_t n){return {p,p+n};}

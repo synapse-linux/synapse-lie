@@ -12,10 +12,26 @@ using hipStream_t=void *;
 static constexpr int hipDeviceAttributeWallClockRate=0;
 static int fake_rate=1000;
 static int hipDeviceGetAttribute(int *rate,int,int){*rate=fake_rate;return 0;}
-static int hipMemsetAsync(void*p,int value,std::size_t n,hipStream_t){std::memset(p,value,n);return 0;}
+struct PendingSet {void *data;int value;std::size_t bytes;hipStream_t stream;};
+static std::vector<PendingSet> pending;
+static unsigned reads=0,synchronizations=0;
+static int completion_error=0;
+static hipStream_t completed_stream=nullptr;
+static int hipMemsetAsync(void*p,int value,std::size_t n,hipStream_t s){
+  pending.push_back({p,value,n,s});return 0;
+}
+static int hipStreamSynchronize(hipStream_t s){
+  ++synchronizations;completed_stream=s;
+  if(completion_error)return completion_error;
+  for(auto it=pending.begin();it!=pending.end();){
+    if(it->stream==s){std::memset(it->data,it->value,it->bytes);it=pending.erase(it);}
+    else ++it;
+  }
+  return 0;
+}
 static void require(bool b,const char *s){if(!b)throw std::runtime_error(s);}
 static void check(int code){require(code==0,"Fake HIP failure");}
-template<class T>static std::vector<T> get(const T*p,std::size_t n){return {p,p+n};}
+template<class T>static std::vector<T> get(const T*p,std::size_t n){++reads;return {p,p+n};}
 static bool lie_qualify_ssm_stages(const void*,const void*,const float*,const float*,
     float*,float*,unsigned,unsigned,unsigned,unsigned,unsigned,void*,uint64_t*,std::size_t){return false;}
 #if defined(LIE_TEST_SSM_BUFFER_STAGES)
@@ -40,8 +56,31 @@ int main(){
   try {
     Capture capture;
     const auto path=(root/"complete").string();
-    capture.open(path.c_str(),data.data(),words,nullptr);
+    const auto owned_stream=reinterpret_cast<hipStream_t>(std::uintptr_t{0x33});
+    capture.open(path.c_str(),data.data(),words,owned_stream);
+    capture.reset();
+    require(data[16]==0&&!pending.empty(),"Fixture completed asynchronous reset eagerly");
+    capture.require_blank();
+    require(synchronizations==1&&completed_stream==owned_stream&&pending.empty()&&reads==1,
+            "Blank read did not retire its own asynchronous reset");
+    // A rejected launch that really writes must still be caught, after reset
+    // and every subsequent write in this stream have completed.
+    capture.reset();hipMemsetAsync(data.data()+16,0,sizeof(uint64_t),owned_stream);
+    bool wrote=false;try{capture.require_blank();}catch(const std::runtime_error&){wrote=true;}
+    require(wrote&&data[16]==0,"Completed rejected-launch write was hidden");
+    // Completion failure must abort before inspecting or clearing stale data.
+    capture.reset();completion_error=17;const auto before_reads=reads;
+    bool failed_completion=false;
+    try{capture.require_blank();}catch(const std::runtime_error&){failed_completion=true;}
+    require(failed_completion&&reads==before_reads&&!pending.empty(),
+            "Completion failure was converted into a buffer result");
+    completion_error=0;capture.require_blank();
+    uint64_t unrelated=7;
+    const auto other_stream=reinterpret_cast<hipStream_t>(std::uintptr_t{0x44});
+    hipMemsetAsync(&unrelated,0,sizeof(unrelated),other_stream);
     capture.reset();capture.require_blank();
+    require(unrelated==7&&pending.size()==1,"Capture waited for a foreign stream");
+    check(hipStreamSynchronize(other_stream));require(unrelated==0&&pending.empty(),"Foreign fixture did not retire");
     constexpr std::size_t active=8*64*8*marks;
     for(std::size_t i=16;i<16+active;i+=marks)
       for(unsigned j=0;j<marks;++j)data[i+j]=i+j;
