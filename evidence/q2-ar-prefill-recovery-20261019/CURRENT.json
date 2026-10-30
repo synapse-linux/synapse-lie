@@ -5,20 +5,20 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R599 exact-shape shared C17/private model products linked;14 normal/sanitizer checks and exact qualified image/native fallback/product gates pass;actual model comparison pending",
+  "latest_completed_block": "R600 same-binary actual-model8K gate closed;148hashes/exact CPU replay/external2scans pass;small PP+0.191332% retained,opposing AR order signs,normal/long admission open",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-output-q8-address-20261030-r598",
-    "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
-    "strong_sha256": "afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09",
-    "release_sha256": "b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e",
-    "released_at": "2026-10-30T04:39:09.268388+00:00",
+    "label": "lie-output-q8-address-model8k-20261030-r600",
+    "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
+    "strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
+    "release_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
+    "released_at": "2026-10-30T05:17:00.087568+00:00",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r598-output-q8-address-component/external-check.json"
+    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/external-check.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze one actual model comparison of the same R599 binary OFF/ON; canonical PP2048/chunk2048/TG128 C1 AR, actual loaded images/selected output kernel/full outputs and unchanged decode guard; no MTP.",
+  "next": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -45,14 +45,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-output-q8-address-20261030-r598",
-    "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
-    "strong_sha256": "afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09",
-    "release_sha256": "b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e",
-    "released_at": "2026-10-30T04:39:09.268388+00:00",
+    "label": "lie-output-q8-address-model8k-20261030-r600",
+    "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
+    "strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
+    "release_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
+    "released_at": "2026-10-30T05:17:00.087568+00:00",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r598-output-q8-address-component/external-check.json"
+    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/external-check.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze one actual model comparison of the same R599 binary OFF/ON; canonical PP2048/chunk2048/TG128 C1 AR, actual loaded images/selected output kernel/full outputs and unchanged decode guard; no MTP.",
+  "next_action": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Freeze one actual model comparison of the same R599 binary OFF/ON; canonical PP2048/chunk2048/TG128 C1 AR, actual loaded images/selected output kernel/full outputs and unchanged decode guard; no MTP.",
+  "current_work": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4978,7 +4978,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no progress: read-only status reconciliation; completed R598 was not yet published",
+  "previous_goal_turn_classification": "progress: R598 published and R599 actual shared C17/private model integration committed with14 host/sanitizer checks and exact GPU image preservation",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6355,8 +6355,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: independently verified publication, authoritative state and checklist reconciliation",
-  "last_completed_block": "R599 exact-shape shared C17/private model products linked;14 normal/sanitizer checks and exact qualified image/native fallback/product gates pass;actual model comparison pending",
+  "current_goal_turn_classification": "progress: actual R600 model comparison completed, exact replay and result analysis/retention decision verified",
+  "last_completed_block": "R600 same-binary actual-model8K gate closed;148hashes/exact CPU replay/external2scans pass;small PP+0.191332% retained,opposing AR order signs,normal/long admission open",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6410,15 +6410,15 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-output-q8-address-20261030-r598",
-    "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
-    "strong_sha256": "afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09",
-    "release_sha256": "b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e",
-    "released_at": "2026-10-30T04:39:09.268388+00:00",
+    "label": "lie-output-q8-address-model8k-20261030-r600",
+    "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
+    "strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
+    "release_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
+    "released_at": "2026-10-30T05:17:00.087568+00:00",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r598-output-q8-address-component/external-check.json",
-    "status": "CLOSED_NUMERICAL_PASS_ORDER_DEPENDENT_COMPONENT_SIGNAL"
+    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/external-check.json",
+    "status": "CLOSED_PRIVATE_MODEL_NUMERICS_PASS_SMALL_PP_POSITIVE_RETAINED_AR_LONG_SCOPE_OPEN"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -8162,7 +8162,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Freeze one actual model comparison of the same R599 binary OFF/ON; canonical PP2048/chunk2048/TG128 C1 AR, actual loaded images/selected output kernel/full outputs and unchanged decode guard; no MTP.",
+  "next_available_safe_action": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -18423,5 +18423,148 @@
       }
     },
     "normal_default_changed": false
+  },
+  "r600": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-model8k-2026-10-30.json",
+    "sha256": "32075a614939bd932f8663e0a7ced8e3f620fe04f4d398f311e67b0698d7e66c",
+    "aggregate": {
+      "PP": {
+        "control_tps": 1605.5883402188845,
+        "candidate_tps": 1608.6603439252387,
+        "delta_percent": 0.19133196407838948
+      },
+      "AR": {
+        "control_tps": 27.742682939183364,
+        "candidate_tps": 27.73306104176233,
+        "delta_percent": -0.034682649266937204
+      }
+    },
+    "decision": {
+      "small_PP_positive_retained": true,
+      "arbitrary_gain_floor": null,
+      "all_four_context_PP_means_positive": true,
+      "favorable_PP_pairs": 7,
+      "PP_pairs": 8,
+      "PP_whole_curve_order_pairs": {
+        "a": -0.0073555108883738285,
+        "b": 0.39026391672967176
+      },
+      "ordinary_AR_dispatch_changed": false,
+      "all_full_output_IDs_equal": true,
+      "ordinary_AR_pair_changes": {
+        "a": 0.20321109781435975,
+        "b": -0.2719870473281927
+      },
+      "strict_AR_noninferiority_proven": false,
+      "causal_AR_regression_established": false,
+      "unchanged_2K_to_8K_retry_planned": false,
+      "context_cutoff_fitted_post_hoc": false,
+      "normal_default_promoted": false,
+      "selected_normal": "R584",
+      "reason": "Retain measured +0.191332% PP, all context means positive and7/8 favorable pairs; whole-curve AB pair is -0.007356%. AR mean is -0.034683% with opposite pair signs. Long-context and normal-delivery/AR acceptance remain open.",
+      "next": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry."
+    },
+    "same_binary": true,
+    "status": "CLOSED_VERIFIED"
+  },
+  "historical_active_gpu_window_R600": {
+    "label": "lie-output-q8-address-model8k-20261030-r600",
+    "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
+    "admission": {
+      "at": "2026-10-30T05:12:46.266531+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 166795,
+      "supervisor_start_ticks": 73833413
+    },
+    "current_case": "candidate-warmup",
+    "local_driver_exec_session": 70622,
+    "local_launcher_PID": 3117880,
+    "local_launcher_start_ticks": 35864342,
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false
+  },
+  "previous_latest_actual_release_R598": {
+    "label": "lie-output-q8-address-20261030-r598",
+    "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
+    "strong_sha256": "afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09",
+    "release_sha256": "b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e",
+    "released_at": "2026-10-30T04:39:09.268388+00:00",
+    "passed": true,
+    "external_passed": true,
+    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r598-output-q8-address-component/external-check.json"
+  },
+  "latest_diagnostic_C1_AR_points_R600": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-model8k-2026-10-30.json",
+    "selected": false,
+    "points": [
+      {
+        "context": 2048,
+        "control": {
+          "PP": 1700.1360114205077,
+          "AR": 27.7529018755365
+        },
+        "candidate": {
+          "PP": 1705.00913777086,
+          "AR": 27.740804784397998
+        },
+        "PP_delta_percent": 0.28663155874693036,
+        "PP_positive_pairs": 2,
+        "AR_delta_percent": -0.04358856307262737,
+        "AR_positive_pairs": 1
+      },
+      {
+        "context": 4096,
+        "control": {
+          "PP": 1594.7136500828492,
+          "AR": 27.733169852768125
+        },
+        "candidate": {
+          "PP": 1598.4405401797123,
+          "AR": 27.72454440231275
+        },
+        "PP_delta_percent": 0.23370277771621595,
+        "PP_positive_pairs": 2,
+        "AR_delta_percent": -0.0311015671889181,
+        "AR_positive_pairs": 1
+      },
+      {
+        "context": 6144,
+        "control": {
+          "PP": 1570.1818209405094,
+          "AR": 27.759417432216974
+        },
+        "candidate": {
+          "PP": 1570.8941220955282,
+          "AR": 27.7530193321182
+        },
+        "PP_delta_percent": 0.045364246708201605,
+        "PP_positive_pairs": 1,
+        "AR_delta_percent": -0.023048394709279663,
+        "AR_positive_pairs": 1
+      },
+      {
+        "context": 8192,
+        "control": {
+          "PP": 1564.5299056954161,
+          "AR": 27.72527064580154
+        },
+        "candidate": {
+          "PP": 1567.7813575915673,
+          "AR": 27.71390801547591
+        },
+        "PP_delta_percent": 0.20782293034571353,
+        "PP_positive_pairs": 2,
+        "AR_delta_percent": -0.04098293744646542,
+        "AR_positive_pairs": 1
+      }
+    ],
+    "same_binary": true,
+    "geometry": "PP2048/chunk2048/TG128 C1AR,noMTP,RAM0/liveOFF/SSD0,capacity262273"
   }
 }

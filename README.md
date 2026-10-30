@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [Q8 output actual-model comparison R600](docs/development/validation/qwen-output-q8-address-model8k-2026-10-30.json)
+passes actual kernel/full-output/image gates,148 hashes and exact saved-review
+CPU replay. Same-binary PP improves0.191332% across2K–8K, with all four context
+means positive and7/8 favorable pairs. The whole-curve order pairs disagree;
+AR guard is-0.034683% with opposite pair signs. Retain the small PP benefit;
+normal/full-context acceptance remains open. R584 selected, MTP paused.
+
 The [Q8 output shared-model preparation R599](docs/development/validation/qwen-output-q8-address-model-preparation-2026-10-30.json)
 links the real dense C ABI to one exact-shape C17 selector in bench/server/captured
 products. The complete R598 GPU image is reused without kernel compilation;

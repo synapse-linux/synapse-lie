@@ -1,3 +1,16 @@
+## 2026-10-30 — R600 FINE, actual-model output-Q8 scope released
+
+Plan97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b;
+all8commands,masked preflights,frozen review/driver0. Strong
+``0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb``;
+release ``0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59``
+at2026-10-30T05:17:00.087568+00:00.148hashes/exact CPUreplay and unchanged
+external checker0,two empty owned PID/start/groups,KFDempty,modelstat/boot/
+registrylinkmatch. Scans precede CPUreplay;no extra post-replay scan claimed.
+CPU/GPU85.375/77C,CPU100C;leases=[]under ownerwaiver,ports=[],no waived-lock
+or port claim. No own GPUjob/FD/lease/waiter/reservation/futuregrant. Small
+PPpositive retained;R584selected,MTPpaused,new scopes need fresh live checks.
+
 ## 2026-10-30 — R599 local shared-model preparation only
 
 GPU-masked host compilation/linking,14focused normal/sanitizer checks and full

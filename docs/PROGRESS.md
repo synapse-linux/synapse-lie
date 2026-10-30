@@ -35196,3 +35196,28 @@ Actual original-model launch/complete outputs/PP2048/TG128 same-binary OFF/ON
 comparison pending. No .157stage/model/GPUjob/FD/lease/waiter/reservation;
 latest releaseR598,R584selected,MTPpaused,no speed/default/futuregrant claim.
 [Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL-PREPARATION-R599.md).
+
+## 2026-10-30 — R600 same-binary Q8 output actual-model comparison closed
+
+Same captured bench binary/path OFF/ON,PP2048/chunk2048/TG128,C1AR,noMTP,
+RAM0/liveOFF/SSD0;two8K/TG1profiles,two process warmups and four2/4/6/8Kwalks.
+All8commands,two masked preflights,frozen review/driver0. Actual144buffer calls
+versus144native,other geometry/decodecounts equal,full outputIDs equal and
+exact complete R598module in both arms.148hashes and exact unchanged saved
+CPUreplay pass;two external retirement scans pass before replay.
+
+PP1605.588340 to1608.660344(+0.191332%),all four context means positive,7/8
+pairs. Complete-curve AB-0.007356%/BA+0.390264%. AR27.742683 to27.733061
+(-0.034683%);AB+0.203211%/BA-0.271987%,unchangeddispatch,no causal or strict
+noninferiority claim. Retain small PPpositive,no gain floor or fitted cutoff.
+Profile target278.382984 to270.290391ms,complete signed span closure0;
+profile timing is not throughput. NormalR584stays selected,MTPpaused.
+
+Plan97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b.
+Strong0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb;
+release0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59.
+Released2026-10-30T05:17:00.087568+00:00;CPU/GPU85.375/77C,CPU100C;
+leases=[]/ownerwaiver,ports=[],no lock/port claim or futuregrant. No own active
+GPUjob/waiter/reservation. Next full256K/private candidate and AR/normal guard;
+no unchanged short/component retry,taskquality,HTTP or MTPresumption.
+[All timings](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL8K-R600.md).

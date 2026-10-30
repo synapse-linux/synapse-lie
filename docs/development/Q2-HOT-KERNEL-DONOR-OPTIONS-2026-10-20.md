@@ -2576,8 +2576,23 @@ R584selected,MTPpaused,no E/Fclosure.
   other35whole images and all existing core/matrix/provider members stay exact.
 - [x]14normal/sanitizer tests pass,including actual entry forwarding,sticky
   failures and the retained491520offset oracle. No actual model launch yet.
-- [ ] Freeze actual same-binary OFF/ON C1AR PP2048/chunk2048/TG128 comparison;
-  verify actual selected output kernels/full outputs/loaded images and separate
-  PP/AR timing before promotion. Keep all negative samples/order strata.
+- [x] R600executes same-binary OFF/ON C1AR PP2048/chunk2048/TG128;actual
+  selected kernels/full outputs/loaded image and separate PP/AR timing pass.
+  All negative samples/order strata retained;normal acceptance remains below.
   R584selected,MTPpaused;latest actual releaseR598,no futuregrant,E/Funchanged.
 [Receipt](validation/qwen-output-q8-address-model-preparation-2026-10-30.json).
+
+### P01 Q8 output actual-model8K result — R600
+
+- [x] Same binary/path OFF/ON canonical C1AR PP2048/chunk2048/TG128 ABBA;
+  two8K/TG1profiles,two warmups,four walks,all commands/review/driver0.
+- [x] Actual144candidate versus144native output launches,identical complete
+  module/full output IDs and other dispatch geometry;148hashes/exact saved CPU
+  replay/two external retirement scans pass. Signed profile closure residual0.
+- [x] Retain small PP+0.191332%,all four context means positive,7/8pairs.
+  Complete-curve AB-0.007356%/BA+0.390264%;ordinary AR-0.034683% has opposite
+  pair signs. No gain floor,causal AR loss or strict noninferiority claim.
+- [ ] Qualify the retained private output-Q8 candidate across the full256K
+  curve and ordinary-AR/normal delivery guard. No post-hoc context cutoff or
+  unchanged component/short-curve retry. R584selected,MTPpaused,E/Funchanged.
+[Receipt](validation/qwen-output-q8-address-model8k-2026-10-30.json).

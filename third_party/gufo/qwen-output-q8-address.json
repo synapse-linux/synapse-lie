@@ -103,5 +103,14 @@
       "tools/qualification/output_q8_address_model/CMakeLists.txt": "95dcab906bd19a2e0be903d01ecd00961bceca609693bac0738df32f9c2c7e19",
       "cmake/qwen-matrix.cmake": "0028612681e31c573551356b6a6e37228edbd0cecea0cc219997093ecb0e8e4e"
     }
+  },
+  "private_original_model_qualification": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-model8k-2026-10-30.json",
+    "sha256": "32075a614939bd932f8663e0a7ced8e3f620fe04f4d398f311e67b0698d7e66c",
+    "actual_model_launch_verified": true,
+    "model_selected": false,
+    "small_PP_positive_retained": true,
+    "strict_AR_noninferiority_proven": false,
+    "context_curve_qualified_through": 8192
   }
 }
