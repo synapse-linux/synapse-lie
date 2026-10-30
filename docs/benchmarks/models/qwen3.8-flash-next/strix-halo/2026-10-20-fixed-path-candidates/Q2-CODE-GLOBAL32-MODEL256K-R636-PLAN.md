@@ -44,7 +44,8 @@ remote build/install/tuning,foreign cleanup or future grant.
   `179058/79780153`.
 - [x] First native256Kprofile and its frozen gate exit0.
 - [x] Candidate256Kprofile and its frozen gate exit0;full review/replay remains.
-- [ ] Two full warmups and all four full measured ABBA walks.
+- [x] Both full128-frontier256Kwarmups and their frozen case gates exit0.
+- [ ] All four full measured ABBA walks.
 - [ ] Frozen independent review,all artifact hashes and exact CPUreplay.
 - [ ] Complete signed profile ledger and all128PP/ARcells/order strata.
 - [ ] Strong owned closure,release and two external scans.

@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R636 live:both256Kprofiles and full control warmup/gates0;candidate warmup then measuredABBA remain. Read-only CPU profile comparison confirms same geometry/AR;Q2target+2.541790%latency,other unchanged kernels also slower. Counterevidence retained,no profile-derived speed/default claim.",
+  "current_work": "R636 live:two256Kprofiles and two full128-frontier warmups/gates0;four measured full2K-256K ABBAwalks and final qualification remain. Diagnostic Q2+2.541790%latency counterevidence retained;no unprofiled result/default claim.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -19404,19 +19404,28 @@
     },
     "observed_case_completions": [
       {
-        "index": 0,
+        "actual_exit_code": 0,
         "case": "profile-control-262144",
-        "actual_exit_code": 0
+        "event": "case_complete",
+        "index": 0
       },
       {
-        "index": 1,
+        "actual_exit_code": 0,
         "case": "profile-candidate-262144",
-        "actual_exit_code": 0
+        "event": "case_complete",
+        "index": 1
       },
       {
-        "index": 2,
+        "actual_exit_code": 0,
         "case": "control-warmup",
-        "actual_exit_code": 0
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
       }
     ],
     "closed_diagnostic_comparison": {
@@ -19426,6 +19435,7 @@
       "closure_residual_ns": 0,
       "unprofiled_speed_claim": false,
       "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/profile-comparison-summary.json"
-    }
+    },
+    "both_full256K_warmups_passed": true
   }
 }

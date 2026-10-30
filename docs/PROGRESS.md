@@ -1,3 +1,13 @@
+## 2026-10-30 — R636 both full256Kwarmups pass,measured ABBA starts
+
+Observed4/8modelcommands exit0:two full256Kdiagnostic profiles plus both
+128-frontier control/candidate warmups. The full128-IDstreams per frontier pass
+the frozen case gates. Same live driver3710449/start41811102,tool24343,remote
+179058/start79780153;no restart or new scope. Four full2K-256Kmeasured ABBAwalks
+and final independent review/hash/replay/strong retirement remain. No warmup or
+profile value is relabelled as measured throughput. NormalR627selected,MTPpaused.
+[Checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md).
+
 ## 2026-10-30 — R636 native full warmup passes;diagnostic counterevidence retained
 
 Same live R636driver/session24343. Both256Kprofile gates and full native128-
