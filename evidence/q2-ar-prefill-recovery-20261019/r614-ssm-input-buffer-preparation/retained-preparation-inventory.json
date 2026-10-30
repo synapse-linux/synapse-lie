@@ -1,0 +1,437 @@
+{
+  "raw_bytes_unchanged": true,
+  "artifacts": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/CTest.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/CTest.log.raw.json",
+      "sha256": "2ff77f1cba9190922378df9648ef45ac02cd1deba2a88c8ea9e47fbc1a069df9",
+      "bytes": 4353
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/ISA-audit-final.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/ISA-audit-final.json",
+      "sha256": "e16404a3f4f8e6d09d821776f61a614c526c7ced5298cad4a0ed5a4d0ce8dadf",
+      "bytes": 25252
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/ISA-audit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/ISA-audit.json",
+      "sha256": "e8830adbd7f4c173dbd1ffdc0afb737d476a0a24c30efc0b5dac09015f27e38c",
+      "bytes": 24998
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/audit-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/audit-thermal/command.log",
+      "sha256": "92ee00f60f58e4cc45e503823bca6d9ae069b9d98c0aa6683172152014b66863",
+      "bytes": 409
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/audit-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/audit-thermal/plan.json",
+      "sha256": "632a0ec2168fe24d96a0ec915e3f497cf47bf649b3c1b782fa6576bc51960973",
+      "bytes": 956
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/audit-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/audit-thermal/result.json",
+      "sha256": "cc80853d498c196e89e6488674f0211a3b40e0b5ba08878892f4a36d00e1d6ef",
+      "bytes": 448
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/audit-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/audit-thermal/temperatures.jsonl",
+      "sha256": "a2933510147f93473ee5025ccb232e6868c9285df6cc8899e1ddc081c391839c",
+      "bytes": 1825
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-result.json",
+      "sha256": "18e40d1d5a8d2ba5743f763501e36543ab5b37e7487a411c0b5685f59c450d85",
+      "bytes": 1164
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/command.log",
+      "sha256": "0cc2c85b919082ef3a333b43e6044fb54c658f048e6a0acf92d794e00307cec2",
+      "bytes": 28
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/plan.json",
+      "sha256": "22c8a14abf085704c834d5f07afefe5f49f2a82144493e6cc9c3df1af1bcfd96",
+      "bytes": 964
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/result.json",
+      "sha256": "dccc918db3f0d789bcf421578fecdb40d9cabe166d88d7e10ac74942b262bb3f",
+      "bytes": 452
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build-thermal/temperatures.jsonl",
+      "sha256": "a8cbbecfa163c8a9e9e9e9f1ea981f845770cd3f0f61f8597a5d70229c6fe1c2",
+      "bytes": 7906
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/build.log",
+      "sha256": "80fbf4e58caec1a73008c7fa74cea6d01b7f70ad6e0ec454739b99d978387896",
+      "bytes": 2157
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/commands.json",
+      "sha256": "d6d9d0693558a54f91dcde2a6bcf19fe8bcde7e977ab711167ab4c93fb8f0f6c",
+      "bytes": 1220
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/configure.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/configure.log",
+      "sha256": "0b1ecb3efbd8704100289e44755d0462821d636b1c15d3f8160c919e3d015870",
+      "bytes": 1087
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/dependency-reconfigure.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/dependency-reconfigure.json",
+      "sha256": "8496ece968f2a62819c9420f2f8508ce991609328a42684de74a94ddbd973921",
+      "bytes": 426
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/dependency-reconfigure.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/dependency-reconfigure.log",
+      "sha256": "8accfe11b88ab676d4cd1a8e67f2833306ab92a9d1a015c590c998ee894dc06d",
+      "bytes": 445
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-CTest.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-CTest.log.raw.json",
+      "sha256": "2ff77f1cba9190922378df9648ef45ac02cd1deba2a88c8ea9e47fbc1a069df9",
+      "bytes": 4353
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/command.log",
+      "sha256": "92ee00f60f58e4cc45e503823bca6d9ae069b9d98c0aa6683172152014b66863",
+      "bytes": 409
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/plan.json",
+      "sha256": "78ff7c443579d70990dbf66b4d2871833683ad833a951679437f53db35d44570",
+      "bytes": 956
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/result.json",
+      "sha256": "04ad25d4c102fb477be972663951bc317c887528fb7a08043418f7a6333f9f0e",
+      "bytes": 449
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-audit-thermal/temperatures.jsonl",
+      "sha256": "0b02df7e30688caffec0cfc67be8180b39024db144923862f47d27f6c340ebbd",
+      "bytes": 1825
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-commands.json",
+      "sha256": "aee6da3c5d3f345b27e1369ab55bc2c19740c85a60235615279d95b4195b42af",
+      "bytes": 568
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/command.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/plan.json",
+      "sha256": "8dfefce606ae85121ee16acbe3b1cdcc6268f41fb33013a092281f9be735e0f5",
+      "bytes": 1006
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/result.json",
+      "sha256": "bc879ee1581c59837b13197005b9b2d43883ef1ad2ce9fe3bcb0a6dc2b3bde1b",
+      "bytes": 493
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build-thermal/temperatures.jsonl",
+      "sha256": "a3a2c50097edb4c54ba5f9ffb26b6b37887ba0fed7da39bebf3599b06d0fa267",
+      "bytes": 6686
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build.log",
+      "sha256": "735a5a93af090e451e0aaaba49920880a7f05ef0b0b3454c680b20e4786d3c43",
+      "bytes": 1588
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-build.py",
+      "sha256": "6ea287b6820cf161962f973bd8ba7dc9260f75721b1dc49f7d15a12891670334",
+      "bytes": 961
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/command.log",
+      "sha256": "a11e032e2487aeacd024d5058dc57bcad2c6d3d43179a13d6b66a40299e814b0",
+      "bytes": 66
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/plan.json",
+      "sha256": "e7b1f44dde0b613b0609167d751016e237a9e612f074611294036944492a12b5",
+      "bytes": 962
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/result.json",
+      "sha256": "273d18faab6908e857079ceb27ef64334df45b0b09a5bcefbfde1e3d5cbfb941",
+      "bytes": 455
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/final-guards-thermal/temperatures.jsonl",
+      "sha256": "8f385af3cd0621e170934da1665480c73bb60970490713b0a7f996a7005fa301",
+      "bytes": 3650
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/not_private.hip",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/not_private.hip",
+      "sha256": "d6ef5bf7311e35e7a705d854f1d8d0c6fd5e24aacec2c2ba0a0d39d4988b1f16",
+      "bytes": 1530
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/not_private.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/not_private.stderr",
+      "sha256": "88ca5b486fee7ed3ca2e192a98c56e97174200a2c42b263cd5008b40c1a58368",
+      "bytes": 584
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/not_private.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/not_private.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_address.hip",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_address.hip",
+      "sha256": "10948e73c9410a6e80d87c41ada4fddf4c0a8b04348f97c5995376d72c8ac19e",
+      "bytes": 1530
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_address.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_address.stderr",
+      "sha256": "5e17436c1bc679030b889fc79e2cfde8c76f3372eaad47ce60fa0dee265d6973",
+      "bytes": 2910
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_address.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_address.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_feature_tile.hip",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_feature_tile.hip",
+      "sha256": "d41f4c0960e8401c3fc2866133ef23feb2ea94401487265e25a83c85d7445eec",
+      "bytes": 1530
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_feature_tile.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_feature_tile.stderr",
+      "sha256": "07e1a82a4dce70e0b3d969a6cafeb30261e8697a3975a91b6e12d8554b97f314",
+      "bytes": 5545
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_feature_tile.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_feature_tile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_wave_partition.hip",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_wave_partition.hip",
+      "sha256": "9687b481f482534edbd5ae58dcaed5c3994ac4cc3460e801e01e1880bed92d90",
+      "bytes": 1530
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_wave_partition.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_wave_partition.stderr",
+      "sha256": "861dfdac8ab31a95f55910d125b606b7816f5f8efaeca6e0fed0c5f6a051f6a8",
+      "bytes": 3134
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_wave_partition.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants/wrong_wave_partition.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/not_private.hip",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/not_private.hip",
+      "sha256": "d6ef5bf7311e35e7a705d854f1d8d0c6fd5e24aacec2c2ba0a0d39d4988b1f16",
+      "bytes": 1530
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/not_private.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/not_private.stderr",
+      "sha256": "d9668371a07b455b9a4b3b6242e51645409c4b05512b6e567b3a32c5929bccb9",
+      "bytes": 590
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/not_private.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/not_private.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_address.hip",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_address.hip",
+      "sha256": "10948e73c9410a6e80d87c41ada4fddf4c0a8b04348f97c5995376d72c8ac19e",
+      "bytes": 1530
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_address.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_address.stderr",
+      "sha256": "d06f4eeb0eb79845bbf31c0a4d090f598412f5bfcbe1878a865500248a84018b",
+      "bytes": 2916
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_address.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_address.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_feature_tile.hip",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_feature_tile.hip",
+      "sha256": "d41f4c0960e8401c3fc2866133ef23feb2ea94401487265e25a83c85d7445eec",
+      "bytes": 1530
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_feature_tile.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_feature_tile.stderr",
+      "sha256": "0860842c83bae19aebbe23aed132b2d0769d142477e5d8fb2a268ff16acb15f3",
+      "bytes": 5557
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_feature_tile.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_feature_tile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_wave_partition.hip",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_wave_partition.hip",
+      "sha256": "9687b481f482534edbd5ae58dcaed5c3994ac4cc3460e801e01e1880bed92d90",
+      "bytes": 1530
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_wave_partition.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_wave_partition.stderr",
+      "sha256": "0fb9670848183e467df8dacb1c75d256394f6bb7c8238a45cfcba8ab099994d0",
+      "bytes": 3146
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_wave_partition.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-mutants-final/wrong_wave_partition.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-tests-final.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-tests-final.json",
+      "sha256": "f464522ca0d43af81996fb80eca3b4ef7497fbbe08676ec28144c5f0e993f8f6",
+      "bytes": 5065
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-tests.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guard-tests.json",
+      "sha256": "57e66e239e2fe49794c183f5afbb44fafb3742099f5a539ce4c8e0534c90ff87",
+      "bytes": 5041
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guards-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guards-thermal/command.log",
+      "sha256": "a11e032e2487aeacd024d5058dc57bcad2c6d3d43179a13d6b66a40299e814b0",
+      "bytes": 66
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guards-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guards-thermal/plan.json",
+      "sha256": "3ef9f1d51b99867684226265a1562ded475168ba618e7dd5bb9d55a7418b3d14",
+      "bytes": 962
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guards-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guards-thermal/result.json",
+      "sha256": "c1aa18c938cddf08d43325eda46021f760ee7829c79a8b714c5aa4db34399dee",
+      "bytes": 456
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guards-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/guards-thermal/temperatures.jsonl",
+      "sha256": "a1f6d12aa5672ce4968a32872f9db639a5b99fb0b75cee9ca1e0a0452681ca4a",
+      "bytes": 3651
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/CTest.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/CTest.log.raw.json",
+      "sha256": "2ff77f1cba9190922378df9648ef45ac02cd1deba2a88c8ea9e47fbc1a069df9",
+      "bytes": 4353
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/ISA-audit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/ISA-audit.json",
+      "sha256": "e8830adbd7f4c173dbd1ffdc0afb737d476a0a24c30efc0b5dac09015f27e38c",
+      "bytes": 24998
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/build-result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/build-result.json",
+      "sha256": "e2df9caa6f4c45c31ffe39a83ae881aa7a7fe6872d1163d5af5c40ee89ca53b7",
+      "bytes": 1804
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/commands.json",
+      "sha256": "d6d9d0693558a54f91dcde2a6bcf19fe8bcde7e977ab711167ab4c93fb8f0f6c",
+      "bytes": 1220
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/guard-tests.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/guard-tests.json",
+      "sha256": "57e66e239e2fe49794c183f5afbb44fafb3742099f5a539ce4c8e0534c90ff87",
+      "bytes": 5041
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/ssm-input-buffer-compose.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/ssm-input-buffer-compose.py",
+      "sha256": "2e8d24aa1e449eeaef103aa0e746ede75bd9fe11d1b094c997ff8fa1479d6115",
+      "bytes": 2077
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/ssm-input-buffer-offset.h",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/initial-static/ssm-input-buffer-offset.h",
+      "sha256": "90d90f7771bf4d1fcc855e24ab00b5d44ecb690299dc2ad8990ba3a3060a8d3f",
+      "bytes": 1050
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/publish-preparation.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/publish-preparation.py",
+      "sha256": "a66e3a5da14627dcd0b7dd5d93c319cd9b2984434b4c6aa9dda11f2ad9eec957",
+      "bytes": 12680
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/share-coordinate-helpers.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r614-ssm-input-buffer-preparation/share-coordinate-helpers.json",
+      "sha256": "d167a7ccae91279fb4ad25da138744aef236e7f24064d3fd0b0815ae70e19b33",
+      "bytes": 304
+    }
+  ]
+}

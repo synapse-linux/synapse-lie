@@ -1,3 +1,30 @@
+## 2026-10-30 — Latest test visibility and R614 private input-address preparation
+
+Publish one [latest experiment test table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
+with actual component/model measurements and outstanding GPU gates. R610 is
+measured -0.537135% operator latency; R611 model PP+0.003732% is retained with
+opposing order signs and no established broad model speedup. R612 has completed
+both256K profiles and both full warmups, all0; measured control-a is running.
+No final long-context rate, release or new GPU admission is claimed.
+
+R614 changes only original F16 activation-address delivery to typed buffer
+resources/32bit offsets, retaining selected original-Q8 buffer-mode2 weights,
+native tiling, prefetch, LDS, ordered WMMA/F32 operations, convolution/history/
+tails. One canonical numerical body remains; a reversible two-edit build-only
+projection provides the private candidate. Shared CPU/device coordinate helpers
+match an independent64bit oracle. Five CTests including ASan/UBSan/LSan pass:
+6062080 vector coordinates,5918720 live and143360 masked tail vectors;128 valid
+entries,6400 refusals and256 sticky-failure checks per mode. Four actual wrong
+HIP envelopes refuse. All25 native functions/full metadata remain exact.
+
+Static VGPR used211to210 but reserved248 unchanged, LDS49152, scratch0,
+64WMMA/two CTA barriers unchanged; no occupancy or speed inference. No precision
+conversion/repacking/global-memory allocation. CPU peak80.75C<98C, GPU masked.
+GPU input-coherence/changed graph/full-array/FP64/loaded-image/timing checks and
+actual model caller are pending. Frozen R612 sources remain exact; R612 driver
+23745 remains the sole live scope. R584 selected, MTP paused; target remains
+2300PP/37AR, E/F open. [Preparation](development/validation/qwen-ssm-input-buffer-preparation-2026-10-30.json).
+
 ## 2026-10-30 — R613 CPU/static SSM intake while R612 remains live
 
 Current SSM M16384/K2560 are already source constants. Full selected ELF body

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R613CPU/static SSM argument/operand intake complete;R612actual full256K workload remains live",
+  "latest_completed_block": "R614 private input-address CPU/static preparation; GPU numerical and performance gates pending",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-ssm-tap-cache-model8k-20261030-r611",
@@ -18807,5 +18807,29 @@
     "redundant_M_K_variant_rejected": true,
     "parser_negative_controls": 8,
     "new_kernel_added": false
+  },
+  "r614": {
+    "receipt": "docs/development/validation/qwen-ssm-input-buffer-preparation-2026-10-30.json",
+    "CPU_static_preparation_passed": true,
+    "GPU_used": false,
+    "numerical_GPU_qualified": false,
+    "performance_assessed": false,
+    "model_caller_integrated": false,
+    "normal_default_changed": false
+  },
+  "latest_test_visibility": {
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
+    "observation": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/observation-20261030T120624972243Z.json",
+      "sha256": "1f2fee5ab68f77e7ee7dcedeb3bc9b034a00894a48d25d208ad51526ce6928a4"
+    },
+    "R612_completed_commands": [
+      "profile-control-262144",
+      "profile-candidate-262144",
+      "control-warmup",
+      "candidate-warmup"
+    ],
+    "R612_current_case": "control-a",
+    "R614_GPU_test_pending": true
   }
 }

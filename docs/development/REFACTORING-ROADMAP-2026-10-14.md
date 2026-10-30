@@ -6737,7 +6737,8 @@ R610's private model8K item only, not broad E/F or the2300PP/37AR objective.
 - [x] Declare all128 frontiers through256K, identical binaries/corpus/protocol.
 - [x] Pass206 CPU-method and21 live-state refusals; verify R611 predecessor.
 - [x] Freeze plan c3615658 and admit actual owned GPU scope with two preflights0.
-- [ ] Complete two256K profiles, two full warmups and four full ABBA walks.
+- [x] Complete both256K profiles and both full process warmups, all exit0.
+- [ ] Complete the four measured full ABBA walks; control-a is running.
 - [ ] Collect all sample/hash/closure/release/external-scan records and replay
   the exact saved CPU reviewer before any admission decision.
 
@@ -6755,5 +6756,20 @@ The R611 small positive and opposite-order counterevidence remain published.
   A current-buffer variant would require new ownership/resource/numerical gates.
 
 No new variant or GPU request. All frozen R612 sources remain exact. The live
-R612 full256K test stays on its original driver23745; both profiles and the
-control warmup have passed. Normal selection R584 and MTP pause remain.
+R612 full256K test stays on its original driver23745; both profiles and both
+full warmups have passed. Normal selection R584 and MTP pause remain.
+
+### 2026-10-30 — R614 private input-address preparation; GPU gates open
+
+- [x] Keep one canonical numerical body with a reversible private build-only
+  projection; share actual CPU/device byte-coordinate helpers.
+- [x] Pass five normal/sanitizer/composition CTests and four actual wrong-HIP
+  envelope refusals. Preserve all25 native GPU functions and full metadata.
+- [x] Audit final complete image/160byte ABI,49152LDS,248 reserved VGPR and
+  unchanged arithmetic/payload. Static instruction changes imply no speedup.
+- [ ] After R612 closes and releases, qualify actual GPU input refresh, changed
+  graph replays, full arrays, FP64/history/tails and loaded image for R614.
+- [ ] Measure complete-operator latency; connect and measure the original model
+  only if the numerical/component evidence justifies it. No new GPU scope yet.
+
+[Latest actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).

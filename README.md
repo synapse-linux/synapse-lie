@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [latest experiment test table](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
+separates actual GPU/model measurements from CPU/static preparation. R610 and
+R611 have measured results; R612 has passed both full256K profiles and both
+warmups and is running control-a. R613 introduces no new kernel. R614 passes
+five CPU/sanitizer tests and four HIP-envelope refusals, but has no GPU numerical
+or speed qualification. R612 remains the sole active GPU scope, R584 selected.
+
 The [full256K coefficient-reuse method R612](docs/development/validation/qwen-ssm-tap-cache-model256k-method-2026-10-30.json)
 is frozen and actually admitted. It reuses the R611 binaries for all128context
 frontiers with PP2048/TG128, two diagnostic profiles, two process warmups and
@@ -21,8 +28,8 @@ qualification: full arrays, FP64/history/tails, changed coefficients/activations
 loaded module and graph ABI pass. Complete-operator time is4.801884 to4.776092ms
 (-0.537135%);5/6 pairs and both order means improve. The small gain is retained
 for the original-model comparison.33 hashes, exact saved CPU replay and two
-external release scans pass. R584 stays selected; MTP stays paused. Model PP/TG
-for this candidate has not yet been measured.
+external release scans pass. R584 stays selected; MTP stays paused. The subsequent
+R611 model PP/TG result is linked above; R612 extends the same candidate to256K.
 
 The [SSM coefficient-reuse preparation R609](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-PREPARATION-R609.md)
 keeps native tiling and reuses original F32 convolution coefficients in4KiB

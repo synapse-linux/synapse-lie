@@ -1,0 +1,14 @@
+{
+  "actual_exit_code": 0,
+  "argv": [
+    "cmake",
+    "--build",
+    "build/q2-ssm-input-buffer-r614",
+    "--parallel",
+    "2"
+  ],
+  "numerical_object_before": "f3e4124301fccb54e459e406be126fe4fd18a192192bbf65520703cafe1ceb3a",
+  "numerical_object_after": "f3e4124301fccb54e459e406be126fe4fd18a192192bbf65520703cafe1ceb3a",
+  "numerical_object_recompiled": false,
+  "canonical_body_change_triggers_recomposition": true
+}

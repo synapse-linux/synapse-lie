@@ -15843,3 +15843,18 @@ claimed. Keeper owns workload/groups through review,strong closure and release;
 external scans and exact saved CPU replay follow. No remote build/install,
 tuning,model payload hash/conversion,foreign cleanup or future grant.
 R584 remains selected;MTP paused;actual long result is pending.
+
+### R612 observation and R614 CPU-only preparation — 2026-10-30
+
+The unchanged R612 plan c3615658 remains the sole active GPU scope on driver
+23745. Both full256K profiles and both full process warmups exited0; measured
+control-a is running. No strong closure, release or completed long-context
+throughput is claimed. Observe the same process; do not start another scope or
+restart on an observation timeout. Latest actual verified release remains R611.
+
+R614 private activation-buffer addressing is local GPU-masked CPU/static
+preparation only. Five normal/sanitizer/composition tests and four HIP guard
+refusals pass; no .157 stage, GPU numerical qualification or timing for R614
+exists. All7 source and17 analysis hashes frozen by R612 remain exact. R614
+must receive a separate bounded qualification after R612 closes/releases;
+this entry grants no future window. R584 selection and MTP pause remain.

@@ -1,0 +1,6 @@
+{
+  "initial_qualification_passed": true,
+  "initial_object_sha256": "f3e4124301fccb54e459e406be126fe4fd18a192192bbf65520703cafe1ceb3a",
+  "reason": "Make the checked CPU coordinate test exercise the actual device coordinate functions; no separate GPU/CPU formulas",
+  "canonical_body_unchanged": true
+}
