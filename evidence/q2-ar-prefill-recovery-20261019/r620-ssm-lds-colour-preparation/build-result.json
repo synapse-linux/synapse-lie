@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "object": {
+    "path": "build/q2-ssm-lds-colour-r620/CMakeFiles/ssm_lds_colour.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-lds-colour-probe.hip.o",
+    "sha256": "0b76d4840b970504068d503eba9bff463565c3564fd4d3b173f8e7ea2ffa7805"
+  },
+  "CPU_CTests": 5,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_lds_colour",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-colour-r620",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-colour-r620",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-colour-r620",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R619 actual GPU SSM observation qualified after owned-stream completion fix;19CPUtests/22arraypairs/44FP64/38hashes/exactreplay/twoscans pass;no optimization gain claimed",
+  "latest_completed_block": "R620 private K32-coloured LDS implementation/5CPUtests/full25native-preservation/736model-profile audit closed;actual GPU numerical/timing gate remains open",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-ssm-buffer-stages-20261030-r619",
@@ -22,7 +22,7 @@
     "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-r619-2026-10-30.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Audit current-buffer K-loop operand delivery/reconstruction/WMMA and waits against the qualified R619 observations and retained negatives before selecting one new numerical specialization. Keep epilogue and concurrency effects separate;no pure-resource or throughput claim from wave intervals.",
+  "next": "Link this immutable object into the original full-array/FP64/changed-graph/loaded-image qualifier and compare complete operator timing after fresh R619 predecessor/live gates. No hardware conflict or speed claim from the model.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Audit current-buffer K-loop operand delivery/reconstruction/WMMA and waits against the qualified R619 observations and retained negatives before selecting one new numerical specialization. Keep epilogue and concurrency effects separate;no pure-resource or throughput claim from wave intervals.",
+  "next_action": "Link this immutable object into the original full-array/FP64/changed-graph/loaded-image qualifier and compare complete operator timing after fresh R619 predecessor/live gates. No hardware conflict or speed claim from the model.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3674,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Audit current-buffer K-loop operand delivery/reconstruction/WMMA and waits against the qualified R619 observations and retained negatives before selecting one new numerical specialization. Keep epilogue and concurrency effects separate;no pure-resource or throughput claim from wave intervals.",
+  "current_work": "Link this immutable object into the original full-array/FP64/changed-graph/loaded-image qualifier and compare complete operator timing after fresh R619 predecessor/live gates. No hardware conflict or speed claim from the model.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4988,7 +4988,7 @@
   },
   "previous_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "R618 actual GPU failure/29local hashes/two-scan release was published and stale latest-release state corrected;next action changed to a focused completion-order regression."
+    "evidence": "R619 completion-order fix now passes actual GPU numerical/calibrated-observation gates,38hashes/exactreplay/two external scans;selected R584 unchanged."
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -6366,7 +6366,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:completion-order defect reproduced/fixed;actual GPU full qualification and calibrated observation now pass;R618 failed proof preserved",
+  "current_goal_turn_classification": "progress:new native-geometry LDS address permutation implemented,CPU ownership/inverse/entry failures and full ISA/model gates pass;no prior negative repeated unchanged",
   "last_completed_block": "R619 actual GPU SSM observation qualified after owned-stream completion fix;19CPUtests/22arraypairs/44FP64/38hashes/exactreplay/twoscans pass;no optimization gain claimed",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -18942,5 +18942,38 @@
     "exact_CPU_replay": false,
     "local_artifact_hashes_verified": 29,
     "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-2026-10-30.json"
+  },
+  "r620": {
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-preparation-2026-10-30.json",
+    "CPU_CTests": 5,
+    "native_functions_exact": 25,
+    "native_metadata_exact": true,
+    "used_VGPR": [
+      211,
+      211
+    ],
+    "reserved_VGPR": [
+      248,
+      248
+    ],
+    "LDS_bytes": [
+      49152,
+      49152
+    ],
+    "scratch_bytes": [
+      0,
+      0
+    ],
+    "static_packets": [
+      3868,
+      3872
+    ],
+    "model_store_profiles": 96,
+    "model_load_profiles": 640,
+    "GPU_used": false,
+    "actual_GPU_test": false,
+    "numerical_GPU_qualified": false,
+    "performance_assessed": false,
+    "normal_default_changed": false
   }
 }

@@ -4,6 +4,7 @@
 Snapshot 2026-10-30. R612,R615-r2 and R616 have complete closure/replay;
 R618 has an actual failed GPU fixture and independently verified release.
 R619 fixes its completion ordering and passes actual GPU observation qualification.
+R620 adds a private LDS address permutation with CPU/static gates only.
 "CPU/static" does not mean a GPU experiment was run. PP/AR rates below come
 only from unprofiled original-model corpus-walks. Operator milliseconds measure
 the complete isolated GPU operator and cannot be read as model tok/s.
@@ -21,6 +22,11 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R617 selected-buffer stage observation | No GPU run | No timing/performance claim | Seven CPU/sanitizer tests pass;two intrusive instruments refused;four-marker calibration/numerical GPU gates open |
 | R618 actual four-marker stage fixture | GPU command exit1 after ten logged matching numerical cases and three changed graph replays;17 CPU/sanitizer tests pass | No valid perturbation, interval or model-throughput result | Stops at `Rejected schedule wrote stage samples`;incomplete qualification,29 local hashes and two external retirement scans verified |
 | R619 corrected four-marker stage fixture | 19 CPU/sanitizer tests;22 full GPU array pairs/44 FP64/3 changed graphs/48 timed array comparisons;38 hashes/exact replay/two external scans pass | Native 4.876595ms, instrumented 4.922123ms: +0.933600% observation cost; calibration error at most0.225368% | Diagnostic qualified;no optimization speedup or model PP/TG claim;R584 unchanged |
+| R620 K32-dependent LDS address layout | No GPU run;5 CPU/sanitizer tests,25 native bodies/metadata exact,736 source-model access profiles checked | No measured timing or bank-conflict result | Actual GPU full-array/FP64/graph/loaded-image and complete-operator comparison pending |
+
+[R620 implementation and actual static/CPU tests](SSM-LDS-COLOUR-PREPARATION-R620.md)
+are distinct from R619's executed diagnostic. No modeled service-round change
+is presented as a measured speedup or GPU qualification.
 
 [R619's report and every timing/interval sample](SSM-BUFFER-STAGE-COMPONENT-R619.md)
 qualify the actual current-buffer observation. An owned nonblocking-stream

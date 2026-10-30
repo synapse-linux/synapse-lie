@@ -1,0 +1,25 @@
+{
+  "upstream": "ROCm/hrx-system",
+  "pin": "cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94",
+  "executed": false,
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/ROCm/hrx-system/cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94/loom/src/loom/target/arch/amdgpu/analysis/lds_bank_service.c",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-lds_bank_service.c",
+      "bytes": 8793,
+      "sha256": "722bc6012127d058cf6849d0f8ab452944ee04b7531655cb61ff23ca0f3a42f8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ROCm/hrx-system/cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94/loom/py/loom/target/arch/amdgpu/lds_bank_service.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-lds_bank_service.py",
+      "bytes": 17448,
+      "sha256": "eba6f2565c7e9d1e22fd423f54dc9635c2fbf91a4ee288f25ea9cc4ad18edd8a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ROCm/hrx-system/cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94/LICENSE",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-LICENSE",
+      "bytes": 12719,
+      "sha256": "579fa63489ca4714793e90fa778b320f84527d7ebee37f1798db487e80c13cc0"
+    }
+  ]
+}

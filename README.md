@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R620 private LDS-layout preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-PREPARATION-R620.md)
+changes only K32-dependent matrix staging addresses. Five CPU/sanitizer tests
+and full ELF checks pass; all 25 native functions remain exact, with unchanged
+48KiB LDS, register allocation and zero scratch. The source-derived bank-service
+model supports a GPU comparison; it is not a measured conflict reduction or
+speed result. Actual numerical/timing GPU qualification remains open. R584
+stays selected and MTP stays paused.
+
 The [R619 SSM observation result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-COMPONENT-R619.md)
 fixes the diagnostic's asynchronous reset/read ordering. The old owner fails
 the delayed-reset regression; the correction passes 19 CPU/sanitizer tests

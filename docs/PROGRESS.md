@@ -1,3 +1,31 @@
+## 2026-10-30 — R620 private K32-dependent LDS layout implementation
+
+A distinct SSM candidate permutes only the four 16-byte vector slots of the
+second K32 block in both producer and consumer addresses. Four reversible
+build-only edits preserve the sole canonical numerical source, original Q8,
+F16 reconstruction, ordered K16/F32 math, convolution/history/tails and both
+CTA barriers. No new global payload, mirror, launch or model/default change.
+The C17 borrowed-span entry reuses the existing checked shape/alias contract.
+
+Five normal/sanitizer tests pass: per mode64 valid shape/alignment calls,
+3200 pre-enqueue refusals,128 sticky launch failures,73728 integer word stores,
+491520 independently derived consumers and18 incorrect-layout/K controls.
+Twelve invalid composition anchors are refused. All25 native functions and
+full metadata remain exact in the26-function module. Used/reserved registers
+211/248,LDS49152,zero scratch,64WMMA/two barrier sites stay; packets3868to3872.
+
+The pinned official gfx1151 wave32 LDS-service model is parsed as data, not
+executed or installed. Independent enumeration of the compiled first-party
+C17 helper predicts store8to4 service rounds in96 profiles and unchanged4to4
+in640 load profiles. This is source-model arithmetic, not measured cycles,
+physical conflicts or acceleration. R619's actual calibrated loop observations
+motivate this axis; older tile/layout negatives retain their original scope.
+CPU peak77.500C under98C. No GPU scope is frozen or admitted for this variant.
+Next link the immutable object to the full actual-GPU qualifier and measure
+complete-operator latency before considering a model corpus-walk. R584 remains
+selected,MTP paused;broader P01/P05/E/F and2300PP/37AR remain open.
+[Source, CPU, ISA and model record](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-PREPARATION-R620.md).
+
 ## 2026-10-30 — R619 completion-order fix and actual GPU observation qualified
 
 The owned stage-buffer blank check now retires its nonblocking stream before

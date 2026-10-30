@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "resources": {"parent": {"used_VGPR": 211, "reserved_VGPR": 248, "LDS": 49152, "packets": 3868}, "candidate": {"used_VGPR": 211, "reserved_VGPR": 248, "LDS": 49152, "packets": 3872}}}

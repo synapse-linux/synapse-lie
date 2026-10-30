@@ -1,0 +1,203 @@
+{
+  "raw_artifacts_unchanged": true,
+  "GPU_used": false,
+  "actual_GPU_test": false,
+  "numerical_GPU_gates_open": true,
+  "bank_conflict_reduction_measured": false,
+  "small_artifacts": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/CTest.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/CTest.log.raw.json",
+      "sha256": "e05ea26581819f21ff01512a55c12c042c20f5c7c586379e7c2e512b87c0e8e4",
+      "bytes": 4206
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/ISA-audit.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/ISA-audit.json",
+      "sha256": "a7ad9f08b53f4f859def33bffcad1751872f182564ba5dbd45f0e26f4b71a56d",
+      "bytes": 14881
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/address-bridge.c",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/address-bridge.c",
+      "sha256": "435ffb2cf2bd50f6beba5e57df2d03b9368e31b2eff9792b4d809d553fa85c35",
+      "bytes": 161
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/address-bridge.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/address-bridge.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-layout.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-layout.py",
+      "sha256": "2d9eb7ec8eeddfa5cda0af777f121291bc44ddfc7180d02b8d21677773f7a51f",
+      "bytes": 4238
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-thermal/command.log",
+      "sha256": "2856fa994d5d0b108e62a87860fc558dd6940aecad7d509948911383bfc2047d",
+      "bytes": 220
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-thermal/plan.json",
+      "sha256": "950312f8ed213609ef2cb7bbba3dcd149c26692da4f8ee2cfc01552bd97f5556",
+      "bytes": 992
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-thermal/result.json",
+      "sha256": "238a4acd58ee9cb091929b8bf01a80501edcf9d5e8a6ee914d835508892e2510",
+      "bytes": 486
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit-thermal/temperatures.jsonl",
+      "sha256": "c0dd5d6e62feaf8c16871f78c596c27d45f0d33e921390ade14f0bc108a75741",
+      "bytes": 1831
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/audit.py",
+      "sha256": "d93d7500e50e6de788605a72aee99e516a54f14217a052df8cde45e7eae445a2",
+      "bytes": 4583
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-result.json",
+      "sha256": "e0809d607756db0cb950a582bb5287870f2641961b83ca44375a185876a34209",
+      "bytes": 1741
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-thermal/command.log",
+      "sha256": "0cc2c85b919082ef3a333b43e6044fb54c658f048e6a0acf92d794e00307cec2",
+      "bytes": 28
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-thermal/plan.json",
+      "sha256": "429104e7e103ce2638ce47f3d2b93a803e97da8a534aeef5a666118372798c10",
+      "bytes": 1000
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-thermal/result.json",
+      "sha256": "4c4d3ebe90244e8e7899f3384154bf73804edb07631f2813ab1fc9ac7f1f6e24",
+      "bytes": 487
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build-thermal/temperatures.jsonl",
+      "sha256": "a40bb75c072eca08fec60e9b3fb2b97ec26e280407037db02574d474090d23e9",
+      "bytes": 7900
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/build.log",
+      "sha256": "a755a4d988e0efdd68302ccda0b9be9f1678390e4687d3103c651a5ea08a2924",
+      "bytes": 2121
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/commands.json",
+      "sha256": "b05437afa6230214b5d06f7077c63e0dc4e6d5bf137cc7f6babe3a47f033caf8",
+      "bytes": 1165
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/configure.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/configure.log",
+      "sha256": "91a0012218e777349e58af8927b32a2a1ad72d05bd39297ed0016594c0a3ec7f",
+      "bytes": 1106
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/layout-audit-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/layout-audit-thermal/command.log",
+      "sha256": "86ec20769276f05f74d3b4985b25d4106979b0f4c82b64589cdbc2d486b5964f",
+      "bytes": 635
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/layout-audit-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/layout-audit-thermal/plan.json",
+      "sha256": "ff13e0328bc1d631430294d3e9026a9aba6738210655584247429683a655ee7a",
+      "bytes": 999
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/layout-audit-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/layout-audit-thermal/result.json",
+      "sha256": "020b64bffa8b75cb17bd9828ab1e6968b5d59a5266477072903046e2c45267ad",
+      "bytes": 492
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/layout-audit-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/layout-audit-thermal/temperatures.jsonl",
+      "sha256": "43296a803ad8d4abcc88d16b2e30a34a63885b2ab3a8056d400f5f094ecc1806",
+      "bytes": 1828
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/prepare.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/prepare.py",
+      "sha256": "486689599c60a04dd53887dfea8c40649a98c6441c6c0166a6ee83a66c45f0c4",
+      "bytes": 1732
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/publish.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/publish.py",
+      "sha256": "2ed830e2b7710192c33066397db0c8156d3708ef25a6577d172507acd1f1a1dd",
+      "bytes": 8601
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/retain-preparation.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/retain-preparation.py",
+      "sha256": "a607a88dbb62ddc2eae2f35a2cb935d93cef51f129bf0caecec216575a5663f6",
+      "bytes": 3109
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/source-lookup.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/source-lookup.json",
+      "sha256": "7064d3df7c9ef940c5418ca63eb3bfdadc0d3aaaedc5763de622f0baa6288bda",
+      "bytes": 1266
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-LICENSE",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-LICENSE",
+      "sha256": "579fa63489ca4714793e90fa778b320f84527d7ebee37f1798db487e80c13cc0",
+      "bytes": 12719
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-lds_bank_service.c",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-lds_bank_service.c",
+      "sha256": "722bc6012127d058cf6849d0f8ab452944ee04b7531655cb61ff23ca0f3a42f8",
+      "bytes": 8793
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-lds_bank_service.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-lds_bank_service.py",
+      "sha256": "eba6f2565c7e9d1e22fd423f54dc9635c2fbf91a4ee288f25ea9cc4ad18edd8a",
+      "bytes": 17448
+    }
+  ],
+  "large_exact_metadata_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/bank-model.json",
+      "bytes": 132483,
+      "sha256": "f09d3c641215d679a90b324f8b409710267203dd95777aabd570c9eca94b25d2",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/candidate-ISA.txt",
+      "bytes": 389260,
+      "sha256": "503f1c1a3c0ad93e9a561d8aef743908a776f0882926c8f9559229a336c17c5e",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/parent-ISA.txt",
+      "bytes": 389440,
+      "sha256": "1f01c03bf0f225a460a0a9eaa5b4acbfa41df41b02348cc4b90b6a8ffe521a9e",
+      "retained_locally": true
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "synapse-lie.ssm-lds-colour-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "source_sha256": {
+    "tools/qualification/ssm-lds-colour-compose.py": "012635a4bae19a20257deb3b763b4628f553098a3e62b027da76cb8196d0f1cd",
+    "tools/qualification/ssm-lds-colour-entry.inc": "8499ed8eb8af57fead3d56586536c2fe753df1806067829c093dacc4cd4584cb",
+    "tools/qualification/ssm-lds-colour-layout.h": "6805829127a8cf718453a0c25291b44ad1ce78aa33afb9f79cf075b2d9f47eb7",
+    "tools/qualification/ssm-lds-colour-probe.h": "cefaace26d2827889eabdca7a115180331f1f90198217a27bc33b46cfc8d9f02",
+    "tools/qualification/ssm-lds-colour-probe.hip": "877cc97710ce638e16ff99cdeb9c0a734d617ea817c0baf8d99de24256c21dd8",
+    "tools/qualification/ssm_lds_colour/CMakeLists.txt": "f167429cba396e04cb1344ae70078cf4dc9c256e43778a6207562c91e7f67a86",
+    "tools/qualification/test-ssm-lds-colour-compose.py": "f9df597e753a908aec64fca2f6aa4f858f58e6a2cbbf75d2945b1515a9891628",
+    "tools/qualification/test-ssm-lds-colour-entry.cpp": "e6fcbdd95ad01aae592f3769b294b472983dafa79f897ddbf0503ed7f4c37cf2",
+    "tools/qualification/test-ssm-lds-colour-layout.cpp": "ec1ed7a44e2509ec2ce7b2866af4e10190f8dc6901ce07459417e1e7a69c6331",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "23995c11bfb78c559df47bac62753c4761bef8985de84faedae9c419d21ddad6",
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+    "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2",
+    "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878",
+    "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d"
+  },
+  "selected": "R584",
+  "MTP_paused": true,
+  "normal_default_changed": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "actual_model_caller": "Private borrowed-span entry only;normal model selection unchanged",
+  "private_entry": "lie_qualify_ssm_lds_colour",
+  "canonical_composition": {
+    "canonical_sha256": "23995c11bfb78c559df47bac62753c4761bef8985de84faedae9c419d21ddad6",
+    "reversible_edits": 4,
+    "reverse_projection_exact": true,
+    "no_guard_removed": true,
+    "no_persistent_numerical_copy": true,
+    "numerical_values_or_order_changed": false
+  },
+  "CPU_CTests": 5,
+  "CPU_per_mode": {
+    "valid_shapes_alignments": 64,
+    "pre_enqueue_refusals": 3200,
+    "sticky_failure_checks": 128,
+    "raw_LDS_word_stores": 73728,
+    "independent_consumer_checks": 491520,
+    "wrong_layout_or_K_refusals": 18
+  },
+  "composition_negative_controls": 12,
+  "native_functions_exact": 25,
+  "native_metadata_exact": true,
+  "object": {
+    "path": "build/q2-ssm-lds-colour-r620/CMakeFiles/ssm_lds_colour.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-lds-colour-probe.hip.o",
+    "sha256": "0b76d4840b970504068d503eba9bff463565c3564fd4d3b173f8e7ea2ffa7805"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/images-delivery/co00.hsaco",
+    "sha256": "c099ab9f0b0365a3fe30cddb2cf7afdcedbcc07f20cfeae05c8d628f90478c82",
+    "bytes": 2089488
+  },
+  "resources": {
+    "parent": {
+      "used_VGPR": 211,
+      "reserved_VGPR": 248,
+      "LDS_bytes": 49152,
+      "scratch_bytes": 0,
+      "instruction_packets": 3868,
+      "symbols": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi2ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "code_sha256": "cf1cd002d45f1943aee7bd7b0e194b93adde65b1f774fe7dc16f9781abcf65a1"
+    },
+    "candidate": {
+      "used_VGPR": 211,
+      "reserved_VGPR": 248,
+      "LDS_bytes": 49152,
+      "scratch_bytes": 0,
+      "instruction_packets": 3872,
+      "symbols": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmLdsColourKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "code_sha256": "660801756161908b816fe70b12aae0e35b9d853c42111cb083380644c984c796"
+    }
+  },
+  "model_summary": {
+    "passed": true,
+    "GPU_used": false,
+    "source_model": "ROCm/hrx-system tree cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94;gfx1151 wave32 b128",
+    "upstream_model_sha256": "eba6f2565c7e9d1e22fd423f54dc9635c2fbf91a4ee288f25ea9cc4ad18edd8a",
+    "upstream_code_executed": false,
+    "own_compiled_helper_sha256": "6805829127a8cf718453a0c25291b44ad1ce78aa33afb9f79cf075b2d9f47eb7",
+    "store_profiles": 96,
+    "load_profiles": 640,
+    "modelled_store_rounds_per_wave_packet": [
+      8,
+      4
+    ],
+    "modelled_load_rounds_per_wave_packet": [
+      4,
+      4
+    ],
+    "actual_hardware_counter_qualification": false,
+    "measured_bank_conflict_reduction": false,
+    "cycle_or_performance_prediction": false
+  },
+  "external_source_lookup": {
+    "upstream": "ROCm/hrx-system",
+    "pin": "cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94",
+    "executed": false,
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/ROCm/hrx-system/cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94/loom/src/loom/target/arch/amdgpu/analysis/lds_bank_service.c",
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-lds_bank_service.c",
+        "bytes": 8793,
+        "sha256": "722bc6012127d058cf6849d0f8ab452944ee04b7531655cb61ff23ca0f3a42f8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ROCm/hrx-system/cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94/loom/py/loom/target/arch/amdgpu/lds_bank_service.py",
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-lds_bank_service.py",
+        "bytes": 17448,
+        "sha256": "eba6f2565c7e9d1e22fd423f54dc9635c2fbf91a4ee288f25ea9cc4ad18edd8a"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ROCm/hrx-system/cc4cce8c3771ad2eca42c4c917f4cf11a82ccc94/LICENSE",
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation/upstream-LICENSE",
+        "bytes": 12719,
+        "sha256": "579fa63489ca4714793e90fa778b320f84527d7ebee37f1798db487e80c13cc0"
+      }
+    ]
+  },
+  "source_traffic": {
+    "original_Q8_weight_bytes": 44564480,
+    "new_global_mirror_bytes": 0,
+    "global_or_LDS_payload_change": false,
+    "extra_launches": 0,
+    "original_Q8_F16_F32_and_K16_order_preserved": true,
+    "CTA_barrier_sites": 2,
+    "static_WMMA_sites": 64
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r620-ssm-lds-colour-preparation",
+  "new_GPU_scope_frozen": false,
+  "next": "Link this immutable object into the original full-array/FP64/changed-graph/loaded-image qualifier and compare complete operator timing after fresh R619 predecessor/live gates. No hardware conflict or speed claim from the model."
+}
