@@ -76,3 +76,10 @@ Only useful, numerically qualified results proceed to actual-model PP2048/TG128
 through the shared core. No candidate model caller or default is admitted here.
 
 [CPU/static receipt](../../../../../development/validation/qwen-ssm-q8-tile128-preparation-2026-10-30.json).
+
+## Subsequent R608 result
+
+The immutable object has now passed the actual complete GPU numerical/graph/
+loaded-image gate. Its complete-operator latency regresses80.208%;it stays OFF.
+The preparation-only statements above describe R607's scope,not a current claim
+that the candidate remains untested. [Full R608 result and all samples](SSM-Q8-TILE128-COMPONENT-R608.md).

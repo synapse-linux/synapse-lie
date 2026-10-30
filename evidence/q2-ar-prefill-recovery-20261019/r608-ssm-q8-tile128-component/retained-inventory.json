@@ -1,0 +1,521 @@
+{
+  "passed": true,
+  "small_files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/CTest.log",
+      "bytes": 6449,
+      "sha256": "6fe4908df540c1cbd1dc72775659f025508d2945f45fb83ac3fae70d96c3dc7f",
+      "raw_wrapper": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/CTest.log.raw.json"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/actual-window-driver-result.json",
+      "bytes": 218,
+      "sha256": "3a532a8bf65b1d5caac54982700259bf320cd8f129bd1db0cc9730671bb3f8dd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/actual-window-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/actual-window-stdout.log",
+      "bytes": 542,
+      "sha256": "6748ddacce0db3dae771aefa0dee3489bc92ccba4905851c7ed656a26902aa78"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/build-commands.json",
+      "bytes": 2336,
+      "sha256": "531b443524c9301c0c7895911fde2dcce42a02c592532cd0ad168e7d481b3201"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/build-qualifier.py",
+      "bytes": 3853,
+      "sha256": "ee1b7dd9e337121caa0ea27b293a42179463b959b29888f96435f89bfc9191db"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/build-result.json",
+      "bytes": 2914,
+      "sha256": "45b0bd3197dddca84c86af9322dd17b8540c469a267e6904dfb6b4b4d072b33c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/build-thermal/command.log",
+      "bytes": 204,
+      "sha256": "7a3dbaf9bff65c02bb2316e7b7f2ccc2efcd5362fe9f690b615650bb87f6af36"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/build-thermal/plan.json",
+      "bytes": 974,
+      "sha256": "e4c18f67e1d4954a3df20d1820cf2ae0dc963e4c654709dd70f288c60eb1d28a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/build-thermal/result.json",
+      "bytes": 462,
+      "sha256": "072ae30a64d65347ce170ee7679a6d7c1b198135f030bc916af08e388f2168a9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/build-thermal/temperatures.jsonl",
+      "bytes": 4254,
+      "sha256": "20061fdeab3c4096ecdc737c205c62b998f53ea0e9f35f7340ac2ccb1742c981"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/build.log",
+      "bytes": 3077,
+      "sha256": "9920752c47e4a360a04df749e2df3fdc28ffd5daee5137f651cda73842e5471b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/collect.py",
+      "bytes": 5419,
+      "sha256": "0f1501f614092e13e1bafebb1c2aec27c34004f9264dead195d12de29ef1ca7e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/collection-thermal/command.log",
+      "bytes": 526,
+      "sha256": "7ee1758047c919334e8e359b7d30dfc699a6b1f46c16bcf890111a97382a6337"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/collection-thermal/plan.json",
+      "bytes": 966,
+      "sha256": "3b66cc8033f18bfb5ab7bbb2cbf18b5be22b3fad3f77e538996eefa84cbfd2a0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/collection-thermal/result.json",
+      "bytes": 455,
+      "sha256": "b384f8dc14373be952947da055431077f203467e0603c6c8e92475c43c86e217"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/collection-thermal/temperatures.jsonl",
+      "bytes": 16409,
+      "sha256": "8795a03660848500a6a311df865fe6dc419977990da5953d101caea2594a80d6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/configure.log",
+      "bytes": 1151,
+      "sha256": "7dcdd4e44e3b27220074f9c58f044c3c72640440c52a41409d871675edae8680"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/core-case.py",
+      "bytes": 1632,
+      "sha256": "2add10cdb0b27187777b3d6e89f534efc6f536f46159612e41f81e09cb56343c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/drive-window.py",
+      "bytes": 2771,
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/external-check-exit.json",
+      "bytes": 24,
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/external-check.json",
+      "bytes": 893,
+      "sha256": "3c65d0d344237935af6764928f43d7bc23a396939e2df0170eb120934e436b58"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/external-check.py",
+      "bytes": 3453,
+      "sha256": "204382ab450c26e9fd865aa44d533955ff8008447a6c62d2e646082f3f3ae1ea"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/external-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/first-status.json",
+      "bytes": 8538,
+      "sha256": "cd0ba865e6c972693436bfa38f55e7f58d2057f5967f908489d5b2a7657c2f74"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/freeze-checks.json",
+      "bytes": 846,
+      "sha256": "335de785a081ba5ea5249725e43ceec6afc73895fb3e90c9aa13ff12611cd6b2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/freeze-live.json",
+      "bytes": 1246,
+      "sha256": "89894f415c5b44a0601a648d18c71f97f6ec64144d2c93d13267e141a7880073"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/freeze-lookup.json",
+      "bytes": 1286,
+      "sha256": "9f92649dac01bfa2cd300378d325b67b7431257e2ff2832ea1ea17d9b5dbdfe7"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/freeze-plan.py",
+      "bytes": 8890,
+      "sha256": "e2ccb60e063a86f3f237047cc75249ce2365b96b53640e669058aa6280142fc0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/freeze-tests-thermal/command.log",
+      "bytes": 83,
+      "sha256": "42f8d622eb67d93cbf81347cd05880aacc70da4a75b8b2f736cc63afce8a35a1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/freeze-tests-thermal/plan.json",
+      "bytes": 964,
+      "sha256": "36379f63a93d557908997186a7d4cf8423764e63b35d70dc42743bbcee54b2ff"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/freeze-tests-thermal/result.json",
+      "bytes": 459,
+      "sha256": "97742297518aada35a56e55f1276c46b017f13ea4da6d425352f64861637342b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/freeze-tests-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "sha256": "92eefad79951cadfff79df23280e0ff44c2524df7f5f923a7d469e01457ef1dd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/launch-window.py",
+      "bytes": 3524,
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/admission.json",
+      "bytes": 296,
+      "sha256": "198bdef382e1595138e8edd340733533df8ad56b8adcec97a333416e4004b942"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/case-0-numerical.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/case-0-numerical.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/case-0-numerical.observations.json",
+      "bytes": 16852,
+      "sha256": "d0ea858f6f8c29d5baa9456c17cec778e7ff976205ff33918fd80bad9cee3bcd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/case-0-numerical.usage.json",
+      "bytes": 233,
+      "sha256": "deeb456721fc61b88afc9c57c9c582c6976df23c9f07c4aeee95af76234b5622"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/core-case.py",
+      "bytes": 1632,
+      "sha256": "2add10cdb0b27187777b3d6e89f534efc6f536f46159612e41f81e09cb56343c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/fixture-numerical-preflight.log",
+      "bytes": 142,
+      "sha256": "d0994cc0bd77ec0d95dce44a06e48acc94e29c54b4d922f02f05637edf720faf"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/independent-review.json",
+      "bytes": 9711,
+      "sha256": "385c58a10d93761b86e3932799e9da481c39a8a66122ab9d07fcdeb23febcfda"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/independent-review.log",
+      "bytes": 32,
+      "sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/independent-review.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/independent-review.observations.json",
+      "bytes": 25928,
+      "sha256": "29c46be06dedfd26e1c5ed78ca596b0abdaf15cadcedc5d3ed5a9820fc3afe04"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/independent-review.usage.json",
+      "bytes": 245,
+      "sha256": "3cc369b3d3972aefd2c19e0a8ec87f1d915861fa6e79317bfc54416012281056"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/fixture-exit.json",
+      "bytes": 108,
+      "sha256": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/fixture.jsonl",
+      "bytes": 16359,
+      "sha256": "00786a40c002b6d077038ded8ea288f4526a355b36b746d76d987e831fbc27f5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/fixture.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/loaded-images/loaded-codeobjects.json",
+      "bytes": 221,
+      "sha256": "e5a025767ebd76d0dc54e282c39574b1cd11c6d0f1d07f3ccd171413d0128aba"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/plan.json",
+      "bytes": 1159,
+      "sha256": "70dc20850b1fa68b10c78e3facad6ed512f2e331ed14c1d96d91e95e74ab173b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/plan.json",
+      "bytes": 14172,
+      "sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/release.json",
+      "bytes": 322,
+      "sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/review-ssm-q8-tile128.py",
+      "bytes": 1421,
+      "sha256": "c5dd83823b2c83ff3463066a705798146bcf5618d220d3bf62a02964594cf864"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/review-ssm-register-b.py",
+      "bytes": 3487,
+      "sha256": "033f85df139cf45bb1573c167f9bb3f20fca8d6c4e88cfd4cd4cb26387db182e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/review-ssm-wave16.py",
+      "bytes": 20369,
+      "sha256": "3e7e36b9d7d210a76e70652a1c99195cbc530f60b7ff6212c40859f5da6d8223"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/review.py",
+      "bytes": 2320,
+      "sha256": "fae69cd4d875478a2eaebedc6d4102ebb25c933f240ee119ffdce31867e32d66"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/strong-closure.json",
+      "bytes": 4261,
+      "sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608-launch.json",
+      "bytes": 560,
+      "sha256": "77494a8d0dd9c5cd3c7b5a2128ad67c71107fc6333e45afa4e9f8dedda0b7f1f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608-stdout.jsonl",
+      "bytes": 361,
+      "sha256": "3bfd758d651d56a89dffa3cce189087e2893739b0aaf8c67af505dd594cd6c98"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/masked-build-info.log",
+      "bytes": 142,
+      "sha256": "d0994cc0bd77ec0d95dce44a06e48acc94e29c54b4d922f02f05637edf720faf"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-checks.json",
+      "bytes": 2961,
+      "sha256": "1184ed23dc6f22c7ff6256834773a00e8e8a942e8acf4b21098396fdb6c1f308"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-draft.json",
+      "bytes": 10920,
+      "sha256": "2febcc89fe0aa59d5a6b765658f0a9be05e358441c0cd21c8f4ea433903b2adc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-preparation-thermal/command.log",
+      "bytes": 108,
+      "sha256": "e973e54262faeb1d9ea3c5a708d2b8356ab05299b1b48f303ebd9dfebd393d2f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-preparation-thermal/plan.json",
+      "bytes": 967,
+      "sha256": "bd207b90049e5af702ddff1ce0c35dce3863e10d9a2b8efe12c1e67c50cf7684"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-preparation-thermal/result.json",
+      "bytes": 462,
+      "sha256": "cd856ae53044ee8bb479886f5f94b5b8065f7e5d1fef9d42bd187392eae2e0a9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-preparation-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "sha256": "05e9612dd3e2769c3ea88d30ed1976a283e74f7204a1e05a332a7a0391a0e6f5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-thermal/command.log",
+      "bytes": 80,
+      "sha256": "89f53cba90e1da2b75557587552b40d58373e86f023b51259a506c64872b7494"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-thermal/plan.json",
+      "bytes": 964,
+      "sha256": "94a363a9f48715194ab7054db473caa42561a7483a6a36a51396e8f142d5fcf4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-thermal/result.json",
+      "bytes": 458,
+      "sha256": "859dcd614d497a9f4d1bb5fce32a5467e400ec9e2b580178fd7c8be5e13b48b2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/method-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "sha256": "e72c85626c53b7c99effd57275ef75658cd4a77152bb44d2a2e6319977ff94d7"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/prepare-method.py",
+      "bytes": 8167,
+      "sha256": "f5ab278ea0c7e0a512d5139c890e2f613167de477674532a3a7c6f523be2262b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/publication-thermal/command.log",
+      "bytes": 537,
+      "sha256": "079af8c840b77281eb96de2bad40c417c6ae41866257fe97d900b9e139bc2196"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/publication-thermal/plan.json",
+      "bytes": 967,
+      "sha256": "f3b1538e90e47def7477b0be5b3b29417fb35d7216350606db9145af8713b734"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/publication-thermal/result.json",
+      "bytes": 459,
+      "sha256": "28262e5356cbff55f077eac965554c1ecfe93f5463883f275d0ca68cefc61adc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/publication-thermal/temperatures.jsonl",
+      "bytes": 1828,
+      "sha256": "6c13d86c52554f6f8e6112f9b78d8c2b49d4733a667695eb66fedf4b7b439f75"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/publish-result.py",
+      "bytes": 11278,
+      "sha256": "ea85b58f9e1fb40da81d79cebe650750b2f90c710021f58d8dc1413253194fa0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/remote-full-array-replay-exit.json",
+      "bytes": 24,
+      "sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/remote-full-array-replay.json",
+      "bytes": 10738,
+      "sha256": "d58cf00136713f3eebef5fe856437864532484c09652ecf6460c23c6682d047c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/remote-full-array-replay.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/replay-source.py",
+      "bytes": 2062,
+      "sha256": "8ccb475bd6259790fe4acb030de6dc90ad0548dd6053e33603f5dc1baefe9f0c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/replay.py",
+      "bytes": 104,
+      "sha256": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/result.json",
+      "bytes": 6560,
+      "sha256": "c37244ffcca1c1ff9de5174af5d8a204524d61b3a3eddebd1150318a18a2a6b8"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/review.py",
+      "bytes": 2320,
+      "sha256": "fae69cd4d875478a2eaebedc6d4102ebb25c933f240ee119ffdce31867e32d66"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/test-freeze.py",
+      "bytes": 3803,
+      "sha256": "bd8195a714b96d331a08e8b7e0f7c1f2d297f47d7de1c37d5f8c2da977cca9ee"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/test-method.py",
+      "bytes": 6528,
+      "sha256": "14ca1a00a41860c8463e9f02662b853d3212403cab2f3a5e71708a22eef4c3a2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/verification.json",
+      "bytes": 556,
+      "sha256": "fd4371646e468f2da082a33f4714e43dda8de36b333f743517139c3090cadc93"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/window-plan.json",
+      "bytes": 14172,
+      "sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/window-plan.sha256",
+      "bytes": 65,
+      "sha256": "fc8c999ef69d3ed83a73f93146a7d613afa4025b466ca321d1eb1ae8cb332021"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/window-runner.py",
+      "bytes": 27005,
+      "sha256": "fb62c6fd96661e5ef9ee9fab9c355ae9b4ba5b5a40776bb893ed48b1a7b85f42"
+    }
+  ],
+  "large_local_files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/expected-numerical.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/fixture-numerical",
+      "bytes": 2239920,
+      "sha256": "b71778645714772c57ae42ff7e55ad7986b1ae7b7c7ce5c10ec9f0bd2b552e9c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/arrays.bin.gz.witness.jsonl",
+      "bytes": 695369,
+      "sha256": "d24cf85be95a7adebbaedcad74579327fca0a2788262beadafe68cc45718014a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/expected-candidate.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/expected-parent.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/loaded-images/expected-candidate.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/loaded-images/expected-parent.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/loaded-images/loaded-candidate-storage.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/lie-ssm-q8-tile128-20261030-r608/numerical/loaded-images/loaded-parent-storage.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/metadata.tar.gz",
+      "bytes": 4322629,
+      "sha256": "1183605d17bf695208d76edbe3b37cee99891b9d2f40a5bf847f128171d91c57"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r608-ssm-q8-tile128-component/qualifier-images/co00.hsaco",
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    }
+  ],
+  "full_arrays_retained_remote": true,
+  "full_arrays_collected_locally": false,
+  "original_artifacts_trimmed": false
+}

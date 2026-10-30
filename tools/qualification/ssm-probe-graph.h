@@ -73,6 +73,22 @@ static inline bool lie_scm_graph_node_layout(const lie_scm_binding *b,unsigned a
   return valid;
 }
 
+/* Candidate keeps BN128 but halves BM: verify its actual128feature grid,
+ * then reuse the complete native argument parser with normalized row geometry.
+ * This never mutates the actual captured node or the logged grid. */
+static inline bool lie_ssm_q8_tile128_graph_node(const lie_scm_binding *b,
+    unsigned arm,unsigned stage,const void *const *args,size_t nargs,
+    const uint32_t grid[3],const uint32_t block[3],size_t dynamic_lds) {
+  if (!grid) return false;
+  uint32_t normalized[3]={grid[0],grid[1],grid[2]};
+  if (stage==0 && arm==1) {
+    if (grid[1]!=128) return false;
+    normalized[1]=64;
+  }
+  return lie_scm_graph_node_layout(b,arm,stage,args,nargs,normalized,block,
+                                  dynamic_lds,true,false);
+}
+
 /* Retained original mixed12/8 argument contract. */
 static inline bool lie_scm_graph_node(const lie_scm_binding *b,unsigned arm,
     unsigned stage,const void *const *args,size_t nargs,

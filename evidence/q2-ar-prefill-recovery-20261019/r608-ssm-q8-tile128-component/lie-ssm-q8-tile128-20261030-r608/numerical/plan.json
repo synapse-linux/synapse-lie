@@ -1,0 +1,25 @@
+{
+  "array_encoding": "interleaved-16k-v1",
+  "cases": [
+    "fixture"
+  ],
+  "function_symbols": {
+    "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8Tile128KernelILi128ELi128ELi2ELi4ELi2ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_126DenseF16SsmQ8AddressKernelILi2ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+  },
+  "loaded_images": {
+    "candidate": {
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    },
+    "parent": {
+      "bytes": 2026296,
+      "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21"
+    }
+  },
+  "operator_performance_planned": true,
+  "performance_assessed": false,
+  "schema": "synapse-lie.ssm-q8-tile128-component.v1",
+  "staged_sha256": {}
+}

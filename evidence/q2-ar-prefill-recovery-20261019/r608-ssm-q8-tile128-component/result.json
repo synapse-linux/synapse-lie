@@ -1,0 +1,203 @@
+{
+  "schema": "lie.qwen.ssm-q8-tile128-component.v1",
+  "passed": true,
+  "actual_GPU_test": true,
+  "actual_fixture_exit": 0,
+  "frozen_independent_review_exit": 0,
+  "actual_driver_exit": 0,
+  "run": "lie-ssm-q8-tile128-20261030-r608",
+  "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
+  "numerical_object": {
+    "path": "build/q2-ssm-q8-tile128-r607/CMakeFiles/ssm_q8_tile128.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-probe.hip.o",
+    "sha256": "713a3b2f3de4943aec56c2d5a95eea5477848c1404ad5add6f1901770675ffa4"
+  },
+  "numerical_object_recompiled": false,
+  "binary": {
+    "path": "build/q2-ssm-q8-tile128-qualifier-r608/lie-ssm-q8-tile128-qualify",
+    "sha256": "b71778645714772c57ae42ff7e55ad7986b1ae7b7c7ce5c10ec9f0bd2b552e9c",
+    "bytes": 2239920,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-q8-tile128",
+      "full_kernel_ABI": true,
+      "performance_assessed": false
+    }
+  },
+  "loaded_complete_module": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/candidate-images/co00.hsaco",
+    "sha256": "fefdc5f446b748d0432eb8e094ca34747fb4e549f0090bfe1a7ffe0ea5816c21",
+    "bytes": 2026296
+  },
+  "actual_parent_and_candidate_symbols_verified": true,
+  "full_array_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "changed_input_graph_replays": 3,
+  "timed_complete_array_comparisons": 48,
+  "negative_array_controls": 22,
+  "graph_contract": {
+    "nodes": 4,
+    "argument_values": 38,
+    "dependency_edges": 3,
+    "exact_function_symbols": true,
+    "timing_nodes": 12,
+    "timing_argument_values": 114,
+    "timing_edges": 10,
+    "actual_feature_grid_verified": [
+      64,
+      128
+    ],
+    "retained_logs_modified": false
+  },
+  "timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.0673571,
+        "candidate_ms": 26.2941608
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.2939091,
+        "candidate_ms": 25.9531651
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.574501,
+        "candidate_ms": 25.3898201
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4806643,
+        "candidate_ms": 26.3460369
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.5147038,
+        "candidate_ms": 26.5195522
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4806643,
+        "candidate_ms": 26.0551243
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.551383,
+        "candidate_ms": 26.4992714
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4001064,
+        "candidate_ms": 25.974966
+      }
+    ],
+    "native_ms_per_call": 4.8334457111111115,
+    "candidate_ms_per_call": 8.71026505,
+    "latency_delta_pct": 80.20819040083282,
+    "improving_pairs": 0,
+    "model_throughput_claim": false,
+    "conditioning": {
+      "graph_replays_per_arm": 8,
+      "complete_calls_per_arm": 24,
+      "rounds": 8,
+      "excluded_from_events": true
+    },
+    "captured_graph": {
+      "nodes": 4,
+      "argument_values": 38,
+      "dependency_edges": 3,
+      "exact_function_symbols": true,
+      "timing_nodes": 12,
+      "timing_argument_values": 114,
+      "timing_edges": 10,
+      "actual_feature_grid_verified": [
+        64,
+        128
+      ],
+      "retained_logs_modified": false
+    }
+  },
+  "order_strata": [
+    {
+      "first": "parent",
+      "pairs": 3,
+      "parent_ms_per_call": 4.8489542,
+      "candidate_ms_per_call": 8.712071522222223,
+      "latency_delta_percent": 79.66908250488783
+    },
+    {
+      "first": "candidate",
+      "pairs": 3,
+      "parent_ms_per_call": 4.8179372222222225,
+      "candidate_ms_per_call": 8.708458577777778,
+      "latency_delta_percent": 80.7507689724752
+    }
+  ],
+  "measured_pairs": 6,
+  "warmup_pairs": 2,
+  "conditioning": {
+    "graph_replays_per_arm": 8,
+    "complete_calls_per_arm": 24,
+    "rounds": 8,
+    "excluded_from_events": true
+  },
+  "decision": "Current-buffer128x128 complete operator is slower in all six measured pairs and both order strata;privateOFF. Keep R584. No unchanged model retry or fitted context cutoff.",
+  "selected": "R584",
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "model_inference": false,
+  "model_throughput_assessed": false,
+  "task_quality_assessed": false,
+  "new_precision_narrowing": false,
+  "CPU_CTests": 9,
+  "method_negative_controls": 60,
+  "fresh_state_negative_controls": 20,
+  "artifact_hashes_verified": 32,
+  "local_artifact_hashes_verified": 31,
+  "exact_saved_CPU_replay_remote": true,
+  "raw_full_arrays_retained_remote": true,
+  "raw_full_arrays_collected_locally": false,
+  "external_two_scans_passed": true,
+  "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
+  "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
+  "released_at": "2026-10-30T10:05:34.274106+00:00",
+  "CPU_peak_C": 76.625,
+  "GPU_peak_C": 58.0,
+  "CPU_limit_C": 100,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "goal_complete": false,
+  "previous_goal_turn_classification": "progress:private R607 implemented,built,CPU/sanitizer/negative-HIP tests and full native ELF/resource audit committed f02c1757b",
+  "current_goal_turn_classification": "progress:immutableR607linked,9CPU/60method/20fresh-state gates,actual complete GPU arrays/graphs/timing,32hash/exact CPU replay/strong/release/two external scans",
+  "next": "Do not retry this tile unchanged on the model. Preserve BM256/BN128 reuse. Audit selectedSSM operand load/stage instruction deficits and retained SSM alternatives against R606/R608 before choosing one materially different traffic or issue axis. Broader P01/P05,target2300PP/37AR,E/F remain open."
+}

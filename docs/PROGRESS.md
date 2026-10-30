@@ -1,3 +1,33 @@
+## 2026-10-30 — R608 actual SSM128x128 GPU gate complete; slower candidate OFF
+
+Link the immutable R607 numerical object into the complete SSM qualifier;no
+numerical recompilation. Nine focused CPU CTest groups,60owned-method negatives
+and20fresh-state negatives pass. Full numerical/timing/graph helper functions
+stay literal. New readers explicitly validate actual64/128feature grids and
+full160byte ABI before sharing the native argument oracle;raw logs stay intact.
+
+The actual .157 fixture,masked preflight,frozen independent review and driver
+exit0. Eleven eager/tail/replay cases pass22full output pairs/44FP64witness
+pairs,22bit-corruption controls and three changed-input graph replays. Timed
+checks compare48additional full pairs. Whole26-function loaded module matches;
+three graphs bind16nodes/13edges/152argument values to actual symbols/pointers.
+Eight alternating rounds include two declared warmups,six measured pairs,
+three complete operators/arm and equal24-call conditioning. Complete projection
+plus boundary increases4.833445711to8.710265050ms/call,+80.208190%. All six
+measured pairs and both order strata regress. Keep privateOFF,no gain floor,
+post-hoc context cutoff or unchanged model retry. Lower static resource counts
+are not throughput/occupancy evidence;doubled activation payload is charged
+but per-kernel/physical-traffic cause remains unproven.
+
+32hashes reverify on a separate exact saved CPU replay after two external
+retirement scans.31artifacts collected locally;the full-array gzip stays remote
+under SHA,no local full-array claim. Owned PID/start/groups absent,KFD empty,
+model metadata/boot/registry/strong/release links match. CPU100C scope and owner
+FD/peerwaiver remain;no waived-lock/port operation,remote build/install/tuning,
+model payload hash,foreign cleanup or future grant. Selected bench/server hashes
+stay unchanged. R584selected,MTPpaused;broader P01/P05/2300PP/37AR/E/F open.
+[Full result and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-COMPONENT-R608.md).
+
 ## 2026-10-30 — R607 current-buffer SSM128x128 CPU/static preparation complete
 
 Implement one private128x128/BK2,WM4/WN2 body using the accepted buffer-mode2

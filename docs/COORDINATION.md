@@ -1,3 +1,21 @@
+## 2026-10-30 — R608 FINE, complete SSM128x128 component released
+
+Run`lie-ssm-q8-tile128-20261030-r608`,frozen plan
+`9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5`.
+Admission10:04:58.064301UTC,supervisor169969/start75586766. One complete
+synthetic numerical/timing command,masked preflight,independent review and
+driver0. No model inference. Correct arrays/graphs but+80.208%operator latency;
+privateOFF,R584selected,MTPpaused.32hashes/exact saved remote CPUreplay pass.
+Strong`396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4`;
+release`acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4`,
+released10:05:34.274106UTC. Two external scans find owned PID/start/groups
+absent,KFD empty,unchanged modelstat,exact boot/registry/receipt links. Scans
+precede saved CPUreplay. Leases=[]/owner-waived-five-fds,ports=[];no waived
+lock/port operation claimed. No own GPUjob/waiter/reservation/futuregrant.
+Fresh frozen scope/live checks are required for any later test. No remote
+build/install/tuning/model payload hash/conversion/foreign cleanup.
+[Receipt](development/validation/qwen-ssm-q8-tile128-component-2026-10-30.json).
+
 ## 2026-10-30 — R607 local CPU/static preparation only; no GPU admission
 
 Private SSM current-buffer128x128 source/entry builds locally GPU-masked and

@@ -6623,12 +6623,13 @@ R584selected,MTPpaused,no E/Fclosure.
   248. Separate local assembly emits241reservation and compiler occupancy4;
   pinned compiler source explains distinct reservation policy,not actual
   occupancy or a proven bug. No descriptor/selected binary is patched.
-- [ ] P01 native128x128/BK2,WM4/WN2 prefill tile preserving accepted Q8 B buffer,
+- [x] P01 native128x128/BK2,WM4/WN2 prefill tile preserving accepted Q8 B buffer,
   paired-row epilogue,original weights/F16reconstruction/K16FMA/SSMstate.
   Audit both LDS and actual reservation,charge extra activation traffic,then
   qualify full fused arrays/FP64/state/graphs before model timing. The earlier
   128x64tile negative is a different shape;no unchanged retry or promotion.
-  This remains a source hypothesis. R584selected,MTPpaused;P01/P05/E/F open.
+  R607implements it;R608passes arrays/graphs but regresses complete-operator
+  timing,so stays privateOFF. R584selected,MTPpaused;P01/P05/E/F open.
 [Actual selected profiles and resource audit](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md).
 
 ### P01 current-buffer SSM128x128 preparation — R607
@@ -6647,11 +6648,32 @@ R584selected,MTPpaused,no E/Fclosure.
 - [x] Retain the existing R6global128x128 negative and R489128x64 negative.
   This is a current-buffer adaptation of historical geometry,not a first
   implementation or unchanged retry. R584bench/server hashes stay unchanged.
-- [ ] Link exact object to full arrays/FP64/convolution/history/tail qualifier;
-  explicitly bind candidate128feature grid/full ABI,loaded whole image and
-  changed-input graph replays. Freeze a fresh bounded component GPU scope.
-- [ ] Time complete operators with alternating order/equal conditioning/all
-  samples;only useful qualified results advance to shared-core PP2048/TG128
-  model qualification. No normal caller/default is admitted by preparation.
+- [x] R608links the exact object;actual GPU arrays/FP64/convolution/history/
+  tails,three changed-input replays and loaded whole26-function image pass.
+  Candidate128feature grid/full ABI verified in actual captured nodes.
+- [x] R608times complete operators with alternating order/equal conditioning/
+  all samples.4.833445711to8.710265050ms/call,+80.208190%;six/six measured
+  pairs and both order strata lose. Candidate privateOFF. Actual model gate
+  does not follow this negative;no normal caller/default is admitted.
   R584selected,MTPpaused;broader P01/P05/2300PP/37AR and E/Fstay open.
 [Preparation evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-PREPARATION-R607.md).
+
+### P01 actual current-buffer SSM128x128 comparison — R608
+
+- [x] Immutable R607numerical object linked;25native functions remain exact.
+  Nine CPU CTest groups/60method/20fresh-state negatives pass. Original full
+  numerical/FP64/timing/graph oracles stay literal;only new geometry adapter.
+- [x] Actual complete GPU gate:11cases/22full pairs/44FP64witness pairs/
+  22negative array controls,three changed-input replays,48timed full-array
+  comparisons. Loaded whole26-function image,16nodes/13edges/152arguments.
+- [x] Eight alternating rounds/two warmups/six measured pairs,three distinct
+  banks/three complete calls per arm and equal24call conditioning. Both order
+  strata and all pairs regress;retain all samples,privateOFF,no unchanged
+  model retry. Static resource reductions are not performance eligibility.
+- [x] Fixture/preflight/review/driver0,32hashes/exact saved remote CPUreplay,
+  strong/release/two external scans. Full arrays remain remote under SHA;
+  31artifacts are collected locally. No own GPUjob/futuregrant remains.
+- [ ] Broader selected SSM operand/stage deficit. Preserve BM256/BN128reuse;
+  inspect retained alternatives and current full ISA before choosing one new
+  traffic/instruction axis. P01/P05/2300PP/37AR and E/F remain open.
+[Actual GPU result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-COMPONENT-R608.md).

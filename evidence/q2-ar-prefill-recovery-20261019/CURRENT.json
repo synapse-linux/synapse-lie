@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R607private SSM current-buffer128x128 CPU/static preparation;GPUgate remains open",
+  "latest_completed_block": "R608actual complete SSM128x128 GPU qualification;negative timing,privateOFF",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-selected-sustained-profile-20261030-r606",
-    "plan_sha256": "27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d",
-    "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
-    "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
+    "label": "lie-ssm-q8-tile128-20261030-r608",
+    "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
+    "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
+    "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 44,
+    "artifact_hashes_verified": 32,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Link the exact R607object to complete SSM operator qualifier. Bind candidate128feature grid/full160byteABI,all arrays/FP64/history/tail/changed graphs/loaded whole module;alternate full-operator timing with selected buffer parent. Freeze fresh bounded GPU scope against actual R606release before admission. No model/default promotion until measured useful.",
+  "next": "Do not retry this tile unchanged on the model. Preserve BM256/BN128 reuse. Audit selectedSSM operand load/stage instruction deficits and retained SSM alternatives against R606/R608 before choosing one materially different traffic or issue axis. Broader P01/P05,target2300PP/37AR,E/F remain open.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,14 +46,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-selected-sustained-profile-20261030-r606",
-    "plan_sha256": "27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d",
-    "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
-    "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
+    "label": "lie-ssm-q8-tile128-20261030-r608",
+    "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
+    "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
+    "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 44,
+    "artifact_hashes_verified": 32,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Link the exact R607object to complete SSM operator qualifier. Bind candidate128feature grid/full160byteABI,all arrays/FP64/history/tail/changed graphs/loaded whole module;alternate full-operator timing with selected buffer parent. Freeze fresh bounded GPU scope against actual R606release before admission. No model/default promotion until measured useful.",
+  "next_action": "Do not retry this tile unchanged on the model. Preserve BM256/BN128 reuse. Audit selectedSSM operand load/stage instruction deficits and retained SSM alternatives against R606/R608 before choosing one materially different traffic or issue axis. Broader P01/P05,target2300PP/37AR,E/F remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -4980,7 +4980,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no progress:status-only explanation of retained R601/R605/R606 tests;no executed experiment or state change",
+  "previous_goal_turn_classification": "progress:private R607 implemented,built,CPU/sanitizer/negative-HIP tests and full native ELF/resource audit committed f02c1757b",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6357,8 +6357,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:implement and compile current-buffer128x128 kernel,actual normal/sanitizer/negative compile tests,full native ELF preservation and used/reserved resource audit",
-  "last_completed_block": "R607private SSM current-buffer128x128 CPU/static preparation;GPUgate remains open",
+  "current_goal_turn_classification": "progress:immutableR607linked,9CPU/60method/20fresh-state gates,actual complete GPU arrays/graphs/timing,32hash/exact CPU replay/strong/release/two external scans",
+  "last_completed_block": "R608actual complete SSM128x128 GPU qualification;negative timing,privateOFF",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6412,14 +6412,14 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-selected-sustained-profile-20261030-r606",
-    "plan_sha256": "27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d",
-    "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
-    "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
+    "label": "lie-ssm-q8-tile128-20261030-r608",
+    "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
+    "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
+    "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 44,
+    "artifact_hashes_verified": 32,
     "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Link the exact R607object to complete SSM operator qualifier. Bind candidate128feature grid/full160byteABI,all arrays/FP64/history/tail/changed graphs/loaded whole module;alternate full-operator timing with selected buffer parent. Freeze fresh bounded GPU scope against actual R606release before admission. No model/default promotion until measured useful.",
+  "next_available_safe_action": "Do not retry this tile unchanged on the model. Preserve BM256/BN128 reuse. Audit selectedSSM operand load/stage instruction deficits and retained SSM alternatives against R606/R608 before choosing one materially different traffic or issue axis. Broader P01/P05,target2300PP/37AR,E/F remain open.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17510,14 +17510,14 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-selected-sustained-profile-20261030-r606",
-    "plan_sha256": "27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d",
-    "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
-    "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
+    "label": "lie-ssm-q8-tile128-20261030-r608",
+    "plan_sha256": "9dd9f04457dfa532349433b3ee77c821ec7b4a71e6d0a512db4918eb6a2881f5",
+    "strong_sha256": "396852085a35eed9ab86ab84367cd261cdb03f80457e0b6ff950e3939f11f1d4",
+    "release_sha256": "acfe026a72666781acfafa5b6be75c49f3ebf552b9a8fe0102226fda3bad75a4",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 44,
+    "artifact_hashes_verified": 32,
     "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
@@ -18668,6 +18668,15 @@
     "LDS": 36864,
     "numerical_GPU_qualified": false,
     "performance_assessed": false,
+    "normal_default_changed": false
+  },
+  "r608": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-tile128-component-2026-10-30.json",
+    "actual_GPU_test": true,
+    "passed": true,
+    "numerical_gate": true,
+    "latency_change_percent": 80.20819040083282,
+    "decision": "all six pairs slower;privateOFF",
     "normal_default_changed": false
   }
 }

@@ -17,8 +17,18 @@
   "historical_shape": "R6 already tested128x128 with native global Q8 loads and regressed whole-model PP. R607 adapts that shape to selected R584 buffer-mode2; no unchanged retry or historical gain claim.",
   "new_precision_or_storage_change": false,
   "CPU_and_static_qualification": "docs/development/validation/qwen-ssm-q8-tile128-preparation-2026-10-30.json",
-  "GPU_qualification": false,
+  "GPU_qualification": true,
   "model_dispatch_integrated": false,
   "default_enabled": false,
-  "selected_build": "R584"
+  "selected_build": "R584",
+  "GPU_component_qualification": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-tile128-component-2026-10-30.json",
+    "sha256": "c37244ffcca1c1ff9de5174af5d8a204524d61b3a3eddebd1150318a18a2a6b8",
+    "passed": true,
+    "numerical_object_recompiled": false,
+    "latency_delta_percent": 80.20819040083282,
+    "decision": "privateOFF;all six pairs slower",
+    "model_performance_assessed": false,
+    "normal_default_changed": false
+  }
 }

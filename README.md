@@ -1,14 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual SSM128x128 GPU result R608](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-COMPONENT-R608.md)
+passes complete arrays,FP64/history/tails,changed graphs and loaded-module checks,
+but regresses complete-operator latency4.833446to8.710265ms,+80.208%. All six
+measured pairs and both order strata lose. The candidate stays private OFF;
+R584selected,MTPpaused.32hashes/exact saved remote CPUreplay/strong/release/two
+external scans pass. This is not a model PP/TG measurement or a new default.
+
 The [current-buffer SSM128x128 preparation R607](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-PREPARATION-R607.md)
 implements and builds one private prefill kernel. Four normal/sanitizer CPU
 tests and four invalid-HIP-envelope refusals pass; all25selected functions
 and metadata stay exact. Descriptor reservation248to224VGPR and LDS48to36KiB
 are static facts,not a speedup. Extra input payload is charged. The old global
 128x128 negative is retained;this adapts its shape to the selected buffer path.
-GPU arrays/complete-operator timings and model admission remain pending.
-R584selected,MTPpaused;no new GPU work or default change is claimed.
+R608above completes GPU arrays/operator timing;the slower candidate is not
+admitted to the model. R584selected,MTPpaused;no default change is claimed.
 
 The [selected-build TG128 profile R606](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md)
 completes two original-model traces at2K/8K on exact R584. Every256decode step
