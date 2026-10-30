@@ -1,3 +1,29 @@
+## 2026-10-30 — R609 original-F32 coefficient reuse CPU/static preparation
+
+Keep native SSM BM256/BN128/BK2/WM8/WN1 and accepted buffer-mode2. New private
+epilogue loads one original F32 tap vector per lane and caches eight512byte
+wave slices beyond36KiB transpose,inside existing48KiB LDS. Original matrix,
+K16/F32 arithmetic,convolution,float4 output/history/tails remain. No new CTA
+barrier,activation traffic,global allocation or precision conversion. Both
+private entries require non-overlapping borrowed spans for immutable weights.
+
+Four normal/ASan/UBSan/LSan CTests pass:128valid arms/6400refusals/256sticky
+errors per mode,524,288raw coefficient producers/67,108,864native-coordinate
+consumers,196,608safe zeros and832corruption/swap negatives. Four malformed
+HIP configurations fail actual instantiation. Initial CTest8rejects overlapping
+fake CPU spans at8K;corrected disjoint fixture passes0,the numerical HIP object
+is not recompiled. Actual failures remain. Local CPUpeak83.5C under98C,GPUmasked.
+
+All25native full functions/metadata remain exact. New full ELF body has
+3494vs3868packets,global_load_b1289vs136,ds_load_b128360vs232. Used211/
+reserved248VGPR,49,152LDS,zero scratch,64static WMMA/two block barriers unchanged.
+No performance/occupancy/physical bandwidth claim. Charged coefficient lane
+payload304,087,040to2,621,440bytes at2048rows,plus4,194,304new LDS-store bytes;
+all source weight/activation payloads unchanged. GPU arrays/timing,changed-
+coefficient graph replay and model caller remain pending. R584selected,MTPpaused;
+P01/P05/2300PP/37AR/E/F open. R608negative remains,not repeated unchanged.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-PREPARATION-R609.md).
+
 ## 2026-10-30 — R608 actual SSM128x128 GPU gate complete; slower candidate OFF
 
 Link the immutable R607 numerical object into the complete SSM qualifier;no

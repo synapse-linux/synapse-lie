@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "Gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "parents": [
+    "third_party/gufo/qwen-f16-projection-port.json",
+    "third_party/gufo/qwen-ssm-q8-native-address.json"
+  ],
+  "reference_function": "DenseF16SsmQ8AddressKernel<2,256,128,2,8,1>",
+  "candidate_function": "DenseF16SsmTapCacheKernel<256,128,2,8,1>",
+  "shared_numerical_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "private_entry": "tools/qualification/ssm-q8-tap-cache-entry.inc:SsmQ8TapCacheEntry",
+  "change": "Load one original F32 four-tap coefficient vector per wave lane into unused space inside existing LDS,then reuse original vectorized convolution and stores",
+  "invariants": [
+    "Original Q8_0 storage and existing F16 reconstruction",
+    "Native BM256/BN128/BK2/WM8/WN1 matrix ownership and K16 order",
+    "Original F32 convolution operations,float4 stores,history and tail handling",
+    "No extra LDS allocation,CTA barrier,global activation traffic or persistent cache"
+  ],
+  "contract": "Both private arms require non-overlapping borrowed spans,including immutable coefficient input and write targets",
+  "CPU_static_preparation": "docs/development/validation/qwen-ssm-q8-tap-cache-preparation-2026-10-30.json",
+  "GPU_qualified": false,
+  "model_caller_integrated": false,
+  "default_enabled": false,
+  "selected": "R584"
+}

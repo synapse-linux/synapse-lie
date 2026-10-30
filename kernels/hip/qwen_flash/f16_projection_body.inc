@@ -1,6 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_TAP_CACHE_QUALIFIER) && LIE_QWEN_SSM_TAP_CACHE_QUALIFIER
+#if !defined(LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER || \
+    !defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) || !LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER
+#error "SSM tap caching requires the private original-Q8 buffer qualifier"
+#endif
+  static_assert(AddressMode==2 && BM==256 && BN==128 && BK==2 && WM==8 && WN==1);
+#endif
 #if defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER
 #if !defined(LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER
 #error "SSM Q8 addressing requires the private numerical qualifier"
@@ -1067,6 +1074,22 @@
   static_assert(kSsmScratchSlices * kOutputTokens * kOutputStride * sizeof(float) <=
                 sizeof(s_lds));
   static_assert(kWaveRowTiles % 2 == 0, "the epilogue pairs row tiles");
+#if defined(LIE_QWEN_SSM_TAP_CACHE_QUALIFIER) && LIE_QWEN_SSM_TAP_CACHE_QUALIFIER
+  // The GEMM's final CTA barrier has retired its A/B panels. Each wave keeps
+  // its own32 immutable coefficient vectors beyond the original36KiB output
+  // transpose. This fits the existing48KiB allocation; no new CTA barrier.
+  constexpr unsigned kTapCacheOffset =
+      8 * kSsmProjectionTileTokens * kOutputStride * sizeof(float) / sizeof(uint4);
+  static_assert(kSsmConv && kSsmScratchSlices==8 && kWaveRowTiles==2 &&
+                !kSsmScratchReuse && !kWave16 && !kSsmSlidingEpilogue);
+  static_assert(kTapCacheOffset + 8 * 32 <= kLdsStorage);
+  float4* const tap_cache = reinterpret_cast<float4*>(s_lds + kTapCacheOffset);
+  const unsigned tap_row = r_block + wave_row * kWaveRowTiles * 16 + lane_id;
+  tap_cache[wave_id * 32 + lane_id] = tap_row < 10240
+      ? *reinterpret_cast<const float4*>(conv_w + static_cast<std::size_t>(tap_row) * 4)
+      : make_float4(0.0F,0.0F,0.0F,0.0F);
+  __builtin_amdgcn_wave_barrier();
+#endif
   constexpr unsigned kCohortWaves = kSsmScratchReuse ? 4 : 8;
   constexpr unsigned kCohorts = (kSsmScratchReuse || kWave16) ? 2 : 1;
   float* tile_scratch =
@@ -1169,6 +1192,13 @@
                         tile_scratch + (tok_l - 2) * kOutputStride + row_l + v * 4);
                     const float4 x2 = *reinterpret_cast<const float4*>(
                         tile_scratch + (tok_l - 1) * kOutputStride + row_l + v * 4);
+#if defined(LIE_QWEN_SSM_TAP_CACHE_QUALIFIER) && LIE_QWEN_SSM_TAP_CACHE_QUALIFIER
+                    const unsigned tap = wave_id * 32 + row_l + v * 4;
+                    const float4 w0 = tap_cache[tap + 0];
+                    const float4 w1 = tap_cache[tap + 1];
+                    const float4 w2 = tap_cache[tap + 2];
+                    const float4 w3 = tap_cache[tap + 3];
+#else
                     const float4 w0 =
                         *reinterpret_cast<const float4*>(conv_w + (row + 0) * 4);
                     const float4 w1 =
@@ -1177,6 +1207,7 @@
                         *reinterpret_cast<const float4*>(conv_w + (row + 2) * 4);
                     const float4 w3 =
                         *reinterpret_cast<const float4*>(conv_w + (row + 3) * 4);
+#endif
                     const float4 value{
                         SsmConv4Value(w0, x0.x, x1.x, x2.x, current.x),
                         SsmConv4Value(w1, x0.y, x1.y, x2.y, current.y),

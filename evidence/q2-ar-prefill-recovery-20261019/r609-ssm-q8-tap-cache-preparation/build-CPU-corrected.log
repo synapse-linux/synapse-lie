@@ -1,0 +1,8 @@
+[1/8] Building CXX object CMakeFiles/ssm-q8-tap-cache-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-tap-cache-layout.cpp.o
+[2/8] Building CXX object CMakeFiles/ssm-q8-tap-cache-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-tap-cache-entry.cpp.o
+[3/8] Building CXX object CMakeFiles/ssm-q8-tap-cache-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-tap-cache-layout.cpp.o
+[4/8] Linking CXX executable ssm-q8-tap-cache-entry-normal
+[5/8] Linking CXX executable ssm-q8-tap-cache-layout-normal
+[6/8] Linking CXX executable ssm-q8-tap-cache-layout-sanitized
+[7/8] Building CXX object CMakeFiles/ssm-q8-tap-cache-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-tap-cache-entry.cpp.o
+[8/8] Linking CXX executable ssm-q8-tap-cache-entry-sanitized

@@ -1,0 +1,8 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r609-ssm-q8-tap-cache-preparation/guard-mutants/not_private.hip:24:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:7:2: error: "SSM tap caching requires the private original-Q8 buffer qualifier"
+    7 | #error "SSM tap caching requires the private original-Q8 buffer qualifier"
+      |  ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:13:2: error: "SSM Q8 addressing requires the private numerical qualifier"
+   13 | #error "SSM Q8 addressing requires the private numerical qualifier"
+      |  ^
+2 errors generated when compiling for host.

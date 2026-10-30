@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [SSM coefficient-reuse preparation R609](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-PREPARATION-R609.md)
+keeps native tiling and reuses original F32 convolution coefficients in4KiB
+of existing LDS. Four normal/sanitizer CPU tests and four wrong-HIP envelopes
+pass. All25native functions stay exact;global128bit load sites136to9 while
+248reserved VGPR/48KiB LDS/no scratch/64WMMA/two CTA barriers stay unchanged.
+This is not GPU numerical or speed qualification;R584selected,MTPpaused.
+
 The [actual SSM128x128 GPU result R608](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-COMPONENT-R608.md)
 passes complete arrays,FP64/history/tails,changed graphs and loaded-module checks,
 but regresses complete-operator latency4.833446to8.710265ms,+80.208%. All six

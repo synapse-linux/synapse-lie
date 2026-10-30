@@ -1,3 +1,15 @@
+## 2026-10-30 — R609 local CPU/static coefficient-reuse preparation only
+
+Private original-F32 SSM tap caching builds locally GPU-masked;four corrected
+normal/sanitizer CTests,four invalid HIP envelopes and full native ELF audit
+pass. Original fixture alias failure8is retained;kernel object not recompiled.
+No .157 stage/GPU/model/FD/lease/waiter/reservation is created. R608remains the
+last actual strong/release predecessor. The next GPU component needs a fresh
+frozen bounded scope and live boot/registry/KFD/modelstat/RAM/disk/CPU checks.
+Standing FD/peer waiver applies;no waived lock/port operation or future grant.
+No model hash,remote build/install/tuning/foreign cleanup or normal default
+change. R584selected,MTPpaused. [Receipt](development/validation/qwen-ssm-q8-tap-cache-preparation-2026-10-30.json).
+
 ## 2026-10-30 — R608 FINE, complete SSM128x128 component released
 
 Run`lie-ssm-q8-tile128-20261030-r608`,frozen plan

@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "CPU_CTests": 4, "invalid_HIP_envelopes_refused": 4, "global_load_b128": [136, 9], "same_reserved_VGPR": 248, "same_LDS": 49152, "CPU_peak_C": 83.5}

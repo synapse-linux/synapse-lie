@@ -6677,3 +6677,26 @@ R584selected,MTPpaused,no E/Fclosure.
   inspect retained alternatives and current full ISA before choosing one new
   traffic/instruction axis. P01/P05/2300PP/37AR and E/F remain open.
 [Actual GPU result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-COMPONENT-R608.md).
+
+### P01 native SSM coefficient reuse — R609 preparation
+
+- [x] Implement/build one private candidate retaining native tile/input/weight
+  delivery and F32 arithmetic. Wave-private F32 coefficient slices use4KiB in
+  existing48KiB LDS;no new block barrier or global scratch. Original float4
+  stores/history/tails remain;borrowed coefficient/write spans must be disjoint.
+- [x] Four normal/ASan/UBSan/LSan CTests:128valid arms/6400refusals/256sticky
+  checks per mode;524,288producer/67,108,864consumer coordinates,196,608safe
+  zeros and832corrupted/swapped taps rejected. Four invalid HIP envelopes fail.
+  Original overlapping-CPU-fixture failure8retained;corrected0,same HIP object.
+- [x] All25native function bodies/full metadata exact. Candidate global128bit
+  load sites136to9/3868to3494packets;unchanged211used/248reserved VGPR,49,152LDS,
+  zero scratch,64WMMA/two CTA barriers. Charge both new LDS traffic and removed
+  source coefficient payload;no physical-traffic or speed claim yet.
+- [ ] Link immutable numerical object;qualify complete GPU arrays/FP64/
+  history/tails,full ABI/native grid/loaded image. Refresh and retain coefficient
+  values as well as activations between actual graph replays.
+- [ ] Measure complete operators with alternating order/equal conditioning/
+  every sample. Only useful qualified results advance to shared-core model
+  PP2048/TG128 and phase-specific normal admission. R584selected,MTPpaused;
+  broader P01/P05/2300PP/37AR/E/F remain open.
+[Preparation record](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-PREPARATION-R609.md).

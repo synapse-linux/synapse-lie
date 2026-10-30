@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_tests": 4,
+  "invalid_HIP_envelopes_refused": 4,
+  "original_CPU_fixture_failure_retained": true,
+  "corrected_CPU_tests_passed": true,
+  "numerical_object_recompiled": false,
+  "full_native_functions_exact": 25,
+  "all_small_files_rehashed": 55,
+  "large_local_files": 1,
+  "selected_build_hashes_unchanged": true,
+  "goal_complete": false
+}

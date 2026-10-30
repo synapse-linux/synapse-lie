@@ -1,0 +1,16 @@
+{
+  "original_Q8_weight_bytes": 44564480,
+  "original_F16_input_bytes": 10485760,
+  "original_F32_coefficients_bytes": 163840,
+  "coefficient_cache_bytes_per_block": 4096,
+  "extra_LDS_allocation_bytes": 0,
+  "weight_instruction_payload_both": 713031680,
+  "activation_instruction_payload_both": 671088640,
+  "parent_coefficients_lane_payload_upper_bound": 335544320,
+  "parent_coefficients_lane_payload_masked": 304087040,
+  "candidate_coefficients_lane_payload": 2621440,
+  "candidate_extra_LDS_coefficient_store_bytes": 4194304,
+  "coefficient_input_mask": "Native convolution computes29 of32tokens per slice;the three boundary values use unchanged boundary kernel.",
+  "physical_DRAM_traffic_measured": false,
+  "hardware_occupancy_measured": false
+}
