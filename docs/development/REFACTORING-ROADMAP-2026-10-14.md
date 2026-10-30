@@ -6559,9 +6559,28 @@ R584selected,MTPpaused,no E/Fclosure.
 - [x] Inspect/hash six prior qualified Q8decisions without rerunning them.
   Q8K-cooperative input remains the largest exact kernel,8.791658ms/25.664%of
   this diagnostic step. Dense/small projection plus HC account for75.8%.
-- [ ] Prepare one distinct original-byte Q8address-delivery axis with full
-  caller/arithmetic/ISA contracts. No candidate or GPU scope is admitted here.
+- [x] R603prepares one distinct original-byte Q8address-delivery axis with full
+  caller/arithmetic/ISA contracts. No GPU scope is admitted by preparation.
   The Q2five-wave expert cohort is a secondary source hypothesis only,not a
-  reason to skip the dominant Q8family. Actual work waits for R601closure.
+  reason to skip the dominant Q8family. Actual GPU work waits for R601closure.
   R601owner/release fields,R584selection,MTPpause and E/Fstatus stay unchanged.
 [Report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-AR-FIXED-PATH-R602.md).
+
+### P05 private Q8 AR original-weight address preparation — R603
+
+- [x] Use the same original34-byte AoS Q8blocks;private32-bit buffer addresses
+  preserve two-wave products,activation loads,ordered FMA,LDS/barrier and
+  butterfly. Existing C17 borrowed-span entry/refusals/sticky error are reused.
+- [x] Six normal/ASan/UBSan CTests pass;9,502,720block offsets/19,005,440code
+  positions per mode match independent64-bit coordinates for both shapes.
+  Actual entry accepts two shapes/rejects40malformed bindings per mode.
+- [x] All96native full ELF bodies/metadata exact;one private function added.
+ 24-byte ABI/block64/wave32/2560LDS/zero scratch stay.182vs175packets,36VGPR
+  both;two-slot VOPD numerical counts match. No speed/occupancy claim follows.
+  Initial hidden-kernarg version/reader failures remain with actual exits.
+- [ ] After R601closure,qualify the exact object/module with raw transport,
+  complete numerical/FP64/negative/changed-input graph and loaded-image gates;
+  measure complete operators at both shapes/all orders. Only a qualified
+  useful shape advances to shared ordinary-AR model delivery/PP2048/TG128.
+  No actual GPU/model result/default change;R584selected,MTPpaused,E/Fopen.
+[Preparation](validation/qwen-q8-ar-weight-address-preparation-2026-10-30.json).

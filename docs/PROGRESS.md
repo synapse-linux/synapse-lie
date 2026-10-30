@@ -35266,3 +35266,25 @@ Q8K2560consumer;the Q2five-wave cohort stays secondary/unimplemented. No new
 GPU run/model read/build/default change or speed claim;R601continues under its
 existing owner,R584selected,MTPpaused,E/Fopen.
 [Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-AR-FIXED-PATH-R602.md).
+
+## 2026-10-30 — R603 original-Q8 AR weight-address source block closed
+
+One private address-delivery instance targets the current largest exact AR
+kernel,original Q8K2560/M16384-or13312input. Original weight codes/scales,
+activation loads,products,ordered FMA and reduction stay. The common source
+adds a private conditional;all96native full ELF function bytes/metadata remain
+exact. Native24-byte ABI/block64/wave32/2560LDS/zero scratch are retained.
+The private body has182versus175static packets and the same36VGPR;static
+counts prove no speed,occupancy or numerical/model acceptance.
+
+Six normal/ASan/UBSan CTests pass:9,502,720block offsets/19,005,440code-word
+positions per mode match independent64-bit coordinates;the actual borrowed
+entry accepts both shapes,rejects40bad bindings and preserves sticky launch
+errors. The original vector policy remains. Initial gridDim hidden-kernarg
+failure and VOPD/test-output reader failures are retained;corrected gates pass.
+Local masked CPUpeak90.875C<98C;no remote build/model/GPU command was issued.
+
+Next is exact-object raw/numerical/FP64/graph/loaded-image/full-operator
+qualification after the current R601window closes. No model route/default
+promotion or unchanged negative retry;R584selected,MTPpaused,E/Fopen.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-AR-WEIGHT-ADDRESS-R603.md).

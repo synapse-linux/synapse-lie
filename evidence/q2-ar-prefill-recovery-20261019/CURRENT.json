@@ -11719,7 +11719,7 @@
       "supervisor_pid": 167399,
       "supervisor_start_ticks": 73972627
     },
-    "current_case": "candidate-a",
+    "current_case": "candidate-b",
     "local_driver_exec_session": 19566,
     "local_launcher_PID": 3498930,
     "local_launcher_start_ticks": 36003341,
@@ -11756,10 +11756,16 @@
         "case": "control-a",
         "event": "case_complete",
         "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
       }
     ],
-    "metadata_observation": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/observation-20261030T063042434163Z.json",
-    "metadata_observation_sha256": "addea193c4012fd142aec867590d5dcea8cbc2a879f894da16b7ab50e61c403f"
+    "metadata_observation": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/observation-20261030T065110000991Z.json",
+    "metadata_observation_sha256": "143832b40954a2bfa55bb3bc1065e84db86ff5fab3188a5fb39c36bac905ea1b"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14222,7 +14228,7 @@
       "supervisor_pid": 167399,
       "supervisor_start_ticks": 73972627
     },
-    "current_case": "candidate-a",
+    "current_case": "candidate-b",
     "local_driver_exec_session": 19566,
     "local_launcher_PID": 3498930,
     "local_launcher_start_ticks": 36003341,
@@ -14259,10 +14265,16 @@
         "case": "control-a",
         "event": "case_complete",
         "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
       }
     ],
-    "metadata_observation": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/observation-20261030T063042434163Z.json",
-    "metadata_observation_sha256": "addea193c4012fd142aec867590d5dcea8cbc2a879f894da16b7ab50e61c403f"
+    "metadata_observation": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/observation-20261030T065110000991Z.json",
+    "metadata_observation_sha256": "143832b40954a2bfa55bb3bc1065e84db86ff5fab3188a5fb39c36bac905ea1b"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -18707,5 +18719,21 @@
     "secondary_Q2_cohort_not_admitted": true,
     "new_GPU_work": false
   },
-  "parallel_CPU_completed_block": "R602 current AR fixed-path attribution/static identity/byte ledger; no new GPU/default change"
+  "parallel_CPU_completed_block": "R603 private original-Q8 AR weight-address source/host/ISA preparation;no new GPU admission/default",
+  "r603": {
+    "receipt": "docs/development/validation/qwen-q8-ar-weight-address-preparation-2026-10-30.json",
+    "sha256": "acae7203e5a2b58f4b66d5c857cccbcfc0d5fc6eae451d3fdad65c3f3dcc9b7d",
+    "host_CTests": 6,
+    "unchanged_native_GPU_functions": 96,
+    "numerical_object": {
+      "path": "build/q2-q8-ar-weight-address-r603/CMakeFiles/q8_ar_weight_address.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip.o",
+      "sha256": "60a9d40e5b9bf46b4b88832954132d8ab719428af09e9be00823b9dd72a8838b"
+    },
+    "candidate_module": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r603-q8-ar-weight-address-preparation/candidate-images-audited/co00.hsaco",
+      "sha256": "bfa6cd13818827f4dcbc977e87518b2897815686bf611bbf1125c7ed40b993ab"
+    },
+    "GPU_qualified": false,
+    "model_selected": false
+  }
 }

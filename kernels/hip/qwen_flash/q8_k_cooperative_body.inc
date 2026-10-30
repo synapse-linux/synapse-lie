@@ -17,6 +17,12 @@
 #endif
   const int lane=threadIdx.x&31,wave=threadIdx.x>>5;
   const int kqs=vdr*(lane%(QI8_0/vdr));
+#if defined(LIE_QWEN_Q8_K_WEIGHT_BUFFER) && LIE_QWEN_Q8_K_WEIGHT_BUFFER
+#if LIE_QWEN_Q8_K_PLANAR
+#error "The private weight-address axis retains original AoS storage"
+#endif
+  const auto weight_resource=Q8ArWeightResource(weights);
+#endif
 #if defined(LIE_QWEN_Q8_K_LOCAL_OWNER) && LIE_QWEN_Q8_K_LOCAL_OWNER
 #if LIE_QWEN_Q8_K_PLANAR || (defined(LIE_QWEN_Q8_K_COMPACT_SCALES) && LIE_QWEN_Q8_K_COMPACT_SCALES) || (defined(LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED) && LIE_QWEN_Q8_K_SCALE_WRITER_HOISTED)
 #error "Local-owner comparison is one native-AoS transport axis"
@@ -42,6 +48,9 @@
     const int kb=lane/(QI8_0/vdr)+step*blocks_per_iter;
 #if LIE_QWEN_Q8_K_PLANAR
     const auto *w_codes=row_codes+static_cast<uint32_t>(kb)*8U;
+#elif defined(LIE_QWEN_Q8_K_WEIGHT_BUFFER) && LIE_QWEN_Q8_K_WEIGHT_BUFFER
+    const uint32_t weight_offset=lie_q8_ar_weight_block_offset(blockIdx.x,lane,wave,j);
+    const uint2 weight_codes=Q8ArWeightCodes(weight_resource,weight_offset+2U+4U*kqs);
 #else
     const auto* w=weights+blockIdx.x*blocks+kb;
 #endif
@@ -50,6 +59,8 @@
     for(int i=0;i<vdr;++i){
 #if LIE_QWEN_Q8_K_PLANAR
       v[j][i]=w_codes[kqs+i];
+#elif defined(LIE_QWEN_Q8_K_WEIGHT_BUFFER) && LIE_QWEN_Q8_K_WEIGHT_BUFFER
+      v[j][i]=__builtin_bit_cast(int,i==0?weight_codes.x:weight_codes.y);
 #else
       v[j][i]=get_int_b2(w->qs,kqs+i);
 #endif
@@ -57,6 +68,8 @@
     }
 #if LIE_QWEN_Q8_K_PLANAR
     dw[j]=__ushort_as_half(row_scales[static_cast<uint32_t>(kb)]);
+#elif defined(LIE_QWEN_Q8_K_WEIGHT_BUFFER) && LIE_QWEN_Q8_K_WEIGHT_BUFFER
+    dw[j]=__ushort_as_half(Q8ArWeightScale(weight_resource,weight_offset));
 #else
     dw[j]=w->d;
 #endif

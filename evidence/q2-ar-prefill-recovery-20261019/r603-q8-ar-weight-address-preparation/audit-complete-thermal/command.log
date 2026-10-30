@@ -1,0 +1,1 @@
+{"passed": true, "unchanged_native_functions": 96, "host_CTests": 6, "native_packets": 175, "buffer_packets": 182, "native_VGPR": 36, "buffer_VGPR": 36, "actual_GPU_work": false}

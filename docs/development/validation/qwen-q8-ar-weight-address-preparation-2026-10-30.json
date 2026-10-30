@@ -1,0 +1,205 @@
+{
+  "schema": "lie.qwen.q8-ar-weight-address-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "local_GPU_visibility_masked": true,
+  "source_intake": "docs/development/validation/qwen-current-ar-fixed-path-intake-2026-10-30.json",
+  "actual_selected_Q8_input_diagnostic_ms": 8.791658,
+  "actual_selected_Q8_input_kernel_share_percent": 25.664,
+  "hypothesis": "Original AoS weight loads use a bounded 32-bit buffer address;input loads,DP4A,F32 products,ordered FMA,LDS/barrier and butterfly remain",
+  "actual_C17_borrowed_span_entry_reused": true,
+  "supported_shapes": [
+    {
+      "k": 2560,
+      "m": 16384,
+      "rows": 1,
+      "threads": 64,
+      "weight_bytes": 44564480
+    },
+    {
+      "k": 2560,
+      "m": 13312,
+      "rows": 1,
+      "threads": 64,
+      "weight_bytes": 36208640
+    }
+  ],
+  "descriptor_advertised_maximum_bytes": 44564480,
+  "descriptor_scope": "Fixed maximum avoids hidden gridDim kernargs; actual C17 shape/grid/span contract and exhaustive offsets keep every read within the borrowed tensor,including the smaller shape",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "tools/qualification/q8-ar-weight-address.h": "081af912c41a8954f7c38c93c330289feb6e58ed9e465cf87a262f5bdd7c9c02",
+    "tools/qualification/q8-ar-weight-buffer.hpp": "e6ba12c83bf9cb0d0503a8f0630cc53f6cfa3e2b06747d7b8c2ae16b59611398",
+    "tools/qualification/q8-ar-weight-address-probe.hip": "8530c40e02bbccc2350bb1b2c14ad006a3c4fe80ba6873853d0a4a709a9d8225",
+    "tools/qualification/test-q8-ar-weight-address.c": "ab49eeb59b2123bad39e438d1df136e2cbc94bcb4f4c6e134d1eda2358c0293a",
+    "tools/qualification/q8_ar_weight_address/CMakeLists.txt": "83488fbb6f4879bcb885e930e8424083c3df8672e442ad175c3aef3e26ecff39"
+  },
+  "numerical_object": {
+    "path": "build/q2-q8-ar-weight-address-r603/CMakeFiles/q8_ar_weight_address.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip.o",
+    "sha256": "60a9d40e5b9bf46b4b88832954132d8ab719428af09e9be00823b9dd72a8838b"
+  },
+  "candidate_module": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r603-q8-ar-weight-address-preparation/candidate-images-audited/co00.hsaco",
+    "sha256": "bfa6cd13818827f4dcbc977e87518b2897815686bf611bbf1125c7ed40b993ab"
+  },
+  "parent_module": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r599-output-q8-address-model-preparation/diagnostic-complete-images/co02.hsaco",
+    "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+  },
+  "native_GPU_functions_and_full_metadata_exact": 96,
+  "host_CTests": 6,
+  "normal_and_ASan_UBSan": true,
+  "offsets_checked_per_mode": 9502720,
+  "code_words_checked_per_mode": 19005440,
+  "accepted_actual_entries_per_mode": 2,
+  "pre_enqueue_refusals_per_mode": 40,
+  "original_C17_vector_policy_passed": true,
+  "sticky_error_preserved": true,
+  "native_static_packets": 175,
+  "candidate_static_packets": 182,
+  "native_metadata": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "write_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      }
+    ],
+    ".group_segment_fixed_size": 2560,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 24,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 64,
+    ".name": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 11,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 36,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "candidate_metadata": {
+    ".args": [
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 0,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "read_only",
+        ".address_space": "global",
+        ".offset": 8,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      },
+      {
+        ".actual_access": "write_only",
+        ".address_space": "global",
+        ".offset": 16,
+        ".size": 8,
+        ".value_kind": "global_buffer"
+      }
+    ],
+    ".group_segment_fixed_size": 2560,
+    ".kernarg_segment_align": 8,
+    ".kernarg_segment_size": 24,
+    ".language": "OpenCL C",
+    ".language_version": [
+      2,
+      0
+    ],
+    ".max_flat_workgroup_size": 64,
+    ".name": "_ZN3lie8qwen_hip6vectorL30mul_mat_vec_q8_k_weight_bufferEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    ".private_segment_fixed_size": 0,
+    ".sgpr_count": 14,
+    ".sgpr_spill_count": 0,
+    ".symbol": "_ZN3lie8qwen_hip6vectorL30mul_mat_vec_q8_k_weight_bufferEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd",
+    ".uniform_work_group_size": 1,
+    ".uses_dynamic_stack": false,
+    ".vgpr_count": 36,
+    ".vgpr_spill_count": 0,
+    ".wavefront_size": 32,
+    ".workgroup_processor_mode": 1
+  },
+  "numerical_operations": {
+    "native": {
+      "v_dot4_i32_iu8": 10,
+      "v_mul_f32": 6,
+      "v_fmac_f32": 9,
+      "v_add_f32": 2,
+      "v_add_f32_dpp": 3
+    },
+    "buffer": {
+      "v_dot4_i32_iu8": 10,
+      "v_mul_f32": 6,
+      "v_fmac_f32": 9,
+      "v_add_f32": 2,
+      "v_add_f32_dpp": 3
+    }
+  },
+  "VOPD_both_slots_counted": true,
+  "no_new_weight_or_activation_encoding": true,
+  "new_precision_narrowing": false,
+  "additional_weight_mirror_bytes": 0,
+  "native_conditional_branch_compiles_out": true,
+  "normal_default_changed": false,
+  "failures_retained": [
+    {
+      "exit_code": 1,
+      "reason": "gridDim resource bound added hidden kernargs;24-byte original ABI gate refused",
+      "correction": "Fixed admitted maximum resource; actual source/grid bounds independently checked"
+    },
+    {
+      "exit_code": 1,
+      "reason": "Reader counted only first VOPD slot;comparison omitted dual multiply operations",
+      "correction": "Count both independently named slots;explicit controls and independent expected operation totals pass"
+    },
+    {
+      "exit_code": 1,
+      "reason": "Reader expected JSON from two unchanged human-readable original-policy tests",
+      "correction": "Require all six actual CTest passes,four JSON proofs and both original-policy sentinels"
+    }
+  ],
+  "CPU_peak_C": 90.875,
+  "CPU_limit_C": 98,
+  "actual_GPU_numerics_verified": false,
+  "actual_GPU_graphs_verified": false,
+  "actual_loaded_module_verified": false,
+  "actual_operator_timing_measured": false,
+  "actual_model_launch_verified": false,
+  "bandwidth_bound_verdict": null,
+  "occupancy_measured": false,
+  "measured_gain": null,
+  "remaining_gate": "After R601 full closure, bind this exact object/image to full original-byte/numerical/FP64/graph/loaded-module and complete operator timing qualification;only a qualified useful shape can proceed to shared ordinary-AR caller/model PP2048/TG128",
+  "R601_GPU_window_unchanged": true,
+  "selected": "R584",
+  "MTP_optimization_paused": true,
+  "goal_complete": false,
+  "future_grant": false
+}

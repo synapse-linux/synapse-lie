@@ -1,0 +1,28 @@
+{
+  "upstream": "gufo-org/gufo; ggml Q8_0/Q8_1 scalar dot contract",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-q8-k-cooperative.json",
+  "adaptation": "Private original-AoS weight-address delivery; original shared two-wave dot body and its copyright/license remain",
+  "source_files": [
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc",
+    "tools/qualification/q8-ar-weight-address.h",
+    "tools/qualification/q8-ar-weight-buffer.hpp",
+    "tools/qualification/q8-ar-weight-address-probe.hip",
+    "tools/qualification/test-q8-ar-weight-address.c",
+    "tools/qualification/q8_ar_weight_address/CMakeLists.txt"
+  ],
+  "source_sha256": {
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "tools/qualification/q8-ar-weight-address.h": "081af912c41a8954f7c38c93c330289feb6e58ed9e465cf87a262f5bdd7c9c02",
+    "tools/qualification/q8-ar-weight-buffer.hpp": "e6ba12c83bf9cb0d0503a8f0630cc53f6cfa3e2b06747d7b8c2ae16b59611398",
+    "tools/qualification/q8-ar-weight-address-probe.hip": "8530c40e02bbccc2350bb1b2c14ad006a3c4fe80ba6873853d0a4a709a9d8225",
+    "tools/qualification/test-q8-ar-weight-address.c": "ab49eeb59b2123bad39e438d1df136e2cbc94bcb4f4c6e134d1eda2358c0293a",
+    "tools/qualification/q8_ar_weight_address/CMakeLists.txt": "83488fbb6f4879bcb885e930e8424083c3df8672e442ad175c3aef3e26ecff39"
+  },
+  "private_entry": "lie_qualify_q8_ar_weight_buffer",
+  "normal_model_default": false,
+  "actual_GPU_qualified": false,
+  "receipt": "docs/development/validation/qwen-q8-ar-weight-address-preparation-2026-10-30.json",
+  "receipt_sha256": "acae7203e5a2b58f4b66d5c857cccbcfc0d5fc6eae451d3fdad65c3f3dcc9b7d",
+  "SPDX-License-Identifier": "MIT"
+}

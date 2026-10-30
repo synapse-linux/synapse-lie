@@ -1,5 +1,11 @@
 ## 2026-10-30 — R601 full256K comparison ADMITTED, active
 
+Parallel local preparation R603is CPU/compiler-only with GPUvisibility masked;
+six normal/sanitizer checks and96native-function invariants pass. It creates
+no second .157stage/admission/job/lease/waiter. Any actual component run waits
+for this R601scope's full collection/review/strong/release/external closure and
+requires its own frozen bounded plan/fresh live gates. No future grant.
+
 Plan319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0;
 admitted05:36:39.524954UTC,supervisor167399/start73972627,both masked
 preflights0. Same qualified binary/path OFF/ON,original physical corpus,

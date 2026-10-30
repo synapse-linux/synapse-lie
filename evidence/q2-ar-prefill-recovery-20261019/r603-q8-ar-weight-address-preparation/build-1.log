@@ -1,0 +1,8 @@
+[ 15%] Built target q8-ar-weight-address-normal
+[ 21%] Building HIP object CMakeFiles/q8_ar_weight_address.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip.o
+[ 36%] Built target q8-ar-weight-binding-normal
+[ 52%] Built target q8-ar-weight-original-normal
+[ 68%] Built target q8-ar-weight-address-sanitized
+[ 84%] Built target q8-ar-weight-binding-sanitized
+[100%] Built target q8-ar-weight-original-sanitized
+[100%] Built target q8_ar_weight_address

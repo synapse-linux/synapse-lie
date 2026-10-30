@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "C17": true,
+  "HIP_CXX20": true,
+  "HIP_dialect": "gnu++20, matching retained compiler recipe",
+  "first_spelling_check_exit_code": 1,
+  "first_spelling_check_reason": "Expected -std=c++20 literal;actual CMake HIP command uses gnu++20;no compiler or algorithm change",
+  "actual_compile_commands_sha256": "b7cc17ad40852fc60c0caa4aa99784120d71bb021fe94c613871651cdab39186"
+}

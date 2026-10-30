@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [private Q8 AR weight-address preparation R603](docs/development/validation/qwen-q8-ar-weight-address-preparation-2026-10-30.json)
+passes six normal/sanitizer checks and preserves all96native GPUfunctions/full
+metadata. Original AoS codes/scales and numerical operations stay;only private
+weight addressing changes.182versus175static packets and unchanged36VGPR are
+not a speed result. Complete GPU numerics/operator timing remain pending;
+R601continues independently,R584selected,MTPpaused.
+
 The [current AR intake R602](docs/development/validation/qwen-current-ar-fixed-path-intake-2026-10-30.json)
 reconciles two saved diagnostic traces: all36names are classified,35owned
 symbols bind to the actual executable's36static images, and the external ROCm
