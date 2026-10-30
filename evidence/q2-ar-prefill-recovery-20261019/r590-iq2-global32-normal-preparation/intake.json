@@ -1,0 +1,19 @@
+{
+  "schema": "synapse-lie.iq2-global32-normal-preparation.v1",
+  "GPU_used": false,
+  "accepted_model_receipt": "docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json",
+  "model_PP_delta_percent": 0.07835653219063765,
+  "both_ABBA_orders_positive": true,
+  "negative8K_and_adverse_profiles_retained": true,
+  "change": "Automatic normal eligibility and enqueue binding only;exact same global32numerical body,existing shared C17phase/shape/context selector and native fallbacks.",
+  "normal_scope_physical_tokens": [
+    2048,
+    8192
+  ],
+  "chunk": 2048,
+  "MTP_optimization_paused": true,
+  "selected_normal_changed": false,
+  "actual_normal_GPU_gate_pending": true,
+  "future_grant": false,
+  "previous_goal_turn_classification": "no progress: status-only review; current source verified and next safe implementation resumed"
+}

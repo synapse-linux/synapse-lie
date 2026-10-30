@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 1,
+  "exception": "NameError: repr_PLACEHOLDER after archive verification and receipt generation",
+  "scope": "Presentation generator only;resume remaining report/raw-source retention without repeating tests,build or archive work."
+}

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [automatic IQ2 global32 preparation](docs/development/validation/qwen-iq2-global32-normal-preparation-2026-10-30.json)
+now passes 38 focused host/sanitizer/source checks and shared bench/server build
+qualification. The normal gfx1151 entry needs no diagnostic override; original
+arithmetic, C17 scope and native fallbacks remain. Actual automatic-caller/image
+qualification is pending, so R584 stays selected and MTP optimization paused.
+
 The [original-IQ2 global32 model comparison](docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json)
 retains a small complete8Kprefill benefit(+0.078357%,both ABBAorder pairs
 positive),with the8Kcell loss and adverse diagnostic profile kept visible.

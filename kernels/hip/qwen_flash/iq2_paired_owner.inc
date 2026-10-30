@@ -3,12 +3,15 @@
 // Shared original paired-projection arithmetic; includer binds only feature/CTA width.
 #if defined(LIE_IQ2_FEATURE_ADDRESS_QUALIFICATION)
 #if (!defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) && \
-    (!defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) || !LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC)
-#error "IQ2 address ownership is an isolated numerical qualifier only"
+    (!defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) || !LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) && \
+    (!defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED) || !LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED)
+#error "IQ2 address ownership requires numerical qualification or qualified model delivery"
 #endif
-#if defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) && \
-    LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC && LIE_IQ2_WEIGHT_ADDRESS_MODE != 1
-#error "Only qualified global32 may enter the private model comparison"
+#if ((defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) && \
+      LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) || \
+     (defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED) && LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED)) && \
+    LIE_IQ2_WEIGHT_ADDRESS_MODE != 1
+#error "Only qualified global32 may enter model delivery"
 #endif
 #if LIE_IQ2_WEIGHT_ADDRESS_MODE != 1 && LIE_IQ2_WEIGHT_ADDRESS_MODE != 2
 #error "Invalid private IQ2 weight address mode"

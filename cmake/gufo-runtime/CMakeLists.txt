@@ -434,7 +434,8 @@ if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
       TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
       "LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC=1")
   endif()
-  # R392/R394 qualify early BN128; R397 extends ordinary PP2048 through 256K.
+  # Normal BN128 retains the C17 early 2K..8K envelope. R589 qualifies global32
+  # inside that same envelope; private context studies do not extend its default.
   # Private alternate producers suppress the automatic instance; C17 owns context.
   set(feature_default_enabled OFF)
   if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" AND
@@ -444,20 +445,23 @@ if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
     set(feature_default_enabled ON)
   endif()
   if(feature_default_enabled OR LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
+    lie_qwen_iq2_weight_global32_default(global32_default_enabled
+      "${LIE_QWEN_Q2_OPTIMIZED}" "${LIE_HIP_ARCHITECTURE}")
     set(feature_tile_rows 128)
     if(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC)
       set(feature_tile_rows "${LIE_QWEN_IQ2_FEATURE_WIDE_TILE_ROWS}")
     endif()
     target_sources(gufo_qwen38_flash_next PRIVATE
       "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_feature_wide.hip")
-    if(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC)
+    if(global32_default_enabled OR LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC)
       target_sources(gufo_qwen38_flash_next PRIVATE
         "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_weight_global32.hip")
       set_property(SOURCE
         "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_feature_wide.hip"
         "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_weight_global32.hip"
         TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-        "LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC=1")
+        "LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED=$<BOOL:${global32_default_enabled}>"
+        "LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC=$<BOOL:${LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC}>")
       set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_weight_global32.hip"
         TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
         "LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC=1"

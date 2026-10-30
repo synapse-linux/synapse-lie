@@ -113,5 +113,16 @@
     "accepted_for_normal_prefill_delivery": true,
     "automatic_normal_delivery_accepted": false,
     "model_selected": false
+  },
+  "normal_preparation": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal-preparation-2026-10-30.json",
+    "sha256": "ae78cc162650f18434e8e3e66a2c28e6359f41d26ec659bdef6a21d2531682a6",
+    "GPU_used": false,
+    "normal_source_prepared": true,
+    "actual_automatic_caller_gate_pending": true,
+    "selected_normal_changed": false,
+    "qualified_numerical_source_and_function_preserved": true,
+    "normal_environment_override": false,
+    "model_selected": false
   }
 }

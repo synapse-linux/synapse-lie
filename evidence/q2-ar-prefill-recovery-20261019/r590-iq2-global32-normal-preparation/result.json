@@ -1,0 +1,116 @@
+{
+  "schema": "synapse-lie.iq2-global32-normal-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "original_model_inference": false,
+  "quality_assessed": false,
+  "automatic_normal_source_and_products_prepared": true,
+  "automatic_normal_GPU_acceptance": false,
+  "selected_normal_changed": false,
+  "selected_normal_R584_retained": true,
+  "accepted_model_receipt": "docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json",
+  "accepted_model_PP_delta_percent": 0.07835653219063765,
+  "opposed8K_cell_and_profile_evidence_retained": true,
+  "shared_C17_phase_shape_storage_scope_unchanged": true,
+  "physical_frontier": [
+    2048,
+    8192
+  ],
+  "chunk_tokens": 2048,
+  "exact_numerical_source_suffix_preserved": true,
+  "qualified_global32_function_full_metadata_tables_exact": true,
+  "all_native_function_full_metadata_tables_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "complete_image_identities_new_not_assumed_equal": true,
+  "future_capture_images": {
+    "normal": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r590-iq2-global32-normal-preparation/normal-images/co00.hsaco",
+      "sha256": "ae0167919cebdf54ee30531eaa4b15e8f2ae3eb88632d9eec2014b97b223ad4a"
+    },
+    "global32": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r590-iq2-global32-normal-preparation/global32-images/co00.hsaco",
+      "sha256": "8ebb4dbbb826ebe309f48492d67eaa247ae3976ae7263cf5859173aa5460e4f3"
+    }
+  },
+  "canonical_full_provider_configurations": 6,
+  "unsupported_gfx1100_refusal_retained": true,
+  "supported_gfx1150_normal_global32_disabled": true,
+  "private_comparisons_keep_separate_route": true,
+  "normal_entry_ignores_private_environment": true,
+  "normal_fallback_host_entry_exact": true,
+  "diagnostic_host_entry_exact": true,
+  "unique_CTests_passed": 38,
+  "normal_ASan_UBSan_LSan": true,
+  "actual_enqueue_arguments": 12,
+  "valid_entry_cases_per_process": 9,
+  "invalid_no_enqueue_cases_per_process": 22,
+  "scope_cases_per_process": 516,
+  "synthetic_sticky_failure_no_native_retry": true,
+  "actual_device_error_recovery_qualified": false,
+  "initial_build_exit_code": 1,
+  "initial_build_issue": "Configuration fixture requested unsupported gfx1100;existing target guard refused before numerical compilation. Resumed only unexecuted work using supported gfx1150. No production change for this correction.",
+  "final_build_exit_code": 0,
+  "local_GPU_visibility_masked": true,
+  "max_build_jobs": 2,
+  "local_CPU_limit_C": 98,
+  "CPU_peak_C": 95.0,
+  "source_sha256": {
+    "CMakeLists.txt": "91391356e1424cd1911cab6a6dccea3f5c00a2fd00a32b2282d1295489159912",
+    "cmake/qwen-iq2-weight-delivery.cmake": "fcd3c75bb2b3993a1334daa331f7825066626bda5b51bcb7a9d02f0d5f786cec",
+    "cmake/provider/Source.cmake": "1c8adbb1639bd41a10e6648eaa8291d26b35fd1df1ae79eb032388233e9f2874",
+    "cmake/provider/Build.cmake": "ba62cb3c494674d0f07cdf9427fe36e1b2c82fd5353b42453e25897d95bbf5fc",
+    "cmake/gufo-runtime/CMakeLists.txt": "7ee08e5097e0b16144b801d5b5e66ec39671763404dd6e486ea8dd4a97515e48",
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "b70ff8c1ab88deeb04d90227a83bbf4fad97f74be8f905e43f37f5c3dd1e3f71",
+    "kernels/hip/qwen_flash/iq2_feature_wide_entry.inc": "9df7203ae84b508213d87a642e987c45d482c16c09fa7f49897fe9b852b8962f",
+    "kernels/hip/qwen_flash/iq2_weight_global32.hip": "4a3630c166146485332b5ab424be142bda5ccf5fcf3f1e9b74a48f84e1ee66fe",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "1bb74cb14eb685311b6d4679ef770e47f4547e8d64a3968d43d83d91762954d6",
+    "include/lie/qwen_iq2_commit.h": "ce1ac5f8825c50a75f3b7271f7141e6ad03e6cb5d1c587edb04999897ade6a67",
+    "src/models/qwen_iq2_commit.c": "a34a10014a3022bbe21ca1c48b8b6481ba000f7491bf4608f52c4f752a23eb64",
+    "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json": "9a39d4d22dd623d24fda9e8331ca991f701e3232042a30fff14a1379639f7a54",
+    "tests/test_iq2_global32_model_entry.cpp": "b4b59c8e6689bed5d7c06bb5046f16b0efabc7b313372f13e9867419d6869327",
+    "tests/qwen_iq2_weight_global32_recipe.cmake": "a2f0d76da4ab7e95b52a554855b448ace26670f5a0772b4c58113fb2168807b2",
+    "tools/qualification/iq2_global32_model/CMakeLists.txt": "78e8498ba84828f5e26884e9682e4152e211f3218500401b9d365b165055cc66",
+    "tests/qwen_iq2_global32_delivery_policy.cmake": "d95e42d4f92d617a04a574e29f37774a263b1af08fe811a4a3906bbfdfae38f5"
+  },
+  "build_receipt": "evidence/q2-ar-prefill-recovery-20261019/r590-iq2-global32-normal-preparation/build-receipt.json",
+  "build_receipt_sha256": "ae906a3ebcf3d35019266397ce000a762e8c315b332a7192b58baf14d4ca7de7",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-iq2-global32-normal-r590/synapse-lie-bench",
+      "sha256": "9f3fd1739bc62d2b663d154307348eb83ca03285f55450d2b8aed6ad079e7de8"
+    },
+    "server": {
+      "path": "build/q2-iq2-global32-normal-r590/synapse-lie-server",
+      "sha256": "35d6ffda19a92f3db8bca58537a247056e26f37222feef951c76f3819e58c0d0"
+    },
+    "captured": {
+      "path": "build/q2-iq2-global32-normal-r590/synapse-lie-bench-captured",
+      "sha256": "8e3785364a271ae53c2435d6d1eaf363b15aa29c4137d9b9b3a68e035bb4a1b1"
+    }
+  },
+  "archives": {
+    "model": {
+      "path": "build/q2-iq2-global32-normal-r590/libgufo_qwen38_flash_next.a",
+      "sha256": "235f22c7f797aededa60d900d6ee909c9564bedcb0226c1ec037f17ee19b6757"
+    },
+    "core": {
+      "path": "build/q2-ssm-q8-buffer-model-r579/libgufo_core.a",
+      "sha256": "6532bba6c1cabe3e8236406de5df7768d9a6f22dc1c471b0b6f0c7536c36b6ff",
+      "changed_members": [
+        "qwen_f16_projection.c.o"
+      ]
+    },
+    "matrix": {
+      "path": "build/q2-ssm-q8-buffer-model-r579/liblie_qwen_matrix.a",
+      "sha256": "3f57304aba05fa50d52bae10c136e4fbd0bc29e3b8db3cec08271c3f1fc3b32c",
+      "changed_members": [
+        "qwen_f16_projection.c.o"
+      ]
+    }
+  },
+  "shared_fatbin_sha256": "c5b40743f9ef2fce1efffe649ff9ac886fc4c3c049559830927af179451471bd",
+  "model_actual_normal_caller_and_image_gate_pending": true,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

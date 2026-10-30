@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Automatic global32 preparation R590](IQ2-GLOBAL32-NORMAL-PREPARATION-R590.md)
+passes 38 focused host/sanitizer/source checks, six full provider configurations
+and exact numerical/metadata/table checks. Three shared products are prepared;
+actual automatic caller/image qualification remains pending. No new GPU speed
+claim; R584 stays selected and MTP optimization paused.
+
 [Global32 actual-model R589](IQ2-GLOBAL32-MODEL8K-R589.md)passes8commands/review,
 148hashes/exact CPUreplay/two external scans. Whole8KPP+0.078357%,both order
 pairs positive;8Kcell-0.041774%and adverse diagnostic profiles remain. All

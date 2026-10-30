@@ -27,12 +27,12 @@ bool lie_qwen_iq2_paired_wave_select(const lie_qwen_iq2_commit_request *);
 bool lie_hip_qwen_iq2_paired_wave64(const lie_qwen_routed_request *,
                                   const lie_qwen_routed_bindings *, void *stream);
 /* Wider-feature producer with separately qualified token widths. The normal
- * gfx1151 instance uses BN128 for measured ordinary prefill through 256K;
+ * gfx1151 instance uses BN128 for measured ordinary prefill through 8K;
  * alternate widths and other contexts retain independent qualification. */
 bool lie_qwen_iq2_feature_wide_select(const lie_qwen_iq2_commit_request *,
                                      uint32_t qualified_tile_rows);
-/* Private original-byte address comparison, reached only through the existing
- * shared feature-wide phase/context selector. Not a normal/default admission. */
+/* Qualified original-byte address entry, reached only through the existing
+ * shared feature-wide phase/context selector. No direct phase admission. */
 bool lie_hip_qwen_iq2_weight_global32(const lie_qwen_routed_request *,
                                     const lie_qwen_routed_bindings *, void *stream);
 /* Borrowed synchronous host-call metadata, never GPU arguments or retained

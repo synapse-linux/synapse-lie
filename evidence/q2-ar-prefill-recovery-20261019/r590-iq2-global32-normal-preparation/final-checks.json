@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "unique_CTests_passed": 38,
+  "canonical_provider_configs": 6,
+  "numerical_body_metadata_tables_preserved": true,
+  "shared_three_product_fatbin": "c5b40743f9ef2fce1efffe649ff9ac886fc4c3c049559830927af179451471bd",
+  "archive_stream_verified_files": 8,
+  "initial_failures_preserved": true,
+  "selected_normal_R584_retained": true,
+  "actual_normal_GPU_gate_pending": true,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

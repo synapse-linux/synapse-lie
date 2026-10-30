@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R589 actual-model global32:8commands/review0,148hashes/exactCPUreplay/externalclosure;small PPpositive accepted for automatic normal delivery,R584selected until its gate.",
+  "latest_completed_block": "R590 automatic IQ2 global32 source/host/ISA/shared-product preparation complete;actual normal caller/image gate pending",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-iq2-global32-model8k-20261030-r589",
@@ -19,7 +19,7 @@
     "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare accepted global32automatic normal source/CPU/ISA/product delivery,then actual automatic-caller/image gate. No unchanged component/model retry.",
+  "next": "Freeze and qualify actual normal R590 products against saved R584 using canonical PP2048/TG128 ordinary C1 AR walks and separate late-fallback trace;private overrides OFF in both arms.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain the small positive and every8K/profile counterexample;preserve exact arithmetic,normal supported scope/native fallbacks and shared C17owner. R584until automatic delivery passes;MTPpaused.",
+  "next_action": "Verify automatic global32 early selection,native tails/late/AR and loaded R590 images;retain all signed samples and R589 counterevidence. No new numerical algorithm or MTP optimization.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Prepare exact qualified global32shared-model diagnostic integration on normalR584;buffer32private OFF,no new model scope yet.",
+  "current_work": "Actual automatic normal IQ2 global32 caller/image qualification is next;R584 remains selected until it passes.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3784,8 +3784,9 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R588shared source/build integration committed;R589actual-model8KABBA/16Kfallback qualification and small-positive delivery decision",
-    "receipt": "docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json"
+    "closed": "R590 automatic source and product preparation",
+    "GPU_used": false,
+    "goal_complete": false
   },
   "r225": {
     "CPU_passed": true,
@@ -6358,7 +6359,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
-  "last_completed_block": "R589 original-IQ2 actual-model gate complete;automatic normal delivery pending",
+  "last_completed_block": "R590 source/host/product preparation complete",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -18092,5 +18093,13 @@
     "mode": "AR",
     "MTP": false,
     "cache": "RAM0/liveOFF/SSD0"
+  },
+  "r590": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal-preparation-2026-10-30.json",
+    "sha256": "ae78cc162650f18434e8e3e66a2c28e6359f41d26ec659bdef6a21d2531682a6",
+    "GPU_used": false,
+    "normal_source_prepared": true,
+    "actual_automatic_caller_gate_pending": true,
+    "selected_normal_changed": false
   }
 }

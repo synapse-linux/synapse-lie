@@ -1,3 +1,12 @@
+## 2026-10-30 — R590 local automatic IQ2 preparation only
+
+Local source/host/ISA/product preparation completed with GPU visibility masked,
+38 focused CTests and six complete provider configurations. No remote stage,
+GPU/model command, FD, lease, waiter or reservation was created. Last actual
+remote predecessor remains R589 strong278f1fd8/release08eedbfd; its complete
+receipts remain below. Actual normal delivery requires a new bounded scope and
+fresh live checks; no future grant. Normal R584 stays selected, MTP paused.
+
 ## 2026-10-30 — R589 FINE, original-IQ2 actual-model scope released
 
 Plan8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1;all8commands/frozen review/driver0.148hashes,exact localCPUreplay

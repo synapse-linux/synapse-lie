@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "reason": "The configuration fixture requested gfx1100, outside the existing supported gfx1150/gfx1151 build matrix. The production target guard refused it before compilation. Keep that refusal; resume only unexecuted work using supported gfx1150 as the non-Halo-normal target.",
+  "source_sha256": "4ecb39d4efa707aa6603542f398f75b8fd932e9a9e8334b3be5ebcb913a8704a",
+  "production_source_changed_for_this_correction": false
+}

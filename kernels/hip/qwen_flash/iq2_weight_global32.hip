@@ -2,9 +2,10 @@
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Exact R582/R587 global32 numerical body; original f783fedb provenance is
 // retained in iq2_feature_wide.hip and third_party/gufo-NOTICE.
-#if !defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) || \
-    !LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC
-#error "IQ2 global32 has no normal model admission"
+#if (!defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) || \
+     !LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) && \
+    (!defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED) || !LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED)
+#error "IQ2 global32 requires qualified normal delivery or private comparison"
 #endif
 #if LIE_IQ2_FEATURE_WIDE_TILE_ROWS != 128
 #error "Only the qualified BN128 original-IQ2 address reader is supported"

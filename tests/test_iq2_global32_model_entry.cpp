@@ -56,6 +56,8 @@ extern "C" bool lie_hip_qwen_iq2_weight_global32(const lie_qwen_routed_request *
 int main() {
 #if defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) && LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC
   const bool enabled=lie_qwen_iq2_commit_enabled(false,std::getenv("LIE_DIAG_IQ2_WEIGHT_GLOBAL32"));
+#elif defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED) && LIE_QWEN_IQ2_WEIGHT_GLOBAL32_ENABLED
+  const bool enabled=true;
 #else
   const bool enabled=false;
 #endif

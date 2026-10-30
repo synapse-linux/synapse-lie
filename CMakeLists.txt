@@ -2006,6 +2006,11 @@ if(BUILD_TESTING)
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_weight_global32_recipe.cmake)
   set_tests_properties(qwen-iq2-global32-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-iq2-global32-delivery-policy COMMAND ${CMAKE_COMMAND}
+    -DLIE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_global32_delivery_policy.cmake)
+  set_tests_properties(qwen-iq2-global32-delivery-policy PROPERTIES TIMEOUT 60
+    LABELS "host;source-contract;not-inference")
   set_tests_properties(qwen-iq2-commit-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference")
   add_test(NAME qwen-hc-register-even-source-contract COMMAND ${CMAKE_COMMAND}

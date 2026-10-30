@@ -1,3 +1,24 @@
+## 2026-10-30 — R590 automatic IQ2 global32 source and products prepared
+
+Normal optimized gfx1151 selection now reaches the exact qualified global32
+entry without a private environment override. The shared C17 ordinary-prefill,
+format/shape/2K–8K scope and native tail/late/AR/MTP fallbacks are unchanged.
+All 38 normal/sanitizer/source CTests pass; six complete provider configurations
+verify normal/private/format-only/target boundaries. All qualified numerical
+functions, full metadata and codebook/sign tables match; 35 other complete
+images and the C17 owner/executor archives are exact. Bench/server/captured
+products share 37 images and one fatbin, with explicit new image identities.
+
+The initial unsupported gfx1100 fixture refusal and a report-generator NameError
+are retained. Only unexecuted configuration/build work and presentation resumed;
+no numerical/GPU rerun was used to repair the report. Eight retained product
+streams verify. Local CPU peak 95 C under 98 C; GPU visibility masked.
+
+This closes preparation, not actual automatic GPU selection or a new throughput
+claim. R584 remains selected until that gate passes. R589's small benefit,
+negative 8K cell and adverse profiles remain; MTP paused, broader goal open.
+[Receipt](development/validation/qwen-iq2-global32-normal-preparation-2026-10-30.json).
+
 ## 2026-10-30 — R589 IQ2 actual-model small benefit retained
 
 All8original-model commands/review0,148hashes,exact unchanged CPUreplay and two

@@ -2001,6 +2001,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 caller/images/native guards. No arbitrary gain floor,fitted
                 context cutoff,unchanged component/model retry or MTPresumption.
                 NormalR584stays selected until that delivery gate passes.
+                - [x] R590 automatic source/host/ISA/product preparation:
+                  normal gfx1151 entry ignores private overrides; same C17
+                  scope/numerical body, 38 focused normal/sanitizer/source
+                  checks, six full provider configurations, qualified full
+                  functions/metadata/tables and 35 other exact images.
+                  Bench/server/captured share 37 images; eight retained product
+                  streams verify. Unsupported-target fixture refusal and report
+                  NameError retained; no GPU/model request or new speed claim.
+                  [Preparation](validation/qwen-iq2-global32-normal-preparation-2026-10-30.json).
+                - [ ] Qualify actual automatic normal callers, new whole loaded
+                  images, native tails/late/AR guards and canonical PP/TG.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads
