@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "retained_exact_artifacts": 35,
+  "links_checked": 21,
+  "source_identity_verified": true,
+  "numerical_GPU_test": false,
+  "performance_test": false,
+  "R623_existing_handle_preserved": true
+}

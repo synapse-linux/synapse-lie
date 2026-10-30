@@ -6,8 +6,17 @@ separates completed GPU tests from analysis and untested drafts. R621 completes
 component qualification; R622 completes the original-model 2K–8K comparison.
 At the 2026-10-30 17:24 UTC checkpoint, R623 has completed both 256K profiles,
 both warmups and control-a; candidate-a is running. Its final long-context
-result is pending. R624 is CPU analysis; the new private R625 HC-down draft has
-not been built or tested. No default or precision change follows from a draft.
+result is pending. R624 is CPU analysis; R625 now passes seven CPU/sanitizer
+tests and full native-control preservation, with GPU qualification still open.
+No default or precision change follows from static evidence.
+
+The [R625 private HC-down operand variant](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-PREPARATION-R625.md)
+completes CPU/static preparation: all39.3million packet coordinates, raw half
+bits, actual four-pointer entry/refusals and seven normal/sanitizer/composition
+tests pass. Native control bytes/metadata remain exact. Raw buffer128 delivery
+reduces static packets598to577 and usedVGPR138to126, but reservedVGPR stays248
+and SGPR rises17to25. No GPU speedup or numerical qualification is claimed.
+R623 remains the sole live GPU scope; R584 selected, MTP paused.
 
 The [R624 CPU fixed-path intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-INTAKE-R624.md)
 reuses closed R622traces to price the next work:HC and dense projections together

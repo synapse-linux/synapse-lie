@@ -1,3 +1,32 @@
+## 2026-10-30 — R625 HC-down buffer operand: CPU/static complete
+
+The private original-F16 HC-down variant changes only operand address delivery:
+raw buffer128 resources and32-bit byte offsets over the sole canonical BK256
+body. Shape/geometry, ordered arithmetic, both outputs and all barriers remain
+exact. The existing C17 span/eligibility owner is reused; no model default,
+new precision, quantization or GPU admission.
+
+Seven normal/sanitizer/composition tests pass:39,321,600 original packet
+coordinates, all65536raw-half patterns,8212C17binding refusals and164actual
+entry refusals per mode,20source-composition negatives. Three wrong-target
+controls refuse before compiler/device discovery. R623 frozen sources/inputs
+remain unchanged. GPU-masked local CPU peak88.5C under98C.
+
+Current R622native control function bytes/full metadata and descriptor resource
+fields remain exact; each relative code entry resolves independently. The
+first checker wrongly required module-relative entry displacement bytes to
+match and exited1;source/log retained, bounded relocation correction passes
+without any rebuild. Static usedVGPR138to126, reserved248unchanged,SGPR17to25,
+LDS50688unchanged,scratch0,598to577packets,80to32carry packets. Arithmetic,
+WMMA/barriers/LDS/output-store counts remain exact. This is not an occupancy,
+bandwidth, numerical GPU or performance result.
+
+Full GPU arrays/FP64/changed-input graphs/module and complete operator timing
+remain next, after the sole active R623 comparison closes and releases.
+R584selected,MTPpaused;overall2300PP/37AR goal remains open.
+
+[Implementation, actual checks, resources and open GPU gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-PREPARATION-R625.md).
+
 ## 2026-10-30 — Latest test visibility and live R623 checkpoint
 
 Re-read the closed R622 collection/replay receipts: they record148 verified

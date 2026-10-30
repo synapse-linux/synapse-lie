@@ -18,9 +18,10 @@
   are pending. This checkpoint is progress evidence, not a performance result.
 - **R624 is closed-trace CPU analysis:** it reuses R622 measurements and adds
   no GPU performance test.
-- **R625 is an unbuilt private HC-down source draft:** no CPU build, numerical
-  GPU qualification or throughput measurement has run for it. It is not an
-  accepted optimization and has not changed the selected model path.
+- **R625 CPU/static preparation now completes:** seven CPU/ASan/UBSan and
+  composition tests pass, plus full-function native preservation. No GPU
+  numerical qualification or throughput measurement has run for it; the normal
+  model path is unchanged. [Actual R625 gates](HC-DOWN-BUFFER-PREPARATION-R625.md).
 
 [R623 read-only checkpoint and actual command exits](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T172412517225Z.json)
 is bound to the existing run and supervisor. No benchmark was restarted or
@@ -60,7 +61,7 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R622 same layout,original-model2K–8K | 20CPU/sanitizer caller tests;two profiles/two warmups/four ABBA walks/review/148hashes/exact replay/two scans pass;144actual target calls | PP1605.361 to1612.198tok/s(+0.425908%),8/8observed PP pairs improve;AR-0.065419% has opposite order signs,unchanged GPU dispatch | Small prefill positive retained for full256K curve;R584selected,MTPpaused;instrumented profile counterevidence retained |
 | R623 same binary,full2K–256K follow-up | Both256K profiles,both full warmups and control-a exit0;candidate-a at22,528tokens in the17:24UTC checkpoint;206method refusals/21fresh-state controls pass | Pending:completion of four measured ABBA walks,final review/closure/replay | Live existing driver48992;no restart on observation timeout;R584selected,MTPpaused |
 | R624 fixed-path CPU intake | No new GPU run;both closed R622traces rehashed and fully classified;complete HC function/metadata/callsite audit passes after retained checker correction | Existing profiled HC304.626ms+dense304.339ms per2048chunk;no new speed measurement | Raw-buffer HC operand-address axis proposed only;R623 remains sole live GPU scope |
-| R625 private HC-down operand-buffer draft | No CPU build or GPU test yet;private source draft only | No numerical or performance claim | Unqualified;no model/default change or second GPU workload |
+| R625 HC-down operand-buffer preparation | Seven CPU/sanitizer/composition tests and full native-control/resource audit pass;no GPU run | Static packets598to577,usedVGPR138to126;reserved248 unchanged,SGPR17to25;no speed claim | CPU/static complete;numerical GPU and model gates open;R584selected |
 
 [R624 actual cost/resource intake](FIXED-PATH-INTAKE-R624.md) identifies existing
 specialization rather than adding unused kernels. Its reused timings and source
