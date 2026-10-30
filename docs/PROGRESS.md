@@ -1,3 +1,16 @@
+## 2026-10-30 — R636 first measured256Kwalk passes;publication checks ready
+
+Same live driver24343/supervisor179058,start79780153. Both profiles,both full
+warmups and control-a/frozen gates exit0:5/8commands. Candidate-a active;three
+measured walks,whole review/replay/hash/strong closure/release remain. No final
+PP/TG or promotion. The offline publication metric checker validates768historical
+samples/128cells and rejects13altered-data cases,CPUexit0;it is not a new GPU
+measurement. Publisher requires closed/replayed scope plus an explicit decision.
+Latest-test index now identifies R635 as latest completed private model test
+and R628 as latest normal-build delivery,removing stale mixed-status headings.
+NormalR627selected,MTPpaused,overall optimization goal remains open.
+[Current scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md).
+
 ## 2026-10-30 — R636 both full256Kwarmups pass,measured ABBA starts
 
 Observed4/8modelcommands exit0:two full256Kdiagnostic profiles plus both

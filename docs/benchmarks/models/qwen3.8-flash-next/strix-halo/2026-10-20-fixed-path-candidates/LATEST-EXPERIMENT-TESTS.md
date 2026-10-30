@@ -2,9 +2,10 @@
 # Latest Qwen kernel experiments: actual tests and open gates
 
 [R636 full256K qualification](Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)
-is admitted and running on the same binary. Both256Kdiagnostic profiles/gates
-exit0;full warmups/four ABBA walks and final qualification remain. No new
-full-curve speed/default claim. R635below is the latest completed comparison.
+is admitted and running on the same binary. Both256Kprofiles, both full warmups
+and measured control-a exit0 (5/8 commands); candidate-a is active. Three measured
+walks and final review/replay/closure remain. No final full-curve speed/default
+claim. R635 below is the latest completed comparison.
 
 The latest completed GPU/model test is [R635](Q2-CODE-GLOBAL32-MODEL8K-R635.md):
 eight commands/review0,147hashes,exact CPUreplay,two clean external scans.
@@ -26,11 +27,11 @@ now supplies private model PP/TG;R628 below remains the latest normal-build deli
 [R630 private transport preparation](Q2-CODE-ADDRESS-PREPARATION-R630.md)
 maps to that actual R631 GPU follow-up. Its CPU/static checkpoint is historical.
 
-The latest analysis is [R629](SELECTED-PREFILL-KERNEL-COSTS-R629.md). It reuses
+The selected-stage cost analysis is [R629](SELECTED-PREFILL-KERNEL-COSTS-R629.md). It reuses
 the closed R628 traces, changes no kernel and is **not a new GPU benchmark**.
 R628 below is the latest actual normal-build test; R623 is the full 256K test.
 
-## Latest actual GPU/model result: R628
+## Latest completed normal-build delivery: R628
 
 [Normal automatic SSM delivery](SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md) is
 complete and selects R627. Actual2K–8K C1AR PP2048/TG128,cacheoff:
@@ -40,7 +41,7 @@ all26frontiers/24full outputs and actual normal selection/full modules pass.
 Ordinary ARdispatch is unchanged. R623remains the separate accepted full256K
 same-body comparison;no new normal256Kcurve or task-quality/MTPclaim.
 
-## Latest implementation/build checkpoint: R627
+## Selected normal implementation/build: R627
 
 [Canonical normal SSM delivery](SSM-LDS-LAYOUT-NORMAL-PREPARATION-R627.md)
 now passes80CPU/sanitizer tests, production owner-binding checks and shared
@@ -51,7 +52,9 @@ The R627preparation itself is not a GPU/model timing result.
 
 ## Latest completed tests, 2026-10-30
 
-The latest GPU/model experiment is **R628**, normal delivery through8K.
+The latest completed GPU/model experiment is **R635**, private global32 through8K.
+R636 full256K qualification is active. **R628** remains the latest normal-build
+delivery test through8K.
 R626is the complete-operator test of R625's HC-down candidate. The latest full
 2K–256K comparison remains **R623**. Preparation and analysis IDs are linked to their actual
 GPU follow-ups below; they are not additional model benchmarks.

@@ -45,7 +45,8 @@ remote build/install/tuning,foreign cleanup or future grant.
 - [x] First native256Kprofile and its frozen gate exit0.
 - [x] Candidate256Kprofile and its frozen gate exit0;full review/replay remains.
 - [x] Both full128-frontier256Kwarmups and their frozen case gates exit0.
-- [ ] All four full measured ABBA walks.
+- [x] First measured full128-frontier control-a walk and frozen gate exit0.
+- [ ] Remaining candidate-a/candidate-b/control-b walks and complete ABBA comparison.
 - [ ] Frozen independent review,all artifact hashes and exact CPUreplay.
 - [ ] Complete signed profile ledger and all128PP/ARcells/order strata.
 - [ ] Strong owned closure,release and two external scans.
@@ -98,3 +99,19 @@ The first read-only observer passes an extra argument to the frozen helper and
 exits1,with no GPUrequest or remote file mutation. Its source/exit/error remain;
 the corrected two-argument observer exits0. The active numerical runner and
 its frozen source bytes are unchanged.
+
+## Measured-walk and publication checkpoint
+
+Read-only observation at2026-10-30T22:35:52UTC verifies the same supervisor live,
+control-a complete through262144tokens and candidate-a through20480tokens.
+The local case transcript records5/8commands exit0. No final throughput or
+release is inferred from this observation. The whole comparison remains active.
+
+The separate publication metric checker recomputes768saved historical samples,
+128cells,all warmup/walk aggregates and both order strata;13altered-data cases
+are refused. CPUexit0,peak46.5C,1.133s. This is historical fixture data,not new
+R636performance. The new publisher requires a closed successful scope,exact
+CPUreplay,early-profile hashes matched to the final strong inventory and an
+explicit evidence decision before writing a result report. It neither changes
+the selected build nor modifies the frozen GPU workload. Final execution and
+independent raw-output publication verification remain pending.

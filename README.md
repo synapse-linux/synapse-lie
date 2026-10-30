@@ -2,9 +2,10 @@
 # Synapse LIE
 
 [R636 full256K qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)
-is admitted and running on the same binary. Both256Kdiagnostic profiles/gates
-exit0;full warmups/four ABBA walks and final qualification remain. No new
-full-curve speed/default claim. R635below is the latest completed comparison.
+is admitted and running on the same binary. Both256Kprofiles, both full warmups
+and measured control-a exit0 (5/8 commands); candidate-a is active. Three measured
+walks and final review/replay/closure remain. No final full-curve speed/default
+claim. R635 below is the latest completed comparison.
 
 ## 2026-10-30 — R635 original-Q2 global32 model test complete
 

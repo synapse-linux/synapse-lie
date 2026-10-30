@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress",
+  "previous_goal_turn_classification": "verified_wait",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -19357,7 +19357,7 @@
     "label": "lie-q2-code-global32-model256k-20261030-r636",
     "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
     "receipt": "docs/development/validation/qwen-q2-code-global32-model256k-r636-preparation-2026-10-30.json",
-    "receipt_sha256": "98ae056a67db80c26b8b0c52dd1c79b94c44febc06ab2ac271cd0958993a70d3",
+    "receipt_sha256": "3628bb02933420a34187acd0b6cf4cbba05f279a5f23034e3cebcbea069d421e",
     "GPU_scope_complete": false,
     "performance_comparison_complete": false,
     "completed_cases": [
@@ -19372,6 +19372,24 @@
         "case": "profile-candidate-262144",
         "event": "case_complete",
         "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
       }
     ],
     "admission": {
@@ -19426,6 +19444,12 @@
         "case": "candidate-warmup",
         "event": "case_complete",
         "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
       }
     ],
     "closed_diagnostic_comparison": {
@@ -19436,6 +19460,67 @@
       "unprofiled_speed_claim": false,
       "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/profile-comparison-summary.json"
     },
-    "both_full256K_warmups_passed": true
+    "both_full256K_warmups_passed": true,
+    "last_measured_observation": {
+      "observed_at": "2026-10-30T22:35:52.968126+00:00",
+      "supervisor_live": true,
+      "pid": 179058,
+      "start_ticks": 79780153,
+      "read_only": true,
+      "GPU_requests_started": 0,
+      "cases": [
+        {
+          "index": 0,
+          "case": "profile-control-262144",
+          "written_frontiers": 1,
+          "last_context": 262144,
+          "case_exit_receipt_present": true
+        },
+        {
+          "index": 1,
+          "case": "profile-candidate-262144",
+          "written_frontiers": 1,
+          "last_context": 262144,
+          "case_exit_receipt_present": true
+        },
+        {
+          "index": 2,
+          "case": "control-warmup",
+          "written_frontiers": 128,
+          "last_context": 262144,
+          "case_exit_receipt_present": true
+        },
+        {
+          "index": 3,
+          "case": "candidate-warmup",
+          "written_frontiers": 128,
+          "last_context": 262144,
+          "case_exit_receipt_present": true
+        },
+        {
+          "index": 4,
+          "case": "control-a",
+          "written_frontiers": 128,
+          "last_context": 262144,
+          "case_exit_receipt_present": true
+        },
+        {
+          "index": 5,
+          "case": "candidate-a",
+          "written_frontiers": 10,
+          "last_context": 20480,
+          "case_exit_receipt_present": false
+        }
+      ]
+    },
+    "publication_CPU_controls": {
+      "passed": true,
+      "historical_samples": 768,
+      "context_cells": 128,
+      "corruption_controls_refused": 13,
+      "new_GPU_result": false,
+      "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/publication-CPU-controls.json",
+      "receipt_sha256": "dc958194f78eddf6471f74441e25d7eb6295a6c21f167fb5deb48f99892cd428"
+    }
   }
 }

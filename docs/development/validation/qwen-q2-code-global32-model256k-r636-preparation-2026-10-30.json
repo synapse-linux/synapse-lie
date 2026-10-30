@@ -73,6 +73,24 @@
       "case": "profile-candidate-262144",
       "event": "case_complete",
       "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "event": "case_complete",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "event": "case_complete",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "event": "case_complete",
+      "index": 4
     }
   ],
   "local_driver": {
@@ -86,5 +104,18 @@
   "selected_build": "build/q2-ssm-lds-layout-normal-r627",
   "MTP_paused": true,
   "future_grant": false,
-  "observation_scope": "Both actual256Kprofile/gates exit0;warmup/ABBA/final review/replay/closure still pending"
+  "observation_scope": "Checkpoint only: profiles, both warmups and control-a complete; candidate-a active. Full ABBA, replay and closure remain.",
+  "measured_progress_observation": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/measured-progress-observation.json",
+    "sha256": "a2a6dcb114e04d07179993556d165a51d524aba17736d2a27c87ef20d3b783f5"
+  },
+  "publication_CPU_controls": {
+    "passed": true,
+    "historical_samples": 768,
+    "context_cells": 128,
+    "corruption_controls_refused": 13,
+    "new_GPU_result": false,
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/publication-CPU-controls.json",
+    "receipt_sha256": "dc958194f78eddf6471f74441e25d7eb6295a6c21f167fb5deb48f99892cd428"
+  }
 }
