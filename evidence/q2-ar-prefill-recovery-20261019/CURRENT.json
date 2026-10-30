@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R606selected-build sustained128-step AR/prefill attribution and actual resource reservation audit closed",
+  "latest_completed_block": "R607private SSM current-buffer128x128 CPU/static preparation;GPUgate remains open",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-selected-sustained-profile-20261030-r606",
@@ -19,7 +19,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "P01 selected SSM input prefill155..158ms/chunk: audit a native128x128 tile retaining BN128/BK2 and original paired-row epilogue,WM4/WN2,versus current256x128/WM8/WN1. Preserve acceptedQ8Bbuffer,full original encoded weights,F16 rounding,K16FMA,SSMstate. Qualify used+reservedVGPR/LDS together and all operator arrays before model timing. Existing128x64 smalltile negative is not evidence for this distinct128x128 tile.",
+  "next": "Link the exact R607object to complete SSM operator qualifier. Bind candidate128feature grid/full160byteABI,all arrays/FP64/history/tail/changed graphs/loaded whole module;alternate full-operator timing with selected buffer parent. Freeze fresh bounded GPU scope against actual R606release before admission. No model/default promotion until measured useful.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "P01 selected SSM input prefill155..158ms/chunk: audit a native128x128 tile retaining BN128/BK2 and original paired-row epilogue,WM4/WN2,versus current256x128/WM8/WN1. Preserve acceptedQ8Bbuffer,full original encoded weights,F16 rounding,K16FMA,SSMstate. Qualify used+reservedVGPR/LDS together and all operator arrays before model timing. Existing128x64 smalltile negative is not evidence for this distinct128x128 tile.",
+  "next_action": "Link the exact R607object to complete SSM operator qualifier. Bind candidate128feature grid/full160byteABI,all arrays/FP64/history/tail/changed graphs/loaded whole module;alternate full-operator timing with selected buffer parent. Freeze fresh bounded GPU scope against actual R606release before admission. No model/default promotion until measured useful.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -4980,7 +4980,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress:actualR605GPUgate/50hash/replay/closure and R601full256K result committed;no status-only turn",
+  "previous_goal_turn_classification": "no progress:status-only explanation of retained R601/R605/R606 tests;no executed experiment or state change",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6357,8 +6357,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:two actual selected-build TG128profiles/256step attribution,44hash/replay/closure and descriptor-vs-used register finding",
-  "last_completed_block": "R606selected-build sustained128-step AR/prefill attribution and actual resource reservation audit closed",
+  "current_goal_turn_classification": "progress:implement and compile current-buffer128x128 kernel,actual normal/sanitizer/negative compile tests,full native ELF preservation and used/reserved resource audit",
+  "last_completed_block": "R607private SSM current-buffer128x128 CPU/static preparation;GPUgate remains open",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "P01 selected SSM input prefill155..158ms/chunk: audit a native128x128 tile retaining BN128/BK2 and original paired-row epilogue,WM4/WN2,versus current256x128/WM8/WN1. Preserve acceptedQ8Bbuffer,full original encoded weights,F16 rounding,K16FMA,SSMstate. Qualify used+reservedVGPR/LDS together and all operator arrays before model timing. Existing128x64 smalltile negative is not evidence for this distinct128x128 tile.",
+  "next_available_safe_action": "Link the exact R607object to complete SSM operator qualifier. Bind candidate128feature grid/full160byteABI,all arrays/FP64/history/tail/changed graphs/loaded whole module;alternate full-operator timing with selected buffer parent. Freeze fresh bounded GPU scope against actual R606release before admission. No model/default promotion until measured useful.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -18656,6 +18656,18 @@
     "all256_steps_classified": true,
     "metadata_used_VGPR": 211,
     "descriptor_reserved_VGPR": 248,
+    "normal_default_changed": false
+  },
+  "r607": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-tile128-preparation-2026-10-30.json",
+    "GPU_used": false,
+    "private_kernel_built": true,
+    "CPU_CTests": 4,
+    "used_VGPR": 132,
+    "descriptor_reserved_VGPR": 224,
+    "LDS": 36864,
+    "numerical_GPU_qualified": false,
+    "performance_assessed": false,
     "normal_default_changed": false
   }
 }

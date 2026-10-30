@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "Gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "parents": [
+    "third_party/gufo/qwen-f16-projection-port.json",
+    "third_party/gufo/qwen-ssm-tile-candidate.json",
+    "third_party/gufo/qwen-ssm-q8-native-address.json"
+  ],
+  "reference_function": "DenseF16SsmQ8AddressKernel<2,256,128,2,8,1>",
+  "candidate_function": "DenseF16SsmQ8Tile128Kernel<128,128,2,4,2>",
+  "shared_numerical_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "private_source": "tools/qualification/ssm-q8-tile128-probe.hip",
+  "private_runtime_caller": "tools/qualification/ssm-q8-tile128-entry.inc:SsmQ8Tile128Entry",
+  "shape": "Original Q8_0 M16384/K2560, rows1024..8192, original F16 input and F32 projection/convolution outputs",
+  "change": "Tile and wave ownership on the selected buffer-mode2 load path; full native160byte ABI and convolution boundary retained",
+  "historical_shape": "R6 already tested128x128 with native global Q8 loads and regressed whole-model PP. R607 adapts that shape to selected R584 buffer-mode2; no unchanged retry or historical gain claim.",
+  "new_precision_or_storage_change": false,
+  "CPU_and_static_qualification": "docs/development/validation/qwen-ssm-q8-tile128-preparation-2026-10-30.json",
+  "GPU_qualification": false,
+  "model_dispatch_integrated": false,
+  "default_enabled": false,
+  "selected_build": "R584"
+}

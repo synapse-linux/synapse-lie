@@ -1,0 +1,13 @@
+[1/13] Building C object CMakeFiles/ssm-q8-tile128-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[2/13] Building CXX object CMakeFiles/ssm-q8-tile128-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-tile128-entry.cpp.o
+[3/13] Building C object CMakeFiles/ssm-q8-tile128-ownership-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[4/13] Building CXX object CMakeFiles/ssm-q8-tile128-ownership-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-tile128-ownership.cpp.o
+[5/13] Building C object CMakeFiles/ssm-q8-tile128-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[6/13] Building CXX object CMakeFiles/ssm-q8-tile128-ownership-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-tile128-ownership.cpp.o
+[7/13] Building CXX object CMakeFiles/ssm-q8-tile128-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-tile128-entry.cpp.o
+[8/13] Building C object CMakeFiles/ssm-q8-tile128-ownership-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[9/13] Linking CXX executable ssm-q8-tile128-entry-normal
+[10/13] Linking CXX executable ssm-q8-tile128-ownership-normal
+[11/13] Linking CXX executable ssm-q8-tile128-entry-sanitized
+[12/13] Linking CXX executable ssm-q8-tile128-ownership-sanitized
+[13/13] Building HIP object CMakeFiles/ssm_q8_tile128.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-probe.hip.o

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [current-buffer SSM128x128 preparation R607](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-PREPARATION-R607.md)
+implements and builds one private prefill kernel. Four normal/sanitizer CPU
+tests and four invalid-HIP-envelope refusals pass; all25selected functions
+and metadata stay exact. Descriptor reservation248to224VGPR and LDS48to36KiB
+are static facts,not a speedup. Extra input payload is charged. The old global
+128x128 negative is retained;this adapts its shape to the selected buffer path.
+GPU arrays/complete-operator timings and model admission remain pending.
+R584selected,MTPpaused;no new GPU work or default change is claimed.
+
 The [selected-build TG128 profile R606](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md)
 completes two original-model traces at2K/8K on exact R584. Every256decode step
 is classified:about33.94ms of kernels plus3.17ms of observed gaps per step.

@@ -1,3 +1,15 @@
+## 2026-10-30 — R607 local CPU/static preparation only; no GPU admission
+
+Private SSM current-buffer128x128 source/entry builds locally GPU-masked and
+passes four normal/sanitizer CTests,four invalid HIP instantiations and full
+selected-image audit. No .157 stage/model/GPU/FD/lease/waiter/reservation is
+created. R606remains the last actually closed scope;its receipts are not a
+future grant. The next component needs its own frozen bounded scope and fresh
+live boot/registry/KFD/modelstat/RAM/disk/CPU checks before any remote stage.
+Standing owner five-FD/peerwaiver remains,no lock/port operation claimed.
+No model payload hash,remote build/install/tuning/foreign cleanup or default
+change. R584selected,MTPpaused. [CPU/static receipt](development/validation/qwen-ssm-q8-tile128-preparation-2026-10-30.json).
+
 ## 2026-10-30 — R606 FINE, selected-build TG128 profile scope closed
 
 Plan27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d;

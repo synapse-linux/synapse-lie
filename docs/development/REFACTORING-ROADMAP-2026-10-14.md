@@ -6630,3 +6630,28 @@ R584selected,MTPpaused,no E/Fclosure.
   128x64tile negative is a different shape;no unchanged retry or promotion.
   This remains a source hypothesis. R584selected,MTPpaused;P01/P05/E/F open.
 [Actual selected profiles and resource audit](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md).
+
+### P01 current-buffer SSM128x128 preparation — R607
+
+- [x] Implement/build private128x128/BK2,WM4/WN2 using the same accepted
+  buffer-mode2 source loads and original numerical body. Both actual entries
+  use the C17 shape planner/full160byte frame and original boundary kernel.
+- [x] Four normal/ASan/UBSan/LSan CTests:128valid arms/2560refusals/256sticky
+  failures,2,621,440original offsets/41,943,040code-load positions per mode,
+  32full/tail ownership maps/two lost-lane controls. Four wrong HIP envelopes
+  fail real template instantiation. No CPU model forward or GPU claim.
+- [x] Preserve all25selected function bodies/full metadata. Audit132used/
+  224reserved VGPR,36,864LDS/zero scratch versus211/248/49,152parent. Charge
+  doubled input-load payload;36KiB convolution scratch prevents32KiB LDS.
+  Used/reserved counts and halved static WMMA/block are not speed/occupancy.
+- [x] Retain the existing R6global128x128 negative and R489128x64 negative.
+  This is a current-buffer adaptation of historical geometry,not a first
+  implementation or unchanged retry. R584bench/server hashes stay unchanged.
+- [ ] Link exact object to full arrays/FP64/convolution/history/tail qualifier;
+  explicitly bind candidate128feature grid/full ABI,loaded whole image and
+  changed-input graph replays. Freeze a fresh bounded component GPU scope.
+- [ ] Time complete operators with alternating order/equal conditioning/all
+  samples;only useful qualified results advance to shared-core PP2048/TG128
+  model qualification. No normal caller/default is admitted by preparation.
+  R584selected,MTPpaused;broader P01/P05/2300PP/37AR and E/Fstay open.
+[Preparation evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-PREPARATION-R607.md).

@@ -14,8 +14,15 @@
     defined(LIE_QWEN_SSM_STAGE_MARK)
 #error "SSM Q8 addressing preserves native operand/stage/matrix ownership"
 #endif
+#if defined(LIE_QWEN_SSM_Q8_TILE128_QUALIFIER) && LIE_QWEN_SSM_Q8_TILE128_QUALIFIER
+  // Private aspect experiment: retain the accepted buffer loads and K order.
+  // Two row fragments per wave preserve the paired-row convolution epilogue.
+  static_assert(AddressMode==2 && BM==128 && BN==128 && BK==2 && WM==4 && WN==2);
+  static_assert(kSsmConv && kRowGroup==1 && !kHcMix &&
+#else
   static_assert(AddressMode>=0 && AddressMode<=2 && kSsmConv && BM==256 &&
     BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1 && !kHcMix &&
+#endif
     !kAttention && !kHalfWeights && !kHcUpChains && !kSsmScratchReuse &&
     !kPreparedSsmWeights && !kSsmSlidingEpilogue && LIE_QWEN_SSM_PLANAR==0);
 #endif

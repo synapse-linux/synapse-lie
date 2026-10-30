@@ -1,0 +1,23 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r607-ssm-q8-tile128-preparation/guard-mutants/wrong_feature_tile.hip:24:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:20:35: error: static assertion failed due to requirement '256 == 128'
+   20 |   static_assert(AddressMode==2 && BM==128 && BN==128 && BK==2 && WM==4 && WN==2);
+      |                                   ^~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-entry.inc:18:29: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8Tile128Kernel<256, 128, 2, 4, 2, 1, false, true, false, false, false, false, false, false>' requested here
+   18 |     LIE_SSM_TILE128_LAUNCH((DenseF16SsmQ8Tile128Kernel<>));
+      |                             ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-entry.inc:12:22: note: expanded from macro 'LIE_SSM_TILE128_LAUNCH'
+   12 |   hipLaunchKernelGGL(kernel,dim3(p.grid_x,p.grid_y),dim3(p.threads),0, \
+      |                      ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-entry.inc:35:1: note: in instantiation of function template specialization 'SsmQ8Tile128Entry<true>' requested here
+   35 | LIE_SSM_TILE128_ENTRY(lie_qualify_ssm_q8_tile128_candidate,true)
+      | ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-tile128-entry.inc:32:10: note: expanded from macro 'LIE_SSM_TILE128_ENTRY'
+   32 |   return SsmQ8Tile128Entry<candidate>(w,x,cw,h,q,c,n,m,k,nc,t,s); \
+      |          ^
+1 error generated when compiling for host.

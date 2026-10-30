@@ -1,3 +1,34 @@
+## 2026-10-30 — R607 current-buffer SSM128x128 CPU/static preparation complete
+
+Implement one private128x128/BK2,WM4/WN2 body using the accepted buffer-mode2
+Q8loads. Both control/candidate retain the full160byte ABI,original Q8_0/F16
+reconstruction,ordered K16/F32 accumulation and paired-row convolution/history
+epilogue. Four actual normal/ASan/UBSan/LSan CTests pass:128valid entry arms,
+2560pre-enqueue refusals,256sticky failures,2,621,440original offsets and
+41,943,040code-load coordinates per mode.32full/tail maps and two lost-lane
+negative controls pass. Four actual malformed HIP instantiations fail as required.
+
+Whole ELF audit preserves all25selected functions/full metadata. New tile has
+132used/224descriptor-reserved VGPR,36,864LDS/zero scratch versus parent
+211/248/49,152/zero.32versus64static WMMA packets accompany twice as many
+blocks;no reduced useful matrix work or hardware occupancy claim. The original
+convolution transpose,not32KiB compute panels,sets the36KiB floor. Input-load
+instruction payload doubles671,088,640to1,342,177,280bytes per2048chunk;physical
+DRAM traffic and cache effects remain unmeasured.
+
+Historical audit also finds R6already tested128x128 with old global weight
+loads and regressed PP. R607adapts that geometry to the current buffer path;
+it is not a first-ever tile implementation or an unchanged historical retry.
+Four CPU tests/build/ISA/guard gates pass under local98C/GPUmasked,peak79.5C.
+An initial publication filename failure1is retained;corrected publication0,
+no numerical recompile or repeated CPU tests. Both selected bench/server hashes
+are unchanged. No .157 GPU command,full-array numerical gate or timing has run
+for R607. Next link this exact object and qualify complete operators before
+model timing. R584selected,MTPpaused;P01/P05/2300PP/37AR/E/Fremain open.
+The preceding status-only goal turn is explicitly no progress;this source/
+executed-CPU/static block is progress.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TILE128-PREPARATION-R607.md).
+
 ## 2026-10-30 — R606 selected TG128 attribution and resource-depth audit closed
 
 Two actual original-Q2 selected-R584 traces at2K/8K complete under frozen
