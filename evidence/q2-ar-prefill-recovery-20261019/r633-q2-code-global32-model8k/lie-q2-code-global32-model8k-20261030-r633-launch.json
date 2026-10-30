@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "36b69b4d0bdfe1683d18214fb71a6d90397220bb8eebbf6a2738149de2cb5451",
+  "runner_source_sha256": "f092241622d9a0cb3c70e51cec3c72f11f7fbbee5a2c1cb7abad2d27f9a1b06f",
+  "actual_exit_code": 1,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r633-q2-code-global32-model8k/lie-q2-code-global32-model8k-20261030-r633-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": "BrokenPipeError(32, 'Broken pipe')",
+  "future_grant": false
+}

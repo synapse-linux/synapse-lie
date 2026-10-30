@@ -1,3 +1,17 @@
+## 2026-10-30 — R635 original-model global32 FINE
+
+Run`lie-q2-code-global32-model8k-20261030-r635`,planSHA256`fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe`.
+Eight commands/two masked preflights/review/driver0;147hashes/exact CPUreplay.
+StrongSHA256`71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb`;releaseSHA256`e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a`
+at`2026-10-30T21:27:20.650569+00:00`. Two external scans verify owned PID/start/groups absent,
+KFDempty,unchanged boot/modelstat,exact registrylinks. Scans precede CPUreplay;
+no later scan claimed. Owner-waivedleases=[]/ports=[];no waived operation or
+peer notice claimed. R633pre-admission failure andR634review failure remain.
+No own GPUjob/FD/lease/waiter/reservation/futuregrant remains. Normal R627
+selected,MTPpaused. A later scope needs its own frozen plan and live gates.
+No model payload hash,remote build/install/tuning or foreign cleanup.
+[Actual result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL8K-R635.md).
+
 ## 2026-10-30 — R631 original Q2 code-address component FINE
 
 Run `lie-q2-code-address-20261030-r631`, frozen plan SHA256

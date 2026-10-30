@@ -32,5 +32,16 @@ extern "C" bool LIE_Q2_CODE_ENTRY(const lie_qwen_routed_request *r,
         nullptr, r->m, r->k, b->inverse);
     return hipGetLastError() == hipSuccess;
 }
+#if defined(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC
+static_assert(LIE_QWEN_Q2_CODE_ADDRESS_MODE == 1);
+extern "C" bool lie_hip_qwen_q2_code_global32_resident(void) {
+    using namespace lie::qwen_hip::routed;
+    hipFuncAttributes attributes{};
+    return hipFuncGetAttributes(&attributes,
+        reinterpret_cast<const void *>(
+            RoutedQ2HalfStorageKernel<WeightType::kQ2_K,128,48,2,false,false,true>))
+        == hipSuccess;
+}
+#endif
 #undef RoutedQ2HalfStorageKernel
 #undef LIE_Q2_CODE_ENTRY

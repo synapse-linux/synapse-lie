@@ -56,6 +56,9 @@ bool lie_qwen_routed_fixed_surface_eligible(const lie_qwen_routed_request *,
                                             uint32_t rows, bool ordinary_prefill);
 bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *,
                                       uint32_t rows, bool ordinary_prefill);
+/* Private original-code address comparison; reuse the ordinary prefill gate. */
+bool lie_qwen_routed_code_global32_eligible(const lie_qwen_routed_request *,
+                                          uint32_t rows, bool ordinary_prefill);
 /* Isolated original IQ2 fixed-bounds BN128 fragment-delivery qualifier only. */
 bool lie_qwen_routed_iq2_halfwave_eligible(const lie_qwen_routed_request *);
 /* Retained compatibility entry for the isolated paired-code qualifier. */

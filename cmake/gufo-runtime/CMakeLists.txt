@@ -332,6 +332,8 @@ set_property(SOURCE
   "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_HC_MOE_NEXT_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
+option(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC
+  "Build the internal original Q2 global32 prefill comparison" OFF)
 option(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
   "Build the internal ordinary-prefill fixed Q2 caller-surface comparison" OFF)
 option(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC
@@ -583,6 +585,25 @@ if(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC)
     "${LIE_ROOT}/kernels/hip/qwen_flash/f16_projection.hip"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
     "LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC=1")
+endif()
+if(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+      LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)
+    message(FATAL_ERROR "Q2 code-address model comparison requires isolated optimized gfx1151")
+  endif()
+  target_sources(gufo_qwen38_flash_next PRIVATE
+    "${LIE_ROOT}/kernels/hip/qwen_flash/q2_code_address.hip")
+  target_include_directories(gufo_qwen38_flash_next PRIVATE
+    "${LIE_ROOT}/kernels/hip/qwen_flash")
+  set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/q2_code_address.hip"
+    PROPERTIES LANGUAGE HIP)
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/q2_code_address.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC=1"
+    "LIE_QWEN_Q2_CODE_ADDRESS_MODE=1"
+    "LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC=1")
 endif()
 if(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC)
   if(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC OR NOT LIE_QWEN_Q2_OPTIMIZED OR

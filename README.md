@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+## 2026-10-30 — R635 original-Q2 global32 model test complete
+
+Eight actual model commands/two masked preflights/review/driver0;147hashes,
+exact saved CPUreplay and two external retirement scans pass. Same binary/path,
+shared-core PP2048/chunk2048/TG128,C1AR/noMTP,2K–8K ABBA. PP aggregate
+1610.139406to1610.863090tok/s(+0.044945%);orders+0.074204/+0.015721%.
+2K1703.151813to1707.395290(+0.249154%);6K/8Kmeans-0.062244/-0.014350%remain.
+AR unchanged dispatch guard+0.118491%is not a causal gain. All outputs/prefixes,
+192Q2calls per profile,other geometry and both loaded-image roles in BOTH arms
+pass. R632shared source/build/threeCPU-Ctests complete;R633pre-admission stage
+failure andR634model0/case-review1event-contract failure remain preserved.
+
+Retain the small positive for full256Kqualification without a gain floor or
+fitted context cutoff. Normal R627 remains selected,MTPpaused;normal delivery
+and full curve are open. Scope strongly closed/released;no own GPUwork remains.
+[Full table,samples,failures and receipts](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL8K-R635.md).
+
 The [actual R631 Q2 code-transport test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-ADDRESS-COMPONENT-R631.md)
 qualifies both private numerical instances:66complete array pairs,2112FP64
 witnesses,actual graphs/full modules,62hashes and exact CPU replay pass.
@@ -22,7 +39,7 @@ builds matched global32/buffer128 instances and complete operator clients.
 Six CPU/sanitizer tests, four compiler refusals and preservation of all42native
 functions pass. The native code loads are already128-bit; no widening is claimed.
 Its subsequent GPU array/graph/module/timing qualification is R631above;
-the original-model gate remains open. R628 is the latest normal-model test.
+R635 above completes its private original-model8Kgate;full256Kand normal delivery remain open. R628 is the latest normal-build delivery test.
 
 The [R629 selected-kernel cost intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-KERNEL-COSTS-R629.md)
 reuses the closed R628 traces; it introduces no kernel and is not another GPU

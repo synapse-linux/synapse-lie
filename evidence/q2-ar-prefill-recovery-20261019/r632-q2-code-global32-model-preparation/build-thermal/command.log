@@ -1,0 +1,7 @@
+compile-shared-executor 0
+compile-private-HIP 0
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r632-q2-code-global32-model-preparation/build-model.py", line 60, in <module>
+    assert sha(private[0])==qualified['images']['global32']['sha256'],'Full qualified GPU image changed'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Full qualified GPU image changed

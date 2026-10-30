@@ -5,22 +5,22 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R628 actual normal SSM delivery accepted;all26frontiers/24fulloutputs/148hashes/exact replay/two scans pass;selectedR627",
+  "latest_completed_block": "R635 original-Q2 global32 model8K comparison released and exactly CPU replayed",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-q2-code-address-20261030-r631",
-    "plan_sha256": "a1afaa7ae46a44b78ea79a6c18ddf4b1592815839f629d0ad514e027c5b76a6f",
-    "strong_sha256": "c5464d0d14c59182e9a3cee176800cad2217f50aa3b36c9e3b15e3c3983cf2c7",
-    "release_sha256": "7710d37069c26ffe2a90e786b1cb55cfdab22753fa9b19dd8026061417c8c66a",
+    "label": "lie-q2-code-global32-model8k-20261030-r635",
+    "plan_sha256": "fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe",
+    "strong_sha256": "71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb",
+    "release_sha256": "e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a",
     "workload_passed": true,
-    "independent_retirement_verified": true,
     "actual_launch_exit": 0,
+    "independent_retirement_verified": true,
     "external_passed": true,
-    "released_at": "2026-10-30T20:30:27.449983+00:00",
-    "status": "GPU_COMPONENT_QUALIFIED"
+    "released_at": "2026-10-30T21:27:20.650569+00:00",
+    "status": "GPU_MODEL_QUALIFIED"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Reprice the actual selected R627prefill profiles by reached role/kernel,then investigate the next largest measured fixed/routed cost;retain R626HCaddress negative,MTPpaused. No unchanged SSM/full256Kretry.",
+  "next": "Prepare matched same-binary original-model C1 PP2048/chunk2048/TG128 global32 full256K qualification. Retain +0.044945%aggregate/both positive orders,all6K/8Klosses/warmup data; no fitted cutoff or minimum gain floor. R627 remains selected;buffer128OFF;MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -47,16 +47,16 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
-    "plan_sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
-    "strong_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
-    "release_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+    "label": "lie-q2-code-global32-model8k-20261030-r635",
+    "plan_sha256": "fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe",
+    "strong_sha256": "71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb",
+    "release_sha256": "e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a",
     "workload_passed": true,
-    "independent_retirement_verified": true,
     "actual_launch_exit": 0,
+    "independent_retirement_verified": true,
     "external_passed": true,
-    "released_at": "2026-10-30T19:17:33.232892+00:00",
-    "status": "NORMAL_PREFILL_DELIVERED"
+    "released_at": "2026-10-30T21:27:20.650569+00:00",
+    "status": "GPU_MODEL_QUALIFIED"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Reprice the actual selected R627prefill profiles by reached role/kernel,then investigate the next largest measured fixed/routed cost;retain R626HCaddress negative,MTPpaused. No unchanged SSM/full256Kretry.",
+  "next_action": "Prepare matched same-binary original-model C1 PP2048/chunk2048/TG128 global32 full256K qualification. Retain +0.044945%aggregate/both positive orders,all6K/8Klosses/warmup data; no fitted cutoff or minimum gain floor. R627 remains selected;buffer128OFF;MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R627normal products selected;reprice next current measured role,keepR626negative and MTPpaused.",
+  "current_work": "R635 private shared-core original-Q2 global32 model8K comparison complete,closed/released and exactly CPU replayed;small PP positive retained for full-context qualification;normal R627 selected,MTPpaused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress:R622actual shared-core model8K test,PP+0.425908%,148hash/exact CPUreplay/owned closure/two scans committed5e8e5257e",
+  "previous_goal_turn_classification": "no_progress",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6360,8 +6360,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: completed actual normal GPU/model delivery and exact replay;accepted small prefill improvement and advanced selected artifactsR584toR627",
-  "last_completed_block": "R628 normal prefill delivery selected without private wrapper/override",
+  "current_goal_turn_classification": "progress",
+  "last_completed_block": "R635 original-Q2 global32 model8K comparison released and exactly CPU replayed",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6415,16 +6415,16 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-hc-down-buffer-20261030-r626",
-    "plan_sha256": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
-    "strong_sha256": "abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb",
-    "release_sha256": "8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b",
-    "released_at": "2026-10-30T18:22:44.768818+00:00",
-    "passed": true,
+    "label": "lie-q2-code-global32-model8k-20261030-r635",
+    "plan_sha256": "fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe",
+    "strong_sha256": "71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb",
+    "release_sha256": "e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a",
+    "workload_passed": true,
+    "actual_launch_exit": 0,
+    "independent_retirement_verified": true,
     "external_passed": true,
-    "exact_CPU_replay": true,
-    "artifact_hashes_verified": 33,
-    "future_grant": false
+    "released_at": "2026-10-30T21:27:20.650569+00:00",
+    "status": "GPU_MODEL_QUALIFIED"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -17514,16 +17514,16 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
-    "plan_sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
-    "strong_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
-    "release_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+    "label": "lie-q2-code-global32-model8k-20261030-r635",
+    "plan_sha256": "fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe",
+    "strong_sha256": "71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb",
+    "release_sha256": "e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a",
     "workload_passed": true,
-    "independent_retirement_verified": true,
     "actual_launch_exit": 0,
+    "independent_retirement_verified": true,
     "external_passed": true,
-    "released_at": "2026-10-30T19:17:33.232892+00:00",
-    "status": "NORMAL_PREFILL_DELIVERED"
+    "released_at": "2026-10-30T21:27:20.650569+00:00",
+    "status": "GPU_MODEL_QUALIFIED"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -18807,21 +18807,7 @@
     "normal_default_changed": false,
     "actual_GPU_qualification_result": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json"
   },
-  "latest_test_visibility": {
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
-    "observation": {
-      "path": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/observation-20261030T120624972243Z.json",
-      "sha256": "1f2fee5ab68f77e7ee7dcedeb3bc9b034a00894a48d25d208ad51526ce6928a4"
-    },
-    "R612_completed_commands": [
-      "profile-control-262144",
-      "profile-candidate-262144",
-      "control-warmup",
-      "candidate-warmup"
-    ],
-    "R612_current_case": "control-a",
-    "R614_GPU_test_pending": true
-  },
+  "latest_test_visibility": "R635 actual original-model ABBA/147hashes/CPUreplay; R633 pre-admission stage failure and R634 model0/case-review1 preserved",
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
     "actual_GPU_test": true,
@@ -19068,7 +19054,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Prepare the shared original-model C1 PP2048/chunk2048/TG128 2K\u20138K same-binary global32 Q2 screen with exact loaded-module residency and AR guard. Preserve favorable means and opposing component orders. Buffer128 remains private OFF; MTP paused.",
+  "next_CPU_action": "Prepare matched same-binary original-model C1 PP2048/chunk2048/TG128 global32 full256K qualification. Retain +0.044945%aggregate/both positive orders,all6K/8Klosses/warmup data; no fitted cutoff or minimum gain floor. R627 remains selected;buffer128OFF;MTPpaused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19204,7 +19190,9 @@
     "normal_default_changed": false,
     "actual_GPU_followup": "r631",
     "current_GPU_qualification_status": "QUALIFIED_COMPONENT_ONLY",
-    "current_model_qualification_complete": false
+    "current_model_qualification_complete": false,
+    "current_model8K_qualification_complete": true,
+    "full256K_and_normal_delivery_pending": true
   },
   "previous_latest_release_before_R631": {
     "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
@@ -19223,6 +19211,129 @@
     "GPU_used": true,
     "receipt": "docs/development/validation/qwen-q2-code-address-component-r631-2026-10-30.json",
     "receipt_sha256": "029b6804ac505f7b73736c8aa56507839a32d8722f02e2367807fb335071a405",
-    "normal_default_changed": false
-  }
+    "normal_default_changed": false,
+    "actual_original_model_followup": "R635"
+  },
+  "r632": {
+    "status": "SHARED_MODEL_SOURCE_BUILD_TESTED",
+    "GPU_used": false,
+    "receipt": "docs/development/validation/qwen-q2-code-address-model-preparation-r632-2026-10-30.json",
+    "normal_default_changed": false,
+    "actual_GPU_followup": "R635",
+    "model8K_qualified_by": "R635"
+  },
+  "r633": {
+    "status": "PRE_ADMISSION_STAGE_FAILURE",
+    "GPU_used": false,
+    "model_inference": false,
+    "actual_driver_exit": 1,
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r633-q2-code-global32-model8k/result.json",
+    "replacement": "R634"
+  },
+  "r634": {
+    "status": "GPU_MODEL_COMMANDS_PASS_CASE_REVIEW_FAILED_RELEASED",
+    "plan_sha256": "ffb6a6ae0608528490542edf9cc73d6a60cb428b7840a7624c488e8e09560199",
+    "GPU_used": true,
+    "model_inference": true,
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r634-q2-code-global32-model8k/result.json",
+    "replacement": "R635"
+  },
+  "r635": {
+    "status": "MODEL8K_PASSED_SMALL_PP_POSITIVE_FULL_CONTEXT_PENDING",
+    "GPU_used": true,
+    "receipt": "docs/development/validation/qwen-q2-code-global32-model8k-r635-2026-10-30.json",
+    "receipt_sha256": "e72cfcb7c7864a6a3603c2367cae2d7279482cfcb05cc1b3b98bc3637bdffe94",
+    "normal_default_changed": false,
+    "aggregate": {
+      "control": {
+        "PP": 1610.1394057164378,
+        "AR": 27.74287536590648
+      },
+      "candidate": {
+        "PP": 1610.863089954897,
+        "AR": 27.77574820798521
+      },
+      "PP_delta_percent": 0.04494543987247912,
+      "AR_delta_percent": 0.11849111400732415
+    },
+    "pairs": [
+      {
+        "order": "AB",
+        "PP_delta_percent": 0.07420410986727077,
+        "AR_delta_percent": 0.014722185601034887
+      },
+      {
+        "order": "BA",
+        "PP_delta_percent": 0.015721277614533236,
+        "AR_delta_percent": 0.22218301977099397
+      }
+    ]
+  },
+  "previous_latest_release_before_R635": {
+    "label": "lie-q2-code-global32-model8k-20261030-r634",
+    "plan_sha256": "ffb6a6ae0608528490542edf9cc73d6a60cb428b7840a7624c488e8e09560199",
+    "strong_sha256": "96e428418cf55862048845a1726478e05d5d1861ed5d57abde17f54959e8b9c7",
+    "release_sha256": "f249d3be187414582b1c31ceb6931baa80ca3c6d8976629a178d7f4a51b4fedf",
+    "workload_passed": false,
+    "actual_launch_exit": 1,
+    "independent_retirement_verified": true,
+    "external_passed": true,
+    "released_at": "2026-10-30T21:19:43.938013+00:00",
+    "status": "CLEAN_RELEASE_AFTER_CASE_REVIEW_FAILURE"
+  },
+  "latest_diagnostic_C1_AR_points_R635": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1703.1518133687507,
+        "AR": 27.730520094023124
+      },
+      "candidate": {
+        "PP": 1707.3952904927373,
+        "AR": 27.767577564849415
+      },
+      "PP_delta_percent": 0.2491543672547447,
+      "AR_delta_percent": 0.1336342437885829
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1599.5181520296305,
+        "AR": 27.74810641084995
+      },
+      "candidate": {
+        "PP": 1599.8859987482572,
+        "AR": 27.777046520504904
+      },
+      "PP_delta_percent": 0.022997345679387493,
+      "AR_delta_percent": 0.10429580032040864
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1574.5700939086598,
+        "AR": 27.745662892512403
+      },
+      "candidate": {
+        "PP": 1573.59001827963,
+        "AR": 27.783126123010984
+      },
+      "PP_delta_percent": -0.062244013957934996,
+      "AR_delta_percent": 0.13502373557883196
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1570.2828160396068,
+        "AR": 27.747219517438257
+      },
+      "candidate": {
+        "PP": 1570.05748341146,
+        "AR": 27.775247056756644
+      },
+      "PP_delta_percent": -0.01434981175653105,
+      "AR_delta_percent": 0.10101026267073099
+    }
+  ],
+  "latest_diagnostic_C1_AR_points_R635_scope": "Same-binary private OFF/ON global32;not a newly selected normal product or full256Kmeasurement."
 }

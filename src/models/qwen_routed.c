@@ -88,6 +88,10 @@ bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *r,
     return ordinary_prefill && rows == 2048 &&
            lie_qwen_routed_q2_down_diagnostic_eligible(r);
 }
+bool lie_qwen_routed_code_global32_eligible(const lie_qwen_routed_request *r,
+                                          uint32_t rows, bool ordinary_prefill) {
+    return lie_qwen_routed_live_act_eligible(r, rows, ordinary_prefill);
+}
 bool lie_qwen_routed_iq2_halfwave_eligible(const lie_qwen_routed_request *r) {
     lie_qwen_routed_plan p;
     return r && r->operation == LIE_QWEN_ROUTED_IQ2_PAIR &&

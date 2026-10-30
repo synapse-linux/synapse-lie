@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Actual original-Q2 model comparison R635](Q2-CODE-GLOBAL32-MODEL8K-R635.md)
+completes eight model commands/review/147hashes/exact CPUreplay/two external
+scans. PP2048/chunk2048/TG128,C1AR/noMTP,2K–8K,same binary/path ABBA.
+Global32 PP1610.139406to1610.863090(+0.044945%),both orders positive;
+2K+0.249154%,6K/8Kmeans-0.062244/-0.014350%remain. Retain the small positive
+for full256Kqualification without a size floor or fitted cutoff. Normal R627
+remains selected,MTPpaused. Complete required native/candidate loaded images
+pass in BOTH arms. [Every warmup/measured sample](Q2-CODE-GLOBAL32-MODEL8K-R635-SAMPLES.csv).
+R633pre-admission stage failure andR634case-review failure are preserved.
+
+Earlier entries below describe their historical checkpoints and do not replace
+this result or the selected R627 normal build.
+
 [Matched composition R593](IQ2-GLOBAL32-COMPOSITION8K-R593.md)passes actual
 launch/output/image/review/replay/retirement gates. PP-0.104942%in both orders,
 AR+0.031691%;no stable normal model benefit qualified. Previous positives and

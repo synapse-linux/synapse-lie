@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected original Q2_K routed WMMA numerical family",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "reference_function": "RoutedQ2HalfStorageKernel in kernels/hip/qwen_flash/routed.hpp",
+  "candidate_function": [
+    "RoutedQ2CodeGlobal32Kernel",
+    "RoutedQ2CodeBuffer128Kernel"
+  ],
+  "adaptation": "Shared C17 ordinary-prefill2048-row admission and borrowed executor binding for the original-code global32 numerical instance. Both comparison arms perform the same HIP residency query. Numerical full function/data/metadata remain R631-exact; added host API changes only CUID/hash/debug image sections.",
+  "unchanged": "Original Q2_K storage and padding, scale/header loads, F32 affine and palette, F16 rounding, activation gathering, K16 WMMA order, barriers, scatter and inverse scaling",
+  "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
+  "candidate_entry": "kernels/hip/qwen_flash/q2_code_address.hip",
+  "CPU_contract": "include/lie/qwen_q2_code_address.h",
+  "C17_eligibility": "Existing lie_qwen_routed_q2_down_diagnostic_eligible and borrowed binding/grid plan, plus four-byte-aligned weight base",
+  "scope": "gfx1151, Q2_K down, logical K640/physical K768, M2560, BM128/BN48/BK2, 256 threads/eight wave32",
+  "compiler_API": "__builtin_amdgcn_make_buffer_rsrc and __builtin_amdgcn_raw_buffer_load_b128; no new library dependency or copied SDK source",
+  "default_enabled": false,
+  "model_selector": true,
+  "GPU_qualified": false,
+  "performance_claim": false,
+  "qualification": "docs/development/validation/qwen-q2-code-global32-model8k-r635-2026-10-30.json",
+  "model_entry": "kernels/hip/qwen_flash/q2_code_model_entry.hpp",
+  "shared_provider_manifest": "adapters/gufo-state/qwen-q2-code-address-model-entry-edits.json",
+  "CPU_policy": "lie_qwen_routed_code_global32_eligible",
+  "CPU_qualification": "docs/development/validation/qwen-q2-code-address-model-preparation-r632-2026-10-30.json",
+  "GPU_component_qualification": "docs/development/validation/qwen-q2-code-address-component-r631-2026-10-30.json",
+  "GPU_model_qualified": true,
+  "full256K_qualification_pending": true,
+  "normal_product_delivery_pending": true
+}

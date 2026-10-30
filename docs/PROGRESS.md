@@ -1,3 +1,20 @@
+## 2026-10-30 — R635 original-Q2 global32 model test complete
+
+Eight actual model commands/two masked preflights/review/driver0;147hashes,
+exact saved CPUreplay and two external retirement scans pass. Same binary/path,
+shared-core PP2048/chunk2048/TG128,C1AR/noMTP,2K–8K ABBA. PP aggregate
+1610.139406to1610.863090tok/s(+0.044945%);orders+0.074204/+0.015721%.
+2K1703.151813to1707.395290(+0.249154%);6K/8Kmeans-0.062244/-0.014350%remain.
+AR unchanged dispatch guard+0.118491%is not a causal gain. All outputs/prefixes,
+192Q2calls per profile,other geometry and both loaded-image roles in BOTH arms
+pass. R632shared source/build/threeCPU-Ctests complete;R633pre-admission stage
+failure andR634model0/case-review1event-contract failure remain preserved.
+
+Retain the small positive for full256Kqualification without a gain floor or
+fitted context cutoff. Normal R627 remains selected,MTPpaused;normal delivery
+and full curve are open. Scope strongly closed/released;no own GPUwork remains.
+[Full table,samples,failures and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL8K-R635.md).
+
 ## 2026-10-30 — R631 actual Q2 address GPU qualification released and replayed
 
 Both complete operator fixtures, two masked preflights, frozen independent

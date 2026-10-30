@@ -1,0 +1,6 @@
+[1/6] Building C object CMakeFiles/q2-code-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[2/6] Building CXX object CMakeFiles/q2-code-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_code_model.cpp.o
+[3/6] Building CXX object CMakeFiles/q2-code-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_code_model.cpp.o
+[4/6] Linking CXX executable q2-code-model-normal
+[5/6] Building C object CMakeFiles/q2-code-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[6/6] Linking CXX executable q2-code-model-sanitized

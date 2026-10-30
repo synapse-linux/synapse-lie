@@ -1,12 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-The latest actual GPU experiment is [R631 Q2 code transport](Q2-CODE-ADDRESS-COMPONENT-R631.md).
+The latest completed GPU/model test is [R635](Q2-CODE-GLOBAL32-MODEL8K-R635.md):
+eight commands/review0,147hashes,exact CPUreplay,two clean external scans.
+Global32 PP+0.044945%aggregate,both orders positive;2K+0.249154%,6K/8Kmeans
+-0.062244/-0.014350%retained. All outputs and required loaded images in BOTH arms
+match. Small positive retained for full256Kqualification;normal R627/MTPpause
+unchanged. R633 failed before admission;R634model commands0/case-review1failed
+the event contract and stopped before ABBA. These failures are not hidden.
+
+The previous component result remains below; its model follow-up is now R635.
+
+The earlier actual GPU component is [R631 Q2 code transport](Q2-CODE-ADDRESS-COMPONENT-R631.md).
 Both complete numerical comparisons pass:66array pairs/2112FP64/six changed
 graphs/four full loaded-image roles/62hashes/exact CPUreplay. Global32 means
-improve0.157/0.398%with opposing orders and need a real-model screen. Buffer128
-is0.599/0.672%slower than matched global32 and stays OFF. There is no new normal
-default or model PP/TG result. R628 below remains the latest normal-model test.
+improve0.157/0.398%with opposing orders;their real-model screen is now R635. Buffer128
+is0.599/0.672%slower than matched global32 and stays OFF. That component result introduced no model PP/TG or normal default. R635 above
+now supplies private model PP/TG;R628 below remains the latest normal-build delivery test.
 
 [R630 private transport preparation](Q2-CODE-ADDRESS-PREPARATION-R630.md)
 maps to that actual R631 GPU follow-up. Its CPU/static checkpoint is historical.
@@ -119,6 +129,13 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R626 actual HC-buffer GPU comparison | Full120array pairs/216FP64/3changed graphs/loaded module/33hashes/exact CPUreplay/two scans pass | Complete operator0.727548to0.760330ms,+4.505816%latency,0/12faster pairs | Numerical pass,timing negative;privateOFF,no unchanged model retry |
 | R627 canonical normal SSM delivery | No GPU/model run at preparation;80CPU/sanitizer tests and actual normal/control/diagnostic builds pass;qualified GPUtext/full metadata and all native numerics exact | Actual normal-model follow-up R628 | Source/build integrated;normal GPUqualification/selection completed by R628 |
 | R628 actual normal automatic delivery | All8modelcommands/review/148hashes/exact CPUreplay/two scans;26frontiers/24full outputs/actual normal selection pass | PP1605.189to1610.795(+0.349248%);all8PPpairs positive;AR+0.045947%unchanged dispatch/opposite order signs | Normal R627selected;R584control/fallback retained;no new normal256Krun |
+| R629 selected-stage intake | CPU reuse of closed R628 traces;no new GPU launch | Original-Q2 down149.388ms/2048chunk,11.704%of selected traced prefill | Attribution only |
+| R630 private original-code transport | Six CPU/sanitizer tests/static/native preservation;GPU follow-up R631 | Native already loads b128;no widening gain claimed | Preparation only |
+| R631 actual Q2 address component | 66complete pairs/2112FP64/six graphs/62hashes/exact replay/two scans pass | Global32 latency-0.157/-0.398%,opposing orders;buffer128+0.599/+0.672% | Global32model follow-up R635;buffer128OFF |
+| R632 shared-core model preparation | Three CPU/sanitizer/provider CTests,shared bench/server/captured,all36selected images exact | Added candidate numerical text/data/metadata exact;CUID/hash/debug image differences explicit | Actual model gate R635 |
+| R633 stage failure | Streaming inventory refused before admission;zero GPU/model/owned jobs | No timing result | Failure preserved;receiver streaming checks added |
+| R634 case-review failure | Both profiles and full control warmup model0;case review1;66hashes/external closure pass | Wrong bench-event contract;ABBA not started | Frozen failure retained;offline diagnosis validates correct data |
+| R635 actual original-model global32 | Eight commands/review/147hashes/exact CPUreplay/two scans;all outputs/required loaded images/other geometry pass | PP+0.044945%,both orders positive;2K+0.249154%,6K/8Ksmall losses retained;unchanged AR guard+0.118491% | Small positive retained for full256K;normal R627/MTPpause unchanged |
 
 [R624 actual cost/resource intake](FIXED-PATH-INTAKE-R624.md) identifies existing
 specialization rather than adding unused kernels. Its reused timings and source

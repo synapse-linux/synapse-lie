@@ -1,0 +1,129 @@
+{
+  "artifact_hashes": {
+    "0-profile-control-8192-case-review.json": "c4fb2e01eb11ecc1b77ef96a061b0eef63f563f1f6b69ef8cc3b7d027d86f0e9",
+    "0-profile-control-8192-command.json": "fe722d9b90eca5bb606b91a126c1cc1f5780bdd20fc0ace691acacb91205adeb",
+    "0-profile-control-8192-exit.json": "d255fcdcd43eeed030debd02530850453fa4db5be2d7e38cd547acc7fa696f0d",
+    "0-profile-control-8192-images/expected-candidate.hsaco": "b130348e3ed3754a088747be0a3bd022332742e900d11159c90f466f3c1ce325",
+    "0-profile-control-8192-images/expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "0-profile-control-8192-images/loaded-candidate-storage.hsaco": "b130348e3ed3754a088747be0a3bd022332742e900d11159c90f466f3c1ce325",
+    "0-profile-control-8192-images/loaded-codeobjects.json": "b7f5491ebda69f3c22ab5d98e5aa76039a5841dc2189e4d0cd5e6c26446e8eb0",
+    "0-profile-control-8192-images/loaded-parent-storage.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "0-profile-control-8192-profile/cachyos-x8664/178187_agent_info.csv": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+    "0-profile-control-8192-profile/cachyos-x8664/178187_kernel_trace.csv": "74fe823afb62a4e018ac86b4ae2754be654217b5db4fede9b3b23377c3b5c9ff",
+    "0-profile-control-8192-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "0-profile-control-8192.jsonl": "0ec980db73077b7d10c09b279be97c57b43d40add394101b24e82ba6bc7fa3e3",
+    "0-profile-control-8192.log": "8c6af2604abb40b7459284b805d91d8c77e40a3d2fddc1c8eb186b4f26f79485",
+    "1-profile-candidate-8192-case-review.json": "47ecc760a7a98d13aead4935b53a65ea4c184f4591bfad4b54cab43af171da78",
+    "1-profile-candidate-8192-command.json": "5a26126deea86e05ed7c0fc939ea97cab74c611da9147b8bc1cb14e81ceab0c2",
+    "1-profile-candidate-8192-exit.json": "05373f4d967c228ad83eecd6a1037a5fa366224a275535f245446e362ea12479",
+    "1-profile-candidate-8192-images/expected-candidate.hsaco": "b130348e3ed3754a088747be0a3bd022332742e900d11159c90f466f3c1ce325",
+    "1-profile-candidate-8192-images/expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "1-profile-candidate-8192-images/loaded-candidate-storage.hsaco": "b130348e3ed3754a088747be0a3bd022332742e900d11159c90f466f3c1ce325",
+    "1-profile-candidate-8192-images/loaded-codeobjects.json": "b7f5491ebda69f3c22ab5d98e5aa76039a5841dc2189e4d0cd5e6c26446e8eb0",
+    "1-profile-candidate-8192-images/loaded-parent-storage.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "1-profile-candidate-8192-profile/cachyos-x8664/178254_agent_info.csv": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+    "1-profile-candidate-8192-profile/cachyos-x8664/178254_kernel_trace.csv": "4f55f72cbb8f4016950f994e33542aba114a51be7e602e4c9860e5b1cdf59af5",
+    "1-profile-candidate-8192-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "1-profile-candidate-8192.jsonl": "47a0c5932d93589a512f8d1e3ed041e43bc4fd575d0ad4a0b8cfec2980a25c6d",
+    "1-profile-candidate-8192.log": "cbe3886ec967508f2f9300fe01fd193b021df3bc26d1a57465b70d51a72dc973",
+    "2-control-warmup-command.json": "c2646ac226cad717bb6fbfafd0a3d29e146ff591a3ca8b5bead852820569357c",
+    "2-control-warmup-exit.json": "99549fe4a3fb38e6870b74b35d16c7a3f677e8fb748f56027aa2e05b2ef62b95",
+    "2-control-warmup-images/expected-candidate.hsaco": "b130348e3ed3754a088747be0a3bd022332742e900d11159c90f466f3c1ce325",
+    "2-control-warmup-images/expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "2-control-warmup-images/loaded-candidate-storage.hsaco": "b130348e3ed3754a088747be0a3bd022332742e900d11159c90f466f3c1ce325",
+    "2-control-warmup-images/loaded-codeobjects.json": "b7f5491ebda69f3c22ab5d98e5aa76039a5841dc2189e4d0cd5e6c26446e8eb0",
+    "2-control-warmup-images/loaded-parent-storage.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "2-control-warmup-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "2-control-warmup.jsonl": "99c956b229d942967e5d5780ce88d9a31bde3466b37cf503ee9e6ac7356eb55f",
+    "2-control-warmup.log": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+    "admission.json": "3ffc073ec65f930eb8e6e52747ec8e4f1d95f16df17fa276dc48b778850d64fe",
+    "binding.json": "3cc54ec3b5c86a25ca2e8ab066074d416e76564ed09082943e40673114c10b93",
+    "case-0-profile-control-8192.log": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+    "case-0-profile-control-8192.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-profile-control-8192.observations.json": "343c462c01e64947326b10a2911e3a2fcce384e0811fc2947c397f94c7e6debf",
+    "case-0-profile-control-8192.usage.json": "b5b5c23b15200d54871c4a1389bcb8543cebf6dc16f5d8584958fe57e83e5b28",
+    "case-1-profile-candidate-8192.log": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+    "case-1-profile-candidate-8192.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-1-profile-candidate-8192.observations.json": "7bc8dec197e48bddc90143732b3116cee8457ac9a6ae0d045051138db89d4b11",
+    "case-1-profile-candidate-8192.usage.json": "702c9866bb558759d4e1726b7dd4e447727bc01fd7ac16d9468a2b21d5947c73",
+    "case-2-control-warmup.log": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+    "case-2-control-warmup.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-2-control-warmup.observations.json": "a81a01d4c476e6bc75a64558a67636a458ba4b7a40f5163d35ead30e40df1465",
+    "case-2-control-warmup.usage.json": "c6cb6723e59fbc9538f524dd263745c7e1a31648812765a5975924a694bc8f73",
+    "core-case.py": "70b00b2c553c3af84464f484d0dcfe2b48f4ad8e70dc2502131ddbf6aa9a8533",
+    "created-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "expected-candidate.hsaco": "b130348e3ed3754a088747be0a3bd022332742e900d11159c90f466f3c1ce325",
+    "expected-parent.hsaco": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "keeper-progress.jsonl": "0a3bd7a32d654a1513da89a86640fd1614c54e43e6828e0f64a1f81ac76fca11",
+    "plan.json": "ffb6a6ae0608528490542edf9cc73d6a60cb428b7840a7624c488e8e09560199",
+    "profile-review.py": "2cb16b63ccb36c44bf27539a235e373f95fe7de4d0ad6bfbb80d30b94b04c0fe",
+    "qwen-bench": "a499c5933850d8bfe9bca276dc7c25d03042eb1a1337c3bfde5b4578bf524cfc",
+    "qwen-candidate-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "qwen-control-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "reference-frontiers.json": "6326b6cd3e18e06388a7db8b3e6df4b3125f297cc3d719dd70339833dce3b125",
+    "review.py": "f1da4d10945414e71f0afb54cc5fbe5ee5e3d342c9b4551b9d675a0f2f4767c2",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-8192",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-8192",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 1,
+      "case": "control-warmup",
+      "index": 2
+    }
+  ],
+  "error": "RuntimeError('case 2/control-warmup exited 1')",
+  "future_grant": false,
+  "label": "lie-q2-code-global32-model8k-20261030-r634",
+  "observer_error": null,
+  "owned_identities": [
+    {
+      "pid": 178186,
+      "process_group": 178186,
+      "start_ticks": 79628339
+    },
+    {
+      "pid": 178253,
+      "process_group": 178253,
+      "start_ticks": 79630052
+    },
+    {
+      "pid": 178311,
+      "process_group": 178311,
+      "start_ticks": 79631764
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "ffb6a6ae0608528490542edf9cc73d6a60cb428b7840a7624c488e8e09560199",
+  "scans": [
+    {
+      "groups": {
+        "178186": [],
+        "178253": [],
+        "178311": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "178186": [],
+        "178253": [],
+        "178311": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-30T21:19:43.937793+00:00"
+}

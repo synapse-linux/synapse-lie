@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "GPU_used": false,
+  "admitted": false,
+  "model_inference": false,
+  "actual_driver_exit": 1,
+  "stage_error": "RuntimeError('unexpected stage inventory')",
+  "strong_sha256": "c7c7e9d30d2ca578d60b378aff8b98c6bf12d979fa10755d2ff8e1b1fc02f431",
+  "owned_jobs": 0,
+  "retirement_scans": 2,
+  "registry_event_written": false,
+  "normal_default_changed": false,
+  "replacement": "R634",
+  "future_grant": false
+}
