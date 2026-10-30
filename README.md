@@ -10,6 +10,12 @@ result is pending. R624 is CPU analysis; R625 now passes seven CPU/sanitizer
 tests and full native-control preservation, with GPU qualification still open.
 No default or precision change follows from static evidence.
 
+The [R626 complete HC-buffer qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md)
+is built from the unchanged numerical objects. Four CPU/sanitizer/reader tests,
+owned-method refusals and real outer/inner review checks pass. The original
+schema-omission failure is reproduced by a real reader test. No R626 GPU run,
+loaded-module capture or speed result is claimed; R623 remains the active scope.
+
 The [R625 private HC-down operand variant](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-PREPARATION-R625.md)
 completes CPU/static preparation: all39.3million packet coordinates, raw half
 bits, actual four-pointer entry/refusals and seven normal/sanitizer/composition

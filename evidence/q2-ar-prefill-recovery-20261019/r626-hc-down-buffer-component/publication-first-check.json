@@ -1,0 +1,11 @@
+{
+  "check": "publication relative links",
+  "failure_observed": true,
+  "enclosing_shell_reported_exit_code": 0,
+  "python_exit_code_separately_recorded": false,
+  "following_command": "git diff --check",
+  "observed_traceback": "AssertionError: docs/PROGRESS.md historical link ../../evidence/q2-ar-prefill-recovery-20261019/r559-q2-panel-short-model256k/profile-boundary-observation.json",
+  "cause": "The checker scanned all historical PROGRESS sections, including obsolete evidence links outside this delivery.",
+  "correction": "Validate the changed PROGRESS section and current README/reports; retain the historical failure without altering old evidence or the numerical method.",
+  "numerical_source_binary_or_GPU_changed": false
+}

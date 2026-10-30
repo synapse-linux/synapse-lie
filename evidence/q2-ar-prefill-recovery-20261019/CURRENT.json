@@ -11589,7 +11589,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-30T17:36:54.121995+00:00",
+  "updated_at": "2026-10-30T17:58:07.596270+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -18646,7 +18646,7 @@
     "secondary_Q2_cohort_not_admitted": true,
     "new_GPU_work": false
   },
-  "parallel_CPU_completed_block": "R625: private HC-down raw-buffer128 operand-address preparation;7CPU/sanitizer tests and exact current native/metadata/resource audit complete. Numerical GPU/performance qualification pending.",
+  "parallel_CPU_completed_block": "R626 complete HC-down raw-buffer qualifier locally ready;4CTests,47method/18freeze/8outer-review controls pass. GPU qualification pending R623 verified release.",
   "r603": {
     "receipt": "docs/development/validation/qwen-q8-ar-weight-address-preparation-2026-10-30.json",
     "sha256": "acae7203e5a2b58f4b66d5c857cccbcfc0d5fc6eae451d3fdad65c3f3dcc9b7d",
@@ -19070,13 +19070,13 @@
     "model_result_pending": true,
     "normal_default_changed": false,
     "latest_verified_frontier_observation": {
-      "path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T173510283360Z.json",
-      "sha256": "f95a08fae3f553fefc7a0a8903a02d70ea48731c8f96fa52f8bab15a0490d450",
-      "current_case": "candidate-a",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T175452562495Z.json",
+      "sha256": "c35e1d559d45c5cc257ace700a55022f27e280e62d5f4281a390b47830194b5f",
+      "current_case": "control-b",
       "last_completed_model_point": {
-        "point": 109,
-        "context": 225280,
-        "model_points_observed": 110,
+        "point": 26,
+        "context": 55296,
+        "model_points_observed": 27,
         "output_tokens": 128,
         "review_pending": true
       },
@@ -19110,6 +19110,18 @@
           "case": "control-a",
           "event": "case_complete",
           "index": 4
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "candidate-a",
+          "event": "case_complete",
+          "index": 5
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "candidate-b",
+          "event": "case_complete",
+          "index": 6
         }
       ],
       "supervisor_alive": true,
@@ -19128,7 +19140,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Prepare the complete HC-down raw-buffer qualifier against the exact current native control,including full F32/half arrays,FP64,changed graphs and loaded-image capture;no new GPU scope until R623 verifies release.",
+  "next_CPU_action": "Finish collection/exact replay and all128context results for the sole live R623. Then freeze one R626 complete-operator scope against its verified release and fresh live state;no numerical object rebuild.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19138,5 +19150,14 @@
     "numerical_GPU_qualified": false,
     "performance_assessed": false,
     "normal_default_changed": false
+  },
+  "r626": {
+    "status": "LOCAL_QUALIFIER_READY_GPU_NOT_ADMITTED",
+    "receipt": "docs/development/validation/qwen-hc-down-buffer-qualifier-preparation-r626-2026-10-30.json",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md",
+    "method_draft_sha256": "9b1994a7e6c6924458c363b009f23ca9a74ead67c642cf6730fe1651e87fb53a",
+    "actual_GPU_execution": false,
+    "new_GPU_scope_admitted": false,
+    "pending_predecessor": "lie-ssm-lds-colour-model256k-20261030-r623"
   }
 }

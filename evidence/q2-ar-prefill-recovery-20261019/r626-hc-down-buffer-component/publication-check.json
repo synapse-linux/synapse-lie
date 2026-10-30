@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "exact_artifacts": 43,
+  "links_checked": 484,
+  "source_and_staged_input_identity": true,
+  "actual_GPU_execution": false,
+  "source_draft_not_admitted": true,
+  "changed_PROGRESS_section_only": true,
+  "historical_link_failure_retained": true
+}

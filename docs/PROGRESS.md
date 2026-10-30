@@ -1,3 +1,26 @@
+## 2026-10-30 — R626 complete HC-buffer qualifier locally ready
+
+R625 numerical objects are linked unchanged into one complete HC qualifier.
+All actual native/candidate images/functions and both current R622generic
+fallback bodies/metadata remain exact. One fixture graph-include edit and one
+reader schema-classification edit preserve all six numeric oracles and timing
+conditions. Four CPU CTests pass: graph normal/sanitizer, composition and the
+real complete inner array reader. It consumes120synthetic pairs/216FP64 and
+rejects36array defects/97protocol controls, including reproduction of the old
+inner schema omission. The actual outer/inner CPU review additionally rejects
+eight hash/exit/timeout/simulated-capture/reader faults. No CPU image copy is
+claimed as a runtime GPUcapture.
+
+47method refusals/archive staging/preserved exit7 and18freeze controls pass.
+The pending R623predecessor cannot admit. Local masked build/review peakCPU
+94.625C below98C. Draft scope:one300s fixture,1200s whole,CPU100C;full arrays,
+FP64,changed graphs,exact loaded module,both-order complete-operator timing,
+collection/replay,strong closure/release/two external scans. Owner-waived FD/
+port checks are not claimed. No R626GPUwork,model run or measured gain yet.
+R623 remains sole live scope;R584selected,MTPpaused.
+
+[Executable readiness, actual tests and complete open GPU contract](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md).
+
 ## 2026-10-30 — R625 HC-down buffer operand: CPU/static complete
 
 The private original-F16 HC-down variant changes only operand address delivery:

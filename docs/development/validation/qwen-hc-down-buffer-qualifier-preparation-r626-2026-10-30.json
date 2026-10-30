@@ -1,0 +1,301 @@
+{
+  "schema": "lie.qwen.hc-down-buffer-qualifier-preparation.v1",
+  "status": "LOCAL_QUALIFIER_READY_GPU_NOT_ADMITTED",
+  "CPU_only": true,
+  "actual_GPU_execution": false,
+  "full_GPU_numerics_qualified": false,
+  "performance_measured": false,
+  "model_inference": false,
+  "numerical_object_rebuilt": false,
+  "CPU_CTests": 4,
+  "build": {
+    "passed": true,
+    "GPU_used": false,
+    "numerical_object_rebuilt": false,
+    "exact_numerical_object": {
+      "path": "build/q2-hc-down-buffer-r625/CMakeFiles/hc_down_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-buffer-probe.hip.o",
+      "sha256": "a70d2dcbbc44887e5fd00ff9c379098826ca488034270a6481b622228c755981"
+    },
+    "exact_native_fallback_object": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r497-hc-down-reuse-component/selected-fallback.hip.o",
+      "sha256": "67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+    },
+    "native_fallback_current_R622_functions_exact": 2,
+    "native_fallback_current_R622_metadata_exact": true,
+    "binary": {
+      "path": "build/q2-hc-down-buffer-component-r626/lie-hc-down-buffer-qualify",
+      "sha256": "19341591e5e3876dfbad25f53b1e268f7a14d02d36274c7e85f2ddcc7f928fc4"
+    },
+    "expected_loaded_images": {
+      "parent": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/images-audited/co00.hsaco",
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+        "function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1"
+      },
+      "candidate": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r625-hc-down-buffer-preparation/images-audited/co00.hsaco",
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_118HcDownBufferKernelEPKtS4_PfP6__half",
+        "function_sha256": "97fa099345529da447392dfde95d345da106747dca956edde06166ad7a86cbf5"
+      },
+      "fallback": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/fallback-images/co00.hsaco",
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+        "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106"
+      }
+    },
+    "exact_linked_images": {
+      "parent": {
+        "expected_image_sha256": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+        "expected_image_bytes": 63192,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/linked-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+        "function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+        "function_bytes": 3652
+      },
+      "candidate": {
+        "expected_image_sha256": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+        "expected_image_bytes": 63192,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/linked-images/co00.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_118HcDownBufferKernelEPKtS4_PfP6__half",
+        "function_sha256": "97fa099345529da447392dfde95d345da106747dca956edde06166ad7a86cbf5",
+        "function_bytes": 3396
+      },
+      "fallback": {
+        "expected_image_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+        "expected_image_bytes": 61544,
+        "embedded_image_paths": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/linked-images/co01.hsaco"
+        ],
+        "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+        "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+        "function_bytes": 3924
+      }
+    },
+    "function_symbols": {
+      "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+      "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_118HcDownBufferKernelEPKtS4_PfP6__half"
+    },
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "hc-down-operand-buffer",
+      "private_rows": 2048,
+      "parent_kernels": 1,
+      "candidate_kernels": 1,
+      "performance_assessed": false
+    },
+    "CPU_CTests": 4,
+    "commands": [
+      {
+        "label": "configure",
+        "argv": [
+          "cmake",
+          "-G",
+          "Ninja",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_buffer_component",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-buffer-component-r626",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+          "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+          "-DLIE_NUMERICAL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-buffer-r625/CMakeFiles/hc_down_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-buffer-probe.hip.o",
+          "-DLIE_NUMERICAL_SHA256=a70d2dcbbc44887e5fd00ff9c379098826ca488034270a6481b622228c755981",
+          "-DLIE_FALLBACK_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r497-hc-down-reuse-component/selected-fallback.hip.o",
+          "-DLIE_FALLBACK_SHA256=67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "build",
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-buffer-component-r626",
+          "--parallel",
+          "2"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "CTest",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-buffer-component-r626",
+          "-V",
+          "--output-on-failure"
+        ],
+        "actual_exit_code": 0
+      },
+      {
+        "label": "preflight",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-buffer-component-r626/lie-hc-down-buffer-qualify",
+          "--build-info"
+        ],
+        "actual_exit_code": 0
+      }
+    ],
+    "fixture_composition": {
+      "kind": "fixture",
+      "canonical_sha256": "9999d737f1c541962837d22c30888c7c20327764e5ed1ac37b7f4e84b4d869cd",
+      "reversible_protocol_edits": 1,
+      "reverse_projection_exact": true,
+      "numerical_array_oracles_changed": false,
+      "timing_conditions_changed": false,
+      "original_full_raw_arrays_retained": true
+    },
+    "reader_composition": {
+      "kind": "reader",
+      "canonical_sha256": "65976e4d48f78fe33bff2cc4fbb6f1beabd0b3d82f0d521ae56c1c79e20a87d3",
+      "reversible_protocol_edits": 1,
+      "reverse_projection_exact": true,
+      "numerical_array_oracles_changed": false,
+      "timing_conditions_changed": false,
+      "original_full_raw_arrays_retained": true
+    },
+    "independent_reader": {
+      "path": "build/q2-hc-down-buffer-component-r626/review-hc-down-buffer.py",
+      "sha256": "2f98627fb7d2de887c20ec88c43e53bd5feef79556af04b73367c3c0c294b2df"
+    },
+    "independent_base_reader": {
+      "path": "build/q2-hc-down-buffer-component-r626/review-hc-down-buffer-base.py",
+      "sha256": "ee7ebc0b3869c1f13dacaccf4fca98c5d7a6d2fe42c6690ed90695618d418993"
+    },
+    "full_GPU_numerics_qualified": false,
+    "performance_measured": false,
+    "new_GPU_scope_admitted": false,
+    "R623_frozen_sources_unchanged": true,
+    "selected": "R584",
+    "normal_default_changed": false,
+    "MTP_paused": true
+  },
+  "method_checks": {
+    "negative_controls": 47,
+    "unchanged_owned_helpers": [
+      "abort_signal",
+      "digest",
+      "event",
+      "group_members",
+      "kfd",
+      "now",
+      "observe",
+      "owned_kfd_snapshot",
+      "precheck",
+      "proc_group",
+      "proc_start",
+      "receive_plan",
+      "retire_group",
+      "run_command",
+      "save",
+      "sha_file",
+      "stat",
+      "thermal"
+    ],
+    "actual_nonzero_exit_preserved": true
+  },
+  "freeze_checks": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "admission": false,
+    "refusal_count": 18,
+    "refusals": [
+      "boot_id",
+      "kfd",
+      "strong_sha256",
+      "release_sha256",
+      "model_stat",
+      "memory_available_kib",
+      "disk_free_bytes",
+      "CPU_mC",
+      "CPU_mC",
+      "CPU_mC",
+      "tail-boot_id",
+      "tail-event",
+      "tail-label",
+      "tail-strong_closure_sha256",
+      "tail-receipt_sha256",
+      "tail-receipt",
+      "tail-future_grant",
+      "actual-unclosed-or-uncollected-R623"
+    ],
+    "actual_local_readiness_checked": true,
+    "exact_model_predecessor_closure_gate_preserved": true,
+    "external_checker_scope_exact": true,
+    "plan_sha256": "9b1994a7e6c6924458c363b009f23ca9a74ead67c642cf6730fe1651e87fb53a"
+  },
+  "outer_inner_reader_checks": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "real_outer_and_inner_reader_exercised": true,
+    "synthetic_array_pairs": 120,
+    "synthetic_FP64_witnesses": 216,
+    "invalid_controls": 8,
+    "refusals": [
+      "wrong-plan-sha",
+      "failed-or-timeout-child",
+      "failed-or-timeout-child",
+      "changed-loaded-parent",
+      "changed-loaded-candidate",
+      "wrong-capture-byte-extent",
+      "failed-capture",
+      "changed-inner-reviewer"
+    ],
+    "actual_GPU_or_module_capture_claimed": false
+  },
+  "inner_CPU_reader": {
+    "complete_synthetic_array_pairs": 120,
+    "synthetic_FP64_witnesses": 216,
+    "deliberately_wrong_array_rejections": 36,
+    "graph_and_protocol_rejections": 97,
+    "old_inner_schema_omission_reproduced_and_corrected": true
+  },
+  "source_protocol_composition": {
+    "reversible_edits": 2,
+    "unchanged_numerical_oracle_functions": 6,
+    "unchanged_timing_conditions": true,
+    "missing_duplicate_or_repeated_transform_refusals": 8
+  },
+  "planned_GPU_operation_contract": {
+    "FP64_witnesses": 216,
+    "K": 10240,
+    "M": 320,
+    "actual_graphs": 3,
+    "calls_per_event": 48,
+    "changed_input_graph_replays": 3,
+    "comparisons": 1,
+    "complete_array_pairs": 120,
+    "distinct_timing_banks": 3,
+    "equal_idle_ms_per_arm": 500,
+    "explicit_graph_arguments": 32,
+    "explicit_selected_shape_array_pairs": 104,
+    "graph_dependency_edges": 5,
+    "graph_kernel_nodes": 8,
+    "measured_pairs_per_comparison": 12,
+    "prewarm_calls_per_arm": 192,
+    "prewarm_graph_replays_per_arm": 64,
+    "private_rows": 2048,
+    "separately_labelled_native_fallback_pairs": 16,
+    "threads": 256,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_comparison": 14,
+    "warmup_pairs_per_comparison": 2
+  },
+  "draft_plan_sha256": "9b1994a7e6c6924458c363b009f23ca9a74ead67c642cf6730fe1651e87fb53a",
+  "pending_predecessor": "lie-ssm-lds-colour-model256k-20261030-r623",
+  "owner_waived_leases": [],
+  "owner_waived_ports": [],
+  "future_grant": false,
+  "selected": "R584",
+  "MTP_paused": true,
+  "normal_default_changed": false
+}
