@@ -2,8 +2,8 @@
 # R625: private HC-down operand addressing, CPU/static gates complete
 
 **Seven CPU tests and the full-function audit pass. No GPU numerical or
-performance test has run for this candidate.** R623 remains the sole active
-GPU workload; R584 remains selected and MTP stays paused.
+performance test has run for this candidate.** R623 was the sole active
+GPU workload at this preparation checkpoint; R584 remains selected and MTP stays paused.
 
 ## Hypothesis and exact scope
 

@@ -1,3 +1,18 @@
+## 2026-10-30 — R623 full256K GPU comparison closed and replayed
+
+Complete2K–256K ABBA model comparison passes all8commands,148hashes,exact saved CPU replay and two external scans. PP1380.090to1388.938tok/s(+0.641131%);AR26.57920to26.58591(+0.025254%,unchanged dispatch). All128PPcontext means improve;101are positive in both pairs. PP whole-curve order changes+0.098363/+1.184540%. Control-b drift is retained;the single profiled pair moves the other way. No whole gain is causally attributed to the target kernel.
+
+All physical prefixes and full128-token reference streams pass. This is
+not a Terminal Bench quality gate; original Q8/F16/F32 values and ordered math
+stay unchanged. The phase-limited prefill candidate is accepted for normal
+shared-core delivery without a minimum gain floor; actual integration/default
+promotion is still pending. R584selected,MTPpaused. R626 is locally ready for
+one separate complete-operator scope after fresh live admission; no own GPU
+job remains. CPU/GPU peaks88.25/85C,CPU limit100C. Owner-waived leases/ports
+remain empty and no waived check is claimed.
+
+[All128 measured contexts, all768 samples and signed profile closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL256K-R623.md).
+
 ## 2026-10-30 — R626 complete HC-buffer qualifier locally ready
 
 R625 numerical objects are linked unchanged into one complete HC qualifier.

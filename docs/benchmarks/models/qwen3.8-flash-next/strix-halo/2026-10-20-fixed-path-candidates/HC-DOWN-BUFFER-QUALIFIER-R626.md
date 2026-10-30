@@ -3,7 +3,7 @@
 
 **The executable and CPU review gates pass. No R626 GPU command has run.**
 This prepares R625's unchanged numerical object for a single complete operator
-comparison. R623 remains the only admitted GPU scope; R584 selected, MTP paused.
+comparison. R623 was the only admitted scope at this preparation checkpoint; R584 selected, MTP paused.
 
 ## What is complete locally
 

@@ -1,12 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual R623 full 256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL256K-R623.md)
+has completed: all 128 context means and all 768 warmup/measured samples are
+published. PP aggregate is **1380.090 to 1388.938 tok/s (+0.641131%)**; both
+whole-curve order pairs improve and all 128 PP means rise. Ordinary AR is
+26.57920 to 26.58591 tok/s (+0.025254%, unchanged decode dispatch). All eight
+commands, 148 hashes, exact saved CPU replay and two external scans pass.
+Control-b drift and contrary profiled timings remain explicit. The prefill
+candidate is retained for normal shared-core delivery; that integration is
+pending, so R584 is still selected. MTP paused. R626 may now request fresh
+admission for its prepared complete HC operator test; no GPU work remains.
+
 The [latest experiment/test checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 separates completed GPU tests from analysis and untested drafts. R621 completes
 component qualification; R622 completes the original-model 2K–8K comparison.
-At the 2026-10-30 17:24 UTC checkpoint, R623 has completed both 256K profiles,
-both warmups and control-a; candidate-a is running. Its final long-context
-result is pending. R624 is CPU analysis; R625 now passes seven CPU/sanitizer
+R623 now has complete verified 256K results above. R624 is CPU analysis; R625 now passes seven CPU/sanitizer
 tests and full native-control preservation, with GPU qualification still open.
 No default or precision change follows from static evidence.
 
@@ -14,7 +23,7 @@ The [R626 complete HC-buffer qualifier](docs/benchmarks/models/qwen3.8-flash-nex
 is built from the unchanged numerical objects. Four CPU/sanitizer/reader tests,
 owned-method refusals and real outer/inner review checks pass. The original
 schema-omission failure is reproduced by a real reader test. No R626 GPU run,
-loaded-module capture or speed result is claimed; R623 remains the active scope.
+loaded-module capture or speed result is claimed; its R623 predecessor is now closed.
 
 The [R625 private HC-down operand variant](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-PREPARATION-R625.md)
 completes CPU/static preparation: all39.3million packet coordinates, raw half
@@ -22,20 +31,19 @@ bits, actual four-pointer entry/refusals and seven normal/sanitizer/composition
 tests pass. Native control bytes/metadata remain exact. Raw buffer128 delivery
 reduces static packets598to577 and usedVGPR138to126, but reservedVGPR stays248
 and SGPR rises17to25. No GPU speedup or numerical qualification is claimed.
-R623 remains the sole live GPU scope; R584 selected, MTP paused.
+R623 was the sole live scope at that preparation checkpoint. R584 selected, MTP paused.
 
 The [R624 CPU fixed-path intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-INTAKE-R624.md)
 reuses closed R622traces to price the next work:HC and dense projections together
 cost47.601% of profiled prefill kernel time. Full HC ELF/resource/caller checks
 identify the current fixed4-pointer HC-down path and its integer address work.
 A distinct raw-buffer operand-address axis is proposed,not implemented or GPU
-qualified. R623 remains the only live GPU scope;no default or precision change.
+qualified by that intake. Its then-active R623 scope is now closed;no default or precision change.
 
 The [R623 full256K follow-up](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL256K-R623.md)
-is actually admitted and running on `.157`,using the same R622binary OFF/ON.
-All128context frontiers are declared,with PP2048/chunk2048/TG128,C1AR,noMTP,
-cacheoff;206method refusals and21fresh-state controls pass. This is a live
-comparison,not a long-context performance result. R584selected,MTPpaused.
+has completed on `.157`, using the same R622 binary OFF/ON. Every declared
+frontier verifies under PP2048/chunk2048/TG128,C1AR,noMTP,cacheoff. Full results
+and the complete sample/order ledger are linked above. R584 selected,MTP paused.
 
 The [actual original-model R622 corpus-walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL8K-R622.md)
 tests the qualified LDS layout through the common C17 bench/server caller.
