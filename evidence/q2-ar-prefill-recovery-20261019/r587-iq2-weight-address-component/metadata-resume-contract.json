@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "original_collector_sha256": "e3e98057fa199f0058836e2883e4947f779b6cd21deb8d2cb90f428d657d2dff",
+  "original_GPU_commands_and_frozen_reviewer_unchanged": true,
+  "only_transport_and_archive_filename_changed": true,
+  "exact_full_array_replay_body_reused": true,
+  "new_GPU_work": false,
+  "raw_arrays_retained_remote": true
+}

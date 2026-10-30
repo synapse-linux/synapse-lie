@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115",
+  "runner_source_sha256": "2611a08871a9c1537b526be51bb2494fa4f382c41f5547cad4a66fd5f83bb837",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r587-iq2-weight-address-component/lie-iq2-weight-address-20261030-r587-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

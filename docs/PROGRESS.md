@@ -34914,3 +34914,55 @@ evidence. Next R583original-IQ2 raw/alignment/full mixed numerical GPUgate.
 Strong02f53712100d3a01b04541e0eb9462211d90076d4a0ed1144739f9f52a4e4ebd;
 release36a6b87c845dd77b6b06782ac4b6b4fa8e0c08c251ea0298b1392590caea1994.
 [All timings and delivery decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-BUFFER-NORMAL-DELIVERY-R586.md).
+
+## 2026-10-30 — R587 exact-object IQ2 raw/full mixed scope admitted
+
+One full original-IQ2 address-axis qualification uses exact R582objects/R583
+clients,no numerical compilation. Nine scopes:raw,both global32/buffer32gathers,
+four separate profiles. Original nested fixture/full numerical/FP64/graph/profile
+readers stay byte-exact.73CPUrefusals/all alias+child-plan hashes,three masked
+identities/exit7and correct external scope path pass;18fresh-state refusals.
+Raw24full records/all65536scales/eight phases;four mixed cases plan1740complete
+pairs,6528FP64witnesses/12changed graph replays/9216actual arguments. No quality
+or model-throughput/default claim from these synthetic arrays.
+
+Fresh R586strong02f53712/release36a6b87c,148hashes/exact replay and live gates
+pass. Actual admission23:52:37.252376UTC,supervisor162794/start71912589,three
+masked preflights0;rawcase0observed. Plan6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115.
+Raw180s,numerics900s,profiles300s,review1200s,whole7200s,CPU100C. Existing
+FD/peerwaivers:leases=[],no lock/port claim. Own retirement/strong/release/two
+external scans/exact full-array CPUreplay required. Arrays stay remotely;no
+local raw-array-copy claim. NormalR584andMTPpause stay;one GPUwindow only.
+[Method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-R587-METHOD.md).
+
+## 2026-10-30 — R587 IQ2 qualification closed;small global32positive retained
+
+All9synthetic GPUcommands,frozen full review and keeper exit0in709.028s.
+Actual24raw records cover every scale/code group,all65536half-scale bit patterns,
+eight alignments/three readers. Four mixed cases pass1740complete output/
+reference pairs,6528FP64witnesses,12changed-input graph replays,768actual nodes,
+9216arguments,764edges and84invalid enqueues. All complete loaded images and
+four signed wide/tail/gap profile ledgers pass. Original numerical/timing/graph
+oracles and exact R582objects remain;no numerical recompile or precision change.
+
+Global32gather0native222.149774to221.816999ms(-0.149798%,5/6favorable),gather1
+222.098819to221.961776(-0.061703%,4/6). Its gather1ABstratum loses0.047742%;all
+other strata improve. Retain both positive complete means/9of12pairs for an
+actual-model integration/guard gate,without a gain floor or hiding that order
+counterexample. Initial publication's conservative mixed label stays exact;
+post-assessment records the small positive,not a stable all-order/model gain.
+Buffer32loses1.492768/1.629171%,0of12favorable,both order strata slower;privateOFF.
+Separate profiles also move unchanged tail timing;no DRAM/occupancy/causal claim.
+
+Initial gzip metadata transfer exits1after180s;original error/partial stay.
+No GPUor frozen review rerun. Separately owned zstd metadata transfer0finishes
+36.063s,followed by exact unchanged full saved-array CPUreplay0and360hashes
+before/after. Five full compressed archives11,487,047,441bytes stay on .157;
+only metadata/images collected locally. Two external scans before CPUreplay
+show owned PID/start/groups absent,KFDempty,boot/modelstat/registry linkage pass.
+No extra post-replay scan claimed. CPU/GPUpeak82.375/78C,CPU100C. Leases=[]under
+waiver,no lock/port claim. Strongb86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2;
+release8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0.
+No own job/waiter/reservation/futuregrant. NormalR584unchanged,MTPpaused;
+next exact global32shared C17model caller and matched PP2048/TG128qualification.
+[All timings and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-R587-DECISION.md).

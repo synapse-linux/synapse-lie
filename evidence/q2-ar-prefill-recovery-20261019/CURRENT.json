@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R586automatic normal SSM delivery qualified/selected;all outputs/images/148hashes/exact replay/two scans pass",
+  "latest_completed_block": "R587full IQ2raw/mixed/graph/image/operator qualification and exact CPUreplay closed;global32small positive retained,buffer32negative OFF",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-ssm-q8-buffer-normal8k-20261029-r586",
-    "plan_sha256": "a55dae6d02d11a410d7d36ec7f125a9b576b5f6b4dfc66aef5ad3ffa30aea31e",
-    "strong_sha256": "02f53712100d3a01b04541e0eb9462211d90076d4a0ed1144739f9f52a4e4ebd",
-    "release_sha256": "36a6b87c845dd77b6b06782ac4b6b4fa8e0c08c251ea0298b1392590caea1994",
+    "label": "lie-iq2-weight-address-20261030-r587",
+    "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115",
+    "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
+    "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "NORMAL_PREFILL_DELIVERED"
+    "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare/freeze original-IQ2 R583raw and complete same-feature mixed-route GPUqualification over exact objects;fresh R586release gates required.",
+  "next": "Global32current C17caller/ISA/CPU-sanitizer integration first;then fresh actual-model gate. No unchanged component retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,15 +46,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-q8-buffer-normal8k-20261029-r586",
-    "plan_sha256": "a55dae6d02d11a410d7d36ec7f125a9b576b5f6b4dfc66aef5ad3ffa30aea31e",
-    "strong_sha256": "02f53712100d3a01b04541e0eb9462211d90076d4a0ed1144739f9f52a4e4ebd",
-    "release_sha256": "36a6b87c845dd77b6b06782ac4b6b4fa8e0c08c251ea0298b1392590caea1994",
+    "label": "lie-iq2-weight-address-20261030-r587",
+    "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115",
+    "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
+    "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "NORMAL_PREFILL_DELIVERED"
+    "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "R583GPU numerics/raw/graph/loaded images before performance or model selection. No unchangedSSM/full256Kretry.",
+  "next_action": "Preserve both positive gather means and opposed order guard;integrate only qualified global32body without weight/value/rounding change. NormalR584until actual model acceptance.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3668,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R584normal products selected after R586;R583IQ2 complete GPUqualification is next,not yet admitted.",
+  "current_work": "Prepare exact qualified global32shared-model diagnostic integration on normalR584;buffer32private OFF,no new model scope yet.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6357,8 +6357,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R586actual automatic normal product delivery and retirement accepted;selected artifact advancedR509toR584",
-  "last_completed_block": "R586automatic normal SSM prefill delivery selected",
+  "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
+  "last_completed_block": "R587global32component positive retained for model guard gate",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8106,7 +8106,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: R586normal SSMdelivery selected;all signed guard samples retained",
+  "last_goal_turn_classification": "progress: R587complete original-IQ2 GPUqualification,360hashes/exact full-array CPUreplay;small global32positive retained and buffer32negative closed",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -8160,7 +8160,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "CPU-only R583window method qualification against actual current selectedR584and R586closure;no new frozen GPUwindow yet.",
+  "next_available_safe_action": "CPU/GPU-masked source/binding preparation for global32current shared C17model caller;no new GPUwindow admitted.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17506,15 +17506,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-q8-buffer-normal8k-20261029-r586",
-    "plan_sha256": "a55dae6d02d11a410d7d36ec7f125a9b576b5f6b4dfc66aef5ad3ffa30aea31e",
-    "strong_sha256": "02f53712100d3a01b04541e0eb9462211d90076d4a0ed1144739f9f52a4e4ebd",
-    "release_sha256": "36a6b87c845dd77b6b06782ac4b6b4fa8e0c08c251ea0298b1392590caea1994",
+    "label": "lie-iq2-weight-address-20261030-r587",
+    "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115",
+    "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
+    "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "NORMAL_PREFILL_DELIVERED"
+    "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -17957,5 +17957,21 @@
     "normal_qualification": "docs/development/validation/qwen-hc-moe-normal8k-2026-10-28.json",
     "delivery_decision": "docs/development/validation/qwen-hc-moe-normal-delivery-2026-10-28.json",
     "reference_for_future_experiments": "R509 selected at canonical PP2048/chunk2048/TG128; R482 retained unchanged as historical control. Normal delivery measured through8K; R508 full256Ksame-body lineage remains distinct. No all-cell noninferiority claim."
+  },
+  "r587": {
+    "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED",
+    "receipt": "docs/development/validation/qwen-iq2-weight-address-component-2026-10-30.json",
+    "sha256": "c9c4a90b46a49fbfaa22f418c966c2ca0ac98234b454a9bd5cb2c93b2ebdba8c",
+    "decisions": {
+      "global32": "MIXED_COMPONENT_RETAINED_PRIVATE_ONLY",
+      "buffer32": "COMPONENT_REGRESSION_PRIVATE_OFF"
+    },
+    "GPU_used": true,
+    "model_inference": false,
+    "normal_selected_artifact_changed": false,
+    "decision": "docs/development/validation/qwen-iq2-weight-address-decision-2026-10-30.json",
+    "decision_sha256": "19ea707b4f18fedeb971ba0f7214bbee6b2ef44b2ea2fed40f7c15b93411669c",
+    "global32_positive_retained": true,
+    "buffer32_private_OFF": true
   }
 }

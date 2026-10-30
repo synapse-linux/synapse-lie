@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Original-IQ2 address qualification R587](IQ2-WEIGHT-ADDRESS-R587-DECISION.md)
+completes all9GPUcases/review,1740full pairs/6528FP64witnesses/24raw arrays,
+actual graphs/whole images,360hashes,exact saved-array CPUreplay and external
+retirement. Global32complete gather means improve0.149798/0.061703%,9/12pairs;
+one opposed order stratum remains. Retain the small positive for shared-model
+guards without a gain floor;no model-speed/default claim. Buffer32loses
+1.492768/1.629171%,0/12pairs and staysOFF. All signed samples/profile ledgers
+remain. NormalR584andMTPpause stay;next is exact global32C17model integration.
+
 [Automatic normal SSM delivery R586](SSM-Q8-BUFFER-NORMAL-DELIVERY-R586.md)
 selects the normal R584bench/server/captured products after actual automatic
 caller/images/full-output qualification,148hashes,exact CPUreplay and two
@@ -9,7 +18,7 @@ all-context noninferiority proof. Native AR/fallbacks stay,MTPpaused. All
 [four contexts and24samples](SSM-Q8-BUFFER-NORMAL8K-R586.md)remain. Normal
 delivery is measured through8K;R580same-body256Kevidence is separate. Earlier
 entries below describe their recorded checkpoints and do not override this
-selected artifact. IQ2R583raw/full mixed GPUqualification is next.
+selected artifact. IQ2R583qualification closes in R587above.
 
 [Normal SSM buffer preparation R584](SSM-Q8-BUFFER-NORMAL-PREPARATION-R584.md)
 builds automatic prefill selection without an environment override.33CPU/

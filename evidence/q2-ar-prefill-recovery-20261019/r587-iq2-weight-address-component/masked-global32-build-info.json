@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"real_route_records":48,"operator":"iq2-feature-weight-global32-real","target":"gfx1151","candidate_tile_rows":128,"candidate_features":128,"native_features":128,"native_tail_features":64,"threads":256,"weight_banks":48,"performance_assessed":false}

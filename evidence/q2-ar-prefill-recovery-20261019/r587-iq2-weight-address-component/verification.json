@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "local_artifact_hashes_verified": 355,
+  "artifact_hashes_verified": 360,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_collected_locally": false,
+  "full_array_CPU_replay": true,
+  "actual_launch_exit": 0,
+  "external_passed": true,
+  "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
+  "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
+  "quality_assessed": false,
+  "model_throughput_assessed": false,
+  "component_performance_assessed": true,
+  "metadata_archive_bytes": 13915131,
+  "metadata_archive_sha256": "15edd45bc88f2b3a14f5e52b1c3dc6e54ece1728f80ec9b3d33e47dd5b4fec4f",
+  "raw_archives": {
+    "lie-iq2-weight-address-20261030-r587-buffer32/gather0/arrays.bin.gz": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+    "lie-iq2-weight-address-20261030-r587-buffer32/gather1/arrays.bin.gz": "6718a41f13aca7c2b273d5fd5b1a65948047d37b4e21ee92c4206e8843c89ec0",
+    "lie-iq2-weight-address-20261030-r587-global32/gather0/arrays.bin.gz": "b2b95c6d3bdd78aa9b9a0f315fff55ecd40b24d48c4ba377f5f170669867d36c",
+    "lie-iq2-weight-address-20261030-r587-global32/gather1/arrays.bin.gz": "6718a41f13aca7c2b273d5fd5b1a65948047d37b4e21ee92c4206e8843c89ec0",
+    "raw/arrays.bin.gz": "982c94b2ed84a5de5822953045608a35ee85c222f6edaed7410bd2b8e4fae2f0"
+  },
+  "error": null
+}

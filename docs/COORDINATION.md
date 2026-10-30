@@ -15456,3 +15456,31 @@ Leases=[]under existing waiver;no waived-lock or port claim. NormalR584selected
 with all signed2K..8Kguards retained;no new full256Knormal/HTTP/task-quality/MTP
 claim. No owned job/FD/lease/waiter/reservation/futuregrant. IQ2qualification
 needs its own fresh frozen method/admission;none is claimed here.
+
+## 2026-10-30 — R587 original-IQ2 raw/full mixed admission
+
+Frozen6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115,
+runlie-iq2-weight-address-20261030-r587. R586strong02f53712/release36a6b87c
+and148hash/exact replay/two scans verify;fresh boot/registry/KFD/model-stat/
+resources/library checks pass before freeze and stage. Three masked identities0;
+admitted23:52:37.252376UTC,supervisor162794/start71912589. Nine bounded synthetic
+raw/numerical/profile commands,no model inference/payload/hash,remote build,
+install,tuning,foreign cleanup or futuregrant. Limits raw180/numerics900/profile300/
+review1200/whole7200seconds,CPU100C;stop firstfailure. Standing FD/peerwaiver,
+leases=[],no lock/port claim. Keeper retains own group/strong/release obligations;
+external two scans and exact full-array CPUreplay required. No second window.
+
+## 2026-10-30 — R587 complete retirement and independent replay
+
+Same admitted R587plan6ae8a197 completes9GPUcommands/frozen review/keeper0.
+Strongb86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2;
+release8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0.
+360hashes/exact full saved-array CPUreplay pass. First gzip transfer timeout1
+retained,prior exact archive process absent;owned zstd metadata recovery0in
+36.063s,no GPUretry,CPUreplay unchanged. Five full raw archives stay remotely;
+no local raw-array-copy claim. Two external owned PID/start/group scans empty,
+KFDempty,boot/modelstat/registry links match before CPUreplay. No extra
+post-replay scan claimed. CPU/GPU82.375/78C,CPU100C. Existing FD/peerwaiver:
+leases=[],no lock/port check claim. No own job/lease/waiter/reservation/futuregrant.
+Only global32small component positive retained for later model guards;
+normalR584unchanged. Any later GPUwindow needs a new frozen scope/live gates.

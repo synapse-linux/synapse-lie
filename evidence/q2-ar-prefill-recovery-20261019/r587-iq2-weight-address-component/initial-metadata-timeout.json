@@ -1,0 +1,10 @@
+{
+  "actual_collection_exit_code": 1,
+  "reason": "gzip metadata transport exceeded180s after all GPUcommands/review/keeper0",
+  "original_collector_sha256": "e3e98057fa199f0058836e2883e4947f779b6cd21deb8d2cb90f428d657d2dff",
+  "partial_archive_bytes": 52232192,
+  "partial_archive_sha256": "45b2704072ee2faa156ffd47807dddbe953395d6b7c9f437465cdf5bce48701c",
+  "partial_archive_is_not_qualification_evidence": true,
+  "original_error_and_partial_retained": true,
+  "new_GPU_work": false
+}

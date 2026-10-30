@@ -1945,11 +1945,43 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 First interpreter8/base64-key1failures and exact source are
                 retained;corrected checks pass. Active R580unchanged.
                 [Qualifier preparation](validation/qwen-iq2-weight-address-qualifier-2026-10-29.json).
-              - [ ] Run actual raw/alignment and complete mixed-route GPU
+                - [x] R587actual-scope preparation:73CPUrefusals,all nine
+                  nested scopes/alias hashes,original nested case/full oracles,
+                  three masked identities and actual child exit7pass;18fresh
+                  states refuse. External checker binds the new scope path.
+                  Exact R583objects,raw24arrays,both address/gather modes and
+                  four separate profiles are frozen;no numerical recompile.
+                  Fresh R586closure and live gates pass;admitted23:52:37UTC,
+                  supervisor162794/start71912589,three preflights0,rawcase0.
+                  Actual complete numerical/profile/replay/retirement outcome
+                  remains open;normalR584andMTPpause stay.
+                  [Frozen method](validation/qwen-iq2-weight-address-method-2026-10-30.json).
+                  - [x] R587actual complete gate:all9commands/frozen review/
+                    keeper0,24raw records/all65536scales/eight alignments,
+                    1740complete pairs/6528FP64witnesses,12changed replays,
+                    768nodes/9216arguments/764edges/84actual binding refusals,
+                    whole loaded images and4exact profile ledgers pass.
+                    360hashes/full saved-array CPUreplay/two external scans
+                    verify. First gzip transfer180s timeout retained;owned
+                    zstd metadata recovery36.063s,replay unchanged,no GPUretry.
+                    Global32complete means-0.149798/-0.061703%,9/12favorable,
+                    one ABstratum+0.047742%retained. Keep this small positive
+                    for actual-model guards,no gain floor/all-order claim.
+                    Buffer32+1.492768/+1.629171%,0/12favorable staysOFF.
+                    NormalR584/MTPpause unchanged;no model-speed claim.
+                    [Full result and guarded decision](validation/qwen-iq2-weight-address-decision-2026-10-30.json).
+              - [x] Run actual raw/alignment and complete mixed-route GPU
                 qualification for both address modes/gathers,including loaded
                 images,changed graphs,full saved arrays and operator timing;
-                then decide whether a model comparison is warranted. No new
-                admission/default or speed claim follows from R583compilation.
+                decide whether a model comparison is warranted. R587closes:
+                retain only global32small component benefit for model guards;
+                buffer32negative stays private/OFF. No model/default claim.
+              - [ ] Bind exact qualified global32body/fallback through the
+                current shared C17model caller,with CPU/sanitizer/ISA/call-chain
+                proof;then a fresh actual-model images/launches/native output
+                and matched PP2048/TG128gate,including all integration overhead.
+                Do not rerun the unchanged component or promote from static
+                instructions/one profile. NormalR584stays until acceptance.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

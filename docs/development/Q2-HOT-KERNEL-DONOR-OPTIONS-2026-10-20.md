@@ -2495,3 +2495,21 @@ with exact signed closure;not throughput,physical-bandwidth or occupancy proof.
 Ordinary AR dispatch unchanged;guard+0.035896%is not causal decode acceleration.
 P01broader fragment reuse and R583IQ2GPU gates remain;MTPpaused.
 [Complete curve/decision](validation/qwen-ssm-q8-buffer-model256k-2026-10-29.json).
+
+### P02 original-IQ2 address delivery result — R587
+
+Actual exact-object qualification now closes:24raw records/all65536scale bits/
+eight phases;1740complete numerical pairs/6528FP64witnesses,12changed graph
+replays/9216actual arguments,whole loaded images/four exact profile ledgers,
+360hashes and identical saved-array CPUreplay/external retirement pass.
+Global32complete gather latencies-0.149798/-0.061703%,9/12favorable;gather1AB
++0.047742%and every slower sample remain. Retain this small positive for actual
+shared-model overhead/guard admission;do not veto by an arbitrary gain floor or
+claim all-order/model speed. Buffer32+1.492768/+1.629171%,0/12favorable,and both
+order strata slower remains privateOFF. Fewer static packets do not admit it.
+Profiles also shift unchanged tail time and establish no resource/DRAM cause.
+Original66-byte data/rounding/WMMA/SwiGLU/barriers/native tails stay. NormalR584
+and MTPpause stay. Next exact global32C17caller/CPU-sanitizer/ISA integration,
+then fresh actual-model images/launches/output/PP2048-TG128;no unchanged
+component retry or broader P02/2300PP/37AR closure.
+[Qualified result/decision](validation/qwen-iq2-weight-address-decision-2026-10-30.json).

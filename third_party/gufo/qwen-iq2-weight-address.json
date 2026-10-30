@@ -67,5 +67,16 @@
     },
     "GPU_qualified": false,
     "model_selected": false
+  },
+  "GPU_component_qualification": {
+    "receipt": "docs/development/validation/qwen-iq2-weight-address-decision-2026-10-30.json",
+    "sha256": "19ea707b4f18fedeb971ba0f7214bbee6b2ef44b2ea2fed40f7c15b93411669c",
+    "numerics_graphs_loaded_images_and_full_CPU_replay": true,
+    "global32_small_component_positive_retained": true,
+    "global32_opposed_order_guard_preserved": true,
+    "buffer32_component_negative_private_OFF": true,
+    "original_formats_values_and_arithmetic_preserved": true,
+    "normal_default_changed": false,
+    "model_performance_assessed": false
   }
 }

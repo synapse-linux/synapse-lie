@@ -1,0 +1,11 @@
+{"admitted": true, "label": "lie-iq2-weight-address-20261030-r587", "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115"}
+{"case": "raw", "index": 0, "actual_exit_code": 0}
+{"case": "global32-gather0", "index": 1, "actual_exit_code": 0}
+{"case": "global32-gather1", "index": 2, "actual_exit_code": 0}
+{"case": "buffer32-gather0", "index": 3, "actual_exit_code": 0}
+{"case": "buffer32-gather1", "index": 4, "actual_exit_code": 0}
+{"case": "global32-profile0", "index": 5, "actual_exit_code": 0}
+{"case": "global32-profile1", "index": 6, "actual_exit_code": 0}
+{"case": "buffer32-profile0", "index": 7, "actual_exit_code": 0}
+{"case": "buffer32-profile1", "index": 8, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-iq2-weight-address-20261030-r587", "error": null}
