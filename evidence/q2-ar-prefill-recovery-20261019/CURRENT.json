@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R593matched composition actual-model gate closed;PPnegative both orders,normal admission withheld,R584selected",
+  "latest_completed_block": "R594automatic global32eligibility held;actual canonical native object/host binding exact;R584selected",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
     "label": "lie-iq2-global32-composition8k-20261030-r593",
@@ -18,7 +18,7 @@
     "external_result_file": "external-check.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "CPU-only normal-policy hold and actual source/object binding;retain private global32and every signed result,then next P01/P05intake.",
+  "next": "Reconcile current saved profile stage costs and reached-source gaps for the largest useful fixed-path/HC candidate before another numerical change.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Do not promote global32or fit a context cutoff. R589/R591positives retained,R593matched negative recorded;original ARcause unestablished,MTPpaused.",
+  "next_action": "Keep R584through all supported contexts;retain small accepted SSM/HC/attention optimizations and every global32result;MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Withhold provisional global32automatic build eligibility and verify native source binding;then return to priced dominant families. No unchanged GPUretry.",
+  "current_work": "Return to current measured dominant P01/P05families;global32private evidence retained,normal native selected,no unchanged IQ2retry.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3782,7 +3782,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R592matched controls committed and R593actual-model qualification completes contrary evidence",
+    "closed": "R592matched control and R593model gate committed;R594normal native policy restored with canonical binding proof",
     "goal_complete": false
   },
   "r225": {
@@ -6356,7 +6356,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
-  "last_completed_block": "R593full comparison/results/release complete",
+  "last_completed_block": "R594native normal source-policy hold and private-path preservation verified",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -18193,6 +18193,14 @@
     "normal_admission_accepted": false,
     "PP_negative_both_orders": true,
     "R591_AR_loss_not_reproduced": true,
+    "selected_normal_changed": false
+  },
+  "r594": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal-hold-2026-10-30.json",
+    "sha256": "47a1a93a6edb893b1a27706d15a4db71be60b2b3895cfcae34b3aad275bfc0d2",
+    "GPU_used": false,
+    "automatic_global32_normal_policy": false,
+    "qualified_native_binding_restored": true,
     "selected_normal_changed": false
   }
 }

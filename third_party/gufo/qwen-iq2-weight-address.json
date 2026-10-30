@@ -157,5 +157,14 @@
     "R591_AR_loss_not_reproduced": true,
     "selected_normal_changed": false,
     "no_precision_change": true
+  },
+  "normal_policy_hold": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal-hold-2026-10-30.json",
+    "sha256": "47a1a93a6edb893b1a27706d15a4db71be60b2b3895cfcae34b3aad275bfc0d2",
+    "GPU_used": false,
+    "automatic_global32_normal_policy": false,
+    "qualified_native_binding_restored": true,
+    "selected_normal_changed": false,
+    "no_algorithm_or_precision_change": true
   }
 }

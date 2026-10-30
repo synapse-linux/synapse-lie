@@ -1,3 +1,22 @@
+## 2026-10-30 — R594 native normal IQ2 policy restored
+
+Provisional automatic global32eligibility is OFF after the R593matched negative;
+private comparison eligibility/checks remain. Only CMakepolicy and its focused
+contract change,no numerical algorithm,format,rounding or C17runtime selector.
+Fourteen policy cases and two full actual provider configurations pass:normal
+excludes global32source;private comparison still includes its isolated entry.
+The actual canonical normal native object compiles;full function/metadata and
+public host-entry bytes match the previously qualified native fallback,with no
+private environment read or global32call. New whole-image identity is explicit.
+CPU73.375C/98limit,GPUmasked,no new model/GPUrun or throughput claim.
+
+R584selected and every accepted earlier optimization remain. The R587component,
+R589/R591small PPpositives and R593matched negative are retained;the loss of
+normal admission is not a gain-floor decision. This resolves provisional
+selection,not broader P02or2300PP/37ARgoals. MTPpaused. Next:current measured
+large P01/P05source/stage intake,not another unchanged IQ2comparison.
+[Receipt](development/validation/qwen-iq2-global32-normal-hold-2026-10-30.json).
+
 ## 2026-10-30 — R593 matched-composition result opposes normal IQ2 admission
 
 Eight original-model commands,preflights,frozen review,driver and original

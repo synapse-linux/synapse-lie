@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [normal IQ2 policy hold](docs/development/validation/qwen-iq2-global32-normal-hold-2026-10-30.json)
+keeps global32 out of automatic builds after the matched negative. Actual canonical
+native compilation matches the qualified fallback function,metadata and host
+entry;the isolated diagnostic remains available. No new throughput claim or
+selected-artifact change;R584 stays selected,MTP optimization paused.
+
 The [matched IQ2 comparison R593](docs/development/validation/qwen-iq2-global32-composition8k-2026-10-30.json)
 retains identical GPU composition and unchanged unrelated host functions.
 PP regresses 0.104942% in both orders,while AR improves 0.031691%;the earlier

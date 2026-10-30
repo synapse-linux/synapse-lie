@@ -2042,9 +2042,16 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                     Matched result withholds normal admission;R584selected,
                     MTPpaused,no unchanged GPUretry.216/21CPUrefusals pass.
                     [Result](validation/qwen-iq2-global32-composition8k-2026-10-30.json).
-                  - [ ] Hold provisional automatic global32 eligibility and
-                    verify native source binding;broader useful P02delivery
-                    remains open,then return to measured dominant families.
+                  - [x] R594 normal-policy hold:14policy cases/two actual
+                    provider configurations;normal excludes global32,private
+                    comparison preserved. Actual canonical native object/full
+                    function/metadata/public host entry match the qualified
+                    fallback;new full image identity explicit. No numerical or
+                    C17runtime-policy change,GPUmasked,CPU73.375/98C,no model
+                    run/speed claim. R584selected,all earlier positives retained.
+                    [Hold](validation/qwen-iq2-global32-normal-hold-2026-10-30.json).
+                  - [ ] Broader useful P02delivery remains open;return next to
+                    current measured dominant P01/P05families,no unchanged retry.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

@@ -1,3 +1,12 @@
+## 2026-10-30 — R594 local native-policy hold
+
+GPU-masked local policy/configuration/object checks only;no remote stage,GPU/model
+command,FD,lease,waiter or reservation. Latest remote predecessor remains R593
+strong7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646/
+release81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb.
+Automatic global32withheld,private evidence preserved,R584selected,MTPpaused.
+No future grant;new numerical/model work requires its own fresh bounded scope.
+
 ## 2026-10-30 — R593 FINE, matched-composition scope released
 
 Plan0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e;all8commands/preflights/frozen review/driver0.
