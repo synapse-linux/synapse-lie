@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R611 actual-model8K gate complete;148hash/exact CPU replay/two external scans;small PP aggregate retained,opposite order signs,normal/long gate open",
+  "latest_completed_block": "R613CPU/static SSM argument/operand intake complete;R612actual full256K workload remains live",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-ssm-tap-cache-model8k-20261030-r611",
@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress:R611actual shared-core model8K test,148hash/exact CPU replay/owned release/two scans committedf0a428045",
+  "previous_goal_turn_classification": "progress:R612method206CPU/21live-state gates,frozen actual GPU admission checkpointa69270f3d",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6359,8 +6359,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R612full128frontier method,206CPU/21fresh-state gates,frozen actual GPU admission;long workload live",
-  "last_completed_block": "R611 actual-model8K gate complete;148hash/exact CPU replay/two external scans;small PP aggregate retained,opposite order signs,normal/long gate open",
+  "current_goal_turn_classification": "progress:R613selected-byte/argument proof rejects redundant M/K proposal,historical negatives and operand budget audited;R612driver23745 confirmed live",
+  "last_completed_block": "R613CPU/static SSM argument/operand intake complete;R612actual full256K workload remains live",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -11719,12 +11719,14 @@
     "remote_supervisor_pid": 171231,
     "remote_supervisor_start_ticks": 76048149,
     "admitted_at": "2026-10-30T11:22:31.867760+00:00",
-    "current_case_at_observation": "profile-control-262144",
+    "current_case_at_observation": "candidate-warmup",
     "exact_scope_receipt": "docs/development/validation/qwen-ssm-tap-cache-model256k-method-2026-10-30.json",
     "whole_seconds": 12000,
     "poll_existing_handle_only": true,
     "restart_on_observation_timeout": false,
-    "future_grant": false
+    "future_grant": false,
+    "last_observation": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/observation-20261030T114434092469Z.json",
+    "completed_cases_observed": 3
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14182,12 +14184,14 @@
     "remote_supervisor_pid": 171231,
     "remote_supervisor_start_ticks": 76048149,
     "admitted_at": "2026-10-30T11:22:31.867760+00:00",
-    "current_case_at_observation": "profile-control-262144",
+    "current_case_at_observation": "candidate-warmup",
     "exact_scope_receipt": "docs/development/validation/qwen-ssm-tap-cache-model256k-method-2026-10-30.json",
     "whole_seconds": 12000,
     "poll_existing_handle_only": true,
     "restart_on_observation_timeout": false,
-    "future_grant": false
+    "future_grant": false,
+    "last_observation": "evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/observation-20261030T114434092469Z.json",
+    "completed_cases_observed": 3
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -18795,5 +18799,13 @@
     "plan_sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
     "model_result_pending": true,
     "normal_default_changed": false
+  },
+  "r613": {
+    "receipt": "docs/development/validation/qwen-ssm-operand-intake-2026-10-30.json",
+    "CPU_static_audit_passed": true,
+    "GPU_used": false,
+    "redundant_M_K_variant_rejected": true,
+    "parser_negative_controls": 8,
+    "new_kernel_added": false
   }
 }

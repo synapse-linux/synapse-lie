@@ -6744,3 +6744,16 @@ R610's private model8K item only, not broad E/F or the2300PP/37AR objective.
 Active driver session23745, supervisor171231/start76048149. No long result
 or default promotion yet. Keep the existing R584 selection and MTP pause.
 The R611 small positive and opposite-order counterevidence remain published.
+
+### 2026-10-30 — R613 bounded source/ISA intake complete; no new kernel
+
+- [x] Byte-bind the current selected SSM body and all kernarg reads: M/K are
+  already constants and not read from ABI slots32–47;8 decoder negatives pass.
+- [x] Reconcile R246/R512 old global-load negatives, retaining R512 review1 and
+  its separate CPU recovery. No unchanged retry or new speed claim.
+- [x] Price the native/wider token-tile instruction payload and48/64KiB LDS.
+  A current-buffer variant would require new ownership/resource/numerical gates.
+
+No new variant or GPU request. All frozen R612 sources remain exact. The live
+R612 full256K test stays on its original driver23745; both profiles and the
+control warmup have passed. Normal selection R584 and MTP pause remain.

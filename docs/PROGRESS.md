@@ -1,3 +1,17 @@
+## 2026-10-30 — R613 CPU/static SSM intake while R612 remains live
+
+Current SSM M16384/K2560 are already source constants. Full selected ELF body
+shows only kernarg byte ranges0–31/72–87 loaded; M/K ABI bytes32–47 are absent.
+Eight malformed load/base/offset/pointer controls reject. No redundant shape
+kernel is added and no GPU request occurs. Original global-load token-reuse
+R246 +9.983597% and fixed-N R512 +4.833714% negatives are rechecked from pinned
+receipts. R512 frozen review1 remains preserved alongside its offline recovery.
+The native/wider operand budget explicitly charges unchanged input payload,
+Q8 payload reduction and48to64KiB LDS; it is not physical DRAM or speed proof.
+No frozen R612 source changes. R612 has passed both actual256K profiles and
+continues its long walks; poll existing driver23745 without restart.
+[Audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-OPERAND-INTAKE-R613.md).
+
 ## 2026-10-30 — R612 complete256K scope admitted; results pending
 
 R611 is a completed progress checkpoint f0a428045. The retained SSM coefficient
