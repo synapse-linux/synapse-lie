@@ -1,0 +1,12 @@
+{
+  "reader_passed": false,
+  "symbols": 36,
+  "mismatches": {
+    "__amd_rocclr_copyBuffer": []
+  },
+  "near": {
+    "__amd_rocclr_copyBuffer": [
+      "__amd_rocclr_copyBuffer"
+    ]
+  }
+}

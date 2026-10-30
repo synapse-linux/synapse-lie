@@ -11719,7 +11719,7 @@
       "supervisor_pid": 167399,
       "supervisor_start_ticks": 73972627
     },
-    "current_case": "profile-candidate-262144",
+    "current_case": "candidate-a",
     "local_driver_exec_session": 19566,
     "local_launcher_PID": 3498930,
     "local_launcher_start_ticks": 36003341,
@@ -11732,8 +11732,34 @@
         "case": "profile-control-262144",
         "event": "case_complete",
         "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
       }
-    ]
+    ],
+    "metadata_observation": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/observation-20261030T063042434163Z.json",
+    "metadata_observation_sha256": "addea193c4012fd142aec867590d5dcea8cbc2a879f894da16b7ab50e61c403f"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14196,7 +14222,7 @@
       "supervisor_pid": 167399,
       "supervisor_start_ticks": 73972627
     },
-    "current_case": "profile-candidate-262144",
+    "current_case": "candidate-a",
     "local_driver_exec_session": 19566,
     "local_launcher_PID": 3498930,
     "local_launcher_start_ticks": 36003341,
@@ -14209,8 +14235,34 @@
         "case": "profile-control-262144",
         "event": "case_complete",
         "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-warmup",
+        "event": "case_complete",
+        "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
       }
-    ]
+    ],
+    "metadata_observation": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/observation-20261030T063042434163Z.json",
+    "metadata_observation_sha256": "addea193c4012fd142aec867590d5dcea8cbc2a879f894da16b7ab50e61c403f"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -18642,5 +18694,18 @@
     ],
     "method_receipt": "docs/development/validation/qwen-output-q8-address-model256k-method-2026-10-30.json",
     "method_receipt_sha256": "775f5f8440e2e78122bfe23097ba7f2973fa22ce83781e2582f40ba7bc6b4fd8"
-  }
+  },
+  "r602": {
+    "receipt": "docs/development/validation/qwen-current-ar-fixed-path-intake-2026-10-30.json",
+    "sha256": "57c208863c192ba4abb8a21dd6c827c1678bdcb2657e43adf07616d9233f9c70",
+    "CPU_only": true,
+    "classified_names": 36,
+    "owned_symbols_bound": 35,
+    "external_runtime_symbols": 1,
+    "priced_operators": 14,
+    "dominant_AR_priority": "Q8 fixed input/output and HC; preserve six prior Q8 decisions",
+    "secondary_Q2_cohort_not_admitted": true,
+    "new_GPU_work": false
+  },
+  "parallel_CPU_completed_block": "R602 current AR fixed-path attribution/static identity/byte ledger; no new GPU/default change"
 }

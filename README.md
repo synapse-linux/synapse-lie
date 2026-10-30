@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [current AR intake R602](docs/development/validation/qwen-current-ar-fixed-path-intake-2026-10-30.json)
+reconciles two saved diagnostic traces: all36names are classified,35owned
+symbols bind to the actual executable's36static images, and the external ROCm
+copy helper remains in the time ledger. Fourteen operators price87.19%of kernel
+time;dense/small projection and HC dominate. Eight full ELF bodies and six prior
+Q8 decisions are checked. No new GPU run, throughput or default change follows;
+R601continues independently,R584selected,MTPpaused.
+
 The [full-context Q8 comparison R601](docs/development/validation/qwen-output-q8-address-model256k-method-2026-10-30.json)
 is admitted with the same qualified binary/path OFF/ON, PP2048/TG128, every2K
 frontier through256K.206 CPU method refusals and21 fresh-state controls pass;

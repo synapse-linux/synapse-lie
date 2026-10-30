@@ -6542,3 +6542,26 @@ R584selected,MTPpaused,no E/Fclosure.
   signed PP/AR/context decision. Results pending;no promotion or E/Fclosure.
   R584selected,MTPpaused,no second GPU scope or futuregrant.
 [Method](validation/qwen-output-q8-address-model256k-method-2026-10-30.json).
+
+### P05 current AR fixed-path intake — R602
+
+- [x] Reuse both R6008K/TG1traces with exact frozen-review counts and signed
+  interval closure:1473dispatches/36names per observed step,zero unclassified
+  duration. One Embed/48router/36GDNcalls independently bind the divisor.
+- [x] Price14disjoint operators/all327original fixed-path Q8descriptors by
+  catalogue storage and actual grids:87.192/87.249%of kernel time. Source
+  logical bytes are not physical DRAM traffic or a measured ceiling.
+- [x] Bind35owned symbols to unique functions in36complete images present in
+  the actual executable;classify the external ROCm copy helper separately.
+  Audit the eight largest full ELF bodies;retain initial reader/path failures.
+  Existing IQ2arithmetic signs and planar Q8vocabulary are already selected;
+  existing F32-to-F16precision debt remains open,no new narrowing.
+- [x] Inspect/hash six prior qualified Q8decisions without rerunning them.
+  Q8K-cooperative input remains the largest exact kernel,8.791658ms/25.664%of
+  this diagnostic step. Dense/small projection plus HC account for75.8%.
+- [ ] Prepare one distinct original-byte Q8address-delivery axis with full
+  caller/arithmetic/ISA contracts. No candidate or GPU scope is admitted here.
+  The Q2five-wave expert cohort is a secondary source hypothesis only,not a
+  reason to skip the dominant Q8family. Actual work waits for R601closure.
+  R601owner/release fields,R584selection,MTPpause and E/Fstatus stay unchanged.
+[Report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-AR-FIXED-PATH-R602.md).

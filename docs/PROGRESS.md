@@ -35242,3 +35242,27 @@ ports=[],stop first failure,owned retirement/strong/release/external/exact saved
 CPUreplay required. Results pending,R584selected,MTPpaused,no new speed,
 normal-delivery,E/Fclosure or futuregrant claim.
 [Full method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL256K-R601-METHOD.md).
+
+## 2026-10-30 — R602 current AR attribution and static intake closed
+
+CPU-only reuse of both saved R6008K/TG1traces reconciles1473dispatches/36names
+per observed step,all interval/count ledgers and zero unclassified duration.
+Fourteen operators/all327original fixed-path Q8descriptors price87.192/87.249%
+of kernel time. Dense/small projection is55.237%,HC20.557%;the exact two-wave
+Q8input alone is25.664%. These cold diagnostic steps are not sustained TG128
+throughput,physical DRAM traffic or a hardware ceiling.
+
+All36complete static modules match the actual captured executable. Thirty-five
+owned symbols bind uniquely;the external ROCm copy helper remains in timing
+without an owned-image claim. Eight top full ELF bodies/complete metadata and
+six historical Q8component decisions are checked. Initial reader1(runtime
+helper absent from owned images) and static-audit1(source-path typo) remain;
+corrected analyses exit0. Local CPUpeak86.375C<98C,GPUvisibility masked.
+
+Existing IQ2arithmetic signs/Q8planar vocabulary are already selected;old
+F32-to-F16precision debt remains explicit. Prior negative Q8instances are not
+retried. Next source axis is original-byte address delivery to the dominant
+Q8K2560consumer;the Q2five-wave cohort stays secondary/unimplemented. No new
+GPU run/model read/build/default change or speed claim;R601continues under its
+existing owner,R584selected,MTPpaused,E/Fopen.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-AR-FIXED-PATH-R602.md).
