@@ -1,0 +1,31 @@
+{
+  "actual_exit_code": 0,
+  "argv": [
+    "/opt/rocm/llvm/bin/clang++",
+    "-DLIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1",
+    "-D__HIP_ROCclr__=1",
+    "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++20",
+    "--offload-arch=gfx1151",
+    "-O3",
+    "-g",
+    "-ffast-math",
+    "-fno-finite-math-only",
+    "-include",
+    "chrono",
+    "-o",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/selected-source-device.s",
+    "-x",
+    "hip",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention_fixed_surface.hip",
+    "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1",
+    "-DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0",
+    "--offload-device-only",
+    "-S"
+  ],
+  "GPU_used": false,
+  "selected_binary_changed": false,
+  "compiler_assembly_diagnostic_only": true
+}

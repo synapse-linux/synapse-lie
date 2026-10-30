@@ -1,3 +1,19 @@
+## 2026-10-30 — R606 FINE, selected-build TG128 profile scope closed
+
+Plan27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d;
+admitted09:00:49.224169UTC,supervisor169345/start75200182. One masked
+preflight,two original-model profiles/review/driver0.44hashes/exact saved CPU
+replay and two external scans pass. Strong
+cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462;
+release7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957
+at09:01:34.036343UTC. Owned PID/start/groups absent,KFDempty,modelstat/boot/
+registrylinkmatch;scans precede CPUreplay. CPU82C/GPU69C,CPUlimit100C.
+Leases=[]/owner-waived-five-fds,ports=[],no waived-lock/port claim. No own
+job/waiter/reservation/futuregrant remains. R584unchanged,MTPpaused.
+Subsequent local descriptor/assembly investigation is GPU-masked,uses a separate
+output and leaves selected binaries/evidence untouched. No new GPU scope is
+admitted by the source hypothesis;fresh frozen/live checks remain required.
+
 ## 2026-10-30 — R605 FINE, Q8 AR component scope closed
 
 Plan19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305;

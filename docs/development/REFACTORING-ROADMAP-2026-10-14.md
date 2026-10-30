@@ -6608,3 +6608,25 @@ R584selected,MTPpaused,no E/Fclosure.
   this closes only the specific address experiment. R584selected,MTPpaused;
   P01/P05,2300PP/37AR and E/F remain open.
 [Actual GPU result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-AR-WEIGHT-ADDRESS-R605.md).
+
+### P01/P05 selected TG128 attribution and allocation depth — R606
+
+- [x] Profile exact selected R584at2K/8K,C1AR/PPchunk2048/TG128,noMTP,
+  RAM/live/SSDoff. Both actual commands/preflight/review/driver0;44hashes,
+  exact CPUreplay,strong/release/two external scans. No own job remains.
+- [x] Derive all256steps from actual Embed/48router/36GDN counts,classify
+  every model kernel and close sums/union/gaps. Publish every stage/kernel/
+  step with counts,mean and p95. Profiler times are not throughput gains.
+- [x] Bind three largest prefill full ELF bodies to actual selected executable;
+  compare used registers,descriptor and profiler allocation. SSM input has
+  211used/248reserved VGPR,49,152LDS/zero scratch;old220used body also reserves
+  248. Separate local assembly emits241reservation and compiler occupancy4;
+  pinned compiler source explains distinct reservation policy,not actual
+  occupancy or a proven bug. No descriptor/selected binary is patched.
+- [ ] P01 native128x128/BK2,WM4/WN2 prefill tile preserving accepted Q8 B buffer,
+  paired-row epilogue,original weights/F16reconstruction/K16FMA/SSMstate.
+  Audit both LDS and actual reservation,charge extra activation traffic,then
+  qualify full fused arrays/FP64/state/graphs before model timing. The earlier
+  128x64tile negative is a different shape;no unchanged retry or promotion.
+  This remains a source hypothesis. R584selected,MTPpaused;P01/P05/E/F open.
+[Actual selected profiles and resource audit](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md).

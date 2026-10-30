@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R605 actual Q8 AR component comparison closed;correct but both shapes slower,private OFF",
+  "latest_completed_block": "R606selected-build sustained128-step AR/prefill attribution and actual resource reservation audit closed",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-q8-ar-weight-address-20261030-r605",
-    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
-    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
-    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
+    "label": "lie-selected-sustained-profile-20261030-r606",
+    "plan_sha256": "27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d",
+    "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
+    "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 50,
+    "artifact_hashes_verified": 44,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Return to measured dominant-family evidence and concrete instruction/data-delivery deficit;no unchanged R603/R605 retry. R584selected,MTPpaused;2300PP/37AR and broader P01/P05 remain open.",
+  "next": "P01 selected SSM input prefill155..158ms/chunk: audit a native128x128 tile retaining BN128/BK2 and original paired-row epilogue,WM4/WN2,versus current256x128/WM8/WN1. Preserve acceptedQ8Bbuffer,full original encoded weights,F16 rounding,K16FMA,SSMstate. Qualify used+reservedVGPR/LDS together and all operator arrays before model timing. Existing128x64 smalltile negative is not evidence for this distinct128x128 tile.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,14 +46,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q8-ar-weight-address-20261030-r605",
-    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
-    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
-    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
+    "label": "lie-selected-sustained-profile-20261030-r606",
+    "plan_sha256": "27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d",
+    "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
+    "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 50,
+    "artifact_hashes_verified": 44,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Return to measured dominant-family evidence and concrete instruction/data-delivery deficit;no unchanged R603/R605 retry. R584selected,MTPpaused;2300PP/37AR and broader P01/P05 remain open.",
+  "next_action": "P01 selected SSM input prefill155..158ms/chunk: audit a native128x128 tile retaining BN128/BK2 and original paired-row epilogue,WM4/WN2,versus current256x128/WM8/WN1. Preserve acceptedQ8Bbuffer,full original encoded weights,F16 rounding,K16FMA,SSMstate. Qualify used+reservedVGPR/LDS together and all operator arrays before model timing. Existing128x64 smalltile negative is not evidence for this distinct128x128 tile.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -4980,7 +4980,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: R600 real same-binary8K comparison completed/verified/committed;small PPpositive retained with explicit AR guard",
+  "previous_goal_turn_classification": "progress:actualR605GPUgate/50hash/replay/closure and R601full256K result committed;no status-only turn",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6357,8 +6357,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R601 full256K method passed206refusals/21fresh-state controls and live admission; same qualified kernel/binary, no rebuild",
-  "last_completed_block": "R605 actual Q8 AR component comparison closed;correct but both shapes slower,private OFF",
+  "current_goal_turn_classification": "progress:two actual selected-build TG128profiles/256step attribution,44hash/replay/closure and descriptor-vs-used register finding",
+  "last_completed_block": "R606selected-build sustained128-step AR/prefill attribution and actual resource reservation audit closed",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6412,14 +6412,14 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-q8-ar-weight-address-20261030-r605",
-    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
-    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
-    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
+    "label": "lie-selected-sustained-profile-20261030-r606",
+    "plan_sha256": "27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d",
+    "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
+    "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 50,
+    "artifact_hashes_verified": 44,
     "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Return to measured dominant-family evidence and concrete instruction/data-delivery deficit;no unchanged R603/R605 retry. R584selected,MTPpaused;2300PP/37AR and broader P01/P05 remain open.",
+  "next_available_safe_action": "P01 selected SSM input prefill155..158ms/chunk: audit a native128x128 tile retaining BN128/BK2 and original paired-row epilogue,WM4/WN2,versus current256x128/WM8/WN1. Preserve acceptedQ8Bbuffer,full original encoded weights,F16 rounding,K16FMA,SSMstate. Qualify used+reservedVGPR/LDS together and all operator arrays before model timing. Existing128x64 smalltile negative is not evidence for this distinct128x128 tile.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17510,14 +17510,14 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q8-ar-weight-address-20261030-r605",
-    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
-    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
-    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
+    "label": "lie-selected-sustained-profile-20261030-r606",
+    "plan_sha256": "27e95f05f2d7e87ee6c997ebe26e9a5086ed4c355ae704d5a472c7728ce9363d",
+    "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
+    "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 50,
+    "artifact_hashes_verified": 44,
     "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
@@ -18649,5 +18649,13 @@
       "16384": 1.6344909761057957,
       "13312": 1.4281610637297382
     }
+  },
+  "r606": {
+    "receipt": "docs/development/validation/qwen-selected-sustained-profile-2026-10-30.json",
+    "actual_GPU_profiles": 2,
+    "all256_steps_classified": true,
+    "metadata_used_VGPR": 211,
+    "descriptor_reserved_VGPR": 248,
+    "normal_default_changed": false
   }
 }

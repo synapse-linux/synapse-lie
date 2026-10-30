@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [selected-build TG128 profile R606](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md)
+completes two original-model traces at2K/8K on exact R584. Every256decode step
+is classified:about33.94ms of kernels plus3.17ms of observed gaps per step.
+These are profiler diagnostics,not unprofiled throughput. The largest prefill
+kernel costs155–158ms/chunk. Its211used-VGPR metadata corresponds to248reserved
+VGPR in both the descriptor and actual trace;used counts alone do not prove
+occupancy gains.44hashes/exact CPUreplay/external closure pass,R584unchanged,
+MTPpaused. Full stage/kernel/step tables are retained.
+
 The [actual Q8 AR GPU comparison R605](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-AR-WEIGHT-ADDRESS-R605.md)
 passes raw bytes, full arrays, FP64 witnesses, changed graphs and loaded-module
 checks, but increases operator latency by1.6345%/1.4282% at the two reached

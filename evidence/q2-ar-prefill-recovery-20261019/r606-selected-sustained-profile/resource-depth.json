@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "functions": [
+    {
+      "reached_name": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8AddressKernel<2, 256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+      "metadata_used_VGPR": 211,
+      "descriptor_reserved_VGPR": 248,
+      "compute_pgm_rsrc1": "0xe0af001e",
+      "metadata_LDS_bytes": 49152,
+      "observed": [
+        {
+          "depth": 2048,
+          "profiler_reserved_VGPR": 248,
+          "profiler_LDS_bytes": 49152,
+          "scratch": 0
+        },
+        {
+          "depth": 8192,
+          "profiler_reserved_VGPR": 248,
+          "profiler_LDS_bytes": 49152,
+          "scratch": 0
+        }
+      ]
+    },
+    {
+      "reached_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "metadata_used_VGPR": 96,
+      "descriptor_reserved_VGPR": 96,
+      "compute_pgm_rsrc1": "0xe0af000b",
+      "metadata_LDS_bytes": 18560,
+      "observed": [
+        {
+          "depth": 2048,
+          "profiler_reserved_VGPR": 96,
+          "profiler_LDS_bytes": 18944,
+          "scratch": 0
+        },
+        {
+          "depth": 8192,
+          "profiler_reserved_VGPR": 96,
+          "profiler_LDS_bytes": 18944,
+          "scratch": 0
+        }
+      ]
+    },
+    {
+      "reached_name": "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "metadata_used_VGPR": 232,
+      "descriptor_reserved_VGPR": 232,
+      "compute_pgm_rsrc1": "0xe0af001c",
+      "metadata_LDS_bytes": 34944,
+      "observed": [
+        {
+          "depth": 2048,
+          "profiler_reserved_VGPR": 232,
+          "profiler_LDS_bytes": 35328,
+          "scratch": 0
+        },
+        {
+          "depth": 8192,
+          "profiler_reserved_VGPR": 232,
+          "profiler_LDS_bytes": 35328,
+          "scratch": 0
+        }
+      ]
+    }
+  ],
+  "compiler_policy": {
+    "compiler_pin": "f58b06dce1f9c15707c5f808fd002e18c2accf7e",
+    "compiler": "AMD clang22.0.0git",
+    "assembler_policy": "https://github.com/ROCm/llvm-project/blob/f58b06dce1f9c15707c5f808fd002e18c2accf7e/llvm/lib/Target/AMDGPU/AMDGPUAsmPrinter.cpp#L988-L999",
+    "descriptor_contract": "https://rocm.docs.amd.com/projects/llvm-project/en/docs-7.2.3/LLVM/llvm/html/AMDGPUUsage.html",
+    "distinction": "Compiler metadata used count,compiler waves-per-EU reservation and descriptor allocation are distinct. No occupancy improvement or defect follows from used-count reduction alone.",
+    "source_interpretation": "Pinned compiler emits reservation as maximum of usage and its waves-per-EU minimum. Re-emitted assembly independently records211used/241requested;descriptor and both traces show248allocated.",
+    "no_compiler_or_binary_patch": true,
+    "actual_occupancy_measured": false,
+    "performance_cause_proven": false
+  },
+  "assembly_sha256": "86f1ce01091fcc075cf93c0977450f0332f7edb26bb0c01078f04e953afb5ec7",
+  "selected_binary_changed": false
+}

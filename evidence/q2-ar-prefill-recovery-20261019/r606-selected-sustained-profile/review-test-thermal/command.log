@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/test-review.py", line 58, in <module>
+    for row in csv.DictReader(f):hist[helper.family(row['Kernel_Name'])]+=1
+                                      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/stage-helpers.py", line 64, in family
+    return base_family(name)
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r606-selected-sustained-profile/stage-helpers.py", line 41, in base_family
+    raise ValueError('Unclassified reached kernel: ' + name)
+ValueError: Unclassified reached kernel: lie::qwen_hip::planar::PackQ8PlanarKernel(lie::hip_formats::block_q8_0 const*, int*, unsigned short*, unsigned int)

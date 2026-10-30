@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "actual_launch_exit": 0,
+  "artifact_hashes_verified": 44,
+  "all_artifact_hashes_reverified_after_replay": true,
+  "exact_CPU_replay": true,
+  "external_passed": true,
+  "strong_sha256": "cd8a5f1ac4dbe6f9e3d3b85872a7e591196c05abd8c4966198872457f6ca6462",
+  "release_sha256": "7b57e306d52aafef6c434e78001931e62335415f1ce6b7dad055e831a1bc8957",
+  "collected_archive_sha256": "5e8d06e284ee3d28352746717c43cd125f9469726dba41897ce9ffb6a7fd5084",
+  "collected_archive_bytes": 10380982,
+  "actual_model_inference": true,
+  "profiled_times_are_not_throughput": true,
+  "normal_default_changed": false,
+  "future_grant": false
+}

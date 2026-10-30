@@ -1,3 +1,34 @@
+## 2026-10-30 — R606 selected TG128 attribution and resource-depth audit closed
+
+Two actual original-Q2 selected-R584 traces at2K/8K complete under frozen
+27e95f05,canonical core corpus/PPchunk2048/TG128,C1AR/noMTP,cacheRAM/live/SSDoff.
+All256steps are independently derived from Embed/48router/36GDN counts. Every
+model kernel is classified and phase sums/union/gaps close exactly. Observed
+kernel time33.9423/33.9437ms perstep and gaps3.1651/3.1864ms perstep are profiler
+diagnostics,not unprofiled PP/TG or proof of a scheduling cause. All per-family,
+per-kernel and per-step samples include dispatch counts,mean and p95.
+
+Prefill per2048chunk is dominated by routed work376.330/376.882ms,dense
+309.515/313.295ms,HC303.165/304.051ms and recurrent122.814/121.656ms. The single
+largest kernel is selected SSM Q8 input155.273/158.258ms. Three whole ELF bodies
+bind to the actual profiled executable. Vector loaded storage is independently
+captured;the other prefill objects have static binary binding only.
+
+Resource audit finds211used VGPR but248descriptor/profiler-reserved VGPR in
+that selected SSM body;the old220used body also reserves248. GPU-masked local
+assembly with the installed pinned compiler emits211used/241reservation,which
+encodes248. Pinned compiler source confirms the distinct waves-per-EU reservation
+policy. No descriptor/binary patch,compiler-bug cause,hardware occupancy or
+speedup is claimed. The next distinct source axis is native128x128/BK2,WM4/WN2
+with paired-row epilogue and accepted Q8 B buffer,qualifying LDS and actual
+reservation together;old128x64 negatives remain separate. It is not implemented.
+
+Both model commands/preflight/review/driver0,44hashes/exact saved CPUreplay,
+strong/release/two external scans pass. Remote CPU82C/GPU69C under100C;local
+assembly peak83.125C under98C. No own job/futuregrant remains;locks/ports are
+waived,not claimed checked. R584selected,MTPpaused,broader P01/P05/E/F open.
+[Full report and tables](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-SUSTAINED-PROFILE-R606.md).
+
 ## 2026-10-30 — R604/R605 actual Q8 AR test closed; slower candidate stays OFF
 
 R604 links the exact retained R603numerical object without recompilation and
