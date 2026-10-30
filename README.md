@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [full256K Q8 output result R601](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL256K-R601.md)
+is complete:8commands/review/driver0,148hashes/exact CPUreplay/two external scans
+pass. Same-binary PP+0.020731% is retained,with opposite order signs;AR-0.024664%
+is negative in both orders,so this instance stays private. All128contexts and
+every sample are published. Control PP1697.207at2K/1375.709at128K/1280.096at256K;
+no old800PPcollapse. R584selected,MTPpaused,no owned R601GPU work remains.
+
 The [private Q8 AR weight-address preparation R603](docs/development/validation/qwen-q8-ar-weight-address-preparation-2026-10-30.json)
 passes six normal/sanitizer checks and preserves all96native GPUfunctions/full
 metadata. Original AoS codes/scales and numerical operations stay;only private
@@ -16,10 +23,10 @@ time;dense/small projection and HC dominate. Eight full ELF bodies and six prior
 Q8 decisions are checked. No new GPU run, throughput or default change follows;
 R601continues independently,R584selected,MTPpaused.
 
-The [full-context Q8 comparison R601](docs/development/validation/qwen-output-q8-address-model256k-method-2026-10-30.json)
-is admitted with the same qualified binary/path OFF/ON, PP2048/TG128, every2K
-frontier through256K.206 CPU method refusals and21 fresh-state controls pass;
-actual comparison results remain pending. R584 selected, MTP paused.
+The [full-context Q8 method R601](docs/development/validation/qwen-output-q8-address-model256k-method-2026-10-30.json)
+retains the admitted same-binary/path OFF/ON PP2048/TG128 protocol,every2K
+frontier through256K,206CPU method refusals and21fresh-state controls.
+Its completed result and delivery decision are linked above.
 
 The [Q8 output actual-model comparison R600](docs/development/validation/qwen-output-q8-address-model8k-2026-10-30.json)
 passes actual kernel/full-output/image gates,148 hashes and exact saved-review

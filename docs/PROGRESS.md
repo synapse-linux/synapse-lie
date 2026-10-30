@@ -35288,3 +35288,26 @@ Next is exact-object raw/numerical/FP64/graph/loaded-image/full-operator
 qualification after the current R601window closes. No model route/default
 promotion or unchanged negative retry;R584selected,MTPpaused,E/Fopen.
 [Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-AR-WEIGHT-ADDRESS-R603.md).
+
+## 2026-10-30 — R601 full256K model comparison closed
+
+All8actual commands,per-case checks,frozen review and driver exit0. Full128
+physical frontiers through256K/770model observations/full output IDs and
+4608actual target launches per profile verify.148hashes,exact saved-review CPU
+replay and two external retirement scans pass. Same R599binary/path OFF/ON,
+canonical C1AR/noMTP PP2048/chunk2048/TG128;no numerical recompile.
+
+PP1385.976459to1386.263789tok/s(+0.020731%),order+0.344163/-0.301085%;the small
+positive remains. AR26.593801to26.587242(-0.024664%),both order strata negative.
+71/128PPmeans positive,four in both pairs;108/128ARmeans negative. Candidate
+stays private under the unresolved ARguard,not a minimum-gain veto. No causal
+ARloss,strict noninferiority,post-hoc cutoff or unchanged retry is inferred.
+Matched control PP1697.207at2K,1375.709at128K,1280.096at256K;the old800collapse
+does not recur. This is not a fresh normal-R584 composition curve.
+
+Strong`eed3e3517a7ebe3774c71b93fec47759118b09d04b373da6e40fffae5bb634d2`;
+release`733fa963946e1269b95f16fb8ad0fedbf74129654d2d7b1777696a4dea2bee24`.
+CPU/GPU90.25/86C,CPUlimit100C. Leases=[]under ownerwaiver,ports=[];no lock or
+port check claimed. External scans precede local CPUreplay. No own GPUjob or
+futuregrant remains;R584selected,MTPpaused,larger P01/P05/E/F/targets stay open.
+[Every context and sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL256K-R601.md).

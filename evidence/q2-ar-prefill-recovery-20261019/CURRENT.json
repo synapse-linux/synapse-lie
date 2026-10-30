@@ -5,19 +5,20 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R601full256K method/206CPUrefusals/21fresh gates and live admission complete;actual full comparison running,results pending",
+  "latest_completed_block": "R601 full256K same-binary qualification closed;148hash/exact CPUreplay/external checks pass;small PP positive retained,AR guard prevents normal promotion",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-output-q8-address-model8k-20261030-r600",
-    "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
-    "strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
-    "release_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
-    "released_at": "2026-10-30T05:17:00.087568+00:00",
+    "label": "lie-output-q8-address-model256k-20261030-r601",
+    "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
+    "strong_sha256": "eed3e3517a7ebe3774c71b93fec47759118b09d04b373da6e40fffae5bb634d2",
+    "release_sha256": "733fa963946e1269b95f16fb8ad0fedbf74129654d2d7b1777696a4dea2bee24",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/external-check.json"
+    "exact_CPU_replay": true,
+    "artifact_hashes_verified": 148,
+    "future_grant": false
   },
-  "owned_gpu_work_remaining": true,
+  "owned_gpu_work_remaining": false,
   "next": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
@@ -8162,7 +8163,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
+  "next_available_safe_action": "Finish exact-object R604 qualifier protocol/loaded-image checks,then freeze and run one bounded Q8 AR component comparison;R584 selected,MTP paused.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11705,68 +11706,7 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": {
-    "label": "lie-output-q8-address-model256k-20261030-r601",
-    "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
-    "admission": {
-      "at": "2026-10-30T05:36:39.524954+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 167399,
-      "supervisor_start_ticks": 73972627
-    },
-    "current_case": "candidate-b",
-    "local_driver_exec_session": 19566,
-    "local_launcher_PID": 3498930,
-    "local_launcher_start_ticks": 36003341,
-    "leases": [],
-    "lease_policy": "owner-waived-five-fds",
-    "future_grant": false,
-    "completed_cases": [
-      {
-        "actual_exit_code": 0,
-        "case": "profile-control-262144",
-        "event": "case_complete",
-        "index": 0
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "profile-candidate-262144",
-        "event": "case_complete",
-        "index": 1
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-warmup",
-        "event": "case_complete",
-        "index": 2
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-warmup",
-        "event": "case_complete",
-        "index": 3
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-a",
-        "event": "case_complete",
-        "index": 4
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-a",
-        "event": "case_complete",
-        "index": 5
-      }
-    ],
-    "metadata_observation": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/observation-20261030T065110000991Z.json",
-    "metadata_observation_sha256": "143832b40954a2bfa55bb3bc1065e84db86ff5fab3188a5fb39c36bac905ea1b"
-  },
+  "active_runtime": null,
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14214,68 +14154,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "label": "lie-output-q8-address-model256k-20261030-r601",
-    "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
-    "admission": {
-      "at": "2026-10-30T05:36:39.524954+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 167399,
-      "supervisor_start_ticks": 73972627
-    },
-    "current_case": "candidate-b",
-    "local_driver_exec_session": 19566,
-    "local_launcher_PID": 3498930,
-    "local_launcher_start_ticks": 36003341,
-    "leases": [],
-    "lease_policy": "owner-waived-five-fds",
-    "future_grant": false,
-    "completed_cases": [
-      {
-        "actual_exit_code": 0,
-        "case": "profile-control-262144",
-        "event": "case_complete",
-        "index": 0
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "profile-candidate-262144",
-        "event": "case_complete",
-        "index": 1
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-warmup",
-        "event": "case_complete",
-        "index": 2
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-warmup",
-        "event": "case_complete",
-        "index": 3
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-a",
-        "event": "case_complete",
-        "index": 4
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-a",
-        "event": "case_complete",
-        "index": 5
-      }
-    ],
-    "metadata_observation": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/observation-20261030T065110000991Z.json",
-    "metadata_observation_sha256": "143832b40954a2bfa55bb3bc1065e84db86ff5fab3188a5fb39c36bac905ea1b"
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -18735,5 +18614,23 @@
     },
     "GPU_qualified": false,
     "model_selected": false
+  },
+  "r601_result": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-model256k-2026-10-30.json",
+    "sha256": "0a4b77c3631a1a6d5dee6d421e86acad01cd28f1319b1e4486372b1077ffa661",
+    "aggregate": {
+      "PP": {
+        "control_tps": 1385.9764587316806,
+        "candidate_tps": 1386.2637885790305,
+        "delta_percent": 0.020731221337833006
+      },
+      "AR": {
+        "control_tps": 26.59380069469999,
+        "candidate_tps": 26.587241507131857,
+        "delta_percent": -0.024664348069058928
+      }
+    },
+    "normal_promoted": false,
+    "private_signal_retained": true
   }
 }

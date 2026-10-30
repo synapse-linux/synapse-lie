@@ -6524,9 +6524,10 @@ R584selected,MTPpaused,no E/Fclosure.
 - [x] Retain small PP+0.191332%,all four context means positive,7/8pairs.
   Complete-curve AB-0.007356%/BA+0.390264%;ordinary AR-0.034683% has opposite
   pair signs. No gain floor,causal AR loss or strict noninferiority claim.
-- [ ] Qualify the retained private output-Q8 candidate across the full256K
-  curve and ordinary-AR/normal delivery guard. No post-hoc context cutoff or
-  unchanged component/short-curve retry. R584selected,MTPpaused,E/Funchanged.
+- [x] R601qualifies the private output-Q8 candidate across the full256K
+  curve and records the ordinary-AR guard. PP+0.020731%retained,opposite
+  PPorder signs;AR-0.024664%negative in both orders prevents normal promotion.
+  No post-hoc context cutoff or unchanged retry. R584selected,MTPpaused.
 [Receipt](validation/qwen-output-q8-address-model8k-2026-10-30.json).
 
 ### P01 Q8 output full-context method — R601
@@ -6537,11 +6538,14 @@ R584selected,MTPpaused,no E/Fclosure.
 - [x]206CPU method refusals/full eight-case synthetic oracle and21fresh-state
   controls pass;all24owner helpers/main unchanged. R600closure/148hash/replay
   and fresh registry/KFD/model/storage/resources verified;actual admission passed.
-- [ ] Complete the live comparison,all770model frontiers/4608target calls per
-  profile,collection/hash/exact CPUreplay,strong/release/external scans and full
-  signed PP/AR/context decision. Results pending;no promotion or E/Fclosure.
-  R584selected,MTPpaused,no second GPU scope or futuregrant.
+- [x] Complete comparison:all8commands/review/driver0,770frontiers/4608target
+  calls per profile,148hashes/exact CPUreplay,strong/release/two external scans.
+  All128context rows/768samples remain. PP+0.020731%,order+0.344163/-0.301085%;
+  AR-0.024664%,both orders negative. Small PPpositive preserved,no minimum-gain
+  veto;this instance stays private under its unresolved ARguard. No unchanged
+  retry or fitted context cutoff. R584selected,MTPpaused,no owned job remains.
 [Method](validation/qwen-output-q8-address-model256k-method-2026-10-30.json).
+[Full result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL256K-R601.md).
 
 ### P05 current AR fixed-path intake — R602
 

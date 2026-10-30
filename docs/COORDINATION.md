@@ -1,4 +1,15 @@
-## 2026-10-30 — R601 full256K comparison ADMITTED, active
+## 2026-10-30 — R601 FINE, full256K scope closed
+
+All8commands/review/driver0,148hashes/exact saved CPUreplay/two external scans
+pass. Strong`eed3e3517a7ebe3774c71b93fec47759118b09d04b373da6e40fffae5bb634d2`;
+release`733fa963946e1269b95f16fb8ad0fedbf74129654d2d7b1777696a4dea2bee24`.
+All owned PID/start/groups absent,KFDempty,boot/modelstat/registrylinkmatch.
+CPU/GPU90.25/86C;leases=[]/owner-waived-five-fds,ports=[],no waived-lock/port
+claim. External scans precede local CPUreplay. No owned R601GPUjob,waiter or
+futuregrant remains. Subsequent component work needs its own frozen scope and
+fresh live checks. R584selected,MTPpaused.
+
+## 2026-10-30 — R601 admission record, now closed
 
 Parallel local preparation R603is CPU/compiler-only with GPUvisibility masked;
 six normal/sanitizer checks and96native-function invariants pass. It creates
