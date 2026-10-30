@@ -7,6 +7,8 @@ R619 fixes its completion ordering and passes actual GPU observation qualificati
 R620 adds a private LDS address permutation with CPU/static gates;R621 is its
 actual GPU test. R621's fixture exits0,frozen reviewer exits1;corrected saved-
 data CPU recovery qualifies the same output,with that original failure retained.
+R622 then tests that exact numerical module through the shared C17 model caller:
+two profiles,two warmups,four actual unprofiled8K corpus-walks and exact replay.
 "CPU/static" does not mean a GPU experiment was run. PP/AR rates below come
 only from unprofiled original-model corpus-walks. Operator milliseconds measure
 the complete isolated GPU operator and cannot be read as model tok/s.
@@ -25,14 +27,32 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R618 actual four-marker stage fixture | GPU command exit1 after ten logged matching numerical cases and three changed graph replays;17 CPU/sanitizer tests pass | No valid perturbation, interval or model-throughput result | Stops at `Rejected schedule wrote stage samples`;incomplete qualification,29 local hashes and two external retirement scans verified |
 | R619 corrected four-marker stage fixture | 19 CPU/sanitizer tests;22 full GPU array pairs/44 FP64/3 changed graphs/48 timed array comparisons;38 hashes/exact replay/two external scans pass | Native 4.876595ms, instrumented 4.922123ms: +0.933600% observation cost; calibration error at most0.225368% | Diagnostic qualified;no optimization speedup or model PP/TG claim;R584 unchanged |
 | R620 K32-dependent LDS address layout | Preparation:5 CPU/sanitizer tests,25 native bodies/metadata exact,736 source-model access profiles checked;actual GPU follow-up R621 | Preparation has no measured timing or bank-conflict result | Complete preparation;see R621 actual result |
-| R621 actual LDS address-layout comparison | GPU fixture0/frozen reviewer1(schema omission);corrected CPU recovery of the same34hash-verified artifacts passes22full-array/44FP64/3changed-graph checks;11CPU/sanitizer tests pass | 4.823040 to4.743649ms,-1.646083%latency;6/6pairs and both order strata improve | Small component gain retained privately;model PP/TG comparison remains open;original frozen failure preserved |
+| R621 actual LDS address-layout comparison | GPU fixture0/frozen reviewer1(schema omission);corrected CPU recovery of the same34hash-verified artifacts passes22full-array/44FP64/3changed-graph checks;11CPU/sanitizer tests pass | 4.823040 to4.743649ms,-1.646083%latency;6/6pairs and both order strata improve | Small component gain;actual model follow-up R622 below;original frozen failure preserved |
+| R622 same layout,original-model2K–8K | 20CPU/sanitizer caller tests;two profiles/two warmups/four ABBA walks/review/148hashes/exact replay/two scans pass;144actual target calls | PP1605.361 to1612.198tok/s(+0.425908%),8/8observed PP pairs improve;AR-0.065419% has opposite order signs,unchanged GPU dispatch | Small prefill positive retained for full256K curve;R584selected,MTPpaused;instrumented profile counterevidence retained |
+
+[R622 full original-model report and every sample](SSM-LDS-COLOUR-MODEL8K-R622.md).
+Canonical C1AR/noMTP,PP2048/chunk2048/TG128,cacheoff:
+
+| Context | Control PP tok/s | Candidate PP tok/s | Control AR tok/s | Candidate AR tok/s |
+|---|---:|---:|---:|---:|
+| 2K | 1698.960 | 1705.821 | 27.75561 | 27.73013 |
+| 4K | 1596.663 | 1600.240 | 27.75649 | 27.74630 |
+| 6K | 1568.963 | 1576.960 | 27.75976 | 27.74408 |
+| 8K | 1563.998 | 1572.774 | 27.76252 | 27.74123 |
+
+The shared C17 model policy is reused by the previous coefficient comparison;
+bench/server share its archive and fatbin. Actual target-profile saving is only
+0.101679ms across four chunks,while full profiled span increases13.560989ms.
+This does not reproduce R621's isolated gain magnitude or establish a resource
+cause. The signed kernel/gap/overlap/span ledger and unprofiled order pairs are
+both retained;profile timings are not substituted for throughput.
 
 [R621's actual GPU report and every event sample](SSM-LDS-COLOUR-COMPONENT-R621.md)
 separate the real fixture from the reviewer's parser error. The corrected CPU
 replay checks the original raw arrays,module,graph and coefficients without
 changing a numerical oracle or rerunning GPU work. R621 measures component
-milliseconds,not model tok/s;the next gate is the shared-core model caller and
-canonical original-model corpus-walk. R584 remains selected,MTPpaused.
+milliseconds,not model tok/s;R622 above supplies the actual shared-core
+original-model corpus-walk. The full256K gate remains open;R584selected,MTPpaused.
 
 [R620 implementation and actual static/CPU tests](SSM-LDS-COLOUR-PREPARATION-R620.md)
 are distinct from R619's executed diagnostic. No modeled service-round change

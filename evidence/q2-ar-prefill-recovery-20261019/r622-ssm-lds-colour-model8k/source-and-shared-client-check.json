@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "shared_C17_policy_exact_from_prior_body": true,
+  "private_caller_no_numeric_recompile": true,
+  "all_frozen_sources_still_exact": true,
+  "native25_GPU_functions_and_metadata_exact": true,
+  "native12_host_entries_exact": true,
+  "other35_modules_exact": true,
+  "bench_server_captured_same_fatbin": true,
+  "GPU_result_not_inferred": true,
+  "prior_policy_source_commit": "4d4db268b2597fc5f6ac6b97b5d7fe67041b49f2",
+  "prior_policy_sha256": "bafa5a1e9e1faafa7eea6753d3689898ad9cbed3b8a30afac67238978876b61a"
+}

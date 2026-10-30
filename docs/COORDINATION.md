@@ -16081,3 +16081,45 @@ Complete operator latency4.823040to4.743649ms(-1.646083%,6/6pairs),not model
 PP/TG or a measured hardware-conflict reduction. Keep private for the model
 comparison;R584selected,MTPpaused,no own GPU job/FD/lease/waiter/reservation.
 Any next GPU scope requires fresh bounded admission;this grants none.
+
+### R622 frozen LDS-colour original-model8K comparison — 2026-10-30
+
+Run`lie-ssm-lds-colour-model8k-20261030-r622`,plan SHA256
+`a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353`. R621 fixture0/frozenreview1 remains preserved;its exact closed
+strong/release/two empty external scans and corrected saved CPU replay pass.
+No failed review is relabelled. Fresh registry/boot/KFD/model-stat/CPU/RAM/disk/
+installed-profiler/storage checks pass. Whole2400s,CPU100C;two180s diagnostic
+profiles,then two300s process warmups and four300s unprofiled ABBA walks.
+Original Qwen Q2,C1AR/noMTP,physical2K/4K/6K/8K,PP2048/chunk2048/TG128,
+cacheRAM0/livecacheoff,ignoreEOS and identical prefix/output contracts.
+Same captured bench path/binary OFF/ON;only privateLIE_DIAG_SSM_LDS_COLOUR
+changes. Complete shared C17 forwarding,alignment/spans/overlap policy,
+20normal/sanitizer tests,205method refusals and31fresh/recovery-state controls
+pass. Exact R620/R621 numerical image,all25native functions/fullmetadata,
+12native host entries and35other GPUimages remain exact;bench/server share
+core ownership and fatbin. No numerical recompilation or new precision.
+
+Keeper retains bounded owned groups through collection/independent review/
+strong closure/release,then two external scans and exact saved CPU replay.
+Owner waiver:leases=[]/owner-waived-five-fds,ports=[];no waived check claimed.
+No remote build/install/tuning/foreign cleanup/model payload hash/conversion.
+R584selected,MTPpaused;newscope is one admitted comparison only,no futuregrant.
+
+### R622 complete original-model8K comparison released — 2026-10-30
+
+All8commands,both masked preflights,frozen review,driver,collection and exact
+saved CPU replay exit0;148collected hashes verify. Actual LDS candidate
+selection144calls;every physical prefix/full128output IDs/native geometry and
+loaded target module checked. Unprofiled aggregate PP1605.360509to1612.197869
+(+0.425908%),all8observed cell pairs/both curve pairs improve. AR-0.065419%
+has opposite order signs,unchanged GPU dispatch;no causal AR change claimed.
+Instrumented target saving0.101679ms/fullspan+13.560989ms is retained as
+counterevidence,not model throughput or a hardware bank-conflict diagnosis.
+StrongSHA256`b03c13bb90737427fae84240e5d12dc49fa018931eba37dcc08e7d77608572ea`,
+releaseSHA256`8ae294df1b70f1c5cb199146ea0b5503440032d2274f575ea1cc761eed11a20e`
+at`2026-10-30T16:17:04.747620+00:00`. Two external owned PID/start/group scans empty,
+KFDempty,boot/model-stat/registry/receipt links exact. Scans precede saved CPU
+replay;no later scan claimed. CPU/GPU82.25/77.0C,limit100C.
+Owner-waived leases=[],ports=[];no waived check or futuregrant. No own
+GPUjob/FD/lease/waiter/reservation remains. Keep private for the full256K curve;
+R584selected,MTPpaused;new scope requires fresh bounded admission.

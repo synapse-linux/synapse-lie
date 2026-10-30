@@ -1,0 +1,1 @@
+{"label": "lie-ssm-lds-colour-model8k-20261030-r622", "plan_sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353", "GPU_started": false, "predecessor_release_verified": true, "cases": ["profile-control-8192", "profile-candidate-8192", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

@@ -2,6 +2,16 @@
 #include "lie/qwen_ssm_tap_cache.h"
 #include "lie/kernel_plan.h"
 #include "ssm-q8-tap-cache-probe.h"
+#if defined(LIE_TEST_SSM_LDS_COLOUR)
+#include "lie/qwen_ssm_component.h"
+#include "ssm-lds-colour-probe.h"
+#define lie_qualify_ssm_q8_tap_cache_candidate lie_qualify_ssm_lds_colour
+#define lie_qwen_ssm_tap_cache_plan lie_qwen_ssm_prefill_component_plan
+#define LIE_PRIVATE_SSM_ENV "LIE_DIAG_SSM_LDS_COLOUR"
+#else
+#include "ssm-q8-tap-cache-probe.h"
+#define LIE_PRIVATE_SSM_ENV "LIE_DIAG_SSM_TAP_CACHE"
+#endif
 #include <array>
 #include <cassert>
 #include <cstdio>
@@ -16,10 +26,14 @@ extern "C" bool lie_hip_qwen_f16_ssm_variant_retained(bool tile,ARGS){++native_c
 extern "C" bool lie_qualify_ssm_q8_tap_cache_candidate(ARGS){++candidate_calls;seen_tile=false;SAVE();return candidate_ok;}
 #undef ARGS
 #undef SAVE
+#if defined(LIE_TEST_SSM_LDS_COLOUR)
+#include "ssm-lds-colour-model-entry.cpp"
+#else
 #include "ssm-tap-cache-model-entry.cpp"
+#endif
 int main(){
  const auto ptr=[](uintptr_t x){return reinterpret_cast<void *>(x);};
- const bool enabled=lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_SSM_TAP_CACHE"));
+ const bool enabled=lie_kernel_variant_enabled(false,std::getenv(LIE_PRIVATE_SSM_ENV));
  const std::array<uintptr_t,12>good={0x100000000ULL,0x200000000ULL,0x300000000ULL,
    0x400000000ULL,0x500000000ULL,0x600000000ULL,2048,16384,2560,10240,4,0x700000000ULL};
  unsigned calls=0,aliases=0,refusals=0;

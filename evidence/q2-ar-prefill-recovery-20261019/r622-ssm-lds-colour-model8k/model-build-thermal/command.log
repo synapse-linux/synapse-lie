@@ -1,0 +1,19 @@
+bind-retained-host-name 0
+compile-model-entry 0
+compile-C17-core 0
+copy-core 0
+add-C17-core 0
+compile-C17-matrix 0
+copy-matrix 0
+add-C17-matrix 0
+model-entry-disassembly 0
+selected-caller-symbols 0
+copy-model 0
+bind-model-entry 0
+link-bench 0
+masked-bench 0
+link-server 0
+masked-server 0
+link-captured 0
+masked-captured 0
+{"passed": true, "GPU_used": false, "binaries": {"bench": {"path": "build/q2-ssm-lds-colour-model-r622/synapse-lie-bench", "sha256": "83bfba5197555274dfb719075187b3dc027f5945c1110a825015c7ee3a4fb9e8"}, "server": {"path": "build/q2-ssm-lds-colour-model-r622/synapse-lie-server", "sha256": "566ebccf49f6a0d348027d867cc9ade0fd17b4704ba019895c7cabd3039572f6"}, "captured": {"path": "build/q2-ssm-lds-colour-model-r622/synapse-lie-bench-captured", "sha256": "7b786af8f24b99c5672bd4a4eb08d897d28a134fa4d7d121213707322071a7d7"}}, "exact_qualified_numerical_image": true, "original_model_gate_pending": true}

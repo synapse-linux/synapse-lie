@@ -1,3 +1,33 @@
+## 2026-10-30 — R622 shared C17 caller and actual original-model8K comparison
+
+R621's exact immutable26-function image is linked into the common bench/server/
+captured model archive,without numerical compilation. All25native functions/
+metadata,12retained host bodies and35other GPUimages remain exact. Extract the
+existing borrowed-span/shape/alignment/non-overlap gate into the C17
+`lie_qwen_ssm_prefill_component_plan`;the older coefficient candidate forwards
+to that same policy. The private LDS caller selects only the qualified2048-row
+SSM envelope,retaining native fallback/error behavior.20CPU/sanitizer tests,
+205method refusals and31fresh/recovery-state controls pass.
+
+Actual original Qwen Q2,C1AR,PP2048/chunk2048/TG128,cacheoff/noMTP corpus-walk
+through2/4/6/8K:all8 model commands,two masked preflights,frozen review,driver,
+collection and exact saved CPU replay exit0;148hashes and two external scans
+pass. Candidate actually executes144target calls in its diagnostic profile.
+Unprofiled aggregate PP1605.360509 to1612.197869tok/s(+0.425908%);both curve
+orders and all8observed cell pairs improve. AR27.758592 to27.740433(-0.065419%)
+has opposite order signs and unchanged GPU dispatch;no causal AR change claim.
+
+Preserve the profile counterevidence:target change only-0.101679ms across four
+chunks,full kernel sum+10.936509ms/span+13.560989ms. Signed interval closure
+is exact;instrumented traces are not the unprofiled throughput comparison and
+do not establish a physical bank-conflict mechanism. Keep the small measured
+prefill positive for the full256K curve before default admission;R584selected,
+MTPpaused. Strong`b03c13bb90737427fae84240e5d12dc49fa018931eba37dcc08e7d77608572ea`,
+release`8ae294df1b70f1c5cb199146ea0b5503440032d2274f575ea1cc761eed11a20e`.
+No own GPU job remains;owner-waived leases=[],ports=[],no futuregrant.
+
+[All context rates,samples,caller proof and signed profile ledger](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL8K-R622.md).
+
 ## 2026-10-30 — R621 actual LDS-layout GPU comparison and saved-data recovery
 
 The R620 immutable numerical object is actually exercised on `.157`:the

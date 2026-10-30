@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R621: actual K32-coloured LDS GPU comparison
 
+Subsequent [R622 original-model corpus-walk](SSM-LDS-COLOUR-MODEL8K-R622.md)
+now provides the shared C17 runtime caller and actual2K–8K PP/TG results.
+This report retains the component scope and its original failed-review history.
+
 R621 executes R620's private SSM address permutation on `.157`/gfx1151.
 The actual GPU fixture exits0. The frozen reviewer, driver and collector exit1:
 the array reader omitted the new schema from its allowlist and planned-operator

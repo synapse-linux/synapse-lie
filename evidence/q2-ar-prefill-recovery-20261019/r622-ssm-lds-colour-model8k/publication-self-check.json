@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "frozen_sources_exact": true,
+  "prior_C17_policy_extraction_exact": true,
+  "actual_commands": 8,
+  "published_samples_exact": 24,
+  "all_observed_PP_pairs_positive": true,
+  "AR_opposite_order_signs_retained": true,
+  "signed_profile_closure_exact": true,
+  "profile_counterevidence_not_hidden": true,
+  "links_checked": 8,
+  "normal_default_unchanged": true,
+  "owned_GPU_work_remaining": false
+}

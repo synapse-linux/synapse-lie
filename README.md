@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual original-model R622 corpus-walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL8K-R622.md)
+tests the qualified LDS layout through the common C17 bench/server caller.
+Same-binary PP2048/TG128,C1AR,noMTP,cacheoff,2K–8K ABBA measures aggregate
+PP1605.361 to1612.198tok/s(+0.425908%);all8 observed PP pairs improve.
+AR27.75859 to27.74043(-0.065419%) has opposite order signs and unchanged GPU
+dispatch;no causal decode change is established. Keep the small prefill
+positive for full256K qualification,R584selected,MTPpaused. All8 commands,
+148hashes,exact saved CPU replay,two external scans and20normal/sanitizer
+caller tests pass. Instrumented model traces do not reproduce the isolated
+gain's magnitude;their complete signed counterevidence is published separately.
+
 The [actual R621 LDS-layout GPU comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-COMPONENT-R621.md)
 measures complete SSM operator latency4.823040 to4.743649ms(-1.646083%),
 with all6 measured pairs improving. The GPU fixture exits0;the frozen reviewer
@@ -8,8 +19,8 @@ exits1 because its inner schema allowlist omitted the new variant. That failure
 is preserved. A narrowly corrected CPU replay of the same34hash-verified saved
 artifacts passes22full-array/44FP64/3changed-graph checks,with no GPU retry or
 numeric-oracle change. All samples and11focused CPU/sanitizer tests are linked.
-Retain the small component gain for the shared-core original-model comparison;
-model PP/TG remains unmeasured for this variant,R584selected,MTPpaused.
+Its shared-core original-model follow-up is R622 above;R584 stays selected
+and MTP stays paused.
 
 The [R620 private LDS-layout preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-PREPARATION-R620.md)
 changes only K32-dependent matrix staging addresses. Five CPU/sanitizer tests

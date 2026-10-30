@@ -5,27 +5,24 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R621 actual GPU LDS-colour fixture0/frozen reviewer1 preserved; corrected exact CPU replay qualifies22arraypairs/44FP64/3graphs/34hashes; complete operator latency-1.646083%,6of6pairs; private for model comparison",
+  "latest_completed_block": "R622 actual shared-core original-model8K profiles/warmups/ABBA/review/closure/replay complete;all samples and signed attribution published;R584selected,MTPpaused",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-lds-colour-20261030-r621",
-    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
-    "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
-    "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
-    "released_at": "2026-10-30T15:51:11.301332+00:00",
-    "passed": false,
-    "actual_exit_code": 1,
-    "fixture_exit_code": 0,
+    "label": "lie-ssm-lds-colour-model8k-20261030-r622",
+    "plan_sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+    "strong_sha256": "b03c13bb90737427fae84240e5d12dc49fa018931eba37dcc08e7d77608572ea",
+    "release_sha256": "8ae294df1b70f1c5cb199146ea0b5503440032d2274f575ea1cc761eed11a20e",
+    "released_at": "2026-10-30T16:17:04.747620+00:00",
+    "passed": true,
+    "actual_exit_code": 0,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "corrected_CPU_recovery_passed": true,
-    "artifact_hashes_verified": 34,
-    "frozen_review_exit_code": 1,
+    "artifact_hashes_verified": 148,
     "future_grant": false,
-    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json"
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-model8k-2026-10-30.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Retain the small positive and wire this exact private operator through the shared C17 model/core caller; qualify fixed PP2048/chunk2048/TG128 C1 AR corpus-walk and separate attribution against selected R584 before any default change.",
+  "next": "Qualify this exact private OFF/ON caller through the full2K-256K curve with the same PP2048/chunk2048/TG128 C1AR protocol and unchanged AR guard. Preserve the small positive without a minimum gain floor;R584 remains selected and MTP stays paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -52,21 +49,18 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-lds-colour-20261030-r621",
-    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
-    "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
-    "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
-    "released_at": "2026-10-30T15:51:11.301332+00:00",
-    "passed": false,
-    "actual_exit_code": 1,
-    "fixture_exit_code": 0,
+    "label": "lie-ssm-lds-colour-model8k-20261030-r622",
+    "plan_sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+    "strong_sha256": "b03c13bb90737427fae84240e5d12dc49fa018931eba37dcc08e7d77608572ea",
+    "release_sha256": "8ae294df1b70f1c5cb199146ea0b5503440032d2274f575ea1cc761eed11a20e",
+    "released_at": "2026-10-30T16:17:04.747620+00:00",
+    "passed": true,
+    "actual_exit_code": 0,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "corrected_CPU_recovery_passed": true,
-    "artifact_hashes_verified": 34,
-    "frozen_review_exit_code": 1,
+    "artifact_hashes_verified": 148,
     "future_grant": false,
-    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json"
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-model8k-2026-10-30.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3220,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain the small positive and wire this exact private operator through the shared C17 model/core caller; qualify fixed PP2048/chunk2048/TG128 C1 AR corpus-walk and separate attribution against selected R584 before any default change.",
+  "next_action": "Qualify this exact private OFF/ON caller through the full2K-256K curve with the same PP2048/chunk2048/TG128 C1AR protocol and unchanged AR guard. Preserve the small positive without a minimum gain floor;R584 remains selected and MTP stays paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3680,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Retain the small positive and wire this exact private operator through the shared C17 model/core caller; qualify fixed PP2048/chunk2048/TG128 C1 AR corpus-walk and separate attribution against selected R584 before any default change.",
+  "current_work": "Qualify this exact private OFF/ON caller through the full2K-256K curve with the same PP2048/chunk2048/TG128 C1AR protocol and unchanged AR guard. Preserve the small positive without a minimum gain floor;R584 remains selected and MTP stays paused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6372,8 +6366,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:new native-geometry LDS address permutation implemented,CPU ownership/inverse/entry failures and full ISA/model gates pass;no prior negative repeated unchanged",
-  "last_completed_block": "R621 actual GPU LDS-colour fixture0/frozen reviewer1 preserved; corrected exact CPU replay qualifies22arraypairs/44FP64/3graphs/34hashes; complete operator latency-1.646083%,6of6pairs; private for model comparison",
+  "current_goal_turn_classification": "progress:R622 shared C17 model selector/refactor20CPUtests/205method/31fresh controls;real original-model traces,warmups,ABBA and independent closure/replay",
+  "last_completed_block": "R622 actual shared-core original-model8K profiles/warmups/ABBA/review/closure/replay complete;all samples and signed attribution published;R584selected,MTPpaused",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6427,21 +6421,18 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-lds-colour-20261030-r621",
-    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
-    "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
-    "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
-    "released_at": "2026-10-30T15:51:11.301332+00:00",
-    "passed": false,
-    "actual_exit_code": 1,
-    "fixture_exit_code": 0,
+    "label": "lie-ssm-lds-colour-model8k-20261030-r622",
+    "plan_sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+    "strong_sha256": "b03c13bb90737427fae84240e5d12dc49fa018931eba37dcc08e7d77608572ea",
+    "release_sha256": "8ae294df1b70f1c5cb199146ea0b5503440032d2274f575ea1cc761eed11a20e",
+    "released_at": "2026-10-30T16:17:04.747620+00:00",
+    "passed": true,
+    "actual_exit_code": 0,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "corrected_CPU_recovery_passed": true,
-    "artifact_hashes_verified": 34,
-    "frozen_review_exit_code": 1,
+    "artifact_hashes_verified": 148,
     "future_grant": false,
-    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json"
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-model8k-2026-10-30.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -17531,21 +17522,18 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-lds-colour-20261030-r621",
-    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
-    "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
-    "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
-    "released_at": "2026-10-30T15:51:11.301332+00:00",
-    "passed": false,
-    "actual_exit_code": 1,
-    "fixture_exit_code": 0,
+    "label": "lie-ssm-lds-colour-model8k-20261030-r622",
+    "plan_sha256": "a2eb512d2d1c9c976fa4dd79fc7bee05c6bc214c8f976e25bca6d3ac68b55353",
+    "strong_sha256": "b03c13bb90737427fae84240e5d12dc49fa018931eba37dcc08e7d77608572ea",
+    "release_sha256": "8ae294df1b70f1c5cb199146ea0b5503440032d2274f575ea1cc761eed11a20e",
+    "released_at": "2026-10-30T16:17:04.747620+00:00",
+    "passed": true,
+    "actual_exit_code": 0,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "corrected_CPU_recovery_passed": true,
-    "artifact_hashes_verified": 34,
-    "frozen_review_exit_code": 1,
+    "artifact_hashes_verified": 148,
     "future_grant": false,
-    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json"
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-model8k-2026-10-30.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -19012,5 +19000,36 @@
     "artifact_hashes_verified": 34,
     "external_passed": true,
     "normal_default_changed": false
+  },
+  "r622": {
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-model8k-2026-10-30.json",
+    "actual_GPU_test": true,
+    "actual_original_model_test": true,
+    "actual_candidate_launches": 144,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1605.3605089727062,
+        "candidate_tps": 1612.1978687651626,
+        "delta_percent": 0.4259080595443221
+      },
+      "AR": {
+        "control_tps": 27.7585922622805,
+        "candidate_tps": 27.74043277324973,
+        "delta_percent": -0.0654193442491291
+      }
+    },
+    "decision": {
+      "model_PP_benefit_consistent_across_order_pairs": true,
+      "small_component_positive_retained": true,
+      "aggregate_positive_retained": true,
+      "arbitrary_gain_floor": null,
+      "normal_default_promoted": false,
+      "context_cutoff_fitted_post_hoc": false,
+      "unchanged_short_retry_planned": false,
+      "ordinary_AR_dispatch_changed": false,
+      "causal_AR_change_established": false,
+      "reason": "Matched PP aggregate and both whole-curve order pairs improve; retain for the full256K curve before any normal/context-specific admission.",
+      "next": "Qualify this exact private OFF/ON caller through the full2K-256K curve with the same PP2048/chunk2048/TG128 C1AR protocol and unchanged AR guard. Preserve the small positive without a minimum gain floor;R584 remains selected and MTP stays paused."
+    }
   }
 }

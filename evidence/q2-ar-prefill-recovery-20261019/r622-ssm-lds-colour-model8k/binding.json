@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "same_binary": true,
+  "same_executable_path": true,
+  "same_GPU_fatbin_both": true,
+  "accepted_numerical_functions_and_metadata_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "original_C17_owner_archives_preserved_with_one_added_selector": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "control_binary_sha256": "7b786af8f24b99c5672bd4a4eb08d897d28a134fa4d7d121213707322071a7d7",
+  "candidate_binary_sha256": "7b786af8f24b99c5672bd4a4eb08d897d28a134fa4d7d121213707322071a7d7",
+  "build_receipt_sha256": "ab79cf02bdabe90e17d8e7442c0595cc84928126b79a41e53d80d2a311578637",
+  "shared_fatbin_sha256": "753985864a7a6646d1fada0f96cd63fa02cc99ee2f21e7e6f12154352c5534a3",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "normal_default_changed": false,
+  "native_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmQ8AddressKernel<2, 256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmLdsColourKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "expected_image": {
+    "parent": {
+      "bytes": 2089488,
+      "sha256": "c099ab9f0b0365a3fe30cddb2cf7afdcedbcc07f20cfeae05c8d628f90478c82"
+    },
+    "candidate": {
+      "bytes": 2089488,
+      "sha256": "c099ab9f0b0365a3fe30cddb2cf7afdcedbcc07f20cfeae05c8d628f90478c82"
+    }
+  }
+}
