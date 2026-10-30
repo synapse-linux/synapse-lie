@@ -1,0 +1,4 @@
+{"admitted": true, "label": "lie-q2-code-address-20261030-r631", "plan_sha256": "a1afaa7ae46a44b78ea79a6c18ddf4b1592815839f629d0ad514e027c5b76a6f"}
+{"case": "native-global32", "index": 0, "actual_exit_code": 0}
+{"case": "global32-buffer128", "index": 1, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-code-address-20261030-r631", "error": null}

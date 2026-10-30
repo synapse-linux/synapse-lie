@@ -1,3 +1,32 @@
+## 2026-10-30 — R631 actual Q2 address GPU qualification released and replayed
+
+Both complete operator fixtures, two masked preflights, frozen independent
+review and driver exit0.66complete bit-identical pairs/2112encoded FP64/six
+changed graphs/224entry refusals/four complete loaded-image roles and two exact
+edges pass. All62hashes verify; a separate GPU-masked CPU replay rereads every
+array and exactly reproduces the full review, then rehashes all artifacts.
+
+Global32 versus native: uniform2.925576604to2.920981896ms(-0.157053%),
+skew2.927647771to2.915999521ms(-0.397871%).Only3/6pairs improve in each;
+order strata change sign. Retain both small favorable means for an original-
+model screen; no stable general gain or minimum-gain cutoff is claimed.
+Buffer128 versus matched global32: uniform+0.598710%,skew+0.672232%,2/6faster
+pairs each. That instance stays private OFF; no unchanged model retry.
+
+No original-model PP/TG,task quality,normal default or precision change.
+Normal R627 remains selected,MTPpaused. Driver49.433s,CPU replay22.844s,
+sampled CPU/GPU66.625/53C,CPUlimit100C. Strongc5464d0d/release7710d370,
+released20:30:27UTC. Two external scans verify owned identities/groups absent,
+KFDempty,modelstat/boot/registry links. Scans precede CPUreplay; waived FD/port
+checks are not claimed. No own GPU/CPUjob or futuregrant remains.
+
+The pre-admission CPU freeze-test predecessor-name assertion failed,
+preserved and corrected before admission.49keeper controls/17fresh-state
+refusals/48new reader controls plus76inherited oracle controls pass.
+Next: shared-core original-Q2 C1PP2048/chunk2048/TG1282K–8K global32 screen,
+actual dispatch/full module residency/output and ordinary-AR guard required.
+[Every raw pair, order stratum and exact closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-ADDRESS-COMPONENT-R631.md).
+
 ## 2026-10-30 — R630 private Q2 original-code transport built, GPU gates open
 
 The largest reached routed Q2 down now has two private, generality-matched

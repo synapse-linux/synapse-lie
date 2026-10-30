@@ -8,16 +8,16 @@
   "latest_completed_block": "R628 actual normal SSM delivery accepted;all26frontiers/24fulloutputs/148hashes/exact replay/two scans pass;selectedR627",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
-    "plan_sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
-    "strong_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
-    "release_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+    "label": "lie-q2-code-address-20261030-r631",
+    "plan_sha256": "a1afaa7ae46a44b78ea79a6c18ddf4b1592815839f629d0ad514e027c5b76a6f",
+    "strong_sha256": "c5464d0d14c59182e9a3cee176800cad2217f50aa3b36c9e3b15e3c3983cf2c7",
+    "release_sha256": "7710d37069c26ffe2a90e786b1cb55cfdab22753fa9b19dd8026061417c8c66a",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "released_at": "2026-10-30T19:17:33.232892+00:00",
-    "status": "NORMAL_PREFILL_DELIVERED"
+    "released_at": "2026-10-30T20:30:27.449983+00:00",
+    "status": "GPU_COMPONENT_QUALIFIED"
   },
   "owned_gpu_work_remaining": false,
   "next": "Reprice the actual selected R627prefill profiles by reached role/kernel,then investigate the next largest measured fixed/routed cost;retain R626HCaddress negative,MTPpaused. No unchanged SSM/full256Kretry.",
@@ -19068,7 +19068,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Finish the exact Q2 global32/buffer128 complete-operator reader and bounded component qualification; retain native R627 selection and the corrected already-b128 finding. No MTP.",
+  "next_CPU_action": "Prepare the shared original-model C1 PP2048/chunk2048/TG128 2K\u20138K same-binary global32 Q2 screen with exact loaded-module residency and AR guard. Preserve favorable means and opposing component orders. Buffer128 remains private OFF; MTP paused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19201,6 +19201,28 @@
     "GPU_used": false,
     "receipt": "docs/development/validation/qwen-q2-code-address-preparation-r630-2026-10-30.json",
     "receipt_sha256": "82bb433eee708b0dd251e1621f1fcf58245eaa7c3c55ef99f0a920cbcd010544",
+    "normal_default_changed": false,
+    "actual_GPU_followup": "r631",
+    "current_GPU_qualification_status": "QUALIFIED_COMPONENT_ONLY",
+    "current_model_qualification_complete": false
+  },
+  "previous_latest_release_before_R631": {
+    "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
+    "plan_sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
+    "strong_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
+    "release_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+    "workload_passed": true,
+    "independent_retirement_verified": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "released_at": "2026-10-30T19:17:33.232892+00:00",
+    "status": "NORMAL_PREFILL_DELIVERED"
+  },
+  "r631": {
+    "status": "GPU_COMPONENT_QUALIFIED_GLOBAL32_MODEL_PENDING_BUFFER_OFF",
+    "GPU_used": true,
+    "receipt": "docs/development/validation/qwen-q2-code-address-component-r631-2026-10-30.json",
+    "receipt_sha256": "029b6804ac505f7b73736c8aa56507839a32d8722f02e2367807fb335071a405",
     "normal_default_changed": false
   }
 }

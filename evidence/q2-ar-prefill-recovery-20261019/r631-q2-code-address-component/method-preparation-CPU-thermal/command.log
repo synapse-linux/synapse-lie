@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "cases": ["native-global32", "global32-buffer128"], "staged_files": 13, "whole_seconds": 2400}

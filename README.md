@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual R631 Q2 code-transport test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-ADDRESS-COMPONENT-R631.md)
+qualifies both private numerical instances:66complete array pairs,2112FP64
+witnesses,actual graphs/full modules,62hashes and exact CPU replay pass.
+Global32 mean operator latency improves0.157/0.398%with opposing order strata;
+retain it for an original-model screen. Buffer128 regresses0.599/0.672%against
+matched global32 and stays private OFF. No new model PP/TG or default change;
+normal R627 remains selected and the component window is released.
+
 The [R628 normal SSM layout delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md)
 passes the actual original-model2K–8K comparison and selects normal R627.
 PP1605.189to1610.795tok/s(+0.349248%);both orders and all8observed PPpairs
@@ -12,9 +20,9 @@ no new normal256Krun,task-quality or MTP claim. The window is released.
 The [R630 private Q2 code-transport preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-ADDRESS-PREPARATION-R630.md)
 builds matched global32/buffer128 instances and complete operator clients.
 Six CPU/sanitizer tests, four compiler refusals and preservation of all42native
-functions pass. The native code loads are already128-bit; no widening or gain
-is claimed. Full GPU arrays/graphs/modules/timing and model admission remain
-unqualified; normal R627 and the latest actual R628GPU result stay unchanged.
+functions pass. The native code loads are already128-bit; no widening is claimed.
+Its subsequent GPU array/graph/module/timing qualification is R631above;
+the original-model gate remains open. R628 is the latest normal-model test.
 
 The [R629 selected-kernel cost intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-KERNEL-COSTS-R629.md)
 reuses the closed R628 traces; it introduces no kernel and is not another GPU

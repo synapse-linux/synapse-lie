@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R630: original Q2 code transport, CPU/static preparation
 
+[Actual follow-up R631](Q2-CODE-ADDRESS-COMPONENT-R631.md) now supplies full GPU
+numerical/module/graph qualification and measured operator timings. The text
+below retains the earlier CPU/static checkpoint; it is not a normal-model result.
+
 **Two private numerical instances are built; no GPU qualification or timing has run.**
 Normal R627 remains selected; the latest real normal-model result is R628.
 The input is R629's reached Q2-down cost, 149.387660 ms per 2048-token chunk.

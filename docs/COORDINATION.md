@@ -1,3 +1,25 @@
+## 2026-10-30 — R631 original Q2 code-address component FINE
+
+Run `lie-q2-code-address-20261030-r631`, frozen plan SHA256
+`a1afaa7ae46a44b78ea79a6c18ddf4b1592815839f629d0ad514e027c5b76a6f`.
+Two synthetic GPU commands, two masked preflights, frozen independent review
+and driver exit 0. All 66 complete pairs/2,112 FP64 witnesses/six changed graph
+replays/four full loaded-image roles pass. All 62 hashes and exact post-release
+GPU-masked CPU replay pass. Strong SHA256
+`c5464d0d14c59182e9a3cee176800cad2217f50aa3b36c9e3b15e3c3983cf2c7`;
+release SHA256 `7710d37069c26ffe2a90e786b1cb55cfdab22753fa9b19dd8026061417c8c66a`
+at `20:30:27.449983 UTC`. Two external scans verify owned PID/start/groups
+absent, KFD empty, unchanged boot/model metadata and exact registry links.
+Scans precede CPU replay; no later scan is claimed. Owner-waived leases=[] and
+ports=[] remain empty; no waived check or peer notification is claimed.
+
+No own GPU/CPU job, waiter, reservation or future grant remains. Normal R627
+remains selected and MTP paused. Global32's small favorable means with opposing
+orders await an original-model screen; buffer128 is private OFF. A later scope
+requires its own frozen plan and fresh live gates. No model payload, remote
+build, installation, tuning or foreign cleanup.
+[Actual comparisons, samples and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-ADDRESS-COMPONENT-R631.md).
+
 ## 2026-10-30 — R628 normal-delivery FINE, released and replayed
 
 Run`lie-ssm-lds-layout-normal8k-20261030-r628`,plan SHA256

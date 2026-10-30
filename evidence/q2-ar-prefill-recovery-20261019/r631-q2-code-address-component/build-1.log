@@ -1,0 +1,8 @@
+[1/8] Building C object CMakeFiles/lie-q2-code-global32-component.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[2/8] Building CXX object CMakeFiles/lie-q2-code-global32-component.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[3/8] Building HIP object CMakeFiles/lie-q2-code-global32-component.dir/q2-code-global32-component.cpp.o
+[4/8] Building C object CMakeFiles/lie-q2-code-buffer128-component.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[5/8] Building CXX object CMakeFiles/lie-q2-code-buffer128-component.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[6/8] Building HIP object CMakeFiles/lie-q2-code-buffer128-component.dir/q2-code-buffer128-component.cpp.o
+[7/8] Linking HIP executable lie-q2-code-global32-component
+[8/8] Linking HIP executable lie-q2-code-buffer128-component
