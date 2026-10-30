@@ -27,6 +27,9 @@
   "CPU_qualification": "docs/development/validation/qwen-q2-code-address-model-preparation-r632-2026-10-30.json",
   "GPU_component_qualification": "docs/development/validation/qwen-q2-code-address-component-r631-2026-10-30.json",
   "GPU_model_qualified": true,
-  "full256K_qualification_pending": true,
-  "normal_product_delivery_pending": true
+  "full256K_qualification_pending": false,
+  "normal_product_delivery_pending": false,
+  "full256K_qualification": "docs/development/validation/qwen-q2-code-global32-model256k-r636-2026-10-30.json",
+  "performance_promoted": false,
+  "normal_product_delivery_status": "not_admitted_after_negative_full_context_comparison"
 }

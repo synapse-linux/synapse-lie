@@ -1,0 +1,17 @@
+{
+  "candidate_state": "private_OFF",
+  "normal_default_changed": false,
+  "default_promoted": false,
+  "minimum_gain_floor": null,
+  "context_cutoff_fitted": false,
+  "AR_causal_gain_claimed": false,
+  "earlier_R635_small_positive_retained": true,
+  "all_warmup_and_negative_samples_retained": true,
+  "PP_context_means_positive": 11,
+  "PP_contexts_positive_in_both_orders": 0,
+  "context_pairs_positive": 58,
+  "context_pairs_total": 256,
+  "quality_assessed": false,
+  "assessment": "The full256K comparison does not reproduce the short-screen positive: aggregate PP -0.116217%, AB -0.391283%, BA +0.160000%. Only11/128 context means improve and no context improves in both orders. Retain the earlier R635 +0.044945% result and all current counterevidence; no fitted context cutoff or minimum gain floor is used. The unchanged ordinary-AR guard is -0.238283%; no causal decoder-kernel effect is established.",
+  "next_action": "Keep global32 private OFF and normal R627 selected. Audit the current four-query sparse WMMA attention shapes, load/compaction/barrier/WMMA work and logical byte budgets, retaining K/V reuse and the existing precision contract. Reuse R431 negative one-query and R432 native-reuse proposals before preparing one distinct candidate; MTP remains paused."
+}

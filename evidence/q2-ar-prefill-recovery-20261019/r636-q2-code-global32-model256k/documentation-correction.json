@@ -1,0 +1,11 @@
+{
+  "initial_documentation_utility_exit": 1,
+  "initial_error": "NameError: root was not defined for the final large-archive metadata record",
+  "initial_tool_output_chunk": "37854d",
+  "raw_publication_result_or_report_changed": false,
+  "frozen_GPU_scope_affected": false,
+  "correction": "Resolve the collected root from the frozen run label and write only the remaining archive record",
+  "correction_actual_exit": 0,
+  "archive_sha256": "b14282af843b19836a2d2013439f6005ec9406ae5d578c6c7d37bea49eababf8",
+  "final_receipt_sha256": "27cb1ebccb46d6bfa0d09e3c62638f85d49d3c1bafed80c05eb64795d6a89ef3"
+}

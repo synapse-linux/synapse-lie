@@ -1,7 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
-# R636: original-Q2 global32 full256K qualification in progress
+# R636: original-Q2 global32 full256K scope and checkpoint history
 
-This is an admitted,live qualification,not a completed benchmark or promotion.
+The complete scope is now closed and verified. [Final128cell table,all768samples
+and decision](Q2-CODE-GLOBAL32-MODEL256K-R636.md): PP-0.116217%with opposing
+AB/BA signs;global32 remains private OFF. Eight commands/review0,147hashes,
+exact CPUreplay,two external scans and raw publication verification pass.
+Preparation/live checkpoints below are retained history,not current ownership.
 The normal R627 product remains selected and MTP remains paused. The previous
 [R6358Kcomparison](Q2-CODE-GLOBAL32-MODEL8K-R635.md) retains PP+0.044945%with
 both orders positive,including6K/8Klosses and warmup counterevidence. No minimum
@@ -48,11 +52,11 @@ remote build/install/tuning,foreign cleanup or future grant.
 - [x] First measured full128-frontier control-a walk and frozen gate exit0.
 - [x] First measured full128-frontier candidate-a walk and frozen gate exit0.
 - [x] Second measured full128-frontier candidate-b walk and frozen gate exit0.
-- [ ] Remaining control-b walk and complete ABBA comparison.
-- [ ] Frozen independent review,all artifact hashes and exact CPUreplay.
-- [ ] Complete signed profile ledger and all128PP/ARcells/order strata.
-- [ ] Strong owned closure,release and two external scans.
-- [ ] Measured decision;normal product delivery remains separately open.
+- [x] Control-b and complete full256KABBA comparison exit0.
+- [x] Frozen independent review,147artifact hashes and exact CPUreplay.
+- [x] Complete signed profile ledger and all128PP/ARcells/order strata.
+- [x] Strong owned closure,release and two external scans.
+- [x] Measured decision:global32 private OFF;normal delivery is not admitted.
 
 The initial preparation script has one local syntax error before execution;
 its actual exit1/source is retained. It creates no stage,admission or GPUwork.
@@ -170,3 +174,20 @@ classifier exits1 because its input is absent. These observer failures remain
 explicit. The read-only retry succeeds and classification exits0;the same
 original live run is untouched. CPUanalysis peak61.75C under98C. Final collected
 proof cross-check and CSVreprice remain pending until full scope collection.
+
+## Final closure and existing attention-route audit
+
+All8commands and frozen review exit0.147hashes,exact saved CPUreview replay,
+two external scans and independent raw publication verification pass. The
+complete128cell/768sample decision is linked above;no context improves PP in
+both orders. Strong/release receipts and all intermediate failures remain.
+
+The collected native profile also verifies every128frontier attention route:
+12dense calls at2K,372early-V sparse calls through64K and1152late-V sparse
+calls from67584through262144. This matches the existing C17start>=65536gate;
+the selected sparse instance packs4queries/12heads per KVhead,16keys,dim256.
+No new narrowing or kernel is introduced. Existing scaled-Q/probability F16
+conversion is preserved;original-F32 fidelity is not claimed. R431's one-query
+instance is slower at every measured depth;R432's reuse-preserving QKwork
+proposal remains an unimplemented hypothesis requiring current-parent audit.
+The next byte/ISA/mechanism audit must precede another distinct candidate.

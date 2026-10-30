@@ -1,3 +1,18 @@
+## 2026-10-31 — R636 original-model full256K FINE
+
+Run`lie-q2-code-global32-model256k-20261030-r636`,planSHA256`323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613`.
+All8commands/two masked preflights/review/driver0;147hashes/exact CPUreplay.
+StrongSHA256`e8da6996043b6d9d8a62894201232c8355632f895f588ec446ae70c18c0045aa`;
+releaseSHA256`3eac9b77b6794f3d49ff7cb3ef0bd90f8aaf9a6eb04e752c61fb0021dbb33c9d`at`2026-10-30T23:18:20.630396+00:00`.
+Two external scans verify owned PID/start/groups absent,KFDempty,unchanged
+boot/modelstat and exact registry/receipt links. Scans precede CPUreplay;no
+later scan claimed. Owner-waivedleases=[]/ports=[];no waived operation or peer
+notification claimed. No own GPUjob/FD/lease/waiter/reservation/futuregrant.
+Global32privateOFF after PP-0.116217%/opposing orders;normalR627selected,
+MTPpaused. A later GPUscope needs a fresh frozen plan and current live gates.
+No model payload hash,remote build/install/tuning or foreign cleanup.
+[Actual full table and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636.md).
+
 ## 2026-10-30 — R636 full256K START,active scope
 
 Run`lie-q2-code-global32-model256k-20261030-r636`,frozen planSHA256`323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613`.

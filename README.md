@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-[R636 full256K qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)
-is admitted and running on the same binary. Both256Kprofiles, both full warmups
-and control-a/candidate-a/candidate-b exit0 (7/8 commands). Control-b and final
-review/replay/closure remain. No final full-curve speed/default claim. R635 below
-is the latest completed comparison.
+[R636 full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
+exact CPUreplay,two external scans and all128published cells/768samples pass.
+Global32 PP1389.756590to1388.141454tok/s(-0.116217%);orders-0.391283/+0.160000%.
+11/128context means improve,none in both orders. Candidate remains private OFF;
+normalR627selected,MTPpaused. Native PP2K1702.329,128K1381.970,256K1283.190;
+the old800collapse does not recur. All warmup/order/negative data remain.
 
 ## 2026-10-30 — R635 original-Q2 global32 model test complete
 

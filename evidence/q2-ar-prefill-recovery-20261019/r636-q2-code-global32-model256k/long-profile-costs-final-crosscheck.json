@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "early_excerpt_sha256": "fc5fe704806e58587da19e12b748f4c032832fc8043dd6ea85af1bdb6f8cedd6",
+  "early_analysis_sha256": "14f64c08b64dbc76a1268b68a7e0f25d7c880e9294a589ca6ed3ac76fa38db99",
+  "all_early_fields_equal_collected_profiles": true,
+  "profile_proofs_crosschecked": 2,
+  "all57_kernel_durations_and_counts_per_arm_reproduced": true,
+  "final_strong_sha256": "e8da6996043b6d9d8a62894201232c8355632f895f588ec446ae70c18c0045aa",
+  "final_CPU_review_exactly_reproduced": true,
+  "profile_analysis_is_not_new_throughput": true
+}

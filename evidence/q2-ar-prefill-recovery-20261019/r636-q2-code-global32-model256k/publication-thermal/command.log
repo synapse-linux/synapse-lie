@@ -1,0 +1,1 @@
+{"published": true, "context_cells": 128, "retained_samples": 768, "aggregate": {"control": {"PP": 1389.7565902961512, "AR": 26.634466429189228}, "candidate": {"PP": 1388.1414537392827, "AR": 26.571000952569356}, "PP_delta_percent": -0.11621722596215633, "AR_delta_percent": -0.238283266490813}, "normal_default_changed": false}

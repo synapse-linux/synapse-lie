@@ -1,3 +1,21 @@
+## 2026-10-31 — R636 full256K qualification complete;global32 remains private OFF
+
+All8actual model commands/two masked preflights/frozen review/driver0;147hashes,
+exact CPUreplay,two external retirement scans and raw publication verification
+pass. All128cells/768samples and98304full walk output tokens are checked.
+PP1389.756590to1388.141454(-0.116217%);orders-0.391283/+0.160000%;11means
+positive,zero contexts positive in both orders. Ordinary ARguard-0.238283%,
+unchanged dispatch,no causal decoder-kernel effect established. R635's earlier
+small positive and all current negative/warmup/profile data remain;no gainfloor
+or fitted cutoff. Global32privateOFF,normalR627selected,MTPpaused.
+NativePP2K1702.329/128K1381.970/256K1283.190;800collapse not reproduced.
+The actual current attention route matches the existing64Kstart late-V gate
+across128frontiers;single-query negative R431 retained. Attention/indexer21.013%
+of long-profile kernel time;next exact-shape/byte/ISA audit remains open.
+Scope released,strong/release/retirement verified,no own GPUjob/futuregrant.
+Broader2300PP/37ordinaryAR objective remains open.
+[Complete table/samples/decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636.md).
+
 ## 2026-10-31 — R636 seven commands pass;long-context attention cost identified
 
 Same run/plan/session24343.7/8commands exit0,including candidate-b;control-b

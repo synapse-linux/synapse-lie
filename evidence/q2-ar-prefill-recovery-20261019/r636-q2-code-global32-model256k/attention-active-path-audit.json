@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "profile_proof_sha256": "209f7b7db8417908110ccc56df6a39c5cf7c65b301ec26eb200daf2a38b6cd9c",
+  "actual_frontiers_checked": 128,
+  "actual_prefill_attention_calls": 1536,
+  "actual_variants_and_calls": {
+    "WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>": 1152,
+    "WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>": 372,
+    "WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>": 12
+  },
+  "first_late_V_frontier": 67584,
+  "existing_start_position_gate": 65536,
+  "query_heads": 24,
+  "KV_heads": 2,
+  "head_dim": 256,
+  "selection_ratio": 4,
+  "key_tile": 16,
+  "selected_sparse_queries_per_CTA": 4,
+  "source_sha256": {
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+    "kernels/hip/qwen_flash/attention.hip": "812060933a254ed4d45e048ffdb7aeeae7670bf82bfaff9251a98f3fca9c0019",
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "2a28a2361aef7e2eb4afa6bf56371d42f65f25afc8e8f2f9acff6052afcd11a2"
+  },
+  "existing_query_and_probability_F16_conversion_preserved": true,
+  "new_precision_narrowing": false,
+  "original_F32_fidelity_claimed": false,
+  "known_one_query_negative": "ATTENTION-SINGLE-QUERY-R431.md",
+  "native_reuse_proposal": "ATTENTION-NATIVE-TILE-WORK-R432.md",
+  "new_variant_implemented": false,
+  "bandwidth_or_occupancy_cause_established": false
+}

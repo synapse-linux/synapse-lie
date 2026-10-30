@@ -1,13 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-[R636 full256K qualification](Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)
-is admitted and running on the same binary. Both256Kprofiles, both full warmups
-and control-a/candidate-a/candidate-b exit0 (7/8 commands). Control-b and final
-review/replay/closure remain. No final full-curve speed/default claim. R635 below
-is the latest completed comparison.
+[R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
+exact CPUreplay,two external scans and all128published cells/768samples pass.
+Global32 PP1389.756590to1388.141454tok/s(-0.116217%);orders-0.391283/+0.160000%.
+11/128context means improve,none in both orders. Candidate remains private OFF;
+normalR627selected,MTPpaused. Native PP2K1702.329,128K1381.970,256K1283.190;
+the old800collapse does not recur. All warmup/order/negative data remain.
 
-The latest completed GPU/model test is [R635](Q2-CODE-GLOBAL32-MODEL8K-R635.md):
+The earlier private8K comparison is [R635](Q2-CODE-GLOBAL32-MODEL8K-R635.md):
 eight commands/review0,147hashes,exact CPUreplay,two clean external scans.
 Global32 PP+0.044945%aggregate,both orders positive;2K+0.249154%,6K/8Kmeans
 -0.062244/-0.014350%retained. All outputs and required loaded images in BOTH arms
@@ -52,9 +53,9 @@ The R627preparation itself is not a GPU/model timing result.
 
 ## Latest completed tests, 2026-10-30
 
-The latest completed GPU/model experiment is **R635**, private global32 through8K.
-R636 full256K qualification is active. **R628** remains the latest normal-build
-delivery test through8K.
+The latest completed GPU/model experiment is **R636**, full256K global32,
+with the candidate retained private OFF. **R628** remains the latest accepted
+normal-build delivery test through8K.
 R626is the complete-operator test of R625's HC-down candidate. The latest full
 2K–256K comparison remains **R623**. Preparation and analysis IDs are linked to their actual
 GPU follow-ups below; they are not additional model benchmarks.
