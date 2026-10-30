@@ -6732,20 +6732,21 @@ ordering signs and negative8K PP mean prevent a model speedup claim. This closes
 R610's private model8K item only, not broad E/F or the2300PP/37AR objective.
 [Result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL8K-R611.md).
 
-### 2026-10-30 — R612 long-context gate active
+### 2026-10-30 — R612 long-context comparison complete
 
 - [x] Declare all128 frontiers through256K, identical binaries/corpus/protocol.
 - [x] Pass206 CPU-method and21 live-state refusals; verify R611 predecessor.
 - [x] Freeze plan c3615658 and admit actual owned GPU scope with two preflights0.
 - [x] Complete both256K profiles and both full process warmups, all exit0.
-- [ ] Complete the four measured full ABBA walks; control-a passed, candidate-a
-  is running.
-- [ ] Collect all sample/hash/closure/release/external-scan records and replay
+- [x] Complete all four measured full ABBA walks, all exit0.
+- [x] Collect all sample/hash/closure/release/external-scan records and replay
   the exact saved CPU reviewer before any admission decision.
 
-Active driver session23745, supervisor171231/start76048149. No long result
-or default promotion yet. Keep the existing R584 selection and MTP pause.
-The R611 small positive and opposite-order counterevidence remain published.
+Driver23745 completed0.148 hashes/exact CPU replay/two external scans pass.
+PP-0.062744% in both order pairs;AR+0.194508% with unchanged dispatch. Keep
+private, R584selected, MTPpaused. All128contexts/768samples are published;earlier
+small positives and all counterevidence remain. No unchanged retry/cutoff.
+[Result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL256K-R612.md).
 
 ### 2026-10-30 — R613 bounded source/ISA intake complete; no new kernel
 
@@ -6756,9 +6757,9 @@ The R611 small positive and opposite-order counterevidence remain published.
 - [x] Price the native/wider token-tile instruction payload and48/64KiB LDS.
   A current-buffer variant would require new ownership/resource/numerical gates.
 
-No new variant or GPU request. All frozen R612 sources remain exact. The live
-R612 full256K test stays on its original driver23745; both profiles and both
-full warmups have passed. Normal selection R584 and MTP pause remain.
+No new variant or GPU request followed this intake. All R612 frozen sources
+remain exact; its later complete result is linked above. R584selection and MTP
+pause remain unchanged.
 
 ### 2026-10-30 — R614 private input-address preparation; GPU gates open
 

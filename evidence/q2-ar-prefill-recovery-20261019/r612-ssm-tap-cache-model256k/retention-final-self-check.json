@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "stable_small_inventory_files": 173,
+  "all148_frozen_artifacts_unchanged": true,
+  "frozen_source_and_analysis_unchanged": true,
+  "raw_archive_sha256": "8d638d03fcd3432a31a5275d12e416190a80e1df0fbb6d33ed88d063cefa25e6",
+  "initial_metadata_self_check_failure_retained": true,
+  "initial_corrected_retention_exit": 1,
+  "final_retention_exit": 0,
+  "actual_GPU_commands_repeated": false
+}

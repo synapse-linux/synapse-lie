@@ -15872,3 +15872,17 @@ verification, exact CPU replay and two external scans may R615 freeze against
 that fresh receipt and current live state. Owner FD/port waivers remain; no
 waived check or future grant is claimed. No model inference, remote build,
 install, tuning, conversion or cleanup is in this synthetic scope.
+
+### R612 FINE — full256K scope closed and independently replayed
+
+All8 commands/preflights/frozen review/driver0;148 collected artifact hashes,
+exact saved local CPU replay and two external scans pass. Strong
+`5187646a7811c3f74b1efd0cd70a897c2a63acaba2c6b39fc283c08e09b9ce66`;release
+`9bafb886ea4da1023bd79eb6cca8f1d2c693a33a8e4a26c34024788e5b4bcaac`,released `2026-10-30T12:56:45.458642+00:00`.
+Owned PID/start/groups absent,KFD empty,model-stat/boot/registry links exact.
+External scans precede CPU replay;no post-replay scan is claimed. Leases=[] and
+ports=[] under owner waiver;no waived check claimed. No remaining own job/FD/
+lease/waiter/reservation/futuregrant. R584selected,MTPpaused. Actual full curve
+is PP-0.062744% and AR+0.194508%,unchanged AR dispatch;candidate remains private.
+R615 may now perform its fresh local/predecessor/live barrier and freeze only
+against this actual release. No R615 stage/admission is implied by this FINE.

@@ -1,0 +1,13 @@
+{
+  "reason": "Matched aggregate PP -0.0627436% and AR +0.1945077%; PP order pairs -0.0474389/-0.0780550%, AR order pairs +0.1618494/+0.2271934%. 25/128 PP means are positive; 10/128 are positive in both pairs. Retain every positive cell and all counterevidence; no minimum-gain threshold or post-hoc context cutoff. This private comparison does not automatically promote a rebuilt normal default.",
+  "small_positive_retained": false,
+  "all_positive_cells_retained": true,
+  "arbitrary_gain_floor": null,
+  "no_posthoc_context_cutoff": true,
+  "normal_default_promoted": false,
+  "unchanged_retry_planned": false,
+  "selected": "R584",
+  "causal_resource_explanation_established": false,
+  "task_quality_assessed": false,
+  "next": "Finish R614/R615 exact-object input-buffer numerical/operator qualification after this verified release. R584 stays selected and MTP stays paused. Use the actual complete long-curve/order/AR evidence before any separate normal-delivery decision; no unchanged benchmark retry is admitted here."
+}

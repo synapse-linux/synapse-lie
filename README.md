@@ -2,21 +2,20 @@
 # Synapse LIE
 
 The [latest experiment test table](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
-separates actual GPU/model measurements from CPU/static preparation. R610 and
-R611 have measured results; R612 has passed both full256K profiles and both
-warmups/control-a and is running candidate-a. R613 introduces no new kernel. R614 passes
-five CPU/sanitizer tests and four HIP-envelope refusals, but has no GPU numerical
-or speed qualification. R612 remains the sole active GPU scope, R584 selected.
-Its [complete qualifier R615](docs/development/validation/qwen-ssm-input-buffer-qualifier-method-2026-10-30.json)
-now links the immutable R614 object:11 CPU/sanitizer tests,60 method refusals
-and20 fresh-state refusals pass. No R615 GPU admission exists yet.
+separates actual GPU/model measurements from CPU/static preparation. R610,
+R611 and the full256K R612 now have completed measurements. R614 input-buffer
+addressing is CPU/static qualified; its complete R615 qualifier is built with
+11 CPU/sanitizer tests,60 method and20 fresh-state controls passed, but no GPU
+admission or numerical/timing result yet. R584 stays selected, MTP paused.
 
-The [full256K coefficient-reuse method R612](docs/development/validation/qwen-ssm-tap-cache-model256k-method-2026-10-30.json)
-is frozen and actually admitted. It reuses the R611 binaries for all128context
-frontiers with PP2048/TG128, two diagnostic profiles, two process warmups and
-four ABBA walks.206 CPU method/21 live-state refusals pass. The long workload
-is active under its bounded keeper; results and normal admission remain open.
-R584 stays selected, MTP paused. This preparation record is not a long result.
+The [complete full256K SSM coefficient comparison R612](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL256K-R612.md)
+passes all8 commands,148 hashes, exact saved CPU replay and two external
+release scans. Same-binary PP1385.431 to1384.562tok/s(-0.062744%);AR26.56370
+to26.61537(+0.194508%) with unchanged AR dispatch. PP loses in both order
+pairs; all128 AR means rise, but no causal decode optimization is established.
+Keep private: no normal promotion or post-hoc cutoff. Control PP1695.914at2K,
+1375.627at128K and1279.250at256K; no old800collapse. Every128context and all768
+warmup/measured samples are published. No own GPU job remains after this scope.
 
 The [actual original-model coefficient-reuse comparison R611](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL8K-R611.md) completes
 the private shared-core caller test: two profiles, two warmups and four C1 AR

@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
+  "runner_source_sha256": "78f24c0f08b4ef7ddf757ec73c1edcadce8c67b691e3e50e80164e336cece78d",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r612-ssm-tap-cache-model256k/lie-ssm-tap-cache-model256k-20261030-r612-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

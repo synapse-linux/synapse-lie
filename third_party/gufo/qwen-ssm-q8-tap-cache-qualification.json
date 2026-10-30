@@ -33,5 +33,17 @@
     "normal_default_changed": false,
     "model_speedup_proven": false,
     "small_positive_retained": true
+  },
+  "private_full256K_qualification": {
+    "receipt": "docs/development/validation/qwen-ssm-tap-cache-model256k-2026-10-30.json",
+    "actual_launch_verified": true,
+    "all128_contexts_verified": true,
+    "context_through": 262144,
+    "PP_delta_percent": -0.06274355645852214,
+    "AR_observed_delta_percent": 0.19450767848696593,
+    "AR_dispatch_changed": false,
+    "normal_default_changed": false,
+    "normal_selected": "R584",
+    "causal_AR_speedup_proven": false
   }
 }

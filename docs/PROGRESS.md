@@ -1,3 +1,29 @@
+## 2026-10-30 — R612 full256K original-model comparison closed
+
+All8 commands, per-case checks, frozen review/driver exit0. Both full256K
+profiles, two full warmups and four ABBA walks complete. Every128 physical
+frontier and all770 model observations/full output IDs pass. Candidate reaches
+4608 actual SSM calls; native/other geometry/decode counts and complete loaded
+module gates pass.148 hashes and exact saved CPU replay pass; two external
+scans verify owned PID/start/groups absent,KFD empty,model-stat/boot/registry.
+
+Matched PP1385.430794 to1384.561526tok/s(-0.062744%),order-0.047439/-0.078055%.
+AR26.563698 to26.615366(+0.194508%),order+0.161849/+0.227193%;AR dispatch stays
+native.25/128 PP means positive,10 in both pairs;all128 AR means positive.
+Retain every positive cell and earlier R610/R611 positives without a gainfloor;
+keep this instance private because PP loses in both orders. No causal AR claim,
+normal promotion,post-hoc cutoff or unchanged retry. R584selected,MTPpaused.
+Control PP1695.914at2K/1375.627at128K/1279.250at256K;old800collapse stays fixed.
+
+The full signed profile closes0 residual:target+733.444927ms,kernels+6018.702986ms,
+span+6027.790706ms. This diagnostic counterevidence remains,not throughput or
+resource-cause proof. CPU/GPU92.375/85C,CPU100C;driver5695.609s. Owner waivers:
+leases=[],ports=[],no waived check claimed. Strong `5187646a7811c3f74b1efd0cd70a897c2a63acaba2c6b39fc283c08e09b9ce66`;
+release `9bafb886ea4da1023bd79eb6cca8f1d2c693a33a8e4a26c34024788e5b4bcaac`,released `2026-10-30T12:56:45.458642+00:00`.
+No own GPUjob/futuregrant remains. Next separate R615 exact-object synthetic
+qualification,then evidence-driven source work;2300PP/37AR and E/F remain open.
+[All128 contexts and768 samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL256K-R612.md).
+
 ## 2026-10-30 — R615 complete input-buffer qualifier ready; GPU gate pending R612
 
 Link the exact immutable R614 numerical object and full26-function image into
