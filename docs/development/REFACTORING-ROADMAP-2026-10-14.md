@@ -6445,3 +6445,17 @@ last256K chunk. R512 SSM is a verified negative under independent CPU analysis:
 Normal HC delivery and long-context indexer analysis remain. Results:
 `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-DECISION.md`;
 `docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json`.
+
+### P01 dominant fixed-path intake — R595
+
+- [x] Reuse R593native-control trace with actual CSV/archive/executable hashes;
+  classify56names/13families and close all phase time with zero residual.
+- [x] Price reached original-Q8 M2560/K6144recurrent output from36tensor
+  descriptors and288actual grid bindings;561.015ms/5.353%prefill.
+- [x] Bind exact complete native image/function/metadata in actual control;
+  packed-half already exists,221VGPR/49,152LDS/zero scratch.
+- [ ] Build same-ABI/tile/rounding private buffer32weight-address comparison;
+  qualify full numerics/FP64/graphs/operator timing before model admission.
+  No new quantization or unchanged IQ2retry. Broader P01/P05remain open;R584
+  selected,MTPpaused,no E/Fclosure.
+[Receipt](validation/qwen-dominant-fixed-path-intake-2026-10-30.json).

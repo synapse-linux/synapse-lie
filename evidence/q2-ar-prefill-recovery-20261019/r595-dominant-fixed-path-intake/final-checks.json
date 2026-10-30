@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "unclassified_ns": 0,
+  "signed_phase_residual_ns": 0,
+  "actual_native_image_and_function_bound": true,
+  "normal_R584_unchanged": true,
+  "new_performance_claim": false,
+  "broader_goal_complete": false
+}

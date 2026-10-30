@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [fixed-path intake R595](docs/development/validation/qwen-dominant-fixed-path-intake-2026-10-30.json)
+reuses saved original-model traces: routed work28.727%,dense Q8/F16matrix23.362%,
+HC23.251% of prefill. A reached Q8recurrent output alone owns5.353%;its original
+weights and exact native machine code are bound before a private address-delivery
+qualification. No new speed/default claim;R584 stays selected,MTPpaused.
+
 The [normal IQ2 policy hold](docs/development/validation/qwen-iq2-global32-normal-hold-2026-10-30.json)
 keeps global32 out of automatic builds after the matched negative. Actual canonical
 native compilation matches the qualified fallback function,metadata and host

@@ -2513,3 +2513,17 @@ and MTPpause stay. Next exact global32C17caller/CPU-sanitizer/ISA integration,
 then fresh actual-model images/launches/output/PP2048-TG128;no unchanged
 component retry or broader P02/2300PP/37AR closure.
 [Qualified result/decision](validation/qwen-iq2-weight-address-decision-2026-10-30.json).
+
+### P01 dominant fixed-path intake — R595
+
+- [x] Reuse R593native-control trace with actual CSV/archive/executable hashes;
+  classify56names/13families and close all phase time with zero residual.
+- [x] Price reached original-Q8 M2560/K6144recurrent output from36tensor
+  descriptors and288actual grid bindings;561.015ms/5.353%prefill.
+- [x] Bind exact complete native image/function/metadata in actual control;
+  packed-half already exists,221VGPR/49,152LDS/zero scratch.
+- [ ] Build same-ABI/tile/rounding private buffer32weight-address comparison;
+  qualify full numerics/FP64/graphs/operator timing before model admission.
+  No new quantization or unchanged IQ2retry. Broader P01/P05remain open;R584
+  selected,MTPpaused,no E/Fclosure.
+[Receipt](validation/qwen-dominant-fixed-path-intake-2026-10-30.json).

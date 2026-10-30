@@ -1,3 +1,9 @@
+## 2026-10-30 — R595 saved-trace CPU intake only
+
+No new .157 stage/GPU/model/FD/lease/waiter/reservation. Saved R593native-control
+trace and actual binary bind the next P01source/ISA intake. Latest actual release
+remains R593;R584selected,MTPpaused,no future grant or new admission.
+
 ## 2026-10-30 — R594 local native-policy hold
 
 GPU-masked local policy/configuration/object checks only;no remote stage,GPU/model

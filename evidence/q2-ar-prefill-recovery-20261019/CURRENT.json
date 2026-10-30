@@ -5,8 +5,8 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R594automatic global32eligibility held;actual canonical native object/host binding exact;R584selected",
-  "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
+  "latest_completed_block": "R595saved-trace dominant-family/actual native image intake complete;no GPUrun",
+  "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-iq2-global32-composition8k-20261030-r593",
     "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
@@ -18,7 +18,7 @@
     "external_result_file": "external-check.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Reconcile current saved profile stage costs and reached-source gaps for the largest useful fixed-path/HC candidate before another numerical change.",
+  "next": "Build matched native/output-buffer32private controls,then exact numerical qualification;no unchanged IQ2retry",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Keep R584through all supported contexts;retain small accepted SSM/HC/attention optimizations and every global32result;MTPpaused.",
+  "next_action": "Build matched native/output-buffer32private controls,then exact numerical qualification;no unchanged IQ2retry",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Return to current measured dominant P01/P05families;global32private evidence retained,normal native selected,no unchanged IQ2retry.",
+  "current_work": "P01private recurrent-output Q8buffer32weight address preparation;native tile/ABI/math/tails remain",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6355,8 +6355,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
-  "last_completed_block": "R594native normal source-policy hold and private-path preservation verified",
+  "current_goal_turn_classification": "progress: R595verified prior status-only turn,derived current costs/priced output and actual binary binding",
+  "last_completed_block": "R595all56kernels/13families classified and reached Q8output bytes/ISA bound",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8158,7 +8158,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Local GPU-masked automatic global32delivery preparation based on the exact R588/R589qualified body and current selected R584composition.",
+  "next_available_safe_action": "Build matched native/output-buffer32private controls,then exact numerical qualification;no unchanged IQ2retry",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -9893,7 +9893,7 @@
     "normal_reference_changed": false
   },
   "continuation": "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/continuation.json",
-  "next_scope_intake": "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/intake.json",
+  "next_scope_intake": "evidence/q2-ar-prefill-recovery-20261019/r595-dominant-fixed-path-intake/analysis.json",
   "r421": {
     "state": "CLOSED_REPLAYED_PUBLISHED_SELECTED",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/window-plan.json",
@@ -18202,5 +18202,18 @@
     "automatic_global32_normal_policy": false,
     "qualified_native_binding_restored": true,
     "selected_normal_changed": false
+  },
+  "historical_secondary_status_before_R595": {
+    "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
+    "next_available_safe_action": "Local GPU-masked automatic global32delivery preparation based on the exact R588/R589qualified body and current selected R584composition.",
+    "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
+    "next_scope_intake": "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/intake.json"
+  },
+  "r595": {
+    "receipt": "docs/development/validation/qwen-dominant-fixed-path-intake-2026-10-30.json",
+    "sha256": "2b9077c2ebb85fc01671cb2a400812529ead65000636e138d5ae15a4648f68f3",
+    "GPU_used": false,
+    "all_dispatches_classified": true,
+    "normal_selected_changed": false
   }
 }

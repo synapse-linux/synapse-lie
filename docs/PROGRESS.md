@@ -1,3 +1,16 @@
+## 2026-10-30 — R595 dominant fixed-path intake
+
+Saved R593 native-control CSV/archive/review and actual executable reverify.
+56names/13families classify all10,480.039ms prefill with zero signed residual.
+Routed28.727%,dense Q8/F16matrix23.362%,HC23.251%,attention10.410%,recurrent9.312%.
+The recurrent Q8output M2560/K6144 owns561.015ms/5.353%;36original descriptors
+price601.620MBunique weights/chunk,not measured DRAM. Exact loaded-family image
+binds221VGPR/49,152LDS/zero scratch,3198static packets;packed-half reconstruction
+already exists. Next P01private buffer32weight-address qualification,retaining
+fullnative ABI/tile/math/barriers;no unchanged IQ2retry. CPU-only,no new model/
+GPUrun,default or throughput claim. R584selected,MTPpaused.
+[Receipt](development/validation/qwen-dominant-fixed-path-intake-2026-10-30.json).
+
 ## 2026-10-30 — R594 native normal IQ2 policy restored
 
 Provisional automatic global32eligibility is OFF after the R593matched negative;
