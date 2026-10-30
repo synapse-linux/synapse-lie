@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R598 actual Q8 output transport/full numerics/graph/image/operator scope closed; 52 hashes/exact saved CPU replay/two external scans pass; order-dependent timing retained",
+  "latest_completed_block": "R599 exact-shape shared C17/private model products linked;14 normal/sanitizer checks and exact qualified image/native fallback/product gates pass;actual model comparison pending",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-output-q8-address-20261030-r598",
@@ -18,7 +18,7 @@
     "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r598-output-q8-address-component/external-check.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare shared C17 exact N2048/M2560/K6144 prefill caller and matched same-composition OFF/ON model clients; no unchanged component retry.",
+  "next": "Freeze one actual model comparison of the same R599 binary OFF/ON; canonical PP2048/chunk2048/TG128 C1 AR, actual loaded images/selected output kernel/full outputs and unchanged decode guard; no MTP.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare shared C17 exact N2048/M2560/K6144 prefill caller and matched same-composition OFF/ON model clients; no unchanged component retry.",
+  "next_action": "Freeze one actual model comparison of the same R599 binary OFF/ON; canonical PP2048/chunk2048/TG128 C1 AR, actual loaded images/selected output kernel/full outputs and unchanged decode guard; no MTP.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Prepare shared C17 exact N2048/M2560/K6144 prefill caller and matched same-composition OFF/ON model clients; no unchanged component retry.",
+  "current_work": "Freeze one actual model comparison of the same R599 binary OFF/ON; canonical PP2048/chunk2048/TG128 C1 AR, actual loaded images/selected output kernel/full outputs and unchanged decode guard; no MTP.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6356,7 +6356,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: independently verified publication, authoritative state and checklist reconciliation",
-  "last_completed_block": "R598 actual Q8 output transport/full numerics/graph/image/operator scope closed; 52 hashes/exact saved CPU replay/two external scans pass; order-dependent timing retained",
+  "last_completed_block": "R599 exact-shape shared C17/private model products linked;14 normal/sanitizer checks and exact qualified image/native fallback/product gates pass;actual model comparison pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8162,7 +8162,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Prepare shared C17 exact N2048/M2560/K6144 prefill caller and matched same-composition OFF/ON model clients; no unchanged component retry.",
+  "next_available_safe_action": "Freeze one actual model comparison of the same R599 binary OFF/ON; canonical PP2048/chunk2048/TG128 C1 AR, actual loaded images/selected output kernel/full outputs and unchanged decode guard; no MTP.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -18400,5 +18400,28 @@
     },
     "normal_default_changed": false,
     "actual_model_gate_pending": true
+  },
+  "r599": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-model-preparation-2026-10-30.json",
+    "sha256": "b2277ed16ebc7991dfd3d8104b9e6a9bd315cfc665a1b6ed1b679751a8443261",
+    "actual_model_launch_verified": false,
+    "same_binary_OFF_ON": true,
+    "numerical_recompile": false,
+    "host_tests": 14,
+    "private_products": {
+      "bench": {
+        "path": "build/q2-output-q8-address-model-r599/synapse-lie-bench",
+        "sha256": "29672d1a5cc93e3f25272198b7291bf4037488b82f4615678abdf3fad0807390"
+      },
+      "server": {
+        "path": "build/q2-output-q8-address-model-r599/synapse-lie-server",
+        "sha256": "6a129759733b6730627346f891746b6c3d2b3c637ade931ff261af2643cb3631"
+      },
+      "captured": {
+        "path": "build/q2-output-q8-address-model-r599/synapse-lie-bench-captured",
+        "sha256": "d3e3c5bbb473c9fba9eda654328aa240d620e94de63ad668606522d446e0eff3"
+      }
+    },
+    "normal_default_changed": false
   }
 }

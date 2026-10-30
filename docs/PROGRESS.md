@@ -35174,3 +35174,25 @@ KFDempty,modelstat/boot/registrymatch. CPU/GPU74/63C,CPU100C;leases=[]under
 owner waiver,ports=[],no lock/port claim or futuregrant. R584selected,MTPpaused.
 Next shared C17exact2048-row prefill model caller and same-composition products.
 [All timings and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-COMPONENT-R598.md).
+
+## 2026-10-30 — R599 shared Q8 output model preparation closed
+
+One C17owner now holds the existing bounded original-Q8 address arithmetic;
+old qualifier include forwards without duplicating it. New pure C17policy
+admits only the measured2048-row/M2560/K6144shape with checked nonoverlap,
+spans and alignment. All other rows/shapes/AR/tails use the retained native
+entry;sticky candidate failure returns without retry.
+
+Actual dense C ABI is bound into bench/server/captured products. Exact R596/
+R598GPUobject reused with one host-symbol rename,no GPUcompile/linkerwrap;
+complete27-function image exact,25normalfunctions/fullmetadata and12native
+host entries exact,other35whole images exact. All116core/47matrixexisting
+members and unaffected provider members exact. Three masked product checks0.
+14focused normal/sanitizer CTests0,201entry checks per environment/mode,
+retained491520offset oracle per mode. Initial record-extractor1and correction
+preserved;no numerical/test change or rerun. Local CPU74.75/98C,GPUmasked.
+
+Actual original-model launch/complete outputs/PP2048/TG128 same-binary OFF/ON
+comparison pending. No .157stage/model/GPUjob/FD/lease/waiter/reservation;
+latest releaseR598,R584selected,MTPpaused,no speed/default/futuregrant claim.
+[Preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL-PREPARATION-R599.md).

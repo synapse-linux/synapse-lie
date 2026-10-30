@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [Q8 output shared-model preparation R599](docs/development/validation/qwen-output-q8-address-model-preparation-2026-10-30.json)
+links the real dense C ABI to one exact-shape C17 selector in bench/server/captured
+products. The complete R598 GPU image is reused without kernel compilation;
+14 host/sanitizer checks and all native/other-image invariants pass. Actual
+model launch and matched PP/TG are next; R584 stays selected, MTP paused.
+
 The [Q8 output GPU qualification R598](docs/development/validation/qwen-output-q8-address-component-2026-10-30.json)
 passes raw transport,84 complete array pairs,1344 FP64 witnesses and actual
 loaded-image/graph checks. Complete-operator latency changes -0.288807%, with

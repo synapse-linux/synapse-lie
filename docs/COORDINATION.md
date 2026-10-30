@@ -1,3 +1,13 @@
+## 2026-10-30 — R599 local shared-model preparation only
+
+GPU-masked host compilation/linking,14focused normal/sanitizer checks and full
+object/image/archive comparisons only. No .157stage,model/GPUjob,FD/lease,
+waiter or reservation. Last actual release remains R598 strong
+``afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09`` /
+release ``b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e``.
+Actual model work requires a separately frozen/live scope. R584selected,
+MTPpaused,no future grant. No qualified kernel object was recompiled.
+
 ## 2026-10-30 — R598 FINE, Q8 output component released
 
 Plan23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8;

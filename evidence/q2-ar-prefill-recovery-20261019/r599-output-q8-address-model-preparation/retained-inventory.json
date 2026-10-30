@@ -1,0 +1,252 @@
+{
+  "files": [
+    {
+      "path": "CTest.log",
+      "sha256": "2f25e8ab27cd90b4c9fe60f644a37538bf5de182feeb5fde28a5879ac7f813fa",
+      "bytes": 2065,
+      "retained": "CTest.log"
+    },
+    {
+      "path": "actual-CTest.log",
+      "sha256": "6260267da1ed99c3a788648df274332c9403302cab2bce3e0e2568ac45906389",
+      "bytes": 14407,
+      "retained": "actual-CTest.log"
+    },
+    {
+      "path": "add-C17-core.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "add-C17-core.log"
+    },
+    {
+      "path": "add-C17-matrix.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "add-C17-matrix.log"
+    },
+    {
+      "path": "audit.py",
+      "sha256": "677d0151553264642ba78abd0eef3d6beb35225c87fefbe3a03dfeef169de8e7",
+      "bytes": 6791,
+      "retained": "audit.py"
+    },
+    {
+      "path": "bind-model-entry.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "bind-model-entry.log"
+    },
+    {
+      "path": "bind-retained-host-name.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "bind-retained-host-name.log"
+    },
+    {
+      "path": "build-commands.json",
+      "sha256": "2d556b804e995c412f5c28d45fbe18e38eff34c40f89aca469e92fe627b8c2ee",
+      "bytes": 25244,
+      "retained": "build-commands.json"
+    },
+    {
+      "path": "build-model.py",
+      "sha256": "0f5ca30369d845c163b37ab7a00edbe4592d2617cc81e62c79703bad70aea264",
+      "bytes": 11226,
+      "retained": "build-model.py"
+    },
+    {
+      "path": "build-receipt.json",
+      "sha256": "47ec664cd7b9ae8e7f278584902de7d99c38cc4dc8639e53c69dd6be691d1da0",
+      "bytes": 145975,
+      "retained": "build-receipt.json"
+    },
+    {
+      "path": "build.log",
+      "sha256": "f7bd38b8c38e25785aeae8ac952e3e75abf62dfda20a4f53c48f8cea5abc99f0",
+      "bytes": 2936,
+      "retained": "build.log"
+    },
+    {
+      "path": "compile-C17-core.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "compile-C17-core.log"
+    },
+    {
+      "path": "compile-C17-matrix.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "compile-C17-matrix.log"
+    },
+    {
+      "path": "compile-model-entry.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "compile-model-entry.log"
+    },
+    {
+      "path": "configure.log",
+      "sha256": "d7ae96d2ee8a8f0cf85c7a943b66ee9602fb586b8441a53bc225c941b98b88ca",
+      "bytes": 734,
+      "retained": "configure.log"
+    },
+    {
+      "path": "copy-core.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "copy-core.log"
+    },
+    {
+      "path": "copy-matrix.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "copy-matrix.log"
+    },
+    {
+      "path": "copy-model.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "copy-model.log"
+    },
+    {
+      "path": "final-audit-exit.json",
+      "sha256": "d5a3ff0daa0a111f6340214fd13a7a7ee87e1bd39a178e6701b1920893b8a0b2",
+      "bytes": 43,
+      "retained": "final-audit-exit.json"
+    },
+    {
+      "path": "final-audit.log",
+      "sha256": "4d8902563f09d0a93e417439939a734aaa475b3df586a5d5ac2b07c9e7e13952",
+      "bytes": 220,
+      "retained": "final-audit.log"
+    },
+    {
+      "path": "final-audit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "final-audit.stderr"
+    },
+    {
+      "path": "host-checks.py",
+      "sha256": "df206c3cf7725b7c6177ce44867d1bac9149f6c437c791dfb224a97cbf94d177",
+      "bytes": 987,
+      "retained": "host-checks.py"
+    },
+    {
+      "path": "host-commands.json",
+      "sha256": "7aa2983b4bb3ff4db7a4a137614dc52ea2700afeb9fdcc9394e5715f59dcb0a5",
+      "bytes": 1127,
+      "retained": "host-commands.json"
+    },
+    {
+      "path": "host-thermal/command.log",
+      "sha256": "0cc2c85b919082ef3a333b43e6044fb54c658f048e6a0acf92d794e00307cec2",
+      "bytes": 28,
+      "retained": "host-thermal/command.log"
+    },
+    {
+      "path": "host-thermal/plan.json",
+      "sha256": "755fc75e4c42a5f237ee5365e2004b0a5c0db9cec4f981734eabb140481de2a1",
+      "bytes": 962,
+      "retained": "host-thermal/plan.json"
+    },
+    {
+      "path": "host-thermal/result.json",
+      "sha256": "88e7e95e3122b08caad0f4e2704c70711ee2da8db696a9ec20b817d599508e34",
+      "bytes": 450,
+      "retained": "host-thermal/result.json"
+    },
+    {
+      "path": "host-thermal/temperatures.jsonl",
+      "sha256": "3e67f0a3409c9611302dc98408890c648be670d65c7c9beadbbc007dbb6fc3dc",
+      "bytes": 2439,
+      "retained": "host-thermal/temperatures.jsonl"
+    },
+    {
+      "path": "initial-audit.raw.json",
+      "sha256": "9522fd5e617cb29e46663ea9d15dd0a62eeea13b6bdcfcc0caafedfa62961f88",
+      "bytes": 8070,
+      "retained": "initial-audit.raw.json"
+    },
+    {
+      "path": "link-bench.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "link-bench.log"
+    },
+    {
+      "path": "link-captured.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "link-captured.log"
+    },
+    {
+      "path": "link-server.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "link-server.log"
+    },
+    {
+      "path": "masked-bench.log",
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "bytes": 1884,
+      "retained": "masked-bench.log"
+    },
+    {
+      "path": "masked-captured.log",
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "bytes": 1884,
+      "retained": "masked-captured.log"
+    },
+    {
+      "path": "masked-server.log",
+      "sha256": "5953deb74624e84cca31a0ac31cfebe232ccc01def86f1b100ab5dbb752333b3",
+      "bytes": 4290,
+      "retained": "masked-server.log"
+    },
+    {
+      "path": "model-entry-disassembly.log",
+      "sha256": "32888ed47fefcbb6972b7e05a2db99effe890b4dbf108f930dc94fe36d7b541e",
+      "bytes": 5607,
+      "retained": "model-entry-disassembly.log.raw.json"
+    },
+    {
+      "path": "model-thermal/command.log",
+      "sha256": "c5d1e11b768af7c990a5bb1c76c50ed85e211a3b111cd824e018425702e4b21e",
+      "bytes": 932,
+      "retained": "model-thermal/command.log"
+    },
+    {
+      "path": "model-thermal/plan.json",
+      "sha256": "e18a1abd6b28c08469ae6c5250b6ae879101c30600dcb694c78e13ea48d13501",
+      "bytes": 957,
+      "retained": "model-thermal/plan.json"
+    },
+    {
+      "path": "model-thermal/result.json",
+      "sha256": "75d3cb93e4badf4b7ea8ec95d976100ecfd50dc89fd8b415d03949987fadefe9",
+      "bytes": 450,
+      "retained": "model-thermal/result.json"
+    },
+    {
+      "path": "model-thermal/temperatures.jsonl",
+      "sha256": "3840b41a9c32f47763d883a6c67d8059345ac78e54f4538f99857649e0206b57",
+      "bytes": 3045,
+      "retained": "model-thermal/temperatures.jsonl"
+    },
+    {
+      "path": "result.json",
+      "sha256": "b2277ed16ebc7991dfd3d8104b9e6a9bd315cfc665a1b6ed1b679751a8443261",
+      "bytes": 149837,
+      "retained": "result.json"
+    },
+    {
+      "path": "selected-caller-symbols.log",
+      "sha256": "9a2fd78f66630b5fc59c9a5559df6e66bff39bb90a6caf7881a9756c11ff7b3d",
+      "bytes": 279612,
+      "retained": "selected-caller-symbols.log"
+    }
+  ],
+  "large_objects_and_images_retained_local": true,
+  "model_payload_accessed": false
+}

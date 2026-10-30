@@ -85,5 +85,23 @@
     "sha256": "c46bd92feaff4a60b378337f2c4bd496d8ba941cc908c05a3bdc01a488d0f92a",
     "model_selected": false,
     "stable_performance_gain_established": false
+  },
+  "shared_C17_address_contract": "include/lie/qwen_output_q8_address.h",
+  "shared_model_selector": "src/models/qwen_output_q8_address.c",
+  "model_preparation": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-model-preparation-2026-10-30.json",
+    "sha256": "b2277ed16ebc7991dfd3d8104b9e6a9bd315cfc665a1b6ed1b679751a8443261",
+    "model_selected": false,
+    "actual_model_launch_verified": false,
+    "numerical_recompiled": false,
+    "source_sha256": {
+      "include/lie/qwen_output_q8_address.h": "6aa6303c57c35772d71377d524dce2fb8c623f5eaa2bf3408b9aed7b5956e6bc",
+      "src/models/qwen_output_q8_address.c": "77a83030fad9e99df8956e276a0e4ec4373561badb5d4222639d2af5ede0aea7",
+      "tools/qualification/output-q8-address.h": "9c87d749c6c7b0269078a6d2a8c426e5ce6d68158e4511c68959c305f20e0d72",
+      "tools/qualification/output-q8-model-entry.cpp": "0f85b7948ef949f180f58425179d538cdeceab7b60a6ead5c6daac99043d185e",
+      "tools/qualification/test-output-q8-model-entry.cpp": "3e0c76a2e27fda445bbd4805ce645ac128b0778e598862c6f4df67d26f4e4bab",
+      "tools/qualification/output_q8_address_model/CMakeLists.txt": "95dcab906bd19a2e0be903d01ecd00961bceca609693bac0738df32f9c2c7e19",
+      "cmake/qwen-matrix.cmake": "0028612681e31c573551356b6a6e37228edbd0cecea0cc219997093ecb0e8e4e"
+    }
   }
 }

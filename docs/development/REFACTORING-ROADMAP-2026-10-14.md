@@ -6493,8 +6493,23 @@ R584selected,MTPpaused,no E/Fclosure.
 - [x] Retain all14 rounds/two warmups. Complete operator3.126191403 to
   3.117162757ms (-0.288807%);6/12 favorable, native-first+0.270339%,
   candidate-first-0.843274%. Small positive retained,stable gain unproven.
-- [ ] Bind the actual shared C17 exact2048-row prefill caller and same-composition
-  OFF/ON products; qualify original-model selection/outputs/PP2048/TG128 before
-  default admission. No unchanged component retry or unmeasured shape expansion.
+- [x] R599binds the actual shared C17exact2048-row prefill caller and
+  same-composition OFF/ON products;actual model qualification remains below.
+  No unchanged component retry or unmeasured shape expansion.
   R584selected,MTPpaused;broader P01/P05 and E/F remain open.
 [Receipt](validation/qwen-output-q8-address-component-2026-10-30.json).
+
+### P01 Q8 output actual-model preparation — R599
+
+- [x] Centralize the original bounded address arithmetic unchanged;C17 owns
+  exact2048-row/M2560/K6144 selection,nonoverlap,span and native fallback.
+- [x] Link real dense C ABI in bench/server/captured with one qualified27-function
+  GPU image,no numerical compilation;all25native functions/12host entries,
+  other35whole images and all existing core/matrix/provider members stay exact.
+- [x]14normal/sanitizer tests pass,including actual entry forwarding,sticky
+  failures and the retained491520offset oracle. No actual model launch yet.
+- [ ] Freeze actual same-binary OFF/ON C1AR PP2048/chunk2048/TG128 comparison;
+  verify actual selected output kernels/full outputs/loaded images and separate
+  PP/AR timing before promotion. Keep all negative samples/order strata.
+  R584selected,MTPpaused;latest actual releaseR598,no futuregrant,E/Funchanged.
+[Receipt](validation/qwen-output-q8-address-model-preparation-2026-10-30.json).
