@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "GPU_used": true,
+  "original_model_inference": true,
+  "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
+  "label": "lie-iq2-global32-model8k-20261030-r589",
+  "actual_admission": {
+    "at": "2026-10-30T01:13:53.359096+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 163579,
+    "supervisor_start_ticks": 72393838
+  },
+  "released_at": "2026-10-30T01:18:14.716641+00:00",
+  "command_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "independent_review_exit_code": 0,
+  "artifact_hashes_verified": 148,
+  "exact_independent_CPU_replay": true,
+  "external_two_scans_passed": true,
+  "scans_before_independent_local_CPU_replay": true,
+  "model_metadata_unchanged": true,
+  "full_original_model_frontiers": 26,
+  "full128ID_vectors_checked": 24,
+  "profile16K_TG1_outputs_checked": 2,
+  "actual_global32_calls_in_ON_profile": 192,
+  "native_tail_calls_per_profile": 384,
+  "native_late_calls_per_profile": 192,
+  "native_AR_counts_and_all_other_launch_geometries_preserved": true,
+  "actual_selected_whole_loaded_images_verified": true,
+  "complete_loaded_module_inventory_proven": false,
+  "source_formats_values_rounding_and_math_preserved": true,
+  "new_precision_narrowing": false,
+  "accepted_for_normal_prefill_delivery": true,
+  "automatic_normal_delivery_accepted": false,
+  "normal_default_changed": false,
+  "all_cell_PP_noninferiority_proven": false,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1605.4829659350403,
+      "candidate_tps": 1606.7409667120583,
+      "delta_percent": 0.07835653219063765
+    },
+    "AR": {
+      "control_tps": 27.766874765356842,
+      "candidate_tps": 27.780761658715384,
+      "delta_percent": 0.05001244639841751
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.09975615576320873,
+      "b": 0.05696873646003908
+    },
+    "AR": {
+      "a": 0.07519686067374298,
+      "b": 0.024838474043331615
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1698.9487882954973,
+        "AR": 27.764341095964088
+      },
+      "candidate": {
+        "PP": 1701.425433417225,
+        "AR": 27.786618791844962
+      },
+      "PP_delta_percent": 0.14577514865603547,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.08023851819092265,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1594.9144967545378,
+        "AR": 27.75171454848756
+      },
+      "candidate": {
+        "PP": 1595.5276263707585,
+        "AR": 27.77100503653743
+      },
+      "PP_delta_percent": 0.03844278909423959,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.06951097747913693,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1568.1822798725573,
+        "AR": 27.783132614829746
+      },
+      "candidate": {
+        "PP": 1570.9406309786905,
+        "AR": 27.79821028578742
+      },
+      "PP_delta_percent": 0.1758948013592665,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.05426915375850161,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1566.9338524409723,
+        "AR": 27.768328904838793
+      },
+      "candidate": {
+        "PP": 1566.2792856990966,
+        "AR": 27.767234725066835
+      },
+      "PP_delta_percent": -0.0417737316004696,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.003940387539014267,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "run_rates": {
+    "control-a": {
+      "PP": 1605.5835768195666,
+      "AR": 27.765644361413077
+    },
+    "candidate-a": {
+      "PP": 1607.1852452733672,
+      "AR": 27.786523254318695
+    },
+    "candidate-b": {
+      "PP": 1606.296933709116,
+      "AR": 27.77500245197532
+    },
+    "control-b": {
+      "PP": 1605.3823676589088,
+      "AR": 27.76810527835343
+    }
+  },
+  "decision": "evidence/q2-ar-prefill-recovery-20261019/r589-iq2-global32-model8k/decision.json",
+  "decision_sha256": "fcf587131e4e252976ced662a9b8a59f143dc3438a97d8d76ad36538eb810686",
+  "profile_attribution": "evidence/q2-ar-prefill-recovery-20261019/r589-iq2-global32-model8k/profile-attribution.json",
+  "profile_attribution_sha256": "7442b231b25ff1cda30599978af4b6a7077eef8d6cc760e65bc889b3cbe1cb5e",
+  "profile_kernel_delta_ns": 32964031,
+  "profile_span_delta_ns": 32941929,
+  "profile_operator_delta_ns": 3236164,
+  "profile_timing_is_not_throughput": true,
+  "causal_resource_explanation_established": false,
+  "minimum_gain_cutoff": null,
+  "post_hoc_context_fit": false,
+  "excluded_samples": 0,
+  "quality_assessed": false,
+  "CPU_limit_C": 100,
+  "CPU_peak_C": 85.25,
+  "GPU_peak_C": 77.0,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "strong_sha256": "278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88",
+  "release_sha256": "08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd",
+  "local_driver_elapsed_s": 331.4859467220376,
+  "model_stage_through_release_scope_bounded": true,
+  "method_CPU_refusals": 213,
+  "fresh_state_CPU_refusals": 19,
+  "unchanged_owner_helpers": 24,
+  "initial_two_local_method_exit1_retained": true,
+  "initial_method_issue": "The wrong-selector fixture closure reused the final case Boolean;corrected to the current command Boolean before freeze. No GPU/model work occurred for those local attempts.",
+  "selected_normal_build": "build/q2-ssm-q8-buffer-normal-r584",
+  "MTP_optimization_paused": true,
+  "current_owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

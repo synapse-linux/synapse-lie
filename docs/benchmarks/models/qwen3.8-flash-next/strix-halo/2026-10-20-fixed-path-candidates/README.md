@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Global32 actual-model R589](IQ2-GLOBAL32-MODEL8K-R589.md)passes8commands/review,
+148hashes/exact CPUreplay/two external scans. Whole8KPP+0.078357%,both order
+pairs positive;8Kcell-0.041774%and adverse diagnostic profiles remain. All
+24full vectors,early192global32/native tail/late fallback and other geometry
+pass. Small benefit accepted for automatic normal delivery;R584stillselected,
+MTPpaused,no causalAR/resource or all-cell noninferiority claim.
+
 [Global32 shared-model preparation R588](IQ2-GLOBAL32-MODEL-PREPARATION-R588.md)
 closes C17caller/host/build binding with27unique focused checks and three
 linked products. Numerical functions/full metadata/tables and35other images

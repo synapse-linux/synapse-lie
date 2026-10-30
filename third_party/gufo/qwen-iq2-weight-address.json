@@ -104,5 +104,14 @@
     },
     "GPU_model_qualified": false,
     "model_selected": false
+  },
+  "GPU_model_qualification": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json",
+    "sha256": "cc77062b2010f9e606e61799240127f5f61e1ce2f399c921ba51866ddbbca73e",
+    "actual_early_global32_and_native_tails_late_fallback_verified": true,
+    "full_outputs_and_selected_whole_images_passed": true,
+    "accepted_for_normal_prefill_delivery": true,
+    "automatic_normal_delivery_accepted": false,
+    "model_selected": false
   }
 }

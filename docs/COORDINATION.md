@@ -1,3 +1,28 @@
+## 2026-10-30 — R589 FINE, original-IQ2 actual-model scope released
+
+Plan8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1;all8commands/frozen review/driver0.148hashes,exact localCPUreplay
+and two external scans pass;scans precede the GPU-masked local replay.
+Strong278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88;release08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd.
+Released2026-10-30T01:18:14.716641+00:00;own PID/start/groups absent,KFDempty,
+modelstat unchanged,registrytail matches. Leases=[]/owner-waived-five-fds,
+ports=[];no waived-lock or port check claimed. CPU/GPUpeaks
+85.25/77.0C,CPUlimit100C.
+No owned GPUjob/FD/lease/waiter/reservation/future grant. New scopes still need
+fresh live checks. NormalR584stays selected pending global32automatic delivery;
+MTPpaused. No remote build/install/tuning/model mutation or foreign cleanup.
+
+## 2026-10-30 — R589 original-IQ2 global32 model scope admitted
+
+Plan `8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1`;label `lie-iq2-global32-model8k-20261030-r589`. Fresh boot/registry/R587strong/release,
+emptyKFD,modelstat,direct-original storage,RAM/disk/CPU/profiler/libs passed.
+Admitted01:13:53.359096UTC,supervisor163579/start72393838;two masked preflights0.
+Both16K/TG1profile cases0. Two warmups/four8Kcanonical2048/TG128C1ARwalks
+remain sequential;noMTP,cache/liveOFF,same saved R588binary OFF/ON. Leases=[]/
+owner-waived-five-fds,ports=[];no waived-lock claim. Bound2400s/CPU100C,
+stop first failed case;collection/hash/independent review/owned strong closure,
+release and two external scans remain. No future grant or second GPUscope.
+NormalR584stays selected;MTPpaused. Stage/source/plan remain frozen.
+
 ## 2026-10-30 — R588 local IQ2 model preparation only
 
 27unique focused host/sanitizer/source checks,three local GPU-masked HIP

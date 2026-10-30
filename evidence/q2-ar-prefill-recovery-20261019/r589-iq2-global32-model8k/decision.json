@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "state": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY",
+  "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
+  "normal_selected_artifact_changed": false,
+  "accepted_for_normal_prefill_delivery": true,
+  "automatic_normal_delivery_accepted": false,
+  "complete_model_overhead_included": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1605.4829659350403,
+      "candidate_tps": 1606.7409667120583,
+      "delta_percent": 0.07835653219063765
+    },
+    "AR": {
+      "control_tps": 27.766874765356842,
+      "candidate_tps": 27.780761658715384,
+      "delta_percent": 0.05001244639841751
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.09975615576320873,
+      "b": 0.05696873646003908
+    },
+    "AR": {
+      "a": 0.07519686067374298,
+      "b": 0.024838474043331615
+    }
+  },
+  "all_candidate_whole_curve_PP_samples_above_all_controls": true,
+  "all_cell_PP_noninferiority_proven": false,
+  "per_cell_negative_retained": [
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1566.9338524409723,
+        "AR": 27.768328904838793
+      },
+      "candidate": {
+        "PP": 1566.2792856990966,
+        "AR": 27.767234725066835
+      },
+      "PP_delta_percent": -0.0417737316004696,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.003940387539014267,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "no_minimum_gain_cutoff": true,
+  "no_post_hoc_context_fit": true,
+  "excluded_samples": 0,
+  "causal_resource_explanation_established": false,
+  "profile_timing_is_not_throughput": true,
+  "ordinary_AR_dispatch_changed": false,
+  "causal_AR_kernel_speedup_claimed": false,
+  "component_positive_preserved": true,
+  "buffer32_private_OFF": true,
+  "normal_scope": {
+    "physical_frontier": [
+      2048,
+      8192
+    ],
+    "chunk": 2048,
+    "C1": true,
+    "ordinary_AR_prefill_only": true
+  },
+  "next": "Prepare automatic normal source/products from the exact R588body and qualify actual automatic caller/images/native fallbacks before selected-build replacement. No unchanged component/model retry.",
+  "selected_normal_build": "build/q2-ssm-q8-buffer-normal-r584",
+  "MTP_optimization_paused": true,
+  "quality_assessed": false,
+  "future_grant": false,
+  "broader_targets_open": true
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
+  "all148_artifact_hashes_reverified": true,
+  "frozen_methods_unchanged": true,
+  "exact_independent_CPU_replay": true,
+  "full_measured_and_warm_outputs_preserved": true,
+  "signed_profile_counterevidence_preserved": true,
+  "small_positive_accepted_for_normal_delivery": true,
+  "no_default_change": true,
+  "no_new_GPU_work": true,
+  "all_current_release_aliases_match": true,
+  "MTP_paused": true,
+  "broader_goal_complete": false,
+  "future_grant": false
+}

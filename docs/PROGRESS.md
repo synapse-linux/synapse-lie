@@ -1,3 +1,24 @@
+## 2026-10-30 — R589 IQ2 actual-model small benefit retained
+
+All8original-model commands/review0,148hashes,exact unchanged CPUreplay and two
+external scans pass. Same R588binary OFF/ON,canonical2048/TG128,C1AR/noMTP,
+2/4/6/8K,ABBA withtwo warmups. WholePP1605.482966to1606.740967,+0.078357%;
+both full-curve order pairs+0.099756/+0.056969%,both ONsamples above both OFF.
+8Kcell-0.041774%and opposed4K/8Kpairs stay. ARguard27.766875to27.780762,
+unchanged dispatch,not a causalARgain.26frontiers/24full128-IDvectors match.
+
+Actual16Kprofiles verify192candidate early calls,384native tails/192late native
+calls perprofile and unchanged other geometry. Diagnostic operator+3.236164ms/
+span+32.941929ms go the other way;complete signed ledgers/residual0 retained.
+No causal bandwidth/occupancy claim or preferred-sign rerun.213method and19
+fresh-state refusals pass;two earlier local fixture1failures stay,none admitted.
+
+Strong278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88;release08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd.
+CPU/GPU85.25/77.0C,CPU100C;leases=[]underwaiver,
+ports=[];no ownGPU job/future grant. The small benefit is accepted for automatic
+normal delivery,not yet the normal selected artifact. R584andMTPpause stay.
+[All cells/samples/profile counterevidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-GLOBAL32-MODEL8K-R589.md).
+
 ## 2026-10-30 — R588 qualified IQ2 global32 reaches shared product links
 
 The small R587 component positive now has its exact numerical body behind the

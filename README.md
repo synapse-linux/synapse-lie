@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [original-IQ2 global32 model comparison](docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json)
+retains a small complete8Kprefill benefit(+0.078357%,both ABBAorder pairs
+positive),with the8Kcell loss and adverse diagnostic profile kept visible.
+All commands,full outputs,actual early/late dispatch,148hashes and independent
+replay/retirement pass. Automatic normal delivery is next;R584 stays selected
+and MTP paused. Earlier checkpoint paragraphs retain their recorded scope.
+
 The [private original-IQ2 global32 integration](docs/development/validation/qwen-iq2-global32-model-preparation-2026-10-30.json)
 now links the qualified numerical body through the existing shared C17 model
 caller into bench/server/captured products.27host/sanitizer/source checks and

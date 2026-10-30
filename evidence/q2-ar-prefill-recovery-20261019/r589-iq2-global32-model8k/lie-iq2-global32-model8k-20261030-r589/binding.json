@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "diagnostic_product_prepared": true,
+  "accepted_numerical_functions_and_metadata_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "original_C17_owner_archives_reused_exact": true,
+  "actual_host_call_chain_verified": true,
+  "existing_normal_context_gate_preserved": true,
+  "normal_default_changed": false,
+  "control_binary_sha256": "42c22fffaec94b5b0575b6d2f91bf39a546265157995139b4100a5e7503b5a54",
+  "candidate_binary_sha256": "42c22fffaec94b5b0575b6d2f91bf39a546265157995139b4100a5e7503b5a54",
+  "build_receipt_sha256": "b7d3942c052d1b8cd5d09815ae3b283fd3d5968743cc56d605052f79e10ee193",
+  "same_binary": true,
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_kernel": "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "candidate_kernel": "void lie::qwen_hip::routed::RoutedIq2WeightGlobal32Kernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "native_tail_kernel": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "native_late_kernel": "void lie::qwen_hip::routed::RoutedIq2DirectCommitKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "expected_image": {
+    "parent": {
+      "bytes": 131096,
+      "sha256": "a1dbfc6b76ef091a93f44f0ac4d920b8ec753de8d347444ab36a72e15c3333df"
+    },
+    "candidate": {
+      "bytes": 131696,
+      "sha256": "84e577d97959e166d43c94bc3b83e2712b2c2abd76479456781bb4b7e91e575d"
+    }
+  },
+  "complete_model_overhead_included": true
+}

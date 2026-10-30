@@ -1985,10 +1985,22 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 parser1 retained;same guards reordered,only failed checks rerun0.
                 New complete image identities are explicit;CPUpeak95.125C/98.
                 [Preparation](validation/qwen-iq2-global32-model-preparation-2026-10-30.json).
-              - [ ] Fresh actual-model images/launches/full outputs/native
-                fallbacks and matched PP2048/TG128gate,including all global32
-                integration overhead. No unchanged component retry or static
-                promotion. NormalR584/MTPpause until actual model acceptance.
+              - [x] R589actual-model gate:8commands/review0,148hashes,
+                exact CPUreplay/two external scans;26frontiers/24full vectors.
+                ON16Kprofile192global32earlycalls,384native tails/192late native
+                calls;all other counts/geometries exact. Whole8KPP+0.078357%,
+                both order pairs+0.099756/+0.056969%;both ONsamples above both
+                OFF.8Kcell-0.041774%andopposed4K/8Kpairs retained. ARguard
+                +0.050012%,unchanged dispatch,no causalARgain. Profilesworsen
+                operator+3.236164ms/span+32.941929ms;all signed ledgers/residual0
+                retained,no causal resource claim.213method/19freshrefusals,
+                two local fixture1failures retained;no remote retry.
+                [Full model decision](validation/qwen-iq2-global32-model8k-2026-10-30.json).
+              - [ ] Deliver the accepted small global32benefit automatically
+                through normal shared source/products,then actual normal
+                caller/images/native guards. No arbitrary gain floor,fitted
+                context cutoff,unchanged component/model retry or MTPresumption.
+                NormalR584stays selected until that delivery gate passes.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

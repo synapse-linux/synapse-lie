@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R587full IQ2raw/mixed/graph/image/operator qualification and exact CPUreplay closed;global32small positive retained,buffer32negative OFF",
+  "latest_completed_block": "R589 actual-model global32:8commands/review0,148hashes/exactCPUreplay/externalclosure;small PPpositive accepted for automatic normal delivery,R584selected until its gate.",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-iq2-weight-address-20261030-r587",
-    "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115",
-    "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
-    "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
+    "label": "lie-iq2-global32-model8k-20261030-r589",
+    "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
+    "strong_sha256": "278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88",
+    "release_sha256": "08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED"
+    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Fresh global32 actual-model OFF/ON gate through the unchanged C17ordinary-prefill2K..8Kscope;include loaded images,launches,full outputs,native fallbacks and canonical PP2048/TG128 overhead.",
+  "next": "Prepare accepted global32automatic normal source/CPU/ISA/product delivery,then actual automatic-caller/image gate. No unchanged component/model retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,15 +46,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-iq2-weight-address-20261030-r587",
-    "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115",
-    "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
-    "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
+    "label": "lie-iq2-global32-model8k-20261030-r589",
+    "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
+    "strong_sha256": "278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88",
+    "release_sha256": "08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED"
+    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze a new bounded model diagnostic against R587strong/release and verify fresh live state. NormalR584 until actual model acceptance;buffer32OFF,MTPpaused.",
+  "next_action": "Retain the small positive and every8K/profile counterexample;preserve exact arithmetic,normal supported scope/native fallbacks and shared C17owner. R584until automatic delivery passes;MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3784,8 +3784,8 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "block": "R570full2K..256Kmodel:770frontiers/148hash/exactCPUreplay/externalclosure/rawtimingcheck;PPinconclusive,componentpositive retained,normalnotadmitted",
-    "receipt": "docs/development/validation/qwen-hc-moe-balanced-model256k-2026-10-29.json"
+    "block": "R588shared source/build integration committed;R589actual-model8KABBA/16Kfallback qualification and small-positive delivery decision",
+    "receipt": "docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json"
   },
   "r225": {
     "CPU_passed": true,
@@ -6358,7 +6358,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
-  "last_completed_block": "R587global32component positive retained for model guard gate",
+  "last_completed_block": "R589 original-IQ2 actual-model gate complete;automatic normal delivery pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8106,7 +8106,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: R587complete original-IQ2 GPUqualification,360hashes/exact full-array CPUreplay;small global32positive retained and buffer32negative closed",
+  "last_goal_turn_classification": "progress: R589 complete actual-model qualification and coherent small PPpositive;automatic normal delivery next",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -8160,7 +8160,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Prepare the plan-bound global32 actual-model gate using the R588three-product/image receipts;no new GPUwindow admitted.",
+  "next_available_safe_action": "Local GPU-masked automatic global32delivery preparation based on the exact R588/R589qualified body and current selected R584composition.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17506,15 +17506,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-iq2-weight-address-20261030-r587",
-    "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115",
-    "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
-    "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
+    "label": "lie-iq2-global32-model8k-20261030-r589",
+    "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
+    "strong_sha256": "278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88",
+    "release_sha256": "08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd",
     "workload_passed": true,
     "independent_retirement_verified": true,
     "actual_launch_exit": 0,
     "external_passed": true,
-    "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED"
+    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -17996,5 +17996,101 @@
     },
     "actual_model_launch_verified": false,
     "source_host_build_closed": true
+  },
+  "r589": {
+    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY",
+    "receipt": "docs/development/validation/qwen-iq2-global32-model8k-2026-10-30.json",
+    "sha256": "cc77062b2010f9e606e61799240127f5f61e1ce2f399c921ba51866ddbbca73e",
+    "GPU_used": true,
+    "normal_selected_artifact_changed": false,
+    "accepted_for_normal_prefill_delivery": true,
+    "automatic_normal_delivery_accepted": false,
+    "aggregate_PP_delta_percent": 0.07835653219063765
+  },
+  "previous_latest_actual_release_R587": {
+    "label": "lie-iq2-weight-address-20261030-r587",
+    "plan_sha256": "6ae8a1970d1d026d071d05fbf56d04579f0414850fa942c03e8e882c48f3a115",
+    "strong_sha256": "b86de386ff928b7c9816a340bac0118fb0d9d54ed959289f8b1138fe974f67d2",
+    "release_sha256": "8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0",
+    "workload_passed": true,
+    "independent_retirement_verified": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED"
+  },
+  "latest_diagnostic_C1_AR_points_R589": {
+    "selected_normal_artifact": false,
+    "control_and_candidate_same_binary": true,
+    "binary": "build/q2-iq2-global32-model-r588/synapse-lie-bench-captured",
+    "points": [
+      {
+        "context": 2048,
+        "control": {
+          "PP": 1698.9487882954973,
+          "AR": 27.764341095964088
+        },
+        "candidate": {
+          "PP": 1701.425433417225,
+          "AR": 27.786618791844962
+        },
+        "PP_delta_percent": 0.14577514865603547,
+        "PP_positive_pairs": 2,
+        "AR_delta_percent": 0.08023851819092265,
+        "AR_positive_pairs": 2
+      },
+      {
+        "context": 4096,
+        "control": {
+          "PP": 1594.9144967545378,
+          "AR": 27.75171454848756
+        },
+        "candidate": {
+          "PP": 1595.5276263707585,
+          "AR": 27.77100503653743
+        },
+        "PP_delta_percent": 0.03844278909423959,
+        "PP_positive_pairs": 1,
+        "AR_delta_percent": 0.06951097747913693,
+        "AR_positive_pairs": 1
+      },
+      {
+        "context": 6144,
+        "control": {
+          "PP": 1568.1822798725573,
+          "AR": 27.783132614829746
+        },
+        "candidate": {
+          "PP": 1570.9406309786905,
+          "AR": 27.79821028578742
+        },
+        "PP_delta_percent": 0.1758948013592665,
+        "PP_positive_pairs": 2,
+        "AR_delta_percent": 0.05426915375850161,
+        "AR_positive_pairs": 1
+      },
+      {
+        "context": 8192,
+        "control": {
+          "PP": 1566.9338524409723,
+          "AR": 27.768328904838793
+        },
+        "candidate": {
+          "PP": 1566.2792856990966,
+          "AR": 27.767234725066835
+        },
+        "PP_delta_percent": -0.0417737316004696,
+        "PP_positive_pairs": 1,
+        "AR_delta_percent": -0.003940387539014267,
+        "AR_positive_pairs": 1
+      }
+    ],
+    "capacity": 262273,
+    "PP": 2048,
+    "TG": 128,
+    "chunk": 2048,
+    "C": 1,
+    "mode": "AR",
+    "MTP": false,
+    "cache": "RAM0/liveOFF/SSD0"
   }
 }
