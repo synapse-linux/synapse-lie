@@ -5,21 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R601 full256K same-binary qualification closed;148hash/exact CPUreplay/external checks pass;small PP positive retained,AR guard prevents normal promotion",
+  "latest_completed_block": "R605 actual Q8 AR component comparison closed;correct but both shapes slower,private OFF",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-output-q8-address-model256k-20261030-r601",
-    "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
-    "strong_sha256": "eed3e3517a7ebe3774c71b93fec47759118b09d04b373da6e40fffae5bb634d2",
-    "release_sha256": "733fa963946e1269b95f16fb8ad0fedbf74129654d2d7b1777696a4dea2bee24",
+    "label": "lie-q8-ar-weight-address-20261030-r605",
+    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
+    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
+    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 50,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
+  "next": "Return to measured dominant-family evidence and concrete instruction/data-delivery deficit;no unchanged R603/R605 retry. R584selected,MTPpaused;2300PP/37AR and broader P01/P05 remain open.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -36,7 +36,7 @@
   },
   "small_gain_followup": {
     "candidate": "R13 Q8 encoded lookahead depth10",
-    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4–8K;2K−0.005934% inconclusive.",
+    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4\u20138K;2K\u22120.005934% inconclusive.",
     "observations": "All retained numerical/output witnesses pass. PP8K sign reverses across repeats; PP2K variability and broad whole-pipeline guard remain open.",
     "next_evidence": "Focused confirmation of variable PP/2K cells; no minimum gain threshold.",
     "references": [
@@ -46,14 +46,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-output-q8-address-model8k-20261030-r600",
-    "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
-    "strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
-    "release_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
-    "released_at": "2026-10-30T05:17:00.087568+00:00",
+    "label": "lie-q8-ar-weight-address-20261030-r605",
+    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
+    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
+    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/external-check.json"
+    "exact_CPU_replay": true,
+    "artifact_hashes_verified": 50,
+    "future_grant": false
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3207,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
+  "next_action": "Return to measured dominant-family evidence and concrete instruction/data-delivery deficit;no unchanged R603/R605 retry. R584selected,MTPpaused;2300PP/37AR and broader P01/P05 remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6357,7 +6358,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: R601 full256K method passed206refusals/21fresh-state controls and live admission; same qualified kernel/binary, no rebuild",
-  "last_completed_block": "R601full256K method/206CPUrefusals/21fresh gates and live admission complete;actual full comparison running,results pending",
+  "last_completed_block": "R605 actual Q8 AR component comparison closed;correct but both shapes slower,private OFF",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6411,15 +6412,15 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-output-q8-address-model8k-20261030-r600",
-    "plan_sha256": "97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b",
-    "strong_sha256": "0bd9f4ee1e0ef1b289c61beb7b5e8fafb992034a2ace9780f549a7fb629b6adb",
-    "release_sha256": "0be894720c5dd9e7142bc390b447c4a14fea33dc9175819b4342d2a141715b59",
-    "released_at": "2026-10-30T05:17:00.087568+00:00",
+    "label": "lie-q8-ar-weight-address-20261030-r605",
+    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
+    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
+    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/external-check.json",
-    "status": "CLOSED_PRIVATE_MODEL_NUMERICS_PASS_SMALL_PP_POSITIVE_RETAINED_AR_LONG_SCOPE_OPEN"
+    "exact_CPU_replay": true,
+    "artifact_hashes_verified": 50,
+    "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -8163,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Finish exact-object R604 qualifier protocol/loaded-image checks,then freeze and run one bounded Q8 AR component comparison;R584 selected,MTP paused.",
+  "next_available_safe_action": "Return to measured dominant-family evidence and concrete instruction/data-delivery deficit;no unchanged R603/R605 retry. R584selected,MTPpaused;2300PP/37AR and broader P01/P05 remain open.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17509,14 +17510,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-iq2-global32-composition8k-20261030-r593",
-    "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
-    "strong_sha256": "7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646",
-    "release_sha256": "81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb",
-    "released_at": "2026-10-30T02:58:46.860212+00:00",
+    "label": "lie-q8-ar-weight-address-20261030-r605",
+    "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
+    "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
+    "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "external-check.json"
+    "exact_CPU_replay": true,
+    "artifact_hashes_verified": 50,
+    "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -18632,5 +18634,20 @@
     },
     "normal_promoted": false,
     "private_signal_retained": true
+  },
+  "r604": {
+    "receipt": "docs/development/validation/qwen-q8-ar-weight-address-qualifier-2026-10-30.json",
+    "CPU_only_preparation": true,
+    "immutable_numerical_object": true
+  },
+  "r605": {
+    "receipt": "docs/development/validation/qwen-q8-ar-weight-address-component-2026-10-30.json",
+    "actual_GPU_test": true,
+    "passed": true,
+    "decision": "both measured shapes slower;OFF",
+    "latency_change_percent": {
+      "16384": 1.6344909761057957,
+      "13312": 1.4281610637297382
+    }
   }
 }

@@ -1,3 +1,30 @@
+## 2026-10-30 — R604/R605 actual Q8 AR test closed; slower candidate stays OFF
+
+R604 links the exact retained R603numerical object without recompilation and
+centralizes its three load helpers text-exactly. Four CPU CTest groups and the
+complete CPU-only eight-case transport protocol pass. Initial interpreter
+selection and protocol-reader failures retain their real exits; no dependency
+installation or precision/layout change occurs.
+
+R605 executes the actual bounded GPU raw/numerical commands. Eight raw cases,
+2,624,000 integer packets/all65,536scale bit patterns per case,103full output
+pairs,19encoded operand cases/76FP64 witnesses,168timed complete arrays,
+three changed-input replays and loaded whole97-function image pass. Five
+actual graphs bind14nodes/nine edges/42pointer arguments. Each reached shape
+has14alternating rounds,two warmups,12measured pairs,96complete calls per arm,
+three weight banks and eight equal conditioning replays.
+
+M16384 native0.191583978 to candidate0.194715401ms/call,+1.634491%latency;
+M13312 native0.156626619 to0.158863499ms,+1.428161%. All24measured pairs and
+both order strata per shape are slower. This qualified negative stays private
+OFF; no unchanged model retry, fitted context selector or minimum-gain veto.
+Both preflights/commands/review/driver0;50hashes/exact saved CPUreplay and two
+external retirement scans pass. CPU68.125C/GPU51C,CPUlimit100C. No owned job or
+futuregrant remains;locks/ports owner-waived,not checked. R584selected,MTPpaused.
+The separate R601full-model result is committed db1225380. Broader P01/P05,
+2300PP/37AR and E/F stay open.
+[Measurements and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-AR-WEIGHT-ADDRESS-R605.md).
+
 ## 2026-10-30 — R597 immutable Q8 output qualifiers ready
 
 Two GPU-masked clients link the exact R596object;full27-function numerical image

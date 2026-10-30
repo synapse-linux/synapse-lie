@@ -6582,9 +6582,29 @@ R584selected,MTPpaused,no E/Fclosure.
  24-byte ABI/block64/wave32/2560LDS/zero scratch stay.182vs175packets,36VGPR
   both;two-slot VOPD numerical counts match. No speed/occupancy claim follows.
   Initial hidden-kernarg version/reader failures remain with actual exits.
-- [ ] After R601closure,qualify the exact object/module with raw transport,
+- [x] R604links the immutable object/whole module;R605qualifies raw transport,
   complete numerical/FP64/negative/changed-input graph and loaded-image gates;
-  measure complete operators at both shapes/all orders. Only a qualified
-  useful shape advances to shared ordinary-AR model delivery/PP2048/TG128.
-  No actual GPU/model result/default change;R584selected,MTPpaused,E/Fopen.
+  complete operators at both shapes/all orders. Native0.191583978to0.194715401ms
+  atM16384,+1.634491%;0.156626619to0.158863499ms atM13312,+1.428161%.
+  All24measured pairs slower;both shapes stay privateOFF. No model caller
+  admission or unchanged full-model retry follows. R584selected,MTPpaused,E/Fopen.
 [Preparation](validation/qwen-q8-ar-weight-address-preparation-2026-10-30.json).
+
+### P05 actual Q8 AR address comparison — R604/R605
+
+- [x] Centralize exact load definitions and link retained R603numerical object;
+  no numerical recompile. Four CPU CTest groups/full eight-case CPU transport
+  protocol pass. Initial interpreter/protocol failures retained,not GPU evidence.
+- [x] Execute actual raw/numerical GPU scope:8raw cases/2,624,000packets,
+  all65,536scale encodings per case,103full pairs/76FP64 witnesses,168timed
+  arrays,three changed-input replays/five actual graphs/42pointer arguments.
+  Loaded whole97-function module matches the frozen binary;no precision change.
+- [x] Measure14AB/BA rounds/shape,two declared warmups,12measured pairs,
+  96complete calls/arm,three banks/eight conditioning replays. Both shapes and
+  orders regress;preserve all samples,privateOFF,no fitted context cutoff.
+- [x] Both commands/preflights/review/driver0,50hashes/exact saved CPUreplay,
+  strong/release/two external scans. No owned GPUjob or futuregrant remains.
+- [ ] Broader measured dominant-family instruction/data-delivery deficit;
+  this closes only the specific address experiment. R584selected,MTPpaused;
+  P01/P05,2300PP/37AR and E/F remain open.
+[Actual GPU result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-AR-WEIGHT-ADDRESS-R605.md).

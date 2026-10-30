@@ -1,0 +1,376 @@
+{
+  "schema": "lie.qwen.q8-ar-weight-address-component.v1",
+  "passed": true,
+  "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305",
+  "run": "lie-q8-ar-weight-address-20261030-r605",
+  "actual_GPU_workload_exit": 0,
+  "frozen_review_exit": 0,
+  "exact_saved_CPU_replay": true,
+  "artifact_hashes_verified": 50,
+  "raw_byte_cases": 8,
+  "raw_integer_packets": 2624000,
+  "raw_code_words": 5248000,
+  "scale_bit_patterns_per_raw_case": 65536,
+  "full_array_pairs": 103,
+  "encoded_operand_cases": 19,
+  "FP64_witnesses": 76,
+  "timed_complete_arrays": 168,
+  "graphs": 5,
+  "graph_nodes": 14,
+  "graph_edges": 9,
+  "graph_pointer_arguments": 42,
+  "changed_input_replays": 3,
+  "actual_loaded_complete_module_sha256": "bfa6cd13818827f4dcbc977e87518b2897815686bf611bbf1125c7ed40b993ab",
+  "numerical_object": {
+    "path": "build/q2-q8-ar-weight-address-r603/CMakeFiles/q8_ar_weight_address.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-ar-weight-address-probe.hip.o",
+    "sha256": "60a9d40e5b9bf46b4b88832954132d8ab719428af09e9be00823b9dd72a8838b"
+  },
+  "numerical_object_recompiled": false,
+  "timing": {
+    "16384": {
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "m": 16384,
+          "warmup": true,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4037323,
+          "paired_ms": 18.6781635
+        },
+        {
+          "timing_round": 1,
+          "m": 16384,
+          "warmup": true,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3900528,
+          "paired_ms": 18.6757641
+        },
+        {
+          "timing_round": 2,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3891716,
+          "paired_ms": 18.6880016
+        },
+        {
+          "timing_round": 3,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3922882,
+          "paired_ms": 18.6593647
+        },
+        {
+          "timing_round": 4,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3876877,
+          "paired_ms": 18.6900425
+        },
+        {
+          "timing_round": 5,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3895683,
+          "paired_ms": 18.6970406
+        },
+        {
+          "timing_round": 6,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3989277,
+          "paired_ms": 18.7863598
+        },
+        {
+          "timing_round": 7,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.4027271,
+          "paired_ms": 18.6911621
+        },
+        {
+          "timing_round": 8,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3957272,
+          "paired_ms": 18.6682835
+        },
+        {
+          "timing_round": 9,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3978081,
+          "paired_ms": 18.6843624
+        },
+        {
+          "timing_round": 10,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3841286,
+          "paired_ms": 18.677002
+        },
+        {
+          "timing_round": 11,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3848095,
+          "paired_ms": 18.6854401
+        },
+        {
+          "timing_round": 12,
+          "m": 16384,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3948078,
+          "paired_ms": 18.6896
+        },
+        {
+          "timing_round": 13,
+          "m": 16384,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 18.3870907,
+          "paired_ms": 18.6954823
+        }
+      ],
+      "native_ms_per_call": 0.19158397786458334,
+      "paired_ms_per_call": 0.19471540069444446,
+      "latency_delta_percent": 1.6344909761057957,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": 1.6754247852613702
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": 1.5935585918068096
+        }
+      ]
+    },
+    "13312": {
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "m": 13312,
+          "warmup": true,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.2317257,
+          "paired_ms": 15.3148041
+        },
+        {
+          "timing_round": 1,
+          "m": 13312,
+          "warmup": true,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0304956,
+          "paired_ms": 15.246726
+        },
+        {
+          "timing_round": 2,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0344152,
+          "paired_ms": 15.256649
+        },
+        {
+          "timing_round": 3,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0366564,
+          "paired_ms": 15.2616491
+        },
+        {
+          "timing_round": 4,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0463753,
+          "paired_ms": 15.2563276
+        },
+        {
+          "timing_round": 5,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0319757,
+          "paired_ms": 15.2467299
+        },
+        {
+          "timing_round": 6,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0218544,
+          "paired_ms": 15.2546091
+        },
+        {
+          "timing_round": 7,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0365744,
+          "paired_ms": 15.2354097
+        },
+        {
+          "timing_round": 8,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0493345,
+          "paired_ms": 15.2457705
+        },
+        {
+          "timing_round": 9,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0492954,
+          "paired_ms": 15.2533293
+        },
+        {
+          "timing_round": 10,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0351763,
+          "paired_ms": 15.2416897
+        },
+        {
+          "timing_round": 11,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.030056,
+          "paired_ms": 15.2466097
+        },
+        {
+          "timing_round": 12,
+          "m": 13312,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0266562,
+          "paired_ms": 15.2575283
+        },
+        {
+          "timing_round": 13,
+          "m": 13312,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 15.0354948,
+          "paired_ms": 15.2544489
+        }
+      ],
+      "native_ms_per_call": 0.15662661857638888,
+      "paired_ms_per_call": 0.15886349895833335,
+      "latency_delta_percent": 1.4281610637297382,
+      "improving_pairs": 0,
+      "measured_pairs": 12,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "latency_delta_percent": 1.4396490655329552
+        },
+        {
+          "first_arm": 1,
+          "latency_delta_percent": 1.4166738565871029
+        }
+      ]
+    }
+  },
+  "all24_measured_pairs_slower": true,
+  "new_precision_narrowing": false,
+  "decision": "Private variant stays OFF for both measured shapes; preserve the exact qualified negative. No unchanged model retry or post-hoc context selector.",
+  "actual_model_inference": false,
+  "actual_model_PP_TG_measured": false,
+  "quality_assessed": false,
+  "selected": "R584",
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "strong_sha256": "bf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6",
+  "release_sha256": "3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2",
+  "released_at": "2026-10-30T08:32:47.678832+00:00",
+  "external_two_scans_passed": true,
+  "external_scans_precede_CPU_replay": true,
+  "model_metadata_unchanged": true,
+  "leases": [],
+  "ports": [],
+  "lease_policy": "owner-waived-five-fds",
+  "waived_locks_or_ports_claimed_checked": false,
+  "observed_temperature_peak_mC": {
+    "amdgpu/temp1_input": 51000,
+    "k10temp/temp1_input": 68125
+  },
+  "CPU_limit_C": 100,
+  "no_owned_GPU_work_remaining": true,
+  "future_grant": false,
+  "goal_complete": false
+}

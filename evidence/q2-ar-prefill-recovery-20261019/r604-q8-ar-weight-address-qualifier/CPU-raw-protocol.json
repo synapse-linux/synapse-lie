@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "numerical_equivalence_proven": false,
+  "full_protocol_result": {
+    "passed": true,
+    "cases": 8,
+    "integer_packets": 2624000,
+    "code_words": 5248000,
+    "scale_encodings_per_case": 65536,
+    "integer_transport_only": true,
+    "numerical_equivalence_assessed": false
+  },
+  "negative_controls": [
+    "bad-magic",
+    "short-header",
+    "wrong-ordinal",
+    "wrong-count"
+  ],
+  "archive_bytes": 370598840,
+  "archive_sha256": "f9e3b2ffc28ecac1fac4238b4dfc6292d06b3854c6d58003fdd9410703473385",
+  "source": "Independent synthetic CPU grid,not a hardware observation"
+}

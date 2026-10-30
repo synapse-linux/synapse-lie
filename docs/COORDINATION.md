@@ -1,3 +1,18 @@
+## 2026-10-30 — R605 FINE, Q8 AR component scope closed
+
+Plan19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305;
+admitted08:32:34.692278UTC,supervisor169092/start75032196. Two masked
+preflights/raw/numerical/review/driver0.50artifact hashes and exact saved-array
+CPUreplay pass. Strongbf99fb7f436ea2d9d114e303dbf0b6665b38d2d8956aa672cd6080acf0eef8e6;
+release3cbaba1b078a8764185809e9ec2cd82854c73cee31d2ea5c6621347d4c02a4f2
+at08:32:47.678832UTC. Two external scans verify owned PID/start/groups absent,
+KFDempty,modelstat/boot/registrylinkmatch;scans precede CPUreplay. Both measured
+operator shapes slower;private candidateOFF,R584selected,MTPpaused.
+Leases=[]/owner-waived-five-fds,ports=[],no waived-lock/port claim. No own
+GPUjob/waiter/reservation/futuregrant remains. No model inference,payload hash,
+remote build/install/tuning or foreign cleanup. A later scope needs its own
+frozen plan and fresh live checks.
+
 ## 2026-10-30 — R601 FINE, full256K scope closed
 
 All8commands/review/driver0,148hashes/exact saved CPUreplay/two external scans

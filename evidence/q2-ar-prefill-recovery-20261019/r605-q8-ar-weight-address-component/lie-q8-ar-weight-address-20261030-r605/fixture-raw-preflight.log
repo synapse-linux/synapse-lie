@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"q8-ar-weight-raw","integer_transport_only":true,"cases":8,"packets_per_case":328000}

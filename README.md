@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual Q8 AR GPU comparison R605](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-AR-WEIGHT-ADDRESS-R605.md)
+passes raw bytes, full arrays, FP64 witnesses, changed graphs and loaded-module
+checks, but increases operator latency by1.6345%/1.4282% at the two reached
+shapes. All24 measured pairs are slower. The private candidate stays OFF;
+50hashes, exact saved CPUreplay and two external release scans pass.
+R584 remains selected, MTPpaused; no actual model PP/TG claim follows from this
+component test. The full-model R601 result is separate below.
+
 The [full256K Q8 output result R601](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL256K-R601.md)
 is complete:8commands/review/driver0,148hashes/exact CPUreplay/two external scans
 pass. Same-binary PP+0.020731% is retained,with opposite order signs;AR-0.024664%
@@ -12,8 +20,8 @@ The [private Q8 AR weight-address preparation R603](docs/development/validation/
 passes six normal/sanitizer checks and preserves all96native GPUfunctions/full
 metadata. Original AoS codes/scales and numerical operations stay;only private
 weight addressing changes.182versus175static packets and unchanged36VGPR are
-not a speed result. Complete GPU numerics/operator timing remain pending;
-R601continues independently,R584selected,MTPpaused.
+not a speed result. R604links its immutable object and R605completes the actual
+GPU gate above. Both measured shapes are slower;R584selected,MTPpaused.
 
 The [current AR intake R602](docs/development/validation/qwen-current-ar-fixed-path-intake-2026-10-30.json)
 reconciles two saved diagnostic traces: all36names are classified,35owned
@@ -21,7 +29,7 @@ symbols bind to the actual executable's36static images, and the external ROCm
 copy helper remains in the time ledger. Fourteen operators price87.19%of kernel
 time;dense/small projection and HC dominate. Eight full ELF bodies and six prior
 Q8 decisions are checked. No new GPU run, throughput or default change follows;
-R601continues independently,R584selected,MTPpaused.
+The subsequent R605component is linked above;R584selected,MTPpaused.
 
 The [full-context Q8 method R601](docs/development/validation/qwen-output-q8-address-model256k-method-2026-10-30.json)
 retains the admitted same-binary/path OFF/ON PP2048/TG128 protocol,every2K

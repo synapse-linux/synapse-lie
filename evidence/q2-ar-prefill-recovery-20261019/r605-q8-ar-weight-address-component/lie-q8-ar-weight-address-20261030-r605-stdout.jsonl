@@ -1,0 +1,4 @@
+{"admitted": true, "label": "lie-q8-ar-weight-address-20261030-r605", "plan_sha256": "19da0532922f1b044c992249f9a3e48a1c5659488395354e7e2a8ddc365e9305"}
+{"case": "raw", "index": 0, "actual_exit_code": 0}
+{"case": "numerical", "index": 1, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-ar-weight-address-20261030-r605", "error": null}

@@ -2,9 +2,15 @@
 // Complete selected two-wave operator versus shared-input output-row pairs.
 #include "lie/hip_qwen_vector.h"
 #include "q8-k-row-pairs-probe.h"
-#if defined(LIE_Q8_COMPACT_SCALES_QUALIFICATION) || defined(LIE_Q8_LOCAL_OWNER_QUALIFICATION)
+#if defined(LIE_Q8_COMPACT_SCALES_QUALIFICATION) || defined(LIE_Q8_LOCAL_OWNER_QUALIFICATION) || defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION)
 #define LIE_Q8_ONE_ROW_CONDITIONED_QUALIFICATION 1
 #include "q8-compact-scales-graph.h"
+#endif
+#ifdef LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION
+#include "q8-ar-weight-address-probe.h"
+#ifndef LIE_Q8_AR_WEIGHT_ADDRESS_SYMBOL
+#error "The independently audited weight-address entry symbol is required"
+#endif
 #endif
 #ifdef LIE_Q8_LOCAL_OWNER_QUALIFICATION
 #include "q8-local-owner-probe.h"
@@ -32,7 +38,9 @@
 static constexpr unsigned G=16,K=2560,MaxM=16384,Stride=80;
 static constexpr const char *Names[]={
  "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
-#ifdef LIE_Q8_LOCAL_OWNER_QUALIFICATION
+#ifdef LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION
+ LIE_Q8_AR_WEIGHT_ADDRESS_SYMBOL};
+#elif defined(LIE_Q8_LOCAL_OWNER_QUALIFICATION)
  LIE_Q8_LOCAL_OWNER_SYMBOL};
 #elif defined(LIE_Q8_COMPACT_SCALES_QUALIFICATION)
  LIE_Q8_COMPACT_SCALES_SYMBOL};
@@ -43,7 +51,9 @@ static constexpr const char *Names[]={
 #endif
 static int candidate_submit(const lie_q8_k_row_pairs_binding *io,
  const lie_qwen_dense_request *r,void *stream) {
-#ifdef LIE_Q8_LOCAL_OWNER_QUALIFICATION
+#ifdef LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION
+ return lie_qualify_q8_ar_weight_buffer(io,r,stream);
+#elif defined(LIE_Q8_LOCAL_OWNER_QUALIFICATION)
  return lie_qualify_q8_local_owner(io,r,stream);
 #elif defined(LIE_Q8_COMPACT_SCALES_QUALIFICATION)
 #ifdef LIE_Q8_SCALE_PUBLICATION_QUALIFICATION
@@ -105,7 +115,9 @@ static void graph_check(hipGraph_t graph,hipStream_t stream,const char*label,
 }
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
-#ifdef LIE_Q8_LOCAL_OWNER_QUALIFICATION
+#ifdef LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-ar-weight-address\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8,\"original_AoS_bytes\":true,\"buffer_weight_addresses\":true}");
+#elif defined(LIE_Q8_LOCAL_OWNER_QUALIFICATION)
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-local-owner\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8,\"wave0_products_in_registers\":true,\"shared_cross_wave_groups\":5}");
 #elif defined(LIE_Q8_COMPACT_SCALES_QUALIFICATION)
 #ifdef LIE_Q8_SCALE_PUBLICATION_QUALIFICATION
