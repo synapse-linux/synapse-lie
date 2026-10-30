@@ -5,24 +5,27 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R620 private K32-coloured LDS implementation/5CPUtests/full25native-preservation/736model-profile audit closed;actual GPU numerical/timing gate remains open",
+  "latest_completed_block": "R621 actual GPU LDS-colour fixture0/frozen reviewer1 preserved; corrected exact CPU replay qualifies22arraypairs/44FP64/3graphs/34hashes; complete operator latency-1.646083%,6of6pairs; private for model comparison",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-buffer-stages-20261030-r619",
-    "plan_sha256": "7d02d384a5f9b46306c74698ced302e64f5260eed53fa3a90cf6094d7d9aab07",
-    "strong_sha256": "f444a3220d0b10cb3b049d1ec41942976f1815d3b6c617f668a4ddbc568539f1",
-    "release_sha256": "7e92e8c4ba247370f2c5a5b0ebfe342f640477c5046c71a40d1187f2c531236c",
-    "released_at": "2026-10-30T15:09:18.462846+00:00",
-    "passed": true,
-    "actual_exit_code": 0,
+    "label": "lie-ssm-lds-colour-20261030-r621",
+    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
+    "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
+    "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
+    "released_at": "2026-10-30T15:51:11.301332+00:00",
+    "passed": false,
+    "actual_exit_code": 1,
+    "fixture_exit_code": 0,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 38,
+    "corrected_CPU_recovery_passed": true,
+    "artifact_hashes_verified": 34,
+    "frozen_review_exit_code": 1,
     "future_grant": false,
-    "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-r619-2026-10-30.json"
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Link this immutable object into the original full-array/FP64/changed-graph/loaded-image qualifier and compare complete operator timing after fresh R619 predecessor/live gates. No hardware conflict or speed claim from the model.",
+  "next": "Retain the small positive and wire this exact private operator through the shared C17 model/core caller; qualify fixed PP2048/chunk2048/TG128 C1 AR corpus-walk and separate attribution against selected R584 before any default change.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -49,18 +52,21 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-buffer-stages-20261030-r619",
-    "plan_sha256": "7d02d384a5f9b46306c74698ced302e64f5260eed53fa3a90cf6094d7d9aab07",
-    "strong_sha256": "f444a3220d0b10cb3b049d1ec41942976f1815d3b6c617f668a4ddbc568539f1",
-    "release_sha256": "7e92e8c4ba247370f2c5a5b0ebfe342f640477c5046c71a40d1187f2c531236c",
-    "released_at": "2026-10-30T15:09:18.462846+00:00",
-    "passed": true,
-    "actual_exit_code": 0,
+    "label": "lie-ssm-lds-colour-20261030-r621",
+    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
+    "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
+    "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
+    "released_at": "2026-10-30T15:51:11.301332+00:00",
+    "passed": false,
+    "actual_exit_code": 1,
+    "fixture_exit_code": 0,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 38,
+    "corrected_CPU_recovery_passed": true,
+    "artifact_hashes_verified": 34,
+    "frozen_review_exit_code": 1,
     "future_grant": false,
-    "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-r619-2026-10-30.json"
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3214,7 +3220,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Link this immutable object into the original full-array/FP64/changed-graph/loaded-image qualifier and compare complete operator timing after fresh R619 predecessor/live gates. No hardware conflict or speed claim from the model.",
+  "next_action": "Retain the small positive and wire this exact private operator through the shared C17 model/core caller; qualify fixed PP2048/chunk2048/TG128 C1 AR corpus-walk and separate attribution against selected R584 before any default change.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3674,7 +3680,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Link this immutable object into the original full-array/FP64/changed-graph/loaded-image qualifier and compare complete operator timing after fresh R619 predecessor/live gates. No hardware conflict or speed claim from the model.",
+  "current_work": "Retain the small positive and wire this exact private operator through the shared C17 model/core caller; qualify fixed PP2048/chunk2048/TG128 C1 AR corpus-walk and separate attribution against selected R584 before any default change.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6367,7 +6373,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress:new native-geometry LDS address permutation implemented,CPU ownership/inverse/entry failures and full ISA/model gates pass;no prior negative repeated unchanged",
-  "last_completed_block": "R619 actual GPU SSM observation qualified after owned-stream completion fix;19CPUtests/22arraypairs/44FP64/38hashes/exactreplay/twoscans pass;no optimization gain claimed",
+  "last_completed_block": "R621 actual GPU LDS-colour fixture0/frozen reviewer1 preserved; corrected exact CPU replay qualifies22arraypairs/44FP64/3graphs/34hashes; complete operator latency-1.646083%,6of6pairs; private for model comparison",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6421,18 +6427,21 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-buffer-stages-20261030-r619",
-    "plan_sha256": "7d02d384a5f9b46306c74698ced302e64f5260eed53fa3a90cf6094d7d9aab07",
-    "strong_sha256": "f444a3220d0b10cb3b049d1ec41942976f1815d3b6c617f668a4ddbc568539f1",
-    "release_sha256": "7e92e8c4ba247370f2c5a5b0ebfe342f640477c5046c71a40d1187f2c531236c",
-    "released_at": "2026-10-30T15:09:18.462846+00:00",
-    "passed": true,
-    "actual_exit_code": 0,
+    "label": "lie-ssm-lds-colour-20261030-r621",
+    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
+    "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
+    "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
+    "released_at": "2026-10-30T15:51:11.301332+00:00",
+    "passed": false,
+    "actual_exit_code": 1,
+    "fixture_exit_code": 0,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 38,
+    "corrected_CPU_recovery_passed": true,
+    "artifact_hashes_verified": 34,
+    "frozen_review_exit_code": 1,
     "future_grant": false,
-    "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-r619-2026-10-30.json"
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -17522,16 +17531,21 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-q8-token-buffer-20261030-r616",
-    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
-    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
-    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
-    "released_at": "2026-10-30T13:58:18.809047+00:00",
-    "passed": true,
+    "label": "lie-ssm-lds-colour-20261030-r621",
+    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
+    "strong_sha256": "8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98",
+    "release_sha256": "f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097",
+    "released_at": "2026-10-30T15:51:11.301332+00:00",
+    "passed": false,
+    "actual_exit_code": 1,
+    "fixture_exit_code": 0,
     "external_passed": true,
     "exact_CPU_replay": true,
+    "corrected_CPU_recovery_passed": true,
     "artifact_hashes_verified": 34,
-    "future_grant": false
+    "frozen_review_exit_code": 1,
+    "future_grant": false,
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -18974,6 +18988,29 @@
     "actual_GPU_test": false,
     "numerical_GPU_qualified": false,
     "performance_assessed": false,
+    "normal_default_changed": false,
+    "actual_GPU_followup": "R621; see r621 and receipt. Preparation-only flags below describe R620 itself."
+  },
+  "r621": {
+    "receipt": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json",
+    "plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
+    "driver_exec_session": 46346,
+    "CPU_CTests": 11,
+    "actual_GPU_test": true,
+    "GPU_result_available": true,
+    "fixture_exit_code": 0,
+    "frozen_review_exit_code": 1,
+    "driver_exit_code": 1,
+    "CPU_recovery_passed": true,
+    "actual_GPU_numerical_qualified": true,
+    "operator_performance_assessed": true,
+    "model_performance_assessed": false,
+    "native_complete_operator_ms": 4.823039805555556,
+    "candidate_complete_operator_ms": 4.743648583333333,
+    "latency_delta_pct": -1.6460826661802375,
+    "improving_pairs": 6,
+    "artifact_hashes_verified": 34,
+    "external_passed": true,
     "normal_default_changed": false
   }
 }

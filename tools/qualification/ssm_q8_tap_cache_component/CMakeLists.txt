@@ -69,6 +69,9 @@ elseif(LIE_SSM_COMPONENT STREQUAL "q8-token-buffer")
 elseif(LIE_SSM_COMPONENT STREQUAL "buffer-stages")
   set(LIE_SSM_COMPARISON LIE_SSM_BUFFER_STAGES_COMPARISON=1)
   set(LIE_SSM_SYMBOL_HEADER ssm-buffer-stages-symbols.h)
+elseif(LIE_SSM_COMPONENT STREQUAL "lds-colour")
+  set(LIE_SSM_COMPARISON LIE_SSM_LDS_COLOUR_COMPARISON=1)
+  set(LIE_SSM_SYMBOL_HEADER ssm-lds-colour-symbols.h)
 else()
   message(FATAL_ERROR "Unknown immutable SSM qualification component")
 endif()
@@ -103,6 +106,10 @@ endif()
 if(LIE_SSM_COMPONENT STREQUAL "buffer-stages")
   add_test(NAME ssm-buffer-stages-review COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-buffer-stages-review.py")
+endif()
+if(LIE_SSM_COMPONENT STREQUAL "lds-colour")
+  add_test(NAME ssm-lds-colour-review COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-lds-colour-review.py")
 endif()
 foreach(test IN ITEMS ssm-reviewer-dispatch ssm-stages ssm-register-b-review
     ssm-b-pingpong-review ssm-scale-register-review ssm-q8-native-address-review

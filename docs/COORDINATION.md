@@ -16032,3 +16032,52 @@ cost is not an optimization gain. Frozen collector scope-label mistake is
 retained and reconciled to the frozen review's explicit no-performance claim.
 R584selected,MTPpaused;no own job/FD/lease/waiter/reservation remains. New GPU
 work needs a fresh bounded scope and live admission;this grants none.
+
+### R621 frozen K32-dependent LDS complete comparison — 2026-10-30
+
+Run`lie-ssm-lds-colour-20261030-r621`,plan SHA256
+`06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff`.
+Fresh R619 exact strong/release,38hash saved replay/two empty external scans
+and current boot/registry/KFD/model-stat/CPU/RAM/disk gates pass. One synthetic
+original-Q8/F16/F32 projection/convolution comparison,not model inference.
+The exact R62026-function object is reused without numerical recompilation;
+all25native bodies/metadata exact. Only A/B K32-dependent LDS slot addresses
+change;native160byte ABI,geometry,global requests,48KiBLDS,211used/248reserved
+VGPR,zero scratch,ordered K16 math,history/tails/two CTA barriers remain.
+
+Five source CPU/sanitizer tests and736 source-model profiles pass;they are not
+hardware speed/conflict evidence. The complete qualifier adds11CPUtests,
+60method/20fresh-state controls and legacy syntax coverage. Actual11cases,
+22full-array pairs/44FP64/3changed activation+coefficient graphs/48timed output
+checks and loaded-module/graph arguments precede timing interpretation.
+Three distinct weight banks,24equal conditioning calls/arm outside events,
+2declared warmups and6alternating measured pairs;no slow sample discard,
+minimum gain threshold or model PP/TG inference.
+
+Command900s/whole2400s/CPU100C,stop firstfailure. Keeper owns process/group
+retirement through collection/hash/review/strong closure/release,then external
+scans and exact saved CPU replay. Owner waiver:leases=[]/owner-waived-five-fds,
+ports=[];no waived check or futuregrant. No remote build/install/tuning/model
+payload hash/conversion/foreign cleanup/service. R584selected,MTPpaused.
+
+### R621 closed; frozen review failure and CPU recovery — 2026-10-30
+
+The exact frozen R621 fixture exits0;review/driver/collector exit1. The inner
+array reader rejects the new schema before numerical review. Preserve this
+original failure and every original source/artifact. Strong SHA256
+`8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98`,release
+`f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097`,released
+`2026-10-30T15:51:11.301332+00:00`. Two external scans verify owned PID/start/
+groups absent,KFDempty and registry/boot/model-stat/receipt links exact.
+Owner-waived leases=[],ports=[];no waived check or futuregrant claimed.
+
+After release,a bounded GPU-masked CPU-only replay in a separate owned review
+directory reproduces that assertion,then uses the corrected schema acceptance
+and planned-operator class with every numerical oracle unchanged. All34saved
+hashes pass before and after;original files and failed review stay exact.
+22full-array/44FP64/3changed-graph/48timed array comparisons qualify the actual
+GPU output. CPU replay exits0,peaks76C under100C;no GPU retry or model access.
+Complete operator latency4.823040to4.743649ms(-1.646083%,6/6pairs),not model
+PP/TG or a measured hardware-conflict reduction. Keep private for the model
+comparison;R584selected,MTPpaused,no own GPU job/FD/lease/waiter/reservation.
+Any next GPU scope requires fresh bounded admission;this grants none.

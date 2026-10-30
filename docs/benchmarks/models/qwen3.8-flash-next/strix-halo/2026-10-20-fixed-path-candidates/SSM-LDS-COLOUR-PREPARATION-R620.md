@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # SSM K32-dependent LDS layout: R620 preparation
 
+Preparation snapshot below. Its subsequent [actual GPU test R621](SSM-LDS-COLOUR-COMPONENT-R621.md)
+passes full-array/FP64/graph checks after a separately retained CPU schema-reader
+correction, and measures -1.646083% complete-operator latency. The original
+frozen review failure is preserved;model PP/TG qualification remains open.
+
 One private numerical variant changes only the physical slot of the second
 K32 block in the existing matrix LDS arena. It preserves original Q8 codes and
 scales, established F16 reconstruction, ordered K16 WMMA/F32 accumulation,

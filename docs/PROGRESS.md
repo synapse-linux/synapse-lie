@@ -1,3 +1,29 @@
+## 2026-10-30 — R621 actual LDS-layout GPU comparison and saved-data recovery
+
+The R620 immutable numerical object is actually exercised on `.157`:the
+fixture exits0 and all77records are retained. The frozen reviewer,driver and
+collector exit1. The existing inner array reader omitted the new schema from
+its allowlist and planned-operator classification,so it asserted before
+reading logs/arrays. The frozen failure and its exact sources remain intact.
+
+Only those parser classifications are corrected. The added real-reader test
+reproduces the old rejection;11focused reviewer/C17 graph/ASan+UBSan tests pass.
+GPU-masked CPU recovery on the exact saved archive reproduces the frozen
+failure,then passes22full-array pairs/44FP64 witnesses/3changed-input+coefficient
+graphs/122880coefficients/48timed array checks/22wrong-bit controls. All34hashes
+are verified before and after replay;no GPU retry or numeric-oracle edit.
+
+Complete operator mean4.823040 to4.743649ms(-1.646083%latency),6/6pairs improve;
+both first-arm strata improve. Keep this small positive for the shared C17
+model/core comparison. No model PP/TG or physical LDS-conflict claim follows.
+Strong`8ef3bd4205180b9385875c644f7ed8e6105d1839859e6d59f026984549f94b98`,
+release`f86db00b27b0d737ef036693132c1baa5d4129705b8157c23d82be643cc94097`;
+two external owned-process/group scans,empty KFD and receipt/model-stat links
+pass. Owner-waived leases=[],ports=[];no waived check claimed. CPU recovery
+peaks76C. No own GPU work remains;R584selected,MTPpaused,no future grant.
+
+[Actual GPU result, every sample, failed review and corrected CPU replay](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-COMPONENT-R621.md).
+
 ## 2026-10-30 — R620 private K32-dependent LDS layout implementation
 
 A distinct SSM candidate permutes only the four 16-byte vector slots of the

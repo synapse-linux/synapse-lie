@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "old_schema_reader_refused_valid_plan_before_log_read": true,
+  "GPU_used": false
+}

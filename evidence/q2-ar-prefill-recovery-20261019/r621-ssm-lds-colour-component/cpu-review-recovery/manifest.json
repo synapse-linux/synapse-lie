@@ -1,0 +1,16 @@
+{
+  "schema": "synapse-lie.ssm-lds-colour-cpu-recovery.v1",
+  "GPU_used": false,
+  "frozen_plan_sha256": "06242aaf7762e91475621c91cda3f87e406c6aa1c6b83e88ea325dcbbc6dd0ff",
+  "frozen_review_exit_code": 1,
+  "frozen_review_preserved": true,
+  "numerical_oracles_unchanged": true,
+  "correction": "Accept the new LDS-colour schema and planned-operator flags in the existing array reader; the recovery window reader imports the corrected local reader. Original staged sources and saved data are unchanged.",
+  "source_sha256": {
+    "review-ssm-lds-colour.py": "f210867a61df2a95a959d9649df2ceef4311f9c10100cc3abc5f3a0a787e14bd",
+    "review-ssm-register-b.py": "42d41c20731429149ed6c575c5b4794804ad0dc747d2969b9a12fa09dcb31813",
+    "review-ssm-q8-tap-cache.py": "dad197b9f851ff63f087e036c25e7007f41aa3fd2e94976c8b015feba16ac012",
+    "review-ssm-wave16.py": "f8509f43cdcd271ac4a8479e2aef311b28babae5cd8eca1a1d48ab1014e62f2b",
+    "review.py": "c442f7b075b39a78795add7f6abab568b47429e0fe33149782086c5e5560234f"
+  }
+}

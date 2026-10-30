@@ -4,7 +4,9 @@
 Snapshot 2026-10-30. R612,R615-r2 and R616 have complete closure/replay;
 R618 has an actual failed GPU fixture and independently verified release.
 R619 fixes its completion ordering and passes actual GPU observation qualification.
-R620 adds a private LDS address permutation with CPU/static gates only.
+R620 adds a private LDS address permutation with CPU/static gates;R621 is its
+actual GPU test. R621's fixture exits0,frozen reviewer exits1;corrected saved-
+data CPU recovery qualifies the same output,with that original failure retained.
 "CPU/static" does not mean a GPU experiment was run. PP/AR rates below come
 only from unprofiled original-model corpus-walks. Operator milliseconds measure
 the complete isolated GPU operator and cannot be read as model tok/s.
@@ -22,7 +24,15 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R617 selected-buffer stage observation | No GPU run | No timing/performance claim | Seven CPU/sanitizer tests pass;two intrusive instruments refused;four-marker calibration/numerical GPU gates open |
 | R618 actual four-marker stage fixture | GPU command exit1 after ten logged matching numerical cases and three changed graph replays;17 CPU/sanitizer tests pass | No valid perturbation, interval or model-throughput result | Stops at `Rejected schedule wrote stage samples`;incomplete qualification,29 local hashes and two external retirement scans verified |
 | R619 corrected four-marker stage fixture | 19 CPU/sanitizer tests;22 full GPU array pairs/44 FP64/3 changed graphs/48 timed array comparisons;38 hashes/exact replay/two external scans pass | Native 4.876595ms, instrumented 4.922123ms: +0.933600% observation cost; calibration error at most0.225368% | Diagnostic qualified;no optimization speedup or model PP/TG claim;R584 unchanged |
-| R620 K32-dependent LDS address layout | No GPU run;5 CPU/sanitizer tests,25 native bodies/metadata exact,736 source-model access profiles checked | No measured timing or bank-conflict result | Actual GPU full-array/FP64/graph/loaded-image and complete-operator comparison pending |
+| R620 K32-dependent LDS address layout | Preparation:5 CPU/sanitizer tests,25 native bodies/metadata exact,736 source-model access profiles checked;actual GPU follow-up R621 | Preparation has no measured timing or bank-conflict result | Complete preparation;see R621 actual result |
+| R621 actual LDS address-layout comparison | GPU fixture0/frozen reviewer1(schema omission);corrected CPU recovery of the same34hash-verified artifacts passes22full-array/44FP64/3changed-graph checks;11CPU/sanitizer tests pass | 4.823040 to4.743649ms,-1.646083%latency;6/6pairs and both order strata improve | Small component gain retained privately;model PP/TG comparison remains open;original frozen failure preserved |
+
+[R621's actual GPU report and every event sample](SSM-LDS-COLOUR-COMPONENT-R621.md)
+separate the real fixture from the reviewer's parser error. The corrected CPU
+replay checks the original raw arrays,module,graph and coefficients without
+changing a numerical oracle or rerunning GPU work. R621 measures component
+milliseconds,not model tok/s;the next gate is the shared-core model caller and
+canonical original-model corpus-walk. R584 remains selected,MTPpaused.
 
 [R620 implementation and actual static/CPU tests](SSM-LDS-COLOUR-PREPARATION-R620.md)
 are distinct from R619's executed diagnostic. No modeled service-round change

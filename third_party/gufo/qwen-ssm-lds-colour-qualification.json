@@ -26,5 +26,9 @@
     "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878",
     "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d"
   },
-  "qualification": "docs/development/validation/qwen-ssm-lds-colour-preparation-2026-10-30.json"
+  "qualification": "docs/development/validation/qwen-ssm-lds-colour-preparation-2026-10-30.json",
+  "actual_GPU_followup": "docs/development/validation/qwen-ssm-lds-colour-component-r621-2026-10-30.json",
+  "GPU_followup_frozen_failure_preserved": true,
+  "GPU_followup_corrected_CPU_replay_passed": true,
+  "normal_default_changed": false
 }
