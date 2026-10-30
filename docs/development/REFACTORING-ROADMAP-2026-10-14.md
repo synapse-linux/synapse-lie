@@ -6811,3 +6811,23 @@ and historical prepared-operand/HC evidence,without another unchanged retry.
 This closes the concrete R616 experiment only. R584selected,MTPpaused;
 P01/P05/E/F and2300PP/37AR remain open.
 [Actual result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TOKEN-BUFFER-COMPONENT-R616.md).
+
+### 2026-10-30 — R617 selected SSM observation preparation
+
+- [x] Correct R616's CPU wave-identity permutation;inverse owner catches57344
+  bad assignments. Both sanitizer/normal tests pass;actual GPU result unchanged.
+- [x] Retain R191's failed LDS-counter persistence control;do not treat catalog
+  entries or zero denominators as evidence of a current resource cause.
+- [x] Build middle-stage instrument;strict audit refuses406then390VGPR spills.
+  Preserve both failures,no GPU run or relaxed gate.
+- [x] Build reversible four-external-marker instrument;25native functions/meta
+  exact,168byte explicit ABI,zero scratch,4realtime reads,48KiBLDS.
+- [x] Seven CPU/sanitizer tests,four wrong-HIP envelopes,six composition negatives.
+- [ ] Link exact numerical object to full-array/FP64/graph/loaded-image harness.
+- [ ] Freeze a fresh bounded scope;qualify device clock and complete-operator
+  observation cost. Keep overlapping intervals distinct from resource causes.
+- [ ] Use qualified current measurements to choose the next source axis;pure
+  WMMA/reconstruction separation remains unresolved.
+
+[Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-PREPARATION-R617.md).
+P01/P05/E/F and2300PP/37AR stay open;R584selected,MTPpaused.

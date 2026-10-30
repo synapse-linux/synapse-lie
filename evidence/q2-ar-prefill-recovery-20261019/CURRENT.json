@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R616 current-buffer256token reuse:actual GPU numerical pass,latency+7.569564%,private OFF;34hash/exact CPU replay/two scans",
+  "latest_completed_block": "R617 CPU/static SSM observation preparation;actual GPU calibration/arrays/perturbation remain open",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-ssm-q8-token-buffer-20261030-r616",
@@ -20,7 +20,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
+  "next": "Link the immutable four-marker object to the original full-array/FP64/captured-graph/loaded-image harness and independent timer calibration;freeze a bounded GPU scope only after its CPU and live gates pass. Measure observation perturbation before interpreting issued-work intervals. The middle K64 probe is rejected statically;no pure-WMMA or reconstruction latency will be claimed.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
+  "next_action": "Link the immutable four-marker object to the original full-array/FP64/captured-graph/loaded-image harness and independent timer calibration;freeze a bounded GPU scope only after its CPU and live gates pass. Measure observation perturbation before interpreting issued-work intervals. The middle K64 probe is rejected statically;no pure-WMMA or reconstruction latency will be claimed.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
+  "current_work": "Link the immutable four-marker object to the original full-array/FP64/captured-graph/loaded-image harness and independent timer calibration;freeze a bounded GPU scope only after its CPU and live gates pass. Measure observation perturbation before interpreting issued-work intervals. The middle K64 probe is rejected statically;no pure-WMMA or reconstruction latency will be claimed.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no progress:status restatement only;revalidated source/measurements and implemented/testedR616",
+  "previous_goal_turn_classification": "progress:R616 actual source/GPU numerical/timing qualification committed1f515b1e8",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:implemented and actually GPU-qualified the current-buffer token-reuse hypothesis;retained negative timing and exact numerical proof",
+  "current_goal_turn_classification": "progress:R616 CPU ownership correction;current-buffer observation source built and tested;intrusive instruments rejected,qualified static four-marker object retained",
   "last_completed_block": "R613CPU/static SSM argument/operand intake complete;R612actual full256K workload remains live",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8167,7 +8167,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
+  "next_available_safe_action": "Link the immutable four-marker object to the original full-array/FP64/captured-graph/loaded-image harness and independent timer calibration;freeze a bounded GPU scope only after its CPU and live gates pass. Measure observation perturbation before interpreting issued-work intervals. The middle K64 probe is rejected statically;no pure-WMMA or reconstruction latency will be claimed.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -18856,6 +18856,19 @@
     "latency_change_percent": 7.569564005480012,
     "improving_pairs": 0,
     "model_caller_integrated": false,
+    "normal_default_changed": false
+  },
+  "r617": {
+    "receipt": "docs/development/validation/qwen-ssm-buffer-stage-preparation-2026-10-30.json",
+    "GPU_used": false,
+    "actual_GPU_test": false,
+    "CPU_CTests": 7,
+    "native_functions_exact": 25,
+    "accepted_diagnostic_scratch_bytes": 0,
+    "eight_marker_attempts_refused": true,
+    "R616_CPU_inverse_owner_correction": true,
+    "numerical_GPU_qualified": false,
+    "timer_calibration_qualified": false,
     "normal_default_changed": false
   }
 }

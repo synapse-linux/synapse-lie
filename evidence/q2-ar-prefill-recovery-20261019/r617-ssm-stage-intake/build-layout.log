@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/ssm-q8-token-buffer-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-token-buffer-layout.cpp.o
+[2/4] Linking CXX executable ssm-q8-token-buffer-layout-normal
+[3/4] Building CXX object CMakeFiles/ssm-q8-token-buffer-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-q8-token-buffer-layout.cpp.o
+[4/4] Linking CXX executable ssm-q8-token-buffer-layout-sanitized

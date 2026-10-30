@@ -16,6 +16,7 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R614 F16 activation buffer addressing | Actual GPU qualification completed by R615-r2 | See R615-r2 below | Numerical pass,timing negative;private OFF |
 | R615-r2 complete qualifier for R614 | Full arrays/FP64/history/tails/changed graphs/module pass;34hashes/exact CPUreplay/two external scans pass | 4.837063 to4.897524ms,+1.249947%latency;0/6pairs improve | Complete;privateOFF,no unchanged model retry |
 | R616 selected-buffer256-token reuse | Actual full arrays/FP64/history/tails/changed graphs/full ABI/module pass;34hashes/exact replay/two scans pass | 4.852518 to5.219832ms,+7.569564%latency;0/6pairs improve | Complete;privateOFF,no unchanged model retry |
+| R617 selected-buffer stage observation | No GPU run | No timing/performance claim | Seven CPU/sanitizer tests pass;two intrusive instruments refused;four-marker calibration/numerical GPU gates open |
 
 R611 unprofiled rates, C1 AR/noMTP, PP2048/chunk2048/TG128, cache off:
 

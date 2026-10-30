@@ -1,3 +1,26 @@
+## 2026-10-30 — R617 stage-observation source block;GPU gates open
+
+R616's CPU coordinate test is corrected from a complete-but-permuted wave
+mapping to actual WN2 ownership. The new inverse checker catches57344wrong
+assignments;both normal/sanitizer tests pass. Frozen R616 GPU source/artifacts,
+22bit-exact arrays/44FP64/timing negative and release remain unchanged.
+
+An eight-marker current-buffer diagnostic fails static qualification:406then
+390VGPR spills despite a bounded-grid refinement. Neither version is run on
+GPU;the failures and exact source/metadata/images remain retained. A four-
+external-marker version reuses the single canonical numerical body and retains
+all25native instructions/metadata exactly,zero scratch and48KiBLDS. It adds an
+explicit168byte diagnostic ABI and four verified realtime instructions. Seven
+CPU/sanitizer tests,four wrong-HIP envelopes and six composition negatives pass.
+The initial realtime opcode-reader mistake is retained and corrected.
+
+This is source preparation,not a GPU result or a kernel speedup. Next link the
+immutable object to full-array/FP64/graph/loaded-image qualification and separate
+clock calibration/complete-operator perturbation gates. It cannot isolate pure
+WMMA from reconstruction. R584selected,MTPpaused,P01/P05/E/F/targets open;no
+remote scope or futuregrant. Local masked CPUpeak89.125C below98C.
+[Record](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-PREPARATION-R617.md).
+
 ## 2026-10-30 — R616 selected-buffer token-reuse source and GPU block closed
 
 One materially new current-buffer Q8 token-reuse instance changes BM256/BN128,

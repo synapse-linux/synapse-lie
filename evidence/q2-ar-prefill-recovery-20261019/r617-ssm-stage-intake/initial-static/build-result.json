@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "object": {
+    "path": "build/q2-ssm-buffer-stages-r617/CMakeFiles/ssm_buffer_stages.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-buffer-stages-probe.hip.o",
+    "sha256": "cbb92fff93b5b38aeed0dcddd4be5d4601baca6e338a87acdd1f12c12d15d2ce"
+  },
+  "CPU_CTests": 5,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "commands": [
+    {
+      "label": "final-configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_buffer_stages",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-buffer-stages-r617",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DPython3_EXECUTABLE=/usr/bin/python3"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "final-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-buffer-stages-r617",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "final-CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-buffer-stages-r617",
+        "-V",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    }
+  ]
+}

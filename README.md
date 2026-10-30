@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [selected-buffer SSM observation preparation R617](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-PREPARATION-R617.md)
+adds a reversible four-marker diagnostic and corrects a CPU-only R616 wave-
+identity test. Seven CPU/sanitizer tests/four wrong-HIP envelopes pass;all25
+native functions stay exact and the accepted diagnostic has zero scratch.
+Two intrusive eight-marker instruments are retained as static refusals,not
+GPU results. Calibration,complete arrays and measurement perturbation remain
+open;no new performance/default claim,R584selected,MTPpaused.
+
 The [actual current-buffer token-reuse comparison R616](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TOKEN-BUFFER-COMPONENT-R616.md)
 completes the next GPU experiment:original values/full-array numerics pass,
 but complete-operator latency4.852518to5.219832ms(+7.569564%) loses all6pairs.

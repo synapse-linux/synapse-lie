@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "complete_compiled_images": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/images/co00.hsaco",
+      "sha256": "7ac4889e26c1b4bf1288e7a87ef6e12cc281c76a0b7cb64eb84e059bf0534257",
+      "bytes": 2084808,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/images-bounded/co00.hsaco",
+      "sha256": "95fb52b06ef550931ff0a15caeafc25b8ae923de984e8520dca07d9a38457ed4",
+      "bytes": 2084456,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/images-delivery/co00.hsaco",
+      "sha256": "c1a22e2cb347d57e130342a29e52b3499a8121aac14e6b271ca7fb1664ec8837",
+      "bytes": 2095144,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/images-external/co00.hsaco",
+      "sha256": "c1a22e2cb347d57e130342a29e52b3499a8121aac14e6b271ca7fb1664ec8837",
+      "bytes": 2095144,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/images-external-final/co00.hsaco",
+      "sha256": "c1a22e2cb347d57e130342a29e52b3499a8121aac14e6b271ca7fb1664ec8837",
+      "bytes": 2095144,
+      "retained_locally": true
+    }
+  ]
+}

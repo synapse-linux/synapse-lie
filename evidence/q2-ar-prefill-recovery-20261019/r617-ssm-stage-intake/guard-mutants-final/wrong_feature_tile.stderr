@@ -1,0 +1,36 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/guard-mutants-final/wrong_feature_tile.hip:28:35: error: static assertion failed due to requirement '128 == 256'
+   28 |   static_assert(AddressMode==2 && BM==256 && BN==128 && BK==2 && WM==8 && WN==1);
+      |                                   ^~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-buffer-stages-entry.inc:20:23: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmBufferStagesKernel<128, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>' requested here
+   20 |   hipLaunchKernelGGL((DenseF16SsmBufferStagesKernel<>),dim3(p.grid_x,p.grid_y),
+      |                       ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/guard-mutants-final/wrong_feature_tile.hip:33:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-buffer-stages-r617/ssm-buffer-stages-body.inc:42:65: error: static assertion failed due to requirement '128 == 256'
+   42 |   static_assert(AddressMode>=0 && AddressMode<=2 && kSsmConv && BM==256 &&
+      |                                                                 ^~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-buffer-stages-r617/ssm-buffer-stages-body.inc:1096:17: error: static assertion failed due to requirement 'kWaveRowTiles % 2 == 0': the epilogue pairs row tiles
+ 1096 |   static_assert(kWaveRowTiles % 2 == 0, "the epilogue pairs row tiles");
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-buffer-stages-r617/ssm-buffer-stages-body.inc:1096:35: note: expression evaluates to '1 == 0'
+ 1096 |   static_assert(kWaveRowTiles % 2 == 0, "the epilogue pairs row tiles");
+      |                 ~~~~~~~~~~~~~~~~~~^~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-buffer-stages-r617/ssm-buffer-stages-body.inc:1190:29: error: static assertion failed due to requirement 'kRegisterScaleA || kQualifiedSsmSmallTile || kWave16 || (128 == 128 && 2 == 2 && ((128 == 256 && 8 == 8 && 1 == 1) || (128 == 256 && 8 == 4 && 1 == 2) || (128 == 128 && 8 == 4 && 1 == 2))) || (128 == 256 && 128 == 64 && 2 == 1 && 8 == 8 && 1 == 1) || (128 == 128 && 128 == 256 && 2 == 2 && 8 == 4 && 1 == 2)'
+ 1190 |               static_assert(kRegisterScaleA || kQualifiedSsmSmallTile || kWave16 || (BN == 128 && BK == 2 &&
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1191 |                              ((BM == 256 && WM == 8 && WN == 1) ||
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1192 |                               (BM == 256 && WM == 4 && WN == 2) ||
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1193 |                               (BM == 128 && WM == 4 && WN == 2))) ||
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1194 |                             (BM == 256 && BN == 64 && BK == 1 && WM == 8 && WN == 1) ||
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1195 |                             (BM == 128 && BN == 256 && BK == 2 && WM == 4 && WN == 2));
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+4 errors generated when compiling for host.

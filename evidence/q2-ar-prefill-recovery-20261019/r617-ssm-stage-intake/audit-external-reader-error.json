@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "error": "Timer reader counted s_sendmsg alongside s_sendmsg_rtn_b64;four actual realtime instructions plus one different sendmsg",
+  "correction": "Count exact realtime opcode and verify its message operand independently"
+}

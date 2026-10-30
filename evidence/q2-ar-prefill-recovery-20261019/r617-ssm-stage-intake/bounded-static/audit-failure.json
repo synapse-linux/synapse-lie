@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "initial_reader_expected_argument_bytes": 176,
+  "actual_explicit_argument_bytes": 172,
+  "actual_scratch_bytes": 1084,
+  "VGPR_spill_count": 390,
+  "correction": "Four external boundary markers only;do not use the intrusive middle-stage instrument"
+}

@@ -1,0 +1,16 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/guard-mutants-final/wrong_address.hip:28:17: error: static assertion failed due to requirement 'AddressMode == 2'
+   28 |   static_assert(AddressMode==2 && BM==256 && BN==128 && BK==2 && WM==8 && WN==1);
+      |                 ^~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-buffer-stages-entry.inc:20:23: note: in instantiation of function template specialization 'lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmBufferStagesKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>' requested here
+   20 |   hipLaunchKernelGGL((DenseF16SsmBufferStagesKernel<>),dim3(p.grid_x,p.grid_y),
+      |                       ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r617-ssm-stage-intake/guard-mutants-final/wrong_address.hip:28:28: note: expression evaluates to '1 == 2'
+   28 |   static_assert(AddressMode==2 && BM==256 && BN==128 && BK==2 && WM==8 && WN==1);
+      |                 ~~~~~~~~~~~^~~
+1 error generated when compiling for host.

@@ -88,3 +88,9 @@ Next: Localize the selected SSM operand-preparation,WMMA and convolution/transpo
 Strong SHA256 `7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6`.
 Release SHA256 `2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6`.
 [Result receipt](../../../../../development/validation/qwen-ssm-q8-token-buffer-component-2026-10-30.json).
+
+R617 follow-up:the CPU wave-identity test is corrected to the canonical WN2
+row/token mapping and gains an inverse-owner negative that catches57344wrong
+assignments despite complete tile coverage. The original R616 GPU arrays,
+loaded module,review and timings are unchanged. See [the correction and
+observation preparation](SSM-BUFFER-STAGE-PREPARATION-R617.md).

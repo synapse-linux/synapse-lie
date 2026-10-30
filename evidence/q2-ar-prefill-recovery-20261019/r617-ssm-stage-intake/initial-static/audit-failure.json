@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "error": "Initial stage timer acquired hidden grid arguments and406 VGPR spills;strict ABI/resource audit refused",
+  "explicit_argument_bytes": 168,
+  "actual_kernarg_bytes": 424,
+  "scratch_bytes": 1116,
+  "corrective_hypothesis": "Bind grid extent explicitly and make the sampled K position a kernel argument to avoid constant-stage loop peeling",
+  "performance_assessed": false
+}
