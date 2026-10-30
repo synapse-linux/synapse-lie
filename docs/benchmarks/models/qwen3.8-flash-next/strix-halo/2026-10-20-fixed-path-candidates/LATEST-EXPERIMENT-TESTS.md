@@ -31,7 +31,12 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R620 K32-dependent LDS address layout | Preparation:5 CPU/sanitizer tests,25 native bodies/metadata exact,736 source-model access profiles checked;actual GPU follow-up R621 | Preparation has no measured timing or bank-conflict result | Complete preparation;see R621 actual result |
 | R621 actual LDS address-layout comparison | GPU fixture0/frozen reviewer1(schema omission);corrected CPU recovery of the same34hash-verified artifacts passes22full-array/44FP64/3changed-graph checks;11CPU/sanitizer tests pass | 4.823040 to4.743649ms,-1.646083%latency;6/6pairs and both order strata improve | Small component gain;actual model follow-up R622 below;original frozen failure preserved |
 | R622 same layout,original-model2K–8K | 20CPU/sanitizer caller tests;two profiles/two warmups/four ABBA walks/review/148hashes/exact replay/two scans pass;144actual target calls | PP1605.361 to1612.198tok/s(+0.425908%),8/8observed PP pairs improve;AR-0.065419% has opposite order signs,unchanged GPU dispatch | Small prefill positive retained for full256K curve;R584selected,MTPpaused;instrumented profile counterevidence retained |
-| R623 same binary,full2K–256K follow-up | Actual GPU admission;control256K profile exits0,candidate profile live at checkpoint;206method refusals/21fresh-state controls pass;all128frontiers declared | Pending:long-model rates,review/closure/replay not complete | Live existing driver48992;no restart on observation timeout;R584selected,MTPpaused |
+| R623 same binary,full2K–256K follow-up | Both256K profiles and full control warmup exit0;candidate warmup live at latest snapshot;206method refusals/21fresh-state controls pass;all128frontiers declared | Pending:four measured ABBA walks,final review/closure/replay | Live existing driver48992;no restart on observation timeout;R584selected,MTPpaused |
+| R624 fixed-path CPU intake | No new GPU run;both closed R622traces rehashed and fully classified;complete HC function/metadata/callsite audit passes after retained checker correction | Existing profiled HC304.626ms+dense304.339ms per2048chunk;no new speed measurement | Raw-buffer HC operand-address axis proposed only;R623 remains sole live GPU scope |
+
+[R624 actual cost/resource intake](FIXED-PATH-INTAKE-R624.md) identifies existing
+specialization rather than adding unused kernels. Its reused timings and source
+hypothesis are distinct from the still-running R623long model qualification.
 
 [R623 live scope and admission receipt](SSM-LDS-COLOUR-MODEL256K-R623.md).
 

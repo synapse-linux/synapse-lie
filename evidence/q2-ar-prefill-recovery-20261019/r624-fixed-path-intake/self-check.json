@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "exact_source_profiles_only": true,
+  "new_GPU_work": false,
+  "two_full_function_audits": true,
+  "unknown_names_rejected": true,
+  "all_prefill_rows_classified": true,
+  "old_failures_preserved": true,
+  "active_R623_all_frozen_sources_inputs_unchanged": true,
+  "existing_driver_handle": 48992,
+  "proposal_not_implemented": true,
+  "published_CSV_rows": {
+    "families": 26,
+    "kernels": 110
+  },
+  "links_checked": 3
+}

@@ -115,6 +115,24 @@
       "bytes": 7298
     },
     {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T165425315401Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T165425315401Z.json",
+      "sha256": "740c34f59d7c98b7fce4c7ee092f549abec91845e6f653d3e1e6fd83e7831b59",
+      "bytes": 1241
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170318063499Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170318063499Z.json",
+      "sha256": "c61560a782366ddb9d9d5dc735cd20eaa043dd979c3caceb886b6512cb27fe37",
+      "bytes": 1247
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170956774585Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170956774585Z.json",
+      "sha256": "6f774dc5e0d69bcad1b939b34b704ee18711a5143ab611b33ffdc7a008044326",
+      "bytes": 1341
+    },
+    {
       "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/launch-window.py",
       "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/launch-window.py",
       "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
@@ -179,6 +197,18 @@
       "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T163746339859Z.json",
       "sha256": "0285416bbfa60280e7b9dd03d413411c541868b6ea87aaadcee0988003b657bd",
       "bytes": 2163
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T164413331519Z.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observation-20261030T164413331519Z.json",
+      "sha256": "f4b225eab107e78688fa593c2eb713611008688e7da6432af21483999a31c754",
+      "bytes": 1200
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observe-frontier.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observe-frontier.py",
+      "sha256": "b8c6ab777144fb513ca613326a9ae8f8f506d985479451e61a3ad7cf2c4b01f6",
+      "bytes": 3020
     },
     {
       "original": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/observe.py",

@@ -6363,7 +6363,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R623full128frontier method,206CPU/21fresh-state gates,frozen actual GPU admission;long workload live",
+  "current_goal_turn_classification": "progress:R623 same live driver48992 polled;R624 measured prior-trace budget/full HC ISA/caller audit and new distinct operand-delivery plan;no concurrent GPU work",
   "last_completed_block": "R622 actual shared-core original-model8K profiles/warmups/ABBA/review/closure/replay complete;all samples and signed attribution published;R584selected,MTPpaused",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -18642,7 +18642,7 @@
     "secondary_Q2_cohort_not_admitted": true,
     "new_GPU_work": false
   },
-  "parallel_CPU_completed_block": "R603 private original-Q8 AR weight-address source/host/ISA preparation;no new GPU admission/default",
+  "parallel_CPU_completed_block": "R624 closed R622 prefill budget and complete HC ELF/resource/callsite intake;all rows classified,138used/248reserved HCdown and80static carry packets;new raw-buffer axis proposed only",
   "r603": {
     "receipt": "docs/development/validation/qwen-q8-ar-weight-address-preparation-2026-10-30.json",
     "sha256": "acae7203e5a2b58f4b66d5c857cccbcfc0d5fc6eae451d3fdad65c3f3dcc9b7d",
@@ -19064,6 +19064,32 @@
     "status": "ACTUAL_GPU_ADMITTED_LONG_RUN_IN_PROGRESS",
     "plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
     "model_result_pending": true,
-    "normal_default_changed": false
-  }
+    "normal_default_changed": false,
+    "latest_verified_frontier_observation": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170956774585Z.json",
+      "current_case": "control-a",
+      "last_completed_model_point": {
+        "point": 12,
+        "context": 26624,
+        "model_points_observed": 13,
+        "output_tokens": 128,
+        "review_pending": true
+      },
+      "supervisor_alive": true,
+      "observation_is_not_performance_qualification": true
+    }
+  },
+  "r624": {
+    "receipt": "docs/development/validation/qwen-fixed-path-intake-r624-2026-10-30.json",
+    "CPU_only": true,
+    "new_GPU_work": false,
+    "new_kernel": false,
+    "all_prefill_rows_classified": true,
+    "actual_stage_source": "R622 closed diagnostic traces",
+    "HC_down_used_VGPR": 138,
+    "HC_down_reserved_VGPR": 248,
+    "HC_down_LDS": 50688,
+    "next_axis_implemented": false
+  },
+  "next_CPU_action": "Implement a private HC-down raw-buffer128/32-bit operand-address variant over the single current BK256 body,after R624 intake;preserve all original values/geometry/barriers and exact native control. CPU/static gates only while R623 owns .157;no new GPU window before its verified release."
 }

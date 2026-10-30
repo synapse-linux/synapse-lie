@@ -1,3 +1,35 @@
+## 2026-10-30 — R624 closed-trace fixed-path and HC resource intake
+
+CPU-only reuse of the closed,hash-verified R6228K diagnostic traces classifies
+all55reached prefill names per arm and exactly closes every count/duration and
+union/gap/overlap/span field. Unknown names fail. Current control budget per
+2048chunk:routed376.429ms,HC304.626ms,dense304.339ms,GDN/PLE122.026ms,
+attention/indexer107.855ms. HC+dense together47.601%;these are instrumented
+family times,not unprofiled throughput or checkpoint dtype percentages.
+
+Full byte-covered ELF functions and trace allocations bind HC down to138used/
+248reserved VGPR,50688LDS,zero scratch,598packets;HC MoE91/96VGPR,20992LDS,
+zero scratch,2947packets. No occupancy/physical-bandwidth claim. The actual
+archive caller is`executor.cpp.o`,matching retained HcMixPrepared source/C17
+eligibility. An initial static checker assumed the older SSM object name and
+failed;source/log are preserved,corrected callsite check passes without any
+numerical/runtime change. A local publisher's missing-variable exit1 is also
+retained and corrected;no source GPU work was affected.
+
+HC down already fixesM320/K10240/T2048 in four pointers/32kernarg bytes.
+Its24static global128load sites and80static vector carry-address packets
+justify a distinct raw-buffer128/32bit offset intake axis,not another redundant
+shape wrapper. The proposed path preserves F16bits,ordered two K16FP32chains,
+scale0.25,SiLU,both F32/RN-half outputs,geometry and barriers. No implementation,
+compile,GPU admission or speed claim yet;old R497BK128/160x64 negatives remain.
+
+R623 is still the only live GPU scope on existing driver48992. Both256K
+profiles and both full warmups exit0;the retained later snapshot observes
+first measured control at26624tokens,final review pending. No restart or second GPUjob.
+R584selected,MTPpaused;2300PP/37AR and broader gates remain open.
+
+[Actual budgets,full HC resource/callsite proof and distinct next axis](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-INTAKE-R624.md).
+
 ## 2026-10-30 — R623 full256K comparison admitted; results pending
 
 The same R622captured executable/path/module is reused OFF/ON without any

@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "error": "NameError: name 'E' is not defined",
+  "line": 138,
+  "source_sha256": "37e0bacf310afd44e4f1c9fafa2bcf0ac5b7b831d5b5b6826984e974658cd722",
+  "scope": "Local documentation/CURRENT update only;no runtime,numerical or GPU source affected"
+}

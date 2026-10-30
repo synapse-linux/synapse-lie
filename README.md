@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R624 CPU fixed-path intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-INTAKE-R624.md)
+reuses closed R622traces to price the next work:HC and dense projections together
+cost47.601% of profiled prefill kernel time. Full HC ELF/resource/caller checks
+identify the current fixed4-pointer HC-down path and its integer address work.
+A distinct raw-buffer operand-address axis is proposed,not implemented or GPU
+qualified. R623 remains the only live GPU scope;no default or precision change.
+
 The [R623 full256K follow-up](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL256K-R623.md)
 is actually admitted and running on `.157`,using the same R622binary OFF/ON.
 All128context frontiers are declared,with PP2048/chunk2048/TG128,C1AR,noMTP,
