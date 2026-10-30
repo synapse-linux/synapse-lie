@@ -6456,7 +6456,8 @@ Normal HC delivery and long-context indexer analysis remain. Results:
   packed-half already exists,221VGPR/49,152LDS/zero scratch.
 - [x] R596builds same-ABI/tile/rounding private buffer32weight-address controls;
   matched native/25old GPUfunctions/12host entries exact,four CPU/sanitizer tests pass.
-- [ ] Qualify full numerics/FP64/graphs/operator timing before model admission.
+- [x] R598qualifies full numerics/FP64/graphs/operator timing; actual model
+  admission remains open below.
   No new quantization or unchanged IQ2retry. Broader P01/P05remain open;R584
   selected,MTPpaused,no E/Fclosure.
 [Receipt](validation/qwen-dominant-fixed-path-intake-2026-10-30.json).
@@ -6479,7 +6480,21 @@ R584selected,MTPpaused,no E/Fclosure.
 - [x] Prepare integer transport/all scale encodings and full operator/FP64/
   graph/timing reader;41rejecting controls,189bad ABIcontracts per normal/sanitized
   run and complete84pair CPU-synthetic protocol pass. Not GPUevidence.
-- [ ] Execute actual raw/numerical/FP64/changed-graph/loaded-image and complete
-  operator comparison before any model/default admission. Keep all warmups,
-  both orders and negative samples. R584selected,MTPpaused;broader P01/P05open.
+- [x] R598executes actual raw/numerical/FP64/changed-graph/loaded-image and
+  complete operator comparison. All warmups,orders and negative samples remain.
+  Actual model/default admission stays open below;R584selected,MTPpaused.
 [Receipt](validation/qwen-output-q8-address-qualifier-2026-10-30.json).
+
+### P01 actual Q8 output component — R598
+
+- [x] Execute the frozen raw/full numerical/FP64/graph/loaded-image scope:
+  two commands/review/driver0,84 full array pairs,1344 witnesses;52 hashes,
+  exact saved full-array CPU replay and two external retirement scans pass.
+- [x] Retain all14 rounds/two warmups. Complete operator3.126191403 to
+  3.117162757ms (-0.288807%);6/12 favorable, native-first+0.270339%,
+  candidate-first-0.843274%. Small positive retained,stable gain unproven.
+- [ ] Bind the actual shared C17 exact2048-row prefill caller and same-composition
+  OFF/ON products; qualify original-model selection/outputs/PP2048/TG128 before
+  default admission. No unchanged component retry or unmeasured shape expansion.
+  R584selected,MTPpaused;broader P01/P05 and E/F remain open.
+[Receipt](validation/qwen-output-q8-address-component-2026-10-30.json).

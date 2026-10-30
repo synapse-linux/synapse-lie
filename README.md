@@ -1,15 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [Q8 output GPU qualification R598](docs/development/validation/qwen-output-q8-address-component-2026-10-30.json)
+passes raw transport,84 complete array pairs,1344 FP64 witnesses and actual
+loaded-image/graph checks. Complete-operator latency changes -0.288807%, with
+only6/12 favorable pairs and opposing order strata. The small aggregate signal
+is retained for a shared-model comparison; no stable model speedup or default
+promotion is established.52 hashes and exact saved-array CPU replay pass.
+R584 stays selected; MTP optimization remains paused.
+
 The [Q8 output qualifiers R597](docs/development/validation/qwen-output-q8-address-qualifier-2026-10-30.json)
 now link the exact prepared numerical object and pass host/sanitizer, saved-array
 protocol and complete embedded-image checks. Actual GPU numerics and timing are
-next;CPU fixtures make no speed claim. R584stays selected,MTPpaused.
+recorded separately in R598;CPU fixtures make no speed claim. R584stays selected,MTPpaused.
 
 The [private Q8 output preparation R596](docs/development/validation/qwen-output-q8-address-preparation-2026-10-30.json)
 implements matched original-weight address controls with unchanged numerical
 work. Native binding,25existing GPUfunctions and four host/sanitizer checks pass.
-GPU numerical and full-operator timing remain pending;R584stays selected,MTPpaused.
+Actual GPU numerical and full-operator results are retained in R598;
+R584stays selected,MTPpaused.
 
 The [fixed-path intake R595](docs/development/validation/qwen-dominant-fixed-path-intake-2026-10-30.json)
 reuses saved original-model traces: routed work28.727%,dense Q8/F16matrix23.362%,

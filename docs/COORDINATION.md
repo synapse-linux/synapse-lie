@@ -1,3 +1,17 @@
+## 2026-10-30 — R598 FINE, Q8 output component released
+
+Plan23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8;
+two synthetic commands/preflights/frozen review/driver0. Strong
+``afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09``;
+release ``b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e``
+at2026-10-30T04:39:09.268427+00:00.52 hashes and exact full saved-array CPU
+replay pass;large arrays stay remote. Separate invocation-only collector fix
+supplies the unchanged external checker's plan-SHA argument;frozen method stays.
+Two external scans before CPU replay:owned PID/start/groups absent,KFDempty,
+modelstat/boot/registrylinkmatch. CPU/GPU74/63C,CPU100C. Leases=[]under owner
+waiver,ports=[],no lock/port claim. No own job/waiter/reservation/futuregrant.
+R584selected,MTPpaused;new model work needs its own bounded scope/fresh checks.
+
 ## 2026-10-30 — R597 qualifier preparation, no new admission
 
 Local GPU-masked compile/link,CPU/sanitizer/protocol/image work only. No .157

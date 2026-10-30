@@ -1,0 +1,11 @@
+{
+  "frozen_collector_executed": false,
+  "frozen_collector_retained_unchanged": true,
+  "separate_corrected_collector": "collect-r598.py",
+  "change": "Supply the exact frozen plan SHA CLI argument required by the unchanged external checker.",
+  "only_one_argument_added": true,
+  "frozen_collector_sha256": "1ad42506e13c5085e585d6f7241ef2c747e6bfb070212d2db2dda5940307acb4",
+  "corrected_collector_sha256": "7524d811fae798b9f2d47fddcfb0bc2d2d54f77176fb071d78bb167869db67eb",
+  "frozen_external_checker_sha256": "d97da2f7af501d4fa34768a22697d7d0f8227944fc22f2fd90caeac5cf1f65c2",
+  "workload_or_frozen_reviewer_changed": false
+}

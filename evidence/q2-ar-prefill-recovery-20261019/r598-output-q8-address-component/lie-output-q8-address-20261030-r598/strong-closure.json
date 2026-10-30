@@ -1,0 +1,110 @@
+{
+  "artifact_hashes": {
+    "admission.json": "5cc5d3ea71bbf8282db921a714d1d2a247007639d7cee4f659e360e0a11dbe4d",
+    "case-0-raw.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-raw.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-raw.observations.json": "2ca599b4ba9538ee1c79751fc5c4bc72ef9a29e63edc2733f5db76925163f72e",
+    "case-0-raw.usage.json": "27a135eafd8fec33f307ea488c6ac9d99b44fab5a6d84f9aec3e453a3957c514",
+    "case-1-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-1-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-1-numerical.observations.json": "f84459e19ed3fae695e54278de1edaf36b3bf13c777be51e122c70b45e7d831d",
+    "case-1-numerical.usage.json": "2f254fa48dda03610f521c7665efbbe4af749476b3240cb4d607d789f902e937",
+    "core-case.py": "e01ac2789b0a21f58409c75eebeda811ed0bc94e2f18646a843d1c9822999a85",
+    "expected-numerical.hsaco": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7",
+    "expected-raw.hsaco": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a",
+    "fixture-numerical": "718ae7e8c587824b85b0465cb53011ef82f0a73d99fddd06ac57ea6d4726ce18",
+    "fixture-numerical-preflight.log": "14634fa6bbfd1c2b1a5d88e6d730b7759b92b0a0678e2a1e2c75721f406865a4",
+    "fixture-raw": "3ce82a5ccfdf30d72779ce64d7c152ce2318d04baa96713ab842bc3151a10bce",
+    "fixture-raw-preflight.log": "b90c421c65ad103aa8af9b8b22c22c8ec175249f1ac8b63426232c34a978dd87",
+    "independent-review.json": "662f315ac9015ad28f325131e3a7257838ca688eda88dd0a00b30220785a50ce",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "85fb6f079e65035e9ee9bf56f0f7d8ed6febe8111e720e51be0125585a3fd3c0",
+    "independent-review.usage.json": "da030624583a9514fd438aa70cc08e6e6785bb9cc3f146415135b1e3b0f3e15a",
+    "numerical/arrays.bin.gz": "9db3b2ff4f92a56bd1589a5895d89ea04f5af132b9a6d5367eb3ce30302b7e6a",
+    "numerical/arrays.bin.gz.oracle.gz": "53729c5ea8adfa01cf313a4e6d53906df5792121192a3d1d20da6bc35d8bbef1",
+    "numerical/expected-candidate.hsaco": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7",
+    "numerical/expected-parent.hsaco": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7",
+    "numerical/fixture-exit.json": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+    "numerical/fixture.jsonl": "503f4645a7aec70710a51d5d27b1dc96b18eb75b4674f5772aef009806178ba6",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/loaded-images/expected-candidate.hsaco": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7",
+    "numerical/loaded-images/expected-parent.hsaco": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7",
+    "numerical/loaded-images/loaded-candidate-storage.hsaco": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7",
+    "numerical/loaded-images/loaded-codeobjects.json": "675b1aaf13c828e4e1c81c1de5b0ba9994f3896a9273afa0abece072edcecf6d",
+    "numerical/loaded-images/loaded-parent-storage.hsaco": "1a05e2d766433e882b74eabd81e5ff8fa356390f473e8e1e38f5ef9c9cee5ca7",
+    "numerical/plan.json": "1cb24c4f2481a94f49ca905292300850b2050d641e6a8c7ea3884060655a0905",
+    "plan.json": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
+    "raw/arrays.bin.gz": "6be845b5b3b9b82d3de9019588baf84d132987a5a7d78b91fe7dea9840d3cbda",
+    "raw/expected-candidate.hsaco": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a",
+    "raw/expected-parent.hsaco": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a",
+    "raw/fixture-exit.json": "20c5b1a9f86a899a04fbf8b0e43637fe4e306447534a82d59c19610c58e6ee70",
+    "raw/fixture.jsonl": "b98012b872cadc7fd3279aa1e5b335cada0f442a862e0f3d639db00f2fb58a69",
+    "raw/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/loaded-images/expected-candidate.hsaco": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a",
+    "raw/loaded-images/expected-parent.hsaco": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a",
+    "raw/loaded-images/loaded-candidate-storage.hsaco": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a",
+    "raw/loaded-images/loaded-codeobjects.json": "d7845007d546f2351f14d84d3eb75d2cf2f55381eeac206e388bc23a9caf0c5a",
+    "raw/loaded-images/loaded-parent-storage.hsaco": "eaae1bd90625177b6e2f8d96c985053202d16800c0f78ea5c4c895419d9a760a",
+    "raw/plan.json": "38156d328327dcf31f7739cabf000112f9e326fbc560e777c697aa5fae2bd73e",
+    "review-output-q8-address.py": "a0770c0c19ecb73ad04870b935c04f9cacc85412a181f6640be277cf2348f080",
+    "review-ssm-q8-byte-transport.py": "7250b6d35a226a30c006727cb8e0e8409bcf6aaa42017522fcabf1f3acafcd82",
+    "review-ssm-register-b.py": "2fa9fb07c207bba5d7c008a03d241ff41fad3aa1251dedb7a37f1893512c27c5",
+    "review-ssm-wave16.py": "ea9cf2f9d6aafac95eaea8d918d4c2446600134b4c98d97d642fdad4eb4d059f",
+    "review.py": "ff9710afa07c47009a97d76c2a5e7ad2d4cf5a22cb6b37bdf34fd889d26bdd25"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "raw",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 1
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "662f315ac9015ad28f325131e3a7257838ca688eda88dd0a00b30220785a50ce",
+  "label": "lie-output-q8-address-20261030-r598",
+  "owned_identities": [
+    {
+      "pid": 166505,
+      "process_group": 166505,
+      "start_ticks": 73629627
+    },
+    {
+      "pid": 166511,
+      "process_group": 166511,
+      "start_ticks": 73629728
+    },
+    {
+      "pid": 166518,
+      "process_group": 166518,
+      "start_ticks": 73631336
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
+  "scans": [
+    {
+      "groups": {
+        "166505": [],
+        "166511": [],
+        "166518": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "166505": [],
+        "166511": [],
+        "166518": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-30T04:39:09.268141+00:00"
+}

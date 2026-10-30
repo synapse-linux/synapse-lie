@@ -10,7 +10,7 @@
   "numerical_entry": "tools/qualification/output-q8-address-probe.hip",
   "compiler_resource_API_reference": "third_party/gufo/qwen-ssm-q8-address.json",
   "new_dependency": false,
-  "GPU_qualified": false,
+  "GPU_qualified": true,
   "model_selected": false,
   "source_sha256": {
     "kernels/hip/qwen_flash/f16_projection_body.inc": "9cc6f7ce3282c7cf16a5027e8b96303b0d6068b3983999038b4c4fec10976621",
@@ -78,5 +78,12 @@
       "tools/qualification/output_q8_address_component/symbols.h.in": "1bb444cff3ad9c04ec64301f64b3a6f96e45bad60358f458034df9e89ee8e65b"
     },
     "GPU_qualified": false
+  },
+  "GPU_qualification_scope": "Synthetic raw/full numerical output, graph/image and complete-operator timing; no model admission",
+  "component_qualification": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-component-2026-10-30.json",
+    "sha256": "c46bd92feaff4a60b378337f2c4bd496d8ba941cc908c05a3bdc01a488d0f92a",
+    "model_selected": false,
+    "stable_performance_gain_established": false
   }
 }

@@ -1,0 +1,4 @@
+{"admitted": true, "label": "lie-output-q8-address-20261030-r598", "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8"}
+{"case": "raw", "index": 0, "actual_exit_code": 0}
+{"case": "numerical", "index": 1, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-output-q8-address-20261030-r598", "error": null}

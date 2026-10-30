@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"output-q8-byte-transport","source_bytes":16711680,"alignment_phases":8,"arms":2,"performance_assessed":false}

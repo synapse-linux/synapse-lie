@@ -35149,3 +35149,28 @@ release8022591470dc89961524ffb42d955339dde62ed0aec849446fdf88c05fdde0b0.
 No own job/waiter/reservation/futuregrant. NormalR584unchanged,MTPpaused;
 next exact global32shared C17model caller and matched PP2048/TG128qualification.
 [All timings and decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-WEIGHT-ADDRESS-R587-DECISION.md).
+
+## 2026-10-30 — R598 actual Q8 output component closed
+
+Two frozen synthetic GPU commands, masked preflights, complete numerical/image/
+graph review and driver exit0. Original Q8 raw16records/all65536scale patterns/
+eight alignments;39 numerical cases,84 full output pairs,1344 encoded FP64
+witnesses,8 actual nodes/96argument values/5edges pass.52 hashes,50 locally
+collected artifacts and exact unchanged full saved-array CPU replay pass;
+two large arrays remain remote. No model or task-quality claim.
+
+Complete-operator3.126191403 to3.117162757ms (-0.288807%);6/12 favorable,
+AB+0.270339% versus BA-0.843274%. Small aggregate positive retained for actual
+shared-model qualification; no stable gain/default admission. All14rounds,
+warmups,negative pairs and order strata remain. Separate read-only collector
+adds the exact plan-SHA argument to unchanged external checker; original frozen
+collector was not executed or edited. Workload/review unchanged, no GPU rerun.
+
+Plan23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8.
+Strongafb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09;
+releaseb3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e.
+Two external scans pass before saved CPU replay:owned identities/groups absent,
+KFDempty,modelstat/boot/registrymatch. CPU/GPU74/63C,CPU100C;leases=[]under
+owner waiver,ports=[],no lock/port claim or futuregrant. R584selected,MTPpaused.
+Next shared C17exact2048-row prefill model caller and same-composition products.
+[All timings and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-COMPONENT-R598.md).

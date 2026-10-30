@@ -5,20 +5,20 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R597private full Q8output qualifier linked and CPU/ASan/oracle/whole-image gates complete;GPU pending",
+  "latest_completed_block": "R598 actual Q8 output transport/full numerics/graph/image/operator scope closed; 52 hashes/exact saved CPU replay/two external scans pass; order-dependent timing retained",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-iq2-global32-composition8k-20261030-r593",
-    "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
-    "strong_sha256": "7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646",
-    "release_sha256": "81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb",
-    "released_at": "2026-10-30T02:58:46.860212+00:00",
+    "label": "lie-output-q8-address-20261030-r598",
+    "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
+    "strong_sha256": "afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09",
+    "release_sha256": "b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e",
+    "released_at": "2026-10-30T04:39:09.268388+00:00",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "external-check.json"
+    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r598-output-q8-address-component/external-check.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze and run one bounded original-Q8 output numerical/transport/full-operator GPU comparison",
+  "next": "Prepare shared C17 exact N2048/M2560/K6144 prefill caller and matched same-composition OFF/ON model clients; no unchanged component retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -35,7 +35,7 @@
   },
   "small_gain_followup": {
     "candidate": "R13 Q8 encoded lookahead depth10",
-    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4\u20138K;2K\u22120.005934% inconclusive.",
+    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4–8K;2K−0.005934% inconclusive.",
     "observations": "All retained numerical/output witnesses pass. PP8K sign reverses across repeats; PP2K variability and broad whole-pipeline guard remain open.",
     "next_evidence": "Focused confirmation of variable PP/2K cells; no minimum gain threshold.",
     "references": [
@@ -45,14 +45,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-iq2-global32-composition8k-20261030-r593",
-    "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
-    "strong_sha256": "7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646",
-    "release_sha256": "81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb",
-    "released_at": "2026-10-30T02:58:46.860212+00:00",
+    "label": "lie-output-q8-address-20261030-r598",
+    "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
+    "strong_sha256": "afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09",
+    "release_sha256": "b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e",
+    "released_at": "2026-10-30T04:39:09.268388+00:00",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "external-check.json"
+    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r598-output-q8-address-component/external-check.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and run one bounded original-Q8 output numerical/transport/full-operator GPU comparison",
+  "next_action": "Prepare shared C17 exact N2048/M2560/K6144 prefill caller and matched same-composition OFF/ON model clients; no unchanged component retry.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Freeze and run one bounded original-Q8 output numerical/transport/full-operator GPU comparison",
+  "current_work": "Prepare shared C17 exact N2048/M2560/K6144 prefill caller and matched same-composition OFF/ON model clients; no unchanged component retry.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4978,7 +4978,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: isolated prospective automatic HC entry/build policy host-qualified and committed98b6279ea;canonical inputs unchanged",
+  "previous_goal_turn_classification": "no progress: read-only status reconciliation; completed R598 was not yet published",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6355,8 +6355,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R597actual immutable-object qualifier clients,reader refusal gates and full saved-array CPU protocol qualified",
-  "last_completed_block": "R597private full Q8output qualifier linked and CPU/ASan/oracle/whole-image gates complete;GPU pending",
+  "current_goal_turn_classification": "progress: independently verified publication, authoritative state and checklist reconciliation",
+  "last_completed_block": "R598 actual Q8 output transport/full numerics/graph/image/operator scope closed; 52 hashes/exact saved CPU replay/two external scans pass; order-dependent timing retained",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6410,11 +6410,15 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-q2-compact-real-counts-20261028-r527",
-    "status": "CLOSED_NUMERIC_PASS_NO_COHERENT_COMPONENT_GAIN",
-    "plan_sha256": "eeec48c1a57893d2827bce6f07a62dffb5a4e9b23f633804919b694ac83bc273",
-    "strong_sha256": "b003cd7a37221d92f2c30cc1dd3abcbec4b6ab8ebb161ae8a017950a8d81568c",
-    "release_sha256": "7aa6cb2da54be089ff9189a271e4ae9371e6b6aa426ac00d17042e847d0f68d4"
+    "label": "lie-output-q8-address-20261030-r598",
+    "plan_sha256": "23a7edb94a41432645cbb1df8a5e0ae7fe4746de22834e73b72d9b0e58c380a8",
+    "strong_sha256": "afb3eec7fc611c3191a14d50ae472868656c486b037e1e34dc0319a39ad67f09",
+    "release_sha256": "b3c4ac8160cf559792ae0f301014b81dd13b3c8dd09d6250837c3dbd67d58d1e",
+    "released_at": "2026-10-30T04:39:09.268388+00:00",
+    "passed": true,
+    "external_passed": true,
+    "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r598-output-q8-address-component/external-check.json",
+    "status": "CLOSED_NUMERICAL_PASS_ORDER_DEPENDENT_COMPONENT_SIGNAL"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -8158,7 +8162,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Freeze and run one bounded original-Q8 output numerical/transport/full-operator GPU comparison",
+  "next_available_safe_action": "Prepare shared C17 exact N2048/M2560/K6144 prefill caller and matched same-composition OFF/ON model clients; no unchanged component retry.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11574,7 +11578,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-29T23:37:48.795863+00:00",
+  "updated_at": "2026-10-30T04:50:29.021532+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -18231,5 +18235,170 @@
     "qualifier_preparation_complete": true,
     "actual_numerical_GPU_gate_pending": true,
     "normal_selected_changed": false
+  },
+  "previous_latest_actual_release_R593": {
+    "label": "lie-iq2-global32-composition8k-20261030-r593",
+    "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
+    "strong_sha256": "7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646",
+    "release_sha256": "81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb",
+    "released_at": "2026-10-30T02:58:46.860212+00:00",
+    "passed": true,
+    "external_passed": true,
+    "external_result_file": "external-check.json"
+  },
+  "r598": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-component-2026-10-30.json",
+    "sha256": "c46bd92feaff4a60b378337f2c4bd496d8ba941cc908c05a3bdc01a488d0f92a",
+    "GPU_numerics_qualified": true,
+    "operator_timing": {
+      "pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 148.7379,
+          "candidate_ms": 151.329498
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 148.576569,
+          "candidate_ms": 151.036957
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 146.460007,
+          "candidate_ms": 147.470215
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 150.743484,
+          "candidate_ms": 152.425812
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 149.353241,
+          "candidate_ms": 151.039642
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 149.417648,
+          "candidate_ms": 148.15387
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 152.565628,
+          "candidate_ms": 146.821426
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 151.354111,
+          "candidate_ms": 149.050842
+        },
+        {
+          "timing_round": 8,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 149.818298,
+          "candidate_ms": 150.678055
+        },
+        {
+          "timing_round": 9,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 150.863892,
+          "candidate_ms": 150.51445
+        },
+        {
+          "timing_round": 10,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 150.312149,
+          "candidate_ms": 151.727051
+        },
+        {
+          "timing_round": 11,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 150.407776,
+          "candidate_ms": 148.946289
+        },
+        {
+          "timing_round": 12,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 148.051788,
+          "candidate_ms": 151.248474
+        },
+        {
+          "timing_round": 13,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "conditioning_calls": 24,
+          "native_ms": 151.338226,
+          "candidate_ms": 147.409622
+        }
+      ],
+      "native_ms_per_call": 3.1261914027777777,
+      "candidate_ms_per_call": 3.1171627569444444,
+      "latency_delta_percent": -0.28880655948675393,
+      "faster_pairs": 6,
+      "measured_pairs": 12,
+      "order_strata": {
+        "0": {
+          "native_ms_per_call": 3.1130594131944442,
+          "candidate_ms_per_call": 3.1214752187499997,
+          "latency_delta_percent": 0.27033873879456216
+        },
+        "1": {
+          "native_ms_per_call": 3.1393233923611112,
+          "candidate_ms_per_call": 3.1128502951388892,
+          "latency_delta_percent": -0.8432739770180664
+        }
+      },
+      "model_throughput_claim": false
+    },
+    "normal_default_changed": false,
+    "actual_model_gate_pending": true
   }
 }
