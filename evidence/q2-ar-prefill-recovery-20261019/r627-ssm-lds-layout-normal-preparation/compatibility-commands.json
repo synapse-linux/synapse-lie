@@ -1,0 +1,78 @@
+[
+  {
+    "label": "numerical-qualifier-configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_lds_colour",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/numerical-qualifier",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "numerical-qualifier-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/numerical-qualifier",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "numerical-qualifier-ctest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/numerical-qualifier",
+      "--output-on-failure",
+      "-j",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "historical-owner-configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_tap_cache_model",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/historical-owner",
+      "-DCMAKE_BUILD_TYPE=Release"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "historical-owner-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/historical-owner",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "historical-owner-ctest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/historical-owner",
+      "--output-on-failure",
+      "-j",
+      "2"
+    ],
+    "actual_exit_code": 0
+  }
+]

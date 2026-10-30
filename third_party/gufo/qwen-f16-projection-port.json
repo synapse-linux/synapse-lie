@@ -32,5 +32,16 @@
     "gpu_qualified": false,
     "measured": false
   },
-  "source_notice": "third_party/gufo/LICENSE; third_party/gufo-NOTICE"
+  "source_notice": "third_party/gufo/LICENSE; third_party/gufo-NOTICE",
+  "normal_ssm_lds_layout": {
+    "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "implementation": "kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc",
+    "shared_integer_map": "include/lie/qwen_ssm_lds_layout.h",
+    "shared_C17_selector": "src/models/qwen_ssm_component.c:lie_qwen_ssm_lds_layout_plan",
+    "qualified_original_model_receipt": "docs/development/validation/qwen-ssm-lds-colour-model256k-2026-10-30.json",
+    "change": "K32-dependent permutation of four existing 16-byte LDS slots at the two operand stores and two WMMA reads; sole canonical numerical body retained",
+    "arithmetic_or_precision_or_geometry_changed": false,
+    "normal_source_build_verified": true,
+    "normal_runtime_delivery_qualification_pending": true
+  }
 }

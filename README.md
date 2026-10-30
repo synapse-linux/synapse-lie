@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [R627 canonical SSM layout integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-PREPARATION-R627.md)
+passes80CPU/sanitizer tests and builds shared bench/server clients without the
+private model-entry wrapper. The qualified numerical function and all native
+GPU functions remain exact. Automatic normal GPU launch/model acceptance is
+pending;R584 remains selected. No new timing or default promotion is claimed.
+
 The [actual R626 HC-down buffer comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md)
 passes full GPU numerical/graph/loaded-module qualification and exact saved CPU
 replay, but complete operator latency increases **0.727548 to0.760330ms
@@ -15,8 +21,9 @@ whole-curve order pairs improve and all 128 PP means rise. Ordinary AR is
 26.57920 to 26.58591 tok/s (+0.025254%, unchanged decode dispatch). All eight
 commands, 148 hashes, exact saved CPU replay and two external scans pass.
 Control-b drift and contrary profiled timings remain explicit. The prefill
-candidate is retained for normal shared-core delivery; that integration is
-pending, so R584 is still selected. MTP paused. R626 has since completed its independent
+candidate is retained for normal shared-core delivery. R627 implements its
+normal source/build path; actual normal GPU acceptance is pending, so R584 is
+still selected. MTP paused. R626 has since completed its independent
 HC operator test above; no own GPU work remains.
 
 The [latest experiment/test checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
@@ -25,7 +32,8 @@ component qualification; R622 completes the original-model 2K–8K comparison.
 R623 now has complete verified 256K results above. R624 is CPU analysis; R625's
 seven CPU/sanitizer tests and full native-control preservation precede its
 actual R626 GPU qualification. R626 passes numerical checks but is slower and
-stays OFF. Normal integration of the separate R623 improvement remains pending.
+stays OFF. R627 integrates the separate R623 improvement; normal GPU acceptance
+remains pending.
 
 The [R626 complete HC-buffer qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md)
 is built from the unchanged numerical objects. Four CPU/sanitizer/reader tests,

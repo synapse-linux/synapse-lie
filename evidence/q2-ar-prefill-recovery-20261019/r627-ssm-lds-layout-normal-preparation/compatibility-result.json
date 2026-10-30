@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "CPU_CTests": 25,
+  "shared_C17_historical_clients_preserved": true,
+  "qualifier_uses_same_canonical_kernel_definition": true,
+  "qualifier_all26_full_GPU_functions_and_metadata_exact": true,
+  "numerical_object_sha256": "cfe8d0a8d28c34cd69849b588a6f8ef921eef3ffe0d14fcabd98de7fa20eee7f",
+  "numerical_image_sha256": "5934dc1cc34e51f530591d3304418b7b6a4f64016b040bbc28a3121b29e731b9"
+}

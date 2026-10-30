@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#ifndef LIE_QWEN_SSM_LDS_SLOT
+#define LIE_QWEN_SSM_LDS_SLOT(k32,row,word) swizzle(row,word)
+#define LIE_QWEN_SSM_LDS_SLOT_DEFAULT 1
+#endif
 #if defined(LIE_QWEN_SSM_Q8_TOKEN256_QUALIFIER) && LIE_QWEN_SSM_Q8_TOKEN256_QUALIFIER
 #if !defined(LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER || \
     !defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) || !LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER || \
@@ -577,7 +581,7 @@
           uint4 v;
           __builtin_memcpy(&v, &h[4 * c], 16);
           if constexpr (kRegisterA) current_a[p][c] = v;
-          else s_a[kk][row][swizzle(row, c)] = v;
+          else s_a[kk][row][LIE_QWEN_SSM_LDS_SLOT(kk,row,c)] = v;
         }
       }
     }
@@ -616,7 +620,7 @@
             b_ptr[p] + (kb0 + kk) * 32) : nullptr;
         s_b[kk][t][swizzle(t, c)] = src ? src[c] : make_uint4(0u,0u,0u,0u);
 #else
-        s_b[kk][t][swizzle(t, c)] = b_data[p][c];
+        s_b[kk][t][LIE_QWEN_SSM_LDS_SLOT(kk,t,c)] = b_data[p][c];
 #endif
       }
     }
@@ -792,7 +796,7 @@
             c[q]=make_uint4(__shfl(own.x,source,32),__shfl(own.y,source,32),
                            __shfl(own.z,source,32),__shfl(own.w,source,32));
           } else {
-            c[q] = s_a[kb][row][swizzle(row, q + (kHcUpChains ? chain * 2 : 0))];
+            c[q] = s_a[kb][row][LIE_QWEN_SSM_LDS_SLOT(kb,row,q + (kHcUpChains ? chain * 2 : 0))];
           }
         }
         __builtin_memcpy(&a_lo[i], &c[0], 32);
@@ -824,7 +828,7 @@
 #if defined(LIE_QWEN_SSM_B_PINGPONG) && LIE_QWEN_SSM_B_PINGPONG
           c[q] = s_b[lie_ssm_b_pingpong_slot(kb0,kb)][t][swizzle(t,q)];
 #else
-          c[q] = s_b[kb][t][swizzle(t, q + (kHcUpChains ? chain * 2 : 0))];
+          c[q] = s_b[kb][t][LIE_QWEN_SSM_LDS_SLOT(kb,t,q + (kHcUpChains ? chain * 2 : 0))];
 #endif
 #endif
         }
@@ -1266,4 +1270,8 @@
   }
 #ifdef LIE_QWEN_SSM_STAGE_MARK
   LIE_QWEN_SSM_STAGE_MARK(2);
+#endif
+#ifdef LIE_QWEN_SSM_LDS_SLOT_DEFAULT
+#undef LIE_QWEN_SSM_LDS_SLOT_DEFAULT
+#undef LIE_QWEN_SSM_LDS_SLOT
 #endif

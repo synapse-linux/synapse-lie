@@ -5,9 +5,16 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Shared exact measured prefill envelope for private component comparisons. Opaque borrowed spans are never dereferenced;
+/* Shared exact measured prefill envelope for normal and diagnostic delivery.
+ * Opaque borrowed spans are never dereferenced;
  * rejection leaves out unchanged and retains the normal numerical route. */
 bool lie_qwen_ssm_prefill_component_plan(bool qualified,bool tile128,const void *weights,
+    const void *input,const float *coefficients,const float *history,
+    const float *qkv,const float *convolved,uint32_t rows,uint32_t m,uint32_t k,
+    uint32_t channels,uint32_t taps,lie_qwen_f16_projection_plan *out);
+/* Same C17 eligibility owner, with an explicit qualified layout route.
+ * Refusal retains the existing buffer/native route and leaves out intact. */
+bool lie_qwen_ssm_lds_layout_plan(bool qualified,bool tile128,const void *weights,
     const void *input,const float *coefficients,const float *history,
     const float *qkv,const float *convolved,uint32_t rows,uint32_t m,uint32_t k,
     uint32_t channels,uint32_t taps,lie_qwen_f16_projection_plan *out);

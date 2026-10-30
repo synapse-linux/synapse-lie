@@ -1,3 +1,24 @@
+## 2026-10-30 — R627 canonical normal SSM layout source/build integrated
+
+The accepted R623 layout now uses one canonical numerical instance shared by
+normal delivery and qualification. Four scoped address hooks preserve every
+other body byte; all25old GPUfunctions/full metadata and the qualified candidate
+remain exact. All35other model images and the other11public host entries remain
+exact. The private model-entry wrapper is absent from normal products.
+
+The shared C17 borrowed-span owner records an explicit LDS layout route, keeps
+existing buffer/native fallback and propagates selected enqueue failures.
+Actual production-source CMake binding passes10configurations/four expected
+refusals.55normal-delivery,5qualifier and20historical-owner CTests pass with
+ASan/UBSan coverage. Normal/control/diagnostic builds, shared bench/server/
+captured linkage and masked preflights all exit0;CPU peak82.375C below98C.
+
+No new GPU/model test or performance/promotion claim. R584selected,MTPpaused;
+next is one bounded normal automatic-delivery2K–8Kcomparison with actual
+loaded-module/dispatch verification, reusing accepted R623full256K evidence.
+No own GPUwindow starts at this source/build checkpoint.
+[Implementation, actual tests and remaining gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-PREPARATION-R627.md).
+
 ## 2026-10-30 — R626 actual HC-buffer GPU numerical pass, timing negative
 
 One GPUfixture/frozen review exit0;120full-array pairs(104selected/16native

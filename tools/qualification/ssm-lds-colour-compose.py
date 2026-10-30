@@ -3,10 +3,10 @@
 import hashlib,json
 from pathlib import Path
 EDITS=[
- ('s_a[kk][row][swizzle(row, c)] = v;', 's_a[kk][row][lie_ssm_lds_colour(kk,row,c)] = v;'),
- ('s_b[kk][t][swizzle(t, c)] = b_data[p][c];', 's_b[kk][t][lie_ssm_lds_colour(kk,t,c)] = b_data[p][c];'),
- ('s_a[kb][row][swizzle(row, q + (kHcUpChains ? chain * 2 : 0))]', 's_a[kb][row][lie_ssm_lds_colour(kb,row,q + (kHcUpChains ? chain * 2 : 0))]'),
- ('s_b[kb][t][swizzle(t, q + (kHcUpChains ? chain * 2 : 0))]', 's_b[kb][t][lie_ssm_lds_colour(kb,t,q + (kHcUpChains ? chain * 2 : 0))]')]
+ ('s_a[kk][row][LIE_QWEN_SSM_LDS_SLOT(kk,row,c)] = v;', 's_a[kk][row][lie_ssm_lds_colour(kk,row,c)] = v;'),
+ ('s_b[kk][t][LIE_QWEN_SSM_LDS_SLOT(kk,t,c)] = b_data[p][c];', 's_b[kk][t][lie_ssm_lds_colour(kk,t,c)] = b_data[p][c];'),
+ ('s_a[kb][row][LIE_QWEN_SSM_LDS_SLOT(kb,row,q + (kHcUpChains ? chain * 2 : 0))]', 's_a[kb][row][lie_ssm_lds_colour(kb,row,q + (kHcUpChains ? chain * 2 : 0))]'),
+ ('s_b[kb][t][LIE_QWEN_SSM_LDS_SLOT(kb,t,q + (kHcUpChains ? chain * 2 : 0))]', 's_b[kb][t][lie_ssm_lds_colour(kb,t,q + (kHcUpChains ? chain * 2 : 0))]')]
 def compose(raw):
  source=raw.decode();text=source
  for old,new in EDITS:

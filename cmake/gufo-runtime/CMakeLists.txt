@@ -173,14 +173,28 @@ endif()
 # size and arithmetic flags. They do not create a different precision profile.
 option(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC
   "Build the private qualified original-Q8 SSM address comparison" OFF)
+option(LIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC
+  "Build the private qualified SSM LDS layout comparison" OFF)
 include("${LIE_ROOT}/cmake/qwen-ssm-delivery.cmake")
 lie_qwen_ssm_buffer_default(LIE_QWEN_SSM_Q8_BUFFER_ENABLED
   "${LIE_QWEN_Q2_OPTIMIZED}" "${LIE_HIP_ARCHITECTURE}"
   "${LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC}"
   "${LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC}")
+lie_qwen_ssm_layout_default(LIE_QWEN_SSM_LDS_COLOUR_ENABLED
+  "${LIE_QWEN_SSM_Q8_BUFFER_ENABLED}"
+  "${LIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC}")
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/attention_fixed_surface.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-  "LIE_QWEN_SSM_Q8_BUFFER_ENABLED=$<BOOL:${LIE_QWEN_SSM_Q8_BUFFER_ENABLED}>")
+  "LIE_QWEN_SSM_Q8_BUFFER_ENABLED=$<BOOL:${LIE_QWEN_SSM_Q8_BUFFER_ENABLED}>"
+  "LIE_QWEN_SSM_LDS_COLOUR_ENABLED=$<BOOL:${LIE_QWEN_SSM_LDS_COLOUR_ENABLED}>")
+if(LIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC)
+  if(NOT LIE_QWEN_SSM_Q8_BUFFER_ENABLED)
+    message(FATAL_ERROR "SSM LDS layout comparison requires isolated optimized gfx1151 buffer delivery")
+  endif()
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/attention_fixed_surface.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC=1")
+endif()
 if(LIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
       LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC)

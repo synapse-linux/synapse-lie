@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "HIP_compilation_executed": false,
+  "full_product_configure_claimed": false,
+  "production_binding_block_executed": true,
+  "root_CMake_sha256": "275adf91cf7341e736e621a7532e1825fec52423e3270d07d08f0a230f261ae6",
+  "cases": [
+    {
+      "case": "normal",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=1",
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1"
+      ],
+      "unrelated_source_unchanged": true
+    },
+    {
+      "case": "unoptimized",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=0",
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=0"
+      ],
+      "unrelated_source_unchanged": true
+    },
+    {
+      "case": "other-device",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=0",
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=0"
+      ],
+      "unrelated_source_unchanged": true
+    },
+    {
+      "case": "buffer-comparison",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=0",
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=0",
+        "-DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=1"
+      ],
+      "unrelated_source_unchanged": true
+    },
+    {
+      "case": "attention-comparison",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=0",
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=0"
+      ],
+      "unrelated_source_unchanged": true
+    },
+    {
+      "case": "layout-comparison",
+      "actual_exit_code": 0,
+      "owner_definitions": [
+        "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=0",
+        "-DLIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC=1",
+        "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1"
+      ],
+      "unrelated_source_unchanged": true
+    },
+    {
+      "case": "invalid-layout-device",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "case": "invalid-layout-unoptimized",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "case": "invalid-both-comparisons",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    },
+    {
+      "case": "invalid-layout-attention",
+      "actual_exit_code": 1,
+      "expected_refusal": true
+    }
+  ]
+}

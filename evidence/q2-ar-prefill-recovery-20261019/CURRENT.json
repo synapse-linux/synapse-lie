@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R626 complete HC-buffer GPU qualifier passes numerics/replay/closure but loses all12timing pairs;privateOFF. R623prefill positive retained for normal delivery.",
+  "latest_completed_block": "R627 normal SSM layout source/C17/production-source binding and shared bench-server builds pass;80CPU/sanitizer tests;qualified kernel and all native numerics exact",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-hc-down-buffer-20261030-r626",
@@ -20,7 +20,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
+  "next": "Qualify normal automatic delivery against saved R584 through one fresh bounded canonical2K-8Kmodel ABBA and separate actual loaded-module/dispatch profiles;reuse accepted R623full256Kcurve,no unchanged long retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
+  "next_action": "Qualify normal automatic delivery against saved R584 through one fresh bounded canonical2K-8Kmodel ABBA and separate actual loaded-module/dispatch profiles;reuse accepted R623full256Kcurve,no unchanged long retry.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6360,7 +6360,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress:R623 same live driver48992 polled;R624 measured prior-trace budget/full HC ISA/caller audit and new distinct operand-delivery plan;no concurrent GPU work",
-  "last_completed_block": "R622 actual shared-core original-model8K profiles/warmups/ABBA/review/closure/replay complete;all samples and signed attribution published;R584selected,MTPpaused",
+  "last_completed_block": "R627 canonical normal-delivery implementation/build checks complete;actual normal model/launch verification pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8113,7 +8113,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: R589 complete actual-model qualification and coherent small PPpositive;automatic normal delivery next",
+  "last_goal_turn_classification": "progress: integrated the accepted SSM layout into canonical source and shared C17 caller;built normal/diagnostic/control clients and verified80tests and exact GPU functions",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -8167,7 +8167,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
+  "next_available_safe_action": "Qualify normal automatic delivery against saved R584 through one fresh bounded canonical2K-8Kmodel ABBA and separate actual loaded-module/dispatch profiles;reuse accepted R623full256Kcurve,no unchanged long retry.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11583,7 +11583,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-30T18:13:34.739622+00:00",
+  "updated_at": "2026-10-30T19:01:36.303837+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -19102,6 +19102,17 @@
     "phase": "ordinary_prefill",
     "accepted_from_complete_model_curve": true,
     "algorithm_arithmetic_or_model_precision_changed": false,
-    "remaining": "Normal shared-core kernel-plan/source/build integration with exact numerical-module preservation and actual selected-path verification."
+    "remaining": "Canonical source,C17 route,production-source binding,normal/control/diagnostic builds and shared bench/server linkage verified by R627;actual normal automatic launch and short matched model acceptance remain.",
+    "source_and_shared_build_verified": true,
+    "preparation_receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-preparation-r627-2026-10-30.json",
+    "actual_normal_GPU_launch_verified": false
+  },
+  "r627": {
+    "status": "NORMAL_SOURCE_AND_BUILD_VERIFIED_GPU_DELIVERY_PENDING",
+    "receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-preparation-r627-2026-10-30.json",
+    "receipt_sha256": "fed3662b3bbbd75fe694bf154581b2c90f4b624f26fd1e695bdff5ef14bc0f31",
+    "CPU_CTests": 80,
+    "GPU_used": false,
+    "selected_normal_artifact_changed": false
   }
 }

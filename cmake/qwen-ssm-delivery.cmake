@@ -8,3 +8,13 @@ function(lie_qwen_ssm_buffer_default output optimized architecture diagnostic at
   endif()
   set(${output} ${enabled} PARENT_SCOPE)
 endfunction()
+
+# The layout inherits the accepted buffer envelope; diagnostic comparisons are
+# separate builds, never environment overrides in the normal product.
+function(lie_qwen_ssm_layout_default output buffer_enabled layout_diagnostic)
+  set(enabled OFF)
+  if(buffer_enabled AND NOT layout_diagnostic)
+    set(enabled ON)
+  endif()
+  set(${output} ${enabled} PARENT_SCOPE)
+endfunction()

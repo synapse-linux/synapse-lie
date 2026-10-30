@@ -3,6 +3,11 @@
 
 The positive prefill candidate is accepted for normal shared-core delivery; integration is pending and no default promotion is claimed.
 
+Subsequent [R627 canonical normal source/build integration](SSM-LDS-LAYOUT-NORMAL-PREPARATION-R627.md)
+passes80CPU/sanitizer tests and preserves the complete qualified numerical
+function. Actual normal GPU launch/model acceptance and promotion remain open.
+The result below retains the original R623 comparison and decision.
+
 All8 commands, frozen review, exact saved CPU replay and two external scans pass;148 hashes verify. Both diagnostic profiles reach4608 target calls, candidate only in its arm. All physical input prefixes, every128-token output and every256K frontier verify. This is not a Terminal Bench quality gate.
 
 Identical R622 captured executable/path and GPU module OFF/ON, C1 AR/noMTP corpus-walk-core, PP2048/chunk2048/TG128, context2K..256K in2048 increments, capacity262273/Yarn2, RAM/live/SSD reuse off. No numerical kernel rebuild. Both profiles use TG1 and are excluded from throughput; both full process-warmup walks remain in the sample table.

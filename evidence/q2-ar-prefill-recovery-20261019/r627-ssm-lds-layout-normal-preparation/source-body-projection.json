@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "original_body_commit": "b4fe433d2",
+  "original_body_sha256": "23995c11bfb78c559df47bac62753c4761bef8985de84faedae9c419d21ddad6",
+  "current_body_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+  "only_four_address_hooks_and_local_macro_scope": true,
+  "all_remaining_body_bytes_exact": true,
+  "arithmetic_or_sync_changed": false
+}
