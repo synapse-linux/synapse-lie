@@ -1,3 +1,28 @@
+## 2026-10-30 — R628 normal SSM layout GPU delivery selected
+
+Actual original-model normal R584/R627 C1AR PP2048/chunk2048/TG1282K–8K ABBA
+passes all8commands,26frontiers/24full128-IDoutputs,148hashes,exact saved CPU
+replay and two external scans. Both private SSMoverrides are OFF;actual profiles
+execute144buffer versus144coloured projections with144unchanged boundaries
+per arm,complete loaded target modules and unchanged other geometry/ARcounts.
+
+PP1605.188567to1610.794658tok/s(+0.349248%);order pairs+0.210969/+0.487686%,
+all8observed context/order PPpairs positive. AR27.764178to27.776934(+0.045947%)
+has opposite order signs and unchanged dispatch;no causal decode gain.
+The separate diagnostic target/kernel/span deltas are-21.347645/-14.320475/
+-11.177671ms,with zero signed closure residual and no hardware-resource cause
+claim. Every warmup/order sample and original R623profile counterevidence remain.
+
+Select normal R627shared bench/server products for the qualified gfx1151prefill
+envelope. R584is retained as control and native/buffer fallback. Reuse accepted
+R623same-numerical-body full256Kcurve;do not claim a new normalR627256Krun.
+No precision/quantization,HTTP,TerminalBenchquality or MTPchange. CPU/GPU
+82.125/77C,CPUlimit100C,driver294.009s/exit0. Strong0cc0ac59/release48f1188a,
+released19:17:33UTC;owned scopes empty/KFDempty,waived FD/port checks not claimed.
+No own GPUwork/futuregrant. Goal remains active;reprice next current measured
+fixed/routed cost before another specialization.
+[Every timing,normal delivery decision and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md).
+
 ## 2026-10-30 — R627 canonical normal SSM layout source/build integrated
 
 The accepted R623 layout now uses one canonical numerical instance shared by

@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R627: canonical SSM LDS layout and shared normal clients
 
+Subsequent [R628 actual normal-model qualification](SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md)
+completes automatic runtime acceptance and selects normal R627. This document
+retains the preparation scope and its then-pending gate.
+
 The accepted [R623 prefill layout](SSM-LDS-COLOUR-MODEL256K-R623.md) is now
 implemented in the canonical source and built into shared bench/server clients.
 **80 CPU/sanitizer tests pass. No R627 GPU/model run or new speed result is

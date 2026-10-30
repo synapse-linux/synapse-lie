@@ -1,34 +1,44 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen SSM experiments: actual tests and open gates
 
+## Latest actual GPU/model result: R628
+
+[Normal automatic SSM delivery](SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md) is
+complete and selects R627. Actual2K–8K C1AR PP2048/TG128,cacheoff:
+PP1605.189to1610.795tok/s(+0.349248%),both whole-curve orders and all8observed
+context/order pairs positive.148hashes,exact saved CPUreplay,two external scans,
+all26frontiers/24full outputs and actual normal selection/full modules pass.
+Ordinary ARdispatch is unchanged. R623remains the separate accepted full256K
+same-body comparison;no new normal256Kcurve or task-quality/MTPclaim.
+
 ## Latest implementation/build checkpoint: R627
 
 [Canonical normal SSM delivery](SSM-LDS-LAYOUT-NORMAL-PREPARATION-R627.md)
 now passes80CPU/sanitizer tests, production owner-binding checks and shared
 bench/server builds. Its numerical kernel fully matches the R623 instance;
 all25old GPUfunctions and35other images remain exact. Source integration is
-implemented. Actual normal automatic launch and short-model acceptance are
-still pending;R584 remains selected. No new R627GPU/model timing is claimed.
+implemented. R628now closes normal automatic launch/short-model acceptance.
+The R627preparation itself is not a GPU/model timing result.
 
 ## Latest completed tests, 2026-10-30
 
-The latest GPU experiment is **R626**, the complete-operator test of R625's
-HC-down candidate. The latest original-model benchmark is **R623**, the full
-2K–256K comparison. Preparation and analysis IDs are linked to their actual
+The latest GPU/model experiment is **R628**, normal delivery through8K.
+R626is the complete-operator test of R625's HC-down candidate. The latest full
+2K–256K comparison remains **R623**. Preparation and analysis IDs are linked to their actual
 GPU follow-ups below; they are not additional model benchmarks.
 
 | Implementation | Actual GPU follow-up | Measured result | Delivery status |
 |---|---|---|---|
 | R620 SSM LDS layout | [R621 complete operator](SSM-LDS-COLOUR-COMPONENT-R621.md) | 4.823040 to 4.743649 ms/call, -1.646083%; 6/6 pairs improve | Numerical prerequisite passed by saved-array CPU recovery; original frozen reviewer failure retained |
 | Same SSM layout through shared model caller | [R622 original model, 2K–8K](SSM-LDS-COLOUR-MODEL8K-R622.md) | PP 1605.361 to 1612.198 tok/s, +0.425908% | Short-model comparison complete |
-| Same SSM layout, complete context curve | [R623 original model, 2K–256K](SSM-LDS-COLOUR-MODEL256K-R623.md) | PP 1380.090 to 1388.938 tok/s, +0.641131% | Accepted;normal source/build integrated by R627,automatic runtime selection/acceptance pending |
+| Same SSM layout, complete context curve | [R623 original model, 2K–256K](SSM-LDS-COLOUR-MODEL256K-R623.md) | PP 1380.090 to 1388.938 tok/s, +0.641131% | Accepted;normal source/build R627 and actual automatic runtime acceptance R628complete |
+| Canonical normal SSM layout | [R628 original model, 2K–8K](SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md) | PP1605.189to1610.795tok/s,+0.349248%;all8PPpairs positive | Normal R627selected;actual modules/selection/outputs/replay/closure pass |
 | R625 HC-down raw-buffer candidate | [R626 complete operator](HC-DOWN-BUFFER-QUALIFIER-R626.md) | 0.727548 to 0.760330 ms/call, +4.505816% latency; 0/12 pairs improve | Numerical checks pass; candidate remains OFF; no model benchmark for this slower unchanged variant |
 | R624 fixed-path intake | No new GPU run; analysis of retained R622 traces | No new performance measurement | Analysis only |
 
-R623 and R626 are closed and released. R584 remains the selected normal build;
-R623's normal source/build integration is verified by R627;normal GPU runtime
-acceptance and promotion are not yet claimed. MTP remains
-paused. No new Terminal Bench run is included in these experiments.
+R623,R626and R628are closed and released. Normal R627is selected after R628;
+R584 remains retained control/fallback. MTP remains paused.
+No new Terminal Bench run is included in these experiments.
 
 ## Latest complete original-model curve: R623
 
@@ -52,8 +62,8 @@ AR dispatch is unchanged; its measured delta is a guard, not a decode gain.
 R621 component and R622 short-model results remain below. R624 is analysis.
 R625 now has the actual R626 HC-buffer GPU result: full numerical pass but
 +4.505816% slower in all12pairs,so that variant stays private OFF. The small prefill positive is accepted for normal shared-core delivery;
-R627 source/build integration is complete;normal GPU acceptance remains pending,
-so R584 stays selected and MTP paused.
+R627 source/build integration and R628normal GPUacceptance are complete;
+normal R627is selected,MTPpaused.
 
 ## Experiment history
 
@@ -91,7 +101,8 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R624 fixed-path CPU intake | No new GPU run;both closed R622traces rehashed and fully classified;complete HC function/metadata/callsite audit passes after retained checker correction | Existing profiled HC304.626ms+dense304.339ms per2048chunk;no new speed measurement | Raw-buffer HC operand-address axis proposed only;R623 was then the sole live GPU scope |
 | R625 HC-down operand-buffer preparation | Seven CPU/sanitizer/composition tests and full native-control/resource audit pass;actual GPU follow-up is R626 | Static packets598to577,usedVGPR138to126;reserved248 unchanged,SGPR17to25;static counts are not timing results | R626 closes numerical GPU qualification with slower timing;candidate OFF,no unchanged model retry;R584selected |
 | R626 actual HC-buffer GPU comparison | Full120array pairs/216FP64/3changed graphs/loaded module/33hashes/exact CPUreplay/two scans pass | Complete operator0.727548to0.760330ms,+4.505816%latency,0/12faster pairs | Numerical pass,timing negative;privateOFF,no unchanged model retry |
-| R627 canonical normal SSM delivery | No new GPU/model run;80CPU/sanitizer tests and actual normal/control/diagnostic builds pass;qualified GPUtext/full metadata and all native numerics exact | No new speed measurement;reuse R623full256Kresult | Source/build integrated;automatic normal GPUlaunch and short model acceptance pending;R584selected |
+| R627 canonical normal SSM delivery | No GPU/model run at preparation;80CPU/sanitizer tests and actual normal/control/diagnostic builds pass;qualified GPUtext/full metadata and all native numerics exact | Actual normal-model follow-up R628 | Source/build integrated;normal GPUqualification/selection completed by R628 |
+| R628 actual normal automatic delivery | All8modelcommands/review/148hashes/exact CPUreplay/two scans;26frontiers/24full outputs/actual normal selection pass | PP1605.189to1610.795(+0.349248%);all8PPpairs positive;AR+0.045947%unchanged dispatch/opposite order signs | Normal R627selected;R584control/fallback retained;no new normal256Krun |
 
 [R624 actual cost/resource intake](FIXED-PATH-INTAKE-R624.md) identifies existing
 specialization rather than adding unused kernels. Its reused timings and source
@@ -121,8 +132,8 @@ separate the real fixture from the reviewer's parser error. The corrected CPU
 replay checks the original raw arrays,module,graph and coefficients without
 changing a numerical oracle or rerunning GPU work. R621 measures component
 milliseconds,not model tok/s;R622 above supplies the actual shared-core
-original-model corpus-walk. R623 closes the full256K comparison;normal delivery
-GPU acceptance remains open after R627source/build integration,R584selected,MTPpaused.
+original-model corpus-walk. R623closes the full256Kcomparison;R628closes normal
+delivery after R627source/build integration,normalR627selected,MTPpaused.
 
 [R620 implementation and actual static/CPU tests](SSM-LDS-COLOUR-PREPARATION-R620.md)
 are distinct from R619's executed diagnostic. No modeled service-round change

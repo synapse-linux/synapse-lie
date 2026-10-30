@@ -1,0 +1,291 @@
+{
+  "schema": "lie.qwen.ssm-lds-layout-normal-delivery.v1",
+  "passed": true,
+  "actual_GPU_test": true,
+  "actual_original_model_test": true,
+  "actual_normal_model_launch_verified": true,
+  "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
+  "plan_sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
+  "aggregate": {
+    "PP": {
+      "control_tps": 1605.1885670050856,
+      "candidate_tps": 1610.794657814658,
+      "delta_percent": 0.34924811482006657
+    },
+    "AR": {
+      "control_tps": 27.764177564235986,
+      "candidate_tps": 27.77693425383017,
+      "delta_percent": 0.04594657833703053
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.2109690548056875,
+      "b": 0.48768581139475575
+    },
+    "AR": {
+      "a": -0.1226335480748908,
+      "b": 0.21445010046359236
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1699.4614465177954,
+        "AR": 27.75260401583133
+      },
+      "candidate": {
+        "PP": 1707.5115896463292,
+        "AR": 27.76579992622406
+      },
+      "PP_delta_percent": 0.4736878935988065,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.04754836838085641,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1594.9058427029524,
+        "AR": 27.768745725064644
+      },
+      "candidate": {
+        "PP": 1599.9198827619332,
+        "AR": 27.78172958411461
+      },
+      "PP_delta_percent": 0.3143784369416647,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.046757095831839735,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1568.9647477573174,
+        "AR": 27.768086622142715
+      },
+      "candidate": {
+        "PP": 1572.916193234957,
+        "AR": 27.781517189284177
+      },
+      "PP_delta_percent": 0.2518504946199762,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.048366916036446383,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1564.606952182553,
+        "AR": 27.767280368883505
+      },
+      "candidate": {
+        "PP": 1570.3376094973394,
+        "AR": 27.77869647617799
+      },
+      "PP_delta_percent": 0.36626817404794565,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 0.04111352333691087,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "run_rates": {
+    "control-a": {
+      "PP": 1606.4825672511859,
+      "AR": 27.817361581470518
+    },
+    "candidate-a": {
+      "PP": 1609.871748338934,
+      "AR": 27.783248163982343
+    },
+    "candidate-b": {
+      "PP": 1611.7186260709718,
+      "AR": 27.77062321277405
+    },
+    "control-b": {
+      "PP": 1603.8966496810415,
+      "AR": 27.711196523988693
+    }
+  },
+  "decision": {
+    "passed": true,
+    "state": "NORMAL_PREFILL_DELIVERED",
+    "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+    "normal_selected_artifact_changed": true,
+    "normal_delivery_GPU_verified": true,
+    "measured_normal_through": 8192,
+    "accepted_same_body_model_envelope_through": 262144,
+    "fresh_normal_256K_curve": false,
+    "accepted_full256K_receipt": "docs/development/validation/qwen-ssm-lds-colour-model256k-2026-10-30.json",
+    "full256K_PP_delta_percent": 0.6411306799762206,
+    "normal8K_PP_delta_percent": 0.34924811482006657,
+    "normal8K_PP_order_pair_delta_percent": {
+      "a": 0.2109690548056875,
+      "b": 0.48768581139475575
+    },
+    "normal8K_all8_observed_PP_pairs_positive": true,
+    "ordinary_AR_dispatch_changed": false,
+    "AR_delta_is_noncausal_guard": true,
+    "quantitative_resource_cause_established": false,
+    "minimum_gain_cutoff": null,
+    "posthoc_context_cutoff": false,
+    "normal_runtime_selection_with_private_overrides_OFF": true,
+    "native_buffer_AR_tail_unsupported_fallbacks_preserved": true,
+    "supported_regime": "Optimized gfx1151;exact2048-row/M16384/K2560/channels10240/taps4;original Q8 buffer span,16B I/Oalignment,checked disjoint spans;other shapes retain existing route.",
+    "no_new_quantization_or_precision_narrowing": true,
+    "quality_assessed": false,
+    "new_HTTP_qualification": false,
+    "MTP_paused": true,
+    "goal_complete": false,
+    "broader_targets_open": true,
+    "next": "Reprice the actual selected R627prefill profiles by reached role/kernel,then investigate the next largest measured fixed/routed cost;retain R626HCaddress negative,MTPpaused. No unchanged SSM/full256Kretry."
+  },
+  "normal_selected_artifact_changed": true,
+  "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+  "all26_input_output_frontiers_verified": true,
+  "all24_unprofiled_full128_ID_outputs_verified": true,
+  "actual_normal_candidate_projection_calls": 144,
+  "actual_control_projection_calls": 144,
+  "unchanged_boundary_calls_per_profile": 144,
+  "private_overrides_OFF_both_arms": true,
+  "complete_loaded_modules_verified": true,
+  "other_kernel_geometry_and_AR_counts_unchanged": true,
+  "exact_saved_CPU_replay": true,
+  "artifact_hashes_verified": 148,
+  "excluded_samples": 0,
+  "warmup_frontiers": 8,
+  "measured_frontiers": 16,
+  "profile_frontiers": 2,
+  "original_weight_formats_and_ordered_math_preserved": true,
+  "new_precision_narrowing": false,
+  "profile_operator_delta_ns": -21347645,
+  "profile_kernel_delta_ns": -14320475,
+  "profile_span_delta_ns": -11177671,
+  "profile_signed_closure_residual_ns": 0,
+  "profile_timing_is_not_throughput": true,
+  "causal_resource_explanation_established": false,
+  "CPU_peak_C": 82.125,
+  "GPU_peak_C": 77.0,
+  "CPU_limit_C": 100,
+  "actual_driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 294.0086738149985,
+    "identity": {
+      "pid": 2894840,
+      "start_ticks": 40903922
+    },
+    "heartbeats": 15,
+    "future_grant": false
+  },
+  "actual_commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-8192",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-8192",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "index": 6
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-b",
+      "index": 7
+    }
+  ],
+  "strong_sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
+  "release_sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+  "released_at": "2026-10-30T19:17:33.232892+00:00",
+  "external_two_scans_pass": true,
+  "external_scans_precede_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "build_receipt_sha256": "1b0417d8a6d66dc4ac038ba72a0e3a513bcc1511f47620d1763b6cc52440cdab",
+  "binaries": {
+    "bench": {
+      "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench",
+      "sha256": "e68b3796afc2511be5ccd9a5c532fc96184e1b46a16d0643c66f9f54ef10bf30"
+    },
+    "server": {
+      "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-server",
+      "sha256": "1b94ad6f855174ae385795de1134d58fff2614bfac21f3f7577f2298454f70af"
+    },
+    "captured": {
+      "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench-captured",
+      "sha256": "32f8576a5f00830633de4c5d3aa838a6d23e01ae64fc15684e51ae87d78caf93"
+    }
+  },
+  "shared_fatbin_sha256": "0318ba0f22744c83609e6da997aa5a62ce21179fd7dd5e43bc708909dade7df8",
+  "source_sha256": {
+    "cmake/gufo-runtime/CMakeLists.txt": "275adf91cf7341e736e621a7532e1825fec52423e3270d07d08f0a230f261ae6",
+    "cmake/qwen-matrix.cmake": "9ffa3539444800a56105f43d9709ff21e3ea28c2bfe85364e42bea29ea3a7a13",
+    "cmake/qwen-ssm-delivery.cmake": "00663f0a077126e618d97479d7590db6e76f467567cc0ea466815065abdda0e4",
+    "include/lie/qwen_f16_projection.h": "b4c2f30ba2aa2b74a90c8028448b9c0da452bdf294579f77ce0faf142b6ddf81",
+    "include/lie/qwen_ssm_component.h": "94754edd544fe1983d27c24b52210dc9a6f533ff5ce14266fb049a2adc4277d2",
+    "include/lie/qwen_ssm_lds_layout.h": "093ee2f2c21d0ce961992b1c465fd8bf3e76cd064377046457389fb4103250b1",
+    "kernels/hip/qwen_flash/f16_projection.hip": "66381bce137281e8148a516000a29401e0a545efe374098896c2371a3f457dd5",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc": "a0b95be900e7bb4a45a3e22d5214c16869e95da80638306984132080ed32f472",
+    "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "5d8c66bf6a76c67b2e04521ca3f8d6f1cb11e1491bd365255459b3cdc7aec4bd",
+    "src/models/qwen_ssm_component.c": "bbb0265d668e75eaae51dfae8efa8a91ba5a3df5abba84e96351ffc7e274b2cc",
+    "tests/qwen_ssm_buffer_delivery_policy.cmake": "8652a7a71241368f3bf5cf4724fb7837554371d095ddbf20cd0b7e0533cac73a",
+    "tests/test_ssm_lds_build_binding.py": "ad74fd6851e7821f826f496bd27e4f49a8409829f170d4812362a16c9907a62e",
+    "tests/test_ssm_q8_model_entry.cpp": "d6157324a27da36934cb418abf9b3bd150d47ecfc38e756f5cc86b2e0ef2cce1",
+    "third_party/gufo/qwen-f16-projection-port.json": "1fb71cf3f881d8071cc6a21055ddefa0c0cc5bcef1bc2f0c04cdb5b6d0f5b4a6",
+    "tools/qualification/ssm-lds-colour-compose.py": "6b68f6fc2c60ea4237bcb0f916000faf751df2c369274e46477405241da2e516",
+    "tools/qualification/ssm-lds-colour-layout.h": "0210af4a7d029c7bfb23fa82e7458f436985de9d2e73d599ae72ba9ef4ef2ec4",
+    "tools/qualification/ssm-lds-colour-probe.hip": "1724e9a4bb8940584588747c635006cf91ecc5e8e768ebec46ab85479d82be9b",
+    "tools/qualification/ssm_q8_buffer_model/CMakeLists.txt": "0404bc4abcce82887a7f31e18df1444517a443c5f0e04a4a7f63d536cbe120b0"
+  },
+  "source_commit": "7f8f5035213ea5e7b1426f7e30aa34d8cb44f841",
+  "performance_files_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.csv": "39fb922ba95eef6832ca5fab5f3c9ce013005f96e97a796f8915ff1c55d8009f",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628-SAMPLES.csv": "05301dafe4198b55e0c0e61e1e9714e63e65045eacac3d9141fc913f70cb3520",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628-PROFILE.json": "6ac3510b3a85e0d14b89a46a5e0a6b0742422fce1bc00cdafbe41d178ddff57f"
+  },
+  "quality_assessed": false,
+  "MTP_paused": true,
+  "future_grant": false,
+  "owned_GPU_work_remaining": false,
+  "goal_complete": false,
+  "large_raw_evidence": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r628-ssm-lds-layout-normal8k/collected.tar.zst",
+    "sha256": "37aa8546d4e9c8f4e8a8aed9f813551609ca6abd8ba3cb243190bee5cf82b9c7",
+    "bytes": 1579101,
+    "exact_archive_retained_locally": true,
+    "archive_in_git": false,
+    "note": "All collected large traces/output streams/full review/images remain in this exact archive and extracted local/remote evidence. Compact metadata,148 source hashes,all4 cells and all24 samples are source-controlled; no lossy rewriting or duplicate large payload is staged."
+  }
+}

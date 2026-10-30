@@ -1,3 +1,19 @@
+## 2026-10-30 — R628 normal-delivery FINE, released and replayed
+
+Run`lie-ssm-lds-layout-normal8k-20261030-r628`,plan SHA256
+`63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d`.
+Eight bounded original-model commands,two masked preflights,review and driver0.
+148hashes and exact saved CPUreplay pass. Strong SHA256
+`0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777`;
+release SHA256`48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6`
+at19:17:33.232892UTC. Two external scans verify owned PID/start/groups absent,
+KFDempty,modelstat/boot/registry/receipt links exact. Scans precede CPUreplay;
+no later scan claimed. Owner-waived leases=[]/ports=[];no waived check claimed.
+No own GPUjob/waiter/reservation/futuregrant. Normal R627prefill selected;
+MTPpaused. A later scope requires its own frozen plan and fresh live gates.
+No remote build/install/tuning/model payload hash/conversion/foreign cleanup.
+[Result and delivery decision](development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json).
+
 ## 2026-10-30 — R609 local CPU/static coefficient-reuse preparation only
 
 Private original-F32 SSM tap caching builds locally GPU-masked;four corrected

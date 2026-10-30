@@ -1,0 +1,1547 @@
+{
+  "files": [
+    {
+      "original": "actual-window-driver-result.json",
+      "bytes": 219,
+      "sha256": "9162114bcbef91afc9b47e92c2e4f2ed0816ee6e7d1eb48f3e5f46172aafc4b1",
+      "retained_in_git": "actual-window-driver-result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "actual-window-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "actual-window-stderr.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "actual-window-stdout.log",
+      "bytes": 550,
+      "sha256": "e121c2964ad3c50611f9214ac10216a697e510a7b10e0bed15ad0c6de7f48ed7",
+      "retained_in_git": "actual-window-stdout.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "analysis.json",
+      "bytes": 3186,
+      "sha256": "515b3f1e5a9dead5089c0af9ad6db3151f8da2e126133073aa7da2ba297d7e83",
+      "retained_in_git": "analysis.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "analyze-result.py",
+      "bytes": 5545,
+      "sha256": "30593d540135a0ad1cc87eb11fed004823ebfa0cb88dbe70fdae4cf1cafd6b54",
+      "retained_in_git": "analyze-result.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "binding.json",
+      "bytes": 2154,
+      "sha256": "a51152158b794d5b26daee1a036fe8f2bc231cc36d9ed66796d5158436a00a7d",
+      "retained_in_git": "binding.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collect.py",
+      "bytes": 5599,
+      "sha256": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+      "retained_in_git": "collect.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collected.tar.zst",
+      "bytes": 1579101,
+      "sha256": "37aa8546d4e9c8f4e8a8aed9f813551609ca6abd8ba3cb243190bee5cf82b9c7",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "collection-transport.stderr",
+      "bytes": 455,
+      "sha256": "e4f5711168724c64ffcaa31594fce881426592e0238dbd434b550604245964a0",
+      "retained_in_git": "collection-transport.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "core-case.py",
+      "bytes": 4121,
+      "sha256": "89e85d8e91e478fc11ec50f1480d4942a2956c5812ca3441e90378326657e39c",
+      "retained_in_git": "core-case.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "created-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "created-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "decision.json",
+      "bytes": 1632,
+      "sha256": "ac97ef759e3d11c6fb32653cc2940fb54345138b06a78bf040b3be5bfb8c469e",
+      "retained_in_git": "decision.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "drive-window.py",
+      "bytes": 2771,
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "retained_in_git": "drive-window.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "external-check.json",
+      "bytes": 1107,
+      "sha256": "31a85c5022db200cfce6ff5a9b1f3e60de4810f066b814ff30a69d09d76bf688",
+      "retained_in_git": "external-check.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "external-check.py",
+      "bytes": 3462,
+      "sha256": "e0d5119301e457eb8da00810f6834bb2bda33599f4b6e30e2399ae77e1cee750",
+      "retained_in_git": "external-check.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "external-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "external-check.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-checks-before-predecessor-check.json",
+      "bytes": 863,
+      "sha256": "01741dfb31a291f5efa67ee360107d707cf69a6bf1fa93113410a1b8501fdbcc",
+      "retained_in_git": "freeze-checks-before-predecessor-check.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-checks.json",
+      "bytes": 916,
+      "sha256": "b63ae145a0199030efbc3aeb60abb69ea0800bd53c62d0526fff9133d0684322",
+      "retained_in_git": "freeze-checks.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-live.json",
+      "bytes": 1886,
+      "sha256": "eb7d86bcf9360d2be628c5df648da0aafc9f6e54fc500c7925880200ac35c30a",
+      "retained_in_git": "freeze-live.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-lookup.json",
+      "bytes": 1878,
+      "sha256": "f3809e5bd55c4474b62ab51c0d240915488b7b40796a1fece78234391d40d0de",
+      "retained_in_git": "freeze-lookup.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-plan.py",
+      "bytes": 9054,
+      "sha256": "98200c6aea17fd469bb17c5a4eee3c4132f98da1e65e9a4377f33fd601106a58",
+      "retained_in_git": "freeze-plan.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-predecessor-test-thermal/command.log",
+      "bytes": 83,
+      "sha256": "3923ffcd1db0b962784e6763872f10c7410a07892c72c1db99012f4f23202275",
+      "retained_in_git": "freeze-predecessor-test-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-predecessor-test-thermal/plan.json",
+      "bytes": 995,
+      "sha256": "e196502cda7edbfbe1bd9236fb2e0f9782d114b689437810f02bc5f1fd01b0af",
+      "retained_in_git": "freeze-predecessor-test-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-predecessor-test-thermal/result.json",
+      "bytes": 489,
+      "sha256": "407b2c2d10c73ec19de776e5afce1f08294ea48c17ebf34428cb80c3d9d956ae",
+      "retained_in_git": "freeze-predecessor-test-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-predecessor-test-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "sha256": "642efab315df8ec8256326782787ffab7bf2fb54090f7c36cc5cd4894088fa56",
+      "retained_in_git": "freeze-predecessor-test-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-test-thermal/command.log",
+      "bytes": 83,
+      "sha256": "3923ffcd1db0b962784e6763872f10c7410a07892c72c1db99012f4f23202275",
+      "retained_in_git": "freeze-test-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-test-thermal/plan.json",
+      "bytes": 995,
+      "sha256": "e196502cda7edbfbe1bd9236fb2e0f9782d114b689437810f02bc5f1fd01b0af",
+      "retained_in_git": "freeze-test-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-test-thermal/result.json",
+      "bytes": 489,
+      "sha256": "623846b36aff1158c711b71447f834f80543f3a37598ff40a3d9920dcfe03c0d",
+      "retained_in_git": "freeze-test-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "freeze-test-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "sha256": "7633ddbe3c9a8baac5382ed52d057e3f65f6be3331266de4b92766dff8645a76",
+      "retained_in_git": "freeze-test-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "independent-exact-CPU-replay.json",
+      "bytes": 718,
+      "sha256": "9d888c72c9e36f66ae1d0bb89d3dd98f6d73d7a90ab5acd81dc3f70aba6fb4bb",
+      "retained_in_git": "independent-exact-CPU-replay.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "launch-window.py",
+      "bytes": 3524,
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "retained_in_git": "launch-window.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-case-review.json",
+      "bytes": 404234,
+      "sha256": "818f1a747b0f5d13de3f21878f16f71d762264985095c086f62200a751a42ec2",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-command.json",
+      "bytes": 2499,
+      "sha256": "e79d6879b237bb60ecd4c42665440f3445c4571ff4c82499fb8256786a52dceb",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-exit.json",
+      "bytes": 155,
+      "sha256": "1972fe2fd315644ff769a88d8a51fcbba4f7270cd7bf21cf2fb11e265edf1522",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-images/expected-candidate.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-images/expected-parent.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-images/loaded-candidate-storage.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "c07e8663d018cdcd22007130f94319fbc22df70f5fc8574d97cb6cfa4c5a73b8",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-images/loaded-parent-storage.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-profile/cachyos-x8664/176638_agent_info.csv",
+      "bytes": 1335,
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-profile/cachyos-x8664/176638_agent_info.csv",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-profile/cachyos-x8664/176638_kernel_trace.csv",
+      "bytes": 2687391,
+      "sha256": "304f987bdc5185997f1a0780bfd9688f68a3954d877dfc0c942bcb1f4a7d0116",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192.jsonl",
+      "bytes": 65935,
+      "sha256": "31e3d6084aac198544c52a60cac986c39465af2c590c8e149432e0d193ba7739",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192.log",
+      "bytes": 2749,
+      "sha256": "c7ff28e9119d8d0511d7033e7dcd8d59f3f329afca01ceb0300625f4065969a1",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/0-profile-control-8192.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-case-review.json",
+      "bytes": 404229,
+      "sha256": "f960cec180d61cdcd36c33447033a3f5995b99990d845dca2f946e2331ddbe30",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-command.json",
+      "bytes": 2506,
+      "sha256": "e340f34bff785f82c4e701dd3e0f862b5675956382013d355612c1a71c5e58d3",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-exit.json",
+      "bytes": 154,
+      "sha256": "e6187049b9b86afd768d4883d67b469b3ee279b8983aa3068e7861dba09481c9",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-images/expected-candidate.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-images/expected-parent.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-images/loaded-candidate-storage.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "3442b0bf4ea8c4446c3790339ad66f13a28df930ed31ca1265a4aa89e9c2b54e",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-images/loaded-parent-storage.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-profile/cachyos-x8664/176712_agent_info.csv",
+      "bytes": 1335,
+      "sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-profile/cachyos-x8664/176712_agent_info.csv",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-profile/cachyos-x8664/176712_kernel_trace.csv",
+      "bytes": 2686948,
+      "sha256": "b76100246cc30a366d64734670bea9c5d0741262d1a9236d1a943da442f7d503",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192.jsonl",
+      "bytes": 65937,
+      "sha256": "a2b207bc5a37d4199503020b1d80d35147cd43a01bc09227fb5f503d894bd43a",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192.log",
+      "bytes": 2761,
+      "sha256": "ff1f2606b3afbaf58e77e4a50ee8b54588e7afd133cad7bb068305b5863d660c",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/1-profile-candidate-8192.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-case-review.json",
+      "bytes": 13502,
+      "sha256": "8cc4d0d1692b39946641512f556ecf6616bb595d5142b01389ad4725bf7d9be0",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-case-review.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-command.json",
+      "bytes": 2222,
+      "sha256": "b5e05c4f5b773123b6d8503facce5d20d3366cb70133dea4025cd01eb99dff6a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-exit.json",
+      "bytes": 155,
+      "sha256": "bba0793e57af9b1213c65d5340b7c74d9f12dc3c4a0e5fddf2d38816ea6fab2d",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-images/expected-candidate.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-images/expected-parent.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "c07e8663d018cdcd22007130f94319fbc22df70f5fc8574d97cb6cfa4c5a73b8",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup.jsonl",
+      "bytes": 138924,
+      "sha256": "c11b123753e114c63524f909c752380e46119cc52268335e335ef4fa794c0ba2",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/2-control-warmup.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-case-review.json",
+      "bytes": 13510,
+      "sha256": "5198f0d53baa887e72c16616bcb2188e82f38679e9aaa07883a0ea4032379e38",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-case-review.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-command.json",
+      "bytes": 2227,
+      "sha256": "cfa7cfbcc6068ea50c388d24a909a9c755edcfd2fb3701492b31ba0f1b74172e",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-exit.json",
+      "bytes": 154,
+      "sha256": "36dc719bd3a488b628ba194efe4641c6c5964b3bd9a581ea02c2d23d03226d0f",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-images/expected-candidate.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-images/expected-parent.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "3442b0bf4ea8c4446c3790339ad66f13a28df930ed31ca1265a4aa89e9c2b54e",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup.jsonl",
+      "bytes": 138923,
+      "sha256": "22c94f84ee65d3142bc6c835a37a47611dddc3fb8fbe929dbad39343719e8718",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/3-candidate-warmup.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-case-review.json",
+      "bytes": 13498,
+      "sha256": "e05d182e9a0ef15ae9cc9d3953a391228d0ba9df6060a5481a23843ff69a3385",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-case-review.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-command.json",
+      "bytes": 2212,
+      "sha256": "86323e34124d64f32edf59568e11cfbaf23adf1b63a8b8943f997ee726a6d8dd",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-exit.json",
+      "bytes": 154,
+      "sha256": "3f0c5f86a3c655630b829b1c3708ae98aae83cd3aca469e7d2a753d72f258f9f",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-images/expected-candidate.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-images/expected-parent.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "c07e8663d018cdcd22007130f94319fbc22df70f5fc8574d97cb6cfa4c5a73b8",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-images/loaded-parent-storage.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a.jsonl",
+      "bytes": 138925,
+      "sha256": "49b22366dd1eb91fae3e02bb7106ac3e56027d343fa2b3fe3bf481f898b3e361",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/4-control-a.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-case-review.json",
+      "bytes": 13506,
+      "sha256": "ec25d590e99543e56247475dbd66e7e853ca7fcd731387e3525f12601f625014",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-case-review.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-command.json",
+      "bytes": 2217,
+      "sha256": "780aee14d743adb0cb5cc83d60153dba32a44b36f7acfb32f07179efa6144d1b",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-exit.json",
+      "bytes": 154,
+      "sha256": "a18abcfc31ec81c93dc7efaf9cbb5f03b6b7afd8bb0ec734247694c75102f510",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-images/expected-candidate.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-images/expected-parent.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "3442b0bf4ea8c4446c3790339ad66f13a28df930ed31ca1265a4aa89e9c2b54e",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-images/loaded-parent-storage.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a.jsonl",
+      "bytes": 138924,
+      "sha256": "662bc512a5307d8fd34dfd72e4646ea908bbf5898bfdfeda1451651305b82f6f",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/5-candidate-a.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-case-review.json",
+      "bytes": 13507,
+      "sha256": "628235b0a60e6d360c6da318fe12e76aeb50b641301912346c4bf6a77343cfbf",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-case-review.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-command.json",
+      "bytes": 2217,
+      "sha256": "aef46caa583d565623ded2107bdc9105d35b0d984e442f47290048ad9c47aac2",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-exit.json",
+      "bytes": 154,
+      "sha256": "9d1499375bb05c76be1a8fd69880ce551fdce5b37060e3020e2bf3c5f1ba086c",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-images/expected-candidate.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-images/expected-parent.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "3442b0bf4ea8c4446c3790339ad66f13a28df930ed31ca1265a4aa89e9c2b54e",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-images/loaded-parent-storage.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b.jsonl",
+      "bytes": 138927,
+      "sha256": "3ed1ec2b1fc0ad1d36ae819e944c25d4e408048125f51e5bc6f357ac20c0f13c",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/6-candidate-b.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-case-review.json",
+      "bytes": 13500,
+      "sha256": "f9016d6042417ac602f66b87f52fa9ab70692490e613fb93fa7673e0314d5cc8",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-case-review.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-command.json",
+      "bytes": 2212,
+      "sha256": "74460f7cde1c265c0581077fc960d5cbf382f9bfbb57a9ad7f3fc456140d57bb",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-command.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-exit.json",
+      "bytes": 152,
+      "sha256": "cf62141d490a601b54e230102957e4c8767b71d774a83065437c16c2fbd3d807",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-exit.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-images/expected-candidate.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-images/expected-parent.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-images/loaded-codeobjects.json",
+      "bytes": 222,
+      "sha256": "c07e8663d018cdcd22007130f94319fbc22df70f5fc8574d97cb6cfa4c5a73b8",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-images/loaded-codeobjects.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-images/loaded-parent-storage.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b.jsonl",
+      "bytes": 138927,
+      "sha256": "91daf6c2f48375aba54ea2c2def7b1192a2cef613a3a347c956315ebc8fa5838",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b.log",
+      "bytes": 127,
+      "sha256": "b030732658f0009521ad5c0b1e90e77692049c957723fd6e8e9951e79c9267a7",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/7-control-b.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/admission.json",
+      "bytes": 316,
+      "sha256": "2b44862cc4c4048c562d54504b095bde11a1070429253411bea5cda487b18f2e",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/admission.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/binding.json",
+      "bytes": 2154,
+      "sha256": "a51152158b794d5b26daee1a036fe8f2bc231cc36d9ed66796d5158436a00a7d",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/binding.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-0-profile-control-8192.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-0-profile-control-8192.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-0-profile-control-8192.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-0-profile-control-8192.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-0-profile-control-8192.observations.json",
+      "bytes": 23983,
+      "sha256": "b022f18e8c6f05a0f0bd18f3d16f5c401bbea940d7ac493d18397807dde7358f",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-0-profile-control-8192.usage.json",
+      "bytes": 225,
+      "sha256": "93bad1958da5b06260f52bde95f050ff2a02db97d97f94f7785a4964f87ff888",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-0-profile-control-8192.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-1-profile-candidate-8192.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-1-profile-candidate-8192.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-1-profile-candidate-8192.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-1-profile-candidate-8192.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-1-profile-candidate-8192.observations.json",
+      "bytes": 25414,
+      "sha256": "1bb55deab3cea6695b3ad6962698cf88f3e9668885cbb2b790bb4a84220a6c68",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-1-profile-candidate-8192.usage.json",
+      "bytes": 244,
+      "sha256": "280770f7d688130a0887d03c190700614a3ed398079fe5c22587159f6f34a2f8",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-1-profile-candidate-8192.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-2-control-warmup.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-2-control-warmup.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-2-control-warmup.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-2-control-warmup.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-2-control-warmup.observations.json",
+      "bytes": 54500,
+      "sha256": "bedcac13eae01266d1de156aef6a8393cac7e92f00f648cd4484a1006ce48a59",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-2-control-warmup.usage.json",
+      "bytes": 244,
+      "sha256": "410560772bd9e9725fb00235c178dbd4e2ba99115702e038a647a23d711f2b8b",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-2-control-warmup.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-3-candidate-warmup.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-3-candidate-warmup.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-3-candidate-warmup.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-3-candidate-warmup.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-3-candidate-warmup.observations.json",
+      "bytes": 50990,
+      "sha256": "59a816fcd53d7bcf3faaa17ad0be16b5e4967e50d7f3634f08e77a86b2e2aee1",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-3-candidate-warmup.usage.json",
+      "bytes": 242,
+      "sha256": "4048d9c61855603d02b327f7c97af8ab6c19a62e8641e91dde25ee716d4ede4a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-3-candidate-warmup.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-4-control-a.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-4-control-a.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-4-control-a.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-4-control-a.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-4-control-a.observations.json",
+      "bytes": 50997,
+      "sha256": "45bc20eb955083e3786ec24738dd7d672a239e2d111a13022c10d3a71214e684",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-4-control-a.usage.json",
+      "bytes": 234,
+      "sha256": "e1fe6a8b3033f36fe780f1057ddc447cea1cb11a2ae47156a9f580a3ffb162f9",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-4-control-a.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-5-candidate-a.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-5-candidate-a.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-5-candidate-a.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-5-candidate-a.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-5-candidate-a.observations.json",
+      "bytes": 50285,
+      "sha256": "f8e36546539c37fd7fef9af2fab60a68024b719f800f6f949ef46aea1b0bb9de",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-5-candidate-a.usage.json",
+      "bytes": 243,
+      "sha256": "cf2a4864451ff50e78f25b7fef69862274799bb0de6b3b94346de05dde0f96a3",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-5-candidate-a.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-6-candidate-b.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-6-candidate-b.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-6-candidate-b.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-6-candidate-b.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-6-candidate-b.observations.json",
+      "bytes": 50997,
+      "sha256": "41550bc05456c963acfb1027ea18aa04da81f1218ea538924f5fcd44cd09e7a2",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-6-candidate-b.usage.json",
+      "bytes": 234,
+      "sha256": "7664bc78a55f64939ba4e42ee3ac594c8fa3da0134f106411e72d153451552a4",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-6-candidate-b.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-7-control-b.log",
+      "bytes": 392,
+      "sha256": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-7-control-b.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-7-control-b.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-7-control-b.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-7-control-b.observations.json",
+      "bytes": 50991,
+      "sha256": "3830f162e895ad6b960f9d174280855bc5ebe7311367392e1affe614eeb9aa97",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/case-7-control-b.usage.json",
+      "bytes": 243,
+      "sha256": "ab06ef2050852844270a72241e8e6573621649745476115b6f36c5c5d599efc5",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/case-7-control-b.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/core-case.py",
+      "bytes": 4121,
+      "sha256": "89e85d8e91e478fc11ec50f1480d4942a2956c5812ca3441e90378326657e39c",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/core-case.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/created-storage.json",
+      "bytes": 434,
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/created-storage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/expected-candidate.hsaco",
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/expected-parent.hsaco",
+      "bytes": 1953848,
+      "sha256": "72e1a01772744dc291891890be19ea99f578b33bdd9bd8d349d2cd8aea925512",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/independent-review.json",
+      "bytes": 996484,
+      "sha256": "cdda4c3fb29026a43a26b861d199b4f4910c629728c6d689b6d1e3aad0c4f87c",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/independent-review.log",
+      "bytes": 1697,
+      "sha256": "cabe063f1a70e15b30c429070c0ce748e06d54f66f339343ba487bec8bc0a608",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/independent-review.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/independent-review.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/independent-review.log.stderr",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/independent-review.observations.json",
+      "bytes": 568,
+      "sha256": "9884ac73caebaf8ef4b4f3df4cf719db0f473b8966f4844bd88c34534e2af73b",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/independent-review.usage.json",
+      "bytes": 245,
+      "sha256": "29a11a6313330b8d5323db08050aefc4a8311a43d9f1b6e2bfd4e0f9c46a9b17",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/independent-review.usage.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/keeper-progress.jsonl",
+      "bytes": 873,
+      "sha256": "8af3ef4892fbcd3d34c0700b991750ce1705220bd0240ae1ed49d6eb277afb10",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/keeper-progress.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/plan.json",
+      "bytes": 42692,
+      "sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/profile-review.py",
+      "bytes": 7015,
+      "sha256": "73504159f9546540c47f88aa80dabb30d317d2a0623f2ac56a41413e83021ede",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/profile-review.py.raw.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/qwen-candidate-preflight.log",
+      "bytes": 1884,
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/qwen-candidate-preflight.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/qwen-control-preflight.log",
+      "bytes": 1884,
+      "sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/qwen-control-preflight.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/reference-frontiers.json",
+      "bytes": 12445,
+      "sha256": "6326b6cd3e18e06388a7db8b3e6df4b3125f297cc3d719dd70339833dce3b125",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/reference-frontiers.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/release.json",
+      "bytes": 322,
+      "sha256": "48f1188a390e0c4f9a79ead8ce5ea9fb3a44ab66207e5c2c6f1a010d4da0aff6",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/release.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/review.py",
+      "bytes": 12550,
+      "sha256": "f3c679c63912feed8129070c6e856ce216628b855305635b533849d075ed1029",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/storage-inspect.py",
+      "bytes": 2201,
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/storage-inspect.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/strong-closure.json",
+      "bytes": 18820,
+      "sha256": "0cc0ac591b0d973452c4e225f5b036b176ea00a731bd20256143e76f4c5be777",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/strong-closure.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/tokens.json",
+      "bytes": 1294594,
+      "sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/walk-review.py",
+      "bytes": 11504,
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/walk-review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628/window_progress.py",
+      "bytes": 2810,
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628/window_progress.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628-launch.json",
+      "bytes": 568,
+      "sha256": "8f0aed4b604ddbacf5df059eeea044ca035a298f4242b5bd357e0a6b5ee97079",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628-launch.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628-stderr.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "lie-ssm-lds-layout-normal8k-20261030-r628-stdout.jsonl",
+      "bytes": 873,
+      "sha256": "8af3ef4892fbcd3d34c0700b991750ce1705220bd0240ae1ed49d6eb277afb10",
+      "retained_in_git": "lie-ssm-lds-layout-normal8k-20261030-r628-stdout.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-checks.json",
+      "bytes": 9581,
+      "sha256": "c006c08e6116510c5aa075111df246f696193d220321cfb479475647002049d2",
+      "retained_in_git": "method-checks.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-draft.json",
+      "bytes": 38879,
+      "sha256": "212614ec2c5ff3be665c9e1e2c8e94f0cc2a047c5e4ded8809a87363fa161651",
+      "retained_in_git": "method-draft.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-receipt.json",
+      "bytes": 3110,
+      "sha256": "9ec4bcec4e8e873454598184f33b811fbf88eb34fab94bfafd7ef5b228254c7d",
+      "retained_in_git": "method-receipt.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-thermal/command.log",
+      "bytes": 137,
+      "sha256": "f2c010ea3316a57cfbd2bd8fa8df6fbb8d8440f4d8707578f39db97e369446ed",
+      "retained_in_git": "method-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-thermal/plan.json",
+      "bytes": 1001,
+      "sha256": "b9ebac3fcb73a1fe0209c463ce33c6616a5f0b371973a736c034100450ffef1d",
+      "retained_in_git": "method-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-thermal/result.json",
+      "bytes": 488,
+      "sha256": "255392c7fd1305fb88294308912eff59e119d7177f1b9e6957d7dda2675f2d72",
+      "retained_in_git": "method-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "method-thermal/temperatures.jsonl",
+      "bytes": 2433,
+      "sha256": "9cbf4b602be67287c8ea10f6968d1fa6ad0e4796677cacc2dec63ca942de4065",
+      "retained_in_git": "method-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T191318910392Z.json",
+      "bytes": 2038,
+      "sha256": "fdd59536c9e58f6ec766c65595c7a9dce7e807f1575c78773de59980dfcb97cf",
+      "retained_in_git": "observation-20261030T191318910392Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T191507763752Z.json",
+      "bytes": 1288,
+      "sha256": "56ba80803a339fb2017c7571cf978d52c58f7a6bd47ce368790d4d5ab1b5b9bb",
+      "retained_in_git": "observation-20261030T191507763752Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observation-20261030T191736171593Z.json",
+      "bytes": 2109,
+      "sha256": "fc93e5636f310e1a56c08225894e23bbe9aa05c137ba76d5d6c4c43954b7a3d2",
+      "retained_in_git": "observation-20261030T191736171593Z.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "observe.py",
+      "bytes": 2276,
+      "sha256": "a802b773426566c0d7f04b7ab499d67623ff35fd94a8f1d1ffe308dbe05fe127",
+      "retained_in_git": "observe.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "pre-freeze-receipt-binding-correction.json",
+      "bytes": 12516,
+      "sha256": "13b8532bb7434f5d3ddc0dd8599935310e24f977ba17ab5413b08da027f896ea",
+      "retained_in_git": "pre-freeze-receipt-binding-correction.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "prepare-method.py",
+      "bytes": 8364,
+      "sha256": "1625fc9c72a67dde0a09e283ae488f8cc2d7e370df9069796a789cb2030f78db",
+      "retained_in_git": "prepare-method.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "profile-attribution.json",
+      "bytes": 12371,
+      "sha256": "6ac3510b3a85e0d14b89a46a5e0a6b0742422fce1bc00cdafbe41d178ddff57f",
+      "retained_in_git": "profile-attribution.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "profile-review.py",
+      "bytes": 7015,
+      "sha256": "73504159f9546540c47f88aa80dabb30d317d2a0623f2ac56a41413e83021ede",
+      "retained_in_git": "profile-review.py.raw.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "publish-result.py",
+      "bytes": 16383,
+      "sha256": "d05ba315c0f2475a341133339582c0b1b3ed4a517eade974817a252438ecbb7f",
+      "retained_in_git": "publish-result.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "record-method.py",
+      "bytes": 5043,
+      "sha256": "46b7e371038d1f1fb63539789c3dea740d50a5c0753f9d81bc5c7e42a1923395",
+      "retained_in_git": "record-method.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "reference-frontiers.json",
+      "bytes": 12445,
+      "sha256": "6326b6cd3e18e06388a7db8b3e6df4b3125f297cc3d719dd70339833dce3b125",
+      "retained_in_git": "reference-frontiers.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay-thermal/command.log",
+      "bytes": 692,
+      "sha256": "4f3609f3376b258bd58e1176f8b9294cd2ed97f3753a47c2cd0405c3200eb29a",
+      "retained_in_git": "replay-thermal/command.log",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay-thermal/plan.json",
+      "bytes": 990,
+      "sha256": "5f6c6bfd86d81c42d80eb7d661b593fabeaff2bc2eeeae1ef536a13e88124d1f",
+      "retained_in_git": "replay-thermal/plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay-thermal/result.json",
+      "bytes": 484,
+      "sha256": "84bcf70892f0dd589d4420397e481980012b529a881ef4492a11a96e6cf81402",
+      "retained_in_git": "replay-thermal/result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay-thermal/temperatures.jsonl",
+      "bytes": 1828,
+      "sha256": "dc0ff7f4f75e730956102a2ba96ed13c7fa4095c3a4118dc48eff2a5a57333d8",
+      "retained_in_git": "replay-thermal/temperatures.jsonl",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "replay.py",
+      "bytes": 3778,
+      "sha256": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+      "retained_in_git": "replay.py.raw.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "result.json",
+      "bytes": 11453,
+      "sha256": "ef68c0798f9eb9553d6971548c50ae65ce19c3cccd17fcbde65be098a497e475",
+      "retained_in_git": "result.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "retain-result.py",
+      "bytes": 3615,
+      "sha256": "49f4e743c7948bb8a322025021c0a390ea29e3625f18cbef5b9e481a986a8d71",
+      "retained_in_git": "retain-result.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "review.py",
+      "bytes": 12550,
+      "sha256": "f3c679c63912feed8129070c6e856ce216628b855305635b533849d075ed1029",
+      "retained_in_git": "review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "samples.csv",
+      "bytes": 3214,
+      "sha256": "05301dafe4198b55e0c0e61e1e9714e63e65045eacac3d9141fc913f70cb3520",
+      "retained_in_git": "samples.csv",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "storage-inspect.py",
+      "bytes": 2201,
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "retained_in_git": "storage-inspect.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "test-freeze.py",
+      "bytes": 4109,
+      "sha256": "0456d5d306947b630e1077cab9c416e900e6378194bf216a781d2a34626ded1d",
+      "retained_in_git": "test-freeze.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "test-method.py",
+      "bytes": 14447,
+      "sha256": "708177c7eeaea6df8f7018bb58d200d10bfc49ae3b3ce8e90a412c933bd42187",
+      "retained_in_git": "test-method.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "verification.json",
+      "bytes": 783,
+      "sha256": "f63bfca3bdc777db6e49b2d45c205d18716e92809f6d223c00c2ada72afabca1",
+      "retained_in_git": "verification.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "verify-publication.py",
+      "bytes": 6744,
+      "sha256": "61549a1144fd9fb0444d92b13062c683db24dda56d620733442bc161a080d7a7",
+      "retained_in_git": "verify-publication.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "walk-review.py",
+      "bytes": 11504,
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "retained_in_git": "walk-review.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "window-plan.json",
+      "bytes": 42692,
+      "sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
+      "retained_in_git": "window-plan.json",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "window-plan.sha256",
+      "bytes": 65,
+      "sha256": "2f074d81c853b01e53cb9c4dccd1c4461603eada8ef149ac2798b17a8dd1434d",
+      "retained_in_git": null,
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "window-runner.py",
+      "bytes": 51932,
+      "sha256": "c84dc586b28c6aa76d92fef7c7559b08e288012e3990de7adea30ea88edeb466",
+      "retained_in_git": "window-runner.py",
+      "raw_bytes_unchanged": true
+    },
+    {
+      "original": "window_progress.py",
+      "bytes": 2810,
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "retained_in_git": "window_progress.py",
+      "raw_bytes_unchanged": true
+    }
+  ],
+  "raw_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r628-ssm-lds-layout-normal8k/collected.tar.zst",
+    "sha256": "37aa8546d4e9c8f4e8a8aed9f813551609ca6abd8ba3cb243190bee5cf82b9c7",
+    "bytes": 1579101,
+    "exact_archive_retained_locally": true,
+    "archive_in_git": false,
+    "note": "All collected large traces/output streams/full review/images remain in this exact archive and extracted local/remote evidence. Compact metadata,148 source hashes,all4 cells and all24 samples are source-controlled; no lossy rewriting or duplicate large payload is staged."
+  },
+  "raw_bytes_unchanged": true,
+  "large_raw_files_not_staged": true
+}

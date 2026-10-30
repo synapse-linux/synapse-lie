@@ -1,0 +1,94 @@
+{
+  "schema": "lie.qwen.ssm-lds-layout-normal8k-method.v1",
+  "passed": true,
+  "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
+  "plan_sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
+  "method_preparation_GPU_used": false,
+  "actual_GPU_admission_observed": true,
+  "actual_admission": {
+    "at": "2026-10-30T19:13:17.887324+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "63868742e1dcac8d9a9a713563582cd013040d48f49632929db74267978a428d",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 176625,
+    "supervisor_start_ticks": 78873124
+  },
+  "normal_runtime_acceptance_pending": true,
+  "normal_selected_artifact_changed": false,
+  "reference_control": "R584 saved selected normal client",
+  "candidate": "R627 canonical normal client",
+  "private_SSM_overrides_OFF_in_both": true,
+  "distinct_executables": true,
+  "qualification": "Original model,shared C17 core;all physical prefixes/full128-IDoutputs,actual whole loaded modules and actual selected-kernel geometry/counts required.",
+  "numerical_function_and_other_native_functions_unchanged": true,
+  "complete_model_overhead_charged": true,
+  "canonical": {
+    "C": 1,
+    "mode": "AR",
+    "MTP": false,
+    "PP": 2048,
+    "chunk": 2048,
+    "TG": 128,
+    "contexts": [
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "capacity": 262273,
+    "RAM_cache_bytes": 0,
+    "live_cache": false,
+    "SSD_cache_bytes": 0
+  },
+  "diagnostic_profiles": {
+    "cases": 2,
+    "context": 8192,
+    "TG": 1,
+    "performance_assessed": false,
+    "expected_selected_projections_per_profile": 144,
+    "expected_boundaries_per_profile": 144
+  },
+  "process_warmup_walks": 2,
+  "measured_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "negative_method_controls": 208,
+  "invalid_fresh_states_rejected": 21,
+  "unchanged_keeper_functions": 24,
+  "declared_review_bound_seconds": 300,
+  "whole_seconds": 2400,
+  "case_seconds": {
+    "candidate-a": 300,
+    "candidate-b": 300,
+    "candidate-warmup": 300,
+    "control-a": 300,
+    "control-b": 300,
+    "control-warmup": 300,
+    "profile-candidate-8192": 180,
+    "profile-control-8192": 180
+  },
+  "CPU_limit_C": 100.0,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "full256K_comparison_reused_from": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL256K-R623.md",
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-hc-down-buffer-20261030-r626",
+    "plan_sha256": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
+    "release_sha256": "8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b",
+    "strong_sha256": "abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb",
+    "workload_passed": true
+  },
+  "local_freezer_schema_adjustment_before_SSH_retained": true,
+  "future_grant": false,
+  "goal_complete": false
+}

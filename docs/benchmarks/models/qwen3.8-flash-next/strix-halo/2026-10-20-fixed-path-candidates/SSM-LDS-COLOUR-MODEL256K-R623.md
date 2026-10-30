@@ -5,7 +5,8 @@ The positive prefill candidate is accepted for normal shared-core delivery; inte
 
 Subsequent [R627 canonical normal source/build integration](SSM-LDS-LAYOUT-NORMAL-PREPARATION-R627.md)
 passes80CPU/sanitizer tests and preserves the complete qualified numerical
-function. Actual normal GPU launch/model acceptance and promotion remain open.
+function. [R628 actual normal-model delivery](SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md)
+now closes automatic runtime acceptance and selects normal R627.
 The result below retains the original R623 comparison and decision.
 
 All8 commands, frozen review, exact saved CPU replay and two external scans pass;148 hashes verify. Both diagnostic profiles reach4608 target calls, candidate only in its arm. All physical input prefixes, every128-token output and every256K frontier verify. This is not a Terminal Bench quality gate.
