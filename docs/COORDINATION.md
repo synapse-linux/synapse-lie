@@ -1,3 +1,10 @@
+## 2026-10-30 — R597 qualifier preparation, no new admission
+
+Local GPU-masked compile/link,CPU/sanitizer/protocol/image work only. No .157
+stage/job/GPU/model/FD/lease/waiter/reservation. Last actual release remains R593;
+R584selected,MTPpaused. A new bounded frozen/live scope is still required for
+actual raw/numerical/full-operator work;no future grant is inferred.
+
 ## 2026-10-30 — R596 local private numerical preparation
 
 GPU-masked local builds,CPU/sanitizer and complete native ISA checks only.

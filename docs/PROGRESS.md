@@ -1,3 +1,15 @@
+## 2026-10-30 — R597 immutable Q8 output qualifiers ready
+
+Two GPU-masked clients link the exact R596object;full27-function numerical image
+and separate raw transport image bind to the actual executables. Original plain
+output full-array/FP64helpers remain literal. Three focused CPU/sanitizer tests:
+41reader rejection controls and189bad graph contracts per mode. Full CPU-only
+synthetic protocol reads84pairs/1344FP64values;not GPUqualification. Initial
+CTest8(interpreter without NumPy)and two reader1failures retained;existing system
+NumPy is pinned,only failed test repeated,numerical object unchanged. CPU88.5C.
+Actual raw/numerical/graph/image/timing GPUwindow is next;no speed/default claim.
+R584selected,MTPpaused. [Receipt](development/validation/qwen-output-q8-address-qualifier-2026-10-30.json).
+
 ## 2026-10-30 — R596 private recurrent-output Q8 address controls
 
 Two private full-native-ABI entries share the original numerical body. All25

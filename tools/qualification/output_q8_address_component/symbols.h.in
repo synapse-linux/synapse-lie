@@ -1,0 +1,4 @@
+/* SPDX-License-Identifier: MIT */
+/* Exact full-native-ABI symbols from the immutable R596 numerical object. */
+#define LIE_OUTPUT_NATIVE_SYMBOL "@LIE_OUTPUT_NATIVE_SYMBOL@"
+#define LIE_OUTPUT_BUFFER_SYMBOL "@LIE_OUTPUT_BUFFER_SYMBOL@"

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_GPU_qualified": false,
+  "model_inference": false,
+  "CPU_synthetic_protocol_only": true,
+  "full_array_pairs": 84,
+  "FP64": {
+    "records": 42,
+    "FP64_samples": 1344,
+    "max_abs": 0.0,
+    "graph_sources_changed": true,
+    "all_witnesses_bound_to_full_outputs": true
+  }
+}

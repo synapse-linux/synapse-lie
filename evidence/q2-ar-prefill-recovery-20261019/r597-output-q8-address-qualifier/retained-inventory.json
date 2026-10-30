@@ -1,0 +1,18 @@
+{
+  "clients": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r597-output-q8-address-qualifier/qualified-clients.tar.zst",
+    "sha256": "fb03307501573e73835aefaa93aa460da0bfc786c482d8335d9aed1d4e13d9d2",
+    "bytes": 546119,
+    "all_client_stream_hashes_verified": true
+  },
+  "CPU_protocol_arrays": {
+    "path": "CPU-arrays.gz",
+    "sha256": "fe2eefe95094c249e3941288dbcaca400e08f521179a28725ccd6642de008759",
+    "scope": "synthetic CPU protocol only, not GPU evidence"
+  },
+  "CPU_protocol_witnesses": {
+    "path": "CPU-witnesses.gz",
+    "sha256": "368f8089f5f92db77cff725589a65dc15f1fa8381a3c9932dff1cdd21a252287",
+    "scope": "synthetic CPU protocol only, not GPU evidence"
+  }
+}

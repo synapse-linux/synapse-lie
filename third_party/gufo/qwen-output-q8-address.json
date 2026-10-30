@@ -26,5 +26,57 @@
   },
   "receipt": "docs/development/validation/qwen-output-q8-address-preparation-2026-10-30.json",
   "receipt_sha256": "e245cceb1c198e2f2dd1c7ab67d00a1a1d1b72f2f27c2a8ca4d90fd764376d3e",
-  "future_grant": false
+  "future_grant": false,
+  "qualifier_preparation": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-qualifier-2026-10-30.json",
+    "sha256": "295288f8cd34693f2b20583ef0afa2b9a17bdfe7652b53d0e9bd32fb7d1745dc",
+    "numerical_object_recompiled": false,
+    "fixtures": {
+      "raw": {
+        "path": "build/q2-output-q8-address-qualifier-r597/lie-output-q8-transport",
+        "sha256": "3ce82a5ccfdf30d72779ce64d7c152ce2318d04baa96713ab842bc3151a10bce",
+        "build_info": {
+          "synthetic": true,
+          "model_inference": false,
+          "target": "gfx1151",
+          "operator": "output-q8-byte-transport",
+          "source_bytes": 16711680,
+          "alignment_phases": 8,
+          "arms": 2,
+          "performance_assessed": false
+        }
+      },
+      "numerical": {
+        "path": "build/q2-output-q8-address-qualifier-r597/lie-output-q8-qualify",
+        "sha256": "718ae7e8c587824b85b0465cb53011ef82f0a73d99fddd06ac57ea6d4726ce18",
+        "build_info": {
+          "synthetic": true,
+          "model_inference": false,
+          "target": "gfx1151",
+          "operator": "plain-output-q8-buffer32",
+          "m": 2560,
+          "k": 6144,
+          "performance_assessed": false
+        }
+      }
+    },
+    "source_sha256": {
+      "tools/qualification/output-q8-address-gpu.cpp": "81c4a4d964dd53c7fa0fd80fb8e256de11b34307e83e647120e7fe2ebd4f6980",
+      "tools/qualification/plain-output-gpu.cpp": "2c8e989fef1f3d14f1c22f3996bbf9ef38090f3857d0b3303c61879c1c656760",
+      "tools/qualification/output-q8-address-graph.h": "9f38c9accd2a58c18b0113d51a3556f5a841a68206db2974485a9e4b1461c32f",
+      "tools/qualification/test-output-q8-address-graph.c": "cbe0fabf88fc50389d63c8ff6dfe56ebefffc3a40f27faa1ca7b75cb1c70a6e9",
+      "tools/qualification/output-q8-raw-probe.hip": "67a97d0c3fdfd7ade615fe21e784700edc2aa71b7a862bcf61797b06d6063770",
+      "tools/qualification/output-q8-byte-transport.cpp": "034ff486b1341ba4c88c90179bf83153f464763920fcd3686e601e0086513f36",
+      "tools/qualification/review-output-q8-address.py": "a0770c0c19ecb73ad04870b935c04f9cacc85412a181f6640be277cf2348f080",
+      "tools/qualification/test-output-q8-address-review.py": "d8b138ed7d5ab46bbe69f047045230ef738be9a3f92b0546cdc7ce81141ca083",
+      "tools/qualification/review-ssm-register-b.py": "2fa9fb07c207bba5d7c008a03d241ff41fad3aa1251dedb7a37f1893512c27c5",
+      "tools/qualification/review-ssm-wave16.py": "ea9cf2f9d6aafac95eaea8d918d4c2446600134b4c98d97d642fdad4eb4d059f",
+      "tools/qualification/review-ssm-q8-byte-transport.py": "7250b6d35a226a30c006727cb8e0e8409bcf6aaa42017522fcabf1f3acafcd82",
+      "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+      "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+      "tools/qualification/output_q8_address_component/CMakeLists.txt": "bbeaa2a91b4cdde9b0f75005e6c645a09c2a0b2df319648d3ab93aa0f293996f",
+      "tools/qualification/output_q8_address_component/symbols.h.in": "1bb444cff3ad9c04ec64301f64b3a6f96e45bad60358f458034df9e89ee8e65b"
+    },
+    "GPU_qualified": false
+  }
 }

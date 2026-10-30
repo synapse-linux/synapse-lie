@@ -6472,3 +6472,14 @@ remain. Actual GPUarrays,FP64,alignment,graph/image and full-operator timing
 are the next gate,not a default/model promotion. Broader P01/P05remain open;
 R584selected,MTPpaused,no E/Fclosure.
 [Receipt](validation/qwen-output-q8-address-preparation-2026-10-30.json).
+
+### P01 Q8 output qualifier preparation — R597
+
+- [x] Link immutable R596numerical object;complete27-function image exact.
+- [x] Prepare integer transport/all scale encodings and full operator/FP64/
+  graph/timing reader;41rejecting controls,189bad ABIcontracts per normal/sanitized
+  run and complete84pair CPU-synthetic protocol pass. Not GPUevidence.
+- [ ] Execute actual raw/numerical/FP64/changed-graph/loaded-image and complete
+  operator comparison before any model/default admission. Keep all warmups,
+  both orders and negative samples. R584selected,MTPpaused;broader P01/P05open.
+[Receipt](validation/qwen-output-q8-address-qualifier-2026-10-30.json).

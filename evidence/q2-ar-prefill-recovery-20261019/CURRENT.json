@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R596private Q8recurrent-output address source/host/ISA preparation complete;GPU numerical gate pending",
+  "latest_completed_block": "R597private full Q8output qualifier linked and CPU/ASan/oracle/whole-image gates complete;GPU pending",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-iq2-global32-composition8k-20261030-r593",
@@ -18,7 +18,7 @@
     "external_result_file": "external-check.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare full numerical/alignment/FP64/graph/loaded-image and complete-operator qualification for original-Q8 output buffer32",
+  "next": "Freeze and run one bounded original-Q8 output numerical/transport/full-operator GPU comparison",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare full numerical/alignment/FP64/graph/loaded-image and complete-operator qualification for original-Q8 output buffer32",
+  "next_action": "Freeze and run one bounded original-Q8 output numerical/transport/full-operator GPU comparison",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Prepare full numerical/alignment/FP64/graph/loaded-image and complete-operator qualification for original-Q8 output buffer32",
+  "current_work": "Freeze and run one bounded original-Q8 output numerical/transport/full-operator GPU comparison",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6355,8 +6355,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R595saved costs/priced bytes followed by distinct R596implemented private address variant and full native binding checks",
-  "last_completed_block": "R596matched native exact;25old GPUfunctions/12host entries unchanged;4CPU/sanitizer tests pass",
+  "current_goal_turn_classification": "progress: R597actual immutable-object qualifier clients,reader refusal gates and full saved-array CPU protocol qualified",
+  "last_completed_block": "R597private full Q8output qualifier linked and CPU/ASan/oracle/whole-image gates complete;GPU pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8158,7 +8158,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Prepare full numerical/alignment/FP64/graph/loaded-image and complete-operator qualification for original-Q8 output buffer32",
+  "next_available_safe_action": "Freeze and run one bounded original-Q8 output numerical/transport/full-operator GPU comparison",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -18222,6 +18222,14 @@
     "GPU_used": false,
     "source_host_ISA_preparation_closed": true,
     "GPU_numerical_gate_pending": true,
+    "normal_selected_changed": false
+  },
+  "r597": {
+    "receipt": "docs/development/validation/qwen-output-q8-address-qualifier-2026-10-30.json",
+    "sha256": "295288f8cd34693f2b20583ef0afa2b9a17bdfe7652b53d0e9bd32fb7d1745dc",
+    "GPU_used": false,
+    "qualifier_preparation_complete": true,
+    "actual_numerical_GPU_gate_pending": true,
     "normal_selected_changed": false
   }
 }

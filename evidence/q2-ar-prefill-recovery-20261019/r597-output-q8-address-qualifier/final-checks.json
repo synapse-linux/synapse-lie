@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_numerical_object_recompiled": false,
+  "complete_linked_images_verified": true,
+  "CPU_and_sanitizer_tests": 3,
+  "rejecting_review_controls": 41,
+  "rejected_graph_contracts_per_mode": 189,
+  "CPU_synthetic_array_protocol_pairs": 84,
+  "CPU_synthetic_FP64_samples": 1344,
+  "actual_GPU_gate_pending": true,
+  "normal_R584_unchanged": true,
+  "broader_goal_complete": false
+}

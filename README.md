@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [Q8 output qualifiers R597](docs/development/validation/qwen-output-q8-address-qualifier-2026-10-30.json)
+now link the exact prepared numerical object and pass host/sanitizer, saved-array
+protocol and complete embedded-image checks. Actual GPU numerics and timing are
+next;CPU fixtures make no speed claim. R584stays selected,MTPpaused.
+
 The [private Q8 output preparation R596](docs/development/validation/qwen-output-q8-address-preparation-2026-10-30.json)
 implements matched original-weight address controls with unchanged numerical
 work. Native binding,25existing GPUfunctions and four host/sanitizer checks pass.
