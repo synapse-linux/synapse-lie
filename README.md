@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [full-context Q8 comparison R601](docs/development/validation/qwen-output-q8-address-model256k-method-2026-10-30.json)
+is admitted with the same qualified binary/path OFF/ON, PP2048/TG128, every2K
+frontier through256K.206 CPU method refusals and21 fresh-state controls pass;
+actual comparison results remain pending. R584 selected, MTP paused.
+
 The [Q8 output actual-model comparison R600](docs/development/validation/qwen-output-q8-address-model8k-2026-10-30.json)
 passes actual kernel/full-output/image gates,148 hashes and exact saved-review
 CPU replay. Same-binary PP improves0.191332% across2K–8K, with all four context

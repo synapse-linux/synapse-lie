@@ -6528,3 +6528,17 @@ R584selected,MTPpaused,no E/Fclosure.
   curve and ordinary-AR/normal delivery guard. No post-hoc context cutoff or
   unchanged component/short-curve retry. R584selected,MTPpaused,E/Funchanged.
 [Receipt](validation/qwen-output-q8-address-model8k-2026-10-30.json).
+
+### P01 Q8 output full-context method — R601
+
+- [x] Reuse exact R599binary/R600same-path protocol;no numerical compilation.
+  Freeze all128frontiers through256K,PP2048/chunk2048/TG128,C1AR,noMTP;
+  two full diagnostic traces,two warmups,four full ABBA walks,CPU100C/whole12000s.
+- [x]206CPU method refusals/full eight-case synthetic oracle and21fresh-state
+  controls pass;all24owner helpers/main unchanged. R600closure/148hash/replay
+  and fresh registry/KFD/model/storage/resources verified;actual admission passed.
+- [ ] Complete the live comparison,all770model frontiers/4608target calls per
+  profile,collection/hash/exact CPUreplay,strong/release/external scans and full
+  signed PP/AR/context decision. Results pending;no promotion or E/Fclosure.
+  R584selected,MTPpaused,no second GPU scope or futuregrant.
+[Method](validation/qwen-output-q8-address-model256k-method-2026-10-30.json).

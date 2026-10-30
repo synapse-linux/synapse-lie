@@ -1,0 +1,236 @@
+{
+  "files": [
+    {
+      "original": "binding.json",
+      "sha256": "ca86ae5d717adef069988ae212ae8a6c42a2b312dd3f3550ef1acce1ddc94e0b",
+      "retained": "binding.json",
+      "retained_sha256": "ca86ae5d717adef069988ae212ae8a6c42a2b312dd3f3550ef1acce1ddc94e0b"
+    },
+    {
+      "original": "collect.py",
+      "sha256": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+      "retained": "collect.py",
+      "retained_sha256": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3"
+    },
+    {
+      "original": "core-case.py",
+      "sha256": "8ce00ce544b7b7d580ab42b3e92c2e71abb034276675edc2ebdbb87487ad17c0",
+      "retained": "core-case.py",
+      "retained_sha256": "8ce00ce544b7b7d580ab42b3e92c2e71abb034276675edc2ebdbb87487ad17c0"
+    },
+    {
+      "original": "created-storage.json",
+      "sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "retained": "created-storage.json",
+      "retained_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431"
+    },
+    {
+      "original": "drive-window.py",
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "retained": "drive-window.py",
+      "retained_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551"
+    },
+    {
+      "original": "external-check.py",
+      "sha256": "7b90c2d5f48b3c4b120ab39d7242031584d77bf4d12cfd43ae5c3b55cd072a50",
+      "retained": "external-check.py",
+      "retained_sha256": "7b90c2d5f48b3c4b120ab39d7242031584d77bf4d12cfd43ae5c3b55cd072a50"
+    },
+    {
+      "original": "freeze-check-thermal/command.log",
+      "sha256": "3923ffcd1db0b962784e6763872f10c7410a07892c72c1db99012f4f23202275",
+      "retained": "freeze-check-thermal/command.log",
+      "retained_sha256": "3923ffcd1db0b962784e6763872f10c7410a07892c72c1db99012f4f23202275"
+    },
+    {
+      "original": "freeze-check-thermal/plan.json",
+      "sha256": "677c9589271eaa047486b9d41cf48d42733f2ea7ad460eabdc31a47962483a9e",
+      "retained": "freeze-check-thermal/plan.json",
+      "retained_sha256": "677c9589271eaa047486b9d41cf48d42733f2ea7ad460eabdc31a47962483a9e"
+    },
+    {
+      "original": "freeze-check-thermal/result.json",
+      "sha256": "6582eb13133f9f7a25466e69570c17da7b8649cce8820a337bf7f97f34930755",
+      "retained": "freeze-check-thermal/result.json",
+      "retained_sha256": "6582eb13133f9f7a25466e69570c17da7b8649cce8820a337bf7f97f34930755"
+    },
+    {
+      "original": "freeze-check-thermal/temperatures.jsonl",
+      "sha256": "5e01240933ac27f571f594ae8b89a4f8c785ee83564e5445c4eee0fdf6fe43b1",
+      "retained": "freeze-check-thermal/temperatures.jsonl",
+      "retained_sha256": "5e01240933ac27f571f594ae8b89a4f8c785ee83564e5445c4eee0fdf6fe43b1"
+    },
+    {
+      "original": "freeze-checks.json",
+      "sha256": "389084a7f63b08a7e40a71927e7aba60c4ebaea7ce692607f48686d71b1b0f35",
+      "retained": "freeze-checks.json",
+      "retained_sha256": "389084a7f63b08a7e40a71927e7aba60c4ebaea7ce692607f48686d71b1b0f35"
+    },
+    {
+      "original": "freeze-live.json",
+      "sha256": "436a8da9356f7d9a0d4d7bb9e912a187ba86b15e586414ced45e3e78d9d60a9d",
+      "retained": "freeze-live.json",
+      "retained_sha256": "436a8da9356f7d9a0d4d7bb9e912a187ba86b15e586414ced45e3e78d9d60a9d"
+    },
+    {
+      "original": "freeze-lookup.json",
+      "sha256": "d6daa40929a5c9e35ba129b8c0c5576a894c1bec6288b44d3658f59fbdb4e027",
+      "retained": "freeze-lookup.json",
+      "retained_sha256": "d6daa40929a5c9e35ba129b8c0c5576a894c1bec6288b44d3658f59fbdb4e027"
+    },
+    {
+      "original": "freeze-plan.py",
+      "sha256": "9ce70dcf43c2a5ac4b39ee2517b2925a368c4dbbbf428975ae51756f00f750ae",
+      "retained": "freeze-plan.py",
+      "retained_sha256": "9ce70dcf43c2a5ac4b39ee2517b2925a368c4dbbbf428975ae51756f00f750ae"
+    },
+    {
+      "original": "launch-window.py",
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "retained": "launch-window.py",
+      "retained_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4"
+    },
+    {
+      "original": "method-checks.json",
+      "sha256": "948896128789cbaf372aa27ab7a51158ffcc3cbeed54036cb70237aebc212d52",
+      "retained": "method-checks.json",
+      "retained_sha256": "948896128789cbaf372aa27ab7a51158ffcc3cbeed54036cb70237aebc212d52"
+    },
+    {
+      "original": "method-draft.json",
+      "sha256": "f28be184e63ca313bd60f4c204ae2dbb01046382a75378dfe3924aea215d52b1",
+      "retained": "method-draft.json",
+      "retained_sha256": "f28be184e63ca313bd60f4c204ae2dbb01046382a75378dfe3924aea215d52b1"
+    },
+    {
+      "original": "method-thermal/command.log",
+      "sha256": "dd6e85afe859bd72f10f79b6e1b01ab22767faccb551ab75feed93b1df45424e",
+      "retained": "method-thermal/command.log",
+      "retained_sha256": "dd6e85afe859bd72f10f79b6e1b01ab22767faccb551ab75feed93b1df45424e"
+    },
+    {
+      "original": "method-thermal/plan.json",
+      "sha256": "2f20632670fffca793395c84a789b1777a3ce602fbb79e0164670deec8c69b30",
+      "retained": "method-thermal/plan.json",
+      "retained_sha256": "2f20632670fffca793395c84a789b1777a3ce602fbb79e0164670deec8c69b30"
+    },
+    {
+      "original": "method-thermal/result.json",
+      "sha256": "d59461c247a7b5ab7a3fdb18b5ea04dd60e50eabe2a9fe06df18ed6bafe2ee0d",
+      "retained": "method-thermal/result.json",
+      "retained_sha256": "d59461c247a7b5ab7a3fdb18b5ea04dd60e50eabe2a9fe06df18ed6bafe2ee0d"
+    },
+    {
+      "original": "method-thermal/temperatures.jsonl",
+      "sha256": "326a85e4c72b1bbe28770bad81cc48ccd4c108bf72865c011aabd1876a92bf94",
+      "retained": "method-thermal/temperatures.jsonl",
+      "retained_sha256": "326a85e4c72b1bbe28770bad81cc48ccd4c108bf72865c011aabd1876a92bf94"
+    },
+    {
+      "original": "observation-20261030T053941952434Z.json",
+      "sha256": "1d57c929659d6764a48af3ad8cf5e556ab08dec56d2f48f5eff10a50f7057e97",
+      "retained": "observation-20261030T053941952434Z.json",
+      "retained_sha256": "1d57c929659d6764a48af3ad8cf5e556ab08dec56d2f48f5eff10a50f7057e97"
+    },
+    {
+      "original": "observation-20261030T054222940395Z.json",
+      "sha256": "d3708953c9c5d0f0d4643bf391b7f2334970e297547450eac9371f234b7aaf9e",
+      "retained": "observation-20261030T054222940395Z.json",
+      "retained_sha256": "d3708953c9c5d0f0d4643bf391b7f2334970e297547450eac9371f234b7aaf9e"
+    },
+    {
+      "original": "observe.py",
+      "sha256": "a802b773426566c0d7f04b7ab499d67623ff35fd94a8f1d1ffe308dbe05fe127",
+      "retained": "observe.py",
+      "retained_sha256": "a802b773426566c0d7f04b7ab499d67623ff35fd94a8f1d1ffe308dbe05fe127"
+    },
+    {
+      "original": "prepare-method.py",
+      "sha256": "7bc2ac2215abe4209280d199f617c32fbe5ead14ad2f9bdb1ee0b92722d38a5b",
+      "retained": "prepare-method.py",
+      "retained_sha256": "7bc2ac2215abe4209280d199f617c32fbe5ead14ad2f9bdb1ee0b92722d38a5b"
+    },
+    {
+      "original": "profile-review.py",
+      "sha256": "f962ee7918f73e4927d4bac9f0064d9af742867a6e15cb43e2fa9fbda98c43be",
+      "retained": "profile-review.py",
+      "retained_sha256": "f962ee7918f73e4927d4bac9f0064d9af742867a6e15cb43e2fa9fbda98c43be"
+    },
+    {
+      "original": "publish-method.py",
+      "sha256": "be756e70878653e4b2a8b040d7ccd7944746ea365bf6c5a1b23b7febaad6f1d0",
+      "retained": "publish-method.py",
+      "retained_sha256": "be756e70878653e4b2a8b040d7ccd7944746ea365bf6c5a1b23b7febaad6f1d0"
+    },
+    {
+      "original": "reference-frontiers.json",
+      "sha256": "1fdb303ed8db9ea94c1357a7fb4cb832061e3f948305c602d447276f790739f0",
+      "retained": "reference-frontiers.json",
+      "retained_sha256": "1fdb303ed8db9ea94c1357a7fb4cb832061e3f948305c602d447276f790739f0"
+    },
+    {
+      "original": "replay.py",
+      "sha256": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+      "retained": "replay.py.raw.json",
+      "retained_sha256": "7a8e4323981cfb545ddd58e003505818d79b2f01adbb63f8703584cae45ac214"
+    },
+    {
+      "original": "review.py",
+      "sha256": "819ae137d244ea8e3b18c6e9f874481a8f3ac792fb4ceec3856590fea6c0e901",
+      "retained": "review.py",
+      "retained_sha256": "819ae137d244ea8e3b18c6e9f874481a8f3ac792fb4ceec3856590fea6c0e901"
+    },
+    {
+      "original": "storage-inspect.py",
+      "sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "retained": "storage-inspect.py",
+      "retained_sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d"
+    },
+    {
+      "original": "test-freeze.py",
+      "sha256": "8bc5251de682fb8fc388754e9274804059950deb98051fba9bd6067e1cfc333b",
+      "retained": "test-freeze.py",
+      "retained_sha256": "8bc5251de682fb8fc388754e9274804059950deb98051fba9bd6067e1cfc333b"
+    },
+    {
+      "original": "test-method.py",
+      "sha256": "dddd34bbce37f4b09a373d67246d8313c060c9b21be2bbd668dd8443a6e26c00",
+      "retained": "test-method.py",
+      "retained_sha256": "dddd34bbce37f4b09a373d67246d8313c060c9b21be2bbd668dd8443a6e26c00"
+    },
+    {
+      "original": "walk-review.py",
+      "sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "retained": "walk-review.py",
+      "retained_sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be"
+    },
+    {
+      "original": "window-plan.json",
+      "sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
+      "retained": "window-plan.json",
+      "retained_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0"
+    },
+    {
+      "original": "window-plan.sha256",
+      "sha256": "231c171e7a2d205ff45af5f49ccf4e1738039719acbaea4c85a5689fc9655476",
+      "retained": "window-plan.sha256",
+      "retained_sha256": "231c171e7a2d205ff45af5f49ccf4e1738039719acbaea4c85a5689fc9655476"
+    },
+    {
+      "original": "window-runner.py",
+      "sha256": "c6ffd93a7560adb07f7049a1a67681c32c1b20b763512db26c6be12c7ece0000",
+      "retained": "window-runner.py",
+      "retained_sha256": "c6ffd93a7560adb07f7049a1a67681c32c1b20b763512db26c6be12c7ece0000"
+    },
+    {
+      "original": "window_progress.py",
+      "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "retained": "window_progress.py",
+      "retained_sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+    }
+  ],
+  "frozen_scope_unchanged": true,
+  "live_driver_logs_excluded_until_terminal": true,
+  "performance_result_available": false,
+  "qualified_large_payloads_retained_locally": true
+}

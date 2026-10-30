@@ -1,3 +1,20 @@
+## 2026-10-30 — R601 full256K comparison ADMITTED, active
+
+Plan319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0;
+admitted05:36:39.524954UTC,supervisor167399/start73972627,both masked
+preflights0. Same qualified binary/path OFF/ON,original physical corpus,
+PP2048/TG128,C1AR/noMTP,all128frontiers2K..256K. Exactly two full profiles,
+two warmups and four complete ABBA walks;profile900s/walk1500s/review300s,
+whole12000s,CPU100C. Control profile/case review0;candidate profile running
+at record. Local driver19566/launcher3498930/start36003341. No second window.
+
+Fresh R600strong0bd9f4ee/release0be89472,148hash/exact CPUreplay and live
+registry/boot/KFD/modelstat/storage/profiler/resources verified. Existing waiver:
+leases=[]/owner-waived-five-fds,ports=[],no lock/port claim. Keeper owns stop,
+retirement/strong closure/release;external scans and exact saved CPUreplay
+follow. Full result pending,R584selected,MTPpaused,no futuregrant. No remote
+build/install/tuning,model modification or foreign cleanup.
+
 ## 2026-10-30 — R600 FINE, actual-model output-Q8 scope released
 
 Plan97bbc0b198d83550434cd681eb52e8518910c3bd95c260fb8e0338f64473226b;

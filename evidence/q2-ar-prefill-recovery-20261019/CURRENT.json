@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R600 same-binary actual-model8K gate closed;148hashes/exact CPU replay/external2scans pass;small PP+0.191332% retained,opposing AR order signs,normal/long admission open",
+  "latest_completed_block": "R601full256K method/206CPUrefusals/21fresh gates and live admission complete;actual full comparison running,results pending",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-output-q8-address-model8k-20261030-r600",
@@ -17,8 +17,8 @@
     "external_passed": true,
     "external_result_file": "evidence/q2-ar-prefill-recovery-20261019/r600-output-q8-address-model8k/external-check.json"
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry.",
+  "owned_gpu_work_remaining": true,
+  "next": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry.",
+  "next_action": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry.",
+  "current_work": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4978,7 +4978,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: R598 published and R599 actual shared C17/private model integration committed with14 host/sanitizer checks and exact GPU image preservation",
+  "previous_goal_turn_classification": "progress: R600 real same-binary8K comparison completed/verified/committed;small PPpositive retained with explicit AR guard",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6355,8 +6355,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: actual R600 model comparison completed, exact replay and result analysis/retention decision verified",
-  "last_completed_block": "R600 same-binary actual-model8K gate closed;148hashes/exact CPU replay/external2scans pass;small PP+0.191332% retained,opposing AR order signs,normal/long admission open",
+  "current_goal_turn_classification": "progress: R601 full256K method passed206refusals/21fresh-state controls and live admission; same qualified kernel/binary, no rebuild",
+  "last_completed_block": "R601full256K method/206CPUrefusals/21fresh gates and live admission complete;actual full comparison running,results pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8162,7 +8162,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Qualify the retained same-binary Q8 prefill candidate over the full256K context curve, preserving the native control and explicit unchanged AR guard, before automatic normal delivery. No MTP or unchanged short/component retry.",
+  "next_available_safe_action": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11705,7 +11705,36 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": null,
+  "active_runtime": {
+    "label": "lie-output-q8-address-model256k-20261030-r601",
+    "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
+    "admission": {
+      "at": "2026-10-30T05:36:39.524954+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 167399,
+      "supervisor_start_ticks": 73972627
+    },
+    "current_case": "profile-candidate-262144",
+    "local_driver_exec_session": 19566,
+    "local_launcher_PID": 3498930,
+    "local_launcher_start_ticks": 36003341,
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      }
+    ]
+  },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14153,7 +14182,36 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-output-q8-address-model256k-20261030-r601",
+    "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
+    "admission": {
+      "at": "2026-10-30T05:36:39.524954+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 167399,
+      "supervisor_start_ticks": 73972627
+    },
+    "current_case": "profile-candidate-262144",
+    "local_driver_exec_session": 19566,
+    "local_launcher_PID": 3498930,
+    "local_launcher_start_ticks": 36003341,
+    "leases": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false,
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      }
+    ]
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -18566,5 +18624,23 @@
     ],
     "same_binary": true,
     "geometry": "PP2048/chunk2048/TG128 C1AR,noMTP,RAM0/liveOFF/SSD0,capacity262273"
+  },
+  "r601": {
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r601-output-q8-address-model256k/window-plan.json",
+    "plan_sha256": "319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0",
+    "status": "RUNNING",
+    "same_binary": true,
+    "same_executable_path": true,
+    "PP": 2048,
+    "TG": 128,
+    "chunk": 2048,
+    "frontiers": 128,
+    "maximum_context": 262144,
+    "no_MTP": true,
+    "completed_cases": [
+      "profile-control-262144"
+    ],
+    "method_receipt": "docs/development/validation/qwen-output-q8-address-model256k-method-2026-10-30.json",
+    "method_receipt_sha256": "775f5f8440e2e78122bfe23097ba7f2973fa22ce83781e2582f40ba7bc6b4fd8"
   }
 }

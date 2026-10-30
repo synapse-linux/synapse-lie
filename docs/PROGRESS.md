@@ -35221,3 +35221,24 @@ leases=[]/ownerwaiver,ports=[],no lock/port claim or futuregrant. No own active
 GPUjob/waiter/reservation. Next full256K/private candidate and AR/normal guard;
 no unchanged short/component retry,taskquality,HTTP or MTPresumption.
 [All timings](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL8K-R600.md).
+
+## 2026-10-30 — R601 full256K output-Q8 method admitted, results pending
+
+Exact same qualified R599captured binary/path OFF/ON,no rebuild. All128physical
+frontiers2K..256K,PP2048/chunk2048/TG128,C1AR,noMTP,RAM0/liveOFF/SSD0,
+capacity262273. Two256K/TG1profiles,two full warmups,four full ABBA walks;
+770actual model frontiers planned,4608output calls per profile. All full output
+vectors and signed context/order samples required;historical R580IDs only,
+no timing reuse.206CPU refusals/full synthetic protocol and21fresh controls0;
+24ownership helpers/main exact,local CPU88.625/98C,GPUmasked.
+
+Plan319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0.
+Fresh R600closure/148hash/exact replay and live boot/registry/KFD/modelstat/
+storage/profiler/resources pass. Admission05:36:39.524954UTC,supervisor
+167399/start73972627,both masked preflights0. Control256Kprofile/case review0;
+candidate profile running at record. Driver19566,launcher3498930/start36003341.
+Each profile900s/walk1500s/review300s,whole12000s,CPU100C;leases=[]ownerwaiver,
+ports=[],stop first failure,owned retirement/strong/release/external/exact saved
+CPUreplay required. Results pending,R584selected,MTPpaused,no new speed,
+normal-delivery,E/Fclosure or futuregrant claim.
+[Full method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL256K-R601-METHOD.md).
