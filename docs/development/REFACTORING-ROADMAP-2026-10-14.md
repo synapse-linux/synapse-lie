@@ -2010,8 +2010,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                   streams verify. Unsupported-target fixture refusal and report
                   NameError retained; no GPU/model request or new speed claim.
                   [Preparation](validation/qwen-iq2-global32-normal-preparation-2026-10-30.json).
-                - [ ] Qualify actual automatic normal callers, new whole loaded
-                  images, native tails/late/AR guards and canonical PP/TG.
+                - [x] R591 actual automatic caller/images/full outputs:
+                  eight commands/review0,148hashes/exactCPUreplay and external
+                  closure;192early global32/384native tails/192late calls.
+                  PP+0.094274%,both orders positive;8K-0.020232%retained.
+                  AR-0.131488%,both orders negative;unchanged dispatch is not
+                  proof of nonregression. Profile operator/span+2.506378/
+                  24.018214ms,signed residual0. Wrong old external base path1
+                  retained;separate base-only corrected checker0,no GPUretry.
+                  [Full result](validation/qwen-iq2-global32-normal8k-2026-10-30.json).
+                - [ ] Resolve R591 ordinary-AR guard before normal promotion.
+                  Retain the small PPbenefits;CPU-audit a composition-matched
+                  native/global32control,then admit only a distinct warranted
+                  scope. No fitted cutoff or unchanged comparison retry.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

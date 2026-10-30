@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Automatic global32 model R591](IQ2-GLOBAL32-NORMAL8K-R591.md)passes actual
+normal selection/fallback/output/image/review gates,148hashes and external
+closure. Matched wholePP+0.094274%,both orders positive;ARguard-0.131488%,both
+orders negative. Preserve PPbenefit and all8K/profile counterevidence. R584stays
+selected until the ARguard is resolved;MTPpaused,no unchanged model retry.
+
 [Automatic global32 preparation R590](IQ2-GLOBAL32-NORMAL-PREPARATION-R590.md)
 passes 38 focused host/sanitizer/source checks, six full provider configurations
 and exact numerical/metadata/table checks. Three shared products are prepared;

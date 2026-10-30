@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "state": "AUTOMATIC_FUNCTIONAL_GATE_PASSED_PP_POSITIVE_AR_GUARD_PENDING",
+  "automatic_normal_functional_delivery_verified": true,
+  "automatic_normal_delivery_accepted": false,
+  "selected_normal_artifact_changed": false,
+  "selected_normal_build": "build/q2-ssm-q8-buffer-normal-r584",
+  "PP_small_positive_retained": true,
+  "AR_guard_pending": true,
+  "negative8K_cell_retained": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1604.469303772545,
+      "candidate_tps": 1605.9819047817957,
+      "delta_percent": 0.09427422548342612
+    },
+    "AR": {
+      "control_tps": 27.767389806229943,
+      "candidate_tps": 27.730879148564416,
+      "delta_percent": -0.1314875395934223
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": 0.05785004838283481,
+      "b": 0.13068781312401967
+    },
+    "AR": {
+      "a": -0.03354246633126001,
+      "b": -0.22937207882063326
+    }
+  },
+  "no_minimum_gain_cutoff": true,
+  "no_post_hoc_context_fit": true,
+  "excluded_samples": 0,
+  "no_noise_or_causal_resource_claim": true,
+  "unchanged_AR_dispatch_is_not_nonregression_proof": true,
+  "no_unchanged_GPU_retry": true,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

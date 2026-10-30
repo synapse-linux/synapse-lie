@@ -1,3 +1,29 @@
+## 2026-10-30 — R591 FINE, automatic normal IQ2 scope released
+
+Plan504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6;8commands/frozen review/driver0. Strong
+328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4;release82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558.
+Released2026-10-30T02:00:22.904071+00:00;148hashes and exact unchanged CPU replay pass.
+Original frozen external checker1 retained:old R589base path refused new plan.
+Separate base-path-only checker verifies R591with all original conditions and
+two clean scans:own PID/start/groups absent,KFDempty,modelstat unchanged,
+registrytail matches. No GPU/model/collection transfer repeated. Scans precede
+the local GPU-masked replay. Leases=[]/owner-waived-five-fds,ports=[].
+CPU/GPU84.625/77C,CPUlimit100C;no current own job/FD/lease/waiter/reservation
+or future grant. NormalR584retained because ARguard is open;MTPpaused.
+
+## 2026-10-30 — R591 automatic normal IQ2 scope admitted
+
+Plan `504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6`;label `lie-iq2-global32-normal8k-20261030-r591`.
+Admitted 2026-10-30T01:56:02.576838+00:00,supervisor 164321/start72651836.
+Both masked preflights exit0; fresh boot/registry/R589strong/release/KFD/model
+stat/RAM/disk/CPU/installed-library checks passed before stage. Eight sequential
+commands only: separate16K/TG1profiles,two warmups and four canonical2/4/6/8K
+C1AR/noMTP PP2048/chunk2048/TG128walks. Saved R584 versus normal R590;
+private global32override OFF in both. CPU100C/whole2400s,stop first failure.
+Keeper owns collection/review/two retirement scans/strong closure/release;
+external checks follow. Leases=[]/owner-waived-five-fds,ports=[];no future grant.
+Normal selected artifact remains R584 until actual delivery decision.
+
 ## 2026-10-30 — R590 local automatic IQ2 preparation only
 
 Local source/host/ISA/product preparation completed with GPU visibility masked,

@@ -124,5 +124,17 @@
     "qualified_numerical_source_and_function_preserved": true,
     "normal_environment_override": false,
     "model_selected": false
+  },
+  "normal_GPU_qualification": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal8k-2026-10-30.json",
+    "sha256": "c2ab833ff9dae782d83d9f61a4d235b2fba9813c491b9cf3111658492db4261c",
+    "GPU_used": true,
+    "automatic_normal_functional_gate_passed": true,
+    "automatic_normal_delivery_accepted": false,
+    "selected_normal_changed": false,
+    "PP_small_positive_retained": true,
+    "AR_guard_pending": true,
+    "actual_automatic_early_and_native_fallbacks_verified": true,
+    "model_selected": false
   }
 }

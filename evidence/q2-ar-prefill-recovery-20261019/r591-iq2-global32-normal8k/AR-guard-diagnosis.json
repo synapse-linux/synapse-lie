@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "diagnosis_complete": false,
+  "ordinary_AR_dispatch_unchanged": true,
+  "original_output_ID_vectors_match": true,
+  "native_numerical_functions_and_metadata_exact": true,
+  "normal_C17_owner_and_executor_archives_exact": true,
+  "timed_guard_regresses_in_both_order_pairs": true,
+  "causal_AR_regression_established": false,
+  "all_unprofiled_components": {
+    "prefill_ns": {
+      "control_ns": 10211476132,
+      "candidate_ns": 10201858409,
+      "delta_ns": -9617723
+    },
+    "decode_ns": {
+      "control_ns": 36877791076,
+      "candidate_ns": 36926344618,
+      "delta_ns": 48553542
+    },
+    "total_ns": {
+      "control_ns": 48481462500,
+      "candidate_ns": 48521826479,
+      "delta_ns": 40363979
+    },
+    "checkpoint_capture_ns": {
+      "control_ns": 89912261,
+      "candidate_ns": 93230576,
+      "delta_ns": 3318315
+    },
+    "checkpoint_restore_ns": {
+      "control_ns": 29566151,
+      "candidate_ns": 29545452,
+      "delta_ns": -20699
+    }
+  },
+  "separate_profile_AR_interval_totals": [
+    {
+      "kernel_ns": 34555200,
+      "union_ns": 34555200,
+      "span_ns": 54038889,
+      "gap_ns": 19483689,
+      "overlap_ns": 0
+    },
+    {
+      "kernel_ns": 34412276,
+      "union_ns": 34412276,
+      "span_ns": 53702179,
+      "gap_ns": 19289903,
+      "overlap_ns": 0
+    }
+  ],
+  "separate_profile_single_decode_is_not_TG128": true,
+  "observation_clock_samples_not_bound_to_each_unprofiled_decode_interval": true,
+  "measured_DRAM_or_frequency_cause_established": false,
+  "current_control_composition": "R58436images;R59037images;only qualified early IQ2 caller/numerical entry is changed and other35complete images match.",
+  "next_distinct_action": "CPU-audit a composition-matched native/global32 control with identical numerical images before any new model scope;do not rerun this unchanged comparison or fit a context cutoff.",
+  "quality_assessed": false,
+  "GPU_or_model_command_repeated": false
+}

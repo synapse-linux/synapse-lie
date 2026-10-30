@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [automatic IQ2 delivery check R591](docs/development/validation/qwen-iq2-global32-normal8k-2026-10-30.json)
+passes actual early global32 selection, native tails/late fallback, complete
+outputs/images and saved-review CPU replay. PP improves 0.094274% in the matched
+2K–8K aggregate, while the unchanged-dispatch AR guard loses 0.131488% in both
+orders. The PP benefit is retained; R584 stays selected pending that guard.
+MTP optimization remains paused. Earlier checkpoints retain their own scope.
+
 The [automatic IQ2 global32 preparation](docs/development/validation/qwen-iq2-global32-normal-preparation-2026-10-30.json)
 now passes 38 focused host/sanitizer/source checks and shared bench/server build
 qualification. The normal gfx1151 entry needs no diagnostic override; original

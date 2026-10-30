@@ -5,21 +5,20 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R590 automatic IQ2 global32 source/host/ISA/shared-product preparation complete;actual normal caller/image gate pending",
+  "latest_completed_block": "R591 automatic normal functional model gate closed;PPpositive retained,ARguard unresolved;R584selected",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-iq2-global32-model8k-20261030-r589",
-    "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
-    "strong_sha256": "278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88",
-    "release_sha256": "08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd",
-    "workload_passed": true,
-    "independent_retirement_verified": true,
-    "actual_launch_exit": 0,
+    "label": "lie-iq2-global32-normal8k-20261030-r591",
+    "plan_sha256": "504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6",
+    "strong_sha256": "328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4",
+    "release_sha256": "82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558",
+    "released_at": "2026-10-30T02:00:22.904071+00:00",
+    "passed": true,
     "external_passed": true,
-    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
+    "external_result_file": "external-check-r591.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze and qualify actual normal R590 products against saved R584 using canonical PP2048/TG128 ordinary C1 AR walks and separate late-fallback trace;private overrides OFF in both arms.",
+  "next": "CPU-audit a composition-matched native/global32control with identical numerical images;then qualify only a distinct warranted scope.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,15 +45,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-iq2-global32-model8k-20261030-r589",
-    "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
-    "strong_sha256": "278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88",
-    "release_sha256": "08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd",
-    "workload_passed": true,
-    "independent_retirement_verified": true,
-    "actual_launch_exit": 0,
+    "label": "lie-iq2-global32-normal8k-20261030-r591",
+    "plan_sha256": "504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6",
+    "strong_sha256": "328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4",
+    "release_sha256": "82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558",
+    "released_at": "2026-10-30T02:00:22.904071+00:00",
+    "passed": true,
     "external_passed": true,
-    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
+    "external_result_file": "external-check-r591.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3208,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Verify automatic global32 early selection,native tails/late/AR and loaded R590 images;retain all signed samples and R589 counterevidence. No new numerical algorithm or MTP optimization.",
+  "next_action": "Retain R589+0.078357% and R591+0.094274% PP without a floor;investigate R591AR-0.131488% in both orders before selected normal replacement.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Actual automatic normal IQ2 global32 caller/image qualification is next;R584 remains selected until it passes.",
+  "current_work": "Resolve R591 ARguard with CPU source/image/composition discriminator;no unchanged model retry. R584selected,global32PPpositive retained,MTPpaused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3784,8 +3782,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R590 automatic source and product preparation",
-    "GPU_used": false,
+    "closed": "R590source/products committed and R591actualmodel functional gate/results/release complete",
     "goal_complete": false
   },
   "r225": {
@@ -6359,7 +6356,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
-  "last_completed_block": "R590 source/host/product preparation complete",
+  "last_completed_block": "R591 full original-model evidence and release closed",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -17507,15 +17504,14 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-iq2-global32-model8k-20261030-r589",
-    "plan_sha256": "8346392211c2a62a4aedd9a7d69a063ea41ee79a7a3a1aa28ed76d6a6d36dbb1",
-    "strong_sha256": "278f1fd884657d2dfb78ca8f063537a3a8381fe9ef0edb7863d6c1767b2fed88",
-    "release_sha256": "08eedbfd181de3aecdd3182ace1fa0cf6d64d44cfcaffe11acb83d6b09afa6bd",
-    "workload_passed": true,
-    "independent_retirement_verified": true,
-    "actual_launch_exit": 0,
+    "label": "lie-iq2-global32-normal8k-20261030-r591",
+    "plan_sha256": "504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6",
+    "strong_sha256": "328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4",
+    "release_sha256": "82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558",
+    "released_at": "2026-10-30T02:00:22.904071+00:00",
+    "passed": true,
     "external_passed": true,
-    "status": "MODEL_SMALL_POSITIVE_ACCEPTED_FOR_NORMAL_PREFILL_DELIVERY"
+    "external_result_file": "external-check-r591.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -18101,5 +18097,84 @@
     "normal_source_prepared": true,
     "actual_automatic_caller_gate_pending": true,
     "selected_normal_changed": false
+  },
+  "r591": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal8k-2026-10-30.json",
+    "sha256": "c2ab833ff9dae782d83d9f61a4d235b2fba9813c491b9cf3111658492db4261c",
+    "GPU_used": true,
+    "automatic_normal_functional_gate_passed": true,
+    "automatic_normal_delivery_accepted": false,
+    "selected_normal_changed": false,
+    "PP_small_positive_retained": true,
+    "AR_guard_pending": true
+  },
+  "latest_unselected_normal_C1_AR_points_R591": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-normal8k-2026-10-30.json",
+    "candidate_build": "build/q2-iq2-global32-normal-r590",
+    "selected": false,
+    "PP_small_positive_retained": true,
+    "AR_guard_pending": true,
+    "points": [
+      {
+        "context": 2048,
+        "control": {
+          "PP": 1698.8850102372628,
+          "AR": 27.774080277998756
+        },
+        "candidate": {
+          "PP": 1699.7886355575392,
+          "AR": 27.741154877974765
+        },
+        "PP_delta_percent": 0.05318931621807188,
+        "PP_positive_pairs": 1,
+        "AR_delta_percent": -0.11854721990586237,
+        "AR_positive_pairs": 0
+      },
+      {
+        "context": 4096,
+        "control": {
+          "PP": 1594.8951480768758,
+          "AR": 27.754391805576013
+        },
+        "candidate": {
+          "PP": 1596.6485063049563,
+          "AR": 27.716302816633924
+        },
+        "PP_delta_percent": 0.10993564249002219,
+        "PP_positive_pairs": 1,
+        "AR_delta_percent": -0.13723589840810568,
+        "AR_positive_pairs": 1
+      },
+      {
+        "context": 6144,
+        "control": {
+          "PP": 1566.7463101906112,
+          "AR": 27.78643011513719
+        },
+        "candidate": {
+          "PP": 1570.3777353556147,
+          "AR": 27.753194491366994
+        },
+        "PP_delta_percent": 0.23178131273604574,
+        "PP_positive_pairs": 2,
+        "AR_delta_percent": -0.11961098864617936,
+        "AR_positive_pairs": 0
+      },
+      {
+        "context": 8192,
+        "control": {
+          "PP": 1564.5806050051835,
+          "AR": 27.754683589222278
+        },
+        "candidate": {
+          "PP": 1564.2640576412364,
+          "AR": 27.712905480513218
+        },
+        "PP_delta_percent": -0.020232090499816557,
+        "PP_positive_pairs": 1,
+        "AR_delta_percent": -0.15052633756301725,
+        "AR_positive_pairs": 0
+      }
+    ]
   }
 }

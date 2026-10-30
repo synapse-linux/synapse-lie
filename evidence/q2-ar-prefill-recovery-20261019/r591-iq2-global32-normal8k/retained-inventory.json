@@ -1,0 +1,17 @@
+{
+  "collected_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r591-iq2-global32-normal8k/collected.tar.zst",
+    "bytes": 1434374,
+    "sha256": "25e1a70be779e6dcfe61e31a78b5cba462cdf1f7f1dc1263598f7a6a6b32218f"
+  },
+  "full_frozen_sources": "final-sources.raw.json",
+  "actual_artifacts_hash_verified": 148,
+  "raw_trace_CSV_in_archive": true,
+  "failed_empty_external_stdout_retained_in_raw_capsule": true,
+  "unselected_candidate_products_retained_in_R590_archive": true,
+  "redundant_per_profile_case_reviews_retained_in_archive": [
+    "evidence/q2-ar-prefill-recovery-20261019/r591-iq2-global32-normal8k/lie-iq2-global32-normal8k-20261030-r591/0-profile-control-16384-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r591-iq2-global32-normal8k/lie-iq2-global32-normal8k-20261030-r591/1-profile-candidate-16384-case-review.json"
+  ],
+  "canonical_full_independent_review_tracked": "evidence/q2-ar-prefill-recovery-20261019/r591-iq2-global32-normal8k/lie-iq2-global32-normal8k-20261030-r591/independent-review.json"
+}

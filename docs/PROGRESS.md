@@ -1,3 +1,26 @@
+## 2026-10-30 — R591 automatic IQ2 functional gate passes; AR guard open
+
+Eight original-model commands, two masked preflights, frozen review and driver
+exit0;148hashes,24full128-IDvectors,two16K/TG1outputs,early192global32calls,
+native384tails/192late calls and unchanged other geometry pass. Same private
+override OFF in saved R584 and normal R590. Exact CPU replay matches the frozen
+review. Whole PP1604.469304to1605.981905,+0.094274%,both order pairs positive.
+8Kmean-0.020232% and every opposed per-cell pair remain. AR27.767390to27.730879,
+-0.131488%,both pairs negative;unchanged code/dispatch does not prove noise.
+
+Across both measured walks PP saves9.617723ms and decode adds48.553542ms.
+The separate profiled operator/span add2.506378/24.018214ms,with every signed
+ledger and residual0 retained. No cause,bandwidth or occupancy claim. R584 stays
+selected;small PPbenefit retained,ARguard pending. Next distinct work is a CPU
+composition-matched control audit,not an unchanged model retry or fitted cutoff.
+
+The frozen external checker still named R589 and refused the R591plan SHA;
+failed exit1/source are retained. Separate base-path-only correction passes
+both original external scans,without model,GPU,reviewer or archive retransmission.
+CPU/GPU84.625/77C;CPUlimit100C. Strong328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4;release82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558.
+No own job/FD/lease/waiter/reservation/future grant;MTPpaused,broader goal open.
+[All samples and guard](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-GLOBAL32-NORMAL8K-R591.md).
+
 ## 2026-10-30 — R590 automatic IQ2 global32 source and products prepared
 
 Normal optimized gfx1151 selection now reaches the exact qualified global32
