@@ -3,9 +3,9 @@
 
 [R636 full256K qualification](Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)
 is admitted and running on the same binary. Both256Kprofiles, both full warmups
-and measured control-a exit0 (5/8 commands); candidate-a is active. Three measured
-walks and final review/replay/closure remain. No final full-curve speed/default
-claim. R635 below is the latest completed comparison.
+and the first measured control-a/candidate-a pair exit0 (6/8 commands). Two
+measured walks and final review/replay/closure remain. No final full-curve speed/
+default claim. R635 below is the latest completed comparison.
 
 The latest completed GPU/model test is [R635](Q2-CODE-GLOBAL32-MODEL8K-R635.md):
 eight commands/review0,147hashes,exact CPUreplay,two clean external scans.

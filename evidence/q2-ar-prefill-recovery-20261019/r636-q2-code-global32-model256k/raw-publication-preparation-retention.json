@@ -1,0 +1,22 @@
+{
+  "schema": "lie.qwen.r636-raw-publication-preparation-retention.v1",
+  "GPU_used": false,
+  "final_R636_publication_gate_executed": false,
+  "frozen_GPU_inputs_changed": false,
+  "initial_CPU_exit_code": 1,
+  "corrected_CPU_exit_code": 0,
+  "files_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/verify-result.py": "b5f2ff55a69828106f2f5309880744b7730946cf1b159c779e4b4227f9c208c1",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/test-raw-publication.py": "553ed9b790dc48914d63795993bc04467247a698f460db40c04d387b6c61ea7c",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-CPU-controls.json": "667c4812650e3da5f9f9c0982ec498c547a0bc928b4a748cfe2a59d305843c9d",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/initial-raw-publication-reader.raw.json": "3b3e94a53eacfb630b0ee9149a1a9007aae8f133d45a69140ad1c60f87177956",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-controls-thermal/command.log": "f23cc88a62b97bfaf49c077ad6754189b06880824a1d3d15b85a18115e03e0e0",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-controls-thermal/plan.json": "fb1c5c1adf25f7cff029ee5577871eb7c6231bd957bf6543c1c6808b78a0818e",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-controls-thermal/result.json": "ccdaa2d84c3a10aced31f3c71e7d3398e1f1f234551681081e39edd7f74c3efb",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-controls-thermal/temperatures.jsonl": "838c8ee10577c22f9ac7d7a6a8ab63f74f62ad33b9cbdefe754b645516eb9878",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-controls-corrected-thermal/command.log": "350a59c929a295ce66c256d9ab289e1b1f812e6f142f482075edff8d71b08a82",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-controls-corrected-thermal/plan.json": "fb1c5c1adf25f7cff029ee5577871eb7c6231bd957bf6543c1c6808b78a0818e",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-controls-corrected-thermal/result.json": "9909f5af49443c5a5c52cc8557f21a7c113bfe68c3c6b26231b41f9472605869",
+    "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-controls-corrected-thermal/temperatures.jsonl": "e30e051c06067bdba0b899a04a4f75cd8d8d57cd4c4a85574801d3a092765781"
+  }
+}

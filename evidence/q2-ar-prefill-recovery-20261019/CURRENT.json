@@ -19357,7 +19357,7 @@
     "label": "lie-q2-code-global32-model256k-20261030-r636",
     "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
     "receipt": "docs/development/validation/qwen-q2-code-global32-model256k-r636-preparation-2026-10-30.json",
-    "receipt_sha256": "3628bb02933420a34187acd0b6cf4cbba05f279a5f23034e3cebcbea069d421e",
+    "receipt_sha256": "33897e2eaa98e855f469b5501638a98947103b732b26826b079c6131b2dcc7bf",
     "GPU_scope_complete": false,
     "performance_comparison_complete": false,
     "completed_cases": [
@@ -19390,6 +19390,12 @@
         "case": "control-a",
         "event": "case_complete",
         "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
       }
     ],
     "admission": {
@@ -19450,6 +19456,12 @@
         "case": "control-a",
         "event": "case_complete",
         "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
       }
     ],
     "closed_diagnostic_comparison": {
@@ -19521,6 +19533,22 @@
       "new_GPU_result": false,
       "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/publication-CPU-controls.json",
       "receipt_sha256": "dc958194f78eddf6471f74441e25d7eb6295a6c21f167fb5deb48f99892cd428"
+    },
+    "first_measured_AB_pair_passed": true,
+    "full_ABBA_complete": false,
+    "raw_publication_CPU_controls": {
+      "passed": true,
+      "historical_raw_frontiers": 768,
+      "historical_complete_output_tokens": 98304,
+      "corruption_controls_refused": 6,
+      "new_GPU_result": false,
+      "final_publication_gate_executed": false,
+      "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-CPU-controls.json",
+      "receipt_sha256": "667c4812650e3da5f9f9c0982ec498c547a0bc928b4a748cfe2a59d305843c9d",
+      "initial_CPU_reader_exit": 1,
+      "corrected_CPU_reader_exit": 0,
+      "correction": "Protocol digest is the int32 token-buffer SHA256, not compact JSON bytes; full physical IDs remain checked",
+      "frozen_GPU_inputs_changed": false
     }
   }
 }

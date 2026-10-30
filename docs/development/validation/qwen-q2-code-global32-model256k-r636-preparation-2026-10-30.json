@@ -91,6 +91,12 @@
       "case": "control-a",
       "event": "case_complete",
       "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "event": "case_complete",
+      "index": 5
     }
   ],
   "local_driver": {
@@ -104,7 +110,7 @@
   "selected_build": "build/q2-ssm-lds-layout-normal-r627",
   "MTP_paused": true,
   "future_grant": false,
-  "observation_scope": "Checkpoint only: profiles, both warmups and control-a complete; candidate-a active. Full ABBA, replay and closure remain.",
+  "observation_scope": "Checkpoint only: profiles, both warmups, control-a and candidate-a complete. Remaining two measured walks, replay and closure remain.",
   "measured_progress_observation": {
     "path": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/measured-progress-observation.json",
     "sha256": "a2a6dcb114e04d07179993556d165a51d524aba17736d2a27c87ef20d3b783f5"
@@ -117,5 +123,19 @@
     "new_GPU_result": false,
     "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/publication-CPU-controls.json",
     "receipt_sha256": "dc958194f78eddf6471f74441e25d7eb6295a6c21f167fb5deb48f99892cd428"
+  },
+  "raw_publication_CPU_controls": {
+    "passed": true,
+    "historical_raw_frontiers": 768,
+    "historical_complete_output_tokens": 98304,
+    "corruption_controls_refused": 6,
+    "new_GPU_result": false,
+    "final_publication_gate_executed": false,
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/raw-publication-CPU-controls.json",
+    "receipt_sha256": "667c4812650e3da5f9f9c0982ec498c547a0bc928b4a748cfe2a59d305843c9d",
+    "initial_CPU_reader_exit": 1,
+    "corrected_CPU_reader_exit": 0,
+    "correction": "Protocol digest is the int32 token-buffer SHA256, not compact JSON bytes; full physical IDs remain checked",
+    "frozen_GPU_inputs_changed": false
   }
 }

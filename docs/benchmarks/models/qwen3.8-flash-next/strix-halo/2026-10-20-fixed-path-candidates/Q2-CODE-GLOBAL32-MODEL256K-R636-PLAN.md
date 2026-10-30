@@ -46,7 +46,8 @@ remote build/install/tuning,foreign cleanup or future grant.
 - [x] Candidate256Kprofile and its frozen gate exit0;full review/replay remains.
 - [x] Both full128-frontier256Kwarmups and their frozen case gates exit0.
 - [x] First measured full128-frontier control-a walk and frozen gate exit0.
-- [ ] Remaining candidate-a/candidate-b/control-b walks and complete ABBA comparison.
+- [x] First measured full128-frontier candidate-a walk and frozen gate exit0.
+- [ ] Remaining candidate-b/control-b walks and complete ABBA comparison.
 - [ ] Frozen independent review,all artifact hashes and exact CPUreplay.
 - [ ] Complete signed profile ledger and all128PP/ARcells/order strata.
 - [ ] Strong owned closure,release and two external scans.
@@ -115,3 +116,22 @@ CPUreplay,early-profile hashes matched to the final strong inventory and an
 explicit evidence decision before writing a result report. It neither changes
 the selected build nor modifies the frozen GPU workload. Final execution and
 independent raw-output publication verification remain pending.
+
+## First AB pair complete;raw-event publication check prepared
+
+The local keeper transcript now records6/8commands exit0,including both measured
+control-a/candidate-a full256Kwalks. Candidate-b/control-b and whole independent
+review/replay/strong release/external scans remain. No first-pair throughput is
+promoted to a complete ABBA result;the same live scope continues.
+
+The streaming publication checker is exercised on the historical R623raw logs:
+768physical prefixes,98304full output tokens and all exported integer timing
+fields match;the six source log hashes are checked before/after. Six corrupted
+prefix/hash/output/context/point/time cases are refused. CPUexit0,7.317s,peak
+84.375C under98C. No historical timing is a new R636measurement.
+
+Its first CPUtest exits1 because the new independent reader assumes JSON-hash
+bytes. The actual core-bench protocol hashes the int32 token buffer;the reader
+is corrected to that source contract and the original failed source/exit remain.
+No GPU runner,source pin,numerical code or active input is changed. The final
+R636publication gate still awaits the complete collected scope and CPUreplay.

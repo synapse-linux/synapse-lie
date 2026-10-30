@@ -1,3 +1,16 @@
+## 2026-10-30 — R636 first measured AB pair passes;raw publication checks pass
+
+Actual keeper transcript6/8commands exit0;both measured control-a/candidate-a
+walks reach256K and pass frozen gates. Candidate-b/control-b and full review/
+replay/hash/strong closure/release remain;normalR627selected,MTPpaused.
+No complete ABBA gain/default claim. Same live tool24343/supervisor179058.
+Streaming publication reader checks768historical raw prefixes,98304output tokens
+and exported exact times;all six raw hashes reverified,six altered inputs refused.
+CPUexit0,peak84.375C. Initial CPUreader hash-format assumption/failure retained;
+corrected int32-buffer contract leaves frozen GPU sources/inputs unchanged.
+The final publication gate is prepared,not yet executed on R636.
+[Scope/checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md).
+
 ## 2026-10-30 — R636 first measured256Kwalk passes;publication checks ready
 
 Same live driver24343/supervisor179058,start79780153. Both profiles,both full
