@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R636 live,profiles0/0;control warmup92/128frontiers observed22:01:19UTC. Numerical binary/frozen gates unchanged;full-curve report arithmetic/CSV validated on historical768samples,seven corrupt data refusals. No new R636rates/default change.",
+  "current_work": "R636 live:both256Kprofiles and full control warmup/gates0;candidate warmup then measuredABBA remain. Read-only CPU profile comparison confirms same geometry/AR;Q2target+2.541790%latency,other unchanged kernels also slower. Counterevidence retained,no profile-derived speed/default claim.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -19401,6 +19401,31 @@
       "negative_controls": 7,
       "actual_new_GPU_result": false,
       "source_sha256": "cd4af88bae4becdfbcf3515f68d64a87a6b0dae1ab539e485454d97b4f22d4c3"
+    },
+    "observed_case_completions": [
+      {
+        "index": 0,
+        "case": "profile-control-262144",
+        "actual_exit_code": 0
+      },
+      {
+        "index": 1,
+        "case": "profile-candidate-262144",
+        "actual_exit_code": 0
+      },
+      {
+        "index": 2,
+        "case": "control-warmup",
+        "actual_exit_code": 0
+      }
+    ],
+    "closed_diagnostic_comparison": {
+      "passed": true,
+      "Q2_latency_delta_percent": 2.5417900611693023,
+      "other_geometry_and_AR_identical": true,
+      "closure_residual_ns": 0,
+      "unprofiled_speed_claim": false,
+      "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/profile-comparison-summary.json"
     }
   }
 }

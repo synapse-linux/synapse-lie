@@ -76,3 +76,24 @@ was incorrect:byte inspection confirms the writer already uses LF;it is unchange
 Read-only observation at2026-10-30T22:01:19UTC confirms the same supervisor live
 and control warmup through188416tokens(92/128frontiers). No partial warmup rates
 are reported;full review/replay/closure and a performance decision remain pending.
+
+## Completed-profile CPU comparison while warmups continue
+
+Both frozen profile gates exit0 and the full native control warmup exits0.
+A read-only GPU-masked CPU comparison of the completed profile proofs confirms
+128chunks/6144Q2calls per arm,identical normalized prefill counts,all other
+launch geometry and ordinary AR counts. The complete signed interval ledger
+closes with zero residual. Its actual case-proof hashes are retained for final
+strong-inventory cross-check;this is not a completed whole-scope qualification.
+
+The profiled Q2target sum is18.384774657s native versus18.852077032s global32
+(+2.541790%latency). Whole profiled kernel sum changes+5.300586720s,of which
++0.467302375s is the changed Q2family and+4.833284345s is other unchanged kernels.
+Profile span changes+5.326589277s. These are retained negative diagnostics,not
+unprofiled throughput or an identified thermal/bandwidth/algorithm cause.
+Complete the predeclared warmups/ABBA and keep all signs before a decision.
+
+The first read-only observer passes an extra argument to the frozen helper and
+exits1,with no GPUrequest or remote file mutation. Its source/exit/error remain;
+the corrected two-argument observer exits0. The active numerical runner and
+its frozen source bytes are unchanged.

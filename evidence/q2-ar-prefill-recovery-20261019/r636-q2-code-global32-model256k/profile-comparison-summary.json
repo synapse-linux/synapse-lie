@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "CPU_analysis_of_closed_diagnostics": true,
+  "read_only": true,
+  "new_GPU_model_requests": 0,
+  "unprofiled_performance_assessed": false,
+  "actual_Q2_calls": [
+    6144,
+    6144
+  ],
+  "actual_chunks": [
+    128,
+    128
+  ],
+  "only_expected_Q2_kernel_name_normalized": true,
+  "all_other_launch_geometry_identical": true,
+  "AR_dispatch_identical": true,
+  "target_latency_delta_percent": 2.5417900611693023,
+  "target_delta_ns": 467302375,
+  "other_kernel_delta_ns": 4833284345,
+  "interval_deltas_ns": {
+    "kernel_ns": 5300586720,
+    "union_ns": 5300591192,
+    "span_ns": 5326589277,
+    "gap_ns": 25998085,
+    "overlap_ns": -4472
+  },
+  "closure_residual_ns": 0,
+  "causal_explanation_established": false,
+  "full_ABBA_decision_pending": true,
+  "input_sha256": {
+    "0-profile-control-262144-case-review.json": "209f7b7db8417908110ccc56df6a39c5cf7c65b301ec26eb200daf2a38b6cd9c",
+    "0-profile-control-262144-exit.json": "aafdaac4e6603c27d16df63a977fff2874ee1cecf55db460e9aaafbf2ae70f52",
+    "1-profile-candidate-262144-case-review.json": "965320635e42cb5be9de315c7f18aac2e7595f733e69b8fca717094e6e18a7ec",
+    "1-profile-candidate-262144-exit.json": "c49f3de7f7f16634c65a88b9c232bb7b4e8ae3d62382e49e2e469513c3b3754d"
+  },
+  "frozen_reader_sha256": "2cb16b63ccb36c44bf27539a235e373f95fe7de4d0ad6bfbb80d30b94b04c0fe",
+  "initial_observer_argument_error_exit": 1,
+  "corrected_observer_exit": 0,
+  "model_scope_affected_by_observer_error": false
+}

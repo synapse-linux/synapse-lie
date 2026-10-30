@@ -1,3 +1,15 @@
+## 2026-10-30 — R636 native full warmup passes;diagnostic counterevidence retained
+
+Same live R636driver/session24343. Both256Kprofile gates and full native128-
+frontier warmup/gate0;candidate warmup/four measuredABBAwalks remain. Read-only
+CPUcomparison confirms6144Q2calls per arm,identical other geometry/AR and zero
+ledger residual. Profile Q2latency+2.541790%,whole kernel sum+5.300587s with
++4.833284s outside the changed family. These negative diagnostics are retained;
+no unprofiled-speed or causal thermal/bandwidth conclusion follows. Observer's
+initial CPUargument error is preserved;corrected comparison0,no remote mutation.
+NormalR627selected,MTPpaused,scope still active and goal open.
+[Scope/diagnostics](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md).
+
 ## 2026-10-30 — R636 live;offline report verification complete
 
 Same driver3710449/start41811102,remote179058/start79780153 remains active.
