@@ -36,6 +36,9 @@ if(LIE_SSM_COMPONENT STREQUAL "q8-tap-cache")
 elseif(LIE_SSM_COMPONENT STREQUAL "input-buffer")
   set(LIE_SSM_COMPARISON LIE_SSM_INPUT_BUFFER_COMPARISON=1)
   set(LIE_SSM_SYMBOL_HEADER ssm-input-buffer-symbols.h)
+elseif(LIE_SSM_COMPONENT STREQUAL "q8-token-buffer")
+  set(LIE_SSM_COMPARISON LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON=1)
+  set(LIE_SSM_SYMBOL_HEADER ssm-q8-token-buffer-symbols.h)
 else()
   message(FATAL_ERROR "Unknown immutable SSM qualification component")
 endif()
@@ -62,6 +65,10 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 if(LIE_SSM_COMPONENT STREQUAL "input-buffer")
   add_test(NAME ssm-input-buffer-review COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-input-buffer-review.py")
+endif()
+if(LIE_SSM_COMPONENT STREQUAL "q8-token-buffer")
+  add_test(NAME ssm-q8-token-buffer-review COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-q8-token-buffer-review.py")
 endif()
 foreach(test IN ITEMS ssm-reviewer-dispatch ssm-stages ssm-register-b-review
     ssm-b-pingpong-review ssm-scale-register-review ssm-q8-native-address-review

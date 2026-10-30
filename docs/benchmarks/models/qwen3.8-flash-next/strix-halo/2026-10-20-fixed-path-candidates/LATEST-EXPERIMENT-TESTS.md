@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen SSM experiments: actual tests and open gates
 
-Snapshot 2026-10-30, R612 and R615-r2 complete closure/replay verified.
+Snapshot 2026-10-30, R612,R615-r2 and R616 complete closure/replay verified.
 "CPU/static" does not mean a GPU experiment was run. PP/AR rates below come
 only from unprofiled original-model corpus-walks. Operator milliseconds measure
 the complete isolated GPU operator and cannot be read as model tok/s.
@@ -15,6 +15,7 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R613 argument/operand intake | No GPU run; no new kernel introduced | No performance claim | Eight CPU decoder negatives and full-object static audit pass |
 | R614 F16 activation buffer addressing | Actual GPU qualification completed by R615-r2 | See R615-r2 below | Numerical pass,timing negative;private OFF |
 | R615-r2 complete qualifier for R614 | Full arrays/FP64/history/tails/changed graphs/module pass;34hashes/exact CPUreplay/two external scans pass | 4.837063 to4.897524ms,+1.249947%latency;0/6pairs improve | Complete;privateOFF,no unchanged model retry |
+| R616 selected-buffer256-token reuse | Actual full arrays/FP64/history/tails/changed graphs/full ABI/module pass;34hashes/exact replay/two scans pass | 4.852518 to5.219832ms,+7.569564%latency;0/6pairs improve | Complete;privateOFF,no unchanged model retry |
 
 R611 unprofiled rates, C1 AR/noMTP, PP2048/chunk2048/TG128, cache off:
 
@@ -44,3 +45,8 @@ The initial R615 attempt failed TCP connection before remote execution and is
 retained separately. R2 uses the same immutable object/binary and passes all
 numerical gates,then loses all6 timing pairs. No model/default follows. No own
 GPUjob remains after verified release;R584selected,MTPpaused.
+
+[R616 complete GPU report](SSM-Q8-TOKEN-BUFFER-COMPONENT-R616.md) adds the actual current-buffer token-reuse
+comparison. All original array/timing oracles remain;the specific variant is
+slower in every measured pair. The original global-parent negatives were not
+used as a permanent algorithm veto. No selected-default change follows.

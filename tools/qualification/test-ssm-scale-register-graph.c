@@ -1,10 +1,22 @@
 /* SPDX-License-Identifier: MIT */
 /* Real host argument parser/refusal coverage; no device memory is accessed. */
+#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+#include "ssm-q8-token-buffer-probe.h"
+#else
 #include "ssm-probe-graph.h"
+#endif
 #include <assert.h>
 #include <stdio.h>
 
-#if defined(LIE_TEST_SSM_FULL_TOKENS) && LIE_TEST_SSM_FULL_TOKENS
+#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+static bool graph_node(unsigned comparison,const lie_scm_binding *b,
+    unsigned arm,unsigned stage,const void *const *args,size_t nargs,
+    const uint32_t grid[3],const uint32_t block[3],size_t lds) {
+  return comparison==1 && lie_ssm_q8_token_buffer_graph_node(
+      b,arm,stage,args,nargs,grid,block,lds);
+}
+enum { comparison_count=1 };
+#elif defined(LIE_TEST_SSM_FULL_TOKENS) && LIE_TEST_SSM_FULL_TOKENS
 static bool graph_node(unsigned comparison,const lie_scm_binding *b,
     unsigned arm,unsigned stage,const void *const *args,size_t nargs,
     const uint32_t grid[3],const uint32_t block[3],size_t lds) {
@@ -54,6 +66,9 @@ int main(void) {
     }
     const bool small=false;
     uint32_t grid[3]={stage?40:small?32:16,stage?64:small?128:64,stage?3:1},block[3]={256,1,1};
+#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+    if(arm==1 && stage==0){grid[0]=8;block[0]=512;}
+#endif
     const size_t count=stage?7:12;
 #define VALID() graph_node(comparison,&b,arm,stage,args,count,grid,block,0)
     assert(VALID());

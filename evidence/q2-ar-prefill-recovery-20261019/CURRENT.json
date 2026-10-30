@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R615-r2 actual original-input buffer qualification;numerics pass,latency+1.249947%,private OFF,34hash/exact CPU replay/two external scans",
+  "latest_completed_block": "R616 current-buffer256token reuse:actual GPU numerical pass,latency+7.569564%,private OFF;34hash/exact CPU replay/two scans",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-input-buffer-20261030-r615-r2",
-    "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
-    "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
-    "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
-    "released_at": "2026-10-30T13:17:33.244850+00:00",
+    "label": "lie-ssm-q8-token-buffer-20261030-r616",
+    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
+    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
+    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
+    "released_at": "2026-10-30T13:58:18.809047+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
@@ -20,7 +20,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
+  "next": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -47,11 +47,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-input-buffer-20261030-r615-r2",
-    "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
-    "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
-    "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
-    "released_at": "2026-10-30T13:17:33.244850+00:00",
+    "label": "lie-ssm-q8-token-buffer-20261030-r616",
+    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
+    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
+    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
+    "released_at": "2026-10-30T13:58:18.809047+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
+  "next_action": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
+  "current_work": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress:R612method206CPU/21live-state gates,frozen actual GPU admission checkpointa69270f3d",
+  "previous_goal_turn_classification": "no progress:status restatement only;revalidated source/measurements and implemented/testedR616",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R613selected-byte/argument proof rejects redundant M/K proposal,historical negatives and operand budget audited;R612driver23745 confirmed live",
+  "current_goal_turn_classification": "progress:implemented and actually GPU-qualified the current-buffer token-reuse hypothesis;retained negative timing and exact numerical proof",
   "last_completed_block": "R613CPU/static SSM argument/operand intake complete;R612actual full256K workload remains live",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -6414,11 +6414,11 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-input-buffer-20261030-r615-r2",
-    "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
-    "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
-    "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
-    "released_at": "2026-10-30T13:17:33.244850+00:00",
+    "label": "lie-ssm-q8-token-buffer-20261030-r616",
+    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
+    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
+    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
+    "released_at": "2026-10-30T13:58:18.809047+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
@@ -8167,7 +8167,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
+  "next_available_safe_action": "Localize the selected SSM operand-preparation,WMMA and convolution/transpose costs before selecting another source axis;retain HC and routed-family attribution. Do not repeat this slower current-buffer256-token instance unchanged. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17513,11 +17513,11 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-input-buffer-20261030-r615-r2",
-    "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
-    "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
-    "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
-    "released_at": "2026-10-30T13:17:33.244850+00:00",
+    "label": "lie-ssm-q8-token-buffer-20261030-r616",
+    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
+    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
+    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
+    "released_at": "2026-10-30T13:58:18.809047+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
@@ -18846,5 +18846,16 @@
     "remote_execution_started": false,
     "remote_directory_absent_verified": true,
     "retry_preparation": "evidence/q2-ar-prefill-recovery-20261019/r615r2-ssm-input-buffer-component"
+  },
+  "r616": {
+    "receipt": "docs/development/validation/qwen-ssm-q8-token-buffer-component-2026-10-30.json",
+    "actual_GPU_test": true,
+    "passed": true,
+    "numerical_gate": true,
+    "concrete_candidate_OFF": true,
+    "latency_change_percent": 7.569564005480012,
+    "improving_pairs": 0,
+    "model_caller_integrated": false,
+    "normal_default_changed": false
   }
 }

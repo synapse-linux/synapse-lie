@@ -1,0 +1,8 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r616-ssm-q8-token-buffer/guard-mutants-final/not_private.hip:24:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:8:2: error: "SSM Q8 token reuse requires the private buffer and token ownership qualifiers"
+    8 | #error "SSM Q8 token reuse requires the private buffer and token ownership qualifiers"
+      |  ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc:21:2: error: "SSM Q8 addressing requires the private numerical qualifier"
+   21 | #error "SSM Q8 addressing requires the private numerical qualifier"
+      |  ^
+2 errors generated when compiling for host.

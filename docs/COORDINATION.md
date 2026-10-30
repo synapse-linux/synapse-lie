@@ -15906,3 +15906,43 @@ waiver,no waived check claimed. No own job/FD/lease/waiter/reservation/futuregra
 remains. Numerical gate passes but latency+1.249947%,all6pairs lose;privateOFF.
 No model inference/build/install/tuning/conversion/cleanup or new quality claim.
 Any later GPUwork needs a fresh bounded scope/live checks;R584selected,MTPpaused.
+
+### R616 frozen selected-buffer token-reuse qualification — 2026-10-30
+
+Single run `lie-ssm-q8-token-buffer-20261030-r616`, plan SHA256
+`9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e`.
+Fresh read-only boot/registry/KFD/model-stat/CPU/RAM/disk gates pass against
+R615-r2 release `12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51`.
+One synthetic complete projection/convolution fixture;no model inference.
+Only token ownership changes:current original-Q8 buffer-mode2 BM256/BN128
+8waves toBM256/BN256 16waves. The canonical numerical body,original160byte ABI,
+Q8 codes/scales,F16 reconstruction,ordered K16 WMMA/F32,history/tails stay.
+All25 retained native functions/full metadata are byte-exact.6normal/sanitizer
+entry/coordinate/graph tests,11shared reviewer/graph tests,7wrong HIP envelopes,
+60method and20fresh-state negative controls pass. Numerical GPU/performance
+remain unproven before this scope executes;normalR584/MTPpaused unchanged.
+Original Q8 lane payload halves at2048rows;combined logical payload falls25.76%,
+LDS48to64KiB. Neither physical DRAM traffic nor speed is inferred. Historical
+R246 global-parent+9.98% and R512+4.83%/frozen review1 remain counterevidence,
+not current-buffer tests. Full arrays/FP64/history/tails/changed graph inputs
+and coefficients/actual loaded module precede complete-operator timing.
+CPU100C,command900s,whole2400s;stop firstfailure. Owner waiver remains
+leases=[]/owner-waived-five-fds,ports=[];no waived check or futuregrant claimed.
+Owned keeper retains closure authority through hash/review/two retirement
+scans/strong closure/release;external scans and exact saved CPU replay follow.
+No remote build,install,tuning,model hash,conversion,foreign cleanup or service.
+
+### R616 FINE current-buffer token-reuse scope — 2026-10-30
+
+Run`lie-ssm-q8-token-buffer-20261030-r616`,plan`9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e` completes its one frozen
+synthetic fixture,preflight,frozen independent review and owned driver0.
+34hashes(33local),exact saved remote full-array CPUreplay and two external
+retirement scans pass. Strong`7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6`;
+release`2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6`,released`2026-10-30T13:58:18.809047+00:00`.
+Owned PID/start/groups absent,KFDempty,boot/model-stat/registry links exact;
+scans precede CPU replay,no later scan claimed. Leases=[],ports=[]under owner
+waiver;no waived check or futuregrant. CPU/GPU76.125/62.000C,
+CPU100C. No model inference,remote build/install/tuning/conversion/foreign
+cleanup. Numerical gate passes but all6timing pairs regress+7.569564%aggregate;
+privateOFF,R584selected,MTPpaused. No own job/FD/lease/waiter/reservation remains.
+Any subsequent GPUscope needs a fresh bounded freeze/live admission.

@@ -1,0 +1,26 @@
+import hashlib,importlib.util,json,os,resource,signal
+from pathlib import Path
+signal.alarm(700);resource.setrlimit(resource.RLIMIT_CPU,(600,600));os.nice(10)
+os.environ.update(HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1',CUDA_VISIBLE_DEVICES='-1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+r=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-q8-token-buffer-20261030-r616')
+def sha(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def temp(signum,frame):
+ for hw in Path('/sys/class/hwmon').glob('hwmon*'):
+  if (hw/'name').exists()and(hw/'name').read_text().strip()=='k10temp':
+   for p in hw.glob('temp*_input'):assert int(p.read_text())<=100000,'CPU temperature limit'
+signal.signal(signal.SIGALRM,lambda*x:(_ for _ in()).throw(TimeoutError('Replay wall bound')))
+signal.signal(signal.SIGVTALRM,temp);signal.setitimer(signal.ITIMER_VIRTUAL,1,1);temp(None,None)
+s=json.loads((r/'strong-closure.json').read_bytes())
+for n,w in s['artifact_hashes'].items():assert sha(r/n)==w,n
+spec=importlib.util.spec_from_file_location('replay',r/'review.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+result=m.check(r,sha(r/'plan.json'));saved=json.loads((r/'independent-review.json').read_bytes())
+assert all(saved.get(k)==v for k,v in result.items()),'Replay differs'
+assert result['full_array_pairs']==22 and result['FP64_witness_pairs']==44
+for name in ('numerical',):
+ q=result['case_results'][name]
+ assert q['full_array_pairs']==22 and len(q['timing']['pairs'])==8 and q['changed_graph_coefficients_independently_checked']['coefficient_values']==122880
+for n,w in s['artifact_hashes'].items():assert sha(r/n)==w,n
+temp(None,None)
+paths={name:str(r/name/'arrays.bin.gz')for name in ('numerical',)}
+print(json.dumps(dict(passed=True,GPU_used=False,identical_to_frozen_review=True,artifact_hashes_verified=s['artifact_hashes'],artifact_hashes_reverified_after_replay=True,full_array_cpu_replay=result,raw_arrays_paths=paths,raw_arrays_bytes={k:Path(v).stat().st_size for k,v in paths.items()})))

@@ -1,0 +1,31 @@
+{
+  "schema": "lie.qwen.ssm-q8-token-buffer.provenance.v1",
+  "license": "MIT",
+  "upstream": {
+    "project": "Gufo",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "canonical_adapted_body": "kernels/hip/qwen_flash/f16_projection_body.inc"
+  },
+  "selected_parent": "R584 original-Q8 buffer-mode2 captured byR606",
+  "candidate": "Private current-buffer256-token reuse over original Q8/F16/F32 values",
+  "single_canonical_numerical_body": true,
+  "new_precision_conversion": false,
+  "exact_native_GPU_functions": 25,
+  "full_native_metadata_unchanged": true,
+  "numerical_object": {
+    "path": "build/q2-ssm-q8-token-buffer-r616/CMakeFiles/ssm_q8_token_buffer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-q8-token-buffer-probe.hip.o",
+    "sha256": "10baff269492d47b5bf2ca1b4e30b8f1fe248d20084e7cc80a1a103ebcbaf493"
+  },
+  "complete_GPU_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r616-ssm-q8-token-buffer/images-final/co00.hsaco",
+    "sha256": "0731e97cd832e5c0cc60ad8d90978d77379b1ab89fdbaf0de0c0c80c466fe8d0",
+    "bytes": 2203560
+  },
+  "numerical_object_recompiled_for_qualifier": false,
+  "numerical_GPU_qualified": true,
+  "actual_GPU_launch_verified": true,
+  "model_caller_integrated": false,
+  "normal_default_changed": false,
+  "actual_GPU_result": "docs/development/validation/qwen-ssm-q8-token-buffer-component-2026-10-30.json",
+  "future_grant": false
+}

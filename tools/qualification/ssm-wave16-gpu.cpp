@@ -170,11 +170,27 @@ static_assert(!kTapCache && !kTile128 && !kQ8Address && !kBPingpong && !kFullTok
 #else
 static constexpr bool kInputBuffer=false;
 #endif
-static constexpr bool kFullKernelABI=kSmallTile || kScaleRegister || kFullTokens || kQ8Address || kTile128 || kTapCache || kInputBuffer;
+#if defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
+#include "ssm-q8-token-buffer-probe.h"
+#include "ssm-q8-token-buffer-symbols.h"
+static constexpr bool kTokenBuffer=true;
+static_assert(!kInputBuffer && !kTapCache && !kTile128 && !kQ8Address && !kBPingpong &&
+    !kFullTokens && !kScaleRegister && !kSmallTile && !kRegisterBProbe && !kCompactQ8 &&
+    !kWavePartition && !kRegisterAProbe && !kTokenReuse && !kStage && !kRowSerial && !kBStriped);
+#else
+static constexpr bool kTokenBuffer=false;
+#endif
+static constexpr bool kFullKernelABI=kSmallTile || kScaleRegister || kFullTokens || kQ8Address || kTile128 || kTapCache || kInputBuffer || kTokenBuffer;
 
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
+#if defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
+static constexpr auto CandidateSsm=lie_qualify_ssm_q8_token_buffer_candidate;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=1;
+static constexpr const char *kVariantField="token_buffer";
+static constexpr const char *kOperator="ssm-q8-token-buffer";
+#elif defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
 static constexpr auto CandidateSsm=lie_qualify_ssm_input_buffer_candidate;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
@@ -299,7 +315,9 @@ static constexpr const char *kVariantField="wave_variant";
 static constexpr const char *kOperator="ssm-wave16";
 #endif
 
-#if defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
+#if defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
+static constexpr auto ParentSsm=lie_qualify_ssm_q8_token_buffer_parent;
+#elif defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
 static constexpr auto ParentSsm=lie_qualify_ssm_input_buffer_parent;
 #elif defined(LIE_SSM_TAP_CACHE_COMPARISON)
 static constexpr auto ParentSsm=lie_qualify_ssm_q8_tap_cache_parent;
@@ -328,7 +346,7 @@ static void require(bool value,const char*message) {
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON) || defined(LIE_SSM_SCALE_REGISTER_COMPARISON) || \
     (defined(LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) && LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) || defined(LIE_SSM_Q8_ADDRESS_COMPARISON) || defined(LIE_SSM_TILE128_COMPARISON) || defined(LIE_SSM_TAP_CACHE_COMPARISON) || defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
+    (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) || defined(LIE_SSM_Q8_ADDRESS_COMPARISON) || defined(LIE_SSM_TILE128_COMPARISON) || defined(LIE_SSM_TAP_CACHE_COMPARISON) || defined(LIE_SSM_INPUT_BUFFER_COMPARISON) || defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
 static void compact_graph(hipGraph_t graph,hipStream_t stream,
                           const lie_scm_binding *bindings,unsigned chains,
                           int timing_arm=-1) {
@@ -370,9 +388,11 @@ static void compact_graph(hipGraph_t graph,hipStream_t stream,
       const unsigned id=chain*2+stage;
       const size_t nargs=stage?7:kFullKernelABI?12:arm?8:12;
       if(!(seen&(1u<<id))&&!std::strcmp(name,names[arm][stage])&&
-#if defined(LIE_SSM_TILE128_COMPARISON)
+#if defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
+          lie_ssm_q8_token_buffer_graph_node(&bindings[chain],arm,stage,p.kernelParams,nargs,grid,block,p.sharedMemBytes)
+#elif defined(LIE_SSM_TILE128_COMPARISON)
           lie_ssm_q8_tile128_graph_node(&bindings[chain],arm,stage,p.kernelParams,nargs,grid,block,p.sharedMemBytes)
-#elif defined(LIE_SSM_Q8_ADDRESS_COMPARISON) || defined(LIE_SSM_TAP_CACHE_COMPARISON) || defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
+#elif defined(LIE_SSM_Q8_ADDRESS_COMPARISON) || defined(LIE_SSM_TAP_CACHE_COMPARISON) || defined(LIE_SSM_INPUT_BUFFER_COMPARISON) || defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
           lie_scm_graph_node_layout(&bindings[chain],arm,stage,p.kernelParams,nargs,grid,block,p.sharedMemBytes,true,false)
 #elif defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
           lie_ssm_full_tokens_graph_node(&bindings[chain],arm,stage,p.kernelParams,nargs,grid,block,p.sharedMemBytes)
@@ -522,7 +542,9 @@ static void cross_check_clock(Device&owned,SsmStageCapture&stages) {
 #endif
 int main(int argc,char**argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
-#if defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
+#if defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
+    std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-q8-token-buffer\",\"full_kernel_ABI\":true,\"performance_assessed\":false}");
+#elif defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
     std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-input-buffer\",\"full_kernel_ABI\":true,\"performance_assessed\":false}");
 #elif defined(LIE_SSM_TAP_CACHE_COMPARISON)
     std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-q8-tap-cache\",\"full_kernel_ABI\":true,\"performance_assessed\":false}");
@@ -550,7 +572,7 @@ int main(int argc,char**argv) {
   FILE* witness=std::fopen(witness_path.c_str(),"wx");
   if(!witness){gzclose(output);return 2;}
   FILE* coefficients=nullptr;
-  if constexpr(kTapCache || kInputBuffer) {
+  if constexpr(kTapCache || kInputBuffer || kTokenBuffer) {
     const std::string path=std::string(argv[2])+".coefficients.bin";
     coefficients=std::fopen(path.c_str(),"wx");
     if(!coefficients){std::fclose(witness);gzclose(output);return 2;}
@@ -723,7 +745,7 @@ int main(int argc,char**argv) {
               "Unexpected feature-reuse projection geometry");
           projection_functions[projections++]=params.func;
         }
-        if(kTokenReuse && params.gridDim.y==64 && params.gridDim.z==1){
+        if((kTokenReuse || kTokenBuffer) && params.gridDim.y==64 && params.gridDim.z==1){
           require(projections<2 &&
               ((params.gridDim.x==16 && params.blockDim.x==256) ||
                (params.gridDim.x==8 && params.blockDim.x==512)),
@@ -732,7 +754,7 @@ int main(int argc,char**argv) {
         }
         if(params.blockDim.x==512){
           ++wave16_blocks;
-          require(params.gridDim.x==(kTokenReuse?8u:16u)&&params.gridDim.y==(kFeatureReuse?32u:64u)&&params.gridDim.z==1,
+          require(params.gridDim.x==((kTokenReuse || kTokenBuffer)?8u:16u)&&params.gridDim.y==(kFeatureReuse?32u:64u)&&params.gridDim.z==1,
                   "Unexpected wave16 projection grid");
         }else{
           require(params.blockDim.x==256,"Unexpected native SSM block size");
@@ -744,7 +766,7 @@ int main(int argc,char**argv) {
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
         std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":4,\"block512\":0,\"distinct_projection_functions\":2}");
-      }else if constexpr(kTokenReuse){
+      }else if constexpr(kTokenReuse || kTokenBuffer){
         require(native_blocks==3 && wave16_blocks==1 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Token-reuse/native projection functions must be distinct");
@@ -768,7 +790,7 @@ int main(int argc,char**argv) {
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON) || defined(LIE_SSM_SCALE_REGISTER_COMPARISON) || \
     (defined(LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) && LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) || defined(LIE_SSM_Q8_ADDRESS_COMPARISON) || defined(LIE_SSM_TILE128_COMPARISON) || defined(LIE_SSM_TAP_CACHE_COMPARISON) || defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
+    (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) || defined(LIE_SSM_Q8_ADDRESS_COMPARISON) || defined(LIE_SSM_TILE128_COMPARISON) || defined(LIE_SSM_TAP_CACHE_COMPARISON) || defined(LIE_SSM_INPUT_BUFFER_COMPARISON) || defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
       const lie_scm_binding graph_bindings[2]={
         {weights+G*4,input+G,conv+G,history+G,qa+G,va+G,2048},
         {weights+G*4,input+G,conv+G,history+G,qb+G,vb+G,2048}};
@@ -778,7 +800,7 @@ int main(int argc,char**argv) {
       for(unsigned pass=0;pass<3;++pass){
         for(std::size_t i=G;i<hx.size()-G;++i)
           hx[i]=std::bit_cast<std::uint16_t>(__float2half_rn((int(random_word(state)%129)-64)/64.0f));
-        if constexpr(kTapCache || kInputBuffer) {
+        if constexpr(kTapCache || kInputBuffer || kTokenBuffer) {
           for(std::size_t i=0;i<C*4;++i)
             hc[G+i]=(int((i*17+pass*7)%129)-64)/256.0f;
           require(std::fwrite(hc.data()+G,sizeof(float),C*4,coefficients)==C*4 &&
@@ -860,7 +882,7 @@ int main(int argc,char**argv) {
     (defined(LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) && LIE_QWEN_SSM_REGISTER_B_DIAGNOSTIC) || \
     (defined(LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) && LIE_QWEN_SSM_B_STRIPED_DIAGNOSTIC) || defined(LIE_SSM_SMALL_COMPARISON) || defined(LIE_SSM_SCALE_REGISTER_COMPARISON) || \
     (defined(LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) && LIE_QWEN_SSM_B_PINGPONG_DIAGNOSTIC) || \
-    (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) || defined(LIE_SSM_Q8_ADDRESS_COMPARISON) || defined(LIE_SSM_TILE128_COMPARISON) || defined(LIE_SSM_TAP_CACHE_COMPARISON) || defined(LIE_SSM_INPUT_BUFFER_COMPARISON)
+    (defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) || defined(LIE_SSM_Q8_ADDRESS_COMPARISON) || defined(LIE_SSM_TILE128_COMPARISON) || defined(LIE_SSM_TAP_CACHE_COMPARISON) || defined(LIE_SSM_INPUT_BUFFER_COMPARISON) || defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
       lie_scm_binding timing_bindings[banks];
       for(unsigned bank=0;bank<banks;++bank)
         timing_bindings[bank]={bank_w[bank],input+G,conv+G,history+G,
@@ -874,7 +896,7 @@ int main(int argc,char**argv) {
       float elapsed[2]{};
       for(unsigned order=0;order<2;++order){
         const unsigned arm=(round+order)%2;
-        if constexpr(kBPingpong || kBStriped || kSmallTile || kScaleRegister || kFullTokens || kQ8Address || kTile128 || kTapCache || kInputBuffer) {
+        if constexpr(kBPingpong || kBStriped || kSmallTile || kScaleRegister || kFullTokens || kQ8Address || kTile128 || kTapCache || kInputBuffer || kTokenBuffer) {
           // Equal per-arm conditioning is outside the event interval. Preserve
           // the three complete operators and all subsequent full-output checks.
           for(unsigned replay=0;replay<8;++replay)

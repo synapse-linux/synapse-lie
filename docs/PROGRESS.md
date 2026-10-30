@@ -1,3 +1,31 @@
+## 2026-10-30 — R616 selected-buffer token-reuse source and GPU block closed
+
+One materially new current-buffer Q8 token-reuse instance changes BM256/BN128,
+8wave32 toBM256/BN256,16wave32 with the full native160byte ABI. The same
+canonical body retains original Q8/F16/F32 values,K16 order,convolution/history/
+tails and two retired transpose cohorts. No new precision loss or global mirror.
+All25 native functions/full metadata stay byte-exact. Logical repeated weight
+payload halves;LDS48to64KiB is charged,not assumed faster. Historical global-
+parent token-reuse negatives remain separate from this current-buffer result.
+
+6entry/coordinate/graph CPU/sanitizer tests,11shared qualifier tests,7wrong-HIP
+instantiations,60method and20fresh-state negatives pass. Actual GPU fixture,
+preflight,frozen review and owned driver exit0.22full arrays bit-exact,44FP64,
+22corrupted-array controls,3changed activation/coefficient graph replays and
+48timed full-array comparisons pass. Actual26function module/full160byte ABI/
+projection grids16x64to8x64 and blocks256to512 verify. Numerical object reused.
+
+Complete operator4.852518to5.219832ms,+7.569564%latency,0/6pairs improve;
+parent-first+7.070119%,candidate-first+8.071867%. PrivateOFF;no unchanged model
+retry. No occupancy/stall/physical-bandwidth cause is inferred from ISA counts.
+34hashes(33local),exact saved remote full-array CPUreplay and two external
+retirement scans pass. Strong`7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6`;
+release`2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6`,at`2026-10-30T13:58:18.809047+00:00`.
+CPU/GPU76.125/62.000C,CPU100C. Waived leases/ports
+empty,no waived check or futuregrant. No own GPUjob remains,R584selected,
+MTPpaused;broader P01/P05/E/F and2300PP/37AR remain open.
+[Every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TOKEN-BUFFER-COMPONENT-R616.md).
+
 ## 2026-10-30 — R615-r2 closes R614 actual GPU numerical/timing gate
 
 The first R615 attempt exits255 at SSH TCP connection timeout before any remote

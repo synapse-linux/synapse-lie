@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+import hashlib,json,os,subprocess
+from pathlib import Path
+R=Path.cwd();H=R/'evidence/q2-ar-prefill-recovery-20261019/r616-ssm-q8-token-buffer'
+B=R/'build/q2-ssm-q8-token-buffer-r616'
+assert all(os.environ.get(k)=='-1' for k in ('HIP_VISIBLE_DEVICES','ROCR_VISIBLE_DEVICES','CUDA_VISIBLE_DEVICES'))
+steps=[('final-configure',['cmake','-G','Ninja','-S',str(R/'tools/qualification/ssm_q8_token_buffer'),'-B',str(B),'-DCMAKE_BUILD_TYPE=Release','-DCMAKE_HIP_ARCHITECTURES=gfx1151','-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON']),('final-build',['cmake','--build',str(B),'--parallel','2']),('final-CTest',['ctest','--test-dir',str(B),'-V','--output-on-failure'])]
+commands=[]
+for label,argv in steps:
+ with (H/(label+'.log')).open('xb') as log:r=subprocess.run(argv,cwd=R,stdout=log,stderr=subprocess.STDOUT,timeout=900)
+ commands.append(dict(label=label,argv=argv,actual_exit_code=r.returncode));(H/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');print(label,r.returncode,flush=True)
+ if r.returncode:raise SystemExit(r.returncode)
+obj=next(B.glob('CMakeFiles/ssm_q8_token_buffer.dir/**/*.hip.o'))
+(H/'build-result.json').write_text(json.dumps(dict(passed=True,GPU_used=False,object=dict(path=str(obj.relative_to(R)),sha256=hashlib.sha256(obj.read_bytes()).hexdigest()),CPU_CTests=6,numerical_GPU_qualified=False,performance_assessed=False,commands=commands),indent=2)+'\n')

@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_Q8_TOKEN256_QUALIFIER) && LIE_QWEN_SSM_Q8_TOKEN256_QUALIFIER
+#if !defined(LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER || \
+    !defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) || !LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER || \
+    !defined(LIE_QWEN_SSM_TOKEN_REUSE) || !LIE_QWEN_SSM_TOKEN_REUSE
+#error "SSM Q8 token reuse requires the private buffer and token ownership qualifiers"
+#endif
+  static_assert(AddressMode==2 && BM==256 && BN==256 && BK==2 && WM==8 && WN==2);
+#endif
 #if defined(LIE_QWEN_SSM_TAP_CACHE_QUALIFIER) && LIE_QWEN_SSM_TAP_CACHE_QUALIFIER
 #if !defined(LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_SSM_PRIVATE_NUMERICAL_QUALIFIER || \
     !defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) || !LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER
@@ -25,6 +33,10 @@
   // Private aspect experiment: retain the accepted buffer loads and K order.
   // Two row fragments per wave preserve the paired-row convolution epilogue.
   static_assert(AddressMode==2 && BM==128 && BN==128 && BK==2 && WM==4 && WN==2);
+  static_assert(kSsmConv && kRowGroup==1 && !kHcMix &&
+#elif defined(LIE_QWEN_SSM_Q8_TOKEN256_QUALIFIER) && LIE_QWEN_SSM_Q8_TOKEN256_QUALIFIER
+  // Explicit private ownership:512 lanes each load one original Q8 block.
+  // The unchanged token-reuse epilogue retires both complete-wave cohorts.
   static_assert(kSsmConv && kRowGroup==1 && !kHcMix &&
 #else
   static_assert(AddressMode>=0 && AddressMode<=2 && kSsmConv && BM==256 &&
@@ -179,7 +191,12 @@
   static_assert(WM * WN == (kWave16 ? 16 : 8), "qualified wave ownership");
 #if defined(LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER) && LIE_QWEN_SSM_Q8_ADDRESS_QUALIFIER
   static_assert(!kCompactA && !kRegisterA && !kRegisterB && !kFullTokenTile &&
-                !kQualifiedSsmSmallTile && !kWave16);
+                !kQualifiedSsmSmallTile);
+#if defined(LIE_QWEN_SSM_Q8_TOKEN256_QUALIFIER) && LIE_QWEN_SSM_Q8_TOKEN256_QUALIFIER
+  static_assert(kWave16 && BM==256 && BN==256 && BK==2 && WM==8 && WN==2);
+#else
+  static_assert(!kWave16);
+#endif
 #endif
   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
   constexpr int kRowTiles = BM / 16;

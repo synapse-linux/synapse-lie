@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual current-buffer token-reuse comparison R616](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TOKEN-BUFFER-COMPONENT-R616.md)
+completes the next GPU experiment:original values/full-array numerics pass,
+but complete-operator latency4.852518to5.219832ms(+7.569564%) loses all6pairs.
+The private candidate stays OFF;R584selected and MTPpaused.34hashes,exact saved
+CPU replay and two external retirement scans pass. This is an operator test,
+not model PP/TG. No unchanged model retry or default promotion follows.
+
 The [latest experiment test table](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 now includes actual GPU results for both latest candidates. R612 completes all
 128context points through256K. [R615-r2 input-buffer qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-BUFFER-COMPONENT-R615-R2.md)

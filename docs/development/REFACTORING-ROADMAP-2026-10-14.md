@@ -6791,3 +6791,23 @@ pause remain unchanged.
 The input-address instance is closed as negative evidence. Broader P01/P05 and
 2300PP/37AR remain open;next inspect current dominant fixed/routed family cost
 and historical prepared-operand/HC evidence,without another unchanged retry.
+
+### 2026-10-30 — R616 selected-buffer token-reuse block complete
+
+- [x] Use measured R606 costs and R613 payload arithmetic;retain older global-
+  parent negatives and their review failures as scoped counterevidence.
+- [x] Add explicit private512-lane Q8 ownership/full160byte ABI to the single
+  canonical body,without changing any native function or accepted default.
+- [x] Prove original Q8 block/input/output/tail ownership,entry/graph refusals,
+  sticky errors and ASan/UBSan.17focused tests,7wrong HIP envelopes pass.
+- [x] Freeze fresh R615-r2 predecessor/live state;run complete actual GPU arrays,
+  FP64/history/tails/changed graphs/loaded module and operator timing.
+- [x] Verify34hashes/exact saved CPUreplay/two external scans/strong release.
+- [x] Record timing negative:+7.569564%,0/6favorable,bothorders slower. Keep this
+  concrete candidate privateOFF;no unchanged model retry.
+- [ ] Localize selected SSM operand-preparation,WMMA and convolution/transpose
+  costs before a further source axis;keep HC/routed attribution in priority.
+
+This closes the concrete R616 experiment only. R584selected,MTPpaused;
+P01/P05/E/F and2300PP/37AR remain open.
+[Actual result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TOKEN-BUFFER-COMPONENT-R616.md).

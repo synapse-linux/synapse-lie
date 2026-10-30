@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Execute the actual private enqueue code with a CPU-only launch recorder.
+#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+#include "ssm-q8-token-buffer-probe.h"
+#else
 #include "ssm-input-buffer-probe.h"
+#endif
 #include <array>
 #include <cassert>
 #include <cstddef>
@@ -15,6 +19,7 @@ struct dim3 { unsigned x,y,z; explicit dim3(unsigned a=1,unsigned b=1,unsigned c
 namespace lie::qwen_hip::f16_projection {
 template<int Mode> inline constexpr int DenseF16SsmQ8AddressKernel=11+Mode;
 template<int Unused=0> inline constexpr int DenseF16SsmInputBufferKernel=14;
+template<int Unused=0> inline constexpr int DenseF16SsmQ8TokenBufferKernel=14;
 inline constexpr int SsmConvBoundaryKernel=19;
 struct AttentionProjectionOutput { std::array<uint64_t,9> words; };
 static_assert(sizeof(AttentionProjectionOutput)==72);
@@ -38,14 +43,22 @@ constexpr int hipSuccess=0;
 static int error() { return ++queries==failed_query?1:0; }
 #define hipGetLastError error
 #define hipLaunchKernelGGL(kernel,grid,block,lds,stream,...) record(kernel,grid,block,lds,stream,__VA_ARGS__)
+#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+#include "ssm-q8-token-buffer-entry.inc"
+#else
 #include "ssm-input-buffer-entry.inc"
+#endif
 #undef hipGetLastError
 #undef hipLaunchKernelGGL
 
 int main() {
   const auto ptr=[](uintptr_t v){return reinterpret_cast<void *>(v);};
   const std::array<uintptr_t,6> base{0x100000000ULL,0x200000000ULL,0x300000000ULL,0x400000000ULL,0x500000000ULL,0x600000000ULL};
+#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+  const auto entries=std::array{lie_qualify_ssm_q8_token_buffer_parent,lie_qualify_ssm_q8_token_buffer_candidate};
+#else
   const auto entries=std::array{lie_qualify_ssm_input_buffer_parent,lie_qualify_ssm_input_buffer_candidate};
+#endif
   void *stream=ptr(0x70000000);
   unsigned valid=0,refusals=0,sticky=0;
   for(unsigned mode=0;mode<2;++mode)
@@ -61,8 +74,12 @@ int main() {
         assert(call(raw,n,16384,2560,10240,4));
         assert(queries==2 && launches.size()==2 && attention_frames==1);
         const auto &a=launches[0];const auto &b=launches[1];
-        assert(a.kernel==(mode?14:13) && a.grid.x==(n+127)/128 && a.grid.y==64 && a.grid.z==1);
-        assert(a.block.x==256 && a.block.y==1 && a.block.z==1 && a.stream==stream);
+        unsigned tile=128,threads=256;
+#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+        if(mode){tile=256;threads=512;}
+#endif
+        assert(a.kernel==(mode?14:13) && a.grid.x==(n+tile-1)/tile && a.grid.y==64 && a.grid.z==1);
+        assert(a.block.x==threads && a.block.y==1 && a.block.z==1 && a.stream==stream);
         assert((a.args==std::vector<uintptr_t>{raw[0],raw[1],raw[4],n,16384,2560,0,0,0,raw[2],raw[5],0}));
         assert(b.kernel==19 && b.grid.x==40 && b.grid.y==(n+31)/32 && b.grid.z==3);
         assert(b.block.x==256 && b.block.y==1 && b.block.z==1 && b.stream==stream);

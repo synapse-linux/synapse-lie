@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "SSH_used": false,
+  "error": "Local predecessor path was accidentally renamed with the new operator name",
+  "remote_stage": false
+}
