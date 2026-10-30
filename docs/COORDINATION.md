@@ -15946,3 +15946,46 @@ CPU100C. No model inference,remote build/install/tuning/conversion/foreign
 cleanup. Numerical gate passes but all6timing pairs regress+7.569564%aggregate;
 privateOFF,R584selected,MTPpaused. No own job/FD/lease/waiter/reservation remains.
 Any subsequent GPUscope needs a fresh bounded freeze/live admission.
+
+### R618 frozen current-buffer SSM observation — 2026-10-30
+
+Run`lie-ssm-buffer-stages-20261030-r618`,plan SHA256`f9d06e472aa8c3ef98614e0e0328b50b73069233f4e0f13f3c8b6955e77cff85`. Fresh boot/registry/KFD/model-stat/
+CPU/RAM/disk gates pass against R616 release
+`2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6`.
+One synthetic numerical/operator-observation command,900s max,whole2400s,
+CPU100C,stop first failure. Owner waiver:leases=[]/owner-waived-five-fds,
+ports=[];no waived check or futuregrant claimed. No model inference,remote
+build/install/tuning/model hash/conversion/foreign cleanup or service work.
+
+Same immutable R61727-function module;all25native bodies/meta preserved.
+Selected Q8 buffer-mode2 at2048rows is compared with four external markers;
+other numerical tails use the original normal fallback. Native160byte ABI,
+private168byte extra-stamp-pointer ABI and graph arguments/edges/spans verify.
+Seventeen focused CPU/sanitizer tests,legacy harness compile check,60method
+and20fresh-state negatives pass. Full arrays/FP64/history/tails/changed inputs
+and coefficients/loaded image are required. Independent16case clock slope
+checks and declared mean5%/per-pair10% absolute observation-perturbation bounds
+must qualify before intervals are interpreted. Unresolved zero-tick first-
+fetch intervals are retained. No overlapping wave sum,pure WMMA latency,
+physical bandwidth,resource cause or optimization speedup follows.
+
+Keeper owns collection/review/two owned retirement scans/strong closure/release;
+external scans and exact saved CPU replay follow. Failed calibration or
+perturbation remains explicitly unqualified even if numerical validation passes.
+R584selected,MTPpaused;the larger P01/P05/E/F/2300PP/37AR objective stays open.
+
+### R618 FINE — failed GPU diagnostic, release verified — 2026-10-30
+
+Run`lie-ssm-buffer-stages-20261030-r618`,plan`f9d06e472aa8c3ef98614e0e0328b50b73069233f4e0f13f3c8b6955e77cff85`,
+fixture/driver/collector exit1 at `Rejected schedule wrote stage samples`.
+Ten numerical cases log zero mismatches,three graph replays and22refusals;
+complete numerical review/CPU full-array replay/timing not reached. No pass
+or performance claim.29local artifact hashes verified;one full raw array
+archive remains remote without replay. Independent external checker exit0:
+two empty owned PID/group scans,KFDempty,model-stat/boot/registry links exact.
+Strong`90f53af0a31e1eb41f4cc3ca83c0c27471383c118037ee3085f698402ee3207a`;
+release`a911e54a4c3d812407c83be3278068ee213ad23fe9de7399402aa3da83c7f326`,
+released`2026-10-30T14:50:41.713222+00:00`. Waived leases/ports empty;no waived
+check claimed. No own GPUjob/waiter/reservation/futuregrant remains. Preserve
+this exact failure before correcting the harness and freezing another scope.
+R584selected,MTPpaused;no model inference or new quality result.

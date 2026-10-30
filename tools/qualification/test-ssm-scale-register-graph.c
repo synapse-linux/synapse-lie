@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 /* Real host argument parser/refusal coverage; no device memory is accessed. */
-#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+#if defined(LIE_TEST_SSM_BUFFER_STAGES)
+#include "ssm-buffer-stages-graph.h"
+#elif defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
 #include "ssm-q8-token-buffer-probe.h"
 #else
 #include "ssm-probe-graph.h"
@@ -8,7 +10,16 @@
 #include <assert.h>
 #include <stdio.h>
 
-#if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
+#if defined(LIE_TEST_SSM_BUFFER_STAGES)
+static bool graph_node(unsigned comparison,const lie_scm_binding *b,
+    unsigned arm,unsigned stage,const void *const *args,size_t nargs,
+    const uint32_t grid[3],const uint32_t block[3],size_t lds) {
+  return comparison==1 && lie_ssm_buffer_stages_graph_node(b,
+    (const uint64_t *)(uintptr_t)0x700000000ULL,LIE_SSM_BUFFER_STAGE_WORDS,
+    arm,stage,args,nargs,grid,block,lds);
+}
+enum { comparison_count=1 };
+#elif defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
 static bool graph_node(unsigned comparison,const lie_scm_binding *b,
     unsigned arm,unsigned stage,const void *const *args,size_t nargs,
     const uint32_t grid[3],const uint32_t block[3],size_t lds) {
@@ -50,8 +61,8 @@ int main(void) {
   unsigned refused=0;
   for(unsigned comparison=1;comparison<=comparison_count;comparison++)
   for(unsigned arm=0;arm<2;arm++)for(unsigned stage=0;stage<2;stage++) {
-    unsigned char values[12][72]={{0}};
-    const void *args[12];for(unsigned i=0;i<12;i++)args[i]=values[i];
+    unsigned char values[13][72]={{0}};
+    const void *args[13];for(unsigned i=0;i<13;i++)args[i]=values[i];
     const void *ptrs[12]={b.weights,b.input,b.qkv,NULL,NULL,NULL,
                          NULL,NULL,NULL,b.conv,b.convolved,NULL};
     size_t batch=b.rows,m=16384,k=2560;
@@ -69,7 +80,13 @@ int main(void) {
 #if defined(LIE_TEST_SSM_Q8_TOKEN_BUFFER)
     if(arm==1 && stage==0){grid[0]=8;block[0]=512;}
 #endif
-    const size_t count=stage?7:12;
+    size_t count=stage?7:12;
+#if defined(LIE_TEST_SSM_BUFFER_STAGES)
+    if(arm==1 && stage==0){
+      const void *stamps=(void *)(uintptr_t)0x700000000ULL;
+      memcpy(values[12],&stamps,sizeof stamps);count=13;
+    }
+#endif
 #define VALID() graph_node(comparison,&b,arm,stage,args,count,grid,block,0)
     assert(VALID());
 #if defined(LIE_TEST_SSM_FULL_TOKENS) && LIE_TEST_SSM_FULL_TOKENS

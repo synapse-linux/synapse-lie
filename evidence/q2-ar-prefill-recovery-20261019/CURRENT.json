@@ -5,22 +5,24 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R617 CPU/static SSM observation preparation;actual GPU calibration/arrays/perturbation remain open",
+  "latest_completed_block": "R618 actual GPU diagnostic stopped exit1 at stage-buffer blank assertion;failed qualification retained and external release verified",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-q8-token-buffer-20261030-r616",
-    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
-    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
-    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
-    "released_at": "2026-10-30T13:58:18.809047+00:00",
-    "passed": true,
+    "plan_sha256": "f9d06e472aa8c3ef98614e0e0328b50b73069233f4e0f13f3c8b6955e77cff85",
+    "strong_sha256": "90f53af0a31e1eb41f4cc3ca83c0c27471383c118037ee3085f698402ee3207a",
+    "release_sha256": "a911e54a4c3d812407c83be3278068ee213ad23fe9de7399402aa3da83c7f326",
+    "released_at": "2026-10-30T14:50:41.713222+00:00",
+    "future_grant": false,
+    "label": "lie-ssm-buffer-stages-20261030-r618",
+    "passed": false,
+    "actual_exit_code": 1,
     "external_passed": true,
-    "exact_CPU_replay": true,
-    "artifact_hashes_verified": 34,
-    "future_grant": false
+    "exact_CPU_replay": false,
+    "local_artifact_hashes_verified": 29,
+    "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-2026-10-30.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Link the immutable four-marker object to the original full-array/FP64/captured-graph/loaded-image harness and independent timer calibration;freeze a bounded GPU scope only after its CPU and live gates pass. Measure observation perturbation before interpreting issued-work intervals. The middle K64 probe is rejected statically;no pure-WMMA or reconstruction latency will be claimed.",
+  "next": "Diagnose the stage-buffer blank assertion and add a focused regression before a separately frozen GPU attempt;do not infer performance from incomplete observations.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -47,16 +49,18 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-q8-token-buffer-20261030-r616",
-    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
-    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
-    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
-    "released_at": "2026-10-30T13:58:18.809047+00:00",
-    "passed": true,
+    "plan_sha256": "f9d06e472aa8c3ef98614e0e0328b50b73069233f4e0f13f3c8b6955e77cff85",
+    "strong_sha256": "90f53af0a31e1eb41f4cc3ca83c0c27471383c118037ee3085f698402ee3207a",
+    "release_sha256": "a911e54a4c3d812407c83be3278068ee213ad23fe9de7399402aa3da83c7f326",
+    "released_at": "2026-10-30T14:50:41.713222+00:00",
+    "future_grant": false,
+    "label": "lie-ssm-buffer-stages-20261030-r618",
+    "passed": false,
+    "actual_exit_code": 1,
     "external_passed": true,
-    "exact_CPU_replay": true,
-    "artifact_hashes_verified": 34,
-    "future_grant": false
+    "exact_CPU_replay": false,
+    "local_artifact_hashes_verified": 29,
+    "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-2026-10-30.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3210,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Link the immutable four-marker object to the original full-array/FP64/captured-graph/loaded-image harness and independent timer calibration;freeze a bounded GPU scope only after its CPU and live gates pass. Measure observation perturbation before interpreting issued-work intervals. The middle K64 probe is rejected statically;no pure-WMMA or reconstruction latency will be claimed.",
+  "next_action": "Diagnose the stage-buffer blank assertion and add a focused regression before a separately frozen GPU attempt;do not infer performance from incomplete observations.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Link the immutable four-marker object to the original full-array/FP64/captured-graph/loaded-image harness and independent timer calibration;freeze a bounded GPU scope only after its CPU and live gates pass. Measure observation perturbation before interpreting issued-work intervals. The middle K64 probe is rejected statically;no pure-WMMA or reconstruction latency will be claimed.",
+  "current_work": "Diagnose the stage-buffer blank assertion and add a focused regression before a separately frozen GPU attempt;do not infer performance from incomplete observations.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6360,7 +6364,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress:R616 CPU ownership correction;current-buffer observation source built and tested;intrusive instruments rejected,qualified static four-marker object retained",
-  "last_completed_block": "R613CPU/static SSM argument/operand intake complete;R612actual full256K workload remains live",
+  "last_completed_block": "R618 actual GPU diagnostic stopped exit1 at stage-buffer blank assertion;failed qualification retained and external release verified",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6414,16 +6418,18 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-q8-token-buffer-20261030-r616",
-    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
-    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
-    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
-    "released_at": "2026-10-30T13:58:18.809047+00:00",
-    "passed": true,
+    "plan_sha256": "f9d06e472aa8c3ef98614e0e0328b50b73069233f4e0f13f3c8b6955e77cff85",
+    "strong_sha256": "90f53af0a31e1eb41f4cc3ca83c0c27471383c118037ee3085f698402ee3207a",
+    "release_sha256": "a911e54a4c3d812407c83be3278068ee213ad23fe9de7399402aa3da83c7f326",
+    "released_at": "2026-10-30T14:50:41.713222+00:00",
+    "future_grant": false,
+    "label": "lie-ssm-buffer-stages-20261030-r618",
+    "passed": false,
+    "actual_exit_code": 1,
     "external_passed": true,
-    "exact_CPU_replay": true,
-    "artifact_hashes_verified": 34,
-    "future_grant": false
+    "exact_CPU_replay": false,
+    "local_artifact_hashes_verified": 29,
+    "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-2026-10-30.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -11583,7 +11589,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-30T04:50:29.021532+00:00",
+  "updated_at": "2026-10-30T15:00:35.080925+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -18870,5 +18876,34 @@
     "numerical_GPU_qualified": false,
     "timer_calibration_qualified": false,
     "normal_default_changed": false
+  },
+  "previous_latest_release_before_R618": {
+    "label": "lie-ssm-q8-token-buffer-20261030-r616",
+    "plan_sha256": "9dbded43162a184658ce898aac9e51633b3916e0a17f15c5f2a32755b7b6939e",
+    "strong_sha256": "7b8004de9bdd010cf6c95353b141142ba16a531100242cd7eaaa4dbbbbef92f6",
+    "release_sha256": "2cdceec425c8503cf1a73946874a9c584ce6f4acbcb13a9d01fb72bde46645c6",
+    "released_at": "2026-10-30T13:58:18.809047+00:00",
+    "passed": true,
+    "external_passed": true,
+    "exact_CPU_replay": true,
+    "artifact_hashes_verified": 34,
+    "future_grant": false
+  },
+  "r618": {
+    "actual_GPU_test": true,
+    "CPU_CTests": 17,
+    "fixture_exit_code": 1,
+    "driver_exit_code": 1,
+    "collection_exit_code": 1,
+    "qualification_passed": false,
+    "full_array_CPU_replay": false,
+    "stage_intervals_qualified": false,
+    "performance_assessed": false,
+    "local_artifact_hashes_verified": 29,
+    "external_passed": true,
+    "strong_sha256": "90f53af0a31e1eb41f4cc3ca83c0c27471383c118037ee3085f698402ee3207a",
+    "release_sha256": "a911e54a4c3d812407c83be3278068ee213ad23fe9de7399402aa3da83c7f326",
+    "normal_default_changed": false,
+    "receipt": "docs/development/validation/qwen-ssm-buffer-stage-component-2026-10-30.json"
   }
 }

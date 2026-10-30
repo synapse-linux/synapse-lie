@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen SSM experiments: actual tests and open gates
 
-Snapshot 2026-10-30, R612,R615-r2 and R616 complete closure/replay verified.
+Snapshot 2026-10-30. R612,R615-r2 and R616 have complete closure/replay;
+R618 has an actual failed GPU fixture and independently verified release.
 "CPU/static" does not mean a GPU experiment was run. PP/AR rates below come
 only from unprofiled original-model corpus-walks. Operator milliseconds measure
 the complete isolated GPU operator and cannot be read as model tok/s.
@@ -17,6 +18,14 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R615-r2 complete qualifier for R614 | Full arrays/FP64/history/tails/changed graphs/module pass;34hashes/exact CPUreplay/two external scans pass | 4.837063 to4.897524ms,+1.249947%latency;0/6pairs improve | Complete;privateOFF,no unchanged model retry |
 | R616 selected-buffer256-token reuse | Actual full arrays/FP64/history/tails/changed graphs/full ABI/module pass;34hashes/exact replay/two scans pass | 4.852518 to5.219832ms,+7.569564%latency;0/6pairs improve | Complete;privateOFF,no unchanged model retry |
 | R617 selected-buffer stage observation | No GPU run | No timing/performance claim | Seven CPU/sanitizer tests pass;two intrusive instruments refused;four-marker calibration/numerical GPU gates open |
+| R618 actual four-marker stage fixture | GPU command exit1 after ten logged matching numerical cases and three changed graph replays;17 CPU/sanitizer tests pass | No valid perturbation, interval or model-throughput result | Stops at `Rejected schedule wrote stage samples`;incomplete qualification,29 local hashes and two external retirement scans verified |
+
+[R618's failure report](SSM-BUFFER-STAGE-COMPONENT-R618.md) links the actual
+fixture stderr, partial output, CPU test log and closure verification. Its
+independent numerical/clock reviewer and full-array CPU replay did not run.
+Ten matching logged cases do not turn an incomplete fixture into a pass.
+R617 remains a preparation record;its GPU follow-up is R618,not an implicit
+successful benchmark. R584 remains selected and MTP remains paused.
 
 R611 unprofiled rates, C1 AR/noMTP, PP2048/chunk2048/TG128, cache off:
 

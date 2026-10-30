@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual SSM stage fixture R618](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-COMPONENT-R618.md)
+ran on GPU after 17 CPU/sanitizer tests passed. It stopped with
+`Rejected schedule wrote stage samples` after ten matching numerical cases;
+the full reviewer and timing rounds were not reached. Driver/collection exit1
+is preserved;29 local artifact hashes and two external retirement scans pass.
+No speed claim or promotion follows. R584 stays selected,MTP stays paused.
+
 The [selected-buffer SSM observation preparation R617](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-PREPARATION-R617.md)
 adds a reversible four-marker diagnostic and corrects a CPU-only R616 wave-
 identity test. Seven CPU/sanitizer tests/four wrong-HIP envelopes pass;all25

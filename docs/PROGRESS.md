@@ -1,3 +1,21 @@
+## 2026-10-30 — R618 actual GPU stage fixture failed;release verified
+
+The four-marker diagnostic actually runs on .157 after17 focused CPU/sanitizer
+tests and60method/20fresh-state controls pass. Seven direct numerical shapes
+and three changed graph replays log zero mismatches/guards intact. The fixture
+then exits1 at `Rejected schedule wrote stage samples`,after22refusals. Its
+11th case,complete independent review,full-array CPUreplay and timing rounds
+are not reached. This is not a numerical pass or a performance result.
+
+Driver and collector exits1 are retained.29local inventory hashes and two
+external retirement scans pass;owned PID/group absent,KFD empty,model metadata
+unchanged,registry release matches. Strong`90f53af0a31e1eb41f4cc3ca83c0c27471383c118037ee3085f698402ee3207a`;
+release`a911e54a4c3d812407c83be3278068ee213ad23fe9de7399402aa3da83c7f326`.
+No owned GPU work remains. No waived lease/port check is claimed. R584selected,
+MTPpaused. Diagnose the fixture and add a regression before a separately frozen
+attempt;do not interpret unqualified intervals.
+[Test report and original logs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-COMPONENT-R618.md).
+
 ## 2026-10-30 — R617 stage-observation source block;GPU gates open
 
 R616's CPU coordinate test is corrected from a complete-but-permuted wave
