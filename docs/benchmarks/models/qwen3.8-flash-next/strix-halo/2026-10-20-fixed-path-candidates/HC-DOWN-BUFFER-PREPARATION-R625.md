@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R625: private HC-down operand addressing, CPU/static gates complete
 
-**Seven CPU tests and the full-function audit pass. No GPU numerical or
-performance test has run for this candidate.** R623 was the sole active
+**Subsequent actual GPU follow-up [R626](HC-DOWN-BUFFER-QUALIFIER-R626.md) passes full numerical checks but is4.505816%slower and stays private OFF.**
+
+The following records the earlier CPU/static preparation checkpoint: seven
+tests and the full-function audit passed; GPU qualification was still open. R623 was the sole active
 GPU workload at this preparation checkpoint; R584 remains selected and MTP stays paused.
 
 ## Hypothesis and exact scope

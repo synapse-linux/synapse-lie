@@ -1,0 +1,229 @@
+{
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/build.py": "23a839a55e709350ba0f0d1aaf4a834de8355a53650daf5b065d7a5eb8663620",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/collect.py": "e21d5b74dcc957e9d231bf64d869ea80390be33d88d6beb2ab4613313b8cabd1",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/core-case.py": "fc9995180cd42e17a0605f864442c9d0cfcb7b8f7996beb90e3be04d6b599c22",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/external-check.py": "32587ada4cb4d58536fead6c36c8f121295f3ccf6de0f3157298f4597f4a9a77",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/freeze-plan.py": "48f80964cdc9ef0055a959336247d6d12246df9bd1b54158c36781bcddb62655",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/prepare-method.py": "f80e080a7f027b43e16d2a35701b221b512df4009f56bf6d1e0ac069f7e71ea8",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/publish-preparation.py": "6635e2616f7e592734359d790210a453dea06ccc0496a631d24329424cc20f3c",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/retain-preparation.py": "c864c97e0e91e27a40d04e46f993353330cecdda6b7f379394a53e6cbb951d31",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/test-freeze.py": "e78596ca8e52ac5d08dd29487504b64109476431b63f6884f7fb33c8f7124010",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/test-method.py": "8e7af1a5d3aab9f0f1134108c483730d59e373da9c0244560e295c08076e47c1",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/test-window-review.py": "12d289ed13f1964734333ed4a9eea4d591c71eb5337ce32b70a769f69056330b",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/verify-publication.py": "2d71dee6a5e073a85c284d7e9d2885c11950b1468646efa6a036ae4b793d5d67",
+    "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/window-runner.py": "5444fe3a4ce827f7e56fc4b43ed8c8f11fefcea0f00f5b2662a489010590fc25"
+  },
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "93ebf94f340e43e644a2e74922324f5a8215c3270ba3a6970f55a7de1d911ded",
+  "case_seconds": {
+    "operand-buffer": 300
+  },
+  "cases": [
+    "operand-buffer"
+  ],
+  "comparison_contract": {
+    "all_samples_retained": true,
+    "minimum_gain_threshold": null,
+    "timing_scope": "Same-process events over complete down/SiLU/F32/RN-half;3distinct operand banks,500ms idle and64graph replays per arm outside events,48calls per event,2warmup+12balanced pairs;not model PP/TG"
+  },
+  "component_specs": [
+    {
+      "binary": "fixture",
+      "case": "operand-buffer",
+      "comparison_id": 1,
+      "copies": {
+        "fixture": "fixture",
+        "loaded-images/expected-candidate.hsaco": "expected-candidate.hsaco",
+        "loaded-images/expected-parent.hsaco": "expected-parent.hsaco",
+        "review-hc-down-buffer-base.py": "review-hc-down-buffer-base.py",
+        "review-hc-down-buffer.py": "review-hc-down-buffer.py"
+      },
+      "directory": "operand-buffer",
+      "function_symbols": {
+        "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_118HcDownBufferKernelEPKtS4_PfP6__half",
+        "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half"
+      },
+      "plan_file": "component.json",
+      "plan_sha256": "9baf1633610de1710ceac4de1f980e47d400bac620dd3c2730e15bdc4cff700f"
+    }
+  ],
+  "cpu_limit_mc": 100000,
+  "external_checker_sha256": "32587ada4cb4d58536fead6c36c8f121295f3ccf6de0f3157298f4597f4a9a77",
+  "fixed_environment": {},
+  "fixture_argv": [
+    "./fixture",
+    "--qualify",
+    "arrays.bin.gz"
+  ],
+  "future_grant": false,
+  "hypothesis": "Only raw-buffer128/32-bit address delivery for original F16 W/X;exact native fixed-surface control,64x32/BK256/1buffer,original ordered K16 FP32 chains,0.25SiLU and both F32/RN-half outputs. No speed prediction;full arrays/FP64/graphs/loaded-image acceptance before timing interpretation.",
+  "installed_files": [],
+  "label": "lie-hc-down-buffer-20261030-r626",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "candidate": {
+      "bytes": 63192,
+      "sha256": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7"
+    },
+    "parent": {
+      "bytes": 63192,
+      "sha256": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "component.json": "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/component.json",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/expected-candidate.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/expected-parent.hsaco",
+    "fixture": "build/q2-hc-down-buffer-component-r626/lie-hc-down-buffer-qualify",
+    "review-hc-down-buffer-base.py": "build/q2-hc-down-buffer-component-r626/review-hc-down-buffer-base.py",
+    "review-hc-down-buffer-window.py": "tools/qualification/review-hc-down-buffer-window.py",
+    "review-hc-down-buffer.py": "build/q2-hc-down-buffer-component-r626/review-hc-down-buffer.py"
+  },
+  "method_checks_sha256": "e06824104292cab24c9723929d60612a5523ad6ef08109c45fba7308ac1c8f74",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "operation_contract": {
+    "FP64_witnesses": 216,
+    "K": 10240,
+    "M": 320,
+    "actual_graphs": 3,
+    "calls_per_event": 48,
+    "changed_input_graph_replays": 3,
+    "comparisons": 1,
+    "complete_array_pairs": 120,
+    "distinct_timing_banks": 3,
+    "equal_idle_ms_per_arm": 500,
+    "explicit_graph_arguments": 32,
+    "explicit_selected_shape_array_pairs": 104,
+    "graph_dependency_edges": 5,
+    "graph_kernel_nodes": 8,
+    "measured_pairs_per_comparison": 12,
+    "prewarm_calls_per_arm": 192,
+    "prewarm_graph_replays_per_arm": 64,
+    "private_rows": 2048,
+    "separately_labelled_native_fallback_pairs": 16,
+    "threads": 256,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_comparison": 14,
+    "warmup_pairs_per_comparison": 2
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 600,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-ssm-lds-colour-model256k-20261030-r623",
+    "plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
+    "release_sha256": "4b4f2c648a763ee93e392ab0559db68e7771de80802b6a604a9e03e51137acce",
+    "strong_sha256": "0d465ea8760b87b6ad9e28e1a45657d658fc7f77e65684e6b01fb295473a0518",
+    "workload_passed": true
+  },
+  "previous_registry_event": {
+    "at": "2026-10-30T18:06:38.365836+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-ssm-lds-colour-model256k-20261030-r623",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-lds-colour-model256k-20261030-r623/release.json",
+    "receipt_sha256": "4b4f2c648a763ee93e392ab0559db68e7771de80802b6a604a9e03e51137acce",
+    "strong_closure_sha256": "0d465ea8760b87b6ad9e28e1a45657d658fc7f77e65684e6b01fb295473a0518"
+  },
+  "previous_registry_sha256": "a3890d41870391d21b4561a49a6d462db1f2b3a8dfd46910f9e5c9a312dd9786",
+  "prior_CPU_static_preparation_sha256": "4d822bf624838b7cd55d7dc00469af83edc04addf74a5d41dda962a6e1bb403e",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": {
+    "copy_raw_locally": false,
+    "independent_GPU_masked_CPU_replay_of_all_arrays": true,
+    "retain_all_complete_raw_archives_remotely": true
+  },
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "5444fe3a4ce827f7e56fc4b43ed8c8f11fefcea0f00f5b2662a489010590fc25",
+  "runtime_min_memory_available_kib": 16777216,
+  "schema": "synapse-lie.hc-down-buffer-window.v1",
+  "source_commit": "7c32cc68dd49fc1ed1ca2de7e3454c545a0f3454",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "include/lie/qwen_hc.h": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1",
+    "include/lie/qwen_ssm_q8_address.h": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a",
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "4c140a38bb4b5f4097f2a75b7541f52c845d2794f6cc3f434cf54c73789464f4",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernels/hip/qwen_flash/hc_down_fixed_surface.hip": "c1d54a136f46085972fb262c423c29a71690ab1351758f6f0ae1ea4929cc8baa",
+    "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+    "src/models/qwen_hc.c": "7f2d8f63f5b3ed8dacacd0b6a812faaf9000a3b7ccfc00ceeb628a926583f0d4",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/hc-down-buffer-compose.py": "7674cdf1b9d6ebbc8de1115e7f876cb58b645489643f69de428bcc1db313b92f",
+    "tools/qualification/hc-down-buffer-entry.inc": "888b497ca1f7328473c775dfa3a178cba3f1ffeb306cba83a886fe8b05bb21a1",
+    "tools/qualification/hc-down-buffer-fixture-compose.py": "eda066584b4ab339ffd08f2d17d006f34751dbabe51f1f34ad801befcf2afdbb",
+    "tools/qualification/hc-down-buffer-gpu.cpp": "0f4cb91522aa4751cc6897b75eb59079fbf445c1360755e09f39681789a817e9",
+    "tools/qualification/hc-down-buffer-graph.h": "c80c6edd36ec832f89a6907a3fd91bed8bcfea5737f06b290f423e2d951b0e18",
+    "tools/qualification/hc-down-buffer-graph.hpp": "56cb83088bff85ce462e70b9846c64eb472875ea651f4579a2542896d5c19198",
+    "tools/qualification/hc-down-buffer-layout.h": "7e45bf660d43714b593cadce31f621f2426ca1781914fcbfddd1274840d14295",
+    "tools/qualification/hc-down-buffer-probe.h": "d1fcc355c6be8bd1b08d9d41533ea87887b2d3b27ac9ea6dce028768f23c8603",
+    "tools/qualification/hc-down-buffer-probe.hip": "175be8c25d6cf4ffdc6d2a5ba07ea750382e3e9dd9d8e77e38d90344ba909062",
+    "tools/qualification/hc-down-chain-gpu.cpp": "9999d737f1c541962837d22c30888c7c20327764e5ed1ac37b7f4e84b4d869cd",
+    "tools/qualification/hc-down-graph-inspect.hpp": "3b5c6e3d535dba4f1e0b485f3b391eec8719945caa381f8a5860b7417b399243",
+    "tools/qualification/hc_down_buffer/CMakeLists.txt": "4fa1e9110653454446e04c89cbe426907b6c3c74316b678555ecbb30bd0e1c69",
+    "tools/qualification/hc_down_buffer_component/CMakeLists.txt": "3395484ad6e70fe59eaf08314d43ce1df9cdc7ce3f33d2589a0620c6ce716ef5",
+    "tools/qualification/review-hc-down-buffer-window.py": "35969173e401abef6733837fdcbcd39c5d787510ab5a64670261ae476bddfd3f",
+    "tools/qualification/review-hc-down-buffer.py": "2f98627fb7d2de887c20ec88c43e53bd5feef79556af04b73367c3c0c294b2df",
+    "tools/qualification/review-hc-down-chain.py": "65976e4d48f78fe33bff2cc4fbb6f1beabd0b3d82f0d521ae56c1c79e20a87d3",
+    "tools/qualification/test-hc-down-buffer-compose.py": "9c113b42bfd3338b2dac6f7fa97b205cba4139b6cd9aa64b885deb6cd1e1fb13",
+    "tools/qualification/test-hc-down-buffer-entry.cpp": "61d89d39182f6bed6f1ef9bf7263aa0bd4fc6c916adcdabeab5795b057735f73",
+    "tools/qualification/test-hc-down-buffer-fixture-compose.py": "216d1c1b1258bb03ba99b975de98d82b10527f7ff6bc9d4b7c8f618c1e48d8d6",
+    "tools/qualification/test-hc-down-buffer-graph.c": "e4e9d4b77cf67faa5a3d949fa109ab9d36cda6f122fb76a8a9b1656bb1b095ef",
+    "tools/qualification/test-hc-down-buffer-layout.c": "8c814127f08e440475ebb9bebad93732294ff44e0e4a17b776a868d6b697afce",
+    "tools/qualification/test-hc-down-buffer-review.py": "1dbd9ee8a6ebad5ba3b3199b2850845fc97e567737a69c493fb8a44d5c48768c"
+  },
+  "staged_sha256": {
+    "component.json": "9baf1633610de1710ceac4de1f980e47d400bac620dd3c2730e15bdc4cff700f",
+    "core-case.py": "fc9995180cd42e17a0605f864442c9d0cfcb7b8f7996beb90e3be04d6b599c22",
+    "expected-candidate.hsaco": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "expected-parent.hsaco": "26d0919a9f70d85c831a87fec62909fc1a4e496fe10df476f605ea0ed250d4d7",
+    "fixture": "19341591e5e3876dfbad25f53b1e268f7a14d02d36274c7e85f2ddcc7f928fc4",
+    "review-hc-down-buffer-base.py": "ee7ebc0b3869c1f13dacaccf4fca98c5d7a6d2fe42c6690ed90695618d418993",
+    "review-hc-down-buffer-window.py": "35969173e401abef6733837fdcbcd39c5d787510ab5a64670261ae476bddfd3f",
+    "review-hc-down-buffer.py": "2f98627fb7d2de887c20ec88c43e53bd5feef79556af04b73367c3c0c294b2df"
+  },
+  "staged_sizes": {
+    "component.json": 1646,
+    "core-case.py": 1796,
+    "expected-candidate.hsaco": 63192,
+    "expected-parent.hsaco": 63192,
+    "fixture": 302640,
+    "review-hc-down-buffer-base.py": 17260,
+    "review-hc-down-buffer-window.py": 3396,
+    "review-hc-down-buffer.py": 2050
+  },
+  "whole_seconds": 1200
+}

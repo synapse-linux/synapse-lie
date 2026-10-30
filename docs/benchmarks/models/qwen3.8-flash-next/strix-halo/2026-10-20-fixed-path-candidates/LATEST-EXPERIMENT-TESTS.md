@@ -21,8 +21,8 @@ AR dispatch is unchanged; its measured delta is a guard, not a decode gain.
 
 [Every 256K context and sample](SSM-LDS-COLOUR-MODEL256K-R623.md).
 R621 component and R622 short-model results remain below. R624 is analysis.
-R625 and R626 have actual CPU/static/reader tests but no HC-buffer GPU result
-yet. The small prefill positive is accepted for normal shared-core delivery;
+R625 now has the actual R626 HC-buffer GPU result: full numerical pass but
++4.505816% slower in all12pairs,so that variant stays private OFF. The small prefill positive is accepted for normal shared-core delivery;
 integration remains pending, so R584 stays selected and MTP paused.
 
 ## Experiment history
@@ -60,7 +60,7 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R623 same binary,full2K–256K follow-up | All8commands/review/148hashes/exact CPUreplay/two external scans pass;all128contexts/768samples published | PP1380.090to1388.938(+0.641131%);AR+0.025254% unchanged dispatch;128PPmeans/101both pairs positive | GPUscope closed;control drift/profile counterevidence retained;normal prefill integration pending |
 | R624 fixed-path CPU intake | No new GPU run;both closed R622traces rehashed and fully classified;complete HC function/metadata/callsite audit passes after retained checker correction | Existing profiled HC304.626ms+dense304.339ms per2048chunk;no new speed measurement | Raw-buffer HC operand-address axis proposed only;R623 was then the sole live GPU scope |
 | R625 HC-down operand-buffer preparation | Seven CPU/sanitizer/composition tests and full native-control/resource audit pass;no GPU run | Static packets598to577,usedVGPR138to126;reserved248 unchanged,SGPR17to25;no speed claim | CPU/static complete;numerical GPU and model gates open;R584selected |
-| R626 complete HC-buffer qualifier | Four CPU/sanitizer/reader CTests,47method refusals,18freeze controls and actual outer/inner CPU review pass;no GPU run | No numerical GPU or performance result | Executable ready;R623 release verified;fresh admission still required |
+| R626 actual HC-buffer GPU comparison | Full120array pairs/216FP64/3changed graphs/loaded module/33hashes/exact CPUreplay/two scans pass | Complete operator0.727548to0.760330ms,+4.505816%latency,0/12faster pairs | Numerical pass,timing negative;privateOFF,no unchanged model retry |
 
 [R624 actual cost/resource intake](FIXED-PATH-INTAKE-R624.md) identifies existing
 specialization rather than adding unused kernels. Its reused timings and source

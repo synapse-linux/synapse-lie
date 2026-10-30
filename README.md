@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual R626 HC-down buffer comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md)
+passes full GPU numerical/graph/loaded-module qualification and exact saved CPU
+replay, but complete operator latency increases **0.727548 to0.760330ms
+(+4.505816%)**, with0/12faster pairs. All33hashes and two external scans pass.
+The candidate stays private OFF; no model/decode gain or precision change.
+R623's separate positive prefill layout remains accepted for normal delivery.
+
 The [actual R623 full 256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-COLOUR-MODEL256K-R623.md)
 has completed: all 128 context means and all 768 warmup/measured samples are
 published. PP aggregate is **1380.090 to 1388.938 tok/s (+0.641131%)**; both
@@ -9,8 +16,8 @@ whole-curve order pairs improve and all 128 PP means rise. Ordinary AR is
 commands, 148 hashes, exact saved CPU replay and two external scans pass.
 Control-b drift and contrary profiled timings remain explicit. The prefill
 candidate is retained for normal shared-core delivery; that integration is
-pending, so R584 is still selected. MTP paused. R626 may now request fresh
-admission for its prepared complete HC operator test; no GPU work remains.
+pending, so R584 is still selected. MTP paused. R626 has since completed its independent
++HC operator test above; no GPU work remains.
 
 The [latest experiment/test checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 separates completed GPU tests from analysis and untested drafts. R621 completes
@@ -22,8 +29,8 @@ No default or precision change follows from static evidence.
 The [R626 complete HC-buffer qualifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md)
 is built from the unchanged numerical objects. Four CPU/sanitizer/reader tests,
 owned-method refusals and real outer/inner review checks pass. The original
-schema-omission failure is reproduced by a real reader test. No R626 GPU run,
-loaded-module capture or speed result is claimed; its R623 predecessor is now closed.
+schema-omission failure is reproduced by a real reader test. Its actual R626 GPU result
++is published above; this paragraph records the earlier preparation checkpoint.
 
 The [R625 private HC-down operand variant](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-PREPARATION-R625.md)
 completes CPU/static preparation: all39.3million packet coordinates, raw half

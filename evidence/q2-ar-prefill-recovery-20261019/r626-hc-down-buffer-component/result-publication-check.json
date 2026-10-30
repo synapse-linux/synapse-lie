@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "actual_GPU_test_verified": true,
+  "all14_timing_pairs_verified": true,
+  "complete_array_pairs": 120,
+  "FP64_witnesses": 216,
+  "actual_artifact_hashes": 33,
+  "exact_retained_artifacts": 97,
+  "links_checked": 492,
+  "timing_negative_private_OFF": true,
+  "normal_R623_positive_preserved": true,
+  "strong_sha256": "abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb",
+  "release_sha256": "8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b"
+}

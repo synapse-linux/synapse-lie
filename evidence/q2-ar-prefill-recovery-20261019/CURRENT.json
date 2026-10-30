@@ -5,22 +5,22 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R623 full256K model comparison complete;148 hashes,exact CPU replay,two external scans;all128 contexts and all768 samples published",
+  "latest_completed_block": "R626 complete HC-buffer GPU qualifier passes numerics/replay/closure but loses all12timing pairs;privateOFF. R623prefill positive retained for normal delivery.",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-lds-colour-model256k-20261030-r623",
-    "plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
-    "strong_sha256": "0d465ea8760b87b6ad9e28e1a45657d658fc7f77e65684e6b01fb295473a0518",
-    "release_sha256": "4b4f2c648a763ee93e392ab0559db68e7771de80802b6a604a9e03e51137acce",
-    "released_at": "2026-10-30T18:06:38.365800+00:00",
+    "label": "lie-hc-down-buffer-20261030-r626",
+    "plan_sha256": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
+    "strong_sha256": "abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb",
+    "release_sha256": "8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b",
+    "released_at": "2026-10-30T18:22:44.768818+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 33,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Assess normal/qualified-phase delivery from this complete curve, both order strata and the unchanged AR guard; retain every small positive with no gain floor. R626 complete HC-down buffer qualification is locally ready and may be frozen only after this verified release and fresh live checks. R584 remains selected and MTP paused until a verified delivery decision; no unchanged long benchmark retry is admitted here.",
+  "next": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -47,15 +47,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-lds-colour-model256k-20261030-r623",
-    "plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
-    "strong_sha256": "0d465ea8760b87b6ad9e28e1a45657d658fc7f77e65684e6b01fb295473a0518",
-    "release_sha256": "4b4f2c648a763ee93e392ab0559db68e7771de80802b6a604a9e03e51137acce",
-    "released_at": "2026-10-30T18:06:38.365800+00:00",
+    "label": "lie-hc-down-buffer-20261030-r626",
+    "plan_sha256": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
+    "strong_sha256": "abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb",
+    "release_sha256": "8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b",
+    "released_at": "2026-10-30T18:22:44.768818+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 33,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Assess normal/qualified-phase delivery from this complete curve, both order strata and the unchanged AR guard; retain every small positive with no gain floor. R626 complete HC-down buffer qualification is locally ready and may be frozen only after this verified release and fresh live checks. R584 remains selected and MTP paused until a verified delivery decision; no unchanged long benchmark retry is admitted here.",
+  "next_action": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Assess normal/qualified-phase delivery from this complete curve, both order strata and the unchanged AR guard; retain every small positive with no gain floor. R626 complete HC-down buffer qualification is locally ready and may be frozen only after this verified release and fresh live checks. R584 remains selected and MTP paused until a verified delivery decision; no unchanged long benchmark retry is admitted here.",
+  "current_work": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6414,15 +6414,15 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-lds-colour-model256k-20261030-r623",
-    "plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
-    "strong_sha256": "0d465ea8760b87b6ad9e28e1a45657d658fc7f77e65684e6b01fb295473a0518",
-    "release_sha256": "4b4f2c648a763ee93e392ab0559db68e7771de80802b6a604a9e03e51137acce",
-    "released_at": "2026-10-30T18:06:38.365800+00:00",
+    "label": "lie-hc-down-buffer-20261030-r626",
+    "plan_sha256": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
+    "strong_sha256": "abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb",
+    "release_sha256": "8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b",
+    "released_at": "2026-10-30T18:22:44.768818+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 33,
     "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -8167,7 +8167,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Assess normal/qualified-phase delivery from this complete curve, both order strata and the unchanged AR guard; retain every small positive with no gain floor. R626 complete HC-down buffer qualification is locally ready and may be frozen only after this verified release and fresh live checks. R584 remains selected and MTP paused until a verified delivery decision; no unchanged long benchmark retry is admitted here.",
+  "next_available_safe_action": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17513,15 +17513,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-lds-colour-model256k-20261030-r623",
-    "plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
-    "strong_sha256": "0d465ea8760b87b6ad9e28e1a45657d658fc7f77e65684e6b01fb295473a0518",
-    "release_sha256": "4b4f2c648a763ee93e392ab0559db68e7771de80802b6a604a9e03e51137acce",
-    "released_at": "2026-10-30T18:06:38.365800+00:00",
+    "label": "lie-hc-down-buffer-20261030-r626",
+    "plan_sha256": "279677bf189ba367c32d42b9c26b30b9a3ccefa2e08c84553de3a921d61fae48",
+    "strong_sha256": "abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb",
+    "release_sha256": "8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b",
+    "released_at": "2026-10-30T18:22:44.768818+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 33,
     "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
@@ -19067,7 +19067,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Finish collection/exact replay and all128context results for the sole live R623. Then freeze one R626 complete-operator scope against its verified release and fresh live state;no numerical object rebuild.",
+  "next_CPU_action": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19076,16 +19076,26 @@
     "new_GPU_scope_admitted": false,
     "numerical_GPU_qualified": false,
     "performance_assessed": false,
-    "normal_default_changed": false
+    "normal_default_changed": false,
+    "actual_GPU_followup": "r626"
   },
   "r626": {
-    "status": "LOCAL_QUALIFIER_READY_GPU_NOT_ADMITTED",
-    "receipt": "docs/development/validation/qwen-hc-down-buffer-qualifier-preparation-r626-2026-10-30.json",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md",
-    "method_draft_sha256": "9b1994a7e6c6924458c363b009f23ca9a74ead67c642cf6730fe1651e87fb53a",
-    "actual_GPU_execution": false,
-    "new_GPU_scope_admitted": false,
-    "pending_predecessor": "lie-ssm-lds-colour-model256k-20261030-r623"
+    "status": "ACTUAL_GPU_COMPLETE_NUMERICAL_PASS_TIMING_NEGATIVE",
+    "receipt": "docs/development/validation/qwen-hc-down-buffer-component-r626-2026-10-30.json",
+    "latency_delta_percent": 4.50581609462688,
+    "improving_pairs": 0,
+    "measured_pairs": 12,
+    "decision": {
+      "candidate_private_OFF": true,
+      "normal_default_promoted": false,
+      "unchanged_GPU_retry_planned": false,
+      "reason": "Complete operator is slower in all12measured pairs and both order strata despite exact arrays/FP64/graphs/modules;fewer static packets/usedVGPR do not establish a runtime benefit.",
+      "no_arbitrary_gain_floor": true,
+      "model_benchmark_not_justified_for_this_unchanged_variant": true,
+      "no_AR_performance_inference": true,
+      "hardware_cause_identified": false,
+      "next": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery."
+    }
   },
   "normal_delivery_pending": {
     "candidate": "R623 K32-dependent SSM LDS layout",

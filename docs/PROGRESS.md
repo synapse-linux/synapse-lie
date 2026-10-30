@@ -1,3 +1,23 @@
+## 2026-10-30 — R626 actual HC-buffer GPU numerical pass, timing negative
+
+One GPUfixture/frozen review exit0;120full-array pairs(104selected/16native
+fallback),216FP64,36deliberate array faults,168timed arrays,three changed-input
+graph replays and actual distinct four-pointer symbols/loaded comparison module
+all pass.33hashes,exact full saved-array GPU-masked CPU replay and two external
+retirement scans pass;all actual failures/exit codes remain preserved.
+
+Complete operator0.727548076to0.760330054ms,
++4.505816%latency,0/12pairs improve;both order strata lose.
+Fewer static instructions/usedVGPR therefore establish no runtime benefit.
+OriginalF16values,ordered math,geometry,all barriers and both outputs remain
+unchanged. No model PP/TG or AR measurement;no quantization/precision change.
+Candidate privateOFF,no unchanged model retry. R623prefill positive is retained
+and normal shared-core delivery is the next priority. R584selected,MTPpaused.
+CPU/GPU peaks77.375/45.000C,limitCPU100C.
+No own GPUjob/FD/lease/futuregrant;waived FD/port checks are not claimed.
+
+[Full numerical proof, all14timing pairs and negative decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BUFFER-QUALIFIER-R626.md).
+
 ## 2026-10-30 — R623 full256K GPU comparison closed and replayed
 
 Complete2K–256K ABBA model comparison passes all8commands,148hashes,exact saved CPU replay and two external scans. PP1380.090to1388.938tok/s(+0.641131%);AR26.57920to26.58591(+0.025254%,unchanged dispatch). All128PPcontext means improve;101are positive in both pairs. PP whole-curve order changes+0.098363/+1.184540%. Control-b drift is retained;the single profiled pair moves the other way. No whole gain is causally attributed to the target kernel.

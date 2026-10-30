@@ -1,70 +1,59 @@
 <!-- SPDX-License-Identifier: MIT -->
-# R626: complete HC operand-buffer qualifier prepared, GPU pending
+# R626: actual HC-down raw-buffer GPU result
 
-**The executable and CPU review gates pass. No R626 GPU command has run.**
-This prepares R625's unchanged numerical object for a single complete operator
-comparison. R623 was the only admitted scope at this preparation checkpoint; R584 selected, MTP paused.
+**Full numerical qualification passes; the candidate is slower and stays private OFF.**
+R625 static instruction reductions do not become a speed claim. R623's separately qualified SSM prefill improvement is unaffected and remains accepted for normal shared-core delivery.
 
-## What is complete locally
+| Complete operator | Mean ms/call | Latency change | Faster pairs |
+|---|---:|---:|---:|
+| Native current fixed surface | 0.727548076 | Reference | — |
+| Original F16 raw-buffer128 candidate | 0.760330054 | +4.505816% | 0/12 |
 
-- Both numerical objects are linked without rebuilding them. The R625 native
-  control and raw-buffer candidate whole images/function bytes are present
-  exactly. Both generic fallback function bodies and complete metadata match
-  the current R622 control image; their runtime capture is not claimed.
-- The fixture reuses the complete retained HC numerical/timing body. One
-  reversible include edit binds the new four-pointer graph observer. One
-  schema-classification edit enables the new reader protocol; six numerical
-  oracle functions remain AST-identical and all timing conditions stay exact.
-- Four CTests pass: normal and ASan/UBSan actual graph ABI tests, reversible
-  fixture/reader composition, and the real inner full-array reader. Each graph
-  test rejects46 bad bindings. Eight composition controls reject changed or
-  ambiguous anchors. The full CPU reader consumes120 synthetic array pairs,
-  checks216 FP64 witnesses and rejects36 deliberate array corruptions plus97
-  graph/protocol faults. It reproduces the original reader's missing-schema
-  refusal; the new positive test reaches the actual inner array loop.
-- The actual outer reviewer also consumes that complete CPU fixture and
-  rejects eight wrong-hash, failed/timed-out child, changed expected-load
-  storage, wrong capture extent/status and altered-reader controls. CPU image
-  copies intentionally simulate capture records only to test the checker;
-  they are not evidence that a GPU module loaded or a kernel ran.
-- The owned lifecycle method passes47 rejecting controls, staged archive
-  round-trip and actual preserved exit7. Eighteen freeze controls pass,
-  including refusal of the actual uncollected R623 predecessor. The complete
-  current model predecessor closure gate is retained. A draft cannot admit.
+No original-model inference, PP/TG throughput or decode speed is measured. This variant changes only operand addressing at M320/K10240/T2048,64x32/BK256/NBUF1,eight wave32/256threads. Same F16 bits,ordered K16 FP32 chains,scale0.25,SiLU,F32 then RN-half,both stores and all barriers. No new quantization or precision narrowing.
 
-All local work uses masked GPU visibility, nice10, at most two compiler jobs
-and a98C CPU ceiling. Observed peakCPU94.625C. These are CPU/tooling tests,
-not model serving, GPU numerical equivalence, achieved occupancy or speed.
+## Actual qualification and closure
 
-## Planned single GPU scope
+One actual GPU fixture and frozen independent review exit0.120 complete array pairs pass(104selected-shape/16separately labelled native fallback),216FP64 witnesses,guards/immutable operands,36deliberate one-bit defects rejected,168timed complete arrays and three changed-input graph replays. Eight actual graph nodes bind32explicit pointer arguments and five edges. Parent and candidate are distinct symbols in the same exact captured loaded module; no runtime capture of the generic fallback module is claimed.
 
-Exactly one synthetic fixture, with no model inference or payload hash. M320,
-K10240, private2048rows, original F16 operands,64x32/BK256/NBUF1,256threads,
-both F32 and RN-half outputs and the same ordered math. Other tested rows
-exercise the shared native fallback and remain labelled separately.
+All33artifact hashes verify(32local plus the remotely retained complete raw archive). An independently executed GPU-masked CPU replay consumes every saved array and exactly reproduces the frozen review. Two external scans verify owned PID/start/groups absent,KFDempty,model-stat/boot/registry/strong/release links. These scans precede the CPU replay; no extra scan is claimed. Leases=[]/ports=[] are owner-waived,not checks performed.
 
-Require120 complete array pairs,104 selected-shape and16 native-fallback,
-216 independent FP64 witnesses, guards and immutable inputs, three graph
-replays with changed inputs, eight explicit graph nodes/32arguments/five edges,
-and exact actually loaded parent/candidate module storage. Both functions
-share one audited module but must have distinct symbols and the four-pointer
-ABI. Timing requires14 retained pairs(two warmup plus12 measured), both order
-strata, three distinct banks,48 calls per event, equal500ms idle and192
-conditioning calls per arm outside events. All168 timed output arrays are
-checked. No minimum gain cutoff or discarded slow sample.
+## Every timing pair
 
-The bounded draft is300s per fixture/1200s whole/CPU100C. Freeze/admission
-must follow R623's verified review, strong closure, release, two external
-scans and exact CPU replay, then fresh registry/boot/KFD/model-stat/CPU/RAM/disk
-checks. Owner-waived leases=[] and ports=[]; no waived check is claimed.
-Collection, independent full-array replay and owned retirement/release checks
-remain part of the scope. No new GPU admission, reservation or future grant
-is provided by this preparation; no build/install/tuning/conversion/cleanup.
+Three distinct W/Xbanks,48complete calls per event,500ms equal idle and64three-bank graph replays(192calls) per arm outside events. Two declared warmup pairs remain visible and are excluded from the12measured-pair means. No slow sample is discarded.
 
-[Machine-readable readiness and planned contract](../../../../../development/validation/qwen-hc-down-buffer-qualifier-preparation-r626-2026-10-30.json).
+| Round | Warmup | First | Native ms/call | Candidate ms/call | Latency change |
+|---:|---|---|---:|---:|---:|
+| 0 | yes | native | 0.704297067 | 0.729393165 | +3.563283% |
+| 1 | yes | candidate | 0.720097621 | 0.759604056 | +5.486261% |
+| 2 | no | native | 0.720104217 | 0.765316485 | +6.278573% |
+| 3 | no | candidate | 0.723735015 | 0.745021183 | +2.941155% |
+| 4 | no | native | 0.735162973 | 0.767218908 | +4.360385% |
+| 5 | no | candidate | 0.718935092 | 0.761846462 | +5.968741% |
+| 6 | no | native | 0.733345588 | 0.749232690 | +2.166387% |
+| 7 | no | candidate | 0.732349715 | 0.766515573 | +4.665238% |
+| 8 | no | native | 0.725015004 | 0.774849573 | +6.873591% |
+| 9 | no | candidate | 0.718971729 | 0.753853400 | +4.851605% |
+| 10 | no | native | 0.722999971 | 0.755616665 | +4.511299% |
+| 11 | no | candidate | 0.733153104 | 0.758517504 | +3.459632% |
+| 12 | no | native | 0.737267177 | 0.746641079 | +1.271439% |
+| 13 | no | candidate | 0.729537327 | 0.779331127 | +6.825394% |
 
-- [Actual build, four CTests and masked preflight exits](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/commands.json).
-- [Real inner-reader test log, exact bytes](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/CTest.log.raw.json).
-- [47 method refusals and preserved child failure](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/method-checks.json).
-- [Freeze refusal checks](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/freeze-checks.json).
-- [Actual outer/inner CPU review checks](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/window-review-checks.json).
+[Every raw event and normalized sample](HC-DOWN-BUFFER-COMPONENT-R626-SAMPLES.csv).
+
+Native-first: 0.728982488to0.759812567ms/call(+4.229193%).
+Candidate-first: 0.726113664to0.760847542ms/call(+4.783532%).
+
+## Decision and scope limits
+
+The raw-buffer candidate loses in every measured pair and both orders,so no unchanged model benchmark or default promotion follows. Static packets598to577 and usedVGPR138to126 did not improve runtime;reservedVGPR remains248,SGPR rises17to25,LDS50688/scratch0 stay unchanged. This result does not identify cache,instruction-latency or occupancy cause and does not veto raw buffers in other operators or shapes.
+
+CPU/GPU peaks77.375/45.000C;CPU limit100C. Strong `abc5cb646c74ae63c5b2823581774e62801e2fcf0e5650e9bce33b8e5ff408bb`;release `8d34fa1207972754e5b64342e78292e0548579d00bf29ba7cfa2c9ed3ac45c2b` at`2026-10-30T18:22:44.768818+00:00`. No own GPUjob or futuregrant remains.
+
+Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.
+
+[Actual result receipt](../../../../../development/validation/qwen-hc-down-buffer-component-r626-2026-10-30.json).
+[CPU/preparation checkpoint and unchanged numerical object](HC-DOWN-BUFFER-QUALIFIER-R626-PREPARATION.md).
+
+- [Collected hashes, actual exits and external verification](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/verification.json).
+- [Exact full saved-array CPU replay](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/remote-full-array-replay.json).
+- [Frozen actual reviewer result](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r626-hc-down-buffer-component/lie-hc-down-buffer-20261030-r626/independent-review.json).
