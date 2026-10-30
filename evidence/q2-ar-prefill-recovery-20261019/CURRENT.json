@@ -19068,7 +19068,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery.",
+  "next_CPU_action": "Investigate the current original-format routed Q2 load/reconstruction/delivery and fixed-path alternatives, using R629 costs and existing R434/R455/R573/R626 results; derive traffic and a distinct mechanism before another admitted variant. MTP paused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19187,5 +19187,13 @@
     "actual_normal_GPU_launch_verified": true,
     "status": "DELIVERED",
     "normal_delivery_receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json"
+  },
+  "r629": {
+    "status": "CLOSED_PROFILE_CPU_ANALYSIS",
+    "GPU_used": false,
+    "receipt": "docs/development/validation/qwen-selected-kernel-costs-r629-2026-10-30.json",
+    "receipt_sha256": "ba03b3fb4237059087564a8941598ca51d3dc57c07fba3c21c8a4b87b2acf71a",
+    "selected_normal_artifact_changed": false,
+    "new_kernel": false
   }
 }

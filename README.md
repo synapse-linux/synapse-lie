@@ -9,6 +9,12 @@ outputs,148hashes,exact CPUreplay and two external scans pass. Ordinary AR
 dispatch is unchanged. Accepted same-body full256K evidence remains R623;
 no new normal256Krun,task-quality or MTP claim. The window is released.
 
+The [R629 selected-kernel cost intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-KERNEL-COSTS-R629.md)
+reuses the closed R628 traces; it introduces no kernel and is not another GPU
+benchmark. Routed experts, HC and dense projections account for 29.49%, 23.86%
+and 23.52% of selected profiled prefill kernel time. The actual tests and
+unimplemented gates remain explicit in the [test index](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
 The [R627 canonical SSM layout integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-LDS-LAYOUT-NORMAL-PREPARATION-R627.md)
 passes80CPU/sanitizer tests and builds shared bench/server clients without the
 private model-entry wrapper. The qualified numerical function and all native

@@ -1,3 +1,26 @@
+## 2026-10-30 — R629 selected-profile CPU cost intake; latest GPU test remains R628
+
+Both closed R628 profiles reproduce all 55 reached names per arm, 13 families,
+110 kernel rows, dispatch/resource geometry and exact prefill phase totals.
+Four actual 2048-token chunks form each divisor; the single diagnostic decode
+step is excluded. Routed/HC/dense families cost 376.399/304.571/300.201 ms per
+chunk, or 29.489/23.861/23.519% of selected profiled kernel time. These are
+instrumented costs, not new model PP/TG rates or an achievable speedup.
+
+The largest reached Q2 down costs 149.388 ms/chunk. Its unique selected ELF
+function and actual archive caller are verified: generic 12-argument/96-byte
+surface, eight wave32, 96 VGPR, zero scratch, 2,641 static packets. Static LDS
+18,560 bytes and profiler allocation 18,944 bytes remain separate. No runtime
+Q2-module capture, physical bandwidth or occupancy claim. Initial display/LDS
+reader failures remain preserved; corrected CPU commands exit 0.
+
+R434 temporal reuse, R455 fixed-surface, R573 BN32 and R626 HC-buffer actual
+results are linked before another variant is chosen. No new kernel, GPU scope
+or selected default change; R627 remains selected and R628 the latest closed
+GPU test. MTP paused. The next intake investigates a distinct current-parent
+Q2 load/reconstruction/delivery mechanism and derives its traffic first.
+[Current costs, actual earlier tests and explicit limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-KERNEL-COSTS-R629.md).
+
 ## 2026-10-30 — R628 normal SSM layout GPU delivery selected
 
 Actual original-model normal R584/R627 C1AR PP2048/chunk2048/TG1282K–8K ABBA

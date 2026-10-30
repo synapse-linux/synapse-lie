@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Latest Qwen SSM experiments: actual tests and open gates
+# Latest Qwen kernel experiments: actual tests and open gates
+
+The latest analysis is [R629](SELECTED-PREFILL-KERNEL-COSTS-R629.md). It reuses
+the closed R628 traces, changes no kernel and is **not a new GPU benchmark**.
+R628 below is the latest actual normal-build test; R623 is the full 256K test.
 
 ## Latest actual GPU/model result: R628
 
@@ -35,6 +39,7 @@ GPU follow-ups below; they are not additional model benchmarks.
 | Canonical normal SSM layout | [R628 original model, 2K–8K](SSM-LDS-LAYOUT-NORMAL-DELIVERY-R628.md) | PP1605.189to1610.795tok/s,+0.349248%;all8PPpairs positive | Normal R627selected;actual modules/selection/outputs/replay/closure pass |
 | R625 HC-down raw-buffer candidate | [R626 complete operator](HC-DOWN-BUFFER-QUALIFIER-R626.md) | 0.727548 to 0.760330 ms/call, +4.505816% latency; 0/12 pairs improve | Numerical checks pass; candidate remains OFF; no model benchmark for this slower unchanged variant |
 | R624 fixed-path intake | No new GPU run; analysis of retained R622 traces | No new performance measurement | Analysis only |
+| R629 selected-normal kernel costs | No new GPU run; analysis of both closed R628 traces | All 55 reached names/arm and 13 families accounted for; no new PP/TG rates | CPU analysis only; no new kernel or untested default change |
 
 R623,R626and R628are closed and released. Normal R627is selected after R628;
 R584 remains retained control/fallback. MTP remains paused.
