@@ -5,6 +5,14 @@ Status at this checkpoint: **actual GPU admission verified;long workload live**.
 No long-context throughput result or completed review is claimed. R622's
 measured8K benefit remains separate;R584stays selected and MTP stays paused.
 
+Latest verified checkpoint, **2026-10-30 17:24 UTC**: both diagnostic profiles,
+both complete warmup walks and the first measured `control-a` walk exited0.
+The running `candidate-a` walk had completed 11 of 128 context points, through
+22,528 tokens. `candidate-b`, `control-b`, final review, closure and saved CPU
+replay remain pending. These are completed-command exits and a progress
+snapshot, not qualified long-context throughput.
+[Exact read-only observation](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T172412517225Z.json).
+
 PlanSHA256:`be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e`.
 Run:`lie-ssm-lds-colour-model256k-20261030-r623`.
 Remote admission:`2026-10-30T16:32:30.336987+00:00`,supervisor

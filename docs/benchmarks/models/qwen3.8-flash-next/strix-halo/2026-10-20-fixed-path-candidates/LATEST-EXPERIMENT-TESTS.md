@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen SSM experiments: actual tests and open gates
 
+## Latest test checkpoint: 2026-10-30 17:24 UTC
+
+- **R621 GPU component test completed:** 22 full-output pairs, 44 FP64 checks,
+  three changed-input graph replays and all six measured pairs pass in the
+  corrected saved-data review. Operator latency is 4.823040 to 4.743649 ms
+  (-1.646083%). The original frozen reviewer exit1 remains retained.
+- **R622 original-model test completed:** PP2048/chunk2048/TG128, C1 AR,
+  cache off, no MTP, 2K–8K ABBA. Aggregate PP is 1605.361 to 1612.198 tok/s
+  (+0.425908%); AR is 27.75859 to 27.74043 tok/s (-0.065419%, unchanged
+  decode dispatch). All 148 collected hashes and exact saved CPU replay pass.
+- **R623 original-model test is running:** both 256K diagnostic profiles,
+  both complete warmup walks and `control-a` exited0. At the verified
+  checkpoint, `candidate-a` had completed 11 of 128 context points, through
+  22,528 tokens. The two remaining ABBA walks, final review, closure and replay
+  are pending. This checkpoint is progress evidence, not a performance result.
+- **R624 is closed-trace CPU analysis:** it reuses R622 measurements and adds
+  no GPU performance test.
+- **R625 is an unbuilt private HC-down source draft:** no CPU build, numerical
+  GPU qualification or throughput measurement has run for it. It is not an
+  accepted optimization and has not changed the selected model path.
+
+[R623 read-only checkpoint and actual command exits](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T172412517225Z.json)
+is bound to the existing run and supervisor. No benchmark was restarted or
+second GPU workload launched for this update. R584 remains selected; MTP paused.
+
+## Experiment history
+
 Snapshot 2026-10-30. R612,R615-r2 and R616 have complete closure/replay;
 R618 has an actual failed GPU fixture and independently verified release.
 R619 fixes its completion ordering and passes actual GPU observation qualification.
@@ -31,8 +58,9 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R620 K32-dependent LDS address layout | Preparation:5 CPU/sanitizer tests,25 native bodies/metadata exact,736 source-model access profiles checked;actual GPU follow-up R621 | Preparation has no measured timing or bank-conflict result | Complete preparation;see R621 actual result |
 | R621 actual LDS address-layout comparison | GPU fixture0/frozen reviewer1(schema omission);corrected CPU recovery of the same34hash-verified artifacts passes22full-array/44FP64/3changed-graph checks;11CPU/sanitizer tests pass | 4.823040 to4.743649ms,-1.646083%latency;6/6pairs and both order strata improve | Small component gain;actual model follow-up R622 below;original frozen failure preserved |
 | R622 same layout,original-model2K–8K | 20CPU/sanitizer caller tests;two profiles/two warmups/four ABBA walks/review/148hashes/exact replay/two scans pass;144actual target calls | PP1605.361 to1612.198tok/s(+0.425908%),8/8observed PP pairs improve;AR-0.065419% has opposite order signs,unchanged GPU dispatch | Small prefill positive retained for full256K curve;R584selected,MTPpaused;instrumented profile counterevidence retained |
-| R623 same binary,full2K–256K follow-up | Both256K profiles and full control warmup exit0;candidate warmup live at latest snapshot;206method refusals/21fresh-state controls pass;all128frontiers declared | Pending:four measured ABBA walks,final review/closure/replay | Live existing driver48992;no restart on observation timeout;R584selected,MTPpaused |
+| R623 same binary,full2K–256K follow-up | Both256K profiles,both full warmups and control-a exit0;candidate-a at22,528tokens in the17:24UTC checkpoint;206method refusals/21fresh-state controls pass | Pending:completion of four measured ABBA walks,final review/closure/replay | Live existing driver48992;no restart on observation timeout;R584selected,MTPpaused |
 | R624 fixed-path CPU intake | No new GPU run;both closed R622traces rehashed and fully classified;complete HC function/metadata/callsite audit passes after retained checker correction | Existing profiled HC304.626ms+dense304.339ms per2048chunk;no new speed measurement | Raw-buffer HC operand-address axis proposed only;R623 remains sole live GPU scope |
+| R625 private HC-down operand-buffer draft | No CPU build or GPU test yet;private source draft only | No numerical or performance claim | Unqualified;no model/default change or second GPU workload |
 
 [R624 actual cost/resource intake](FIXED-PATH-INTAKE-R624.md) identifies existing
 specialization rather than adding unused kernels. Its reused timings and source

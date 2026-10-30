@@ -1,3 +1,21 @@
+## 2026-10-30 — Latest test visibility and live R623 checkpoint
+
+Re-read the closed R622 collection/replay receipts: they record148 verified
+hashes and exact saved-review reproduction; the original-model 2K–8K result
+remains PP1605.361 to1612.198tok/s(+0.425908%). R621's complete component
+qualification and retained frozen-review failure remain separately linked.
+
+A fresh read-only R623 observation at17:24UTC binds the existing plan and
+supervisor: both256K profiles, both full warmups and control-a exited0;
+candidate-a had completed11of128points through22,528tokens. Final ABBA,
+review/retirement/release/replay remain pending. No new GPUjob or restart.
+R624 is analysis of closed traces. R625 is only a private unbuilt source
+draft, with no numerical or performance qualification and no selected-path
+change. These statuses are explicit in the existing test index and README.
+R584selected,MTPpaused.
+
+[Latest completed tests and open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
 ## 2026-10-30 — R624 closed-trace fixed-path and HC resource intake
 
 CPU-only reuse of the closed,hash-verified R6228K diagnostic traces classifies

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [latest experiment/test checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
+separates completed GPU tests from analysis and untested drafts. R621 completes
+component qualification; R622 completes the original-model 2K–8K comparison.
+At the 2026-10-30 17:24 UTC checkpoint, R623 has completed both 256K profiles,
+both warmups and control-a; candidate-a is running. Its final long-context
+result is pending. R624 is CPU analysis; the new private R625 HC-down draft has
+not been built or tested. No default or precision change follows from a draft.
+
 The [R624 CPU fixed-path intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-INTAKE-R624.md)
 reuses closed R622traces to price the next work:HC and dense projections together
 cost47.601% of profiled prefill kernel time. Full HC ELF/resource/caller checks

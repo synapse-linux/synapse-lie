@@ -11589,7 +11589,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-30T15:15:00.406217+00:00",
+  "updated_at": "2026-10-30T17:26:05.531096+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11725,12 +11725,14 @@
     "remote_supervisor_pid": 174759,
     "remote_supervisor_start_ticks": 77909259,
     "admitted_at": "2026-10-30T16:32:30.336987+00:00",
-    "current_case_at_observation": "profile-candidate-262144",
+    "current_case_at_observation": "candidate-a",
     "exact_scope_receipt": "docs/development/validation/qwen-ssm-lds-colour-model256k-method-2026-10-30.json",
     "whole_seconds": 12000,
     "poll_existing_handle_only": true,
     "restart_on_observation_timeout": false,
-    "future_grant": false
+    "future_grant": false,
+    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T172412517225Z.json",
+    "observed_at": "2026-10-30T17:24:12.517225+00:00"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14188,12 +14190,14 @@
     "remote_supervisor_pid": 174759,
     "remote_supervisor_start_ticks": 77909259,
     "admitted_at": "2026-10-30T16:32:30.336987+00:00",
-    "current_case_at_observation": "profile-candidate-262144",
+    "current_case_at_observation": "candidate-a",
     "exact_scope_receipt": "docs/development/validation/qwen-ssm-lds-colour-model256k-method-2026-10-30.json",
     "whole_seconds": 12000,
     "poll_existing_handle_only": true,
     "restart_on_observation_timeout": false,
-    "future_grant": false
+    "future_grant": false,
+    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T172412517225Z.json",
+    "observed_at": "2026-10-30T17:24:12.517225+00:00"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -19066,15 +19070,48 @@
     "model_result_pending": true,
     "normal_default_changed": false,
     "latest_verified_frontier_observation": {
-      "path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T170956774585Z.json",
-      "current_case": "control-a",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r623-ssm-lds-colour-model256k/frontier-observation-20261030T172412517225Z.json",
+      "sha256": "a4c02eb63c71b4858a86c0c121adbd74ca748b569a4c1a2dedbe15da16c297fc",
+      "current_case": "candidate-a",
       "last_completed_model_point": {
-        "point": 12,
-        "context": 26624,
-        "model_points_observed": 13,
+        "point": 10,
+        "context": 22528,
+        "model_points_observed": 11,
         "output_tokens": 128,
         "review_pending": true
       },
+      "completed_cases": [
+        {
+          "actual_exit_code": 0,
+          "case": "profile-control-262144",
+          "event": "case_complete",
+          "index": 0
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "profile-candidate-262144",
+          "event": "case_complete",
+          "index": 1
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "control-warmup",
+          "event": "case_complete",
+          "index": 2
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "candidate-warmup",
+          "event": "case_complete",
+          "index": 3
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "control-a",
+          "event": "case_complete",
+          "index": 4
+        }
+      ],
       "supervisor_alive": true,
       "observation_is_not_performance_qualification": true
     }
