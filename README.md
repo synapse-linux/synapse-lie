@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [full256K coefficient-reuse method R612](docs/development/validation/qwen-ssm-tap-cache-model256k-method-2026-10-30.json)
+is frozen and actually admitted. It reuses the R611 binaries for all128context
+frontiers with PP2048/TG128, two diagnostic profiles, two process warmups and
+four ABBA walks.206 CPU method/21 live-state refusals pass. The long workload
+is active under its bounded keeper; results and normal admission remain open.
+R584 stays selected, MTP paused. This preparation record is not a long result.
+
 The [actual original-model coefficient-reuse comparison R611](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL8K-R611.md) completes
 the private shared-core caller test: two profiles, two warmups and four C1 AR
 corpus-walks through8K with PP2048/TG128 all pass. Same-binary aggregate PP is

@@ -15822,3 +15822,24 @@ Leases=[]/owner-waived-five-fds,ports=[];no waived checks claimed. Same-binary
 PP+0.003732% retained with opposite order signs;8K mean negative,AR-0.005326%.
 Keep private pending long/normal scope;R584selected,MTPpaused. Actual candidate
 144calls and all other geometry/refIDs checked;no model quality claim.
+
+### R612 frozen complete256K SSM coefficient-reuse model comparison — 2026-10-30
+
+Run `lie-ssm-tap-cache-model256k-20261030-r612`,plan SHA256
+`c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86`.
+No binary/kernel rebuild:exact R611 same captured bench/path OFF/ON and R610
+complete numerical image. Extend only the method to every2K frontier through
+256K:two256K/TG1 diagnostic profiles,two full process-warmup walks and four
+full C1AR ABBA walks with PP2048/chunk2048/TG128,noMTP,RAM0/liveOFF/SSD0,
+capacity262273/Yarn2 and original physical token corpus/reset policy unchanged.
+770 original-model frontiers,512 measured,256 declared warmup,2 diagnostic.
+Historical R580 full greedy output IDs are hash-bound reference data;no old
+performance is reused. Shared scalar/full-output oracle remains unchanged.
+206 CPU-method refusals and21 fresh-state refusals pass. Fresh R611 release/
+boot/registry/KFD/model-stat/RAM/disk/CPU gates pass. Profile900s/model1500s,
+review300s,whole12000s,CPU100C,stop firstfailure;no context cutoff or gainfloor.
+Owner waiver remains leases=[]/owner-waived-five-fds,ports=[];no waived checks
+claimed. Keeper owns workload/groups through review,strong closure and release;
+external scans and exact saved CPU replay follow. No remote build/install,
+tuning,model payload hash/conversion,foreign cleanup or future grant.
+R584 remains selected;MTP paused;actual long result is pending.

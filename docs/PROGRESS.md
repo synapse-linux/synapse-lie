@@ -1,3 +1,24 @@
+## 2026-10-30 — R612 complete256K scope admitted; results pending
+
+R611 is a completed progress checkpoint f0a428045. The retained SSM coefficient
+candidate now has a separate frozen comparison through every2K frontier to256K.
+No binary/kernel rebuild: exact same R611 captured binary/path OFF/ON, original
+physical IDs, PP2048/chunk2048/TG128 C1AR, RAM0/liveOFF/SSD0,capacity262273,
+Yarn2/reset policy and noMTP. Historical full output IDs are hash-bound reference
+only; no historical timing is reused. Two256K/TG1 diagnostic profiles, two full
+process-warmup walks, four full ABBA walks:770 frontiers,512 measured.
+
+206 CPU-method negatives and21 fresh-state negatives pass; owned lifecycle/
+complete-output oracle remains unchanged. Plan SHA256
+`c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86`.
+Actual admission11:22:31UTC, supervisor171231/start76048149, two masked
+preflights0; first256K control profile observed live. Driver session23745,
+local PID373189/start38079000. Poll this same live handle; no duplicate launch
+on an observation timeout. Whole12000s/profile900s/model1500s/review300s,
+CPU100C/stop firstfailure and owner FD/peerwaiver remain. No long result or
+release is claimed yet. R584 selected, MTP paused; full goal remains open.
+[Method/admission receipt](development/validation/qwen-ssm-tap-cache-model256k-method-2026-10-30.json).
+
 ## 2026-10-30 — R611 actual original-model corpus-walk complete
 
 Add one C17 opaque-span/native-shape selector, shared between bench/server
