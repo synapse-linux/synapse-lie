@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen SSM experiments: actual tests and open gates
 
-Snapshot 2026-10-30, R612 complete closure/replay verified.
+Snapshot 2026-10-30, R612 and R615-r2 complete closure/replay verified.
 "CPU/static" does not mean a GPU experiment was run. PP/AR rates below come
 only from unprofiled original-model corpus-walks. Operator milliseconds measure
 the complete isolated GPU operator and cannot be read as model tok/s.
@@ -13,8 +13,8 @@ the complete isolated GPU operator and cannot be read as model tok/s.
 | R611 same candidate, original model2K–8K | Two diagnostic profiles, two warmups, four ABBA walks all exit0 | PP1604.473649 to1604.533526 (+0.003732%);AR27.734148 to27.732671 (-0.005326%) | Opposite order signs; broad model gain not established |
 | R612 same candidate, original model2K–256K | All8 commands/review/replay pass;148 hashes/two external scans pass | PP1385.430794 to1384.561526 (-0.062744%);AR26.563698 to26.615366 (+0.194508%) | Complete;PP loses in both orders,candidate private |
 | R613 argument/operand intake | No GPU run; no new kernel introduced | No performance claim | Eight CPU decoder negatives and full-object static audit pass |
-| R614 F16 activation buffer addressing | Not run on GPU | No performance claim | Five CPU/sanitizer tests and four HIP compile-time refusals pass; GPU numerical/timing gates pending |
-| R615 complete qualifier for R614 | Not run on GPU | No performance claim | Exact R614 numerical object linked;11 CPU/sanitizer tests,60 method and20 live-state controls pass; ready for a fresh R615 freeze/admission |
+| R614 F16 activation buffer addressing | Actual GPU qualification completed by R615-r2 | See R615-r2 below | Numerical pass,timing negative;private OFF |
+| R615-r2 complete qualifier for R614 | Full arrays/FP64/history/tails/changed graphs/module pass;34hashes/exact CPUreplay/two external scans pass | 4.837063 to4.897524ms,+1.249947%latency;0/6pairs improve | Complete;privateOFF,no unchanged model retry |
 
 R611 unprofiled rates, C1 AR/noMTP, PP2048/chunk2048/TG128, cache off:
 
@@ -39,7 +39,8 @@ with unchanged AR dispatch. No causal AR claim or default promotion follows.
 Control PP at2K/128K/256K is1695.914/1375.627/1279.250;the old800collapse does not
 recur. Keep every earlier small positive and current counterexample.
 
-The R614 numerical object is linked into R615's full-array qualifier. R615 is
-not yet frozen/admitted and has no GPU numerical/timing result or model/default
-admission. It must pass fresh live gates against R612's actual verified release.
-R584 remains selected;MTP stays paused.
+R614 now has the [actual R615-r2 GPU result](SSM-INPUT-BUFFER-COMPONENT-R615-R2.md).
+The initial R615 attempt failed TCP connection before remote execution and is
+retained separately. R2 uses the same immutable object/binary and passes all
+numerical gates,then loses all6 timing pairs. No model/default follows. No own
+GPUjob remains after verified release;R584selected,MTPpaused.

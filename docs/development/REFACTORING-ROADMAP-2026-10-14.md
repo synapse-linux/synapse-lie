@@ -6761,7 +6761,7 @@ No new variant or GPU request followed this intake. All R612 frozen sources
 remain exact; its later complete result is linked above. R584selection and MTP
 pause remain unchanged.
 
-### 2026-10-30 — R614 private input-address preparation; GPU gates open
+### 2026-10-30 — R614 private input-address preparation; R615-r2 gate closed
 
 - [x] Keep one canonical numerical body with a reversible private build-only
   projection; share actual CPU/device byte-coordinate helpers.
@@ -6769,10 +6769,10 @@ pause remain unchanged.
   envelope refusals. Preserve all25 native GPU functions and full metadata.
 - [x] Audit final complete image/160byte ABI,49152LDS,248 reserved VGPR and
   unchanged arithmetic/payload. Static instruction changes imply no speedup.
-- [ ] After R612 closes and releases, qualify actual GPU input refresh, changed
-  graph replays, full arrays, FP64/history/tails and loaded image for R614.
-- [ ] Measure complete-operator latency; connect and measure the original model
-  only if the numerical/component evidence justifies it. No new GPU scope yet.
+- [x] R615-r2 qualifies actual GPU input refresh,changed graph replays,full
+  arrays,FP64/history/tails and exact loaded image after R612 closure.
+- [x] Measure complete-operator latency:+1.249947%,all6pairs lose. Keep private
+  OFF;the condition for an unchanged original-model trial is not met.
 
 [Latest actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
@@ -6781,8 +6781,13 @@ pause remain unchanged.
 - [x] Reuse the immutable R614 full numerical module and shared original-array/
   FP64/graph/conditioning checker; keep all numerical oracle functions exact.
 - [x] Pass11 CPU/sanitizer tests,60 method refusals and20 live-state controls.
-- [ ] Verify completed R612 closure/replay, then freeze R615 against its actual
-  fresh release and live device state. No R615 admission yet.
-- [ ] Run full arrays/history/tails/changed activation and coefficient replays,
-  actual loaded image and complete-operator timings. This closes R614's pending
-  GPU gate only when actual results pass; no model/default is inferred.
+- [x] Verify R612 closure/replay and fresh live state. Initial frozen R615
+  fails before SSH/admission;prove absence,retain it and freeze distinct r2.
+- [x] R615-r2 runs full arrays/history/tails/changed input/coefficient replays,
+  loaded image and complete-operator timings.34hashes/exact CPUreplay/two external
+  scans pass;numerical gate closes,timing negative/privateOFF,no model/default.
+
+[Actual R615-r2 result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-BUFFER-COMPONENT-R615-R2.md).
+The input-address instance is closed as negative evidence. Broader P01/P05 and
+2300PP/37AR remain open;next inspect current dominant fixed/routed family cost
+and historical prepared-operand/HC evidence,without another unchanged retry.

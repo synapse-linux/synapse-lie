@@ -37,10 +37,12 @@
     }
   },
   "numerical_object_recompiled_for_qualifier": false,
-  "actual_GPU_launch_verified": false,
-  "numerical_GPU_qualified": false,
-  "performance_assessed": false,
+  "actual_GPU_launch_verified": true,
+  "numerical_GPU_qualified": true,
+  "performance_assessed": true,
   "model_caller_integrated": false,
   "normal_default_changed": false,
-  "future_grant": false
+  "future_grant": false,
+  "GPU_qualification_scope": "Complete synthetic operator only;timing regresses+1.249947%,private OFF,no model/default",
+  "actual_GPU_result": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json"
 }

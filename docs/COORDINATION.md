@@ -15886,3 +15886,23 @@ lease/waiter/reservation/futuregrant. R584selected,MTPpaused. Actual full curve
 is PP-0.062744% and AR+0.194508%,unchanged AR dispatch;candidate remains private.
 R615 may now perform its fresh local/predecessor/live barrier and freeze only
 against this actual release. No R615 stage/admission is implied by this FINE.
+
+### R615 attempt withdrawn pre-admission; R615-r2 FINE — 2026-10-30
+
+Original plan49fd60e8 exits255 on SSH TCP connect timeout;zero remote output.
+Read-only readback proves its run/admission absent,unchanged boot/R612 registry
+release and KFDempty. No remote original R615 stage/job/FD/lease/waiter/grant.
+Its frozen plan,local exits and readback remain retained,not relabeled success.
+
+Distinct run `lie-ssm-input-buffer-20261030-r615-r2`,plan SHA256 `9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a`,
+uses identical compiled numerical object/binary and bounds. Fresh predecessor/
+boot/registry/KFD/model-stat/resources pass,then actual one-fixture admission.
+Fixture/preflight/review/driver0;34hashes,exact saved remote CPU replay and two
+external scans pass. Strong `255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91`;
+release `12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51`,released `2026-10-30T13:17:33.244850+00:00`.
+Owned PID/start/groups absent,KFDempty,model-stat/boot/registry links exact.
+Scans precede CPU replay;no later scan claimed. Leases=[],ports=[] under owner
+waiver,no waived check claimed. No own job/FD/lease/waiter/reservation/futuregrant
+remains. Numerical gate passes but latency+1.249947%,all6pairs lose;privateOFF.
+No model inference/build/install/tuning/conversion/cleanup or new quality claim.
+Any later GPUwork needs a fresh bounded scope/live checks;R584selected,MTPpaused.

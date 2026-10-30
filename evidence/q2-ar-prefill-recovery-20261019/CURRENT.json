@@ -5,22 +5,22 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R612 full256K model comparison complete;148 hashes,exact CPU replay,two external scans;all128 contexts and all768 samples published",
+  "latest_completed_block": "R615-r2 actual original-input buffer qualification;numerics pass,latency+1.249947%,private OFF,34hash/exact CPU replay/two external scans",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-tap-cache-model256k-20261030-r612",
-    "plan_sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
-    "strong_sha256": "5187646a7811c3f74b1efd0cd70a897c2a63acaba2c6b39fc283c08e09b9ce66",
-    "release_sha256": "9bafb886ea4da1023bd79eb6cca8f1d2c693a33a8e4a26c34024788e5b4bcaac",
-    "released_at": "2026-10-30T12:56:45.458642+00:00",
+    "label": "lie-ssm-input-buffer-20261030-r615-r2",
+    "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
+    "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
+    "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
+    "released_at": "2026-10-30T13:17:33.244850+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 34,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Finish R614/R615 exact-object input-buffer numerical/operator qualification after this verified release. R584 stays selected and MTP stays paused. Use the actual complete long-curve/order/AR evidence before any separate normal-delivery decision; no unchanged benchmark retry is admitted here.",
+  "next": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -47,15 +47,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-tap-cache-model256k-20261030-r612",
-    "plan_sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
-    "strong_sha256": "5187646a7811c3f74b1efd0cd70a897c2a63acaba2c6b39fc283c08e09b9ce66",
-    "release_sha256": "9bafb886ea4da1023bd79eb6cca8f1d2c693a33a8e4a26c34024788e5b4bcaac",
-    "released_at": "2026-10-30T12:56:45.458642+00:00",
+    "label": "lie-ssm-input-buffer-20261030-r615-r2",
+    "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
+    "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
+    "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
+    "released_at": "2026-10-30T13:17:33.244850+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 34,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Finish R614/R615 exact-object input-buffer numerical/operator qualification after this verified release. R584 stays selected and MTP stays paused. Use the actual complete long-curve/order/AR evidence before any separate normal-delivery decision; no unchanged benchmark retry is admitted here.",
+  "next_action": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Finish R614/R615 exact-object input-buffer numerical/operator qualification after this verified release. R584 stays selected and MTP stays paused. Use the actual complete long-curve/order/AR evidence before any separate normal-delivery decision; no unchanged benchmark retry is admitted here.",
+  "current_work": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6414,15 +6414,15 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-tap-cache-model256k-20261030-r612",
-    "plan_sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
-    "strong_sha256": "5187646a7811c3f74b1efd0cd70a897c2a63acaba2c6b39fc283c08e09b9ce66",
-    "release_sha256": "9bafb886ea4da1023bd79eb6cca8f1d2c693a33a8e4a26c34024788e5b4bcaac",
-    "released_at": "2026-10-30T12:56:45.458642+00:00",
+    "label": "lie-ssm-input-buffer-20261030-r615-r2",
+    "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
+    "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
+    "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
+    "released_at": "2026-10-30T13:17:33.244850+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 34,
     "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -8167,7 +8167,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Finish R614/R615 exact-object input-buffer numerical/operator qualification after this verified release. R584 stays selected and MTP stays paused. Use the actual complete long-curve/order/AR evidence before any separate normal-delivery decision; no unchanged benchmark retry is admitted here.",
+  "next_available_safe_action": "Keep this exact input-buffer variant private OFF:all six measured complete-operator pairs and both order means regress. No unchanged model retry. Re-audit the current dominant fixed/routed families and historical prepared-operand/HC evidence before selecting the next material source axis. R584 selected,MTP paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17513,15 +17513,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-tap-cache-model256k-20261030-r612",
-    "plan_sha256": "c36156587bc037c327f5647b308b760793eb0bf54656691302dfc597bfc47e86",
-    "strong_sha256": "5187646a7811c3f74b1efd0cd70a897c2a63acaba2c6b39fc283c08e09b9ce66",
-    "release_sha256": "9bafb886ea4da1023bd79eb6cca8f1d2c693a33a8e4a26c34024788e5b4bcaac",
-    "released_at": "2026-10-30T12:56:45.458642+00:00",
+    "label": "lie-ssm-input-buffer-20261030-r615-r2",
+    "plan_sha256": "9e031ed42adb206db61f7b14e350cc7a69c93813030443fea53d0be857d9ea8a",
+    "strong_sha256": "255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91",
+    "release_sha256": "12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51",
+    "released_at": "2026-10-30T13:17:33.244850+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 148,
+    "artifact_hashes_verified": 34,
     "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
@@ -18803,7 +18803,8 @@
     "numerical_GPU_qualified": false,
     "performance_assessed": false,
     "model_caller_integrated": false,
-    "normal_default_changed": false
+    "normal_default_changed": false,
+    "actual_GPU_qualification_result": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json"
   },
   "latest_test_visibility": {
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
@@ -18821,6 +18822,17 @@
     "R614_GPU_test_pending": true
   },
   "r615": {
+    "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
+    "actual_GPU_test": true,
+    "passed": true,
+    "numerical_gate": true,
+    "concrete_candidate_OFF": true,
+    "latency_change_percent": 1.2499470408678937,
+    "improving_pairs": 0,
+    "model_caller_integrated": false,
+    "normal_default_changed": false
+  },
+  "r615_first_attempt": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-qualifier-method-2026-10-30.json",
     "CPU_qualifier_ready": true,
     "GPU_used": false,

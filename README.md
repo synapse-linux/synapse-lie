@@ -2,11 +2,14 @@
 # Synapse LIE
 
 The [latest experiment test table](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
-separates actual GPU/model measurements from CPU/static preparation. R610,
-R611 and the full256K R612 now have completed measurements. R614 input-buffer
-addressing is CPU/static qualified; its complete R615 qualifier is built with
-11 CPU/sanitizer tests,60 method and20 fresh-state controls passed, but no GPU
-admission or numerical/timing result yet. R584 stays selected, MTP paused.
+now includes actual GPU results for both latest candidates. R612 completes all
+128context points through256K. [R615-r2 input-buffer qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-BUFFER-COMPONENT-R615-R2.md)
+passes full arrays/FP64/history/tails/changed graphs and exact loaded image,
+but increases complete-operator latency4.837063to4.897524ms(+1.249947%). All
+six measured pairs and both orders lose;the candidate stays private OFF,with
+no unchanged model retry.34hashes/exact remote CPUreplay/two external scans
+pass. An initial TCP connect failure was pre-admission and remains retained.
+R584 stays selected,MTPpaused;no owned GPU work remains after these scopes.
 
 The [complete full256K SSM coefficient comparison R612](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL256K-R612.md)
 passes all8 commands,148 hashes, exact saved CPU replay and two external

@@ -1,0 +1,14 @@
+{
+  "previous_run": "lie-ssm-input-buffer-20261030-r615",
+  "previous_plan_sha256": "49fd60e8bd15300372746c59fe485307d6585550c3fe0f0d3df06d710d915ce1",
+  "actual_exit_code": 255,
+  "failure": "SSH TCP connection timeout before remote execution",
+  "remote_attempt_directory_absent": true,
+  "remote_admission_absent": true,
+  "registry_and_boot_unchanged": true,
+  "KFD_empty": true,
+  "readback_sha256": "5928de601dc91340190d2ca7a192acad3aedb47c24562aecec31ac014e4f1d43",
+  "identical_immutable_binary_and_numerical_object": true,
+  "new_scope": "lie-ssm-input-buffer-20261030-r615-r2",
+  "future_grant": false
+}

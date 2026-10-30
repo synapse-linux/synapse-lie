@@ -1,3 +1,28 @@
+## 2026-10-30 — R615-r2 closes R614 actual GPU numerical/timing gate
+
+The first R615 attempt exits255 at SSH TCP connection timeout before any remote
+execution. Readback verifies its directory/admission absent,unchanged boot,
+empty KFD and exact R612 release tail. No stage/GPU work from that attempt.
+The separately frozen r2 keeps the identical binary/object/input/protocol;
+60method/20fresh-state controls pass again,then runtime admission succeeds.
+
+Actual fixture/frozen review/driver0;34hashes(33local),exact saved remote full-
+array CPU replay and two external retirement scans pass.22complete array pairs
+are bit-exact,44FP64 witnesses/history/tails/guards and all22corrupted-array
+controls pass.3replays refresh activations and122880F32 coefficients;48timed
+full-array comparisons pass. Full loaded26-function image/160byte ABI/native
+geometry verify. No numerical recompilation,new precision loss or model run.
+
+Complete operator4.837063to4.897524ms,+1.249947%latency,0/6favorable pairs.
+Both order strata lose(+1.036670/+1.463156%). Keep this exact private variant
+OFF;no unchanged model retry. The result does not veto all buffer algorithms.
+R584selected,MTPpaused;source-stage intake remains for the larger objective.
+Strong `255ebb7fe7616d9954105acde35636499e2c89f0c1aec4523616fc12e02dfd91`;release `12768143a33cf59cb46f488de33bcc8e1fab3d72de9c0da747183dd9a4819a51`,
+released `2026-10-30T13:17:33.244850+00:00`. CPU/GPU74.875/62.000C,
+CPU100C. Leases/ports waived/empty,no waived check or futuregrant. No own GPUjob
+remains;no broad P01/P05/E/F or2300PP/37AR completion claim.
+[Every timing sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-BUFFER-COMPONENT-R615-R2.md).
+
 ## 2026-10-30 — R612 full256K original-model comparison closed
 
 All8 commands, per-case checks, frozen review/driver exit0. Both full256K
