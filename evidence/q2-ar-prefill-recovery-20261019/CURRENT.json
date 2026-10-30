@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "verified_wait",
+  "previous_goal_turn_classification": "progress",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -19357,7 +19357,7 @@
     "label": "lie-q2-code-global32-model256k-20261030-r636",
     "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
     "receipt": "docs/development/validation/qwen-q2-code-global32-model256k-r636-preparation-2026-10-30.json",
-    "receipt_sha256": "33897e2eaa98e855f469b5501638a98947103b732b26826b079c6131b2dcc7bf",
+    "receipt_sha256": "bb10c27259cdf5b175f0178646174c09a415f6cd767ae8c287a2ad417329764c",
     "GPU_scope_complete": false,
     "performance_comparison_complete": false,
     "completed_cases": [
@@ -19396,6 +19396,12 @@
         "case": "candidate-a",
         "event": "case_complete",
         "index": 5
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-b",
+        "event": "case_complete",
+        "index": 6
       }
     ],
     "admission": {
@@ -19462,6 +19468,12 @@
         "case": "candidate-a",
         "event": "case_complete",
         "index": 5
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-b",
+        "event": "case_complete",
+        "index": 6
       }
     ],
     "closed_diagnostic_comparison": {
@@ -19549,6 +19561,17 @@
       "corrected_CPU_reader_exit": 0,
       "correction": "Protocol digest is the int32 token-buffer SHA256, not compact JSON bytes; full physical IDs remain checked",
       "frozen_GPU_inputs_changed": false
-    }
+    },
+    "completed_long_profile_cost_intake": {
+      "passed": true,
+      "GPU_used": false,
+      "scope": "Means across128 prefill chunks in the full256K diagnostic, not an isolated256K frontier or throughput",
+      "receipt": "evidence/q2-ar-prefill-recovery-20261019/r636-q2-code-global32-model256k/long-profile-costs.json",
+      "receipt_sha256": "14f64c08b64dbc76a1268b68a7e0f25d7c880e9294a589ca6ed3ac76fa38db99",
+      "full_scope_verification_pending": true,
+      "all57names_per_arm_classified": true,
+      "unknown_family_refused": true
+    },
+    "next_attribution_candidate": "WmmaCausalAttentionKernel is largest individual native kernel in full256K diagnostic mean (166.327ms/chunk,11.153%);inspect actual shape/path/byte budgets before a variant. Attention/indexer family21.013%;no bandwidth/occupancy cause or throughput gain inferred."
   }
 }

@@ -1,0 +1,16 @@
+{
+  "initial_extra_SSH_reader_exit": 255,
+  "initial_extra_SSH_error": "Connection timed out",
+  "premature_local_classification_exit": 1,
+  "premature_local_error": "Input file absent after failed SSH; exact command/error remains in execution transcript chunk f1a0f2",
+  "premature_local_log_claimed": false,
+  "corrected_extra_SSH_reader_exit": 0,
+  "classification_exit": 0,
+  "GPU_scope_affected": false,
+  "GPU_run_restarted": false,
+  "host_local_driver_verified_live": {
+    "PID": 3710449,
+    "start_ticks": 41811102
+  },
+  "full_GPU_scope_complete": false
+}

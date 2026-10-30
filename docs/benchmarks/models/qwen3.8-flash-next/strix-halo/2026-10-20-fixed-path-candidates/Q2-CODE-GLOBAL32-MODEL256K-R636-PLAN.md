@@ -47,7 +47,8 @@ remote build/install/tuning,foreign cleanup or future grant.
 - [x] Both full128-frontier256Kwarmups and their frozen case gates exit0.
 - [x] First measured full128-frontier control-a walk and frozen gate exit0.
 - [x] First measured full128-frontier candidate-a walk and frozen gate exit0.
-- [ ] Remaining candidate-b/control-b walks and complete ABBA comparison.
+- [x] Second measured full128-frontier candidate-b walk and frozen gate exit0.
+- [ ] Remaining control-b walk and complete ABBA comparison.
 - [ ] Frozen independent review,all artifact hashes and exact CPUreplay.
 - [ ] Complete signed profile ledger and all128PP/ARcells/order strata.
 - [ ] Strong owned closure,release and two external scans.
@@ -135,3 +136,37 @@ bytes. The actual core-bench protocol hashes the int32 token buffer;the reader
 is corrected to that source contract and the original failed source/exit remain.
 No GPU runner,source pin,numerical code or active input is changed. The final
 R636publication gate still awaits the complete collected scope and CPUreplay.
+
+## Seven commands pass;completed long-profile cost intake
+
+Actual local keeper transcript records7/8commands exit0,including candidate-b.
+Control-b and complete independent review/hash/replay/strong closure remain.
+No new unprofiled PP/TG or automatic default decision is published.
+
+A read-only CPU intake of the two already completed256Kprofile proofs classifies
+all57reached names per arm with the pinned R606rules;unknown names are refused.
+Only the exact Q2candidate name and qualified SSMname are normalized. Both
+signed interval identities close with zero residual. These are means across
+all128prefill chunks,not the isolated last256Kfrontier or throughput. The native
+control costs are:
+
+| Family | Kernel ms per2048chunk | Share |
+|---|---:|---:|
+| routed experts and preparation | 373.932050 | 25.072950% |
+| attention and indexer | 313.380677 | 21.012850% |
+| dense Q8/F16 matrix projection | 308.507267 | 20.686077% |
+| HC projection and mixing | 307.331836 | 20.607262% |
+| GDN and PLE recurrent state | 121.599824 | 8.153530% |
+| Q8 and small dense projection | 50.005732 | 3.352992% |
+
+The largest individual native kernel is WmmaCausalAttentionKernel,166.327ms
+per chunk/11.153%;SSM152.746ms/10.242%;Q2down143.631ms/9.631%. This directs
+the next source/shape/byte-budget audit toward attention at long contexts,not
+a new variant or a bandwidth/occupancy/thermal cause. The Q2negative diagnostic
+and unchanged-family drift remain;complete ABBA is still required.
+
+The first extra SSHreader times out (255),then an incorrectly attempted local
+classifier exits1 because its input is absent. These observer failures remain
+explicit. The read-only retry succeeds and classification exits0;the same
+original live run is untouched. CPUanalysis peak61.75C under98C. Final collected
+proof cross-check and CSVreprice remain pending until full scope collection.

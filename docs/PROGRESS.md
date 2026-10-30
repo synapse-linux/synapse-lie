@@ -1,3 +1,18 @@
+## 2026-10-31 — R636 seven commands pass;long-context attention cost identified
+
+Same run/plan/session24343.7/8commands exit0,including candidate-b;control-b
+and final review/replay/strong release remain. NormalR627selected,MTPpaused;
+no new unprofiled speed/default claim. Read-only completed-profile intake
+classifies all57names per arm,zero unclassified/interval residual. Across all
+128prefill chunks,native attention/indexer313.381ms(21.013%);largest individual
+WMMAcausal attention166.327ms(11.153%),SSM152.746ms,Q2down143.631ms. These
+are diagnostic averages,not a last-frontier measurement or throughput/ceiling.
+Next source/shape/byte-budget audit should account for this long-context cost.
+Initial observer SSHtimeout and premature missing-input CPUfailure retained;
+retry/analysis0. Original driver verified live,no restart. Final collected
+proof/CSVcross-check still pending.
+[Scope/cost table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md).
+
 ## 2026-10-30 — R636 first measured AB pair passes;raw publication checks pass
 
 Actual keeper transcript6/8commands exit0;both measured control-a/candidate-a
