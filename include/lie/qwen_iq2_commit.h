@@ -31,6 +31,10 @@ bool lie_hip_qwen_iq2_paired_wave64(const lie_qwen_routed_request *,
  * alternate widths and other contexts retain independent qualification. */
 bool lie_qwen_iq2_feature_wide_select(const lie_qwen_iq2_commit_request *,
                                      uint32_t qualified_tile_rows);
+/* Private original-byte address comparison, reached only through the existing
+ * shared feature-wide phase/context selector. Not a normal/default admission. */
+bool lie_hip_qwen_iq2_weight_global32(const lie_qwen_routed_request *,
+                                    const lie_qwen_routed_bindings *, void *stream);
 /* Borrowed synchronous host-call metadata, never GPU arguments or retained
  * session state. A NULL scope keeps batch/draft callers on their old paths.
  * Prefix includes any restored context; the shared predicate checks overflow. */

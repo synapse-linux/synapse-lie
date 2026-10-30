@@ -1,0 +1,11 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "original_checker": "final-checks.py",
+  "original_sha256": "7a8006dd2a10e38ec5e133a64b8c137d94dad9aec27151643468222115a32f96",
+  "original_exit_code": 1,
+  "reason": "Final checker swapped the two words in the existing build-model-exit.json receipt filename. All build, numerical and test results are unchanged.",
+  "corrected_checker": "final-checks-corrected.py",
+  "corrected_sha256": "9656db304c75a3f92fc4f730bca85c15b05b73cd8256f5912fa257ad2c1b53c3",
+  "only_change": "model-build-exit.json -> build-model-exit.json",
+  "extra_build_or_test_run": false
+}

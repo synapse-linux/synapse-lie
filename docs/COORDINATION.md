@@ -1,3 +1,15 @@
+## 2026-10-30 — R588 local IQ2 model preparation only
+
+27unique focused host/sanitizer/source checks,three local GPU-masked HIP
+compiles/links/preflights and exact function/module binding checks complete.
+No remote stage,registry mutation,GPU/model request,FD/lease/waiter/reservation
+or future grant. Latest actual owned closure remains R587strongb86de386/
+release80225914. No fresh remote idle claim is made. A subsequent model gate
+requires its own frozen bounded scope and fresh live boot/registry/KFD/model
+stat/RAM/disk/CPU checks;owner-waived five-FD policy remains. NormalR584and
+MTPpause unchanged. Two source timeouts and one summary parser1 stay retained;
+actual final checks and model build0.
+
 ## 2026-10-29 — R578 FINE, original-Q8 SSM scope released
 
 Plan5ef3a4145e7e95376c0cc30b751ef9ce24d285129e77b3ec45999b2480a67989,

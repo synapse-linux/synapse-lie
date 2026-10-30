@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [private original-IQ2 global32 integration](docs/development/validation/qwen-iq2-global32-model-preparation-2026-10-30.json)
+now links the qualified numerical body through the existing shared C17 model
+caller into bench/server/captured products.27host/sanitizer/source checks and
+exact native/candidate function, metadata and other-image checks pass. Actual
+model selection and PP/TG remain pending; normal R584 stays selected and MTP
+optimization stays paused. Earlier checkpoints below retain their own scope.
+
 The [balanced HC producer](docs/development/validation/qwen-hc-moe-balanced-model-preparation-2026-10-29.json)
 now has a shared C17 selector and common bench/server numerical entry. The
 complete GPU operator improves latency by1.6775%;51host/sanitizer checks and

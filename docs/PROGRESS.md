@@ -1,3 +1,24 @@
+## 2026-10-30 — R588 qualified IQ2 global32 reaches shared product links
+
+The small R587 component positive now has its exact numerical body behind the
+existing shared C17 model phase/context caller. No scope extension or arithmetic/
+precision change.27unique host/sanitizer/source checks pass;all12enqueue args,
+invalid binding preservation and synthetic sticky refusal are checked. Original
+native functions/full metadata and35other images stay exact;bench/server/
+captured share37whole images/one fatbin. The added complete image has a new
+identity despite identical qualified instructions;actual GPU capture is pending.
+
+Both180s source-check timeouts are preserved. Invalid-configuration children
+now reject before redundant normal composition;the same two checks pass40.46/
+89.03s. One subsequent summary-spelling assertion1 is retained;actual CTest0
+is read without another test. All three links/masked preflights/build audit0.
+Archive is independently stream-verified;localGPUmasked,max2jobs,95.125C/98.
+
+NormalR584stays selected,buffer32OFF,MTPpaused. No new stage/admission/GPU/model
+or PP/TG claim. Next is a separately frozen actual-model OFF/ON gate,including
+dispatch/planning overhead. Broader2300PP/37AR and refactor parents remain open.
+[Preparation](development/validation/qwen-iq2-global32-model-preparation-2026-10-30.json).
+
 ## 2026-10-29 — R571 current operator pricing and private Q2 BN32 preparation
 
 The closed R570 traces are rehashed and repriced by exact symbol at2/8/16/128/

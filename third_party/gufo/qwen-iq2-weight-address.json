@@ -78,5 +78,31 @@
     "original_formats_values_and_arithmetic_preserved": true,
     "normal_default_changed": false,
     "model_performance_assessed": false
+  },
+  "model_diagnostic_preparation": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-model-preparation-2026-10-30.json",
+    "sha256": "b7d3942c052d1b8cd5d09815ae3b283fd3d5968743cc56d605052f79e10ee193",
+    "model_entry": "kernels/hip/qwen_flash/iq2_weight_global32.hip",
+    "shared_enqueue": "kernels/hip/qwen_flash/iq2_feature_wide_entry.inc",
+    "qualified_function_full_metadata_tables_exact": true,
+    "source_sha256": {
+      "CMakeLists.txt": "d00b20e44ddf08b9bcac4adc7e007012fdb04e6d76ddf82772efcd4870d267c1",
+      "cmake/qwen-iq2-weight-delivery.cmake": "37765f01c137b2dab32e87a319dce0c93ea2ba2f74ee331acea3621e72a9e864",
+      "cmake/provider/Source.cmake": "1c8adbb1639bd41a10e6648eaa8291d26b35fd1df1ae79eb032388233e9f2874",
+      "cmake/provider/Build.cmake": "ba62cb3c494674d0f07cdf9427fe36e1b2c82fd5353b42453e25897d95bbf5fc",
+      "cmake/gufo-runtime/CMakeLists.txt": "e5b8b0e375fb6f0b34d3b1ff0d0cc0d5bd31032111a4aa2dc3d78cdd1e661ec4",
+      "kernels/hip/qwen_flash/iq2_feature_wide.hip": "b70ff8c1ab88deeb04d90227a83bbf4fad97f74be8f905e43f37f5c3dd1e3f71",
+      "kernels/hip/qwen_flash/iq2_feature_wide_entry.inc": "6cc27a0e1594b114d48a3e52c8b07b140ad1ec33e05eb880d3d98313388f319b",
+      "kernels/hip/qwen_flash/iq2_weight_global32.hip": "50e2a1e335c7d08d76c3903b05ccb2b7c1af57c9176201103f9d5d68a02ebc63",
+      "kernels/hip/qwen_flash/iq2_paired_owner.inc": "cadfe3df2c753f2dec76b1023dab039694a60326b24a7c3e7c1bffb30b66bfb5",
+      "include/lie/qwen_iq2_commit.h": "b992e743a164ea2fd624cf0ce0c3ef33e968087c0331ce4dcdf4418986593302",
+      "src/models/qwen_iq2_commit.c": "a34a10014a3022bbe21ca1c48b8b6481ba000f7491bf4608f52c4f752a23eb64",
+      "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json": "9a39d4d22dd623d24fda9e8331ca991f701e3232042a30fff14a1379639f7a54",
+      "tests/test_iq2_global32_model_entry.cpp": "334d42b513ad0c3936a9044e43509657110c8bf75b2eabbb669e4cc2c6403934",
+      "tests/qwen_iq2_weight_global32_recipe.cmake": "a2f0d76da4ab7e95b52a554855b448ace26670f5a0772b4c58113fb2168807b2",
+      "tools/qualification/iq2_global32_model/CMakeLists.txt": "bc3ed07f5524e51936bee7e2f21b21ea23d5eea8e5286553cf1995762615fb54"
+    },
+    "GPU_model_qualified": false,
+    "model_selected": false
   }
 }

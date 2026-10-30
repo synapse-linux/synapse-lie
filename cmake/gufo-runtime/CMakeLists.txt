@@ -350,6 +350,10 @@ option(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
   "Build the separately qualified paired-wave BN64 model comparison" OFF)
 option(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC
   "Build the private wider-feature IQ2 model comparison" OFF)
+option(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC
+  "Build the private qualified original-IQ2 global32 address comparison" OFF)
+include("${LIE_ROOT}/cmake/qwen-iq2-weight-delivery.cmake")
+lie_qwen_iq2_weight_global32_check("${LIE_QWEN_Q2_OPTIMIZED}" "${LIE_HIP_ARCHITECTURE}")
 option(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC
   "Build the private late-context IQ2 comparison preserving the normal early envelope" OFF)
 if(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC AND
@@ -446,6 +450,22 @@ if((LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151") OR
     endif()
     target_sources(gufo_qwen38_flash_next PRIVATE
       "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_feature_wide.hip")
+    if(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC)
+      target_sources(gufo_qwen38_flash_next PRIVATE
+        "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_weight_global32.hip")
+      set_property(SOURCE
+        "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_feature_wide.hip"
+        "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_weight_global32.hip"
+        TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+        "LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC=1")
+      set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_weight_global32.hip"
+        TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+        "LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC=1"
+        "LIE_IQ2_FEATURE_WIDE_TILE_ROWS=128")
+      set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_weight_global32.hip"
+        TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS
+        -O3 -ffast-math -fno-finite-math-only)
+    endif()
     set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_feature_wide.hip"
       TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
       # Historical numerical compilation guard, independent of model admission.

@@ -1,0 +1,138 @@
+{
+  "schema": "synapse-lie.iq2-global32-model-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "actual_model_launch_verified": false,
+  "model_performance_measured": false,
+  "quality_assessed": false,
+  "source_and_host_integration_closed": true,
+  "shared_C17_caller_unchanged": true,
+  "shared_bench_server_captured_fatbin": true,
+  "qualified_global32_full_function_and_metadata_exact": true,
+  "all_native_function_and_metadata_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "normal_public_HIP_host_entry_exact": true,
+  "compiled_36_to_37_images_does_not_prove_runtime_selection": true,
+  "new_complete_images_differ_from_R582_debug_and_host_composition": true,
+  "future_GPU_capture_must_bind_R588_complete_images": {
+    "selected": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r588-iq2-global32-model-preparation/selected-images/co00.hsaco",
+      "sha256": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641"
+    },
+    "fallback": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r588-iq2-global32-model-preparation/fallback-images/co00.hsaco",
+      "sha256": "978d60f6699bedd1a418245f21ccaa9ee01bbae4125ddbeda075d1931e5125c2"
+    },
+    "diagnostic": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r588-iq2-global32-model-preparation/diagnostic-images/co00.hsaco",
+      "sha256": "a1dbfc6b76ef091a93f44f0ac4d920b8ec753de8d347444ab36a72e15c3333df"
+    },
+    "global32": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r588-iq2-global32-model-preparation/global32-images/co00.hsaco",
+      "sha256": "84e577d97959e166d43c94bc3b83e2712b2c2abd76479456781bb4b7e91e575d"
+    }
+  },
+  "existing_C17_scope": {
+    "ordinary_prefill": true,
+    "chunk_tokens": 2048,
+    "physical_frontier": [
+      2048,
+      8192
+    ],
+    "experts": 512,
+    "used": 10,
+    "storage_type": 16,
+    "m": 640,
+    "k": 2560,
+    "tile_rows": 128
+  },
+  "native_tail_AR_MTP_and_other_contexts_unchanged": true,
+  "original_bytes_values_rounding_codebook_sign_tables_preserved": true,
+  "new_precision_narrowing": false,
+  "buffer32_not_integrated": true,
+  "unique_CTests_passed": 27,
+  "source_contracts_passed": 3,
+  "actual_entry_recorded_arguments": 12,
+  "actual_entry_valid_cases_per_process": 9,
+  "invalid_no_enqueue_cases_per_process": 22,
+  "scope_cases_per_process": 516,
+  "synthetic_candidate_refusal_no_native_retry": true,
+  "actual_device_error_recovery_qualified": false,
+  "initial_CTest_exit_code": 8,
+  "initial_source_contract_timeouts_retained": 2,
+  "two_failed_source_checks_retested_exit0": true,
+  "invalid_configurations_not_recomposed": true,
+  "summary_spelling_assertion_exit1_retained": true,
+  "no_extra_test_for_summary_parser": true,
+  "thermal_limit_C": 98,
+  "CPU_peak_C": 95.125,
+  "CPU_peak_scope": "Completed host/test/model-build monitors; publication monitor retained separately",
+  "local_GPU_masked": true,
+  "max_build_jobs": 2,
+  "stage_attribution_scope": "Historical R570/R571 selected-R509 IQ2-wide first2K129.790ms;same numerical IQ2 body/caller in R584,not a fresh R584 profile or measured DRAM/address-site cost.",
+  "build_receipt": "evidence/q2-ar-prefill-recovery-20261019/r588-iq2-global32-model-preparation/build-receipt.json",
+  "build_receipt_sha256": "e168edf89c599e1145bece17cca42ccdcf49441456ca2a55f84e9c37afedb980",
+  "source_sha256": {
+    "CMakeLists.txt": "d00b20e44ddf08b9bcac4adc7e007012fdb04e6d76ddf82772efcd4870d267c1",
+    "cmake/qwen-iq2-weight-delivery.cmake": "37765f01c137b2dab32e87a319dce0c93ea2ba2f74ee331acea3621e72a9e864",
+    "cmake/provider/Source.cmake": "1c8adbb1639bd41a10e6648eaa8291d26b35fd1df1ae79eb032388233e9f2874",
+    "cmake/provider/Build.cmake": "ba62cb3c494674d0f07cdf9427fe36e1b2c82fd5353b42453e25897d95bbf5fc",
+    "cmake/gufo-runtime/CMakeLists.txt": "e5b8b0e375fb6f0b34d3b1ff0d0cc0d5bd31032111a4aa2dc3d78cdd1e661ec4",
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "b70ff8c1ab88deeb04d90227a83bbf4fad97f74be8f905e43f37f5c3dd1e3f71",
+    "kernels/hip/qwen_flash/iq2_feature_wide_entry.inc": "6cc27a0e1594b114d48a3e52c8b07b140ad1ec33e05eb880d3d98313388f319b",
+    "kernels/hip/qwen_flash/iq2_weight_global32.hip": "50e2a1e335c7d08d76c3903b05ccb2b7c1af57c9176201103f9d5d68a02ebc63",
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "cadfe3df2c753f2dec76b1023dab039694a60326b24a7c3e7c1bffb30b66bfb5",
+    "include/lie/qwen_iq2_commit.h": "b992e743a164ea2fd624cf0ce0c3ef33e968087c0331ce4dcdf4418986593302",
+    "src/models/qwen_iq2_commit.c": "a34a10014a3022bbe21ca1c48b8b6481ba000f7491bf4608f52c4f752a23eb64",
+    "adapters/gufo-state/qwen-iq2-feature-wide-candidate-edits.json": "9a39d4d22dd623d24fda9e8331ca991f701e3232042a30fff14a1379639f7a54",
+    "tests/test_iq2_global32_model_entry.cpp": "334d42b513ad0c3936a9044e43509657110c8bf75b2eabbb669e4cc2c6403934",
+    "tests/qwen_iq2_weight_global32_recipe.cmake": "a2f0d76da4ab7e95b52a554855b448ace26670f5a0772b4c58113fb2168807b2",
+    "tools/qualification/iq2_global32_model/CMakeLists.txt": "bc3ed07f5524e51936bee7e2f21b21ea23d5eea8e5286553cf1995762615fb54"
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/q2-iq2-global32-model-r588/synapse-lie-bench",
+      "sha256": "cf97af56c5de6716142f52f934d8ba8881c09e50602b2fdec171e4054dcd18d3"
+    },
+    "server": {
+      "path": "build/q2-iq2-global32-model-r588/synapse-lie-server",
+      "sha256": "6a7b85ec93a35a640ed3b0f3dc4e082c4191a6620e89e752b172b8c7bc3dd279"
+    },
+    "captured": {
+      "path": "build/q2-iq2-global32-model-r588/synapse-lie-bench-captured",
+      "sha256": "42c22fffaec94b5b0575b6d2f91bf39a546265157995139b4100a5e7503b5a54"
+    }
+  },
+  "archives": {
+    "model": {
+      "path": "build/q2-iq2-global32-model-r588/libgufo_qwen38_flash_next.a",
+      "sha256": "42cb3fc0f053eb4bd03f43f0096ac81e6e5b06edd271005786daaea843e3dc36"
+    },
+    "core": {
+      "path": "build/q2-ssm-q8-buffer-model-r579/libgufo_core.a",
+      "sha256": "6532bba6c1cabe3e8236406de5df7768d9a6f22dc1c471b0b6f0c7536c36b6ff",
+      "changed_members": [
+        "qwen_f16_projection.c.o"
+      ]
+    },
+    "matrix": {
+      "path": "build/q2-ssm-q8-buffer-model-r579/liblie_qwen_matrix.a",
+      "sha256": "3f57304aba05fa50d52bae10c136e4fbd0bc29e3b8db3cec08271c3f1fc3b32c",
+      "changed_members": [
+        "qwen_f16_projection.c.o"
+      ]
+    }
+  },
+  "shared_fatbin_sha256": "8388bc1da85e9c98e268d1373b701f4578f97987e0d1301c5a2b0fdb21de80cc",
+  "retained_archive": "evidence/q2-ar-prefill-recovery-20261019/r588-iq2-global32-model-preparation/qualified-diagnostic-products.tar.zst",
+  "retained_archive_sha256": "20e7d36a3faca980e8cb55bb3a07e9b9b7b9ecb4bacb391267d1f8e5ebd35d79",
+  "model_gate_pending": "Fresh plan-bound actual-model whole loaded images/launches/full outputs/native tails and matched canonical PP2048/chunk2048/TG128 including the dispatch/plan overhead.",
+  "selected_normal_build": "build/q2-ssm-q8-buffer-normal-r584",
+  "MTP_optimization_paused": true,
+  "remote_stage": false,
+  "new_GPU_admission": false,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

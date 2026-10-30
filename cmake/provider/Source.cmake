@@ -102,6 +102,9 @@ endfunction()
 # Every replacement must occur its declared exact count (default one);
 # no fuzzy patching is permitted.
 function(lie_variant_files state_access kvc out_files out_changed)
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-iq2-weight-delivery.cmake")
+  lie_qwen_q2_optimized_selection("${state_access}" iq2_weight_optimized)
+  lie_qwen_iq2_weight_global32_check("${iq2_weight_optimized}" "${LIE_HIP_ARCHITECTURE}")
   if(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC)
     lie_qwen_q2_optimized_selection("${state_access}" attention_fixed_optimized)
     if(NOT attention_fixed_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR

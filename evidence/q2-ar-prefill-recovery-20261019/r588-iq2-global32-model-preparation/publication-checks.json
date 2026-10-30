@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_gate_open": true,
+  "archive_stream_verified_files": 7,
+  "unique_CTests_passed": 27,
+  "all_initial_failures_retained": true,
+  "normal_R584_unchanged": true,
+  "MTP_paused": true,
+  "future_grant": false
+}

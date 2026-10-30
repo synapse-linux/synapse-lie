@@ -36,16 +36,5 @@ __launch_bounds__(256) __global__ void RoutedIq2FeatureWideKernel(
 #else
 #define LIE_FEATURE_ENTRY lie_hip_qwen_iq2_feature_wide128
 #endif
-extern "C" bool LIE_FEATURE_ENTRY(const lie_qwen_routed_request*r,
-    const lie_qwen_routed_bindings*b,void*opaque){
-  lie_qwen_routed_plan p;
-  if(!lie_qwen_iq2_feature_wide_plan(r,b,&p)||r->tile_rows!=LIE_IQ2_FEATURE_WIDE_TILE_ROWS)return false;
-  using namespace lie::qwen_hip::routed;
-  hipLaunchKernelGGL((RoutedIq2FeatureWideKernel<LIE_IQ2_FEATURE_WIDE_TILE_ROWS>),
-      dim3(p.grid.x,p.grid.y,p.grid.z),dim3(p.grid.threads),0,
-      static_cast<hipStream_t>(opaque),b->weights,static_cast<const __half*>(b->input),
-      b->tiles,b->bounds,b->rows_in,b->rows_out,nullptr,static_cast<float*>(b->output),
-      nullptr,r->m,r->k,b->up);
-  return !p.last_error_query||hipGetLastError()==hipSuccess;
-}
+#include "iq2_feature_wide_entry.inc"
 #undef LIE_FEATURE_ENTRY

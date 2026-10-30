@@ -2,8 +2,13 @@
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared original paired-projection arithmetic; includer binds only feature/CTA width.
 #if defined(LIE_IQ2_FEATURE_ADDRESS_QUALIFICATION)
-#if !defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER
+#if (!defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) && \
+    (!defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) || !LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC)
 #error "IQ2 address ownership is an isolated numerical qualifier only"
+#endif
+#if defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) && \
+    LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC && LIE_IQ2_WEIGHT_ADDRESS_MODE != 1
+#error "Only qualified global32 may enter the private model comparison"
 #endif
 #if LIE_IQ2_WEIGHT_ADDRESS_MODE != 1 && LIE_IQ2_WEIGHT_ADDRESS_MODE != 2
 #error "Invalid private IQ2 weight address mode"

@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Global32 shared-model preparation R588](IQ2-GLOBAL32-MODEL-PREPARATION-R588.md)
+closes C17caller/host/build binding with27unique focused checks and three
+linked products. Numerical functions/full metadata/tables and35other images
+are exact;new complete image hashes are explicit. No actual model/GPU request
+or PP/TG/default claim;R584selected,MTPpaused. Actual-model gate remains next.
+
 [Original-IQ2 address qualification R587](IQ2-WEIGHT-ADDRESS-R587-DECISION.md)
 completes all9GPUcases/review,1740full pairs/6528FP64witnesses/24raw arrays,
 actual graphs/whole images,360hashes,exact saved-array CPUreplay and external

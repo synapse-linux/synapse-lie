@@ -1976,12 +1976,19 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                 decide whether a model comparison is warranted. R587closes:
                 retain only global32small component benefit for model guards;
                 buffer32negative stays private/OFF. No model/default claim.
-              - [ ] Bind exact qualified global32body/fallback through the
-                current shared C17model caller,with CPU/sanitizer/ISA/call-chain
-                proof;then a fresh actual-model images/launches/native output
-                and matched PP2048/TG128gate,including all integration overhead.
-                Do not rerun the unchanged component or promote from static
-                instructions/one profile. NormalR584stays until acceptance.
+              - [x] R588global32shared C17model source/host/build binding:
+                unchanged phase/storage/shape/2K..8Kcaller;27unique normal/
+                sanitizer/source checks,exact12argument enqueue,sticky refusal,
+                qualified GPUfunction/fullmetadata/tables and35other images.
+                Bench/server/captured share37images/one fatbin;all other model
+                members/C17archives exact. Two180s source timeouts and summary
+                parser1 retained;same guards reordered,only failed checks rerun0.
+                New complete image identities are explicit;CPUpeak95.125C/98.
+                [Preparation](validation/qwen-iq2-global32-model-preparation-2026-10-30.json).
+              - [ ] Fresh actual-model images/launches/full outputs/native
+                fallbacks and matched PP2048/TG128gate,including all global32
+                integration overhead. No unchanged component retry or static
+                promotion. NormalR584/MTPpause until actual model acceptance.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

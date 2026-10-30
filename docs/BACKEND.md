@@ -1663,3 +1663,18 @@ Empty bias preserves upstream fast paths. Bias uses AR steps because compact
 speculative distributions have not been ported to the new bias control.
 This extends the working transitional slice; it does not complete the C++
 executor replacement or qualify original-weight numerics/performance.
+
+## Private original-IQ2 address delivery boundary
+
+R588 preserves the existing shared C17 ordinary-prefill, original-format/shape
+and physical2K..8K feature-wide admission. The isolated HIP global32 numerical
+unit borrows the same12arguments; no provider types, new model state, allocation
+or CPU forward crosses the interface. Normal compilation retains the exact
+native public host entry. The private comparison adds an enqueue-only switch,
+uses the same C17 binding plan and propagates selected-entry refusal without a
+native retry. All extra planning/dispatch costs belong to the model comparison.
+Numerical functions/full metadata match R587, but newly composed complete
+code-object identities must be captured independently at runtime. Host enqueue
+recording and synthetic refusal do not qualify actual GPU failure/recovery.
+Model/default acceptance remains open.
+[Source and three-product evidence](development/validation/qwen-iq2-global32-model-preparation-2026-10-30.json).

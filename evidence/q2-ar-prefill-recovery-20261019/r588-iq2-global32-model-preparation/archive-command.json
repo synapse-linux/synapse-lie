@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "tar",
+    "--use-compress-program=zstd -T1 -3",
+    "-cf",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r588-iq2-global32-model-preparation/qualified-diagnostic-products.tar.zst",
+    "build/q2-iq2-global32-model-r588/synapse-lie-bench",
+    "build/q2-iq2-global32-model-r588/synapse-lie-server",
+    "build/q2-iq2-global32-model-r588/synapse-lie-bench-captured",
+    "build/q2-iq2-global32-model-r588/libgufo_qwen38_flash_next.a",
+    "build/q2-iq2-global32-model-r588/fallback.o",
+    "build/q2-iq2-global32-model-r588/diagnostic.o",
+    "build/q2-iq2-global32-model-r588/global32.o"
+  ],
+  "actual_exit_code": 0
+}

@@ -32,6 +32,8 @@ option(LIE_ATTENTION_DISPATCH_STATS "Record completed prefill attention dispatch
 option(LIE_LONG_CONTEXT_WMMA "Enable sparse WMMA workspace through 1M tokens in the owned provider variant" ON)
 option(LIE_QWEN_Q2_FORMATS "Enable original IQ2/Q2 Qwen storage support in the owned provider variant" ON)
 option(LIE_QWEN_Q2_OPTIMIZED "Integrate the complete retained Q2 numerical provider" ON)
+option(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC
+  "Build the private qualified original-IQ2 global32 address comparison" OFF)
 option(LIE_QWEN_F32_PREFILL_ATTENTION "Preserve F32 Q/softmax/context arithmetic in Qwen prefill attention" ON)
 option(LIE_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
 option(LIE_GUFO_HEADER_CHECK "Compile opt-in transitional Gufo adapter (object only; no link/inference)" OFF)
@@ -1999,6 +2001,11 @@ if(BUILD_TESTING)
   add_test(NAME qwen-iq2-commit-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_commit_recipe.cmake)
+  add_test(NAME qwen-iq2-global32-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_weight_global32_recipe.cmake)
+  set_tests_properties(qwen-iq2-global32-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference")
   set_tests_properties(qwen-iq2-commit-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference")
   add_test(NAME qwen-hc-register-even-source-contract COMMAND ${CMAKE_COMMAND}

@@ -19,7 +19,7 @@
     "status": "IQ2_COMPLETE_NUMERICAL_OPERATOR_QUALIFICATION_CLOSED"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Global32current C17caller/ISA/CPU-sanitizer integration first;then fresh actual-model gate. No unchanged component retry.",
+  "next": "Fresh global32 actual-model OFF/ON gate through the unchanged C17ordinary-prefill2K..8Kscope;include loaded images,launches,full outputs,native fallbacks and canonical PP2048/TG128 overhead.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3208,7 +3208,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Preserve both positive gather means and opposed order guard;integrate only qualified global32body without weight/value/rounding change. NormalR584until actual model acceptance.",
+  "next_action": "Freeze a new bounded model diagnostic against R587strong/release and verify fresh live state. NormalR584 until actual model acceptance;buffer32OFF,MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8160,7 +8160,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "CPU/GPU-masked source/binding preparation for global32current shared C17model caller;no new GPUwindow admitted.",
+  "next_available_safe_action": "Prepare the plan-bound global32 actual-model gate using the R588three-product/image receipts;no new GPUwindow admitted.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17973,5 +17973,28 @@
     "decision_sha256": "19ea707b4f18fedeb971ba0f7214bbee6b2ef44b2ea2fed40f7c15b93411669c",
     "global32_positive_retained": true,
     "buffer32_private_OFF": true
+  },
+  "r588": {
+    "status": "SHARED_MODEL_HOST_BUILD_PREPARATION_COMPLETE_GPU_GATE_PENDING",
+    "receipt": "docs/development/validation/qwen-iq2-global32-model-preparation-2026-10-30.json",
+    "sha256": "b7d3942c052d1b8cd5d09815ae3b283fd3d5968743cc56d605052f79e10ee193",
+    "GPU_used": false,
+    "normal_selected_artifact_changed": false,
+    "binaries": {
+      "bench": {
+        "path": "build/q2-iq2-global32-model-r588/synapse-lie-bench",
+        "sha256": "cf97af56c5de6716142f52f934d8ba8881c09e50602b2fdec171e4054dcd18d3"
+      },
+      "server": {
+        "path": "build/q2-iq2-global32-model-r588/synapse-lie-server",
+        "sha256": "6a7b85ec93a35a640ed3b0f3dc4e082c4191a6620e89e752b172b8c7bc3dd279"
+      },
+      "captured": {
+        "path": "build/q2-iq2-global32-model-r588/synapse-lie-bench-captured",
+        "sha256": "42c22fffaec94b5b0575b6d2f91bf39a546265157995139b4100a5e7503b5a54"
+      }
+    },
+    "actual_model_launch_verified": false,
+    "source_host_build_closed": true
   }
 }
