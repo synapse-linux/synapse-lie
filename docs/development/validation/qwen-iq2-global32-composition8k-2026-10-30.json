@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "GPU_used": true,
+  "original_model_inference": true,
+  "label": "lie-iq2-global32-composition8k-20261030-r593",
+  "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
+  "actual_admission": {
+    "at": "2026-10-30T02:54:26.505040+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 165248,
+    "supervisor_start_ticks": 73001264
+  },
+  "released_at": "2026-10-30T02:58:46.860212+00:00",
+  "all8_model_commands_exit0": true,
+  "masked_preflights_exit0": true,
+  "frozen_review_exit0": true,
+  "driver_exit0": true,
+  "artifact_hashes_verified": 148,
+  "exact_saved_review_CPU_replay": true,
+  "external_two_scans_passed": true,
+  "frozen_external_checker_exit_code": 0,
+  "new_external_path_binding_CPU_guards_passed": true,
+  "same37whole_images_between_arms_preverified": true,
+  "other_host_functions_addresses_and_bytes_preverified": true,
+  "intended_single_axis": "Shared normal prefill entry C17default false(native)/true(global32);private environment overrides OFF both.",
+  "actual_early_global32_calls": 192,
+  "native_tail_calls_per_profile": 384,
+  "native_late_calls_per_profile": 192,
+  "full_original_model_frontiers": 26,
+  "full128ID_vectors_checked": 24,
+  "profile16K_TG1_outputs_checked": 2,
+  "actual_selected_whole_loaded_images_verified": true,
+  "complete_loaded_module_inventory_proven": false,
+  "original_math_formats_values_and_rounding_preserved": true,
+  "new_precision_narrowing": false,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1607.1471073321422,
+      "candidate_tps": 1605.460541938751,
+      "delta_percent": -0.10494156917538744
+    },
+    "AR": {
+      "control_tps": 27.756579127177726,
+      "candidate_tps": 27.765375500322197,
+      "delta_percent": 0.03169112844982891
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": -0.04841221751202829,
+      "b": -0.16146062923041438
+    },
+    "AR": {
+      "a": 0.029166229790278386,
+      "b": 0.03421593153101199
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1701.6251208281062,
+        "AR": 27.76005706582881
+      },
+      "candidate": {
+        "PP": 1699.804686880593,
+        "AR": 27.77045673386885
+      },
+      "PP_delta_percent": -0.10698207996761022,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": 0.03746270411253416,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1596.287224850556,
+        "AR": 27.7392791978987
+      },
+      "candidate": {
+        "PP": 1595.6683587815426,
+        "AR": 27.757492652746745
+      },
+      "PP_delta_percent": -0.03876909239007853,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.06565943807734786,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1570.8364770740186,
+        "AR": 27.7726333253746
+      },
+      "candidate": {
+        "PP": 1567.2210603395663,
+        "AR": 27.78548047313662
+      },
+      "PP_delta_percent": -0.23015869488762775,
+      "PP_positive_pairs": 0,
+      "AR_delta_percent": 0.04625829899349565,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1567.025705501533,
+        "AR": 27.754367601129964
+      },
+      "candidate": {
+        "PP": 1566.3539181412284,
+        "AR": 27.748100612109422
+      },
+      "PP_delta_percent": -0.04287021954687553,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.0225801902987266,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "run_rates": {
+    "control-a": {
+      "PP": 1606.3843981509165,
+      "AR": 27.75780513491478
+    },
+    "candidate-a": {
+      "PP": 1605.6067118420044,
+      "AR": 27.765901040145167
+    },
+    "candidate-b": {
+      "PP": 1605.3143986468658,
+      "AR": 27.76484998039319
+    },
+    "control-b": {
+      "PP": 1607.910541124027,
+      "AR": 27.7553532277366
+    }
+  },
+  "prior_R589_R591_PP_positives_retained": true,
+  "normal_admission_accepted": false,
+  "selected_normal_artifact_changed": false,
+  "selected_normal_build": "build/q2-ssm-q8-buffer-normal-r584",
+  "original_R591_AR_loss_not_reproduced": true,
+  "causal_AR_regression_or_CUID_explanation_established": false,
+  "all_cell_noninferiority_proven": false,
+  "no_minimum_gain_cutoff": true,
+  "no_post_hoc_context_fit": true,
+  "excluded_samples": 0,
+  "quality_assessed": false,
+  "profile_operator_delta_ns": 1632228,
+  "profile_span_delta_ns": 11261772,
+  "profile_kernel_delta_ns": 11407099,
+  "signed_profile_ledger_residual_ns": 0,
+  "profile_timing_is_not_throughput": true,
+  "decision": "evidence/q2-ar-prefill-recovery-20261019/r593-iq2-global32-composition8k/decision.json",
+  "decision_sha256": "163051073e16b5d0155f610bc282c800814021c05b108a8ef0aa540ade451a9f",
+  "strong_sha256": "7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646",
+  "release_sha256": "81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "CPU_limit_C": 100,
+  "CPU_peak_C": 86.5,
+  "GPU_peak_C": 76.0,
+  "method_CPU_refusals": 216,
+  "fresh_state_CPU_refusals": 21,
+  "unchanged_owner_helpers": 24,
+  "no_workload_or_reviewer_retry": true,
+  "MTP_optimization_paused": true,
+  "current_owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Matched composition R593](IQ2-GLOBAL32-COMPOSITION8K-R593.md)passes actual
+launch/output/image/review/replay/retirement gates. PP-0.104942%in both orders,
+AR+0.031691%;no stable normal model benefit qualified. Previous positives and
+all signed samples remain. R584selected,MTPpaused,no unchanged retry.
+
 [Composition control R592](IQ2-GLOBAL32-COMPOSITION-PREPARATION-R592.md)
 prepares six clients with identical37whole images;7312/7313host functions,
 including reached ARboundaries,match between arms.58focused checks pass.

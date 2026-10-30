@@ -146,5 +146,16 @@
     "selected_normal_changed": false,
     "production_numerical_source_unchanged": true,
     "model_selected": false
+  },
+  "composition_matched_model_qualification": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-composition8k-2026-10-30.json",
+    "sha256": "1145e301cf6e632e422d3aee738506dd9ee2003d9f335f11ce27135eab2be0d3",
+    "GPU_used": true,
+    "matched_composition_qualified": true,
+    "normal_admission_accepted": false,
+    "PP_negative_both_orders": true,
+    "R591_AR_loss_not_reproduced": true,
+    "selected_normal_changed": false,
+    "no_precision_change": true
   }
 }

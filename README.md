@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [matched IQ2 comparison R593](docs/development/validation/qwen-iq2-global32-composition8k-2026-10-30.json)
+retains identical GPU composition and unchanged unrelated host functions.
+PP regresses 0.104942% in both orders,while AR improves 0.031691%;the earlier
+AR loss is not reproduced here. Previous small positives remain recorded,but
+normal global32 admission is withheld. R584 stays selected,MTP paused.
+
 The [IQ2 composition control](docs/development/validation/qwen-iq2-global32-composition-preparation-2026-10-30.json)
 prepares paired clients with identical complete GPU images and all host functions
 except the intended prefill selector.58host/sanitizer/source checks pass.

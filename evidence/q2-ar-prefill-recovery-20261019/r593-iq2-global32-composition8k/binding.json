@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "accepted_numerical_functions_and_metadata_exact": true,
+  "other35_complete_GPU_images_exact": true,
+  "original_C17_owner_archives_reused_exact": true,
+  "actual_host_call_chain_verified": true,
+  "existing_normal_context_gate_preserved": true,
+  "normal_default_changed": false,
+  "control_binary_sha256": "0e1f53be0a851c4f2955e09940676a62d3bfe56878a0e8259df142164c63d358",
+  "candidate_binary_sha256": "fba77c976425fa821853a7a17c082a8f7152ad35709a90f888e6a4cdb671c0fc",
+  "build_receipt_sha256": "58e80f76ce59877430f506cec8646600a99a987b2a74047f3168220413ed712b",
+  "same_binary": false,
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_kernel": "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "candidate_kernel": "void lie::qwen_hip::routed::RoutedIq2WeightGlobal32Kernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "native_tail_kernel": "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "native_late_kernel": "void lie::qwen_hip::routed::RoutedIq2DirectCommitKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "expected_image": {
+    "parent": {
+      "bytes": 131096,
+      "sha256": "32eb14d8239e70d7d543d80f61440b35624b43439514b2e5752e06fb346c244b"
+    },
+    "candidate": {
+      "bytes": 131696,
+      "sha256": "8ebb4dbbb826ebe309f48492d67eaa247ae3976ae7263cf5859173aa5460e4f3"
+    }
+  },
+  "complete_model_overhead_included": true,
+  "normal_ignores_private_environment": true,
+  "composition_matched_products_prepared": true,
+  "same_GPU_fatbin_both": true,
+  "shared_fatbin_sha256": "82c85a396583799190d95c3c96b9f7da1546dfeb6232e5c92806ac2b8fb6c3b7"
+}

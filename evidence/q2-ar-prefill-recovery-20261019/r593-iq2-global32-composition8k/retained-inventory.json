@@ -1,0 +1,10 @@
+{
+  "collected_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r593-iq2-global32-composition8k/collected.tar.zst",
+    "bytes": 1433497,
+    "sha256": "4fbde35e593ef36f5d6570cad86d916d50b72650c31510922c398f13496af47d"
+  },
+  "frozen_sources": "final-sources.raw.json",
+  "raw_trace_CSV_and_redundant_per_profile_reviews_retained_in_archive": true,
+  "artifact_hashes_verified": 148
+}

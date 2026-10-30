@@ -1,3 +1,25 @@
+## 2026-10-30 — R593 FINE, matched-composition scope released
+
+Plan0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e;all8commands/preflights/frozen review/driver0.
+Strong7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646;release81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb.
+Released2026-10-30T02:58:46.860212+00:00;148hashes/exact CPUreplay and original external
+checker0,two empty owned PID/start/group scans,KFDempty,modelstat/registrymatch.
+CPU/GPU86.5/76C,CPU100C;leases=[]/owner-waived-five-fds,ports=[].
+No current own job/FD/lease/waiter/reservation/future grant. PPmatched negative
+prevents default admission;R584selected,MTPpaused. New scope needs fresh checks.
+
+## 2026-10-30 — R593 matched-composition scope admitted
+
+Plan0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e;label `lie-iq2-global32-composition8k-20261030-r593`.
+Admitted2026-10-30T02:54:26.505040+00:00;supervisor165248/start73001264.
+Both masked preflights0;fresh R591strong/release/registry,boot,KFD/modelstat,
+RAM/disk/CPU/installedfiles checked before stage. Eight sequential commands:
+two16K/TG1profiles,two warmups,four2/4/6/8K ABBA C1AR/noMTP PP2048/TG128walks.
+Both private clients have same37whole images;only prefilldefaultfalse/true.
+CPU100C/whole2400s,stop first failure;collection/review/strong/release/external
+checks remain owned by keeper/driver. Leases=[]/owner-waived-five-fds,ports=[];
+no future grant,R584selected,MTPpaused. No ARcause or promotion inferred.
+
 ## 2026-10-30 — R592 local composition preparation only
 
 Local GPU-masked host/ISA/product work only;no remote stage,model/GPU command,

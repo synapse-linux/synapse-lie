@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "all148artifacts_reverified": true,
+  "frozen_sources_and_review_unchanged": true,
+  "actual_automatic_functional_gate_passed": true,
+  "prior_PP_positives_preserved": true,
+  "current_PP_negative_both_orders": true,
+  "frozen_external_checker_bound_and_passed": true,
+  "selected_normal_R584_retained": true,
+  "current_owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "broader_goal_complete": false
+}

@@ -1,3 +1,24 @@
+## 2026-10-30 — R593 matched-composition result opposes normal IQ2 admission
+
+Eight original-model commands,preflights,frozen review,driver and original
+external checker exit0;148hashes,exact CPUreplay and two external scans pass.
+Same37whole images across arms and7312/7313unchanged linked bench functions/
+addresses;only prefill C17default changes. Canonical PP2048/TG128C1AR/noMTP.
+PP1607.147107to1605.460542,-0.104942%;AB/BA-0.048412/-0.161461%,all four PPmeans
+negative. AR27.756579to27.765376,+0.031691%,both pairs positive;original R591loss
+is not reproduced,but no CUID/noise/ARcause is established.8KARmean-0.022580%
+remains. Prior component/R589/R591small positives remain in their own scopes;
+unlike comparisons are not pooled and no gain floor/fitted cutoff is applied.
+
+Actual192early global32/384native tails/192late native calls,other geometry,
+24full128-IDvectors and two16K/TG1outputs match. Profile operator/span add
+1.632228/11.261772ms,signed residual0,not throughput.216method/21fresh-state
+refusals include external-path binding. CPU/GPU86.5/76C,CPUlimit100C. No own
+job/FD/lease/waiter/reservation/future grant. R584selected,MTPpaused. Next is a
+CPU-only hold of provisional automatic eligibility and native binding check,
+then existing dominant-family work;no unchanged GPUretry.
+[Full result](development/validation/qwen-iq2-global32-composition8k-2026-10-30.json).
+
 ## 2026-10-30 — R592 composition-matched IQ2 control prepared
 
 Production numerical/C17selector source and normal recipes remain unchanged.

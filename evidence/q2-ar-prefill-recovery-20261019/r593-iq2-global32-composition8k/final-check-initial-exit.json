@@ -1,0 +1,4 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Post-publication reader expected legacy model_selected;the new retained schema states normal_admission_accepted=False. Corrected separate reader uses that explicit field;frozen reviewer/results untouched,no GPU/test replay repeated."
+}

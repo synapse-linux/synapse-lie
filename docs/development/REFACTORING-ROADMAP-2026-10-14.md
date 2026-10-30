@@ -2033,8 +2033,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
                     changes.14retained product streams verify,CPU95.25/98C.
                     No GPU/model/performance/cause claim;R584selected.
                     [Preparation](validation/qwen-iq2-global32-composition-preparation-2026-10-30.json).
-                  - [ ] Qualify the composition-matched model control and
-                    retain the complete PP/AR outcome before normal admission.
+                  - [x] R593 composition-matched model gate:8commands/
+                    review/driver/external0,148hashes/exactCPUreplay/two scans,
+                    full outputs/images/native guards pass. PP-0.104942%,both
+                    pairs negative;AR+0.031691%,both positive,8KARmean negative
+                    retained. Old ARloss not reproduced,no causal/noise claim.
+                    All prior small positives stay;no pooling/fitted cutoff.
+                    Matched result withholds normal admission;R584selected,
+                    MTPpaused,no unchanged GPUretry.216/21CPUrefusals pass.
+                    [Result](validation/qwen-iq2-global32-composition8k-2026-10-30.json).
+                  - [ ] Hold provisional automatic global32 eligibility and
+                    verify native source binding;broader useful P02delivery
+                    remains open,then return to measured dominant families.
     - [x] Current Q8 source/ISA audit: complete projection module is identical
       in retained R396 and R406; all 23 functions/five families pass byte-extent
       checks. SSM already specializes M16384/K2560, while attention still loads

@@ -5,20 +5,20 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R592matched composition CPU/ISA/host/product preparation closed;model guard pending",
+  "latest_completed_block": "R593matched composition actual-model gate closed;PPnegative both orders,normal admission withheld,R584selected",
   "selected": "R509 normal automatic HC delivery accepted by R513; R482/R467/R420/R406 retained",
   "latest_release": {
-    "label": "lie-iq2-global32-normal8k-20261030-r591",
-    "plan_sha256": "504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6",
-    "strong_sha256": "328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4",
-    "release_sha256": "82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558",
-    "released_at": "2026-10-30T02:00:22.904071+00:00",
+    "label": "lie-iq2-global32-composition8k-20261030-r593",
+    "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
+    "strong_sha256": "7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646",
+    "release_sha256": "81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb",
+    "released_at": "2026-10-30T02:58:46.860212+00:00",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "external-check-r591.json"
+    "external_result_file": "external-check.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Qualify one composition-matched original-model C1 PP2048/TG128scope;same37images and all host functions/addresses except the intended prefill Boolean argument.",
+  "next": "CPU-only normal-policy hold and actual source/object binding;retain private global32and every signed result,then next P01/P05intake.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -45,14 +45,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-iq2-global32-normal8k-20261030-r591",
-    "plan_sha256": "504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6",
-    "strong_sha256": "328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4",
-    "release_sha256": "82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558",
-    "released_at": "2026-10-30T02:00:22.904071+00:00",
+    "label": "lie-iq2-global32-composition8k-20261030-r593",
+    "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
+    "strong_sha256": "7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646",
+    "release_sha256": "81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb",
+    "released_at": "2026-10-30T02:58:46.860212+00:00",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "external-check-r591.json"
+    "external_result_file": "external-check.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3206,7 +3206,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Bind new complete native image and unchanged R590global32image;retain every order/cell and original R591guard. No unchanged R584-vs-R590retry or fitted cutoff.",
+  "next_action": "Do not promote global32or fit a context cutoff. R589/R591positives retained,R593matched negative recorded;original ARcause unestablished,MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3666,7 +3666,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Prepare distinct composition-matched native/global32model comparison;R584selected,R591ARguard pending,no current GPUjob.",
+  "current_work": "Withhold provisional global32automatic build eligibility and verify native source binding;then return to priced dominant families. No unchanged GPUretry.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3782,7 +3782,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R592private typed control,58CTests/fivecompile refusals,matched numerical images and linked hostlayout",
+    "closed": "R592matched controls committed and R593actual-model qualification completes contrary evidence",
     "goal_complete": false
   },
   "r225": {
@@ -6356,7 +6356,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: exact IQ2 GPUbytes/numerics/graphs/images/full operator timing and saved-array replay completed",
-  "last_completed_block": "R592same37images and7312unchanged linked host functions",
+  "last_completed_block": "R593full comparison/results/release complete",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -17504,14 +17504,14 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-iq2-global32-normal8k-20261030-r591",
-    "plan_sha256": "504bacbae02488123eb6eacef276c6d75b21e8d3a1c736531576259709fa02a6",
-    "strong_sha256": "328c86dbc6909a586be94b347599dcab44795e815433689d25a8c6206aaeaed4",
-    "release_sha256": "82cb9af53eb4750660edf09acf352332db812e60d94967f4942a308935e53558",
-    "released_at": "2026-10-30T02:00:22.904071+00:00",
+    "label": "lie-iq2-global32-composition8k-20261030-r593",
+    "plan_sha256": "0ca8b2fe7a23bc41a950ba4cbf665e6c4d64cc3244585cbb1c65c0284be7d86e",
+    "strong_sha256": "7e4a831bf43f69a4eb9f977fa9d4bf0acc58b2e34f92dfc53c99b26de170c646",
+    "release_sha256": "81e80a9781416ccd45f758e1786cefa52272a66bcc5aa6d7fa75899ccbdc91bb",
+    "released_at": "2026-10-30T02:58:46.860212+00:00",
     "passed": true,
     "external_passed": true,
-    "external_result_file": "external-check-r591.json"
+    "external_result_file": "external-check.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -18183,6 +18183,16 @@
     "GPU_used": false,
     "matched_composition_prepared": true,
     "model_gate_pending": true,
+    "selected_normal_changed": false
+  },
+  "r593": {
+    "receipt": "docs/development/validation/qwen-iq2-global32-composition8k-2026-10-30.json",
+    "sha256": "1145e301cf6e632e422d3aee738506dd9ee2003d9f335f11ce27135eab2be0d3",
+    "GPU_used": true,
+    "matched_composition_qualified": true,
+    "normal_admission_accepted": false,
+    "PP_negative_both_orders": true,
+    "R591_AR_loss_not_reproduced": true,
     "selected_normal_changed": false
   }
 }
