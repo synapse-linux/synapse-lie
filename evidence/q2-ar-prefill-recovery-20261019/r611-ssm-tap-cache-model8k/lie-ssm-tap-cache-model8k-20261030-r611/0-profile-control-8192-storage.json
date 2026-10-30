@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "source_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "source_offset": 44806635520,
+  "source_bytes": 102400491520,
+  "unencoded_coverage_bytes": 102400491520,
+  "persistent_copy_created": false,
+  "cache_inventory": {}
+}

@@ -1,0 +1,33 @@
+{
+  "small_positive_retained": true,
+  "arbitrary_gain_floor": null,
+  "aggregate_PP_delta_percent": 0.0037318821296983273,
+  "actual_contexts": [
+    2048,
+    4096,
+    6144,
+    8192
+  ],
+  "favorable_PP_pairs": 5,
+  "PP_pairs": 8,
+  "order_pairs": {
+    "PP": {
+      "a": -0.1288982524825677,
+      "b": 0.13653699629445626
+    },
+    "AR": {
+      "a": 0.24304983074829867,
+      "b": -0.2527111365320134
+    }
+  },
+  "model_benefit_proven": false,
+  "strict_AR_noninferiority_proven": false,
+  "unchanged_AR_dispatch_verified_in_diagnostic": true,
+  "causal_AR_regression_established": false,
+  "normal_default_promoted": false,
+  "selected": "R584",
+  "context_cutoff_fitted_post_hoc": false,
+  "unchanged_short_retry_planned": false,
+  "reason": "PP aggregate +0.0037319% is retained,not rounded to zero or vetoed by a gain floor. PP whole-curve pair signs oppose;8K mean is negative. AR aggregate -0.0053258% also has opposite order signs. A broad model speedup or causal AR slowdown is not established.",
+  "next": "Keep the small positive component/model aggregate as a retained private candidate,without a minimum gain floor. Qualify the same OFF/ON prefill route through the complete256K context curve with unchanged AR guard before any context-specific or normal-default admission. No unchanged short8K retry or post-hoc cutoff. R584 remains selected;MTP stays paused;2300PP/37AR and broader P01/P05/E/F remain open."
+}

@@ -5,21 +5,22 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R610 actual R609 coefficient-reuse GPU qualification; numerical pass,operator latency -0.537135%,model gate open",
+  "latest_completed_block": "R611 actual-model8K gate complete;148hash/exact CPU replay/two external scans;small PP aggregate retained,opposite order signs,normal/long gate open",
   "selected": "R584 normal SSM Q8 buffer delivery retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-ssm-q8-tap-cache-20261030-r610",
-    "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
-    "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
-    "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
+    "label": "lie-ssm-tap-cache-model8k-20261030-r611",
+    "plan_sha256": "4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa",
+    "strong_sha256": "e53b0be786ee800509135387eb034681701709754a2d3dd45087023f32120bb0",
+    "release_sha256": "4a6b09a012ad5c194c73c24693ea5ab92aa0303f22f3e6b87e8adb5667e65ee0",
+    "released_at": "2026-10-30T11:06:39.337391+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 33,
+    "artifact_hashes_verified": 148,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Retain the small positive operator candidate. Wire a private OFF/ON caller into the shared selected R584 core, prove the actual source/module/caller selection, then qualify matched original-model C1 AR corpus-walk PP2048/chunk2048/TG128, cache/reset policy unchanged. Report PP and AR separately; no model speed/default claim from R610. MTP remains paused; P01/P05 and 2300PP/37AR remain open.",
+  "next": "Keep the small positive component/model aggregate as a retained private candidate,without a minimum gain floor. Qualify the same OFF/ON prefill route through the complete256K context curve with unchanged AR guard before any context-specific or normal-default admission. No unchanged short8K retry or post-hoc cutoff. R584 remains selected;MTP stays paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,14 +47,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-q8-tap-cache-20261030-r610",
-    "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
-    "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
-    "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
+    "label": "lie-ssm-tap-cache-model8k-20261030-r611",
+    "plan_sha256": "4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa",
+    "strong_sha256": "e53b0be786ee800509135387eb034681701709754a2d3dd45087023f32120bb0",
+    "release_sha256": "4a6b09a012ad5c194c73c24693ea5ab92aa0303f22f3e6b87e8adb5667e65ee0",
+    "released_at": "2026-10-30T11:06:39.337391+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 33,
+    "artifact_hashes_verified": 148,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -3208,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain the small positive operator candidate. Wire a private OFF/ON caller into the shared selected R584 core, prove the actual source/module/caller selection, then qualify matched original-model C1 AR corpus-walk PP2048/chunk2048/TG128, cache/reset policy unchanged. Report PP and AR separately; no model speed/default claim from R610. MTP remains paused; P01/P05 and 2300PP/37AR remain open.",
+  "next_action": "Keep the small positive component/model aggregate as a retained private candidate,without a minimum gain floor. Qualify the same OFF/ON prefill route through the complete256K context curve with unchanged AR guard before any context-specific or normal-default admission. No unchanged short8K retry or post-hoc cutoff. R584 remains selected;MTP stays paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Observe the exact live R601 driver/session19566 and own keeper;finish two profiles/two full warmups/four128frontierABBA curves,then collect/replay/retire and decide using all samples. No second GPU scope.",
+  "current_work": "Keep the small positive component/model aggregate as a retained private candidate,without a minimum gain floor. Qualify the same OFF/ON prefill route through the complete256K context curve with unchanged AR guard before any context-specific or normal-default admission. No unchanged short8K retry or post-hoc cutoff. R584 remains selected;MTP stays paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6357,8 +6359,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:actual R610 GPU arrays/coefficient lifetime/complete operator timing,33hash exact CPU replay,owned closure/release/two external scans",
-  "last_completed_block": "R610 actual R609 coefficient-reuse GPU qualification; numerical pass,operator latency -0.537135%,model gate open",
+  "current_goal_turn_classification": "progress:R611 shared C17/caller built;10CPU/205method/fresh-state gates;actual model profiles/warmup/ABBA,148hash/exact CPU replay/strong/release/two scans",
+  "last_completed_block": "R611 actual-model8K gate complete;148hash/exact CPU replay/two external scans;small PP aggregate retained,opposite order signs,normal/long gate open",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6412,14 +6414,15 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-q8-tap-cache-20261030-r610",
-    "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
-    "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
-    "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
+    "label": "lie-ssm-tap-cache-model8k-20261030-r611",
+    "plan_sha256": "4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa",
+    "strong_sha256": "e53b0be786ee800509135387eb034681701709754a2d3dd45087023f32120bb0",
+    "release_sha256": "4a6b09a012ad5c194c73c24693ea5ab92aa0303f22f3e6b87e8adb5667e65ee0",
+    "released_at": "2026-10-30T11:06:39.337391+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 33,
+    "artifact_hashes_verified": 148,
     "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -8164,7 +8167,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Retain the small positive operator candidate. Wire a private OFF/ON caller into the shared selected R584 core, prove the actual source/module/caller selection, then qualify matched original-model C1 AR corpus-walk PP2048/chunk2048/TG128, cache/reset policy unchanged. Report PP and AR separately; no model speed/default claim from R610. MTP remains paused; P01/P05 and 2300PP/37AR remain open.",
+  "next_available_safe_action": "Keep the small positive component/model aggregate as a retained private candidate,without a minimum gain floor. Qualify the same OFF/ON prefill route through the complete256K context curve with unchanged AR guard before any context-specific or normal-default admission. No unchanged short8K retry or post-hoc cutoff. R584 remains selected;MTP stays paused;2300PP/37AR and broader P01/P05/E/F remain open.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17510,14 +17513,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-q8-tap-cache-20261030-r610",
-    "plan_sha256": "f799436f0668634307216ea9de07254adbed146c78b2d7cc1bf8c126d1ee98a9",
-    "strong_sha256": "0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626",
-    "release_sha256": "097c776db7d35a80eb59df23081b6795b765a48817b9dfc9c4f23560bc22368b",
+    "label": "lie-ssm-tap-cache-model8k-20261030-r611",
+    "plan_sha256": "4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa",
+    "strong_sha256": "e53b0be786ee800509135387eb034681701709754a2d3dd45087023f32120bb0",
+    "release_sha256": "4a6b09a012ad5c194c73c24693ea5ab92aa0303f22f3e6b87e8adb5667e65ee0",
+    "released_at": "2026-10-30T11:06:39.337391+00:00",
     "passed": true,
     "external_passed": true,
     "exact_CPU_replay": true,
-    "artifact_hashes_verified": 33,
+    "artifact_hashes_verified": 148,
     "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
@@ -18704,5 +18708,55 @@
     "decision": "Retain positive candidate for model qualification",
     "model_caller_integrated": false,
     "normal_default_changed": false
+  },
+  "r611": {
+    "receipt": "docs/development/validation/qwen-ssm-tap-cache-model8k-2026-10-30.json",
+    "actual_GPU_test": true,
+    "actual_model_launch_verified": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1604.4736490521295,
+        "candidate_tps": 1604.5335261175142,
+        "delta_percent": 0.0037318821296983273
+      },
+      "AR": {
+        "control_tps": 27.73414778257958,
+        "candidate_tps": 27.732670730266804,
+        "delta_percent": -0.005325753379392673
+      }
+    },
+    "decision": {
+      "small_positive_retained": true,
+      "arbitrary_gain_floor": null,
+      "aggregate_PP_delta_percent": 0.0037318821296983273,
+      "actual_contexts": [
+        2048,
+        4096,
+        6144,
+        8192
+      ],
+      "favorable_PP_pairs": 5,
+      "PP_pairs": 8,
+      "order_pairs": {
+        "PP": {
+          "a": -0.1288982524825677,
+          "b": 0.13653699629445626
+        },
+        "AR": {
+          "a": 0.24304983074829867,
+          "b": -0.2527111365320134
+        }
+      },
+      "model_benefit_proven": false,
+      "strict_AR_noninferiority_proven": false,
+      "unchanged_AR_dispatch_verified_in_diagnostic": true,
+      "causal_AR_regression_established": false,
+      "normal_default_promoted": false,
+      "selected": "R584",
+      "context_cutoff_fitted_post_hoc": false,
+      "unchanged_short_retry_planned": false,
+      "reason": "PP aggregate +0.0037319% is retained,not rounded to zero or vetoed by a gain floor. PP whole-curve pair signs oppose;8K mean is negative. AR aggregate -0.0053258% also has opposite order signs. A broad model speedup or causal AR slowdown is not established.",
+      "next": "Keep the small positive component/model aggregate as a retained private candidate,without a minimum gain floor. Qualify the same OFF/ON prefill route through the complete256K context curve with unchanged AR guard before any context-specific or normal-default admission. No unchanged short8K retry or post-hoc cutoff. R584 remains selected;MTP stays paused;2300PP/37AR and broader P01/P05/E/F remain open."
+    }
   }
 }

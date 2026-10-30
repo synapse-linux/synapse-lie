@@ -15791,3 +15791,34 @@ coefficient transport and numerical gate pass; complete-operator latency
 -0.537135%,5/6 pairs improve. Retain for model qualification, R584 unchanged.
 Leases=[]/owner-waived-five-fds,ports=[];no waived-lock/port checks claimed.
 No owned GPU job or future grant remains; any later run needs a fresh plan.
+
+### R611 frozen original-model C1 AR comparison — 2026-10-30
+
+Run `lie-ssm-tap-cache-model8k-20261030-r611`,plan SHA256
+`4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa`.
+R610 immutable26-function numerical module,shared C17 selector and one host
+entry;selected R584 archives/members preserved except the declared diagnostic
+entry and added selector. Same captured bench executable/path OFF/ON;no kernel
+recompilation. Two8K/TG1 diagnostic traces prove actual36 SSM calls/chunk and
+unchanged other geometry,then two process warmups and four ABBA C1AR walks
+through2/4/6/8K with PP2048/chunk2048/TG128,cache off,noMTP. Original physical
+IDs and reset/restore/capacity/Yarn2 policy match R600. No throughput from traces.
+10 host CTests/ASan/UBSan/LSan,205 method refusals and fresh-state tests pass.
+Fresh boot/registry/R610 release/KFD/model-stat/RAM/disk/CPU gates precede stage.
+CPU100C,whole2400s,profile180s/model300s,stop first failure. Owner waiver:
+leases=[]/owner-waived-five-fds,ports=[];no waived checks claimed. Keeper retains
+owned groups through review,strong closure,release and external verification.
+No remote build/install/tuning,model payload hash/conversion,foreign cleanup,
+quality gate or future grant. R584 selected;MTPpaused until actual result.
+
+### R611 FINE — original-model8K scope closed
+
+All8 commands/preflights/frozen review/driver0;148 hashes and exact saved local
+CPU replay pass. Strong `e53b0be786ee800509135387eb034681701709754a2d3dd45087023f32120bb0`; release `4a6b09a012ad5c194c73c24693ea5ab92aa0303f22f3e6b87e8adb5667e65ee0`,
+released `2026-10-30T11:06:39.337391+00:00`. Two external scans find owned PID/start/groups
+absent,KFD empty,model-stat/boot/registry links exact. Scans precede CPU replay;
+no later scan claimed. No owner GPUjob/waiter/reservation/future grant remains.
+Leases=[]/owner-waived-five-fds,ports=[];no waived checks claimed. Same-binary
+PP+0.003732% retained with opposite order signs;8K mean negative,AR-0.005326%.
+Keep private pending long/normal scope;R584selected,MTPpaused. Actual candidate
+144calls and all other geometry/refIDs checked;no model quality claim.

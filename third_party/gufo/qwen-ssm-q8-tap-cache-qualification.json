@@ -20,9 +20,18 @@
   "contract": "Both private arms require non-overlapping borrowed spans,including immutable coefficient input and write targets",
   "CPU_static_preparation": "docs/development/validation/qwen-ssm-q8-tap-cache-preparation-2026-10-30.json",
   "GPU_qualified": true,
-  "model_caller_integrated": false,
+  "model_caller_integrated": true,
   "default_enabled": false,
   "selected": "R584",
   "GPU_qualification_scope": "Complete synthetic operator; original-model caller/PP/TG qualification still pending",
-  "GPU_result": "docs/development/validation/qwen-ssm-q8-tap-cache-component-2026-10-30.json"
+  "GPU_result": "docs/development/validation/qwen-ssm-q8-tap-cache-component-2026-10-30.json",
+  "model_caller_scope": "Private same-binary R611 C17 shared bench/server caller; normal default remains R584",
+  "private_original_model_qualification": {
+    "receipt": "docs/development/validation/qwen-ssm-tap-cache-model8k-2026-10-30.json",
+    "actual_launch_verified": true,
+    "context_through": 8192,
+    "normal_default_changed": false,
+    "model_speedup_proven": false,
+    "small_positive_retained": true
+  }
 }

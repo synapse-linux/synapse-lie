@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [actual original-model coefficient-reuse comparison R611](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL8K-R611.md) completes
+the private shared-core caller test: two profiles, two warmups and four C1 AR
+corpus-walks through8K with PP2048/TG128 all pass. Same-binary aggregate PP is
++0.003732%, AR -0.005326%, with opposite order signs and a negative8K PP mean.
+The small positive is retained; no broad model speedup or default promotion is
+claimed.148 hashes, exact saved CPU replay and two external scans pass.
+R584 stays selected; MTP remains paused. All model samples are published.
+
 The [actual coefficient-reuse GPU test R610](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-COMPONENT-R610.md) completes R609's device
 qualification: full arrays, FP64/history/tails, changed coefficients/activations,
 loaded module and graph ABI pass. Complete-operator time is4.801884 to4.776092ms

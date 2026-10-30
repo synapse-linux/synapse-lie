@@ -1,3 +1,27 @@
+## 2026-10-30 — R611 actual original-model corpus-walk complete
+
+Add one C17 opaque-span/native-shape selector, shared between bench/server
+archives, and a private direct model caller over the immutable R609/R610 object.
+No kernel recompilation;25 native GPU functions/full metadata,12 retained host
+bodies and35 other GPU images stay exact. Same binary/path OFF/ON. Actual trace
+proves144 candidate SSM calls at8K,36 per chunk, and unchanged other geometry/AR
+counts.10 normal/sanitized CPU tests,205 method and21 live-state refusals pass.
+
+Two8K/TG1 profiles, two process-warmup walks and four C1 AR ABBA walks through
+2/4/6/8K with PP2048/chunk2048/TG128 all exit0. The original token prefixes and
+full reference output IDs match. Aggregate PP1604.473649 to1604.533526 tok/s,
++0.0037319%;AR27.734148 to27.732671,-0.0053258%. PP curve pair changes
+-0.128898/+0.136537%, AR +0.243050/-0.252711%. Keep the small positive evidence,
+without a gain floor.8K PP mean is negative; no context cutoff is fitted and no
+broad speedup or causal AR slowdown is established. R584 remains selected.
+
+All148 hashes, exact saved CPU replay and two external retirement scans pass.
+CPU/GPU84.5/77 C, CPUlimit100 C. Owned job closed and released; no waived-lock
+or port checks claimed. No model payload hash, remote build/install/tuning,
+foreign cleanup or future grant. Full256K/normal delivery and2300PP/37AR remain
+open;MTP paused. All samples and signed profile closure are retained.
+[Full model tables](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL8K-R611.md).
+
 ## 2026-10-30 — R610 completes R609 GPU testing; small positive operator result
 
 Actual .157 fixture, frozen review and driver exit0. Eleven cases pass22 full

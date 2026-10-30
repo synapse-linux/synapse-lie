@@ -6714,3 +6714,20 @@ R584selected,MTPpaused,no E/Fclosure.
 The small positive candidate is retained. R584 remains selected, MTP paused;
 no broad E/F completion or model throughput gain is claimed.
 [Result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-Q8-TAP-CACHE-COMPONENT-R610.md).
+
+### 2026-10-30 — R611 closes the private shared-core model8K gate
+
+- [x] C17 native-shape/alignment/borrowed-span selector and actual direct caller.
+- [x] Immutable R609/R610 GPU image in bench/server common archives; native/other
+  images unchanged,10 host/sanitizer tests and205 method refusals.
+- [x] Actual two8K profiles, warmups and C1 AR ABBA PP2048/TG128 corpus-walk2–8K;
+  real caller/image/geometry and all reference output IDs verified.
+- [x] Publish all24 unprofiled frontiers and the complete signed profile ledger;
+ 148 hashes/exact CPU replay/strong closure/release/two external scans pass.
+- [ ] Full256K curve and explicit AR guard before any context-specific or normal
+  admission. Private route retained; R584 remains selected, MTP paused.
+
+Aggregate PP +0.003732% is retained without a minimum-gain floor; opposite
+ordering signs and negative8K PP mean prevent a model speedup claim. This closes
+R610's private model8K item only, not broad E/F or the2300PP/37AR objective.
+[Result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TAP-CACHE-MODEL8K-R611.md).

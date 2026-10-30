@@ -73,6 +73,12 @@ The owner waived locks and ports; none are claimed checked. No model inference,
 remote build, install, tuning, payload hash, conversion, foreign cleanup or
 future grant occurs. Selected bench/server hashes remain unchanged.
 
+The subsequent [actual model comparison R611](SSM-TAP-CACHE-MODEL8K-R611.md)
+now completes the private8K model gate. It retains a +0.003732% PP aggregate,
+with opposing order signs and a negative8K mean; no broad model speedup or
+normal-default promotion is established. The next-step statement below records
+the R610 checkpoint, before that later measurement.
+
 Next: Retain the small positive operator candidate. Wire a private OFF/ON caller into the shared selected R584 core, prove the actual source/module/caller selection, then qualify matched original-model C1 AR corpus-walk PP2048/chunk2048/TG128, cache/reset policy unchanged. Report PP and AR separately; no model speed/default claim from R610. MTP remains paused; P01/P05 and 2300PP/37AR remain open.
 
 Strong SHA256 `0c3f72c712d64abf92a69ab00caaa971bad6cf331b832dea53447d6faeb82626`.

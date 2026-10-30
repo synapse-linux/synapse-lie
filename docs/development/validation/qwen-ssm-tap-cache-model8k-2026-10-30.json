@@ -1,0 +1,274 @@
+{
+  "passed": true,
+  "plan_sha256": "4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa",
+  "private_shared_model_functional_gate_passed": true,
+  "composition_matched_model_gate_passed": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1604.4736490521295,
+      "candidate_tps": 1604.5335261175142,
+      "delta_percent": 0.0037318821296983273
+    },
+    "AR": {
+      "control_tps": 27.73414778257958,
+      "candidate_tps": 27.732670730266804,
+      "delta_percent": -0.005325753379392673
+    }
+  },
+  "whole_curve_pair_delta_percent": {
+    "PP": {
+      "a": -0.1288982524825677,
+      "b": 0.13653699629445626
+    },
+    "AR": {
+      "a": 0.24304983074829867,
+      "b": -0.2527111365320134
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1699.2266417563471,
+        "AR": 27.70524631472719
+      },
+      "candidate": {
+        "PP": 1700.2831865233516,
+        "AR": 27.722825872689636
+      },
+      "PP_delta_percent": 0.06217797797192226,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 0.06345209049125611,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1591.483174682322,
+        "AR": 27.734900196874403
+      },
+      "candidate": {
+        "PP": 1591.9162486674245,
+        "AR": 27.71786666464309
+      },
+      "PP_delta_percent": 0.02721197383621643,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.061415516588847474,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1568.527536641305,
+        "AR": 27.758973783876485
+      },
+      "candidate": {
+        "PP": 1569.7751849649794,
+        "AR": 27.75672540989584
+      },
+      "PP_delta_percent": 0.0795426471342564,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.008099629324020974,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1565.8246805702838,
+        "AR": 27.737523618374052
+      },
+      "candidate": {
+        "PP": 1563.4981644873183,
+        "AR": 27.733297237291424
+      },
+      "PP_delta_percent": -0.14858087957320132,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.015237052668348738,
+      "AR_positive_pairs": 1
+    }
+  ],
+  "run_rates": {
+    "control-a": {
+      "PP": 1605.5460071549444,
+      "AR": 27.720797682652933
+    },
+    "candidate-a": {
+      "PP": 1603.4764864089182,
+      "AR": 27.788173034502698
+    },
+    "candidate-b": {
+      "PP": 1605.5919603835064,
+      "AR": 27.67738969752169
+    },
+    "control-b": {
+      "PP": 1603.4027224677454,
+      "AR": 27.74751074729051
+    }
+  },
+  "all_candidate_whole_curve_PP_samples_above_all_controls": false,
+  "all_cell_PP_noninferiority_proven": false,
+  "all_samples_preserved": true,
+  "excluded_samples": 0,
+  "no_minimum_gain_cutoff": true,
+  "no_post_hoc_context_fit": true,
+  "ordinary_AR_dispatch_changed": false,
+  "profile_operator_delta_ns": -958804,
+  "profile_span_delta_ns": 8467368,
+  "profile_kernel_delta_ns": 12870021,
+  "profile_timing_is_not_throughput": true,
+  "causal_resource_explanation_established": false,
+  "CPU_peak_C": 84.5,
+  "GPU_peak_C": 77.0,
+  "selected_normal_changed": false,
+  "selection_decision_pending": true,
+  "quality_assessed": false,
+  "future_grant": false,
+  "schema": "lie.qwen.ssm-tap-cache.model8k.v1",
+  "label": "lie-ssm-tap-cache-model8k-20261030-r611",
+  "decision": {
+    "small_positive_retained": true,
+    "arbitrary_gain_floor": null,
+    "aggregate_PP_delta_percent": 0.0037318821296983273,
+    "actual_contexts": [
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "favorable_PP_pairs": 5,
+    "PP_pairs": 8,
+    "order_pairs": {
+      "PP": {
+        "a": -0.1288982524825677,
+        "b": 0.13653699629445626
+      },
+      "AR": {
+        "a": 0.24304983074829867,
+        "b": -0.2527111365320134
+      }
+    },
+    "model_benefit_proven": false,
+    "strict_AR_noninferiority_proven": false,
+    "unchanged_AR_dispatch_verified_in_diagnostic": true,
+    "causal_AR_regression_established": false,
+    "normal_default_promoted": false,
+    "selected": "R584",
+    "context_cutoff_fitted_post_hoc": false,
+    "unchanged_short_retry_planned": false,
+    "reason": "PP aggregate +0.0037319% is retained,not rounded to zero or vetoed by a gain floor. PP whole-curve pair signs oppose;8K mean is negative. AR aggregate -0.0053258% also has opposite order signs. A broad model speedup or causal AR slowdown is not established.",
+    "next": "Keep the small positive component/model aggregate as a retained private candidate,without a minimum gain floor. Qualify the same OFF/ON prefill route through the complete256K context curve with unchanged AR guard before any context-specific or normal-default admission. No unchanged short8K retry or post-hoc cutoff. R584 remains selected;MTP stays paused;2300PP/37AR and broader P01/P05/E/F remain open."
+  },
+  "selected": "R584",
+  "actual_GPU_test": true,
+  "actual_model_launch_verified": true,
+  "actual_candidate_profile_calls": 144,
+  "operator_numerical_lineage": "R609/R610 exact26-function GPU image;only one host symbol renamed,with C17 shared model selector",
+  "numerical_kernel_recompiled": false,
+  "private_products_same_binary": true,
+  "private_products_same_executable_path": true,
+  "original_model_physical_IDs_and_full_reference_output_IDs_verified": true,
+  "new_precision_narrowing": false,
+  "task_quality_assessed": false,
+  "source_sha256": {
+    "cmake/qwen-matrix.cmake": "4ede99a0ea3e4d48beb98b6f6821698cdceef7c0deb5f01a86c95f64e5d4ecf9",
+    "include/lie/qwen_ssm_tap_cache.h": "b8e2ea129e9073dc642d84b3e43c8006aa95b83586d149a4eba00b08df5258bf",
+    "src/models/qwen_ssm_tap_cache.c": "bafa5a1e9e1faafa7eea6753d3689898ad9cbed3b8a30afac67238978876b61a",
+    "tools/qualification/ssm-q8-tap-cache-probe.h": "59130725ae109a150e81549299077b1d878f4782dcadc56e1e3c6f3170de457b",
+    "tools/qualification/ssm-tap-cache-model-entry.cpp": "e9cf5a6afc45e2a9c37500442f8dd0514dfeaba81c837933cd9ac1a7cb19b30b",
+    "tools/qualification/ssm_tap_cache_model/CMakeLists.txt": "0f487a201ea8ac29ce29f470b2fe39bf14048ff8f62c39ba7bc8502238bc1cbd",
+    "tools/qualification/test-ssm-tap-cache-model-entry.cpp": "64dcf61632b8d9f3d88cc72ffbc2e773e3e0f08bbbccf39018c571ffb5021080"
+  },
+  "source_commit": "63ed731c7b9c042be7cc5c78b5ab0fc5d913483a",
+  "admission": {
+    "at": "2026-10-30T11:02:10.897588+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "4621be3cd7ecf13be68f221fe2132727c0fdc71fe5486c7ad8ceee31f1bfb7fa",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 170500,
+    "supervisor_start_ticks": 75929557
+  },
+  "released_at": "2026-10-30T11:06:39.337391+00:00",
+  "strong_sha256": "e53b0be786ee800509135387eb034681701709754a2d3dd45087023f32120bb0",
+  "release_sha256": "4a6b09a012ad5c194c73c24693ea5ab92aa0303f22f3e6b87e8adb5667e65ee0",
+  "artifact_hashes_verified": 148,
+  "exact_saved_CPU_replay": true,
+  "external_two_scans_pass": true,
+  "external_scans_precede_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "actual_driver": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 276.2016471649986,
+    "identity": {
+      "pid": 317104,
+      "start_ticks": 37960328
+    },
+    "heartbeats": 14,
+    "future_grant": false
+  },
+  "method_negative_controls": 205,
+  "invalid_fresh_states_rejected": 21,
+  "CPU_CTests": 10,
+  "ASan_UBSan_LSan": true,
+  "actual_command_exits": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-8192",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-8192",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "index": 6
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-b",
+      "index": 7
+    }
+  ],
+  "frozen_review_actual_exit": 0,
+  "preflight_actual_exits": {
+    "qwen-candidate": 0,
+    "qwen-control": 0
+  },
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "ports": [],
+  "waived_checks_claimed": false,
+  "model_payload_hashed": false,
+  "foreign_cleanup": false,
+  "owned_GPU_work_remaining": false,
+  "goal_complete": false
+}
