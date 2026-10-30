@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected original Q2_K routed WMMA numerical family",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "reference_function": "RoutedQ2HalfStorageKernel in kernels/hip/qwen_flash/routed.hpp",
+  "candidate_function": ["RoutedQ2CodeGlobal32Kernel", "RoutedQ2CodeBuffer128Kernel"],
+  "adaptation": "Private original-byte transport: same original expert base and bounded 32-bit code offsets, with generality-matched global-load control and typed installed-compiler raw-buffer b128 reader. The native compiler already uses b128 for these codes, so no widening or byte reduction is claimed.",
+  "unchanged": "Original Q2_K storage and padding, scale/header loads, F32 affine and palette, F16 rounding, activation gathering, K16 WMMA order, barriers, scatter and inverse scaling",
+  "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
+  "candidate_entry": "kernels/hip/qwen_flash/q2_code_address.hip",
+  "CPU_contract": "include/lie/qwen_q2_code_address.h",
+  "C17_eligibility": "Existing lie_qwen_routed_q2_down_diagnostic_eligible and borrowed binding/grid plan, plus four-byte-aligned weight base",
+  "scope": "gfx1151, Q2_K down, logical K640/physical K768, M2560, BM128/BN48/BK2, 256 threads/eight wave32",
+  "compiler_API": "__builtin_amdgcn_make_buffer_rsrc and __builtin_amdgcn_raw_buffer_load_b128; no new library dependency or copied SDK source",
+  "default_enabled": false,
+  "model_selector": false,
+  "GPU_qualified": false,
+  "performance_claim": false,
+  "qualification": "docs/development/validation/qwen-q2-code-address-preparation-r630-2026-10-30.json"
+}

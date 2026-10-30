@@ -19068,7 +19068,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Investigate the current original-format routed Q2 load/reconstruction/delivery and fixed-path alternatives, using R629 costs and existing R434/R455/R573/R626 results; derive traffic and a distinct mechanism before another admitted variant. MTP paused.",
+  "next_CPU_action": "Finish the exact Q2 global32/buffer128 complete-operator reader and bounded component qualification; retain native R627 selection and the corrected already-b128 finding. No MTP.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19195,5 +19195,12 @@
     "receipt_sha256": "ba03b3fb4237059087564a8941598ca51d3dc57c07fba3c21c8a4b87b2acf71a",
     "selected_normal_artifact_changed": false,
     "new_kernel": false
+  },
+  "r630": {
+    "status": "CPU_STATIC_PREPARED_GPU_UNQUALIFIED",
+    "GPU_used": false,
+    "receipt": "docs/development/validation/qwen-q2-code-address-preparation-r630-2026-10-30.json",
+    "receipt_sha256": "82bb433eee708b0dd251e1621f1fcf58245eaa7c3c55ef99f0a920cbcd010544",
+    "normal_default_changed": false
   }
 }

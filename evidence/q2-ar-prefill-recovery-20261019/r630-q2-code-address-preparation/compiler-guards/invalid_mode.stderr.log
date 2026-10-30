@@ -1,0 +1,41 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip:12:2: error: "Explicit global32 or buffer128 code transport is required"
+   12 | #error "Explicit global32 or buffer128 code transport is required"
+      |  ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip:15:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp:16:2: error: "Q2 code addressing requires a private explicit transport instance"
+   16 | #error "Q2 code addressing requires a private explicit transport instance"
+      |  ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp:2208:53: error: use of undeclared identifier 'q2_code_resource'; did you mean 'lie_q2_code_resource'?
+ 2208 |           q2_codes[pair][u] = lie_q2_code_buffer128(q2_code_resource, code_offset);
+      |                                                     ^~~~~~~~~~~~~~~~
+      |                                                     lie_q2_code_resource
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hpp:10:51: note: 'lie_q2_code_resource' declared here
+   10 | __device__ __forceinline__ __amdgpu_buffer_rsrc_t lie_q2_code_resource(const void *base) {
+      |                                                   ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip:15:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp:2208:31: error: no matching function for call to 'lie_q2_code_buffer128'
+ 2208 |           q2_codes[pair][u] = lie_q2_code_buffer128(q2_code_resource, code_offset);
+      |                               ^~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hpp:14:34: note: candidate function not viable: no known conversion from '__amdgpu_buffer_rsrc_t (const void *)' to '__amdgpu_buffer_rsrc_t' for 1st argument
+   14 | __device__ __forceinline__ uint4 lie_q2_code_buffer128(
+      |                                  ^
+   15 |     __amdgpu_buffer_rsrc_t resource, uint32_t offset) {
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip:15:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp:2209:56: error: use of undeclared identifier 'q2_code_resource'; did you mean 'lie_q2_code_resource'?
+ 2209 |           q2_codes_hi[pair][u] = lie_q2_code_buffer128(q2_code_resource, code_offset + 16);
+      |                                                        ^~~~~~~~~~~~~~~~
+      |                                                        lie_q2_code_resource
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hpp:10:51: note: 'lie_q2_code_resource' declared here
+   10 | __device__ __forceinline__ __amdgpu_buffer_rsrc_t lie_q2_code_resource(const void *base) {
+      |                                                   ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip:15:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp:2209:34: error: no matching function for call to 'lie_q2_code_buffer128'
+ 2209 |           q2_codes_hi[pair][u] = lie_q2_code_buffer128(q2_code_resource, code_offset + 16);
+      |                                  ^~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hpp:14:34: note: candidate function not viable: no known conversion from '__amdgpu_buffer_rsrc_t (const void *)' to '__amdgpu_buffer_rsrc_t' for 1st argument
+   14 | __device__ __forceinline__ uint4 lie_q2_code_buffer128(
+      |                                  ^
+   15 |     __amdgpu_buffer_rsrc_t resource, uint32_t offset) {
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6 errors generated when compiling for host.

@@ -9,6 +9,13 @@ outputs,148hashes,exact CPUreplay and two external scans pass. Ordinary AR
 dispatch is unchanged. Accepted same-body full256K evidence remains R623;
 no new normal256Krun,task-quality or MTP claim. The window is released.
 
+The [R630 private Q2 code-transport preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-ADDRESS-PREPARATION-R630.md)
+builds matched global32/buffer128 instances and complete operator clients.
+Six CPU/sanitizer tests, four compiler refusals and preservation of all42native
+functions pass. The native code loads are already128-bit; no widening or gain
+is claimed. Full GPU arrays/graphs/modules/timing and model admission remain
+unqualified; normal R627 and the latest actual R628GPU result stay unchanged.
+
 The [R629 selected-kernel cost intake](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-KERNEL-COSTS-R629.md)
 reuses the closed R628 traces; it introduces no kernel and is not another GPU
 benchmark. Routed experts, HC and dense projections account for 29.49%, 23.86%

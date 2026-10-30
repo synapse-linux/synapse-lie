@@ -1,3 +1,27 @@
+## 2026-10-30 — R630 private Q2 original-code transport built, GPU gates open
+
+The largest reached routed Q2 down now has two private, generality-matched
+address instances: global32 and typed buffer128. They share the canonical
+original Q2 numerical body, twelve borrowed arguments and checked expert-relative
+offsets; no repacking, mirror, coefficient narrowing or normal selector is added.
+All42selected native instruction bodies/full metadata remain exact. Six actual
+CPU CTests, including address/binding ASan/UBSan, pass; 102400code packets/every
+byte and20entry refusals per mode are checked. Four actual compiler refusals and
+two masked build-info commands pass. Both complete operator clients build.
+
+The initial width hypothesis is contradicted: native code loads already use
+b128. The candidate replaces four global b128 sites with four buffer b128 sites,
+not the64global b32 sites. Native/global32/buffer128 static packets2641/2638/2646,
+VGPR96/96/96,SGPR38/40/42,LDS18560/scratch0. No speedup, occupancy or DRAM claim.
+The source request budget is unchanged; graph/array/module/timing GPU proof and
+the exact adapted reader remain open. The initial report reader's old CTest-text
+assumption fails and is retained; actual JUnit XML verifies the same six tests.
+
+No `.157` admission or GPU command. R627selected/R628latest release unchanged,
+MTPpaused. Next is a frozen bounded complete-operator qualification after reader
+controls and fresh live gates, then useful qualified model integration only.
+[Implementation, actual tests, byte budget and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-ADDRESS-PREPARATION-R630.md).
+
 ## 2026-10-30 — R629 selected-profile CPU cost intake; latest GPU test remains R628
 
 Both closed R628 profiles reproduce all 55 reached names per arm, 13 families,

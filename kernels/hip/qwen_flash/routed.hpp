@@ -10,6 +10,20 @@
 #include "iq2_signs.hpp"
 #include "lie/gguf.h"
 #include <type_traits>
+#if defined(LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY) || \
+    (LIE_QWEN_Q2_CODE_ADDRESS_MODE != 1 && LIE_QWEN_Q2_CODE_ADDRESS_MODE != 2)
+#error "Q2 code addressing requires a private explicit transport instance"
+#endif
+#if (defined(LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_COMPACT_CODE_STAGE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) && LIE_QWEN_Q2_WEIGHT_PANEL_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) && LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC) || \
+    (defined(LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC) && LIE_QWEN_Q2_HALF_FRAGMENT_DIAGNOSTIC)
+#error "Do not combine private Q2 code transport and numerical/layout axes"
+#endif
+#include "q2_code_address.hpp"
+#endif
 #if defined(LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC) && LIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC
 #include "q2_palette_stage.hpp"
 #endif
@@ -2080,6 +2094,14 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   // bytes, independently in each original fetch lane. No inter-lane exchange,
   // coefficient caching, extra LDS/barrier or numerical change.
   uint4 q2_raw_cache[kTemporalCodeReuse ? kWaveRowTiles : 1][2];
+#if defined(LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC
+  static_assert(kQ2 && kScaled && !kPair && !kPacked && BM == 128 && BN == 48 && BK == 2 &&
+                !kWmmaBanks && !kPairedCodeLoad && !kLiveActStores && !kTemporalCodeReuse,
+                "One private original-code address/transport axis only");
+#if LIE_QWEN_Q2_CODE_ADDRESS_MODE == 2
+  const auto q2_code_resource = lie_q2_code_resource(w_expert);
+#endif
+#endif
   uint4 a_data[kActFetch];
   uint4 a_residual[kActFetch];
 
@@ -2171,6 +2193,21 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           // Adjacent producers own disjoint raw halves. Publish before the
           // original barrier;no inter-lane register exchange or new buffer.
           __builtin_memcpy(&q2_codes[pair][u], codes + 16 * f_c, 16);
+#elif defined(LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC
+          const auto source_row = static_cast<std::uint32_t>(f_live[u] ?
+              r_block + (tid >> 1) + u * 128 : m_i - 1);
+          const auto code_offset = lie_q2_code_offset(source_row,
+              static_cast<std::uint32_t>(sb32), 0);
+#if LIE_QWEN_Q2_CODE_ADDRESS_MODE == 1
+          // Generality-matched global-address control for the same offset.
+          __builtin_memcpy(&q2_codes[pair][u], w_expert + code_offset, 16);
+          __builtin_memcpy(&q2_codes_hi[pair][u], w_expert + code_offset + 16, 16);
+#else
+          // A four-byte-aligned original Q2 source is sufficient; no weight
+          // repacking, new mirror, early unpack or changed affine follows.
+          q2_codes[pair][u] = lie_q2_code_buffer128(q2_code_resource, code_offset);
+          q2_codes_hi[pair][u] = lie_q2_code_buffer128(q2_code_resource, code_offset + 16);
+#endif
 #else
           if constexpr (kTemporalCodeReuse) {
             if ((kb0 & 3) == 0) {

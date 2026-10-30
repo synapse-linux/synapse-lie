@@ -1,0 +1,5 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/q2_code_address.hip:15:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp:23:2: error: "Do not combine private Q2 code transport and numerical/layout axes"
+   23 | #error "Do not combine private Q2 code transport and numerical/layout axes"
+      |  ^
+1 error generated when compiling for host.

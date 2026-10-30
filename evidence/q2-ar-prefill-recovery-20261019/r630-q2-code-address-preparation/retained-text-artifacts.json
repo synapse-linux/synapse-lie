@@ -1,0 +1,566 @@
+{
+  "schema": "lie.qwen.CPU-preparation-retention.v1",
+  "GPU_used": false,
+  "files": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/CPU-CTest-coordinate-only.xml",
+      "sha256": "520a3cbc00deb412c12eb7fbc40b65e6a925c05038d944953faeb443a84eb34c",
+      "bytes": 1777,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/CPU-CTest-coordinate-only.xml"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/CPU-CTest.xml",
+      "sha256": "c4f5d52c6b603f2d705bb047be379bb7987dac3c5026ad503bba78319c1b56a1",
+      "bytes": 1777,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/CPU-CTest.xml"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/ISA-CPU-thermal/command.log",
+      "sha256": "171aeee338ec6a4fab7ef1ae56e66cdab516dc5f54ff250d70572705bc9f8886",
+      "bytes": 397,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/ISA-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/ISA-CPU-thermal/plan.json",
+      "sha256": "08004eefa629c5f9b27338e215691f46d9f241d9672bc9d93ab1c86286a2acbc",
+      "bytes": 1082,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/ISA-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/ISA-CPU-thermal/result.json",
+      "sha256": "db800ba6c00c46724ff6d1abe8245e7949a0200601e94b62c804ada171373d14",
+      "bytes": 577,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/ISA-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/ISA-CPU-thermal/temperatures.jsonl",
+      "sha256": "a3651d4b52262aff550f6b012b0811100a84e6dcf41e88eec9db8d36abafc529",
+      "bytes": 1830,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/ISA-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-embedding-proof.json",
+      "sha256": "cead37c28b13df1af69de0a2d7ce0d5fba545dbf160410461260924d16e37ce7",
+      "bytes": 3526,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-embedding-proof.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-proof-CPU-thermal/command.log",
+      "sha256": "6b01641d327b40a9d2c1cf192e8bcae94dd1a62be1f22d934638230cf9599f4c",
+      "bytes": 119,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-proof-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-proof-CPU-thermal/plan.json",
+      "sha256": "69a736c0657681ee0b321db02e4061d8ab11cd887f92c9daedeb6d340c2eeac7",
+      "bytes": 1074,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-proof-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-proof-CPU-thermal/result.json",
+      "sha256": "412a3aceee80866006f5bd7ad1a535f3d34b24129384cb04f25b56715a16685c",
+      "bytes": 567,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-proof-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-proof-CPU-thermal/temperatures.jsonl",
+      "sha256": "3f9265940823188f16e4385784c3ff0de5db14254c5008fb68337a6d34ea5717",
+      "bytes": 1827,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/binary-proof-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/buffer128-masked-build-info.exit.json",
+      "sha256": "4e5313e581c637dd218f33f80ae24d6c229dfcd5856144f8051b2b7182e0e3c9",
+      "bytes": 206,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/buffer128-masked-build-info.exit.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/buffer128-masked-build-info.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/buffer128-masked-build-info.stderr.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/buffer128-masked-build-info.stdout.json",
+      "sha256": "efb1c268bd18ee520e05e09d2a797a9a96b11821212d67c57ef2cc2bd5d0f15d",
+      "bytes": 171,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/buffer128-masked-build-info.stdout.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/build-CPU-thermal/command.log",
+      "sha256": "67b32fe545c2cc109222d3987c072b82fd4b08b8e601bc01d5506675e416a8b9",
+      "bytes": 3967,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/build-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/build-CPU-thermal/plan.json",
+      "sha256": "7ed45a32bde718f6c8ecda8309476a623da5fcaca6d83d4811f888c861c06d88",
+      "bytes": 926,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/build-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/build-CPU-thermal/result.json",
+      "sha256": "19a96cc06c80a3722468e4aa3e40c9ed40537b5adc22f692c9374967b55f622a",
+      "bytes": 418,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/build-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/build-CPU-thermal/temperatures.jsonl",
+      "sha256": "2986c7fc6c2b824fbf6c932a64eb0d0dae885719d647ae3977c748318cbdf4a7",
+      "bytes": 6685,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/build-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guard-CPU-thermal/command.log",
+      "sha256": "d9dafed4afb5b579d7401e60771165ac9c673420e97a87f5a998ffd7245c534c",
+      "bytes": 69,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guard-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guard-CPU-thermal/plan.json",
+      "sha256": "59a7ced392f0ebb88744591fef218a824a144d8dcb7816b0ca52f3a7c7559a08",
+      "bytes": 1091,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guard-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guard-CPU-thermal/result.json",
+      "sha256": "21f228420e62b613636f6b1c480302915639f4939c040878033e60f47dc6ac80",
+      "bytes": 585,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guard-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guard-CPU-thermal/temperatures.jsonl",
+      "sha256": "dfbdc99ad1360976a6fa95890900231c6af3cadd4edfa106a7b2224795bbacb1",
+      "bytes": 4261,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guard-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/invalid_mode.stderr.log",
+      "sha256": "0088116c9f2d759cb74c84a33f34be9b0b1b8745570d030db883e5ca85e49019",
+      "bytes": 4718,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/invalid_mode.stderr.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/invalid_mode.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/invalid_mode.stdout.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/missing_capability.stderr.log",
+      "sha256": "328e47324ea5058ca6f75f988a1a57f76860e582bf13e0e6642ed4332b9a1d93",
+      "bytes": 494,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/missing_capability.stderr.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/missing_capability.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/missing_capability.stdout.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/mixed_axis.stderr.log",
+      "sha256": "fa0aba701e496fc4c8f6171e21bf433e41850b0bf47e83d2f387650bd84ad0b2",
+      "bytes": 515,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/mixed_axis.stderr.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/mixed_axis.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/mixed_axis.stdout.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/result.json",
+      "sha256": "b65b4fa3cf5f92b67ba4fece869bc5d52678ea55c1056f4689bfca9383779c81",
+      "bytes": 3825,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/wrong_target.stderr.log",
+      "sha256": "6ae7f062a0b1028abffcd1bd857cc4a81b83e6b03ba7d83abc55094e68466d04",
+      "bytes": 634,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/wrong_target.stderr.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/wrong_target.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/compiler-guards/wrong_target.stdout.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA/audit.json",
+      "sha256": "2c86be421d650670be9071b2579fdd04caddde53ecb6909db57201149cc1ecb5",
+      "bytes": 29166,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA/audit.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA/buffer128-function.isa.txt",
+      "sha256": "145ac7413d46273b368e8409c1b98e2d8769ca6797c03758df247eae0f64432b",
+      "bytes": 280111,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA/buffer128-function.isa.txt"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA/global32-function.isa.txt",
+      "sha256": "05402afbca060ba87ea656ae3930d7ff42b73a8e0962c70eff6346dce043a99f",
+      "bytes": 279182,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA/global32-function.isa.txt"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA/selected-function.isa.txt",
+      "sha256": "f242ecb957e9b29cf0f9a3437259ad6f84886070d14b1db324cc2a4d4a64822b",
+      "bytes": 277132,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA/selected-function.isa.txt"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/audit.json",
+      "sha256": "348bb21edcef8f3c45c2af8fab1dc0ca993e70bb5dc0a3dca434cfc8b5067f4f",
+      "bytes": 29214,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/audit.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/buffer128-function.isa.txt",
+      "sha256": "35b394e19589c2cf69867b8bfaacc4fa720533c4837a4c69ef58090ab973519f",
+      "bytes": 280117,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/buffer128-function.isa.txt"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/global32-function.isa.txt",
+      "sha256": "3d739fd658f24981a5acd19b6efc541fd53d410de6304c2ccf4b71656bbac98e",
+      "bytes": 279188,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/global32-function.isa.txt"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/selected-function.isa.txt",
+      "sha256": "c583bf0f4567edf9e716ec272abfe4c9e3172eb6ec7cb0fa80fbf6bd8e32a239",
+      "bytes": 277138,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/complete-ISA-final/selected-function.isa.txt"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/configure-CPU-thermal/command.log",
+      "sha256": "4a72fbe4b82878f5dd2ac8649e75523feb520803e08081411daad79358eddb08",
+      "bytes": 1049,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/configure-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/configure-CPU-thermal/plan.json",
+      "sha256": "26dcc3fad1cb0fb378e19e5521dc950ff06c48aa9cb98dbcfc5bd345df8ddf0f",
+      "bytes": 1100,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/configure-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/configure-CPU-thermal/result.json",
+      "sha256": "b879fc5bd5e815ffd5675eddde480f1773785765490bad747fb01c8657c100f1",
+      "bytes": 594,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/configure-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/configure-CPU-thermal/temperatures.jsonl",
+      "sha256": "ab2b2035f9ce52f99f2a9ee1fc7bd3d10d77e8e6bb15040da84fad7ea32228c3",
+      "bytes": 2436,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/configure-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/corrected-publication-CPU-thermal/command.log",
+      "sha256": "89266ce9d838cf36ad1463672798e6c3434551a0832143c5f843755971ffd9ad",
+      "bytes": 162,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/corrected-publication-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/corrected-publication-CPU-thermal/plan.json",
+      "sha256": "7c2547ea3531d98e3eeb0cce3f3b02a808e26cc7526518497d6fb32f06d9ed2a",
+      "bytes": 963,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/corrected-publication-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/corrected-publication-CPU-thermal/result.json",
+      "sha256": "dfdcd7ada54cd1181cab1969a3df42035d40caaf70a6535ed7fb981d7869e7df",
+      "bytes": 458,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/corrected-publication-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/corrected-publication-CPU-thermal/temperatures.jsonl",
+      "sha256": "e1689b5fa3440af0a7de33873069a8327935f0fbc42d8df3ea4a55acbdbafcff",
+      "bytes": 1829,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/corrected-publication-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-build-CPU-thermal/command.log",
+      "sha256": "5dc111f22fc3d0b9115a28f91a4f4a4df25c48b46eb7587bd1d8c8c6b84ae870",
+      "bytes": 492,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-build-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-build-CPU-thermal/plan.json",
+      "sha256": "b65b2b7603bc7e0570cb4839ab3cfcb26ef2ae8dcbe163e6c069a309b0d2ff7f",
+      "bytes": 926,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-build-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-build-CPU-thermal/result.json",
+      "sha256": "6d8ce533c3bd3b7c332e8654af3706cdf9a10bbcbe0fbdfc26f14b123c82be8e",
+      "bytes": 421,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-build-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-build-CPU-thermal/temperatures.jsonl",
+      "sha256": "0551d0ba1f6505cbb540f4389fbb2fa448be291b23f8f63e5d4118852b492236",
+      "bytes": 1827,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-build-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-tests-CPU-thermal/command.log",
+      "sha256": "351b049842948c9589e7094e9c0d0bae20d06f3b610e8c8334e5411421a910c0",
+      "bytes": 844,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-tests-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-tests-CPU-thermal/plan.json",
+      "sha256": "5a8aebce824cdd82b64d2d5106fa448b678ba78bbcde6a2b874946d9673ee895",
+      "bytes": 1175,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-tests-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-tests-CPU-thermal/result.json",
+      "sha256": "59591849acd422dc2502318dfb5a08bc5b35dcc9ca8aa14b65f77b0ba78d1f37",
+      "bytes": 663,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-tests-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-tests-CPU-thermal/temperatures.jsonl",
+      "sha256": "b63194a883d0550fd2b4b4f247ec624e159f5d0738be4389dcc26fdeccf6616c",
+      "bytes": 1830,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/encoded-oracle-tests-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-ISA-CPU-thermal/command.log",
+      "sha256": "171aeee338ec6a4fab7ef1ae56e66cdab516dc5f54ff250d70572705bc9f8886",
+      "bytes": 397,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-ISA-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-ISA-CPU-thermal/plan.json",
+      "sha256": "667474cba52b63cca9c5806b86c58263e76ee3d552311e90ef62372c9f1a4030",
+      "bytes": 1088,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-ISA-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-ISA-CPU-thermal/result.json",
+      "sha256": "1ad4a1263866689e49fb4c1c04f5ca2b9826e5dc56001c3d76c5bb4d239e15c3",
+      "bytes": 583,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-ISA-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-ISA-CPU-thermal/temperatures.jsonl",
+      "sha256": "0a650f66283b956a22d854ccfaac58a661427ff2cc94295868b4d1a3e8c9b026",
+      "bytes": 1828,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-ISA-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof/binary-embedding-proof.json",
+      "sha256": "92c1a7aca75edae87db263d9b76dc8c519117fd3e4b6d135b43f62db8595046f",
+      "bytes": 4034,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof/binary-embedding-proof.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof-CPU-thermal/command.log",
+      "sha256": "6b01641d327b40a9d2c1cf192e8bcae94dd1a62be1f22d934638230cf9599f4c",
+      "bytes": 119,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof-CPU-thermal/plan.json",
+      "sha256": "7a8262c316346470e02180203a16132b2f1b940f1d779ac8c7845e410b945b5d",
+      "bytes": 1309,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof-CPU-thermal/result.json",
+      "sha256": "faa101fde7e4ed58208e5c53d78a5d4ef2b8b3f0dd43bdea31b62c4e4c44f177",
+      "bytes": 804,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof-CPU-thermal/temperatures.jsonl",
+      "sha256": "9dbe5e68cb0f31d54769782d5a5e4443a25bd4e1979add7f6a2c473e33ba6bd0",
+      "bytes": 1831,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-binary-proof-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-publication-CPU-thermal/command.log",
+      "sha256": "89266ce9d838cf36ad1463672798e6c3434551a0832143c5f843755971ffd9ad",
+      "bytes": 162,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-publication-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-publication-CPU-thermal/plan.json",
+      "sha256": "7c2547ea3531d98e3eeb0cce3f3b02a808e26cc7526518497d6fb32f06d9ed2a",
+      "bytes": 963,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-publication-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-publication-CPU-thermal/result.json",
+      "sha256": "426028017e0bbe309700b349e994593de84cd5155273c2beabbf7451cf60933f",
+      "bytes": 457,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-publication-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-publication-CPU-thermal/temperatures.jsonl",
+      "sha256": "9f6952b3b53ed846434e3d6de85743b5b8ba75336e6423196773b05735512905",
+      "bytes": 1831,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/final-publication-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/global32-masked-build-info.exit.json",
+      "sha256": "b3c7848549f60f1f315ab0aee9d02303655363a0b1a890b8576723df46f2cc2c",
+      "bytes": 205,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/global32-masked-build-info.exit.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/global32-masked-build-info.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/global32-masked-build-info.stderr.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/global32-masked-build-info.stdout.json",
+      "sha256": "2412b849fce934c9b920d0fc7501576ce090f2338480581e51ed591fdf70c2a8",
+      "bytes": 170,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/global32-masked-build-info.stdout.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/initial-publication-failure.json",
+      "sha256": "9d93554ab6fe96c8dafb7ee29099009d1b7a587b1fb82f63f42e41dce7d86dc1",
+      "bytes": 15359,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/initial-publication-failure.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/junit-tests-CPU-thermal/command.log",
+      "sha256": "37c861c8db87a72f8fba14cf48c1be5ab6a7c92fce3f3914cab8652265e75315",
+      "bytes": 844,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/junit-tests-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/junit-tests-CPU-thermal/plan.json",
+      "sha256": "55c504f022706f0cc5fd1206b4e4e100c3310d5503fe05d9dcbeae5b31e54a70",
+      "bytes": 1175,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/junit-tests-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/junit-tests-CPU-thermal/result.json",
+      "sha256": "80b9a9df2f960cefd8c53ca9ad9ac5772dfd62bb8e81bd1b7d3c0ed7278d6165",
+      "bytes": 663,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/junit-tests-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/junit-tests-CPU-thermal/temperatures.jsonl",
+      "sha256": "836632cc8f5896d406540eb2fc218d22b031ce7a16b91e79e55d7b79de1727b7",
+      "bytes": 1833,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/junit-tests-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publication-CPU-thermal/command.log",
+      "sha256": "b97faf6999daf2f261cb0facf183cef02aa73fef2fa3aa03d47d0ebf1bdc9655",
+      "bytes": 476,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publication-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publication-CPU-thermal/plan.json",
+      "sha256": "7c2547ea3531d98e3eeb0cce3f3b02a808e26cc7526518497d6fb32f06d9ed2a",
+      "bytes": 963,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publication-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publication-CPU-thermal/result.json",
+      "sha256": "9ab8cdba833e555b29173ed580faa684e5c4587214c407a12a22a17bc844db24",
+      "bytes": 457,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publication-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publication-CPU-thermal/temperatures.jsonl",
+      "sha256": "ab832ac4a65de78e63dbac18a87fdf1ac4d5516a97a209751d419a89f4c25d04",
+      "bytes": 1831,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publication-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publish.py",
+      "sha256": "73f081ace5cef6f6a93c065c50808c43659067aa4df959ab15a31e93bd2cabe7",
+      "bytes": 12890,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/publish.py"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/result.json",
+      "sha256": "82bb433eee708b0dd251e1621f1fcf58245eaa7c3c55ef99f0a920cbcd010544",
+      "bytes": 35548,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/tests-CPU-thermal/command.log",
+      "sha256": "07ea28b6a099ebe0d9bd3ebff63b2174b1710d4cfb79cdfdcb23ef250a196857",
+      "bytes": 844,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/tests-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/tests-CPU-thermal/plan.json",
+      "sha256": "f78944dcebd4a05d47a8546f1fe69bde2bc71ade8cb46ac07afae2e5334c33b2",
+      "bytes": 962,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/tests-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/tests-CPU-thermal/result.json",
+      "sha256": "5b4f426612010cc526ce2b96b57b046047d5a1716151dcea6782ac303f7da976",
+      "bytes": 450,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/tests-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/tests-CPU-thermal/temperatures.jsonl",
+      "sha256": "da557fda23fe4602c4838afc22d907d33919269bea06097c83de293b1253897c",
+      "bytes": 1830,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/tests-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/text-retention-failure.json",
+      "sha256": "1ae6839ac909ccdedfc98e677e175cdbbfbf07f51315d9f9ba909a6bc3ea0a95",
+      "bytes": 379,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/text-retention-failure.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification-CPU-thermal/command.log",
+      "sha256": "04ccbf39ce18b72106d5501f817a0ce49d6f1ccf4d9a93381c7bc6e2c9e33568",
+      "bytes": 474,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification-CPU-thermal/command.log"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification-CPU-thermal/plan.json",
+      "sha256": "eea0e6f09b9960d841a14fc20595a26829e87fa616fb137ad554a9b27501a93e",
+      "bytes": 962,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification-CPU-thermal/plan.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification-CPU-thermal/result.json",
+      "sha256": "2db25f0f404ae4693a863e2270c0d588f6ad8e752ed92d660810a500517e4863",
+      "bytes": 457,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification-CPU-thermal/result.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification-CPU-thermal/temperatures.jsonl",
+      "sha256": "5a6822a423225300e97691ccab22f4cfc8ef70ddb7ad463b4500327e593b0eec",
+      "bytes": 1829,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification-CPU-thermal/temperatures.jsonl"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification.json",
+      "sha256": "367111202cc72c57f3b53395c1e1ed8f434fdc890ffc2a7e6527ec6a6fbbeb77",
+      "bytes": 502,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verification.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verify.py",
+      "sha256": "687d5b6ba8c084ed4f28cc3fcb8bd01392febedced3be3e3a126639008f28c50",
+      "bytes": 6384,
+      "retained_in_git": "evidence/q2-ar-prefill-recovery-20261019/r630-q2-code-address-preparation/verify.py"
+    }
+  ],
+  "binary_images_and_objects_retained_locally_not_in_git": true,
+  "source_arrays_or_models": false
+}

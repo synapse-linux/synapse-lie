@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_CTests": 6,
+  "expected_compiler_refusals": 4,
+  "native_functions_and_full_metadata_exact": 42,
+  "actual_built_clients_embedded_image_roles": 4,
+  "all_source_object_binary_and_CPU_pins_verified": true,
+  "initial_publication_failure_preserved": true,
+  "initial_width_hypothesis_contradicted": true,
+  "GPU_numerical_and_performance_gates_still_open": true,
+  "normal_selected_build_unchanged": true,
+  "links_checked": 496,
+  "future_grant": false
+}

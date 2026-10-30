@@ -1,0 +1,17 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-code-address-r630
+    Start 4: q2-code-address-sanitized
+    Start 6: q2-code-binding2-sanitized
+1/6 Test #4: q2-code-address-sanitized ........   Passed    0.01 sec
+    Start 5: q2-code-binding1-sanitized
+2/6 Test #6: q2-code-binding2-sanitized .......   Passed    0.01 sec
+    Start 2: q2-code-binding1-normal
+3/6 Test #2: q2-code-binding1-normal ..........   Passed    0.00 sec
+    Start 3: q2-code-binding2-normal
+4/6 Test #3: q2-code-binding2-normal ..........   Passed    0.00 sec
+    Start 1: q2-code-address-normal
+5/6 Test #1: q2-code-address-normal ...........   Passed    0.00 sec
+6/6 Test #5: q2-code-binding1-sanitized .......   Passed    0.01 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   0.01 sec

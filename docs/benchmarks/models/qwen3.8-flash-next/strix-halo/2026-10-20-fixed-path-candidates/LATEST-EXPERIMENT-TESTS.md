@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+The latest implementation is [R630 private Q2 transport](Q2-CODE-ADDRESS-PREPARATION-R630.md).
+Six CPU/sanitizer tests, four actual compiler refusals and complete native-body
+preservation pass. Its GPU numerical/graph/module/timing gates are **open**;
+there is no new performance claim or selected default. R628 remains the latest
+actual normal-build GPU test.
+
 The latest analysis is [R629](SELECTED-PREFILL-KERNEL-COSTS-R629.md). It reuses
 the closed R628 traces, changes no kernel and is **not a new GPU benchmark**.
 R628 below is the latest actual normal-build test; R623 is the full 256K test.
@@ -40,6 +46,7 @@ GPU follow-ups below; they are not additional model benchmarks.
 | R625 HC-down raw-buffer candidate | [R626 complete operator](HC-DOWN-BUFFER-QUALIFIER-R626.md) | 0.727548 to 0.760330 ms/call, +4.505816% latency; 0/12 pairs improve | Numerical checks pass; candidate remains OFF; no model benchmark for this slower unchanged variant |
 | R624 fixed-path intake | No new GPU run; analysis of retained R622 traces | No new performance measurement | Analysis only |
 | R629 selected-normal kernel costs | No new GPU run; analysis of both closed R628 traces | All 55 reached names/arm and 13 families accounted for; no new PP/TG rates | CPU analysis only; no new kernel or untested default change |
+| R630 original Q2 global32/buffer128 code transport | CPU/static preparation only; six CPU/sanitizer tests, four compiler refusals, 42 native functions preserved | No GPU/operator/model timing yet; native code loads already b128 | Private instances built; adapted reader and full GPU qualification pending; normal R627 unchanged |
 
 R623,R626and R628are closed and released. Normal R627is selected after R628;
 R584 remains retained control/fallback. MTP remains paused.
