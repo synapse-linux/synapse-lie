@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_Q2_PANEL_MODEL_H
 #define LIE_QWEN_Q2_PANEL_MODEL_H
 #include "lie/qwen_q2_panel_owner.h"
+#include "lie/gpu_weight_mirror_budget.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -35,10 +36,7 @@ typedef struct {
     uint64_t session_bytes, deferred_scratch;
     uint32_t layers, sessions;
 } lie_qwen_q2_panel_memory;
-typedef struct {
-    uint64_t mirror_bytes, future_session_bytes, deferred_scratch;
-    uint64_t reserve_bytes, available_bytes;
-} lie_qwen_q2_panel_budget;
+typedef lie_gpu_weight_mirror_budget lie_qwen_q2_panel_budget;
 /* Tensor metadata stores K768;the model/consumer uses logical FF640. Keep
  * these arguments distinct. Refuses a swapped/logical-as-stored dimension
  * before allocating or packing;the original physical padding is retained. */

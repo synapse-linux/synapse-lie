@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_QWEN_Q2_PANEL_OWNER_H
 #define LIE_QWEN_Q2_PANEL_OWNER_H
-#include "lie/gpu_resources.h"
+#include "lie/gpu_weight_mirror_owner.h"
 #include "lie/qwen_routed.h"
 #ifdef __cplusplus
 extern "C" {
@@ -19,12 +19,8 @@ typedef struct {
 bool lie_qwen_q2_panel_plan_make(uint32_t storage_type, size_t m, size_t k,
     uint32_t experts, lie_qwen_q2_panel_plan *);
 bool lie_qwen_q2_panel_plan_valid(const lie_qwen_q2_panel_plan *);
-typedef struct lie_qwen_q2_panel_owner lie_qwen_q2_panel_owner;
-typedef struct {
-    uint32_t abi_version, struct_bytes, slots;
-    uint64_t generation, mirror_budget;
-    lie_host_allocator allocator;
-} lie_qwen_q2_panel_options;
+typedef lie_gpu_weight_mirror_owner lie_qwen_q2_panel_owner;
+typedef lie_gpu_weight_mirror_options lie_qwen_q2_panel_options;
 typedef struct {
     const void *source;
     size_t source_bytes;
@@ -37,16 +33,8 @@ typedef struct {
     lie_qwen_q2_panel_plan plan;
     uint64_t generation;
 } lie_qwen_q2_panel_view;
-typedef struct {
-    uint64_t generation, ticket;
-    const lie_qwen_q2_panel_owner *owner;
-} lie_qwen_q2_panel_borrow;
-typedef struct {
-    uint64_t generation, mirror_budget, allocated_bytes, ready_bytes;
-    uint64_t pack_calls, reuse_hits, preparation_ns;
-    uint32_t slots, ready_slots, borrowers;
-    bool sealed, failed, closing, preparation_time_valid;
-} lie_qwen_q2_panel_info;
+typedef lie_gpu_weight_mirror_borrow lie_qwen_q2_panel_borrow;
+typedef lie_gpu_weight_mirror_info lie_qwen_q2_panel_info;
 typedef lie_status (*lie_qwen_q2_panel_enqueue)(void *context,
     const lie_qwen_q2_panel_source *, void *mirror,
     const lie_qwen_q2_panel_plan *, void *stream, lie_error *);

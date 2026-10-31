@@ -13,6 +13,8 @@ Native PP2K1698.363,128K1380.953,256K1281.531;the old800collapse is absent.
 [R640 shared attention caller](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL-PREPARATION-R640.md)
 passed host/sanitizer/build gates;R641 now verifies its actual model launches,
 full loaded images and outputs,but does not admit the private optimization.
+The private HC panel model integration now builds all shared clients and passes
+13 focused CPU tests/sanitizers; original-model GPU qualification is still open.
 The [latest experiment/test index](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 links the full tests,all128context/order rows and every warmup/measured sample.
 R639's component gains and regressions remain retained in their original scope.

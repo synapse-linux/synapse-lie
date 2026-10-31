@@ -84,6 +84,18 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q8_planar.c)
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q8_planar_owner.c)
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES
+  src/gpu_weight_mirror_budget.c src/models/qwen_hc_up_panel_model.c)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES
+  include/lie/gpu_weight_mirror_budget.h include/lie/qwen_hc_up_panel_model.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  src/gpu_weight_mirror_budget.c include/lie/gpu_weight_mirror_budget.h
+  src/models/qwen_hc_up_panel_model.c include/lie/qwen_hc_up_panel_model.h
+  kernels/hip/qwen_flash/hc_up_panel_layout.h)
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/gpu_weight_mirror_owner.c)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/gpu_weight_mirror_owner.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  src/gpu_weight_mirror_owner.c include/lie/gpu_weight_mirror_owner.h)
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q2_panel_owner.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q2_panel_owner.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES

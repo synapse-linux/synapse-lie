@@ -1,0 +1,14 @@
+[1/14] Building C object CMakeFiles/hc-up-panel-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_owner.c.o
+[2/14] Building C object CMakeFiles/hc-up-panel-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_up_panel_model.c.o
+[3/14] Building C object CMakeFiles/hc-up-panel-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_budget.c.o
+[4/14] Building C object CMakeFiles/hc-up-panel-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_up_panel_model.c.o
+[5/14] Building C object CMakeFiles/hc-up-panel-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_resources.c.o
+[6/14] Building C object CMakeFiles/hc-up-panel-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/memory_live.c.o
+[7/14] Building C object CMakeFiles/hc-up-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_up_panel_model.c.o
+[8/14] Building C object CMakeFiles/hc-up-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_owner.c.o
+[9/14] Building C object CMakeFiles/hc-up-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_budget.c.o
+[10/14] Building C object CMakeFiles/hc-up-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_up_panel_model.c.o
+[11/14] Building C object CMakeFiles/hc-up-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/memory_live.c.o
+[12/14] Building C object CMakeFiles/hc-up-panel-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_resources.c.o
+[13/14] Linking C executable hc-up-panel-model-normal
+[14/14] Linking C executable hc-up-panel-model-sanitized

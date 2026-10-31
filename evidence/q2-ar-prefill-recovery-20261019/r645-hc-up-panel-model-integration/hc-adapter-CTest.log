@@ -1,0 +1,13 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-model-r645/hc-owner
+    Start 1: hc-up-panel-model-normal
+1/4 Test #1: hc-up-panel-model-normal .........   Passed    0.00 sec
+    Start 2: hc-up-panel-model-sanitized
+2/4 Test #2: hc-up-panel-model-sanitized ......   Passed    0.01 sec
+    Start 3: hc-up-panel-adapter-normal
+3/4 Test #3: hc-up-panel-adapter-normal .......   Passed    0.00 sec
+    Start 4: hc-up-panel-adapter-sanitized
+4/4 Test #4: hc-up-panel-adapter-sanitized ....   Passed    0.01 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.02 sec

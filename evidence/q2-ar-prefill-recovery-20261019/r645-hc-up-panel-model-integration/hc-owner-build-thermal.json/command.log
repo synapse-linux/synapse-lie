@@ -1,0 +1,1 @@
+{"label": "hc-owner-build", "argv": ["cmake", "--build", "build/hc-up-panel-model-r645/hc-owner", "--parallel", "2"], "actual_exit_code": 0, "seconds": 0.2531240860116668, "GPU_visible": false}

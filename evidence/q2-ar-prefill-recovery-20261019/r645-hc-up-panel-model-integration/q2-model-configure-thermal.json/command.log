@@ -1,0 +1,1 @@
+{"label": "q2-model-configure", "argv": ["cmake", "-G", "Ninja", "-S", "tools/qualification/q2_panel_model", "-B", "build/hc-up-panel-model-r645/q2-model"], "actual_exit_code": 0, "seconds": 0.23052665498107672, "GPU_visible": false}

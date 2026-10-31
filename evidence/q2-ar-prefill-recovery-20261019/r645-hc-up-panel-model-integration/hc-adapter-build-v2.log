@@ -1,0 +1,12 @@
+[1/12] Building CXX object CMakeFiles/hc-up-panel-adapter-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_up_panel_adapter.cpp.o
+[2/12] Building C object CMakeFiles/hc-up-panel-adapter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_owner.c.o
+[3/12] Building C object CMakeFiles/hc-up-panel-adapter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_budget.c.o
+[4/12] Building CXX object CMakeFiles/hc-up-panel-adapter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_up_panel_adapter.cpp.o
+[5/12] Building C object CMakeFiles/hc-up-panel-adapter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_up_panel_model.c.o
+[6/12] Building C object CMakeFiles/hc-up-panel-adapter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_stage.c.o
+[7/12] Building C object CMakeFiles/hc-up-panel-adapter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/memory_live.c.o
+[8/12] Building C object CMakeFiles/hc-up-panel-adapter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_resources.c.o
+[9/12] Linking C executable hc-up-panel-model-normal
+[10/12] Linking C executable hc-up-panel-model-sanitized
+[11/12] Linking CXX executable hc-up-panel-adapter-normal
+[12/12] Linking CXX executable hc-up-panel-adapter-sanitized

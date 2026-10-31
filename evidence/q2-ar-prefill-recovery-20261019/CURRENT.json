@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R644 actual HC-up panel GPU component:35records/121arraypairs/560FP64/38graphs/96timings,36hashes/two external scans/exact CPUreplay pass; resident gains retained,model integration pending",
+  "latest_completed_block": "R645 common C17 HC mirror owner/budget/source policy and real model integration built:13 CPU CTests/sanitizers,16 actual compiles,3 client links with exact qualified GPU images. No new model/GPU workload.",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-hc-up-panel-20261031-r644",
@@ -22,7 +22,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
+  "next": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -39,7 +39,7 @@
   },
   "small_gain_followup": {
     "candidate": "R13 Q8 encoded lookahead depth10",
-    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4–8K;2K−0.005934% inconclusive.",
+    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4\u20138K;2K\u22120.005934% inconclusive.",
     "observations": "All retained numerical/output witnesses pass. PP8K sign reverses across repeats; PP2K variability and broad whole-pipeline guard remain open.",
     "next_evidence": "Focused confirmation of variable PP/2K cells; no minimum gain threshold.",
     "references": [
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
+  "next_action": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8129,7 +8129,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: actual R644 GPU numerics/operator timing and exact replay/closure complete; model integration and overall targets remain open",
+  "last_goal_turn_classification": "progress: implemented shared C17 mirror lifetime/budget, actual model callers and all-client links; focused tests pass; model qualification and overall targets remain open",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -8183,7 +8183,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
+  "next_available_safe_action": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -9918,7 +9918,7 @@
     "normal_reference_changed": false
   },
   "continuation": "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/continuation.json",
-  "next_scope_intake": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
+  "next_scope_intake": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
   "r421": {
     "state": "CLOSED_REPLAYED_PUBLISHED_SELECTED",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/window-plan.json",
@@ -18830,9 +18830,9 @@
     "latest_GPU_operator": "R644 actual HC panel:121bit-exact full array pairs,560FP64,38graphs,96samples,three complete images,36hashes/replay/closure pass",
     "latest_original_model": "R641:full2K-256K ABBA/eight commands/review/replay0,147hashes/two scans;PP-0.012633%,privateOFF",
     "latest_accepted_normal_delivery": "R628:selected R627",
-    "pending": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
+    "pending": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
     "active_original_model": null,
-    "latest_preparation": "R643 private panel implementation;actual GPU follow-up R644 now completed"
+    "latest_preparation": "R645 shared model integration built/tested:13 CTests/sanitizers,16 actual source compiles,three links,exact GPU images"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -19080,7 +19080,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
+  "next_CPU_action": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -21753,5 +21753,33 @@
       "released_at": "2026-10-30T21:27:20.650569+00:00",
       "status": "GPU_MODEL_QUALIFIED"
     }
+  },
+  "r645": {
+    "status": "SHARED_MODEL_INTEGRATION_BUILT_HOST_TESTED_GPU_MODEL_GATE_OPEN",
+    "GPU_started": false,
+    "model_inference": false,
+    "model_performance_assessed": false,
+    "normal_default_changed": false,
+    "receipt": "docs/development/validation/qwen-hc-up-panel-model-integration-r645-2026-10-31.json",
+    "receipt_sha256": "af25289a28a916b7b608de296378da62f6a213eac5b3f07314e885b0a3e80901",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL-INTEGRATION-R645.md",
+    "CPU_CTests": 13,
+    "actual_source_compiles": 16,
+    "binaries": {
+      "bench": {
+        "path": "build/hc-up-panel-model-r645/synapse-lie-bench",
+        "sha256": "658c5d396557c4580c94d1c58c8ac93e49d0b57a8489be87e97e1237b9d8a084"
+      },
+      "server": {
+        "path": "build/hc-up-panel-model-r645/synapse-lie-server",
+        "sha256": "689e0fb80be274a02b04d214e807f45c93b21654baa574e44c2f6cf7caf41f4e"
+      },
+      "captured": {
+        "path": "build/hc-up-panel-model-r645/synapse-lie-bench-captured",
+        "sha256": "df315a729ef9b2fb8b5cf50879cf8167493ed4624b3c4fab5fd865da4313b5c1"
+      }
+    },
+    "next": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
+    "future_grant": false
   }
 }

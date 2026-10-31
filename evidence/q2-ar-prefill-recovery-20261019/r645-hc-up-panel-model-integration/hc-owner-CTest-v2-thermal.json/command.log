@@ -1,0 +1,1 @@
+{"label": "hc-owner-CTest-v2", "argv": ["ctest", "--test-dir", "build/hc-up-panel-model-r645/hc-owner", "--output-on-failure", "--output-junit", "evidence-hc-owner-v2.xml"], "actual_exit_code": 0, "seconds": 0.015227684983983636, "GPU_visible": false}

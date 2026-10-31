@@ -4,6 +4,18 @@ if(NOT DEFINED LIE_ROOT)
 endif()
 include("${LIE_ROOT}/cmake/qwen-matrix.cmake")
 foreach(binding IN ITEMS
+    "LIE_QWEN_DENSE_POLICY_SOURCES|src/gpu_weight_mirror_owner.c"
+    "LIE_QWEN_MATRIX_CONTRACT_FILES|include/lie/gpu_weight_mirror_owner.h"
+    "LIE_QWEN_DISPATCH_RECEIPT_FILES|src/gpu_weight_mirror_owner.c"
+    "LIE_QWEN_DISPATCH_RECEIPT_FILES|include/lie/gpu_weight_mirror_owner.h"
+    "LIE_QWEN_DENSE_POLICY_SOURCES|src/gpu_weight_mirror_budget.c"
+    "LIE_QWEN_MATRIX_CONTRACT_FILES|include/lie/gpu_weight_mirror_budget.h"
+    "LIE_QWEN_DISPATCH_RECEIPT_FILES|src/gpu_weight_mirror_budget.c"
+    "LIE_QWEN_DISPATCH_RECEIPT_FILES|include/lie/gpu_weight_mirror_budget.h"
+    "LIE_QWEN_DENSE_POLICY_SOURCES|src/models/qwen_hc_up_panel_model.c"
+    "LIE_QWEN_MATRIX_CONTRACT_FILES|include/lie/qwen_hc_up_panel_model.h"
+    "LIE_QWEN_DISPATCH_RECEIPT_FILES|src/models/qwen_hc_up_panel_model.c"
+    "LIE_QWEN_DISPATCH_RECEIPT_FILES|include/lie/qwen_hc_up_panel_model.h"
     "LIE_QWEN_DENSE_POLICY_SOURCES|src/models/qwen_q2_panel_owner.c"
     "LIE_QWEN_MATRIX_CONTRACT_FILES|include/lie/qwen_q2_panel_owner.h"
     "LIE_QWEN_DISPATCH_RECEIPT_FILES|src/models/qwen_q2_panel_owner.c"

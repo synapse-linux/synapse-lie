@@ -1,15 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**Latest block: R644. The actual HC panel GPU test is complete and closed.**
+**Latest block: R645, shared model integration built and host-tested.**
+The real DeviceModel/Executor/engine callers now compile and bench/server/
+captured link the same C17 lifetime and all three exact R644 GPU images.
+13focused CPU CTests, including sanitizers and actual adapter bodies with
+fake vendor leaves, pass. No new GPU/model run or PP/TG result is claimed.
+Next is the matched original-model qualification, including preparation,
+actual tensor inventory/memory and launch/output checks.
+[Actual R645 implementation/tests/open gates](HC-UP-PANEL-MODEL-INTEGRATION-R645.md).
+
+
+**Latest GPU operator test: R644, complete and closed.**
 Fixture/review/driver0;121bit-exact full output-array pairs,560FP64 witnesses,
 38graphs,three complete loaded images,36artifact hashes,two external scans
 and exact saved CPUreplay pass. All96timing samples are retained. Resident
 consumer latency improves6.079578%deferred,3.296614%with optional injection
 and8.349495%Q8norm-view,in both orders/all6pairs. Preparation-plus-consumer
 measurements have opposite order signs;retain their complete counterevidence.
-No model PP/TG or normal/default admission is claimed. Next:shared C17 mirror
-ownership/accounting and real model integration,then matched model tests.
+No model PP/TG or normal/default admission is claimed. R645 above completes
+shared C17 ownership/accounting and real caller links; model tests remain open.
 [Complete R644 numerical/timing result](HC-UP-PANEL-COMPONENT-R644.md).
 [All96samples](HC-UP-PANEL-COMPONENT-R644-SAMPLES.csv).
 R643 and R642 remain the earlier implementation and coordinate checkpoints.
@@ -84,6 +94,7 @@ engine. R636 below is the preceding original-model experiment.
 | [R642 HC delivery intake](HC-DELIVERY-PANEL-INTAKE-R642.md) | Two C17/ASan/UBSan/LSan coordinate tests; same header compiles for gfx1151; target-legality controls and source address model pass | CPU/compiler preparation only; private GPU packer/operator, model caller and performance remain unimplemented/unmeasured |
 | [R643 private HC panel implementation](HC-UP-PANEL-IMPLEMENTATION-R643.md) | Three CTests,three reader unit tests,three HIP objects,50native functions exact,linked exact images and masked preflight | Packer/both consumers implemented;actual GPU numerics/timings,model caller and default admission remain open |
 | [R644 actual HC panel GPU component](HC-UP-PANEL-COMPONENT-R644.md) | 121bit-exact full array pairs,560FP64,38graphs,three complete images,96samples,36hashes/replay/closure | Resident latency-6.080/-3.297/-8.349%in both orders;preparation scopes mixed. Retain for C17 model integration;normalR627unchanged |
+| [R645 HC model integration](HC-UP-PANEL-MODEL-INTEGRATION-R645.md) | 13 CPU CTests/sanitizers, 16 current-source compiles, three client links, exact qualified images | Actual caller integration built; no new GPU model test or model rate yet |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.

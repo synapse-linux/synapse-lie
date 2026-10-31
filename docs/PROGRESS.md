@@ -1,3 +1,28 @@
+## 2026-10-31 — R645 shared HC model owner and actual callers built/tested
+
+The qualified R644 panel kernels now have real shared DeviceModel/Executor/
+engine callers. C17 immutable mirror ownership and memory admission are
+extracted from the existing Q2 path; its old tests still pass. Actual original
+F16 metadata, sealed generation/borrow tickets, sticky failures, model byte
+accounting and close retries are shared by bench/server/captured. The two
+private comparison modes retain identical prepared mirrors and original weights.
+No per-forward preparation or tensor-layout ABI change is introduced.
+
+13 focused CPU CTests pass, including ASan/UBSan/LSan and actual adapter bodies
+with fake vendor leaves. Sixteen actual host source compilations and all three
+product links/masked preflights pass; all three R644 GPU images and every
+untouched parent image are exact. No GPU numerical object was recompiled.
+The private archive refreshes the already implemented C17 span validator that
+was absent from the older retained resource member; the additive source delta
+and old resource contracts are checked. Initial fixture/build/link failures are
+retained with their actual exits. R627 artifacts remain unchanged.
+
+No GPU workload, original-model inference, real model fit or new PP/TG result
+ran in R645. Next: freeze the matched original-model milestone, prove actual
+preparation/residency/launches/outputs and measure PP2048/chunk2048/TG128 C1
+walks. Overall P05 and the 2300PP/37 ordinaryAR objective stay open; MTP paused.
+[Implementation, actual tests and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL-INTEGRATION-R645.md).
+
 ## 2026-10-31 — R644 actual HC panel GPU qualification passes; resident gains retained
 
 The actual one-fixture GPU window completes in44.248922s;fixture,independent

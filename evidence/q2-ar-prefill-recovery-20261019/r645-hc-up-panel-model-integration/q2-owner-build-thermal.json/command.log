@@ -1,0 +1,1 @@
+{"label": "q2-owner-build", "argv": ["cmake", "--build", "build/hc-up-panel-model-r645/q2-owner", "--parallel", "2"], "actual_exit_code": 0, "seconds": 1.1016991410288028, "GPU_visible": false}

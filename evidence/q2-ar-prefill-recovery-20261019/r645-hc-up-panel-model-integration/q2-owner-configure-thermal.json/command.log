@@ -1,0 +1,1 @@
+{"label": "q2-owner-configure", "argv": ["cmake", "-G", "Ninja", "-S", "tools/qualification/q2_panel_owner", "-B", "build/hc-up-panel-model-r645/q2-owner"], "actual_exit_code": 0, "seconds": 0.2065551719861105, "GPU_visible": false}

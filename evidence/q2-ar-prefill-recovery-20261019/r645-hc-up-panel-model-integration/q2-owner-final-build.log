@@ -1,0 +1,8 @@
+[1/8] Building C object CMakeFiles/q2-panel-owner-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q2_panel_owner.c.o
+[2/8] Building C object CMakeFiles/q2-panel-owner-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_panel_owner.c.o
+[3/8] Building C object CMakeFiles/q2-panel-owner-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_owner.c.o
+[4/8] Building C object CMakeFiles/q2-panel-owner-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q2_panel_owner.c.o
+[5/8] Building C object CMakeFiles/q2-panel-owner-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_panel_owner.c.o
+[6/8] Linking C executable q2-panel-owner-normal
+[7/8] Building C object CMakeFiles/q2-panel-owner-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/gpu_weight_mirror_owner.c.o
+[8/8] Linking C executable q2-panel-owner-sanitized

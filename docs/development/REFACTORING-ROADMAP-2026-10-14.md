@@ -35,7 +35,7 @@ paused. No new GPU window, default change or whole-phase closure follows here.
 [Latest actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 [Complete R641 result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md).
 
-### P05 next delivery axis — R642/R643/R644 component qualified, model gates open
+### P05 next delivery axis — R645 shared model integration built, model gates open
 
 - [x] Price the actual two-kernel HC-up/mix scope from the closed R641 trace.
 - [x] Test compiler legality; exclude direct-to-LDS on gfx1151 with a valid
@@ -51,13 +51,18 @@ paused. No new GPU window, default change or whole-phase closure follows here.
   pairs,560FP64witnesses,38graphs,three complete images,36hashes/two scans.
   All96timing samples retained. Resident consumers improve6.080/3.297/8.349%
   in both orders/all6pairs;preparation-per-consumer order signs oppose.
-- [ ] Implement shared C17 immutable-mirror eligibility,ownership,lifetime and
-  resource accounting,then connect the actual model callers in bench/server.
+- [x] R645 shares C17 immutable-mirror eligibility,ownership,lifetime and
+  accounting with Q2, connects both actual model consumers and all executor
+  lifetimes, and links bench/server/captured with exact R644 GPU images.
+  13 CPU CTests/sanitizers and 16 actual current-source compilations pass.
+  Actual original-model tensor count, fit and launches remain unverified.
 - [ ] Qualify actual model outputs,preparation/memory fit and matched C1
   PP2048/TG128 walks before normal admission. Broader P05/targets remain open.
 
-This adds no phase or default. It is a preparation block within existing P05,
-with no GPU/model performance result or new precision conversion.
+This adds no phase or default. R644 supplies GPU operator evidence; R645 is
+shared model integration preparation within existing P05. It supplies no new
+GPU/model performance result or precision conversion.
+[R645 actual integration and tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL-INTEGRATION-R645.md).
 [Source, actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DELIVERY-PANEL-INTAKE-R642.md).
 [R643 implementation and actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-IMPLEMENTATION-R643.md).
 [R644 actual GPU results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-COMPONENT-R644.md).

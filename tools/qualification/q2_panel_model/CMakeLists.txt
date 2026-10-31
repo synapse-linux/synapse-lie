@@ -15,6 +15,8 @@ foreach(mode normal sanitized)
     "${LIE_ROOT}/tests/test_qwen_q2_panel_model.cpp"
     "${LIE_ROOT}/src/models/qwen_q2_panel_model.c"
     "${LIE_ROOT}/src/models/qwen_q2_panel_owner.c"
+    "${LIE_ROOT}/src/gpu_weight_mirror_owner.c"
+    "${LIE_ROOT}/src/gpu_weight_mirror_budget.c"
     "${LIE_ROOT}/src/memory_live.c"
     "${LIE_ROOT}/src/models/qwen_routed.c"
     "${LIE_ROOT}/src/gpu_resources.c")

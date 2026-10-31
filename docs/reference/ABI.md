@@ -1,5 +1,31 @@
 # Experimental transitional execution ABI 6
 
+## Private shared immutable weight mirrors — R645
+
+The additive C17 `gpu_weight_mirror_owner.h` version1 contract extracts the
+existing Q2 model lifetime into one format-neutral owner. The Q2 public names
+remain typed policy wrappers/aliases with their previous options, view, info
+and ticket layouts. Q2 retains its 48-slot policy; the common owner can also
+hold the separate original-F16 HC inventory. Preparation validates registered
+source extents, completes on the source-compatible queue before publication,
+then seals immutable descriptors. Borrowed executor/graph tickets prevent
+mirror retirement and source-root release. Failed preparation or close keeps
+resources for explicit cleanup; no failed consumer is retried natively.
+
+`gpu_weight_mirror_budget.h` shares the previous integrated-host reserve,
+future-session and deferred-scratch accounting. HC adds an original-F16-only
+source policy; it does not accept F32/BF16 narrowing. Its two private model
+modes pay identical preparation/residency and borrow lifetimes. Original
+DeviceTensor/DeviceMixer/DeviceLayer layouts stay exact; private model and
+executor metadata is appended and their actual constructors/users recompile.
+Bench/server/captured link the same C17 owner and exact qualified numerical
+images. Forward lookup is device-free over a sealed source-address index.
+
+Public execution ABI6, session/KV/reactive state and metrics schemas do not
+change. R645 is CPU/source/link qualification only; original-model memory fit,
+actual device launches, outputs and PP/TG are the remaining GPU milestone.
+
+
 ## Private shared attention staging model entry — R640
 
 The additive C17 borrowed view preserves the qualified historical private ABI:

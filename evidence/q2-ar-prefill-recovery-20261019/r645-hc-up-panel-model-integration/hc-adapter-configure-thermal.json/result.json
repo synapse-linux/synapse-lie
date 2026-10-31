@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/q2-ar-prefill-recovery-20261019/r645-hc-up-panel-model-integration/run-command.py",
+    "hc-adapter-configure",
+    "cmake",
+    "-G",
+    "Ninja",
+    "-S",
+    "tools/qualification/hc_up_panel_model",
+    "-B",
+    "build/hc-up-panel-model-r645/hc-owner"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 52.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 64.875
+  },
+  "elapsed_s": 1.1192047590157017
+}

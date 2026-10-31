@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="7"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-10-31T06:28:48"
+	>
+	<testcase name="q2-panel-owner-shared-build-contract" classname="q2-panel-owner-shared-build-contract" time="0.00805887" status="run">
+		<properties/>
+		<system-out>-- Shared C17 Q2 panel owner is bound once; numerical default remains unchanged
+</system-out>
+	</testcase>
+	<testcase name="q2-panel-owner-normal" classname="q2-panel-owner-normal" time="0.000521748" status="run">
+		<properties/>
+		<system-out>CPU-only Q2 panel budget, identity, publication and retirement checks passed
+</system-out>
+	</testcase>
+	<testcase name="q2-panel-owner-sanitized" classname="q2-panel-owner-sanitized" time="0.0054827" status="run">
+		<properties/>
+		<system-out>CPU-only Q2 panel budget, identity, publication and retirement checks passed
+</system-out>
+	</testcase>
+	<testcase name="q8-planar-owner-normal" classname="q8-planar-owner-normal" time="0.000232834" status="run">
+		<properties/>
+		<system-out>CPU-only planar model owner lifetime/failure contract passed
+</system-out>
+	</testcase>
+	<testcase name="gpu-resources-normal" classname="gpu-resources-normal" time="0.00531761" status="run">
+		<properties/>
+		<system-out>Original allocation comparisons: 1088; retained resource/composed close/actual rollback fixtures passed. CPU only.
+</system-out>
+	</testcase>
+	<testcase name="q8-planar-owner-sanitized" classname="q8-planar-owner-sanitized" time="0.00485131" status="run">
+		<properties/>
+		<system-out>CPU-only planar model owner lifetime/failure contract passed
+</system-out>
+	</testcase>
+	<testcase name="gpu-resources-sanitized" classname="gpu-resources-sanitized" time="0.0169747" status="run">
+		<properties/>
+		<system-out>Original allocation comparisons: 1088; retained resource/composed close/actual rollback fixtures passed. CPU only.
+</system-out>
+	</testcase>
+</testsuite>

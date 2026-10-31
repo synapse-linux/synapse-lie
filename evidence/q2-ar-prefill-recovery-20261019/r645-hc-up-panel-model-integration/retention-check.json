@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "exact_text_records": 194,
+  "lossless_wrappers": 4,
+  "numerical_binaries_staged": false,
+  "all_source_receipt_bindings_exact": true,
+  "normal_selected": "R627",
+  "GPU_used": false,
+  "actual_model_test_pending": true,
+  "goal_complete": false
+}

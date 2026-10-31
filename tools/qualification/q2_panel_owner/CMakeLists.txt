@@ -16,6 +16,7 @@ foreach(mode normal sanitized)
   add_executable(q2-panel-owner-${mode}
     "${LIE_ROOT}/tests/test_qwen_q2_panel_owner.c"
     "${LIE_ROOT}/src/models/qwen_q2_panel_owner.c"
+    "${LIE_ROOT}/src/gpu_weight_mirror_owner.c"
     "${LIE_ROOT}/src/models/qwen_routed.c"
     "${LIE_ROOT}/src/gpu_resources.c")
   target_include_directories(q2-panel-owner-${mode} PRIVATE "${LIE_ROOT}/include")

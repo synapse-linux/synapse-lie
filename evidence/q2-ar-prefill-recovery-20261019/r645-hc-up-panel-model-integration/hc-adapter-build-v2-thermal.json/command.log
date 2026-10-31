@@ -1,0 +1,1 @@
+{"label": "hc-adapter-build-v2", "argv": ["cmake", "--build", "build/hc-up-panel-model-r645/hc-owner", "--parallel", "2"], "actual_exit_code": 0, "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration", "seconds": 0.5481892260140739, "GPU_visible": false}

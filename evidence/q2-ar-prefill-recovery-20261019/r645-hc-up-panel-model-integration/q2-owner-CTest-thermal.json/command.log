@@ -1,0 +1,1 @@
+{"label": "q2-owner-CTest", "argv": ["ctest", "--test-dir", "build/hc-up-panel-model-r645/q2-owner", "--output-on-failure", "--output-junit", "evidence-q2-owner.xml"], "actual_exit_code": 0, "seconds": 0.049642331956420094, "GPU_visible": false}

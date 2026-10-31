@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="2"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-10-31T06:28:48"
+	>
+	<testcase name="q2-panel-model-normal" classname="q2-panel-model-normal" time="0.0012242" status="run">
+		<properties/>
+		<system-out>LIE_Q2_PANEL_MODEL {"state":"native","reason":"disabled"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"model_scope"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"source_shape"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"memory_headroom"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"model_scope"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"source_shape"}
+LIE_Q2_PANEL_MODEL {"state":"ready","consumer":"panel","slots":48,"pack_calls":48,"mirror_bytes":15854469120,"preparation_ns":18676,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_Q2_PANEL_MODEL {"state":"ready","consumer":"native","slots":48,"pack_calls":48,"mirror_bytes":15854469120,"preparation_ns":18113,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":1073741824...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="q2-panel-model-sanitized" classname="q2-panel-model-sanitized" time="0.00528935" status="run">
+		<properties/>
+		<system-out>LIE_Q2_PANEL_MODEL {"state":"native","reason":"disabled"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"model_scope"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"source_shape"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"target"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"memory_headroom"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"model_scope"}
+LIE_Q2_PANEL_MODEL {"state":"native","reason":"source_shape"}
+LIE_Q2_PANEL_MODEL {"state":"ready","consumer":"panel","slots":48,"pack_calls":48,"mirror_bytes":15854469120,"preparation_ns":33849,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":107374182400}
+LIE_Q2_PANEL_MODEL {"state":"ready","consumer":"native","slots":48,"pack_calls":48,"mirror_bytes":15854469120,"preparation_ns":32764,"preparation_time_valid":true,"future_session_bytes":8589934592,"deferred_scratch_bytes":1073741824,"reserve_bytes":13743895347,"observed_available_bytes":1073741824...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>
