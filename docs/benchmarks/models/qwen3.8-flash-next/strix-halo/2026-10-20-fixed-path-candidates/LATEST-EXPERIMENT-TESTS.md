@@ -9,6 +9,7 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R669 current fixed-path/route-observer intake |Four focused normal/sanitizer CTests,actual C17 compile/link,all original link inputs/three normal executables/full GPU fatbin exact|No new GPU/model run;current48-map diagnostic still open|No t/s;source-priced HC/SiLU and current IQ2 costs from closed traces;[scope and evidence](FIXED-PATH-ROUTE-INTAKE-R669.md)|
 | R668 complete paired-Q8 operator |Three qualifier reader CTests,60method/20fresh-state controls,wrong-object refusal,exact saved CPU replay|Fixture/review/driver0;103fullpairs/76FP64/3graphs/97-function image/29hashes/two scans|Operator latency+0.058492%/+0.119725%;all28pairs/orders retained,privateOFF;no model-rate test|
 | R667 paired Q8 LDS transport |Five CTests/sanitizers,actual HIP build,96native functions/full metadata exact;64-bit LDS instructions verified|Completed subsequently by R668;this preparation checkpoint itself was CPU/static only|No model rate or selection;[actual preparation evidence](Q8-PAIRED-TRANSPORT-PREPARATION-R667.md)|
 | R666 current Q8 decode intake |Exact current R662/R663 shapes,counts and source bytes;prior negatives hash-pinned|Reuses closed traces,no new GPU|8.775967ms/25.6403%of one diagnostic step;not a new TG rate or physical ceiling|

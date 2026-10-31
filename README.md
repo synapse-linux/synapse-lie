@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R669 fixed-path accounting and current route-observer preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-ROUTE-INTAKE-R669.md)
+prices current HC/Q8 work and reuses the C17 metadata observer with the selected
+normal binary. Four CPU/sanitizer tests and exact original link/GPU-byte checks
+pass. Current model-route capture and performance are not measured at this step.
+
 [R668 actual Q8 paired-LDS GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-PAIRED-TRANSPORT-COMPONENT-R668.md)
 passes103full output pairs/76FP64/graphs/loaded image/29hashes/exact CPU replay
 and retirement. Operator latency **+0.058492% /+0.119725%** at the two reached

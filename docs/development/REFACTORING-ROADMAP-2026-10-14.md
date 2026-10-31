@@ -20,9 +20,17 @@
       29hashes/exactCPUreplay/two scans pass. Full-operator latency+0.058492%
       atM16384and+0.119725%atM13312;retain all28pairs/orders,privateOFF.
       No unchanged model retry or default admission follows this result.
-- [ ] Inspect source-priced current Q8/HC producer/consumer delivery for a
-      distinct byte/work-reduction mechanism;do not repeat the negative LDS
-      instance or convert the small favorable order stratum into selection.
+- [x] R669 inspect/source-price current Q8/HC producer/consumer delivery;
+      separate SiLU is0.298338%of decode kernel time,not the main AR lever.
+      Rebind the existing C17 route observer to current normal R654;four
+      CPU/sanitizer tests,all original link inputs/normal binaries/GPU bytes
+      exact,actual single host wrapper call verified. No new GPU/model result.
+- [ ] Freeze/complete one current PP2048/TG1 count/state/map diagnostic;
+      independently replay all48records and bind actual input/output/images.
+      Do not infer current route distribution from old R347 or report its
+      instrumented duration as PP/TG. Historical R349 replay is already done.
+- [ ] Use that current envelope for a distinct material work/byte reduction;
+      do not repeat R668 unchanged or select its favorable order stratum.
       The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling
       or global algorithm veto follows from this single negative instance.
 

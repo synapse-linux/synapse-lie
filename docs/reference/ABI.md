@@ -1,3 +1,14 @@
+## 2026-10-31 — current private C17 route observation,public ABI unchanged
+
+R669 reuses the existing lie_qwen_route_prepare boundary and serializer;
+no state structure,model route,scheduling/resource policy or production
+callback changes. The private C1observer calls the original encoder once,
+serializes only already-owned host counts/state/maps and preserves refusal.
+It has a48-event/131072-byte bound,explicit overflow/log failure and no
+production concurrency contract. It adds no GPU readback,event or wait.
+Four CPU/sanitizer groups and the actual current host call binding pass;
+all original archives/GPU code remain exact. Actual model capture is pending.
+
 ## 2026-10-31 — actual Q8 paired LDS qualification,public ABI unchanged
 
 R668 verifies both actual3-pointer graph bindings,64threads,one output/CTA,

@@ -1,3 +1,14 @@
+## 2026-10-31 — R669 local current-route diagnostic preparation only
+
+No new .157 stage,job,GPU client,lease,waiter,reservation or admitted scope.
+Current normal R654is linked privately with the existing bounded C17 host
+route metadata observer;four sanitizer/CPU CTests and complete GPU/link-input
+identity pass. No new GPU readback,event,sync,numerical build or model payload
+access. Last actual owned release remains R668below. The intended current
+C1PP2048/TG1 metadata diagnostic is not admitted:it needs its own fresh frozen
+plan/live checks and closure. Owner-waived leases/ports remain empty,no future
+grant;instrumented serialization timing will not be reported as throughput.
+
 ## 2026-10-31 — R668 actual Q8 paired-LDS FINE
 
 Run `lie-q8-k-paired-transport-20261031-r668`,plan SHA256

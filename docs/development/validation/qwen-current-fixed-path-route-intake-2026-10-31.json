@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.current-fixed-path-route-intake.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "fixed_path_pricing": {
+    "weight_format": "originalF16",
+    "HC_rank": 320,
+    "HC_hidden": 2560,
+    "HC_streams": 4,
+    "down_shape": {
+      "M": 320,
+      "K": 10240
+    },
+    "up_shape": {
+      "M": 10240,
+      "K": 320
+    },
+    "original_weights_each_operator_bytes": 6553600,
+    "down_and_up_weight_bytes_per_diagnostic_step": 1271398400,
+    "down_unique_input_F32_bytes": 40960,
+    "down_original_output_F32_bytes": 1280,
+    "down_source_input_request_bytes_per_call": 13107200,
+    "up_unique_low_rank_F32_input_bytes": 1280,
+    "up_source_low_rank_request_bytes_per_call": 3276800,
+    "up_mixed_output_F32_bytes": 10240,
+    "optional_injection_weight_F32_bytes_per_nonnull_call": 163840,
+    "optional_injection_partial_F32_bytes_per_nonnull_call": 160,
+    "optional_injection_call_count_not_derived": true,
+    "separate_SiLU_F32_input_plus_output_bytes_per_call": 2560,
+    "separate_SiLU_F32_input_plus_output_bytes_per_step": 248320,
+    "separate_SiLU_ms_per_step": 0.102113,
+    "separate_SiLU_share_percent": 0.2983383035932392,
+    "source_requests_are_not_DRAM_transactions": true,
+    "measured_DRAM_ceiling": false,
+    "SiLU_fusion_not_a_solution_to_the_full_AR_gap": true
+  },
+  "current_IQ2_prefill": {
+    "wide_ms_per_chunk": 129.62194225,
+    "tail_ms_per_chunk": 82.12718,
+    "combined_ms_per_chunk": 211.74912224999997,
+    "calls_each_per_chunk": 48,
+    "native_skip_of_dead_16row_tiles_already_present": true
+  },
+  "focused_CTests": 4,
+  "ASan_UBSan_LeakSanitizer": true,
+  "normal_artifacts_and_all_GPU_bytes_unchanged": true,
+  "current_RouteHints_calls_existing_C17_wrapper_once": true,
+  "binary": {
+    "path": "build/current-route-capture-r669/synapse-lie-bench-route-captured",
+    "sha256": "f99b4536efad595047b2bde0801c44e4bd4d2fc84df1c50aec9f87504ea31ecd",
+    "bytes": 56146336
+  },
+  "hip_fatbin": {
+    "bytes": 33678312,
+    "sha256": "36ff024cf22693392c05bd5e467184e74e34eb173208f55f1595df4e1f68ed22"
+  },
+  "no_new_GPU_readback_or_sync": true,
+  "actual_current_route_metadata_captured": false,
+  "model_launch_verified": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "historical_envelope_not_relabelled_current": true,
+  "MTP_paused": true,
+  "future_grant": false,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake",
+  "next_gate": "Fresh frozen actual-model metadata diagnostic with48independently checked records;not a throughput benchmark"
+}

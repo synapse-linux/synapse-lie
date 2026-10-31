@@ -1,3 +1,24 @@
+## 2026-10-31 — R669 current fixed-path pricing and route observer rebound
+
+The reached HC-down/up pair carries1,271,398,400unique logical F16weight bytes
+per diagnostic step;separate SiLU is0.102113ms/0.298338%of kernel time and
+248320logical read/write bytes. This bounds that small fusion opportunity;
+it does not establish a physical bandwidth ceiling or solve the AR gap.
+Current selected IQ2wide/tail costs129.621942/82.127180ms per2048chunk.
+Dead16-row WMMA skipping and scalar HC gate/mix/injection fusion already exist.
+Old R347 counts/maps are historical,not silently reused as current activation
+distribution. R349's historical mixed-route reproduction is already complete.
+
+The existing bounded C17 host-metadata serializer is now attached to the
+current R654captured executable. Four focused normal/ASan/UBSan/LSan CTests
+pass;all original link inputs,three normal binaries and complete GPU fatbin
+remain exact. Actual RouteHints disassembly calls the wrapper exactly once;
+no new GPU readback/event/sync or numerical rebuild is introduced. This is
+CPU/link preparation only,no new current-model capture or PP/TG result.
+Next:one fresh frozen C1PP2048/TG1 capture,all48records independently replayed,
+actual input/output/images,diagnostic timing excluded. Broader targets open.
+[Accounting,actual tests and remaining observation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-ROUTE-INTAKE-R669.md).
+
 ## 2026-10-31 — R668 actual paired-Q8 GPU qualification complete
 
 The exact R667 object links without recompilation into the original complete
