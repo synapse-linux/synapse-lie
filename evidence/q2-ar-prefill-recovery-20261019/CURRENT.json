@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R649 actual normal HC delivery:8model commands/review/driver0,all hashes,exact CPU replay,two external scans and every24sample verified",
+  "latest_completed_block": "R650 private SSM fixed-grid candidate source/actual HIP build/5CPU-sanitizer tests/complete ISA audit;GPU numerical/operator/model qualification open",
   "selected": "R648 automatic original-F16 HC panel accepted by R649;R627 retained;existing SSM/IQ2/defaults preserved",
   "latest_release": {
     "label": "lie-hc-up-panel-normal8k-20261031-r649",
@@ -22,7 +22,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Continue existing P05/P01 largest-cost intake from retained full current profile and priced SSM/operator evidence. HC normal delivery comparison complete;preserve all results,existing MTP pause and shared build-profile debt. No new GPU admission or unchanged retry follows.",
+  "next": "Complete the current-parent SSM fixed-grid full-operator fixture and discriminating reader,then freeze and run fresh bounded GPU numerics/loaded-image/latency qualification. Retain all failures/order pairs. Only qualified benefit proceeds to shared model caller and matched PP2048/TG128 against selected R648. No fresh GPU admission from R650;MTP paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue existing P05/P01 largest-cost intake from retained full current profile and priced SSM/operator evidence. HC normal delivery comparison complete;preserve all results,existing MTP pause and shared build-profile debt. No new GPU admission or unchanged retry follows.",
+  "next_action": "Complete the current-parent SSM fixed-grid full-operator fixture and discriminating reader,then freeze and run fresh bounded GPU numerics/loaded-image/latency qualification. Retain all failures/order pairs. Only qualified benefit proceeds to shared model caller and matched PP2048/TG128 against selected R648. No fresh GPU admission from R650;MTP paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -19084,7 +19084,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Continue existing P05/P01 largest-cost intake from retained full current profile and priced SSM/operator evidence. HC normal delivery comparison complete;preserve all results,existing MTP pause and shared build-profile debt. No new GPU admission or unchanged retry follows.",
+  "next_CPU_action": "Complete the current-parent SSM fixed-grid full-operator fixture and discriminating reader,then freeze and run fresh bounded GPU numerics/loaded-image/latency qualification. Retain all failures/order pairs. Only qualified benefit proceeds to shared model caller and matched PP2048/TG128 against selected R648. No fresh GPU admission from R650;MTP paused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -22566,5 +22566,26 @@
       "AR_tps": 27.77869647617799
     }
   ],
-  "latest_result_commit_reference": "Git history for HC-UP-PANEL-NORMAL8K-R649.md; CURRENT cannot bind its own commit hash."
+  "latest_result_commit_reference": "Git history for HC-UP-PANEL-NORMAL8K-R649.md; CURRENT cannot bind its own commit hash.",
+  "r650": {
+    "status": "PRIVATE_SOURCE_CPU_STATIC_QUALIFIED_GPU_PENDING",
+    "GPU_used": false,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-PREPARATION-R650.md",
+    "report_sha256": "63be050cd59d67aa84a1d4018d44b2bc59a7a5cfa4f705601198cbcc91679ce4",
+    "receipt": "docs/development/validation/qwen-ssm-grid4-fixed-preparation-r650-2026-10-31.json",
+    "receipt_sha256": "eff3520612dd04a3639dc7a68fb64970468c2dccad4651bca1d51e7f7f5cf5e2",
+    "CPU_CTests": 5,
+    "native_functions_exact": 26,
+    "candidate_function_bytes": 19936,
+    "parent_function_bytes": 21888,
+    "candidate_packets": 3551,
+    "parent_packets": 3872,
+    "actual_GPU_numerical_qualified": false,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "selected_normal": "R648",
+    "MTP_paused": true,
+    "current_SSM_ms_per_chunk": 148.11970225,
+    "future_grant": false
+  }
 }

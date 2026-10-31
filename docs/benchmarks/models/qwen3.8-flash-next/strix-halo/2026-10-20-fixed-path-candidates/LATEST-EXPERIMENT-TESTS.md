@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+**Latest implementation: R650 private SSM fixed-grid kernel, GPU test pending.**
+The current-buffer/current-LDS candidate is implemented and actually compiled.
+Five CPU CTests/sanitizers pass; all26preexisting GPU functions/metadata are
+byte-identical. Both SSM instances use211VGPR/48KiBLDS/160-byte ABI/zero spills.
+The new function has3551encoded packets versus3872;this is static compiler
+evidence,not a measured speedup. No new GPU execution or model-rate result.
+The complete numerical/operator fixture and GPU qualification remain open.
+Selected R648 and MTP pause unchanged.
+[Actual R650 code,tests,ISA and every remaining gate](SSM-GRID4-FIXED-PREPARATION-R650.md).
+
 **Latest actual test: R649 automatic normal delivery, complete and selected.**
 
 | Block | Actual tests | Result / follow-up |

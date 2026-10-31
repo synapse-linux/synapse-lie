@@ -1,3 +1,19 @@
+## 2026-10-31 — R650 costly SSM fixed-grid variant implemented and compiled
+
+Moves from HC delivery to the reached current SSM projection:36calls/chunk,
+148.119702ms/11.611007%of selected R649prefill kernel time. Current Q8 buffer
+loads/LDS colour/native numerical body retained;only fixed16x64group4 block
+coordinates change. One reversible edit,no persistent numerical copy;shared
+C17 shape/span/alias owner and complete native argument frame.
+Five CPU/sanitizer CTests pass;actual HIP compilation and final complete audit0.
+All26native functions/metadata exact;candidate211VGPR/48KiBLDS/160-byte ABI,
+zero spills,3551vs3872encoded packets. No dynamic instruction/speedup claim.
+Initial CPU indentation and audit-summary/destination failures are preserved.
+No GPU execution/default change;normalR648selected,MTPpaused. Next:complete
+operator fixture/reader qualification,then fresh bounded GPU numerical/timing
+scope with actual loaded image and full retirement/replay. Overall goal open.
+[Code,actual tests,resources and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-PREPARATION-R650.md).
+
 ## 2026-10-31 — R649 actual normal GPU delivery complete and selected
 
 Eight original-model commands,masked preflights,frozen review and driver0;
