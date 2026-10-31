@@ -5,26 +5,19 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R689 bounded C17 observer/12 CTests/40 reader controls;R690 actual model OFF/ON,72 loans all W/X/Y modulo256=0,48 hashes/exact replay/two scans pass. Model-matched origins are aligned;private model remains OFF.",
+  "latest_completed_block": "R691/R692/R693 selected-SSM source/ISA intake and numerically complete negative LDS-lookahead GPU test",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-output-loan-capture-20261031-r690",
-    "plan_sha256": "c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859",
-    "strong_sha256": "76f6d106844b705a0e981ff4c09e41b95d4f2a6791a63506275b9f4399776e02",
-    "release_sha256": "020fce366af8a196e14fd51d9a76d0732970dc905a18c1d3e9ce243cfb07989c",
-    "released_at": "2026-10-31T21:45:02.429646+00:00",
+    "label": "lie-ssm-b-lookahead-20261031-r693",
+    "plan_sha256": "817860a5dbcf6aa0bb23b304eb29810f5d53ebfbdf9940d8f7ce239765488660",
+    "strong_sha256": "269a3d121e3ca264762b6bd70b73cfa34c9649b26f198ac64622f98d6ecc2c32",
+    "release_sha256": "bd9e34018ad009611de0a239d077c56e7849a40733c554dd39cb4cad3ecab6c2",
+    "released_at": "2026-10-31T22:12:59.117011+00:00",
     "passed": true,
-    "actual_exit_code": 0,
-    "artifact_hashes_verified": 48,
-    "external_retirement_passed": true,
-    "exact_CPU_replay": true,
-    "leases": [],
-    "ports": [],
-    "future_grant": false,
-    "status": "ACTUAL_MODEL_PAYLOADS_MATCH_ALIGNED_COMPONENT"
+    "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Use the observed allocation envelope in future plain-output performance qualifiers while preserving guarded numerical cases and all old evidence. Return to the larger current SSM/Q8 stage: audit named-register lookahead readiness and actual machine-code waits before a distinct same-arithmetic candidate. No unchanged full-tile model retry or fitted context cutoff.",
+  "next": "Keep this concrete LDS-lookahead candidate OFF. Audit the retained current SSM projection versus fused-convolution stage cost and operand reuse before another distinct SSM candidate; do not infer a hardware ceiling, retry unchanged, or alter AR/MTP.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -51,20 +44,13 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-output-loan-capture-20261031-r690",
-    "plan_sha256": "c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859",
-    "strong_sha256": "76f6d106844b705a0e981ff4c09e41b95d4f2a6791a63506275b9f4399776e02",
-    "release_sha256": "020fce366af8a196e14fd51d9a76d0732970dc905a18c1d3e9ce243cfb07989c",
-    "released_at": "2026-10-31T21:45:02.429646+00:00",
+    "label": "lie-ssm-b-lookahead-20261031-r693",
+    "plan_sha256": "817860a5dbcf6aa0bb23b304eb29810f5d53ebfbdf9940d8f7ce239765488660",
+    "strong_sha256": "269a3d121e3ca264762b6bd70b73cfa34c9649b26f198ac64622f98d6ecc2c32",
+    "release_sha256": "bd9e34018ad009611de0a239d077c56e7849a40733c554dd39cb4cad3ecab6c2",
+    "released_at": "2026-10-31T22:12:59.117011+00:00",
     "passed": true,
-    "actual_exit_code": 0,
-    "artifact_hashes_verified": 48,
-    "external_retirement_passed": true,
-    "exact_CPU_replay": true,
-    "leases": [],
-    "ports": [],
-    "future_grant": false,
-    "status": "ACTUAL_MODEL_PAYLOADS_MATCH_ALIGNED_COMPONENT"
+    "future_grant": false
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3218,7 +3204,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Use the observed allocation envelope in future plain-output performance qualifiers while preserving guarded numerical cases and all old evidence. Return to the larger current SSM/Q8 stage: audit named-register lookahead readiness and actual machine-code waits before a distinct same-arithmetic candidate. No unchanged full-tile model retry or fitted context cutoff.",
+  "next_action": "Keep this concrete LDS-lookahead candidate OFF. Audit the retained current SSM projection versus fused-convolution stage cost and operand reuse before another distinct SSM candidate; do not infer a hardware ceiling, retry unchanged, or alter AR/MTP.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6423,20 +6409,13 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-output-loan-capture-20261031-r690",
-    "plan_sha256": "c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859",
-    "strong_sha256": "76f6d106844b705a0e981ff4c09e41b95d4f2a6791a63506275b9f4399776e02",
-    "release_sha256": "020fce366af8a196e14fd51d9a76d0732970dc905a18c1d3e9ce243cfb07989c",
-    "released_at": "2026-10-31T21:45:02.429646+00:00",
+    "label": "lie-ssm-b-lookahead-20261031-r693",
+    "plan_sha256": "817860a5dbcf6aa0bb23b304eb29810f5d53ebfbdf9940d8f7ce239765488660",
+    "strong_sha256": "269a3d121e3ca264762b6bd70b73cfa34c9649b26f198ac64622f98d6ecc2c32",
+    "release_sha256": "bd9e34018ad009611de0a239d077c56e7849a40733c554dd39cb4cad3ecab6c2",
+    "released_at": "2026-10-31T22:12:59.117011+00:00",
     "passed": true,
-    "actual_exit_code": 0,
-    "artifact_hashes_verified": 48,
-    "external_retirement_passed": true,
-    "exact_CPU_replay": true,
-    "leases": [],
-    "ports": [],
-    "future_grant": false,
-    "status": "ACTUAL_MODEL_PAYLOADS_MATCH_ALIGNED_COMPONENT"
+    "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -17532,20 +17511,13 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-output-loan-capture-20261031-r690",
-    "plan_sha256": "c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859",
-    "strong_sha256": "76f6d106844b705a0e981ff4c09e41b95d4f2a6791a63506275b9f4399776e02",
-    "release_sha256": "020fce366af8a196e14fd51d9a76d0732970dc905a18c1d3e9ce243cfb07989c",
-    "released_at": "2026-10-31T21:45:02.429646+00:00",
+    "label": "lie-ssm-b-lookahead-20261031-r693",
+    "plan_sha256": "817860a5dbcf6aa0bb23b304eb29810f5d53ebfbdf9940d8f7ce239765488660",
+    "strong_sha256": "269a3d121e3ca264762b6bd70b73cfa34c9649b26f198ac64622f98d6ecc2c32",
+    "release_sha256": "bd9e34018ad009611de0a239d077c56e7849a40733c554dd39cb4cad3ecab6c2",
+    "released_at": "2026-10-31T22:12:59.117011+00:00",
     "passed": true,
-    "actual_exit_code": 0,
-    "artifact_hashes_verified": 48,
-    "external_retirement_passed": true,
-    "exact_CPU_replay": true,
-    "leases": [],
-    "ports": [],
-    "future_grant": false,
-    "status": "ACTUAL_MODEL_PAYLOADS_MATCH_ALIGNED_COMPONENT"
+    "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -22565,7 +22537,7 @@
       "AR_tps": 27.77869647617799
     }
   ],
-  "latest_result_commit_reference": "Git history for OUTPUT-MODEL-LOANS-R690.md; CURRENT cannot bind its own commit hash.",
+  "latest_result_commit_reference": "Git history: R691/R692/R693 SSM LDS-lookahead qualification",
   "r650": {
     "status": "PRIVATE_SOURCE_CPU_STATIC_QUALIFIED_GPU_PENDING",
     "GPU_used": false,
@@ -23204,16 +23176,18 @@
     "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred."
   },
   "latest_local_preparation": {
-    "label": "R689",
-    "path": "evidence/q2-ar-prefill-recovery-20261019/r689-output-loan-preparation/matched-build-receipt.json",
+    "label": "R692",
     "passed": true,
-    "CPU_CTests": 12,
-    "GPU_used": false
+    "GPU_used": false,
+    "source_CTests": 3,
+    "qualifier_CTests": 17,
+    "static_pipeline_realized": true
   },
   "latest_operator_qualification": {
-    "label": "R688",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-ALLOCATION-ORIGIN-R688.md",
+    "label": "R693",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-LOOKAHEAD-COMPONENT-R693.md",
     "passed": true,
+    "latency_delta_percent": 4.342858634633987,
     "model_PP_TG_measured": false
   },
   "latest_model_qualification": {

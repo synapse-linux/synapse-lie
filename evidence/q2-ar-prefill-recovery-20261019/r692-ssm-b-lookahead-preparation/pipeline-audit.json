@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "static_pipeline_mechanism_changed": true,
+  "roles": {
+    "parent": {
+      "WMMA_packets": 64,
+      "distinct_B_fragments": 32,
+      "intervening_WMMA_distribution": {
+        "0": 32
+      },
+      "fragments_with_matrix_work_after_issue_before_use": 0,
+      "used_VGPR": 211,
+      "LDS_bytes": 49152,
+      "scratch_bytes": 0
+    },
+    "candidate": {
+      "WMMA_packets": 64,
+      "distinct_B_fragments": 32,
+      "intervening_WMMA_distribution": {
+        "0": 2,
+        "2": 2,
+        "4": 14,
+        "6": 14
+      },
+      "fragments_with_matrix_work_after_issue_before_use": 30,
+      "used_VGPR": 251,
+      "LDS_bytes": 49152,
+      "scratch_bytes": 0
+    }
+  },
+  "static_ELF_extents_and_all_instruction_bytes_verified": true,
+  "physical_LDS_latency_or_stall_cycles_measured": false,
+  "occupancy_measured": false,
+  "numerical_GPU_qualified": false,
+  "operator_performance_measured": false,
+  "note": "Linear static B-fragment issue/first-WMMA-use distance in the fully unrolled matrix body; not a CFG execution-frequency or hardware stall estimate."
+}

@@ -106,7 +106,13 @@ static constexpr bool kScaleRegister=false;
 #if defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
 #include "ssm-probe-graph.h"
 #include "ssm-full-tokens-symbols.h"
-#if defined(LIE_SSM_K32_LOOP_COMPARISON)
+#if defined(LIE_SSM_B_LOOKAHEAD_COMPARISON)
+#include "ssm-b-lookahead-probe.h"
+#include "ssm-grid4-fixed-probe.h"
+#define LIE_SSM_FIXED_ROWS_ENTRY lie_qualify_ssm_b_lookahead
+#define LIE_SSM_FIXED_ROWS_FIELD "b_lookahead"
+#define LIE_SSM_FIXED_ROWS_OPERATOR "ssm-b-lookahead"
+#elif defined(LIE_SSM_K32_LOOP_COMPARISON)
 #include "ssm-k32-loop-probe.h"
 #include "ssm-grid4-fixed-probe.h"
 #define LIE_SSM_FIXED_ROWS_ENTRY lie_qualify_ssm_k32_loop
@@ -367,7 +373,7 @@ static constexpr const char *kVariantField="wave_variant";
 static constexpr const char *kOperator="ssm-wave16";
 #endif
 
-#if defined(LIE_SSM_K32_LOOP_COMPARISON)
+#if defined(LIE_SSM_K32_LOOP_COMPARISON) || defined(LIE_SSM_B_LOOKAHEAD_COMPARISON)
 // The measured parent uses the currently selected fixed2048 traversal.
 // Separate non2048 controls retain the native dynamic-row implementation;
 // neither fixed2048 kernel may be used to qualify the native tail envelope.

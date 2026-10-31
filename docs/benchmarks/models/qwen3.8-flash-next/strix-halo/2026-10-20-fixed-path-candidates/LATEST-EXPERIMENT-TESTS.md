@@ -5,6 +5,7 @@
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
+| [R693](SSM-B-LOOKAHEAD-COMPONENT-R693.md) | Complete GPU SSM projection + convolution boundary | 4.565132 -> 4.763390 ms/call (latency +4.342859%) | Numerical pass,0/6 faster pairs;private OFF |
 | [R683](OUTPUT-FIXED-R683.md) | GPU output operator, original guarded fixture | 3.134656 -> 3.035415 ms/call (latency -3.165927%) | Isolated gain; model follow-up is R685 |
 | [R685](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md) | Original-Q2 C1 AR corpus-walk, PP2048/TG128, 2K/4K/6K/8K | Aggregate PP 1617.580 -> 1614.767 tok/s (-0.173863%) | Every context/order PP pair slower; candidate OFF |
 | [R688](OUTPUT-ALLOCATION-ORIGIN-R688.md) | Same GPU operator with aligned payload origins | 2.104822 -> 2.118185 ms/call (latency +0.634872%) | Guarded-fixture gain does not transfer to aligned buffers |
@@ -19,12 +20,16 @@ remains selected; these experiments introduced no new default optimization.
 
 [Latest complete original-model PP/TG test](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
 [latest actual model metadata diagnostic](OUTPUT-MODEL-LOANS-R690.md);
-[latest GPU operator timings](OUTPUT-ALLOCATION-ORIGIN-R688.md).
+[latest GPU operator timings](SSM-B-LOOKAHEAD-COMPONENT-R693.md);
+[previous allocation-origin diagnostic](OUTPUT-ALLOCATION-ORIGIN-R688.md).
 
 [Previous Q2 experiment table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R693 current SSM LDS-lookahead |3 source/sanitizer +17 qualifier CTests;60 method/20 fresh-state controls;independent saved CPU replay|Actual complete GPU operator/review/driver0;22 full pairs/44 FP64/3 changed-input graphs/48 timed arrays/32 hashes/two scans pass|4.565132→4.763390ms(+4.342859%),0/6 faster,both orders slower;privateOFF. [Every sample](SSM-B-LOOKAHEAD-COMPONENT-R693.md)|
+| R692 private SSM fragment consumer |One reversible canonical consumer edit,5 composition checks,actual entry/sanitizers;all28 native functions/metadata exact|Actual qualification completed by R693|211→251VGPR,48KiB LDS,zero spills;30/32 B fragments issue before other WMMA,not a speed claim|
+| R691 actual selected SSM readiness |Exact R654 preprocessing/function/closed-trace binding;full-token value-consuming asm is inactive|Reuses closed R677 trace;no new GPU request at intake|SSM145.7562255ms/chunk;unexecuted branch excluded from optimization hypothesis|
 | R690 actual model loan capture |90 method/19 whole-review/20 fresh-state controls; two successful-child CPU flows; exact saved replay|Two original-model C1 PP2048/TG1 requests/preflight/review/driver0;72 actual loans,48 hashes/images/first outputs/two scans pass|All W/X/Y mod256=0 in both arms: actual model matches R688 aligned envelope; no new PP/TG. [All records](OUTPUT-MODEL-LOANS-R690.md)|
 | R689 C17 output-loan observer |12 CPU/sanitizer CTests,40 independent reader controls; actual caller wraps once; original37/matched38 GPU images exact|Actual model observation completed by R690; preparation itself CPU/link only|No numerical rebuild, model value read or default change|
 | R688 allocation-origin GPU |3 inherited preparation CTests/sanitizers;49 method/17 fresh-state/54 reader controls;actual preflight regression test|Four synthetic comparisons/review/driver0;336 pairs/5376 FP64/12 graphs/240 arguments, 93 hashes/replay/two scans pass|Guarded origins −2.507202% latency;aligned +0.634872%,both replicates/orders agree. No new model PP/TG or default selection. [Every comparison and sample](OUTPUT-ALLOCATION-ORIGIN-R688.md)|

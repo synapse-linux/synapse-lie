@@ -105,9 +105,23 @@
 - [ ] Complete the remaining current Q8/F16 source-byte and producer/consumer
       accounting and implement a distinct material reduction. Do not repeat
       R668/R680 unchanged or promote solely from lower logical read counts.
-      Next audit the larger selected SSM named-register lookahead and actual
-      encoded waits before changing its schedule; hardware cause is unproven.
+      R691 below closes selected-source/ISA intake;do not remove inactive code
+      as if it executed. Hardware cause remains unproven.
       The SSM/HC families and2300PP/37ordinaryAR goals remain open;MTPpaused.
+
+- [x] R691 actual selected SSM source/ELF/trace intake:36calls and145.7562255ms
+      per chunk;full-token value-consuming asm inactive;no new GPU/model run.
+- [x] R692 one private LDS B-fragment lookahead;one reversible canonical
+      consumer edit,all28 native functions/metadata exact,3source/sanitizer
+      CTests and5composition checks. Actual static pipeline realized30/32
+      fragments;VGPR211→251,48KiB LDS,64WMMA,zero spills.
+- [x] R693 actual complete GPU operator:22fullpairs/44FP64/3graphs/48timed
+      arrays/32hashes/exactCPUreplay/two scans pass;17qualifierCTests and
+      60method/20fresh-state controls. Latency+4.342859%,all6pairs/both orders
+      slower. PrivateOFF,normalR654 unchanged;no original-model PP/TG test.
+- [ ] Audit retained SSM main-projection versus fused-convolution stage cost
+      and operand reuse before another distinct candidate. No unchanged
+      lookahead retry,hardware-ceiling assumption or AR/MTP change.
 
 
 ## October 31 — existing P03: current-parent Q2 traversal intake and implementation

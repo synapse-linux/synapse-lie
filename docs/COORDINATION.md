@@ -1,3 +1,32 @@
+## 2026-10-31 — R693 SSM LDS-lookahead FINE
+
+Plan `817860a5dbcf6aa0bb23b304eb29810f5d53ebfbdf9940d8f7ce239765488660`;fixture/preflight/review/driver0,32 hashes,
+exact full-array CPU replay and two external scans pass. Strong
+`269a3d121e3ca264762b6bd70b73cfa34c9649b26f198ac64622f98d6ecc2c32`;release
+`bd9e34018ad009611de0a239d077c56e7849a40733c554dd39cb4cad3ecab6c2` at `2026-10-31T22:12:59.117011+00:00`.
+Owned PID/start/groups absent,KFDempty,unchanged boot/modelstat and exact
+registry links. External scans precedeCPUreplay;no later scan or waived-lock/
+port action claimed. Owner-waived leases=[]/ports=[];no owned job,FD,lease,
+waiter,reservation or future grant. Complete synthetic operator+4.342859%
+latency;privateOFF,normalR654 unchanged. New scope needs fresh plan/live gates;
+no remote cleanup,model inference or new model PP/TG.
+
+## 2026-10-31 — R693 SSM LDS-fragment lookahead operator scope frozen
+
+Run `lie-ssm-b-lookahead-20261031-r693`, plan `817860a5dbcf6aa0bb23b304eb29810f5d53ebfbdf9940d8f7ce239765488660`. One synthetic complete original-Q8/F16 SSM
+projection plus fused convolution/boundary comparison, same grid4 parent,
+160-byte ABI, K16 order, global stages, tails and two CTA barriers. The private
+candidate changes only LDS B-fragment lookahead. Exact R692 numerical object,
+all28 native bodies and full metadata retained; three CPU/sanitizer CTests,
+17 qualifier CTests,60 method/20 fresh-state controls pass. No model request,
+new precision or model throughput claim. Existing guarded fixture allocation
+and three weight-bank timing protocol retained; no actual-model pointer-origin
+claim for SSM. CPU100C,900s command,2400s window,stop first failure. Fresh R690
+predecessor/registry/KFD/boot/modelstat/resources verified; runtime repeats
+all gates. Owner-waived leases=[]/ports=[]; no remote build/install/tuning,
+heavy model hash/conversion/cleanup or future grant. Collection/hash/review,
+strong owned retirement,release and external checks remain required.
+
 ## 2026-10-31 — R690 actual output-loan FINE
 
 Plan `c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859`. Both original-model commands,masked preflight,

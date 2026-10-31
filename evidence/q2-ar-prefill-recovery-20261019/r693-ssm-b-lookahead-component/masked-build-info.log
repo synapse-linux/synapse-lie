@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"ssm-b-lookahead","rows":2048,"full_kernel_ABI":true,"native_tail_cases_separate":true,"performance_assessed":false}

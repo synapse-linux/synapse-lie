@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-ssm-b-lookahead-20261031-r693", "plan_sha256": "817860a5dbcf6aa0bb23b304eb29810f5d53ebfbdf9940d8f7ce239765488660"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-b-lookahead-20261031-r693", "error": null}

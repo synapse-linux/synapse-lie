@@ -1,3 +1,23 @@
+## 2026-10-31 — R691/R692/R693 selected SSM lookahead measured
+
+The previous goal turn made progress: R690 established72 actual model pointer
+origins and published/committed the verified evidence in563bfa059. This turn
+binds the actual selected SSM source and retained trace:36calls/chunk,
+145.7562255ms. Its full-token named-register asm branch is inactive. R692
+implements a distinct private LDS B-fragment lookahead;the actual machine-code
+issue/use mechanism changes for30/32 fragments. All28 native functions and
+metadata remain exact,64WMMA/48KiB LDS/zero spills preserved,VGPR211→251.
+
+R693 actual GPU complete projection+convolution comparison passes full arrays,
+FP64 witnesses,graphs/images,review/driver0,32 hashes,exact savedCPU replay and
+two external scans. Latency4.565132→4.763390ms(+4.342859%),all6pairs and both
+orders slower. CandidateOFF,normalR654/canonical model rates unchanged;no new
+model PP/TG,precision narrowing,hardware-cause or quality claim. Source3CTests,
+qualifier17CTests,five composer checks,60method/20fresh-state controls pass.
+Initial CPU-only audit anchor/event-count errors are preserved and corrected;
+no GPU retry. Keep this concrete LDS-lookahead candidate OFF. Audit the retained current SSM projection versus fused-convolution stage cost and operand reuse before another distinct SSM candidate; do not infer a hardware ceiling, retry unchanged, or alter AR/MTP.
+[Complete result and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-LOOKAHEAD-COMPONENT-R693.md).
+
 ## 2026-10-31 — R689/R690 actual model origin envelope verified
 
 R689's bounded C17 link observer preserves one original enqueue/borrowed stream,

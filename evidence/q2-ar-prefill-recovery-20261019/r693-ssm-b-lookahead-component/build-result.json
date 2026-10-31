@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "object": {
+    "path": "build/ssm-b-lookahead-r692/CMakeFiles/ssm_b_lookahead.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-b-lookahead-probe.hip.o",
+    "sha256": "a4eaf86934922f1bbd6e3fb2bd061233853c0a3418aeb5d1c9f174bd520f3095"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r692-ssm-b-lookahead-preparation/images/co00.hsaco",
+    "sha256": "8ee69b1ab325c9a7532d2b7c1223d5e94e135fa8f9d5eddcc29257fbab662693",
+    "bytes": 2444288
+  },
+  "binary": {
+    "path": "build/ssm-b-lookahead-qualifier-r693/lie-ssm-b-lookahead-qualify",
+    "sha256": "7173182cfe6220eb7563b3e7541304d22a28fc08f2697f99931044f5da7e22fd",
+    "bytes": 2667128,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-b-lookahead",
+      "rows": 2048,
+      "full_kernel_ABI": true,
+      "native_tail_cases_separate": true,
+      "performance_assessed": false
+    }
+  },
+  "symbols": {
+    "NATIVE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "CANDIDATE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmBLookaheadKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "BOUNDARY": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "CPU_CTests": 17,
+  "source_sha256": {
+    "tools/qualification/ssm-wave16-gpu.cpp": "a6950396afd7635b42cab01b025f508567a63827016ca084ff2550c1def43859",
+    "tools/qualification/ssm-grid4-fixed-probe.h": "6faaaa579efc461aa5cac42a0dd4511a45533180a29ab73a29906858461d0597",
+    "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tools/qualification/review-ssm-grid4-fixed.py": "9b81cbb721dbdb95f6d1966f6b1745131c5445fdcf33e41332fa9ec951a351d5",
+    "tools/qualification/review-ssm-b-lookahead.py": "0461e33ca1071792c21aa48f622e912e67079b4ced3993501e7602dea9a301bc",
+    "tools/qualification/ssm-b-lookahead-probe.h": "ec6e14a257a7a43c3bf2fdf5d9f1c46085d819e579eaf9400845e07d680d2454",
+    "tools/qualification/ssm-b-lookahead-compose.py": "66ea9500e053629381e4a535287269f8847054c8f4e7acb370fca04502e4b5c5",
+    "tools/qualification/ssm-k32-loop-compose.py": "5588e192d0e0e0173b81c416e2a046c005cee657dbb756f5beb8c6505abbcad5",
+    "tools/qualification/test-ssm-b-lookahead-review.py": "8c9c0d0b1fdf19f6dc028dace5dd06814b6fa0e6ed54446c18eda9d8dd6e6ce8",
+    "tools/qualification/test-ssm-grid4-fixed-review.py": "a24820721260d89ae492c61e5a600c01f5714a05d063caf3f88e752223ece417",
+    "tools/qualification/review-ssm-register-b.py": "169c7dfde07d47bf4e7f371d54bec7df5c05710aef5e91363955e2237062b5ad",
+    "tools/qualification/review-ssm-wave16.py": "e303afe5226c893ead6d334435031f1d089d9db5d4c2511bcb2feab0314793a4",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/ssm_full_tokens_component/CMakeLists.txt": "1d1e267d5be7327c864129f449f0802e32b5abf7fc9cd58a629825d428f63b61",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878",
+    "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+    "src/models/qwen_stage.c": "2eb7759a010bd603873d044ec314d20d75ebb049ba20b2072939e6e8f9dbcfd1",
+    "src/models/qwen_ssm_operand.c": "dc9348c08e8861eff0e1b158716f9f4b64be805dee60bd8d60b8d34ebeff5182",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72"
+  },
+  "actual_GPU_numerics_qualified": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

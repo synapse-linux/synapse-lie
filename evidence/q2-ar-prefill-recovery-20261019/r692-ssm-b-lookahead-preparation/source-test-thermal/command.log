@@ -1,0 +1,14 @@
+..F..
+======================================================================
+FAIL: test_original_K16_ownership_and_bounded_lookahead (__main__.Composition.test_original_K16_ownership_and_bounded_lookahead)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-b-lookahead-compose.py", line 56, in test_original_K16_ownership_and_bounded_lookahead
+    self.assertEqual(checked,46080)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 39936 != 46080
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+FAILED (failures=1)

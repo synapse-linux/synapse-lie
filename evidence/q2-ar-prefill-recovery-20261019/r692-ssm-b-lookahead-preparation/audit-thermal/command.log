@@ -1,0 +1,1 @@
+{"passed": true, "native_functions_unchanged": 28, "no_spills": true, "static_64_WMMA_preserved": true, "resources": {"parent": {"VGPR": 211, "SGPR": 23, "LDS": 49152, "scratch": 0, "packets": 3551, "WMMA": 64, "bytes": 19936}, "candidate": {"VGPR": 251, "SGPR": 23, "LDS": 49152, "scratch": 0, "packets": 3563, "WMMA": 64, "bytes": 19980}}}

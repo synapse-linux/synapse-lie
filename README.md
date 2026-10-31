@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R693 current SSM LDS-lookahead test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-LOOKAHEAD-COMPONENT-R693.md):
+complete GPU operator4.565132→4.763390ms(+4.342859%),all six measured pairs
+slower. Full numerics,32 hashes,saved CPU replay and retirement pass;private
+variant OFF,normal R654 unchanged. No new model PP/TG or quality claim.
+
 [R690 actual model pointer capture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-MODEL-LOANS-R690.md):
 all72 W/X/Y/stream records from the original model have payload residues
 `[0,0,0]` modulo256 in both OFF/ON arms. This matches R688's aligned envelope,
