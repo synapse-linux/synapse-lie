@@ -15,6 +15,15 @@ R653 is prior same-body 256K evidence, not a fresh normal-build 256K curve.
 MTP optimization remains paused. Earlier checkpoint-time selections below
 are historical; current selected build: `build/ssm-grid4-normal-r654`.
 
+[R656 current stage attribution](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-KERNEL-COSTS-R656.md)
+reuses the closed R655 traces: all reached time is classified. Routed work
+29.58%, HC 23.84%, dense projections 23.39%. The largest single kernel is the
+original Q2 down projection (149.885 ms/chunk2048). Its distinct
+[R657 private grid traversal](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-PREPARATION-R657.md)
+is implemented and compiled; five CPU/sanitizer tests and native-function
+preservation pass. GPU numerical/timing qualification remains pending;
+there is no new performance or normal-selection claim for R657.
+
 [R654 automatic shared SSM integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-NORMAL-PREPARATION-R654.md)
 passes65CPU/sanitizer tests, actual CMake bindings, HIP/C17 compilation and
 bench/server/captured links. All existing GPU functions and the qualified new

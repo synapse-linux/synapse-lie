@@ -1,0 +1,16 @@
+{
+  "canonical_sha256": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4",
+  "coordinate_reads_replaced": 2,
+  "reverse_exact": true,
+  "numerical_values_or_order_changed": false,
+  "guards_removed": false,
+  "persistent_numerical_copy": false,
+  "grid_feature_blocks": 20,
+  "descriptor_group_max": 4,
+  "partial_groups": true,
+  "explicit_uint32_descriptor_argument": true,
+  "no_gridDim_or_hidden_count": true,
+  "fixture_sha256": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+  "generated_fixture_sha256": "2db66f7b7717e83b9eb52d2584836544d3aa71f815e4c6de259d30c718ea2a4b",
+  "generated_sha256": "c2b893901dcc579aa34d63c0a1bed24f4cc973f71b345a57ab56b792bc598eff"
+}

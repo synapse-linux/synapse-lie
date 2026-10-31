@@ -5,6 +5,8 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R657 private Q2 group4 traversal | Five CTests/sanitizers, actual HIP/client build, 42 native functions/full metadata exact; three expected capability refusals | Pending: full arrays/graphs/loaded images/operator timings; static linking is not runtime proof | None; normal R654 unchanged |
+| R656 current selected-kernel intake | Actual closed R655 raw CSVs, all 110 kernel / 26 family rows, phase totals and current static Q2 function verified | No new GPU request; reuses R655 diagnostic data | Not a new rate test; original Q2 down costs 149.885 ms/chunk2048 |
 | R655 automatic normal SSM model delivery | Independent integer-duration/selection replay passes; inherits R654 CPU/build gates | Eight commands/preflights/review/driver 0; actual automatic selection, images, 148 hashes, replay and retirement pass | PP 1613.905706 -> 1615.980464 tok/s (+0.128555%) through 8K; both orders positive; 2K -0.095278%, AR -0.020972% with opposing order signs; R654 selected |
 | R654 automatic shared SSM delivery | 65 CTests / sanitizers, 4 composition tests, 12 SSM+HC and 10 retained HC CMake cases; actual HIP/C17 compiles and 3 links pass | Completed subsequently by R655; no GPU run at the R654 preparation checkpoint | Normal delivery now qualified by R655; R654 itself is source/build evidence |
 | R650 SSM fixed-grid implementation | 5 focused CTests / sanitizers; HIP build and complete-function ISA checks pass | Completed later by R651 | Completed later by R652 |
@@ -15,6 +17,11 @@
 Operator milliseconds and model tok/s are different measurements. R650's
 compilation alone is not a GPU execution test. The reports below link the
 completed GPU follow-ups, numerical checks, original samples and closure receipts.
+
+[R657 implementation and actual CPU/build tests](Q2-GRID4-PREPARATION-R657.md)
+now follow [R656 current stage attribution](SELECTED-KERNEL-COSTS-R656.md).
+The private traversal has no GPU numerical/performance result yet; the latest
+completed original-model throughput comparison remains R655 below.
 
 [R655 normal original-model delivery](SSM-GRID4-NORMAL8K-R655.md) is complete.
 PP2048/chunk2048/TG128, C1 AR/noMTP, physical 2K/4K/6K/8K, same frozen

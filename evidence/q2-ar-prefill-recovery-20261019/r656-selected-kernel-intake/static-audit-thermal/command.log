@@ -1,0 +1,1 @@
+{"passed": true, "user_arguments": 12, "used_VGPR": 96, "reserved_VGPR": 96, "LDS": 18560, "scratch": 0, "instruction_packets": 2641, "full_function_byte_coverage": true, "runtime_Q2_module_capture": false}

@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r657-q2-grid4-preparation/wrong-target.stderr.log",
+  "sha256": "00c5a41f8dced5aaa1f942acba0c4eb8c5d637e80c854370ac437e3453e96ed5",
+  "utf8": "CMake Error at CMakeLists.txt:4 (message):\n  Q2 grid4 qualification requires gfx1151\n\n\n",
+  "unchanged_frozen_source": true
+}

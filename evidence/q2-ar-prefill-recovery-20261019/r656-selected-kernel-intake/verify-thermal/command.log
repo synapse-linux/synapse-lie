@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "raw_CSVs_bound_to_strong_inventory": true, "all110_kernel_rows_and26_family_rows_conserve_time": true, "all_counts_and_signed_interval_totals_verified": true, "current_selected_binary_and_sources_verified": true, "full_static_function_audit_verified": true, "no_new_performance_result": true}

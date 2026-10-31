@@ -1,0 +1,110 @@
+{
+  "schema": "lie.qwen.q2-grid4-private-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "normal_selected_build": "build/ssm-grid4-normal-r654",
+  "source_reference": "kernels/hip/qwen_flash/routed.hpp:RoutedQ2HalfStorageKernel; Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e, MIT",
+  "candidate": "tools/qualification/q2-grid4-probe.hip:lie_qualify_q2_grid4 / RoutedQ2Grid4Kernel",
+  "runtime_caller": "generated standalone q2-grid4-gpu.cpp fixture only; no model-engine caller or normal registration",
+  "axis": "same original Q2 feature/descriptor grid, interleaved groups of at most4 descriptors",
+  "arithmetic_or_weight_precision_changed": false,
+  "extra_mirror_or_pack": false,
+  "maintained_numerical_body_copy": false,
+  "reversible_canonical_edit": true,
+  "original12_argument_prefix_exact": true,
+  "explicit_uint32_descriptor_argument": true,
+  "private_kernarg_bytes": 100,
+  "hidden_grid_arguments": false,
+  "CPU_CTests": 5,
+  "ASan_UBSan_LSan_pass": true,
+  "map_coordinates_per_mode": 10825160,
+  "complete_small_grids": 1031,
+  "UINT32_boundary_checks": true,
+  "refusal_leaves_output_unchanged": true,
+  "enqueue_errors_sticky_no_retry": true,
+  "expected_capability_refusals": 3,
+  "original42_GPU_functions_and_full_metadata_exact": true,
+  "numerical_static_opcode_counts_and_barrier_sites_exact": true,
+  "candidate_resources": {
+    "VGPR": 96,
+    "reserved_VGPR": 96,
+    "SGPR": 38,
+    "static_LDS_bytes": 18560,
+    "scratch_bytes": 0,
+    "kernarg_bytes": 100
+  },
+  "candidate_instruction_packets": 2675,
+  "native_instruction_packets": 2641,
+  "both_complete_images_statically_linked": true,
+  "actual_loaded_images_verified": false,
+  "actual_GPU_numerics_and_graphs_passed": false,
+  "actual_GPU_operator_timing_complete": false,
+  "binary": {
+    "path": "build/q2-grid4-r657/lie-q2-grid4-qualify",
+    "sha256": "786a5a0be374e7b75c818720df3721e65c31a4428f97c0f1c3a3503971ec9ae2",
+    "bytes": 2497648
+  },
+  "source_sha256": {
+    "tools/qualification/q2-grid4-map.h": "a7a869589806a6bd83b0eb1dbd7739f2437d9cfb4774b4c2d609879f8ef8c7e0",
+    "tools/qualification/q2-grid4-probe.h": "9f4d2d15db75a39a231a6e1233dc2ec8d07dc81b1e3334247d4c948d74afdbfb",
+    "tools/qualification/q2-grid4-entry.inc": "4b107cdd71fc023f2a83f6c35e321e7e4ec58397c9c40b521712943b84b2ebf6",
+    "tools/qualification/q2-grid4-probe.hip": "bb6259324d89d30a5cbc6f9fc2761523700e03eb9d530069473eb79acb86366d",
+    "tools/qualification/q2-grid4-compose.py": "8a09475698f8815e0423a3419604762334d05629b616e0139be4f8d568f3d22b",
+    "tools/qualification/q2_grid4/CMakeLists.txt": "38476ac47f75a66554a473de878a52bed6a1ba639fdaed6d0b862a88f11fc81b",
+    "kernels/hip/qwen_flash/routed.hpp": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4",
+    "kernels/hip/qwen_flash/routed.hip": "85b2a2ffe2248fc8b8942804fd81fe3cb19fc4726cd1f4d16ff815bbd85aebf4",
+    "src/models/qwen_routed.c": "4be7e6963316a06f4cf5afc3c9e08d2f9ce5ccd1d8a0bca4210fc8752a49ab23"
+  },
+  "static_audit_sha256": "c095c44a388316f65256d51889c269a8ff6d0ba286421c6fa96181c2947b02fe",
+  "test_and_fixture_source_sha256": {
+    "tools/qualification/test-q2-grid4-map.c": "52e8c41ab0d129b6d12171c296a49ba1738fe8a83c957b727a7ec8925eaa8482",
+    "tools/qualification/test-q2-grid4-entry.cpp": "97ebdd6cb4c7a4e87fa06821956e7e26d7cf646a4155106779543f124e6aaa99",
+    "tools/qualification/test-q2-grid4-compose.py": "f758f21f3ebd25b66c9dd060e98ec0e7ffc6fd5314ef2bebb8be0d4080cab680",
+    "tools/qualification/q2-wave-gpu.cpp": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+    "tools/qualification/q2-code-address-compose.py": "ea0b993a651cbe1957d417a858a3bca90318d7d9da332fd9d3faa0d97d75925a",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-full-array-proof.hpp": "1e78851468b5e7e09d30f9222ac296d0ce01c361318e75550d97807703b04cf4",
+    "include/lie/hip_qwen_routed.h": "3e550dc8d3a0e6f5922997e546621884c67ba22c0ad12cb3e6e0dc59ab8b2a9b",
+    "include/lie/qwen_routed.h": "cef564896ed55a16f699840c5dabb16b3bf1f11d68625fa5f78090568f9abdfa"
+  },
+  "host_test_binaries": {
+    "q2-grid4-map-normal": "fe911f0ea549cd5256b1d553785a288a6b53c3797601d73581b2739902bf34a0",
+    "q2-grid4-entry-normal": "0cff68d2150dc1ede3e120cd0479c0707869fae3ce28df894a06fb007bb45583",
+    "q2-grid4-map-sanitized": "7f9fee7ef50cd94f4fca6bf6b6a5bcd9ce954ecb8efe86d7f233fee924c38fd5",
+    "q2-grid4-entry-sanitized": "68c9feee23374671f5acbe3dc105a8a8db57ba99b17bcbf190a249b2d3ceee4c"
+  },
+  "capability_checks_sha256": "5eb51ecfb9de809ac142b47cbd0303135f8c57765f8cf9d6637317b1b9257717",
+  "composition": {
+    "canonical_sha256": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4",
+    "coordinate_reads_replaced": 2,
+    "reverse_exact": true,
+    "numerical_values_or_order_changed": false,
+    "guards_removed": false,
+    "persistent_numerical_copy": false,
+    "grid_feature_blocks": 20,
+    "descriptor_group_max": 4,
+    "partial_groups": true,
+    "explicit_uint32_descriptor_argument": true,
+    "no_gridDim_or_hidden_count": true,
+    "fixture_sha256": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+    "generated_fixture_sha256": "2db66f7b7717e83b9eb52d2584836544d3aa71f815e4c6de259d30c718ea2a4b",
+    "generated_sha256": "c2b893901dcc579aa34d63c0a1bed24f4cc973f71b345a57ab56b792bc598eff"
+  },
+  "retained_failures": [
+    {
+      "path": "initial-build-failure.json",
+      "actual_exit_code": 1
+    },
+    {
+      "path": "initial-audit-failure.json",
+      "actual_exit_code": 1
+    }
+  ],
+  "CPU_peak_C": 92.125,
+  "MTP_paused": true,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "goal_complete": false
+}

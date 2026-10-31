@@ -1,0 +1,16 @@
+[1/16] Building HIP object CMakeFiles/q2_grid4.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-grid4-probe.hip.o
+[2/16] Building HIP object CMakeFiles/lie-q2-grid4-qualify.dir/q2-grid4-gpu.cpp.o
+[3/16] Building C object CMakeFiles/lie-q2-grid4-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[4/16] Building C object CMakeFiles/q2-grid4-map-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-map.c.o
+[5/16] Building C object CMakeFiles/q2-grid4-map-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[6/16] Building CXX object CMakeFiles/q2-grid4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-entry.cpp.o
+[7/16] Building C object CMakeFiles/q2-grid4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[8/16] Building C object CMakeFiles/q2-grid4-map-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-map.c.o
+[9/16] Building C object CMakeFiles/q2-grid4-map-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[10/16] Building CXX object CMakeFiles/q2-grid4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-entry.cpp.o
+[11/16] Building C object CMakeFiles/q2-grid4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[12/16] Linking HIP executable lie-q2-grid4-qualify
+[13/16] Linking C executable q2-grid4-map-normal
+[14/16] Linking CXX executable q2-grid4-entry-normal
+[15/16] Linking C executable q2-grid4-map-sanitized
+[16/16] Linking CXX executable q2-grid4-entry-sanitized

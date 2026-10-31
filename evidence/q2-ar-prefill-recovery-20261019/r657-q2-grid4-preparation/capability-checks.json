@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "masked_preflight": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "q2-grid4",
+    "timing_conditioning_calls": 2,
+    "timing_repeats": 8,
+    "performance_assessed": false
+  },
+  "expected_compile_configure_refusals": 3,
+  "commands": [
+    {
+      "name": "masked-build-info",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-grid4-r657/lie-q2-grid4-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "missing-private-capability",
+      "argv": [
+        "/opt/rocm/llvm/bin/clang++",
+        "-DLIE_Q2_GRID4_PRIVATE_QUALIFIER=0",
+        "-D__HIP_ROCclr__=1",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-grid4-r657",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c++20",
+        "--offload-arch=gfx1151",
+        "-O3",
+        "-g",
+        "-ffast-math",
+        "-fno-finite-math-only",
+        "-include",
+        "chrono",
+        "-x",
+        "hip",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-grid4-probe.hip",
+        "-fsyntax-only",
+        "-ferror-limit=1"
+      ],
+      "actual_exit_code": 1
+    },
+    {
+      "name": "mixed-private-axis",
+      "argv": [
+        "/opt/rocm/llvm/bin/clang++",
+        "-DLIE_Q2_GRID4_PRIVATE_QUALIFIER=1",
+        "-D__HIP_ROCclr__=1",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-grid4-r657",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c++20",
+        "--offload-arch=gfx1151",
+        "-O3",
+        "-g",
+        "-ffast-math",
+        "-fno-finite-math-only",
+        "-include",
+        "chrono",
+        "-x",
+        "hip",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-grid4-probe.hip",
+        "-fsyntax-only",
+        "-ferror-limit=1",
+        "-DLIE_QWEN_Q2_PALETTE_STAGE_DIAGNOSTIC=1"
+      ],
+      "actual_exit_code": 1
+    },
+    {
+      "name": "wrong-target",
+      "argv": [
+        "cmake",
+        "-S",
+        "tools/qualification/q2_grid4",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r657-q2-grid4-preparation/wrong-target-configure",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1100"
+      ],
+      "actual_exit_code": 1
+    }
+  ]
+}

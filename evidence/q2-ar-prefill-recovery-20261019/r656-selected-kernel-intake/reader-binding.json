@@ -1,0 +1,37 @@
+{
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r629-selected-kernel-costs/reprice.py",
+  "source_sha256": "59a85fef937244e9e7ba3685710231bd26b56de28b983dd9d739a60313c3440a",
+  "generated_sha256": "18091e7f632ca9e4a4de3dc53aa88692d13651dec870e29a1627db160642de9f",
+  "changes": [
+    {
+      "before": "Q=E/'r628-ssm-lds-layout-normal8k';F=E/'r606-selected-sustained-profile'",
+      "after": "Q=E/'r655-ssm-grid4-normal8k';F=E/'r606-selected-sustained-profile'"
+    },
+    {
+      "before": "def family(name):return rules.family(p['native_ssm_kernel'] if name==p['candidate_ssm_kernel'] else name)",
+      "after": "hc=read(E/'r649-hc-up-panel-normal8k/window-plan.json')\nssm=read(E/'r628-ssm-lds-layout-normal8k/window-plan.json')\nnormalizations={hc['candidate_hc_kernels'][k]:hc['native_hc_kernels'][k] for k in hc['native_hc_kernels']}\nnormalizations[p['candidate_kernel']]=ssm['native_ssm_kernel']\nnormalizations[p['native_kernel']]=ssm['native_ssm_kernel']\ndef family(name):return rules.family(normalizations.get(name,name))"
+    },
+    {
+      "before": "assert len(kernels)==110",
+      "after": "assert len(kernels)==2*len(saved['profiles'][0]['prefill_counts'])"
+    },
+    {
+      "before": "selected_build='build/q2-ssm-lds-layout-normal-r627'",
+      "after": "selected_build='build/ssm-grid4-normal-r654'"
+    },
+    {
+      "before": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json",
+      "after": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json"
+    },
+    {
+      "before": "schema='lie.qwen.selected-kernel-costs.v1'",
+      "after": "schema='lie.qwen.r656-selected-normal-kernel-costs.v1'"
+    },
+    {
+      "before": "family_rule_sha256=sha(helper),",
+      "after": "family_rule_sha256=sha(helper),role_normalizations=normalizations,"
+    }
+  ],
+  "numerical_code_changed": false,
+  "new_GPU_requests": 0
+}

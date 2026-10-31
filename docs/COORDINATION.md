@@ -1,3 +1,12 @@
+## 2026-10-31 — R656/R657 local analysis and preparation only
+
+Closed R655 profiles were read locally, followed by masked local HIP compilation,
+CPU/sanitizer tests, static ISA checks and build-info. These checkpoints introduce
+no .157 stage, GPU request, FD, lease, waiter, reservation or future grant.
+No fresh remote-free claim is inferred from the older R655 release receipt.
+The next GPU operator comparison requires its own frozen scope and live gates.
+R654 remains selected; the private Q2 grid is not admitted by CPU/static checks.
+
 ## 2026-10-31 — R655 normal SSM model FINE
 
 Run `lie-ssm-grid4-normal8k-20261031-r655`, plan SHA256

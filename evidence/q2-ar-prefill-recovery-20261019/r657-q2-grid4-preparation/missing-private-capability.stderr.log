@@ -1,0 +1,4 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-grid4-probe.hip:5:2: error: "The Q2 grid permutation is private qualification, not normal dispatch"
+    5 | #error "The Q2 grid permutation is private qualification, not normal dispatch"
+      |  ^
+1 error generated when compiling for host.

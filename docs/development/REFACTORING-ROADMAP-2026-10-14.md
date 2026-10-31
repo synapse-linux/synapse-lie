@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 31 — existing P03: current-parent Q2 traversal intake and implementation
+
+- [x] R656 re-attribute both closed R655 traces: all 110 kernel rows / 26 family
+      rows, raw CSV hashes, phase counts and signed time conservation verified.
+      Original Q2 down is the largest single kernel (149.885 ms/chunk2048).
+- [x] Bind that exact current function/caller and price its M2560/K640 source
+      extents. Historical group4 opportunities are distinct from current
+      route/cache traffic; no measured bandwidth ceiling is assumed.
+- [x] R657 implement one reversible feature/descriptor traversal, preserving
+      arbitrary descriptor order and final groups of 1/2/3, without new packing
+      or numerical-body duplication. Shared C17 admission/stream/error policy.
+- [x] Actual HIP/client build, five CPU/sanitizer tests, all 42 unchanged native
+      functions/full metadata, zero spills and three expected capability refusals.
+      First header and hidden-argument failures retained; typed count fixes the
+      private frame at 100 bytes. No GPU numerical/timing claim at this gate.
+- [ ] Actual complete-operator GPU arrays/FP64/guards, changed-input graphs,
+      typed 13th-argument capture, full loaded images and all paired timings.
+- [ ] If warranted by that result, original-model PP2048/TG128 ordinary-AR
+      screen, full context qualification and normal/shared admission.
+
+Normal R654 remains selected; MTP optimization paused. This is an existing
+P03 instance, not a new phase or completion of the larger optimization goal.
+[Measured motivation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-KERNEL-COSTS-R656.md).
+[Code, actual tests and remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-PREPARATION-R657.md).
+
 ## October 31 — current P05 HC and P01 SSM delivery complete; broader optimization remains open
 
 - [x] R644 operator numerics/graphs/images/timings and exact CPU replay.

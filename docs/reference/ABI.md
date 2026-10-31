@@ -1,5 +1,15 @@
 # Experimental transitional execution ABI 6
 
+## Private Q2 coordinate qualifier — R657
+
+There is no change to the public execution ABI, routed request/binding contract
+or normal model dispatch. The standalone `lie_qualify_q2_grid4` fixture reuses
+the shared C17 exact-shape plan and validation. Its private numerical kernel
+keeps the original 12-argument prefix and appends one uint32 descriptor count;
+the checked device frame is 100 bytes, without implicit HSA grid arguments.
+The native control remains byte-identical. CPU/static qualification does not
+establish actual GPU numerical correctness, runtime image selection or speed.
+
 ## Shared automatic SSM traversal — R654
 
 The additive C17 `lie_qwen_ssm_grid4_fixed_plan` shares the existing checked

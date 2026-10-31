@@ -1,3 +1,33 @@
+## 2026-10-31 — R656 current cost intake and R657 private Q2 traversal implemented
+
+CPU-only re-attribution of the closed R655 raw profiles verifies all 110 kernel
+rows / 26 family rows, phase counts, complete interval sums and strong-inventory
+hashes. Selected prefill costs per chunk2048: routed 377.221 ms (29.58%), HC
+303.961 ms (23.84%), dense 298.254 ms (23.39%). The largest individual kernel
+is original Q2 down, 149.885 ms (11.75%), 48 calls/chunk. Its current archive,
+complete function ISA and exact M2560/K640 source extents are rebound. Historical
+route counts suggest a group4 reuse opportunity, not current cache/DRAM savings.
+
+R657 implements one distinct axis: bijective feature/descriptor grid traversal,
+with all incomplete groups and arbitrary descriptor payload order preserved.
+The sole canonical Q2 numerical body is generated reversibly; no new packing,
+weight precision, numerical operation or normal model dispatch. Shared C17
+admission and the supplied stream remain; failed enqueue never retries natively.
+
+Actual HIP objects/client link, five CTests including ASan/UBSan/LSan, 10,825,160
+map coordinates per mode and three expected capability refusals pass. All 42
+native functions/full metadata remain exact. Candidate uses 96 VGPR, 18,560 LDS,
+zero scratch; static numerical opcode counts and eight barrier sites match.
+An initial header compile failure and the first hidden-grid-argument audit failure
+are retained. The final typed descriptor count uses 100 bytes rather than the
+implicit-grid attempt's 352 bytes; the original 12-argument prefix remains exact.
+
+No GPU execution or new rate result in these checkpoints. Next is the bounded
+complete-operator numerical/graph/loaded-image/timing gate. Normal R654 stays
+selected, MTP paused; no broader P01/P03/P05/E/F or target completion claim.
+[Current stage table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-KERNEL-COSTS-R656.md).
+[Actual implementation, tests and open gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-PREPARATION-R657.md).
+
 ## 2026-10-31 — R655 normal GPU/model qualification complete; R654 selected
 
 Actual original-Q2 C1 corpus walks compare retained normal R648 with automatic
