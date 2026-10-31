@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "all_bound_sources_and_objects_exact": true,
+  "generated_numerical_body_and_fixture_reproduced": true,
+  "six_actual_CTests_verified": true,
+  "expected_wrong_maps_and_capability_refusals_verified": true,
+  "initial_failure_preserved": true,
+  "prior_selected_build_preserved": true,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "model_PP_TG_measured": false,
+  "goal_complete": false,
+  "future_grant": false
+}

@@ -1,3 +1,13 @@
+## 2026-10-31 — R659 local reuse-aware Q2 preparation only
+
+Local GPU-masked compilation, CPU/sanitizer tests and static ISA/image audits
+only. No .157 stage, GPU request, FD/lease, waiter or reservation was started
+by R659. R658 remains the latest owned release; no current-free-machine claim
+is inferred from that historical receipt. A subsequent actual GPU comparison
+still needs a frozen bounded scope and fresh boot/registry/KFD/model-stat/
+resource gates. Owner-waived locks/ports remain waived; no future grant.
+Normal R654 selected, MTP optimization paused.
+
 ## 2026-10-31 — R658 actual Q2 operator FINE
 
 Run `lie-q2-grid4-20261031-r658`, plan SHA256

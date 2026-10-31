@@ -20,9 +20,13 @@
       33 full pairs/1056 FP64/38 hashes, exact CPU replay/two scans pass.
       Uniform40 latency +2.397271% (0/6 favorable), skew -2.051434% (6/6),
       with both order signs consistent. All 16 pairs/warmups retained.
-- [ ] Investigate routing-aware operand reuse while preserving the native
-      route where no benefit is established. Qualify a new selector explicitly;
-      no synthetic-pattern label or context cutoff fitted to R658 samples.
+- [x] R659 implement reuse-aware traversal using actual low16 expert equality
+      per physical group; preserve native coordinates for groups without reuse.
+      Reversible canonical body, six CPU/sanitizer tests, four wrong-map mutants,
+      reader refusals and full native/ABI/resource/ISA checks pass.
+- [ ] Qualify the new selector on GPU: complete arrays/FP64, changed-descriptor
+      graphs, actual loaded images and complete-operator timings, including
+      predicate overhead. No pattern label or context cutoff fitted to R658.
 - [ ] Original-model PP2048/TG128 ordinary-AR screen, full context qualification
       and normal/shared admission of a supported improvement. The global R657
       instance stays private after its uniform regression; keep skew evidence.
@@ -32,6 +36,7 @@ P03 instance, not a new phase or completion of the larger optimization goal.
 [Measured motivation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-KERNEL-COSTS-R656.md).
 [Code, actual tests and remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-PREPARATION-R657.md).
 [Actual GPU comparison and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md).
+[Reuse-aware implementation and pending GPU gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-PREPARATION-R659.md).
 
 ## October 31 — current P05 HC and P01 SSM delivery complete; broader optimization remains open
 

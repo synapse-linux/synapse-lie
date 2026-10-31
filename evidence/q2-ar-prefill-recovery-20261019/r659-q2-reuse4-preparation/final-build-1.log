@@ -1,0 +1,8 @@
+[1/8] Building HIP object CMakeFiles/q2_reuse4.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-reuse4-probe.hip.o
+[2/8] Building HIP object CMakeFiles/lie-q2-reuse4-qualify.dir/q2-reuse4-gpu.cpp.o
+[3/8] Building CXX object CMakeFiles/lie-q2-reuse4-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[4/8] Building CXX object CMakeFiles/q2-reuse4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-entry.cpp.o
+[5/8] Building CXX object CMakeFiles/q2-reuse4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-grid4-entry.cpp.o
+[6/8] Linking HIP executable lie-q2-reuse4-qualify
+[7/8] Linking CXX executable q2-reuse4-entry-normal
+[8/8] Linking CXX executable q2-reuse4-entry-sanitized

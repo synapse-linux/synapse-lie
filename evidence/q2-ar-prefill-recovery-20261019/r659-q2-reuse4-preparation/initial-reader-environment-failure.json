@@ -1,0 +1,10 @@
+{
+  "actual_ctest_exit_code": 8,
+  "passed_tests": 5,
+  "failed_test": "q2-reuse4-reader",
+  "reason": "CMake chose /home/paperboy/.local/bin/python3.11 without the already-installed NumPy oracle dependency",
+  "correction": "Pin /usr/bin/python3, the interpreter already used by qualified oracle checks; no dependency installation",
+  "GPU_used": false,
+  "numerical_failure": false,
+  "original_log": "final-host-tests-thermal/command.log"
+}

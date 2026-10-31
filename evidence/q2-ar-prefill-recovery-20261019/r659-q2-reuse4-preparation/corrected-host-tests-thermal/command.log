@@ -1,0 +1,17 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-r659
+    Start 1: q2-reuse4-map-normal
+1/6 Test #1: q2-reuse4-map-normal .............   Passed    0.06 sec
+    Start 2: q2-reuse4-entry-normal
+2/6 Test #2: q2-reuse4-entry-normal ...........   Passed    0.00 sec
+    Start 3: q2-reuse4-map-sanitized
+3/6 Test #3: q2-reuse4-map-sanitized ..........   Passed    0.17 sec
+    Start 4: q2-reuse4-entry-sanitized
+4/6 Test #4: q2-reuse4-entry-sanitized ........   Passed    0.01 sec
+    Start 5: q2-reuse4-composition
+5/6 Test #5: q2-reuse4-composition ............   Passed    0.04 sec
+    Start 6: q2-reuse4-reader
+6/6 Test #6: q2-reuse4-reader .................   Passed    0.10 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   0.38 sec

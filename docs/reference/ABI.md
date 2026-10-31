@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 6
 
+## Private reuse-aware Q2 qualifier — R659
+
+The private `lie_qualify_q2_reuse4` entry reuses the existing C17 routed
+plan/binding/error owner and the same 100-byte private frame: original12
+arguments followed by a typed uint32 descriptor count. The public execution
+ABI remains6. Expert equality is evaluated from current device descriptor
+contents per physical group; no new mutable host state or borrowed buffer is
+added. The fixture preserves addresses while changing descriptor order between
+graph replays. CPU/static checks pass; actual GPU contents/replays, loaded
+images and timing remain pending for this new instance.
+
 ## Private Q2 coordinate qualifier — R657
 
 There is no change to the public execution ABI, routed request/binding contract

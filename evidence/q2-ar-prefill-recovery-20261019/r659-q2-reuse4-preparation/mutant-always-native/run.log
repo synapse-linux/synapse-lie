@@ -1,0 +1,1 @@
+test: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r659-q2-reuse4-preparation/mutant-always-native/test.c:26: whole: Assertion `c.feature==serial/live && c.descriptor==group+serial%live' failed.

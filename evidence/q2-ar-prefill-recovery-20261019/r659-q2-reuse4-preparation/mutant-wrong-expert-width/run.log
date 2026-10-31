@@ -1,0 +1,1 @@
+test: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r659-q2-reuse4-preparation/mutant-wrong-expert-width/test.c:20: whole: Assertion `lie_q2_reuse4_group(tiles,group,live)==reuse' failed.

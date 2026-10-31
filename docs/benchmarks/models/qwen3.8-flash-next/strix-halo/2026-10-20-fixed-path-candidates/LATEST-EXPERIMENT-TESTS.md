@@ -5,6 +5,7 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R659 reuse-aware Q2 traversal | Actual local HIP/client build; six CTests/sanitizers; 21,453,200 coordinates/mode; four wrong-map mutants; reader/ABI/full-function checks pass | Pending fresh scope; changed-descriptor graph fixture implemented, not run on GPU | None; operator and model performance remain unmeasured |
 | R658 actual Q2 group4 operator | Exact R657 numerical objects; 41 new + 76 inherited reader controls; 47 keeper + 17 fresh-state controls | Fixture/review/driver 0; 33 full arrays, 1056 FP64, graphs/typed arguments/full images, 38 hashes/replay/retirement pass | No model test; operator latency +2.397271% uniform40 / -2.051434% skew; global instance remains private |
 | R657 private Q2 group4 traversal | Five CTests/sanitizers, actual HIP/client build, 42 native functions/full metadata exact; three expected capability refusals | Completed subsequently by R658; R657 itself was CPU/static only | None; normal R654 unchanged |
 | R656 current selected-kernel intake | Actual closed R655 raw CSVs, all 110 kernel / 26 family rows, phase totals and current static Q2 function verified | No new GPU request; reuses R655 diagnostic data | Not a new rate test; original Q2 down costs 149.885 ms/chunk2048 |
@@ -18,6 +19,11 @@
 Operator milliseconds and model tok/s are different measurements. R650's
 compilation alone is not a GPU execution test. The reports below link the
 completed GPU follow-ups, numerical checks, original samples and closure receipts.
+
+[R659 preparation](Q2-REUSE4-PREPARATION-R659.md) is the new private reuse-aware
+follow-up. It does not replace R658's actual numbers with a prediction. Six
+final CPU tests pass after retaining/correcting a Python selection failure;
+the GPU numerical/operator gate is explicitly open.
 
 [R658 actual GPU comparison](Q2-GRID4-COMPONENT-R658.md) now follows
 [R657 implementation/CPU tests](Q2-GRID4-PREPARATION-R657.md) and

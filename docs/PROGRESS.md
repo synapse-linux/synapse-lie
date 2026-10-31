@@ -1,3 +1,28 @@
+## 2026-10-31 — R659 descriptor-reuse Q2 traversal implemented, GPU gate pending
+
+R658's retained uniform regression and skew benefit now have a distinct
+reuse-aware follow-up. The private candidate reads at most four low16 expert
+IDs per physical group, transposes groups containing reuse and retains native
+coordinates otherwise. Arbitrary descriptor order and final partial groups
+remain bijective. It reuses the canonical Q2 body and shared C17 admission;
+no model/default, precision, packing or weight choice changes.
+
+Actual local HIP/C17/C++20 build/link, six CTests including sanitizers,
+21,453,200 coordinates per map mode, four deliberately wrong-map refusals,
+17 new / 41 inherited typed / 76 inherited oracle reader controls and three
+capability/target refusals pass. All42 native functions/metadata match the
+current parent. Candidate96VGPR/38SGPR/18560LDS/zero spills/100-byte private
+frame;floating/conversion/WMMA opcode counts and8barriers match native.
+The extra static packets2729versus2641 are disclosed overhead,not a speedup.
+
+The first reader CTest exit8 (auto-selected Python lacked installed NumPy)
+is retained. Pinning the existing qualified interpreter fixes it;final6/6pass.
+The implemented graph fixture mutates descriptor order at unchanged addresses
+between replays and restores it before timing;GPU execution is still pending.
+No .157 stage/job/lease/reservation or new PP/TG measurement was started.
+Normal R654 selected,MTPpaused;broader P03/2300PP/37AR remain open.
+[Implementation, actual tests and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-PREPARATION-R659.md).
+
 ## 2026-10-31 — R658 actual Q2 traversal GPU comparison complete; routing-dependent result
 
 One full synthetic fixture, masked preflight, frozen independent review and

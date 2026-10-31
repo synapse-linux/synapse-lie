@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R659 reuse-aware Q2 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-PREPARATION-R659.md)
+keeps native coordinates for descriptor groups without repeated experts.
+Six CPU/sanitizer tests, four wrong-map mutants, actual local HIP compilation
+and complete native/ABI/ISA checks pass. GPU numerical/operator timing remains
+pending; this checkpoint supplies no new model PP/TG or normal promotion.
+
 [R658 actual Q2 grid-traversal GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md)
 passes 33 complete output-array pairs, 1056 FP64 witnesses, graphs, full loaded
 images, 38 hashes and exact independent CPU replay. Complete operator latency

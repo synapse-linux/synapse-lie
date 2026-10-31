@@ -1,0 +1,1 @@
+test: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r659-q2-reuse4-preparation/mutant-always-grouped/test.c:27: whole: Assertion `c.feature==x && c.descriptor==y' failed.
