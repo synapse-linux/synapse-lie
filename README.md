@@ -1,10 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R668 actual Q8 paired-LDS GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-PAIRED-TRANSPORT-COMPONENT-R668.md)
+passes103full output pairs/76FP64/graphs/loaded image/29hashes/exact CPU replay
+and retirement. Operator latency **+0.058492% /+0.119725%** at the two reached
+shapes supplies no supported benefit;the private option remains OFF. All28
+warmup/measured pairs and both execution orders are retained. No new model rate.
+
 [R666/R667 current Q8 paired-transport preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-PAIRED-TRANSPORT-PREPARATION-R667.md)
 passes five CPU/sanitizer tests, the actual HIP build and all96native-function/
 metadata checks. The intended64-bit LDS transfers are present. This checkpoint
-has no GPU numerical/timing result or model rate;normal R654 remains selected.
+itself had no GPU numerical/timing result;R668 above closes that separate gate.
+Normal R654 remains selected.
 
 [R665 actual SSM GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-K32-LOOP-COMPONENT-R665.md)
 passes complete numerical/graph/image checks but regresses operator latency

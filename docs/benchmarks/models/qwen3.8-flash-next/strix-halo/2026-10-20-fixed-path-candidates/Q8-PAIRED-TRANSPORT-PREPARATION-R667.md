@@ -4,8 +4,10 @@
 R666 prices the largest reached Q8 input kernel from the complete closed R662
 traces. R667 implements one distinct private LDS layout and passes its actual
 local HIP build, five focused CPU/sanitizer CTests and full-function ISA audit.
-**GPU numerical execution, loaded-module verification, operator timings and
-model PP/TG remain untested for this candidate. It is not selected.**
+This preparation checkpoint itself had no GPU numerical,loaded-module or
+timing result. [R668 actual GPU follow-up](Q8-PAIRED-TRANSPORT-COMPONENT-R668.md)
+now closes that separate gate:all numerical checks pass,no supported latency
+benefit,private option OFF. No model PP/TG or normal selection follows.
 
 ## Current reached shapes and cost
 
@@ -77,7 +79,10 @@ function bytes. No numerical source/build or GPU request was changed for it.
 Local CPU peak94.875C is below the98C build guard. No GPU/model/remote work,
 service,install,tuning,cleanup,lease operation or future grant occurs here.
 
-## Remaining gate
+## Gate recorded at preparation, now completed by R668
+
+R668 above completes this operator gate with no supported gain. The following
+was the frozen next step at R667;no model caller follows the negative result.
 
 Link the exact audited object into the shared complete Q8 fixture;retain all
 original full-array/FP64/guard/tail/refusal/changed-input graph checks and both

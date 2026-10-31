@@ -15,9 +15,14 @@
       exact current ISA and compile a distinct paired-F32 LDS transport.
       Five CPU/sanitizer CTests and all96native-function/full-metadata checks
       pass;actual64-bit LDS transfers replace paired32-bit transfers.
-- [ ] Link the audited R667 object into the complete Q8 fixture and qualify
-      actual GPU full arrays/FP64/graphs/loaded image and both-shape AB/BA
-      operator timings before any shared-model caller or default admission.
+- [x] R668 link the audited R667 object without numerical recompilation;
+      actual GPU103pairs/76FP64/3changed-input graphs/full97function image,
+      29hashes/exactCPUreplay/two scans pass. Full-operator latency+0.058492%
+      atM16384and+0.119725%atM13312;retain all28pairs/orders,privateOFF.
+      No unchanged model retry or default admission follows this result.
+- [ ] Inspect source-priced current Q8/HC producer/consumer delivery for a
+      distinct byte/work-reduction mechanism;do not repeat the negative LDS
+      instance or convert the small favorable order stratum into selection.
       The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling
       or global algorithm veto follows from this single negative instance.
 

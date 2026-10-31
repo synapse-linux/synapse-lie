@@ -1,3 +1,12 @@
+## 2026-10-31 — actual Q8 paired LDS qualification,public ABI unchanged
+
+R668 verifies both actual3-pointer graph bindings,64threads,one output/CTA,
+full loaded97-function image and full numerical outputs at both reached
+shapes. This closes R667's separate GPU qualification gate. The complete
+operator supplies no supported gain,so no model caller or normal selector
+is introduced. Session/reactive/public provider ABI and stored weights stay
+unchanged;the opt-in qualifier reuses original oracles and lifetime checks.
+
 ## 2026-10-31 — private Q8 paired LDS qualification,public ABI unchanged
 
 R667 reuses the existing C17 vector shape policy,checked borrowed disjoint

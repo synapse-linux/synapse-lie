@@ -3,13 +3,14 @@
 
 ## Most recent test coverage
 
-[Latest actual GPU experiment and all samples](SSM-K32-LOOP-COMPONENT-R665.md).
+[Latest actual GPU experiment and all samples](Q8-PAIRED-TRANSPORT-COMPONENT-R668.md).
 
 [Latest complete model table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
-| R667 paired Q8 LDS transport |Five CTests/sanitizers,actual HIP build,96native functions/full metadata exact;64-bit LDS instructions verified|**Not run yet**;complete numerical/graph/image/operator gate open|No model rate or selection;[actual preparation evidence](Q8-PAIRED-TRANSPORT-PREPARATION-R667.md)|
+| R668 complete paired-Q8 operator |Three qualifier reader CTests,60method/20fresh-state controls,wrong-object refusal,exact saved CPU replay|Fixture/review/driver0;103fullpairs/76FP64/3graphs/97-function image/29hashes/two scans|Operator latency+0.058492%/+0.119725%;all28pairs/orders retained,privateOFF;no model-rate test|
+| R667 paired Q8 LDS transport |Five CTests/sanitizers,actual HIP build,96native functions/full metadata exact;64-bit LDS instructions verified|Completed subsequently by R668;this preparation checkpoint itself was CPU/static only|No model rate or selection;[actual preparation evidence](Q8-PAIRED-TRANSPORT-PREPARATION-R667.md)|
 | R666 current Q8 decode intake |Exact current R662/R663 shapes,counts and source bytes;prior negatives hash-pinned|Reuses closed traces,no new GPU|8.775967ms/25.6403%of one diagnostic step;not a new TG rate or physical ceiling|
 | R665 complete SSM K32-loop operator |17qualifier CTests/sanitizers,60method/20fresh-state controls,full savedCPUreplay|Fixture/review/driver0;22full-array/44FP64/3graphs/loaded29-functionimage/32hashes/two scans|Operator4.572170→4.727304ms(+3.393001%),0/6favorable,both orders slower;privateOFF,no model retry|
 | R664 current-parent K32 loop |Actual HIP build;3CPU/sanitizer/recipe tests;28native functions/full metadata exact;all29bodies retained through corrected host isolation|Completed subsequently by R665|R664 itself is source/static evidence;no model rate|

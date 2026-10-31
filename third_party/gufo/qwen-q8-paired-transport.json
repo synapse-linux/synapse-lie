@@ -1,5 +1,4 @@
 {
-  "SPDX_License_Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "parent_provenance": [
     "third_party/gufo/qwen-vector-port.json",
@@ -39,10 +38,12 @@
   },
   "selected_native_functions_exact": 96,
   "CPU_static_qualified": true,
-  "actual_candidate_GPU_launch_verified": false,
-  "GPU_numerically_qualified": false,
+  "actual_candidate_GPU_launch_verified": true,
+  "GPU_numerically_qualified": true,
   "model_caller_integrated": false,
-  "performance_measured": false,
+  "performance_measured": true,
   "default_enabled": false,
-  "fallback_reason": "Private CPU/ISA preparation only;complete GPU numerical/operator gate remains open"
+  "fallback_reason": "R668 full numerical/graph/image qualification passes;no supported operator benefit at either reached shape,privateOFF,no normal model integration",
+  "actual_GPU_followup": "docs/development/validation/qwen-q8-paired-transport-component-2026-10-31.json",
+  "SPDX-License-Identifier": "MIT"
 }

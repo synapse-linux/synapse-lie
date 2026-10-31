@@ -1,3 +1,33 @@
+## 2026-10-31 — R668 actual Q8 paired-LDS FINE
+
+Run `lie-q8-k-paired-transport-20261031-r668`,plan SHA256
+`83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58`.
+Admitted16:51:38.486612UTC,supervisor193827/start86665990;released
+16:51:48.278628UTC. Masked preflight,fixture,frozen reviewer and original
+driver exit0;all29hashes and exact saved full-array CPU replay pass.
+Strong`bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7`;
+release`3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35`.
+Two external scans find ownedPID/start/groups absent,KFDempty,unchanged
+boot/modelstat and exact registry links. Scans precedeCPUreplay;no later
+scan or waived lock/port action claimed. CPU/GPU65.250/50.000C,CPU100Cbound.
+Owner-waivedleases=[]/ports=[];no owned GPUjob,lease,waiter,reservation or
+future grant. Both shapes lack supported latency benefit;privateOFF,no model
+retry/default change. Raw719534664-byte gzip remains remote and replays exactly.
+
+## 2026-10-31 — R668 frozen current-Q8 paired-LDS operator scope
+
+Run `lie-q8-k-paired-transport-20261031-r668`,plan SHA256 `83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58`.
+One masked preflight and one complete synthetic Q8_0/Q8_1 fixture at the two
+reached K2560/M16384-or13312 shapes,103full pairs/76FP64/graphs/loaded image
+and both-order complete-operator timings;900s command/2400s whole/CPU100C.
+Exact R667 numerical object linked without rebuilding;three reader CTests,
+60method controls/20fresh-state refusals and real child-exit7 pass. Fresh
+boot/registry/R665release/KFD/model-stat/CPU/RAM/disk checks pass before freeze;
+keeper rechecks before stage and owns review/retirement/strong closure/release.
+Existing owner waiver:leases=[]/ports=[];no waived check or future grant.
+No model inference,remote build/install/tuning/conversion/cleanup or normal
+selection change. This record freezes scope;actual admission is separate.
+
 ## 2026-10-31 — R666/R667 local Q8 preparation only
 
 No new .157 request,stage,lease,waiter,reservation or GPU/model work.

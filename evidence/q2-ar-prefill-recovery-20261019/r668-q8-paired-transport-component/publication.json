@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "decision": "NO_SUPPORTED_OPERATOR_BENEFIT_RETAIN_OFF",
+  "operator_numerics_passed": true,
+  "timing": {
+    "16384": {
+      "native_ms_per_call": 0.1915516853298611,
+      "candidate_ms_per_call": 0.19166372717013888,
+      "latency_delta_percent": 0.05849170164430368,
+      "native_ms_per_call_exact": "441335083/2304000000",
+      "candidate_ms_per_call_exact": "2207966137/11520000000",
+      "faster_pairs": 2,
+      "pairs": 12,
+      "orders": {
+        "0": {
+          "native_ms_per_call": 0.19157543784722222,
+          "candidate_ms_per_call": 0.19167938819444444,
+          "latency_delta_percent": 0.054260790626573255,
+          "native_ms_per_call_exact": "551737261/2880000000",
+          "candidate_ms_per_call_exact": "276018319/1440000000",
+          "faster_pairs": 2,
+          "pairs": 6
+        },
+        "1": {
+          "native_ms_per_call": 0.1915279328125,
+          "candidate_ms_per_call": 0.19164806614583332,
+          "latency_delta_percent": 0.0627236620628805,
+          "native_ms_per_call_exact": "122577877/640000000",
+          "candidate_ms_per_call_exact": "367964287/1920000000",
+          "faster_pairs": 0,
+          "pairs": 6
+        }
+      }
+    },
+    "13312": {
+      "native_ms_per_call": 0.15686560572916666,
+      "candidate_ms_per_call": 0.1570534125,
+      "latency_delta_percent": 0.11972463304517343,
+      "native_ms_per_call_exact": "301181963/1920000000",
+      "candidate_ms_per_call_exact": "12564273/80000000",
+      "faster_pairs": 5,
+      "pairs": 12,
+      "orders": {
+        "0": {
+          "native_ms_per_call": 0.1570207043402778,
+          "candidate_ms_per_call": 0.15697091631944443,
+          "latency_delta_percent": -0.03170793370372246,
+          "native_ms_per_call_exact": "904439257/5760000000",
+          "candidate_ms_per_call_exact": "452076239/2880000000",
+          "faster_pairs": 5,
+          "pairs": 6
+        },
+        "1": {
+          "native_ms_per_call": 0.15671050711805556,
+          "candidate_ms_per_call": 0.15713590868055555,
+          "latency_delta_percent": 0.2714569497114383,
+          "native_ms_per_call_exact": "902652521/5760000000",
+          "candidate_ms_per_call_exact": "452551417/2880000000",
+          "faster_pairs": 0,
+          "pairs": 6
+        }
+      }
+    }
+  },
+  "all28pairs_preserved": true,
+  "warmup_pairs": 4,
+  "measured_pairs": 24,
+  "full_output_pairs": 103,
+  "FP64_witnesses": 76,
+  "timed_complete_arrays": 168,
+  "changed_input_graph_replays": 3,
+  "invalid_bindings_refused": 21,
+  "graphs": 5,
+  "nodes": 14,
+  "edges": 9,
+  "explicit_pointer_arguments": 42,
+  "frozen_fixture_review_driver_exit": 0,
+  "artifact_hashes_verified": 29,
+  "local_artifacts": 28,
+  "complete_remote_archive_bytes": 719534664,
+  "full_remote_CPU_replay": true,
+  "external_retirement_passed": true,
+  "CPU_peak_C": 65.25,
+  "GPU_peak_C": 50.0,
+  "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
+  "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
+  "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
+  "admitted_at": "2026-10-31T16:51:38.486612+00:00",
+  "released_at": "2026-10-31T16:51:48.278628+00:00",
+  "supervisor_pid": 193827,
+  "supervisor_start_ticks": 86665990,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "postprocessing_added_after_freeze": true,
+  "future_grant": false
+}

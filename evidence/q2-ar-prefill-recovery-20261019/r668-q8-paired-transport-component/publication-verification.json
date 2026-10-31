@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_model_work": false,
+  "all28local_artifacts_rehashed": true,
+  "all29remote_hashes_and_full_saved_array_replay_verified": true,
+  "frozen_source_and_object_pins_unchanged": true,
+  "independent_fraction_timing_arithmetic": true,
+  "all28pairs_and_both_orders_preserved": true,
+  "complete_native_normal_artifacts_unchanged": true,
+  "complete_array_FP64_graph_and_timing_helpers_unchanged": true,
+  "exact_strong_release_external_binding": true,
+  "no_model_rate_or_quality_claim": true,
+  "normal_default_changed": false,
+  "goal_complete": false,
+  "future_grant": false
+}

@@ -5,17 +5,17 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R666 current reached Q8 shape/byte intake and R667 paired-LDS private implementation complete:5CPU/sanitizer CTests,actual HIP build,96native functions/fullmetadata exact,wide LDS instructions realized. No new GPU run or performance claim.",
-  "selected": "R654 automatic shared HC/SSM delivery,qualified by R655;R648 retained.R662 private Q2 comparison complete and OFF;R665SSMloopOFF.R667pairedQ8 is CPU/static preparation only,not GPU/model admitted.",
+  "latest_completed_block": "R668 actual complete Q8 paired-LDS operator:103pairs/76FP64/3graphs/29hashes/fullCPUreplay/two scans pass;M16384latency+0.058492%,M13312+0.119725%,no supported benefit,privateOFF.",
+  "selected": "R654automatic shared HC/SSM delivery qualified byR655;R648retained.PrivateR662Q2,R665SSMloop,R668Q8pairedtransport allOFF;no model/default change from these negatives.",
   "latest_release": {
-    "label": "lie-ssm-k32-loop-20261031-r665",
-    "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add",
-    "strong_sha256": "0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c",
-    "release_sha256": "86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7",
-    "released_at": "2026-10-31T16:17:30.730446+00:00",
+    "label": "lie-q8-k-paired-transport-20261031-r668",
+    "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
+    "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
+    "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
+    "released_at": "2026-10-31T16:51:48.278628+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 29,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Build the exact R667 object into the complete shared Q8 numerical/graph/timing fixture,then freeze a fresh bounded .157 operator comparison for both real shapes. Preserve all prior negatives and same arithmetic;no model/default change before actual qualification.",
+  "next": "Inspect source-priced current Q8/HC fixed-path producer/consumer delivery and existing variants for a distinct byte/work-reduction mechanism. Do not retry unchanged R668 or promote its small favorable order stratum;normalR654retained,MTPpaused,no newGPUscope.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,14 +50,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-k32-loop-20261031-r665",
-    "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add",
-    "strong_sha256": "0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c",
-    "release_sha256": "86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7",
-    "released_at": "2026-10-31T16:17:30.730446+00:00",
+    "label": "lie-q8-k-paired-transport-20261031-r668",
+    "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
+    "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
+    "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
+    "released_at": "2026-10-31T16:51:48.278628+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 29,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -3794,7 +3794,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R666currentQ8shapes/bytes,R667reversiblepairedLDS compiled5CPU/sanitizer tests,96currentnativefunctions/fullmetadata exact;actualGPUgate remains",
+    "closed": "R668 actual complete Q8 paired-LDS operator:103pairs/76FP64/3graphs/29hashes/fullCPUreplay/two scans pass;M16384latency+0.058492%,M13312+0.119725%,no supported benefit,privateOFF.",
     "goal_complete": false
   },
   "r225": {
@@ -4992,7 +4992,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress:827b29c8d completed R663-R665 real GPU result and committed evidence",
+  "previous_goal_turn_classification": "progress:8fefef55b implemented/compiled/tested R666-R667 pairedQ8 candidate with96native functions exact",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6363,7 +6363,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R666 current source pricing and R667 implemented/compiled5CPUtests/96function full ISA audit",
+  "current_goal_turn_classification": "progress:R668actual GPU full numerics/graphs/images/paired operator results,29hashes/exactCPUreplay/strongrelease/external retirement",
   "last_completed_block": {
     "id": "R648",
     "result": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending"
@@ -8122,7 +8122,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress:R666 current source pricing and R667 implemented/compiled5CPUtests/96function full ISA audit",
+  "last_goal_turn_classification": "progress:R668actual GPU full numerics/graphs/images/paired operator results,29hashes/exactCPUreplay/strongrelease/external retirement",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -17528,14 +17528,14 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-k32-loop-20261031-r665",
-    "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add",
-    "strong_sha256": "0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c",
-    "release_sha256": "86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7",
-    "released_at": "2026-10-31T16:17:30.730446+00:00",
+    "label": "lie-q8-k-paired-transport-20261031-r668",
+    "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
+    "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
+    "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
+    "released_at": "2026-10-31T16:51:48.278628+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 29,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -22779,10 +22779,12 @@
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-PAIRED-TRANSPORT-PREPARATION-R667.md",
     "static_audit": "evidence/q2-ar-prefill-recovery-20261019/r667-q8-paired-transport-preparation/static-audit.json",
     "wide_LDS_realized": true,
-    "GPU_numerics_open": true,
-    "operator_timing_open": true,
-    "model_caller_open": true,
-    "normal_default_changed": false
+    "GPU_numerics_open": false,
+    "operator_timing_open": false,
+    "model_caller_open": false,
+    "normal_default_changed": false,
+    "actual_GPU_followup": "R668 complete numerical/graph/image/timing gate passed;no supported latency gain;private remainsOFF",
+    "model_caller_required_for_this_negative_instance": false
   },
   "historical_top_status_before_R667": {
     "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. Private R660 Q2 model screen is pending.",
@@ -22792,5 +22794,107 @@
       "goal_complete": false
     },
     "last_goal_turn_classification": "progress: actual R646 original-model launches/fit/numerics/performance and exact replay/closure complete; small PP gain retained for full context; overall goal remains open"
-  }
+  },
+  "r668": {
+    "passed": true,
+    "decision": "NO_SUPPORTED_OPERATOR_BENEFIT_RETAIN_OFF",
+    "operator_numerics_passed": true,
+    "timing": {
+      "16384": {
+        "native_ms_per_call": 0.1915516853298611,
+        "candidate_ms_per_call": 0.19166372717013888,
+        "latency_delta_percent": 0.05849170164430368,
+        "native_ms_per_call_exact": "441335083/2304000000",
+        "candidate_ms_per_call_exact": "2207966137/11520000000",
+        "faster_pairs": 2,
+        "pairs": 12,
+        "orders": {
+          "0": {
+            "native_ms_per_call": 0.19157543784722222,
+            "candidate_ms_per_call": 0.19167938819444444,
+            "latency_delta_percent": 0.054260790626573255,
+            "native_ms_per_call_exact": "551737261/2880000000",
+            "candidate_ms_per_call_exact": "276018319/1440000000",
+            "faster_pairs": 2,
+            "pairs": 6
+          },
+          "1": {
+            "native_ms_per_call": 0.1915279328125,
+            "candidate_ms_per_call": 0.19164806614583332,
+            "latency_delta_percent": 0.0627236620628805,
+            "native_ms_per_call_exact": "122577877/640000000",
+            "candidate_ms_per_call_exact": "367964287/1920000000",
+            "faster_pairs": 0,
+            "pairs": 6
+          }
+        }
+      },
+      "13312": {
+        "native_ms_per_call": 0.15686560572916666,
+        "candidate_ms_per_call": 0.1570534125,
+        "latency_delta_percent": 0.11972463304517343,
+        "native_ms_per_call_exact": "301181963/1920000000",
+        "candidate_ms_per_call_exact": "12564273/80000000",
+        "faster_pairs": 5,
+        "pairs": 12,
+        "orders": {
+          "0": {
+            "native_ms_per_call": 0.1570207043402778,
+            "candidate_ms_per_call": 0.15697091631944443,
+            "latency_delta_percent": -0.03170793370372246,
+            "native_ms_per_call_exact": "904439257/5760000000",
+            "candidate_ms_per_call_exact": "452076239/2880000000",
+            "faster_pairs": 5,
+            "pairs": 6
+          },
+          "1": {
+            "native_ms_per_call": 0.15671050711805556,
+            "candidate_ms_per_call": 0.15713590868055555,
+            "latency_delta_percent": 0.2714569497114383,
+            "native_ms_per_call_exact": "902652521/5760000000",
+            "candidate_ms_per_call_exact": "452551417/2880000000",
+            "faster_pairs": 0,
+            "pairs": 6
+          }
+        }
+      }
+    },
+    "all28pairs_preserved": true,
+    "warmup_pairs": 4,
+    "measured_pairs": 24,
+    "full_output_pairs": 103,
+    "FP64_witnesses": 76,
+    "timed_complete_arrays": 168,
+    "changed_input_graph_replays": 3,
+    "invalid_bindings_refused": 21,
+    "graphs": 5,
+    "nodes": 14,
+    "edges": 9,
+    "explicit_pointer_arguments": 42,
+    "frozen_fixture_review_driver_exit": 0,
+    "artifact_hashes_verified": 29,
+    "local_artifacts": 28,
+    "complete_remote_archive_bytes": 719534664,
+    "full_remote_CPU_replay": true,
+    "external_retirement_passed": true,
+    "CPU_peak_C": 65.25,
+    "GPU_peak_C": 50.0,
+    "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
+    "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
+    "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
+    "admitted_at": "2026-10-31T16:51:38.486612+00:00",
+    "released_at": "2026-10-31T16:51:48.278628+00:00",
+    "supervisor_pid": 193827,
+    "supervisor_start_ticks": 86665990,
+    "model_inference": false,
+    "model_performance_assessed": false,
+    "quality_assessed": false,
+    "normal_default_changed": false,
+    "MTP_paused": true,
+    "postprocessing_added_after_freeze": true,
+    "future_grant": false,
+    "stage": "complete_negative",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-PAIRED-TRANSPORT-COMPONENT-R668.md"
+  },
+  "pending_frozen_scope": null
 }

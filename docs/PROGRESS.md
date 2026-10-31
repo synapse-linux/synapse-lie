@@ -1,3 +1,22 @@
+## 2026-10-31 — R668 actual paired-Q8 GPU qualification complete
+
+The exact R667 object links without recompilation into the original complete
+Q8fixture;the unchanged numerical/graph/timing body,FP64/archive helpers and
+actual97-function image are checked. Three reader CTests,wrong-object refusal,
+60method/20fresh-state controls and real child-exit7 pass before admission.
+One bounded .157 fixture plus masked preflight,frozen review and driver0.
+All103full output pairs/76FP64/168timed full arrays/three changed-input graphs,
+5graphs/14nodes/42pointer arguments/9edges and21invalid bindings pass.
+All29hashes,exact saved CPU replay and two external retirement scans pass.
+
+Full Q8 operator M16384:0.191551685->0.191663727ms(+0.058492%,2/12favorable);
+M13312:0.156865606->0.157053412ms(+0.119725%,5/12). All28pairs/warmups
+remain. The small favorable M13312native-first sign(-0.031708%)opposes the
+reverse order(+0.271457%);no supported shape gain,threshold or fitted cutoff.
+Private option OFF,no unchanged model retry or new PP/TG/quality claim.
+NormalR654/MTP state remain unchanged;broader2300PP/37AR remains open.
+[Actual GPU result,all samples and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-PAIRED-TRANSPORT-COMPONENT-R668.md).
+
 ## 2026-10-31 — R666 current Q8 decode intake and R667 paired transport built
 
 Actual current Q8 input shapes are36M16384 and12M13312,K2560,ordinary single-

@@ -1,0 +1,4 @@
+[1/4] Building HIP object CMakeFiles/lie-q8-k-paired-transport-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-k-row-pairs-gpu.cpp.o
+[2/4] Building HIP object CMakeFiles/lie-q8-k-paired-transport-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[3/4] Building C object CMakeFiles/lie-q8-k-paired-transport-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[4/4] Linking HIP executable lie-q8-k-paired-transport-qualify

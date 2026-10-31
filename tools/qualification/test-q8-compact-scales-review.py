@@ -167,4 +167,24 @@ class ScaleReaderTests(unittest.TestCase):
                 candidate_threads=64,candidate_rows=1,conditioned=True,
                 transcript_name='fixture.stdout.jsonl',loaded_subdir='')
 
+    def test_paired_transport_scope_and_no_sibling_substitution(self):
+        schema='synapse-lie.q8-k-paired-transport-component.v1'
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);p=dict(schema=schema,graph_symbols={
+                'native':'mul_mat_vec_q8_k_cooperative',
+                'candidate':'mul_mat_vec_q8_k_paired_transport'},staged_sha256={})
+            (root/'fixture-exit.json').write_text('{"actual_exit_code":0}')
+            for wrong in ['mul_mat_vec_q8_k_compact_scales','mul_mat_vec_q8_k_scale_publication',
+                          'mul_mat_vec_q8_k_local_owner','mul_mat_vec_q8_k_weight_buffer']:
+                bad=copy.deepcopy(p);bad['graph_symbols']['candidate']=wrong
+                raw=json.dumps(bad).encode();(root/'plan.json').write_bytes(raw)
+                with self.subTest(wrong=wrong),self.assertRaises(AssertionError):
+                    review.check(root,hashlib.sha256(raw).hexdigest())
+            raw=json.dumps(p).encode();(root/'plan.json').write_bytes(raw);want=hashlib.sha256(raw).hexdigest()
+            with patch.object(review.original,'check',return_value=dict(timing={}))as call:
+                review.check(root,want)
+            call.assert_called_once_with(root,want,component_schema=schema,
+                candidate_threads=64,candidate_rows=1,conditioned=True,
+                transcript_name='fixture.stdout.jsonl',loaded_subdir='')
+
 if __name__=='__main__':unittest.main()

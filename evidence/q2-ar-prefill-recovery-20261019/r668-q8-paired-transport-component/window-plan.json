@@ -1,0 +1,278 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/build.py": "76d6e5d3f72ea6b15df8a01f3dfb60736ac71522b9a8d410dc8ea782ad625c6e",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/core-case.py": "fe5b2ad0d5b11e24d2f22192ca6ba224a97494447f85eddbdb5feaaa05c15d5c",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/external-check.py": "ff53f58894de9e3713ad96c15f40b14778b6fbe1857e23080a8889841c8f0bd4",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/freeze-plan.py": "67d879d2510cc8a7bd84b714a1dc8cf9a3929fef633d5da2b6b6137924d13809",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/prepare-method.py": "c7ad75b7e508e076fbf10b92cc6e8f9d28883989842cc4fd5d916b45cef52713",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/replay.py": "4df5c2ba4156fb9a0d7ced660c51782a4c99fd8a6ebedbf7bd944e5374432675",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/review.py": "e6581f15fbb8aca0c90b8bf51f4eb6f73682b0a2547a2ef745aa3e45ae5f6125",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/test-freeze.py": "bd8195a714b96d331a08e8b7e0f7c1f2d297f47d7de1c37d5f8c2da977cca9ee",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/test-method.py": "b647695ee151969163b4572e6417b20122d9a022f6538ea93d7bbd69c86df0be",
+    "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/window-runner.py": "1ac6f4c5d86735117b2068e7817fcd1f613ec29f3992e828e9a6dc9737b006a2"
+  },
+  "array_archive_uncompressed_bytes": 793509064,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "0af46a73e12a408c1de0d9cd4b9c6ac7992e10576a95b85523cf06cac91c961b",
+  "case_image_files": {
+    "numerical": "expected-numerical.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "a4e3abc2ee00eb0fb0678d870a283d3c811ed119d94caf2d16b64e30c47fab55"
+  },
+  "child_plans": {
+    "numerical": {
+      "graph_symbols": {
+        "candidate": "_ZN3lie8qwen_hip6vectorL33mul_mat_vec_q8_k_paired_transportEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+      },
+      "loaded_images": {
+        "candidate": {
+          "bytes": 1254048,
+          "sha256": "6d798e431eb3c6692aa39044f58be608f6249e1af0f6bb1822a485f2417a9d48"
+        },
+        "parent": {
+          "bytes": 1254048,
+          "sha256": "6d798e431eb3c6692aa39044f58be608f6249e1af0f6bb1822a485f2417a9d48"
+        }
+      },
+      "performance_assessed": false,
+      "schema": "synapse-lie.q8-k-paired-transport-component.v1",
+      "staged_sha256": {}
+    }
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 96,
+    "conditioning_graph_replays_per_arm": 8,
+    "discard_slow_samples": false,
+    "distinct_weight_banks_per_shape": 3,
+    "k": 2560,
+    "measured_pairs_per_shape": 12,
+    "minimum_gain_threshold": null,
+    "predeclared_warmups": 2,
+    "rounds_per_shape": 14,
+    "shapes": [
+      16384,
+      13312
+    ],
+    "timing_scope": "Same-process GPU event interval over32three-bank graph replays/96complete Q8calls per arm,equal8graph conditioning.Copies/archive/oracle/graph construction excluded;not modelPP/TG"
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-numerical.hsaco": "6d798e431eb3c6692aa39044f58be608f6249e1af0f6bb1822a485f2417a9d48"
+  },
+  "external_checker_sha256": "ff53f58894de9e3713ad96c15f40b14778b6fbe1857e23080a8889841c8f0bd4",
+  "fixed_environment": {},
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip6vectorL33mul_mat_vec_q8_k_paired_transportEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "hypothesis": "Interleave original F32 product/scale in one aligned LDS64bit slot;actual175to154packets,36to35VGPR,10stores20loads32bit to5stores10loads64bit,2560LDS/onebarrier.Original Q8bytes,global reads,two-wave ownership,ordered products/FMA/butterfly and output unchanged.Static resource counts do not establish speed;complete current-parent operator and numerical gate required.",
+  "image_role_purpose": {
+    "numerical": "Exact R667 complete97function image:96current native functions and the private paired-LDS entry"
+  },
+  "installed_files": [],
+  "label": "lie-q8-k-paired-transport-20261031-r668",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "live_state_verified_for_new_scope": true,
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 1254048,
+        "sha256": "6d798e431eb3c6692aa39044f58be608f6249e1af0f6bb1822a485f2417a9d48"
+      },
+      "parent": {
+        "bytes": 1254048,
+        "sha256": "6d798e431eb3c6692aa39044f58be608f6249e1af0f6bb1822a485f2417a9d48"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/core-case.py",
+    "expected-numerical.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r667-q8-paired-transport-preparation/paired_transport-images/co00.hsaco",
+    "fixture-numerical": "build/q8-paired-transport-qualifier-r668/lie-q8-k-paired-transport-qualify",
+    "review-q8-compact-scales.py": "tools/qualification/review-q8-compact-scales.py",
+    "review-q8-fixed-k.py": "tools/qualification/review-q8-fixed-k.py",
+    "review-q8-k-row-pairs.py": "tools/qualification/review-q8-k-row-pairs.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r668-q8-paired-transport-component/review.py"
+  },
+  "method_checks_sha256": "ccf46157d45baef623d4480dee38e23c039f3f74972a58446839bc6bb4612432",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "candidate_rows_per_CTA": 1,
+    "candidate_threads": 64,
+    "identical_ordered_FMA_and_butterfly": true,
+    "k": 2560,
+    "m": [
+      16384,
+      13312
+    ],
+    "native_and_candidate_LDS_bytes": 2560,
+    "native_rows_per_CTA": 1,
+    "native_threads": 64,
+    "new_quantization": false,
+    "numerical_object_recompiled": false,
+    "operator": "q8-k-paired-transport",
+    "original_Q8_0_weights": true,
+    "original_Q8_1_input": true,
+    "paired_values": "originalF32product_and_originalF32scale",
+    "rows": 1,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "FP64_witnesses": 76,
+    "actual_graph_argument_values": 42,
+    "calls_per_timing_arm": 96,
+    "captured_edges": 9,
+    "captured_graphs": 5,
+    "captured_nodes": 14,
+    "conditioning_graph_replays_per_arm": 8,
+    "distinct_timing_weight_banks_per_shape": 3,
+    "encoded_operand_cases": 19,
+    "full_output_pairs": 103,
+    "graph_replays": 3,
+    "invalid_bindings_refused": 21,
+    "measured_pairs_per_shape": 12,
+    "numerical_cases": 13,
+    "original_model_inference": false,
+    "predeclared_warmup_pairs": 2,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_shape": 14
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 0,
+    "independent_retirement_verified": true,
+    "label": "lie-ssm-k32-loop-20261031-r665",
+    "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add",
+    "release_sha256": "86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7",
+    "strong_sha256": "0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c",
+    "workload_passed": true
+  },
+  "preflight_identities": {
+    "fixture-numerical": {
+      "candidate_output_rows": 1,
+      "candidate_threads": 64,
+      "conditioning_replays": 8,
+      "model_inference": false,
+      "native_output_rows": 1,
+      "native_threads": 64,
+      "operator": "q8-k-paired-transport",
+      "paired_LDS_bits": 64,
+      "synthetic": true,
+      "target": "gfx1151"
+    }
+  },
+  "previous_registry_event": {
+    "at": "2026-10-31T16:17:30.730488+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-ssm-k32-loop-20261031-r665",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-k32-loop-20261031-r665/release.json",
+    "receipt_sha256": "86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7",
+    "strong_closure_sha256": "0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c"
+  },
+  "previous_registry_sha256": "d0bf8ac4e85de146cdc8c4d74302b858fed4152032de1a947bab6b5235cec174",
+  "prior_CPU_static_preparation_sha256": "0af46a73e12a408c1de0d9cd4b9c6ac7992e10576a95b85523cf06cac91c961b",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "1ac6f4c5d86735117b2068e7817fcd1f613ec29f3992e828e9a6dc9737b006a2",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.q8-k-paired-transport-window.v1",
+  "source_commit": "8fefef55b9772a08657ebbeb22f6c0b122b8d15c",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/q8_compact_scales_entry.inc": "1e9a37d5e4fb89743c8158c0ce3d1a9a4987cd5a96449acca3ab0994c7f40078",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/q8-compact-scales-binding.h": "c7f5a8e6a3d3622425ade50cb41f6577b7b0c472c44409839c07a0afd2c1bb40",
+    "tools/qualification/q8-compact-scales-graph.h": "60eb0f4b304fca619bcc0c64b0d9359eb57225836483451a6dc9216e169b19e6",
+    "tools/qualification/q8-k-paired-transport-compose.py": "dac0bb40922c122f677ed191d76ddb74c90ffcc630b957ef2500c894e4ada6e0",
+    "tools/qualification/q8-k-paired-transport-probe.h": "582b88b1739198d36ff0084f5af73f3dbed79f9ad6c7dd4f377075f720b2c747",
+    "tools/qualification/q8-k-paired-transport-probe.hip": "e67f6f11543771099339dd34ae97907a6cb4187c380a2dde3c64d5a32b0c4e0a",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "tools/qualification/q8-k-row-pairs-gpu.cpp": "861d96dc7b7fee973100631ee5d31ae24e4bfe357d0baef60e335cba78a7db26",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/q8_compact_scales_component/CMakeLists.txt": "2703894e6e746be910fad6d757c21c110751efea2087f5de51ae205a639b6923",
+    "tools/qualification/q8_k_paired_transport/CMakeLists.txt": "e241cfa237a5143473369aa4a90552b6c9202f69dc2f6b4938ba1c6ed8983dcf",
+    "tools/qualification/q8_k_paired_transport_component/CMakeLists.txt": "3842da131d7a380c1cd24f9d77d2d2c4f781dbd423e8f17e8a0ee14fd805c16b",
+    "tools/qualification/review-q8-compact-scales.py": "76a34ee609983a9333d0c4a53066fd3d9d1d641084e2c5e8c7022c9e1201aac7",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "tools/qualification/review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "tools/qualification/test-q8-compact-scales-review.py": "3c6cdc7f67b495cbb0e520b73478406cd699f9c375c9d74941cf38e8af6424fe",
+    "tools/qualification/test-q8-k-paired-transport-compose.py": "a5f8841a66e6977ba6a38cd87928b3dbb3dd0ad819c87cc78282ad0e18fd787e"
+  },
+  "staged_sha256": {
+    "core-case.py": "fe5b2ad0d5b11e24d2f22192ca6ba224a97494447f85eddbdb5feaaa05c15d5c",
+    "expected-numerical.hsaco": "6d798e431eb3c6692aa39044f58be608f6249e1af0f6bb1822a485f2417a9d48",
+    "fixture-numerical": "273dc9e20455666eba89ee8523e5e629adaa69c8c2228b0df2a2ca5742505f7b",
+    "review-q8-compact-scales.py": "76a34ee609983a9333d0c4a53066fd3d9d1d641084e2c5e8c7022c9e1201aac7",
+    "review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "review.py": "e6581f15fbb8aca0c90b8bf51f4eb6f73682b0a2547a2ef745aa3e45ae5f6125"
+  },
+  "staged_sizes": {
+    "core-case.py": 1547,
+    "expected-numerical.hsaco": 1254048,
+    "fixture-numerical": 1649544,
+    "review-q8-compact-scales.py": 2137,
+    "review-q8-fixed-k.py": 4422,
+    "review-q8-k-row-pairs.py": 10800,
+    "review.py": 2612
+  },
+  "whole_seconds": 2400
+}
