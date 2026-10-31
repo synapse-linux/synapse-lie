@@ -1,0 +1,96 @@
+
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-loan-capture-r689/synapse-lie-bench-loan-captured:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+0000000000170690 <_ZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_t>:
+  170690:	55                   	push   %rbp
+  170691:	41 57                	push   %r15
+  170693:	41 56                	push   %r14
+  170695:	41 55                	push   %r13
+  170697:	41 54                	push   %r12
+  170699:	53                   	push   %rbx
+  17069a:	50                   	push   %rax
+  17069b:	48 8b 5c 24 40       	mov    0x40(%rsp),%rbx
+  1706a0:	0f b6 05 f9 90 30 02 	movzbl 0x23090f9(%rip),%eax        # 24797a0 <_ZGVZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_tE14output_tile128>
+  1706a7:	84 c0                	test   %al,%al
+  1706a9:	74 59                	je     170704 <_ZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_t+0x74>
+  1706ab:	80 3d e6 90 30 02 01 	cmpb   $0x1,0x23090e6(%rip)        # 2479798 <_ZZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_tE14output_tile128>
+  1706b2:	75 3d                	jne    1706f1 <_ZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_t+0x61>
+  1706b4:	48 89 f8             	mov    %rdi,%rax
+  1706b7:	bf 01 00 00 00       	mov    $0x1,%edi
+  1706bc:	49 89 f2             	mov    %rsi,%r10
+  1706bf:	48 89 c6             	mov    %rax,%rsi
+  1706c2:	48 89 d0             	mov    %rdx,%rax
+  1706c5:	4c 89 d2             	mov    %r10,%rdx
+  1706c8:	49 89 ca             	mov    %rcx,%r10
+  1706cb:	48 89 c1             	mov    %rax,%rcx
+  1706ce:	4c 89 c0             	mov    %r8,%rax
+  1706d1:	4d 89 d0             	mov    %r10,%r8
+  1706d4:	4d 89 ca             	mov    %r9,%r10
+  1706d7:	49 89 c1             	mov    %rax,%r9
+  1706da:	53                   	push   %rbx
+  1706db:	41 52                	push   %r10
+  1706dd:	e8 ae c5 fd ff       	call   14cc90 <lie_hip_qwen_dense_f16_output_variant>
+  1706e2:	48 83 c4 18          	add    $0x18,%rsp
+  1706e6:	5b                   	pop    %rbx
+  1706e7:	41 5c                	pop    %r12
+  1706e9:	41 5d                	pop    %r13
+  1706eb:	41 5e                	pop    %r14
+  1706ed:	41 5f                	pop    %r15
+  1706ef:	5d                   	pop    %rbp
+  1706f0:	c3                   	ret
+  1706f1:	48 83 c4 08          	add    $0x8,%rsp
+  1706f5:	5b                   	pop    %rbx
+  1706f6:	41 5c                	pop    %r12
+  1706f8:	41 5d                	pop    %r13
+  1706fa:	41 5e                	pop    %r14
+  1706fc:	41 5f                	pop    %r15
+  1706fe:	5d                   	pop    %rbp
+  1706ff:	e9 2c 90 eb ff       	jmp    29730 <__wrap_lie_hip_qwen_dense_f16>
+  170704:	48 8d 05 95 90 30 02 	lea    0x2309095(%rip),%rax        # 24797a0 <_ZGVZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_tE14output_tile128>
+  17070b:	48 89 3c 24          	mov    %rdi,(%rsp)
+  17070f:	48 89 c7             	mov    %rax,%rdi
+  170712:	4d 89 cf             	mov    %r9,%r15
+  170715:	4d 89 c4             	mov    %r8,%r12
+  170718:	49 89 cd             	mov    %rcx,%r13
+  17071b:	48 89 d5             	mov    %rdx,%rbp
+  17071e:	49 89 f6             	mov    %rsi,%r14
+  170721:	e8 2a 71 ea ff       	call   17850 <__cxa_guard_acquire@plt>
+  170726:	48 8b 3c 24          	mov    (%rsp),%rdi
+  17072a:	4c 89 f6             	mov    %r14,%rsi
+  17072d:	48 89 ea             	mov    %rbp,%rdx
+  170730:	4c 89 e9             	mov    %r13,%rcx
+  170733:	4d 89 e0             	mov    %r12,%r8
+  170736:	4d 89 f9             	mov    %r15,%r9
+  170739:	85 c0                	test   %eax,%eax
+  17073b:	0f 84 6a ff ff ff    	je     1706ab <_ZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_t+0x1b>
+  170741:	48 8d 3d 8c a8 22 00 	lea    0x22a88c(%rip),%rdi        # 39afd4 <_IO_stdin_used+0xbfd4>
+  170748:	e8 13 79 ea ff       	call   18060 <getenv@plt>
+  17074d:	48 85 c0             	test   %rax,%rax
+  170750:	74 0e                	je     170760 <_ZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_t+0xd0>
+  170752:	80 38 31             	cmpb   $0x31,(%rax)
+  170755:	75 09                	jne    170760 <_ZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_t+0xd0>
+  170757:	80 78 01 00          	cmpb   $0x0,0x1(%rax)
+  17075b:	0f 94 c0             	sete   %al
+  17075e:	eb 02                	jmp    170762 <_ZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_t+0xd2>
+  170760:	31 c0                	xor    %eax,%eax
+  170762:	88 05 30 90 30 02    	mov    %al,0x2309030(%rip)        # 2479798 <_ZZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_tE14output_tile128>
+  170768:	48 8d 3d 31 90 30 02 	lea    0x2309031(%rip),%rdi        # 24797a0 <_ZGVZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_tE14output_tile128>
+  17076f:	e8 ec 74 ea ff       	call   17c60 <__cxa_guard_release@plt>
+  170774:	4d 89 f9             	mov    %r15,%r9
+  170777:	4d 89 e0             	mov    %r12,%r8
+  17077a:	4c 89 e9             	mov    %r13,%rcx
+  17077d:	48 89 ea             	mov    %rbp,%rdx
+  170780:	4c 89 f6             	mov    %r14,%rsi
+  170783:	48 8b 3c 24          	mov    (%rsp),%rdi
+  170787:	e9 1f ff ff ff       	jmp    1706ab <_ZN4gufo6models17qwen38_flash_next4rocm12DenseF16GemmEPKvPK6__halfPfmmmP12ihipStream_t+0x1b>
+
+Disassembly of section .fini:

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R690 actual model pointer capture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-MODEL-LOANS-R690.md):
+all72 W/X/Y/stream records from the original model have payload residues
+`[0,0,0]` modulo256 in both OFF/ON arms. This matches R688's aligned envelope,
+where the private variant regresses. Two model requests/review/driver0,
+48 hashes/exact CPU replay/retirement pass. No new PP/TG or default change.
+
 [R688 allocation-origin GPU diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-ALLOCATION-ORIGIN-R688.md):
 the same complete-tile function improves −2.507202% with the old guarded
 origins but regresses +0.634872% with payloads aligned to256 bytes. Both

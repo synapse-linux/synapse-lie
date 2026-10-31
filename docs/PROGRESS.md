@@ -1,3 +1,23 @@
+## 2026-10-31 — R689/R690 actual model origin envelope verified
+
+R689's bounded C17 link observer preserves one original enqueue/borrowed stream,
+all38 numerical images and original archive inputs. Twelve CPU/sanitizer CTests,
+40 independent reader controls,90 scope controls,19 whole-review mutants and20
+fresh-state refusals pass; initial CPU failures remain preserved. Both actual
+successful-child flows pass before freezing. No numerical/executor rebuild.
+
+R690 completes two actual original-Q2 C1 physical2048/chunk2048/TG1/cache0
+OFF/ON model requests, preflight, review and driver0. All72 actual W/X/Y loans
+have modulo256=[0,0,0];36 weight pointers and one input/output/stream per arm.
+Both first outputs11, prefixes/storage/selected images,48 hashes,exact saved
+CPU replay and two external scans pass. This matches R688's aligned component
+envelope (+0.634872% latency),not its guarded tuple (−2.507202%). No new PP/TG,
+allocation-base query, quality or hardware-cause claim; R685 remains negative,
+normalR654/private modelOFF unchanged. Future output qualifiers must preserve
+the observed origin envelope,with guarded correctness cases separate.
+Use the observed allocation envelope in future plain-output performance qualifiers while preserving guarded numerical cases and all old evidence. Return to the larger current SSM/Q8 stage: audit named-register lookahead readiness and actual machine-code waits before a distinct same-arithmetic candidate. No unchanged full-tile model retry or fitted context cutoff.
+[All observations and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-MODEL-LOANS-R690.md).
+
 ## 2026-10-31 — R686/R687/R688 actual allocation-origin reconciliation
 
 R686 changes only the device allocation view over the exact saved R682/R683

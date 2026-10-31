@@ -1,15 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## Measured results at a glance
+
+| Test | Actual measurement | Control -> candidate | Outcome |
+|---|---|---|---|
+| [R683](OUTPUT-FIXED-R683.md) | GPU output operator, original guarded fixture | 3.134656 -> 3.035415 ms/call (latency -3.165927%) | Isolated gain; model follow-up is R685 |
+| [R685](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md) | Original-Q2 C1 AR corpus-walk, PP2048/TG128, 2K/4K/6K/8K | Aggregate PP 1617.580 -> 1614.767 tok/s (-0.173863%) | Every context/order PP pair slower; candidate OFF |
+| [R688](OUTPUT-ALLOCATION-ORIGIN-R688.md) | Same GPU operator with aligned payload origins | 2.104822 -> 2.118185 ms/call (latency +0.634872%) | Guarded-fixture gain does not transfer to aligned buffers |
+| [R690](OUTPUT-MODEL-LOANS-R690.md) | Two actual original-model requests, metadata capture | 72/72 W/X/Y tuples aligned modulo256 | Matches R688 aligned envelope; instrumented, no new PP/TG |
+
+R689 is the C17 observer preparation used by R690, not another kernel variant.
+The last uninstrumented PP/TG comparison of the complete-tile candidate is
+R685. No full-256K retry of this regressing candidate was run. Normal R654
+remains selected; these experiments introduced no new default optimization.
+
 ## Most recent test coverage
 
-[Latest complete original-model test](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
+[Latest complete original-model PP/TG test](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
+[latest actual model metadata diagnostic](OUTPUT-MODEL-LOANS-R690.md);
 [latest GPU operator timings](OUTPUT-ALLOCATION-ORIGIN-R688.md).
 
 [Previous Q2 experiment table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R690 actual model loan capture |90 method/19 whole-review/20 fresh-state controls; two successful-child CPU flows; exact saved replay|Two original-model C1 PP2048/TG1 requests/preflight/review/driver0;72 actual loans,48 hashes/images/first outputs/two scans pass|All W/X/Y mod256=0 in both arms: actual model matches R688 aligned envelope; no new PP/TG. [All records](OUTPUT-MODEL-LOANS-R690.md)|
+| R689 C17 output-loan observer |12 CPU/sanitizer CTests,40 independent reader controls; actual caller wraps once; original37/matched38 GPU images exact|Actual model observation completed by R690; preparation itself CPU/link only|No numerical rebuild, model value read or default change|
 | R688 allocation-origin GPU |3 inherited preparation CTests/sanitizers;49 method/17 fresh-state/54 reader controls;actual preflight regression test|Four synthetic comparisons/review/driver0;336 pairs/5376 FP64/12 graphs/240 arguments, 93 hashes/replay/two scans pass|Guarded origins −2.507202% latency;aligned +0.634872%,both replicates/orders agree. No new model PP/TG or default selection. [Every comparison and sample](OUTPUT-ALLOCATION-ORIGIN-R688.md)|
 | R687 original origin attempt |Frozen input/source/real exit1 and independent failure verification|Stopped before admission after staging at stale third preflight filename;GPU commands0,registry unchanged|No timing;actual failure retained and rejected by R688 CPU test|
 | R686 allocation-view preparation |Three CPU/sanitizer/composer CTests,exact saved numerical object/image|Actual follow-up is R688;R686 itself is CPU/host build only|No model/default change|

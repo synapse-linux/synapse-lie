@@ -25,5 +25,19 @@
   "model_result": "PP -0.173863%; every 2K..8K context/order pair negative; private OFF, normal R654 retained",
   "first_party_glue_license": "MIT",
   "allocation_origin_followup": "docs/development/validation/qwen-output-origin-r688-2026-10-31.json",
-  "actual_model_pointer_alignment_observed": false
+  "actual_model_pointer_alignment_observed": true,
+  "model_pointer_origin_capture": "docs/development/validation/qwen-output-model-loans-r690-2026-10-31.json",
+  "observed_origin_scope": {
+    "rows": 2048,
+    "M": 2560,
+    "K": 6144,
+    "regime": "C1 AR prefill",
+    "payload_mod256": [
+      0,
+      0,
+      0
+    ],
+    "events": 72,
+    "named_tensor_or_allocation_base_query": false
+  }
 }

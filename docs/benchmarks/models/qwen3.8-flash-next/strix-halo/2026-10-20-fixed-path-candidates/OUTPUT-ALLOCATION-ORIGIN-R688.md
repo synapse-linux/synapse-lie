@@ -1,4 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+Follow-up [R690](OUTPUT-MODEL-LOANS-R690.md) now observes all72 actual
+model payload tuples as `[0,0,0]` modulo256 in both native/private arms.
+The aligned component envelope matches this model scope. R688's original
+numbers and its then-missing runtime observation are retained below; no
+hardware cause or new model rate follows from this metadata capture.
+
 # R688: actual allocation-origin discriminator for the complete-tile output
 
 Decision: **COMPONENT_ALLOCATION_ORIGIN_REVERSES_VARIANT_RANKING**. Normal R654 and the private model OFF decision
@@ -35,8 +42,9 @@ are verified. This diagnosis is not replaced by a synthetic speed prediction.
 The old numerical fixture places16 guard elements before each payload. Its
 actual captured graph pointers have W/X/Y residues32/32/64 modulo256. The
 model source passes the SSM-output weight allocation and GDN/output buffers
-without these fixture prefixes. Actual model pointer residues have not been
-captured; hipMalloc origin alone is not a runtime pointer observation.
+without these fixture prefixes. At the R688 checkpoint the actual model
+pointer residues had not been captured; R690 above now records them. hipMalloc
+origin alone was not treated as a runtime pointer observation.
 
 R686 changes only the device allocation view. It retains the original owned
 base for release, requests255 extra bytes per allocation, and chooses the
@@ -54,7 +62,10 @@ images and function hashes match the saved R682/R683 object. The whole model
 is not executing in this fixture; actual producers, values, stream cadence,
 module working set and hardware cache transactions are separate questions.
 
-Keep the private model path OFF. Capture actual model pointer origins before attributing its regression; this fixture proves a joint W/X/Y-origin interaction, not its hardware cause or actual model alignment. Do not add a context cutoff.
+Keep the private model path OFF. R690 closes the actual model pointer-origin
+observation requested at this checkpoint. This fixture establishes a joint
+W/X/Y-origin interaction; a hardware cause remains unmeasured. Do not add a
+context cutoff.
 
 ## Verification and preserved pre-admission failure
 

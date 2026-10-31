@@ -91,13 +91,22 @@
       pairs/5376 FP64/12 graphs/all hashes/saved CPU replay/two scans pass.
       All four outputs/sources identical;actual graph origins verified.
       Private model remains OFF;this component test supplies no new PP/TG.
-- [ ] Reconcile actual producer/operand/stream conditions with the isolated
-      fixture before another trial of this leaf. Signed trace ledger closes;
+- [x] R689 bounded C17 loan observer:12 CPU/sanitizer CTests,40 reader
+      controls,actual single wrapped caller and all38 images/archives exact.
+- [x] R690 actual model OFF/ON:72 W/X/Y/stream loans,all payloads mod256=0;
+      both requests/review/driver0,48 hashes/replay/two scans pass. This closes
+      the missing origin observation for this output family,not hardware cause.
+      Use its observed origin envelope for future output performance probes.
+- [ ] Reconcile remaining producer/operand-value/stream conditions before
+      another trial of this leaf; R690 already closes pointer origins.
+      Signed trace ledger closes;
       remaining35calls regress in all4chunks,not only the first dispatch.
       No unchanged256Kretry or fitted context cutoff;hardware cause unmeasured.
 - [ ] Complete the remaining current Q8/F16 source-byte and producer/consumer
       accounting and implement a distinct material reduction. Do not repeat
       R668/R680 unchanged or promote solely from lower logical read counts.
+      Next audit the larger selected SSM named-register lookahead and actual
+      encoded waits before changing its schedule; hardware cause is unproven.
       The SSM/HC families and2300PP/37ordinaryAR goals remain open;MTPpaused.
 
 

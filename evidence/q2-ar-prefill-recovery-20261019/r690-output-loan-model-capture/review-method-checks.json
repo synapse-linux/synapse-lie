@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "synthetic_method_fixture": true,
+  "current_model_capture": false,
+  "original_model_requests_simulated_only": 2,
+  "actual_successful_child_flows_checked": true,
+  "arbitrary_nonzero_origins_accepted": true,
+  "negative_controls": [
+    "missing-loan-0",
+    "extra-loan-0",
+    "capture-error-0",
+    "wrong-arm-0",
+    "model-exit-0",
+    "missing-loan-1",
+    "extra-loan-1",
+    "capture-error-1",
+    "wrong-arm-1",
+    "model-exit-1",
+    "input-physical_ids",
+    "job-output_ids",
+    "job-output_tokens",
+    "identity-prefix_cache_bytes",
+    "sample-preparation",
+    "command-argv",
+    "command-performance_assessed",
+    "storage",
+    "whole-image-prefix"
+  ],
+  "source_sha256": {
+    "test-review.py": "37bdc4db226def61e6a5da1e6d81b8c3ae16fdb71af2be201793b4235b5947f7",
+    "review.py": "13eea6eef79ded8387c889c8b14fc2e8312f65fdb6da6f5cf530a2bf9e759a60",
+    "core-case.py": "39062ce2b8176007e37cd9712b40436afb0552cbfd2c82d278850eb5a47b4b16"
+  }
+}

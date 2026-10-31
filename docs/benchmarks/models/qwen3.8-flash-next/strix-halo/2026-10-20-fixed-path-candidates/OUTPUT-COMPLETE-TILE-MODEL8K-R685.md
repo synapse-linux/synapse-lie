@@ -1,10 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[R690](OUTPUT-MODEL-LOANS-R690.md) completes the subsequent origin observation:
+all72 actual model W/X/Y tuples are aligned modulo256 in both arms, matching
+R688's slower aligned-component envelope. R685's model measurements remain
+unchanged; this does not identify a hardware mechanism or explain its entire
+loss by alignment alone.
+
+
 Follow-up [R688](OUTPUT-ALLOCATION-ORIGIN-R688.md) proves an origin-dependent
 ranking reversal in the controlled component: guarded −2.507202% latency,
 payload-aligned +0.634872%, with identical source values and full outputs.
-Actual model pointer origins have not yet been observed; this is a concrete
-next discriminator, not proof of a hardware cause or a replacement model rate.
+The runtime-origin observation was still pending at R688; R690 above closes
+that observation. Neither diagnostic establishes a hardware cause or replaces
+the model rates below.
 
 # R685: actual complete-tile Q8 output model comparison
 
@@ -83,8 +91,9 @@ hardware explanation are unmeasured. Isolated graph-event averages and in-model
 single-kernel intervals have different timing scopes; their absolute times are
 not compared as if they were the same benchmark.
 
-Next: reconcile the actual producer, operands and stream conditions with the
-isolated fixture before another trial of this exact specialization. Do not
+The subsequent R690 observation closes the pointer-origin question. Producer
+values and stream conditions remain separate from this observation; reconcile
+them before another trial of this exact specialization. Do not
 repeat it unchanged through 256K or infer a prefix cutoff from these samples.
 Larger current Q8/SSM/Q2 stage work and the broader PP/AR goals remain open.
 

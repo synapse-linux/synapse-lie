@@ -1,3 +1,15 @@
+## 2026-10-31 — R690 actual output-loan FINE
+
+Plan `c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859`. Both original-model commands,masked preflight,
+frozen reviewer and driver0;72 loan records,48 hashes,exact CPU replay and two
+external scans pass. Strong `76f6d106844b705a0e981ff4c09e41b95d4f2a6791a63506275b9f4399776e02`;
+release `020fce366af8a196e14fd51d9a76d0732970dc905a18c1d3e9ce243cfb07989c` at `2026-10-31T21:45:02.429646+00:00`.
+Owned PID/start/groups absent,KFD empty,unchanged boot/model and exact registry
+links. Scans precede CPU replay;no later scan or waived-lock/port action claimed.
+Owner-waived leases=[]/ports=[];no owned job,FD,lease,waiter,reservation or future
+grant. Metadata capture only,no new PP/TG or default change. New GPU scope
+requires a fresh plan/live gates;no remote cleanup.
+
 ## 2026-10-31 — R688 actual origin FINE
 
 Plan `958e8dbe848bc8ca01c4034d4cb17a573b80cbfec46e801dc00878f77a4a4396`. Four fixtures/preflights/reviewer/driver0;
@@ -16907,3 +16919,19 @@ object/binaries/data/timing and4800s/900s/CPU100C bounds. Fresh R685 predecessor
 boot/registry/KFD/model-stat/resources gates pass and repeat before stage.
 Owner-waived leases=[]/ports=[];no future grant or remote build/install/tuning/
 model hash/conversion/cleanup. Scope is synthetic,not model PP/TG or quality.
+## 2026-10-31 — R690 actual output-loan model scope frozen
+
+Run `lie-output-loan-capture-20261031-r690`, plan
+`c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859`.
+Two original-Qwen-Q2 C1 physical2048/chunk2048/TG1/cache0 requests on the exact
+R684/R685 OFF/ON composition, plus one masked identity preflight. Private C17
+host logging observes36 opaque W/X/Y/stream loans per arm after one original
+enqueue. No alignment result is presupposed. Same38 GPU images and original
+archive inputs; no numerical/executor rebuild, GPU readback/event/sync or new
+GPU allocation. Instrumentation invalidates throughput; no quality or PP/TG claim.
+R68893hashes/full-array replay/strong/release and fresh boot/registry/KFD/model
+metadata/resources checks pass; runtime repeats gates before stage. CPU100C,
+900s/command,2400s whole,stop first failure. Owner-waived leases=[]/ports=[];
+no waived operation, remote build/install/tuning/model hash/conversion/cleanup
+or future grant. The owner keeper retains the existing bounded retirement and
+release flow; external verification and CPU replay follow release.

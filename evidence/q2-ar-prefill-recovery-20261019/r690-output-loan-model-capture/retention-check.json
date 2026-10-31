@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r689-output-loan-preparation/CTest.log",
+      "sha256": "62aa782eaf719961ab22073d5e4568e84c8e7510da3e9056e34c33929aca24f3",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r689-output-loan-preparation/CTest.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r689-output-loan-preparation/matched-C17-entry.txt",
+      "sha256": "db0c1a5c7761a746d2c22a62896e716096c1cd71d8ae345e6cbe284484c600d5",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r689-output-loan-preparation/matched-C17-entry.txt.raw.json"
+    }
+  ],
+  "excluded_build_and_binary_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/commit-paths.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/0-loan-control-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/0-loan-control-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/0-loan-control-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/0-loan-control-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/1-loan-candidate-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/1-loan-candidate-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/1-loan-candidate-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/1-loan-candidate-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/lie-output-loan-capture-20261031-r690/fixture-bench",
+    "evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/metadata.tar.gz"
+  ],
+  "original_frozen_bytes_unchanged": true,
+  "raw_arrays_and_GPU_objects_not_staged": true,
+  "files": 168,
+  "new_GPU_work": false
+}

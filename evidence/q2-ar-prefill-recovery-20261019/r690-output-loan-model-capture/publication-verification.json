@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "actual72_raw_pointer_records_independently_recovered": true,
+  "both_model_arms_match_aligned_fixture": true,
+  "artifact_hashes_reverified": 48,
+  "exact_frozen_CPU_replay_verified": true,
+  "all38_GPU_bytes_and_original_archives_verified": true,
+  "frozen_source_and_input_hashes_unchanged": true,
+  "normal_selection_and_all_canonical_model_rates_unchanged": true,
+  "early_CPU_failures_and_successful_child_tests_retained": true,
+  "new_performance_or_quality_claimed": false,
+  "hardware_cause_claimed": false,
+  "new_GPU_work": false,
+  "goal_complete": false
+}

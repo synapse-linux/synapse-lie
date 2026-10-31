@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/test-review.py", line 36, in <module>
+    result=M.check(root,want);assert result['passed']and result['metadata_events']==72
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r690-output-loan-model-capture/CPU-review-o6g9l8jq/review.py", line 49, in check
+AssertionError: core-case.py

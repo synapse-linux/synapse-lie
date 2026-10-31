@@ -1,0 +1,14 @@
+[1/14] Building C object CMakeFiles/output-loan-formatter-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-loan-capture.c.o
+[2/14] Building C object CMakeFiles/output-loan-formatter-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-loan-capture.c.o
+[3/14] Building C object CMakeFiles/output-loan-wrapper-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-loan-wrap.c.o
+[4/14] Building C object CMakeFiles/output-loan-wrapper-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-loan-capture.c.o
+[5/14] Building C object CMakeFiles/output-loan-wrapper-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-loan-capture-wrap.c.o
+[6/14] Building C object CMakeFiles/output-loan-formatter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-loan-capture.c.o
+[7/14] Building C object CMakeFiles/output-loan-formatter-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-loan-capture.c.o
+[8/14] Building C object CMakeFiles/output-loan-wrapper-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-loan-wrap.c.o
+[9/14] Building C object CMakeFiles/output-loan-wrapper-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-loan-capture.c.o
+[10/14] Building C object CMakeFiles/output-loan-wrapper-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output-loan-capture-wrap.c.o
+[11/14] Linking C executable output-loan-formatter-normal
+[12/14] Linking C executable output-loan-wrapper-normal
+[13/14] Linking C executable output-loan-formatter-sanitized
+[14/14] Linking C executable output-loan-wrapper-sanitized

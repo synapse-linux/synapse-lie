@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "decision": "ACTUAL_MODEL_PAYLOADS_MATCH_ALIGNED_COMPONENT",
+  "actual_original_model_requests": 2,
+  "metadata_events": 72,
+  "arms": [
+    {
+      "case": "loan-control",
+      "candidate": false,
+      "events": 36,
+      "origin_counts": [
+        {
+          "payload_mod256": [
+            0,
+            0,
+            0
+          ],
+          "calls": 36
+        }
+      ],
+      "unique_weights": 36,
+      "unique_inputs": 1,
+      "unique_outputs": 1,
+      "unique_streams": 1,
+      "all_payloads_aligned256": true,
+      "all_match_guarded_fixture": false
+    },
+    {
+      "case": "loan-candidate",
+      "candidate": true,
+      "events": 36,
+      "origin_counts": [
+        {
+          "payload_mod256": [
+            0,
+            0,
+            0
+          ],
+          "calls": 36
+        }
+      ],
+      "unique_weights": 36,
+      "unique_inputs": 1,
+      "unique_outputs": 1,
+      "unique_streams": 1,
+      "all_payloads_aligned256": true,
+      "all_match_guarded_fixture": false
+    }
+  ],
+  "actual_C17_loans_verified": true,
+  "actual_model_payload_origins_observed": true,
+  "actual_allocation_base_or_tensor_names_queried": false,
+  "GPU_values_read": false,
+  "source_values_or_precision_changed": false,
+  "numerical_or_executor_rebuild": false,
+  "all38_GPU_images_and_original_archives_preserved": true,
+  "actual_selected_images_verified": true,
+  "fresh_per_dispatch_kernel_trace_claimed": false,
+  "physical_inputs_and_native_first_outputs_verified": true,
+  "performance_assessed": false,
+  "new_model_PP_TG": false,
+  "quality_assessed": false,
+  "R688_layout_matching_actual_model": "aligned",
+  "R688_guarded_operator_latency_delta_percent": -2.5072023414169666,
+  "R688_aligned_operator_latency_delta_percent": 0.6348722409657831,
+  "R683_guarded_component_win_not_a_model_gain": true,
+  "numerical_results_or_raw_timings_invalidated": false,
+  "hardware_transaction_cause_proven": false,
+  "full_R685_loss_attributed_solely_to_alignment": false,
+  "artifact_hashes_verified": 48,
+  "exact_saved_CPU_replay": true,
+  "external_two_scans_passed": true,
+  "external_scans_precede_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "plan_sha256": "c76bfdff8937bc760fa4f22ed45c574fc199f50f3934c87ea5ebeee0f8c76859",
+  "strong_sha256": "76f6d106844b705a0e981ff4c09e41b95d4f2a6791a63506275b9f4399776e02",
+  "release_sha256": "020fce366af8a196e14fd51d9a76d0732970dc905a18c1d3e9ce243cfb07989c",
+  "released_at": "2026-10-31T21:45:02.429646+00:00",
+  "original_driver_exit": 0,
+  "original_driver_elapsed_s": 37.82577794598183,
+  "peaks_C": {
+    "amdgpu/temp1_input": 66.0,
+    "k10temp/temp1_input": 58.375
+  },
+  "selected_normal": "R654",
+  "normal_default_changed": false,
+  "private_complete_tile_model_OFF": true,
+  "MTP_optimization_paused": true,
+  "waived_leases": [],
+  "waived_ports": [],
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "goal_complete": false,
+  "next": "Use the observed allocation envelope in future plain-output performance qualifiers while preserving guarded numerical cases and all old evidence. Return to the larger current SSM/Q8 stage: audit named-register lookahead readiness and actual machine-code waits before a distinct same-arithmetic candidate. No unchanged full-tile model retry or fitted context cutoff."
+}
