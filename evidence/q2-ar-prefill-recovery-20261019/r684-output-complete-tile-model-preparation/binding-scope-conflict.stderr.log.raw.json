@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/binding-scope-conflict.stderr.log",
+  "sha256": "bba26f51555f4ba701b3e5f535a052ae5e6577a0f32bed772957e4e523cb025e",
+  "utf8": "CMake Error at cmake/qwen-output-complete-tile-model.cmake:32 (message):\n  Complete-tile comparison conflicts with\n  LIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/object-check.cmake:4 (lie_qwen_output_complete_tile_bind_target)\n\n\n",
+  "unchanged_frozen_source": true
+}

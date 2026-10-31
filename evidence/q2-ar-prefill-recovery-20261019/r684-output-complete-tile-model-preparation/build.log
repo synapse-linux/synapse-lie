@@ -1,0 +1,14 @@
+[1/14] Building C object CMakeFiles/output-complete-tile-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_output_complete_tile_submit.c.o
+[2/14] Building C object CMakeFiles/output-complete-tile-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_output_complete_tile_model.c.o
+[3/14] Building C object CMakeFiles/output-complete-tile-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_output_q8_address.c.o
+[4/14] Building C object CMakeFiles/output-complete-tile-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[5/14] Building CXX object CMakeFiles/output-complete-tile-residency-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_output_complete_tile_residency.cpp.o
+[6/14] Building C object CMakeFiles/output-complete-tile-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_output_complete_tile_model.c.o
+[7/14] Building C object CMakeFiles/output-complete-tile-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_output_complete_tile_submit.c.o
+[8/14] Building C object CMakeFiles/output-complete-tile-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_output_q8_address.c.o
+[9/14] Building C object CMakeFiles/output-complete-tile-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[10/14] Linking C executable output-complete-tile-normal
+[11/14] Building CXX object CMakeFiles/output-complete-tile-residency-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_output_complete_tile_residency.cpp.o
+[12/14] Linking C executable output-complete-tile-sanitized
+[13/14] Linking CXX executable output-complete-tile-residency-normal
+[14/14] Linking CXX executable output-complete-tile-residency-sanitized

@@ -1,11 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R685 actual complete-tile model result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-COMPLETE-TILE-MODEL8K-R685.md):
+PP2048/TG128 C1 AR corpus-walk 2K–8K completes with all eight commands,
+147 hashes, exact saved CPU replay and retirement checks passing. Aggregate
+prefill 1617.580→1614.767 tok/s (−0.173863%); all four contexts regress in both
+AB/BA pairs. The private variant stays OFF; normal R654 remains selected.
+R683's isolated operator improvement is preserved, with its model gate now
+completed by this negative result. [Latest test index](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
 [R683 actual Q8/F16 output GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-FIXED-R683.md):
 complete-tile latency 3.134656→3.035415 ms (−3.165927%), all 12 pairs and both
 orders favorable; the matched shape-only comparison improves −3.953313%.
 All 252 complete pairs/4032 FP64/76 hashes/replay/retirement checks pass.
-Retained for shared-model qualification; normal R654 unchanged, no new PP/TG.
+R685 above completes its model follow-up with a regression; the isolated
+operator positive remains retained. Normal R654 is unchanged.
 
 [R680 actual packed-HC GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PACKED-R680.md)
 R680 completes a new actual .157 GPU test of packed-LDS HCdown after R678

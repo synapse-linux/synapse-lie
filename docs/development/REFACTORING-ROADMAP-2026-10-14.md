@@ -78,9 +78,17 @@
       replay and two scans pass. Native/full −3.165927%, shape/full −3.953313%;
       all 24 pairs and both orders improve. Shape-only is mixed. All 42 pairs
       and original local failures retained; normal R654 unchanged.
-- [ ] Connect the exact qualified complete-tile object through the shared C17
-      owner, preserving all normal R654 images and native AR/tail paths. Then
-      measure matched PP2048/TG128 C1 AR corpus walk before default selection.
+- [x] R684 connects the exact qualified complete-tile object through the shared
+      C17 owner. Twelve CPU/sanitizer tests,13 public-CMake refusals,actual
+      target imports/host compiles,three links and38 images pass;failure retained.
+- [x] R685 actual PP2048/TG128 C1 AR2K..8K ABBA:8commands/review/driver0,
+      147hashes,144 selected calls/full outputs/images/exactCPUreplay/two scans
+      pass. PP−0.173863%,all8context/order pairs negative:privateOFF,normalR654.
+      R683 isolated positive preserved;this leaf's model gate is complete.
+- [ ] Reconcile actual producer/operand/stream conditions with the isolated
+      fixture before another trial of this leaf. Signed trace ledger closes;
+      remaining35calls regress in all4chunks,not only the first dispatch.
+      No unchanged256Kretry or fitted context cutoff;hardware cause unmeasured.
 - [ ] Complete the remaining current Q8/F16 source-byte and producer/consumer
       accounting and implement a distinct material reduction. Do not repeat
       R668/R680 unchanged or promote solely from lower logical read counts.

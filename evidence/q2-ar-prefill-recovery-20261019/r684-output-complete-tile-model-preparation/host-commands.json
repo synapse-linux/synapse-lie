@@ -1,0 +1,40 @@
+[
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/output_complete_tile_model",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-complete-tile-model-contract-r684",
+      "-DCMAKE_BUILD_TYPE=Debug"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-complete-tile-model-contract-r684",
+      "-j",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CTest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/output-complete-tile-model-contract-r684",
+      "-V",
+      "--output-on-failure",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0
+  }
+]

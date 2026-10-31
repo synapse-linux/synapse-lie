@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/model-build-thermal/command.log",
+  "sha256": "0232442d4ebce61a94af00571b682717336454360390b0e240167c36a2543d8e",
+  "utf8": "{\"completed\": \"configure-public-runtime\", \"actual_exit_code\": 0}\n{\"completed\": \"build-public-target-host-imports\", \"actual_exit_code\": 1}\nninja: error: 'lie-output-complete-tile/f16_projection.hip.o' missing and no known rule to make it\n\n",
+  "unchanged_frozen_source": true
+}

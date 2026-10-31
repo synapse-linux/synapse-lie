@@ -5,26 +5,26 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R683 actual GPU:252 pairs/4032FP64/76 hashes/replay/retirement pass;native/full-3.165927%,shape/full-3.953313%,24/24 faster,both orders. Model gate pending;normalR654 unchanged.",
-  "selected": "R654 automatic normal retained; R683 complete tile GPU-qualified for shared-model gate only. R680 packed HC remains OFF; R673 operator positive/R677 model counterevidence preserved. MTP optimization paused.",
+  "latest_completed_block": "R684 shared C17 integration/12 CPU tests/13 CMake refusals; R685 actual model8K:8 commands/review/driver0,147 hashes/replay/retirement pass. PP-0.173863%,all8pairs negative,privateOFF. R683 isolated positive retained;normalR654 unchanged.",
+  "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-output-fixed-20261031-r683",
-    "plan_sha256": "d0bf32ca75a26ee16022f3773c3fbeab0a683191351818fd621018164775facc",
-    "strong_sha256": "d28df631416673000e894820a9ef84f39afd8a52d085ebe31278ffe85c7fcd34",
-    "release_sha256": "9a62816d3a9b345cc42433dcf49cb73e06aa8985654ec16dbd9fd414949a81d1",
-    "released_at": "2026-10-31T20:05:54.562817+00:00",
+    "label": "lie-output-complete-tile-model8k-20261031-r685",
+    "plan_sha256": "b35a8e065225fa38f142faba48f6c54cdf8b59beb3b127902e6741386c9009dc",
+    "strong_sha256": "5632fa02d195a1710bca362ebe85dc1c7b18c25c7f1aef6b9eca0fd9c501ff4c",
+    "release_sha256": "01c8edfe2a77a6f23585066b1b4c04625fe7828fa2c19784bfb0c8e8ec634bb6",
+    "released_at": "2026-10-31T20:38:58.881961+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 76,
+    "artifact_hashes_verified": 147,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
     "future_grant": false,
-    "status": "OPERATOR_NUMERICAL_PASS_COMPLETE_TILE_RETAINED_MODEL_GATE_PENDING"
+    "status": "MODEL_FUNCTIONAL_PASS_PP_REGRESSION_PRIVATE_OFF"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Connect the exact full-tile object to the shared C17 model owner; preserve all normal R654 images and native AR/tails; then matched PP2048/TG128 C1 AR corpus walk. Shape-only is mixed; no default/model-rate claim.",
+  "next": "Keep normal R654. Reconcile actual producer/operand/stream conditions with the isolated fixture before another trial of this exact leaf; no cold-start-only explanation, fitted context cutoff or unchanged full-context retry. The larger current Q8/SSM/Q2 families remain open.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -51,20 +51,20 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-output-fixed-20261031-r683",
-    "plan_sha256": "d0bf32ca75a26ee16022f3773c3fbeab0a683191351818fd621018164775facc",
-    "strong_sha256": "d28df631416673000e894820a9ef84f39afd8a52d085ebe31278ffe85c7fcd34",
-    "release_sha256": "9a62816d3a9b345cc42433dcf49cb73e06aa8985654ec16dbd9fd414949a81d1",
-    "released_at": "2026-10-31T20:05:54.562817+00:00",
+    "label": "lie-output-complete-tile-model8k-20261031-r685",
+    "plan_sha256": "b35a8e065225fa38f142faba48f6c54cdf8b59beb3b127902e6741386c9009dc",
+    "strong_sha256": "5632fa02d195a1710bca362ebe85dc1c7b18c25c7f1aef6b9eca0fd9c501ff4c",
+    "release_sha256": "01c8edfe2a77a6f23585066b1b4c04625fe7828fa2c19784bfb0c8e8ec634bb6",
+    "released_at": "2026-10-31T20:38:58.881961+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 76,
+    "artifact_hashes_verified": 147,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
     "future_grant": false,
-    "status": "OPERATOR_NUMERICAL_PASS_COMPLETE_TILE_RETAINED_MODEL_GATE_PENDING"
+    "status": "MODEL_FUNCTIONAL_PASS_PP_REGRESSION_PRIVATE_OFF"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -6423,20 +6423,20 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-hc-down-packed-20261031-r680",
-    "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
-    "strong_sha256": "34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6",
-    "release_sha256": "d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2",
-    "released_at": "2026-10-31T19:32:19.468434+00:00",
+    "label": "lie-output-complete-tile-model8k-20261031-r685",
+    "plan_sha256": "b35a8e065225fa38f142faba48f6c54cdf8b59beb3b127902e6741386c9009dc",
+    "strong_sha256": "5632fa02d195a1710bca362ebe85dc1c7b18c25c7f1aef6b9eca0fd9c501ff4c",
+    "release_sha256": "01c8edfe2a77a6f23585066b1b4c04625fe7828fa2c19784bfb0c8e8ec634bb6",
+    "released_at": "2026-10-31T20:38:58.881961+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 53,
+    "artifact_hashes_verified": 147,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
     "future_grant": false,
-    "status": "OPERATOR_NUMERICAL_PASS_LATENCY_REGRESSION_PRIVATE_OFF"
+    "status": "MODEL_FUNCTIONAL_PASS_PP_REGRESSION_PRIVATE_OFF"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -17532,20 +17532,20 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-hc-down-packed-20261031-r680",
-    "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
-    "strong_sha256": "34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6",
-    "release_sha256": "d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2",
-    "released_at": "2026-10-31T19:32:19.468434+00:00",
+    "label": "lie-output-complete-tile-model8k-20261031-r685",
+    "plan_sha256": "b35a8e065225fa38f142faba48f6c54cdf8b59beb3b127902e6741386c9009dc",
+    "strong_sha256": "5632fa02d195a1710bca362ebe85dc1c7b18c25c7f1aef6b9eca0fd9c501ff4c",
+    "release_sha256": "01c8edfe2a77a6f23585066b1b4c04625fe7828fa2c19784bfb0c8e8ec634bb6",
+    "released_at": "2026-10-31T20:38:58.881961+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 53,
+    "artifact_hashes_verified": 147,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
     "future_grant": false,
-    "status": "OPERATOR_NUMERICAL_PASS_LATENCY_REGRESSION_PRIVATE_OFF"
+    "status": "MODEL_FUNCTIONAL_PASS_PP_REGRESSION_PRIVATE_OFF"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -18830,7 +18830,7 @@
     "actual_GPU_qualification_result": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json"
   },
   "latest_test_visibility": {
-    "model": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL8K-R677.md",
+    "model": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-COMPLETE-TILE-MODEL8K-R685.md",
     "test_index": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
     "model_PP_TG_pending": false
   },
@@ -22563,7 +22563,7 @@
       "AR_tps": 27.77869647617799
     }
   ],
-  "latest_result_commit_reference": "Git history for HC-UP-PANEL-NORMAL8K-R649.md; CURRENT cannot bind its own commit hash.",
+  "latest_result_commit_reference": "Git history for OUTPUT-COMPLETE-TILE-MODEL8K-R685.md; CURRENT cannot bind its own commit hash.",
   "r650": {
     "status": "PRIVATE_SOURCE_CPU_STATIC_QUALIFIED_GPU_PENDING",
     "GPU_used": false,
@@ -23202,16 +23202,25 @@
     "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred."
   },
   "latest_local_preparation": {
-    "label": "R682",
-    "path": "evidence/q2-ar-prefill-recovery-20261019/r682-output-fixed-preparation/ISA-audit.json",
+    "label": "R684",
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/build-receipt.json",
     "passed": true,
-    "CPU_CTests": 4,
-    "GPU_used": false
+    "CPU_CTests": 12,
+    "CMake_refusals": 13,
+    "GPU_used": false,
+    "model_followup": "R685 actual model gate complete; private OFF"
   },
   "latest_operator_qualification": {
     "label": "R683",
     "report": "docs/development/validation/qwen-output-fixed-r683-2026-10-31.json",
     "passed": true,
     "model_PP_TG_measured": false
+  },
+  "latest_model_qualification": {
+    "label": "R685",
+    "report": "docs/development/validation/qwen-output-complete-tile-model8k-r685-2026-10-31.json",
+    "passed": true,
+    "normal_promotion": false,
+    "all_context_PP_pairs_negative": true
   }
 }

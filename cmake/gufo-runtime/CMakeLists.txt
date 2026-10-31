@@ -751,3 +751,10 @@ endif()
 # same lossless numerical bodies. Normal bench/server use one C17 model owner.
 include("${LIE_ROOT}/cmake/qwen-hc-up-panel-delivery.cmake")
 lie_qwen_hc_up_panel_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")
+
+# This screen imports the exact qualified leaf and the current normal owner;
+# it does not disable unrelated automatic SSM/HC defaults in the parent.
+option(LIE_QWEN_OUTPUT_COMPLETE_TILE_MODEL_SCREEN
+  "Build the internal qualified complete-tile output model comparison" OFF)
+include("${LIE_ROOT}/cmake/qwen-output-complete-tile-model.cmake")
+lie_qwen_output_complete_tile_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")

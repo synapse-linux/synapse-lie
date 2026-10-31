@@ -1,0 +1,1 @@
+{"passed": true, "decision": "RETAIN_NORMAL_MODEL_PP_REGRESSION", "aggregate": {"PP": {"control_tps": 1617.5795292280775, "candidate_tps": 1614.7671600050223, "delta_percent": -0.17386280997245818}, "AR": {"control_tps": 27.774431712939478, "candidate_tps": 27.7596278208945, "delta_percent": -0.0533004318431507}}, "hashes": 147}

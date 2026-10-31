@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all37_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "4575d4b850faca24aa26a26322b6de15ea911e85c3afb4d59229b36068d31cad",
+  "binary_sha256": "97b767a3e13c461280ee62cda3b0ab64d133c7af7b5b6fe5a472821728a16f19",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::OutputFullTileKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*)",
+  "expected_image": {
+    "parent": {
+      "bytes": 2303728,
+      "sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242"
+    },
+    "candidate": {
+      "bytes": 2035056,
+      "sha256": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31"
+    }
+  }
+}

@@ -1,4 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+Model follow-up is now complete: [R685](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md)
+measures PP2048/TG128 C1 AR through 8K and regresses prefill by 0.173863%.
+The private variant stays OFF. The operator results below remain valid in
+their isolated scope; they are not a model speedup.
+
 # R683: actual complete Q8/F16 output GPU comparison
 
 The complete-tile candidate is retained for shared-model qualification. All 12

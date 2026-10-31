@@ -11,11 +11,17 @@
   "declarations": "tools/qualification/output-fixed-probe.hip",
   "reversible_specialization": "tools/qualification/output-fixed-compose.py",
   "actual_private_runtime": "lie_qualify_output_fixed",
-  "shared_model_caller_pending": true,
+  "shared_model_caller_pending": false,
   "measured_GPU": "gfx1151",
   "wave": 32,
   "arithmetic_or_precision_changed": false,
   "normal_default_changed": false,
-  "original_model_performance_measured": false,
-  "actual_GPU_qualification": "docs/development/validation/qwen-output-fixed-r683-2026-10-31.json"
+  "original_model_performance_measured": true,
+  "actual_GPU_qualification": "docs/development/validation/qwen-output-fixed-r683-2026-10-31.json",
+  "shared_C17_caller": "src/models/qwen_output_complete_tile_submit.c:lie_hip_qwen_dense_f16",
+  "private_CMake_binding": "cmake/qwen-output-complete-tile-model.cmake",
+  "host_only_residency": "kernels/hip/qwen_flash/output_complete_tile_residency.hip",
+  "model_qualification": "docs/development/validation/qwen-output-complete-tile-model8k-r685-2026-10-31.json",
+  "model_result": "PP -0.173863%; every 2K..8K context/order pair negative; private OFF, normal R654 retained",
+  "first_party_glue_license": "MIT"
 }

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r685-output-complete-tile-model8k/retain.py", line 38, in <module>
+    assert check.returncode in [0, 1, 2], (str(p), check.returncode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r684-output-complete-tile-model-preparation/CTest.log', 3)

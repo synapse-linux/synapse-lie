@@ -3,14 +3,16 @@
 
 ## Most recent test coverage
 
-[Latest complete original-model test](IQ2-HEADER-REUSE-MODEL8K-R677.md);
+[Latest complete original-model test](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
 [latest GPU operator timings](OUTPUT-FIXED-R683.md).
 
 [Previous Q2 experiment table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
-| R683 exact-shape output GPU | 3 qualifier CTests/sanitizers, 51 method controls, exact saved CPU replay | Three actual GPU comparisons/review/driver 0; 252 pairs/4032 FP64/9 graphs/76 hashes/two scans | Native/full 3.134656→3.035415 ms (−3.165927%); shape/full −3.953313%, 24/24 faster, both orders. Retained for model gate; [all tests and samples](OUTPUT-FIXED-R683.md) |
+| R685 actual complete-tile model |205 method/22 fresh-state controls, exact saved CPU replay and independent integer-duration publication verification|Two8K profiles, two warmups, four ABBA walks; all8commands/review/driver0, 147hashes, outputs/images/two scans pass|PP1617.580→1614.767(−0.173863%), all4contexts/bothorders negative; privateOFF, normalR654 retained. [Every rate and sample](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md)|
+| R684 shared C17 output caller |12 CPU/sanitizer tests, 13 public-CMake refusals, actual target imports/host compiles, three links/38 images exact|Actual model verification completed by R685; no GPU run at preparation itself|R683 positive operator is connected; R685 model counterevidence retained, no normal change|
+| R683 exact-shape output GPU | 3 qualifier CTests/sanitizers, 51 method controls, exact saved CPU replay | Three actual GPU comparisons/review/driver 0; 252 pairs/4032 FP64/9 graphs/76 hashes/two scans | Native/full 3.134656→3.035415 ms (−3.165927%); shape/full −3.953313%, 24/24 faster, both orders. Model gate completed by negative R685; operator positive retained. [All operator tests and samples](OUTPUT-FIXED-R683.md) |
 | R682 exact-shape output implementation | 4 CPU/sanitizer/entry/composition/bounds CTests; exact native function/full metadata; 48 KiB LDS/zero spills | Completed by R683; R682 itself CPU/static only | No model PP/TG or default change |
 | R681 current output source price | 36 original Q8_0 tensors and current caller; 70.022423 ms/chunk, 519045120 source operand bytes/operator | Reuses closed R677 trace; no new GPU request | Not physical DRAM or a new model rate |
 | R680 packed HC complete operator |4qualifier CTests/sanitizers,49method/stage/failure controls,exact saved fullCPUreplay|Two actual GPU comparisons/review/driver0;240pairs/432FP64/336timed arrays/graphs/images/53hashes/two scans|Operator0.731318→0.775851ms(+6.089417%);matched+5.137672%,0/24faster,both orders slower;privateOFF;[every sample](HC-DOWN-PACKED-R680.md). No model retry because complete operator regresses.|
@@ -70,7 +72,7 @@ PP2048/TG128 ABBA gate. Normal R654 remains selected.
 pairs regress for uniform40 and improve for skewed routing, with the same sign
 in both orders. Both results and all warmups are retained. The favorable skew
 scope motivates a routing-aware follow-up; no model/default promotion is claimed.
-R662 is the latest private model comparison;R655 below remains selected normal-delivery evidence.
+R685 above is the latest private model comparison; R655 below remains selected normal-delivery evidence.
 
 [R655 normal original-model delivery](SSM-GRID4-NORMAL8K-R655.md) is complete.
 PP2048/chunk2048/TG128, C1 AR/noMTP, physical 2K/4K/6K/8K, same frozen

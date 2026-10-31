@@ -1,3 +1,32 @@
+## 2026-10-31 — R685 actual shared output FINE
+
+Run `lie-output-complete-tile-model8k-20261031-r685`, plan
+`b35a8e065225fa38f142faba48f6c54cdf8b59beb3b127902e6741386c9009dc`.
+All eight model commands, masked preflights, frozen reviewer and driver exit0.
+147 artifact hashes, exact saved CPU replay and two external scans pass.
+Strong `5632fa02d195a1710bca362ebe85dc1c7b18c25c7f1aef6b9eca0fd9c501ff4c`;
+release `01c8edfe2a77a6f23585066b1b4c04625fe7828fa2c19784bfb0c8e8ec634bb6`
+at `2026-10-31T20:38:58.881961+00:00`. Owned PID/start/groups absent, KFD empty,
+model metadata/boot unchanged, exact registry links. Scans precede CPU replay;
+no later scan or waived-lock/port operation claimed. Owner-waived leases=[] /
+ports=[]; no owned GPU job, waiter, reservation or future grant. Private output
+variant OFF after model PP regression; normal R654 and MTP state unchanged.
+New GPU scope requires a fresh frozen plan and live checks. No remote cleanup.
+
+## 2026-10-31 — R685 shared Q8 complete-tile model screen frozen
+
+Run `lie-output-complete-tile-model8k-20261031-r685`, plan `b35a8e065225fa38f142faba48f6c54cdf8b59beb3b127902e6741386c9009dc`.
+Same saved executable/path/fatbin; sole complete-tile output OFF/ON. Two
+separate 8K diagnostic profiles, two warmups and four original-Qwen-Q2 C1 AR
+PP2048/chunk2048/TG128 corpus walks through physical 2K/4K/6K/8K in ABBA
+order. RAM0/liveOFF/SSD0, restore auto, capacity262273/Yarn2 remain unchanged.
+Exact R682/R683 object, shared C17 entry and all37 normal images retained;
+actual caller/loaded images/full IDs and all samples are required. CPU100C,
+2400s whole, stop first failure. R68376hashes/strong/release/replay and fresh
+boot/registry/KFD/modelstat/resources/installed-tool checks pass; runtime
+repeats gates before stage. Owner-waived leases=[]/ports=[], no waived action
+or future grant. No remote build/install/tuning/model hash/conversion/cleanup.
+
 ## 2026-10-31 — R683 actual output FINE
 
 Plan `d0bf32ca75a26ee16022f3773c3fbeab0a683191351818fd621018164775facc`.

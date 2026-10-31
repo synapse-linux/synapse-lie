@@ -1,3 +1,30 @@
+## 2026-10-31 — R684/R685 shared output integration and actual model test complete
+
+R684 connects the exact R682/R683 numerical object through the shared C17
+model entry. Twelve focused CPU/sanitizer tests, 13 CMake refusal controls,
+actual public-target object producers, three client links and all 37 normal
+images plus the exact qualified image pass. Initial producer-rule failure
+and actual exit1 are retained; this is an incremental build, not a clean build.
+
+R685 completes two separate profiles, two warmups and four original-Q2 C1 AR
+PP2048/chunk2048/TG128 ABBA walks through physical 2K/4K/6K/8K. All eight
+commands/preflights/review/driver exit0; all147 hashes, full outputs, selected
+images, exact saved CPU replay and two external retirement scans pass. Actual
+trace replaces all144 target calls, with unchanged other prefill sequences.
+PP1617.580→1614.767 tok/s (−0.173863%); AB/BA −0.114630/−0.233013%, all eight
+context/order pairs negative. AR27.7744→27.7596 is an unchanged-dispatch guard
+with opposing order signs. Private OFF, normalR654 retained; no gain floor.
+
+Signed diagnostic target +7.155984ms, other kernels +8.702420ms and full span
++16.764236ms close exactly with gap/overlap and zero residual. The remaining
+35 target calls also regress in every chunk; a first-dispatch-only cause is
+unsupported. Hardware/cache cause remains unmeasured; isolated event timing
+and model kernel intervals have distinct scopes. Reconcile real producer,
+operand and stream conditions before retrying this leaf, rather than repeat
+it unchanged through256K. Larger P01/P05/PP/AR goals remain open; MTP paused.
+CPU/GPU peaks78.125/79C;265.431s original driver, no restart or owned GPU job.
+[Every rate, sample, test and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-COMPLETE-TILE-MODEL8K-R685.md).
+
 ## 2026-10-31 — R681/R682/R683 actual output GPU test
 
 Three actual comparisons/preflights/review/driver exit 0. Complete-tile latency
