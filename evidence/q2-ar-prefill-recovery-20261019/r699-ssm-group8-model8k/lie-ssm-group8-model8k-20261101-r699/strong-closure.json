@@ -1,0 +1,69 @@
+{
+  "artifact_hashes": {
+    "0-profile-control-8192-command.json": "5c00e29219cd2dae09b143a8c0a95d59042ea14c97ca6114a60b65be1f2009f7",
+    "0-profile-control-8192-exit.json": "50862ec6fda9584876ca1786539e46d6c52f5152f52ba624ca63d98ee80a6ac6",
+    "0-profile-control-8192-images/expected-candidate.hsaco": "9578bce5632615868cd37032208572a43d852ff85802afe1338fac0d90fb58cd",
+    "0-profile-control-8192-images/expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "0-profile-control-8192-profile/cachyos-x8664/199053_agent_info.csv": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+    "0-profile-control-8192-profile/cachyos-x8664/199053_kernel_trace.csv": "776bf384ca85edb86d623eba47ece729068776d3aae6fc41ba19781621cf08a7",
+    "0-profile-control-8192.jsonl": "f97ce99738810f99c809915ba2b1f768926f11c27eb253aca0b7e06a9eda84b1",
+    "0-profile-control-8192.log": "d212f91eb1b0129f62b3adc1eb1c9391229e69e462e5d153ec918be9f9d08bea",
+    "admission.json": "e8e4a2edf479d293d088e6b5c7d5ce10707ce7088a666056f65ac7ebb3c17c49",
+    "binding.json": "3855f09bdfef82f9c3a2e34adf82079caa695af4984829c2c5cb4f5a8b98aac4",
+    "case-0-profile-control-8192.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-profile-control-8192.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-profile-control-8192.observations.json": "996b61396439d4bf7153e489685b2f7e8e8832c981b4d652b3ac83e6d80feb5c",
+    "case-0-profile-control-8192.usage.json": "29f31e3c4aee79cf28b6a7e120947e77747736d0b49f6471a0eb4729ceac6333",
+    "core-case.py": "d6994684fedddc289536596844e77b97a63d89dce6e18c828e25d574cb14b192",
+    "created-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "expected-candidate.hsaco": "9578bce5632615868cd37032208572a43d852ff85802afe1338fac0d90fb58cd",
+    "expected-parent.hsaco": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "keeper-progress.jsonl": "da9c7d243382861210432368b66c7307c86d117434af09744b5f48397b5ab9e2",
+    "plan.json": "35b6cc0697d49dbb20d258fce40a8a3bc11bd4e89957299cb74a295884c2b31b",
+    "profile-review.py": "527336ad9b4069fe6b7c6b3011d7faaa9579e6c0d34579abbf5ad648491866c1",
+    "qwen-bench": "2062f7f099c97e8adaa8f9ba67e59cd42903c1e96ba4dbb928339847f6dd5c93",
+    "qwen-candidate-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "qwen-control-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "reference-frontiers.json": "6326b6cd3e18e06388a7db8b3e6df4b3125f297cc3d719dd70339833dce3b125",
+    "review.py": "1876a4cd65148a965cf8a9c8328093c2059461aff137600939facc77994c0519",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "case": "profile-control-8192",
+      "index": 0
+    }
+  ],
+  "error": "RuntimeError('case 0/profile-control-8192 exited 1')",
+  "future_grant": false,
+  "label": "lie-ssm-group8-model8k-20261101-r699",
+  "observer_error": null,
+  "owned_identities": [
+    {
+      "pid": 199052,
+      "process_group": 199052,
+      "start_ticks": 89031567
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "35b6cc0697d49dbb20d258fce40a8a3bc11bd4e89957299cb74a295884c2b31b",
+  "scans": [
+    {
+      "groups": {
+        "199052": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "199052": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-31T23:25:57.869311+00:00"
+}

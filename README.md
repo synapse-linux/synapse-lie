@@ -2,6 +2,17 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R701 actual group8 model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md):
+all eight commands/review/replay pass; PP1609.556 to1617.130 tok/s(+0.470563%)
+through8K. Both whole-curve orders improve,2K/8K cell signs oppose. All147
+hashes and retirement pass; full-context/AR guards and normal admission remain
+open. [R700](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-HOST-FIX-R700.md)
+corrects the host HIP key and stale runner selector; numerical images unchanged.
+
+[R699 preserved failed attempt](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R699-FAILURE.md):
+first control fails the HC ownership check before the target SSM projection;
+ABBA did not start. No new model PP/TG; failure and retirement are retained.
+
 [R697 current SSM group8 test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID8-COMPONENT-R697.md):
 complete GPU operator 4.608376 to 4.591561 ms (-0.364879%), both order means
 favorable, 5/6 pairs faster. Retained for the shared-model gate; normal unchanged.

@@ -1,0 +1,1 @@
+test-old-key-mutant: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-group8-linked-residency.cpp:11: hipError_t __wrap_hipFuncGetAttributes(hipFuncAttributes *, const void *): Assertion `attributes && function == static_cast<const void *>(&lie_ssm_group8_host_handle)' failed.

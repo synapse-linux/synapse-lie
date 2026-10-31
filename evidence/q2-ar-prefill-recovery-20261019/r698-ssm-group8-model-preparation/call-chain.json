@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_launch_verified": false,
+  "original_archived_model_caller_sha256": "aee6341877955addb51b53b543b867e1dfb0103e1dc77e508b84d8184aeae79c",
+  "original_model_caller_bytes_unchanged": true,
+  "actual_external_SSM_variant_reference": true,
+  "actual_C17_submit_sha256": "0276acd0465366a76826aab58ad6edb5a6e949ce85c694dded587505614f6eb1",
+  "required_submit_references": [
+    "lie_qwen_ssm_grid4_fixed_plan",
+    "lie_hip_qwen_ssm_group8_resident",
+    "lie_qualify_ssm_grid8",
+    "lie_hip_qwen_f16_ssm_variant_retained"
+  ],
+  "shared_C17_entry_in_all_three_clients": {
+    "bench": {
+      "binary_sha256": "93225f08c34604d9ac28ef3b53282caf51dc931dac892edab3af2bfc9dd060bf",
+      "single_global_submit": true,
+      "address": 1651376,
+      "bytes": 400,
+      "unused_qualified_local_export_count": 1
+    },
+    "server": {
+      "binary_sha256": "ca2e36c79001e1c2326605eae23e475977fa6d72c9f27a3df71a2ab3062bff8e",
+      "single_global_submit": true,
+      "address": 1627888,
+      "bytes": 400,
+      "unused_qualified_local_export_count": 1
+    },
+    "captured": {
+      "binary_sha256": "2062f7f099c97e8adaa8f9ba67e59cd42903c1e96ba4dbb928339847f6dd5c93",
+      "single_global_submit": true,
+      "address": 1669744,
+      "bytes": 400,
+      "unused_qualified_local_export_count": 1
+    }
+  },
+  "exact_saved_HIP_handle_binding": true,
+  "no_numerical_rebuild": true,
+  "no_model_performance_claim": true
+}

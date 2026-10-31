@@ -1,3 +1,77 @@
+## 2026-11-01 — R701 FINE: actual model comparison and retirement pass
+
+Run `lie-ssm-group8-model8k-20261101-r701`, plan
+`e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e`.
+All8 original-model commands/preflights/independent review/driver exit0;
+147hashes, exact saved CPU replay, selected images/outputs pass. Strong
+`727cacd2295861ac151bfe46b912d4f8e35b912abc16eb99303c271dd7357433`;
+release `7e77c9aeb4c65ef85b8a63b730a58e38e21a307832dd26840999d7499a2f9e39`
+at `2026-10-31T23:48:12.585748+00:00`. Two external scans verify owned PID/
+start/groups absent,KFDempty,boot/modelstat unchanged and exact receipt/registry
+links. Scans precede CPU replay;no later live scan claimed. CPU/GPU sampled
+78.625/78C,CPU100C bound. Owner-waived leases=[]/ports=[];no owned job/FD/lease/
+waiter/reservation/future grant remains. No remote cleanup or new admission.
+NormalR654 retained; observed PP+0.470563% has context/order/AR/full-context
+qualification limits recorded separately. R699 failed receipts remain preserved.
+
+## 2026-11-01 — R701 corrected shared-core group8 model scope frozen
+
+Run `lie-ssm-group8-model8k-20261101-r701`, plan
+`e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e`.
+Same original-Q2 C1 AR PP2048/chunk2048/TG128 physical2K/4K/6K/8K
+corpus-walk protocol; two8K diagnostic profiles,two process warmups,four ABBA
+walks. R700 corrects only host HIP handle-address lookup; all38 numerical
+images and every other archived member remain exact. Actual old-key object
+fails the linked CPU interceptor;14 host/sanitizer tests pass. Runner now
+sets LIE_DIAG_SSM_GROUP8, not the stale output selector;211 method/22 live-state
+controls pass, including rejection of actual saved R699 commands. R699's failed
+workload and successful owned retirement remain failed/retired, not promoted.
+Fresh read-only boot/registry/KFD/modelstat/CPU/RAM/disk/source/profiler gates
+pass against R699 release5e303560; runtime repeats gates before stage.
+Owner-waived leases=[]/ports=[], CPU100C,180s/profile,300s/walk,2400s whole,
+stop first failed command; collection/hash/review, owned strong closure,
+release and external scans required. No numerical rebuild,model mutation,
+remote build/install/tuning/foreign cleanup/Terminal Bench or future grant.
+NormalR654 remains selected; no model PP/TG gain claimed before completion.
+
+## 2026-11-01 — R699 FINE: failed control, owned retirement verified
+
+Run `lie-ssm-group8-model8k-20261101-r699`, plan
+`35b6cc0697d49dbb20d258fce40a8a3bc11bd4e89957299cb74a295884c2b31b`.
+Only case0/control profile ran; actual model/driver exit1 with HC ownership
+failure. Partial model GPU execution occurred, target SSM and ABBA did not.
+No PP/TG or quality result. All30 artifact hashes verify; strong
+`e7a74ffb774055d1162375278ed399e7a47700090e7e624e6bf333f8b34e9ed7`,
+release `5e303560b6c1c7ecd7c5cdca4baf1b5a1d55183a1c77d7bab1c2b25eef0ad787`
+at `2026-10-31T23:25:57.869484+00:00`. Two saved external scans verify owned
+PID/start/groups absent, KFD empty, unchanged boot/modelstat and exact release
+registry links. Owner-waived leases=[]/ports=[]; no owned job, lease, waiter,
+reservation or future grant remains. The workload result stays failed.
+A corrected retry requires a fresh plan against this release; earlier R697
+success does not qualify the model integration. No new live scan is claimed.
+
+## 2026-11-01 — R699 shared-core SSM group8 model8K scope frozen
+
+Run `lie-ssm-group8-model8k-20261101-r699`, plan
+`35b6cc0697d49dbb20d258fce40a8a3bc11bd4e89957299cb74a295884c2b31b`.
+Original Qwen Q2, same saved executable/path in both arms; sole
+LIE_DIAG_SSM_GROUP8 OFF/ON. Exact R696/R697 numerical object imported without
+recompile, all37 normal images plus exact qualified module; bench/server/
+captured share C17 submission. Fourteen C17/sanitizer/host-residency tests,
+14public-CMake refusals and actual three-client caller/handle binding pass.
+205 method/22 fresh-state controls pass. Two8K rocprof diagnostics TG1,
+two complete process warmups, four original C1 AR corpus walks ABBA at
+physical2K/4K/6K/8K,PP2048/chunk2048/TG128,noMTP. Original tokens,cacheOFF/
+RAM0,live-session-cacheOFF,restoreauto and snapshot timing policy preserved;
+no altered measurement reference or context selector. Actual144 candidate
+SSM calls/profile and complete loaded images remain to be verified.
+Fresh R697 strong/release/registry/KFD/boot/modelstat/source-storage/resources
+pass;runtime repeats gates before stage. Owner-waived leases=[]/ports=[],
+CPU100C,180s/profile,300s/walk,2400s whole,stop first failure. Collection/hash,
+independent review,replay,strong owned-group closure,release and external
+checks required. No remote build/install/tuning/model hash/conversion,
+Terminal Bench,foreign cleanup or future grant. NormalR654 remains selected.
+
 ## 2026-11-01 — R697 current SSM group8 FINE
 
 Plan `5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33`;

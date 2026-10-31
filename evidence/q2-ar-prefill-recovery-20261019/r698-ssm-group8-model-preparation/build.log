@@ -1,0 +1,14 @@
+[1/14] Building C object CMakeFiles/ssm-group8-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_group8_submit.c.o
+[2/14] Building C object CMakeFiles/ssm-group8-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_model.c.o
+[3/14] Building C object CMakeFiles/ssm-group8-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o
+[4/14] Building C object CMakeFiles/ssm-group8-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[5/14] Building CXX object CMakeFiles/ssm-group8-residency-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_residency.cpp.o
+[6/14] Building C object CMakeFiles/ssm-group8-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_group8_submit.c.o
+[7/14] Building C object CMakeFiles/ssm-group8-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_model.c.o
+[8/14] Building C object CMakeFiles/ssm-group8-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o
+[9/14] Building C object CMakeFiles/ssm-group8-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[10/14] Building CXX object CMakeFiles/ssm-group8-residency-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_ssm_group8_residency.cpp.o
+[11/14] Linking C executable ssm-group8-normal
+[12/14] Linking CXX executable ssm-group8-residency-normal
+[13/14] Linking C executable ssm-group8-sanitized
+[14/14] Linking CXX executable ssm-group8-residency-sanitized

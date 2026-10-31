@@ -5,6 +5,8 @@
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
+| [R701](SSM-GROUP8-MODEL8K-R701.md) | Original-Q2 C1 AR corpus-walk PP2048/TG128,2K/4K/6K/8K | Aggregate PP1609.556 ->1617.130 tok/s(+0.470563%) | All8 commands/review/replay/147 hashes pass;both whole-curve orders positive,2K/8K cell signs oppose;normal admission/full-context guards open |
+| [R699](SSM-GROUP8-MODEL8K-R699-FAILURE.md) | Shared-core original-Q2 8K model attempt | First control exits 1: HC normalized-view ownership changed | Partial GPU execution; target SSM not reached, ABBA not started, no valid new PP/TG; retired and released |
 | [R697](SSM-GRID8-COMPONENT-R697.md) | Complete GPU SSM projection + convolution, group4 vs group8 | 4.608376 -> 4.591561 ms/call (latency -0.364879%) | Numerics/replay pass;5/6 pairs and both order means favorable;retained for model test |
 | [R695](SSM-CURRENT-STAGES-R695.md) | Current SSM GPU stage diagnostic | Loop 150.716 us/wave; epilogue 19.577 us/wave; instrumentation +0.110830% | Numerics, clock/perturbation gates and replay pass; observation, no new model t/s |
 | [R693](SSM-B-LOOKAHEAD-COMPONENT-R693.md) | Complete GPU SSM projection + convolution boundary | 4.565132 -> 4.763390 ms/call (latency +4.342859%) | Numerical pass,0/6 faster pairs;private OFF |
@@ -15,10 +17,14 @@
 
 R689 is the C17 observer preparation used by R690, not another kernel variant.
 The last uninstrumented PP/TG comparison of the complete-tile candidate is
-R685. No full-256K retry of this regressing candidate was run. Normal R654
+R685; the newest model comparison of the distinct SSM group8 candidate is R701.
+No full-256K retry of the regressing complete-tile candidate was run. Normal R654
 remains selected; these experiments introduced no new default optimization.
-R697 retains a small positive complete-operator result. Its shared-core
-original-Q2 PP2048/TG128 model test remains pending; no gain in t/s is claimed.
+R697 retains a small positive complete-operator result. R698 connects its
+qualified object to shared C17 submission. R699 fails in the first control.
+R700 corrects the HIP lookup key and stale selector; R701 completes the actual
+PP2048/TG128 model gate through8K. Its observed aggregate PP+0.470563% remains
+context/order qualified, not a uniform improvement or normal promotion.
 R694 is diagnostic preparation; R695 completes its actual GPU gate. The
 initial eight-marker build spilled and was never run. The four-marker version
 passes its unchanged observation bounds; its intervals are not additive stage
@@ -27,7 +33,9 @@ R694/R695, and no new model benchmark follows the negative R693 operator test.
 
 ## Most recent test coverage
 
-[Latest complete original-model PP/TG test](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
+[Latest complete original-model PP/TG test](SSM-GROUP8-MODEL8K-R701.md);
+[previous complete-tile model comparison](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
+[latest failed model attempt](SSM-GROUP8-MODEL8K-R699-FAILURE.md);
 [latest actual model metadata diagnostic](OUTPUT-MODEL-LOANS-R690.md);
 [latest GPU operator timings](SSM-GRID8-COMPONENT-R697.md);
 [latest qualified GPU stage observation](SSM-CURRENT-STAGES-R695.md);
@@ -37,6 +45,10 @@ R694/R695, and no new model benchmark follows the negative R693 operator test.
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R701 group8 model comparison | 211 method/22 fresh-state refusals;24 unchanged ownership helpers;independent integer-time publication verification | All8 model commands/review/driver0;144 target calls/profile,full outputs/images,147 hashes/exact CPU replay/two scans pass | PP1609.556->1617.130(+0.470563%);AB+0.024602%/BA+0.917574%;4K/6K both positive,2K/8K opposing signs. AR guards/full-context remain open;normalR654 retained. [Every sample](SSM-GROUP8-MODEL8K-R701.md) |
+| R700 host lookup and selector correction | 14 host/sanitizer CTests;compiler-key proof;actual linked bridge passes and actual old-key object is rejected;all38 numerical images exact | Actual follow-up completed by R701 with unchanged HC ownership guard | Host integration defect corrected;no numerical arithmetic or benchmark-protocol change. [Proof and old-runner regression](SSM-GROUP8-HOST-FIX-R700.md) |
+| R699 group8 model attempt | 205 method/22 fresh-state controls; independent saved failure/retirement audit | First OFF/control profile exits1;1855 partial dispatches,zero target group4/group8;30 hashes/two external scans pass | No warmup or ABBA;no new PP/TG. HC ownership failure unresolved;normalR654 retained. [Failure and remaining checks](SSM-GROUP8-MODEL8K-R699-FAILURE.md) |
+| R698 shared C17 group8 integration | 14 C17/host/sanitizer tests,14 CMake refusals,three client links/call chains;37 original images plus exact private image | Model follow-up attempted by R699,not completed | CPU/link success does not establish model integration correctness or speed |
 | R697 current SSM group8 |5 source/sanitizer CTests;17 qualifier CTests;60 method/20 fresh-state controls;exact saved replay|Actual complete GPU operator/review/driver0;22 full pairs/44 FP64/3 changed-input graphs/48 timed arrays/32 hashes/two external scans pass|4.608376→4.591561ms(-0.364879%),AB-0.568273%/BA-0.160411%,5/6faster;one losing pair retained. Model gate pending;[all samples](SSM-GRID8-COMPONENT-R697.md)|
 | R696 current-parent group8 preparation |All1024 exact coordinates,960 changed owners;3 composition checks;actual C17 entry/mapping sanitizers;28 native functions/metadata exact|Actual follow-up completed by R697|Same211VGPR/48KiB LDS/zero spills/64WMMA/3551static packets;only block ownership changes,no default/model-rate claim|
 | R695 current SSM stage diagnostic |9 source/sanitizer and20 qualifier CTests;60 method/20 fresh-state controls;exact saved CPU replay|Actual GPU/independent review/driver0;22 full pairs/44 FP64/3 changed-input graphs/48 timed arrays/38 hashes/two scans pass;clock and perturbation qualified|No new t/s: native/marked4.635507/4.640645ms(+0.110830% observation cost),loop150.716us/wave versus epilogue19.577us/wave;[all samples and intervals](SSM-CURRENT-STAGES-R695.md)|

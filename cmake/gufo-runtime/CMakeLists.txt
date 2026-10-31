@@ -758,3 +758,9 @@ option(LIE_QWEN_OUTPUT_COMPLETE_TILE_MODEL_SCREEN
   "Build the internal qualified complete-tile output model comparison" OFF)
 include("${LIE_ROOT}/cmake/qwen-output-complete-tile-model.cmake")
 lie_qwen_output_complete_tile_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")
+
+# Same shared C17 SSM model entry for all clients; private qualified screen.
+option(LIE_QWEN_SSM_GROUP8_MODEL_SCREEN
+  "Build the internal qualified group8 SSM model comparison" OFF)
+include("${LIE_ROOT}/cmake/qwen-ssm-group8-model.cmake")
+lie_qwen_ssm_group8_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")

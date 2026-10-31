@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "decision": "POSITIVE_MODEL_RETAIN_FULL_CONTEXT_GATE_PENDING",
+  "normal_promotion": false,
+  "selected_normal_build": "build/ssm-grid4-normal-r654",
+  "normal_default_changed": false,
+  "actual_model_test": true,
+  "shared_C17_model_entry_verified": true,
+  "same_binary_OFF_ON": true,
+  "diagnostic_environment": "LIE_DIAG_SSM_GROUP8",
+  "actual_private_launches_OFF_ON": [
+    0,
+    144
+  ],
+  "actual_target_calls_per_profile": 144,
+  "native_AR_dispatch_unchanged": true,
+  "all_other_prefill_counts_and_geometry_equal": true,
+  "full_normalized_prefill_sequence_equal": true,
+  "complete_selected_images_verified": true,
+  "complete_runtime_module_census_claimed": false,
+  "R699_failed_attempt_preserved": true,
+  "corrected_host_lookup_GPU_verified": true,
+  "corrected_stale_selector_GPU_verified": true,
+  "HC_ownership_guard_unchanged": true,
+  "original_R699_HIP_error_code_recorded": false,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1609.5563144935586,
+      "candidate_tps": 1617.1302854337227,
+      "delta_percent": 0.47056265580538437
+    },
+    "AR": {
+      "control_tps": 27.473264475779338,
+      "candidate_tps": 27.766784779334568,
+      "delta_percent": 1.068385243457315
+    }
+  },
+  "per_context": [
+    {
+      "context": 2048,
+      "control": {
+        "PP": 1707.3262210135626,
+        "AR": 27.087320691867273
+      },
+      "candidate": {
+        "PP": 1713.7285765351382,
+        "AR": 27.759945672441695
+      },
+      "PP_delta_percent": 0.374993099899501,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": 2.4831728033418043,
+      "AR_positive_pairs": 1
+    },
+    {
+      "context": 4096,
+      "control": {
+        "PP": 1598.325092658956,
+        "AR": 27.23921263978639
+      },
+      "candidate": {
+        "PP": 1607.1763210179886,
+        "AR": 27.76824988742659
+      },
+      "PP_delta_percent": 0.5537814803562746,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": 1.9421899400552833,
+      "AR_positive_pairs": 2
+    },
+    {
+      "context": 6144,
+      "control": {
+        "PP": 1569.9380835354166,
+        "AR": 27.791358675348235
+      },
+      "candidate": {
+        "PP": 1580.3925041910989,
+        "AR": 27.774597628541624
+      },
+      "PP_delta_percent": 0.6659129277340359,
+      "PP_positive_pairs": 2,
+      "AR_delta_percent": -0.060310282064324205,
+      "AR_positive_pairs": 0
+    },
+    {
+      "context": 8192,
+      "control": {
+        "PP": 1570.2949867487978,
+        "AR": 27.789925080899984
+      },
+      "candidate": {
+        "PP": 1574.7262338538558,
+        "AR": 27.764350102366155
+      },
+      "PP_delta_percent": 0.28219201757961887,
+      "PP_positive_pairs": 1,
+      "AR_delta_percent": -0.09202967787562688,
+      "AR_positive_pairs": 0
+    }
+  ],
+  "order_pair_delta_percent": {
+    "PP": {
+      "a": 0.02460203887764134,
+      "b": 0.9175735526281814
+    },
+    "AR": {
+      "a": 2.238741928850718,
+      "b": -0.10183451781952124
+    }
+  },
+  "context_order_sign_counts": {
+    "PP": {
+      "both_positive": 2,
+      "both_negative": 0,
+      "opposed": 2,
+      "includes_tie": 0
+    },
+    "AR": {
+      "both_positive": 1,
+      "both_negative": 2,
+      "opposed": 1,
+      "includes_tie": 0
+    }
+  },
+  "isolated_component_positive_retained": true,
+  "all24_unprofiled_samples_retained": true,
+  "measured_frontiers": 16,
+  "warmup_frontiers": 8,
+  "diagnostic_frontiers": 2,
+  "excluded_samples": 0,
+  "minimum_gain_threshold": null,
+  "post_hoc_context_fitting": false,
+  "quality_assessed": false,
+  "full_context_tested": false,
+  "MTP_optimization_paused": true,
+  "signed_profile_target_delta_ns": 525591,
+  "signed_other_kernel_delta_ns": 961721,
+  "signed_profile_interval_deltas_ns": {
+    "kernel_ns": 1487312,
+    "union_ns": 1487312,
+    "span_ns": -519330,
+    "gap_ns": -2006642,
+    "overlap_ns": 0
+  },
+  "signed_profile_closure_residual_ns": 0,
+  "hardware_cache_or_bandwidth_cause_proven": false,
+  "artifact_hashes_verified": 147,
+  "exact_CPU_replay": true,
+  "external_retirement_passed": true,
+  "plan_sha256": "e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e",
+  "strong_sha256": "727cacd2295861ac151bfe46b912d4f8e35b912abc16eb99303c271dd7357433",
+  "release_sha256": "7e77c9aeb4c65ef85b8a63b730a58e38e21a307832dd26840999d7499a2f9e39",
+  "released_at": "2026-10-31T23:48:12.585748+00:00",
+  "CPU_peak_C": 78.625,
+  "GPU_peak_C": 78.0,
+  "driver_elapsed_s": 277.60831273399526,
+  "waived_leases": [],
+  "waived_ports": [],
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "goal_complete": false,
+  "next": "Retain the small positive without a gain floor. Qualify the same supported variant through256K before normal admission; preserve every context/order loss and unchanged AR guards."
+}

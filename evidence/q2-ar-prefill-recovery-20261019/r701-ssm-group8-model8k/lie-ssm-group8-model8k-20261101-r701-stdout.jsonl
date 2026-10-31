@@ -1,0 +1,10 @@
+{"event":"admitted","label":"lie-ssm-group8-model8k-20261101-r701","plan_sha256":"e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e"}
+{"actual_exit_code":0,"case":"profile-control-8192","event":"case_complete","index":0}
+{"actual_exit_code":0,"case":"profile-candidate-8192","event":"case_complete","index":1}
+{"actual_exit_code":0,"case":"control-warmup","event":"case_complete","index":2}
+{"actual_exit_code":0,"case":"candidate-warmup","event":"case_complete","index":3}
+{"actual_exit_code":0,"case":"control-a","event":"case_complete","index":4}
+{"actual_exit_code":0,"case":"candidate-a","event":"case_complete","index":5}
+{"actual_exit_code":0,"case":"candidate-b","event":"case_complete","index":6}
+{"actual_exit_code":0,"case":"control-b","event":"case_complete","index":7}
+{"admitted":true,"error":null,"event":"window_complete","passed":true}

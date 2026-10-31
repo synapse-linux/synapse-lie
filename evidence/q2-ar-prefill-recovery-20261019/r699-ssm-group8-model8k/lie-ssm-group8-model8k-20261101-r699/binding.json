@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "actual_call_chain_verification_sha256": "862516faa1cced93d2221e7494f94fc9a694ecee2182dab57e20710821a14981",
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all37_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "36af3cf02f3868c29fa9d994feb739024486ea0f310200fe43fba858e4b06127",
+  "binary_sha256": "2062f7f099c97e8adaa8f9ba67e59cd42903c1e96ba4dbb928339847f6dd5c93",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid4FixedKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid8Kernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "expected_image": {
+    "parent": {
+      "bytes": 2303728,
+      "sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242"
+    },
+    "candidate": {
+      "bytes": 2434496,
+      "sha256": "9578bce5632615868cd37032208572a43d852ff85802afe1338fac0d90fb58cd"
+    }
+  }
+}

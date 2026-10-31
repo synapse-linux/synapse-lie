@@ -1,3 +1,55 @@
+## 2026-11-01 — R700 host correction and R701 actual model benchmark completed
+
+The previous turn made progress by independently auditing/publishing the failed
+R699 attempt and its verified retirement. R700 now corrects the HIP key from
+the stored launch stub to the exact saved handle address. Fourteen host/
+sanitizer tests, compiler-generated-key proof and real linked interception
+pass; the actual old bridge is rejected. All38 numerical images remain exact.
+The stale output-selector launcher/reader was also corrected;211 method/22
+fresh-state controls, including actual saved R699 command rejection, pass.
+
+R701 completes both profiles,two warmups and four original-Q2 C1 AR ABBA
+corpus walks, PP2048/chunk2048/TG128 through8K. All8 commands/review/driver0,
+147hashes, exact saved CPU replay, full outputs/selected loaded images and
+two external retirement scans pass. Native/group8 target calls are144/0 and
+0/144 per profile; no target AR launch. HC ownership guard remains unchanged.
+
+Aggregate PP1609.556 to1617.130tok/s(+0.470563%); whole-curve AB/BA
++0.024602%/+0.917574%. At4K/6K both PP pairs improve;2K/8K oppose. AR
+aggregate+1.068385% has opposing order signs and slow first-control cells;
+6K/8K guards are slightly negative. No decode speedup or uniform improvement
+is claimed. Keep the small positive and all losses without a gain threshold;
+normalR654 remains selected until broader-context/AR qualification.
+
+Both closed traces now account for194kernel/58family rows,zero unknown.
+Prefill routed376.212ms,HC302.388ms,dense297.674ms perchunk; AR Q8/small
+dense18.847ms,HC7.016ms per observed step. These guide further source-priced
+work; they are not physical bandwidth or new throughput. No GPU work remains
+from R701. Full256K gate and broader PP2300/AR37 targets remain open.
+
+[Actual model rates, every sample/order and current family attribution](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md).
+
+## 2026-11-01 — R698 integration tested; R699 model attempt failed and released
+
+The exact qualified R697 group8 object is connected through shared C17
+submission to bench/server/captured-bench. Fourteen host/sanitizer checks,
+14 public-CMake refusals, actual caller binding and three client links pass.
+The original normal images and qualified numerical object are unchanged.
+
+R699's first original-Q2 OFF/control profile exits1 with
+`HC normalized-view ownership changed`. Partial GPU execution is retained;
+neither target SSM group4 nor group8 launches. Stop-first-failure prevents the
+remaining profile, warmups and ABBA. There is no new model PP/TG or quality
+result. All30 inventory hashes and saved external retirement checks pass;
+the failed workload remains failed. No active work remains from this window.
+
+The recent-test index now includes this attempted model test rather than
+ending at R697. R697's small operator gain is retained; normalR654 remains
+selected. Next: diagnose the HC ownership failure without bypassing the guard,
+then qualify the correction and complete a fresh model comparison.
+
+[Failure, exact scope and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R699-FAILURE.md).
+
 ## 2026-11-01 — R696/R697 current SSM group8 measured positive
 
 The prior goal turn made progress: R695 observation and the recent-test index

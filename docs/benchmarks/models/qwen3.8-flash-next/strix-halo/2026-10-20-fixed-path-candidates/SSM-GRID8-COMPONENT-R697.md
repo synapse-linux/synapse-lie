@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R696–R697: current SSM group8 complete-operator test
 
+The subsequent [R701 model comparison](SSM-GROUP8-MODEL8K-R701.md) completes
+the separate through8K model gate after preserving/correcting the failed R699
+attempt. Its context/order limits and full-context qualification remain explicit.
+The operator measurements below are unchanged.
+
 The group8 traversal passes complete GPU numerics and lowers mean operator
 latency by 0.364879%. Both order means improve; 5/6 measured pairs
 improve. The losing pair remains. Retain the candidate for the shared-model

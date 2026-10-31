@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/binding-scope-format.stderr.log",
+  "sha256": "27c9912220ab808da54c86cf6fd8aedbe76ac9b8ba77d4ef53ddbc3b59ab8876",
+  "utf8": "CMake Error at cmake/qwen-ssm-group8-model.cmake:26 (message):\n  SSM group8 comparison requires isolated optimized gfx1151\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake:4 (lie_qwen_ssm_group8_bind_target)\n\n\n",
+  "unchanged_frozen_source": true
+}

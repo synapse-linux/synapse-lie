@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/binding-NATIVE-missing.stderr.log",
+  "sha256": "a0ade5b7e3a0ac268c0822237e32bc6a18348ff39d674978499391cd8d5d28ba",
+  "utf8": "CMake Error at cmake/qwen-ssm-group8-model.cmake:13 (message):\n  SSM group8 comparison requires retained NATIVE object\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r698-ssm-group8-model-preparation/object-check.cmake:6 (lie_qwen_ssm_group8_object_check)\n\n\n",
+  "unchanged_frozen_source": true
+}

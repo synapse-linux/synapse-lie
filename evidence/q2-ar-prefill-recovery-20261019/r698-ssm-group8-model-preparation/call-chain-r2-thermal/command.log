@@ -1,0 +1,1 @@
+{"passed": true, "actual_external_call": true, "clients": ["bench", "server", "captured"], "GPU_used": false}

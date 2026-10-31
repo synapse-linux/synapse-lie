@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+include("${ROOT}/cmake/qwen-ssm-group8-model.cmake")
+if(BIND)
+ lie_qwen_ssm_group8_bind_target(nonexistent "${ROOT}")
+else()
+ lie_qwen_ssm_group8_object_check("${ROLE}")
+endif()
