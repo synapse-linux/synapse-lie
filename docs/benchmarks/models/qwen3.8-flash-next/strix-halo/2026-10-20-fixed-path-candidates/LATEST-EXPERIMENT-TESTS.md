@@ -3,13 +3,14 @@
 
 ## Most recent test coverage
 
-[Latest actual GPU experiment and all samples](Q8-PAIRED-TRANSPORT-COMPONENT-R668.md).
+[Latest actual model diagnostic](IQ2-CURRENT-ROUTE-CAPTURE-R670.md);[latest GPU operator timings](Q8-PAIRED-TRANSPORT-COMPONENT-R668.md).
 
 [Latest complete model table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
-| R669 current fixed-path/route-observer intake |Four focused normal/sanitizer CTests,actual C17 compile/link,all original link inputs/three normal executables/full GPU fatbin exact|No new GPU/model run;current48-map diagnostic still open|No t/s;source-priced HC/SiLU and current IQ2 costs from closed traces;[scope and evidence](FIXED-PATH-ROUTE-INTAKE-R669.md)|
+| R670 actual current-model route diagnostic |89method/15reader/20fresh-state controls,exact savedCPUreplay|One original-model PP2048/TG1 request;48Python/C17 maps,input/output11,wide128image,34hashes/two scans pass|No t/s:instrumented capture;counts/maps equalR347 for this prefix;[complete result](IQ2-CURRENT-ROUTE-CAPTURE-R670.md)|
+| R669 current fixed-path/route-observer intake |Four focused normal/sanitizer CTests,actual C17 compile/link,all original link inputs/three normal executables/full GPU fatbin exact|No GPU/model run at R669 itself;R670 above completes the48-map diagnostic|No t/s;source-priced HC/SiLU and current IQ2 costs from closed traces;[scope and evidence](FIXED-PATH-ROUTE-INTAKE-R669.md)|
 | R668 complete paired-Q8 operator |Three qualifier reader CTests,60method/20fresh-state controls,wrong-object refusal,exact saved CPU replay|Fixture/review/driver0;103fullpairs/76FP64/3graphs/97-function image/29hashes/two scans|Operator latency+0.058492%/+0.119725%;all28pairs/orders retained,privateOFF;no model-rate test|
 | R667 paired Q8 LDS transport |Five CTests/sanitizers,actual HIP build,96native functions/full metadata exact;64-bit LDS instructions verified|Completed subsequently by R668;this preparation checkpoint itself was CPU/static only|No model rate or selection;[actual preparation evidence](Q8-PAIRED-TRANSPORT-PREPARATION-R667.md)|
 | R666 current Q8 decode intake |Exact current R662/R663 shapes,counts and source bytes;prior negatives hash-pinned|Reuses closed traces,no new GPU|8.775967ms/25.6403%of one diagnostic step;not a new TG rate or physical ceiling|

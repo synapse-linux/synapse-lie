@@ -76,7 +76,7 @@ the qualification JSON;masked build-info proves binding only,not inference.
 Observed localCPU72C is below98C build margin. No .157 stage/job/lease/waiter/
 reservation,new GPU admission,model payload hash or future grant occurs.
 
-## Required next observation
+## Required next observation, completed by R670
 
 Freeze a separate bounded original-Qwen-Q2 C1 PP2048/TG1 diagnostic against the
 latest R668release,with fresh live checks and the same physical input. Collect
@@ -90,3 +90,5 @@ The2300PP/37ordinaryAR targets remain open;no easier target replaces them.
 [Current phase costs](CURRENT-PHASE-COSTS-R663.md).
 [Historical capture and its scope limits](IQ2-ROUTE-CAPTURE.md).
 [Latest completed actual GPU test](Q8-PAIRED-TRANSPORT-COMPONENT-R668.md).
+
+[R670 actual current-binary capture](IQ2-CURRENT-ROUTE-CAPTURE-R670.md) now closes this observation;it does not supply throughput.

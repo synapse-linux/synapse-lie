@@ -25,10 +25,11 @@
       Rebind the existing C17 route observer to current normal R654;four
       CPU/sanitizer tests,all original link inputs/normal binaries/GPU bytes
       exact,actual single host wrapper call verified. No new GPU/model result.
-- [ ] Freeze/complete one current PP2048/TG1 count/state/map diagnostic;
-      independently replay all48records and bind actual input/output/images.
-      Do not infer current route distribution from old R347 or report its
-      instrumented duration as PP/TG. Historical R349 replay is already done.
+- [x] R670 actual current-model PP2048/TG1 capture:all48Python/original-C17
+      replays,actual input/output11,complete selected wide128image,unchanged
+      storage,34hashes/exactCPUreplay/two external scans pass. Counts/state/maps
+      equalR347 for this prefix;instrumented timing is invalid. Native already
+      skips dead16fragments;R349 real mixed-route replay is completed negative.
 - [ ] Use that current envelope for a distinct material work/byte reduction;
       do not repeat R668 unchanged or select its favorable order stratum.
       The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling

@@ -1,3 +1,14 @@
+## 2026-10-31 — current-model route observer qualification
+
+R670 executes the existing R669 private C17 wrapper without numerical change.
+One C1physical2048/chunk2048/TG1 shared-core request yields48bounded metadata
+records;every count/state/expert-major map agrees with independent Python and
+original C17 replay. Production ABI and concurrency contracts are unchanged;
+this C1 diagnostic serialization is not a thread-safe production observation
+API or a performance measurement. The actual wide128codeobject is observed;
+the two identical image roles are not a complete loaded-module inventory.
+NormalR654andMTPstate unchanged. No new GPUcopy/event/sync or model mutation.
+
 ## 2026-10-31 — current private C17 route observation,public ABI unchanged
 
 R669 reuses the existing lie_qwen_route_prepare boundary and serializer;

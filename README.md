@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R670 actual current-model IQ2 route capture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CURRENT-ROUTE-CAPTURE-R670.md)
+passes all48 independent Python/C17 map replays,34artifact hashes,actual
+input/first output/loaded wide128image,unchanged direct storage and retirement.
+Counts/maps equal historicalR347 for this prefix;71.691542%of tails have
+at most16useful rows,but wholly dead16fragments are already skipped. This
+instrumented diagnostic supplies no PP/TG;normalR654 remains selected.
+
 [R669 fixed-path accounting and current route-observer preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-ROUTE-INTAKE-R669.md)
 prices current HC/Q8 work and reuses the C17 metadata observer with the selected
 normal binary. Four CPU/sanitizer tests and exact original link/GPU-byte checks

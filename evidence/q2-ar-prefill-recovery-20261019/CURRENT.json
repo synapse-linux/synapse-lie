@@ -5,17 +5,17 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R669 source-priced HC/Q8 fixed-path intake and current R654 C17 route-observer relink:4CPU/sanitizer tests,all original link inputs/normal binaries/fullGPUfatbin exact,actualhostcall verified.No newGPU/model capture or speed claim.",
+  "latest_completed_block": "R670 actual current-model C1PP2048/TG1 route observation:48independent Python/original-C17 replays,34hashes,exactCPUreplay/retirement pass.Current counts/state/maps equalR347 for same prefix.No PP/TG or numerical change.",
   "selected": "R654automatic shared HC/SSM delivery qualified byR655;R648retained.PrivateR662Q2,R665SSMloop,R668Q8pairedtransport allOFF;no model/default change from these negatives.",
   "latest_release": {
-    "label": "lie-q8-k-paired-transport-20261031-r668",
-    "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
-    "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
-    "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
-    "released_at": "2026-10-31T16:51:48.278628+00:00",
+    "label": "lie-current-iq2-route-capture-20261031-r670",
+    "plan_sha256": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be",
+    "strong_sha256": "065560bc59f8eba63eb36a9dccc87110c35b02c6bbe6b0044204d9de3851ec95",
+    "release_sha256": "dd61ab16d5b64734afb31deda17a6ed13bfd117b80b6eabf68153e4df7764e0f",
+    "released_at": "2026-10-31T17:32:43.718085+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 29,
+    "artifact_hashes_verified": 34,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze a single current-R654 C1PP2048/TG1 route-metadata diagnostic using the R669observer and identical input,against actualR668release. Fresh live gates,all48count/state/map records independently replayed,actualinput/output/images. Timing invalid:do not reportPP/TG or assume old histogram current. Then select a distinct material work/byte reduction from current envelope.",
+  "next": "Use this exact current48-map envelope for any distinct IQ2 operator proposal;preserve R349 mixed-route replay negative and selected native dead16 skips.No unchanged retry or model-throughput claim.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,14 +50,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q8-k-paired-transport-20261031-r668",
-    "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
-    "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
-    "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
-    "released_at": "2026-10-31T16:51:48.278628+00:00",
+    "label": "lie-current-iq2-route-capture-20261031-r670",
+    "plan_sha256": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be",
+    "strong_sha256": "065560bc59f8eba63eb36a9dccc87110c35b02c6bbe6b0044204d9de3851ec95",
+    "release_sha256": "dd61ab16d5b64734afb31deda17a6ed13bfd117b80b6eabf68153e4df7764e0f",
+    "released_at": "2026-10-31T17:32:43.718085+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 29,
+    "artifact_hashes_verified": 34,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -3676,7 +3676,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R665 complete negative operator result published;no active GPU scope. Normal R654 retained.",
+  "current_work": "Current route observation complete;next distinct material byte/work reduction remains open.NormalR654selected;MTP optimization paused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6363,7 +6363,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R669currentfixedpathpricing and C17observer attached to current normal binary,4CPUtests/LSan and exactGPU/link-input checks",
+  "current_goal_turn_classification": "progress:R670 actual current original-model capture and exact independent replays change the evidence gap to closed;historical real-route envelope confirmed",
   "last_completed_block": {
     "id": "R648",
     "result": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending"
@@ -22965,5 +22965,12 @@
     "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r669-current-fixed-path-route-intake",
     "next_gate": "Fresh frozen actual-model metadata diagnostic with48independently checked records;not a throughput benchmark",
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-PATH-ROUTE-INTAKE-R669.md"
+  },
+  "r670": {
+    "analysis": "evidence/q2-ar-prefill-recovery-20261019/r670-current-iq2-route-capture/analysis.json",
+    "validation": "docs/development/validation/qwen-current-iq2-route-capture-2026-10-31.json",
+    "passed": true,
+    "performance_assessed": false,
+    "metadata_events": 48
   }
 }

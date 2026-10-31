@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r670-current-iq2-route-capture/test-method.py", line 38, in <module>
+    else:raise AssertionError(key)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: backing

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "synthetic_method_fixture": true,
+  "current_model_capture": false,
+  "original_C17_replays_per_review": 48,
+  "negative_controls": [
+    "missing-event",
+    "extra-event",
+    "capture-error",
+    "descriptor-offset",
+    "command-argv",
+    "command-performance_assessed",
+    "input-physical_ids",
+    "job-output_ids",
+    "job-output_tokens",
+    "identity-prefix_cache_bytes",
+    "sample-preparation",
+    "model-exit",
+    "source-storage",
+    "complete-image-prefix",
+    "storage-size"
+  ],
+  "source_sha256": {
+    "test-review.py": "4f812a52576aa2c9a88c7f565204b182105be2feb21f86b58c3a5a8c0b17a4d8",
+    "review.py": "9b3622a787350f6f2505f48879f0810a637c74f873a6af7ee33c4ee66dbf3335",
+    "core-case.py": "eb1a92adb4c68d69e81b9ef76ea1b333d5af8f0482d7d6bd6beafaa57c9c0892"
+  }
+}

@@ -1,3 +1,18 @@
+## 2026-10-31 — R670 current original-model route diagnostic complete
+
+The missing R669 GPU/model observation now runs:one shared-core C1 physical
+2048/chunk2048/TG1 AR request,48exact Python/original-C17 replays,34artifact
+hashes,actual input/output11,complete selected wide128codeobject and unchanged
+direct source/cache storage. Workload/review/driver0,exact savedCPUreplay and
+two external scans pass. No numerical change or throughput/quality claim.
+Every count/state/map equals historicalR347 for this prefix:7023wide/10050tail,
+134719tail rows,7205tails<=16(71.691542%),782nonzero offsets. Already skipped
+dead16fragments are accounted separately;do not infer occupancy from capacity.
+R349 mixed-route replay remains completed negative;no unchanged retry.
+89method/15reader/20fresh-state controls pass;local setup failures retained.
+NormalR654selected,MTPpaused,no ownedGPUwork/futuregrant. Targets remain open.
+[Actual observation and exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CURRENT-ROUTE-CAPTURE-R670.md).
+
 ## 2026-10-31 — R669 current fixed-path pricing and route observer rebound
 
 The reached HC-down/up pair carries1,271,398,400unique logical F16weight bytes

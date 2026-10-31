@@ -1,3 +1,33 @@
+## 2026-10-31 — R670 actual current-route diagnostic FINE
+
+Run `lie-current-iq2-route-capture-20261031-r670`,plan SHA256`e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be`.
+Admitted17:32:29.653165UTC,supervisor194148/start86910097;released17:32:43.718085UTC.
+One original-model C1PP2048/TG1 request,masked preflight,frozen review and original
+driver exit0;48Python/C17 replays,34hashes and exact saved CPUreview pass.
+Strong`065560bc59f8eba63eb36a9dccc87110c35b02c6bbe6b0044204d9de3851ec95`;
+release`dd61ab16d5b64734afb31deda17a6ed13bfd117b80b6eabf68153e4df7764e0f`.
+Two external scans:ownedPID/start/groups absent,KFDempty,boot/modelstat unchanged,
+registry receipts exact. Scans precede CPUreplay;no later scan or waived-lock/
+port action claimed. CPU/GPU56.125/65C,CPU100Cbound. Waivedleases=[]/ports=[];
+no ownedGPUjob,waiter,reservation or futuregrant. Instrumented timing invalid,
+normalR654selected,MTPpaused. No build/install/tuning/hash/conversion/cleanup.
+
+## 2026-10-31 — R670 current-route diagnostic frozen
+
+Run `lie-current-iq2-route-capture-20261031-r670`,plan SHA256
+`e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be`.
+Exactly one original-Qwen-Q2 shared-core C1 PP2048/TG1 physical-prefix request,
+using the R669 observer over the exact selected normal R654 numerical image.
+48 count/state/map records,independent Python encoding and original C17 replay,
+actual input/first output,complete loaded image and unchanged direct storage.
+Diagnostic serialization invalidates PP/TG;no throughput or task-quality claim.
+89 scope/stage/failure controls,15 reader controls and20fresh-state refusals
+pass. The local null-field test error is retained;no GPU was involved.
+Fresh boot/R668 strong-release/registry/KFD/model-stat/CPU/RAM/disk gates pass;
+runtime repeats them before stage. Bound900s command/2400s whole/CPU100C.
+Owner-waived leases=[]/ports=[];no waived action or future grant. This frozen
+record is not admission. No build/install/tuning/model mutation/cleanup.
+
 ## 2026-10-31 — R669 local current-route diagnostic preparation only
 
 No new .157 stage,job,GPU client,lease,waiter,reservation or admitted scope.
