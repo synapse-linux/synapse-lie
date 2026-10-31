@@ -8,8 +8,9 @@ two full warmups,four full2K-256KABBA PP2048/chunk2048/TG128walks. Native
 earlier prefixes/AR,private wave-staging only in existing late-V start>=65536.
 Both256Kprofiles/case reviews now0;actual candidate1152late launches,OFF0,
 both full images resident and unchanged other geometry/AR counts verified.
-Both full256Kwarmups and control-a/candidate-a128-frontier output-ID reviews
-now0;candidate-b running. Two measured walks remain. First measured AB pair
+Both full256Kwarmups and three measured128-frontier/output-ID reviews now0;
+final control-b PID182951/start81644599 running. One measured walk remains.
+First measured AB pair
 PP-0.054863%;this is provisional,not a complete ABBA result or admission.
 No final review,closure or causal ARgain claimed.
 Keeper owns stop-first-failure,review/strong closure/release;

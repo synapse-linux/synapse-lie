@@ -4,8 +4,8 @@
 [R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-PLAN.md)
 is admitted and running: same binary OFF/ON, full PP2048/TG128 C1 AR corpus
 walk through256K, no MTP. Both profiles, both warmups and the first measured
-control/candidate pair passed; candidate-b is running. Six of eight model
-commands are complete. First-pair PP-0.054863% is provisional; the opposite
+control/candidate pair and candidate-b passed; the final control-b is running.
+Seven of eight model commands are complete. First-pair PP-0.054863% is provisional; the opposite
 order, final result and closure remain pending. R639 below remains the latest
 completed GPU operator test.
 

@@ -8,7 +8,8 @@ Admission `2026-10-31T01:35:18.433538+00:00`, supervisor PID/start
 `181426/81164564`; both GPU-masked preflights exited 0. Both original-model
 256K profiles and their case reviews have now exited 0. Both full warmups
 and their 128-frontier/output-ID reviews also exited 0. The first measured
-pair, control-a/candidate-a, also passed; candidate-b is running at this checkpoint.
+pair, control-a/candidate-a, and candidate-b also passed; the final control-b
+is running at this checkpoint.
 Its KFD process resolves to this run's
 `qwen-bench`, not another installed client.
 
@@ -18,7 +19,7 @@ Both complete images are resident in both arms, and all other dispatch/geometry
 and AR counts agree. The profiled interval ledger closes with zero residual.
 Profiled late-attention sums are 21.286205 s native and 22.211975 s candidate;
 this adverse diagnostic is retained, not treated as unprofiled model throughput.
-Two measured corpus walks, their outputs, final frozen review and closure
+One measured corpus walk, its outputs, final frozen review and closure
 are still pending. No speed/promotion claim follows from these profiles.
 The [complete signed diagnostic ledger](ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md)
 accounts for all 5.920182 s of the profiled kernel-time difference; only

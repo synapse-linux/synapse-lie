@@ -1,0 +1,19 @@
+{
+  "schema": "lie.r641.third-measured-walk-checkpoint.v1",
+  "passed": true,
+  "completed_model_commands": 7,
+  "completed_measured_walks": 3,
+  "complete_ABBA": false,
+  "new_GPU_work": false,
+  "active_case": "control-b",
+  "owned_GPU_client": {
+    "pid": 182951,
+    "start_ticks": 81644599
+  },
+  "final_strong_inventory_crosscheck_pending": true,
+  "input_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/live-observations/0024.json": "924f10761f0b607483a4a9fd86d6f22e492043a21fddf341fe8e46d7bde0fa9a",
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-6-observation.json": "9867ad3724842af7dfdc98ce916c115130244720c738bdaabd0d559605e4d39b",
+    "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-plan.json": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932"
+  }
+}

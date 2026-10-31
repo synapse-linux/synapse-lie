@@ -1,3 +1,14 @@
+## 2026-10-31 — R641 candidate-b passed; final control-b running
+
+Candidate-b and its complete128-frontier/output-ID review exited0;all128
+integer-duration points and source-proof hashes retained. Seven of eight
+model commands and three of four measured walks pass. Final control-b
+PID182951/start81644599 is verified live in the same admitted R641 scope;
+driver37074 remains active. No comparison between mismatched repetitions or
+new GPUwindow. First-pair figures stay provisional until the BA pair,final
+review,strong closure,collection/external checks and exact CPUreplay finish.
+NormalR627selected,MTPpaused;no release or promotion claimed.
+
 ## 2026-10-31 — R641 first measured AB pair complete; two walks remain
 
 Same driver37074 and admitted R641 scope remain active. Candidate-a and its
