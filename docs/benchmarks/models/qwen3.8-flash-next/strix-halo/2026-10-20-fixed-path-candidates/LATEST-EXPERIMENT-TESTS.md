@@ -3,12 +3,13 @@
 
 ## Most recent test coverage
 
-[Latest actual model diagnostic](IQ2-CURRENT-ROUTE-CAPTURE-R670.md);[latest GPU operator timings](IQ2-HEADER-REUSE-COMPONENT-R673.md).
+[Latest complete original-model test](IQ2-HEADER-REUSE-MODEL8K-R677.md);[latest GPU operator timings](IQ2-HEADER-REUSE-COMPONENT-R673.md).
 
-[Latest complete model table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
+[Previous Q2 experiment table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R677 actual IQ2 shared-model screen |207method/22fresh-state controls;exact saved CPU replay and integer-duration publication verification|Two8K profiles,two warmups,four actual ABBA walks;8commands/review/driver0,147hashes/images/outputs/two scans pass|PP1616.450→1616.960(+0.031529%);AB-0.094478%/BA+0.157723%,6Knegative in both pairs;privateOFF,normalR654retained;[all rates and samples](IQ2-HEADER-REUSE-MODEL8K-R677.md)|
 | R676 two-module residency fix |Actual compiled bridge intercepted on CPU;both errors handled;real old bridge rejected;three links/full fatbin exact|No new GPU attempt at this checkpoint|Fresh model retry pending;[fix](IQ2-HEADER-REUSE-RESIDENCY-FIX-R676.md)|
 | R675 actual IQ2 model attempt |206 method/22 fresh-state controls;49hashes/CPU failure analysis|Control8K profile0,candidate1 at strict loaded-image guard;external retirement passes|No warmup/ABBA, no PP/TG;[preserved failure](IQ2-HEADER-REUSE-MODEL8K-R675-FAILURE.md)|
 | R674 shared IQ2 model caller |Three C17/ASan/UBSan/LSan/recipe CTests,actual runtime binding/four object refusals,three real client links,37 native images plus exact R673 image|No model GPU run at this preparation checkpoint|PP2048/TG128 model screen remains open;[actual integration tests](IQ2-HEADER-REUSE-MODEL-PREPARATION-R674.md)|

@@ -1,3 +1,12 @@
+## 2026-10-31 — Shared IQ2 caller actually model-qualified
+
+R677 verifies R676's host-only native/candidate module residency in both arms
+and the unchanged C17 borrowed-buffer/stream contract on original-model8K
+profiles and PP2048/TG128 C1AR walks. All native tails/other dispatch geometry,
+complete images and full outputs pass. This closes functional integration,
+not normal performance admission:the private PP result has opposing order
+signs and stays OFF. No public execution ABI/session/precision change.
+
 ## 2026-10-31 — Private IQ2 header-reuse model submission
 
 The shared C17 `lie_qwen_iq2_header_reuse_model_submit` borrows the existing

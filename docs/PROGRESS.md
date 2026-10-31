@@ -1,3 +1,16 @@
+## 2026-10-31 — R677 actual latest-IQ2 model benchmark complete
+
+Two diagnostic8K profiles,two process warmups,four actual PP2048/TG128 C1AR
+2K..8K ABBA walks and frozen review/driver0.147hashes,full native outputs,
+actual native/private module residency,all dispatch geometry,exact CPU replay
+and two external retirement scans pass. R676's host-only correction is actually
+verified;R675's original failed image guard remains preserved. Mean PP
+1616.450→1616.960(+0.031529%),AB-0.094478%/BA+0.157723%,6Kboth pairs negative.
+Private IQ2 instance stays OFF;normalR654 remains selected,no gain floor or
+context fitting. Ordinary AR27.745889→27.764771 is an unchanged-path guard,
+not decode optimization. CPU/GPU sampled79/78C. All24samples published.
+[Complete actual rates,checks and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL8K-R677.md).
+
 ## 2026-10-31 — R675 actual model attempt fails observer; R676 host fix passes
 
 R675 control profile0,candidate command1:the exact candidate module is resident

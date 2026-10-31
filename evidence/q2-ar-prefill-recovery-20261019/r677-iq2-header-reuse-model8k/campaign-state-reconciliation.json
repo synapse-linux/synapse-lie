@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "before_sha256": "ca8777f2fe643b8c923f80d9e487ce73ba773fe0611ff2d74fac48e855500cc7",
+  "after_sha256": "5fd4cde3c939f3a75983c8fc4d63326cd438e974cb47a7b8ee44814e6667b9e4",
+  "changed_top_level_keys": [
+    "active_gpu_window",
+    "active_runtime",
+    "latest_actual_release",
+    "latest_completed_block",
+    "latest_release",
+    "latest_remote_window",
+    "latest_test_visibility",
+    "latest_window",
+    "next",
+    "next_CPU_action",
+    "next_action",
+    "next_available_safe_action",
+    "owned_gpu_work_remaining",
+    "r671",
+    "r673",
+    "r674",
+    "r676",
+    "r677",
+    "runtime"
+  ],
+  "normal_selection_and_canonical_normal_rates_unchanged": true,
+  "owned_GPU_work_remaining": false
+}

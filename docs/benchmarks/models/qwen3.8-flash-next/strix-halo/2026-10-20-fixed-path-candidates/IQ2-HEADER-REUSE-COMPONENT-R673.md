@@ -86,3 +86,5 @@ MTP optimization remains paused; the 2300 PP / 37 ordinary-AR goal remains open.
 [All warmup and measured pairs](IQ2-HEADER-REUSE-COMPONENT-R673-SAMPLES.csv).
 [Exact qualifier construction](IQ2-HEADER-REUSE-QUALIFIER-R672.md).
 [Source, static resources and historical counterevidence](IQ2-FEATURE-HEADER-REUSE-PREPARATION-R671.md).
+
+[R677 actual original-model follow-up](IQ2-HEADER-REUSE-MODEL8K-R677.md) closes the model-launch and2K..8K PP/TG test gate. All147hashes/replay/retirement pass;the small mean PP rise has opposite AB/BA signs,so normal admission is not established. Earlier checkpoint-time pending fields remain historical.

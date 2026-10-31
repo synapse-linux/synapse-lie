@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "all_raw_artifacts_rehashed": true,
+  "artifact_hashes_verified": 147,
+  "integer_duration_rates_rederived": true,
+  "all24_samples_and4_contexts_preserved": true,
+  "frozen_preprocessing_and_current_source_unchanged": true,
+  "normal_selection_and_canonical_rates_unchanged": true,
+  "postprocessing_added_after_freeze": true,
+  "GPU_used": false,
+  "new_model_work": false,
+  "source_sha256": {
+    "analyze-result.py": "7f8e6978b74a211d8be2d2589bdf9bdf896e89d11b3f669246f0a8d23acf069e",
+    "context-orders.py": "a4885872ccd66f1557a9ce87ea68bbba61b36e3437282570b3bf387ee8b71e1a",
+    "publish-result.py": "8e43f1ac26721db91e9e1281a961669ebeeb50ed1ac1381493be53b7a4805d3d",
+    "verify-result.py": "a81bb2739a135eadda5c9f6bbc52e22d45d87e7fca829a1acbe07caa20b7607a",
+    "observe.py": "8b4759fc3ee479a3038484b6c9b1c7819666defc50a5261634c03ad46b92e56b"
+  }
+}

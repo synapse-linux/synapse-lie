@@ -76,3 +76,5 @@ MTP optimization remains paused and the larger PP/AR objective stays open.
 
 [Actual GPU operator result](IQ2-HEADER-REUSE-COMPONENT-R673.md).
 [Latest complete model table, for the preceding Q2 experiment](Q2-REUSE4-MODEL8K-R662.md).
+
+[R677 actual original-model follow-up](IQ2-HEADER-REUSE-MODEL8K-R677.md) closes the model-launch and2K..8K PP/TG test gate. All147hashes/replay/retirement pass;the small mean PP rise has opposite AB/BA signs,so normal admission is not established. Earlier checkpoint-time pending fields remain historical.

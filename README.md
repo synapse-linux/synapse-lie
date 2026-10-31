@@ -1,15 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-[R675 actual model attempt](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL8K-R675-FAILURE.md)
-stopped at the strict loaded-image guard before ABBA. [R676](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-RESIDENCY-FIX-R676.md)
-corrects host-only residency and rejects the actual old bridge in a CPU test;
-all numerical images remain exact. Fresh model PP/TG qualification is pending.
-
-R674 links the GPU-qualified IQ2 header-reuse object through the shared C17
-bench/server model caller. CPU/sanitizer, source binding and three client-link
-checks pass; model PP/TG qualification remains pending.
-[Tests and exact scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL-PREPARATION-R674.md).
+[R677 actual original-model IQ2 test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL8K-R677.md)
+completes PP2048/TG128 C1 AR ABBA through2K/4K/6K/8K. All8commands,
+147hashes,full outputs,loaded images and exact CPU replay pass. Mean PP
+1616.450→1616.960(+0.031529%),but AB-0.094478%/BA+0.157723%;the private
+instance remains OFF and normalR654 stays selected. Every sample is published.
+The preceding R675 image failure is preserved;R676's host-only residency fix
+is now actually verified on the model,without numerical recompilation.
 
 [R673 actual current-IQ2 header-reuse GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-COMPONENT-R673.md)
 passes 870 complete output pairs / 3264 FP64 witnesses, actual graphs and

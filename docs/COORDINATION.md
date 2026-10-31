@@ -1,3 +1,30 @@
+## 2026-10-31 — R677 model comparison FINE
+
+Run`lie-iq2-header-reuse-model8k-20261031-r677`,plan`19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778`.
+All8original-model commands,preflights,frozen reviewer and driver0.147hashes,
+exact saved CPU replay and two external scans pass. Strong`32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898`;
+release`4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9` at`2026-10-31T19:00:03.498038+00:00`.
+OwnedPID/start/groups absent,KFDempty,modelstat/boot/registry unchanged and exact.
+Scans precede CPUreplay;no later scan or waived-lock/port action claimed.
+Waivedleases=[]/ports=[];no ownedGPUjob,waiter,reservation or futuregrant remains.
+R676 two-module host residency is actually verified. PPorder signs oppose;
+private instance OFF,normalR654selected,MTPoptimizationpaused. New GPU work
+requires its own frozen bounded scope and fresh live checks.
+
+## 2026-10-31 — R677 corrected IQ2 model scope frozen
+
+Run`lie-iq2-header-reuse-model8k-20261031-r677`,plan`19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778`.
+R676 changes only host residency,both exact native/candidate symbols queried
+in both arms;all numerical fatbin bytes unchanged. Same canonical original-model
+C1 AR PP2048/chunk2048/TG128 2K..8K ABBA protocol,two diagnostic profiles,two
+warmups,all full outputs/samples/strict image guards. Predecessor R675 workload
+failed but its owned strong retirement/release and49hashes are verified;no
+successful final review or CPU replay is claimed for that failed attempt.
+Fresh boot/registry/KFD/modelstat/resources/installed tools pass;runtime repeats
+before stage. CPU100C/whole2400s;leases=[]/ports=[] owner waiver,not waived
+operations,admission or futuregrant. No numerical/remote build/install/tuning/
+model hash/conversion/cleanup. New admission and complete closure are separate.
+
 ## 2026-10-31 — R675 failed model scope FINE
 
 Run`lie-iq2-header-reuse-model8k-20261031-r675`,plan`201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21`.

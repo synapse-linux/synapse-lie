@@ -108,3 +108,5 @@ The 2300 PP / 37 ordinary-AR goals remain open.
 [R672](IQ2-HEADER-REUSE-QUALIFIER-R672.md) now completes qualifier construction; actual-device results remain a separate gate.
 
 [R673 actual GPU qualification](IQ2-HEADER-REUSE-COMPONENT-R673.md) now closes the separate operator gate;model/default admission is still pending.
+
+[R677 actual original-model follow-up](IQ2-HEADER-REUSE-MODEL8K-R677.md) closes the model-launch and2K..8K PP/TG test gate. All147hashes/replay/retirement pass;the small mean PP rise has opposite AB/BA signs,so normal admission is not established. Earlier checkpoint-time pending fields remain historical.

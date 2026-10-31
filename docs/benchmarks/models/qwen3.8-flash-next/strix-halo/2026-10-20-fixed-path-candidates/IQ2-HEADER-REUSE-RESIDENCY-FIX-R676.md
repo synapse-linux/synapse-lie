@@ -24,3 +24,5 @@ fix still needs a fresh actual-model PP2048/TG128 C1 AR qualification. No model
 speedup or normal default is claimed. NormalR654 selected,MTPpaused.
 
 [Original failed model attempt and closure](IQ2-HEADER-REUSE-MODEL8K-R675-FAILURE.md).
+
+[R677 actual original-model follow-up](IQ2-HEADER-REUSE-MODEL8K-R677.md) closes the model-launch and2K..8K PP/TG test gate. All147hashes/replay/retirement pass;the small mean PP rise has opposite AB/BA signs,so normal admission is not established. Earlier checkpoint-time pending fields remain historical.

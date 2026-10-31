@@ -52,9 +52,13 @@
 - [x] R676 host residency queries both actual symbols;CPU interception passes
       and rejects the real old bridge.Three clients linked,all38images exact,
       no numerical rebuild. Actual model fix verification remains pending.
-- [ ] Qualify the connected exact R671 object through the shared C17 model
-      owner,then canonical C1 AR PP2048/TG128 corpus-walk comparison and
-      supported full-context/default admission. No operator-to-model prediction.
+- [x] R677 original-model C1 AR PP2048/TG128 2K..8K ABBA:8commands/review/
+      driver0,147hashes/exactCPUreplay/two scans. All images/full outputs pass;
+      R676 residency fix actually verified. PPmean+0.031529%,AB-0.094478%/
+      BA+0.157723%,6Kboth pairs negative:privateOFF,normalR654retained.
+      No unchanged full-context/default retry;small component positive preserved.
+- [ ] Reprice the current R677 control's complete Q8/F16/HC work and actual
+      callers for a distinct material reduction;the larger PP/AR goal is open.
 - [ ] Use that current envelope for a distinct material work/byte reduction;
       do not repeat R668 unchanged or select its favorable order stratum.
       The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling
