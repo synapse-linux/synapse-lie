@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "same_binary": true,
+  "same_executable_path": true,
+  "same_GPU_fatbin_both": true,
+  "accepted_numerical_functions_and_metadata_exact": true,
+  "other36_complete_GPU_images_exact": true,
+  "original_C17_owner_archives_exact": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "control_binary_sha256": "f426eff37a33fa7d1738b80679535699fa64882cb277d56902c81501ab38a616",
+  "candidate_binary_sha256": "f426eff37a33fa7d1738b80679535699fa64882cb277d56902c81501ab38a616",
+  "build_receipt_sha256": "1e811e1d54f2ee49035cefbd0d8df9853a927a07caf94a00162c6df9c74b263c",
+  "shared_fatbin_sha256": "98526099bdc827f81d93854361799ae571c4943acb9756065ddb8a0b97cf2a60",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "normal_default_changed": false,
+  "native_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmLdsColourKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "candidate_kernel": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid4FixedKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+  "expected_image": {
+    "parent": {
+      "bytes": 2303848,
+      "sha256": "c02146d3465a4378c7f80915b094bab4dd969f995bfea04c2e1c1248a63e12af"
+    },
+    "candidate": {
+      "bytes": 2303848,
+      "sha256": "c02146d3465a4378c7f80915b094bab4dd969f995bfea04c2e1c1248a63e12af"
+    }
+  }
+}

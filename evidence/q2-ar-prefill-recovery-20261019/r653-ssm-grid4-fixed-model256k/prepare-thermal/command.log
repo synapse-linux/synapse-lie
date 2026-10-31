@@ -1,0 +1,1 @@
+{"prepared": true, "GPU_work": false, "binary_or_kernel_rebuilt": false, "frontiers": 128, "profile_SSM_calls": 4608, "profile_HC_calls": 12032, "cases": ["profile-control-262144", "profile-candidate-262144", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

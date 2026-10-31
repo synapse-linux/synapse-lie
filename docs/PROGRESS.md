@@ -1,3 +1,37 @@
+## 2026-10-31 — R653 both full256K diagnostic gates pass
+
+Both complete256Kdiagnostic cases now exit0 with their frozen case reviews.
+Actual4608SSMtargetcalls/profile,newkernel0/4608OFF/ON,normal96HCpacks,
+128chunks/profile and required complete loaded images pass. The exact case
+proof hashes are retained for final strong-inventory crosscheck. Full warmups
+and measured ABBA remain active/pending;these profiles are not throughput.
+
+## 2026-10-31 — R653 actual full256K SSM comparison admitted
+
+Run `lie-ssm-grid4-fixed-model256k-20261031-r653`,planSHA256 `b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812`.
+Admitted2026-10-31T10:30:13.373035+00:00,supervisor188859/start84372838.
+Both masked preflights0;owned original-model GPUclient188883 observed inKFD.
+Two256Kdiagnostics,two fullwarmups and four2K-256K ABBAwalks under keeper.
+No restart after the transient SSH observation timeout;the same original
+supervisor/plan/admission remain active. No result/default/quality claim.
+Owner-waivedleases=[]/ports=[];no waived action or futuregrant. Not released.
+
+The closed R652diagnostics are re-attributed without new inference:all reached
+names classify,zero dropped time. Routed work29.57%,HC23.73%,dense23.49%;SSM
+148.259to145.182ms/chunk2048in this separate short profile. No bandwidth,
+occupancy,cause or long-context gain inferred.
+[Current short-profile stage table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL8K-R652-STAGES.md).
+[Active full256K scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md).
+
+## 2026-10-31 — R653 full256K SSM comparison frozen
+
+R652's exact same binary/numerical objects now have a bounded full128frontier
+qualification plan:two profiles,two warmups,four PP2048/TG128 C1AR/noMTP ABBA
+walks through256K.209method refusals/fresh-state checks pass. R652closure/
+148hashes/exactCPUreplay and fresh .157read-only gates verified. No new model
+or throughput result/default claimed. NormalR648selected,MTPpaused.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md).
+
 ## 2026-10-31 — R652 actual current-model SSM benchmark complete
 
 All8commands/preflights/review/driver0;148hashes,exact unchanged saved CPUreplay

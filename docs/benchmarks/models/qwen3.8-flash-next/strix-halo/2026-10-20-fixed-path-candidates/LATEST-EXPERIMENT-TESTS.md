@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+**R653 full256K follow-up is admitted and running;no result yet.** The exact R652binary
+has completed both diagnostic profiles with actual selection/image checks;
+full warmups and four ABBA walks across all128contexts are still pending. [Bounded scope](SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md).
+
 **R652 original-model SSM comparison complete.** Eight commands/review/driver0,
 148hashes,exact saved CPU replay and two external scans pass. Matched unprofiled
 PP **1613.185551 -> 1619.587811 tok/s (+0.396871%)**;AB +0.382567%,BA +0.411183%.

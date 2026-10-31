@@ -1,3 +1,22 @@
+## 2026-10-31 — R653 START, active full-context SSM scope
+
+Run `lie-ssm-grid4-fixed-model256k-20261031-r653`,planSHA256 `b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812`.
+Admitted2026-10-31T10:30:13.373035+00:00,supervisor188859/start84372838.
+Both masked preflights0;owned original-model GPUclient188883 observed inKFD.
+Two256Kdiagnostics,two fullwarmups and four2K-256K ABBAwalks under keeper.
+No restart after the transient SSH observation timeout;the same original
+supervisor/plan/admission remain active. No result/default/quality claim.
+Owner-waivedleases=[]/ports=[];no waived action or futuregrant. Not released.
+
+## 2026-10-31 — R653 frozen full-context SSM scope
+
+Run `lie-ssm-grid4-fixed-model256k-20261031-r653`,planSHA256 `b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812`.
+R652strong/release/148hashes/exactCPUreplay reverified;fresh read-only .157
+boot/registry/KFD/modelstat/storage/resource checks pass. Exact R652binary,
+two256Kprofiles,two warmups,four fullABBAwalks,whole12000s/CPU100C.
+Owner-waivedleases=[]/ports=[];no waived operation,admission,reservation or
+futuregrant. Runtime repeats gates. NormalR648selected,MTPpaused.
+
 ## 2026-10-31 — R652 model benchmark FINE
 
 Run `lie-ssm-grid4-fixed-model8k-20261031-r652`,planSHA256 `bfff6f6867a251e232e26e7eefc86d6e6171d35edb7e0e537c9062bbe04fa98d`.

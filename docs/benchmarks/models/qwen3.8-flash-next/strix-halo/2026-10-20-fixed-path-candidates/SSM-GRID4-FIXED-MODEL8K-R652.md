@@ -49,7 +49,7 @@ latency remains component evidence;it is not substituted for this model result.
 The signed profiled SSM difference is-12.308070ms,
 kernel-sum difference-12.788116ms and span difference
 -13.479773ms;the exact signed interval ledger closes.
-[Full diagnostic ledger](SSM-GRID4-FIXED-MODEL8K-R652-PROFILE.json). Profile timing is not throughput,
+[Full diagnostic ledger](SSM-GRID4-FIXED-MODEL8K-R652-PROFILE.json). [Family/kernel stage intake](SSM-GRID4-FIXED-MODEL8K-R652-STAGES.md). Profile timing is not throughput,
 and no cache/occupancy/bandwidth cause or model quality is established.
 
 Run the exact private comparison through256K with all signed context/order samples before any context-specific or normal-default decision. No gain floor or fitted context cutoff. The2300PP/37ordinaryAR

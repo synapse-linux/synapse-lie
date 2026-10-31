@@ -1,0 +1,1 @@
+{"label": "lie-ssm-grid4-fixed-model256k-20261031-r653", "plan_sha256": "b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812", "GPU_started": false, "predecessor_release_verified": true, "cases": ["profile-control-262144", "profile-candidate-262144", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}
