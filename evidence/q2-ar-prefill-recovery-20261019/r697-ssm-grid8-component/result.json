@@ -1,0 +1,141 @@
+{
+  "schema": "synapse-lie.ssm-grid8-component-delivery.v1",
+  "passed": true,
+  "decision": "POSITIVE_COMPONENT_RETAIN_MODEL_GATE_PENDING",
+  "previous_goal_turn_classification": "progress: R695 GPU observation and test publication verified in feb6a3631",
+  "native_ms_per_call": 4.608376455555556,
+  "candidate_ms_per_call": 4.591561477777778,
+  "latency_delta_percent": -0.36487856276382863,
+  "order_latency_change_percent": {
+    "0": -0.5682728648561174,
+    "1": -0.16041063079236337
+  },
+  "faster_measured_pairs": 5,
+  "measured_pairs": 6,
+  "warmup_pairs": 2,
+  "all_samples_preserved": true,
+  "losing_measured_pair_indices": [
+    5
+  ],
+  "full_array_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "changed_input_graph_replays": 3,
+  "timed_complete_array_comparisons": 48,
+  "private_full_array_pairs": 10,
+  "native_only_tail_cases": 6,
+  "actual_GPU_test": true,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "all_context_noninferiority_proven": false,
+  "CPU_preparation_CTests": 5,
+  "CPU_qualifier_CTests": 17,
+  "source_composition_tests": 3,
+  "method_refusals": 60,
+  "fresh_state_refusals": 20,
+  "all28_native_functions_and_metadata_exact": true,
+  "used_VGPR": [
+    211,
+    211
+  ],
+  "static_LDS_bytes": [
+    49152,
+    49152
+  ],
+  "scratch_bytes": [
+    0,
+    0
+  ],
+  "static_WMMA": [
+    64,
+    64
+  ],
+  "static_packets": [
+    3551,
+    3551
+  ],
+  "sole_new_axis": "Feature-group block traversal4to8",
+  "complete_grid_coordinates": 1024,
+  "changed_block_coordinates": 960,
+  "arithmetic_or_precision_changed": false,
+  "logical_operand_requests_changed": false,
+  "actual_fixture_timing_pointer_origins": [
+    {
+      "arm": 0,
+      "banks_mod256": [
+        [
+          0,
+          32,
+          64,
+          64,
+          64,
+          64
+        ],
+        [
+          0,
+          32,
+          64,
+          64,
+          64,
+          64
+        ],
+        [
+          0,
+          32,
+          64,
+          64,
+          64,
+          64
+        ]
+      ]
+    },
+    {
+      "arm": 1,
+      "banks_mod256": [
+        [
+          0,
+          32,
+          64,
+          64,
+          64,
+          64
+        ],
+        [
+          0,
+          32,
+          64,
+          64,
+          64,
+          64
+        ],
+        [
+          0,
+          32,
+          64,
+          64,
+          64,
+          64
+        ]
+      ]
+    }
+  ],
+  "actual_SSM_model_pointer_origins_observed": false,
+  "physical_cache_bandwidth_or_occupancy_cause_proven": false,
+  "artifact_hashes_verified": 32,
+  "local_artifacts": 31,
+  "full_raw_arrays_retained_and_replayed_remote": true,
+  "plan_sha256": "5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33",
+  "strong_sha256": "4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392",
+  "release_sha256": "2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480",
+  "released_at": "2026-10-31T22:59:11.246701+00:00",
+  "external_retirement_passed": true,
+  "CPU_peak_C": 72.25,
+  "GPU_peak_C": 63.0,
+  "CPU_limit_C": 100,
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "goal_complete": false,
+  "next": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused."
+}

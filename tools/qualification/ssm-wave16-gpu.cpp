@@ -106,7 +106,13 @@ static constexpr bool kScaleRegister=false;
 #if defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
 #include "ssm-probe-graph.h"
 #include "ssm-full-tokens-symbols.h"
-#if defined(LIE_SSM_B_LOOKAHEAD_COMPARISON)
+#if defined(LIE_SSM_GRID8_COMPARISON)
+#include "ssm-grid8-probe.h"
+#include "ssm-grid4-fixed-probe.h"
+#define LIE_SSM_FIXED_ROWS_ENTRY lie_qualify_ssm_grid8
+#define LIE_SSM_FIXED_ROWS_FIELD "grid8"
+#define LIE_SSM_FIXED_ROWS_OPERATOR "ssm-grid8"
+#elif defined(LIE_SSM_B_LOOKAHEAD_COMPARISON)
 #include "ssm-b-lookahead-probe.h"
 #include "ssm-grid4-fixed-probe.h"
 #define LIE_SSM_FIXED_ROWS_ENTRY lie_qualify_ssm_b_lookahead

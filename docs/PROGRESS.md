@@ -1,3 +1,30 @@
+## 2026-11-01 — R696/R697 current SSM group8 measured positive
+
+The prior goal turn made progress: R695 observation and the recent-test index
+were verified/published in feb6a3631. This turn implements one distinct group4
+to group8 block-coordinate change over the current selected body. All 1024
+coordinates remain unique; 960 owners differ. Native 28 functions/metadata,
+211VGPR/48KiB LDS/zero spills/64WMMA/3551 packets remain. No arithmetic,
+precision, logical operand volume, default, AR or MTP change.
+
+Actual complete GPU projection+convolution latency is 4.608376 to 4.591561 ms
+(-0.364879%). Both order means improve (-0.568273%/-0.160411%); 5/6 measured
+pairs improve and the losing pair remains. Retain this small positive without
+a gain floor; model PP/TG and normal admission are still pending. Five source/
+sanitizer and 17 qualifier CTests, 60 method/20 fresh-state controls, 22 complete
+pairs/44 FP64/3 graphs/48 timed arrays/32 hashes/exact replay/two scans pass.
+LSan sandbox and missing local review-entry failures remain preserved; both
+were corrected before the frozen GPU scope. A post-publication check first
+used a stale R693 CSV filename; the corrected independent check passes without
+changing frozen inputs, outputs, oracles or timings.
+
+Next: connect the exact qualified object through shared C17 SSM submission and
+measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K.
+The component result is not model throughput, a hardware cache cause or quality
+evidence. Normal R654 remains selected, MTP optimization paused, GPU work closed.
+
+[Actual result and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID8-COMPONENT-R697.md).
+
 ## 2026-10-31 — R694/R695 current SSM stage diagnostic completed
 
 The current R654 grid4/LDS-colour body now has an actual calibrated GPU stage

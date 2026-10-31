@@ -1,3 +1,33 @@
+## 2026-11-01 — R697 current SSM group8 FINE
+
+Plan `5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33`;
+fixture/reviewer/driver/collector/replay exit0,32hashes and two external scans
+pass. Strong `4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392`;
+release `2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480`
+at `2026-10-31T22:59:11.246701+00:00`. Owned PID/start/groups absent,KFDempty,
+boot/modelstat unchanged,registry receipt exact. Scans precede CPU replay;
+no later scan claimed. CPU/GPU sampled72.250/63.000C,CPU100C bound.
+Owner-waived leases=[]/ports=[];no owned job/FD/lease/waiter/reservation/future
+grant. Small complete-operator positive retained;shared-model gate pending,
+normalR654 unchanged. No model inference,PP/TG,new admitted scope or cleanup.
+
+## 2026-10-31 — R697 current SSM group8 operator scope frozen
+
+Run `lie-ssm-grid8-20261031-r697`, plan
+`5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33`.
+One synthetic complete original-Q8/F16 SSM projection+convolution comparison;
+exact current R654 group4 control versus group8 ownership over the same
+16x64 grid. Identical arithmetic,K16 order,Q8 buffer,LDS colour,global stage,
+tails and160-byte ABI. Exact R696 object,all28 native functions/metadata;
+5source/sanitizer and17qualifier CTests,60method/20fresh-state controls pass.
+Both211VGPR,48KiB LDS,64WMMA,zero spills. Same logical operand requests;
+intended cache reuse is a hypothesis,not measured bandwidth or cache cause.
+Fresh R695 strong/release/registry/KFD/boot/modelstat/resource gates pass;
+runtime repeats them before stage. Owner-waived leases=[]/ports=[],CPU100C,
+900s command/2400s whole,stop first failure. No model inference/PP/TG,
+precision conversion,remote build/install/tuning/model hash/cleanup or future
+grant. Collection/hash/review,strong closure,release and external scans required.
+
 ## 2026-10-31 — R695 current SSM stage observation FINE
 
 Plan `de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1`;

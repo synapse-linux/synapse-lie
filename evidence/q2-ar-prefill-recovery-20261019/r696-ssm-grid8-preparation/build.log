@@ -1,0 +1,13 @@
+[1/13] Building CXX object CMakeFiles/ssm-grid8-entry-normal.dir/test-entry.cpp.o
+[2/13] Building C object CMakeFiles/ssm-grid8-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[3/13] Building C object CMakeFiles/ssm-grid8-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o
+[4/13] Building C object CMakeFiles/ssm-grid8-map-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid8-map.c.o
+[5/13] Building CXX object CMakeFiles/ssm-grid8-entry-sanitized.dir/test-entry.cpp.o
+[6/13] Building C object CMakeFiles/ssm-grid8-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[7/13] Building C object CMakeFiles/ssm-grid8-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o
+[8/13] Building C object CMakeFiles/ssm-grid8-map-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid8-map.c.o
+[9/13] Building HIP object CMakeFiles/ssm_grid8.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid8-probe.hip.o
+[10/13] Linking CXX executable ssm-grid8-entry-normal
+[11/13] Linking C executable ssm-grid8-map-normal
+[12/13] Linking CXX executable ssm-grid8-entry-sanitized
+[13/13] Linking C executable ssm-grid8-map-sanitized

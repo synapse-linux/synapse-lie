@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "CPU_CTests": 5,
+  "object": {
+    "path": "build/ssm-grid8-r696/CMakeFiles/ssm_grid8.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-grid8-probe.hip.o",
+    "sha256": "56feb5c42c265a133ffedab43dfe789edb5e047efdcd6ea1918c13a13951da64"
+  },
+  "commands": [
+    {
+      "label": "configure-r2",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_grid8",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid8-r696",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build-r2",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid8-r696",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest-r2",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid8-r696",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    }
+  ]
+}

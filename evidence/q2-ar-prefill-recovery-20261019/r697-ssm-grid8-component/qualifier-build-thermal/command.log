@@ -1,0 +1,4 @@
+configure 0
+build 0
+CTest 0
+{"passed": true, "GPU_used": false, "CPU_CTests": 17, "numerical_object_recompiled": false, "binary_sha256": "57459617370a69e3e849759fa6379d0696a17a775a534abf3902bcf1892f9bc0"}

@@ -19,7 +19,8 @@ endif()
 if(NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "full-tokens" AND
    NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed" AND
    NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "k32-loop" AND
-   NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "b-lookahead")
+   NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "b-lookahead" AND
+   NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid8")
   message(FATAL_ERROR "Unknown fixed-row SSM qualification kind")
 endif()
 if(NOT IS_ABSOLUTE "${LIE_SSM_OBJECT}" OR NOT EXISTS "${LIE_SSM_OBJECT}")
@@ -52,6 +53,9 @@ target_compile_definitions(${name} PRIVATE LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC=1
 if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
   target_compile_definitions(${name} PRIVATE LIE_SSM_GRID4_FIXED_COMPARISON=1)
   target_sources(${name} PRIVATE "${LIE_ROOT}/src/models/qwen_ssm_component.c")
+elseif(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid8")
+  target_compile_definitions(${name} PRIVATE LIE_SSM_GRID8_COMPARISON=1)
+  target_sources(${name} PRIVATE "${LIE_ROOT}/src/models/qwen_ssm_component.c")
 elseif(LIE_SSM_FIXED_ROWS_KIND STREQUAL "b-lookahead")
   target_compile_definitions(${name} PRIVATE LIE_SSM_B_LOOKAHEAD_COMPARISON=1)
   target_sources(${name} PRIVATE "${LIE_ROOT}/src/models/qwen_ssm_component.c")
@@ -82,6 +86,10 @@ if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "k32-loop")
   endif()
   add_test(NAME test-ssm-k32-loop-review COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_BINARY_DIR}/test-ssm-k32-loop-review.py")
+endif()
+if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid8")
+  add_test(NAME test-ssm-grid8-review COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-grid8-review.py")
 endif()
 if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "b-lookahead")
   add_test(NAME test-ssm-b-lookahead-review COMMAND "${Python3_EXECUTABLE}" -B

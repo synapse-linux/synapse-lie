@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "previous_goal_turn_classification": "progress: R695 GPU observation and test publication verified in feb6a3631",
+  "current_parent": "R654",
+  "actual_current_stage_observation": {
+    "first_lookahead_issue_ms": {
+      "unit": "microseconds",
+      "median_of_round_medians": 0.48091373609858734,
+      "minimum_round_median": 0.44083759142370504,
+      "maximum_round_median": 0.48091373609858734,
+      "additive_operator_latency": false
+    },
+    "remaining_loop_to_barrier_ms": {
+      "unit": "microseconds",
+      "median_of_round_medians": 150.7163610860635,
+      "minimum_round_median": 150.06512373509668,
+      "maximum_round_median": 151.20729385833081,
+      "additive_operator_latency": false
+    },
+    "convolution_transpose_store_issue_ms": {
+      "unit": "microseconds",
+      "median_of_round_medians": 19.577196673679993,
+      "minimum_round_median": 19.116321009918845,
+      "maximum_round_median": 20.198376916140667,
+      "additive_operator_latency": false
+    }
+  },
+  "parent_static_WMMA_calls": 64,
+  "independent_F32_accumulator_ranges": 16,
+  "minimum_other_WMMA_between_same_accumulator_updates": 15,
+  "source_order_rewrite_alone_not_a_realized_scheduling_hypothesis": true,
+  "hardware_stall_cause_proven": false,
+  "old_R140_group4_result_not_relabelled_current": true,
+  "sole_new_axis": "Fixed block feature-group width4to8",
+  "model_shape": {
+    "M": 16384,
+    "K": 2560,
+    "N": 2048,
+    "BM": 256,
+    "BN": 128,
+    "BK": 2,
+    "block_threads": 256
+  },
+  "logical_original_operand_requests_per_operator": {
+    "Q8_weight": 713031680,
+    "F16_activation": 671088640
+  },
+  "first16_block_unique_source_footprints": {
+    "group4": {
+      "feature_tiles": 4,
+      "token_tiles": 4,
+      "Q8_weight_bytes": 2785280,
+      "F16_activation_bytes": 2621440
+    },
+    "group8": {
+      "feature_tiles": 8,
+      "token_tiles": 2,
+      "Q8_weight_bytes": 5570560,
+      "F16_activation_bytes": 1310720
+    }
+  },
+  "footprint_is_not_measured_cache_residency_or_DRAM": true,
+  "per_output_arithmetic_and_precision_preserved": true,
+  "native_functions_and_metadata_exact": 28,
+  "actual_GPU_gate": "R697",
+  "normal_default_changed": false,
+  "goal_complete": false
+}

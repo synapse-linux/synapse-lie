@@ -2,6 +2,10 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R697 current SSM group8 test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID8-COMPONENT-R697.md):
+complete GPU operator 4.608376 to 4.591561 ms (-0.364879%), both order means
+favorable, 5/6 pairs faster. Retained for the shared-model gate; normal unchanged.
+
 [R695 current SSM stage measurement](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CURRENT-STAGES-R695.md):
 actual GPU numerics/replay pass; qualified loop/epilogue per-wave observations
 150.716/19.577 us. Diagnostic only, no new model PP/TG or default change.

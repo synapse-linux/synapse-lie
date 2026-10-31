@@ -127,10 +127,21 @@
       arrays/38hashes/exactCPUreplay/two scans pass. Calibration0.645421%,
       perturbation+0.110830%;unchanged limits pass. Per-wave loop150.716us,
       epilogue19.577us;not additive operator percentages or model throughput.
-- [ ] Audit Q8 reconstruction,operand delivery,matrix work and reuse inside
-      the current SSM loop before one distinct candidate. Four outer marks
-      do not isolate these costs;the failed eight-marker build closes none.
-      No unchanged lookahead retry,hardware-ceiling assumption or AR/MTP change.
+- [x] R696 current loop/reuse intake:16 already interleaved accumulator chains
+      with15 intervening WMMA updates;no unexecuted source-order speed claim.
+      Implement one group4-to8 coordinate axis:1024 unique coordinates,
+      960 changed owners,5source/sanitizer CTests,exact28 native functions.
+- [x] R697 actual complete GPU operator:22fullpairs/44FP64/3graphs/48timed
+      arrays/32hashes/exactreplay/two scans pass. Latency-0.364879%,both order
+      means favorable,5/6pairs faster;losing pair retained. Small positive
+      preserved without a gain floor;normalR654 unchanged.
+- [ ] Connect exact R697 object through shared C17 SSM model submission and
+      run original-Q2 C1 AR PP2048/chunk2048/TG128 ABBA corpus-walk through8K.
+      Actual model dispatch,PP/TG and normal admission remain open;component
+      timing alone does not qualify them. No fitted context cutoff or MTP work.
+- [ ] Further isolate current Q8 reconstruction/operand delivery/matrix costs
+      if the model gate does not explain the next action. Four outer marks
+      do not split these costs;the failed eight-marker build closes none.
 
 
 ## October 31 — existing P03: current-parent Q2 traversal intake and implementation

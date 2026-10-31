@@ -5,21 +5,19 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R694/R695 current SSM four-marker GPU observation qualified; eight-marker spilling preparation retained unrun",
+  "latest_completed_block": "R696/R697 current group8 operator passes;small positive in both orders,one losing pair retained;shared-model gate pending",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-current-ssm-stages-20261031-r695",
-    "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
-    "strong_sha256": "33463e97fd2ffd54d1bbd3a1088e041d052b8691c6336df44f7c3724a645d0db",
-    "release_sha256": "af351b9ecbf67eba2a5bcf2308a17c173dc90b975a551e282345de511a399527",
-    "released_at": "2026-10-31T22:40:10.151602+00:00",
+    "label": "lie-ssm-grid8-20261031-r697",
+    "plan_sha256": "5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33",
+    "strong_sha256": "4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392",
+    "release_sha256": "2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480",
+    "released_at": "2026-10-31T22:59:11.246701+00:00",
     "passed": true,
-    "actual_exit_code": 0,
-    "external_passed": true,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Use the qualified current R695 loop observation to audit Q8 reconstruction, operand delivery and WMMA reuse within the selected SSM loop before one distinct candidate. The four outer marks do not split those costs; the eight-mark spilling instrument was not run. Keep R693 lookahead OFF, normal R654 selected and MTP paused; no unchanged retry or model speed claim from diagnostic clocks.",
+  "next": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -46,14 +44,12 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-current-ssm-stages-20261031-r695",
-    "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
-    "strong_sha256": "33463e97fd2ffd54d1bbd3a1088e041d052b8691c6336df44f7c3724a645d0db",
-    "release_sha256": "af351b9ecbf67eba2a5bcf2308a17c173dc90b975a551e282345de511a399527",
-    "released_at": "2026-10-31T22:40:10.151602+00:00",
+    "label": "lie-ssm-grid8-20261031-r697",
+    "plan_sha256": "5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33",
+    "strong_sha256": "4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392",
+    "release_sha256": "2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480",
+    "released_at": "2026-10-31T22:59:11.246701+00:00",
     "passed": true,
-    "actual_exit_code": 0,
-    "external_passed": true,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -3208,7 +3204,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Use the qualified current R695 loop observation to audit Q8 reconstruction, operand delivery and WMMA reuse within the selected SSM loop before one distinct candidate. The four outer marks do not split those costs; the eight-mark spilling instrument was not run. Keep R693 lookahead OFF, normal R654 selected and MTP paused; no unchanged retry or model speed claim from diagnostic clocks.",
+  "next_action": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3668,7 +3664,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Use the qualified current R695 loop observation to audit Q8 reconstruction, operand delivery and WMMA reuse within the selected SSM loop before one distinct candidate. The four outer marks do not split those costs; the eight-mark spilling instrument was not run. Keep R693 lookahead OFF, normal R654 selected and MTP paused; no unchanged retry or model speed claim from diagnostic clocks.",
+  "current_work": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6355,8 +6351,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R672 actual qualifier and R673 complete GPU arrays/graphs/operator timing/retirement/replay;positive instance retained",
-  "last_completed_block": "R694/R695 current SSM four-marker GPU observation qualified; eight-marker spilling preparation retained unrun",
+  "current_goal_turn_classification": "progress: distinct current-parent group8 implementation and actual positive complete GPU operator test",
+  "last_completed_block": "R696/R697 current group8 operator passes;small positive in both orders,one losing pair retained;shared-model gate pending",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -6410,14 +6406,12 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-current-ssm-stages-20261031-r695",
-    "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
-    "strong_sha256": "33463e97fd2ffd54d1bbd3a1088e041d052b8691c6336df44f7c3724a645d0db",
-    "release_sha256": "af351b9ecbf67eba2a5bcf2308a17c173dc90b975a551e282345de511a399527",
-    "released_at": "2026-10-31T22:40:10.151602+00:00",
+    "label": "lie-ssm-grid8-20261031-r697",
+    "plan_sha256": "5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33",
+    "strong_sha256": "4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392",
+    "release_sha256": "2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480",
+    "released_at": "2026-10-31T22:59:11.246701+00:00",
     "passed": true,
-    "actual_exit_code": 0,
-    "external_passed": true,
     "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -17514,14 +17508,12 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-current-ssm-stages-20261031-r695",
-    "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
-    "strong_sha256": "33463e97fd2ffd54d1bbd3a1088e041d052b8691c6336df44f7c3724a645d0db",
-    "release_sha256": "af351b9ecbf67eba2a5bcf2308a17c173dc90b975a551e282345de511a399527",
-    "released_at": "2026-10-31T22:40:10.151602+00:00",
+    "label": "lie-ssm-grid8-20261031-r697",
+    "plan_sha256": "5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33",
+    "strong_sha256": "4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392",
+    "release_sha256": "2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480",
+    "released_at": "2026-10-31T22:59:11.246701+00:00",
     "passed": true,
-    "actual_exit_code": 0,
-    "external_passed": true,
     "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
@@ -19053,7 +19045,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Use the qualified current R695 loop observation to audit Q8 reconstruction, operand delivery and WMMA reuse within the selected SSM loop before one distinct candidate. The four outer marks do not split those costs; the eight-mark spilling instrument was not run. Keep R693 lookahead OFF, normal R654 selected and MTP paused; no unchanged retry or model speed claim from diagnostic clocks.",
+  "next_CPU_action": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -22536,7 +22528,7 @@
       "AR_tps": 27.77869647617799
     }
   ],
-  "latest_result_commit_reference": "Git history: R691/R692/R693 SSM LDS-lookahead qualification",
+  "latest_result_commit_reference": "Git history: R696/R697 current SSM group8 complete GPU operator qualification; model gate pending",
   "r650": {
     "status": "PRIVATE_SOURCE_CPU_STATIC_QUALIFIED_GPU_PENDING",
     "GPU_used": false,
@@ -23175,19 +23167,22 @@
     "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred."
   },
   "latest_local_preparation": {
-    "label": "R694",
+    "label": "R696",
     "passed": true,
     "GPU_used": false,
-    "source_CTests": 9,
-    "qualifier_CTests": 20,
+    "source_CTests": 5,
+    "qualifier_CTests": 17,
     "exact_native_functions": 28
   },
   "latest_operator_qualification": {
-    "label": "R693",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-LOOKAHEAD-COMPONENT-R693.md",
+    "label": "R697",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID8-COMPONENT-R697.md",
     "passed": true,
-    "latency_delta_percent": 4.342858634633987,
-    "model_PP_TG_measured": false
+    "latency_delta_percent": -0.36487856276382863,
+    "faster_pairs": 5,
+    "model_PP_TG_measured": false,
+    "normal_promotion": false,
+    "model_gate_pending": true
   },
   "latest_model_qualification": {
     "label": "R685",
@@ -23222,5 +23217,16 @@
     "observation_qualified": true,
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CURRENT-STAGES-R695.md",
     "model_PP_TG_measured": false
+  },
+  "previous_latest_release_before_R697": {
+    "label": "lie-current-ssm-stages-20261031-r695",
+    "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
+    "strong_sha256": "33463e97fd2ffd54d1bbd3a1088e041d052b8691c6336df44f7c3724a645d0db",
+    "release_sha256": "af351b9ecbf67eba2a5bcf2308a17c173dc90b975a551e282345de511a399527",
+    "released_at": "2026-10-31T22:40:10.151602+00:00",
+    "passed": true,
+    "actual_exit_code": 0,
+    "external_passed": true,
+    "future_grant": false
   }
 }

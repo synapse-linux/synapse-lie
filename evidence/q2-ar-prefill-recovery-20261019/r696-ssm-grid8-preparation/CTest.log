@@ -1,0 +1,28 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-grid8-r696
+    Start 1: ssm-grid8-map-normal
+1/5 Test #1: ssm-grid8-map-normal .............   Passed    0.00 sec
+    Start 2: ssm-grid8-entry-normal
+2/5 Test #2: ssm-grid8-entry-normal ...........   Passed    0.00 sec
+    Start 3: ssm-grid8-map-sanitized
+3/5 Test #3: ssm-grid8-map-sanitized ..........Subprocess aborted***Exception:   0.00 sec
+==225==LeakSanitizer has encountered a fatal error.
+==225==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==225==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 4: ssm-grid8-entry-sanitized
+4/5 Test #4: ssm-grid8-entry-sanitized ........Subprocess aborted***Exception:   0.00 sec
+==228==LeakSanitizer has encountered a fatal error.
+==228==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==228==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 5: ssm-grid8-composition
+5/5 Test #5: ssm-grid8-composition ............   Passed    0.03 sec
+
+60% tests passed, 2 tests failed out of 5
+
+Total Test time (real) =   0.04 sec
+
+The following tests FAILED:
+	  3 - ssm-grid8-map-sanitized (Subprocess aborted)
+	  4 - ssm-grid8-entry-sanitized (Subprocess aborted)
+Errors while running CTest
