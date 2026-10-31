@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Observe the same R647 process;finish all128frontiers and closure before deciding candidate/default. Never restart on observation timeout.",
+  "next_action": "Continue the existing R647 warmups/fourfullABBAwalks;collect/replay only after its driver is terminal. DiagnosticHCsumunchanged,notanunprofileddecision.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6364,7 +6364,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress_R647_actual_full_context_original_model_admitted_and_observed_live",
+  "current_goal_turn_classification": "progress_both_actual_256K_profile_gates_passed_complete_publication_arithmetic_tested",
   "last_completed_block": {
     "id": "R642",
     "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
@@ -21931,7 +21931,7 @@
     "future_grant": false
   },
   "r647": {
-    "status": "ADMITTED_FULL_CONTEXT_ACTIVE",
+    "status": "TWO_DIAGNOSTIC_256K_PROFILES_PASSED_WARMUPS_ABBA_ACTIVE",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/window-plan.json",
     "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md",
@@ -21954,7 +21954,21 @@
       "supervisor_start_ticks": 82928131
     },
     "model_performance_assessed": false,
-    "released": false
+    "released": false,
+    "profile_gates": {
+      "cases_completed": [
+        0,
+        1
+      ],
+      "target_calls_per_profile": 12032,
+      "packs_per_model": 96,
+      "chunks": 128,
+      "all_three_complete_images_both_arms": true,
+      "other_dispatch_geometry_and_AR_counts_equal": true,
+      "closure_residual_ns": 0,
+      "model_throughput_assessed": false,
+      "summary": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/profile-comparison-summary.json"
+    }
   },
   "runtime": {
     "local_exec_session": 60756,
@@ -21963,6 +21977,6 @@
     "remote_supervisor_pid": 185207,
     "remote_supervisor_start_ticks": 82928131,
     "status": "active",
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0001.json"
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0005.json"
   }
 }

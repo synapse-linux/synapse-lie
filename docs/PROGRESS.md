@@ -1,3 +1,14 @@
+## 2026-10-31 — R647 two actual256K diagnostic profile gates pass
+
+Both original-model profiles/case reviews exit0. Each verifies128chunks,
+12032HCtargetcalls,96pre-inferencepacks and allthreeexactloadedimages.
+Unrelated prefill geometry/ordinaryARcounts match;timing closure residual0.
+HCkernel sum is essentially unchanged in this pair;complete-profile slowdown
+outside HC is retained,without a hardware-cause or throughput claim. Actual
+warmups/fourABBAwalks remain active. All768sample publication arithmetic and
+13deliberate report corruptions are CPU-tested. No normal/default change.
+[Interim diagnostic scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-DIAGNOSTIC.md).
+
 ## 2026-10-31 — R647 START: actual full-context HC comparison active
 
 R647 admitted 2026-10-31T06:28:57.457187+00:00 after fresh live gates;supervisor

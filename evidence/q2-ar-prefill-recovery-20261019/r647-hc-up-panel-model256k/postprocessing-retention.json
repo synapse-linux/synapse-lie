@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "no_frozen_runtime_source_changed": true,
+  "all_staged_inputs_still_exact": true,
+  "all768arithmetic_samples_and13corruptions_tested": true,
+  "diagnostic_profiles_complete": true,
+  "unprofiled_comparison_pending": true,
+  "goal_complete": false,
+  "files": {
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publish-result.py": "8b069226a1168b797d33d758e387e90f414683489d0e37802087614178441e05",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/test-publication.py": "05c851044ec70368ecb4ebc3a1b9b7708922eea275738a64c01199858b2d204c",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/read-profile-gates.py": "691711dd02cacb0fb75cc15a7a14ee6cc88f295fd5f6ab6c4435e762a0acb7ce",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-CPU-controls.json": "9cde557a229fc1f17695002826a870bc997985e154b8158cc341dbdf2dac619c",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/profile-comparison-summary.json": "534c1cc0de711bc0959cfe880f0710fb86a185df8c122007e4a2c1600c644656",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/profile-gates-observation.json": "4d33889ec234481e295e3480641440613267a443ee0e3162ad44606efba0a6e8",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/record-postprocessing.py": "d24cd1f17479c26a6ca64d00c7262f1d5ab233ab250b6fbd021cef098dcb6dfc",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/local-retention-initial-error.json": "929f2d7019d995b8ddfe244a88f77d9ee2c75bb16b689cb481f83ee1e3ba80f9",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-tests-thermal/plan.json": "f9371bf2a2e68cbee4caec3a0e8e06ca255c88d0b47fc408bba9cce24bf0c4b7",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-tests-thermal/temperatures.jsonl": "386d0596e95d0787f80e2aaedf67c794b332bdc0774ceea9a7adeb56ef032f51",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-tests-thermal/command.log": "a6719ce4e705a197dccd83f19aa3216d7add996526147e3a55b03aab5f268700",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-tests-thermal/result.json": "7a94b123fb18a9f7547721fc193b06618a1845c0bc28c88a17c4cffdc28b7ca5",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-tests-final-thermal/plan.json": "f9371bf2a2e68cbee4caec3a0e8e06ca255c88d0b47fc408bba9cce24bf0c4b7",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-tests-final-thermal/temperatures.jsonl": "dbe76cf8982207e89ce71209f1ca87088710c8e098cf8d9cdee41607555ad2cd",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-tests-final-thermal/command.log": "43adea38d80974fc9cabe24bf388f0228ba6c5814ca9b16d2ab31f8ee011cb1a",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/publication-tests-final-thermal/result.json": "e0d18584d12c00f66f4f7f4ac236fa9784798beb9660458a614d3a968b3f1703",
+    "docs/PROGRESS.md": "4bfe2befe5611bb97e64466741c8c3e9d3e34598808ae3548ef46aa97e5eec49",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "5c5e712fe39a8f8838a2ef95834f9bb80a5a558ff067596bc9e2eafda948957e",
+    "evidence/q2-ar-prefill-recovery-20261019/CURRENT.json": "e5a5a857b86f58ba3f8def01d1117ab874091a2d2a41faa57e91ae9f927ff3ca",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-DIAGNOSTIC.md": "a10bb6a92f9d6cec6e845ac811aa544710101db840808ccc84a6c6a353eb6d8e"
+  }
+}

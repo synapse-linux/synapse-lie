@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 1,
+  "CPU_only": true,
+  "GPU_work": false,
+  "stage": "local text-retention manifest only",
+  "error": "ValueError: relative H path cannot be relative_to absolute repository root",
+  "correction": "Use __file__.resolve().parent and derive the matching absolute repository root in record-postprocessing.py",
+  "frozen_source_or_GPU_workload_changed": false
+}

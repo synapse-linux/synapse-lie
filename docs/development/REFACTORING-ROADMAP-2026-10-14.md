@@ -2,6 +2,12 @@
 
 ## October 31 — existing P05: R647 full-context follow-up frozen
 
+- [x] Both actual256Kdiagnostic model/launch/image/numeric gates pass (R647).
+- [x] All768sample reporting/order arithmetic and13corruptions CPU-tested.
+- [ ] Finish the same admitted fullwarmups/fourABBAwalks and finalclosure.
+- [ ] Decide the fullcandidate and any normaldelivery from complete evidence.
+
+
 R646 actual original-model PP gain through8K is retained. R647 now freezes
 the same exact binary and consumers for all128frontiers2K-256K;method/fresh
 state tests pass. Actual execution is now admitted;completion/closure and normal-delivery gates
