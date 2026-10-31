@@ -1,0 +1,50 @@
+[
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_up_panel_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-qualifier-r643-arguments",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_HCP_PACK=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/hc-up-panel-pack.hip.o",
+      "-DLIE_HCP_PACK_SHA256=8c4340a96f9d99597cc9fe4275b66c6b7e51b19590a438178fbaa09e010c2fb5",
+      "-DLIE_HCP_DEFERRED=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/hc-up-panel-deferred.hip.o",
+      "-DLIE_HCP_DEFERRED_SHA256=976afb74a92324572d123bd20aa9e10e39be5074e94ca0b56390588dc99cc933",
+      "-DLIE_HCP_VIEW=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/hc-up-panel-view.hip.o",
+      "-DLIE_HCP_VIEW_SHA256=1bd23786290b1b2c558c8ef6880a70504e9910094488a5cd9aa2caabae114b08",
+      "-DLIE_HCP_CORE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/libgufo_core.a",
+      "-DLIE_HCP_CORE_SHA256=5ca46090e3c17eaf62eb0671e18e776db6ed2cc3f81c4885a4ad8e4b06cba485",
+      "-DLIE_HCP_MATRIX=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/liblie_qwen_matrix.a",
+      "-DLIE_HCP_MATRIX_SHA256=addb92c6b5115835410345efbdb5603c44370869d42ff39a50e701961ef84b26",
+      "-DLIE_HCP_MODEL=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/libgufo_qwen38_flash_next.a",
+      "-DLIE_HCP_MODEL_SHA256=007b8ab1a98fcfebc7a435ad3a7b379f2e4e2756ce0230f1c570801ba66948fe"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "link",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-qualifier-r643-arguments",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "masked-build-info",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-qualifier-r643-arguments/lie-hc-up-panel-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

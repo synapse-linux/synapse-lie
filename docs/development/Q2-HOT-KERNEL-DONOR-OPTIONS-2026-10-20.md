@@ -24,6 +24,13 @@ operator, model owner and performance remain pending.
 
 ## Evidence boundaries
 
+R643 now implements and compiles the P05 private original-F16 HC-up panel
+packer and both shared-body consumers. Three CTests,three reader unit tests,
+all50native full-function/metadata preservation checks and exact embedded
+images pass. GPU numerics/timing and any model/default integration are still
+unexecuted. This is distinct from the earlier R642 coordinate-only checkpoint.
+[Actual checks and next gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-IMPLEMENTATION-R643.md).
+
 Later implementation evidence is separate from this source review. The
 [Q8 fixed-K and HC half-stage comparisons](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DENSE-GEOMETRY.md)
 retain exact arithmetic but regress complete component timings despite lower

@@ -1,0 +1,177 @@
+[
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_up_panel",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/contracts",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-CPU",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/contracts",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CPU-CTest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/contracts",
+      "--output-on-failure",
+      "--stop-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/ctest.xml"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compose-deferred",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-compose.py",
+      "deferred",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_mix_deferred_body.inc",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/hc-up-panel-deferred-body.inc"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compose-view",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-compose.py",
+      "view",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/f16_projection_body.inc",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/hc-up-panel-view-body.inc"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-pack",
+    "argv": [
+      "/opt/rocm/llvm/bin/clang++",
+      "-DLIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1",
+      "-D__HIP_ROCclr__=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "--offload-arch=gfx1151",
+      "-O3",
+      "-g",
+      "-ffast-math",
+      "-fno-finite-math-only",
+      "-include",
+      "chrono",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/hc-up-panel-pack.hip.o",
+      "-x",
+      "hip",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-pack.hip",
+      "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1",
+      "-DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=1",
+      "-DLIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-deferred",
+    "argv": [
+      "/opt/rocm/llvm/bin/clang++",
+      "-DLIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1",
+      "-D__HIP_ROCclr__=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "--offload-arch=gfx1151",
+      "-O3",
+      "-g",
+      "-ffast-math",
+      "-fno-finite-math-only",
+      "-include",
+      "chrono",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/hc-up-panel-deferred.hip.o",
+      "-x",
+      "hip",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-deferred.hip",
+      "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1",
+      "-DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=1",
+      "-DLIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-unused-variable",
+      "-Wno-unused-parameter",
+      "-DLIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=1",
+      "-DLIE_QWEN_HC_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_HC_Q8_REGISTER_EVEN_ENABLED=1",
+      "-DLIE_QWEN_HC_MOE_NEXT_ENABLED=1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-view",
+    "argv": [
+      "/opt/rocm/llvm/bin/clang++",
+      "-DLIE_QWEN_ATTENTION_FIXED_SURFACE_ENABLED=1",
+      "-D__HIP_ROCclr__=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "--offload-arch=gfx1151",
+      "-O3",
+      "-g",
+      "-ffast-math",
+      "-fno-finite-math-only",
+      "-include",
+      "chrono",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4/hc-up-panel-view.hip.o",
+      "-x",
+      "hip",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-view.hip",
+      "-DLIE_QWEN_SSM_Q8_BUFFER_ENABLED=1",
+      "-DLIE_QWEN_SSM_Q8_BUFFER_MODEL_DIAGNOSTIC=0",
+      "-DLIE_QWEN_SSM_LDS_COLOUR_ENABLED=1",
+      "-DLIE_QWEN_SSM_LDS_COLOUR_MODEL_DIAGNOSTIC=0",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-r643-attempt4",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-unused-variable",
+      "-Wno-unused-parameter"
+    ],
+    "actual_exit_code": 1
+  }
+]

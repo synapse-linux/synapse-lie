@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R640 shared C17 model entry built and host-tested;actual model GPU qualification pending",
+  "latest_completed_block": "R643 private HC-up F16 panel implementation, C17/sanitizers, three HIP objects, exact50 native functions, linked qualifier and reader tests pass; GPU execution pending",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-q2-attention-wave-model256k-20261031-r641",
@@ -25,7 +25,7 @@
     "ports": []
   },
   "owned_gpu_work_remaining": false,
-  "next": "Implement private HC-up original-F16 K32-panel pack/fetch variant using the shared checked coordinates; preserve all native numerical bodies, ordered F32 chains, epilogues and actual 94-call two-kernel scope. Compile/audit complete ISA then qualify full GPU outputs/graphs/loaded image and preparation-plus-consumer timings before any model caller. Direct-to-LDS unavailable on gfx1151. NormalR627selected,MTPpaused; no active GPU window or future grant.",
+  "next": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -42,7 +42,7 @@
   },
   "small_gain_followup": {
     "candidate": "R13 Q8 encoded lookahead depth10",
-    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4\u20138K;2K\u22120.005934% inconclusive.",
+    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4–8K;2K−0.005934% inconclusive.",
     "observations": "All retained numerical/output witnesses pass. PP8K sign reverses across repeats; PP2K variability and broad whole-pipeline guard remain open.",
     "next_evidence": "Focused confirmation of variable PP/2K cells; no minimum gain threshold.",
     "references": [
@@ -3215,7 +3215,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue polling the SAME active R641 driver session37074 and owned .157 scope; do not restart on observation timeout. Complete two diagnostic profiles,two warmups,four full256KABBA walks,collection/hash/review/strong closure/release/two external scans and exact CPU replay before evaluating the candidate. No second GPU window. NormalR627selected,MTPpaused.",
+  "next_action": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3791,7 +3791,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R592matched control and R593model gate committed;R594normal native policy restored with canonical binding proof",
+    "closed": "R642 preparation retained and committed 256e3cd6a; no GPU performance claim",
     "goal_complete": false
   },
   "r225": {
@@ -4989,7 +4989,7 @@
   },
   "previous_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "10791f0fd: R641 all8commands/review/147hashes/exactCPUreplay/two scans and full128row/768raw publication passed; negative model result privateOFF"
+    "evidence": "R642 actual compiler controls establish no direct-to-LDS on gfx1151; initial failures retained. New lossless HC-up panel coordinate header and independent C17/ASan/UBSan/LSan fixture pass. Current trace scope and all-eight-alignment address budgets verified; no GPU/model run claimed."
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -6370,7 +6370,7 @@
   },
   "current_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "R642 actual compiler controls establish no direct-to-LDS on gfx1151; initial failures retained. New lossless HC-up panel coordinate header and independent C17/ASan/UBSan/LSan fixture pass. Current trace scope and all-eight-alignment address budgets verified; no GPU/model run claimed."
+    "evidence": "R643 implements actual private HC panel packer and both consumers; three CPU CTests, three reader tests, complete native ISA preservation and linked GPU-masked qualifier pass. Actual GPU numerics/timing remain unexecuted."
   },
   "last_completed_block": {
     "id": "R642",
@@ -8128,7 +8128,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: completed actual normal GPU/model delivery and exact replay;accepted small prefill improvement and advanced selected artifactsR584toR627",
+  "last_goal_turn_classification": "progress: R642 CPU/compiler preparation retained and committed; actual GPU tests distinguished from pending work",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -8182,7 +8182,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
+  "next_available_safe_action": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -9917,7 +9917,7 @@
     "normal_reference_changed": false
   },
   "continuation": "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/continuation.json",
-  "next_scope_intake": "evidence/q2-ar-prefill-recovery-20261019/r595-dominant-fixed-path-intake/analysis.json",
+  "next_scope_intake": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
   "r421": {
     "state": "CLOSED_REPLAYED_PUBLISHED_SELECTED",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/window-plan.json",
@@ -18832,9 +18832,9 @@
     "latest_GPU_operator": "R639:101117952 bit-exact elements and 96 retained timing samples",
     "latest_original_model": "R641:full2K-256K ABBA/eight commands/review/replay0,147hashes/two scans;PP-0.012633%,privateOFF",
     "latest_accepted_normal_delivery": "R628:selected R627",
-    "pending": "Next costly-operator specialization with actual caller/format and priced byte/instruction audit; no unchanged R641 retry",
+    "pending": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
     "active_original_model": null,
-    "latest_preparation": "R642:two C17/sanitizer panel-coordinate tests,actual gfx1151 header compilation and target controls;no numerical GPU operator or performance result"
+    "latest_preparation": "R643: actual raw packer and two shared-body private consumers compiled,50native functions byte/metadata exact,3CTests/3reader tests pass,complete qualifier images linked; no GPU execution"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -19082,7 +19082,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
+  "next_CPU_action": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -21540,6 +21540,41 @@
     "numerical_operator_implemented": false,
     "proposal": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/proposal.json",
     "existing_parent_C_ABI_bindings_verified": true,
-    "normal_bench_server_and_retained_control_binary_unchanged": true
+    "normal_bench_server_and_retained_control_binary_unchanged": true,
+    "implementation_follow_up": "R643; R642 itself remains the historical CPU coordinate checkpoint"
+  },
+  "superseded_generic_status_before_R643": {
+    "latest_completed_block": "R640 shared C17 model entry built and host-tested;actual model GPU qualification pending",
+    "next": "Implement private HC-up original-F16 K32-panel pack/fetch variant using the shared checked coordinates; preserve all native numerical bodies, ordered F32 chains, epilogues and actual 94-call two-kernel scope. Compile/audit complete ISA then qualify full GPU outputs/graphs/loaded image and preparation-plus-consumer timings before any model caller. Direct-to-LDS unavailable on gfx1151. NormalR627selected,MTPpaused; no active GPU window or future grant.",
+    "next_CPU_action": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
+    "next_action": "Continue polling the SAME active R641 driver session37074 and owned .157 scope; do not restart on observation timeout. Complete two diagnostic profiles,two warmups,four full256KABBA walks,collection/hash/review/strong closure/release/two external scans and exact CPU replay before evaluating the candidate. No second GPU window. NormalR627selected,MTPpaused.",
+    "next_available_safe_action": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
+    "next_scope_intake": "evidence/q2-ar-prefill-recovery-20261019/r595-dominant-fixed-path-intake/analysis.json",
+    "last_goal_turn": {
+      "classification": "progress",
+      "closed": "R592matched control and R593model gate committed;R594normal native policy restored with canonical binding proof",
+      "goal_complete": false
+    },
+    "last_goal_turn_classification": "progress: completed actual normal GPU/model delivery and exact replay;accepted small prefill improvement and advanced selected artifactsR584toR627"
+  },
+  "r643": {
+    "status": "PRIVATE_GPU_IMPLEMENTATION_COMPILED_HOST_TESTED_LINKED_GPU_EXECUTION_PENDING",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-IMPLEMENTATION-R643.md",
+    "receipt": "docs/development/validation/qwen-hc-up-panel-implementation-r643-2026-10-31.json",
+    "receipt_sha256": "d808b178dc5e72cad6f14bb28f04328fc1f9f6a2d825a59a80db7be3d613f746",
+    "GPU_used": false,
+    "actual_GPU_kernel_implemented": true,
+    "raw_integer_packer_implemented": true,
+    "private_consumers": 2,
+    "native_functions_exact": 50,
+    "CPU_CTests": 3,
+    "reader_unit_tests": 3,
+    "model_caller_connected": false,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "frozen_qualifier": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/lie-hc-up-panel-qualify.frozen",
+      "sha256": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e"
+    }
   }
 }

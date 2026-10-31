@@ -1,3 +1,31 @@
+## 2026-10-31 — R643 private HC panel implementation compiles; actual GPU gate open
+
+The raw integer packer and both original-F16 HC-up/mix consumers are now
+implemented through two reversible address-only edits over each canonical
+numerical body. All50native functions retain exact bytes and ABI/resource
+metadata. Native/private VGPR remain242/242 and256/256,LDS24576both,scratch0;
+static WMMA/barrier counts equal. View adds17static instruction packets.
+This is compiler evidence,not performance. Optional deferred injection stays.
+
+Three CPU CTests pass (normal,ASan/UBSan/LSan,composition):409600independent
+vector coordinates,42valid dispatches and2997no-enqueue consumer refusals
+per compiled mode,plus pack refusals/failure propagation. Three saved-result
+reader tests pass. The linked qualifier contains all three exact expected
+images and masked build-info exits0. Five local failed checks/builds remain
+retained; no native numerical fix or GPU rerun is hidden by warning handling.
+
+GPU fixture is compiled but unexecuted: raw-bit pack/alignment checks,35
+full-array/FP64 records,changed-input graphs,complete consumer timings with
+and without preparation,and loaded-image checks await a new bounded scope.
+No model caller/default change. R627bench/server and captured control hashes
+unchanged,MTPpaused,R641latest actual model benchmark. Existing phase IDs
+and2300PP/37ARobjective remain open.
+
+Corrected stale generic CURRENT next/status aliases which still referred to
+the closed R641 process or the superseded R639/R640 next step. Old values
+remain historical; active runtime/GPU scope are null. No live GPU admission.
+[Implementation and actual tests](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-IMPLEMENTATION-R643.md).
+
 ## 2026-10-31 — R642 original-F16 HC panel coordinate preparation passes
 
 The next P05 axis targets only the two reached HC-up/mix kernels, not all HC:

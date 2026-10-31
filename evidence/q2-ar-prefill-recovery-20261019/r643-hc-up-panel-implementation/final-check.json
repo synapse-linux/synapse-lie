@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "model_caller_connected": false,
+  "actual_CTests": 3,
+  "reader_unit_tests": 3,
+  "native_functions_byte_and_metadata_exact": 50,
+  "all_three_expected_images_embedded": true,
+  "normal_products_unchanged": true,
+  "five_failed_local_commands_retained": true,
+  "no_active_GPU_scope": true,
+  "stale_current_next_aliases_corrected": true,
+  "receipt_sha256": "d808b178dc5e72cad6f14bb28f04328fc1f9f6a2d825a59a80db7be3d613f746",
+  "frozen_binary": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/lie-hc-up-panel-qualify.frozen",
+    "sha256": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e"
+  },
+  "goal_complete": false
+}

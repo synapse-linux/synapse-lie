@@ -1,0 +1,17 @@
+{
+  "actual_compile_exit_code": 1,
+  "GPU_used": false,
+  "reason": "C++20 list initialization rejects int to size_t conditional in shared span validator",
+  "files": {
+    "build.py": "9a0aaa4d36e652d74f0ceeccf8258e5fe76c541e3634bf11b8bd04847cdfb431",
+    "configure.log": "8bbf6bb1c934c3cefa9a74c5260fc09af0ef9c7201965d748ffd6e2b70260279",
+    "actual-commands.json": "02a8c13d699f8b941a769a0e5c839738dd4a62a08748ff6b7f94f3e120c97963",
+    "build-CPU.log": "128b5367c976d1d6b180ea78de75e2af1956fbc214e2e6c3773d281a24e81856",
+    "CPU-CTest.log": "7be4e8ab9480647f389b57b545755e9ea36f06dfb8180310d0594697cdd863e7",
+    "ctest.xml": "2857166a7ceb4615fc6b8c77d052c3fdcf5a419d2bdc708848566c831d6b00f3",
+    "compose-deferred.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compose-view.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-pack.log": "9c34e85b7614d50bbf3ccce215ba2c4d7bb31eb3d2695a6467e550e5c16e064f",
+    "hc-up-panel-probe.h": "109616b2fd0349a4063337c806b32f5b56d4416d48e01d55b652f42d03e3ff6b"
+  }
+}

@@ -1,0 +1,3 @@
+[1/3] Building C object CMakeFiles/lie-hc-up-panel-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-entry.c.o
+[2/3] Building HIP object CMakeFiles/lie-hc-up-panel-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-panel-gpu.cpp.o
+[3/3] Linking HIP executable lie-hc-up-panel-qualify

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "exact_staged_text_records": 128,
+  "source_test_receipt_bindings_verified": true,
+  "normal_binary_hashes_unchanged": true,
+  "no_numerical_binaries_staged": true,
+  "actual_GPU_numerics_and_timing_pending": true,
+  "no_active_GPU_scope": true,
+  "goal_complete": false
+}

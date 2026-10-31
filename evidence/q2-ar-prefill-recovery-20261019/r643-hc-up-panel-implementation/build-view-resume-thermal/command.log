@@ -1,0 +1,2 @@
+{"label": "compile-view", "actual_exit_code": 0}
+{"passed": true, "CPU_CTests": 3, "private_HIP_objects": 3, "GPU_used": false}

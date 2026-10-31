@@ -1,0 +1,1051 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "text_files": [
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/CPU-CTest.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/CPU-CTest.log",
+      "bytes": 539,
+      "source_sha256": "f3d1965ceb568decde822b11da8f5d6696e5936241a04cabd453dbc0f2d78a4e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/actual-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/actual-commands.json",
+      "bytes": 6996,
+      "source_sha256": "c78ff7453e4639ac2c17235d657f51d92819326519f425a02143788a6a5b7c07",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/audit.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/audit.py",
+      "bytes": 5006,
+      "source_sha256": "f83fb94c01d295fbc2be2c6708d131c97f6d8bc3ea91ff2d288589077a5cf3ef",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-CPU.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-CPU.log",
+      "bytes": 927,
+      "source_sha256": "128b5367c976d1d6b180ea78de75e2af1956fbc214e2e6c3773d281a24e81856",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/command.log.raw.json",
+      "bytes": 6343,
+      "source_sha256": "0da84e5d97d99ba5555811c6f2f00400abf022ae96acad31e93e1df775272ad2",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/plan.json",
+      "bytes": 957,
+      "source_sha256": "7f5b667eb0d141061b91e51f428995d296e4cd22affc87856a1d4a8a4b323865",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/result.json",
+      "bytes": 444,
+      "source_sha256": "5f481523142ff6a8f5114e3ca913a053eeaa0366a708af7bc2c0f771c052d75a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt3-thermal/temperatures.jsonl",
+      "bytes": 3652,
+      "source_sha256": "05461c54e3f391a9bd97ee6dea80d4908656b528061689b419ac8055ddfc2b4d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/command.log.raw.json",
+      "bytes": 6392,
+      "source_sha256": "29c6241011eb7988ff27ec00e421bfc860ffdbf872b262738f0365e643d28f5c",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/plan.json",
+      "bytes": 957,
+      "source_sha256": "35f0ace573f5310d6fd4074697627b428df7ed715218e5eb97f839e6a7173822",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/result.json",
+      "bytes": 444,
+      "source_sha256": "ba4fd12ae487327aa975d0563980d42695c1fb08fa12396fbd0dbc5d462015fa",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-attempt4-thermal/temperatures.jsonl",
+      "bytes": 6691,
+      "source_sha256": "bfa68efd72f2e994e185eed4b6a27a2dcfc8a7e806f9521925b750e762b3c115",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/command.log.raw.json",
+      "bytes": 1207,
+      "source_sha256": "169e37d4a554a51d1b8205ca0819a76be1b0ea4cd5dc0dbfe3e2784f71c24469",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/plan.json",
+      "bytes": 957,
+      "source_sha256": "a0596d9a77017b4f2e541ad83ce0dd9eb0727cee9ef1d79cb7a7ce6ed3bb514c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/result.json",
+      "bytes": 443,
+      "source_sha256": "36904cc4bdf487452550b768000c09665348682a30ea32d0fd339f57ba7edeef",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-corrected-thermal/temperatures.jsonl",
+      "bytes": 2433,
+      "source_sha256": "97d3cce1c664180605ab73ef0854603988cdcf2fb430a4da6e183485d5d701cd",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-qualifier.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-qualifier.py",
+      "bytes": 4305,
+      "source_sha256": "4aeb59aa6ba1da6494e18632faf1a1a97f3b5d7bf7bf72af1ad72daa16afe432",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-receipt.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-receipt.json",
+      "bytes": 10913,
+      "source_sha256": "b987340a983ecab14c2a27e545495dcd6c37ce26d009baafd749dca14ecf8efb",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/command.log.raw.json",
+      "bytes": 1817,
+      "source_sha256": "8c502f7f08e955df440bd47359c8996d743e6c5a4e38984023f76072543fbb5c",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/plan.json",
+      "bytes": 957,
+      "source_sha256": "b4746e0d574c874e075283853310da19aed4beb53b3f0c25df060311a6fa0f05",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/result.json",
+      "bytes": 444,
+      "source_sha256": "551cb4aed52934c1e4b62c6a47cd7258b2c7b3adf584250a97b63066163153b2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-thermal/temperatures.jsonl",
+      "bytes": 1828,
+      "source_sha256": "de55dea1683cdfa3d659e35729657876f7d1132409409db1c947fc860787f2a7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/command.log",
+      "bytes": 128,
+      "source_sha256": "2052f72ee6abd9f808cfba08823fb85516efeb8ad8e9e2bc534e592211d2bb84",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/plan.json",
+      "bytes": 977,
+      "source_sha256": "52bfa605a4d5c486ce61ed34dab7fc584c69f4cb4e7a971386fcb59712b3475f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/result.json",
+      "bytes": 464,
+      "source_sha256": "217e84892b735cc765067878caca76f063a4d2a0e01d53d965f3345038bb24a2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build-view-resume-thermal/temperatures.jsonl",
+      "bytes": 7903,
+      "source_sha256": "9d30cb2e99f6dd64d96f8abaf1fd9288092211e2a765250a4bed72b1e5ea8f59",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/build.py",
+      "bytes": 4936,
+      "source_sha256": "c6b5ac648905f5dd421265a9e88951f6d45554192a2301675bf98e77a813d46b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compile-deferred.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compile-deferred.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compile-pack.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compile-pack.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compile-view.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compile-view.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compose-deferred.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compose-deferred.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compose-view.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/compose-view.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/configure.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/configure.log",
+      "bytes": 585,
+      "source_sha256": "cceac901a94b943654de3c4db4c6f3fa80da9cd03aeec3d6d417adeb64ab2236",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/ctest.xml",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/ctest.xml",
+      "bytes": 1105,
+      "source_sha256": "6fb20eee76f55d0212e96a9f9812e0c0368458630f1cc51781abace351c749e6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/deferred-native.isa.txt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/deferred-native.isa.txt",
+      "bytes": 357620,
+      "source_sha256": "3762124ec91e627be633900d720bfe3074a8b1cb4f32e34cd9c90581706bf8e4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/deferred-panel.isa.txt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/deferred-panel.isa.txt",
+      "bytes": 366860,
+      "source_sha256": "25ce538d9db3843aaff9008888ffb172d79e7265cce274a86b534095edf46825",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check-thermal/command.log",
+      "bytes": 713,
+      "source_sha256": "92101a427c5593420c576dd64151b4da2e38f79adb77ce1a5197b94edb6107b5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check-thermal/plan.json",
+      "bytes": 953,
+      "source_sha256": "ffea8e0ee6af26dc4ae2815f71cfe60dba338476f14076b1aac741d8eeb1387c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check-thermal/result.json",
+      "bytes": 448,
+      "source_sha256": "247be73e827ad2c4b4d25011521b67e136cefbf774394037f844afbbfb2d07b7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "source_sha256": "4592ab7a04bfbca55689b9f968f6856d9ce0b2676d28fbb74a9939c6f7e56e34",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/final-check.json",
+      "bytes": 757,
+      "source_sha256": "ff7b35fbe5a52e8f3890d073e2cea4767504c88f5b88bba143d1ea465818ab4a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/finalize.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/finalize.py",
+      "bytes": 3778,
+      "source_sha256": "53fbdd3afe46fe843ebbe665bed6cded401dfebecafee9dc6fb2b8ecf6dbfafc",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/fourth-attempt/actual-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/fourth-attempt/actual-commands.json",
+      "bytes": 6969,
+      "source_sha256": "5117a930ed3da54b842e545346702d2f2422569f822029afa6600069d9abd3a0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/fourth-attempt/build.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/fourth-attempt/build.py",
+      "bytes": 4570,
+      "source_sha256": "a50c7b5377ba026cb42915d015dfce483f2a2100b44093dfb6afe90a069aa2ae",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/fourth-attempt/compile-view.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/fourth-attempt/compile-view.log",
+      "bytes": 21754,
+      "source_sha256": "d21de26706a5397e0e95ff1111a51ce8d3e1c4c35cc151f1dc9cef1d0e575a5d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/fourth-attempt/retained.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/fourth-attempt/retained.json",
+      "bytes": 476,
+      "source_sha256": "949a876d83de6f06a58b9d5eb769db6bc0d9487a87b05f4822abe328f46f9f88",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/CPU-CTest.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/CPU-CTest.log",
+      "bytes": 1678,
+      "source_sha256": "a40927c481062df9c502b20fcfbd2ae5db934fdc7131e337313740abd07d920c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/actual-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/actual-commands.json",
+      "bytes": 1269,
+      "source_sha256": "be689f37a2247e1ad94d320623b9948bec03b38dea483c8c008fdec77e00db5f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/build-CPU.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/build-CPU.log",
+      "bytes": 927,
+      "source_sha256": "128b5367c976d1d6b180ea78de75e2af1956fbc214e2e6c3773d281a24e81856",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/build.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/build.py",
+      "bytes": 4333,
+      "source_sha256": "5d53985210a000766e70ac29f3ae4e3a1b4fb7db8aab950ac10be348a0325401",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/configure.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/configure.log",
+      "bytes": 576,
+      "source_sha256": "7be428014caeb9ecf83ef57f9bed90de5385d92d2a8aa315220ca663bbd178c0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/ctest.xml",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/ctest.xml",
+      "bytes": 2074,
+      "source_sha256": "da22268584b1981c11b8da736c0df9a8a59afb3a401869f74d72147e703506ba",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/hc-up-panel-compose.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/hc-up-panel-compose.py",
+      "bytes": 2214,
+      "source_sha256": "497abffd3a1cb1857d152122cb16d1b3034b39b30607dc1964742b33d536696f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/retained.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/initial-attempt/retained.json",
+      "bytes": 773,
+      "source_sha256": "1cf1f31f1511ea99d6f28c19b094087d0a60ae1731114437221046e6b0339d0a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-receipt.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-receipt.json",
+      "bytes": 56067,
+      "source_sha256": "8544b542bb9518e8e3a0424237e7ee61bb099dc499ee9bb02be6d640b4870e2e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/command.log",
+      "bytes": 242,
+      "source_sha256": "882c3e3b5ce0b52a4458137f230da31e63a9a2dc6b3a7469a56e1fa534be4a3b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/plan.json",
+      "bytes": 950,
+      "source_sha256": "de87e8df4f7fcb584ca8af3b3601eb55dd1b10aa8c3b27ba5b778515696298a7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/result.json",
+      "bytes": 444,
+      "source_sha256": "4d9ac8e67ae86d486d459cd4995896e59020f5053caa7a0899e76e550752513b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/isa-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "source_sha256": "5d980b0c2fa1ec757d4248dcbddc4d984a2504077159cd3eda29f5c0001a1798",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/pack.isa.txt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/pack.isa.txt",
+      "bytes": 14844,
+      "source_sha256": "8fa9a5b7423835d7280bfe8446b0e148603f565abad16c5efe9e717ef9605235",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/command.log",
+      "bytes": 236,
+      "source_sha256": "c5d39d783a1ca482d678c65439849bd16e3f2c70c0c352d6cbd6a056bca0a0ba",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/plan.json",
+      "bytes": 966,
+      "source_sha256": "2ad93ad6f6246973a6a2f4d372bedbcfabf2f864f48ba214754f36a073a1b3d0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/result.json",
+      "bytes": 452,
+      "source_sha256": "eab898489b5346e05a1b3c2ddd13ccdb0f59c66f1205c384a547532179b5db34",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-arguments-thermal/temperatures.jsonl",
+      "bytes": 3648,
+      "source_sha256": "a07bb2cdc5481cd11ca8f8360a7bfcda2dbf063cd51800a81aef9972700a1b81",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/build-qualifier.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/build-qualifier.py",
+      "bytes": 4293,
+      "source_sha256": "af5be93712f343fadf3c3d02fa828ccca2f792167be0f42e04819fed63f4dd0a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/hc-up-panel-gpu.cpp",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/hc-up-panel-gpu.cpp",
+      "bytes": 15182,
+      "source_sha256": "836bbbdb76e7b49f54027d1069e6c7d20af37efe9910b5f4b946f1640f6ef477",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/qualifier-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/qualifier-commands.json",
+      "bytes": 2827,
+      "source_sha256": "a17ea396083f71c1f95630b5f5a5e9b4c51365659ac7f2260c59500b1387a3d5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/qualifier-receipt.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/qualifier-receipt.json",
+      "bytes": 5765,
+      "source_sha256": "2a934b456706242782f5cd0f713eeb36f8ee1342b59b2c6cb6ea086118a98b80",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/retained.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-argument-reader/retained.json",
+      "bytes": 574,
+      "source_sha256": "ae046569e2eead838b6d1bb66e3dd10473c10ca7284808a4eb53ab6dbcab99f9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/build-qualifier.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/build-qualifier.py",
+      "bytes": 4313,
+      "source_sha256": "34a934c9d58a5c1037900064652885af6aba921c19e045e6499d56430974a034",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/hc-up-panel-gpu.cpp",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/hc-up-panel-gpu.cpp",
+      "bytes": 15069,
+      "source_sha256": "76511408b46c324a7549dec83929c73a6dcf94202f6f5ba002b8ca12dd2676a0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/qualifier-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/qualifier-commands.json",
+      "bytes": 2857,
+      "source_sha256": "3f212af6ccdd40cbfc20e736e5240f6c767d30a6aa2ee3944e3efe97ca142b34",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/qualifier-receipt.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/qualifier-receipt.json",
+      "bytes": 5805,
+      "source_sha256": "f7064c5539061429c77cae0b7678fc398c1a366aa8b804adf62cc32347042573",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/retained.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-before-inject-binding/retained.json",
+      "bytes": 577,
+      "source_sha256": "9826b7ddda0285b6109b0120b770d48ae83cdd00c814ffb28d8b6658986351bc",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/command.log",
+      "bytes": 236,
+      "source_sha256": "c5d39d783a1ca482d678c65439849bd16e3f2c70c0c352d6cbd6a056bca0a0ba",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/plan.json",
+      "bytes": 966,
+      "source_sha256": "d1eee1bc0f924b784994a1de30e85b889affede51a0d85a395d9179817a1ba2e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/result.json",
+      "bytes": 454,
+      "source_sha256": "27416542e96a669c7a4f4f11170d5a905de09588bee7063f553ade15128787c9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-bound-thermal/temperatures.jsonl",
+      "bytes": 3651,
+      "source_sha256": "0b9a4ac18448cf490e0e888c0327269b9199d963fd1fc8f3d6eb6024f15f0b40",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/command.log.raw.json",
+      "bytes": 7088,
+      "source_sha256": "33019eb14502386f9e916681f43f47b1db272b9a00c2692b828584b8ea4788b7",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/plan.json",
+      "bytes": 966,
+      "source_sha256": "ffc759c7ed6c025b89a2d25239f2309f2039af8b9cf46ea303ed2e5feba25ce9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/result.json",
+      "bytes": 455,
+      "source_sha256": "649f33d7432954c74d5d58dad622346291881eabb65ca71aa7084bc6e7336400",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-build-thermal/temperatures.jsonl",
+      "bytes": 2437,
+      "source_sha256": "934bb2d42d460e3dba290a5f3c62569e6de36aafeeef1d4c1717957c8ecd1690",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-commands.json",
+      "bytes": 2845,
+      "source_sha256": "9ca66c208a694811f414204979600d96ab821af723079571cf2943465a4c86fe",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-configure.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-configure.log",
+      "bytes": 1065,
+      "source_sha256": "67cf309cef8d07fbff8fa59acf916d90dbcfd2be93bb7580ca51c10f2eb2d0e8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/command.log",
+      "bytes": 236,
+      "source_sha256": "c5d39d783a1ca482d678c65439849bd16e3f2c70c0c352d6cbd6a056bca0a0ba",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/plan.json",
+      "bytes": 966,
+      "source_sha256": "d4637878e0cc43ead890b9fca862d126c234e0f3976156986793f950b98988df",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/result.json",
+      "bytes": 453,
+      "source_sha256": "ee3e3cd478cbaa80470379bcca4354110dbda70303484dc948745a1a6f0a0e3a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-corrected-thermal/temperatures.jsonl",
+      "bytes": 3044,
+      "source_sha256": "9fbbc43c1629df5c2269b8f308b355038f939038b1a2eab308d4e99e0b303135",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/build-qualifier.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/build-qualifier.py",
+      "bytes": 4293,
+      "source_sha256": "af5be93712f343fadf3c3d02fa828ccca2f792167be0f42e04819fed63f4dd0a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/hc-up-panel-gpu.cpp",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/hc-up-panel-gpu.cpp",
+      "bytes": 15135,
+      "source_sha256": "40172463e441e43ba425153af1ffb36162b9f6e99c345640618b4afabf6d8726",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/qualifier-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/qualifier-commands.json",
+      "bytes": 2554,
+      "source_sha256": "aaad5c404e9b123c963d0e286e2e98eb927ce5fb191d9502b73faf91b5510dfb",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/qualifier-configure.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/qualifier-configure.log",
+      "bytes": 1059,
+      "source_sha256": "3b195a0a77e01e808635a91d92f0e181b70ee05e5d4f7724c46e3325b678b04c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/qualifier-link.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/qualifier-link.log.raw.json",
+      "bytes": 9448,
+      "source_sha256": "90dfd9b3b45066d1d6cc23a91874ee1d7b1c68cae02daab26437fc3d7159ee12",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/retained.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-initial-attempt/retained.json",
+      "bytes": 666,
+      "source_sha256": "f920c452a99918fc687dbb4a124de70a78148ad14f104aa07c36afaf22053b2e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-link.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-link.log",
+      "bytes": 455,
+      "source_sha256": "e867c8d626d32b2e021d2369dd9eaaa808a94c533bfd441db29108959565abfa",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-masked-build-info.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-masked-build-info.log",
+      "bytes": 256,
+      "source_sha256": "fe973b1733509ad81d88623cdf0c81f091967390506b3f8412df58109ed892f3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-receipt.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-receipt.json",
+      "bytes": 5789,
+      "source_sha256": "14f83f62d65cdb9004918f7935240f5c6c25c331ec5869d984fbc71d103a3860",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/command.log",
+      "bytes": 101,
+      "source_sha256": "67cf22d597855650ab27ed969e3f4815ffe0536dcf7e5d68bdfaf72f53839559",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/plan.json",
+      "bytes": 925,
+      "source_sha256": "502b5ded1c22786993f6eeed66ed78c4f962fbfac58556baaff48d972f8e5b41",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/result.json",
+      "bytes": 417,
+      "source_sha256": "319b3602a21e8037e57d28f90c3976230875ca44940849727abbcd03f2d82cf9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/reader-tests-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "source_sha256": "94195ef7aa2058ef0ccc33b4eeac56e0e7c9d15ff5ead5283a402f78eef4fc3c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/retain-text.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/retain-text.py",
+      "bytes": 3464,
+      "source_sha256": "7ef80f12c0a775106df02b10ea57ace556c4b21f2b033b5e921c45709e5a9a32",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/retention-initial-attempt/failure.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/retention-initial-attempt/failure.json",
+      "bytes": 310,
+      "source_sha256": "5be48a9b1a7447b6508ed5225ee05e4c3e03a170dec48358fa8e0a3828317bca",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/retention-initial-attempt/retain-text.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/retention-initial-attempt/retain-text.py",
+      "bytes": 3462,
+      "source_sha256": "5f6cc9906c89fb0d775d6a27ee05cb7c78a0d395ed72cc5ccb66371523feed86",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/CPU-CTest.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/CPU-CTest.log",
+      "bytes": 540,
+      "source_sha256": "7be4e8ab9480647f389b57b545755e9ea36f06dfb8180310d0594697cdd863e7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/actual-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/actual-commands.json",
+      "bytes": 3894,
+      "source_sha256": "02a8c13d699f8b941a769a0e5c839738dd4a62a08748ff6b7f94f3e120c97963",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/build-CPU.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/build-CPU.log",
+      "bytes": 927,
+      "source_sha256": "128b5367c976d1d6b180ea78de75e2af1956fbc214e2e6c3773d281a24e81856",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/build.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/build.py",
+      "bytes": 4343,
+      "source_sha256": "9a0aaa4d36e652d74f0ceeccf8258e5fe76c541e3634bf11b8bd04847cdfb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/compile-pack.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/compile-pack.log",
+      "bytes": 917,
+      "source_sha256": "9c34e85b7614d50bbf3ccce215ba2c4d7bb31eb3d2695a6467e550e5c16e064f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/compose-deferred.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/compose-deferred.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/compose-view.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/compose-view.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/configure.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/configure.log",
+      "bytes": 586,
+      "source_sha256": "8bbf6bb1c934c3cefa9a74c5260fc09af0ef9c7201965d748ffd6e2b70260279",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/ctest.xml",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/ctest.xml",
+      "bytes": 1104,
+      "source_sha256": "2857166a7ceb4615fc6b8c77d052c3fdcf5a419d2bdc708848566c831d6b00f3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/hc-up-panel-probe.h",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/hc-up-panel-probe.h",
+      "bytes": 3524,
+      "source_sha256": "109616b2fd0349a4063337c806b32f5b56d4416d48e01d55b652f42d03e3ff6b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/retained.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/second-attempt/retained.json",
+      "bytes": 1081,
+      "source_sha256": "46261b80eda083a4e147c9ef16b137715d22cf7056f4f9366a0a86c33fc118bb",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/CPU-CTest.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/CPU-CTest.log",
+      "bytes": 539,
+      "source_sha256": "d2b6b7747b158692ddbee6d798a987fdb747e16374b2c642605a30803813bd1f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/actual-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/actual-commands.json",
+      "bytes": 5467,
+      "source_sha256": "4197e52a2e9c32f6505d8c4744332aea0f2446d7634df1e9923c7f029ac4a454",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/build-CPU.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/build-CPU.log",
+      "bytes": 927,
+      "source_sha256": "128b5367c976d1d6b180ea78de75e2af1956fbc214e2e6c3773d281a24e81856",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/build.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/build.py",
+      "bytes": 4342,
+      "source_sha256": "818647a19529da1b3d3ed64af53eb8a6cb51c3d4bfb5d6979ce0da8de2448352",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/compile-deferred.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/compile-deferred.log",
+      "bytes": 14234,
+      "source_sha256": "c3bf558fa5e7ca5d76009e14f05f1936b3d6b8ad7b7976b6d2e8de24e35efbbd",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/compile-pack.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/compile-pack.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/compose-deferred.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/compose-deferred.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/compose-view.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/compose-view.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/configure.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/configure.log",
+      "bytes": 585,
+      "source_sha256": "15350d264dbcacc86e4511bbbd72bfe5c6ed0f4bc68769a4a1cd3cd3a69c6e31",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/ctest.xml",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/ctest.xml",
+      "bytes": 1105,
+      "source_sha256": "6b2341ae893e8f3811d260c50cba7cda20700739823d2c169cd9c7017578fbe1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/retained.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/third-attempt/retained.json",
+      "bytes": 1115,
+      "source_sha256": "83c01a67b15a135c2c502fdfb3221bfe20df49b8c7572af38421189b1db8753e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/view-native.isa.txt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/view-native.isa.txt",
+      "bytes": 354298,
+      "source_sha256": "0e5fdd2e10489ffcd7e8d47b416801dc911ad892945f7bfe5bd1cc5157042c52",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/view-panel.isa.txt",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/view-panel.isa.txt",
+      "bytes": 355302,
+      "source_sha256": "84433423e6cd9e73ffdb28b4964c68eb0ee29186c69762720ecdbb867bfbe6b0",
+      "wrapped": false
+    }
+  ],
+  "local_numerical_objects": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/deferred-images/co00.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/lie-hc-up-panel-qualify.frozen",
+      "sha256": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e",
+      "bytes": 4510504,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/pack-images/co00.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images/co00.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images/co01.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images/co02.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images/co03.hsaco",
+      "sha256": "163725ea05dc428b37e070caf53bfa0e7c8b83555389def23f379a7a3c9790e3",
+      "bytes": 66080,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images/co04.hsaco",
+      "sha256": "d433aebf8a799e25fda58239bd7d0607b0e7b3bf0bc5ca5e2a5c6ac63406bfea",
+      "bytes": 59168,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-arguments/co00.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-arguments/co01.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-arguments/co02.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-arguments/co03.hsaco",
+      "sha256": "163725ea05dc428b37e070caf53bfa0e7c8b83555389def23f379a7a3c9790e3",
+      "bytes": 66080,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-arguments/co04.hsaco",
+      "sha256": "d433aebf8a799e25fda58239bd7d0607b0e7b3bf0bc5ca5e2a5c6ac63406bfea",
+      "bytes": 59168,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-bound/co00.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-bound/co01.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-bound/co02.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-bound/co03.hsaco",
+      "sha256": "163725ea05dc428b37e070caf53bfa0e7c8b83555389def23f379a7a3c9790e3",
+      "bytes": 66080,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/qualifier-complete-images-bound/co04.hsaco",
+      "sha256": "d433aebf8a799e25fda58239bd7d0607b0e7b3bf0bc5ca5e2a5c6ac63406bfea",
+      "bytes": 59168,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/retained-native-deferred-images/co00.hsaco",
+      "sha256": "44911939a1f5e8c37e40a1b5b8b303c20f867c8c347dd045d976900d8bdc224f",
+      "bytes": 1078456,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/retained-native-view-images/co00.hsaco",
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad",
+      "bytes": 2089040,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/view-images/co00.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    }
+  ],
+  "all_five_initial_failures_retained": true,
+  "actual_GPU_numerical_or_performance_result_claimed": false
+}

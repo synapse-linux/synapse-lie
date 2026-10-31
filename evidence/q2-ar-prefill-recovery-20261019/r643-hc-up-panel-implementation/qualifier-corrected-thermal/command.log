@@ -1,0 +1,4 @@
+{"label": "configure", "actual_exit_code": 0}
+{"label": "link", "actual_exit_code": 0}
+{"label": "masked-build-info", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "exact_expected_images": 3, "complete_embedded_images": 5}

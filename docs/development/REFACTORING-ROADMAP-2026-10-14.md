@@ -24,8 +24,9 @@ Within the existing P07 attention/indexer item:
   C1 AR ABBA, exact outputs, closure, replay and complete result publication.
 - [x] Retain all positive and negative cells; keep this concrete candidate
   private/OFF. No unchanged retry, fitted context cutoff or minimum gain floor.
-- [ ] Select a distinct costly-operator/operand-reuse mechanism using the
-  current trace, actual caller/format and priced byte/instruction budget.
+- [x] Select a distinct costly-operator/operand-reuse mechanism using the
+  current trace, actual caller/format and priced byte/instruction budget:
+  R642/R643 original-F16 HC-up panel delivery within existing P05.
   Broader P07 and the overall 2300 PP / 37 ordinary AR objective remain open.
 
 P01 SSM LDS delivery is selected through R627/R628. P03 global32 remains private
@@ -34,7 +35,7 @@ paused. No new GPU window, default change or whole-phase closure follows here.
 [Latest actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 [Complete R641 result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md).
 
-### P05 next delivery axis — R642 preparation, GPU gates open
+### P05 next delivery axis — R642/R643 implementation, GPU gates open
 
 - [x] Price the actual two-kernel HC-up/mix scope from the closed R641 trace.
 - [x] Test compiler legality; exclude direct-to-LDS on gfx1151 with a valid
@@ -42,13 +43,17 @@ paused. No new GPU window, default change or whole-phase closure follows here.
 - [x] Implement bit-preserving F16 panel coordinate helpers; normal and
   ASan/UBSan/LSan C17 fixtures and actual gfx1151 header compilation pass.
 - [x] Price alignment/locality and mirror storage without claiming DRAM savings.
-- [ ] Implement the private GPU packer/fetch route in the shared numerical bodies.
+- [x] R643 implements the raw GPU packer/fetch route in both shared numerical
+  bodies; C17/sanitizer, composition and reader tests pass. Actual HIP objects,
+  all50native function bytes/metadata, complete image links and masked
+  preflight pass. Optional injection stays in the deferred consumer.
 - [ ] Qualify full native preservation, arrays, FP64, graphs, loaded images and
   preparation-plus-consumer timing before a shared C17 model-owner integration.
 
 This adds no phase or default. It is a preparation block within existing P05,
 with no GPU/model performance result or new precision conversion.
 [Source, actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DELIVERY-PANEL-INTAKE-R642.md).
+[R643 implementation and actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-IMPLEMENTATION-R643.md).
 
 ## October20 — source consolidation status
 

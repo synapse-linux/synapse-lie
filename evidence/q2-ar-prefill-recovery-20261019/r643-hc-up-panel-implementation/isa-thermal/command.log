@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "native_functions_exact": 50, "variants": [{"role": "deferred", "VGPR": 242, "native_VGPR": 242, "LDS": 24576, "scratch": 0}, {"role": "view", "VGPR": 256, "native_VGPR": 256, "LDS": 24576, "scratch": 0}]}

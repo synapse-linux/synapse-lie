@@ -1,0 +1,12 @@
+{
+  "actual_link_build_exit_code": 1,
+  "GPU_used": false,
+  "reason": "synthetic fixture included shared HIP coordinate header before HIP runtime macro definitions",
+  "files": {
+    "build-qualifier.py": "af5be93712f343fadf3c3d02fa828ccca2f792167be0f42e04819fed63f4dd0a",
+    "qualifier-commands.json": "aaad5c404e9b123c963d0e286e2e98eb927ce5fb191d9502b73faf91b5510dfb",
+    "qualifier-configure.log": "3b195a0a77e01e808635a91d92f0e181b70ee05e5d4f7724c46e3325b678b04c",
+    "qualifier-link.log": "90dfd9b3b45066d1d6cc23a91874ee1d7b1c68cae02daab26437fc3d7159ee12",
+    "hc-up-panel-gpu.cpp": "40172463e441e43ba425153af1ffb36162b9f6e99c345640618b4afabf6d8726"
+  }
+}
