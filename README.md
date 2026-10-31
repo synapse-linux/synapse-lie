@@ -1,12 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R662 actual original-model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL8K-R662.md)
+now completes R661's pending model gate. PP2048/TG128,C1AR2K–8K:
+**1618.482 ->1619.254 PP tok/s(+0.047752%)**, opposing aggregate order signs;
+8K **1578.017 ->1577.020(-0.063177%)**. Four ABBA walks,two warmups,two
+profiles,147hashes/exact replay/retirement pass. The private option remains
+OFF under the frozen rule;normal R654 and MTP status unchanged.
+[Every sample](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL8K-R662-SAMPLES.csv).
+
 [R661 shared Q2 model preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL-PREPARATION-R661.md)
 links the R660-qualified instance through one C17 submission owner for bench,
 server and captured bench. Focused sanitizer/recipe tests, actual runtime CMake
 binding and all three links pass; all 37 current device images plus the exact
-private image are preserved. Original-model GPU launches and PP/TG measurement
-remain pending. Normal R654 remains selected; no precision change.
+private image are preserved. That checkpoint had no original-model GPU/PP/TG result;
+R662 above now completes the separate matched model screen. Normal R654 remains selected; no precision change.
 
 [R660 actual reuse-aware Q2 GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-COMPONENT-R660.md)
 passes all 33 complete array pairs, 1056 FP64 witnesses, three changed-descriptor

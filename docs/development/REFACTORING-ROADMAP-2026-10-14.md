@@ -34,9 +34,14 @@
       refusals,host compilation and bench/server/captured links pass. All37
       selected images plus the exact R660 image are preserved;no numerical
       rebuild,normal promotion or actual model launch is claimed.
-- [ ] Original-model PP2048/TG128 ordinary-AR screen, full context qualification
-      and normal/shared admission of a supported improvement. The global R657
-      instance stays private after its uniform regression; keep skew evidence.
+- [x] R662 actual original-model PP2048/TG128 ordinary-AR2K–8K screen:
+      two profiles,two warmups,fourABBA,all8commands/review/driver0,147hashes,
+      exactCPUreplay/two scans,192actual target calls/profile and all full
+      outputs pass. PP+0.047752%,AB+0.096253%/BA-0.000596%,8K-0.063177%;
+      preserve all counterevidence,private option OFF under frozen PP rule.
+- [ ] Full-context qualification and normal/shared admission of a supported
+      Q2 improvement remain open. R662 supplies no16K–256K/normal promotion;
+      global R657 and reuse-aware R659 remain private. No fitted context cutoff.
 
 Normal R654 remains selected; MTP optimization paused. This is an existing
 P03 instance, not a new phase or completion of the larger optimization goal.

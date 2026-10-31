@@ -3,9 +3,12 @@
 
 ## Most recent test coverage
 
+[Latest complete model table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
+
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
-| R661 shared reuse-aware model caller | Three CTests/sanitizers;actual source/runtime CMake binding and object refusals;host compilation;three links/masked preflights;all37 current images plus exact R660 image | No new GPU run;R660 numerical object reused unchanged | Pending private original-model PP2048/TG128 C1 screen;normal R654 remains selected |
+| R662 actual shared Q2 model screen |203 method/22 fresh-state controls;exact saved CPU replay and independent integer-duration publication check|Two8K profiles,two warmups,four measured ABBA walks;all8commands/preflights/review/driver0;147hashes,images/launches/outputs/two scans pass|PP1618.481546→1619.254409(+0.047752%);AB+0.096253%,BA-0.000596%;8K-0.063177%;private option OFF,normalR654 retained|
+| R661 shared reuse-aware model caller | Three CTests/sanitizers;actual source/runtime CMake binding and object refusals;host compilation;three links/masked preflights;all37 current images plus exact R660 image | No new GPU run;R660 numerical object reused unchanged | Completed subsequently by R662; R661 itself is source/build evidence;normal R654 remains selected |
 | R660 actual reuse-aware Q2 operator | Exact R659 numerical objects;47 keeper/18 fresh-state controls;full saved replay | Fixture/review/driver0;33 full arrays/1056FP64/three changed-descriptor graphs/typed frame/full loaded images/40hashes/two scans pass | No model test;skew operator latency-1.424602% in6/6pairs/both orders;uniform+0.181066% with opposing orders |
 | R659 reuse-aware Q2 traversal | Actual local HIP/client build; six CTests/sanitizers; 21,453,200 coordinates/mode; four wrong-map mutants; reader/ABI/full-function checks pass | Completed subsequently by R660; R659 itself is CPU/static preparation | None at this preparation checkpoint;normal R654 retained |
 | R658 actual Q2 group4 operator | Exact R657 numerical objects; 41 new + 76 inherited reader controls; 47 keeper + 17 fresh-state controls | Fixture/review/driver 0; 33 full arrays, 1056 FP64, graphs/typed arguments/full images, 38 hashes/replay/retirement pass | No model test; operator latency +2.397271% uniform40 / -2.051434% skew; global instance remains private |
@@ -33,8 +36,8 @@ orders;uniform mean is slower with opposing order signs. Full33array/1056FP64
 and three changed-descriptor graph replays pass,as do actual full loaded images,
 40hashes and exact CPU replay. No normal/model promotion or noninferiority claim.
 R661 now connects this exact instance to the shared C17 prefill owner and
-actually links all three clients. Its actual model launch and matched C1
-PP2048/TG128 ABBA gate remain open. The latest model-rate result remains R655.
+actually links all three clients. R662 above now completes its actual model launch and matched C1
+PP2048/TG128 ABBA gate. Normal R654 remains selected.
 [Shared model preparation and actual CPU/build checks](Q2-REUSE4-MODEL-PREPARATION-R661.md).
 
 [R658 actual GPU comparison](Q2-GRID4-COMPONENT-R658.md) now follows
@@ -43,7 +46,7 @@ PP2048/TG128 ABBA gate remain open. The latest model-rate result remains R655.
 pairs regress for uniform40 and improve for skewed routing, with the same sign
 in both orders. Both results and all warmups are retained. The favorable skew
 scope motivates a routing-aware follow-up; no model/default promotion is claimed.
-The latest completed original-model throughput comparison remains R655 below.
+R662 is the latest private model comparison;R655 below remains selected normal-delivery evidence.
 
 [R655 normal original-model delivery](SSM-GRID4-NORMAL8K-R655.md) is complete.
 PP2048/chunk2048/TG128, C1 AR/noMTP, physical 2K/4K/6K/8K, same frozen

@@ -5,17 +5,17 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R661 private shared C17 model caller/build ready:3 CTests,actual runtime binding,all37 native images plus exact R660 image,3 client links;original-model GPU/performance gate open.",
+  "latest_completed_block": "R662 actual original-model Q2 reuse screen:8commands/review/driver0,147hashes/exactCPUreplay/two scans;PP+0.047752%,opposing order signs,private option OFF;normal R654 retained.",
   "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. Private R660 Q2 model screen is pending.",
   "latest_release": {
-    "label": "lie-q2-reuse4-20261031-r660",
-    "plan_sha256": "0773676f25e8ef60d818d291ceb971dea99d54b82fabbcfc229ba7f95b7033e2",
-    "strong_sha256": "28051478c62a26a560e8386e33697ef6077b61efe17ac9e87ba4f55a1eb90462",
-    "release_sha256": "9a6e0b6348b4e2f78ffb9ac8ba813833e78bb38ab3f23bde1996b78ed8620424",
-    "released_at": "2026-10-31T14:45:00.280823+00:00",
+    "label": "lie-q2-reuse4-model8k-20261031-r662",
+    "plan_sha256": "caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096",
+    "strong_sha256": "352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5",
+    "release_sha256": "4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9",
+    "released_at": "2026-10-31T15:43:25.477460+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 40,
+    "artifact_hashes_verified": 147,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze the private R661 original-model C1 PP2048/TG128 ABBA screen against the latest R660 release;verify actual OFF/ON launches,loaded images,all samples and phase/context counterevidence before any normal admission.",
+  "next": "Reuse the verified R662 per-chunk/current-parent profiles to select a distinct larger Q2 or ordinary-AR bottleneck;preserve the exact normal R654 baseline and all signed evidence. No fresh GPU window started.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,14 +50,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-reuse4-20261031-r660",
-    "plan_sha256": "0773676f25e8ef60d818d291ceb971dea99d54b82fabbcfc229ba7f95b7033e2",
-    "strong_sha256": "28051478c62a26a560e8386e33697ef6077b61efe17ac9e87ba4f55a1eb90462",
-    "release_sha256": "9a6e0b6348b4e2f78ffb9ac8ba813833e78bb38ab3f23bde1996b78ed8620424",
-    "released_at": "2026-10-31T14:45:00.280823+00:00",
+    "label": "lie-q2-reuse4-model8k-20261031-r662",
+    "plan_sha256": "caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096",
+    "strong_sha256": "352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5",
+    "release_sha256": "4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9",
+    "released_at": "2026-10-31T15:43:25.477460+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 40,
+    "artifact_hashes_verified": 147,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -17526,13 +17526,14 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-hc-up-panel-model256k-20261031-r647",
-    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
-    "strong_sha256": "e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3",
-    "release_sha256": "7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382",
-    "released_at": "2026-10-31T08:03:14.504113+00:00",
+    "label": "lie-q2-reuse4-model8k-20261031-r662",
+    "plan_sha256": "caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096",
+    "strong_sha256": "352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5",
+    "release_sha256": "4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9",
+    "released_at": "2026-10-31T15:43:25.477460+00:00",
     "passed": true,
-    "artifact_hashes_verified": 174,
+    "actual_exit_code": 0,
+    "artifact_hashes_verified": 147,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -19079,7 +19080,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Freeze the private R661 original-model C1 PP2048/TG128 ABBA screen against the latest R660 release;verify actual OFF/ON launches,loaded images,all samples and phase/context counterevidence before any normal admission.",
+  "next_CPU_action": "Reuse the verified R662 per-chunk/current-parent profiles to select a distinct larger Q2 or ordinary-AR bottleneck;preserve the exact normal R654 baseline and all signed evidence. No fresh GPU window started.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -22689,5 +22690,24 @@
     "receipt_sha256": "4754cd4f786d68cf48dcf971c9d88b04539ce22fae1f869a308c7d5678dbcda7",
     "status": "CPU_AND_LINK_PREPARATION_COMPLETE_MODEL_GPU_GATE_OPEN",
     "scope_is_receipt_not_whole_goal": true
+  },
+  "r662": {
+    "status": "PRIVATE_OPTION_NOT_RETAINED_BY_FROZEN_PP_RULE",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r662-q2-reuse4-model8k",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL8K-R662.md",
+    "aggregate": {
+      "PP": {
+        "control_tps": 1618.4815458788582,
+        "candidate_tps": 1619.2544088539241,
+        "delta_percent": 0.04775235016016843
+      },
+      "AR": {
+        "control_tps": 27.742622686638256,
+        "candidate_tps": 27.782258300741685,
+        "delta_percent": 0.14286902341975605
+      }
+    },
+    "full_context_tested": false,
+    "normal_selected_changed": false
   }
 }

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r662-q2-reuse4-model8k/test-method.py", line 93, in <module>
+    result=m.check(r,m.sha(r/'plan.json'));assert result['passed']and result['actual_original_model_frontiers']==26
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r662-q2-reuse4-model8k/review.py", line 132, in check
+    profiles=[profile_check(r,i,p)for i in [0,1]]
+              ~~~~~~~~~~~~~^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r662-q2-reuse4-model8k/review.py", line 78, in profile_check
+    s=expected_specs()[index];assert s['profiled'];command(r,index,p);stem=str(index)+'-'+s['name']
+                                                   ~~~~~~~^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r662-q2-reuse4-model8k/review.py", line 31, in command
+    assert v['env_delta']==environment(index,p,r)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

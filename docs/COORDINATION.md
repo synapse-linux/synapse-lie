@@ -1,3 +1,30 @@
+## 2026-10-31 — R662 original-model Q2 FINE
+
+Run `lie-q2-reuse4-model8k-20261031-r662`,plan SHA256
+`caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096`.
+Admitted15:39:16.216759UTC,supervisor192734/start86223525. Both masked
+preflights,eight original-model commands,frozen reviewer and original driver0;
+147hashes/exactCPUreplay/two external scans pass. Strong SHA256
+`352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5`;
+release SHA256`4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9`
+at15:43:25.477460UTC. OwnedPID/start/groups absent,KFDempty,boot/modelstat
+unchanged,registry release exact. Scans precedeCPUreplay;no extra later scan
+or waived lock/port action claimed. Owner-waivedleases=[]/ports=[];no owned
+job/FD/lease/waiter/reservation/futuregrant. NormalR654 selected,MTPpaused.
+A new GPU scope requires fresh frozen/live admission;no repeat launched.
+
+## 2026-10-31 — R662 original-model Q2 reuse screen frozen
+
+Run `lie-q2-reuse4-model8k-20261031-r662`, plan SHA256
+`caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096`.
+Same R661 executable/path/fatbin with only `LIE_DIAG_Q2_REUSE4` OFF/ON;
+two diagnostic8K profiles,two warmups,four C1AR PP2048/TG128 corpus walks
+at2/4/6/8K. Whole2400s,CPU100C. R660 retirement/replay/all40 artifacts
+and fresh read-only registry/KFD/model-stat/resource gates verified;the
+runtime repeats live gates before stage. Owner-waived leases=[]/ports=[];
+no waived-lock operation or future grant. NormalR654 selected,MTPpaused.
+No performance result or normal promotion is inferred by this freeze.
+
 ## 2026-10-31 — R661 local shared-model preparation only
 
 Local GPU-masked host compilation,three links,CPU/sanitizer contracts and

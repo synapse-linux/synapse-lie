@@ -1,3 +1,18 @@
+## 2026-10-31 — R662 actual original-model Q2 comparison complete
+
+R662 now closes the original-model gate left pending by R661: two profiles,
+two warmups and four measured C1AR PP2048/TG128 corpus walks at2/4/6/8K,
+all8commands/preflights/review/driver0,147hashes,exact CPU replay and two
+external scans. PP1618.481546 ->1619.254409tok/s(+0.047752%);AB+0.096253%,
+BA-0.000596%. The8Kmean is-0.063177%;no sample is discarded. The private
+option stays OFF under the frozen both-order PP rule;no minimum gain floor.
+AR27.742623 ->27.782258(+0.142869%) is unchanged-dispatch observation,not
+a proven decode speedup. Normal R654/canonical rates remain unchanged.
+Every profile has192 exact target launches;both full images/normalHC+SSM
+and full output-ID vectors pass. No16K-256K/MTP/quality qualification.
+
+[Complete measured table, samples and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL8K-R662.md).
+
 ## 2026-10-31 — R661 shared C17 reuse-aware model caller built and linked
 
 The shared Executor::Moe now has an opt-in qualification recipe calling one

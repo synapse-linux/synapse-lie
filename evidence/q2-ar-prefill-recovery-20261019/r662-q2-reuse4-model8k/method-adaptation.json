@@ -1,0 +1,15 @@
+{
+  "CPU_only": true,
+  "GPU_used": false,
+  "keeper_donor": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r635-q2-code-global32-model8k",
+  "reader_control_donor": "r652-ssm-grid4-fixed-model8k",
+  "walk_reader_current_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r655-ssm-grid4-normal8k/walk-review.py",
+  "keeper_changes": [
+    "expected_specs",
+    "validate_scope"
+  ],
+  "numerical_build": false,
+  "current_parent": "R654 qualified by R655",
+  "normal_HC_and_SSM_preserved": true,
+  "future_grant": false
+}
