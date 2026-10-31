@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
+  "latest_completed_block": "R647 actual original-Q2 HC panel C1 through256K complete:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.203282%bothorders,124/128means positive,all128rows/768samples independently published;normalR627unchanged",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-hc-up-panel-model8k-20261031-r646",
-    "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
-    "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
-    "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
-    "released_at": "2026-10-31T06:00:25.729490+00:00",
+    "label": "lie-hc-up-panel-model256k-20261031-r647",
+    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+    "strong_sha256": "e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3",
+    "release_sha256": "7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382",
+    "released_at": "2026-10-31T08:03:14.504113+00:00",
     "passed": true,
     "artifact_hashes_verified": 174,
     "external_retirement_passed": true,
@@ -21,8 +21,8 @@
     "ports": [],
     "future_grant": false
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
+  "owned_gpu_work_remaining": false,
+  "next": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -49,11 +49,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-hc-up-panel-model8k-20261031-r646",
-    "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
-    "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
-    "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
-    "released_at": "2026-10-31T06:00:25.729490+00:00",
+    "label": "lie-hc-up-panel-model256k-20261031-r647",
+    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+    "strong_sha256": "e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3",
+    "release_sha256": "7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382",
+    "released_at": "2026-10-31T08:03:14.504113+00:00",
     "passed": true,
     "artifact_hashes_verified": 174,
     "external_retirement_passed": true,
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Observe the same R647 GPU driver60756 and post-exit CPU collector65139. Do not manually duplicate collection. After post-exit-result,inspect raw result/all128rows/orders,write decision,publish,verify,and update active/release fields from final evidence. No new GPU grant.",
+  "next_action": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3674,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Same active R647driver60756/PID2503977/start44959032. Both256Kprofiles,bothwarmups,control-a/candidate-a pass;candidate-b/control-b/finalreview/closure remain. Post-exit CPUcollector65139 remains armed;never duplicate collection or restart GPUwork.",
+  "current_work": "R647 model/collection/replay/publication are complete and released. Retain small prefill gain for shared automatic normal-delivery qualification;no active GPUwindow or postprocessor. NormalR627selected,MTPpaused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3790,7 +3790,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R643 implementation committed24dd75b0b; R644 now supplies actual GPU evidence",
+    "closed": "R647 full256K original-model comparison/174hashes/exactreplay/independent768sample publication and release complete",
     "goal_complete": false
   },
   "r225": {
@@ -6364,10 +6364,10 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress_first_original_model_full256K_AB_pair_finished_under_verified_live_R647",
+  "current_goal_turn_classification": "progress_R647_full256K_original_model_comparison_verified_published_released",
   "last_completed_block": {
-    "id": "R642",
-    "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
+    "id": "R647",
+    "result": "R647 actual original-Q2 HC panel C1 through256K complete:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.203282%bothorders,124/128means positive,all128rows/768samples independently published;normalR627unchanged"
   },
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -14172,23 +14172,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "label": "lie-hc-up-panel-model256k-20261031-r647",
-    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k",
-    "admission": {
-      "at": "2026-10-31T06:28:57.457187+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 185207,
-      "supervisor_start_ticks": 82928131
-    },
-    "future_grant": false
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -17543,11 +17527,11 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-hc-up-panel-model8k-20261031-r646",
-    "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
-    "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
-    "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
-    "released_at": "2026-10-31T06:00:25.729490+00:00",
+    "label": "lie-hc-up-panel-model256k-20261031-r647",
+    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+    "strong_sha256": "e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3",
+    "release_sha256": "7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382",
+    "released_at": "2026-10-31T08:03:14.504113+00:00",
     "passed": true,
     "artifact_hashes_verified": 174,
     "external_retirement_passed": true,
@@ -18840,15 +18824,15 @@
   },
   "latest_test_visibility": {
     "index": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
-    "latest_host_integration": "R640 shared host integration;R641 actual full-model launch/residency/output and performance qualification completed",
+    "latest_host_integration": "R645 shared C17 HC mirror integration;R646/R647 actual launches/fit/preparation/fulloutputs verified",
     "latest_GPU_operator": "R644 actual HC panel:121bit-exact full array pairs,560FP64,38graphs,96samples,three complete images,36hashes/replay/closure pass",
-    "latest_original_model": "R641:full2K-256K ABBA/eight commands/review/replay0,147hashes/two scans;PP-0.012633%,privateOFF",
+    "latest_original_model": "R647 full2K-256K:8commands/review/driver0,174hashes/replay/two scans;PP+0.203282%bothorders,retained for normal delivery",
     "latest_accepted_normal_delivery": "R628:selected R627",
-    "pending": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
+    "pending": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
     "active_original_model": null,
     "latest_preparation": "R645 shared model integration built/tested:13 CTests/sanitizers,16 actual source compiles,three links,exact GPU images",
-    "latest_model": "R646 actual C1 2K-8K model test complete:PP+0.249338%,bothorders/all8pairs positive;174hashes/replay/external scans",
-    "latest_full256K_model": "R641 complete native/wave-attention comparison,private attention OFF"
+    "latest_model": "R647 full256K actual model comparison complete;R646previous8Kqualification",
+    "latest_full256K_model": "R647 full2K-256K HC panel,all128rows/768samples published;normalR627unchanged"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -19096,7 +19080,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
+  "next_CPU_action": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -21918,7 +21902,8 @@
         "AR_delta_percent": 0.0448341453862966
       }
     ],
-    "next": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused."
+    "next": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
+    "full_context_followup_complete": "R647"
   },
   "previous_latest_release_before_R646": {
     "label": "lie-hc-up-panel-20261031-r644",
@@ -21935,10 +21920,10 @@
     "future_grant": false
   },
   "r647": {
-    "status": "FIRST_FULL256K_AB_PAIR_PASSED_CANDIDATE_B_ACTIVE",
+    "status": "FULL256K_COMPLETE_REPLAYED_PUBLISHED_CLOSED_PREFILL_GAIN_RETAINED",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/window-plan.json",
     "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647.md",
     "GPU_started": true,
     "source_commit": "e4f130236c0e2cd0c6dbdd80f9f96c1685f26426",
     "same_binary": true,
@@ -21957,8 +21942,8 @@
       "supervisor_pid": 185207,
       "supervisor_start_ticks": 82928131
     },
-    "model_performance_assessed": false,
-    "released": false,
+    "model_performance_assessed": true,
+    "released": true,
     "profile_gates": {
       "cases_completed": [
         0,
@@ -21971,7 +21956,8 @@
       "other_dispatch_geometry_and_AR_counts_equal": true,
       "closure_residual_ns": 0,
       "model_throughput_assessed": false,
-      "summary": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/profile-comparison-summary.json"
+      "summary": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/profile-comparison-summary.json",
+      "final_strong_inventory_verified": true
     },
     "current_prefill_cost_intake": {
       "diagnostic_only": true,
@@ -22058,9 +22044,10 @@
       ],
       "all57names_classified": true,
       "unclassified_ns": 0,
-      "final_strong_inventory_pending": true,
+      "final_strong_inventory_pending": false,
       "unprofiled_throughput_assessed": false,
-      "HC_panel_target_share_percent": 5.7613530583687815
+      "HC_panel_target_share_percent": 5.7613530583687815,
+      "final_strong_inventory_verified": true
     },
     "completed_model_case_indices_observed": [
       0,
@@ -22068,7 +22055,9 @@
       2,
       3,
       4,
-      5
+      5,
+      6,
+      7
     ],
     "first_full256K_warmup_exit": {
       "actual_exit_code": 0,
@@ -22104,7 +22093,7 @@
       "independent_case_review_exit": 0,
       "elapsed_s": 866.567678538966
     },
-    "post_exit_collection_armed": true,
+    "post_exit_collection_armed": false,
     "candidate_a_exit": {
       "actual_exit_code": 0,
       "model_exit_code": 0,
@@ -22112,27 +22101,95 @@
       "error": null,
       "independent_case_review_exit": 0,
       "elapsed_s": 866.8058295779629
-    }
-  },
-  "runtime": {
-    "local_exec_session": 60756,
-    "local_launcher_pid": 2503977,
-    "local_launcher_start_ticks": 44959032,
-    "remote_supervisor_pid": 185207,
-    "remote_supervisor_start_ticks": 82928131,
-    "status": "active",
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0016.json",
-    "postprocessor": {
-      "local_exec_session": 65139,
-      "pid": 2740590,
-      "start_ticks": 45270242,
-      "scope_sha256": "58c5bfcdc1eb940e05371a1db718e1d0abd81f9febb64a8623d08078de055274",
-      "status": "waiting_existing_driver_terminal",
-      "GPU_work": false,
-      "new_admission": false,
+    },
+    "model_inference": true,
+    "release": {
+      "label": "lie-hc-up-panel-model256k-20261031-r647",
+      "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+      "strong_sha256": "e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3",
+      "release_sha256": "7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382",
+      "released_at": "2026-10-31T08:03:14.504113+00:00",
+      "passed": true,
+      "artifact_hashes_verified": 174,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "receipt": "docs/development/validation/qwen-hc-up-panel-model256k-r647-2026-10-31.json",
+    "aggregate": {
+      "control": {
+        "PP": 1391.0852444948773,
+        "AR": 26.58993761166997
+      },
+      "candidate": {
+        "PP": 1393.913065104978,
+        "AR": 26.586309328435927
+      },
+      "PP_delta_percent": 0.203281619245943,
+      "AR_delta_percent": -0.013645324359279343
+    },
+    "pairs": [
+      {
+        "order": "AB",
+        "PP_delta_percent": 0.15584731975057942,
+        "AR_delta_percent": -0.0734714791929103
+      },
+      {
+        "order": "BA",
+        "PP_delta_percent": 0.2507641355042445,
+        "AR_delta_percent": 0.046124242107659086
+      }
+    ],
+    "positive_context_means": 124,
+    "negative_context_means": 4,
+    "both_orders_positive_contexts": 102,
+    "both_orders_negative_contexts": 0,
+    "actual_case_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "post_exit_completion_passed": true,
+    "publication_verified": true,
+    "all128rows_and768samples_published": true,
+    "next": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
+    "receipt_sha256": "2723cfd0feb7a75aae1d762f263c2505a79397ea1b3ff03cb63d445711235d63",
+    "candidate_b_exit": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 867.2421835429268
+    },
+    "control_b_exit": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 867.9819226489635
+    },
+    "runtime_completion": {
+      "GPU_driver_exit": 0,
+      "post_exit_steps": [
+        "collection",
+        "exact-CPU-replay",
+        "raw-metric-analysis",
+        "closed-profile-costs"
+      ],
+      "new_GPU_work": false,
       "future_grant": false
     }
   },
+  "runtime": null,
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
     "previous_latest_release": {
@@ -22158,5 +22215,112 @@
     "active_operation": "active_gpu_window and runtime;owned_gpu_work_remaining remains true until verified retirement",
     "last_completed_release": "latest_release/latest_actual_release/latest_remote_window",
     "canonical_rates": "selected normal R627/R628 scope;private R646 and active R647 do not replace canonical rates"
+  },
+  "metadata_reconciliation_R647_completion": {
+    "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
+    "last_completed_block": {
+      "id": "R642",
+      "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
+    },
+    "latest_release": {
+      "label": "lie-hc-up-panel-model8k-20261031-r646",
+      "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+      "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
+      "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
+      "released_at": "2026-10-31T06:00:25.729490+00:00",
+      "passed": true,
+      "artifact_hashes_verified": 174,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "latest_actual_release": {
+      "label": "lie-hc-up-panel-model8k-20261031-r646",
+      "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+      "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
+      "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
+      "released_at": "2026-10-31T06:00:25.729490+00:00",
+      "passed": true,
+      "artifact_hashes_verified": 174,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "latest_remote_window": {
+      "label": "lie-hc-up-panel-model8k-20261031-r646",
+      "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+      "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
+      "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
+      "released_at": "2026-10-31T06:00:25.729490+00:00",
+      "passed": true,
+      "artifact_hashes_verified": 174,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "active_gpu_window": {
+      "label": "lie-hc-up-panel-model256k-20261031-r647",
+      "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+      "evidence": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k",
+      "admission": {
+        "at": "2026-10-31T06:28:57.457187+00:00",
+        "lease_policy": "owner-waived-five-fds",
+        "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+        "preflight_exits": {
+          "qwen-candidate": 0,
+          "qwen-control": 0
+        },
+        "supervisor_pid": 185207,
+        "supervisor_start_ticks": 82928131
+      },
+      "future_grant": false
+    },
+    "runtime": {
+      "local_exec_session": 60756,
+      "local_launcher_pid": 2503977,
+      "local_launcher_start_ticks": 44959032,
+      "remote_supervisor_pid": 185207,
+      "remote_supervisor_start_ticks": 82928131,
+      "status": "active",
+      "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0016.json",
+      "postprocessor": {
+        "local_exec_session": 65139,
+        "pid": 2740590,
+        "start_ticks": 45270242,
+        "scope_sha256": "58c5bfcdc1eb940e05371a1db718e1d0abd81f9febb64a8623d08078de055274",
+        "status": "waiting_existing_driver_terminal",
+        "GPU_work": false,
+        "new_admission": false,
+        "future_grant": false
+      }
+    },
+    "current_work": "Same active R647driver60756/PID2503977/start44959032. Both256Kprofiles,bothwarmups,control-a/candidate-a pass;candidate-b/control-b/finalreview/closure remain. Post-exit CPUcollector65139 remains armed;never duplicate collection or restart GPUwork.",
+    "next": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
+    "next_CPU_action": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
+    "next_action": "Observe the same R647 GPU driver60756 and post-exit CPU collector65139. Do not manually duplicate collection. After post-exit-result,inspect raw result/all128rows/orders,write decision,publish,verify,and update active/release fields from final evidence. No new GPU grant.",
+    "latest_test_visibility": {
+      "index": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
+      "latest_host_integration": "R645 shared C17 HC mirror integration;R646/R647 actual launches/fit/preparation/fulloutputs verified",
+      "latest_GPU_operator": "R644 actual HC panel:121bit-exact full array pairs,560FP64,38graphs,96samples,three complete images,36hashes/replay/closure pass",
+      "latest_original_model": "R647 full2K-256K:8commands/review/driver0,174hashes/replay/two scans;PP+0.203282%bothorders,retained for normal delivery",
+      "latest_accepted_normal_delivery": "R628:selected R627",
+      "pending": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
+      "active_original_model": null,
+      "latest_preparation": "R645 shared model integration built/tested:13 CTests/sanitizers,16 actual source compiles,three links,exact GPU images",
+      "latest_model": "R647 full256K actual model comparison complete;R646previous8Kqualification",
+      "latest_full256K_model": "R647 full2K-256K HC panel,all128rows/768samples published;normalR627unchanged"
+    },
+    "last_goal_turn": {
+      "classification": "progress",
+      "closed": "R643 implementation committed24dd75b0b; R644 now supplies actual GPU evidence",
+      "goal_complete": false
+    },
+    "current_goal_turn_classification": "progress_first_original_model_full256K_AB_pair_finished_under_verified_live_R647"
   }
 }

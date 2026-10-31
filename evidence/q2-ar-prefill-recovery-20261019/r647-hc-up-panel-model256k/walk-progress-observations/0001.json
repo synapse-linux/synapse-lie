@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"supervisor_live\": true, \"cases_complete\": [{\"actual_exit_code\": 0, \"case\": \"profile-control-262144\", \"event\": \"case_complete\", \"index\": 0}, {\"actual_exit_code\": 0, \"case\": \"profile-candidate-262144\", \"event\": \"case_complete\", \"index\": 1}], \"walk_progress\": [{\"file\": \"2-control-warmup.jsonl\", \"bytes\": 16948458, \"last_complete_walk_point\": {\"event\": \"walk_point\", \"point\": 56, \"prompt_tokens\": 116736, \"cached_tokens\": 114688, \"prefill_tokens\": 2048, \"output_tokens\": 128, \"prefill_ns\": 1468682484, \"decode_ns\": 4796238216, \"restore_method\": \"snapshot\", \"replayed_tokens\": 0, \"replay_ns\": 0, \"snapshot_payload_bytes\": 3797149788, \"checkpoint_capture_ns\": 133991569, \"checkpoint_restore_ns\": 46703714, \"prefill_scope\": \"core_sync_elapsed\", \"prefill_tps\": 1394.4470791414435, \"decode_tps\": 26.687581858006695}}], \"KFD\": [{\"pid\": 185467, \"start_ticks\": 82972766, \"matches_window\": true}]}\n",
+  "stderr": ""
+}

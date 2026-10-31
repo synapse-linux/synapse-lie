@@ -58,8 +58,8 @@ family reader. Kernel/union/overlap/gap totals close each device span.
 The candidate profile also slows unrelated families; no causal hardware
 or model-throughput explanation is inferred from this single ordered pair.
 
-Final strong-inventory crosscheck is pending; the input hashes match the
-already completed case-review observations.
+Both collected profile proofs are crosschecked against the completed case
+input hashes; final workload/closure evidence is retained separately.
 
 [Frozen scope](HC-UP-PANEL-MODEL256K-R647-PLAN.md).
 [Diagnostic comparison](HC-UP-PANEL-MODEL256K-R647-DIAGNOSTIC.md).

@@ -1,3 +1,22 @@
+## 2026-10-31 — R647 full 256K model comparison and publication complete
+
+All 8 original-model commands,case reviews,final review,driver and post-exit CPU
+steps exit0. All174 artifact hashes,exact unchanged saved review and two external
+retirement scans pass. Complete128 contexts/768 samples are published and checked
+independently from integer durations;all 770  physical-prefix outputs pass.
+PP 1391.085244 to 1393.913065 tok/s(+0.203282%),AB +0.155847% / BA +0.250764%.
+124/128 means and102/128 cells in both orders improve;all 4 negative means and
+every contrary order/sample remain. Ordinary AR26.589938to26.586309tok/s is
+an unchanged-dispatch guard with opposing order signs,not a causal decode loss.
+The slower candidate warmup and contrary separate profile costs are retained.
+96lossless600MiB mirrors/model,12032 target calls/profile,three loaded images,
+fit/preparation/order and full outputs pass. No model, precision or algorithm change.
+Retain the small prefill benefit for normal/shared automatic delivery;do not
+fit a context cutoff or discard it with a gain floor. R627 selected,MTP paused.
+Normal-delivery qualification remains open in existing P05;no new GPU window.
+Strong`e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3`;release`7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382`.
+[Every context,order,cost and sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647.md).
+
 ## 2026-10-31 — R647 first measured full256K AB pair passes
 
 Control-a and candidate-a both finish all128frontiers with actual model/case

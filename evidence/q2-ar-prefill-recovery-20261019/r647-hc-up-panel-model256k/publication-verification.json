@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "all768samples_exact": true,
+  "all128serialized_context_rows_and_orders_exact": true,
+  "no_context_or_sign_removed": true,
+  "warmups_excluded": true,
+  "all_artifact_hashes_and_exact_replay": true,
+  "model_launch_preparation_and_inventory_verified": true,
+  "profile_timing_closure_ns": 0,
+  "report_and_receipt_bindings_exact": true,
+  "normal_default_changed": false,
+  "goal_complete": false
+}

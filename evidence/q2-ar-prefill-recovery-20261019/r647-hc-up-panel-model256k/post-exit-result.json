@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "GPU_work": false,
+  "existing_GPU_driver_restarted": false,
+  "normal_default_changed": false,
+  "goal_complete": false,
+  "future_grant": false,
+  "steps": [
+    {
+      "name": "collection",
+      "actual_child_exit_code": 0,
+      "timeout": false,
+      "error": null,
+      "elapsed_s": 12.607936531014275,
+      "identity": {
+        "pid": 2890499,
+        "start_ticks": 45527470
+      },
+      "heartbeats": 1,
+      "future_grant": false
+    },
+    {
+      "name": "exact-CPU-replay",
+      "actual_child_exit_code": 0,
+      "timeout": false,
+      "error": null,
+      "elapsed_s": 22.412214819982182,
+      "identity": {
+        "pid": 2891682,
+        "start_ticks": 45528730
+      },
+      "heartbeats": 2,
+      "future_grant": false
+    },
+    {
+      "name": "raw-metric-analysis",
+      "actual_child_exit_code": 0,
+      "timeout": false,
+      "error": null,
+      "elapsed_s": 1.2019263210240752,
+      "identity": {
+        "pid": 2893649,
+        "start_ticks": 45530972
+      },
+      "heartbeats": 1,
+      "future_grant": false
+    },
+    {
+      "name": "closed-profile-costs",
+      "actual_child_exit_code": 0,
+      "timeout": false,
+      "error": null,
+      "elapsed_s": 1.201828363002278,
+      "identity": {
+        "pid": 2893749,
+        "start_ticks": 45531092
+      },
+      "heartbeats": 1,
+      "future_grant": false
+    }
+  ],
+  "existing_driver_result": {
+    "actual_child_exit_code": 0,
+    "timeout": false,
+    "error": null,
+    "elapsed_s": 5684.2858832369675,
+    "identity": {
+      "pid": 2503977,
+      "start_ticks": 44959032
+    },
+    "heartbeats": 284,
+    "future_grant": false
+  },
+  "scope_sha256": "58c5bfcdc1eb940e05371a1db718e1d0abd81f9febb64a8623d08078de055274"
+}

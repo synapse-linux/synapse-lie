@@ -1,9 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-[HC panel R647 full-context scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md)
-is admitted and active for the exact R646 binary through256K;no final rates yet.
-The measured R646 gain through8K is +0.249338%PP. NormalR627 remains selected.
+[R647 complete original-model HC panel comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647.md)
+passes all eight commands,174artifact hashes,exact CPUreplay and two external
+scans. Full2K-256K PP2048/TG128:1391.085to1393.913tok/s(+0.203282%),
+bothorders positive;124/128context means improve,all4negative cells retained.
+All128rows/768samples are published. Small prefill benefit retained for normal
+shared delivery qualification;R627remains selected,MTPoptimization paused.
 
 [R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md)
 is complete:all eight commands/review/driver0,147hashes,exact CPUreplay,two
@@ -17,9 +20,9 @@ Native PP2K1698.363,128K1380.953,256K1281.531;the old800collapse is absent.
 [R640 shared attention caller](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL-PREPARATION-R640.md)
 passed host/sanitizer/build gates;R641 now verifies its actual model launches,
 full loaded images and outputs,but does not admit the private optimization.
-The HC panel original-model GPU comparison through 8K passes with a matched
-+0.249338% prefill gain. Full-context and normal-delivery qualification remain
-open; the selected build is unchanged.
+The HC panel8K gain(+0.249338%) is now followed by the complete R647
+2K-256K comparison above(+0.203282%). Normal/shared automatic delivery
+qualification remains open; the selected build is unchanged.
 The [latest experiment/test index](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 links the full tests,all128context/order rows and every warmup/measured sample.
 R639's component gains and regressions remain retained in their original scope.

@@ -1,3 +1,17 @@
+## 2026-10-31 — R647 full-context HC panel FINE
+
+Run`lie-hc-up-panel-model256k-20261031-r647`,plan SHA256`e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0`.
+All 8 model commands/review/driver0;174 hashes/exact CPU replay and all four
+post-exit CPUsteps pass. Strong SHA256`e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3`;
+release SHA256`7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382`at`2026-10-31T08:03:14.504113+00:00`.
+Two external scans:ownedPID/start/groups absent,KFDempty,boot/model metadata
+unchanged and exact registry release tail. Scans precede CPU replay;no later
+fresh scan,port check,peer notice or waived operation is claimed.
+Owner-waivedleases=[]/ports=[],no own GPUjob/FD/lease/waiter/reservation or
+future grant remains. PP +0.203282%overfull2K-256K,both orderspositive;normal R627
+unchanged,MTP paused. Any next window needs fresh frozen scope/live admission.
+[Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647.md).
+
 ## 2026-10-31 — R647 START, active full-context original-model scope
 
 Run `lie-hc-up-panel-model256k-20261031-r647`,planSHA256 `e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0`.

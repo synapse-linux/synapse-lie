@@ -1,18 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**R647 full-context follow-up is admitted and active:six of eight model commands pass.**
-Both256Kdiagnostic profiles,both fullwarmups and measuredcontrol-a/candidate-a
-have model/case-review0;candidate-b is running,control-b and final
-review/closure remain. Exactly the R646 executable/core/GPUobjects are reused.
-CPU-only collection/hash/external verification/exact replay is armed for the
-same driver's terminal receipt;it never restarts GPUwork or changes defaults.
-No final unprofiled delta or promotion is claimed. NormalR627selected,MTPpaused.
-[Exact frozen scope](HC-UP-PANEL-MODEL256K-R647-PLAN.md).
-[Current profile attribution](HC-UP-PANEL-MODEL256K-R647-STAGES.md) classifies
-all57names;HC-up touches5.76%ofnativekernel time. Profile timings remain diagnostic.
+**Latest original-model test: R647, complete2K-256K, closed and exactly replayed.**
+All 8 commands/final review/driver0;174 hashes/exact unchanged CPU replay and two
+external scans pass. Full PP2048/TG128 C1ordinary AR/noMTP,128 contexts,768 samples,
+770 physical-prefix/full-output checks. PP 1391.085244 to 1393.913065 tok/s
+(+0.203282%),AB +0.155847% / BA +0.250764%;124/128positive context means,
+102positive in both orders,none negative in both. All4negative means retained.
+At2K1705.230683to1707.229554PP;128K1384.024005to1383.727563;
+256K1283.651687to1286.392174. Ordinary AR26.589938to26.586309tok/s
+is an unchanged-dispatch guard with opposing order signs. The slower candidate
+warmup and contrary diagnostic profile remain retained.96 lossless 600 MiB mirrors,
+96 packs/model,12032 target calls/profile and allthree images in both arms pass.
+Retain small prefill benefit for normal shared delivery;normal R627 selected,
+MTP paused,no context cutoff/gain floor/new GPU window or future grant.
+[All128 contexts/orders/costs and closure](HC-UP-PANEL-MODEL256K-R647.md).
+[All768raw samples](HC-UP-PANEL-MODEL256K-R647-SAMPLES.csv).
+[Current profile attribution](HC-UP-PANEL-MODEL256K-R647-STAGES.md) is now
+crosschecked against the final strong inventory;profile timings are diagnostic.
 
-**Latest original-model test: R646, complete, closed and exactly replayed.**
+**Previous8K original-model test: R646, complete, closed and exactly replayed.**
 Eight actual model commands/review/driver exit0;174artifact hashes,two external
 scans and exact unchanged saved CPUreplay pass. Same-binary C1AR/noMTP,
 PP2048/chunk2048/TG128,2K-8K. PP1611.193613to1615.210931tok/s(+0.249338%),
@@ -31,8 +38,8 @@ The real DeviceModel/Executor/engine callers now compile and bench/server/
 captured link the same C17 lifetime and all three exact R644 GPU images.
 13focused CPU CTests, including sanitizers and actual adapter bodies with
 fake vendor leaves, pass. No new GPU/model run or PP/TG result is claimed.
-R646 above now closes the actual8K model follow-up, including preparation,
-actual tensor inventory/memory and launch/output checks;full-context gates remain.
+R646 above closes the actual8K model follow-up;R647closes full2K-256K.
+Normal/shared delivery remains open after both actual model qualifications.
 [Actual R645 implementation/tests/open gates](HC-UP-PANEL-MODEL-INTEGRATION-R645.md).
 
 
@@ -49,8 +56,8 @@ shared C17 ownership/accounting and real caller links; model tests remain open.
 [All96samples](HC-UP-PANEL-COMPONENT-R644-SAMPLES.csv).
 R643 and R642 remain the earlier implementation and coordinate checkpoints.
 
-The latest completed **model benchmark is R646 through8K**. The latest full
-**2K-256K benchmark remains R641**; the latest standalone **attention** operator
+The latest completed **model benchmark is R647 through256K**;R646is the
+previous8Ktest,R641the earlier attention comparison. The latest standalone **attention** operator
 test is R639. Their measured results and raw-sample links follow below.
 
 [R641 full256K attention model comparison](ATTENTION-WAVE-MODEL256K-R641.md)
@@ -120,6 +127,7 @@ engine. R636 below is the preceding original-model experiment.
 | [R643 private HC panel implementation](HC-UP-PANEL-IMPLEMENTATION-R643.md) | Three CTests,three reader unit tests,three HIP objects,50native functions exact,linked exact images and masked preflight | Packer/both consumers implemented;actual GPU numerics/timings,model caller and default admission remain open |
 | [R644 actual HC panel GPU component](HC-UP-PANEL-COMPONENT-R644.md) | 121bit-exact full array pairs,560FP64,38graphs,three complete images,96samples,36hashes/replay/closure | Resident latency-6.080/-3.297/-8.349%in both orders;preparation scopes mixed. Retain for C17 model integration;normalR627unchanged |
 | [R645 HC model integration](HC-UP-PANEL-MODEL-INTEGRATION-R645.md) | 13 CPU CTests/sanitizers, 16 current-source compiles, three client links, exact qualified images | Actual caller integration built; no new GPU model test or model rate yet |
+| [R647 HC original model,2K-256K](HC-UP-PANEL-MODEL256K-R647.md) | Eight commands/review/driver0,174hashes,replay/two scans,all128rows/768samples verified | PP+0.203282%,bothorderspositive,124/128means improve;small benefit retained for normal delivery,R627unchanged |
 | [R646 HC original model,2K-8K](HC-UP-PANEL-MODEL8K-R646.md) | Eight commands/review/driver0,174hashes,replay/two scans,actual96mirrors/376targetcalls/three images per arm | PP+0.249338%,bothorders/all8PPpairs positive;ARguardunchanged. Retained for full256K;normalR627unchanged |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
