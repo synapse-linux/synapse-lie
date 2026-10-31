@@ -6,8 +6,9 @@ Run `lie-q2-attention-wave-model256k-20261031-r641`, frozen plan SHA256
 `31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932`.
 Admission `2026-10-31T01:35:18.433538+00:00`, supervisor PID/start
 `181426/81164564`; both GPU-masked preflights exited 0. Both original-model
-256K profiles and their case reviews have now exited 0; the first full warmup
-is running at this checkpoint. Its observed KFD process resolves to this run's
+256K profiles and their case reviews have now exited 0. Both full warmups
+and their 128-frontier/output-ID reviews also exited 0. The first measured
+walk, control-a, is running at this checkpoint. Its KFD process resolves to this run's
 `qwen-bench`, not another installed client.
 
 A read-only check of the saved profile proofs confirms 1,152 actual private
@@ -16,8 +17,11 @@ Both complete images are resident in both arms, and all other dispatch/geometry
 and AR counts agree. The profiled interval ledger closes with zero residual.
 Profiled late-attention sums are 21.286205 s native and 22.211975 s candidate;
 this adverse diagnostic is retained, not treated as unprofiled model throughput.
-The four measured corpus walks, full outputs, final frozen review and closure
-are still pending. No speed/promotion claim follows from these two profiles.
+The four measured corpus walks, their outputs, final frozen review and
+closure are still pending. No speed/promotion claim follows from these profiles.
+The [complete signed diagnostic ledger](ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md)
+accounts for all 5.920182 s of the profiled kernel-time difference; only
+0.925770 s is in the edited late-attention family. Cause remains unproven.
 
 ## Fixed comparison
 

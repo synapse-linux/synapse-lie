@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "new_R641_performance_result": false,
+  "scope": "Metric export,CSV/publication checking and raw event reader only; actual GPU/model gates stay frozen and independently required",
+  "source_sha256": {
+    "analyze-result.py": "c5b74927aad1d139ee013c2e80065547c1833e25fed6755e1be544d2908f5e72",
+    "publish-result.py": "b5e530f7e0d81c49a78fc6d537cd55f0f8fc636a255782a1a6d7791ebeaf0970",
+    "verify-result.py": "37c73aa5c1dc6113937db1182e2271b547416708a97f360c3ad2381c4212beac",
+    "test-postprocess.py": "2198d5351eb00a74be3f0eec7deec7e36bf779aba3c49ce24d518e504ba41aa9",
+    "test-publication.py": "c7b0e821ba9662981bc6a0abf0ba69c5a370e76c133276c8e1d06c5c41be5c67",
+    "test-raw-publication.py": "2963681ecb5ea37c874b22c76ee4f19b0cbfd2c82e82c9d24ca2e2526e83a89f"
+  },
+  "actual_commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-postprocess.py"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-publication.py"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-raw-publication.py"
+      ],
+      "actual_exit_code": 0
+    }
+  ]
+}

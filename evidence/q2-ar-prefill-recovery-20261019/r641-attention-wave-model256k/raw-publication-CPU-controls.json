@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_R641_performance_result": false,
+  "final_R636_publication_gate_executed": false,
+  "historical_run": "lie-ssm-lds-colour-model256k-20261030-r623",
+  "raw_frontiers_checked": 768,
+  "complete_output_tokens_checked": 98304,
+  "physical_prefixes_and_exported_integer_times_checked": true,
+  "reference_output_streams_unchanged": true,
+  "streaming_one_frontier_at_a_time": true,
+  "corruption_controls_refused": [
+    "physical-prefix",
+    "input-hash",
+    "output-token",
+    "point-context",
+    "missing-point",
+    "exported-time"
+  ],
+  "raw_logs_sha256": {
+    "2-control-warmup.jsonl": "9aa30124409c619d1a2977b4ed86b6ef172bacf6e9463de7fd7d4638f4fada9c",
+    "3-candidate-warmup.jsonl": "d501ae7a5145285ab04b4d1ed9f44c7e5fdeef0f7ff51145d85d3fb25392c43e",
+    "4-control-a.jsonl": "e7bd61b74eeb818b356ba5a8e3d32504c95cbcf3ba8f24abdc73928ed7561368",
+    "5-candidate-a.jsonl": "9bc426f3ed3308a033b3095cf7cf98e0eac4d33052c3d544795a21549c7c66d7",
+    "6-candidate-b.jsonl": "b7e031b5a6c61bac4d93bebd0b73541f37c7d6afce012392b2fc5d69a1504660",
+    "7-control-b.jsonl": "4967152a6f4f9d727d1577aacf8831372be1c33eadc26f9af640b696b8429620"
+  },
+  "verifier_source_sha256": "37c73aa5c1dc6113937db1182e2271b547416708a97f360c3ad2381c4212beac",
+  "test_source_sha256": "2963681ecb5ea37c874b22c76ee4f19b0cbfd2c82e82c9d24ca2e2526e83a89f",
+  "historical_plan_sha256": "be20deecbcd0e4e1045fcb34fb16d8e6b25745599dfd75e9bf92e72bb280ac4e",
+  "normal_default_changed": false
+}

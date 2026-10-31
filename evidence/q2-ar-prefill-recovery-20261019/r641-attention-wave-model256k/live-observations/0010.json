@@ -1,0 +1,95 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"root_exists\": true, \"kfd\": [181867], \"admission.json\": {\"at\": \"2026-10-31T01:35:18.433538+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 181426, \"supervisor_start_ticks\": 81164564}, \"keeper_progress\": [{\"event\": \"admitted\", \"label\": \"lie-q2-attention-wave-model256k-20261031-r641\", \"plan_sha256\": \"31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932\"}, {\"actual_exit_code\": 0, \"case\": \"profile-control-262144\", \"event\": \"case_complete\", \"index\": 0}, {\"actual_exit_code\": 0, \"case\": \"profile-candidate-262144\", \"event\": \"case_complete\", \"index\": 1}, {\"actual_exit_code\": 0, \"case\": \"control-warmup\", \"event\": \"case_complete\", \"index\": 2}], \"CPU_mC\": [79625], \"recorded_identity_files\": [], \"kfd_details\": [{\"pid\": 181867, \"start_ticks\": 81297534, \"state\": \"S\", \"parent\": 181866, \"group\": 181866, \"executable\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-wave-model256k-20261031-r641/qwen-bench\", \"matches_this_window_executable\": true}], \"case_reviews\": {\"0-profile-control-262144-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 206.19369740097318}, \"1-profile-candidate-262144-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 213.07748441002332}, \"2-control-warmup-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 866.938318887027}}, \"file_sizes\": {\"keeper-progress.jsonl\": 419, \"0-profile-control-262144.jsonl\": 1320143, \"1-profile-candidate-262144.jsonl\": 1320143, \"2-control-warmup.jsonl\": 84007724, \"3-candidate-warmup.jsonl\": 2007348}}\n",
+  "stderr": "",
+  "observed": {
+    "root_exists": true,
+    "kfd": [
+      181867
+    ],
+    "admission.json": {
+      "at": "2026-10-31T01:35:18.433538+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 181426,
+      "supervisor_start_ticks": 81164564
+    },
+    "keeper_progress": [
+      {
+        "event": "admitted",
+        "label": "lie-q2-attention-wave-model256k-20261031-r641",
+        "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932"
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-warmup",
+        "event": "case_complete",
+        "index": 2
+      }
+    ],
+    "CPU_mC": [
+      79625
+    ],
+    "recorded_identity_files": [],
+    "kfd_details": [
+      {
+        "pid": 181867,
+        "start_ticks": 81297534,
+        "state": "S",
+        "parent": 181866,
+        "group": 181866,
+        "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-wave-model256k-20261031-r641/qwen-bench",
+        "matches_this_window_executable": true
+      }
+    ],
+    "case_reviews": {
+      "0-profile-control-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 206.19369740097318
+      },
+      "1-profile-candidate-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 213.07748441002332
+      },
+      "2-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 866.938318887027
+      }
+    },
+    "file_sizes": {
+      "keeper-progress.jsonl": 419,
+      "0-profile-control-262144.jsonl": 1320143,
+      "1-profile-candidate-262144.jsonl": 1320143,
+      "2-control-warmup.jsonl": 84007724,
+      "3-candidate-warmup.jsonl": 2007348
+    }
+  }
+}

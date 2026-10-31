@@ -6,17 +6,23 @@
 full 2K–256K C1 AR PP2048/TG128 ABBA walks, same frozen R640 binary OFF/ON.
 Both masked preflights and both 256K profiles/case reviews passed. Actual ON
 private launches=1,152, OFF=0; earlier and unrelated geometry/AR counts agree,
-both complete images are resident in both arms. First full warmup is running.
+both complete images are resident in both arms. Both full 128-frontier warmups
+and output-ID case reviews also passed; control-a is running. All four measured
+walks remain to be completed.
 Profiled late-attention sums21.286to22.212s are adverse diagnostic evidence,
 retained separately from the pending unprofiled throughput comparison.
+The [complete diagnostic ledger](ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md)
+prices all signed kernel differences with zero interval residual:0.926s of the
+5.920s increase is in the edited family,4.994s outside it. Cause is unproven.
 No complete model throughput result, normal admission or release is claimed.
 
 [R640 shared model integration](ATTENTION-WAVE-MODEL-PREPARATION-R640.md) now
 passes five host contracts, including ASan/UBSan/LSan, the original
 76,680,365-check compatibility test in both modes, and eight invalid provider
 envelopes. Bench/server/captured links and masked preflights pass; all 36 native
-images and the retained R639 candidate are exact. **R640 has not run original-model
-GPU inference or PP/TG benchmarks yet.** Its pending gate is explicit below.
+images and the retained R639 candidate are exact. **The R640 preparation
+checkpoint contained no model GPU benchmark. R641 above now executes that
+follow-up; complete PP/TG results are still pending.**
 
 [R639 actual attention GPU comparison](ATTENTION-WAVE-STAGING-R639.md) is
 complete:23records/101,117,952bit-exact output elements,three changed-input

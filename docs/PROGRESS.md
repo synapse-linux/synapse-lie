@@ -1,3 +1,32 @@
+## 2026-10-31 — R641 both full256K warmups passed; measured ABBA started
+
+Both full128-frontier warmups and their output-ID case reviews now exit0;
+control-a is running in the same unchanged driver session37074. Four original
+model commands completed (two profiles,two warmups);all four measured walks,
+collection/review/strong closure/release/external scans/replay remain pending.
+Source-only allocation audit also binds the exact compiled owner's full
+max_context KV rows and max_batch query/gate/output/mask scratch to the new
+C17 declared spans. No undersized/compressed KV allocation is assumed;this
+is not a new runtime memory sanitizer or inference result. No workload edit,
+restart,normal promotion,precision change or MTP resumption.
+
+## 2026-10-31 — R641 native full256K warmup passed; export checks ready
+
+Same driver session37074 remains live. Both diagnostic profiles and now the
+full128-frontier native warmup/case review exit0;candidate warmup running,
+all four measured ABBA walks still pending. No benchmark restart or numerical
+source change. The diagnostic ledger closes5.920181843s additional kernel time:
+0.925770402s in late attention,4.994411441s in source-unchanged other families.
+This does not identify an algorithmic/thermal/bandwidth cause or model PP gain.
+All signed kernel entries are retained without rescaling.
+
+Three actual GPU-masked CPU export/publication/raw-event checks pass on saved
+hash-bound historical samples:768CSV rows/128cells,7metric,13publication and
+6raw-event rejecting controls. Historical timings are never current R641
+results;only report arithmetic and corruption rejection are qualified here.
+The frozen remote workload/reviewer and its hash-bound inputs remain unchanged.
+[Complete diagnostic sums and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md).
+
 ## 2026-10-31 — R641 original-model GPU comparison admitted, in progress
 
 R640 now has an actual original-model follow-up running on .157. Same frozen

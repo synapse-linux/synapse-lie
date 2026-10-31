@@ -8,7 +8,8 @@ two full warmups,four full2K-256KABBA PP2048/chunk2048/TG128walks. Native
 earlier prefixes/AR,private wave-staging only in existing late-V start>=65536.
 Both256Kprofiles/case reviews now0;actual candidate1152late launches,OFF0,
 both full images resident and unchanged other geometry/AR counts verified.
-First full warmup running;no measured PP/TG result or final review claimed.
+Both full256Kwarmups/128-frontier output-ID reviews now0;control-a running.
+No measured PP/TG result or final review claimed.
 Keeper owns stop-first-failure,review/strong closure/release;
 two external scans and exact CPUreplay remain. Profile900s/walk1500s/whole
 12000s/CPU100C. Owner-waivedleases=[]/ports=[];no waived operation or future
