@@ -1,18 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**Latest block: R643. Its GPU numerical and performance tests have not run.**
-The raw packer and both private shared-body consumers are now implemented,
-compiled and linked. Three CPU CTests (including sanitizers), three reader
-unit tests and complete byte/metadata preservation of50native GPU functions
-pass. All three expected complete images are embedded in the qualifier;
-masked build-info passes. This is implementation/static evidence, not a GPU
-benchmark. [R643 actual checks and pending execution](HC-UP-PANEL-IMPLEMENTATION-R643.md).
-R642 remains its earlier coordinate/intake checkpoint.
+**Latest block: R644. The actual HC panel GPU test is complete and closed.**
+Fixture/review/driver0;121bit-exact full output-array pairs,560FP64 witnesses,
+38graphs,three complete loaded images,36artifact hashes,two external scans
+and exact saved CPUreplay pass. All96timing samples are retained. Resident
+consumer latency improves6.079578%deferred,3.296614%with optional injection
+and8.349495%Q8norm-view,in both orders/all6pairs. Preparation-plus-consumer
+measurements have opposite order signs;retain their complete counterevidence.
+No model PP/TG or normal/default admission is claimed. Next:shared C17 mirror
+ownership/accounting and real model integration,then matched model tests.
+[Complete R644 numerical/timing result](HC-UP-PANEL-COMPONENT-R644.md).
+[All96samples](HC-UP-PANEL-COMPONENT-R644-SAMPLES.csv).
+R643 and R642 remain the earlier implementation and coordinate checkpoints.
 
-The latest completed **model benchmark is R641**; the latest completed
-**standalone attention GPU operator test is R639**. Their measured results
-and raw-sample links follow below. No R642/R643 throughput result is claimed.
+The latest completed **model benchmark is R641**; the latest **attention**
+GPU operator test is R639. Their measured results and raw-sample links follow
+below. R644 above measures HC operators,not new model throughput.
 
 [R641 full256K attention model comparison](ATTENTION-WAVE-MODEL256K-R641.md)
 is **complete, closed and independently replayed**. All eight model commands,
@@ -79,6 +83,7 @@ engine. R636 below is the preceding original-model experiment.
 | [R641 original-model attention](ATTENTION-WAVE-MODEL256K-R641.md) | Eight commands/review/driver0;147hashes,exact replay,two external scans;128cells/768raw samples verified | PP-0.012633%;orders-0.054863/+0.029651%;late-V interval-0.020709%;privateOFF |
 | [R642 HC delivery intake](HC-DELIVERY-PANEL-INTAKE-R642.md) | Two C17/ASan/UBSan/LSan coordinate tests; same header compiles for gfx1151; target-legality controls and source address model pass | CPU/compiler preparation only; private GPU packer/operator, model caller and performance remain unimplemented/unmeasured |
 | [R643 private HC panel implementation](HC-UP-PANEL-IMPLEMENTATION-R643.md) | Three CTests,three reader unit tests,three HIP objects,50native functions exact,linked exact images and masked preflight | Packer/both consumers implemented;actual GPU numerics/timings,model caller and default admission remain open |
+| [R644 actual HC panel GPU component](HC-UP-PANEL-COMPONENT-R644.md) | 121bit-exact full array pairs,560FP64,38graphs,three complete images,96samples,36hashes/replay/closure | Resident latency-6.080/-3.297/-8.349%in both orders;preparation scopes mixed. Retain for C17 model integration;normalR627unchanged |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.

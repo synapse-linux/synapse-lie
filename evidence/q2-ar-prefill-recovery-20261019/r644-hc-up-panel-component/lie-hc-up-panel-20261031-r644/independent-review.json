@@ -1,0 +1,797 @@
+{
+  "passed": true,
+  "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+  "component": {
+    "passed": true,
+    "model_inference": false,
+    "quality_assessed": false,
+    "model_performance_claim": false,
+    "raw_pack_alignments": 8,
+    "raw_pack_original_elements": 26214400,
+    "numerical_records": 35,
+    "full_array_pairs": 121,
+    "original_panel_permutations": 43,
+    "FP64_witnesses": 560,
+    "FP64_max_absolute_error": 5.863190699617604e-08,
+    "changed_input_graph_replays": 6,
+    "graphs": 38,
+    "timing_pairs": 48,
+    "measured_pairs": 36,
+    "performance": [
+      {
+        "cell": 0,
+        "scope": "resident-consumer",
+        "native_ms": 0.9342729947916667,
+        "panel_ms": 0.8774731364583334,
+        "latency_change_percent": -6.079578308479217,
+        "orders": {
+          "0": {
+            "native_ms": 0.9471776885416666,
+            "panel_ms": 0.8641222322916666,
+            "latency_change_percent": -8.768730223985466
+          },
+          "1": {
+            "native_ms": 0.9213683010416667,
+            "panel_ms": 0.890824040625,
+            "latency_change_percent": -3.3150978150794264
+          }
+        },
+        "favorable_pairs": 6,
+        "measured_pairs": 6,
+        "all_warmup_and_measured_pairs": [
+          {
+            "timing": 0,
+            "cell": 0,
+            "scope": 0,
+            "round": 0,
+            "bank": 0,
+            "first": 0,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 30.324192,
+            "panel_ms": 27.4858227,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 1,
+            "cell": 0,
+            "scope": 0,
+            "round": 1,
+            "bank": 1,
+            "first": 1,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 29.4741344,
+            "panel_ms": 28.5599556,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 2,
+            "cell": 0,
+            "scope": 0,
+            "round": 2,
+            "bank": 2,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 30.4114304,
+            "panel_ms": 27.7246552,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 3,
+            "cell": 0,
+            "scope": 0,
+            "round": 3,
+            "bank": 0,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 29.4768124,
+            "panel_ms": 28.3167992,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 4,
+            "cell": 0,
+            "scope": 0,
+            "round": 4,
+            "bank": 1,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 30.2836742,
+            "panel_ms": 27.6498985,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 5,
+            "cell": 0,
+            "scope": 0,
+            "round": 5,
+            "bank": 2,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 29.5695305,
+            "panel_ms": 28.6186333,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 6,
+            "cell": 0,
+            "scope": 0,
+            "round": 6,
+            "bank": 0,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 30.2339535,
+            "panel_ms": 27.5811806,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 7,
+            "cell": 0,
+            "scope": 0,
+            "round": 7,
+            "bank": 1,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 29.405014,
+            "panel_ms": 28.5836754,
+            "full_outputs_equal": true
+          }
+        ]
+      },
+      {
+        "cell": 0,
+        "scope": "prepare-plus-consumer",
+        "native_ms": 0.9348121286458333,
+        "panel_ms": 0.9349325098958333,
+        "latency_change_percent": 0.012877587518511646,
+        "orders": {
+          "0": {
+            "native_ms": 0.9482063447916667,
+            "panel_ms": 0.9224765895833333,
+            "latency_change_percent": -2.713518565833528
+          },
+          "1": {
+            "native_ms": 0.9214179125,
+            "panel_ms": 0.9473884302083333,
+            "latency_change_percent": 2.8185384021751636
+          }
+        },
+        "favorable_pairs": 3,
+        "measured_pairs": 6,
+        "all_warmup_and_measured_pairs": [
+          {
+            "timing": 8,
+            "cell": 0,
+            "scope": 1,
+            "round": 0,
+            "bank": 0,
+            "first": 0,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 30.2585526,
+            "panel_ms": 29.2371769,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 9,
+            "cell": 0,
+            "scope": 1,
+            "round": 1,
+            "bank": 1,
+            "first": 1,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 29.4696121,
+            "panel_ms": 30.4456673,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 10,
+            "cell": 0,
+            "scope": 1,
+            "round": 2,
+            "bank": 2,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 30.5070248,
+            "panel_ms": 29.5897274,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 11,
+            "cell": 0,
+            "scope": 1,
+            "round": 3,
+            "bank": 0,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 29.3972969,
+            "panel_ms": 30.0564365,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 12,
+            "cell": 0,
+            "scope": 1,
+            "round": 4,
+            "bank": 1,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 30.2281532,
+            "panel_ms": 29.6550484,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 13,
+            "cell": 0,
+            "scope": 1,
+            "round": 5,
+            "bank": 2,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 29.6300488,
+            "panel_ms": 30.3578682,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 14,
+            "cell": 0,
+            "scope": 1,
+            "round": 6,
+            "bank": 0,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 30.2926311,
+            "panel_ms": 29.3129768,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 15,
+            "cell": 0,
+            "scope": 1,
+            "round": 7,
+            "bank": 1,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 29.4287739,
+            "panel_ms": 30.5349846,
+            "full_outputs_equal": true
+          }
+        ]
+      },
+      {
+        "cell": 1,
+        "scope": "resident-consumer",
+        "native_ms": 1.4161194963541666,
+        "panel_ms": 1.369435509375,
+        "latency_change_percent": -3.2966135343349023,
+        "orders": {
+          "0": {
+            "native_ms": 1.428001284375,
+            "panel_ms": 1.3579747281249999,
+            "latency_change_percent": -4.903816055084931
+          },
+          "1": {
+            "native_ms": 1.4042377083333333,
+            "panel_ms": 1.380896290625,
+            "latency_change_percent": -1.6622127129769848
+          }
+        },
+        "favorable_pairs": 6,
+        "measured_pairs": 6,
+        "all_warmup_and_measured_pairs": [
+          {
+            "timing": 16,
+            "cell": 1,
+            "scope": 0,
+            "round": 0,
+            "bank": 0,
+            "first": 0,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 45.7158051,
+            "panel_ms": 43.5618553,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 17,
+            "cell": 1,
+            "scope": 0,
+            "round": 1,
+            "bank": 1,
+            "first": 1,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 44.9434204,
+            "panel_ms": 44.2926369,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 18,
+            "cell": 1,
+            "scope": 0,
+            "round": 2,
+            "bank": 2,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 45.8973961,
+            "panel_ms": 43.397541,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 19,
+            "cell": 1,
+            "scope": 0,
+            "round": 3,
+            "bank": 0,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 44.8243027,
+            "panel_ms": 44.2551613,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 20,
+            "cell": 1,
+            "scope": 0,
+            "round": 4,
+            "bank": 1,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 45.6241226,
+            "panel_ms": 43.4879761,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 21,
+            "cell": 1,
+            "scope": 0,
+            "round": 5,
+            "bank": 2,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 44.9731789,
+            "panel_ms": 44.0370026,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 22,
+            "cell": 1,
+            "scope": 0,
+            "round": 6,
+            "bank": 0,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 45.5666046,
+            "panel_ms": 43.4800568,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 23,
+            "cell": 1,
+            "scope": 0,
+            "round": 7,
+            "bank": 1,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 45.0093384,
+            "panel_ms": 44.27388,
+            "full_outputs_equal": true
+          }
+        ]
+      },
+      {
+        "cell": 1,
+        "scope": "prepare-plus-consumer",
+        "native_ms": 1.4159494838541666,
+        "panel_ms": 1.4153916041666668,
+        "latency_change_percent": -0.03939968860904308,
+        "orders": {
+          "0": {
+            "native_ms": 1.4277012739583332,
+            "panel_ms": 1.4014407,
+            "latency_change_percent": -1.839360546728741
+          },
+          "1": {
+            "native_ms": 1.40419769375,
+            "panel_ms": 1.4293425083333333,
+            "latency_change_percent": 1.7906890671627984
+          }
+        },
+        "favorable_pairs": 3,
+        "measured_pairs": 6,
+        "all_warmup_and_measured_pairs": [
+          {
+            "timing": 24,
+            "cell": 1,
+            "scope": 1,
+            "round": 0,
+            "bank": 0,
+            "first": 0,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 45.6089668,
+            "panel_ms": 44.8988609,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 25,
+            "cell": 1,
+            "scope": 1,
+            "round": 1,
+            "bank": 1,
+            "first": 1,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 44.9300995,
+            "panel_ms": 45.7322807,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 26,
+            "cell": 1,
+            "scope": 1,
+            "round": 2,
+            "bank": 2,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 45.7474785,
+            "panel_ms": 44.9048195,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 27,
+            "cell": 1,
+            "scope": 1,
+            "round": 3,
+            "bank": 0,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 44.7889023,
+            "panel_ms": 45.6915207,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 28,
+            "cell": 1,
+            "scope": 1,
+            "round": 4,
+            "bank": 1,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 45.6590385,
+            "panel_ms": 44.7912254,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 29,
+            "cell": 1,
+            "scope": 1,
+            "round": 5,
+            "bank": 2,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 44.9916611,
+            "panel_ms": 45.6500816,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 30,
+            "cell": 1,
+            "scope": 1,
+            "round": 6,
+            "bank": 0,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 45.6528053,
+            "panel_ms": 44.8422623,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 31,
+            "cell": 1,
+            "scope": 1,
+            "round": 7,
+            "bank": 1,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 45.0224152,
+            "panel_ms": 45.8752785,
+            "full_outputs_equal": true
+          }
+        ]
+      },
+      {
+        "cell": 2,
+        "scope": "resident-consumer",
+        "native_ms": 0.9886428515625,
+        "panel_ms": 0.9060961703125,
+        "latency_change_percent": -8.349494574257943,
+        "orders": {
+          "0": {
+            "native_ms": 1.0039495625,
+            "panel_ms": 0.8941289583333333,
+            "latency_change_percent": -10.938856718378876
+          },
+          "1": {
+            "native_ms": 0.973336140625,
+            "panel_ms": 0.9180633822916666,
+            "latency_change_percent": -5.678691669441305
+          }
+        },
+        "favorable_pairs": 6,
+        "measured_pairs": 6,
+        "all_warmup_and_measured_pairs": [
+          {
+            "timing": 32,
+            "cell": 2,
+            "scope": 0,
+            "round": 0,
+            "bank": 0,
+            "first": 0,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 32.1611328,
+            "panel_ms": 28.4425182,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 33,
+            "cell": 2,
+            "scope": 0,
+            "round": 1,
+            "bank": 1,
+            "first": 1,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 31.1077328,
+            "panel_ms": 29.386816,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 34,
+            "cell": 2,
+            "scope": 0,
+            "round": 2,
+            "bank": 2,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 32.0580292,
+            "panel_ms": 28.6204319,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 35,
+            "cell": 2,
+            "scope": 0,
+            "round": 3,
+            "bank": 0,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 31.1724491,
+            "panel_ms": 29.2800159,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 36,
+            "cell": 2,
+            "scope": 0,
+            "round": 4,
+            "bank": 1,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 32.1604652,
+            "panel_ms": 28.6655521,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 37,
+            "cell": 2,
+            "scope": 0,
+            "round": 5,
+            "bank": 2,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 31.2148476,
+            "panel_ms": 29.4925728,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 38,
+            "cell": 2,
+            "scope": 0,
+            "round": 6,
+            "bank": 0,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 32.1606636,
+            "panel_ms": 28.550396,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 39,
+            "cell": 2,
+            "scope": 0,
+            "round": 7,
+            "bank": 1,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 31.0529728,
+            "panel_ms": 29.361496,
+            "full_outputs_equal": true
+          }
+        ]
+      },
+      {
+        "cell": 2,
+        "scope": "prepare-plus-consumer",
+        "native_ms": 0.9896217776041667,
+        "panel_ms": 0.966971715625,
+        "latency_change_percent": -2.288759452525546,
+        "orders": {
+          "0": {
+            "native_ms": 1.0045828416666667,
+            "panel_ms": 0.955427428125,
+            "latency_change_percent": -4.893116973819167
+          },
+          "1": {
+            "native_ms": 0.9746607135416666,
+            "panel_ms": 0.978516003125,
+            "latency_change_percent": 0.3955519628286108
+          }
+        },
+        "favorable_pairs": 3,
+        "measured_pairs": 6,
+        "all_warmup_and_measured_pairs": [
+          {
+            "timing": 40,
+            "cell": 2,
+            "scope": 1,
+            "round": 0,
+            "bank": 0,
+            "first": 0,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 32.2200623,
+            "panel_ms": 30.4759483,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 41,
+            "cell": 2,
+            "scope": 1,
+            "round": 1,
+            "bank": 1,
+            "first": 1,
+            "warmup": true,
+            "calls": 32,
+            "native_ms": 30.9728966,
+            "panel_ms": 31.279686,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 42,
+            "cell": 2,
+            "scope": 1,
+            "round": 2,
+            "bank": 2,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 32.0587463,
+            "panel_ms": 30.7036209,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 43,
+            "cell": 2,
+            "scope": 1,
+            "round": 3,
+            "bank": 0,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 31.1759281,
+            "panel_ms": 31.2278481,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 44,
+            "cell": 2,
+            "scope": 1,
+            "round": 4,
+            "bank": 1,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 32.2887001,
+            "panel_ms": 30.6236649,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 45,
+            "cell": 2,
+            "scope": 1,
+            "round": 5,
+            "bank": 2,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 31.2355289,
+            "panel_ms": 31.4079247,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 46,
+            "cell": 2,
+            "scope": 1,
+            "round": 6,
+            "bank": 0,
+            "first": 0,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 32.0925064,
+            "panel_ms": 30.3937473,
+            "full_outputs_equal": true
+          },
+          {
+            "timing": 47,
+            "cell": 2,
+            "scope": 1,
+            "round": 7,
+            "bank": 1,
+            "first": 1,
+            "warmup": false,
+            "calls": 32,
+            "native_ms": 31.1559715,
+            "panel_ms": 31.3017635,
+            "full_outputs_equal": true
+          }
+        ]
+      }
+    ],
+    "archive_sha256": "ce05043c91ace33b1da562685933b8c25da613e1d7247a06dc2e21846b546036"
+  },
+  "all_three_complete_loaded_images_exact": true,
+  "raw_archive": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-panel-20261031-r644/panel-up/arrays.bin.gz",
+    "sha256": "ce05043c91ace33b1da562685933b8c25da613e1d7247a06dc2e21846b546036",
+    "bytes": 1704108789
+  },
+  "model_inference": false,
+  "quality_assessed": false,
+  "model_performance_assessed": false,
+  "operator_performance_assessed": true,
+  "normal_default_changed": false
+}

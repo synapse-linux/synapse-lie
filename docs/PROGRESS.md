@@ -1,3 +1,30 @@
+## 2026-10-31 — R644 actual HC panel GPU qualification passes; resident gains retained
+
+The actual one-fixture GPU window completes in44.248922s;fixture,independent
+remote review and driver exit0. All121full output-array pairs are bit-exact;
+560FP64witnesses,maxabs5.863190699617604e-08,38graphs,three complete loaded
+images,36artifact hashes,two external scans and exact saved local CPUreplay
+pass. All96event samples,including warmups/opposing signs,remain retained.
+
+Resident complete-consumer latency:deferred0.934273to0.877473ms(-6.079578%),
+with injection1.416119to1.369436ms(-3.296614%),Q8norm-view0.988643to0.906096ms
+(-8.349495%). Both orders and all6pairs improve in each resident cell.
+Preparation-plus-consumer changes+0.012878/-0.039400/-2.288759%,with opposing
+order signs. Do not treat the mirror as free,claim cold-cache/clock/bandwidth
+causality or convert these operator timings into model tok/s.
+
+Strong a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9;
+release0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19.
+Owned PID/start/groups absent,KFDempty,boot/modelstat/registry exact in two
+external scans before CPUreplay. Waived leases/ports remain[];no waived
+operation,futuregrant or current own GPUjob. No model inference/build/tuning.
+
+Retain all resident gains for shared C17 immutable-mirror ownership/accounting
+and actual model-caller integration. That model/resource/preparation gate is
+still open;normalR627selected,MTPpaused,latest model benchmarkR641unchanged.
+Existing P05/phase IDs and2300PP/37ordinaryAR objective remain open.
+[All results and96samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-COMPONENT-R644.md).
+
 ## 2026-10-31 — R643 private HC panel implementation compiles; actual GPU gate open
 
 The raw integer packer and both original-F16 HC-up/mix consumers are now

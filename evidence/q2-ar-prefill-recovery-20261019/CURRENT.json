@@ -5,27 +5,24 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R643 private HC-up F16 panel implementation, C17/sanitizers, three HIP objects, exact50 native functions, linked qualifier and reader tests pass; GPU execution pending",
+  "latest_completed_block": "R644 actual HC-up panel GPU component:35records/121arraypairs/560FP64/38graphs/96timings,36hashes/two external scans/exact CPUreplay pass; resident gains retained,model integration pending",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-q2-attention-wave-model256k-20261031-r641",
-    "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
-    "strong_sha256": "9817a79b51c79c77f1f414a9d2528d7babd670cdbaa601855538c5841fd22753",
-    "release_sha256": "1793d1aa5b9cd64bf8c771010e64eb2ff7bc9b3d914096c388f55fd5a18049b9",
-    "released_at": "2026-10-31T03:09:24.841291+00:00",
-    "workload_passed": true,
-    "actual_launch_exit": 0,
-    "independent_retirement_verified": true,
-    "external_passed": true,
-    "exact_CPU_replay_passed": true,
-    "status": "closed_released_and_CPU_replayed",
-    "future_grant": false,
-    "lease_policy": "owner-waived-five-fds",
+    "label": "lie-hc-up-panel-20261031-r644",
+    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+    "released_at": "2026-10-31T04:40:38.660122+00:00",
+    "passed": true,
+    "artifact_hashes_verified": 36,
+    "external_retirement_passed": true,
+    "exact_CPU_replay": true,
     "leases": [],
-    "ports": []
+    "ports": [],
+    "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
+  "next": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -52,16 +49,18 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-attention-wave-staging-20261031-r639",
-    "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
-    "strong_sha256": "89cc7f0d5ff83ec814c52d278b4ccaedb9882cca1402e4f1bbda3356ca1501f7",
-    "release_sha256": "5d358030a34ff46fb02eecde2a22c6b043a139f95862c6ac146dfe996b582e62",
-    "released_at": "2026-10-31T00:40:40.438345+00:00",
-    "workload_passed": true,
-    "actual_launch_exit": 0,
-    "independent_retirement_verified": true,
-    "external_passed": true,
-    "status": "closed_released_and_CPU_replayed"
+    "label": "lie-hc-up-panel-20261031-r644",
+    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+    "released_at": "2026-10-31T04:40:38.660122+00:00",
+    "passed": true,
+    "artifact_hashes_verified": 36,
+    "external_retirement_passed": true,
+    "exact_CPU_replay": true,
+    "leases": [],
+    "ports": [],
+    "future_grant": false
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3215,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
+  "next_action": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3791,7 +3790,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R642 preparation retained and committed 256e3cd6a; no GPU performance claim",
+    "closed": "R643 implementation committed24dd75b0b; R644 now supplies actual GPU evidence",
     "goal_complete": false
   },
   "r225": {
@@ -4989,7 +4988,7 @@
   },
   "previous_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "R642 actual compiler controls establish no direct-to-LDS on gfx1151; initial failures retained. New lossless HC-up panel coordinate header and independent C17/ASan/UBSan/LSan fixture pass. Current trace scope and all-eight-alignment address budgets verified; no GPU/model run claimed."
+    "evidence": "24dd75b0b implements/compiles/host-tests and links R643 private HC panel qualifier with exact50native function preservation"
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -6370,7 +6369,7 @@
   },
   "current_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "R643 implements actual private HC panel packer and both consumers; three CPU CTests, three reader tests, complete native ISA preservation and linked GPU-masked qualifier pass. Actual GPU numerics/timing remain unexecuted."
+    "evidence": "R644 actual GPU fixture/review/driver0;36hashes/external scans/exactCPUreplay. All3resident consumers improve in both orders/all6pairs;preparation scopes mixed. Next action shared C17 model integration,not another unchanged component run."
   },
   "last_completed_block": {
     "id": "R642",
@@ -6429,16 +6428,18 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-q2-code-global32-model8k-20261030-r635",
-    "plan_sha256": "fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe",
-    "strong_sha256": "71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb",
-    "release_sha256": "e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a",
-    "workload_passed": true,
-    "actual_launch_exit": 0,
-    "independent_retirement_verified": true,
-    "external_passed": true,
-    "released_at": "2026-10-30T21:27:20.650569+00:00",
-    "status": "GPU_MODEL_QUALIFIED"
+    "label": "lie-hc-up-panel-20261031-r644",
+    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+    "released_at": "2026-10-31T04:40:38.660122+00:00",
+    "passed": true,
+    "artifact_hashes_verified": 36,
+    "external_retirement_passed": true,
+    "exact_CPU_replay": true,
+    "leases": [],
+    "ports": [],
+    "future_grant": false
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -8128,7 +8129,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: R642 CPU/compiler preparation retained and committed; actual GPU tests distinguished from pending work",
+  "last_goal_turn_classification": "progress: actual R644 GPU numerics/operator timing and exact replay/closure complete; model integration and overall targets remain open",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -8182,7 +8183,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
+  "next_available_safe_action": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -9917,7 +9918,7 @@
     "normal_reference_changed": false
   },
   "continuation": "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/continuation.json",
-  "next_scope_intake": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
+  "next_scope_intake": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
   "r421": {
     "state": "CLOSED_REPLAYED_PUBLISHED_SELECTED",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/window-plan.json",
@@ -17528,21 +17529,18 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q2-attention-wave-model256k-20261031-r641",
-    "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
-    "strong_sha256": "9817a79b51c79c77f1f414a9d2528d7babd670cdbaa601855538c5841fd22753",
-    "release_sha256": "1793d1aa5b9cd64bf8c771010e64eb2ff7bc9b3d914096c388f55fd5a18049b9",
-    "released_at": "2026-10-31T03:09:24.841291+00:00",
-    "workload_passed": true,
-    "actual_launch_exit": 0,
-    "independent_retirement_verified": true,
-    "external_passed": true,
-    "exact_CPU_replay_passed": true,
-    "status": "closed_released_and_CPU_replayed",
-    "future_grant": false,
-    "lease_policy": "owner-waived-five-fds",
+    "label": "lie-hc-up-panel-20261031-r644",
+    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+    "released_at": "2026-10-31T04:40:38.660122+00:00",
+    "passed": true,
+    "artifact_hashes_verified": 36,
+    "external_retirement_passed": true,
+    "exact_CPU_replay": true,
     "leases": [],
-    "ports": []
+    "ports": [],
+    "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -18829,12 +18827,12 @@
   "latest_test_visibility": {
     "index": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
     "latest_host_integration": "R640 shared host integration;R641 actual full-model launch/residency/output and performance qualification completed",
-    "latest_GPU_operator": "R639:101117952 bit-exact elements and 96 retained timing samples",
+    "latest_GPU_operator": "R644 actual HC panel:121bit-exact full array pairs,560FP64,38graphs,96samples,three complete images,36hashes/replay/closure pass",
     "latest_original_model": "R641:full2K-256K ABBA/eight commands/review/replay0,147hashes/two scans;PP-0.012633%,privateOFF",
     "latest_accepted_normal_delivery": "R628:selected R627",
-    "pending": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
+    "pending": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
     "active_original_model": null,
-    "latest_preparation": "R643: actual raw packer and two shared-body private consumers compiled,50native functions byte/metadata exact,3CTests/3reader tests pass,complete qualifier images linked; no GPU execution"
+    "latest_preparation": "R643 private panel implementation;actual GPU follow-up R644 now completed"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -19082,7 +19080,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Prepare the fresh bounded HC-up F16 panel component scope from R643 frozen qualifier; execute full GPU arrays, FP64, changed-input graphs, loaded-image checks and balanced resident/preparation-plus-consumer timing before any model integration. No unchanged R641 retry; R627 remains selected and MTP paused.",
+  "next_CPU_action": "Implement shared C17 immutable HC-up panel mirror eligibility/lifetime/accounting and real model caller integration using R644 resident component gains. Build/bind bench and server,then matched original-model qualification including preparation/memory cost before normal admission. No new GPU window is admitted;R627selected,MTPpaused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -21575,6 +21573,185 @@
     "frozen_qualifier": {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r643-hc-up-panel-implementation/lie-hc-up-panel-qualify.frozen",
       "sha256": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e"
+    },
+    "actual_GPU_follow_up": "R644: complete GPU numerics/operator timing/replay/closure pass; no model/default admission"
+  },
+  "r644": {
+    "status": "GPU_COMPONENT_COMPLETE_REPLAYED_CLOSED_RESIDENT_GAINS_RETAINED",
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-plan.json",
+    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+    "GPU_started": true,
+    "source_commit": "24dd75b0b9c2b273f51a97dd8d6eb9a4613ef78e",
+    "normal_default_changed": false,
+    "model_inference": false,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-COMPONENT-R644.md",
+    "receipt": "docs/development/validation/qwen-hc-up-panel-component-r644-2026-10-31.json",
+    "receipt_sha256": "9b4eba24ee219b0967dada076212f7f703368695535c813a09baf49d1aa6e68a",
+    "released": true,
+    "release": {
+      "label": "lie-hc-up-panel-20261031-r644",
+      "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+      "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+      "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+      "released_at": "2026-10-31T04:40:38.660122+00:00",
+      "passed": true,
+      "artifact_hashes_verified": 36,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "actual_tests": {
+      "numerical_records": 35,
+      "full_array_pairs": 121,
+      "FP64_witnesses": 560,
+      "graphs": 38,
+      "all_samples": 96,
+      "artifact_hashes": 36,
+      "external_scans": 2,
+      "exact_CPU_replay": true
+    },
+    "performance": [
+      {
+        "consumer": "deferred",
+        "scope": "resident-consumer",
+        "native_ms": 0.9342729947916667,
+        "panel_ms": 0.8774731364583334,
+        "latency_change_percent": -6.079578308479217,
+        "AB_percent": -8.768730223985466,
+        "BA_percent": -3.3150978150794264,
+        "favorable_pairs": 6,
+        "measured_pairs": 6,
+        "both_orders_faster": true,
+        "decision": "retain_small_component_gain_for_model_qualification"
+      },
+      {
+        "consumer": "deferred",
+        "scope": "prepare-plus-consumer",
+        "native_ms": 0.9348121286458333,
+        "panel_ms": 0.9349325098958333,
+        "latency_change_percent": 0.012877587518511646,
+        "AB_percent": -2.713518565833528,
+        "BA_percent": 2.8185384021751636,
+        "favorable_pairs": 3,
+        "measured_pairs": 6,
+        "both_orders_faster": false,
+        "decision": "retain_all_samples_no_order_consistent_component_gain"
+      },
+      {
+        "consumer": "deferred+injection",
+        "scope": "resident-consumer",
+        "native_ms": 1.4161194963541666,
+        "panel_ms": 1.369435509375,
+        "latency_change_percent": -3.2966135343349023,
+        "AB_percent": -4.903816055084931,
+        "BA_percent": -1.6622127129769848,
+        "favorable_pairs": 6,
+        "measured_pairs": 6,
+        "both_orders_faster": true,
+        "decision": "retain_small_component_gain_for_model_qualification"
+      },
+      {
+        "consumer": "deferred+injection",
+        "scope": "prepare-plus-consumer",
+        "native_ms": 1.4159494838541666,
+        "panel_ms": 1.4153916041666668,
+        "latency_change_percent": -0.03939968860904308,
+        "AB_percent": -1.839360546728741,
+        "BA_percent": 1.7906890671627984,
+        "favorable_pairs": 3,
+        "measured_pairs": 6,
+        "both_orders_faster": false,
+        "decision": "retain_all_samples_no_order_consistent_component_gain"
+      },
+      {
+        "consumer": "Q8-norm-view",
+        "scope": "resident-consumer",
+        "native_ms": 0.9886428515625,
+        "panel_ms": 0.9060961703125,
+        "latency_change_percent": -8.349494574257943,
+        "AB_percent": -10.938856718378876,
+        "BA_percent": -5.678691669441305,
+        "favorable_pairs": 6,
+        "measured_pairs": 6,
+        "both_orders_faster": true,
+        "decision": "retain_small_component_gain_for_model_qualification"
+      },
+      {
+        "consumer": "Q8-norm-view",
+        "scope": "prepare-plus-consumer",
+        "native_ms": 0.9896217776041667,
+        "panel_ms": 0.966971715625,
+        "latency_change_percent": -2.288759452525546,
+        "AB_percent": -4.893116973819167,
+        "BA_percent": 0.3955519628286108,
+        "favorable_pairs": 3,
+        "measured_pairs": 6,
+        "both_orders_faster": false,
+        "decision": "retain_all_samples_no_order_consistent_component_gain"
+      }
+    ],
+    "model_caller_connected": false
+  },
+  "previous_latest_release_before_R644": {
+    "latest_release": {
+      "label": "lie-q2-attention-wave-model256k-20261031-r641",
+      "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+      "strong_sha256": "9817a79b51c79c77f1f414a9d2528d7babd670cdbaa601855538c5841fd22753",
+      "release_sha256": "1793d1aa5b9cd64bf8c771010e64eb2ff7bc9b3d914096c388f55fd5a18049b9",
+      "released_at": "2026-10-31T03:09:24.841291+00:00",
+      "workload_passed": true,
+      "actual_launch_exit": 0,
+      "independent_retirement_verified": true,
+      "external_passed": true,
+      "exact_CPU_replay_passed": true,
+      "status": "closed_released_and_CPU_replayed",
+      "future_grant": false,
+      "lease_policy": "owner-waived-five-fds",
+      "leases": [],
+      "ports": []
+    },
+    "latest_actual_release": {
+      "label": "lie-q2-attention-wave-model256k-20261031-r641",
+      "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+      "strong_sha256": "9817a79b51c79c77f1f414a9d2528d7babd670cdbaa601855538c5841fd22753",
+      "release_sha256": "1793d1aa5b9cd64bf8c771010e64eb2ff7bc9b3d914096c388f55fd5a18049b9",
+      "released_at": "2026-10-31T03:09:24.841291+00:00",
+      "workload_passed": true,
+      "actual_launch_exit": 0,
+      "independent_retirement_verified": true,
+      "external_passed": true,
+      "exact_CPU_replay_passed": true,
+      "status": "closed_released_and_CPU_replayed",
+      "future_grant": false,
+      "lease_policy": "owner-waived-five-fds",
+      "leases": [],
+      "ports": []
+    },
+    "latest_remote_window": {
+      "label": "lie-q2-attention-wave-staging-20261031-r639",
+      "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
+      "strong_sha256": "89cc7f0d5ff83ec814c52d278b4ccaedb9882cca1402e4f1bbda3356ca1501f7",
+      "release_sha256": "5d358030a34ff46fb02eecde2a22c6b043a139f95862c6ac146dfe996b582e62",
+      "released_at": "2026-10-31T00:40:40.438345+00:00",
+      "workload_passed": true,
+      "actual_launch_exit": 0,
+      "independent_retirement_verified": true,
+      "external_passed": true,
+      "status": "closed_released_and_CPU_replayed"
+    },
+    "latest_window": {
+      "label": "lie-q2-code-global32-model8k-20261030-r635",
+      "plan_sha256": "fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe",
+      "strong_sha256": "71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb",
+      "release_sha256": "e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a",
+      "workload_passed": true,
+      "actual_launch_exit": 0,
+      "independent_retirement_verified": true,
+      "external_passed": true,
+      "released_at": "2026-10-30T21:27:20.650569+00:00",
+      "status": "GPU_MODEL_QUALIFIED"
     }
   }
 }

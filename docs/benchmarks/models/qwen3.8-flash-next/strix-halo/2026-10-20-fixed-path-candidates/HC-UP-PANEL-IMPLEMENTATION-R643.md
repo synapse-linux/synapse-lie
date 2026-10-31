@@ -7,6 +7,11 @@ this block; numerical parity, operator timings and model integration remain
 open. Normal R627 stays selected, R641 remains the latest completed model
 comparison and MTP optimization stays paused.
 
+Follow-up: [R644 now completes the actual GPU fixture, operator timings,
+whole-image checks and exact CPU replay](HC-UP-PANEL-COMPONENT-R644.md).
+The statements here retain R643's earlier CPU/static scope. Model integration
+and normal admission remain open.
+
 ## One delivery change over the actual native kernels
 
 The R642 intake prices the reached `HcMixDeferredNormKernel` and
@@ -81,9 +86,9 @@ must pass before evaluating performance or preparing a model caller.
 - [x] Pass actual CPU/sanitizer, composition and reader tests.
 - [x] Compile and audit full native preservation and private resources.
 - [x] Link and bind the complete qualifier images; masked preflight passes.
-- [ ] Freeze and admit a bounded actual GPU fixture with fresh live checks.
-- [ ] Execute and independently review complete numerics, graphs and images.
-- [ ] Measure preparation and complete consumers, retain all orders/samples.
+- [x] R644 freezes and admits the bounded fixture with fresh live checks.
+- [x] R644 executes/reviews full numerics, graphs, images and exact CPU replay.
+- [x] R644 measures preparation and complete consumers, retaining all orders.
 - [ ] If supported by the result, integrate the shared C17 model mirror owner
   and perform matched model qualification. No default is selected yet.
 

@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "admission": false,
+  "refusal_count": 17,
+  "refusals": [
+    "boot_id",
+    "kfd",
+    "strong_sha256",
+    "release_sha256",
+    "model_stat",
+    "memory_available_kib",
+    "disk_free_bytes",
+    "CPU_mC",
+    "CPU_mC",
+    "CPU_mC",
+    "tail-boot_id",
+    "tail-event",
+    "tail-label",
+    "tail-strong_closure_sha256",
+    "tail-receipt_sha256",
+    "tail-receipt",
+    "tail-future_grant"
+  ],
+  "actual_local_readiness_checked": true,
+  "actual_R641_147_artifacts_and_exact_replay_reverified": true,
+  "external_checker_scope_exact": true,
+  "plan_sha256": "bb12b3f73fa69828ebe83ee942cf779633556cc29cde76e230184e43bf322958",
+  "source_sha256": {
+    "freeze-plan.py": "4b2d4a81f73407ceddd1fa0ebc30a15751b8684f352701945eeb2d289ca617ea",
+    "test-freeze.py": "7f253b9097e99a42b29ea2e900ae9253de7911a0e817fd322199061b069c03ca"
+  }
+}

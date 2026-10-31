@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "all125retained_text_records_exact": true,
+  "frozen_source_bytes_unchanged": true,
+  "all96samples_and6published_cells_verified": true,
+  "exact_CPU_replay_and36hashes_verified": true,
+  "raw_binary_archives_not_staged": true,
+  "initial_CPU_mock_failure_retained": true,
+  "normal_R627_unchanged": true,
+  "no_active_GPU_window": true,
+  "goal_complete": false,
+  "normal_product_sha256": {
+    "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench": "e68b3796afc2511be5ccd9a5c532fc96184e1b46a16d0643c66f9f54ef10bf30",
+    "build/q2-ssm-lds-layout-normal-r627/synapse-lie-server": "1b94ad6f855174ae385795de1134d58fff2614bfac21f3f7577f2298454f70af",
+    "build/attention-wave-model-r640/synapse-lie-bench-captured": "d109a8b8bd5fb0337a6f8c23e4e8a2307ab829e1aac041f5b92be86dae9f0c76"
+  }
+}

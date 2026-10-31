@@ -1,3 +1,31 @@
+## 2026-10-31 — R644 HC-up panel component FINE
+
+Run`lie-hc-up-panel-20261031-r644`,planSHA256
+`cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc`.
+Fixture/review/driver0;35records/121array pairs/560FP64/38graphs/96timing
+samples,36hashes,two external scans and exact saved CPUreplay pass. Strong
+`a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9`;
+release`0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19`.
+Owned PID/start/groups absent,KFDempty,boot/model metadata and registry exact.
+Scans precede CPUreplay;no later scan claimed. Waived leases=[]/ports=[];
+no waived operation,port availability check,future grant or own GPUjob remains.
+Resident gains retained for model integration;normalR627andMTPpause unchanged.
+No model inference,payload hash,remote build/install/tuning or foreign cleanup.
+[Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-COMPONENT-R644.md).
+
+## 2026-10-31 — R644 frozen HC-up panel component scope
+
+Run`lie-hc-up-panel-20261031-r644`,planSHA256`cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc`.
+One saved synthetic fixture after masked preflight;35records/121array pairs,
+560FP64witnesses,three complete images and six timing cells. Original-F16
+raw pack only, no precision change/model inference. Fixture890s/case930s,
+review600s/whole2400s/CPU100C. R641strong/release/147hashes/replay and fresh
+read-only boot/registry/KFD/modelstat/resource checks pass. Runtime repeats
+live gates before stage. Scope frozen,not admitted. Owner-waived leases=[]/
+ports=[];no waived action or future grant. Stop first failure;owned strong
+closure/release/two external scans and exact CPUreview required. NormalR627,
+MTPpaused. [Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-COMPONENT-R644-PLAN.md).
+
 ## 2026-10-31 — R641 original-model comparison FINE
 
 Run`lie-q2-attention-wave-model256k-20261031-r641`,planSHA256

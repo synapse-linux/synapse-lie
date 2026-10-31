@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_run_completed": true,
+  "model_performance_assessed": false,
+  "six_cells_published": true,
+  "all96samples_retained": true,
+  "model_default_unchanged": true,
+  "receipt_sha256": "9b4eba24ee219b0967dada076212f7f703368695535c813a09baf49d1aa6e68a",
+  "report_sha256": "77e9f1c6076b69008758f61303e0ee2ea2a4e5eb734bfd0608dcb146e0ed0345",
+  "samples_sha256": "da2e4fc6067f77add8125401b1cc4abd90e398fc1a4fa4fd7f0b4e28a312a9d8",
+  "goal_complete": false
+}

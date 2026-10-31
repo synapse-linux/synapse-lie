@@ -35,7 +35,7 @@ paused. No new GPU window, default change or whole-phase closure follows here.
 [Latest actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 [Complete R641 result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md).
 
-### P05 next delivery axis — R642/R643 implementation, GPU gates open
+### P05 next delivery axis — R642/R643/R644 component qualified, model gates open
 
 - [x] Price the actual two-kernel HC-up/mix scope from the closed R641 trace.
 - [x] Test compiler legality; exclude direct-to-LDS on gfx1151 with a valid
@@ -47,13 +47,20 @@ paused. No new GPU window, default change or whole-phase closure follows here.
   bodies; C17/sanitizer, composition and reader tests pass. Actual HIP objects,
   all50native function bytes/metadata, complete image links and masked
   preflight pass. Optional injection stays in the deferred consumer.
-- [ ] Qualify full native preservation, arrays, FP64, graphs, loaded images and
-  preparation-plus-consumer timing before a shared C17 model-owner integration.
+- [x] R644 actual fixture/review/driver and exact CPU replay pass:121full array
+  pairs,560FP64witnesses,38graphs,three complete images,36hashes/two scans.
+  All96timing samples retained. Resident consumers improve6.080/3.297/8.349%
+  in both orders/all6pairs;preparation-per-consumer order signs oppose.
+- [ ] Implement shared C17 immutable-mirror eligibility,ownership,lifetime and
+  resource accounting,then connect the actual model callers in bench/server.
+- [ ] Qualify actual model outputs,preparation/memory fit and matched C1
+  PP2048/TG128 walks before normal admission. Broader P05/targets remain open.
 
 This adds no phase or default. It is a preparation block within existing P05,
 with no GPU/model performance result or new precision conversion.
 [Source, actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DELIVERY-PANEL-INTAKE-R642.md).
 [R643 implementation and actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-IMPLEMENTATION-R643.md).
+[R644 actual GPU results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-COMPONENT-R644.md).
 
 ## October20 — source consolidation status
 

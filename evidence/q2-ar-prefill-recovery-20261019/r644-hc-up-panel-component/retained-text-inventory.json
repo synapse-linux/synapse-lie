@@ -1,0 +1,984 @@
+{
+  "passed": true,
+  "actual_GPU_fixture_completed": true,
+  "model_inference": false,
+  "text_files": [
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/actual-window-driver-result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/actual-window-driver-result.json",
+      "bytes": 218,
+      "source_sha256": "4f0259354b934003a37e20dd160abe922e4ed85f7a51a1d2af07112041647f2b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/actual-window-stderr.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/actual-window-stderr.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/actual-window-stdout.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/actual-window-stdout.log",
+      "bytes": 536,
+      "source_sha256": "a65f40c2c9cde894574e5680cb485efe0acf426e2e712b792d2849785d00aaa0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/all-samples.csv",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/all-samples.csv",
+      "bytes": 7721,
+      "source_sha256": "da2e4fc6067f77add8125401b1cc4abd90e398fc1a4fa4fd7f0b4e28a312a9d8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analysis-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analysis-thermal/command.log",
+      "bytes": 2454,
+      "source_sha256": "1bee65af5772526cfd7a13ce2f981610ec90bf0b07078af004793798e1bec99b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analysis-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analysis-thermal/plan.json",
+      "bytes": 974,
+      "source_sha256": "7e5a1cc259b663532219dcfd65770cb205c93bb7f723776447c5ea7b44803c8a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analysis-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analysis-thermal/result.json",
+      "bytes": 467,
+      "source_sha256": "76d1982f93442b6fc1a0e1f659cd6b91a3e0d0cb5dfcc1d253f93033ec318377",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analysis-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analysis-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "source_sha256": "a2fb6ccadee58a650934e3f9d7a82f8a535ebd8916c91aaabc5ccffc9938dec0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analyze-result.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/analyze-result.py",
+      "bytes": 4027,
+      "source_sha256": "3774f052d3180b4626300eaffec8f9d2eded234ac85f998c0370adae4eea4e78",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/failure.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/failure.json",
+      "bytes": 218,
+      "source_sha256": "7485edfcf5cd6602c589ec9003386101e233ef7591dfb512a651ed57630bb68e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/freeze-checks.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/freeze-checks.json",
+      "bytes": 906,
+      "source_sha256": "4bac6692b1aaf852655aac8ae1fd569f1947963eaf1bb15f9265afa12027ec11",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/freeze-plan.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/freeze-plan.py",
+      "bytes": 8448,
+      "source_sha256": "4b2d4a81f73407ceddd1fa0ebc30a15751b8684f352701945eeb2d289ca617ea",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/method-checks.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/method-checks.json",
+      "bytes": 2754,
+      "source_sha256": "eeac60f055b8b55ef090f98b0ab93f6bd533fc69512a1120c4be47ae374a7fa8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/test-window-review.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/before-final-CPU-gates/test-window-review.py",
+      "bytes": 4446,
+      "source_sha256": "0c4fa635fe89c1d6ab3db154307a813455e4b48196127f78dc18d704a71a4796",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collect.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collect.py",
+      "bytes": 5579,
+      "source_sha256": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-thermal/command.log",
+      "bytes": 730,
+      "source_sha256": "c8cc83bd8fd1107a7397c2c4860982b33961d4bf06cacee81401a25c1b3217cb",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-thermal/plan.json",
+      "bytes": 974,
+      "source_sha256": "47eeec2247d061772b2ebb0c9b4416d359f372a1796a392d813e47b20252f64c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-thermal/result.json",
+      "bytes": 461,
+      "source_sha256": "e3696c4529fd4d56eee9a9776b6276021480b99d7b7343bc869075c671cd423f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-thermal/temperatures.jsonl",
+      "bytes": 171364,
+      "source_sha256": "e837d18709a86a216c27ee703ef0f7b4c687ec1fa8b4366f6a18e8e098789966",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-transport.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collection-transport.stderr",
+      "bytes": 441,
+      "source_sha256": "a66bbf5cf02bf4c7b7bf346f69b215c326b87495d26d1d1a9158fa516c73ed81",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/component.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/component.json",
+      "bytes": 3532,
+      "source_sha256": "aeadbc220f0b975f4e8d84706dc7d685184aca37b7b2b5f41be07b3b6057f18c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/core-case.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/core-case.py",
+      "bytes": 1790,
+      "source_sha256": "46fc18910ccabce1f9eda32bc55db28302f6063e51f091d9af4fe6a09f96397a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/drive-window.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/drive-window.py",
+      "bytes": 2771,
+      "source_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/external-check.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/external-check.json",
+      "bytes": 887,
+      "source_sha256": "cb6dfd058b51503e2dd4197444d1d837b73eef422a3e1e74009f63f5986df28c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/external-check.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/external-check.py",
+      "bytes": 3381,
+      "source_sha256": "3d82246ca84bf19b92c97c0c166a129d3c9f2a42c92159f58b78ea5247781c1d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/external-check.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/external-check.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-checks.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-checks.json",
+      "bytes": 906,
+      "source_sha256": "df0cdd6cf8807dd7ba2da91b6982b5fbee8c13de1c35c6f3197488e27f0b4f3b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-final-tests-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-final-tests-thermal/command.log",
+      "bytes": 798,
+      "source_sha256": "7bedfb9d63f9150decf0127e0e6607571d47890c349830c314b06d078555f643",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-final-tests-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-final-tests-thermal/plan.json",
+      "bytes": 961,
+      "source_sha256": "801514ea768006557bff187ede2ac21bc176c0403e1049da8d06e091e51271a8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-final-tests-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-final-tests-thermal/result.json",
+      "bytes": 455,
+      "source_sha256": "9e87714180f1976fcdd2df8c6095c4b00d40ca79ae1eee842655b4942c25a148",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-final-tests-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-final-tests-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "source_sha256": "94205ca845e2a552052e24e2064201f464bdf7283b836e29c73237588628a438",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-live.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-live.json",
+      "bytes": 1195,
+      "source_sha256": "cb14063aa2171617b0a47160dfdedce6c5f368b37d4feb2b18764e34e1253c2e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-lookup.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-lookup.json",
+      "bytes": 1233,
+      "source_sha256": "9f8b55480f10b028bc3202fff2243e9436b3c50afa94ebaa76c0a491843c12fb",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-plan.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-plan.py",
+      "bytes": 9191,
+      "source_sha256": "c50b656b8f3bc17276e99897f1c29a7b3ad8635662f2be9d3337bb5edc9eec92",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-tests-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-tests-thermal/command.log",
+      "bytes": 798,
+      "source_sha256": "ce9d3bab37373ccfe0315f9c7158d51ec46e0dba67265f94318948a022742548",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-tests-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-tests-thermal/plan.json",
+      "bytes": 961,
+      "source_sha256": "801514ea768006557bff187ede2ac21bc176c0403e1049da8d06e091e51271a8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-tests-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-tests-thermal/result.json",
+      "bytes": 456,
+      "source_sha256": "84e287a575409f37cb57a4c8f676619f37730a259ce7c39d3e9c25627505105d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-tests-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-tests-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "source_sha256": "9d88430bd3b07a5e418f66509fbcd0fdbcf98493c792ee7599fc91ceb92f44e7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-thermal/command.log",
+      "bytes": 209,
+      "source_sha256": "e67f566387f599cf6e17862926ddffc09b6774897b85a1c437f1dfe86a715161",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-thermal/plan.json",
+      "bytes": 967,
+      "source_sha256": "df8967c14cae8abe20e09ef69286ed60e98bb18f06f0b1cc6b1f70485b1d75b0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-thermal/result.json",
+      "bytes": 455,
+      "source_sha256": "f7472f613f47ffa0b39811b8be5e030f6be8f2a14eca8ecade1b269c5760c51f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/freeze-thermal/temperatures.jsonl",
+      "bytes": 3047,
+      "source_sha256": "ac722b406431c886435472bcbe5119de4222b86d6fec3f1497d24491f676f2df",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/independent-exact-CPU-replay.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/independent-exact-CPU-replay.json",
+      "bytes": 942,
+      "source_sha256": "b6afeb316bfbc481b0a645a5bc97965c36548a0acdba068421a674909c3ab97b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/initial-readonly-lookup.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/initial-readonly-lookup.json",
+      "bytes": 1280,
+      "source_sha256": "c3643e435eb7690d2b76405d48965ba48d25e2319b46388d4a1d68ad4b3e5a04",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/launch-window.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/launch-window.py",
+      "bytes": 3524,
+      "source_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/admission.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/admission.json",
+      "bytes": 286,
+      "source_sha256": "8efbca0a9aed0abb1d694dac3be971d2f8483d6698aecc9974862946ac78fc10",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/case-0-panel-up.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/case-0-panel-up.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/case-0-panel-up.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/case-0-panel-up.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/case-0-panel-up.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/case-0-panel-up.observations.json",
+      "bytes": 24657,
+      "source_sha256": "fcb19bff4f910db41eac225cf085ca2aac92468292658df7899e200bf7b65776",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/case-0-panel-up.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/case-0-panel-up.usage.json",
+      "bytes": 235,
+      "source_sha256": "7f58db4d8724ce24360def50f8fd48180b7edb88efad5b3a0164400f2d7acfd2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/component.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/component.json",
+      "bytes": 3532,
+      "source_sha256": "aeadbc220f0b975f4e8d84706dc7d685184aca37b7b2b5f41be07b3b6057f18c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/core-case.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/core-case.py",
+      "bytes": 1790,
+      "source_sha256": "46fc18910ccabce1f9eda32bc55db28302f6063e51f091d9af4fe6a09f96397a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/fixture-preflight.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/fixture-preflight.log",
+      "bytes": 256,
+      "source_sha256": "fe973b1733509ad81d88623cdf0c81f091967390506b3f8412df58109ed892f3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.json",
+      "bytes": 21422,
+      "source_sha256": "593e9cabdfdb5c6e8c73bc699430e235323b7544ef4f7b9671ab451db5d7ea1e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.log",
+      "bytes": 32,
+      "source_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.observations.json",
+      "bytes": 9575,
+      "source_sha256": "5e5290167b432ff44de02b8b091d3e7f55760ca950a5337ee5b1bedf60017c55",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/independent-review.usage.json",
+      "bytes": 233,
+      "source_sha256": "ae094fa6b76a2a1a3ef624385d2705c4cf53f9eb9aae376abfd30a4a328416e8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/fixture-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/fixture-exit.json",
+      "bytes": 97,
+      "source_sha256": "73fb37d2dd8d808979d24a0d9533188ecb5d24678d79e4d398a3bdd569f8fc4b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/fixture.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/fixture.jsonl",
+      "bytes": 15724,
+      "source_sha256": "b16057643ce6d1084bb06cd40234e366aa6ec4104f54afb392f7a7d96e6f14f0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/fixture.stderr.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/fixture.stderr.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/loaded-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/loaded-images/loaded-codeobjects.json",
+      "bytes": 297,
+      "source_sha256": "9c6e36c96c401aa60ef63382c7c5bcf295ea52c8f2f26da363e69c4f7628350c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/plan.json",
+      "bytes": 3532,
+      "source_sha256": "aeadbc220f0b975f4e8d84706dc7d685184aca37b7b2b5f41be07b3b6057f18c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/review-hc-mix-parallel.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/review-hc-mix-parallel.py",
+      "bytes": 7121,
+      "source_sha256": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/review-hc-up-panel.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/review-hc-up-panel.py",
+      "bytes": 8417,
+      "source_sha256": "ec55fcf3082efccb8d25959b63de78be78cb8096c63837f9e16f19a3a1d1dc13",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/plan.json",
+      "bytes": 14825,
+      "source_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/release.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/release.json",
+      "bytes": 322,
+      "source_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/review-hc-mix-parallel.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/review-hc-mix-parallel.py",
+      "bytes": 7121,
+      "source_sha256": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/review-hc-up-panel-window.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/review-hc-up-panel-window.py",
+      "bytes": 3751,
+      "source_sha256": "147a11330be452ba0a0e509b8271170495ddae8e20bd4922e86f74f49c6f47e3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/review-hc-up-panel.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/review-hc-up-panel.py",
+      "bytes": 8417,
+      "source_sha256": "ec55fcf3082efccb8d25959b63de78be78cb8096c63837f9e16f19a3a1d1dc13",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/strong-closure.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/strong-closure.json",
+      "bytes": 4649,
+      "source_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644-launch.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644-launch.json",
+      "bytes": 554,
+      "source_sha256": "f8eb33b6e1b7aa3908fe4c3f895a0be5dba05d51ba3605288b275171faf7bf4d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644-stderr.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644-stderr.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644-stdout.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644-stdout.jsonl",
+      "bytes": 354,
+      "source_sha256": "103e92098f3e5db9092e01353af762265bd11fcbd06f60932932b72276588c6f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/live-observations.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/live-observations.jsonl",
+      "bytes": 1695,
+      "source_sha256": "1302070d31e0b6dcc5ce612913acd1001752401a577ca2808e084aaea1e840d2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-checks.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-checks.json",
+      "bytes": 2754,
+      "source_sha256": "6e6260612e4a8adaa6b4b89aaac9fb4dff765c9d62612ceb058e658c94f5b21f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-draft.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-draft.json",
+      "bytes": 12112,
+      "source_sha256": "bb12b3f73fa69828ebe83ee942cf779633556cc29cde76e230184e43bf322958",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-final-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-final-thermal/command.log",
+      "bytes": 80,
+      "source_sha256": "98ccb92ca153fbebad2632b2b475188d8e39b0f8e1642574a3c3f7e7f490cc43",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-final-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-final-thermal/plan.json",
+      "bytes": 961,
+      "source_sha256": "c23792ef2b2425cd14e50451f9f737281a99c7fb8bd8853e5d641ea80813b5ac",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-final-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-final-thermal/result.json",
+      "bytes": 454,
+      "source_sha256": "96a0a4aa77311a3f4d648c011b1f58631b979e0a2f5043d0bd89284c5291389d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-final-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-final-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "source_sha256": "6910b9e30b7c9c57b0793fe127f61b5b6edbaecc39123dddd3a4ad28cb57f30d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-thermal/command.log",
+      "bytes": 80,
+      "source_sha256": "98ccb92ca153fbebad2632b2b475188d8e39b0f8e1642574a3c3f7e7f490cc43",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-thermal/plan.json",
+      "bytes": 961,
+      "source_sha256": "c23792ef2b2425cd14e50451f9f737281a99c7fb8bd8853e5d641ea80813b5ac",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-thermal/result.json",
+      "bytes": 455,
+      "source_sha256": "e64be93c3feac0c223e1accd26ec1b07de4bbbf999fdca1d79c147b6bb3948bb",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/method-thermal/temperatures.jsonl",
+      "bytes": 1828,
+      "source_sha256": "90dc4e2ced61474c0d11826d3b33682f9a28ec1d04a2bf5ff627c0f93f451690",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-method.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-method.py",
+      "bytes": 9414,
+      "source_sha256": "73caed7c058dd1cd8cf2c8cb98e8287eb6e28813dabad9cf21f553cede50c090",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-thermal/command.log",
+      "bytes": 185,
+      "source_sha256": "4c7a040a134a0ad68f22ee1bf3419c6ac236d9502e7a95b54c367268c061b993",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-thermal/plan.json",
+      "bytes": 964,
+      "source_sha256": "0a3605efd03e64cf51b0fdc6967f347f437ac1efc50cc8127e682fca9efe1450",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-thermal/result.json",
+      "bytes": 459,
+      "source_sha256": "48e453f68b10b6abb761be4efcaa402abf0b3c222e5c8900b6f877bbe1ea7972",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/prepare-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "source_sha256": "1b946a29ab22f6c9dfc9224a7fd7508196e93a2f3685a422d1bc9119ae508ce5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-thermal/command.log",
+      "bytes": 455,
+      "source_sha256": "f2a31543b545b97e99c0e008d67bd1448d2f596584fa3a6646359ef2ddb46996",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-thermal/plan.json",
+      "bytes": 974,
+      "source_sha256": "fb40d69f907b934db17ba366937a62002725c78a7835f6f6069c739d8f1ecc15",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-thermal/result.json",
+      "bytes": 468,
+      "source_sha256": "182ce369af9aa06ea57844b287bd7c7759b974ecf44f41c71bb37cc1e8a643c3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-thermal/temperatures.jsonl",
+      "bytes": 1828,
+      "source_sha256": "55f3ac400965e136ee9d423cce0800c9d82a537d5f05bfa01a540a8c20bfd968",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification-thermal/command.log",
+      "bytes": 416,
+      "source_sha256": "94382826231c8c579df2bee9ec3554d29b22992ac35f3ce3e1ac7b97916a118e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification-thermal/plan.json",
+      "bytes": 978,
+      "source_sha256": "56234f4e41446314145e92f62147388ca5a355605c6ccee3623084c8814fa0f1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification-thermal/result.json",
+      "bytes": 469,
+      "source_sha256": "6651a16e89d4dec0afac192d651e9a1198448be0c273d1d1c8d8234d67ce507f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification-thermal/temperatures.jsonl",
+      "bytes": 1826,
+      "source_sha256": "7a91335e6a96d6f9b04d6a5a7f0617ae0c3bad31fbdd8061a08bb7e40ae3e8d6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication-verification.json",
+      "bytes": 442,
+      "source_sha256": "74a7bc68af58bd725fbfa64dbc943e67f55a1c9dab8c7b0ae41284b189744ad3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publication.json",
+      "bytes": 477,
+      "source_sha256": "e5e8316ff2ee68a9f350aa37fcd435293a27a052f1703cabc5a719c184bea27c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publish-result.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/publish-result.py",
+      "bytes": 13963,
+      "source_sha256": "d3389f8b6d2e91adaec467d2a651fe5c360492abed09349bce58f3f163eb93a5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay-thermal/command.log",
+      "bytes": 902,
+      "source_sha256": "24baa42b8c3f8eb1d9b566086c8b85e9ae047fdd38687477533aaae74c248462",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay-thermal/plan.json",
+      "bytes": 966,
+      "source_sha256": "afc281a6a7a93ac5baffcbad7d0115c4aae5a42dc54ad6119ee31f35054aff85",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay-thermal/result.json",
+      "bytes": 461,
+      "source_sha256": "15f930c492741505a282079ab83f76ddd1aaad43d5d820101cd2f55d8308ae4d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay-thermal/temperatures.jsonl",
+      "bytes": 7301,
+      "source_sha256": "6b4979bc832f0da7512b47aee9bb46cdb9713d8217102ec213fd51a082dab698",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/replay.py",
+      "bytes": 4630,
+      "source_sha256": "0488100e65e86e56180012ea6251045515ed598407fcfd1416597b704a0ca163",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/result.json",
+      "bytes": 4420,
+      "source_sha256": "d719e82384e3e7b529e7c4b6c9dadfd67cf956350f8ef7b0b34929af77e99f5b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/retain-text.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/retain-text.py",
+      "bytes": 3331,
+      "source_sha256": "01cb2dddc5f5f9647afbb0492f4db9f97e67cc22119767678c4d1d633330c2b3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/test-freeze.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/test-freeze.py",
+      "bytes": 2506,
+      "source_sha256": "7f253b9097e99a42b29ea2e900ae9253de7911a0e817fd322199061b069c03ca",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/test-method.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/test-method.py",
+      "bytes": 6982,
+      "source_sha256": "28f1a42a71f28a6705bc8f9100c0413e1f3200d3f1c4b4ed6ca95f15bb269ee1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/test-window-review.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/test-window-review.py",
+      "bytes": 4483,
+      "source_sha256": "51863b865f1c2d62ef0dfaed1b9694cee4bc8b566267cdbc3109ff6151dd415d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/verification.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/verification.json",
+      "bytes": 782,
+      "source_sha256": "94d6021300052cc0a7f1ffcb5692b4d49e7ccfff9c3aeb01cbdefc677d400f98",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/verify-publication.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/verify-publication.py",
+      "bytes": 4403,
+      "source_sha256": "a36d66a5e8e1ed9a54c02649b5ff5d38118466053f4796eeafcb7657d54206e7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-plan.json",
+      "bytes": 14825,
+      "source_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-plan.sha256",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-plan.sha256",
+      "bytes": 65,
+      "source_sha256": "de03ba82943d33279bb0ab9aca2ff693146f216fa6cee679d3530276d2bd919f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-checks.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-checks.json",
+      "bytes": 1636,
+      "source_sha256": "1028bc41e4eabdf52d207441bf17908363e7b8f4e858e7a950e5c3b0a0c76fa6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-corrected-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-corrected-thermal/command.log",
+      "bytes": 1464,
+      "source_sha256": "1fbebe96cbc434a9e210b8dd8c3b05d7d0dc6a58ecb4fb4bf9947ead23f0c397",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-corrected-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-corrected-thermal/plan.json",
+      "bytes": 968,
+      "source_sha256": "b4584a9a9c8f43ed7d7a63a6a26633e7393b4b1c8c0cb0053a442c8d65ea49a2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-corrected-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-corrected-thermal/result.json",
+      "bytes": 461,
+      "source_sha256": "50b08b60cde824e1822b4dbc61c1a1a27a2b639d4bd81fce073ba1f35842d298",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-corrected-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-corrected-thermal/temperatures.jsonl",
+      "bytes": 1827,
+      "source_sha256": "e922ce3d02211009875b8db45f8ab4f035f5d69a65ecdb6d60f0549ee1fff3a3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-thermal/command.log",
+      "bytes": 773,
+      "source_sha256": "5cc198158782a15408c8e52037c590fcfb6b9eb98d573fe5508ac7b7a15a5345",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-thermal/plan.json",
+      "bytes": 968,
+      "source_sha256": "b4584a9a9c8f43ed7d7a63a6a26633e7393b4b1c8c0cb0053a442c8d65ea49a2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-thermal/result.json",
+      "bytes": 463,
+      "source_sha256": "1a838d9418df15aafd1bdcc5d29cbbfb52351b0b17eb64223759b4ce38664e31",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-review-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "source_sha256": "f97533d8652752f4aa30f727082355203dc26ffb9c7cf0061b5cffc631ca95f0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-runner.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/window-runner.py",
+      "bytes": 25923,
+      "source_sha256": "c3aa25f6b332a395e107b6b445bac43f5720309ad34e350a57f58b4a209710db",
+      "wrapped": false
+    }
+  ],
+  "local_numerical_artifacts": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/collected.tar.zst",
+      "sha256": "a754e92f9f5c3db3c902e60b7a3c87e2033fb5ad602998fbc9b5af49797a1dae",
+      "bytes": 1601929713,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/fixture",
+      "sha256": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e",
+      "bytes": 4510504,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/arrays.bin.gz",
+      "sha256": "ce05043c91ace33b1da562685933b8c25da613e1d7247a06dc2e21846b546036",
+      "bytes": 1704108789,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/fixture",
+      "sha256": "0a38b5cae12b851fdd809c5e63f76bbf6b61ace3819912eea7e5bd8369fd941e",
+      "bytes": 4510504,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/loaded-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/loaded-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/loaded-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/loaded-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/loaded-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r644-hc-up-panel-component/lie-hc-up-panel-20261031-r644/panel-up/loaded-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    }
+  ],
+  "full_raw_array_archive_retained": true,
+  "initial_CPU_mock_failure_preserved": true,
+  "all96samples_and_opposing_order_signs_retained": true,
+  "source_or_measured_data_trimmed": false
+}

@@ -1,0 +1,6 @@
+{
+  "GPU_used": false,
+  "actual_window_reader_test_exit_code": 1,
+  "reason": "CPU mock emitted loaded-image roles in sorted JSON order; runtime capture uses parent,candidate,carry",
+  "no_GPU_scope_admitted": true
+}

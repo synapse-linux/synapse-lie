@@ -24,6 +24,14 @@ operator, model owner and performance remain pending.
 
 ## Evidence boundaries
 
+R644 closes the actual P05 HC-up panel component gate:121full array pairs,
+560FP64,38graphs,three complete loaded images,36hashes/two scans and exact
+CPUreplay pass. All three resident consumers improve in both orders;keep
+their6.080/3.297/8.349%latency gains for shared C17 model integration.
+Preparation-plus-consumer order signs oppose;no repeated-preparation speedup,
+model PP/TG or new normal/default is established. R627/MTPpause unchanged.
+[Complete GPU result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-COMPONENT-R644.md).
+
 R643 now implements and compiles the P05 private original-F16 HC-up panel
 packer and both shared-body consumers. Three CTests,three reader unit tests,
 all50native full-function/metadata preservation checks and exact embedded
