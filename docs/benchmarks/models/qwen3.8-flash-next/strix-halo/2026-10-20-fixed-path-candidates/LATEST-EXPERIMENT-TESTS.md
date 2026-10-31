@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+[R641 original-model follow-up](ATTENTION-WAVE-MODEL256K-R641-PLAN.md) is
+**admitted and running** on .157: two diagnostic profiles, two warmups and four
+full 2K–256K C1 AR PP2048/TG128 ABBA walks, same frozen R640 binary OFF/ON.
+Both masked preflights and both 256K profiles/case reviews passed. Actual ON
+private launches=1,152, OFF=0; earlier and unrelated geometry/AR counts agree,
+both complete images are resident in both arms. First full warmup is running.
+Profiled late-attention sums21.286to22.212s are adverse diagnostic evidence,
+retained separately from the pending unprofiled throughput comparison.
+No complete model throughput result, normal admission or release is claimed.
+
 [R640 shared model integration](ATTENTION-WAVE-MODEL-PREPARATION-R640.md) now
 passes five host contracts, including ASan/UBSan/LSan, the original
 76,680,365-check compatibility test in both modes, and eight invalid provider

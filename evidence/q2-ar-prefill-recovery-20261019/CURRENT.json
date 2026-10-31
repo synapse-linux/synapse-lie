@@ -19,8 +19,8 @@
     "external_passed": true,
     "status": "closed_released_and_CPU_replayed"
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused.",
+  "owned_gpu_work_remaining": true,
+  "next": "Continue polling the SAME active R641 driver session37074 and owned .157 scope; do not restart on observation timeout. Complete two diagnostic profiles,two warmups,four full256KABBA walks,collection/hash/review/strong closure/release/two external scans and exact CPU replay before evaluating the candidate. No second GPU window. NormalR627selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused.",
+  "next_action": "Continue polling the SAME active R641 driver session37074 and owned .157 scope; do not restart on observation timeout. Complete two diagnostic profiles,two warmups,four full256KABBA walks,collection/hash/review/strong closure/release/two external scans and exact CPU replay before evaluating the candidate. No second GPU window. NormalR627selected,MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused.",
+  "current_work": "Continue polling the SAME active R641 driver session37074 and owned .157 scope; do not restart on observation timeout. Complete two diagnostic profiles,two warmups,four full256KABBA walks,collection/hash/review/strong closure/release/two external scans and exact CPU replay before evaluating the candidate. No second GPU window. NormalR627selected,MTPpaused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: R637 CPU proof/source and actual-test visibility published in commit1b80c609e",
+  "previous_goal_turn_classification": "progress: R640 shared C17 implementation, five actual host contracts, three links, exact GPU-image preservation and commit39614d78d",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6360,7 +6360,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R638 HIP implementation/CPU/static gates,then R639 actual full GPU numerical/graph/module/timing qualification,exact CPU replay and retirement;retained small positives and opposing cells",
+  "current_goal_turn_classification": "progress: R641 scope/readers verified, fresh gates passed and actual original-model GPU window admitted",
   "last_completed_block": "R639 complete GPU attention qualification with mixed operator timing;all raw data/closure verified",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11711,7 +11711,23 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": null,
+  "active_runtime": {
+    "label": "lie-q2-attention-wave-model256k-20261031-r641",
+    "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+    "admitted_at": "2026-10-31T01:35:18.433538+00:00",
+    "supervisor_pid": 181426,
+    "supervisor_start_ticks": 81164564,
+    "local_driver_session": 37074,
+    "local_launcher_pid": 348462,
+    "local_launcher_start_ticks": 43195301,
+    "status": "BOTH_256K_PROFILES_AND_CASE_REVIEWS_EXIT0_FIRST_FULL_WARMUP_RUNNING",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "new_model_requests": 8,
+    "future_grant": false
+  },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14159,7 +14175,23 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-q2-attention-wave-model256k-20261031-r641",
+    "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+    "admitted_at": "2026-10-31T01:35:18.433538+00:00",
+    "supervisor_pid": 181426,
+    "supervisor_start_ticks": 81164564,
+    "local_driver_session": 37074,
+    "local_launcher_pid": 348462,
+    "local_launcher_start_ticks": 43195301,
+    "status": "BOTH_256K_PROFILES_AND_CASE_REVIEWS_EXIT0_FIRST_FULL_WARMUP_RUNNING",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "new_model_requests": 8,
+    "future_grant": false
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -18813,7 +18845,8 @@
     "latest_GPU_operator": "R639:101117952 bit-exact elements and 96 retained timing samples",
     "latest_original_model": "R636:PP2048/TG128 C1 AR through256K; global32 remains OFF",
     "latest_accepted_normal_delivery": "R628:selected R627",
-    "pending": "R640 original-model launch/residency/PP/TG qualification"
+    "pending": "R640 original-model launch/residency/PP/TG qualification",
+    "active_original_model": "R641 admitted:both256Kprofiles/case reviews0,actual1152private launches;firstfullwarmup running,PP/TG pending"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -19694,5 +19727,34 @@
     "qualified_R639_GPU_object_recompiled": false,
     "normal_default_changed": false,
     "next": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused."
+  },
+  "r641": {
+    "status": "BOTH_PROFILES_VERIFIED_FULL_WARMUP_AND_ABBA_PENDING",
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-plan.json",
+    "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+    "method_controls": 51,
+    "stage_controls": 6,
+    "trace_controls": 8,
+    "fresh_state_controls": 19,
+    "whole_seconds": 12000,
+    "local_driver_session": 37074,
+    "CPU_limit_C": 100,
+    "complete_result_available": false,
+    "normal_default_changed": false,
+    "MTP_paused": true,
+    "control_profile_exit": 0,
+    "control_profile_case_review_exit": 0,
+    "completed_model_commands": 2,
+    "candidate_profile_exit": 0,
+    "candidate_profile_case_review_exit": 0,
+    "actual_late_V_wave_launches": 1152,
+    "both_complete_loaded_images_in_both_arms": true,
+    "other_geometry_AR_counts_unchanged": true,
+    "profile_closure_residual_ns": 0,
+    "profile_diagnostic_late_attention_ns": {
+      "profile-control-262144": 21286204713,
+      "profile-candidate-262144": 22211975115
+    },
+    "unprofiled_throughput_comparison_complete": false
   }
 }

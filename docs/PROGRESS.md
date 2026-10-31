@@ -1,3 +1,25 @@
+## 2026-10-31 — R641 original-model GPU comparison admitted, in progress
+
+R640 now has an actual original-model follow-up running on .157. Same frozen
+binary/path OFF/ON,PP2048/chunk2048/TG128,C1AR/noMTP,cacheoff,all128frontiers
+through256K. Two separate profiles,two warmups and four ABBA walks. Native
+earlier prefixes/AR stay unchanged;candidate only in the pre-existing late-V
+regime. Admission01:35:18.433538UTC,supervisor181426/start81164564,both masked
+preflights0,observed KFD executable matches this run. No model throughput
+result yet;review/closure/release/external scans/replay remain open. Both256K
+profiles and case reviews now0;1,152private late-V launches in ON,zero OFF,
+earlier12dense/372early calls and all unrelated geometry/AR counts unchanged.
+Both complete images resident in both arms;profile interval residual0. Profiled
+late-attention sum21.286to22.212s is adverse diagnostic evidence,not model
+throughput. First full warmup running;all four measured walks remain pending.
+51scope/6stage/8trace/19fresh-state rejecting CPUcontrols pass. Initial
+component-predecessor schema-key failure is retained and corrected against
+actual saved reviewer/plan/strong hashes;no numeric/timing gate changed.
+No new numerical compile,normal promotion or MTP resumption. Previous goal
+turn classified progress: actual R640 implementation/build/tests and local
+commit39614d78d. Current action advances the missing original-model gate.
+[Frozen comparison, bounds and pending evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-PLAN.md).
+
 ## 2026-10-31 — R640 shared attention caller built; actual host tests complete
 
 Five C17/source contracts pass: 1,130 model-entry checks in both normal and

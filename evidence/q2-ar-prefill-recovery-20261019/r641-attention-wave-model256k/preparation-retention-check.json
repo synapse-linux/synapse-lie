@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "frozen_plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
+  "small_text_files": 61,
+  "raw_wrappers": 8,
+  "model_benchmark_complete": false,
+  "selected_normal_unchanged": true,
+  "frozen_replay_source_preserved_in_exact_wrapper": true
+}

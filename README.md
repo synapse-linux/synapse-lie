@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-PLAN.md)
+is admitted and running: same binary OFF/ON, full PP2048/TG128 C1 AR corpus
+walk through256K, no MTP. Both masked preflights passed; results and closure
+remain pending. R639 below remains the latest completed GPU operator test.
+
 [R640 shared attention caller](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL-PREPARATION-R640.md)
 now passes five host contracts, including sanitizers, and all three client
 links/masked preflights with unchanged qualified GPU objects. Its original-model

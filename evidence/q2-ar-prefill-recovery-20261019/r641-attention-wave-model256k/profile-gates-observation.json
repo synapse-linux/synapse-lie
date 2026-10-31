@@ -1,0 +1,51 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"passed\": true, \"read_only_interim_observation\": true, \"profiles\": [{\"case\": \"profile-control-262144\", \"candidate\": false, \"actual_prefill_chunks\": 128, \"late_attention_calls\": 1152, \"first_candidate_frontier\": null, \"actual_wave_staging_launch_verified\": false, \"native_dense_calls\": 12, \"native_early_calls\": 372, \"native_late_calls\": 1152, \"wave_staging_calls\": 0, \"whole_images_verified_in_this_arm\": [\"parent\", \"candidate\"], \"trace_sha256\": \"40f537f83d9083471148d2874ddf7621babe1a3250d21477eac13c63249076d1\", \"diagnostic_late_attention_ns\": 21286204713}, {\"case\": \"profile-candidate-262144\", \"candidate\": true, \"actual_prefill_chunks\": 128, \"late_attention_calls\": 1152, \"first_candidate_frontier\": 67584, \"actual_wave_staging_launch_verified\": true, \"native_dense_calls\": 12, \"native_early_calls\": 372, \"native_late_calls\": 0, \"wave_staging_calls\": 1152, \"whole_images_verified_in_this_arm\": [\"parent\", \"candidate\"], \"trace_sha256\": \"62e7303783cd76cee7ad0ff8b600e34696bd5e388edb3905c98228f4dbdd3247\", \"diagnostic_late_attention_ns\": 22211975115}], \"all_other_dispatch_and_geometry_and_AR_counts_equal\": true, \"profile_interval_closure_residual_ns\": 0, \"model_throughput_assessed\": false, \"final_frozen_review_still_required\": true}\n",
+  "stderr": "",
+  "observed": {
+    "passed": true,
+    "read_only_interim_observation": true,
+    "profiles": [
+      {
+        "case": "profile-control-262144",
+        "candidate": false,
+        "actual_prefill_chunks": 128,
+        "late_attention_calls": 1152,
+        "first_candidate_frontier": null,
+        "actual_wave_staging_launch_verified": false,
+        "native_dense_calls": 12,
+        "native_early_calls": 372,
+        "native_late_calls": 1152,
+        "wave_staging_calls": 0,
+        "whole_images_verified_in_this_arm": [
+          "parent",
+          "candidate"
+        ],
+        "trace_sha256": "40f537f83d9083471148d2874ddf7621babe1a3250d21477eac13c63249076d1",
+        "diagnostic_late_attention_ns": 21286204713
+      },
+      {
+        "case": "profile-candidate-262144",
+        "candidate": true,
+        "actual_prefill_chunks": 128,
+        "late_attention_calls": 1152,
+        "first_candidate_frontier": 67584,
+        "actual_wave_staging_launch_verified": true,
+        "native_dense_calls": 12,
+        "native_early_calls": 372,
+        "native_late_calls": 0,
+        "wave_staging_calls": 1152,
+        "whole_images_verified_in_this_arm": [
+          "parent",
+          "candidate"
+        ],
+        "trace_sha256": "62e7303783cd76cee7ad0ff8b600e34696bd5e388edb3905c98228f4dbdd3247",
+        "diagnostic_late_attention_ns": 22211975115
+      }
+    ],
+    "all_other_dispatch_and_geometry_and_AR_counts_equal": true,
+    "profile_interval_closure_residual_ns": 0,
+    "model_throughput_assessed": false,
+    "final_frozen_review_still_required": true
+  }
+}

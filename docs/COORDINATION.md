@@ -1,3 +1,22 @@
+## 2026-10-31 — R641 original-model comparison START, active scope
+
+Run`lie-q2-attention-wave-model256k-20261031-r641`,planSHA256
+`31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932`.
+Admitted01:35:18.433538UTC,supervisor181426/start81164564;both masked
+preflights0. One same-binary original-Q2 C1AR/noMTP scope:two256KTG1profiles,
+two full warmups,four full2K-256KABBA PP2048/chunk2048/TG128walks. Native
+earlier prefixes/AR,private wave-staging only in existing late-V start>=65536.
+Both256Kprofiles/case reviews now0;actual candidate1152late launches,OFF0,
+both full images resident and unchanged other geometry/AR counts verified.
+First full warmup running;no measured PP/TG result or final review claimed.
+Keeper owns stop-first-failure,review/strong closure/release;
+two external scans and exact CPUreplay remain. Profile900s/walk1500s/whole
+12000s/CPU100C. Owner-waivedleases=[]/ports=[];no waived operation or future
+grant. No remote build/install/tuning/model hash/mutation/foreign cleanup.
+R639strong/release/currentregistry/KFD/modelstat/storage verified before stage.
+NormalR627selected,MTPpaused. This is an active window,not a released GPU.
+[Frozen scope and required model gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-PLAN.md).
+
 ## 2026-10-31 — R639 actual GPU qualification FINE
 
 Run`lie-q2-attention-wave-staging-20261031-r639`,planSHA256
