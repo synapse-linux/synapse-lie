@@ -1,0 +1,4 @@
+{"admitted": true, "label": "lie-hc-down-packed-20261031-r680", "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21"}
+{"case": "native-wide", "index": 0, "actual_exit_code": 0}
+{"case": "matched-wide", "index": 1, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-packed-20261031-r680", "error": null}

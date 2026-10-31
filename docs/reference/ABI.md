@@ -1,3 +1,13 @@
+## 2026-10-31 — private HC packed-layout GPU qualification
+
+The new qualifier reuses the C17 fixed-surface span/shape owner. Three
+private four-pointer entries retain borrowed buffers/stream and32-byte ABI,
+original F16 operands,ordered K16/F32 chains,SiLU and F32/RN-half outputs.
+Actual graph checks observe each distinct grid and symbol before argument
+decoding. All normal bench/server dispatch and public session/model contracts
+remain unchanged;R680 numerical pass and performance regression do not admit
+a production path. No new precision conversion or model packing.
+
 ## 2026-10-31 — Shared IQ2 caller actually model-qualified
 
 R677 verifies R676's host-only native/candidate module residency in both arms

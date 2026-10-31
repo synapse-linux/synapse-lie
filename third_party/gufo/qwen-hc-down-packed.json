@@ -1,0 +1,45 @@
+{
+  "schema": "lie.qwen-hc-down-packed.v1",
+  "license": "MIT",
+  "upstream": {
+    "repository": "Aristo94/GSQHalo.cpp",
+    "commit": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+    "file": "ggml/src/ggml-cuda/mmb.cu",
+    "function": "mmb_hcd_kernel",
+    "license_retained_in": "kernels/hip/qwen_flash/hc_down_f16.hip"
+  },
+  "numerical_body": "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+  "private_source": "tools/qualification/hc-down-packed-probe.hip",
+  "reversible_composer": "tools/qualification/hc-down-packed-compose.py",
+  "reference_function": "HcDownFixedSurfaceKernel",
+  "candidate_function": "HcDownPackedWideKernel",
+  "matched_function": "HcDownPackedControlKernel",
+  "actual_runtime_caller": "tools/qualification/hc-down-packed-gpu.cpp:hc_packed_candidate",
+  "C17_binding_owner": "lie_qwen_hc_down_fixed_surface_plan_make",
+  "regime": "prefill",
+  "shape": {
+    "rows": 2048,
+    "m": 320,
+    "k": 10240
+  },
+  "original_storage": "F16",
+  "no_new_precision_narrowing": true,
+  "compiled": true,
+  "launch_verified": true,
+  "numerical_GPU_qualified": true,
+  "operator_performance_qualified": false,
+  "model_caller_integrated": false,
+  "model_PP_TG_measured": false,
+  "selected_by_default": false,
+  "decision": "RETAIN_NATIVE_PRIVATE_PACKED_WIDE_OFF",
+  "validation": "docs/development/validation/qwen-hc-down-packed-r680-2026-10-31.json",
+  "object": {
+    "path": "build/hc-down-packed-r679-r2/CMakeFiles/hc_down_packed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-packed-probe.hip.o",
+    "sha256": "f3812110f44299480723934b2b0cea5b4513d105ed3033c8067b0231136063be"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/images-audited/co00.hsaco",
+    "sha256": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681",
+    "bytes": 79016
+  }
+}

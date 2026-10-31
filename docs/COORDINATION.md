@@ -1,3 +1,29 @@
+## 2026-10-31 — R680 actual packed HC FINE
+
+Run`lie-hc-down-packed-20261031-r680`,plan`546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21`.
+Two fixtures,masked preflights,frozen reviewer and driver0;53hashes,exact
+full saved CPU replay and two independent external scans pass. Strong`34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6`;
+release`d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2` at`2026-10-31T19:32:19.468434+00:00`.
+OwnedPID/start/groups absent,KFDempty,boot/modelstat/registry links exact.
+Scans precede CPUreplay;no later scan or waived-lock/port action claimed.
+Owner-waived leases=[]/ports=[];no owned job,lease,waiter,reservation or future
+grant remains. Operator regresses/privateOFF;normalR654selected,MTPpaused.
+New GPU scope needs a fresh frozen plan/live admission;no remote cleanup.
+
+## 2026-10-31 — R680 packed HC numerical scope frozen
+
+Run `lie-hc-down-packed-20261031-r680`, plan `546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21`. Two complete synthetic original-F16
+HC-down comparisons: selected padded64x32/BK256 versus packed64x64/BK256,
+then packed64x32/BK256 versus that same candidate. Original K16/F32 chains,
+SiLU/F32/RN-half publications and 40 K stages retained. 240 full output
+pairs,432 FP64 witnesses,336 timed arrays,changed-input graphs and exact
+loaded images required. No model inference or model PP/TG claim.
+Predecessor R677 strong/release and147hashes verified; fresh boot/registry/
+KFD/model-stat/RAM/disk/CPU checks pass and repeat before stage. CPU100C,
+900s/command,2400s whole,stop first failure. Owner-waived leases=[]/ports=[];
+no waived operation,admission or future grant inferred from freeze. No
+remote build/install/tuning/conversion/model hash/cleanup/default change.
+
 ## 2026-10-31 — R677 model comparison FINE
 
 Run`lie-iq2-header-reuse-model8k-20261031-r677`,plan`19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778`.

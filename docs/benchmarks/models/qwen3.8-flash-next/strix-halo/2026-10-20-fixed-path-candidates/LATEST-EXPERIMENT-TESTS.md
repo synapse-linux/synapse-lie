@@ -3,17 +3,20 @@
 
 ## Most recent test coverage
 
-[Latest complete original-model test](IQ2-HEADER-REUSE-MODEL8K-R677.md);[latest GPU operator timings](IQ2-HEADER-REUSE-COMPONENT-R673.md).
+[Latest complete original-model test](IQ2-HEADER-REUSE-MODEL8K-R677.md);[latest GPU operator timings](HC-DOWN-PACKED-R680.md).
 
 [Previous Q2 experiment table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R680 packed HC complete operator |4qualifier CTests/sanitizers,49method/stage/failure controls,exact saved fullCPUreplay|Two actual GPU comparisons/review/driver0;240pairs/432FP64/336timed arrays/graphs/images/53hashes/two scans|Operator0.731318→0.775851ms(+6.089417%);matched+5.137672%,0/24faster,both orders slower;privateOFF;[every sample](HC-DOWN-PACKED-R680.md). No model retry because complete operator regresses.|
+| R679 packed HC implementation |8CPU/sanitizer/entry/layout tests,65536original half patterns,canonical arithmetic composition,exact native ISA/metadata and zero spills|Completed by R680;R679 itself CPU/static only|No model PP/TG or default change|
+| R678 current phase/HC byte intake |194kernel/58family rows,time sums/raw hashes/one-step divisor/source bytes independently verified|Reuses closed R677 traces,no new GPU request|HC302.357ms/chunk,HCdown87.672ms;logical requests are not physical DRAM;[full table](CURRENT-PHASE-COSTS-R678.md)|
 | R677 actual IQ2 shared-model screen |207method/22fresh-state controls;exact saved CPU replay and integer-duration publication verification|Two8K profiles,two warmups,four actual ABBA walks;8commands/review/driver0,147hashes/images/outputs/two scans pass|PP1616.450→1616.960(+0.031529%);AB-0.094478%/BA+0.157723%,6Knegative in both pairs;privateOFF,normalR654retained;[all rates and samples](IQ2-HEADER-REUSE-MODEL8K-R677.md)|
-| R676 two-module residency fix |Actual compiled bridge intercepted on CPU;both errors handled;real old bridge rejected;three links/full fatbin exact|No new GPU attempt at this checkpoint|Fresh model retry pending;[fix](IQ2-HEADER-REUSE-RESIDENCY-FIX-R676.md)|
+| R676 two-module residency fix |Actual compiled bridge intercepted on CPU;both errors handled;real old bridge rejected;three links/full fatbin exact|No new GPU attempt at this checkpoint|Actual model verification completed by R677;[fix](IQ2-HEADER-REUSE-RESIDENCY-FIX-R676.md)|
 | R675 actual IQ2 model attempt |206 method/22 fresh-state controls;49hashes/CPU failure analysis|Control8K profile0,candidate1 at strict loaded-image guard;external retirement passes|No warmup/ABBA, no PP/TG;[preserved failure](IQ2-HEADER-REUSE-MODEL8K-R675-FAILURE.md)|
-| R674 shared IQ2 model caller |Three C17/ASan/UBSan/LSan/recipe CTests,actual runtime binding/four object refusals,three real client links,37 native images plus exact R673 image|No model GPU run at this preparation checkpoint|PP2048/TG128 model screen remains open;[actual integration tests](IQ2-HEADER-REUSE-MODEL-PREPARATION-R674.md)|
-| R673 current IQ2 header reuse |Nine qualifier CTests,70method/20fresh-state controls,exact savedCPUreplay|Two gathers/review/driver0;870pairs/3264FP64/graphs/images/86hashes/two scans pass|Operator -0.274772%/-0.215294%,both orders favorable;model gate open;[all results](IQ2-HEADER-REUSE-COMPONENT-R673.md)|
+| R674 shared IQ2 model caller |Three C17/ASan/UBSan/LSan/recipe CTests,actual runtime binding/four object refusals,three real client links,37 native images plus exact R673 image|No model GPU run at this preparation checkpoint|PP2048/TG128 model screen completed by R677;[actual integration tests](IQ2-HEADER-REUSE-MODEL-PREPARATION-R674.md)|
+| R673 current IQ2 header reuse |Nine qualifier CTests,70method/20fresh-state controls,exact savedCPUreplay|Two gathers/review/driver0;870pairs/3264FP64/graphs/images/86hashes/two scans pass|Operator -0.274772%/-0.215294%,both orders favorable;R677 model follow-up complete/privateOFF;[all results](IQ2-HEADER-REUSE-COMPONENT-R673.md)|
 | R672 header-reuse qualifier |Nine CPU/sanitizer/reader CTests, exact saved numerical objects/three full images/current48maps, masked preflight|No GPU execution at R672 itself; separate R673 gate|No t/s; [actual build](IQ2-HEADER-REUSE-QUALIFIER-R672.md)|
 | R671 current IQ2 header lifetime |Two CPU/sanitizer CTests, 10485760 integer comparisons per mode, three refresh mutants and three compiler refusals, exact selected control ISA/ABI/tables|R673 above completes the actual operator gate|No t/s or default change; [private preparation](IQ2-FEATURE-HEADER-REUSE-PREPARATION-R671.md)|
 | R670 actual current-model route diagnostic |89method/15reader/20fresh-state controls,exact savedCPUreplay|One original-model PP2048/TG1 request;48Python/C17 maps,input/output11,wide128image,34hashes/two scans pass|No t/s:instrumented capture;counts/maps equalR347 for this prefix;[complete result](IQ2-CURRENT-ROUTE-CAPTURE-R670.md)|

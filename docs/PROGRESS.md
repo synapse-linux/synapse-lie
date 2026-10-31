@@ -1,3 +1,14 @@
+## 2026-10-31 — R678/R679/R680 current HC implementation and actual GPU result
+
+R680 completes a new actual .157 GPU test of packed-LDS HCdown after R678
+current attribution and R679 implementation. All240full pairs/432FP64/graphs/
+images/53hashes/exact CPU replay/retirement pass. Complete latency regresses
+0.731318→0.775851ms(+6.089417%)against normal and+5.137672%against the matched
+layout,with zero favorable pair out of24. Keep it private/OFF;normalR654 and
+MTP remain unchanged. These are operator timings,not new model PP/TG.
+
+[Actual tests,every sample and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PACKED-R680.md).
+
 ## 2026-10-31 — R677 actual latest-IQ2 model benchmark complete
 
 Two diagnostic8K profiles,two process warmups,four actual PP2048/TG128 C1AR

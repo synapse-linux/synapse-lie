@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_rebuilt": false,
+  "exact_numerical_object": {
+    "path": "build/hc-down-packed-r679-r2/CMakeFiles/hc_down_packed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-packed-probe.hip.o",
+    "sha256": "f3812110f44299480723934b2b0cea5b4513d105ed3033c8067b0231136063be"
+  },
+  "exact_native_fallback_object": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r497-hc-down-reuse-component/selected-fallback.hip.o",
+    "sha256": "67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+  },
+  "native_fallback_current_R654_functions_exact": 2,
+  "native_fallback_current_R654_metadata_exact": true,
+  "binaries": {
+    "0": {
+      "binary": {
+        "path": "build/hc-down-packed-component-r680/lie-hc-down-packed-0-qualify",
+        "sha256": "d5c938eee4e620579a6d789e148d2653fcc0606da94af0aff2f5145296cd0be4"
+      },
+      "expected_loaded_images": {
+        "parent": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/images-audited/co00.hsaco",
+          "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+          "function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1"
+        },
+        "candidate": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/images-audited/co00.hsaco",
+          "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_122HcDownPackedWideKernelEPKtS4_PfP6__half",
+          "function_sha256": "2a2dee3a6201530ffe5bac93440dc3c1fca12ab35f48ccb5b394358d3a40dcdf"
+        },
+        "fallback": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/fallback-images/co00.hsaco",
+          "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+          "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106"
+        }
+      },
+      "exact_linked_images": {
+        "parent": {
+          "expected_image_sha256": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681",
+          "expected_image_bytes": 79016,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/linked-images-0/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+          "function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+          "function_bytes": 3652
+        },
+        "candidate": {
+          "expected_image_sha256": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681",
+          "expected_image_bytes": 79016,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/linked-images-0/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_122HcDownPackedWideKernelEPKtS4_PfP6__half",
+          "function_sha256": "2a2dee3a6201530ffe5bac93440dc3c1fca12ab35f48ccb5b394358d3a40dcdf",
+          "function_bytes": 5564
+        },
+        "fallback": {
+          "expected_image_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+          "expected_image_bytes": 61544,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/linked-images-0/co01.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+          "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+          "function_bytes": 3924
+        }
+      },
+      "function_symbols": {
+        "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+        "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_122HcDownPackedWideKernelEPKtS4_PfP6__half"
+      },
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "hc-down-packed-wide",
+        "private_rows": 2048,
+        "reference_variant": 0,
+        "candidate_variant": 2,
+        "performance_assessed": false
+      }
+    },
+    "1": {
+      "binary": {
+        "path": "build/hc-down-packed-component-r680/lie-hc-down-packed-1-qualify",
+        "sha256": "8d8e1f8d8dc7b6dc6842e6f0feb6f7ae5ff3f65f190600910535f44d46593113"
+      },
+      "expected_loaded_images": {
+        "parent": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/images-audited/co00.hsaco",
+          "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_125HcDownPackedControlKernelEPKtS4_PfP6__half",
+          "function_sha256": "9157c9edd583f3a66e615e2f9889ee526da9b6d4f81288d735eeaed320545647"
+        },
+        "candidate": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/images-audited/co00.hsaco",
+          "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_122HcDownPackedWideKernelEPKtS4_PfP6__half",
+          "function_sha256": "2a2dee3a6201530ffe5bac93440dc3c1fca12ab35f48ccb5b394358d3a40dcdf"
+        },
+        "fallback": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/fallback-images/co00.hsaco",
+          "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+          "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106"
+        }
+      },
+      "exact_linked_images": {
+        "parent": {
+          "expected_image_sha256": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681",
+          "expected_image_bytes": 79016,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/linked-images-1/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_125HcDownPackedControlKernelEPKtS4_PfP6__half",
+          "function_sha256": "9157c9edd583f3a66e615e2f9889ee526da9b6d4f81288d735eeaed320545647",
+          "function_bytes": 3732
+        },
+        "candidate": {
+          "expected_image_sha256": "5889389ac5b810f6df3e950dbcb571a018c17416a8c447283d13030c1f2ed681",
+          "expected_image_bytes": 79016,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/linked-images-1/co00.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_122HcDownPackedWideKernelEPKtS4_PfP6__half",
+          "function_sha256": "2a2dee3a6201530ffe5bac93440dc3c1fca12ab35f48ccb5b394358d3a40dcdf",
+          "function_bytes": 5564
+        },
+        "fallback": {
+          "expected_image_sha256": "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+          "expected_image_bytes": 61544,
+          "embedded_image_paths": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/linked-images-1/co01.hsaco"
+          ],
+          "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+          "function_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+          "function_bytes": 3924
+        }
+      },
+      "function_symbols": {
+        "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_125HcDownPackedControlKernelEPKtS4_PfP6__half",
+        "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_122HcDownPackedWideKernelEPKtS4_PfP6__half"
+      },
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "hc-down-packed-wide",
+        "private_rows": 2048,
+        "reference_variant": 1,
+        "candidate_variant": 2,
+        "performance_assessed": false
+      }
+    }
+  },
+  "CPU_CTests": 4,
+  "commands": [
+    {
+      "label": "configure",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_down_packed_component",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-packed-component-r680",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DLIE_NUMERICAL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-packed-r679-r2/CMakeFiles/hc_down_packed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-packed-probe.hip.o",
+        "-DLIE_NUMERICAL_SHA256=f3812110f44299480723934b2b0cea5b4513d105ed3033c8067b0231136063be",
+        "-DLIE_FALLBACK_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r497-hc-down-reuse-component/selected-fallback.hip.o",
+        "-DLIE_FALLBACK_SHA256=67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-packed-component-r680",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "CTest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-packed-component-r680",
+        "-V",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "preflight-0",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-packed-component-r680/lie-hc-down-packed-0-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "label": "preflight-1",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-packed-component-r680/lie-hc-down-packed-1-qualify",
+        "--build-info"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "fixture_composition": {
+    "kind": "fixture",
+    "canonical_sha256": "9999d737f1c541962837d22c30888c7c20327764e5ed1ac37b7f4e84b4d869cd",
+    "reversible_protocol_edits": 1,
+    "reverse_projection_exact": true,
+    "numerical_array_oracles_changed": false,
+    "timing_conditions_changed": false,
+    "original_full_raw_arrays_retained": true
+  },
+  "reader_composition": {
+    "kind": "reader",
+    "canonical_sha256": "65976e4d48f78fe33bff2cc4fbb6f1beabd0b3d82f0d521ae56c1c79e20a87d3",
+    "reversible_protocol_edits": 1,
+    "reverse_projection_exact": true,
+    "numerical_array_oracles_changed": false,
+    "timing_conditions_changed": false,
+    "original_full_raw_arrays_retained": true
+  },
+  "independent_reader": {
+    "path": "build/hc-down-packed-component-r680/review-hc-down-packed.py",
+    "sha256": "3ba6ca828bd59efaea28aa08ecc30c0c2508ba84498e24718e52314f24c38c49"
+  },
+  "independent_base_reader": {
+    "path": "build/hc-down-packed-component-r680/review-hc-down-packed-base.py",
+    "sha256": "83b2f1c9146d12573bb5d525c0c4ca4098d2dd256b29242a8b5fe75751e7ee7b"
+  },
+  "full_GPU_numerics_qualified": false,
+  "performance_measured": false,
+  "new_GPU_scope_admitted": false,
+  "R677_frozen_sources_unchanged": true,
+  "selected": "R654",
+  "normal_default_changed": false,
+  "MTP_paused": true
+}

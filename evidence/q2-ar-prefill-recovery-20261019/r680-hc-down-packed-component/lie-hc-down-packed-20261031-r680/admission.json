@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-31T19:31:11.761819+00:00",
+  "lease_policy": "owner-waived-five-fds",
+  "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
+  "preflight_exits": {
+    "fixture": 0,
+    "fixture2": 0
+  },
+  "supervisor_pid": 196228,
+  "supervisor_start_ticks": 87623518
+}

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R680 actual packed-HC GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PACKED-R680.md)
+R680 completes a new actual .157 GPU test of packed-LDS HCdown after R678
+current attribution and R679 implementation. All240full pairs/432FP64/graphs/
+images/53hashes/exact CPU replay/retirement pass. Complete latency regresses
+0.731318→0.775851ms(+6.089417%)against normal and+5.137672%against the matched
+layout,with zero favorable pair out of24. Keep it private/OFF;normalR654 and
+MTP remain unchanged. These are operator timings,not new model PP/TG.
+
 [R677 actual original-model IQ2 test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL8K-R677.md)
 completes PP2048/TG128 C1 AR ABBA through2K/4K/6K/8K. All8commands,
 147hashes,full outputs,loaded images and exact CPU replay pass. Mean PP

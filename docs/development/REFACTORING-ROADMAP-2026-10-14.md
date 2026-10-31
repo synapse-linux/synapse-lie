@@ -51,18 +51,29 @@
       and external retirement verified. Failure preserved,normal unchanged.
 - [x] R676 host residency queries both actual symbols;CPU interception passes
       and rejects the real old bridge.Three clients linked,all38images exact,
-      no numerical rebuild. Actual model fix verification remains pending.
+      no numerical rebuild. R677 below completes actual model fix verification.
 - [x] R677 original-model C1 AR PP2048/TG128 2K..8K ABBA:8commands/review/
       driver0,147hashes/exactCPUreplay/two scans. All images/full outputs pass;
       R676 residency fix actually verified. PPmean+0.031529%,AB-0.094478%/
       BA+0.157723%,6Kboth pairs negative:privateOFF,normalR654retained.
       No unchanged full-context/default retry;small component positive preserved.
-- [ ] Reprice the current R677 control's complete Q8/F16/HC work and actual
-      callers for a distinct material reduction;the larger PP/AR goal is open.
-- [ ] Use that current envelope for a distinct material work/byte reduction;
-      do not repeat R668 unchanged or select its favorable order stratum.
-      The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling
-      or global algorithm veto follows from this single negative instance.
+- [x] R678 re-attribute all194kernel/58family rows from R677,verify phase
+      totals and actual one-step decode divisor;price current original-F16
+      HCdown source requests from exact shape/caller. Other families are not
+      silently assigned a physical bandwidth ceiling or a finished byte budget.
+- [x] R679 implement distinct packed-LDS64x64/BK256 variant plus packed32
+      control;canonical arithmetic body reversibly reused,8CPU/sanitizer tests,
+      exact current native function/metadata,all65536half patterns,zero spills.
+      Old R405/R497 BK128 negatives preserved,not retried unchanged.
+- [x] R680 four qualifier CPU/reader/sanitizer CTests,49method controls,actual
+      two GPU comparisons/240full pairs/432FP64/336timed arrays/6graphs/64args,
+      complete loaded images/53hashes/exactCPUreplay/two external scans pass.
+      Complete latency+6.089417%native/+5.137672%matched,0/24fasterpairs and
+      both orders slower. All28pairs retained;privateOFF,normalR654unchanged.
+- [ ] Complete the remaining current Q8/F16 source-byte and producer/consumer
+      accounting and implement a distinct material reduction. Do not repeat
+      R668/R680 unchanged or promote solely from lower logical read counts.
+      The SSM/HC families and2300PP/37ordinaryAR goals remain open;MTPpaused.
 
 
 ## October 31 — existing P03: current-parent Q2 traversal intake and implementation

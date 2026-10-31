@@ -6,24 +6,25 @@
   "goal_achieved": false,
   "mtp": "Paused at R245b",
   "latest_completed_block": "R677 actual original-model PP2048/TG128 C1 AR2K..8K:8commands/review/driver0,147hashes/exact CPU replay/retirement pass. PP+0.031529% with AB-0.094478%/BA+0.157723%;private instance OFF,normalR654 retained.",
-  "selected": "R654automatic shared HC/SSM delivery qualified byR655;R648retained.PrivateR662Q2,R665SSMloop,R668Q8pairedtransport allOFF;no model/default change from these negatives.",
+  "selected": "R654automatic normal retained;R680privatepackedHC OFF after both actual complete-operator comparisons regress. Preserve R673componentpositive/R677modelcounterevidence. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-iq2-header-reuse-model8k-20261031-r677",
-    "plan_sha256": "19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778",
-    "strong_sha256": "32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898",
-    "release_sha256": "4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9",
-    "released_at": "2026-10-31T19:00:03.498038+00:00",
+    "label": "lie-hc-down-packed-20261031-r680",
+    "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
+    "strong_sha256": "34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6",
+    "release_sha256": "d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2",
+    "released_at": "2026-10-31T19:32:19.468434+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 147,
+    "artifact_hashes_verified": 53,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
-    "future_grant": false
+    "future_grant": false,
+    "status": "OPERATOR_NUMERICAL_PASS_LATENCY_REGRESSION_PRIVATE_OFF"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Reuse the new closed R677 control profile to reprice complete uncompressed Q8/F16/HC stage work and current callers before implementing a distinct material work/byte reduction. Preserve R673 component positive and R677 model counterevidence;do not repeat this unchanged IQ2 instance or fit context cutoffs. No bandwidth ceiling assumption;MTP optimization paused.",
+  "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,19 +51,20 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-iq2-header-reuse-model8k-20261031-r677",
-    "plan_sha256": "19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778",
-    "strong_sha256": "32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898",
-    "release_sha256": "4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9",
-    "released_at": "2026-10-31T19:00:03.498038+00:00",
+    "label": "lie-hc-down-packed-20261031-r680",
+    "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
+    "strong_sha256": "34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6",
+    "release_sha256": "d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2",
+    "released_at": "2026-10-31T19:32:19.468434+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 147,
+    "artifact_hashes_verified": 53,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
-    "future_grant": false
+    "future_grant": false,
+    "status": "OPERATOR_NUMERICAL_PASS_LATENCY_REGRESSION_PRIVATE_OFF"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3216,7 +3218,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Reuse the new closed R677 control profile to reprice complete uncompressed Q8/F16/HC stage work and current callers before implementing a distinct material work/byte reduction. Preserve R673 component positive and R677 model counterevidence;do not repeat this unchanged IQ2 instance or fit context cutoffs. No bandwidth ceiling assumption;MTP optimization paused.",
+  "next_action": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3794,7 +3796,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R669 source-priced HC/Q8 fixed-path intake and current R654 C17 route-observer relink:4CPU/sanitizer tests,all original link inputs/normal binaries/fullGPUfatbin exact,actualhostcall verified.No newGPU/model capture or speed claim.",
+    "closed": "R678current phase/sourceprice,R679distinct HCpacked source/build/8tests/ISA,R680actual240GPUarraypairs/432FP64/timings/53hashes/CPUreplay/closure",
     "goal_complete": false
   },
   "r225": {
@@ -4992,7 +4994,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress:b78db0ffd actual R668GPU numerical/operator result,exactCPUreplay and closure committed",
+  "previous_goal_turn_classification": "no_progress:previous turn verified/reported already completed R677;this turn implements distinct R679 and completes actual R680 GPU gate",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6421,19 +6423,20 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-iq2-header-reuse-model8k-20261031-r677",
-    "plan_sha256": "19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778",
-    "strong_sha256": "32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898",
-    "release_sha256": "4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9",
-    "released_at": "2026-10-31T19:00:03.498038+00:00",
+    "label": "lie-hc-down-packed-20261031-r680",
+    "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
+    "strong_sha256": "34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6",
+    "release_sha256": "d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2",
+    "released_at": "2026-10-31T19:32:19.468434+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 147,
+    "artifact_hashes_verified": 53,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
-    "future_grant": false
+    "future_grant": false,
+    "status": "OPERATOR_NUMERICAL_PASS_LATENCY_REGRESSION_PRIVATE_OFF"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -17529,19 +17532,20 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-iq2-header-reuse-model8k-20261031-r677",
-    "plan_sha256": "19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778",
-    "strong_sha256": "32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898",
-    "release_sha256": "4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9",
-    "released_at": "2026-10-31T19:00:03.498038+00:00",
+    "label": "lie-hc-down-packed-20261031-r680",
+    "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
+    "strong_sha256": "34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6",
+    "release_sha256": "d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2",
+    "released_at": "2026-10-31T19:32:19.468434+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 147,
+    "artifact_hashes_verified": 53,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
-    "future_grant": false
+    "future_grant": false,
+    "status": "OPERATOR_NUMERICAL_PASS_LATENCY_REGRESSION_PRIVATE_OFF"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -23059,5 +23063,142 @@
     "all24_samples_preserved": true,
     "normal_default_changed": false,
     "model_PP_TG_pending": false
+  },
+  "previous_latest_release_before_R680": {
+    "label": "lie-iq2-header-reuse-model8k-20261031-r677",
+    "plan_sha256": "19deb1b05d66b4d34a37cb442fe930d3f578724108c7cd2abdd9c5fe6e00f778",
+    "strong_sha256": "32b61525e8d4c0d9df73335ec00e4b45b53b3c1ba5e62a60b53af13c04c0f898",
+    "release_sha256": "4231e09c8b0fdacd12945e3e360d7353b221ec845458261ca4b653e29438d0c9",
+    "released_at": "2026-10-31T19:00:03.498038+00:00",
+    "passed": true,
+    "actual_exit_code": 0,
+    "artifact_hashes_verified": 147,
+    "external_retirement_passed": true,
+    "exact_CPU_replay": true,
+    "leases": [],
+    "ports": [],
+    "future_grant": false
+  },
+  "owned_GPU_work_remaining": false,
+  "r678_current_phase_intake": {
+    "record": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PHASE-COSTS-R678.md",
+    "GPU_used": false,
+    "new_model_requests": 0,
+    "kernel_rows": 194,
+    "family_rows": 58,
+    "HC_source_price_complete": true,
+    "all_family_byte_prices_complete": false
+  },
+  "r679_hc_packed_preparation": {
+    "CPU_CTests": 8,
+    "native_control_exact": true,
+    "actual_GPU_followup": "R680"
+  },
+  "r680_hc_packed_GPU_test": {
+    "passed": true,
+    "decision": "RETAIN_NATIVE_PRIVATE_PACKED_WIDE_OFF",
+    "normal_default_changed": false,
+    "selected_normal": "R654",
+    "actual_GPU_test": true,
+    "model_inference": false,
+    "model_PP_TG_measured": false,
+    "quality_assessed": false,
+    "MTP_optimization_paused": true,
+    "comparisons": [
+      {
+        "comparison": "native-wide",
+        "parent_ms": 0.7313178911458333,
+        "candidate_ms": 0.7758508852430556,
+        "latency_delta_percent": 6.0894167415277645,
+        "improving_pairs": 0,
+        "measured_pairs": 12,
+        "orders": [
+          {
+            "comparison": "native-wide",
+            "order": "AB",
+            "parent_ms": 0.7302235496527777,
+            "candidate_ms": 0.7818003760416666,
+            "latency_delta_percent": 7.06315571627536,
+            "pairs": 6
+          },
+          {
+            "comparison": "native-wide",
+            "order": "BA",
+            "parent_ms": 0.7324122326388889,
+            "candidate_ms": 0.7699013944444445,
+            "latency_delta_percent": 5.118587611580683,
+            "pairs": 6
+          }
+        ]
+      },
+      {
+        "comparison": "matched-wide",
+        "parent_ms": 0.7316986852430555,
+        "candidate_ms": 0.7692909635416667,
+        "latency_delta_percent": 5.137671975742841,
+        "improving_pairs": 0,
+        "measured_pairs": 12,
+        "orders": [
+          {
+            "comparison": "matched-wide",
+            "order": "AB",
+            "parent_ms": 0.7289819319444444,
+            "candidate_ms": 0.7645176909722222,
+            "latency_delta_percent": 4.874710534044624,
+            "pairs": 6
+          },
+          {
+            "comparison": "matched-wide",
+            "order": "BA",
+            "parent_ms": 0.7344154385416667,
+            "candidate_ms": 0.7740642361111111,
+            "latency_delta_percent": 5.398687920855161,
+            "pairs": 6
+          }
+        ]
+      }
+    ],
+    "complete_array_pairs": 240,
+    "private_shape_array_pairs": 208,
+    "native_fallback_array_pairs": 32,
+    "FP64_witnesses": 432,
+    "timed_complete_arrays": 336,
+    "actual_graphs": 6,
+    "actual_graph_nodes": 16,
+    "actual_explicit_arguments": 64,
+    "full_loaded_images_match": true,
+    "artifact_hashes_verified": 53,
+    "local_artifact_hashes_verified": 51,
+    "exact_full_saved_CPU_replay": true,
+    "all28_pairs_preserved": true,
+    "minimum_gain_threshold": null,
+    "original_ggml_algorithm_and_K16_order": true,
+    "no_new_quantization_or_precision_narrowing": true,
+    "raw_archives_kept_remotely": true,
+    "raw_archives_collected_locally": false,
+    "source_operand_requests_reduced_one_third": true,
+    "physical_DRAM_traffic_or_occupancy_measured": false,
+    "plan_sha256": "546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21",
+    "strong_sha256": "34a82dc905c21c1bc67a7e3c89f551d0b4a5f8d993a113c0e0e866be1a949fb6",
+    "release_sha256": "d091780d364ab1220233eec1b13eacfaf9b9ce652ff2b56b66099b748bd3e8b2",
+    "released_at": "2026-10-31T19:32:19.468434+00:00",
+    "external_two_scans_passed": true,
+    "external_scans_before_CPU_replay": true,
+    "extra_post_replay_scan_claimed": false,
+    "waived_leases": [],
+    "waived_ports": [],
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
+    "peaks_C": {
+      "k10temp/temp1_input": 76.0,
+      "amdgpu/temp1_input": 61.0
+    },
+    "original_driver_exit": 0,
+    "original_driver_elapsed_s": 77.45501115400111,
+    "method_controls": 49,
+    "preparation_CPU_CTests": 8,
+    "qualifier_CPU_CTests": 4,
+    "actual_local_preparation_failure_preserved": "R679 wrong copied build source;initial helper/log/exit1 retained,no GPU;corrected source/build and8tests pass",
+    "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred."
   }
 }

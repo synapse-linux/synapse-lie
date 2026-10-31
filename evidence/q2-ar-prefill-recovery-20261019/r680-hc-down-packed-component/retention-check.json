@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/CTest.log",
+      "sha256": "914afe1e077dd9e06502e971d77b848c8b4d481ee236007664b7a5b3fc52a575",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/CTest.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/initial-wrong-target/CTest.log",
+      "sha256": "f385119e514ca10362d43aa202cfe919d3b0b75cfb5b07124d50592db52b889c",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r679-hc-down-packed-preparation/initial-wrong-target/CTest.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/CTest.log",
+      "sha256": "81624e6eb2c9345ceb8444e7299fe9bf096a3c36b2fac3692ad0e9e928c36fb6",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/CTest.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/refused-target-0.log",
+      "sha256": "980a8c7f7df7215da4d7b8ced2a11055ceb305b0991df5699bb2ca184ff61fe1",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/refused-target-0.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/refused-target-1.log",
+      "sha256": "980a8c7f7df7215da4d7b8ced2a11055ceb305b0991df5699bb2ca184ff61fe1",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/refused-target-1.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/refused-target-2.log",
+      "sha256": "980a8c7f7df7215da4d7b8ced2a11055ceb305b0991df5699bb2ca184ff61fe1",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/refused-target-2.log.raw.json"
+    }
+  ],
+  "raw_arrays_and_binaries_not_staged": true,
+  "files": 173,
+  "new_GPU_work": false
+}

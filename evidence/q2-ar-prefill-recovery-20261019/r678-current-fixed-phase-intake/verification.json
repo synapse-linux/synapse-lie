@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "kernel_rows": 194,
+  "family_rows": 58,
+  "all_raw_trace_hashes_and_phase_time_sums_verified": true,
+  "actual_one_step_decode_divisor_independently_verified": true,
+  "source_HC_bytes_independently_enumerated": true,
+  "other_family_byte_pricing_complete": false,
+  "no_physical_bandwidth_verdict": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r678-current-fixed-phase-intake/analyze.py": "33e436f0e07c20e945f661f37f29f59b9d57b24827e701850ed8bfcf8d8ad858",
+    "evidence/q2-ar-prefill-recovery-20261019/r678-current-fixed-phase-intake/price-hc-down.py": "83198bfe8f0ced0b00acc928f24a2f86e95abe54de50635a44abdaa551ac3059",
+    "evidence/q2-ar-prefill-recovery-20261019/r678-current-fixed-phase-intake/intake.json": "8befb83c3cf90f76a73316042ec546f25d310a50cc2eb015104983f2b4314288",
+    "evidence/q2-ar-prefill-recovery-20261019/r678-current-fixed-phase-intake/hc-down-byte-price.json": "73a86ad50d99cb902dc81fc0f18f05b6b6f3d32b35513a3958681310723f235a",
+    "evidence/q2-ar-prefill-recovery-20261019/r678-current-fixed-phase-intake/families.csv": "730b6b4b411794e0299b7077441be2c35b413949508df32febf8c9570abbae0d",
+    "evidence/q2-ar-prefill-recovery-20261019/r678-current-fixed-phase-intake/kernels.csv": "d468e33332a64da3ce50db37522eb4bcda60ce9a777c3422f692b5e18228ebf6"
+  }
+}

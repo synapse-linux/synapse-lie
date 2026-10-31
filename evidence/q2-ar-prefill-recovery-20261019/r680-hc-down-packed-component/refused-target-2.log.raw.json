@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r680-hc-down-packed-component/refused-target-2.log",
+  "sha256": "980a8c7f7df7215da4d7b8ced2a11055ceb305b0991df5699bb2ca184ff61fe1",
+  "utf8": "-- Configuring incomplete, errors occurred!\nCMake Error at CMakeLists.txt:4 (message):\n  Private packed HC qualification requires gfx1151\n\n\n",
+  "unchanged_frozen_source": true
+}
