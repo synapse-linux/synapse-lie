@@ -1,3 +1,21 @@
+## 2026-10-31 — R647 START, active full-context original-model scope
+
+Run `lie-hc-up-panel-model256k-20261031-r647`,planSHA256 `e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0`.
+Admitted 2026-10-31T06:28:57.457187+00:00,supervisor185207/start82928131.
+Both GPU-masked preflights0;actual benchmark PID/start185238/82930730
+observed on KFD with exact owned executable. Frozen two256Kprofiles,two
+warmups,four full2K-256KABBAwalks then review/strong/release/external checks.
+Owner-waivedleases=[]/ports=[],no waived action or futuregrant. Not released.
+
+## 2026-10-31 — R647 frozen HC panel full256K scope
+
+Run `lie-hc-up-panel-model256k-20261031-r647`, planSHA256 `e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0`.
+Same R646 binary/qualified images,2profiles+2warmups+4fullABBAwalks,
+C1AR/noMTP PP2048/TG128,CPU100C/whole12000s. R646strong/release174hashes/
+replay and fresh read-only boot/registry/KFD/model-stat/resources verified.
+Owner-waived leases=[]/ports=[];runtime repeats live gates. Not admission,
+no futuregrant. [Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md).
+
 ## 2026-10-31 — R646 original-model HC panel 8K FINE
 
 Run`lie-hc-up-panel-model8k-20261031-r646`,planSHA256`1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69`.

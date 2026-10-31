@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_work": false,
+  "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+  "all_frozen_sources_and_staged_inputs_exact": true,
+  "unchanged_R646_binary": true,
+  "unchanged_core_and_numerical_source": true,
+  "full_contexts": 128,
+  "scope_refusals": 57,
+  "stage_refusals": 6,
+  "trace_refusals": 9,
+  "preparation_refusals": 7,
+  "fresh_state_refusals": 20,
+  "postprocess_refusals": 12,
+  "all768historical_arithmetic_samples_checked": true,
+  "prior_R646174_artifacts_and_replay_verified": true,
+  "normal_default_changed": false,
+  "goal_complete": false
+}

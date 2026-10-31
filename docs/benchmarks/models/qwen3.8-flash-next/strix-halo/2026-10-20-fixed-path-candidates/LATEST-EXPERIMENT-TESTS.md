@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+**R647 full-context follow-up is admitted and active.**
+It reuses exactly the R646 executable/core/GPU objects through all128frontiers
+2K-256K. Two256K profiles,two full warmups and four ABBA walks precede final
+review/closure;no new final throughput result is claimed yet. NormalR627unchanged.
+[Exact frozen scope](HC-UP-PANEL-MODEL256K-R647-PLAN.md).
+
+
 **Latest original-model test: R646, complete, closed and exactly replayed.**
 Eight actual model commands/review/driver exit0;174artifact hashes,two external
 scans and exact unchanged saved CPUreplay pass. Same-binary C1AR/noMTP,

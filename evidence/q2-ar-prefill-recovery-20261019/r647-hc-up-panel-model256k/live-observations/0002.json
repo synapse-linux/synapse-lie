@@ -1,0 +1,50 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"root_exists\": true, \"kfd\": [185238], \"admission.json\": {\"at\": \"2026-10-31T06:28:57.457187+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 185207, \"supervisor_start_ticks\": 82928131}, \"keeper_progress\": [{\"event\": \"admitted\", \"label\": \"lie-hc-up-panel-model256k-20261031-r647\", \"plan_sha256\": \"e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0\"}], \"CPU_mC\": [82625], \"supervisor_live\": true, \"recorded_identity_files\": [], \"kfd_details\": [{\"pid\": 185238, \"start_ticks\": 82930730, \"state\": \"S\", \"parent\": 185237, \"group\": 185237, \"executable\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-panel-model256k-20261031-r647/qwen-bench\", \"matches_this_window_executable\": true}], \"case_reviews\": {}, \"file_sizes\": {\"keeper-progress.jsonl\": 152, \"0-profile-control-262144.jsonl\": 12446}}\n",
+  "stderr": "",
+  "observed": {
+    "root_exists": true,
+    "kfd": [
+      185238
+    ],
+    "admission.json": {
+      "at": "2026-10-31T06:28:57.457187+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 185207,
+      "supervisor_start_ticks": 82928131
+    },
+    "keeper_progress": [
+      {
+        "event": "admitted",
+        "label": "lie-hc-up-panel-model256k-20261031-r647",
+        "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0"
+      }
+    ],
+    "CPU_mC": [
+      82625
+    ],
+    "supervisor_live": true,
+    "recorded_identity_files": [],
+    "kfd_details": [
+      {
+        "pid": 185238,
+        "start_ticks": 82930730,
+        "state": "S",
+        "parent": 185237,
+        "group": 185237,
+        "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-panel-model256k-20261031-r647/qwen-bench",
+        "matches_this_window_executable": true
+      }
+    ],
+    "case_reviews": {},
+    "file_sizes": {
+      "keeper-progress.jsonl": 152,
+      "0-profile-control-262144.jsonl": 12446
+    }
+  }
+}

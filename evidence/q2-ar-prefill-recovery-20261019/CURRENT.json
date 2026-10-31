@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
+  "next_action": "Observe the same R647 process;finish all128frontiers and closure before deciding candidate/default. Never restart on observation timeout.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -4986,10 +4986,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": {
-    "classification": "progress",
-    "evidence": "24dd75b0b implements/compiles/host-tests and links R643 private HC panel qualifier with exact50native function preservation"
-  },
+  "previous_goal_turn_classification": "no_progress_status_only_R646_already_committed",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6367,10 +6364,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": {
-    "classification": "progress",
-    "evidence": "R644 actual GPU fixture/review/driver0;36hashes/external scans/exactCPUreplay. All3resident consumers improve in both orders/all6pairs;preparation scopes mixed. Next action shared C17 model integration,not another unchanged component run."
-  },
+  "current_goal_turn_classification": "progress_R647_actual_full_context_original_model_admitted_and_observed_live",
   "last_completed_block": {
     "id": "R642",
     "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
@@ -14174,7 +14168,23 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-hc-up-panel-model256k-20261031-r647",
+    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k",
+    "admission": {
+      "at": "2026-10-31T06:28:57.457187+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 185207,
+      "supervisor_start_ticks": 82928131
+    },
+    "future_grant": false
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -21919,5 +21929,40 @@
     "leases": [],
     "ports": [],
     "future_grant": false
+  },
+  "r647": {
+    "status": "ADMITTED_FULL_CONTEXT_ACTIVE",
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/window-plan.json",
+    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md",
+    "GPU_started": true,
+    "source_commit": "e4f130236c0e2cd0c6dbdd80f9f96c1685f26426",
+    "same_binary": true,
+    "numerical_or_core_rebuilt": false,
+    "normal_default_changed": false,
+    "MTP_paused": true,
+    "future_grant": false,
+    "admission": {
+      "at": "2026-10-31T06:28:57.457187+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 185207,
+      "supervisor_start_ticks": 82928131
+    },
+    "model_performance_assessed": false,
+    "released": false
+  },
+  "runtime": {
+    "local_exec_session": 60756,
+    "local_launcher_pid": 2503977,
+    "local_launcher_start_ticks": 44959032,
+    "remote_supervisor_pid": 185207,
+    "remote_supervisor_start_ticks": 82928131,
+    "status": "active",
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0001.json"
   }
 }

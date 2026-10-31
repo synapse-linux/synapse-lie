@@ -1,3 +1,20 @@
+## 2026-10-31 — R647 START: actual full-context HC comparison active
+
+R647 admitted 2026-10-31T06:28:57.457187+00:00 after fresh live gates;supervisor
+185207/start82928131;both masked preflights0. The first256K
+diagnostic is observed live;no new throughput/completion claim yet. Two
+profiles,two warmups and four fullABBAwalks remain under bounded automatic
+closure. SameR646binary/GPUobjects;normalR627unchanged,MTPpaused.
+
+## 2026-10-31 — R647 full-context HC panel comparison frozen
+
+R647 extends the actual R646 +0.249338% PP result to all128frontiers2K-256K.
+Same retained executable/core/GPUobjects; no rebuild or precision change.
+Full-context protocol/rejection tests and fresh R646 closure/live checks pass.
+Two profiles,two warmups,four full ABBA walks are frozen,not yet admitted.
+NormalR627unchanged,MTPpaused,no futuregrant.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md).
+
 ## 2026-10-31 — R646 actual HC original-model 8K comparison: small gain retained
 
 Eight original-Q2 model commands, frozen independent review and driver exit0;

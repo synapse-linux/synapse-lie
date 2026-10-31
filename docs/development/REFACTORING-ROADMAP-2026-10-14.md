@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 31 — existing P05: R647 full-context follow-up frozen
+
+R646 actual original-model PP gain through8K is retained. R647 now freezes
+the same exact binary and consumers for all128frontiers2K-256K;method/fresh
+state tests pass. Actual execution is now admitted;completion/closure and normal-delivery gates
+remain open. No new phase ID,default change,MTPwork or futuregrant.
+[Exact R647 scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md).
+
+
 
 ## October 31 — current optimization checkpoint, existing proposal IDs
 

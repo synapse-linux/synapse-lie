@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[HC panel R647 full-context scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md)
+is admitted and active for the exact R646 binary through256K;no final rates yet.
+The measured R646 gain through8K is +0.249338%PP. NormalR627 remains selected.
+
 [R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md)
 is complete:all eight commands/review/driver0,147hashes,exact CPUreplay,two
 external scans and all128published cells/768raw samples verified. Same-binary
