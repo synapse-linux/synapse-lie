@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/final-missing-object.stderr.log",
+  "sha256": "d01ce25ef1cc37b298d122f8b528ceaa5866b899afba1e172d93f9b5151ee31a",
+  "utf8": "CMake Error at cmake/qwen-iq2-header-reuse-model.cmake:24 (message):\n  IQ2 header-reuse comparison requires the retained qualified numerical\n  object\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake:4 (lie_qwen_iq2_header_reuse_model_object_check)\n\n\n",
+  "unchanged_frozen_source": true
+}

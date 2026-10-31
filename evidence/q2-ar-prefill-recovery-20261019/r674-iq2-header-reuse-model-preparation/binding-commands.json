@@ -1,0 +1,90 @@
+[
+  {
+    "label": "runtime-leaf-configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/cmake/gufo-runtime",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/runtime",
+      "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/source",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DENGINE_ENABLE_HIP=ON",
+      "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC=ON",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/candidate.o",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT_SHA256=dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "qualified-object-pin",
+    "argv": [
+      "cmake",
+      "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/candidate.o",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT_SHA256=dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "missing-object",
+    "argv": [
+      "cmake",
+      "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/absent.o",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "label": "relative-object",
+    "argv": [
+      "cmake",
+      "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=relative.o",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "label": "wrong-object",
+    "argv": [
+      "cmake",
+      "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/wrong.o",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  },
+  {
+    "label": "symlink-object",
+    "argv": [
+      "cmake",
+      "-DROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-binding-r674/linked.o",
+      "-DLIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT_SHA256=dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/object-check.cmake"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 1
+  }
+]

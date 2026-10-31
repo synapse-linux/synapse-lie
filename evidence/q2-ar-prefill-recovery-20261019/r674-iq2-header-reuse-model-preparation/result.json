@@ -1,0 +1,134 @@
+{
+  "schema": "lie.qwen.iq2-header-reuse-model-preparation.v1",
+  "passed": true,
+  "source_commit": "1a4b26825e0878a9346ec19f710187efe0715046",
+  "previous_goal_turn": "no progress: status recap only; this block implements and verifies the missing shared caller",
+  "source_has_uncommitted_qualification_updates": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "actual_model_launch_verified": false,
+  "normal_default_changed": false,
+  "private_instance": "Exact current BN128 raw F16 header reuse R671/R673",
+  "runtime_caller": "shared Executor::MoeExperts gate_up -> lie_qwen_iq2_header_reuse_model_submit -> retained lie_qualify_iq2_feature_header_reuse",
+  "model_source_recipe": "adapters/gufo-state/qwen-iq2-header-reuse-model-entry-edits.json",
+  "shared_C17_owner": true,
+  "bench_and_server_use_same_model_archive": true,
+  "exact_borrowed_bindings_and_stream": true,
+  "no_allocation_wait_or_new_thread": true,
+  "equal_candidate_module_residency_both_arms": true,
+  "no_fallback_after_accepted_failure": true,
+  "existing_feature_shape_and_normal2K_8K_scope_reused": true,
+  "session_signatures_unchanged": true,
+  "MTP_vision_and_speculative_guards_preserved": true,
+  "concurrent_throughput_qualified": false,
+  "actual_CTests": 3,
+  "normal_and_sanitized_C17_owner": true,
+  "qualified_arms_per_mode": 8,
+  "native_fallback_recordings_per_mode": 52,
+  "null_and_binding_refusals_per_mode": 20,
+  "source_recipe_refusals": 3,
+  "object_pin_refusals": 4,
+  "actual_runtime_CMake_binding": true,
+  "clean_full_product_build_claimed": false,
+  "all37_current_GPU_images_exact": true,
+  "extra_GPU_images": 1,
+  "extra_image_exact_R671_R673": true,
+  "host_residency_wrapper_has_no_device_module": true,
+  "numerical_GPU_object_recompiled": false,
+  "source_finalization": {
+    "changed_after_CTests": [
+      "kernels/hip/qwen_flash/iq2_header_reuse_residency.hip"
+    ],
+    "reason": "Host-only residency bridge needed explicit hip_fp16.h; actual corrected compile/link passes. Tested C17 and recipe sources unchanged.",
+    "changed_after_binding": [
+      "third_party/gufo/qwen-iq2-header-reuse-model.json"
+    ],
+    "provenance_only": "Correct the recorded shared runtime function name to Executor::MoeExperts; source/compile/link inputs unchanged."
+  },
+  "retained_setup_failures": [
+    "thermal-integration/result.json",
+    "thermal-integration-final/result.json",
+    "thermal-model-build/result.json"
+  ],
+  "build_receipt_sha256": "fe1330394dfced47cf06ff0153f21a5ec410a76ec730e5d76dcf4959fd37aebe",
+  "integration_tests_sha256": "8b16ffa03cad4400a36a9463935fac7d8a9afc57ecf9ea4221eb864cefeca3bc",
+  "binding_checks_sha256": "01840e45d86c788dacfdba696f7c85456aa46c9f0b57f766e21ad6b05bf46f60",
+  "source_sha256": {
+    "include/lie/hip_qwen_iq2_header_reuse_model.h": "b1055fe59c05d15f7c508e1d5605b764a805cc67b4eef21a06791759400644a6",
+    "src/models/qwen_iq2_header_reuse_submit.c": "b3e47a7f9bd325449294dd9e8260b70fe87c59e13b0cf8873303d0c6612c100f",
+    "kernels/hip/qwen_flash/iq2_header_reuse_residency.hip": "10beb186e0862430210bc3f82603766fbddf62d9ba49731d74156559f60feea0",
+    "tests/test_qwen_iq2_header_reuse_model.c": "559ca1a02be01eaf9eda937d526ac7cf4a8ba181d20bf1c91045f2792c4d3054",
+    "tests/qwen_iq2_header_reuse_model_recipe.cmake": "4004982f803130359b53c4b12cf19cdfc102f262398ce1f6fb476418d9ad6c34",
+    "tools/qualification/iq2_header_reuse_model/CMakeLists.txt": "278c87ea4e9697db0f7eb954ee39ef5b63e56264d434be21a12e671c9658feb4",
+    "adapters/gufo-state/qwen-iq2-header-reuse-model-entry-edits.json": "a1d32980250d1a71290fd8bafde063b571f14032fcfa7b672e4e63b6ec36f921",
+    "cmake/qwen-iq2-header-reuse-model.cmake": "a6343f89542f946140370123efd0c756e2405869c2802291facd52f4eea13c60",
+    "cmake/provider/Source.cmake": "c5607fb71b8d5cda9c9d3066168f459784cef1613642c9244973d69f325d374e",
+    "cmake/provider/Build.cmake": "aba453062c25a1fa2ef00ee7e2df382516d7cdfed433055348fe7edec2b8315b",
+    "cmake/gufo-runtime/CMakeLists.txt": "82f9ea8636e4fa8ed635293df34cb3b1f4d61ccfcf27a7f8b69e380713247ec3",
+    "cmake/qwen-matrix.cmake": "0330e448d279328c49b03f99ca2948661900f4a933d9b8be529ec0dc3fdc6824",
+    "third_party/gufo/qwen-iq2-header-reuse-model.json": "176649d43f8f46713330d56c82367a640d679a831adddbe0460b3cda8d2e93cc"
+  },
+  "actual_compiled_executor_sha256": "ed3041cddf3c10abc03816b0e1a88c90d9dae4e4ce0fb1708e46e3629445f1bf",
+  "binaries": {
+    "bench": {
+      "path": "build/iq2-header-reuse-model-r674/synapse-lie-bench",
+      "sha256": "f8b4b97422f46aa10160a045959cda6f3fc26c3d05a486e5aa4bb02789dc0826"
+    },
+    "server": {
+      "path": "build/iq2-header-reuse-model-r674/synapse-lie-server",
+      "sha256": "1278acfa67b023e668b84a16982c81d66cee423bf1f610318c1812c63870b4ae"
+    },
+    "captured": {
+      "path": "build/iq2-header-reuse-model-r674/synapse-lie-bench-captured",
+      "sha256": "f5aa0a673da2cb7133101cc668096aabb83d98f789710e38043b5a715da49bae"
+    }
+  },
+  "archives": {
+    "core": {
+      "path": "build/ssm-grid4-normal-r654/libgufo_core.a",
+      "sha256": "a79192b4a9659c0ebc0e12d2caccf563e85410eac68087b9f456cf089eff7312",
+      "changed_members": [
+        "qwen_ssm_component.c.o"
+      ]
+    },
+    "matrix": {
+      "path": "build/ssm-grid4-normal-r654/liblie_qwen_matrix.a",
+      "sha256": "3140daf5e1428157ad8bf824d7406c0ed4c33f0179e3d556651be60788bb65cf",
+      "changed_members": [
+        "qwen_ssm_component.c.o"
+      ]
+    },
+    "model": {
+      "path": "build/iq2-header-reuse-model-r674/libgufo_qwen38_flash_next.a",
+      "sha256": "6ed9b3669c00dcaa7905c6e26b64254d01f8d17cfab65e47afb4477c4bc4fcd8",
+      "changed_members": [
+        "executor.cpp.o"
+      ],
+      "added_members": [
+        "qwen_iq2_header_reuse_submit.c.o",
+        "iq2_header_reuse_residency.hip.o",
+        "iq2-header-reuse-qualified.o"
+      ]
+    }
+  },
+  "candidate_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r674-iq2-header-reuse-model-preparation/private-complete-images/co00.hsaco",
+    "sha256": "42f1791b5e07e3fe58b67838c9ecc8a022b8aa0a0f1b71283dc0efac9f2cd4ab"
+  },
+  "qualified_object": {
+    "path": "build/iq2-header-reuse-model-r674/iq2-header-reuse-qualified.o",
+    "sha256": "dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115"
+  },
+  "hip_fatbin_sha256": "7a11c1e6ef34daed12366ff0180875902177289c067b89815d6d7ff18a2ac3a4",
+  "selected_normal_build": "build/ssm-grid4-normal-r654",
+  "MTP_optimization_paused": true,
+  "open_gates": [
+    "Fresh frozen original-model GPU scope and live checks",
+    "Actual OFF/ON model launches, equal loaded numerical images and unchanged phase/shape paths",
+    "Matched C1 ordinary AR PP2048/chunk2048/TG128 corpus-walk ABBA and all samples",
+    "Further context qualification and automatic normal delivery only after measured model benefit"
+  ],
+  "future_grant": false,
+  "goal_complete": false
+}

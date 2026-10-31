@@ -42,7 +42,11 @@
       42refusals/three complete images/86hashes/exactCPUreplay/two scans.
       Complete mixed operator -0.274772%/-0.215294%,both orders favorable,
       11/12 measured pairs faster;retain all16pairs and old counterevidence.
-- [ ] Connect the exact qualified R671 object through the shared C17 model
+- [x] R674 connects the exact qualified R671/R673 object through the shared
+      C17 model owner:3 focused CTests/sanitizers,actual runtime binding/four
+      object refusals,three client links,37 native images plus exact candidate.
+      No numerical rebuild or normal-default change;model launch/PP/TG pending.
+- [ ] Qualify the connected exact R671 object through the shared C17 model
       owner,then canonical C1 AR PP2048/TG128 corpus-walk comparison and
       supported full-context/default admission. No operator-to-model prediction.
 - [ ] Use that current envelope for a distinct material work/byte reduction;

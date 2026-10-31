@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+R674 links the GPU-qualified IQ2 header-reuse object through the shared C17
+bench/server model caller. CPU/sanitizer, source binding and three client-link
+checks pass; model PP/TG qualification remains pending.
+[Tests and exact scope](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL-PREPARATION-R674.md).
+
 [R673 actual current-IQ2 header-reuse GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-COMPONENT-R673.md)
 passes 870 complete output pairs / 3264 FP64 witnesses, actual graphs and
 three loaded images, all 86 hashes and exact saved CPU replay. Complete

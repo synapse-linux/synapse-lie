@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "previous_sha256": "9c3ddf8edd9216ea2dd0ee9509a7924e1ccddafe791e73aeb8ce7945dbc7437c",
+  "current_sha256": "86e4f7ed8bf8e9250763507bcb8348c3cde769a9bf081a5edf2eb2eba9a4be70",
+  "changed_top_level_keys": [
+    "latest_completed_block",
+    "next",
+    "next_CPU_action",
+    "next_action",
+    "next_available_safe_action",
+    "r674"
+  ],
+  "normal_selection_and_latest_GPU_release_unchanged": true
+}

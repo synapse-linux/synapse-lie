@@ -9,6 +9,7 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R674 shared IQ2 model caller |Three C17/ASan/UBSan/LSan/recipe CTests,actual runtime binding/four object refusals,three real client links,37 native images plus exact R673 image|No model GPU run at this preparation checkpoint|PP2048/TG128 model screen remains open;[actual integration tests](IQ2-HEADER-REUSE-MODEL-PREPARATION-R674.md)|
 | R673 current IQ2 header reuse |Nine qualifier CTests,70method/20fresh-state controls,exact savedCPUreplay|Two gathers/review/driver0;870pairs/3264FP64/graphs/images/86hashes/two scans pass|Operator -0.274772%/-0.215294%,both orders favorable;model gate open;[all results](IQ2-HEADER-REUSE-COMPONENT-R673.md)|
 | R672 header-reuse qualifier |Nine CPU/sanitizer/reader CTests, exact saved numerical objects/three full images/current48maps, masked preflight|No GPU execution at R672 itself; separate R673 gate|No t/s; [actual build](IQ2-HEADER-REUSE-QUALIFIER-R672.md)|
 | R671 current IQ2 header lifetime |Two CPU/sanitizer CTests, 10485760 integer comparisons per mode, three refresh mutants and three compiler refusals, exact selected control ISA/ABI/tables|R673 above completes the actual operator gate|No t/s or default change; [private preparation](IQ2-FEATURE-HEADER-REUSE-PREPARATION-R671.md)|

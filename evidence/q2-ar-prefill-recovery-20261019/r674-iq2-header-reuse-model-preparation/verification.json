@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "source_and_actual_linked_bytes_verified": true,
+  "one_C17_submit_definition_per_client": true,
+  "three_clients_same_fatbin": true,
+  "actual_runtime_leaf_binding_verified": true,
+  "all37_native_images_and_exact_R673_candidate_verified": true,
+  "numerical_object_rebuild": false,
+  "normal_selection_and_last_GPU_release_preserved": true,
+  "model_GPU_gate_open": true,
+  "all_setup_failures_preserved": true,
+  "goal_complete": false,
+  "future_grant": false
+}

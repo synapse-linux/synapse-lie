@@ -1,3 +1,14 @@
+## 2026-10-31 — Private IQ2 header-reuse model submission
+
+The shared C17 `lie_qwen_iq2_header_reuse_model_submit` borrows the existing
+feature-wide request/scope/bindings/stream after common executor admission.
+Both eligible OFF/ON arms resolve the exact retained candidate module; accepted
+failure never retries. Native tails and unsupported phase/context/shape paths
+keep their existing owner. No public execution ABI,session signature,precision,
+model format or normal default changes. Three focused CTests/sanitizers and
+actual bench/server/captured links pass;original-model GPU/rate gate remains
+open in R674. The host residency bridge has no device module.
+
 ## 2026-10-31 — IQ2 header lifetime actual GPU qualification
 
 R673 verifies the unchanged original-format header lifetime on GPU:870full

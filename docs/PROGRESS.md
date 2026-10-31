@@ -1,3 +1,14 @@
+## 2026-10-31 — R674 IQ2 shared model caller and client links complete
+
+Exact R671/R673 header-reuse object now reaches the common C17 model owner and
+actual bench/server/captured links, with the same private OFF/ON fatbin. Three
+CPU/sanitizer/recipe CTests, actual runtime binding and four object refusals
+pass. All37 normal images and unrelated archive members remain exact;one exact
+qualified image is added,with no numerical rebuild. Every setup exit1 remains.
+This closes source/build integration,not model GPU launch or PP/TG. NormalR654
+selected,MTPpaused;fresh matched PP2048/TG128 corpus-walk is next.
+[Actual caller, tests and remaining measurement](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL-PREPARATION-R674.md).
+
 ## 2026-10-31 — R673 current IQ2 header reuse GPU qualified
 
 Both current-parent mixed-route gathers pass arrays/FP64/graphs/refusals and

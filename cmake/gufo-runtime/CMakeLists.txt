@@ -342,6 +342,8 @@ option(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC
   "Build the internal original Q2 global32 prefill comparison" OFF)
 option(LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC
   "Build the internal qualified reuse-aware Q2 prefill comparison" OFF)
+option(LIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC
+  "Build the internal qualified IQ2 header-reuse prefill comparison" OFF)
 option(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC
   "Build the internal qualified late-V attention staging comparison" OFF)
 option(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
@@ -616,6 +618,26 @@ if(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC)
     "${LIE_ROOT}/src/models/qwen_attention_wave_submit.c"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
     "LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC=1")
+endif()
+if(LIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC)
+  include("${LIE_ROOT}/cmake/qwen-iq2-header-reuse-model.cmake")
+  lie_qwen_iq2_header_reuse_model_check("${LIE_QWEN_Q2_OPTIMIZED}" "${LIE_HIP_ARCHITECTURE}")
+  lie_qwen_iq2_header_reuse_model_object_check()
+  set_source_files_properties("${LIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+  target_sources(gufo_qwen38_flash_next PRIVATE
+    "${LIE_QWEN_IQ2_HEADER_REUSE_QUALIFIED_OBJECT}"
+    "${LIE_ROOT}/src/models/qwen_iq2_header_reuse_submit.c"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip")
+  set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip"
+    PROPERTIES LANGUAGE HIP)
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS --offload-host-only)
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/src/models/qwen_iq2_header_reuse_submit.c"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_header_reuse_residency.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC=1")
 endif()
 if(LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC)
   include("${LIE_ROOT}/cmake/qwen-q2-reuse4-model.cmake")
