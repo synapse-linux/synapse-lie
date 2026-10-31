@@ -1,0 +1,4 @@
+test-postprocess.py 0
+test-publication.py 0
+test-raw-publication.py 0
+{"passed": true, "actual_tests": 3, "GPU_used": false, "performance_assessed": false}

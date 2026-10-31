@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_saved_R641_results": true,
+  "regions": [
+    {
+      "region": "unchanged-earlier-prefix",
+      "first_frontier": 2048,
+      "last_frontier": 65536,
+      "contexts": 32,
+      "arms": {
+        "control": {
+          "PP": 1502.0974068629178,
+          "AR": 27.5212048404052,
+          "prefill_ns": 87259321134,
+          "decode_ns": 297661386829,
+          "samples": 64
+        },
+        "candidate": {
+          "PP": 1502.311081235234,
+          "AR": 27.523224464605505,
+          "prefill_ns": 87246910202,
+          "decode_ns": 297639544761,
+          "samples": 64
+        }
+      },
+      "orders": [
+        {
+          "order": "AB",
+          "PP_delta_percent": -0.0505948260481448,
+          "AR_delta_percent": 0.13590849300697538
+        },
+        {
+          "order": "BA",
+          "PP_delta_percent": 0.07914813147116284,
+          "AR_delta_percent": -0.12087600202735915
+        }
+      ],
+      "PP_delta_percent": 0.014225067651407741,
+      "AR_delta_percent": 0.007338429447467654
+    },
+    {
+      "region": "late-V-eligible",
+      "first_frontier": 67584,
+      "last_frontier": 262144,
+      "contexts": 96,
+      "arms": {
+        "control": {
+          "PP": 1355.4523457724197,
+          "AR": 26.2664584344365,
+          "prefill_ns": 290099464748,
+          "decode_ns": 935641935183,
+          "samples": 192
+        },
+        "candidate": {
+          "PP": 1355.1716516754739,
+          "AR": 26.269100738942043,
+          "prefill_ns": 290159552492,
+          "decode_ns": 935547822677,
+          "samples": 192
+        }
+      },
+      "orders": [
+        {
+          "order": "AB",
+          "PP_delta_percent": -0.056146000565815424,
+          "AR_delta_percent": 0.13747614739108016
+        },
+        {
+          "order": "BA",
+          "PP_delta_percent": 0.014771160910287406,
+          "AR_delta_percent": -0.1170047309716038
+        }
+      ],
+      "PP_delta_percent": -0.02070851829069076,
+      "AR_delta_percent": 0.010059614668400663
+    }
+  ],
+  "measured_samples": 512,
+  "warmup_samples": 256,
+  "existing_native_late_start": 65536,
+  "first_eligible_frontier": 67584,
+  "context_cutoff_fitted": false,
+  "minimum_gain_floor": null,
+  "early_values_used_to_renormalize_late_measurements": false,
+  "causal_gain_proven": false,
+  "normal_admission": false,
+  "samples_sha256": "543c7c2e23b71ae313d54704b84baac477a5583cd5f76995442fc19a3a65acad"
+}

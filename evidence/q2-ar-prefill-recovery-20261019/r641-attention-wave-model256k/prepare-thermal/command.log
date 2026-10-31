@@ -1,0 +1,1 @@
+{"prepared": true, "GPU_used": false, "cases": ["profile-control-262144", "profile-candidate-262144", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"], "frontiers": 128, "whole_seconds": 12000}

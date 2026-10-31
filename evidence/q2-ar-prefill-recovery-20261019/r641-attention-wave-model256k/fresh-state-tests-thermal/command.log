@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/test-freeze.py", line 6, in <module>
+    p=m.local_ready();prior,v=m.closed_predecessor(p)
+                              ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/freeze-plan.py", line 38, in closed_predecessor
+    assert replay['passed'] and replay['actual_CPU_replay'] and replay['saved_review_exactly_reproduced'] and replay['saved_artifact_hashes_reverified_after_replay']
+                                                                                                              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'saved_artifact_hashes_reverified_after_replay'

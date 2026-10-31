@@ -1,25 +1,22 @@
-## 2026-10-31 — R641 original-model comparison START, active scope
+## 2026-10-31 — R641 original-model comparison FINE
 
 Run`lie-q2-attention-wave-model256k-20261031-r641`,planSHA256
 `31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932`.
-Admitted01:35:18.433538UTC,supervisor181426/start81164564;both masked
-preflights0. One same-binary original-Q2 C1AR/noMTP scope:two256KTG1profiles,
-two full warmups,four full2K-256KABBA PP2048/chunk2048/TG128walks. Native
-earlier prefixes/AR,private wave-staging only in existing late-V start>=65536.
-Both256Kprofiles/case reviews now0;actual candidate1152late launches,OFF0,
-both full images resident and unchanged other geometry/AR counts verified.
-Both full256Kwarmups and three measured128-frontier/output-ID reviews now0;
-final control-b PID182951/start81644599 running. One measured walk remains.
-First measured AB pair
-PP-0.054863%;this is provisional,not a complete ABBA result or admission.
-No final review,closure or causal ARgain claimed.
-Keeper owns stop-first-failure,review/strong closure/release;
-two external scans and exact CPUreplay remain. Profile900s/walk1500s/whole
-12000s/CPU100C. Owner-waivedleases=[]/ports=[];no waived operation or future
-grant. No remote build/install/tuning/model hash/mutation/foreign cleanup.
-R639strong/release/currentregistry/KFD/modelstat/storage verified before stage.
-NormalR627selected,MTPpaused. This is an active window,not a released GPU.
-[Frozen scope and required model gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-PLAN.md).
+Eight model commands/two masked preflights/frozen review/driver exit0;
+147artifact hashes,exact saved CPUreplay,two external scans and final
+128tablecells/768raw samples verified. StrongSHA256
+`9817a79b51c79c77f1f414a9d2528d7babd670cdbaa601855538c5841fd22753`;
+releaseSHA256
+`1793d1aa5b9cd64bf8c771010e64eb2ff7bc9b3d914096c388f55fd5a18049b9`
+at03:09:24.841291UTC. Owned PID/start/groups absent in both external scans,
+KFDempty,boot/modelstat/registry exact. Scans precede CPUreplay;no later scan
+claimed. Owner-waivedleases=[]/ports=[];no waived lock operation/port check.
+No own job/FD/lease/waiter/reservation/future grant. No build/install/tuning,
+model payload hash/mutation or foreign cleanup. NormalR627selected,MTPpaused.
+
+Full2K-256K C1AR PP2048/chunk2048/TG128 ABBA PP-0.012633%;orders opposing.
+Private late-V candidateOFF;no fitted cutoff,minimum gain floor or ARcausal
+claim. [Complete128-row report and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md).
 
 ## 2026-10-31 — R639 actual GPU qualification FINE
 

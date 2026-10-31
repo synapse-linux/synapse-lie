@@ -1,27 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-[R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-PLAN.md)
-is admitted and running: same binary OFF/ON, full PP2048/TG128 C1 AR corpus
-walk through256K, no MTP. Both profiles, both warmups and the first measured
-control/candidate pair and candidate-b passed; the final control-b is running.
-Seven of eight model commands are complete. First-pair PP-0.054863% is provisional; the opposite
-order, final result and closure remain pending. R639 below remains the latest
-completed GPU operator test.
+[R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md)
+is complete:all eight commands/review/driver0,147hashes,exact CPUreplay,two
+external scans and all128published cells/768raw samples verified. Same-binary
+PP2048/TG128 C1AR,noMTP,full2K-256K ABBA. PP1389.362to1389.187tok/s
+(-0.012633%),orders-0.054863/+0.029651%;candidate remains privateOFF.
+The existing late-V interval is also slightly negative with opposing orders.
+No gain floor,fitted cutoff or isolated ARgain. NormalR627selected,MTPpaused.
+Native PP2K1698.363,128K1380.953,256K1281.531;the old800collapse is absent.
 
 [R640 shared attention caller](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL-PREPARATION-R640.md)
-now passes five host contracts, including sanitizers, and all three client
-links/masked preflights with unchanged qualified GPU objects. Its original-model
-GPU dispatch is now verified in R641 above; the complete ABBA PP/TG gate is
-still running. The R640 host checks themselves are not throughput evidence.
-
+passed host/sanitizer/build gates;R641 now verifies its actual model launches,
+full loaded images and outputs,but does not admit the private optimization.
 The [latest experiment/test index](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
-separates actual GPU results from CPU preparation. R639 now completes the private
-attention GPU test:101,117,952bit-exact elements,three graphs,both full images,
-96operator timing samples,30hashes/exact replay/closure pass. Actual-mask latency
-improves0.55/0.44/0.41% at8K/128K/256K and regresses0.76% at32K;all controls
-remain. The candidate stays private for model qualification. R636 below remains
-the latest original-model PP/TG comparison;normalR627selected,MTPpaused.
+links the full tests,all128context/order rows and every warmup/measured sample.
+R639's component gains and regressions remain retained in their original scope.
 
 [R636 full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.

@@ -1,3 +1,31 @@
+## 2026-10-31 — R641 complete model benchmark/replay/publication pass; private OFF
+
+All8modelcommands/two masked preflights/frozen review/driver0;147artifact
+hashes,exact saved CPUreplay,two external scans and all128published rows/768
+raw warmup/measured samples pass. Full2K-256K C1AR PP2048/chunk2048/TG128,
+noMTP,samebinary/path OFF/ON. PP1389.362113to1389.186598(-0.012633%);
+AB-0.054863%,BA+0.029651%. Existing late-V interval-0.020709%,also opposing
+orders. All56positive context means/27positive-in-both-order cells retained;
+no timing-fitted selector or gain floor. Native earlier-prefix variations
+are not private-kernel benefits. AR+0.009403%is unchanged-dispatch guard.
+Numerical/model launch/image/output gates pass,but useful positive model
+benefit is unproven;private candidateOFF,normalR627selected,MTPpaused.
+
+Native control PP2K1698.363,128K1380.953,256K1281.531;no800collapse.
+Both diagnostic proofs and all interim measured observations exactly match
+final strong inventory. Current cost table57names/13families closes exactly;
+profiled costs remain distinct from throughput. Complete report,all128order
+rows,all768CSV samples,region metrics,full raw archive and source/command
+failures remain retained. No unchanged full-model retry is proposed.
+
+Strong9817a79b51c79c77f1f414a9d2528d7babd670cdbaa601855538c5841fd22753;
+release1793d1aa5b9cd64bf8c771010e64eb2ff7bc9b3d914096c388f55fd5a18049b9
+at03:09:24.841291UTC. Both owned PID/group scans empty,KFDempty,boot/model
+stat/registry exact. Waivedleases/ports remain[];no current GPUjob/futuregrant.
+Next intake returns to current measured expensive operators and actual
+operand reuse/byte/instruction budget,without new precision loss or retrying
+this unchanged staging variant. Overall2300PP/37AR objective remains open.
+
 ## 2026-10-31 — R641 candidate-b passed; final control-b running
 
 Candidate-b and its complete128-frontier/output-ID review exited0;all128

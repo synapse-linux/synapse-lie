@@ -1,0 +1,8 @@
+{
+  "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/collected.tar.zst",
+  "bytes": 12794325,
+  "sha256": "f8eb8afa874afabc89955ebb4af90207851d1180325df85251b4787e6ad995b0",
+  "codec": "zstd3-long27-single-thread",
+  "source_controlled": false,
+  "complete_raw_inventory_retained": true
+}

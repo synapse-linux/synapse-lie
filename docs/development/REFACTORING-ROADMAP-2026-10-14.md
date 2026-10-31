@@ -1,6 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October 31 — current optimization checkpoint, existing proposal IDs
+
+The selected normal build is R627, qualified by R628. R641 is the latest
+completed GPU/model comparison: eight commands and independent review pass,
+147 artifacts are hash-verified, exact CPU replay and two external scans pass,
+and all 128 published context rows and 768 raw samples are checked. Its private
+attention candidate remains OFF: PP -0.012633%, with opposite AB/BA signs.
+The existing late-V interval is also slightly negative. The older chronological
+entries below retain their checkpoint decisions; they are not current admission
+or pending-run notices. Existing refactoring phase IDs remain unchanged.
+
+Within the existing P07 attention/indexer item:
+
+- [x] R637 binds the selected native attention ISA and checks packet ownership.
+- [x] R638 implements the private wave-owned K staging axis and compiles it.
+- [x] R639 executes complete GPU numerics, changed-input graphs, full-image
+  checks and operator timings. Retain its small gains and negative controls.
+- [x] R640 shares the C17 model gate and builds bench/server/captured clients;
+  host contracts and sanitizers pass.
+- [x] R641 verifies actual model launches/residency, full 2K–256K PP2048/TG128
+  C1 AR ABBA, exact outputs, closure, replay and complete result publication.
+- [x] Retain all positive and negative cells; keep this concrete candidate
+  private/OFF. No unchanged retry, fitted context cutoff or minimum gain floor.
+- [ ] Select a distinct costly-operator/operand-reuse mechanism using the
+  current trace, actual caller/format and priced byte/instruction budget.
+  Broader P07 and the overall 2300 PP / 37 ordinary AR objective remain open.
+
+P01 SSM LDS delivery is selected through R627/R628. P03 global32 remains private
+OFF after its separate R636 full-context comparison. MTP optimization remains
+paused. No new GPU window, default change or whole-phase closure follows here.
+[Latest actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[Complete R641 result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md).
+
 ## October20 — source consolidation status
 
 This records commit status; existing phase IDs and qualification decisions below

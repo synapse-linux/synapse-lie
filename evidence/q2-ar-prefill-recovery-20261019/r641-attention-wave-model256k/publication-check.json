@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "all768_raw_prefixes_outputs_and_times_verified": true,
+  "all128_published_cells_and_order_deltas_verified": true,
+  "artifact_hashes_reverified": 147,
+  "raw_output_tokens": 98304,
+  "normal_default_changed": false,
+  "verifier_source_sha256": "37c73aa5c1dc6113937db1182e2271b547416708a97f360c3ad2381c4212beac",
+  "receipt_sha256": "830e7c4246469bfa87defd0c30133692ac47a84d653f6460d41830408adcd5ac",
+  "goal_complete": false
+}

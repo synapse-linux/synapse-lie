@@ -1,0 +1,17 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"read_only\": true, \"bytes\": 11121516, \"latest_complete_walk_point\": {\"event\": \"walk_point\", \"prompt_tokens\": 94208, \"prefill_tokens\": 2048, \"output_tokens\": 128}, \"complete_ABBA\": false, \"new_GPU_work\": false}\n",
+  "stderr": "",
+  "observed": {
+    "read_only": true,
+    "bytes": 11121516,
+    "latest_complete_walk_point": {
+      "event": "walk_point",
+      "prompt_tokens": 94208,
+      "prefill_tokens": 2048,
+      "output_tokens": 128
+    },
+    "complete_ABBA": false,
+    "new_GPU_work": false
+  }
+}

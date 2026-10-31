@@ -1,31 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
-# R641: original-model late-V attention comparison, active scope
+# R641: original-model late-V attention comparison, scope and checkpoints
 
-This scope is **admitted and running**, not a completed performance result.
-Run `lie-q2-attention-wave-model256k-20261031-r641`, frozen plan SHA256
+This scope is **complete,closed and independently replayed**. The
+[final report and all128rows](ATTENTION-WAVE-MODEL256K-R641.md) supersede the
+interim checkpoints below. All eight commands,review and driver exit0;
+147artifact hashes,exact saved CPUreplay,two external scans and768raw samples
+pass. PP-0.012633%,AB-0.054863%/BA+0.029651%;private candidate remainsOFF.
+The original frozen plan SHA256 remains
 `31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932`.
-Admission `2026-10-31T01:35:18.433538+00:00`, supervisor PID/start
-`181426/81164564`; both GPU-masked preflights exited 0. Both original-model
-256K profiles and their case reviews have now exited 0. Both full warmups
-and their 128-frontier/output-ID reviews also exited 0. The first measured
-pair, control-a/candidate-a, and candidate-b also passed; the final control-b
-is running at this checkpoint.
-Its KFD process resolves to this run's
-`qwen-bench`, not another installed client.
+Release `1793d1aa5b9cd64bf8c771010e64eb2ff7bc9b3d914096c388f55fd5a18049b9`
+at `2026-10-31T03:09:24.841291+00:00`. No current owned GPUjob or future grant.
 
-A read-only check of the saved profile proofs confirms 1,152 actual private
-late-V launches in ON, zero in OFF, and unchanged 12 dense/372 early calls.
-Both complete images are resident in both arms, and all other dispatch/geometry
-and AR counts agree. The profiled interval ledger closes with zero residual.
-Profiled late-attention sums are 21.286205 s native and 22.211975 s candidate;
-this adverse diagnostic is retained, not treated as unprofiled model throughput.
-One measured corpus walk, its outputs, final frozen review and closure
-are still pending. No speed/promotion claim follows from these profiles.
-The [complete signed diagnostic ledger](ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md)
-accounts for all 5.920182 s of the profiled kernel-time difference; only
-0.925770 s is in the edited late-attention family. Cause remains unproven.
+Both profiles verify1,152actual private late-V launches inON,zero inOFF,
+unchanged12dense/372early calls,both full images in both arms and unchanged
+other geometry/ARcounts. The signed diagnostic ledger closes with zero
+residual;it remains diagnostic rather than throughput evidence.
 
-## First measured AB pair: provisional visibility
+## Earlier first measured AB pair: retained provisional checkpoint
 
 Control-a and candidate-a and their physical-prefix/output-ID case reviews
 exited 0 at all 128 frontiers. The first AB pair is complete; the BA pair,
@@ -97,8 +88,8 @@ tests are not rewritten or misrepresented as tests of the updated freeze code.
 
 Each profile is bounded at 900 s; each full walk at 1500 s; review at 300 s;
 whole GPU scope at 12,000 s; CPU limit 100 C. Stop at the first failed command.
-The retained keeper owns retirement, strong closure and release; two external
-scans and exact saved CPU replay are still required. Owner-waived leases=[]
+The retained keeper completed retirement,strong closure and release;two
+external scans and exact saved CPUreplay pass. Owner-waived leases=[]
 and ports=[] remain empty; no waived operation or future grant is claimed.
 No install, conversion, tuning, service or foreign-process cleanup.
 
