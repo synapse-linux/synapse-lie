@@ -5,22 +5,22 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R638 private attention staging implemented/compiled; CPU/static verification passed, no actual GPU test yet",
+  "latest_completed_block": "R639 complete GPU attention qualification with mixed operator timing;all raw data/closure verified",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-q2-code-global32-model256k-20261030-r636",
-    "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
-    "strong_sha256": "e8da6996043b6d9d8a62894201232c8355632f895f588ec446ae70c18c0045aa",
-    "release_sha256": "3eac9b77b6794f3d49ff7cb3ef0bd90f8aaf9a6eb04e752c61fb0021dbb33c9d",
+    "label": "lie-q2-attention-wave-staging-20261031-r639",
+    "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
+    "strong_sha256": "89cc7f0d5ff83ec814c52d278b4ccaedb9882cca1402e4f1bbda3356ca1501f7",
+    "release_sha256": "5d358030a34ff46fb02eecde2a22c6b043a139f95862c6ac146dfe996b582e62",
+    "released_at": "2026-10-31T00:40:40.438345+00:00",
     "workload_passed": true,
     "actual_launch_exit": 0,
     "independent_retirement_verified": true,
     "external_passed": true,
-    "released_at": "2026-10-30T23:18:20.630396+00:00",
-    "status": "GPU_MODEL_NUMERICALLY_QUALIFIED_PERFORMANCE_NOT_PROMOTED"
+    "status": "closed_released_and_CPU_replayed"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused.",
+  "next": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -47,16 +47,16 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-code-global32-model8k-20261030-r635",
-    "plan_sha256": "fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe",
-    "strong_sha256": "71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb",
-    "release_sha256": "e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a",
+    "label": "lie-q2-attention-wave-staging-20261031-r639",
+    "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
+    "strong_sha256": "89cc7f0d5ff83ec814c52d278b4ccaedb9882cca1402e4f1bbda3356ca1501f7",
+    "release_sha256": "5d358030a34ff46fb02eecde2a22c6b043a139f95862c6ac146dfe996b582e62",
+    "released_at": "2026-10-31T00:40:40.438345+00:00",
     "workload_passed": true,
     "actual_launch_exit": 0,
     "independent_retirement_verified": true,
     "external_passed": true,
-    "released_at": "2026-10-30T21:27:20.650569+00:00",
-    "status": "GPU_MODEL_QUALIFIED"
+    "status": "closed_released_and_CPU_replayed"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused.",
+  "next_action": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R638 private HIP staging implementation/compilation/CPU/static gates complete; actual GPU qualification remains next",
+  "current_work": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6360,8 +6360,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: implemented the distinct shared-body HIP candidate,compiled both variants,bound retained parent,completed emitted ISA/wave-order and actual CPU/sanitizer/rejecting-oracle tests",
-  "last_completed_block": "R638 private attention staging implemented/compiled; CPU/static verification passed, no actual GPU test yet",
+  "current_goal_turn_classification": "progress: R638 HIP implementation/CPU/static gates,then R639 actual full GPU numerical/graph/module/timing qualification,exact CPU replay and retirement;retained small positives and opposing cells",
+  "last_completed_block": "R639 complete GPU attention qualification with mixed operator timing;all raw data/closure verified",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8168,7 +8168,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused.",
+  "next_available_safe_action": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17514,16 +17514,16 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q2-code-global32-model8k-20261030-r635",
-    "plan_sha256": "fe6cff1e579f87dff7242d84e9228b3c84d29a1ef3ed4e7b11cdb6dfbd993dfe",
-    "strong_sha256": "71eec48e1ebfb36274baaa83ccb411d7c07f91f31697e536d2828bcd5e65b1cb",
-    "release_sha256": "e8b409f6e82c4d2f778e0333ea74bccf9e54bd8cfbd5e29f62d9a7ecf9bce07a",
+    "label": "lie-q2-attention-wave-staging-20261031-r639",
+    "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
+    "strong_sha256": "89cc7f0d5ff83ec814c52d278b4ccaedb9882cca1402e4f1bbda3356ca1501f7",
+    "release_sha256": "5d358030a34ff46fb02eecde2a22c6b043a139f95862c6ac146dfe996b582e62",
+    "released_at": "2026-10-31T00:40:40.438345+00:00",
     "workload_passed": true,
     "actual_launch_exit": 0,
     "independent_retirement_verified": true,
     "external_passed": true,
-    "released_at": "2026-10-30T21:27:20.650569+00:00",
-    "status": "GPU_MODEL_QUALIFIED"
+    "status": "closed_released_and_CPU_replayed"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -18807,7 +18807,7 @@
     "normal_default_changed": false,
     "actual_GPU_qualification_result": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json"
   },
-  "latest_test_visibility": "R638 compiled/private and CPU/static only;R636 latest actual GPU/model test with global32 privateOFF",
+  "latest_test_visibility": "R639 actual GPU attention comparison complete:101117952bit-exact elements,all8timing cells/96samples,30hashes/exact CPUreplay/external scans;private retained,no default",
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
     "actual_GPU_test": true,
@@ -19054,7 +19054,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused.",
+  "next_CPU_action": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19648,5 +19648,32 @@
     "GPU_used": false,
     "normal_default_changed": false,
     "next": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused."
+  },
+  "r639": {
+    "status": "GPU_BIT_EXACT_TIMINGS_MIXED_PRIVATE_MODEL_FOLLOWUP_PENDING",
+    "receipt": "docs/development/validation/qwen-attention-wave-staging-component-r639-2026-10-31.json",
+    "receipt_sha256": "74e4e8e23394dd5d4ab9b9e29e1f9ea49b52a025ad1fbdd901b0a5ce86616bad",
+    "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
+    "GPU_used": true,
+    "model_inference": false,
+    "artifact_hashes_verified": 30,
+    "external_scans": 2,
+    "complete_elements_checked": 101117952,
+    "exact_saved_review_reproduced": true,
+    "decision": "Retain the bit-exact private candidate for original-model qualification. Actual-mask latency improves at8K/128K/256K but regresses at32K; identical-mask counterevidence remains. NormalR627 stays selected; no global default,minimum gain floor or timing-fitted cutoff.",
+    "next": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
+    "normal_default_changed": false
+  },
+  "previous_latest_release_before_R639": {
+    "label": "lie-q2-code-global32-model256k-20261030-r636",
+    "plan_sha256": "323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613",
+    "strong_sha256": "e8da6996043b6d9d8a62894201232c8355632f895f588ec446ae70c18c0045aa",
+    "release_sha256": "3eac9b77b6794f3d49ff7cb3ef0bd90f8aaf9a6eb04e752c61fb0021dbb33c9d",
+    "workload_passed": true,
+    "actual_launch_exit": 0,
+    "independent_retirement_verified": true,
+    "external_passed": true,
+    "released_at": "2026-10-30T23:18:20.630396+00:00",
+    "status": "GPU_MODEL_NUMERICALLY_QUALIFIED_PERFORMANCE_NOT_PROMOTED"
   }
 }

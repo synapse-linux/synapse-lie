@@ -1,0 +1,76 @@
+{
+  "artifact_hashes": {
+    "admission.json": "05f60c624baee04f057c2d6d48b5baa17d34ababda777e10ed0cbc6159e343da",
+    "arrays.bin": "5d965e53d0a4726abda57469816f9919ea57708f63ecb938a7e9674a14754e5b",
+    "case-0-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-fixture.observations.json": "c86861898d822a93db6486f24cfad761bfafdae7e3cd4355a27bdd5e72997a35",
+    "case-0-fixture.usage.json": "1912f77105d64f04064ff6d56334080d8ad601dcabaef5743b4cb8d79e2db6e1",
+    "core-case.py": "f7d6ac5270dec44a8fd28990078f81278ed5aca73aa87e09e2a53be7dfa77be4",
+    "expected-candidate.hsaco": "189d2d0b0da924d898e20fbd2f5eb8e817f94748c6c6ab965795b9befe2f4f51",
+    "expected-parent.hsaco": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+    "fixture-exit.json": "90b65c74c192bd03e9e76c5b9eb30734c64d5ed4794eb191eeb5732ecfdbdb96",
+    "fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture.stdout.jsonl": "2b6cd876f36981dbcbd62b7d95b9edfe46c8b251f95ce33c67d26f7155044c13",
+    "independent-review.json": "fc05de850bb6f9621c226d1f10475772f687a43721bb11300be2db029d9b52b0",
+    "independent-review.log": "0025da9b3acd55da670c848b472add6e2f175523fb9e6547f247a81a12da85ff",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "59c7914c2ab5146d5ae1251a2ae2ebec10df37c84b69f20f1f33304a6d21e1e5",
+    "independent-review.usage.json": "b7647276cc1fe9f339b0a24aa96b9ce3d86bbb6123d901300e23f424b1d6acfb",
+    "lie-attention-wave-staging-qualify": "781abf31aeebca1eefe1c4a5a5c22403331d20232cd12c805082a93816c0e154",
+    "lie-attention-wave-staging-qualify-preflight.log": "b985e02d001aef56c68e430f24446960e63fa70dc6f9da2a8e42fd0a3c07c89e",
+    "loaded-candidate-storage.hsaco": "189d2d0b0da924d898e20fbd2f5eb8e817f94748c6c6ab965795b9befe2f4f51",
+    "loaded-codeobjects.json": "38bd9e772275731aea160a77d5a4605e4367035932f190da08df5161f09bb7a7",
+    "loaded-parent-storage.hsaco": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+    "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "plan.json": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-attention-query-group-run.py": "8e6553498c4a317f0d345898d25ee25f6c1cd09c06ce9346713785428bbd4052",
+    "review-attention-query-group.py": "eb91333ea53452e12a4868a7a6d4d3ee6a07e81d86f1db9b7e582f29288938bc"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "fixture",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "fc05de850bb6f9621c226d1f10475772f687a43721bb11300be2db029d9b52b0",
+  "label": "lie-q2-attention-wave-staging-20261031-r639",
+  "owned_identities": [
+    {
+      "pid": 180968,
+      "process_group": 180968,
+      "start_ticks": 80838423
+    },
+    {
+      "pid": 180985,
+      "process_group": 180985,
+      "start_ticks": 80840531
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56",
+  "scans": [
+    {
+      "groups": {
+        "180968": [],
+        "180985": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "180968": [],
+        "180985": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-31T00:40:40.438140+00:00"
+}

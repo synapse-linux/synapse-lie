@@ -1,3 +1,34 @@
+## 2026-10-31 — R639 actual GPU qualification FINE
+
+Run`lie-q2-attention-wave-staging-20261031-r639`,planSHA256
+`f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56`.
+Fixture/independent review/driver exit0;30artifact hashes and exact saved CPU
+review pass.23records/101,117,952bit-exact elements,three changed-input graphs,
+both complete loaded images and96operator timing samples pass. StrongSHA256
+`89cc7f0d5ff83ec814c52d278b4ccaedb9882cca1402e4f1bbda3356ca1501f7`;
+releaseSHA256`5d358030a34ff46fb02eecde2a22c6b043a139f95862c6ac146dfe996b582e62`
+at`2026-10-31T00:40:40.438345+00:00`. Two external scans verify ownedPID/start/
+groups absent,KFDempty,unchangedboot/modelstat and exact registry/release links.
+Scans precede CPUreplay;no later scan or peer notification claimed. Owner-waived
+leases=[]/ports=[];no waived operation,futuregrant or own GPUjob remains.
+Actual-mask timing mixed;private candidate retained for model qualification,
+normalR627selected/MTPpaused. A later scope needs fresh frozen/live admission.
+
+## 2026-10-31 — R639 frozen attention wave-staging component scope
+
+Run `lie-q2-attention-wave-staging-20261031-r639`, plan SHA256
+`f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56`.
+One masked preflight and one synthetic complete-operator fixture:23numerical
+records,three changed-input graphs,eight timed cells across8K/32K/128K/256K,
+both arms four-query/exact-to-parent. R638actual CPU/static prerequisites pass;
+R636strong/release147hashes/replay/external scans and fresh read-only state
+verified. The keeper repeats boot/registry/KFD/model-stat/CPU/RAM/disk gates.
+900s fixture/1800s whole/CPU100C,stop first failure;review,owned retirement,
+strong closure/release,two external scans and saved CPUreplay required.
+Owner-waived leases=[]/ports=[];no waived check,remote build,model inference,
+payload hash,conversion,install,tuning,foreign cleanup or future grant.
+Frozen scope is not admission; normalR627selected and MTPpaused.
+
 ## 2026-10-31 — R636 original-model full256K FINE
 
 Run`lie-q2-code-global32-model256k-20261030-r636`,planSHA256`323718f6acf6c7957168d4112de70603371fd80689c18566b8a1ff4dc60c1613`.

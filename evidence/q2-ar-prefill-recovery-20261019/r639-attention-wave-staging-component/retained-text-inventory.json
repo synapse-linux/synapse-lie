@@ -1,0 +1,569 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/actual-window-driver-result.json",
+      "bytes": 218,
+      "sha256": "c2eb6d66759ba7adcd8254e13224de8c2b094809dd17d58d877b2b313ae505c4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/actual-window-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/actual-window-stdout.log",
+      "bytes": 561,
+      "sha256": "7a78d1aa429a0db5ee7b3c3d198622057abf2b332c7019dcfbe2dd139a25316e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/analysis-thermal/command.log",
+      "bytes": 1821,
+      "sha256": "b02196c5bcdae71d71367c3993701212237c81e52c1bc467b7407f28650eb01e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/analysis-thermal/plan.json",
+      "bytes": 975,
+      "sha256": "1361d95fc83d2daf1243e7623d3652fd749e635829e9f8d49aac8f3939c75cbd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/analysis-thermal/result.json",
+      "bytes": 467,
+      "sha256": "22c176d007538d376b45b5bf0c633b2d0c5c675388c50d7dcd1f69cde73f1c8e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/analysis-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "sha256": "cb311f86e8c4ac697ece2b0047ce8fda72dbd10b6a8511f7e5255a3468379cc1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/analyze-result.py",
+      "bytes": 5534,
+      "sha256": "e50c529a6923d01966919dc150cb14ef7c4f82eed0c4117190bb01fb61e07527"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/check-method.py",
+      "bytes": 834,
+      "sha256": "7e8fbaf0b0b2ccf6dc145e34a7f75f7fd51237583a797d742c0cffa18ce6fe33"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/collect.py",
+      "bytes": 5579,
+      "sha256": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/collection-thermal/command.log",
+      "bytes": 731,
+      "sha256": "5ebc64d504ad0420dd30bb17f3b0aad5ce4298c44d8a4e01ed94eb6aa8e47fa3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/collection-thermal/plan.json",
+      "bytes": 974,
+      "sha256": "fbe7aaefc02e583e69df0b61db8149a1f0f9304655a1386c46f3319a7ffea4d5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/collection-thermal/result.json",
+      "bytes": 461,
+      "sha256": "1902ccf7ce781d9cabc16709c655b48ea07eee72239ce1912bd6f6a7f348191c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/collection-thermal/temperatures.jsonl",
+      "bytes": 113032,
+      "sha256": "1baf9d093c750a75ed08ce265b6e588c7d465e2d84177325452721cb40e96b55"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/collection-transport.stderr",
+      "bytes": 454,
+      "sha256": "370414e0545ea9c0c7034c445ef3925f6e63b006c7aef73c027f4013cec31196"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/core-case.py",
+      "bytes": 1256,
+      "sha256": "f7d6ac5270dec44a8fd28990078f81278ed5aca73aa87e09e2a53be7dfa77be4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/drive-window.py",
+      "bytes": 2771,
+      "sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/external-check.json",
+      "bytes": 915,
+      "sha256": "9f20a2dfc04b55a91cb60ec7eb16809a1e76a8008ceba23bbd85c1e0445946e0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/external-check.py",
+      "bytes": 3395,
+      "sha256": "5ca1cbafd3280f96f6e3d2629515cdf8af6f119b58523d4b35f7076ad2aa478a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/external-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-checks.json",
+      "bytes": 731,
+      "sha256": "f38cbd37be67a104f1a2bd989ccf88c2c34e277394ae0cf602250c70d34b1062"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-live.json",
+      "bytes": 1193,
+      "sha256": "f2255a8343e677f64abf198c845da6ddbef9275fb66c858606dfa3ed62b33258"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-lookup.json",
+      "bytes": 1231,
+      "sha256": "fcb1cd7b76ba32840e4242b10b47068fa9fab8e5093c4bcf292425bbc8e85065"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-plan.py",
+      "bytes": 8615,
+      "sha256": "7b9dedc141b78476a2c808b12d51246b47b3c6d9699be6dd26406e3874a7193f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-plan.py.before-scope-final.raw.json",
+      "bytes": 11657,
+      "sha256": "45a53f10553199336957499ec9d952644ea58ed80d3fdb4bcb9f69269c60d2f1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-plan.py.initial.raw.json",
+      "bytes": 11434,
+      "sha256": "fac310dcac29725474919ae864730a3f26a0277e57cb5bf653f6c3c879270236"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-thermal/command.log",
+      "bytes": 222,
+      "sha256": "5b3a86b1dd644426ed4387d88fb949202857d4ca088cb3dfbe4ccfe1ddec4c22"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-thermal/plan.json",
+      "bytes": 977,
+      "sha256": "c390ce7fc183d172044b554b084ff8dd850c0df725cfa7cd82dab4b5923d5b6b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-thermal/result.json",
+      "bytes": 465,
+      "sha256": "4405ceb94d1b494a007a00176018a8036819eeac4e81c7ee230a07c0d0c84c83"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/freeze-thermal/temperatures.jsonl",
+      "bytes": 3650,
+      "sha256": "d8da81fb22e6cbb76b533900a92f39c3f5c8ffd1c5877a7128f0df3aecf2fa09"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/fresh-state-tests-thermal/command.log",
+      "bytes": 83,
+      "sha256": "a363b3bcb25acec201a5ab60eab81fdadb2e636dfc72b636b1e74ed91d6e852b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/fresh-state-tests-thermal/plan.json",
+      "bytes": 972,
+      "sha256": "4020415b342d7a3e74f06fae0161c9fa5ac66ac880482cdda5628b4769a9df08"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/fresh-state-tests-thermal/result.json",
+      "bytes": 467,
+      "sha256": "c9760d616e3c969677460ff8ac5ef68227ef76c6a746b905e5429b9c244433ab"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/fresh-state-tests-thermal/temperatures.jsonl",
+      "bytes": 1827,
+      "sha256": "8c79c3185c6dff5bcd2ab781384bb5878319203b70bd09a6c7fc0b7ca8c5023a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/independent-exact-CPU-replay.json",
+      "bytes": 732,
+      "sha256": "576c05fec8856732d7886192f1585c05cb501dccecc6851b14af900757de1cc9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/launch-window.py",
+      "bytes": 3524,
+      "sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/admission.json",
+      "bytes": 313,
+      "sha256": "05f60c624baee04f057c2d6d48b5baa17d34ababda777e10ed0cbc6159e343da"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/case-0-fixture.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/case-0-fixture.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/case-0-fixture.observations.json",
+      "bytes": 29592,
+      "sha256": "c86861898d822a93db6486f24cfad761bfafdae7e3cd4355a27bdd5e72997a35"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/case-0-fixture.usage.json",
+      "bytes": 235,
+      "sha256": "1912f77105d64f04064ff6d56334080d8ad601dcabaef5743b4cb8d79e2db6e1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/core-case.py",
+      "bytes": 1256,
+      "sha256": "f7d6ac5270dec44a8fd28990078f81278ed5aca73aa87e09e2a53be7dfa77be4"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/fixture-exit.json",
+      "bytes": 112,
+      "sha256": "90b65c74c192bd03e9e76c5b9eb30734c64d5ed4794eb191eeb5732ecfdbdb96"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/fixture.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/fixture.stdout.jsonl",
+      "bytes": 16592,
+      "sha256": "2b6cd876f36981dbcbd62b7d95b9edfe46c8b251f95ce33c67d26f7155044c13"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/independent-review.json",
+      "bytes": 49887,
+      "sha256": "fc05de850bb6f9621c226d1f10475772f687a43721bb11300be2db029d9b52b0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/independent-review.log",
+      "bytes": 105,
+      "sha256": "0025da9b3acd55da670c848b472add6e2f175523fb9e6547f247a81a12da85ff"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/independent-review.log.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/independent-review.observations.json",
+      "bytes": 4500,
+      "sha256": "59c7914c2ab5146d5ae1251a2ae2ebec10df37c84b69f20f1f33304a6d21e1e5"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/independent-review.usage.json",
+      "bytes": 234,
+      "sha256": "b7647276cc1fe9f339b0a24aa96b9ce3d86bbb6123d901300e23f424b1d6acfb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/lie-attention-wave-staging-qualify-preflight.log",
+      "bytes": 362,
+      "sha256": "b985e02d001aef56c68e430f24446960e63fa70dc6f9da2a8e42fd0a3c07c89e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/loaded-codeobjects.json",
+      "bytes": 217,
+      "sha256": "38bd9e772275731aea160a77d5a4605e4367035932f190da08df5161f09bb7a7"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/plan.json",
+      "bytes": 17964,
+      "sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/release.json",
+      "bytes": 322,
+      "sha256": "5d358030a34ff46fb02eecde2a22c6b043a139f95862c6ac146dfe996b582e62"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/review-attention-mask-union-run.py",
+      "bytes": 8144,
+      "sha256": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/review-attention-query-group-run.py",
+      "bytes": 7985,
+      "sha256": "8e6553498c4a317f0d345898d25ee25f6c1cd09c06ce9346713785428bbd4052"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/review-attention-query-group.py",
+      "bytes": 12957,
+      "sha256": "eb91333ea53452e12a4868a7a6d4d3ee6a07e81d86f1db9b7e582f29288938bc"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639/strong-closure.json",
+      "bytes": 3923,
+      "sha256": "89cc7f0d5ff83ec814c52d278b4ccaedb9882cca1402e4f1bbda3356ca1501f7"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639-launch.json",
+      "bytes": 579,
+      "sha256": "a9ecf0f76ead2595373a4e1e5ad3e2e5e65fad71e82262394bede16813017c5e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/lie-q2-attention-wave-staging-20261031-r639-stdout.jsonl",
+      "bytes": 381,
+      "sha256": "ee40c0b70176f8ea8aea6674fa485db14fe022651b6b0c45eb638a51d9e32d4d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-0.log",
+      "bytes": 81,
+      "sha256": "f021d80b405d4d988e8ae8e74b2fba10a34ba78d4a97749990d62f1f392560dd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-1.log",
+      "bytes": 1817,
+      "sha256": "a106d8d7fb907c4f2bcac52e3bf03058c11e9c161de5897fa9e96962cc8a794c"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-checks-initial.json",
+      "bytes": 3171,
+      "sha256": "1ade4ea10bc3d991b086d7f7d53284c2e85959ff5ec33945ce749ea5481ef484"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-checks.json",
+      "bytes": 3171,
+      "sha256": "e447b2ca32f048c4de4b691b2856441c5992c5ed813446bcfbeef7515f821694"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-commands.json",
+      "bytes": 587,
+      "sha256": "81f9754ad0034428c01892a32f4d57a8f25e17086f8b1a54dd071e6272b07ecd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-draft.json",
+      "bytes": 14821,
+      "sha256": "86c52f97a05f14a9f276c6a229108b5f7124c5d9c292225115724b8e14f1a0f0"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-thermal/plan.json",
+      "bytes": 978,
+      "sha256": "dd3bddd83f3a0bfc84d5e66d617dceb06e84e0728e74f081aa8f2a3220f87c2d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-thermal/result.json",
+      "bytes": 467,
+      "sha256": "1ad654f6fa2c630c3eea91cde0844c5dce47bdced178e0a24d442248fa91e9de"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-thermal/temperatures.jsonl",
+      "bytes": 1828,
+      "sha256": "4b8c9aaf368471ce235a7387208c2ed46458e9096e9b290d1361cdd0264b4b9e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/preparation-errors.json",
+      "bytes": 416,
+      "sha256": "1c990e45704d9fbf8a1a88377d122f82a3b439a31bd40d3c52de32abb3c23c4e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/prepare-method.py",
+      "bytes": 8122,
+      "sha256": "77e51804e5414afaf1b1e0498bc34cdd333ed965b8f1c485947b555ef6d63284"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/prepare-method.py.before-scope-final.raw.json",
+      "bytes": 11004,
+      "sha256": "bf873f70215b71893f8d6bb908102da031881726a57931bd0b95f7df8b6e9cf3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/prepare-method.py.initial.raw.json",
+      "bytes": 10545,
+      "sha256": "7f8592b82940f2b69b819643116666a5f9796d559fc63f9720a2158695226db6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/prepare-thermal/command.log",
+      "bytes": 178,
+      "sha256": "b2d8016e5f80f4083e064de0deefaf39649ea1e0ae798a04193473b9f7d17861"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/prepare-thermal/plan.json",
+      "bytes": 975,
+      "sha256": "a21ec0da47552bfe110e8029c4f097cb25f0485e39ef72e08c9c27e2fd2a20a2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/prepare-thermal/result.json",
+      "bytes": 468,
+      "sha256": "6b371149d3caa8960ff14a9fbee628b30d58c7530f5b628b6a5f9462cb3f980f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/prepare-thermal/temperatures.jsonl",
+      "bytes": 1827,
+      "sha256": "2866f7c73ed5ba3a2032e5bf47fc32def4200b87f2c4c5c0044c62e4dba784cf"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-check-thermal/command.log",
+      "bytes": 320,
+      "sha256": "5e22b76dd25dfea70729ddf593098cbccb759a4fc700cb29ce4c8d38e1ee9318"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-check-thermal/plan.json",
+      "bytes": 974,
+      "sha256": "7bbd6a40093bb422574f3b7b80d32b1f9f4653ea87f7ceffb9ffccdd58f4f7cf"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-check-thermal/result.json",
+      "bytes": 469,
+      "sha256": "c30e6666bf79c8afacf9c5f3ad93d53edf575814fd381ca3b38402b92023178b"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-check-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "sha256": "270ac1095e439eb3fb9193f506867c3a65ca6dbc021ef40b4e6974d34648e66e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-check.json",
+      "bytes": 336,
+      "sha256": "839ede47483a74e5d35bf4d5c0e4da4d6a52dd4cedafe4e3b5ec3b1dd705899a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-thermal/command.log",
+      "bytes": 470,
+      "sha256": "3a39e2917e36405f26f8677349bf2fa88f55b426fa2531377dfc543edcfcc667"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-thermal/plan.json",
+      "bytes": 975,
+      "sha256": "1055d55bcc488acf2e1251e476f209e2c986a5977e1325dcf5acd849a9406b22"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-thermal/result.json",
+      "bytes": 468,
+      "sha256": "7c75d3073cfc7594f5534a6073e4989e8b71e3f2ce84dc16c7f9415b7b97bc86"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication-thermal/temperatures.jsonl",
+      "bytes": 2435,
+      "sha256": "70d6ebfedf46470f8218488086fe44e1ba0d7a991789c97d0355220326a2d4ee"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publication.json",
+      "bytes": 341,
+      "sha256": "1a3f003b1835e69921c57353788ae335fdda0df260ab6eb7496949b376267f58"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/publish-result.py",
+      "bytes": 14850,
+      "sha256": "45d3530c6509dfe11d9e23ea10cd2db609d6fd406117b53ad116afc8eb2de094"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/replay-thermal/command.log",
+      "bytes": 696,
+      "sha256": "519c34dee64072db74455a7e4f3014620ae4ee764b2667787083b8c5e997447a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/replay-thermal/plan.json",
+      "bytes": 967,
+      "sha256": "8742a97799176473ef1959b394258d2ebc0e2588170d4f16520c603f6249a127"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/replay-thermal/result.json",
+      "bytes": 459,
+      "sha256": "f086716b83b48d1ef0ce120e1957ea4f3ef7b0f9e9c0108ba10395042970ed78"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/replay-thermal/temperatures.jsonl",
+      "bytes": 4257,
+      "sha256": "84deb96aed2797bee72ee454d1d47f6c7bc67966b82c4f1129202bfaa5598f27"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/replay.py",
+      "bytes": 2375,
+      "sha256": "aea0687f6d50f816bdda662f5bd2fa9aeed4031d293d05462c0fa94b7983e0a1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/scope-tests-final-thermal/command.log",
+      "bytes": 81,
+      "sha256": "f021d80b405d4d988e8ae8e74b2fba10a34ba78d4a97749990d62f1f392560dd"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/scope-tests-final-thermal/plan.json",
+      "bytes": 977,
+      "sha256": "ccae59d79a5e7b3847dff64b655180285fc3ced591123330640cad311a09fbde"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/scope-tests-final-thermal/result.json",
+      "bytes": 465,
+      "sha256": "d9ed23dfbde132eaa3d0c8c6a9c80d4c2fc6f0ac00b50f3b2db62c40f477c9bb"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/scope-tests-final-thermal/temperatures.jsonl",
+      "bytes": 1828,
+      "sha256": "67421218db58e63d49edf041c270919d5c7bac4cf0bae8bef3d9c9200474cf9f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/scope-tests-thermal/command.log",
+      "bytes": 1084,
+      "sha256": "e78dc9ec6bc447a9579cc2dd1e0976ffcdc3c68bf1b952616f5c34e306525db6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/scope-tests-thermal/plan.json",
+      "bytes": 977,
+      "sha256": "713cac09bc6d8b45ada25ff7a709c42fa87c72d253430b2b885660d052b83e73"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/scope-tests-thermal/result.json",
+      "bytes": 467,
+      "sha256": "c3296e0310511229c6d52ac6a64c46a43ec4dfa973c4cb4ba403eb7c0b97fe3d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/scope-tests-thermal/temperatures.jsonl",
+      "bytes": 1833,
+      "sha256": "ac44445f9f3867167eefd08156bfa0ee67c0338989303c20f7cc94bcf7e59432"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/test-freeze.py",
+      "bytes": 3177,
+      "sha256": "d3b86f0a914805be35c973eb09f2604ed7f0aeb6f5c264eec30c450b41246c6e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/test-method.py",
+      "bytes": 8531,
+      "sha256": "7ee0d20e8e59e7d60b899bda248d624a1dc41208f51190871bf25a25be920540"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/timing-summary.json",
+      "bytes": 14057,
+      "sha256": "5b47daf2a0e5634ad0f7bedee685eaf542303ab4f028b0ff6e0c4d81cfb19ec1"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/verification.json",
+      "bytes": 783,
+      "sha256": "052ae8f50b4eba3a88b4f35b117bedfbc0fb20516f931ec9266436521d14c022"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/verify-result.py",
+      "bytes": 4448,
+      "sha256": "540607442dfaeffd63351d8381d5e6a21f2bd7f03c163375fce5219c6d9e006f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/window-plan.json",
+      "bytes": 17964,
+      "sha256": "f450f44031586b6da046acc12f32253e1dc942e35b6e1d9a835d3aada2c0ae56"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/window-plan.sha256",
+      "bytes": 65,
+      "sha256": "a53a353150d0a081375cfb98decba479d1f8346d59640fed0d21b030f93cf94a"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/window-runner.py",
+      "bytes": 27467,
+      "sha256": "606cfd47065f4107fadb9d6840e109597f4d4ccbdda5a8c34d43b8a9886c3530"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-thermal-command.raw.json",
+      "bytes": 2823,
+      "sha256": "acea7c3f48ee76d6c7f0a47f0e9dc8595bf841c937a84036395b31f3c76c1e91"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/cached-check-initial.json",
+      "bytes": 223,
+      "sha256": "8ed049cae3ad1711358f3a72a0a44d26c46d9b4269cd38839446f2a098330ee0"
+    }
+  ],
+  "large_binary_and_array_artifacts_retained_outside_Git": true,
+  "raw_wrapper_mapping": {
+    "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-thermal/command.log": "evidence/q2-ar-prefill-recovery-20261019/r639-attention-wave-staging-component/method-thermal-command.raw.json"
+  }
+}

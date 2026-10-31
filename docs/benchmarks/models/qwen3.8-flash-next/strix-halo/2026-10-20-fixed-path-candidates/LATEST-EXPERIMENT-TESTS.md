@@ -1,26 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+[R639 actual attention GPU comparison](ATTENTION-WAVE-STAGING-R639.md) is
+complete:23records/101,117,952bit-exact output elements,three changed-input
+graphs,both complete loaded images,30hashes,exact CPUreplay and two external
+scans pass. Complete-operator latency on retained actual masks changes
+-0.547270% at8K,+0.759427% at32K,-0.440880% at128K,-0.411060% at256K.
+All identical-mask counterevidence and96samples remain. Retain the private
+candidate for model qualification;no global default or fitted cutoff.
+R639 measures operator milliseconds;R636 remains the latest model PP/TG test.
+
 [R638 private attention staging](ATTENTION-WAVE-STAGING-PREPARATION-R638.md)
 implements and compiles the proposed kernel: static block barriers7to6,
 LDS unchanged, scratch0, usedVGPR+3. Five CPU CTests,49 rejecting numerical
-controls per mode and45 run-envelope refusals pass. **Actual GPU numerical and
-operator timing tests are still pending.** No untested normal default is enabled.
+controls per mode and45 run-envelope refusals pass. Its preparation checkpoint
+is frozen;**R639 now completes the actual GPU numerical/operator timing gate**.
+Original-model qualification and normal admission remain open.
 
 [R637 attention staging audit](ATTENTION-CURRENT-ISA-LAYOUT-R637.md) is the
-latest CPU/static block: two actual CTests pass, including ASan/UBSan/LSan,
+earlier CPU/static checkpoint: two actual CTests pass, including ASan/UBSan/LSan,
 with 2,215,952 checks each. Independent mapping, complete native ISA and four
-client bindings pass. **No R637 GPU implementation, numerical test or benchmark
-has run.** Its helper is unused by the selected engine. R636 below is the
-latest actual GPU/model experiment.
+client bindings pass. That block ran no GPU test;R638/R639 are its implementation
+and actual GPU follow-ups. Its helper remains unused by the selected normal
+engine. R636 below is the latest original-model experiment.
 
 | Recent block | Tests actually run | Measured result / missing gate |
 |---|---|---|
 | [R631 Q2 transport](Q2-CODE-ADDRESS-COMPONENT-R631.md) | Complete GPU operator; 66 full-array pairs, graphs, modules and CPU replay | Global32 latency -0.157/-0.398% with opposing orders; buffer128 slower |
 | [R635 global32, 2K–8K](Q2-CODE-GLOBAL32-MODEL8K-R635.md) | Original-model ABBA, profiles, warmups, 147 hashes and replay | PP +0.044945%; retained for R636 follow-up |
 | [R636 global32, 2K–256K](Q2-CODE-GLOBAL32-MODEL256K-R636.md) | 128 contexts, 768 warmup/measured samples; all eight commands and review pass | PP -0.116217%; candidate remains OFF |
-| [R637 attention ownership](ATTENTION-CURRENT-ISA-LAYOUT-R637.md) | C17, ASan/UBSan/LSan, independent integer oracle and static ISA/binding audit | GPU implementation, numerical comparison and timing remain pending |
-| [R638 private HIP staging](ATTENTION-WAVE-STAGING-PREPARATION-R638.md) | Actual HIP compilation, native preservation, five CPU CTests and both run-envelope readers | Implemented/compiled; actual GPU outputs, graphs, loaded images and complete timing remain pending |
+| [R637 attention ownership](ATTENTION-CURRENT-ISA-LAYOUT-R637.md) | C17, ASan/UBSan/LSan, independent integer oracle and static ISA/binding audit | CPU checkpoint;followed by R638 implementation and R639 GPU test |
+| [R638 private HIP staging](ATTENTION-WAVE-STAGING-PREPARATION-R638.md) | Actual HIP compilation, native preservation, five CPU CTests and both run-envelope readers | Implemented/compiled;actual GPU qualification now R639 |
+| [R639 complete attention operator](ATTENTION-WAVE-STAGING-R639.md) | 101,117,952 bit-exact elements,graphs/full images,96timings,30hashes/replay/closure | Actual-mask latency -0.547/+0.759/-0.441/-0.411% across8K/32K/128K/256K;private model follow-up retained |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.
@@ -74,8 +85,9 @@ The R627preparation itself is not a GPU/model timing result.
 
 ## Latest completed tests, 2026-10-31
 
-The latest completed GPU/model experiment is **R636**, full256K global32,
-with the candidate retained private OFF. **R628** remains the latest accepted
+The latest completed GPU operator experiment is **R639**;the latest model
+experiment is **R636**,full256K global32,with that candidate retained private OFF.
+**R628** remains the latest accepted
 normal-build delivery test through8K.
 R626is the complete-operator test of R625's HC-down candidate. The latest full
 2K–256K comparison is **R636**; the latest accepted same-body gain is R623.

@@ -1,10 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R637: current attention ISA and K-staging ownership tests
 
-[R638](ATTENTION-WAVE-STAGING-PREPARATION-R638.md) now implements and compiles
-the private HIP follow-up. The pending implementation statements below describe
-the R637 checkpoint; actual GPU numerical/performance gates remain open.
-
 **CPU/static verification complete. GPU implementation and numerical/performance
 tests are pending.** R637 introduces an unused integer staging-map helper and
 its focused C17 tests. It does not change the selected kernel or model caller.

@@ -1,3 +1,23 @@
+## 2026-10-31 — R639 actual attention GPU test complete; small gains retained
+
+R638implementation commit5733da744 is now actually GPU-qualified against the
+retained native parent:23records/101,117,952bit-exact elements,independent FP64
+witnesses,three changed-input graphs,both full loaded images and guards pass.
+Actual fixture/review/driver0,30artifact hashes,two external scans and exact
+saved CPUreview pass;one GPUwindow,none repeated. Complete-operator actual-mask
+latency:8K10.418849to10.361830ms(-0.547270%);32K14.280211to14.388659(+0.759427%);
+128K17.451243to17.374304(-0.440880%);256K16.517966to16.450067(-0.411060%).
+All96samples,both orders,arm ranges and identical-mask regressions remain.
+No pooled heterogeneous mean,gainfloor or fitted cutoff. Retain private for
+original-model qualification;normalR627unchanged,MTPpaused,2300PP37AR open.
+Next shared-core integration uses the pre-existing late-V regime(start>=65536),
+with native earlier prefixes and actual model trace/PP2048TG128 qualification;
+the early-V mixed result stays retained. No model PP/TG gain claimed here.
+Strong89cc7f0d/release5d358030 externally verified;no own GPUjob/futuregrant.
+Initial CPUmethod readiness/collision failures preserved before GPU admission;
+final separate56scope/16fresh-state controls0. No numeric/timing gate edited.
+[All cells,samples,scope and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-STAGING-R639.md).
+
 ## 2026-10-31 — R638 private HIP staging implemented, actual CPU/ISA gates pass
 
 Shared numerical-body specialization changes K packet ownership and only the

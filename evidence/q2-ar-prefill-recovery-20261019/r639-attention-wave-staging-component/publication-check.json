@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "raw_operator_samples_verified": 96,
+  "all_signed_timing_cells_verified": 8,
+  "model_performance_assessed": false,
+  "receipt_sha256": "74e4e8e23394dd5d4ab9b9e29e1f9ea49b52a025ad1fbdd901b0a5ce86616bad",
+  "source_sha256": "540607442dfaeffd63351d8381d5e6a21f2bd7f03c163375fce5219c6d9e006f"
+}

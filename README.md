@@ -2,10 +2,12 @@
 # Synapse LIE
 
 The [latest experiment/test index](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
-separates actual GPU results from CPU preparation. R638 implements and compiles
-private wave-owned K staging, passes focused CPU/sanitizer/reader tests and
-audits the emitted ISA; its GPU numerical/performance tests are pending. R636 below remains
-the latest actual original-model GPU comparison. No untested default is enabled.
+separates actual GPU results from CPU preparation. R639 now completes the private
+attention GPU test:101,117,952bit-exact elements,three graphs,both full images,
+96operator timing samples,30hashes/exact replay/closure pass. Actual-mask latency
+improves0.55/0.44/0.41% at8K/128K/256K and regresses0.76% at32K;all controls
+remain. The candidate stays private for model qualification. R636 below remains
+the latest original-model PP/TG comparison;normalR627selected,MTPpaused.
 
 [R636 full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.
