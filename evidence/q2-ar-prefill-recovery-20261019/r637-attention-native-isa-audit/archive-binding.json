@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_model_inference": false,
+  "native_archive": {
+    "path": "build/q2-ssm-lds-layout-normal-r627/libgufo_qwen38_flash_next.a",
+    "sha256": "007b8ab1a98fcfebc7a435ad3a7b379f2e4e2756ce0230f1c570801ba66948fe",
+    "changed_members": [
+      "f16_projection.hip.o"
+    ]
+  },
+  "member": "attention.hip.o",
+  "member_sha256": "6ec31f1369f68d46c189ab2a3ddcf21126c0da1d46090edef9dccc981024472b",
+  "module_sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+  "complete_image_embedded_once_in_member": true,
+  "clients": {
+    "bench": {
+      "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench",
+      "sha256": "e68b3796afc2511be5ccd9a5c532fc96184e1b46a16d0643c66f9f54ef10bf30",
+      "complete_image_offset": 11857920
+    },
+    "server": {
+      "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-server",
+      "sha256": "1b94ad6f855174ae385795de1134d58fff2614bfac21f3f7577f2298454f70af",
+      "complete_image_offset": 11878400
+    },
+    "captured": {
+      "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench-captured",
+      "sha256": "32f8576a5f00830633de4c5d3aa838a6d23e01ae64fc15684e51ae87d78caf93",
+      "complete_image_offset": 11874304
+    },
+    "actual_R636_client": {
+      "path": "build/q2-code-global32-model-r632/synapse-lie-bench-captured",
+      "sha256": "a499c5933850d8bfe9bca276dc7c25d03042eb1a1337c3bfde5b4578bf524cfc",
+      "complete_image_offset": 14176256
+    }
+  },
+  "all_client_image_bytes_exact": true,
+  "actual_R636_host_client_bound": true,
+  "runtime_module_capture_claimed": false,
+  "binding_source_sha256": "3897cc5f684c4a87efdce18c8df50daf1249aa40a67f04ea6f44ff5494afe092"
+}

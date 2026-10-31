@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-attention-port.json",
+  "reference_function": "WmmaCausalAttentionKernel<4,16,true,true,2048>",
+  "reference_file": "kernels/hip/qwen_flash/attention_wmma.hpp",
+  "private_helper": "kernels/hip/qwen_flash/attention_k_wave_layout.h",
+  "helper_origin": "First-party integer packet assignment derived from the retained K/V LDS layout",
+  "actual_model_caller": "src/models/qwen_attention.c -> lie_hip_qwen_attention_wmma",
+  "helper_used_by_model_caller": false,
+  "GPU_kernel_implemented": false,
+  "GPU_qualified": false,
+  "performance_measured": false,
+  "default_changed": false,
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/attention_k_wave_layout.h": "7d6ef20d3bdbfb5f960598a01016f2ec45922958623197e790ddcd132140dab3",
+    "tools/qualification/test-attention-k-wave-layout.c": "9055cefaa117bafbcefc1f434e00b3805c4d173939bcc458d2a57d40dc9871a6",
+    "tools/qualification/attention_k_wave_layout/CMakeLists.txt": "972bba58b782ee7c0ac903ecc0527773e8fd3892ab37b2938e8fc373e3b433ed",
+    "third_party/gufo/qwen-attention-port.json": "3419a9cff3bfbf8794911a6c6074f457c8e8ea14b16c62ee1f5f0752139117ae"
+  }
+}

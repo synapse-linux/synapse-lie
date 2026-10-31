@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "integer_layout_only": true,
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_k_wave_layout",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-k-wave-layout-r637",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_C_COMPILER=/usr/bin/cc"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-k-wave-layout-r637",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-k-wave-layout-r637",
+        "--output-on-failure",
+        "--stop-on-failure"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-k-wave-layout-r637/attention_k_layout",
+        "--dump-layout"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "CPU_CTests": 2,
+  "sanitizers": "address,undefined,leaks",
+  "binaries": {
+    "attention_k_layout": {
+      "path": "build/attention-k-wave-layout-r637/attention_k_layout",
+      "sha256": "29dca49a8f9c765c4c99a230eb8e94bf6d5b892b92c6ceac4c0f24e8e3d9b1d7"
+    },
+    "attention_k_layout_sanitized": {
+      "path": "build/attention-k-wave-layout-r637/attention_k_layout_sanitized",
+      "sha256": "d97be0818352df35c1693d9017a2bd05ca6813342bcb9afbb232d3eca0473b13"
+    }
+  },
+  "source_sha256": {
+    "kernels/hip/qwen_flash/attention_k_wave_layout.h": "7d6ef20d3bdbfb5f960598a01016f2ec45922958623197e790ddcd132140dab3",
+    "tools/qualification/test-attention-k-wave-layout.c": "9055cefaa117bafbcefc1f434e00b3805c4d173939bcc458d2a57d40dc9871a6",
+    "tools/qualification/attention_k_wave_layout/CMakeLists.txt": "972bba58b782ee7c0ac903ecc0527773e8fd3892ab37b2938e8fc373e3b433ed"
+  },
+  "numerical_GPU_gate_executed": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "audit_source_sha256": "055ba5a5f659c97282c0c11d517e9f01c27d5b1ad1c0f0e715e7f783cfb2727e"
+}

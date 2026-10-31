@@ -1,0 +1,1 @@
+{"passed": true, "used_VGPR": 223, "reserved_VGPR": 224, "SGPR": 41, "LDS": 29744, "scratch": 0, "user_arguments": 10, "kernarg_bytes": 328, "instruction_packets": 5015, "R431_native_complete_image_exact": true, "runtime_attention_module_capture": false}

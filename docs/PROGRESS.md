@@ -1,3 +1,21 @@
+## 2026-10-31 — R637 attention staging CPU tests published; GPU gates remain open
+
+Two executed C17 CTests pass, normal and ASan/UBSan/LSan, with 2,215,952 checks
+each. Independent Python enumeration checks all512 K packets and4096 PV-read
+half cells, refuses five invalid mappings and accepts valid permutations.
+The proposed wave-owned K staging has zero cross-wave ownership conflicts,
+versus316 in the native map, with identical logical K/V requests and no table.
+This is an unused integer helper, not a new GPU attention kernel or speed result.
+Native complete-image/archive/four-client binding and full-function ISA checks
+pass; static224reserved VGPR/29744LDS/scratch0 do not establish occupancy.
+The first reader's CTest-summary assumption failed; exact source/log/exit1
+remain, corrected structured-JUnit reader and both unchanged binaries pass.
+No selected source/default change, no new GPU admission; R636 remains the latest
+actual GPU comparison and release. MTP paused,2300PP/37ordinaryAR still open.
+The latest-test index now explicitly lists R631/R635/R636 GPU tests and R637's
+unrun GPU gates; stale top-level live-R636 recovery actions are superseded.
+[Tests and remaining checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CURRENT-ISA-LAYOUT-R637.md).
+
 ## 2026-10-31 — R636 full256K qualification complete;global32 remains private OFF
 
 All8actual model commands/two masked preflights/frozen review/driver0;147hashes,

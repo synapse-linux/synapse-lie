@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+[R637 attention staging audit](ATTENTION-CURRENT-ISA-LAYOUT-R637.md) is the
+latest CPU/static block: two actual CTests pass, including ASan/UBSan/LSan,
+with 2,215,952 checks each. Independent mapping, complete native ISA and four
+client bindings pass. **No R637 GPU implementation, numerical test or benchmark
+has run.** Its helper is unused by the selected engine. R636 below is the
+latest actual GPU/model experiment.
+
+| Recent block | Tests actually run | Measured result / missing gate |
+|---|---|---|
+| [R631 Q2 transport](Q2-CODE-ADDRESS-COMPONENT-R631.md) | Complete GPU operator; 66 full-array pairs, graphs, modules and CPU replay | Global32 latency -0.157/-0.398% with opposing orders; buffer128 slower |
+| [R635 global32, 2K–8K](Q2-CODE-GLOBAL32-MODEL8K-R635.md) | Original-model ABBA, profiles, warmups, 147 hashes and replay | PP +0.044945%; retained for R636 follow-up |
+| [R636 global32, 2K–256K](Q2-CODE-GLOBAL32-MODEL256K-R636.md) | 128 contexts, 768 warmup/measured samples; all eight commands and review pass | PP -0.116217%; candidate remains OFF |
+| [R637 attention ownership](ATTENTION-CURRENT-ISA-LAYOUT-R637.md) | C17, ASan/UBSan/LSan, independent integer oracle and static ISA/binding audit | GPU implementation, numerical comparison and timing remain pending |
+
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.
 Global32 PP1389.756590to1388.141454tok/s(-0.116217%);orders-0.391283/+0.160000%.
@@ -51,13 +65,14 @@ all25old GPUfunctions and35other images remain exact. Source integration is
 implemented. R628now closes normal automatic launch/short-model acceptance.
 The R627preparation itself is not a GPU/model timing result.
 
-## Latest completed tests, 2026-10-30
+## Latest completed tests, 2026-10-31
 
 The latest completed GPU/model experiment is **R636**, full256K global32,
 with the candidate retained private OFF. **R628** remains the latest accepted
 normal-build delivery test through8K.
 R626is the complete-operator test of R625's HC-down candidate. The latest full
-2K–256K comparison remains **R623**. Preparation and analysis IDs are linked to their actual
+2K–256K comparison is **R636**; the latest accepted same-body gain is R623.
+Preparation and analysis IDs are linked to their actual
 GPU follow-ups below; they are not additional model benchmarks.
 
 | Implementation | Actual GPU follow-up | Measured result | Delivery status |
@@ -75,7 +90,7 @@ R623,R626and R628are closed and released. Normal R627is selected after R628;
 R584 remains retained control/fallback. MTP remains paused.
 No new Terminal Bench run is included in these experiments.
 
-## Latest complete original-model curve: R623
+## Earlier accepted complete original-model curve: R623
 
 **R623 full 2K–256K comparison is complete.** All eight model commands, 148
 artifact hashes, exact saved CPU replay and two external scans pass. All 128

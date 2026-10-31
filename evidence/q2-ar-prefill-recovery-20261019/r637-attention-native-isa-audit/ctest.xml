@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="2"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-10-31T01:07:05"
+	>
+	<testcase name="attention_k_layout" classname="attention_k_layout" time="0.00277335" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"integer_layout_only":true,"checks":2215952,"native_conflicting_packets":316,"candidate_conflicting_packets":0,"K_packets":512,"packets_per_thread":2,"logical_K_packet_delta":0,"device_traffic_measured":false}
+</system-out>
+	</testcase>
+	<testcase name="attention_k_layout_sanitized" classname="attention_k_layout_sanitized" time="0.0128934" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"integer_layout_only":true,"checks":2215952,"native_conflicting_packets":316,"candidate_conflicting_packets":0,"K_packets":512,"packets_per_thread":2,"logical_K_packet_delta":0,"device_traffic_measured":false}
+</system-out>
+	</testcase>
+</testsuite>

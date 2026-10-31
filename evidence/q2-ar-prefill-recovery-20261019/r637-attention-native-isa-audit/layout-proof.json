@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "integer_layout_only": true,
+  "executed_CTest_JUnit_sha256": "48deb1752cb3f330d200f48f10326ea6d1bbac5d04a1fac973bb42fe55895334",
+  "actual_compiled_map_sha256": "eb1bf87ee5d063c2aec3e4b2e7f1041a48452b3b5340304b730c789affdd0398",
+  "independently_enumerated_PV_read_half_cells": 4096,
+  "K_packets": 512,
+  "K_half_cells": 4096,
+  "packets_per_thread": 2,
+  "packets_in_unread_V_padding": 160,
+  "native_cross_wave_conflicting_packets": 316,
+  "candidate_cross_wave_conflicting_packets": 0,
+  "all_K_coordinates_and_packet_coverage_exact": true,
+  "no_lookup_table_required": true,
+  "logical_K_bytes_per_tile": 8192,
+  "unchanged_logical_V_bytes_per_tile": 8192,
+  "logical_KV_request_ratio": 1.0,
+  "physical_DRAM_traffic_measured": false,
+  "new_LDS_storage_required_by_map": 0,
+  "negative_controls": [
+    "native-without-block-barrier",
+    "duplicate",
+    "K-padding",
+    "out-of-range",
+    "cross-wave-swap"
+  ],
+  "valid_same_wave_permutation_accepted": true,
+  "installed_HIP_wave_sync_header": {
+    "path": "/opt/rocm/include/hip/amd_detail/amd_warp_sync_functions.h",
+    "sha256": "119571e114342f7ea237f25604e8c08ceca821b1200149964ef7ce5e3f8c4a21"
+  },
+  "primary_references": [
+    "https://llvm.org/docs/AMDGPUMemoryModel.html",
+    "https://llvm.org/docs/AMDGPUUsage.html"
+  ],
+  "proof_scope": "Integer ownership and identical K-stage coordinates; not compiled GPU memory ordering or numerical/performance qualification",
+  "next_required_proof": "Shared-body private kernel, retained post-K block barrier, wave synchronization lowering/ISA, full GPU outputs/graphs and complete operator timings",
+  "block_barrier_replacement_compiled": false,
+  "GPU_numerics_verified": false,
+  "performance_assessed": false,
+  "default_changed": false,
+  "checker_source_sha256": "b71140705b15c1419769d9ec33f380b0312890a48c1155ffdaa54568db058334"
+}
