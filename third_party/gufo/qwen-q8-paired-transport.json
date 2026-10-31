@@ -1,0 +1,48 @@
+{
+  "SPDX_License_Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": [
+    "third_party/gufo/qwen-vector-port.json",
+    "third_party/gufo/qwen-q8-k-cooperative.json"
+  ],
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "base_commit": "827b29c8d",
+  "origin": "One reversible LDS field-layout edit over the selected two-wave Q8 body; original Q8 values and numerical algorithm retained",
+  "source_sha256": {
+    "tools/qualification/q8-k-paired-transport-compose.py": "dac0bb40922c122f677ed191d76ddb74c90ffcc630b957ef2500c894e4ada6e0",
+    "tools/qualification/q8-k-paired-transport-probe.hip": "e67f6f11543771099339dd34ae97907a6cb4187c380a2dde3c64d5a32b0c4e0a",
+    "tools/qualification/q8-k-paired-transport-probe.h": "582b88b1739198d36ff0084f5af73f3dbed79f9ad6c7dd4f377075f720b2c747",
+    "tools/qualification/test-q8-k-paired-transport-compose.py": "a5f8841a66e6977ba6a38cd87928b3dbb3dd0ad819c87cc78282ad0e18fd787e",
+    "tools/qualification/q8_k_paired_transport/CMakeLists.txt": "e241cfa237a5143473369aa4a90552b6c9202f69dc2f6b4938ba1c6ed8983dcf",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "kernels/hip/qwen_flash/vector.hip": "82cdfd3fc1616325e9f72df8ce55d91e055b348829c9de22adf8232fc80fcefc",
+    "kernels/hip/qwen_flash/q8_compact_scales_entry.inc": "1e9a37d5e4fb89743c8158c0ce3d1a9a4987cd5a96449acca3ab0994c7f40078",
+    "tools/qualification/q8-compact-scales-binding.h": "c7f5a8e6a3d3622425ade50cb41f6577b7b0c472c44409839c07a0afd2c1bb40",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "src/models/qwen_vector.c": "e2d3700d728a22171452d5b49d03d624b384b28ae9a4d5e835bae5ef26f0e770"
+  },
+  "variant": "q8.k.paired.transport.v1",
+  "target": "gfx1151/wave32",
+  "regime": "ordinary singleton non-MTP decode",
+  "shape": {
+    "m": [
+      16384,
+      13312
+    ],
+    "k": 2560,
+    "rows": 1,
+    "threads": 64
+  },
+  "symbols": {
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "candidate": "_ZN3lie8qwen_hip6vectorL33mul_mat_vec_q8_k_paired_transportEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "selected_native_functions_exact": 96,
+  "CPU_static_qualified": true,
+  "actual_candidate_GPU_launch_verified": false,
+  "GPU_numerically_qualified": false,
+  "model_caller_integrated": false,
+  "performance_measured": false,
+  "default_enabled": false,
+  "fallback_reason": "Private CPU/ISA preparation only;complete GPU numerical/operator gate remains open"
+}

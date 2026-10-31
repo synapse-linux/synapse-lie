@@ -1,0 +1,14 @@
+[1/14] Building CXX object CMakeFiles/q8-paired-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp.o
+[2/14] Building C object CMakeFiles/q8-paired-binding-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[3/14] Building C object CMakeFiles/q8-paired-original-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c.o
+[4/14] Building C object CMakeFiles/q8-paired-original-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[5/14] Building CXX object CMakeFiles/q8-paired-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_compact_scale_binding.cpp.o
+[6/14] Building C object CMakeFiles/q8-paired-binding-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[7/14] Building C object CMakeFiles/q8-paired-original-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_vector.c.o
+[8/14] Building C object CMakeFiles/q8-paired-original-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[9/14] Building HIP object CMakeFiles/q8_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o
+[10/14] Building HIP object CMakeFiles/q8_paired_transport.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-k-paired-transport-probe.hip.o
+[11/14] Linking CXX executable q8-paired-binding-normal
+[12/14] Linking C executable q8-paired-original-normal
+[13/14] Linking CXX executable q8-paired-binding-sanitized
+[14/14] Linking C executable q8-paired-original-sanitized

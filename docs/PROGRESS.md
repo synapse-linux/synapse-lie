@@ -1,3 +1,22 @@
+## 2026-10-31 — R666 current Q8 decode intake and R667 paired transport built
+
+Actual current Q8 input shapes are36M16384 and12M13312,K2560,ordinary single-
+row decode. They own8.775967ms/25.6403%of the observed diagnostic step and
+2,038,824,960unique logical weight bytes. No physical traffic/ceiling claim.
+Prior row/scale/address negatives are retained;none is repeated unchanged.
+
+One reversible private edit interleaves each original F32 product/scale pair
+in aligned LDS. Actual compiler output changes10stores/20loads at32bits to
+5stores/10loads at64bits,175->154packets,36->35VGPR,2560LDS/zero spills.
+All96native functions and full metadata match the selected R654 module.
+Five focused CTests pass,including real enqueue/error recording,original C17
+policy,ASan/UBSan/LSan and composition/bit/anchor-mutant checks. Initial
+configure and instruction-dialect analysis failures remain;final checks pass.
+This is CPU/compiler preparation only:GPU arrays/graphs/loaded image/operator
+timing and later shared-model/default gates remain open. No new GPU work,
+normal selection change or MTP optimization;broader2300PP/37AR remains open.
+[Source,actual tests and remaining qualification](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-PAIRED-TRANSPORT-PREPARATION-R667.md).
+
 ## 2026-10-31 — R663 attribution,R664 implementation,R665 actual GPU result
 
 Both closed R662 traces are fully re-attributed:194kernel rows/58family rows,

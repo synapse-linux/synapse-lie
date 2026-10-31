@@ -1,3 +1,13 @@
+## 2026-10-31 — R666/R667 local Q8 preparation only
+
+No new .157 request,stage,lease,waiter,reservation or GPU/model work.
+R666 reuses closed R662 traces;R667 builds/tests/audits locally with GPU
+visibility masked. The paired-LDS candidate has no actual GPU qualification
+or model/default selection. Last actual owned release remains R665 below.
+A later complete-operator comparison needs a fresh frozen bounded plan and
+live boot/registry/KFD/model-stat/CPU/RAM/disk checks. Existing owner-waived
+leases=[]/ports=[] remain;no waived action or future grant is claimed.
+
 ## 2026-10-31 — R665 SSM K32-loop actual GPU FINE
 
 Run `lie-ssm-k32-loop-20261031-r665`,plan SHA256

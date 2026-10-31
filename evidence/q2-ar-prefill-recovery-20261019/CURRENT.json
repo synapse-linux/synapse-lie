@@ -5,8 +5,8 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R663 full current attribution/R664 compiled K32 loop/R665 actual GPU:22fullpairs/44FP64/3graphs,32hashes/fullCPUreplay/two scans;latency+3.393001%,all6pairs regress;privateOFF,normalR654retained.",
-  "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. Private R660 Q2 model screen is pending.",
+  "latest_completed_block": "R666 current reached Q8 shape/byte intake and R667 paired-LDS private implementation complete:5CPU/sanitizer CTests,actual HIP build,96native functions/fullmetadata exact,wide LDS instructions realized. No new GPU run or performance claim.",
+  "selected": "R654 automatic shared HC/SSM delivery,qualified by R655;R648 retained.R662 private Q2 comparison complete and OFF;R665SSMloopOFF.R667pairedQ8 is CPU/static preparation only,not GPU/model admitted.",
   "latest_release": {
     "label": "lie-ssm-k32-loop-20261031-r665",
     "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add",
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Price current Q8 cooperative decode tensor shapes/storage and real caller/ISA from closed R662/R663 evidence before implementing a distinct specialization;no bandwidth ceiling assumption,no new GPU scope yet.",
+  "next": "Build the exact R667 object into the complete shared Q8 numerical/graph/timing fixture,then freeze a fresh bounded .157 operator comparison for both real shapes. Preserve all prior negatives and same arithmetic;no model/default change before actual qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3794,7 +3794,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R648 actual shared source/C17 policy,7sanitizer/CPUtests,10bindingcases,5compiles,3links,37exactimages;fresh normal GPUgate remains",
+    "closed": "R666currentQ8shapes/bytes,R667reversiblepairedLDS compiled5CPU/sanitizer tests,96currentnativefunctions/fullmetadata exact;actualGPUgate remains",
     "goal_complete": false
   },
   "r225": {
@@ -4992,7 +4992,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress_post_exit_completion_armed_and_authoritative_metadata_reconciled",
+  "previous_goal_turn_classification": "progress:827b29c8d completed R663-R665 real GPU result and committed evidence",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6363,7 +6363,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:closed R663 phase attribution,implemented/compiled R664,qualified and measured R665 on GPU;negative all6pairs retained with32hashes/fullCPUreplay;normal artifacts unchanged.",
+  "current_goal_turn_classification": "progress:R666 current source pricing and R667 implemented/compiled5CPUtests/96function full ISA audit",
   "last_completed_block": {
     "id": "R648",
     "result": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending"
@@ -8122,7 +8122,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: actual R646 original-model launches/fit/numerics/performance and exact replay/closure complete; small PP gain retained for full context; overall goal remains open",
+  "last_goal_turn_classification": "progress:R666 current source pricing and R667 implemented/compiled5CPUtests/96function full ISA audit",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -22760,5 +22760,37 @@
       "latest_actual_release",
       "r647"
     ]
+  },
+  "r666": {
+    "passed": true,
+    "CPU_only": true,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r666-current-q8-decode-intake/intake.json",
+    "ms_per_diagnostic_step": 8.775967,
+    "share_percent": 25.64029170791426,
+    "original_logical_weight_bytes": 2038824960,
+    "measured_physical_ceiling": false
+  },
+  "r667": {
+    "passed": true,
+    "preparation_only": true,
+    "GPU_used": false,
+    "CPU_CTests": 5,
+    "native_functions_exact": 96,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-PAIRED-TRANSPORT-PREPARATION-R667.md",
+    "static_audit": "evidence/q2-ar-prefill-recovery-20261019/r667-q8-paired-transport-preparation/static-audit.json",
+    "wide_LDS_realized": true,
+    "GPU_numerics_open": true,
+    "operator_timing_open": true,
+    "model_caller_open": true,
+    "normal_default_changed": false
+  },
+  "historical_top_status_before_R667": {
+    "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. Private R660 Q2 model screen is pending.",
+    "last_goal_turn": {
+      "classification": "progress",
+      "closed": "R648 actual shared source/C17 policy,7sanitizer/CPUtests,10bindingcases,5compiles,3links,37exactimages;fresh normal GPUgate remains",
+      "goal_complete": false
+    },
+    "last_goal_turn_classification": "progress: actual R646 original-model launches/fit/numerics/performance and exact replay/closure complete; small PP gain retained for full context; overall goal remains open"
   }
 }

@@ -11,8 +11,13 @@
       two external scans. All6latency pairs and both orders regress+3.393001%.
 - [x] Keep this exact private option OFF;preserve every warmup/negative sample
       and local build/method failure. NormalR654 and MTP stay unchanged.
-- [ ] Price current Q8-cooperative decode tensors/callers and inspect the exact
-      current ISA before choosing a distinct shape/instruction specialization.
+- [x] R666 price current Q8-cooperative decode tensors/callers;R667 inspect
+      exact current ISA and compile a distinct paired-F32 LDS transport.
+      Five CPU/sanitizer CTests and all96native-function/full-metadata checks
+      pass;actual64-bit LDS transfers replace paired32-bit transfers.
+- [ ] Link the audited R667 object into the complete Q8 fixture and qualify
+      actual GPU full arrays/FP64/graphs/loaded image and both-shape AB/BA
+      operator timings before any shared-model caller or default admission.
       The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling
       or global algorithm veto follows from this single negative instance.
 

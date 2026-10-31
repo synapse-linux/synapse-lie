@@ -1,3 +1,13 @@
+## 2026-10-31 — private Q8 paired LDS qualification,public ABI unchanged
+
+R667 reuses the existing C17 vector shape policy,checked borrowed disjoint
+Q8_0/Q8_1/output spans and actual three-original-pointer enqueue/error path.
+Only a private qualification symbol and reversible LDS-layout recipe are
+added. Its static24-byte frame,64threads,one barrier and current native
+functions/metadata are verified;actual GPU/graph/model gates remain open.
+No provider/session/reactive/metrics ABI,normal selector or stored weight
+format changes. Product and scale stay F32;MTP and prefill remain native.
+
 ## 2026-10-31 — private SSM K32 qualification,public ABI unchanged
 
 R664/R665 reuse the existing C17 SSM span/shape/alias owner and the complete

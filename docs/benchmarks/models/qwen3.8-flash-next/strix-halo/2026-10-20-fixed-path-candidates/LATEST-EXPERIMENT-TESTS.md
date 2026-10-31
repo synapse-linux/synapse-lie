@@ -9,6 +9,8 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R667 paired Q8 LDS transport |Five CTests/sanitizers,actual HIP build,96native functions/full metadata exact;64-bit LDS instructions verified|**Not run yet**;complete numerical/graph/image/operator gate open|No model rate or selection;[actual preparation evidence](Q8-PAIRED-TRANSPORT-PREPARATION-R667.md)|
+| R666 current Q8 decode intake |Exact current R662/R663 shapes,counts and source bytes;prior negatives hash-pinned|Reuses closed traces,no new GPU|8.775967ms/25.6403%of one diagnostic step;not a new TG rate or physical ceiling|
 | R665 complete SSM K32-loop operator |17qualifier CTests/sanitizers,60method/20fresh-state controls,full savedCPUreplay|Fixture/review/driver0;22full-array/44FP64/3graphs/loaded29-functionimage/32hashes/two scans|Operator4.572170→4.727304ms(+3.393001%),0/6favorable,both orders slower;privateOFF,no model retry|
 | R664 current-parent K32 loop |Actual HIP build;3CPU/sanitizer/recipe tests;28native functions/full metadata exact;all29bodies retained through corrected host isolation|Completed subsequently by R665|R664 itself is source/static evidence;no model rate|
 | R663 current complete phase intake |Every194kernel/58family row,all phase intervals/raw hashes/one-step divisor verified;zero unknown|Reuses closed R662 traces,no new GPU request|Not new throughput;SSM150.963ms/chunk;Q8/small dense55.210%of observed decode time|
