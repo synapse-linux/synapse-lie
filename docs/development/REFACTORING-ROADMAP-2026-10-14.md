@@ -4,6 +4,10 @@
 
 - [x] Both actual256Kdiagnostic model/launch/image/numeric gates pass (R647).
 - [x] All768sample reporting/order arithmetic and13corruptions CPU-tested.
+- [x] Independent integer/Fraction/serialized128-row checks;8corruptions refused.
+- [x] Current57-name profile attribution closes100%kernel time;HC-up scope5.76%,
+      larger fixed/routed costs retained for the next priced ISA/caller intake.
+- [x] First original-model full256Kcontrolwarmup/case-review0 (R647).
 - [ ] Finish the same admitted fullwarmups/fourABBAwalks and finalclosure.
 - [ ] Decide the fullcandidate and any normaldelivery from complete evidence.
 

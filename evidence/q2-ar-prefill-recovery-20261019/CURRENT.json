@@ -4986,7 +4986,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no_progress_status_only_R646_already_committed",
+  "previous_goal_turn_classification": "progress_both_full_profile_gates_and_report_arithmetic_verified",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6364,7 +6364,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress_both_actual_256K_profile_gates_passed_complete_publication_arithmetic_tested",
+  "current_goal_turn_classification": "progress_current_full_profile_stage_attribution_and_independent_allrow_verifier_tested",
   "last_completed_block": {
     "id": "R642",
     "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
@@ -21931,7 +21931,7 @@
     "future_grant": false
   },
   "r647": {
-    "status": "TWO_DIAGNOSTIC_256K_PROFILES_PASSED_WARMUPS_ABBA_ACTIVE",
+    "status": "TWO_PROFILES_AND_CONTROL_FULL256K_WARMUP_PASSED_CANDIDATE_WARMUP_ACTIVE",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/window-plan.json",
     "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md",
@@ -21968,6 +21968,108 @@
       "closure_residual_ns": 0,
       "model_throughput_assessed": false,
       "summary": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/profile-comparison-summary.json"
+    },
+    "current_prefill_cost_intake": {
+      "diagnostic_only": true,
+      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-STAGES.md",
+      "families": [
+        {
+          "family": "routed experts and preparation",
+          "ms_per_2048_chunk": 373.65056765625,
+          "share_percent": 25.095064983742922,
+          "calls_per_chunk": 288.0
+        },
+        {
+          "family": "attention and indexer",
+          "ms_per_2048_chunk": 313.21064959375,
+          "share_percent": 21.035808012973632,
+          "calls_per_chunk": 143.15625
+        },
+        {
+          "family": "dense Q8/F16 matrix projection",
+          "ms_per_2048_chunk": 307.2122654609375,
+          "share_percent": 20.632945411815037,
+          "calls_per_chunk": 218.0
+        },
+        {
+          "family": "HC projection and mixing",
+          "ms_per_2048_chunk": 306.49822284375,
+          "share_percent": 20.58498898559607,
+          "calls_per_chunk": 292.0
+        },
+        {
+          "family": "GDN and PLE recurrent state",
+          "ms_per_2048_chunk": 121.6755993359375,
+          "share_percent": 8.17195887436823,
+          "calls_per_chunk": 257.0
+        },
+        {
+          "family": "Q8 and small dense projection",
+          "ms_per_2048_chunk": 49.89904878125,
+          "share_percent": 3.3513126439150507,
+          "calls_per_chunk": 84.90625
+        },
+        {
+          "family": "normalization",
+          "ms_per_2048_chunk": 5.2335551953125,
+          "share_percent": 0.3514952714944061,
+          "calls_per_chunk": 17.90625
+        },
+        {
+          "family": "Q8 activation quantization",
+          "ms_per_2048_chunk": 5.0703080859375,
+          "share_percent": 0.3405312929197966,
+          "calls_per_chunk": 25.0
+        },
+        {
+          "family": "expert router",
+          "ms_per_2048_chunk": 3.12918959375,
+          "share_percent": 0.2101621755700144,
+          "calls_per_chunk": 48.0
+        },
+        {
+          "family": "activation and casts",
+          "ms_per_2048_chunk": 1.3549544140625,
+          "share_percent": 0.09100125093932529,
+          "calls_per_chunk": 4.0
+        },
+        {
+          "family": "expert counts and combine",
+          "ms_per_2048_chunk": 0.8115455234375,
+          "share_percent": 0.054504902202278424,
+          "calls_per_chunk": 49.0
+        },
+        {
+          "family": "runtime buffer operations",
+          "ms_per_2048_chunk": 0.6202409375,
+          "share_percent": 0.04165653147477502,
+          "calls_per_chunk": 242.0
+        },
+        {
+          "family": "embedding",
+          "ms_per_2048_chunk": 0.5742793046875,
+          "share_percent": 0.038569662988468506,
+          "calls_per_chunk": 1.0
+        }
+      ],
+      "all57names_classified": true,
+      "unclassified_ns": 0,
+      "final_strong_inventory_pending": true,
+      "unprofiled_throughput_assessed": false,
+      "HC_panel_target_share_percent": 5.7613530583687815
+    },
+    "completed_model_case_indices_observed": [
+      0,
+      1,
+      2
+    ],
+    "first_full256K_warmup_exit": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 869.0518841790035
     }
   },
   "runtime": {
@@ -21977,6 +22079,6 @@
     "remote_supervisor_pid": 185207,
     "remote_supervisor_start_ticks": 82928131,
     "status": "active",
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0005.json"
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0009.json"
   }
 }

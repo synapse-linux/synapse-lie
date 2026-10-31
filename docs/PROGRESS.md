@@ -1,3 +1,15 @@
+## 2026-10-31 — R647 current full-profile attribution and independent table checks
+
+Both completed diagnostic profiles classify all57names with zero unclassified
+time. Native average across128chunks: routed373.651ms(25.095%),attention/
+indexer313.211ms(21.036%),dense307.212ms(20.633%),HC306.498ms(20.585%).
+The actual HC-up experiment touches only5.761353%ofnativekernel time;
+not allHC or all fixed work. No hardware ceiling/new variant admission.
+The first full256Kcontrolwarmup/case-review also exits0;candidatewarmup and
+fourmeasuredwalks remain. Independent Fraction/integer checks pass on
+all768historicalrawsamples/all128serializedrows and reject8table corruptions.
+[Actual current stage costs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-STAGES.md).
+
 ## 2026-10-31 — R647 two actual256K diagnostic profile gates pass
 
 Both original-model profiles/case reviews exit0. Each verifies128chunks,
