@@ -23,7 +23,7 @@ target_compile_options(attention_original_rebuilt PRIVATE -O3 -g -ffast-math -fn
   -include chrono -Wall -Wextra -Werror)
 foreach(mode IN ITEMS normal sanitized)
   add_executable(attention_query_group_${mode} ../test-attention-query-group.c
-    ../attention-query-group-plan.c "${LIE_ROOT}/src/models/qwen_attention.c"
+    ../attention-query-group-plan.c "${LIE_ROOT}/src/models/qwen_attention.c" "${LIE_ROOT}/src/models/qwen_attention_view.c"
     "${LIE_ROOT}/src/dispatch.c")
   target_include_directories(attention_query_group_${mode} PRIVATE "${LIE_ROOT}/include")
   target_compile_options(attention_query_group_${mode} PRIVATE

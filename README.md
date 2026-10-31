@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R640 shared attention caller](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL-PREPARATION-R640.md)
+now passes five host contracts, including sanitizers, and all three client
+links/masked preflights with unchanged qualified GPU objects. Its original-model
+GPU dispatch/PP/TG gate remains **untested**; these host checks are not throughput.
+
 The [latest experiment/test index](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 separates actual GPU results from CPU preparation. R639 now completes the private
 attention GPU test:101,117,952bit-exact elements,three graphs,both full images,

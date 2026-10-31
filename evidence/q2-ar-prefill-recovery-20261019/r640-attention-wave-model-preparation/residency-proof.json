@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "host_only": true,
+  "new_device_image": false,
+  "external_qualified_kernel_symbol": "_ZN3lie8qwen_hip9attention29WmmaWaveOwnedKAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+  "source_sha256": "4c2fa64e2c3583603993be9c9ce5381ca5dda7d650fdb60cd1065375a7b97b7c",
+  "object_sha256": "f63637b8a99ce13ed652a49cd8ee8d5307dca39d77d7610b6c0a767834a460a2",
+  "actual_module_residency_verified": false,
+  "performance_assessed": false
+}

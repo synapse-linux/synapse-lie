@@ -2086,6 +2086,11 @@ if(BUILD_TESTING)
     set_tests_properties(qwen-q2-${q2_entry}-source-contract PROPERTIES TIMEOUT 180
       LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   endforeach()
+  add_test(NAME qwen-attention-wave-model-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_wave_model_recipe.cmake)
+  set_tests_properties(qwen-attention-wave-model-source-contract PROPERTIES TIMEOUT 240
+    LABELS "host;source-contract;not-inference")
   add_test(NAME qwen-gdn-host-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_gdn_host_recipe.cmake)
   set_tests_properties(qwen-gdn-host-source-contract PROPERTIES TIMEOUT 180

@@ -21,6 +21,10 @@ set(LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_vision_sidecar.c src/models/qw
 set(LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_matrix.h include/lie/qwen_stage.h include/lie/qwen_gemm.h include/lie/qwen_f16_projection.h include/lie/qwen_output_q8_address.h include/lie/qwen_ssm_tap_cache.h include/lie/qwen_ssm_component.h include/lie/qwen_device_rope.h include/lie/qwen_blas.h include/lie/matrix_runtime.h include/lie/status.h include/lie/qwen_vector.h include/lie/qwen_hc.h include/lie/qwen_hc_state.h include/lie/qwen_attention.h include/lie/qwen_indexer.h include/lie/qwen_launch.h include/lie/qwen_recurrent.h include/lie/qwen_routed.h include/lie/qwen_token_ops.h include/lie/gpu_selection.h include/lie/gpu_launch.h include/lie/qwen_moe_vector.h include/lie/qwen_route.h include/lie/quantized_matrix.h include/lie/gpu_scratch.h include/lie/hip_gpu_scratch.h include/lie/host_allocator.h include/lie/gpu_graphs.h include/lie/hip_gpu_graphs.h include/lie/gpu_resources.h include/lie/gpu_transfers.h include/lie/hip_gpu_transfers.h include/lie/hip_vision_resources.hpp include/lie/gpu_execution_resources.h include/lie/hip_gpu_resources.h include/lie/hip_gpu_resources.hpp include/lie/qwen_vision_layout.h include/lie/qwen_vision_input.h include/lie/hip_qwen_vision_input.h include/lie/qwen_vision_matrix.h include/lie/hip_qwen_vision_matrix.h include/lie/qwen_vision_launch.h include/lie/hip_qwen_vision_kernels.h include/lie/hip_vision_kernels.hpp include/lie/release_plan.h include/lie/checked_release.hpp
   include/lie/qwen_snapshot_host.h include/lie/qwen_vision_sidecar.h include/lie/qwen_vision_resize.h include/lie/qwen_vision_identity.h include/lie/qwen_vision_prompt_plan.h include/lie/qwen_vision_prompt_scope.h include/lie/qwen_vision_prepare.h include/lie/qwen_vision_pixels.h include/lie/vision_image_orientation.h adapters/gufo_matrix_observer.hpp adapters/gufo_matrix_plan.hpp)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_route_tail16.h)
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES
+  src/models/qwen_attention_view.c src/models/qwen_attention_wave_model.c)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES
+  include/lie/qwen_attention_view.h include/lie/qwen_attention_wave_model.h)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_ssm_q8_address.h)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_ssm_lds_layout.h)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES cmake/qwen-ssm-delivery.cmake)
@@ -28,6 +32,14 @@ set(LIE_QWEN_DISPATCH_RECEIPT_FILES src/dispatch.c include/lie/dispatch.h
   ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES}
   ${LIE_QWEN_MATRIX_CONTRACT_FILES} include/lie/kernel_plan.h include/lie/gguf.h
   cmake/qwen-matrix.cmake adapters/gufo-state/matrix-plan-edits.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/hip_qwen_attention_wave_model.h
+  src/models/qwen_attention_wave_submit.c
+  kernels/hip/qwen_flash/attention_wave_residency.hip
+  tools/qualification/attention-wave-staging.hip
+  tools/qualification/attention-query-group-plan.c
+  adapters/gufo-state/qwen-attention-wave-model-entry-edits.json
+  cmake/qwen-attention-wave-model.cmake)
 set(LIE_QWEN_NUMERICAL_SOURCES kernels/hip/qwen_flash/small.hip kernels/hip/qwen_flash/activations.hip
   kernels/hip/qwen_flash/q8_stage.hip kernels/hip/qwen_flash/q8_gemm.hip
   kernels/hip/qwen_flash/q8_wave64.hip kernels/hip/qwen_flash/f16_projection.hip kernels/hip/qwen_flash/hc_down_f16.hip kernels/hip/qwen_flash/vector.hip kernels/hip/qwen_flash/hc.hip kernels/hip/qwen_flash/attention_prepare.hip kernels/hip/qwen_flash/indexer.hip kernels/hip/qwen_flash/attention.hip kernels/hip/qwen_flash/recurrent.hip kernels/hip/qwen_flash/routed.hip kernels/hip/qwen_flash/embedding_norm.hip kernels/hip/qwen_flash/router_moe.hip kernels/hip/qwen_flash/mtp_hidden.hip kernels/hip/selection.hip kernels/hip/qwen_flash/moe_vector.hip kernels/hip/qwen_flash/moe_batch_wave64.hip)

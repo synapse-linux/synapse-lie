@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+[R640 shared model integration](ATTENTION-WAVE-MODEL-PREPARATION-R640.md) now
+passes five host contracts, including ASan/UBSan/LSan, the original
+76,680,365-check compatibility test in both modes, and eight invalid provider
+envelopes. Bench/server/captured links and masked preflights pass; all 36 native
+images and the retained R639 candidate are exact. **R640 has not run original-model
+GPU inference or PP/TG benchmarks yet.** Its pending gate is explicit below.
+
 [R639 actual attention GPU comparison](ATTENTION-WAVE-STAGING-R639.md) is
 complete:23records/101,117,952bit-exact output elements,three changed-input
 graphs,both complete loaded images,30hashes,exact CPUreplay and two external
@@ -32,6 +39,7 @@ engine. R636 below is the latest original-model experiment.
 | [R637 attention ownership](ATTENTION-CURRENT-ISA-LAYOUT-R637.md) | C17, ASan/UBSan/LSan, independent integer oracle and static ISA/binding audit | CPU checkpoint;followed by R638 implementation and R639 GPU test |
 | [R638 private HIP staging](ATTENTION-WAVE-STAGING-PREPARATION-R638.md) | Actual HIP compilation, native preservation, five CPU CTests and both run-envelope readers | Implemented/compiled;actual GPU qualification now R639 |
 | [R639 complete attention operator](ATTENTION-WAVE-STAGING-R639.md) | 101,117,952 bit-exact elements,graphs/full images,96timings,30hashes/replay/closure | Actual-mask latency -0.547/+0.759/-0.441/-0.411% across8K/32K/128K/256K;private model follow-up retained |
+| [R640 shared model caller](ATTENTION-WAVE-MODEL-PREPARATION-R640.md) | Five CPU contracts, normal/sanitizers, 21 build/link/preflight commands, all 37 complete images | Host integration complete; actual model dispatch and PP/TG through256K not yet tested |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.

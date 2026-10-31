@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "evidence/q2-ar-prefill-recovery-20261019/r640-attention-wave-model-preparation/retry-source.py"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 89.125
+  },
+  "elapsed_s": 40.66243518900592
+}

@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Attention caller-surface qualification contract
 
+## Private late-V staging model binding — R640
+
+`lie_qwen_attention_view` is a borrowed C17 descriptor with one span validator;
+its historical private typedef/entry aliases preserve the exact R639 ABI.
+`lie_qwen_attention_wave_model_request` owns eligibility for ordinary 2048-row
+sparse 24/2-head d256/ratio4 work in the existing late-V regime, with checked
+scratch/context capacity and the measured 2048-word workspace. Both private
+arms validate the same loans and query the same candidate module residency.
+They enqueue exactly one retained native/private producer on the borrowed
+stream; a failure is propagated without fallback after acceptance. There are
+no new allocations, waits, session owners, external headers or metrics fields.
+The shared executor's existing semantic signal excludes MTP/speculation/vision;
+all earlier prefixes and other phases stay native. Five actual host contracts
+and all three client links pass. Actual model launch/residency and PP/TG are
+pending; R639's numerical/operator result does not qualify model throughput.
+[Full tests and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL-PREPARATION-R640.md).
+
+## Accepted fixed projection caller
+
 The shared C17 `lie_qwen_attention_fixed_surface_select` reuses the existing
 fused-QKV admission. It admits only ordinary 2048-row prefill with Q8_0 weights,
 K2560/M13312, 24 query/2 KV heads, dimension256/rotary64, sufficient half-input

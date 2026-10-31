@@ -38,7 +38,7 @@ foreach(mode IN ITEMS normal sanitized)
     endif()
   endif()
   add_executable(${target} ../attention-query-group-gpu.cpp
-    ../attention-query-group-plan.c "${LIE_ROOT}/src/models/qwen_attention.c"
+    ../attention-query-group-plan.c "${LIE_ROOT}/src/models/qwen_attention.c" "${LIE_ROOT}/src/models/qwen_attention_view.c"
     "${LIE_ROOT}/src/dispatch.c" "${LIE_PARENT_OBJECT}" "${LIE_QUERY_OBJECT}")
   target_include_directories(${target} PRIVATE "${LIE_ROOT}/include" "${LIE_HSA_INCLUDE}")
   target_compile_options(${target} PRIVATE

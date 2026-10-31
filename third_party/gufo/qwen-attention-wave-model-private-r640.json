@@ -1,0 +1,45 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-attention-wave-staging-private-r638.json",
+  "component_receipt": "docs/development/validation/qwen-attention-wave-staging-component-r639-2026-10-31.json",
+  "component_receipt_sha256": "74e4e8e23394dd5d4ab9b9e29e1f9ea49b52a025ad1fbdd901b0a5ce86616bad",
+  "component_GPU_numerics_verified": true,
+  "original_model_GPU_launch_verified": false,
+  "original_model_performance_assessed": false,
+  "normal_default_changed": false,
+  "arithmetic_changed": false,
+  "precision_changed": false,
+  "numerical_GPU_object_recompiled": false,
+  "first_party_C17_ownership": [
+    "borrowed view/one validator",
+    "existing late-V phase eligibility",
+    "single-producer submit"
+  ],
+  "qualified_candidate_image": "189d2d0b0da924d898e20fbd2f5eb8e817f94748c6c6ab965795b9befe2f4f51",
+  "source_sha256": {
+    "include/lie/qwen_attention_view.h": "87c340dd03f3fdc84e6085e646c4b3305432b1f93d5730041a1b9663dc06550a",
+    "include/lie/qwen_attention_wave_model.h": "98fb8f068bfc186d7550ff78133c46a6bf2e11fd5b4a97c285479a5e4525babf",
+    "include/lie/hip_qwen_attention_wave_model.h": "f5a26775f6fbd2aa698cde80aa45cd5512dcab10a0cad14a86fc7d41744becd6",
+    "src/models/qwen_attention_view.c": "b10eeeaaddac01f17fc6c8f7bd0a227c9b1970fc6e31704aec073292bb991ad6",
+    "src/models/qwen_attention_wave_model.c": "f9ca50e52388eefc0602325fb4836641b674b3b56afa438485ed45bd1ee070d6",
+    "src/models/qwen_attention_wave_submit.c": "1aca1fda973ce52b6f2d642f1d39261d7628113cc0c2fd9f9f7e8e8f0b7168f2",
+    "tools/qualification/test-attention-wave-model.c": "4cfa91467735e63b24c9421889fa3c386c83a20bdc7432d5a72110bceba2c2be",
+    "tools/qualification/test-attention-query-group.c": "a69f78e57c1235000673914db9663559cbdb7ec387fbd5382570ebf648314ee0",
+    "tools/qualification/attention-query-group.h": "61c9aa8ade918cefc2a135718f5bc34e6ba6ea0ece1d0828459e822f5c2f887b",
+    "tools/qualification/attention-query-group-plan.c": "ade7d12bed3ec464adcb0ffb5c0e10598fefdb7036a18ab1c2eac85f630bcf74",
+    "tools/qualification/attention_wave_model/CMakeLists.txt": "346ce6e54c3fd4799bca4d2850a9c98ea35607c9315103f75dc3d2e9ff629e82",
+    "tests/qwen_attention_wave_model_recipe.cmake": "e4e151fc42f36057c3a028d86a52a88ad4d9f257b82b179276307d59552099ac",
+    "adapters/gufo-state/qwen-attention-wave-model-entry-edits.json": "b4f7d271afc9fdfffa1ceaf4d03d441d77393811c477bb5f3c78ead21bafc1f8",
+    "cmake/qwen-attention-wave-model.cmake": "92765730ee2b55bb59ee85cc740e65b57e733e86a8f1a4ab62107b0bd281fc50",
+    "cmake/provider/Source.cmake": "f03f217d4d4f4a90848aaa9eea864bceddebb1235a523dd35264d558efaf246a",
+    "cmake/provider/Build.cmake": "c3e54ac49c1c8dddf4ff4b8926d0ca62e900d3f2e915a2ee02cad72066aa60e7",
+    "cmake/gufo-runtime/CMakeLists.txt": "b0cda83e5641c5e0823914ae0522f4f4afcd8ab403382187744f1540dcbc7bb7",
+    "cmake/qwen-matrix.cmake": "a2ee3b29142fc5efdcd9ea402919b6682877e99839da0ba4ad3732beda4f07e8",
+    "CMakeLists.txt": "f3a4933d1012e8fdbb8301404d692cbb5f8e9f828fa4f44900afd05a7e6d6896"
+  },
+  "notices": [
+    "third_party/gufo/LICENSE",
+    "third_party/gufo-NOTICE"
+  ]
+}

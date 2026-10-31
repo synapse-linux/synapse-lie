@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R639 complete GPU attention qualification with mixed operator timing;all raw data/closure verified",
+  "latest_completed_block": "R640 shared C17 model entry built and host-tested;actual model GPU qualification pending",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-q2-attention-wave-staging-20261031-r639",
@@ -20,7 +20,7 @@
     "status": "closed_released_and_CPU_replayed"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
+  "next": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
+  "next_action": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Prepare shared-core private model integration over the existing late-V dispatch regime (start_pos>=65536),preserving native control and all earlier prefixes. This is an existing architectural boundary,not an8K/32K timing-fitted cutoff. Keep early-V positive/negative evidence and identical-mask regressions;trace actual model selection and compare complete PP2048/chunk2048/TG128 C1AR corpus walks before any normal admission. MTP remains paused.",
+  "current_work": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -18807,7 +18807,14 @@
     "normal_default_changed": false,
     "actual_GPU_qualification_result": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json"
   },
-  "latest_test_visibility": "R639 actual GPU attention comparison complete:101117952bit-exact elements,all8timing cells/96samples,30hashes/exact CPUreplay/external scans;private retained,no default",
+  "latest_test_visibility": {
+    "index": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
+    "latest_host_integration": "R640:five actual host contracts and three linked clients; no model GPU benchmark",
+    "latest_GPU_operator": "R639:101117952 bit-exact elements and 96 retained timing samples",
+    "latest_original_model": "R636:PP2048/TG128 C1 AR through256K; global32 remains OFF",
+    "latest_accepted_normal_delivery": "R628:selected R627",
+    "pending": "R640 original-model launch/residency/PP/TG qualification"
+  },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
     "actual_GPU_test": true,
@@ -19675,5 +19682,17 @@
     "external_passed": true,
     "released_at": "2026-10-30T23:18:20.630396+00:00",
     "status": "GPU_MODEL_NUMERICALLY_QUALIFIED_PERFORMANCE_NOT_PROMOTED"
+  },
+  "r640": {
+    "status": "SHARED_C17_MODEL_CALLER_BUILT_FIVE_HOST_TESTS_PASS_GPU_MODEL_PENDING",
+    "receipt": "docs/development/validation/qwen-attention-wave-model-preparation-r640-2026-10-31.json",
+    "receipt_sha256": "07e11cd33cbb683401fb32b51172fd9c3269877c832228f705ea1240b8776ba3",
+    "GPU_used": false,
+    "model_inference": false,
+    "CPU_CTests": 5,
+    "build_commands_passed": 21,
+    "qualified_R639_GPU_object_recompiled": false,
+    "normal_default_changed": false,
+    "next": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused."
   }
 }

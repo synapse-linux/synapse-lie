@@ -1,0 +1,7 @@
+{
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r640-attention-wave-model-preparation/source-retry-thermal/command.log",
+  "bytes": 125,
+  "sha256": "663c3f614197a6ce828666cc1418479e835241334b5c31d0c0bb99ba3ab8cfb7",
+  "encoding": "base64",
+  "data": "c291cmNlLXJldHJ5LWNvbmZpZ3VyZSAwCnNvdXJjZS1yZXRyeS1jdGVzdCAwCnsicGFzc2VkIjogdHJ1ZSwgInRlc3RzIjogNSwgIkdQVV91c2VkIjogZmFsc2UsICJwZXJmb3JtYW5jZV9hc3Nlc3NlZCI6IGZhbHNlfQo="
+}

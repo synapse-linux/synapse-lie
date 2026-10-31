@@ -1,0 +1,6 @@
+{
+  "initial_inventory_included_live_publication_telemetry": true,
+  "initial_script_and_inventory_preserved": true,
+  "correction": "Exclude active publication/verification telemetry from the retained input inventory",
+  "runtime_or_numerical_sources_changed": false
+}

@@ -27,7 +27,7 @@ target_compile_options(attention_native_rebuilt PRIVATE
 include(CTest)
 foreach(mode IN ITEMS normal sanitized)
   add_executable(attention_staging_plan_${mode} ../test-attention-query-group.c
-    ../attention-query-group-plan.c "${LIE_ROOT}/src/models/qwen_attention.c"
+    ../attention-query-group-plan.c "${LIE_ROOT}/src/models/qwen_attention.c" "${LIE_ROOT}/src/models/qwen_attention_view.c"
     "${LIE_ROOT}/src/dispatch.c")
   target_include_directories(attention_staging_plan_${mode} PRIVATE "${LIE_ROOT}/include")
   target_compile_options(attention_staging_plan_${mode} PRIVATE

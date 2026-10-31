@@ -1,3 +1,27 @@
+## 2026-10-31 — R640 shared attention caller built; actual host tests complete
+
+Five C17/source contracts pass: 1,130 model-entry checks in both normal and
+ASan/UBSan/LSan modes (65 accepted, 106 refused, four propagated failures),
+and 76,680,365 existing span/tail/ownership checks in both modes. Eight invalid
+provider envelopes refuse; exactly two shared-executor edits and the unchanged
+session header/unrelated sources verify. The original error-reader failure is
+retained: only CMake whitespace classification was fixed and that test repeated.
+The CMake dispatch receipt append was moved after its initializing assignment
+so the private entry's provenance is retained. New eligibility rejects mask
+pitches outside the qualified descriptor envelope before binding.
+
+All 21 actual host compile/link/preflight commands exit 0; bench/server/captured
+share the same 37-image fatbin. All 36 selected images and the exact retained
+R639 GPU object/image are preserved, with no numerical GPU recompilation.
+One shared C17 loan validator, late-V eligibility and submit owner serve both
+clients; both private arms query identical residency. Runtime residency/launch
+and original-model PP2048/TG128 corpus-walk performance remain untested.
+Existing late-V start>=65536 is the boundary, not a timing-fitted cutoff;
+earlier prefixes/AR/MTP/vision remain native. R627selected/MTPpaused, no normal
+default change. Peak89.750C under98C local guard; GPUmasked/no remote admission.
+R639 remains latest actual GPU operator test, R636 latest model PP/TG test.
+[Tests, exact scope and remaining GPU checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL-PREPARATION-R640.md).
+
 ## 2026-10-31 — R639 actual attention GPU test complete; small gains retained
 
 R638implementation commit5733da744 is now actually GPU-qualified against the

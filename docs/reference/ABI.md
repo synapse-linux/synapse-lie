@@ -1,5 +1,17 @@
 # Experimental transitional execution ABI 6
 
+## Private shared attention staging model entry — R640
+
+The additive C17 borrowed view preserves the qualified historical private ABI:
+112-byte descriptor, 60-byte plan, exact checked field offsets/alignment. The
+old typedefs and plan entry remain aliases/shim to one owned validator. A new
+scalar request validates ordinary prefill and existing late-V/scratch/context
+bounds; the shared submit owner validates loans, equal residency and exactly
+one enqueue. Accepted failure never retries another producer. No C++ class,
+session signature, CLI/HTTP contract, metrics schema or public ABI version
+changes. Both clients link the exact retained R639 GPU object. Host tests and
+builds pass; actual model dispatch/residency/performance remain pending.
+
 ## Private short-prefill Q2 policy — R558
 
 Additive C17 mode resolution and consumer-context eligibility reuse the shared
