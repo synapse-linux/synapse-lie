@@ -1,6 +1,17 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared original paired-projection arithmetic; includer binds only feature/CTA width.
+#if defined(LIE_IQ2_FEATURE_HEADER_REUSE_QUALIFICATION)
+#if !defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER
+#error "IQ2 header reuse is an isolated numerical qualifier only"
+#endif
+#if defined(LIE_IQ2_FEATURE_ADDRESS_QUALIFICATION) || \
+    defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFICATION) || \
+    defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFICATION)
+#error "Do not combine IQ2 header reuse with another numerical axis"
+#endif
+  static_assert(BN==128 && Rows==128 && CombinedRows==256 && Threads==256);
+#endif
 #if defined(LIE_IQ2_FEATURE_ADDRESS_QUALIFICATION)
 #if (!defined(LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) || !LIE_IQ2_PRIVATE_NUMERICAL_QUALIFIER) && \
     (!defined(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) || !LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC) && \
@@ -117,6 +128,13 @@
 #else
       const auto* block=weight[u]+(k32/8)*66;
       __builtin_memcpy(&prefetched[u],block+2+(k32%8)*8,8);
+#if defined(LIE_IQ2_FEATURE_HEADER_REUSE_QUALIFICATION)
+      // Both group_k lanes stay in this superblock for four BK=2 stages.
+      // Keep the original half bits in the existing prefetch slot. commit()
+      // consumes them before fetch() advances to the next stage; no extra
+      // current-stage state or change to widening/scale rounding is needed.
+      if((kb0&7)==0)
+#endif
       __builtin_memcpy(&prefetched_d[u],block,2);
 #endif
     }

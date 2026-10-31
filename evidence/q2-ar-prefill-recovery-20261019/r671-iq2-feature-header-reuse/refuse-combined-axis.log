@@ -1,0 +1,6 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-feature-header-reuse-probe.hip:14:
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/iq2_feature_wide.hip:30:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/../../kernels/hip/qwen_flash/iq2_paired_owner.inc:11:2: error: "Do not combine IQ2 header reuse with another numerical axis"
+   11 | #error "Do not combine IQ2 header reuse with another numerical axis"
+      |  ^
+1 error generated when compiling for host.

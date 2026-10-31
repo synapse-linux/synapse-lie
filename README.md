@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R671 current IQ2 header-reuse preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HEADER-REUSE-PREPARATION-R671.md)
+builds a private variant over the exact selected wide128 control. Two CPU /
+sanitizer tests, three expected compiler refusals and complete ISA/ABI/table
+checks pass. Resources remain 232 VGPR / 34944 LDS bytes / zero scratch;
+seven static instructions are added. GPU arrays, timing and model PP/TG are
+pending. The historical model regression remains explicit; no default change.
+
 [R670 actual current-model IQ2 route capture](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CURRENT-ROUTE-CAPTURE-R670.md)
 passes all48 independent Python/C17 map replays,34artifact hashes,actual
 input/first output/loaded wide128image,unchanged direct storage and retirement.

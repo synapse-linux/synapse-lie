@@ -1,0 +1,9 @@
+{"completed": "compile-control", "actual_exit_code": 0}
+{"completed": "compile-candidate", "actual_exit_code": 0}
+{"completed": "refuse-without-qualifier", "actual_exit_code": 1}
+{"completed": "refuse-wrong-width", "actual_exit_code": 1}
+{"completed": "refuse-combined-axis", "actual_exit_code": 1}
+{"completed": "configure-CPU", "actual_exit_code": 0}
+{"completed": "build-CPU", "actual_exit_code": 0}
+{"completed": "CPU-CTest", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "current_control_exact": true, "resources": {"control": {"packets": 2367, "VGPR": 232, "SGPR": 36, "LDS": 34944, "scratch": 0}, "candidate": {"packets": 2374, "VGPR": 232, "SGPR": 36, "LDS": 34944, "scratch": 0}}}

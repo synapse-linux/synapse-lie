@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie.qwen-iq2-feature-header-reuse.v1",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "notice": "third_party/gufo-NOTICE",
+  "shared_body": "kernels/hip/qwen_flash/iq2_paired_owner.inc",
+  "reference_algorithm": "Original paired IQ2 gate/up projection and ordered SwiGLU",
+  "candidate_entry": "lie_qualify_iq2_feature_header_reuse",
+  "axis": "Raw half header lifetime over four BK2 stages",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/iq2_paired_owner.inc": "0e6118d09b86acfc3cb2ba767dc3f78c5c1cf3bbc1b21b1bb97b598200158114",
+    "kernels/hip/qwen_flash/iq2_feature_wide.hip": "b70ff8c1ab88deeb04d90227a83bbf4fad97f74be8f905e43f37f5c3dd1e3f71",
+    "tools/qualification/iq2-feature-header-reuse-probe.hip": "65aa0f6eb7fafb1d1f381dad902362d63544a36d79304ef78254b07694776008",
+    "tools/qualification/iq2-feature-header-reuse-probe.h": "cd9161afe6ec63a5143e9ad529d2ebfedf2754784b194b20718c6f1bdf66e4d0",
+    "tools/qualification/test-iq2-feature-header-reuse.c": "26b0a1ba08fa76cc235b7f680b9d61c8449400b80d29c0c0bbf4de8f0d401e22",
+    "tools/qualification/iq2_feature_header_reuse/CMakeLists.txt": "75fcbb6f233805501b8c36ec40d1a3ee5ef0c4ae108d335814367e466bca536e",
+    "evidence/q2-ar-prefill-recovery-20261019/r671-iq2-feature-header-reuse/build.py": "c99c3dd51a8d4cc758345996cd43eb11442b9ed27868b2c9166534b63cd142a3"
+  },
+  "CPU_tests_passed": true,
+  "compiled": true,
+  "GPU_numerical_qualified": false,
+  "model_caller_connected": false,
+  "performance_qualified": false,
+  "default_selected": false,
+  "historical_mechanism_and_negative_preserved": true,
+  "no_new_weight_format": true,
+  "SPDX-License-Identifier": "MIT"
+}

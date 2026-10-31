@@ -1,3 +1,12 @@
+## 2026-10-31 — private IQ2 wide-header lifetime probe
+
+The R671 qualifier-only entry preserves the existing C17 routed request and
+borrowed binding contract, twelve numerical arguments, wave32/256threads and
+the current wide128 geometry. The raw F16 header survives four BK2 fetches;
+commit consumes it before the next fetch. No production ABI or selector changes.
+Current control bytes/full metadata and other preprocessing modes are exact.
+CPU transport and compiler checks do not qualify GPU arrays/graphs or timing.
+
 ## 2026-10-31 — current-model route observer qualification
 
 R670 executes the existing R669 private C17 wrapper without numerical change.

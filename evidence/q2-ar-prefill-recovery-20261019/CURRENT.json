@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R670 actual current-model C1PP2048/TG1 route observation:48independent Python/original-C17 replays,34hashes,exactCPUreplay/retirement pass.Current counts/state/maps equalR347 for same prefix.No PP/TG or numerical change.",
+  "latest_completed_block": "R671 actual local current-parent IQ2 raw-half header reuse:two CPU/sanitizer CTests,three refresh mutants/three compiler refusals,HIP control/candidate objects,exact selected control ISA/ABI/tables.No GPU numerical/timing or default change.",
   "selected": "R654automatic shared HC/SSM delivery qualified byR655;R648retained.PrivateR662Q2,R665SSMloop,R668Q8pairedtransport allOFF;no model/default change from these negatives.",
   "latest_release": {
     "label": "lie-current-iq2-route-capture-20261031-r670",
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Use this exact current48-map envelope for any distinct IQ2 operator proposal;preserve R349 mixed-route replay negative and selected native dead16 skips.No unchanged retry or model-throughput claim.",
+  "next": "Prepare the existing same-feature mixed-route qualifier for the exact R671 header-reuse object,using R670 current48maps and unchanged native64tail.Complete GPU arrays/FP64/graphs/images and both-order timing before canonical PP2048/TG128 model comparison.No unchanged historical retry or default admission.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3676,7 +3676,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Current route observation complete;next distinct material byte/work reduction remains open.NormalR654selected;MTP optimization paused.",
+  "current_work": "R671 exact-object mixed-route GPU qualification remains next;normal R654 selected,MTP optimization paused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6363,7 +6363,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R670 actual current original-model capture and exact independent replays change the evidence gap to closed;historical real-route envelope confirmed",
+  "current_goal_turn_classification": "progress:current-parent private numerical change implemented,compiled and statically/CPU-verified;old model counterevidence retained",
   "last_completed_block": {
     "id": "R648",
     "result": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending"
@@ -22972,5 +22972,17 @@
     "passed": true,
     "performance_assessed": false,
     "metadata_events": 48
+  },
+  "r671": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "validation": "docs/development/validation/qwen-iq2-feature-header-reuse-preparation-2026-10-31.json",
+    "candidate_object": {
+      "path": "build/iq2-feature-header-reuse-r671/candidate.o",
+      "sha256": "dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115"
+    },
+    "GPU_numerical_qualification_pending": true,
+    "model_PP_TG_pending": true
   }
 }

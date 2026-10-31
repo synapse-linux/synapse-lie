@@ -1,0 +1,9 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/cpu
+    Start 1: iq2-header-reuse-normal
+1/2 Test #1: iq2-header-reuse-normal ..........   Passed    0.03 sec
+    Start 2: iq2-header-reuse-sanitized
+2/2 Test #2: iq2-header-reuse-sanitized .......   Passed    0.06 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.09 sec

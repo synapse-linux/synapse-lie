@@ -30,6 +30,14 @@
       storage,34hashes/exactCPUreplay/two external scans pass. Counts/state/maps
       equalR347 for this prefix;instrumented timing is invalid. Native already
       skips dead16fragments;R349 real mixed-route replay is completed negative.
+- [x] R671 current-parent raw-half header reuse implemented privately: two
+      CPU/sanitizer CTests, 10485760 transport comparisons per mode, three bad
+      refresh schedules/three compiler refusals, exact selected control ISA/ABI
+      and unchanged normal executables. Historical scale-reuse model regression
+      preserved; current compact-prefetch/eight-wave instance is distinct.
+- [ ] Qualify this exact R671 object in the complete same-feature mixed-route
+      GPU fixture before model timing or normal selection. Arrays/FP64/guards,
+      graphs/arguments/images, unchanged tails and both-order timings required.
 - [ ] Use that current envelope for a distinct material work/byte reduction;
       do not repeat R668 unchanged or select its favorable order stratum.
       The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling

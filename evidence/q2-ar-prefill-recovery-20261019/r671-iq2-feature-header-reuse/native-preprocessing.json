@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "unchanged_modes": [
+    "normal",
+    "wave-output",
+    "half-stage",
+    "global32"
+  ],
+  "parent_sha256": "1bb74cb14eb685311b6d4679ef770e47f4547e8d64a3968d43d83d91762954d6",
+  "candidate_shared_source_sha256": "0e6118d09b86acfc3cb2ba767dc3f78c5c1cf3bbc1b21b1bb97b598200158114"
+}

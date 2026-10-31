@@ -1,3 +1,18 @@
+## 2026-10-31 — R671 current-parent IQ2 header lifetime implemented
+
+One private change reuses original raw-half headers over four BK2 stages in
+the selected 128-feature wide producer. Original arithmetic and native64 tails
+stay unchanged. This requalifies a historical mechanism against a distinct
+current compact-prefetch owner; the old six-of-eight-depth model regression
+is preserved, not assumed resolved. No new weight layout or copy is introduced.
+Two actual CPU/sanitizer CTests (10485760 integer comparisons each), three
+refresh mutants and three expected compiler refusals pass. Both local HIP
+objects compile; selected control bytes/full metadata/tables are exact.
+Candidate 2374 versus 2367 packets; both 232VGPR/36SGPR/34944LDS/zero scratch.
+GPU numerical/graph/image/mixed timing and model PP/TG remain open. No .157
+stage or default change; latest release R670, MTP paused, broader targets open.
+[Source, exact checks and remaining gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HEADER-REUSE-PREPARATION-R671.md).
+
 ## 2026-10-31 — R670 current original-model route diagnostic complete
 
 The missing R669 GPU/model observation now runs:one shared-core C1 physical

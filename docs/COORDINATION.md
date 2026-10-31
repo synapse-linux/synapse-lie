@@ -1,3 +1,13 @@
+## 2026-10-31 — R671 local IQ2 header-reuse preparation only
+
+Local GPU-masked HIP compilation, C17 sanitizer/pipeline tests and static
+ISA/image checks only. No new .157 request, stage, GPU/model work, lease,
+waiter, reservation or frozen GPU scope. Latest actual owned release remains
+R670; its historical receipt does not establish current device availability.
+The private current-parent variant needs a separately frozen bounded numerical
+scope with live checks before GPU work. Owner-waived leases=[]/ports=[] remain;
+no waived action or future grant. Normal R654 selected, MTP optimization paused.
+
 ## 2026-10-31 — R670 actual current-route diagnostic FINE
 
 Run `lie-current-iq2-route-capture-20261031-r670`,plan SHA256`e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be`.

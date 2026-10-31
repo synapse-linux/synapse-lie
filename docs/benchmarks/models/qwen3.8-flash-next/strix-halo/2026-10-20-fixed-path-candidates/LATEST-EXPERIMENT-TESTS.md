@@ -9,6 +9,7 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R671 current IQ2 header lifetime |Two CPU/sanitizer CTests, 10485760 integer comparisons per mode, three refresh mutants and three compiler refusals, exact selected control ISA/ABI/tables|Not yet run; no GPU scope frozen|No t/s or default change; [private preparation](IQ2-FEATURE-HEADER-REUSE-PREPARATION-R671.md)|
 | R670 actual current-model route diagnostic |89method/15reader/20fresh-state controls,exact savedCPUreplay|One original-model PP2048/TG1 request;48Python/C17 maps,input/output11,wide128image,34hashes/two scans pass|No t/s:instrumented capture;counts/maps equalR347 for this prefix;[complete result](IQ2-CURRENT-ROUTE-CAPTURE-R670.md)|
 | R669 current fixed-path/route-observer intake |Four focused normal/sanitizer CTests,actual C17 compile/link,all original link inputs/three normal executables/full GPU fatbin exact|No GPU/model run at R669 itself;R670 above completes the48-map diagnostic|No t/s;source-priced HC/SiLU and current IQ2 costs from closed traces;[scope and evidence](FIXED-PATH-ROUTE-INTAKE-R669.md)|
 | R668 complete paired-Q8 operator |Three qualifier reader CTests,60method/20fresh-state controls,wrong-object refusal,exact saved CPU replay|Fixture/review/driver0;103fullpairs/76FP64/3graphs/97-function image/29hashes/two scans|Operator latency+0.058492%/+0.119725%;all28pairs/orders retained,privateOFF;no model-rate test|
