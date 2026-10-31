@@ -1,0 +1,5 @@
+[1/5] Building CXX object CMakeFiles/ssm-current-stages-mark-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-mark.cpp.o
+[2/5] Building CXX object CMakeFiles/ssm-current-stages-mark-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-mark.cpp.o
+[3/5] Building HIP object CMakeFiles/ssm_current_stages.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-current-stages-probe.hip.o
+[4/5] Linking CXX executable ssm-current-stages-mark-normal
+[5/5] Linking CXX executable ssm-current-stages-mark-sanitized

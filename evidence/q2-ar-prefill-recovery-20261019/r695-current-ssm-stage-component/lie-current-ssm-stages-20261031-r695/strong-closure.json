@@ -1,0 +1,84 @@
+{
+  "artifact_hashes": {
+    "admission.json": "d61aa1dc4332c523fd732b70316898483cfbd146ac1eebb6a7ea4823dc919592",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "fd194e90419b1b62a33a0996a88ec4ac75122dc2c3225e8bd50a61285f38e72e",
+    "case-0-numerical.usage.json": "812093202b19f4df58304c652e4e3e248e03e84249bb2628413f91cdf724f8d6",
+    "core-case.py": "2add10cdb0b27187777b3d6e89f534efc6f536f46159612e41f81e09cb56343c",
+    "expected-numerical.hsaco": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+    "fixture-numerical": "1b136febf19ce50f508e542a9360eadd1a408c7dfcbe8d646403edc0ea8ee79c",
+    "fixture-numerical-preflight.log": "b6131d460a2165a32689ae4d69d753b51023d431cdf298aee3fde797fdcbe996",
+    "independent-review.json": "3bf926098ef325a9560f8a16097bc979697b40781458cb78f4137a818ca53c7a",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "a172c8f580e267c15b2f2429294235c83420232f8e4bc8e5b83501a40efdac83",
+    "independent-review.usage.json": "e56bea63988b8c626749695532df33d8f268067c2149d646025044ff6ab0308d",
+    "numerical/arrays.bin.gz": "e14efe6cdda6140fcebc5ead118592e0208e3d542f6998dab5c43e49965481b6",
+    "numerical/arrays.bin.gz.clock.jsonl": "807d291edc809c212adc753883d283560bd2a90f4383558603963a2b15250e35",
+    "numerical/arrays.bin.gz.coefficients.bin": "1ea8876aee41a3d6bc235ce3f9c63ce42a3b5a1b421de2fcd79ff1df96e8a01b",
+    "numerical/arrays.bin.gz.stages.bin": "2f3b36aab6a4cc2df6378a01d61c172024b092d736a3e8671bcc14b7c881d5b7",
+    "numerical/arrays.bin.gz.stages.jsonl": "4f895c1a38f9d1c1d42997429f91a29aeac6e37133cacaffaf344beec0670a82",
+    "numerical/arrays.bin.gz.witness.jsonl": "d24cf85be95a7adebbaedcad74579327fca0a2788262beadafe68cc45718014a",
+    "numerical/expected-candidate.hsaco": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+    "numerical/expected-parent.hsaco": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+    "numerical/fixture-exit.json": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+    "numerical/fixture.jsonl": "c4e43774bcce6246a66cfbc6494a11cfb623262149649def25902d878f5e3dcc",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/loaded-images/expected-candidate.hsaco": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+    "numerical/loaded-images/expected-parent.hsaco": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+    "numerical/loaded-images/loaded-candidate-storage.hsaco": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+    "numerical/loaded-images/loaded-codeobjects.json": "d4238df81a5ed51a5458a7359b8bf7faf24c79e4072423f3b73a0074823fbc0c",
+    "numerical/loaded-images/loaded-parent-storage.hsaco": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+    "numerical/plan.json": "12db0d177d121491debe160fea85306fa24027703404124ac109f1507ab5a78b",
+    "plan.json": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
+    "review-ssm-current-stages.py": "7f9c499d8e1070ff2d41596f802e0c2833f45c22a8754f9378af28edf6ec5818",
+    "review-ssm-q8-tap-cache.py": "dad197b9f851ff63f087e036c25e7007f41aa3fd2e94976c8b015feba16ac012",
+    "review-ssm-register-b.py": "25cf61146e861913a0f678e84feaca0eded9d26bf22ebac9659a92ce84fbf03d",
+    "review-ssm-stages.py": "571f28dcc388a5903eeda1b264540a889be0800a0169ea0904d59a984117e028",
+    "review-ssm-wave16.py": "21674e625c465d1270d5851bae26577b99d399cf5c2c5630223d936d32703aeb",
+    "review.py": "1a0bf3813ed0dbe79b306266a67deb34dcbb0980fd4ea1dfb2399d6496524ac7"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "3bf926098ef325a9560f8a16097bc979697b40781458cb78f4137a818ca53c7a",
+  "label": "lie-current-ssm-stages-20261031-r695",
+  "owned_identities": [
+    {
+      "pid": 198645,
+      "process_group": 198645,
+      "start_ticks": 88754520
+    },
+    {
+      "pid": 198655,
+      "process_group": 198655,
+      "start_ticks": 88755626
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
+  "scans": [
+    {
+      "groups": {
+        "198645": [],
+        "198655": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "198645": [],
+        "198655": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-31T22:40:10.151376+00:00"
+}

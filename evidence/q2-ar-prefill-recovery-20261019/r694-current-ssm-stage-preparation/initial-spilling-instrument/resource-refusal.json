@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "static_resource_gate_refused": true,
+  "GPU_used": false,
+  "resources": [
+    {
+      ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmCurrentStagesKernelILb1ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputEPm",
+      ".private_segment_fixed_size": 1052,
+      ".vgpr_count": 256,
+      ".vgpr_spill_count": 382,
+      ".sgpr_spill_count": 0
+    },
+    {
+      ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_130DenseF16SsmCurrentStagesKernelILb0ELi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT9_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputEPm",
+      ".private_segment_fixed_size": 1116,
+      ".vgpr_count": 256,
+      ".vgpr_spill_count": 406,
+      ".sgpr_spill_count": 0
+    }
+  ]
+}

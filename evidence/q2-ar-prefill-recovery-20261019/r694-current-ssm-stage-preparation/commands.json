@@ -1,0 +1,42 @@
+[
+  {
+    "label": "configure-r4",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm_current_stages",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-current-stages-r694",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-r4",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-current-stages-r694",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CTest-r4",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-current-stages-r694",
+      "--output-on-failure",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0
+  }
+]

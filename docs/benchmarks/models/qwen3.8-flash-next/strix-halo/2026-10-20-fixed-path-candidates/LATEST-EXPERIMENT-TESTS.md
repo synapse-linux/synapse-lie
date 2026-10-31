@@ -5,6 +5,7 @@
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
+| [R695](SSM-CURRENT-STAGES-R695.md) | Current SSM GPU stage diagnostic | Loop 150.716 us/wave; epilogue 19.577 us/wave; instrumentation +0.110830% | Numerics, clock/perturbation gates and replay pass; observation, no new model t/s |
 | [R693](SSM-B-LOOKAHEAD-COMPONENT-R693.md) | Complete GPU SSM projection + convolution boundary | 4.565132 -> 4.763390 ms/call (latency +4.342859%) | Numerical pass,0/6 faster pairs;private OFF |
 | [R683](OUTPUT-FIXED-R683.md) | GPU output operator, original guarded fixture | 3.134656 -> 3.035415 ms/call (latency -3.165927%) | Isolated gain; model follow-up is R685 |
 | [R685](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md) | Original-Q2 C1 AR corpus-walk, PP2048/TG128, 2K/4K/6K/8K | Aggregate PP 1617.580 -> 1614.767 tok/s (-0.173863%) | Every context/order PP pair slower; candidate OFF |
@@ -15,18 +16,26 @@ R689 is the C17 observer preparation used by R690, not another kernel variant.
 The last uninstrumented PP/TG comparison of the complete-tile candidate is
 R685. No full-256K retry of this regressing candidate was run. Normal R654
 remains selected; these experiments introduced no new default optimization.
+R694 is diagnostic preparation; R695 completes its actual GPU gate. The
+initial eight-marker build spilled and was never run. The four-marker version
+passes its unchanged observation bounds; its intervals are not additive stage
+percentages or throughput gains. No original-model PP/TG result is claimed for
+R694/R695, and no new model benchmark follows the negative R693 operator test.
 
 ## Most recent test coverage
 
 [Latest complete original-model PP/TG test](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
 [latest actual model metadata diagnostic](OUTPUT-MODEL-LOANS-R690.md);
 [latest GPU operator timings](SSM-B-LOOKAHEAD-COMPONENT-R693.md);
+[latest qualified GPU stage observation](SSM-CURRENT-STAGES-R695.md);
 [previous allocation-origin diagnostic](OUTPUT-ALLOCATION-ORIGIN-R688.md).
 
 [Previous Q2 experiment table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R695 current SSM stage diagnostic |9 source/sanitizer and20 qualifier CTests;60 method/20 fresh-state controls;exact saved CPU replay|Actual GPU/independent review/driver0;22 full pairs/44 FP64/3 changed-input graphs/48 timed arrays/38 hashes/two scans pass;clock and perturbation qualified|No new t/s: native/marked4.635507/4.640645ms(+0.110830% observation cost),loop150.716us/wave versus epilogue19.577us/wave;[all samples and intervals](SSM-CURRENT-STAGES-R695.md)|
+| R694 current-parent diagnostic preparation |Reversible current grid4/LDS-colour composition;all28 native functions/metadata exact;31-function module;four-marker212VGPR/48KiB LDS/zero scratch|Completed by R695;initial eight-marker spilling builds refused before GPU|No speed candidate or default change;inner-loop costs not separately measured|
 | R693 current SSM LDS-lookahead |3 source/sanitizer +17 qualifier CTests;60 method/20 fresh-state controls;independent saved CPU replay|Actual complete GPU operator/review/driver0;22 full pairs/44 FP64/3 changed-input graphs/48 timed arrays/32 hashes/two scans pass|4.565132→4.763390ms(+4.342859%),0/6 faster,both orders slower;privateOFF. [Every sample](SSM-B-LOOKAHEAD-COMPONENT-R693.md)|
 | R692 private SSM fragment consumer |One reversible canonical consumer edit,5 composition checks,actual entry/sanitizers;all28 native functions/metadata exact|Actual qualification completed by R693|211→251VGPR,48KiB LDS,zero spills;30/32 B fragments issue before other WMMA,not a speed claim|
 | R691 actual selected SSM readiness |Exact R654 preprocessing/function/closed-trace binding;full-token value-consuming asm is inactive|Reuses closed R677 trace;no new GPU request at intake|SSM145.7562255ms/chunk;unexecuted branch excluded from optimization hypothesis|

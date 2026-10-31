@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R695 current SSM stage measurement](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CURRENT-STAGES-R695.md):
+actual GPU numerics/replay pass; qualified loop/epilogue per-wave observations
+150.716/19.577 us. Diagnostic only, no new model PP/TG or default change.
+
 [R693 current SSM LDS-lookahead test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-B-LOOKAHEAD-COMPONENT-R693.md):
 complete GPU operator4.565132→4.763390ms(+4.342859%),all six measured pairs
 slower. Full numerics,32 hashes,saved CPU replay and retirement pass;private

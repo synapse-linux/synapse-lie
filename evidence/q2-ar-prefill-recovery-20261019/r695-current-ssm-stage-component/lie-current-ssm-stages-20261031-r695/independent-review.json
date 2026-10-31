@@ -1,0 +1,1063 @@
+{
+  "passed": true,
+  "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
+  "actual_GPU_launch_proven": true,
+  "full_array_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "changed_input_graph_replays": 3,
+  "case_results": {
+    "numerical": {
+      "timing": {
+        "pairs": [
+          {
+            "timing_round": 0,
+            "warmup": true,
+            "first": 0,
+            "calls": 3,
+            "native_ms": 13.2702579,
+            "candidate_ms": 13.5406513
+          },
+          {
+            "timing_round": 1,
+            "warmup": true,
+            "first": 1,
+            "calls": 3,
+            "native_ms": 13.8052053,
+            "candidate_ms": 13.9110022
+          },
+          {
+            "timing_round": 2,
+            "warmup": false,
+            "first": 0,
+            "calls": 3,
+            "native_ms": 14.021039,
+            "candidate_ms": 13.8620434
+          },
+          {
+            "timing_round": 3,
+            "warmup": false,
+            "first": 1,
+            "calls": 3,
+            "native_ms": 13.8002052,
+            "candidate_ms": 13.9412403
+          },
+          {
+            "timing_round": 4,
+            "warmup": false,
+            "first": 0,
+            "calls": 3,
+            "native_ms": 13.9324007,
+            "candidate_ms": 13.8734026
+          },
+          {
+            "timing_round": 5,
+            "warmup": false,
+            "first": 1,
+            "calls": 3,
+            "native_ms": 13.8976421,
+            "candidate_ms": 13.9051208
+          },
+          {
+            "timing_round": 6,
+            "warmup": false,
+            "first": 0,
+            "calls": 3,
+            "native_ms": 13.9098816,
+            "candidate_ms": 13.9264812
+          },
+          {
+            "timing_round": 7,
+            "warmup": false,
+            "first": 1,
+            "calls": 3,
+            "native_ms": 13.8779621,
+            "candidate_ms": 14.0233183
+          }
+        ],
+        "native_ms_per_call": 4.635507261111112,
+        "candidate_ms_per_call": 4.640644811111112,
+        "latency_delta_pct": 0.11083037326033995,
+        "improving_pairs": 2,
+        "model_throughput_claim": false,
+        "conditioning": {
+          "graph_replays_per_arm": 8,
+          "complete_calls_per_arm": 24,
+          "rounds": 8,
+          "excluded_from_events": true
+        },
+        "captured_graph": {
+          "nodes": 4,
+          "argument_values": 39,
+          "dependency_edges": 3,
+          "exact_function_symbols": true,
+          "timing_nodes": 12,
+          "timing_argument_values": 117,
+          "timing_edges": 10,
+          "timestamp_pointer_verified": true,
+          "timestamp_capacity_words": 34816,
+          "actual_projection_ABI_bytes": [
+            160,
+            168
+          ],
+          "retained_logs_modified": false
+        }
+      },
+      "negative_controls": 22,
+      "timed_complete_array_comparisons": 48,
+      "timing_reference_case": 10,
+      "fp64_witness_pairs": 44,
+      "cases": 11,
+      "graph_replays": 3,
+      "full_array_pairs": 22,
+      "compared_bytes": 2400316160,
+      "exact_bits": true,
+      "guards": true,
+      "arrays": [
+        {
+          "case": 0,
+          "slot": 0,
+          "parent_sha256": "053382cabfd1e1f5972296e0c3908fe9866ecd9954030f3ee89375150203dd96",
+          "candidate_sha256": "053382cabfd1e1f5972296e0c3908fe9866ecd9954030f3ee89375150203dd96"
+        },
+        {
+          "case": 0,
+          "slot": 1,
+          "parent_sha256": "15e6aac873ba7216357e6f67de0dc272e0ccb21ec38462dee0adcaef2a64a231",
+          "candidate_sha256": "15e6aac873ba7216357e6f67de0dc272e0ccb21ec38462dee0adcaef2a64a231"
+        },
+        {
+          "case": 1,
+          "slot": 0,
+          "parent_sha256": "b68b451f51978184704e9072144f9c8d254a825e34f7cc80ee5234b3b9408ef4",
+          "candidate_sha256": "b68b451f51978184704e9072144f9c8d254a825e34f7cc80ee5234b3b9408ef4"
+        },
+        {
+          "case": 1,
+          "slot": 1,
+          "parent_sha256": "096e04c85baa3fd256117cf15d4a03deebae3d47fa31ab36be6cf822df3ea2bc",
+          "candidate_sha256": "096e04c85baa3fd256117cf15d4a03deebae3d47fa31ab36be6cf822df3ea2bc"
+        },
+        {
+          "case": 2,
+          "slot": 0,
+          "parent_sha256": "51e7c06cb2c0a206120ca626aaebca7522cf8dd8ae8f98b8335e56748fbda425",
+          "candidate_sha256": "51e7c06cb2c0a206120ca626aaebca7522cf8dd8ae8f98b8335e56748fbda425"
+        },
+        {
+          "case": 2,
+          "slot": 1,
+          "parent_sha256": "ddf0bb1131d351c57c95910d9f9099c36b4e48c6e65d194503b7a910d5090cd3",
+          "candidate_sha256": "ddf0bb1131d351c57c95910d9f9099c36b4e48c6e65d194503b7a910d5090cd3"
+        },
+        {
+          "case": 3,
+          "slot": 0,
+          "parent_sha256": "d57e25ae2322555f49b2179261de46b14f705de1c1f52ab3c17e031c79853616",
+          "candidate_sha256": "d57e25ae2322555f49b2179261de46b14f705de1c1f52ab3c17e031c79853616"
+        },
+        {
+          "case": 3,
+          "slot": 1,
+          "parent_sha256": "2880e203ccc38fae668c3bbfbc95d905895e700d6f5fe92a27aa1804afe6201b",
+          "candidate_sha256": "2880e203ccc38fae668c3bbfbc95d905895e700d6f5fe92a27aa1804afe6201b"
+        },
+        {
+          "case": 4,
+          "slot": 0,
+          "parent_sha256": "c0ac3d5543d1df963287c3b6bb3ab9a93bdd505d9f3e1ed345dda6d7a6561b80",
+          "candidate_sha256": "c0ac3d5543d1df963287c3b6bb3ab9a93bdd505d9f3e1ed345dda6d7a6561b80"
+        },
+        {
+          "case": 4,
+          "slot": 1,
+          "parent_sha256": "144901dfe71f68b12fca29ce8371b95dd044d3e15ee64efd4e292f7fbfa7ca94",
+          "candidate_sha256": "144901dfe71f68b12fca29ce8371b95dd044d3e15ee64efd4e292f7fbfa7ca94"
+        },
+        {
+          "case": 5,
+          "slot": 0,
+          "parent_sha256": "3d617ffdd5ec91c071c75aecda89ba5484c1434267a342c84808f0e1653d7507",
+          "candidate_sha256": "3d617ffdd5ec91c071c75aecda89ba5484c1434267a342c84808f0e1653d7507"
+        },
+        {
+          "case": 5,
+          "slot": 1,
+          "parent_sha256": "1a8c7ccec38a0d89a5ebb5196e0e6a6248c2e9f2b9cecef83f15774c457c26ef",
+          "candidate_sha256": "1a8c7ccec38a0d89a5ebb5196e0e6a6248c2e9f2b9cecef83f15774c457c26ef"
+        },
+        {
+          "case": 6,
+          "slot": 0,
+          "parent_sha256": "54ddab612e2441a0f9b49e82253bb45ca980097e00359662f74d2b0dd232630a",
+          "candidate_sha256": "54ddab612e2441a0f9b49e82253bb45ca980097e00359662f74d2b0dd232630a"
+        },
+        {
+          "case": 6,
+          "slot": 1,
+          "parent_sha256": "96e97c3b2426fbbd8f57809155cb7278430fd76c8f3bc333cd2823c512fae034",
+          "candidate_sha256": "96e97c3b2426fbbd8f57809155cb7278430fd76c8f3bc333cd2823c512fae034"
+        },
+        {
+          "case": 7,
+          "slot": 0,
+          "parent_sha256": "17feca4d3eea8b9b49e6a80a60fb362728ddd3d427b01785c810880b17ec94b2",
+          "candidate_sha256": "17feca4d3eea8b9b49e6a80a60fb362728ddd3d427b01785c810880b17ec94b2"
+        },
+        {
+          "case": 7,
+          "slot": 1,
+          "parent_sha256": "40440a9e1044c88b5150daae6b160d143fcee3cb514d22a943239fc642fc5862",
+          "candidate_sha256": "40440a9e1044c88b5150daae6b160d143fcee3cb514d22a943239fc642fc5862"
+        },
+        {
+          "case": 8,
+          "slot": 0,
+          "parent_sha256": "25e56c4d9a21b195a7eec54a2efc67364b3c2e7dcb4872376d76aaed3e69303c",
+          "candidate_sha256": "25e56c4d9a21b195a7eec54a2efc67364b3c2e7dcb4872376d76aaed3e69303c"
+        },
+        {
+          "case": 8,
+          "slot": 1,
+          "parent_sha256": "af2c19c24388ac5b8eb4cbe6d647b0d3c24f27b833d7cca73151e835c5ab561a",
+          "candidate_sha256": "af2c19c24388ac5b8eb4cbe6d647b0d3c24f27b833d7cca73151e835c5ab561a"
+        },
+        {
+          "case": 9,
+          "slot": 0,
+          "parent_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d",
+          "candidate_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d"
+        },
+        {
+          "case": 9,
+          "slot": 1,
+          "parent_sha256": "a5444f6bfda16b721cc8070b402570eee11948b2fcbe7cd8cab88644c1bc9d66",
+          "candidate_sha256": "a5444f6bfda16b721cc8070b402570eee11948b2fcbe7cd8cab88644c1bc9d66"
+        },
+        {
+          "case": 10,
+          "slot": 0,
+          "parent_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d",
+          "candidate_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d"
+        },
+        {
+          "case": 10,
+          "slot": 1,
+          "parent_sha256": "a5444f6bfda16b721cc8070b402570eee11948b2fcbe7cd8cab88644c1bc9d66",
+          "candidate_sha256": "a5444f6bfda16b721cc8070b402570eee11948b2fcbe7cd8cab88644c1bc9d66"
+        }
+      ],
+      "model_inference": false,
+      "passed": true,
+      "loaded_codeobjects": {
+        "parent": {
+          "expected_sha256": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+          "actual_storage_sha256": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+          "actual_storage_bytes": 2576032
+        },
+        "candidate": {
+          "expected_sha256": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+          "actual_storage_sha256": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+          "actual_storage_bytes": 2576032
+        }
+      },
+      "changed_graph_inputs_independently_checked": true,
+      "normal_model_selected": false,
+      "quality_assessed": false,
+      "performance_assessed": false,
+      "optimization_speedup_claim": false,
+      "changed_graph_coefficients_independently_checked": {
+        "graph_replays": 3,
+        "coefficient_values": 122880,
+        "exact_bits": true,
+        "sha256": [
+          "159a9205c38f561bed7491823fc8f805d7382eb096b28fe6e72fd97067ddf4e9",
+          "6a97065e46494ccfd73a3b916859c34be5eb6fea68076de57584f94f5b530159",
+          "7929dcba4a39a60164d45ed11a3ad83adfe514ae069f4269fd482013751257ce"
+        ]
+      },
+      "timer_calibration": {
+        "qualified": true,
+        "samples": [
+          {
+            "round": 0,
+            "iterations": 65536,
+            "warmup": true,
+            "event_ms": 5.91460896,
+            "wall_ms": 1.8831780382727181
+          },
+          {
+            "round": 0,
+            "iterations": 1048576,
+            "warmup": true,
+            "event_ms": 16.2679901,
+            "wall_ms": 16.243262198176534
+          },
+          {
+            "round": 1,
+            "iterations": 1048576,
+            "warmup": true,
+            "event_ms": 16.2187672,
+            "wall_ms": 16.240657248772667
+          },
+          {
+            "round": 1,
+            "iterations": 65536,
+            "warmup": true,
+            "event_ms": 1.02713203,
+            "wall_ms": 1.0152489730487928
+          },
+          {
+            "round": 2,
+            "iterations": 65536,
+            "warmup": false,
+            "event_ms": 1.02713299,
+            "wall_ms": 1.015168820759443
+          },
+          {
+            "round": 2,
+            "iterations": 1048576,
+            "warmup": false,
+            "event_ms": 16.2233315,
+            "wall_ms": 16.240697324917342
+          },
+          {
+            "round": 3,
+            "iterations": 1048576,
+            "warmup": false,
+            "event_ms": 16.253931,
+            "wall_ms": 16.239655345155796
+          },
+          {
+            "round": 3,
+            "iterations": 65536,
+            "warmup": false,
+            "event_ms": 1.02697206,
+            "wall_ms": 1.0150485923254182
+          },
+          {
+            "round": 4,
+            "iterations": 65536,
+            "warmup": false,
+            "event_ms": 1.02721298,
+            "wall_ms": 1.0152890491934676
+          },
+          {
+            "round": 4,
+            "iterations": 1048576,
+            "warmup": false,
+            "event_ms": 16.2228184,
+            "wall_ms": 16.240136258891894
+          },
+          {
+            "round": 5,
+            "iterations": 1048576,
+            "warmup": false,
+            "event_ms": 16.2241783,
+            "wall_ms": 16.241779380823566
+          },
+          {
+            "round": 5,
+            "iterations": 65536,
+            "warmup": false,
+            "event_ms": 1.05885196,
+            "wall_ms": 1.0153692014828173
+          },
+          {
+            "round": 6,
+            "iterations": 65536,
+            "warmup": false,
+            "event_ms": 1.09565103,
+            "wall_ms": 1.0155295060615168
+          },
+          {
+            "round": 6,
+            "iterations": 1048576,
+            "warmup": false,
+            "event_ms": 16.2235012,
+            "wall_ms": 16.24101793407474
+          },
+          {
+            "round": 7,
+            "iterations": 1048576,
+            "warmup": false,
+            "event_ms": 16.2209415,
+            "wall_ms": 16.238453060815548
+          },
+          {
+            "round": 7,
+            "iterations": 65536,
+            "warmup": false,
+            "event_ms": 1.02689397,
+            "wall_ms": 1.015128744614768
+          }
+        ],
+        "comparisons": [
+          {
+            "round": 2,
+            "event_delta_ms": 15.19619851,
+            "wall_delta_ms": 15.225528504157898,
+            "relative_error": 0.0019300875899059822,
+            "qualified": true
+          },
+          {
+            "round": 3,
+            "event_delta_ms": 15.226958940000001,
+            "wall_delta_ms": 15.224606752830379,
+            "relative_error": 0.00015447517648736753,
+            "qualified": true
+          },
+          {
+            "round": 4,
+            "event_delta_ms": 15.195605420000001,
+            "wall_delta_ms": 15.224847209698426,
+            "relative_error": 0.0019243583187502633,
+            "qualified": true
+          },
+          {
+            "round": 5,
+            "event_delta_ms": 15.165326339999998,
+            "wall_delta_ms": 15.226410179340748,
+            "relative_error": 0.004027861845586234,
+            "qualified": true
+          },
+          {
+            "round": 6,
+            "event_delta_ms": 15.127850170000002,
+            "wall_delta_ms": 15.225488428013223,
+            "relative_error": 0.00645420578046485,
+            "qualified": true
+          },
+          {
+            "round": 7,
+            "event_delta_ms": 15.194047529999999,
+            "wall_delta_ms": 15.22332431620078,
+            "relative_error": 0.0019268589322873897,
+            "qualified": true
+          }
+        ],
+        "max_relative_error": 0.1,
+        "checksum_values_verified": 512,
+        "method": "Differences of long/short HIP events versus wall-clock intervals; host envelope checked.",
+        "scope": "Target clock-rate consistency, not absolute physical-clock accuracy or a resource-cause verdict."
+      },
+      "timer_calibration_qualified": true,
+      "instrumentation_perturbation": {
+        "qualified": true,
+        "mean_delta_pct": 0.11083037326033995,
+        "individual_delta_pct": [
+          -1.1339787301069548,
+          1.0219782818881473,
+          -0.42345968415909985,
+          0.053812725541413364,
+          0.11933674546877882,
+          1.0473886508163943
+        ],
+        "max_abs_mean_delta_pct": 5,
+        "max_abs_individual_delta_pct": 10
+      },
+      "stage_records": [
+        {
+          "kind": 0,
+          "index": 0,
+          "rows": 1024,
+          "waves": 4096,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00040076144674882274,
+            "p95": 0.0019637310890692314,
+            "max": 0.008936980262498747,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09201482817352971,
+            "median": 0.1428714557659553,
+            "p95": 0.15501452760244464,
+            "max": 0.16246869051197274,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0032862438633403466,
+            "median": 0.018715559563170024,
+            "p95": 0.03562769261597035,
+            "max": 0.04949403867347961,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 2.1652339444945397,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 1,
+          "rows": 1025,
+          "waves": 4608,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00040076144674882274,
+            "p95": 0.0013225127742711152,
+            "max": 0.006332030858631399,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.08155495441338544,
+            "median": 0.14006612563871357,
+            "p95": 0.1517282837391043,
+            "max": 0.16274922352469692,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0006412183147981164,
+            "median": 0.014347259793607854,
+            "p95": 0.034786093577797814,
+            "max": 0.04256086564472498,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 2.3011321510870655,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 2,
+          "rows": 1055,
+          "waves": 4608,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00040076144674882274,
+            "p95": 0.0015629696423204089,
+            "max": 0.006933173028754634,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09253581805430318,
+            "median": 0.14014627792806333,
+            "p95": 0.15545536519386835,
+            "max": 0.16683699028153492,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0009618274721971747,
+            "median": 0.015188858831780382,
+            "p95": 0.03518685502454664,
+            "max": 0.04648832782286344,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 2.3194068730588118,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 3,
+          "rows": 1056,
+          "waves": 4608,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00040076144674882274,
+            "p95": 0.001603045786995291,
+            "max": 0.007494239054202986,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.10740406772868451,
+            "median": 0.1406672678088368,
+            "p95": 0.15798016230838594,
+            "max": 0.17489229536118625,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0009618274721971747,
+            "median": 0.015188858831780382,
+            "p95": 0.038272718164512574,
+            "max": 0.0486123634906322,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 2.353832281334536,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 4,
+          "rows": 2047,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.0004809137360985873,
+            "p95": 0.0020038072337441137,
+            "max": 0.008215609658350867,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09077246768860836,
+            "median": 0.14383328323815248,
+            "p95": 0.1623083859332732,
+            "max": 0.1908426009417894,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0036068530207394047,
+            "median": 0.02252279330728384,
+            "p95": 0.049694419396854025,
+            "max": 0.09125338142470694,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.481194269111311,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 5,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00044083759142370506,
+            "p95": 0.0022442641017934076,
+            "max": 0.0094980462879471,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.08247670574090772,
+            "median": 0.13690011020939785,
+            "p95": 0.15673780182346458,
+            "max": 0.20210399759543132,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.002885482416591524,
+            "median": 0.021080052098988077,
+            "p95": 0.04560665264001603,
+            "max": 0.1049193467588418,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.280052098988078,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 6,
+          "rows": 2049,
+          "waves": 8704,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00040076144674882274,
+            "p95": 0.001723274221019938,
+            "max": 0.008335838092375513,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09990982867448152,
+            "median": 0.1403867347961126,
+            "p95": 0.1571786394148883,
+            "max": 0.17172627993187056,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0006011421701232341,
+            "median": 0.01923654944394349,
+            "p95": 0.04540627191664162,
+            "max": 0.07037371004909328,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.531650135256989,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 7,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00044083759142370506,
+            "p95": 0.0019637310890692314,
+            "max": 0.009297665564572687,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.08949003105901213,
+            "median": 0.1358982065925258,
+            "p95": 0.1539725478408977,
+            "max": 0.20178338843803226,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0026450255485422304,
+            "median": 0.020639214507564372,
+            "p95": 0.04436429215509468,
+            "max": 0.08812744214006613,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.234164913335337,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 8,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00044083759142370506,
+            "p95": 0.0018435026550445847,
+            "max": 0.007534315198877868,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.08632401562969642,
+            "median": 0.13802224226029455,
+            "p95": 0.15978358881875562,
+            "max": 0.19769562168119426,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.002925558561266406,
+            "median": 0.020318605350165313,
+            "p95": 0.044644825167818855,
+            "max": 0.09822663059813645,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.2680292555856125,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 9,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.0001603045786995291,
+            "median": 0.00044083759142370506,
+            "p95": 0.0019637310890692314,
+            "max": 0.009417893998597335,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09121330528003206,
+            "median": 0.13573790201382627,
+            "p95": 0.15180843602845406,
+            "max": 0.19316701733293257,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.002885482416591524,
+            "median": 0.020358681494840197,
+            "p95": 0.0450055104698928,
+            "max": 0.09978960024045687,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.215850115218916,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 0,
+          "index": 10,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.0004809137360985873,
+            "p95": 0.003005710850616171,
+            "max": 0.011742310389740508,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09093277226730788,
+            "median": 0.1372607955114718,
+            "p95": 0.16924155896202786,
+            "max": 0.23095882176134655,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0028454062719166415,
+            "median": 0.02480713355375213,
+            "p95": 0.050015028554253084,
+            "max": 0.11469792605951308,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.410299569181444,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 1,
+          "index": 0,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.00044083759142370506,
+            "p95": 0.0018034265103697023,
+            "max": 0.007774772066927162,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.08496142671075042,
+            "median": 0.14731990782486726,
+            "p95": 0.15954313195070635,
+            "max": 0.1677587416090572,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0030858631399659354,
+            "median": 0.019837691614066726,
+            "p95": 0.03987576395150787,
+            "max": 0.06039475002504759,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.4174331229335735,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 1,
+          "index": 1,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.0004809137360985873,
+            "p95": 0.0019637310890692314,
+            "max": 0.007013325318104399,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.091573990582106,
+            "median": 0.15048592325418295,
+            "p95": 0.16206792906522394,
+            "max": 0.17236749824666867,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.003206091573990582,
+            "median": 0.019196473299268612,
+            "p95": 0.03887386033463581,
+            "max": 0.0556256888087366,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.493617873960525,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 1,
+          "index": 2,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.00044083759142370506,
+            "p95": 0.0016831980763450556,
+            "max": 0.009578198577296864,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09261597034365295,
+            "median": 0.15058611361587015,
+            "p95": 0.1611862538823765,
+            "max": 0.17721671175232942,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0031660154293156996,
+            "median": 0.019116321009918846,
+            "p95": 0.03919446949203487,
+            "max": 0.05266005410279531,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.464081755335137,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 1,
+          "index": 3,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.0004809137360985873,
+            "p95": 0.0015629696423204089,
+            "max": 0.007654543632902515,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09786594529606252,
+            "median": 0.1503656948201583,
+            "p95": 0.1633102895501453,
+            "max": 0.1729686404167919,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.003045786995291053,
+            "median": 0.019797615469391846,
+            "p95": 0.04011622081955716,
+            "max": 0.05855124737000301,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.496423204087767,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 1,
+          "index": 4,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.0004809137360985873,
+            "p95": 0.0016431219316701733,
+            "max": 0.008776675683799218,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09574190962829376,
+            "median": 0.15006512373509667,
+            "p95": 0.1623083859332732,
+            "max": 0.17445145776976254,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0032461677186654643,
+            "median": 0.019356777877968138,
+            "p95": 0.037711652139064224,
+            "max": 0.05442340446849013,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.446688708546238,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 1,
+          "index": 5,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.00044083759142370506,
+            "p95": 0.001723274221019938,
+            "max": 0.007534315198877868,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.08848812744214006,
+            "median": 0.1510870654243062,
+            "p95": 0.16198777677587417,
+            "max": 0.17657549343753132,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0030858631399659354,
+            "median": 0.019477006311992787,
+            "p95": 0.039154393347359984,
+            "max": 0.059633303276224826,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.450856627592426,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 1,
+          "index": 6,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.0004809137360985873,
+            "p95": 0.001883578799719467,
+            "max": 0.009057208696523395,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09690411782386535,
+            "median": 0.15120729385833082,
+            "p95": 0.16290952810339646,
+            "max": 0.17360985873159002,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.0031259392846408177,
+            "median": 0.019677387035367196,
+            "p95": 0.039515078649433925,
+            "max": 0.05398256687706643,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.511411682196173,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        },
+        {
+          "kind": 1,
+          "index": 7,
+          "rows": 2048,
+          "waves": 8192,
+          "first_lookahead_issue_ms": {
+            "min": 0.00020038072337441137,
+            "median": 0.0004809137360985873,
+            "p95": 0.001883578799719467,
+            "max": 0.009017132551848512,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "remaining_loop_to_barrier_ms": {
+            "min": 0.09353772167117523,
+            "median": 0.1508466085562569,
+            "p95": 0.1619076244865244,
+            "max": 0.16964232040877666,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "convolution_transpose_store_issue_ms": {
+            "min": 0.003005710850616171,
+            "median": 0.020198376916140667,
+            "p95": 0.04212002805330127,
+            "max": 0.055144775072638014,
+            "unresolved_zero_tick_intervals": 0
+          },
+          "all_wave_marker_span_ms": 4.5057609457970145,
+          "additive_latency": false,
+          "store_completion_included": false,
+          "pure_WMMA_or_reconstruction_latency": false
+        }
+      ],
+      "wall_clock_khz": 99810,
+      "stage_intervals_qualified": true,
+      "resource_cause_qualified": false,
+      "store_completion_sampled": false
+    }
+  },
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "performance_assessed": false,
+  "operator_performance_assessed": false,
+  "observation_perturbation_assessed": true,
+  "observation_qualified": true,
+  "normal_default_changed": false
+}

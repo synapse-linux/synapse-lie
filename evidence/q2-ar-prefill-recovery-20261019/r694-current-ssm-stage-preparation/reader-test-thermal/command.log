@@ -1,0 +1,16 @@
+...F
+======================================================================
+FAIL: test_schema_and_shared_calibration_full_array_dispatch (__main__.BufferStages.test_schema_and_shared_calibration_full_array_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-current-stages-review.py", line 108, in test_schema_and_shared_calibration_full_array_dispatch
+    result=review.check(root,want);self.assertTrue(result['stage_intervals_qualified'])
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/review-ssm-current-stages.py", line 63, in check
+    assert 'DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1E'in symbols['parent']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.859s
+
+FAILED (failures=1)

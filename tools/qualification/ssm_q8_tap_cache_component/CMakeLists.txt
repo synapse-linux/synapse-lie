@@ -27,7 +27,7 @@ foreach(role IN ITEMS NATIVE CANDIDATE BOUNDARY)
     message(FATAL_ERROR "The exact ${role} symbol is required")
   endif()
 endforeach()
-if(LIE_SSM_COMPONENT STREQUAL "buffer-stages")
+if(LIE_SSM_COMPONENT STREQUAL "buffer-stages" OR LIE_SSM_COMPONENT STREQUAL "current-stages")
  foreach(mode IN ITEMS normal sanitized)
   foreach(kind IN ITEMS legacy-capture buffer-capture hc-capture buffer-graph)
    set(name ssm-buffer-stages-${kind}-${mode})
@@ -66,6 +66,9 @@ elseif(LIE_SSM_COMPONENT STREQUAL "input-buffer")
 elseif(LIE_SSM_COMPONENT STREQUAL "q8-token-buffer")
   set(LIE_SSM_COMPARISON LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON=1)
   set(LIE_SSM_SYMBOL_HEADER ssm-q8-token-buffer-symbols.h)
+elseif(LIE_SSM_COMPONENT STREQUAL "current-stages")
+  set(LIE_SSM_COMPARISON LIE_SSM_CURRENT_STAGES_COMPARISON=1)
+  set(LIE_SSM_SYMBOL_HEADER ssm-current-stages-symbols.h)
 elseif(LIE_SSM_COMPONENT STREQUAL "buffer-stages")
   set(LIE_SSM_COMPARISON LIE_SSM_BUFFER_STAGES_COMPARISON=1)
   set(LIE_SSM_SYMBOL_HEADER ssm-buffer-stages-symbols.h)
@@ -80,18 +83,33 @@ configure_file(../ssm_compact_q8/symbols.h.in ${LIE_SSM_SYMBOL_HEADER} @ONLY)
 find_package(ZLIB REQUIRED)
 find_path(LIE_HSA_INCLUDE hsa/hsa.h PATHS /opt/rocm/include REQUIRED)
 find_library(LIE_HSA_RUNTIME NAMES hsa-runtime64 PATHS /opt/rocm/lib REQUIRED)
-add_executable(${LIE_SSM_TARGET} ../ssm-wave16-gpu.cpp
+set(LIE_SSM_HOST_SOURCE "${CMAKE_CURRENT_LIST_DIR}/../ssm-wave16-gpu.cpp")
+if(LIE_SSM_COMPONENT STREQUAL "current-stages")
+ find_package(Python3 REQUIRED COMPONENTS Interpreter)
+ set(LIE_SSM_HOST_SOURCE "${CMAKE_CURRENT_BINARY_DIR}/ssm-current-stages-fixture.cpp")
+ execute_process(COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../ssm-current-stages-compose.py" --host
+  "${CMAKE_CURRENT_LIST_DIR}/../ssm-wave16-gpu.cpp" "${LIE_SSM_HOST_SOURCE}"
+  RESULT_VARIABLE composed)
+ if(NOT composed EQUAL 0)
+  message(FATAL_ERROR "Current SSM fixture source binding changed")
+ endif()
+endif()
+add_executable(${LIE_SSM_TARGET} "${LIE_SSM_HOST_SOURCE}"
   ../capture-loaded-main.cpp "${LIE_SSM_OBJECT}"
   "${LIE_ROOT}/src/models/qwen_f16_projection.c"
   "${LIE_ROOT}/src/models/qwen_stage.c"
   "${LIE_ROOT}/src/models/qwen_ssm_operand.c"
   "${LIE_ROOT}/src/models/qwen_q8_planar.c")
 target_compile_definitions(${LIE_SSM_TARGET} PRIVATE ${LIE_SSM_COMPARISON})
+if(LIE_SSM_COMPONENT STREQUAL "current-stages")
+ target_sources(${LIE_SSM_TARGET} PRIVATE "${LIE_ROOT}/src/models/qwen_ssm_component.c")
+endif()
 target_include_directories(${LIE_SSM_TARGET} PRIVATE
-  "${LIE_ROOT}/include" "${CMAKE_CURRENT_BINARY_DIR}" "${LIE_HSA_INCLUDE}")
+  "${LIE_ROOT}/include" "${CMAKE_CURRENT_BINARY_DIR}" "${LIE_HSA_INCLUDE}" "${CMAKE_CURRENT_LIST_DIR}/..")
 target_link_libraries(${LIE_SSM_TARGET} PRIVATE ZLIB::ZLIB dl "${LIE_HSA_RUNTIME}")
 target_link_options(${LIE_SSM_TARGET} PRIVATE -no-pie -Wl,--wrap=main)
-set_source_files_properties(../ssm-wave16-gpu.cpp ../capture-loaded-main.cpp
+set_source_files_properties("${LIE_SSM_HOST_SOURCE}" ../capture-loaded-main.cpp
   PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 enable_testing()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -103,9 +121,13 @@ if(LIE_SSM_COMPONENT STREQUAL "q8-token-buffer")
   add_test(NAME ssm-q8-token-buffer-review COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-q8-token-buffer-review.py")
 endif()
-if(LIE_SSM_COMPONENT STREQUAL "buffer-stages")
+if(LIE_SSM_COMPONENT STREQUAL "buffer-stages" OR LIE_SSM_COMPONENT STREQUAL "current-stages")
   add_test(NAME ssm-buffer-stages-review COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-buffer-stages-review.py")
+endif()
+if(LIE_SSM_COMPONENT STREQUAL "current-stages")
+  add_test(NAME ssm-current-stages-review COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-current-stages-review.py")
 endif()
 if(LIE_SSM_COMPONENT STREQUAL "lds-colour")
   add_test(NAME ssm-lds-colour-review COMMAND "${Python3_EXECUTABLE}" -B

@@ -119,9 +119,18 @@
       arrays/32hashes/exactCPUreplay/two scans pass;17qualifierCTests and
       60method/20fresh-state controls. Latency+4.342859%,all6pairs/both orders
       slower. PrivateOFF,normalR654 unchanged;no original-model PP/TG test.
-- [ ] Audit retained SSM main-projection versus fused-convolution stage cost
-      and operand reuse before another distinct candidate. No unchanged
-      lookahead retry,hardware-ceiling assumption or AR/MTP change.
+- [x] R694 current grid4/LDS-colour diagnostic:9 source/sanitizer CTests and
+      20 qualifier CTests,exact28 native functions/metadata. Eight-marker
+      spilling preparation refused before GPU;four-marker version has zero
+      scratch,212VGPR and unchanged48KiB LDS/64WMMA.
+- [x] R695 actual current GPU observation:22fullpairs/44FP64/3graphs/48timed
+      arrays/38hashes/exactCPUreplay/two scans pass. Calibration0.645421%,
+      perturbation+0.110830%;unchanged limits pass. Per-wave loop150.716us,
+      epilogue19.577us;not additive operator percentages or model throughput.
+- [ ] Audit Q8 reconstruction,operand delivery,matrix work and reuse inside
+      the current SSM loop before one distinct candidate. Four outer marks
+      do not isolate these costs;the failed eight-marker build closes none.
+      No unchanged lookahead retry,hardware-ceiling assumption or AR/MTP change.
 
 
 ## October 31 — existing P03: current-parent Q2 traversal intake and implementation

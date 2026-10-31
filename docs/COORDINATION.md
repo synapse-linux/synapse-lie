@@ -1,3 +1,34 @@
+## 2026-10-31 — R695 current SSM stage observation FINE
+
+Plan `de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1`;
+fixture/reviewer/driver/collector/replay exit0. All38 artifact hashes, exact
+saved-array CPU replay and two external scans pass. Strong
+`33463e97fd2ffd54d1bbd3a1088e041d052b8691c6336df44f7c3724a645d0db`;
+release `af351b9ecbf67eba2a5bcf2308a17c173dc90b975a551e282345de511a399527`
+at `2026-10-31T22:40:10.151602+00:00`. Owned PID/start/groups absent,
+KFDempty, boot/modelstat unchanged and registry receipt exact. Scans precede
+CPU replay; no later scan claimed. Owner-waived leases=[]/ports=[]; no owned
+job/FD/lease/waiter/reservation or future grant. Observation qualified,
+operator optimization/model performance not assessed; normal R654 unchanged.
+No new GPU scope is admitted by this receipt.
+
+## 2026-10-31 — R695 current SSM stage observation frozen
+
+Run `lie-current-ssm-stages-20261031-r695`, plan `de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1`. One bounded synthetic original-Q8 SSM
+projection/convolution fixture;current normal R654 grid4/LDS-colour control,
+four outer issued-work timestamps. Exact R694 object/all28 native functions
+and metadata preserved,31-function image;9 source/sanitizer and20 qualifier
+CTests,60 method/20 fresh-state controls pass. The8-marker interior instrument
+is statically refused before any GPU work:its private scratch/spills remain
+preserved;only the4-marker212VGPR/zero-spill instrument is staged. Calibration
+max10%,absolute mean5%/pair10% perturbation gates remain unchanged;unqualified
+intervals retained without interpretation. No original-model inference,PP/TG,
+precision change or optimization claim. CPU100C,900s command/2400s window,
+stop first failure. Fresh R693 predecessor/registry/KFD/boot/modelstat/resources
+verified;runtime repeats gates. Owner-waived leases=[]/ports=[];no remote
+build/install/tuning/heavy model hash/conversion/cleanup/future grant.
+Collection/review,strong closure,release and external checks remain required.
+
 ## 2026-10-31 — R693 SSM LDS-lookahead FINE
 
 Plan `817860a5dbcf6aa0bb23b304eb29810f5d53ebfbdf9940d8f7ce239765488660`;fixture/preflight/review/driver0,32 hashes,

@@ -1,0 +1,30 @@
+[1/22] Building HIP object CMakeFiles/lie-ssm-current-stages-qualify.dir/ssm-current-stages-fixture.cpp.o
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-current-stages-qualifier-r695/ssm-current-stages-fixture.cpp:537:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  537 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx1151.
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-current-stages-qualifier-r695/ssm-current-stages-fixture.cpp:537:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  537 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.
+[2/22] Building HIP object CMakeFiles/lie-ssm-current-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[3/22] Building C object CMakeFiles/lie-ssm-current-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[4/22] Building C object CMakeFiles/lie-ssm-current-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_stage.c.o
+[5/22] Building C object CMakeFiles/lie-ssm-current-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_operand.c.o
+[6/22] Building C object CMakeFiles/lie-ssm-current-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_planar.c.o
+[7/22] Building C object CMakeFiles/lie-ssm-current-stages-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c.o
+[8/22] Building C object CMakeFiles/ssm-tap-cache-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[9/22] Building C object CMakeFiles/ssm-tap-cache-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[10/22] Building C object CMakeFiles/ssm-tap-cache-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-scale-register-graph.c.o
+[11/22] Building C object CMakeFiles/ssm-tap-cache-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[12/22] Linking CXX executable ssm-buffer-stages-legacy-capture-normal
+[13/22] Linking CXX executable ssm-buffer-stages-buffer-capture-normal
+[14/22] Linking CXX executable ssm-buffer-stages-hc-capture-normal
+[15/22] Linking C executable ssm-buffer-stages-buffer-graph-normal
+[16/22] Linking CXX executable ssm-buffer-stages-legacy-capture-sanitized
+[17/22] Linking CXX executable ssm-buffer-stages-buffer-capture-sanitized
+[18/22] Linking CXX executable ssm-buffer-stages-hc-capture-sanitized
+[19/22] Linking C executable ssm-buffer-stages-buffer-graph-sanitized
+[20/22] Linking HIP executable lie-ssm-current-stages-qualify
+[21/22] Linking C executable ssm-tap-cache-graph-normal
+[22/22] Linking C executable ssm-tap-cache-graph-sanitized

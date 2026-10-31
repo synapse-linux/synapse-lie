@@ -1,0 +1,106 @@
+{
+  "schema": "synapse-lie.ssm-current-stages-delivery.v1",
+  "passed": true,
+  "run_id": "lie-current-ssm-stages-20261031-r695",
+  "plan_sha256": "de6776c8383a6ffb9d62785c4e8cbfd56adf5e5f2dba3a50886829bca97bb3d1",
+  "actual_GPU_test": true,
+  "actual_GPU_numerical_qualified": true,
+  "observation_qualified": true,
+  "operator_performance_assessed": false,
+  "observation_perturbation_assessed": true,
+  "optimization_speedup_claim": false,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "selected": "R654",
+  "MTP_paused": true,
+  "full_array_pairs": 22,
+  "FP64_witness_pairs": 44,
+  "changed_graph_replays": 3,
+  "timed_complete_array_comparisons": 48,
+  "coefficient_values": 122880,
+  "stage_records": 19,
+  "calibration_max_relative_error_percent": 0.645420578046485,
+  "native_complete_operator_ms": 4.635507261111111,
+  "marked_complete_operator_ms": 4.640644811111111,
+  "instrumentation_perturbation_percent": 0.11083037326034846,
+  "measured_per_wave_intervals": {
+    "first_lookahead_issue_ms": {
+      "unit": "microseconds",
+      "median_of_round_medians": 0.48091373609858734,
+      "minimum_round_median": 0.44083759142370504,
+      "maximum_round_median": 0.48091373609858734,
+      "additive_operator_latency": false
+    },
+    "remaining_loop_to_barrier_ms": {
+      "unit": "microseconds",
+      "median_of_round_medians": 150.7163610860635,
+      "minimum_round_median": 150.06512373509668,
+      "maximum_round_median": 151.20729385833081,
+      "additive_operator_latency": false
+    },
+    "convolution_transpose_store_issue_ms": {
+      "unit": "microseconds",
+      "median_of_round_medians": 19.577196673679993,
+      "minimum_round_median": 19.116321009918845,
+      "maximum_round_median": 20.198376916140667,
+      "additive_operator_latency": false
+    }
+  },
+  "pure_WMMA_or_reconstruction_latency": false,
+  "store_completion_assessed": false,
+  "physical_DRAM_or_occupancy_cause_assessed": false,
+  "CPU_preparation_CTests": 9,
+  "CPU_qualifier_CTests": 20,
+  "composition_tests": 3,
+  "method_controls": 60,
+  "fresh_state_controls": 20,
+  "exact_native_functions": 28,
+  "loaded_module_function_count": 31,
+  "native_metadata_exact": true,
+  "used_VGPR": [
+    211,
+    212
+  ],
+  "reserved_VGPR": [
+    248,
+    248
+  ],
+  "static_LDS_bytes": [
+    49152,
+    49152
+  ],
+  "scratch_bytes": [
+    0,
+    0
+  ],
+  "eight_marker_instrument_refused_before_GPU": true,
+  "initial_failures_preserved": true,
+  "numerical_object_recompiled_at_qualifier": false,
+  "loaded_image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r694-current-ssm-stage-preparation/images-r4/co00.hsaco",
+    "sha256": "f017513e52d9b1ab76b48ea831b7ad933fff77ad878338eee8ffadec359e6ef1",
+    "bytes": 2576032
+  },
+  "artifact_hashes_verified": 38,
+  "local_artifact_hashes_verified": 37,
+  "full_array_CPU_replay": true,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_collected_locally": false,
+  "strong_sha256": "33463e97fd2ffd54d1bbd3a1088e041d052b8691c6336df44f7c3724a645d0db",
+  "release_sha256": "af351b9ecbf67eba2a5bcf2308a17c173dc90b975a551e282345de511a399527",
+  "released_at": "2026-10-31T22:40:10.151602+00:00",
+  "external_scans": 2,
+  "external_passed": true,
+  "external_scans_precede_CPU_replay": true,
+  "CPU_peak_C": 73.375,
+  "GPU_peak_C": 64.0,
+  "CPU_limit_C": 100,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "next": "Use the qualified current R695 loop observation to audit Q8 reconstruction, operand delivery and WMMA reuse within the selected SSM loop before one distinct candidate. The four outer marks do not split those costs; the eight-mark spilling instrument was not run. Keep R693 lookahead OFF, normal R654 selected and MTP paused; no unchanged retry or model speed claim from diagnostic clocks."
+}

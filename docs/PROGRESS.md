@@ -1,3 +1,24 @@
+## 2026-10-31 — R694/R695 current SSM stage diagnostic completed
+
+The current R654 grid4/LDS-colour body now has an actual calibrated GPU stage
+observation. Native/marked complete operator is 4.635507/4.640645 ms (+0.110830%
+perturbation); frozen mean/pair bounds pass and calibration error is 0.645421%.
+Per-wave loop/epilogue medians are 150.716/19.577 us, without additive operator
+percentages or a pure WMMA/reconstruction/store-completion claim. All 22 full
+pairs, 44 FP64 witnesses, three changed-input graphs, 48 timed comparisons,
+38 hashes, exact saved CPU replay and two external scans pass. Nine source/
+sanitizer and 20 qualifier CTests pass. The initial eight-marker instrument
+spills and was refused before GPU work; its failures remain preserved.
+
+No new original-model PP/TG benchmark or default change. R693 remains the last
+actual speed-candidate test and stays OFF; R685 is the latest uninstrumented
+model comparison. Normal R654 and MTP pause remain. The next audit separates
+Q8 reconstruction/operand delivery/matrix work within the selected SSM loop;
+the four outer timestamps do not isolate these costs.
+
+[All recent tests](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md),
+[R695 samples, intervals and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CURRENT-STAGES-R695.md).
+
 ## 2026-10-31 — R691/R692/R693 selected SSM lookahead measured
 
 The previous goal turn made progress: R690 established72 actual model pointer
