@@ -28,6 +28,35 @@ foreach(mode normal sanitized)
 endforeach()
 
 foreach(mode normal sanitized)
+  add_executable(hc-up-panel-automatic-${mode}
+    "${LIE_ROOT}/tests/test_qwen_hc_up_panel_adapter.cpp"
+    "${LIE_ROOT}/src/gpu_weight_mirror_owner.c"
+    "${LIE_ROOT}/src/gpu_weight_mirror_budget.c"
+    "${LIE_ROOT}/src/models/qwen_hc_up_panel_model.c"
+    "${LIE_ROOT}/src/models/qwen_stage.c"
+    "${LIE_ROOT}/src/gpu_resources.c" "${LIE_ROOT}/src/memory_live.c")
+  target_include_directories(hc-up-panel-automatic-${mode} PRIVATE
+    "${LIE_ROOT}/include" "${LIE_ROOT}/adapters" "${LIE_ROOT}/tools/qualification"
+    "${LIE_ROOT}/kernels/hip/qwen_flash")
+  target_compile_features(hc-up-panel-automatic-${mode} PRIVATE cxx_std_20)
+  target_compile_definitions(hc-up-panel-automatic-${mode} PRIVATE
+    LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=0 LIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=1)
+  target_compile_options(hc-up-panel-automatic-${mode} PRIVATE -Wall -Wextra -Werror
+    -Wpedantic -Wno-misleading-indentation -UNDEBUG)
+  target_link_libraries(hc-up-panel-automatic-${mode} PRIVATE Threads::Threads m)
+  if(mode STREQUAL "sanitized")
+    target_compile_options(hc-up-panel-automatic-${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+    target_link_options(hc-up-panel-automatic-${mode} PRIVATE -fsanitize=address,undefined -no-pie)
+  endif()
+  add_test(NAME hc-up-panel-automatic-${mode} COMMAND hc-up-panel-automatic-${mode})
+  set_tests_properties(hc-up-panel-automatic-${mode} PROPERTIES TIMEOUT 30
+    ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:abort_on_error=1;UBSAN_OPTIONS=halt_on_error=1")
+endforeach()
+
+add_test(NAME hc-up-panel-delivery-build-policy COMMAND ${CMAKE_COMMAND}
+  -DLIE_ROOT=${LIE_ROOT} -P "${LIE_ROOT}/tests/qwen_hc_up_panel_delivery_policy.cmake")
+
+foreach(mode normal sanitized)
   add_executable(hc-up-panel-adapter-${mode}
     "${LIE_ROOT}/tests/test_qwen_hc_up_panel_adapter.cpp"
     "${LIE_ROOT}/src/gpu_weight_mirror_owner.c"

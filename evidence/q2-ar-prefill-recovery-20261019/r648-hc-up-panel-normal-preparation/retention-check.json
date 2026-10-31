@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "source_build_test_and_receipt_exact": true,
+  "selected_normal_and_last_GPU_release_unchanged": true,
+  "actual_normal_GPU_test_pending": true,
+  "alternate_source_profiles_not_claimed_qualified": true,
+  "goal_complete": false,
+  "future_grant": false
+}

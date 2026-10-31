@@ -1,0 +1,9 @@
+{
+  "retained_native_capability_profile_regenerates_exactly": true,
+  "normal_AR_test_enables_MTP": false,
+  "alternate_optimized_profile_without_native_MTP": "Existing source composition refuses the indexer signature anchor",
+  "native_profile_without_grouped_exact_down": "Existing source composition refuses grouped verification anchors",
+  "these_alternate_profiles_qualified": false,
+  "HC_numeric_or_MTP_algorithm_changed_to_hide_error": false,
+  "followup": "Reconcile alternate-profile source recipe dependencies under existing shared-engine/build work; normal R648 qualification is scoped to the retained native-capability profile"
+}

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // No forward allocation, packing, device query or new CPU model computation.
-#if LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC
+#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED
 bool Executor::LieBindHcUpPanels(std::string* error) {
   auto* owner=model_->LieHcUpPanelOwner();
   if(!owner)return true;

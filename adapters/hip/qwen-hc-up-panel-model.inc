@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-// Private integration of the R644 raw panel. C17 owns memory and lifetime.
-#if LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC
+// Qualified lossless panel delivery. C17 owns selection, memory and lifetime.
+#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED
 bool DeviceModel::LiePrepareHcUpPanels(std::uint64_t session_bytes,
     std::uint32_t sessions,std::uint64_t deferred_scratch,bool vision,
     std::string* error) {
@@ -10,8 +10,12 @@ bool DeviceModel::LiePrepareHcUpPanels(std::uint64_t session_bytes,
   }
   lie_hc_panel_attempted_=true;
   lie_error detail{};
-  if(lie_qwen_hc_up_panel_mode_parse(std::getenv("LIE_DIAG_HC_UP_PANEL"),
-      &lie_hc_panel_mode_,&detail)!=LIE_OK) {
+  const char* setting=nullptr;
+#if LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC
+  setting=std::getenv("LIE_DIAG_HC_UP_PANEL");
+#endif
+  if(lie_qwen_hc_up_panel_mode_resolve(LIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT,
+      LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC,setting,&lie_hc_panel_mode_,&detail)!=LIE_OK) {
     if(error)*error=detail.message;return false;
   }
   const auto native=[](const char* reason) {

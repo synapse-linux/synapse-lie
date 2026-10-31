@@ -19,6 +19,13 @@ lie_status lie_qwen_hc_up_panel_mode_parse(const char *s,
     }
     *out=mode;return LIE_OK;
 }
+lie_status lie_qwen_hc_up_panel_mode_resolve(bool automatic,bool diagnostic,
+    const char *setting,lie_qwen_hc_up_panel_mode *out,lie_error *e) {
+    if(diagnostic)return lie_qwen_hc_up_panel_mode_parse(setting,out,e);
+    if(!out)return fail(e,LIE_INVALID,"Missing HC panel mode output");
+    *out=automatic?LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL:LIE_QWEN_HC_UP_PANEL_DISABLED;
+    return LIE_OK;
+}
 bool lie_qwen_hc_up_panel_source_plan(uint32_t type,uint32_t original,
     size_t m,size_t k,uint32_t experts,const void *source,size_t bytes,
     uint64_t generation,lie_gpu_weight_mirror_source *out) {

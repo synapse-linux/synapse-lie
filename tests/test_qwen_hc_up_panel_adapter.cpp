@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Actual adapter bodies, fake vendor leaves: CPU lifecycle/binding evidence only.
+#ifndef LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC
+#define LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC 1
+#endif
 #include "lie/qwen_hc_up_panel_model.h"
 #include "lie/qwen_hc_q8_norm_view.h"
 #include "lie/gguf.h"
@@ -12,12 +15,14 @@
 #include <string>
 #include <vector>
 #define CHECK(x) do {if(!(x)){std::fprintf(stderr,"HC adapter line %d: %s\n",__LINE__,#x);std::abort();}}while(0)
-#define LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC 1
 static constexpr std::uint64_t GiB=UINT64_C(1073741824);
 struct FakeRoot {std::uintptr_t next;unsigned live{},packs{},allocs{},drains{};};
 static FakeRoot mirrors{UINT64_C(0x8000000000)};
 static unsigned submits=0,residencies=0;static bool pack_failure=false,submit_failure=false;
 static lie_hcp_binding submitted{};
+static const char* fake_arch="gfx1151";
+static int fake_warp=32;
+static bool fake_host_known=true;
 static lie_status allocation(void* context,const lie_gpu_resource_request* q,void** out,lie_error*) {
   auto& f=*static_cast<FakeRoot*>(context);CHECK(q->kind==LIE_GPU_DEVICE&&!q->zero);
   *out=reinterpret_cast<void*>(f.next);f.next+=q->bytes+4096;++f.live;++f.allocs;return LIE_OK;
@@ -42,11 +47,11 @@ static bool Close(lie_gpu_resources** r,std::string* e) {
 struct hipDeviceProp_t {char gcnArchName[32];int warpSize;};
 struct hipFuncAttributes {int unused;};
 static constexpr int hipSuccess=0;
-static int hipGetDeviceProperties(hipDeviceProp_t* p,int) {std::strcpy(p->gcnArchName,"gfx1151");p->warpSize=32;return hipSuccess;}
+static int hipGetDeviceProperties(hipDeviceProp_t* p,int) {std::strcpy(p->gcnArchName,fake_arch);p->warpSize=fake_warp;return hipSuccess;}
 static int hipMemGetInfo(size_t* f,size_t* t) {*f=100*GiB;*t=128*GiB;return hipSuccess;}
 static int hipFuncGetAttributes(hipFuncAttributes*,const void* p) {CHECK(p);++residencies;return hipSuccess;}
 static lie_status fake_host(std::uint64_t* total,std::uint64_t* available,std::uint32_t* known,lie_error*) {
-  *total=128*GiB;*available=100*GiB;*known=1;return LIE_OK;
+  *total=128*GiB;*available=100*GiB;*known=fake_host_known;return LIE_OK;
 }
 extern "C" bool lie_qualify_hcp_pack(const lie_hcp_pack* p,void*) {
   CHECK(lie_hcp_pack_valid(p));++mirrors.packs;return !pack_failure;
@@ -100,7 +105,8 @@ struct Executor {
 };
 #include "hip/qwen-hc-up-panel-executor.inc"
 static void test_mode(const char* mode) {
-  CHECK(!setenv("LIE_DIAG_HC_UP_PANEL",mode,1));mirrors={UINT64_C(0x8000000000)};submits=0;residencies=0;
+  CHECK(!(mode?setenv("LIE_DIAG_HC_UP_PANEL",mode,1):unsetenv("LIE_DIAG_HC_UP_PANEL")));
+  mirrors={UINT64_C(0x8000000000)};submits=0;residencies=0;
   DeviceModel model;const size_t original=model.bytes_;std::string error;
   CHECK(model.LiePrepareHcUpPanels(GiB,8,GiB,false,&error));
   CHECK(model.bytes_==original+96u*LIE_HC_UP_PANEL_BYTES&&mirrors.packs==96&&residencies==5);
@@ -113,7 +119,7 @@ static void test_mode(const char* mode) {
   const auto* gamma=reinterpret_cast<float*>(UINT64_C(0x5600000000));
   const auto& mixer=model.layers_[1].hc_attn;
   CHECK(e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,2048,true,true,scales,gamma,&handled,&error));
-  const bool panel=std::strcmp(mode,"1")==0;
+  const bool panel=!LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC || (mode&&std::strcmp(mode,"1")==0);
   CHECK(handled==panel&&submits==(panel?1u:0u));
   if(panel)CHECK(submitted.inject&&submitted.span[LIE_HCP_INJECT].data==inject);
   CHECK(e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,1,true,false,scales,gamma,&handled,&error)&&!handled);
@@ -137,12 +143,17 @@ static void test_mode(const char* mode) {
   CHECK(e.LieDropHcUpPanels(&error));CHECK(model.LieCloseHcUpPanels(&error)&&model.bytes_==original&&!mirrors.live);
 }
 static void exclusions_and_failure() {
-  for(unsigned scenario=0;scenario<3;++scenario) {
+  for(unsigned scenario=0;scenario<8;++scenario) {
     mirrors={UINT64_C(0x8000000000)};DeviceModel model;std::string error;
     if(scenario==0)model.layers_[10].hc_ffn.up.lie_source_type=LIE_GGUF_F32;
     if(scenario==1)model.has_mtp_=true;
-    CHECK(model.LiePrepareHcUpPanels(scenario==2?UINT64_MAX:GiB,8,GiB,false,&error));
+    if(scenario==3)fake_arch="gfx1100";
+    if(scenario==4)fake_arch="gfx11510";
+    if(scenario==5)fake_warp=64;
+    if(scenario==6)fake_host_known=false;
+    CHECK(model.LiePrepareHcUpPanels(scenario==2?UINT64_MAX:GiB,8,GiB,scenario==7,&error));
     CHECK(!model.lie_hc_panels_&&!mirrors.allocs&&!mirrors.packs);
+    fake_arch="gfx1151";fake_warp=32;fake_host_known=true;
   }
   mirrors={UINT64_C(0x8000000000)};DeviceModel model;std::string error;
   pack_failure=true;
@@ -152,7 +163,13 @@ static void exclusions_and_failure() {
   CHECK(model.LieCloseHcUpPanels(&error)&&!mirrors.live);
 }
 int main() {
-  test_mode("prepared-native");test_mode("1");exclusions_and_failure();
+#if LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC
+  test_mode("prepared-native");test_mode("1");
+#else
+  test_mode(nullptr);test_mode("0");test_mode("prepared-native");test_mode("invalid-setting");
+#endif
+  CHECK(!setenv("LIE_DIAG_HC_UP_PANEL","1",1));
+  exclusions_and_failure();
   CHECK(!unsetenv("LIE_DIAG_HC_UP_PANEL"));
   std::puts("CPU-only actual HC adapter bodies: enumeration, two consumers, fallback, failure and retirement pass");
 }

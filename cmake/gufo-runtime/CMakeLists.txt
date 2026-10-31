@@ -50,6 +50,7 @@ if(LIE_DIRECTIONAL_STEERING)
   endif()
   unset(lie_engine_header)
 endif()
+
 if(LIE_LONG_CONTEXT_WMMA)
   file(READ "${GUFO_SOURCE}/src/models/qwen38_flash_next/engine.hpp" lie_engine_header)
   if(NOT lie_engine_header MATCHES "#define LIE_GUFO_LONG_CONTEXT_WMMA 1")
@@ -685,3 +686,8 @@ if(LIE_DIRECTIONAL_STEERING)
   set_source_files_properties("${LIE_ROOT}/adapters/hip/steering.hip" PROPERTIES
     LANGUAGE HIP COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 endif()
+
+# R644 operator, R646 short and R647 complete-context qualification share the
+# same lossless numerical bodies. Normal bench/server use one C17 model owner.
+include("${LIE_ROOT}/cmake/qwen-hc-up-panel-delivery.cmake")
+lie_qwen_hc_up_panel_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")

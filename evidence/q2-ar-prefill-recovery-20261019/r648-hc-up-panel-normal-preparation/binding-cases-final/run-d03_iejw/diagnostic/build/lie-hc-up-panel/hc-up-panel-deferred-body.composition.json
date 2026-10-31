@@ -1,0 +1,10 @@
+{
+  "canonical_sha256": "4ce59d7f8f06917e18226cccb6846c50faab2792a66a0a3cb1d789478269c2db",
+  "kind": "deferred",
+  "reversible_address_edits": 2,
+  "reverse_projection_exact": true,
+  "arithmetic_or_barriers_changed": false,
+  "geometry_changed": false,
+  "original_F16_bits_preserved": true,
+  "no_persistent_numerical_copy": true
+}

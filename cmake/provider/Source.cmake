@@ -412,6 +412,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
       if(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC)
         list(APPEND manifests qwen-attention-wave-model-entry-edits.json)
       endif()
+      # One common model/borrow lifetime and both HC consumers. Definitions on
+      # the owning target keep unqualified builds preprocessor-native.
+      list(APPEND manifests qwen-hc-up-panel-model-candidate-edits.json)
       if(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC AND LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC)
         message(FATAL_ERROR "Q2 model diagnostics must select one numerical axis")
       endif()

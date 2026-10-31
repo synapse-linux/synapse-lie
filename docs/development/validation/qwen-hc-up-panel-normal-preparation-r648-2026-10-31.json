@@ -1,0 +1,128 @@
+{
+  "schema": "lie.qwen.hc-up-panel-normal-preparation.r648.v1",
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "verification": {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "performance_assessed": false,
+    "CPU_CTests": 7,
+    "ASan_UBSan_LSan": true,
+    "build_binding_cases": 10,
+    "expected_binding_refusals": 4,
+    "actual_host_source_compiles": 5,
+    "shared_product_links_and_masked_preflights": 3,
+    "full_current_normal_source_recipe_composed": true,
+    "all5fresh_host_sources_exactly_compiled": true,
+    "all37complete_GPU_images_byte_exact": true,
+    "numerical_GPU_objects_recompiled": false,
+    "normal_has_no_HC_panel_environment_override": true,
+    "common_C17_owner_and_phase_policy": true,
+    "initial_sandbox_LSan_failure_and_incomplete_composition_attempts_retained": true,
+    "source_sha256": {
+      "include/lie/gpu_weight_mirror_owner.h": "daec6cc5ca0261946912435ae39602f78825f34a185cb3f065e1eae2bab78584",
+      "include/lie/gpu_weight_mirror_budget.h": "6c577a8111ec107b6d402d574f7fd8b56c8db18a230419976303dab353aeea8b",
+      "include/lie/qwen_q2_panel_owner.h": "696dd8e35de6c227d60b3c10c106a043c2b5c8fa0f213a999701fde0613178d3",
+      "include/lie/qwen_q2_panel_model.h": "f37b62808a73098b6fc073ad20ac042c2625688a6922dd923dfa06d221355615",
+      "include/lie/qwen_hc_up_panel_model.h": "e5ebed76be77ec3bfd62b341f244713d9303c9b1b159b4c5686ad5f9996f68e3",
+      "adapters/hip/qwen-hc-up-panel-model.inc": "213c7b0a12f6a1f2a0bc4a9e0e68d088817130139986aaac9d4ad9548115c2fe",
+      "adapters/hip/qwen-hc-up-panel-executor.inc": "c40250149c6e1f2b0db15a92bacc9807b0b1cdf686dca53a01dc61edd68a731f",
+      "build/hc-up-panel-normal-r648/source/src/models/qwen38_flash_next/engine.cpp": "c2c60c8bfb0e1662c057ed8a1fcf13d8b203330545b59f6cb190738bf02ac51a",
+      "build/hc-up-panel-normal-r648/source/src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": "b701dc80839cb4e743be689cf2c4c0631a1871a011b23f810c1a661265977cc9",
+      "build/hc-up-panel-normal-r648/source/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "655f501ea7dd689ffdc914dce2a1771b3912956adc2e79d22b1b28bb39babade",
+      "build/hc-up-panel-normal-r648/source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "61c3606d9920b7af46729289b73f22898f57bfcbda8ecf211c203c7e0037dbd7",
+      "build/hc-up-panel-normal-r648/source/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "f6be376af628974700f76a2725d7996a413f68b0e731e71af8123dccf8f6da11",
+      "src/models/qwen_hc_up_panel_model.c": "db55a3a73b2245a89459f36d5d983d788aac1c7871f1e39aef070877eba6ae8d",
+      "src/gpu_weight_mirror_owner.c": "984727b8e2c53e43ed49b3a6b8a2c920893d1d5d01a71bdb75f46b68fa6798e9",
+      "src/gpu_weight_mirror_budget.c": "2d8bfca5038b09b62351c7b4c1a354a82bba05617b6e1c52a0e75ea6fe131014",
+      "adapters/gufo-state/qwen-hc-up-panel-model-candidate-edits.json": "56e9aaca885a5a476bd5479605881eaa09afd869b74447c09e7dbe777bbd3e76",
+      "cmake/qwen-hc-up-panel-delivery.cmake": "1cdd104365dbfa74b4c9a5809d068f9151839489467d3be85c5459ce77b3836e",
+      "cmake/gufo-runtime/CMakeLists.txt": "5a2b7f3746340005bbc1d816293c881d45711b77bee5e04d090f35c734e4e118",
+      "cmake/qwen-matrix.cmake": "f8a17679f90c07736a0e373046ad669342a512057fe3d63e6c2542498cb2fe8b",
+      "cmake/provider/Source.cmake": "3e5d22d9c02d5de35bce31747dd27aa1e7df1e3d7dc5bf7dd4b311ca73fa0ca0",
+      "CMakeLists.txt": "f913e7e9aa6284aeb19fd0ccd4b13cebc0b9ce17f86ffa8b167d647dc8a8bdfd",
+      "tests/test_hc_up_panel_build_binding.py": "2f11aa6b37ed3125cec462570f41a1ace7cb85c3894d49551e5e8b7291e3fd13",
+      "tests/qwen_hc_up_panel_delivery_policy.cmake": "93ce15e6e61b664ec5fd82831d9755dd1bc71967e9a898ccff310831ef0d2bc9",
+      "third_party/gufo/qwen-hc-up-panel-delivery.json": "ad69c7653e2f9fa85cfcd14039f61c72d10fd52c7c587aba6c127778fdd9d627",
+      "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/check-source-variant.cmake": "144c8030c570ec7a46ce59038dd39fdb3212d7754e9b6b4b214f9a35475df987",
+      "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/verify-preparation.py": "2dda2e2a0374aa93eaad30583e905adce1dd2b74dabd02d76451ff799cdee8b3"
+    },
+    "build_receipt_sha256": "4f5d298db6b98bba9cab20899664b992316f217f1016d87af9257bdc8bb02d3f",
+    "actual_normal_GPU_launch_verified": false,
+    "actual_normal_model_comparison_pending": true,
+    "normal_artifact_selected": false,
+    "selected_R627_unchanged": true,
+    "MTP_paused": true,
+    "goal_complete": false,
+    "future_grant": false
+  },
+  "binaries": {
+    "bench": {
+      "path": "build/hc-up-panel-normal-r648/synapse-lie-bench",
+      "sha256": "72acd8d6267d699579eab0dbe3503d6ce377375ff1f5b2a5ef6cd98f332c5cf2"
+    },
+    "server": {
+      "path": "build/hc-up-panel-normal-r648/synapse-lie-server",
+      "sha256": "853d329a36b23279f056f8d470074fddd34b6d106cdadce0125c3f2cfe5fde25"
+    },
+    "captured": {
+      "path": "build/hc-up-panel-normal-r648/synapse-lie-bench-captured",
+      "sha256": "056dd3e93555e37409962a367b802be9fae4b8e66185fc1f564773cbe73de94d"
+    }
+  },
+  "archives": {
+    "core": {
+      "path": "build/hc-up-panel-normal-r648/libgufo_core.a",
+      "sha256": "4b08dc89df0869abc9d5793628de0936385df55e6ce4282bddd6efef78a73d91",
+      "changed_members": [
+        "qwen_hc_up_panel_model.c.o"
+      ]
+    },
+    "matrix": {
+      "path": "build/hc-up-panel-normal-r648/liblie_qwen_matrix.a",
+      "sha256": "9a2a2ec086440341088f9b740ad1e0fce8ab34c5a5b5e0159d57e451f20c5771",
+      "changed_members": [
+        "qwen_hc_up_panel_model.c.o"
+      ]
+    },
+    "model": {
+      "path": "build/hc-up-panel-normal-r648/libgufo_qwen38_flash_next.a",
+      "sha256": "64d883285902a18cdf7658378625b1253dc0d4e0559baa24b2d294ec27b9f5f6",
+      "changed_members": [
+        "device_model.cpp.o",
+        "executor.cpp.o",
+        "engine.cpp.o"
+      ]
+    }
+  },
+  "hip_fatbin_sha256": "807fd389374c03ef55248097cee4b83a8de118f4936215439140236e90fa2486",
+  "report_sha256": "b6a4ed413a45eb97e66f499abcb843b9a4d8fd55d8d343aa2c57e3543593dc0b",
+  "evidence_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/build-receipt.json": "4f5d298db6b98bba9cab20899664b992316f217f1016d87af9257bdc8bb02d3f",
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/preparation-verification.json": "9bdc69a01805c33615faeffe28a99c469702952d45deebe679f897f0ab25ce4b",
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/composition.json": "db983b02655d754d90bf10262947baea9edbeb919195e8cae2b30c662ff27d47",
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/host-checks.json": "0be625129b8545f36899619c80f04d788d69516935cf05af064a6d1b40e2c6d6",
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/host-commands.json": "53387d42a35b6aac351eba2c53e6f14711d104169de31854b1919dbb8275e5ff",
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/build-commands.json": "6acbcfb64c4d88dc08491c180a2dacd13fba25b7c41af4e0e0b6727b9fbe74c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/binding-cases-final/latest-result.json": "b17260960b6711baeeff09c08f926c8b987cf688f6a7df6acc74718eaa5509db",
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/source-profile-scope.json": "33f5ceb5a8be19fa4ba06b083c20a9644af3ad6c5f2f6b270bc68ad0a7d72bf4"
+  },
+  "normal_default_artifact_selected": false,
+  "actual_normal_GPU_qualification_pending": true,
+  "selected_R627_unchanged": true,
+  "MTP_paused": true,
+  "goal_complete": false,
+  "future_grant": false,
+  "source_profile_scope": {
+    "retained_native_capability_profile_regenerates_exactly": true,
+    "normal_AR_test_enables_MTP": false,
+    "alternate_optimized_profile_without_native_MTP": "Existing source composition refuses the indexer signature anchor",
+    "native_profile_without_grouped_exact_down": "Existing source composition refuses grouped verification anchors",
+    "these_alternate_profiles_qualified": false,
+    "HC_numeric_or_MTP_algorithm_changed_to_hide_error": false,
+    "followup": "Reconcile alternate-profile source recipe dependencies under existing shared-engine/build work; normal R648 qualification is scoped to the retained native-capability profile"
+  }
+}

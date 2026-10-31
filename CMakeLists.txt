@@ -1159,6 +1159,20 @@ if(BUILD_TESTING)
     adapters tools/qualification kernels/hip/qwen_flash)
   target_link_libraries(test-qwen-hc-up-panel-adapter PRIVATE lie_qwen_matrix Threads::Threads)
   add_test(NAME qwen-hc-up-panel-adapter-host-contract COMMAND test-qwen-hc-up-panel-adapter)
+  add_executable(test-qwen-hc-up-panel-automatic tests/test_qwen_hc_up_panel_adapter.cpp)
+  target_compile_features(test-qwen-hc-up-panel-automatic PRIVATE cxx_std_20)
+  target_include_directories(test-qwen-hc-up-panel-automatic PRIVATE
+    adapters tools/qualification kernels/hip/qwen_flash)
+  target_compile_definitions(test-qwen-hc-up-panel-automatic PRIVATE
+    LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC=0 LIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT=1)
+  target_link_libraries(test-qwen-hc-up-panel-automatic PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-hc-up-panel-automatic-host-contract COMMAND test-qwen-hc-up-panel-automatic)
+  add_test(NAME qwen-hc-up-panel-delivery-build-policy COMMAND ${CMAKE_COMMAND}
+    -DLIE_ROOT=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_up_panel_delivery_policy.cmake)
+  lie_python_test(qwen-hc-up-panel-owning-build-binding
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_hc_up_panel_build_binding.py"
+    "${CMAKE_CURRENT_BINARY_DIR}/hc-up-panel-binding")
   add_executable(test-qwen-q2-panel-owner tests/test_qwen_q2_panel_owner.c)
   target_link_libraries(test-qwen-q2-panel-owner PRIVATE lie_qwen_matrix Threads::Threads)
   add_test(NAME qwen-q2-panel-owner-contract COMMAND test-qwen-q2-panel-owner)

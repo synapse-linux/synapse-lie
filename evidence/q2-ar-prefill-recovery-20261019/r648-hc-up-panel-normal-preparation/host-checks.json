@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_CTests": 7,
+  "ASan_UBSan_LSan": true,
+  "normal_and_diagnostic_adapter_bodies_tested": true,
+  "initial_sandbox_LSan_ptrace_failure_preserved": true,
+  "unsandboxed_identical_binaries_pass": true,
+  "source_sha256": {
+    "src/gpu_weight_mirror_owner.c": "984727b8e2c53e43ed49b3a6b8a2c920893d1d5d01a71bdb75f46b68fa6798e9",
+    "src/gpu_weight_mirror_budget.c": "2d8bfca5038b09b62351c7b4c1a354a82bba05617b6e1c52a0e75ea6fe131014",
+    "src/gpu_resources.c": "aac57c89e8ff04a7e4c62fc8734807e827a9def9c74b1442c1eef6830d170777",
+    "src/memory_live.c": "d1b1d43b06a37e009de3249fea704639ce1bfd093c18f73027ee71625af2e13e",
+    "tests/test_qwen_hc_up_panel_model.c": "25ac365f768c493aeb9c51db1fea02c0e48b837b4793c550fdab7f94394d4dfe",
+    "tests/test_qwen_hc_up_panel_adapter.cpp": "598e899ff6a1c2eff24830374ca9a3b5679c9d76e92ed488bede2e6ee2ad0efd",
+    "tests/qwen_hc_up_panel_delivery_policy.cmake": "93ce15e6e61b664ec5fd82831d9755dd1bc71967e9a898ccff310831ef0d2bc9",
+    "cmake/qwen-hc-up-panel-delivery.cmake": "1cdd104365dbfa74b4c9a5809d068f9151839489467d3be85c5459ce77b3836e",
+    "tools/qualification/hc_up_panel_model/CMakeLists.txt": "aac77262054c3286762c1e7095b78bf9bf8bbb6fcd613b9d58577fb39056fd79",
+    "adapters/hip/qwen-hc-up-panel-model.inc": "213c7b0a12f6a1f2a0bc4a9e0e68d088817130139986aaac9d4ad9548115c2fe",
+    "adapters/hip/qwen-hc-up-panel-executor.inc": "c40250149c6e1f2b0db15a92bacc9807b0b1cdf686dca53a01dc61edd68a731f",
+    "src/models/qwen_hc_up_panel_model.c": "db55a3a73b2245a89459f36d5d983d788aac1c7871f1e39aef070877eba6ae8d",
+    "include/lie/qwen_hc_up_panel_model.h": "e5ebed76be77ec3bfd62b341f244713d9303c9b1b159b4c5686ad5f9996f68e3",
+    "include/lie/gpu_weight_mirror_owner.h": "daec6cc5ca0261946912435ae39602f78825f34a185cb3f065e1eae2bab78584",
+    "include/lie/gpu_weight_mirror_budget.h": "6c577a8111ec107b6d402d574f7fd8b56c8db18a230419976303dab353aeea8b"
+  }
+}

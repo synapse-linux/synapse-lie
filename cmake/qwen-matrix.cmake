@@ -96,6 +96,13 @@ list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/gpu_weight_mirror_owner.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/gpu_weight_mirror_owner.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   src/gpu_weight_mirror_owner.c include/lie/gpu_weight_mirror_owner.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  cmake/qwen-hc-up-panel-delivery.cmake
+  adapters/hip/qwen-hc-up-panel-model.inc adapters/hip/qwen-hc-up-panel-executor.inc
+  adapters/gufo-state/qwen-hc-up-panel-model-candidate-edits.json
+  tools/qualification/hc-up-panel-compose.py tools/qualification/hc-up-panel-probe.h
+  tools/qualification/hc-up-panel-entry.c tools/qualification/hc-up-panel-pack.hip
+  tools/qualification/hc-up-panel-deferred.hip tools/qualification/hc-up-panel-view.hip)
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q2_panel_owner.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q2_panel_owner.h)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES

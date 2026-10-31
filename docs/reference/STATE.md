@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state, RAM cache and optional SSD
 
+## Shared immutable HC mirrors — R648
+
+Normal HC selection is fixed at model finish. The model validates its actual
+F16 inventory and future session/scratch budget, prepares and drains all mirrors,
+then seals the owner before capture. Consumers borrow immutable descriptors;
+graphs and executors retain those borrows until successful resource retirement.
+Partial preparation or close failure remains sticky and owned for cleanup.
+An accepted consumer failure never retries native inference. Unsupported phases
+and shapes use the native route without allocating or preparing in forward.
+This adds no prompt snapshot, KV representation, cache identity or reactive
+state transition. Normal original-model delivery qualification is still pending.
+
 ## Immutable Q2 weight panels
 
 R558 adds private consumer selection at ordinary2048-token physical frontiers

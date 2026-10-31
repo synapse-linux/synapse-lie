@@ -1,0 +1,10 @@
+{
+  "first_command_actual_exit_code": 1,
+  "first_error": "AssertionError at inline documentation updater line59",
+  "cause": "Roadmap anchor spelling expected GPUadmission, actual text has GPU admission",
+  "partial_writes": "Receipt,CURRENT,PROGRESS,test index and README written before the roadmap assertion",
+  "second_python_error": "AssertionError: R648 README link already exists after first partial update",
+  "second_shell_actual_exit_code": 0,
+  "second_shell_note": "The following successful git diff --check was the shell final command; no passing Python update is inferred",
+  "code_or_GPU_work_changed": false
+}

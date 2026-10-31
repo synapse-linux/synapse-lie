@@ -77,6 +77,15 @@ static void policies(void) {
     CHECK(lie_qwen_hc_up_panel_mode_parse("prepared-native",&m,NULL)==LIE_OK&&m==LIE_QWEN_HC_UP_PANEL_RESIDENT_NATIVE);
     CHECK(lie_qwen_hc_up_panel_mode_parse("1",&m,NULL)==LIE_OK&&m==LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL);
     CHECK(lie_qwen_hc_up_panel_mode_parse("typo",&m,NULL)==LIE_INVALID&&m==LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL);
+    const char *settings[]={NULL,"0","1","prepared-native","typo"};
+    for(unsigned automatic=0;automatic<2;++automatic)for(unsigned i=0;i<5;++i) {
+        CHECK(lie_qwen_hc_up_panel_mode_resolve(automatic,false,settings[i],&m,NULL)==LIE_OK);
+        CHECK(m==(automatic?LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL:LIE_QWEN_HC_UP_PANEL_DISABLED));
+    }
+    CHECK(lie_qwen_hc_up_panel_mode_resolve(true,true,"prepared-native",&m,NULL)==LIE_OK&&m==LIE_QWEN_HC_UP_PANEL_RESIDENT_NATIVE);
+    CHECK(lie_qwen_hc_up_panel_mode_resolve(false,true,"1",&m,NULL)==LIE_OK&&m==LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL);
+    CHECK(lie_qwen_hc_up_panel_mode_resolve(true,true,"typo",&m,NULL)==LIE_INVALID&&m==LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL);
+    CHECK(lie_qwen_hc_up_panel_mode_resolve(true,false,"1",NULL,NULL)==LIE_INVALID);
     const void *p=(void *)(uintptr_t)0x1000000000;
     lie_gpu_weight_mirror_source s=source(p),out=s;
     const uint32_t types[]={LIE_GGUF_F32,LIE_GGUF_BF16,LIE_GGUF_Q8_0,LIE_GGUF_Q2_K};

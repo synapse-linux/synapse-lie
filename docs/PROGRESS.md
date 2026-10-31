@@ -1,3 +1,19 @@
+## 2026-10-31 — R648 shared automatic HC normal delivery prepared
+
+Normal bench/server/captured now use one C17 HC selection and immutable owner,
+without an HC diagnostic environment override or new CLI option. Exact F16,
+target, memory, phase and lifetime gates preserve native unsupported routes.
+7 CTests, including all 3 ASan/UBSan/LSan suites, pass outside ptrace. The first
+sandbox exit8 remains retained; leak checks were not disabled. Ten real CMake
+binding cases and all40 build-policy combinations pass. Five real current host
+files compile; three links/masked preflights pass, all37 GPU images stay exact.
+The complete pinned current normal source recipe regenerates all five compiled
+host files byte-exactly. Initial incomplete-profile composition attempts remain.
+No MTP algorithm, kernel arithmetic, precision, original model or selected
+artifact changes. R627 remains selected; R648's actual normal GPU delivery and
+performance qualification is next, within existing P05. No GPU run occurred.
+[Source, actual tests, binaries and remaining gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL-PREPARATION-R648.md).
+
 ## 2026-10-31 — R647 full 256K model comparison and publication complete
 
 All 8 original-model commands,case reviews,final review,driver and post-exit CPU

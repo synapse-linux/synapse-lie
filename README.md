@@ -8,6 +8,9 @@ bothorders positive;124/128context means improve,all4negative cells retained.
 All128rows/768samples are published. Small prefill benefit retained for normal
 shared delivery qualification;R627remains selected,MTPoptimization paused.
 
+[R648 shared automatic delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL-PREPARATION-R648.md)
+is built and host-tested; actual normal GPU qualification remains before artifact selection.
+
 [R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md)
 is complete:all eight commands/review/driver0,147hashes,exact CPUreplay,two
 external scans and all128published cells/768raw samples verified. Same-binary

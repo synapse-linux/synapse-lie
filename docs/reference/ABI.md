@@ -1,5 +1,18 @@
 # Experimental transitional execution ABI 6
 
+## Shared automatic HC panel selection — R648
+
+The additive C17 `lie_qwen_hc_up_panel_mode_resolve` selects the qualified
+load-once mode. Normal builds ignore diagnostic environment settings; internal
+comparison builds retain the strict parser. Existing mirror options, tickets,
+views and enum values are unchanged. Actual original/uploaded F16 identity,
+target, memory and ordinary-2048-row consumer checks still apply. Bench and
+server share this model owner. No numerical argument, session/KV/reactive
+contract, metrics schema, CLI option or public execution ABI version changes.
+R648 verifies current source generation, host contracts, three product links
+and all 37 complete unchanged GPU images. Actual normal model/launch/performance
+qualification remains pending before selected-artifact promotion.
+
 ## Private shared immutable weight mirrors — R645
 
 The additive C17 `gpu_weight_mirror_owner.h` version1 contract extracts the

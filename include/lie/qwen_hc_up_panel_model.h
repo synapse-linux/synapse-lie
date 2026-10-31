@@ -8,14 +8,25 @@ extern "C" {
 #endif
 #define LIE_QWEN_HC_UP_PANEL_MAX_SLOTS 96u
 #define LIE_QWEN_HC_UP_PANEL_LAYOUT_V1 2u
+#ifndef LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC
+#define LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC 0
+#endif
+#ifndef LIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT
+#define LIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT 0
+#endif
+#define LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED \
+    (LIE_QWEN_HC_UP_PANEL_MODEL_DEFAULT || LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC)
 typedef enum {
     LIE_QWEN_HC_UP_PANEL_DISABLED,
     LIE_QWEN_HC_UP_PANEL_RESIDENT_NATIVE,
     LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL
 } lie_qwen_hc_up_panel_mode;
-/* Diagnostic load-once choice; normal builds remain disabled. Invalid values
- * are errors, not silently different comparison arms. */
+/* Internal load-once comparison. Invalid values never change comparison arms. */
 lie_status lie_qwen_hc_up_panel_mode_parse(const char *,lie_qwen_hc_up_panel_mode *,lie_error *);
+/* Normal policy ignores diagnostic environment values. Runtime tensor, target,
+ * fit and phase contracts still apply before preparation or a consumer launch. */
+lie_status lie_qwen_hc_up_panel_mode_resolve(bool automatic,bool diagnostic,
+    const char *,lie_qwen_hc_up_panel_mode *,lie_error *);
 /* Both uploaded and original GGUF types must be F16. This is a raw permutation
  * of the actual M10240/K320 tensor, not F32/BF16 narrowing. No config-derived
  * slot count or byte estimate establishes the presence of an eligible tensor. */

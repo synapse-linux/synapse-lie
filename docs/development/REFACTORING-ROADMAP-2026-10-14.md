@@ -13,9 +13,18 @@
       Separate slower profile and candidatewarmup remain,no hardwarecause claim.
 - [x] Current reached SSM code/type/byteprice/prior audit;no new SSMvariant
       implemented or scheduled by that intake.
-- [ ] Qualify automatic shared C17 normal delivery,memory/preparation and graph/
-      lifetime/phase guards before changing selected R627. No new GPU admission.
+- [x] R648 shared automatic C17 selection, current source recipe and target
+      binding; 7 CPU/sanitizer tests, 10 CMake cases, 5 host compiles and 3 links pass.
+      All 37 GPU images exact; normal ignores diagnostic environment settings.
+- [ ] Qualify actual normal model preparation/launches and PP2048/TG128 corpus
+      performance with fresh live gates and full closure before selecting R648.
+      R627 remains selected; no new GPU admission from this CPU milestone.
+- [ ] Reconcile pre-existing alternate optimized source-profile dependencies:
+      non-native MTP/indexer and native-without-grouped/down signatures refuse
+      exact anchors. The retained normal profile regenerates all five host files
+      exactly; alternate-profile qualification is not claimed by R648.
 
+R648 prepares automatic shared normal delivery; its actual GPU gate remains.
 R6468K(+0.249338%) and R647full 256K(+0.203282%) both retain the HC panel
 prefill benefit. Complete outputs and unchanged ordinary AR dispatch pass;
 ARguard has opposing order signs. Normal R627 selected,MTP paused. BroaderP05

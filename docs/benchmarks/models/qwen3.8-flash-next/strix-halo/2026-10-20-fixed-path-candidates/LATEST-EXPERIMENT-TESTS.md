@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+**Latest host delivery block: R648, prepared and verified; normal GPU gate pending.**
+The shared C17 owner now selects HC panels automatically in normal gfx1151
+builds. Bench/server/captured link and masked preflights pass;all37complete
+GPU images match R645/R646/R647. Seven CPU/ASan/UBSan/LSan tests,10 CMake
+binding cases,5 actual host compiles and full current source regeneration pass.
+No new model/PP/TG result is claimed. Normal R627 remains selected,MTPpaused.
+[Actual R648 implementation/tests and pending normal GPU gate](HC-UP-PANEL-NORMAL-PREPARATION-R648.md).
+
 **Latest original-model test: R647, complete2K-256K, closed and exactly replayed.**
 All 8 commands/final review/driver0;174 hashes/exact unchanged CPU replay and two
 external scans pass. Full PP2048/TG128 C1ordinary AR/noMTP,128 contexts,768 samples,

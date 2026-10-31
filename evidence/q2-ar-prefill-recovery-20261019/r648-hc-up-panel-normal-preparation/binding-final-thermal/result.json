@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tests/test_hc_up_panel_build_binding.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/binding-cases-final"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 26.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 26.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 67.0
+  },
+  "elapsed_s": 3.073720681015402
+}

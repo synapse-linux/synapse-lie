@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R647 actual original-Q2 HC panel C1 through256K complete:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.203282%bothorders,124/128means positive,all128rows/768samples independently published;normalR627unchanged",
+  "latest_completed_block": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-hc-up-panel-model256k-20261031-r647",
@@ -22,7 +22,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
+  "next": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
+  "next_action": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3674,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R647 model/collection/replay/publication are complete and released. Retain small prefill gain for shared automatic normal-delivery qualification;no active GPUwindow or postprocessor. NormalR627selected,MTPpaused.",
+  "current_work": "R648 normal shared C17 selection/source/build preparation is verified. Bench/server/captured binaries are built with automatic HC panel selection and no diagnostic environment override. R627 remains selected;actual normal GPU delivery comparison pending. No active GPUwindow;MTPpaused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3790,7 +3790,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R647 full256K original-model comparison/174hashes/exactreplay/independent768sample publication and release complete",
+    "closed": "R648 actual shared source/C17 policy,7sanitizer/CPUtests,10bindingcases,5compiles,3links,37exactimages;fresh normal GPUgate remains",
     "goal_complete": false
   },
   "r225": {
@@ -6364,10 +6364,10 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress_R647_full256K_original_model_comparison_verified_published_released",
+  "current_goal_turn_classification": "progress_R648_shared_automatic_HC_normal_source_tests_and_build_complete",
   "last_completed_block": {
-    "id": "R647",
-    "result": "R647 actual original-Q2 HC panel C1 through256K complete:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.203282%bothorders,124/128means positive,all128rows/768samples independently published;normalR627unchanged"
+    "id": "R648",
+    "result": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending"
   },
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -18824,13 +18824,13 @@
   },
   "latest_test_visibility": {
     "index": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
-    "latest_host_integration": "R645 shared C17 HC mirror integration;R646/R647 actual launches/fit/preparation/fulloutputs verified",
+    "latest_host_integration": "R648 automatic shared normal HC selection prepared;R647actual full-context numerical-body qualification retained",
     "latest_GPU_operator": "R644 actual HC panel:121bit-exact full array pairs,560FP64,38graphs,96samples,three complete images,36hashes/replay/closure pass",
     "latest_original_model": "R647 full2K-256K:8commands/review/driver0,174hashes/replay/two scans;PP+0.203282%bothorders,retained for normal delivery",
     "latest_accepted_normal_delivery": "R628:selected R627",
-    "pending": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
+    "pending": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
     "active_original_model": null,
-    "latest_preparation": "R645 shared model integration built/tested:13 CTests/sanitizers,16 actual source compiles,three links,exact GPU images",
+    "latest_preparation": "R648 automatic shared HC normal preparation complete;7CTest/sanitizers,10bindingcases,5hostcompiles,3links,37exactGPUimages",
     "latest_model": "R647 full256K actual model comparison complete;R646previous8Kqualification",
     "latest_full256K_model": "R647 full2K-256K HC panel,all128rows/768samples published;normalR627unchanged"
   },
@@ -19080,7 +19080,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
+  "next_CPU_action": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19110,7 +19110,14 @@
       "next": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery."
     }
   },
-  "normal_delivery_pending": null,
+  "normal_delivery_pending": {
+    "candidate": "R647 qualified original-F16 HC panel",
+    "prepared_by": "R648",
+    "scope": "ordinary_prefill2048_rows_gfx1151",
+    "selected": false,
+    "remaining": "Fresh actual normal model/launch/performance and retirement qualification",
+    "future_grant": false
+  },
   "r627": {
     "status": "NORMAL_SOURCE_AND_BUILD_VERIFIED_GPU_DELIVERY_PENDING",
     "receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-preparation-r627-2026-10-30.json",
@@ -22159,7 +22166,7 @@
     "post_exit_completion_passed": true,
     "publication_verified": true,
     "all128rows_and768samples_published": true,
-    "next": "Prepare shared C17 automatic HC panel delivery for the measured ordinary-prefill2048-row scope, including source/mirror memory fit and graph/lifetime guards. Preserve generic/ordinary-decode paths and no precision change. Qualify normal delivery before selecting it;any new GPUwindow needs fresh frozen scope/live gates. R627selected,MTPpaused.",
+    "next": "R648 shared automatic normal preparation complete;fresh actual normal GPUdelivery qualification is next. SelectedR627unchanged,MTPpaused.",
     "receipt_sha256": "2723cfd0feb7a75aae1d762f263c2505a79397ea1b3ff03cb63d445711235d63",
     "candidate_b_exit": {
       "actual_exit_code": 0,
@@ -22322,5 +22329,47 @@
       "goal_complete": false
     },
     "current_goal_turn_classification": "progress_first_original_model_full256K_AB_pair_finished_under_verified_live_R647"
+  },
+  "r648": {
+    "status": "NORMAL_HOST_PREPARATION_COMPLETE_GPU_DELIVERY_PENDING",
+    "GPU_used": false,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL-PREPARATION-R648.md",
+    "receipt": "docs/development/validation/qwen-hc-up-panel-normal-preparation-r648-2026-10-31.json",
+    "receipt_sha256": "0d4d463baee2831cfdffd8410479cce92f96d96e528e5a519e70f01a1fc9a541",
+    "build_receipt": "evidence/q2-ar-prefill-recovery-20261019/r648-hc-up-panel-normal-preparation/build-receipt.json",
+    "binaries": {
+      "bench": {
+        "path": "build/hc-up-panel-normal-r648/synapse-lie-bench",
+        "sha256": "72acd8d6267d699579eab0dbe3503d6ce377375ff1f5b2a5ef6cd98f332c5cf2"
+      },
+      "server": {
+        "path": "build/hc-up-panel-normal-r648/synapse-lie-server",
+        "sha256": "853d329a36b23279f056f8d470074fddd34b6d106cdadce0125c3f2cfe5fde25"
+      },
+      "captured": {
+        "path": "build/hc-up-panel-normal-r648/synapse-lie-bench-captured",
+        "sha256": "056dd3e93555e37409962a367b802be9fae4b8e66185fc1f564773cbe73de94d"
+      }
+    },
+    "source_automatic_prefill_enabled": true,
+    "CPU_CTests": 7,
+    "build_binding_cases": 10,
+    "actual_source_compiles": 5,
+    "all37GPUimages_exact": true,
+    "actual_normal_GPU_launch_verified": false,
+    "normal_artifact_selected": false,
+    "selected_R627_unchanged": true,
+    "MTP_paused": true,
+    "future_grant": false,
+    "next": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
+    "source_profile_scope": {
+      "retained_native_capability_profile_regenerates_exactly": true,
+      "normal_AR_test_enables_MTP": false,
+      "alternate_optimized_profile_without_native_MTP": "Existing source composition refuses the indexer signature anchor",
+      "native_profile_without_grouped_exact_down": "Existing source composition refuses grouped verification anchors",
+      "these_alternate_profiles_qualified": false,
+      "HC_numeric_or_MTP_algorithm_changed_to_hide_error": false,
+      "followup": "Reconcile alternate-profile source recipe dependencies under existing shared-engine/build work; normal R648 qualification is scoped to the retained native-capability profile"
+    }
   }
 }
