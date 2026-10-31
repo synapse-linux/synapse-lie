@@ -1,3 +1,15 @@
+## 2026-10-31 — R688 actual origin FINE
+
+Plan `958e8dbe848bc8ca01c4034d4cb17a573b80cbfec46e801dc00878f77a4a4396`. Four fixtures/preflights/reviewer/driver0;
+93 hashes, exact full-array CPU replay and two external scans pass.
+Strong `f2621cb08689ac224815f9f52e33565e4f7c5fcc4a5d8d854712702bcbb80214`;
+release `2397f241a71f88af89bfc4671802e8cc1876793787eb2a93baa64264038a309a` at `2026-10-31T21:18:06.629943+00:00`.
+Owned PID/start/groups absent,KFD empty,unchanged boot/model and exact registry
+links. External scans precede CPU replay; no later scan or waived operation
+claimed. Owner-waived leases=[]/ports=[]; no owned job,lease,waiter,reservation
+or future grant. NormalR654/private modelOFF retained. New GPU work requires
+fresh plan/live gates;no remote cleanup or automatic future scope.
+
 ## 2026-10-31 — R685 actual shared output FINE
 
 Run `lie-output-complete-tile-model8k-20261031-r685`, plan
@@ -16865,3 +16877,33 @@ closure/release,then two external scans and exact saved CPU review.
 Owner-waived leases=[]/owner-waived-five-fds,ports=[];no waived check claim.
 No remote build/install/tuning/model payload hash/conversion/foreign cleanup.
 R584selected,MTPpaused;scope is not a future grant or a completed GPU result.
+## 2026-10-31 — R687 allocation-origin reconciliation scope frozen
+
+Run `lie-output-origin-20261031-r687`, plan
+`2922e3e6244ff1f111c72250e9733b4c7344c8b0b48c3d2402fabb04e7a8ba50`.
+Four synthetic native/full-tile comparisons, allocation cases guarded/aligned/
+aligned/guarded; 336 full pairs,5376 FP64 witnesses,12 graphs,240 arguments.
+Same exact saved R682 numerical object and unchanged original data generators,
+oracles and event/conditioning protocol. Only the device allocation view changes;
+actual graph pointers and all four complete output sequences must match their
+declared origins/values. No model inference or new model PP/TG claim.
+R685147hashes/replay/strong/release and fresh boot/registry/KFD/model-stat/RAM/
+disk/CPU checks pass; runtime repeats them before stage. CPU100C,900s/command,
+4800s whole,stop first failure. Owner-waived leases=[]/ports=[]; no future grant,
+remote build/install/tuning/model hash/conversion/cleanup or default change.
+## 2026-10-31 — R688 corrected origin scope; R687 preserved unadmitted
+
+R687 stopped at its stale third preflight filename after staging and before
+admission. No GPU command, admission or release event; registry remains R685.
+Strong failure `e4d57c4a387bfa970665117a30b6067d7bea7e8ca7f6bc9129c067c42b9e2be3`,
+two external scans, unchanged model metadata and registry independently verified.
+Frozen R687 bytes and exit1 retained. R688 derives both preflight loops from
+the declared component binaries; the actual block passes and rejects the real
+old missing-file failure on CPU. Other ownership helper bodies remain intact.
+New run `lie-output-origin-20261031-r688`, plan
+`958e8dbe848bc8ca01c4034d4cb17a573b80cbfec46e801dc00878f77a4a4396`.
+Same four comparisons,336 full pairs/5376 FP64/12 graphs,original numerical
+object/binaries/data/timing and4800s/900s/CPU100C bounds. Fresh R685 predecessor,
+boot/registry/KFD/model-stat/resources gates pass and repeat before stage.
+Owner-waived leases=[]/ports=[];no future grant or remote build/install/tuning/
+model hash/conversion/cleanup. Scope is synthetic,not model PP/TG or quality.

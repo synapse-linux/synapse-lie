@@ -1,0 +1,11 @@
+[1/11] Building HIP object CMakeFiles/lie-output-origin-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[2/11] Building C object CMakeFiles/lie-output-origin-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c.o
+[3/11] Building C object CMakeFiles/lie-output-origin-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_stage.c.o
+[4/11] Building C object CMakeFiles/lie-output-origin-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_operand.c.o
+[5/11] Building C object CMakeFiles/lie-output-origin-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_planar.c.o
+[6/11] Building C object CMakeFiles/output-origin-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-origin.c.o
+[7/11] Building C object CMakeFiles/output-origin-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-output-origin.c.o
+[8/11] Linking C executable output-origin-normal
+[9/11] Linking C executable output-origin-sanitized
+[10/11] Building HIP object CMakeFiles/lie-output-origin-qualify.dir/output-origin-gpu.cpp.o
+[11/11] Linking HIP executable lie-output-origin-qualify

@@ -1,0 +1,41 @@
+{
+  "function_symbols": {
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_120OutputFullTileKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPf",
+    "parent": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb0ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE"
+  },
+  "future_grant": false,
+  "kind": "numerical",
+  "loaded_images": {
+    "candidate": {
+      "bytes": 2035056,
+      "sha256": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31"
+    },
+    "parent": {
+      "bytes": 2035056,
+      "sha256": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31"
+    }
+  },
+  "model_inference": false,
+  "normal_default_changed": false,
+  "performance_assessed": true,
+  "quality_assessed": false,
+  "schema": "synapse-lie.output-fixed-component.v1",
+  "staged_sha256": {
+    "fixture": "b5135e028e0feaf0f69045874cc260905b358362585e3de34a34a1315ba59239",
+    "loaded-images/expected-candidate.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "loaded-images/expected-parent.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "review-output-fixed.py": "a03e2753fa9669d10c195a616bbe7e7ef2537566e5498cfcee6db922536db265",
+    "review-output-q8-address.py": "a0770c0c19ecb73ad04870b935c04f9cacc85412a181f6640be277cf2348f080"
+  },
+  "staged_sizes": {
+    "fixture": 2253712,
+    "loaded-images/expected-candidate.hsaco": 2035056,
+    "loaded-images/expected-parent.hsaco": 2035056,
+    "review-output-fixed.py": 5360,
+    "review-output-q8-address.py": 12961
+  },
+  "variant_pair": [
+    0,
+    2
+  ]
+}

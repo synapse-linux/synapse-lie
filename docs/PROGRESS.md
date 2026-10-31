@@ -1,3 +1,19 @@
+## 2026-10-31 — R686/R687/R688 actual allocation-origin reconciliation
+
+R686 changes only the device allocation view over the exact saved R682/R683
+numerical object. Three CPU/sanitizer/composition tests pass. R687 preserves
+an unadmitted stale-third-preflight failure with zero GPU commands; registry
+unchanged and two external checks pass. R688 derives preflights from declared
+binaries, and executes/rejects the real old block in its CPU regression test.
+
+Four actual guarded/aligned/aligned/guarded GPU cases and review/driver0.
+336 full pairs,5376 FP64,12 graphs/240 arguments, all hashes/exact saved CPU
+replay/two scans pass. All four output sequences and encoded sources identical;
+actual origins verified. Decision: COMPONENT_ALLOCATION_ORIGIN_REVERSES_VARIANT_RANKING.
+NormalR654/private modelOFF retained; no new PP/TG/quality or hardware cause.
+Keep the private model path OFF. Capture actual model pointer origins before attributing its regression; this fixture proves a joint W/X/Y-origin interaction, not its hardware cause or actual model alignment. Do not add a context cutoff.
+[All rates and raw samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-ALLOCATION-ORIGIN-R688.md).
+
 ## 2026-10-31 — R684/R685 shared output integration and actual model test complete
 
 R684 connects the exact R682/R683 numerical object through the shared C17

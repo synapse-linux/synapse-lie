@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r686-output-origin-preparation/CTest.log",
+      "sha256": "d90a35b14f8f592cde75ecec66df4675ad3c04a38df3bf7d832f676332dfbb85",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r686-output-origin-preparation/CTest.log.raw.json"
+    }
+  ],
+  "excluded_build_and_binary_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r686-output-origin-preparation/linked-images/co00.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r687-output-origin-component/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r687-output-origin-component/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r687-output-origin-component/failure-metadata.tar.gz",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/commit-paths.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-a/arrays.bin.gz.oracle.gz",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-a/fixture",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-a/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-a/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-a/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-a/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-b/arrays.bin.gz.oracle.gz",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-b/fixture",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-b/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-b/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-b/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/aligned-b/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/fixture",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/fixture2",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-a/arrays.bin.gz.oracle.gz",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-a/fixture",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-a/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-a/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-a/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-a/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-b/arrays.bin.gz.oracle.gz",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-b/fixture",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-b/loaded-images/expected-candidate.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-b/loaded-images/expected-parent.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-b/loaded-images/loaded-candidate-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/lie-output-origin-20261031-r688/guarded-b/loaded-images/loaded-parent-storage.hsaco",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/metadata.tar.gz"
+  ],
+  "original_frozen_bytes_unchanged": true,
+  "raw_arrays_and_GPU_objects_not_staged": true,
+  "files": 220,
+  "new_GPU_work": false
+}

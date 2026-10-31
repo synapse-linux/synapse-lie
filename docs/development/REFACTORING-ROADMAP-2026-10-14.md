@@ -85,6 +85,12 @@
       147hashes,144 selected calls/full outputs/images/exactCPUreplay/two scans
       pass. PP−0.173863%,all8context/order pairs negative:privateOFF,normalR654.
       R683 isolated positive preserved;this leaf's model gate is complete.
+- [x] R686 allocation-origin fixture:exact numerical image/three CPU tests;
+      R687 pre-admission missing-file failure preserved,zero GPU commands.
+- [x] R688 actual guarded/aligned/aligned/guarded discriminator,336 full
+      pairs/5376 FP64/12 graphs/all hashes/saved CPU replay/two scans pass.
+      All four outputs/sources identical;actual graph origins verified.
+      Private model remains OFF;this component test supplies no new PP/TG.
 - [ ] Reconcile actual producer/operand/stream conditions with the isolated
       fixture before another trial of this leaf. Signed trace ledger closes;
       remaining35calls regress in all4chunks,not only the first dispatch.

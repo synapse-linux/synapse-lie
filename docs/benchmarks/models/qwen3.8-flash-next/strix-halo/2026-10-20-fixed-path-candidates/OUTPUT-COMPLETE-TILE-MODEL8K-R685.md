@@ -1,4 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+Follow-up [R688](OUTPUT-ALLOCATION-ORIGIN-R688.md) proves an origin-dependent
+ranking reversal in the controlled component: guarded −2.507202% latency,
+payload-aligned +0.634872%, with identical source values and full outputs.
+Actual model pointer origins have not yet been observed; this is a concrete
+next discriminator, not proof of a hardware cause or a replacement model rate.
+
 # R685: actual complete-tile Q8 output model comparison
 
 The candidate regresses model prefill and stays OFF. The isolated R683 operator

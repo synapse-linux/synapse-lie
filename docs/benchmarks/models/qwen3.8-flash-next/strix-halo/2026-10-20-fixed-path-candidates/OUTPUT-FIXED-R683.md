@@ -5,6 +5,12 @@ measures PP2048/TG128 C1 AR through 8K and regresses prefill by 0.173863%.
 The private variant stays OFF. The operator results below remain valid in
 their isolated scope; they are not a model speedup.
 
+[R688 origin discriminator](OUTPUT-ALLOCATION-ORIGIN-R688.md) subsequently
+reproduces the guarded-layout benefit but reverses its sign with aligned
+payload origins, at identical values and kernel bytes. R683's timing scope
+therefore includes its guarded allocation layout; actual model origins still
+need capture. Its numerical results and original measurements are preserved.
+
 # R683: actual complete Q8/F16 output GPU comparison
 
 The complete-tile candidate is retained for shared-model qualification. All 12

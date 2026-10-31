@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "actual_driver_exit": 1,
+  "unadmitted_preflight_failure_preserved": true,
+  "GPU_commands": 0,
+  "staged_files_before_admission": true,
+  "failure": "stale third preflight filename",
+  "strong_sha256": "e4d57c4a387bfa970665117a30b6067d7bea7e8ca7f6bc9129c067c42b9e2be3",
+  "registry_unchanged": true,
+  "external_two_scans_passed": true,
+  "no_release_claimed": true,
+  "future_grant": false
+}

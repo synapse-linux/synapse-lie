@@ -23,5 +23,7 @@
   "host_only_residency": "kernels/hip/qwen_flash/output_complete_tile_residency.hip",
   "model_qualification": "docs/development/validation/qwen-output-complete-tile-model8k-r685-2026-10-31.json",
   "model_result": "PP -0.173863%; every 2K..8K context/order pair negative; private OFF, normal R654 retained",
-  "first_party_glue_license": "MIT"
+  "first_party_glue_license": "MIT",
+  "allocation_origin_followup": "docs/development/validation/qwen-output-origin-r688-2026-10-31.json",
+  "actual_model_pointer_alignment_observed": false
 }

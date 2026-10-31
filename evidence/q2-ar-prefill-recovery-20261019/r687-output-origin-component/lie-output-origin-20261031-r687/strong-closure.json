@@ -1,0 +1,37 @@
+{
+  "artifact_hashes": {
+    "component-1.json": "0e84756e334235fde6ba2792a0d274945145aeb7662b0554c51cfe5695f8cd70",
+    "component-2.json": "a0c253e47dad989926bcab386123ecacb9302131fea93ab198c07d228f007ed1",
+    "component-3.json": "a0c253e47dad989926bcab386123ecacb9302131fea93ab198c07d228f007ed1",
+    "component-4.json": "0e84756e334235fde6ba2792a0d274945145aeb7662b0554c51cfe5695f8cd70",
+    "core-case.py": "40b2af46a137143bcf702c8890611a83e9bde920967e22684499337e09c38db5",
+    "expected-candidate.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "expected-parent.hsaco": "96e07db792985ae976d27e17bc11da5efe93de8b9e093a99f7af30bdd712ee31",
+    "fixture": "1dc1244fa1f25c4a229b023a59f2382b7df1c69a9832cd352638aad50081d523",
+    "fixture-preflight.log": "c735abe57e7a216be7a23565125a10eccb21c6684320868d7627694b5a6c26d0",
+    "fixture2": "b5135e028e0feaf0f69045874cc260905b358362585e3de34a34a1315ba59239",
+    "fixture2-preflight.log": "c735abe57e7a216be7a23565125a10eccb21c6684320868d7627694b5a6c26d0",
+    "plan.json": "2922e3e6244ff1f111c72250e9733b4c7344c8b0b48c3d2402fabb04e7a8ba50",
+    "review-output-fixed.py": "a03e2753fa9669d10c195a616bbe7e7ef2537566e5498cfcee6db922536db265",
+    "review-output-origin-window.py": "6594943aa2bf7e43cdae127e6a50b4694ac29073d915dcddd426e4f1b2db42d3",
+    "review-output-q8-address.py": "a0770c0c19ecb73ad04870b935c04f9cacc85412a181f6640be277cf2348f080"
+  },
+  "commands": [],
+  "error": "FileNotFoundError(2, 'No such file or directory')",
+  "future_grant": false,
+  "label": "lie-output-origin-20261031-r687",
+  "owned_identities": [],
+  "passed": false,
+  "plan_sha256": "2922e3e6244ff1f111c72250e9733b4c7344c8b0b48c3d2402fabb04e7a8ba50",
+  "scans": [
+    {
+      "groups": {},
+      "kfd": []
+    },
+    {
+      "groups": {},
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-31T21:11:09.414206+00:00"
+}

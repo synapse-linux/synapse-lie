@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/q2-ar-prefill-recovery-20261019/r688-output-origin-component/prepare-method.py"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 65.5
+  },
+  "elapsed_s": 1.0339071749476716
+}

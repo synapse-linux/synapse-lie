@@ -1,0 +1,1 @@
+{"passed": true, "CPU_only": true, "GPU_used": false, "actual_new_preflight_exits": {"fixture": 0, "fixture2": 0}, "real_R687_missing_third_fixture_rejected": true, "checker_sha256": "de53b10b6498ba96d8af6e5c7c44b5450293175503bfee0cf4d9c7ee70beebc3"}

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R688 allocation-origin GPU diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-ALLOCATION-ORIGIN-R688.md):
+the same complete-tile function improves −2.507202% with the old guarded
+origins but regresses +0.634872% with payloads aligned to256 bytes. Both
+replicates/orders agree; all336 full pairs/5376 FP64/93 hashes/replay/retirement
+pass, with identical data and outputs. Normal R654/private model OFF retained.
+Actual model pointer origins still need capture; no new model PP/TG claim.
+
 [R685 actual complete-tile model result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-COMPLETE-TILE-MODEL8K-R685.md):
 PP2048/TG128 C1 AR corpus-walk 2K–8K completes with all eight commands,
 147 hashes, exact saved CPU replay and retirement checks passing. Aggregate

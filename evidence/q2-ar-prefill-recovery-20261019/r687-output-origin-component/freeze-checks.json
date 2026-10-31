@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_remote_work": false,
+  "predecessor_artifact_hashes_verified": 147,
+  "negative_controls": [
+    "boot_idchanged",
+    "kfd['1']",
+    "strong_sha2560000000000000000000000000000000000000000000000000000000000000000",
+    "release_sha2560000000000000000000000000000000000000000000000000000000000000000",
+    "model_stat{}",
+    "memory_available_kib16777215",
+    "disk_free_bytes12884901887",
+    "CPU_mC[]",
+    "CPU_mC[100001]",
+    "CPU_mC[-20001]",
+    "tail-boot_id",
+    "tail-event",
+    "tail-label",
+    "tail-strong_closure_sha256",
+    "tail-receipt_sha256",
+    "tail-receipt",
+    "tail-future_grant"
+  ],
+  "checker_sha256": "32700071da48a27ac855c715a911b7bcf7bf6a7ef7afc69549ddc0be8448efea"
+}

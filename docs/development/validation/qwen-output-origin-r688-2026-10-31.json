@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "decision": "COMPONENT_ALLOCATION_ORIGIN_REVERSES_VARIANT_RANKING",
+  "actual_GPU_test": true,
+  "comparisons": [
+    {
+      "case": "guarded-a",
+      "origin": "guarded",
+      "native_ms": 3.1219526111111113,
+      "candidate_ms": 3.0655204444444446,
+      "latency_delta_percent": -1.8075920328137944,
+      "faster_pairs": 11,
+      "pairs": 12,
+      "orders": {
+        "AB": {
+          "native_ms": 3.1364431354166666,
+          "candidate_ms": 3.055836145833333,
+          "latency_delta_percent": -2.5700127852828087,
+          "faster_pairs": 5,
+          "pairs": 6
+        },
+        "BA": {
+          "native_ms": 3.1074620868055556,
+          "candidate_ms": 3.0752047430555556,
+          "latency_delta_percent": -1.038060734094435,
+          "faster_pairs": 6,
+          "pairs": 6
+        }
+      }
+    },
+    {
+      "case": "aligned-a",
+      "origin": "aligned",
+      "native_ms": 2.112624421875,
+      "candidate_ms": 2.117369439236111,
+      "latency_delta_percent": 0.22460297779289162,
+      "faster_pairs": 6,
+      "pairs": 12,
+      "orders": {
+        "AB": {
+          "native_ms": 2.113513657986111,
+          "candidate_ms": 2.115709013888889,
+          "latency_delta_percent": 0.10387233101060965,
+          "faster_pairs": 3,
+          "pairs": 6
+        },
+        "BA": {
+          "native_ms": 2.111735185763889,
+          "candidate_ms": 2.119029864583333,
+          "latency_delta_percent": 0.3454353021449374,
+          "faster_pairs": 3,
+          "pairs": 6
+        }
+      }
+    },
+    {
+      "case": "aligned-b",
+      "origin": "aligned",
+      "native_ms": 2.0970188258680555,
+      "candidate_ms": 2.1189996649305556,
+      "latency_delta_percent": 1.0481946461973743,
+      "faster_pairs": 1,
+      "pairs": 12,
+      "orders": {
+        "AB": {
+          "native_ms": 2.091584446875,
+          "candidate_ms": 2.1178076770833334,
+          "latency_delta_percent": 1.2537495317252434,
+          "faster_pairs": 1,
+          "pairs": 6
+        },
+        "BA": {
+          "native_ms": 2.1024532048611113,
+          "candidate_ms": 2.1201916527777778,
+          "latency_delta_percent": 0.843702388983182,
+          "faster_pairs": 0,
+          "pairs": 6
+        }
+      }
+    },
+    {
+      "case": "guarded-b",
+      "origin": "guarded",
+      "native_ms": 3.1836628385416668,
+      "candidate_ms": 3.0820004670138887,
+      "latency_delta_percent": -3.193251819792137,
+      "faster_pairs": 12,
+      "pairs": 12,
+      "orders": {
+        "AB": {
+          "native_ms": 3.2062476458333333,
+          "candidate_ms": 3.101574951388889,
+          "latency_delta_percent": -3.264647837807271,
+          "faster_pairs": 6,
+          "pairs": 6
+        },
+        "BA": {
+          "native_ms": 3.16107803125,
+          "candidate_ms": 3.062425982638889,
+          "latency_delta_percent": -3.1208356021537584,
+          "faster_pairs": 6,
+          "pairs": 6
+        }
+      }
+    }
+  ],
+  "by_origin": {
+    "guarded": {
+      "native_ms": 3.152807724826389,
+      "candidate_ms": 3.0737604557291665,
+      "latency_delta_percent": -2.5072023414169666,
+      "faster_pairs": 23,
+      "pairs": 24,
+      "orders": {
+        "AB": {
+          "native_ms": 3.171345390625,
+          "candidate_ms": 3.078705548611111,
+          "latency_delta_percent": -2.921152716060097,
+          "faster_pairs": 11,
+          "pairs": 12
+        },
+        "BA": {
+          "native_ms": 3.1342700590277777,
+          "candidate_ms": 3.0688153628472223,
+          "latency_delta_percent": -2.0883553410473827,
+          "faster_pairs": 12,
+          "pairs": 12
+        }
+      }
+    },
+    "aligned": {
+      "native_ms": 2.1048216238715276,
+      "candidate_ms": 2.118184552083333,
+      "latency_delta_percent": 0.6348722409657831,
+      "faster_pairs": 7,
+      "pairs": 24,
+      "orders": {
+        "AB": {
+          "native_ms": 2.1025490524305557,
+          "candidate_ms": 2.116758345486111,
+          "latency_delta_percent": 0.6758126779077783,
+          "faster_pairs": 4,
+          "pairs": 12
+        },
+        "BA": {
+          "native_ms": 2.1070941953125,
+          "candidate_ms": 2.1196107586805555,
+          "latency_delta_percent": 0.5940201152800975,
+          "faster_pairs": 3,
+          "pairs": 12
+        }
+      }
+    }
+  },
+  "all56_pairs_preserved": true,
+  "excluded_samples": 0,
+  "minimum_gain_threshold": null,
+  "allocation_case_order": [
+    "guarded",
+    "aligned",
+    "aligned",
+    "guarded"
+  ],
+  "inner_kernel_orders_balanced": true,
+  "complete_array_pairs": 336,
+  "private_shape_array_pairs": 216,
+  "native_fallback_array_pairs": 120,
+  "FP64_witnesses": 5376,
+  "actual_graphs": 12,
+  "actual_graph_nodes": 32,
+  "actual_graph_arguments": 240,
+  "all_four_full_output_sequences_identical": true,
+  "encoded_source_oracle_witnesses_identical": true,
+  "actual_graph_origins_verified": true,
+  "actual_model_pointer_alignment_observed": false,
+  "logical_input_bytes_or_numerics_changed": false,
+  "numerical_object_rebuilt": false,
+  "full_loaded_images_verified": true,
+  "model_PP_TG_measured": false,
+  "quality_assessed": false,
+  "hardware_cause_proven": false,
+  "physical_DRAM_or_occupancy_measured": false,
+  "artifact_hashes_verified": 93,
+  "local_artifact_hashes_verified": 89,
+  "exact_full_saved_CPU_replay": true,
+  "raw_full_arrays_retained_remote": true,
+  "plan_sha256": "958e8dbe848bc8ca01c4034d4cb17a573b80cbfec46e801dc00878f77a4a4396",
+  "strong_sha256": "f2621cb08689ac224815f9f52e33565e4f7c5fcc4a5d8d854712702bcbb80214",
+  "release_sha256": "2397f241a71f88af89bfc4671802e8cc1876793787eb2a93baa64264038a309a",
+  "released_at": "2026-10-31T21:18:06.629943+00:00",
+  "original_driver_exit": 0,
+  "original_driver_elapsed_s": 189.15044882899383,
+  "peaks_C": {
+    "amdgpu/temp1_input": 72.0,
+    "k10temp/temp1_input": 70.5
+  },
+  "external_two_scans_passed": true,
+  "external_scans_before_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "R687_unadmitted_failure_preserved": true,
+  "selected_normal": "R654",
+  "normal_default_changed": false,
+  "private_model_variant_OFF": true,
+  "MTP_optimization_paused": true,
+  "owned_GPU_work_remaining": false,
+  "waived_leases": [],
+  "waived_ports": [],
+  "future_grant": false,
+  "goal_complete": false,
+  "next": "Keep the private model path OFF. Capture actual model pointer origins before attributing its regression; this fixture proves a joint W/X/Y-origin interaction, not its hardware cause or actual model alignment. Do not add a context cutoff."
+}

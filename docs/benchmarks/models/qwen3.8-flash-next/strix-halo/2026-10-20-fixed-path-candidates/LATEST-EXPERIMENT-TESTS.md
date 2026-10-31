@@ -4,12 +4,15 @@
 ## Most recent test coverage
 
 [Latest complete original-model test](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
-[latest GPU operator timings](OUTPUT-FIXED-R683.md).
+[latest GPU operator timings](OUTPUT-ALLOCATION-ORIGIN-R688.md).
 
 [Previous Q2 experiment table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R688 allocation-origin GPU |3 inherited preparation CTests/sanitizers;49 method/17 fresh-state/54 reader controls;actual preflight regression test|Four synthetic comparisons/review/driver0;336 pairs/5376 FP64/12 graphs/240 arguments, 93 hashes/replay/two scans pass|Guarded origins −2.507202% latency;aligned +0.634872%,both replicates/orders agree. No new model PP/TG or default selection. [Every comparison and sample](OUTPUT-ALLOCATION-ORIGIN-R688.md)|
+| R687 original origin attempt |Frozen input/source/real exit1 and independent failure verification|Stopped before admission after staging at stale third preflight filename;GPU commands0,registry unchanged|No timing;actual failure retained and rejected by R688 CPU test|
+| R686 allocation-view preparation |Three CPU/sanitizer/composer CTests,exact saved numerical object/image|Actual follow-up is R688;R686 itself is CPU/host build only|No model/default change|
 | R685 actual complete-tile model |205 method/22 fresh-state controls, exact saved CPU replay and independent integer-duration publication verification|Two8K profiles, two warmups, four ABBA walks; all8commands/review/driver0, 147hashes, outputs/images/two scans pass|PP1617.580→1614.767(−0.173863%), all4contexts/bothorders negative; privateOFF, normalR654 retained. [Every rate and sample](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md)|
 | R684 shared C17 output caller |12 CPU/sanitizer tests, 13 public-CMake refusals, actual target imports/host compiles, three links/38 images exact|Actual model verification completed by R685; no GPU run at preparation itself|R683 positive operator is connected; R685 model counterevidence retained, no normal change|
 | R683 exact-shape output GPU | 3 qualifier CTests/sanitizers, 51 method controls, exact saved CPU replay | Three actual GPU comparisons/review/driver 0; 252 pairs/4032 FP64/9 graphs/76 hashes/two scans | Native/full 3.134656→3.035415 ms (−3.165927%); shape/full −3.953313%, 24/24 faster, both orders. Model gate completed by negative R685; operator positive retained. [All operator tests and samples](OUTPUT-FIXED-R683.md) |
