@@ -1,3 +1,35 @@
+## 2026-10-31 — R642 original-F16 HC panel coordinate preparation passes
+
+The next P05 axis targets only the two reached HC-up/mix kernels, not all HC:
+R641 native diagnostics price 46 deferred and 48 Q8-view mix calls at
+86.037423 ms/chunk, 5.780883% of prefill kernel time. The proposed K32/256-row
+weight panel retains all original F16 bits and native gate order. Shared C17/
+HIP-compatible coordinates, independent full-panel raw-bit oracle, inverse,
+guards and seven refusals pass normal and ASan/UBSan/LSan CTests. All 3,276,800
+coordinates and 65,536 raw bit patterns are covered in each mode. The same
+header compiles as C++20 for gfx1151, with extracted ELF/no unresolved symbols.
+
+A separate direct-to-LDS alternative is unavailable on gfx1151: native control
+compiles, the valid builtin requires a missing target feature, and the same
+source compiles/emits the direct-load instruction for gfx942. That is a separate
+target compilation control, never a GPU run. Two initial API/address-space
+signature failures and a later offload-bundle reader failure remain exit1;
+object-only corrected replay passes without recompiling those valid controls.
+
+All eight permitted base-alignment address models are retained. Aligned
+per-stage address bins halve, while full-matrix unique bins remain equal;
+cache reuse can offset that difference. This proves no physical traffic,
+bandwidth, occupancy or performance benefit. Original and mirrored weights
+are 6,553,600 bytes per matrix; a hypothetical 96-matrix mirror costs 600 MiB.
+Preparation cost, actual model memory fit and mirror lifetime are unqualified.
+
+No numerical operator or model caller is implemented yet; this is explicit
+preparation, not a GPU benchmark. Next: private shared-body fetch/packer,
+complete ISA/native preservation, then full GPU arrays/graphs/images and
+preparation-plus-consumer timings before any model integration. Normal R627
+remains selected, MTP paused, R641 the latest GPU/model result; no GPU scope
+or future grant. Existing phase IDs and broader performance objective remain open.
+
 ## 2026-10-31 — R641 complete model benchmark/replay/publication pass; private OFF
 
 All8modelcommands/two masked preflights/frozen review/driver0;147artifact

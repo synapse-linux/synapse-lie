@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "physical_bytes_or_transactions_measured": false,
+  "bandwidth_or_occupancy_measured": false,
+  "shape": {
+    "M": 10240,
+    "K": 320,
+    "tile_rows": 256,
+    "tile_K": 32,
+    "streams": 4,
+    "row_count": 2048
+  },
+  "original_F16_bytes": 6553600,
+  "mirror_bytes": 6553600,
+  "projection_W_source_requested_bytes_per_call": 104857600,
+  "projection_X_source_requested_bytes_per_call": 52428800,
+  "original_and_packed_payload_bytes_equal": true,
+  "possible_96_tensor_mirror_bytes": 629145600,
+  "measured_source_names": [
+    "void lie::qwen_hip::f16_projection::(anonymous namespace)::HcQ8NormViewMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)",
+    "lie::qwen_hip::hc::HcMixDeferredNormKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)"
+  ],
+  "native_profile_ms_per_2048_chunk": 86.0374231796875,
+  "native_profile_share_percent": 5.780882931109064,
+  "alignments": [
+    {
+      "base_mod_128": 0,
+      "wave_stages": 3200,
+      "summed_wave_stage_128B_sectors": [
+        102400,
+        51200
+      ],
+      "summed_wave_stage_4KiB_pages": [
+        25600,
+        3200
+      ],
+      "distinct_full_matrix_128B_sectors": [
+        51200,
+        51200
+      ]
+    },
+    {
+      "base_mod_128": 16,
+      "wave_stages": 3200,
+      "summed_wave_stage_128B_sectors": [
+        153600,
+        54400
+      ],
+      "summed_wave_stage_4KiB_pages": [
+        25920,
+        4800
+      ],
+      "distinct_full_matrix_128B_sectors": [
+        51201,
+        51201
+      ]
+    },
+    {
+      "base_mod_128": 32,
+      "wave_stages": 3200,
+      "summed_wave_stage_128B_sectors": [
+        153600,
+        54400
+      ],
+      "summed_wave_stage_4KiB_pages": [
+        25920,
+        4800
+      ],
+      "distinct_full_matrix_128B_sectors": [
+        51201,
+        51201
+      ]
+    },
+    {
+      "base_mod_128": 48,
+      "wave_stages": 3200,
+      "summed_wave_stage_128B_sectors": [
+        153600,
+        54400
+      ],
+      "summed_wave_stage_4KiB_pages": [
+        25920,
+        4800
+      ],
+      "distinct_full_matrix_128B_sectors": [
+        51201,
+        51201
+      ]
+    },
+    {
+      "base_mod_128": 64,
+      "wave_stages": 3200,
+      "summed_wave_stage_128B_sectors": [
+        102400,
+        54400
+      ],
+      "summed_wave_stage_4KiB_pages": [
+        25920,
+        4800
+      ],
+      "distinct_full_matrix_128B_sectors": [
+        51201,
+        51201
+      ]
+    },
+    {
+      "base_mod_128": 80,
+      "wave_stages": 3200,
+      "summed_wave_stage_128B_sectors": [
+        153600,
+        54400
+      ],
+      "summed_wave_stage_4KiB_pages": [
+        26240,
+        4800
+      ],
+      "distinct_full_matrix_128B_sectors": [
+        51201,
+        51201
+      ]
+    },
+    {
+      "base_mod_128": 96,
+      "wave_stages": 3200,
+      "summed_wave_stage_128B_sectors": [
+        153600,
+        54400
+      ],
+      "summed_wave_stage_4KiB_pages": [
+        26240,
+        4800
+      ],
+      "distinct_full_matrix_128B_sectors": [
+        51201,
+        51201
+      ]
+    },
+    {
+      "base_mod_128": 112,
+      "wave_stages": 3200,
+      "summed_wave_stage_128B_sectors": [
+        153600,
+        54400
+      ],
+      "summed_wave_stage_4KiB_pages": [
+        26240,
+        4800
+      ],
+      "distinct_full_matrix_128B_sectors": [
+        51201,
+        51201
+      ]
+    }
+  ],
+  "caveat": "Aligned per-stage sector footprint halves; full-matrix unique sectors do not. Native neighboring K32 stages can reuse cache lines. This does not establish fewer DRAM bytes or a gain.",
+  "preparation_cost_unmeasured": true,
+  "model_mirror_owner_unimplemented": true,
+  "new_GPU_kernel_unimplemented": true,
+  "normal_default_changed": false,
+  "input_sha256": "6d0e271e084f51d3069d16fb02008c4a78cae8c0a398cd9f17d34d157f068165",
+  "source_sha256": "a68ac1a7bf3a088aeba42c154e8b73b653cae79b8c526b7ac8ce67feb957b3fd"
+}

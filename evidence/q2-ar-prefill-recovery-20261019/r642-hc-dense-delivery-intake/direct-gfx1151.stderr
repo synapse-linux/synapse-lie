@@ -1,0 +1,4 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip:13:32: error: cannot initialize a parameter of type 'void *' with an rvalue of type 'const unsigned int *'
+   13 |   __builtin_amdgcn_load_to_lds(input + threadIdx.x, tile, 4, 0, 0);
+      |                                ^~~~~~~~~~~~~~~~~~~
+1 error generated when compiling for gfx1151.

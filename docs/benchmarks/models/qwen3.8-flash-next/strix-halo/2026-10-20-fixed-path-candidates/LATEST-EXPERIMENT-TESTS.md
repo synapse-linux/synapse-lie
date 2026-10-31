@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+**Latest block: R642. Its GPU numerical and performance tests have not run.**
+It currently contains two passing CPU coordinate tests (normal and sanitizers)
+and a passing gfx1151 HIP compilation control. Its numerical GPU packer and
+consumer are still unimplemented; compilation is not a GPU benchmark.
+[R642 test details and remaining gates](HC-DELIVERY-PANEL-INTAKE-R642.md).
+
+The latest completed **model benchmark is R641**; the latest completed
+**standalone attention GPU operator test is R639**. Their measured results
+and raw-sample links follow below. No new R642 throughput result is claimed.
+
 [R641 full256K attention model comparison](ATTENTION-WAVE-MODEL256K-R641.md)
 is **complete, closed and independently replayed**. All eight model commands,
 remote review and driver exit0;147artifact hashes,two external scans,all128
@@ -64,6 +74,7 @@ engine. R636 below is the preceding original-model experiment.
 | [R639 complete attention operator](ATTENTION-WAVE-STAGING-R639.md) | 101,117,952 bit-exact elements,graphs/full images,96timings,30hashes/replay/closure | Actual-mask latency -0.547/+0.759/-0.441/-0.411% across8K/32K/128K/256K;private model follow-up retained |
 | [R640 shared model caller](ATTENTION-WAVE-MODEL-PREPARATION-R640.md) | Five CPU contracts, normal/sanitizers, 21 build/link/preflight commands, all 37 complete images | Preparation complete; actual model follow-up completed by R641 |
 | [R641 original-model attention](ATTENTION-WAVE-MODEL256K-R641.md) | Eight commands/review/driver0;147hashes,exact replay,two external scans;128cells/768raw samples verified | PP-0.012633%;orders-0.054863/+0.029651%;late-V interval-0.020709%;privateOFF |
+| [R642 HC delivery intake](HC-DELIVERY-PANEL-INTAKE-R642.md) | Two C17/ASan/UBSan/LSan coordinate tests; same header compiles for gfx1151; target-legality controls and source address model pass | CPU/compiler preparation only; private GPU packer/operator, model caller and performance remain unimplemented/unmeasured |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.

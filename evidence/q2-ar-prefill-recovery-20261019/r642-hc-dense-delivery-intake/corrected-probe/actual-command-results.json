@@ -1,0 +1,66 @@
+[
+  {
+    "name": "native-gfx1151",
+    "target": "gfx1151",
+    "direct_builtin": false,
+    "argv": [
+      "/opt/rocm/llvm/bin/clang++",
+      "-x",
+      "hip",
+      "-std=c++20",
+      "-O2",
+      "--offload-device-only",
+      "--offload-arch=gfx1151",
+      "-DLIE_PROBE_DIRECT=0",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/native-gfx1151.o"
+    ],
+    "actual_exit_code": 0,
+    "object_present": true,
+    "object_sha256": "a1047ec3a3b41c2a47c78c0b07b70a64bf0cfd06e88df23a7395364462876030"
+  },
+  {
+    "name": "direct-gfx1151",
+    "target": "gfx1151",
+    "direct_builtin": true,
+    "argv": [
+      "/opt/rocm/llvm/bin/clang++",
+      "-x",
+      "hip",
+      "-std=c++20",
+      "-O2",
+      "--offload-device-only",
+      "--offload-arch=gfx1151",
+      "-DLIE_PROBE_DIRECT=1",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx1151.o"
+    ],
+    "actual_exit_code": 1,
+    "object_present": false
+  },
+  {
+    "name": "direct-gfx942",
+    "target": "gfx942",
+    "direct_builtin": true,
+    "argv": [
+      "/opt/rocm/llvm/bin/clang++",
+      "-x",
+      "hip",
+      "-std=c++20",
+      "-O2",
+      "--offload-device-only",
+      "--offload-arch=gfx942",
+      "-DLIE_PROBE_DIRECT=1",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/direct-lds.hip",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/corrected-probe/direct-gfx942.o"
+    ],
+    "actual_exit_code": 1,
+    "object_present": false
+  }
+]

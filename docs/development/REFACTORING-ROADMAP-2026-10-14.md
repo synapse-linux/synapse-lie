@@ -34,6 +34,22 @@ paused. No new GPU window, default change or whole-phase closure follows here.
 [Latest actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 [Complete R641 result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md).
 
+### P05 next delivery axis — R642 preparation, GPU gates open
+
+- [x] Price the actual two-kernel HC-up/mix scope from the closed R641 trace.
+- [x] Test compiler legality; exclude direct-to-LDS on gfx1151 with a valid
+  supported-target compilation control. Retain all initial reader/API failures.
+- [x] Implement bit-preserving F16 panel coordinate helpers; normal and
+  ASan/UBSan/LSan C17 fixtures and actual gfx1151 header compilation pass.
+- [x] Price alignment/locality and mirror storage without claiming DRAM savings.
+- [ ] Implement the private GPU packer/fetch route in the shared numerical bodies.
+- [ ] Qualify full native preservation, arrays, FP64, graphs, loaded images and
+  preparation-plus-consumer timing before a shared C17 model-owner integration.
+
+This adds no phase or default. It is a preparation block within existing P05,
+with no GPU/model performance result or new precision conversion.
+[Source, actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DELIVERY-PANEL-INTAKE-R642.md).
+
 ## October20 — source consolidation status
 
 This records commit status; existing phase IDs and qualification decisions below

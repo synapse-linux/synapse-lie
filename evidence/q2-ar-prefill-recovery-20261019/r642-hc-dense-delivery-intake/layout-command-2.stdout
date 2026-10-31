@@ -1,0 +1,9 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-layout-r642
+    Start 1: hc-panel-normal
+1/2 Test #1: hc-panel-normal ..................   Passed    0.01 sec
+    Start 2: hc-panel-sanitized
+2/2 Test #2: hc-panel-sanitized ...............   Passed    0.04 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.06 sec

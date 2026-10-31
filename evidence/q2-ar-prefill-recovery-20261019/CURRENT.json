@@ -25,7 +25,7 @@
     "ports": []
   },
   "owned_gpu_work_remaining": false,
-  "next": "Choose a distinct costly-operator/operand-reuse source axis from the closed current R641 profiles and retained qualified experiments; bind actual caller/format and price bytes/instructions before implementation. Do not repeat unchanged R641 or fit a context cutoff. NormalR627selected,MTPpaused; no GPUjob/window/futuregrant. Overall2300PP/37ARobjective open.",
+  "next": "Implement private HC-up original-F16 K32-panel pack/fetch variant using the shared checked coordinates; preserve all native numerical bodies, ordered F32 chains, epilogues and actual 94-call two-kernel scope. Compile/audit complete ISA then qualify full GPU outputs/graphs/loaded image and preparation-plus-consumer timings before any model caller. Direct-to-LDS unavailable on gfx1151. NormalR627selected,MTPpaused; no active GPU window or future grant.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -4988,8 +4988,8 @@
     "preparation_commit": "2cca82548"
   },
   "previous_goal_turn_classification": {
-    "classification": "progress_and_verified_wait",
-    "evidence": "181315f7e: third full measured256K walk/review0 retained; final control-b confirmed live in same scope"
+    "classification": "progress",
+    "evidence": "10791f0fd: R641 all8commands/review/147hashes/exactCPUreplay/two scans and full128row/768raw publication passed; negative model result privateOFF"
   },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
@@ -6370,11 +6370,11 @@
   },
   "current_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "All8R641commands/frozen review/driver0;147hashes/two external scans/exactCPUreplay0;all128rates/768samples and32/96region metrics recomputed;negative/opposing-order model result retained without normal promotion"
+    "evidence": "R642 actual compiler controls establish no direct-to-LDS on gfx1151; initial failures retained. New lossless HC-up panel coordinate header and independent C17/ASan/UBSan/LSan fixture pass. Current trace scope and all-eight-alignment address budgets verified; no GPU/model run claimed."
   },
   "last_completed_block": {
-    "id": "R641",
-    "result": "Full model benchmark/review/hash/closure/replay/publication/raw-event verification passed; negative/opposing-order model result;privateOFF"
+    "id": "R642",
+    "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
   },
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11598,7 +11598,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-31T03:12:42.948702+00:00",
+  "updated_at": "2026-10-31T03:48:43.702434+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -18833,7 +18833,8 @@
     "latest_original_model": "R641:full2K-256K ABBA/eight commands/review/replay0,147hashes/two scans;PP-0.012633%,privateOFF",
     "latest_accepted_normal_delivery": "R628:selected R627",
     "pending": "Next costly-operator specialization with actual caller/format and priced byte/instruction audit; no unchanged R641 retry",
-    "active_original_model": null
+    "active_original_model": null,
+    "latest_preparation": "R642:two C17/sanitizer panel-coordinate tests,actual gfx1151 header compilation and target controls;no numerical GPU operator or performance result"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -21516,5 +21517,29 @@
       "AR_delta_percent": -0.015386492141467034
     }
   ],
-  "latest_diagnostic_C1_AR_points_R641_scope": "Matched diagnostic control/candidate,128 full2K-256K frontiers,PP2048/chunk2048/TG128,C1AR,noMTP,RAM0/liveOFF/SSD0; not a new normal-build delivery or task-quality result"
+  "latest_diagnostic_C1_AR_points_R641_scope": "Matched diagnostic control/candidate,128 full2K-256K frontiers,PP2048/chunk2048/TG128,C1AR,noMTP,RAM0/liveOFF/SSD0; not a new normal-build delivery or task-quality result",
+  "r642": {
+    "status": "CPU_COMPILER_INTAKE_AND_RAW_PANEL_COORDINATES_PASS_GPU_IMPLEMENTATION_PENDING",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DELIVERY-PANEL-INTAKE-R642.md",
+    "receipt": "docs/development/validation/qwen-hc-delivery-panel-intake-r642-2026-10-31.json",
+    "receipt_sha256": "fdf61156039e3e977692bfa2d06aa80bdfa0c8c28d4c0e28a7e7efd1fecaab93",
+    "CPU_tests": 2,
+    "coordinates_per_mode": 3276800,
+    "raw_half_patterns": 65536,
+    "direct_to_LDS_on_gfx1151": false,
+    "supported_target_compile_only": true,
+    "actual_GPU_kernel_implemented": false,
+    "model_caller_connected": false,
+    "performance_assessed": false,
+    "normal_default_changed": false,
+    "target_native_profile_ms": 86.0374231796875,
+    "target_native_profile_share_percent": 5.780882931109064,
+    "GPU_used": false,
+    "new_precision_narrowing": false,
+    "device_coordinate_header_compilation_passed": true,
+    "numerical_operator_implemented": false,
+    "proposal": "evidence/q2-ar-prefill-recovery-20261019/r642-hc-dense-delivery-intake/proposal.json",
+    "existing_parent_C_ABI_bindings_verified": true,
+    "normal_bench_server_and_retained_control_binary_unchanged": true
+  }
 }

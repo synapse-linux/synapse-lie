@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "performance_assessed": false,
+  "staged_exact_text_files": 90,
+  "lossless_wrappers_verified": true,
+  "tested_C17_and_HIP_header_bytes_equal_staged": true,
+  "C17_normal_sanitizer_tests": 2,
+  "CPU_map_coordinates_per_mode": 3276800,
+  "same_header_gfx1151_compilation_verified": true,
+  "no_numerical_operator_or_model_caller_claimed": true,
+  "all_initial_exit1_records_retained": true,
+  "receipt_sha256": "fdf61156039e3e977692bfa2d06aa80bdfa0c8c28d4c0e28a7e7efd1fecaab93",
+  "no_numerical_binaries_added_to_Git": true,
+  "selected_normal_unchanged": true,
+  "goal_complete": false
+}

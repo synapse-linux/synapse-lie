@@ -1,0 +1,50 @@
+{
+  "schema": "lie.qwen.private-hc-up-panel-proposal.r642.v1",
+  "variant_id": "qwen-hc-up-f16-k32-panel-prefill",
+  "status": "coordinate_preparation_only",
+  "axis": "original-F16 immutable weight panel layout",
+  "operator_family": "HC up projection and mixing",
+  "target": "gfx1151",
+  "phase": "prefill",
+  "ready_rows": 2048,
+  "shape": {
+    "M": 10240,
+    "K": 320,
+    "streams": 4,
+    "BM": 256,
+    "BN": 128,
+    "BK": 1,
+    "threads": 512
+  },
+  "stored_weights": "original F16, bit-preserving permutation only",
+  "activations": "native F16 low-rank rows",
+  "expected_arithmetic": "existing ordered even/odd K16 FP32 chains,original sum/sigmoid/mix/norm/quantizer boundaries",
+  "source_bodies": [
+    "kernels/hip/qwen_flash/hc_mix_deferred_body.inc",
+    "kernels/hip/qwen_flash/f16_projection_body.inc"
+  ],
+  "expected_actual_callers": [
+    "lie_hip_qwen_hc_mix_deferred",
+    "lie_hip_qwen_hc_q8_norm_view_mix"
+  ],
+  "target_native_trace_names": [
+    "HcMixDeferredNormKernel",
+    "HcQ8NormViewMix"
+  ],
+  "source_coordinate_header": "kernels/hip/qwen_flash/hc_up_panel_layout.h",
+  "new_numerical_kernel_present": false,
+  "launch_verified": false,
+  "model_caller_connected": false,
+  "normal_selected": false,
+  "minimum_gain_floor": null,
+  "context_cutoff_fitted": false,
+  "required_next_gates": [
+    "reversible shared-body private composition,untouched native bodies/metadata",
+    "GPU pack original16-bit payloads and prove source/mirror immutability",
+    "full numerical arrays,FP64,changed inputs/graphs,guards/tails,loaded whole images",
+    "balanced preparation plus complete-consumer timing; preserve all samples",
+    "C17 bounded immutable mirror lifetime/accounting and eligible original-model comparison if numerical/timing evidence supports it"
+  ],
+  "no_future_grant": true,
+  "unchanged_optional_consumer": "lie_hip_qwen_hc_mix_deferred also submits HcInjectDeferredNormKernel when inject_w is nonnull; preserve and charge that graph node"
+}

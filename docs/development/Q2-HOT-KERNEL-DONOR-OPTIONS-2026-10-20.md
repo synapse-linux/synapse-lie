@@ -16,6 +16,12 @@ context samples and without fitting a cutoff to them. MTP stays paused.
 [Current tests and complete results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 Later dated entries below are historical checkpoints, not new GPU admissions.
 
+R642 now prepares a distinct original-F16 HC-up weight-panel layout within
+P05. Its two C17/sanitizer tests and gfx1151 coordinate-header compilation
+pass; direct-to-LDS is rejected by valid target controls. The numerical GPU
+operator, model owner and performance remain pending.
+[Actual preparation tests and gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DELIVERY-PANEL-INTAKE-R642.md).
+
 ## Evidence boundaries
 
 Later implementation evidence is separate from this source review. The
