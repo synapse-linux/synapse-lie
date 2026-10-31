@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "resources": {"native": {"VGPR": 221, "reserved_VGPR": 248, "SGPR": 25, "LDS": 49152, "kernarg": 160, "packets": 3198}, "shape": {"VGPR": 220, "reserved_VGPR": 248, "SGPR": 17, "LDS": 49152, "kernarg": 24, "packets": 2907}, "full": {"VGPR": 220, "reserved_VGPR": 248, "SGPR": 13, "LDS": 49152, "kernarg": 24, "packets": 792}}}

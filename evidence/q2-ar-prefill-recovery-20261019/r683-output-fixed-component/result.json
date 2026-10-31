@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "decision": "RETAIN_COMPLETE_TILE_FOR_MATCHED_MODEL_QUALIFICATION",
+  "selected_normal": "R654",
+  "normal_default_changed": false,
+  "actual_GPU_test": true,
+  "model_inference": false,
+  "model_PP_TG_measured": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "comparisons": [
+    {
+      "comparison": "native-full",
+      "native_ms": 3.134656190972222,
+      "candidate_ms": 3.035415279513889,
+      "latency_delta_percent": -3.1659265135406622,
+      "improving_pairs": 12,
+      "measured_pairs": 12,
+      "orders": [
+        {
+          "comparison": "native-full",
+          "order": "AB",
+          "native_ms": 3.134621888888889,
+          "candidate_ms": 3.0575251597222226,
+          "latency_delta_percent": -2.4595224527700243,
+          "pairs": 6
+        },
+        {
+          "comparison": "native-full",
+          "order": "BA",
+          "native_ms": 3.1346904930555555,
+          "candidate_ms": 3.0133053993055556,
+          "latency_delta_percent": -3.8723151143282175,
+          "pairs": 6
+        }
+      ]
+    },
+    {
+      "comparison": "shape-full",
+      "native_ms": 3.1299341215277776,
+      "candidate_ms": 3.006198032986111,
+      "latency_delta_percent": -3.9533128729645206,
+      "improving_pairs": 12,
+      "measured_pairs": 12,
+      "orders": [
+        {
+          "comparison": "shape-full",
+          "order": "AB",
+          "native_ms": 3.118440097222222,
+          "candidate_ms": 3.0037994375,
+          "latency_delta_percent": -3.6762181138043637,
+          "pairs": 6
+        },
+        {
+          "comparison": "shape-full",
+          "order": "BA",
+          "native_ms": 3.1414281458333333,
+          "candidate_ms": 3.008596628472222,
+          "latency_delta_percent": -4.22837993405304,
+          "pairs": 6
+        }
+      ]
+    },
+    {
+      "comparison": "native-shape",
+      "native_ms": 3.1268201145833334,
+      "candidate_ms": 3.1422651354166664,
+      "latency_delta_percent": 0.4939529703451129,
+      "improving_pairs": 5,
+      "measured_pairs": 12,
+      "orders": [
+        {
+          "comparison": "native-shape",
+          "order": "AB",
+          "native_ms": 3.1312019027777778,
+          "candidate_ms": 3.1273079479166666,
+          "latency_delta_percent": -0.12435975009010836,
+          "pairs": 6
+        },
+        {
+          "comparison": "native-shape",
+          "order": "BA",
+          "native_ms": 3.122438326388889,
+          "candidate_ms": 3.1572223229166667,
+          "latency_delta_percent": 1.1140010751791385,
+          "pairs": 6
+        }
+      ]
+    }
+  ],
+  "complete_array_pairs": 252,
+  "private_shape_array_pairs": 162,
+  "native_fallback_array_pairs": 90,
+  "FP64_witnesses": 4032,
+  "actual_graphs": 9,
+  "actual_graph_nodes": 24,
+  "actual_graph_arguments": 144,
+  "actual_graph_frame_bytes": [
+    160,
+    24
+  ],
+  "full_loaded_images_match": true,
+  "artifact_hashes_verified": 76,
+  "local_artifact_hashes_verified": 73,
+  "exact_full_saved_CPU_replay": true,
+  "all42_pairs_preserved": true,
+  "minimum_gain_threshold": null,
+  "original_Q8_F16_F32_values_and_K16_order": true,
+  "new_precision_narrowing": false,
+  "logical_operand_payload_changed": false,
+  "physical_DRAM_or_occupancy_measured": false,
+  "raw_full_arrays_retained_remote": true,
+  "raw_full_arrays_collected_locally": false,
+  "plan_sha256": "d0bf32ca75a26ee16022f3773c3fbeab0a683191351818fd621018164775facc",
+  "strong_sha256": "d28df631416673000e894820a9ef84f39afd8a52d085ebe31278ffe85c7fcd34",
+  "release_sha256": "9a62816d3a9b345cc42433dcf49cb73e06aa8985654ec16dbd9fd414949a81d1",
+  "released_at": "2026-10-31T20:05:54.562817+00:00",
+  "external_two_scans_passed": true,
+  "external_scans_before_CPU_replay": true,
+  "extra_post_replay_scan_claimed": false,
+  "waived_leases": [],
+  "waived_ports": [],
+  "owned_GPU_work_remaining": false,
+  "future_grant": false,
+  "peaks_C": {
+    "amdgpu/temp1_input": 69.0,
+    "k10temp/temp1_input": 69.75
+  },
+  "original_driver_exit": 0,
+  "original_driver_elapsed_s": 169.12908700900152,
+  "method_controls": 51,
+  "preparation_CPU_CTests": 4,
+  "qualifier_CPU_CTests": 3,
+  "graph_frame_mutants_per_mode": 268,
+  "inherited_reader_refusals": 41,
+  "additional_reader_refusals": 290,
+  "next": "Connect the exact full-tile object to the shared C17 model owner; preserve all normal R654 images and native AR/tails; then matched PP2048/TG128 C1 AR corpus walk. Shape-only is mixed; no default/model-rate claim."
+}

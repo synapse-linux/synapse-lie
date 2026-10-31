@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_file": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+  "notices": [
+    "third_party/gufo/LICENSE",
+    "third_party/gufo-NOTICE",
+    "third_party/gufo/qwen-f16-projection-port.json"
+  ],
+  "canonical_body": "kernels/hip/qwen_flash/f16_projection_body.inc",
+  "declarations": "tools/qualification/output-fixed-probe.hip",
+  "reversible_specialization": "tools/qualification/output-fixed-compose.py",
+  "actual_private_runtime": "lie_qualify_output_fixed",
+  "shared_model_caller_pending": true,
+  "measured_GPU": "gfx1151",
+  "wave": 32,
+  "arithmetic_or_precision_changed": false,
+  "normal_default_changed": false,
+  "original_model_performance_measured": false,
+  "actual_GPU_qualification": "docs/development/validation/qwen-output-fixed-r683-2026-10-31.json"
+}

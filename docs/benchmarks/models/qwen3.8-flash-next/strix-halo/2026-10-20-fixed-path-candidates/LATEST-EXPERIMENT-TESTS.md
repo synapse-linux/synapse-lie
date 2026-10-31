@@ -3,12 +3,16 @@
 
 ## Most recent test coverage
 
-[Latest complete original-model test](IQ2-HEADER-REUSE-MODEL8K-R677.md);[latest GPU operator timings](HC-DOWN-PACKED-R680.md).
+[Latest complete original-model test](IQ2-HEADER-REUSE-MODEL8K-R677.md);
+[latest GPU operator timings](OUTPUT-FIXED-R683.md).
 
 [Previous Q2 experiment table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R683 exact-shape output GPU | 3 qualifier CTests/sanitizers, 51 method controls, exact saved CPU replay | Three actual GPU comparisons/review/driver 0; 252 pairs/4032 FP64/9 graphs/76 hashes/two scans | Native/full 3.134656→3.035415 ms (−3.165927%); shape/full −3.953313%, 24/24 faster, both orders. Retained for model gate; [all tests and samples](OUTPUT-FIXED-R683.md) |
+| R682 exact-shape output implementation | 4 CPU/sanitizer/entry/composition/bounds CTests; exact native function/full metadata; 48 KiB LDS/zero spills | Completed by R683; R682 itself CPU/static only | No model PP/TG or default change |
+| R681 current output source price | 36 original Q8_0 tensors and current caller; 70.022423 ms/chunk, 519045120 source operand bytes/operator | Reuses closed R677 trace; no new GPU request | Not physical DRAM or a new model rate |
 | R680 packed HC complete operator |4qualifier CTests/sanitizers,49method/stage/failure controls,exact saved fullCPUreplay|Two actual GPU comparisons/review/driver0;240pairs/432FP64/336timed arrays/graphs/images/53hashes/two scans|Operator0.731318→0.775851ms(+6.089417%);matched+5.137672%,0/24faster,both orders slower;privateOFF;[every sample](HC-DOWN-PACKED-R680.md). No model retry because complete operator regresses.|
 | R679 packed HC implementation |8CPU/sanitizer/entry/layout tests,65536original half patterns,canonical arithmetic composition,exact native ISA/metadata and zero spills|Completed by R680;R679 itself CPU/static only|No model PP/TG or default change|
 | R678 current phase/HC byte intake |194kernel/58family rows,time sums/raw hashes/one-step divisor/source bytes independently verified|Reuses closed R677 traces,no new GPU request|HC302.357ms/chunk,HCdown87.672ms;logical requests are not physical DRAM;[full table](CURRENT-PHASE-COSTS-R678.md)|

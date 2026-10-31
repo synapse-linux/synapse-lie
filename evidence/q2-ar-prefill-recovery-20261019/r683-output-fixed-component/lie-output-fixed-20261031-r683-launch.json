@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "d0bf32ca75a26ee16022f3773c3fbeab0a683191351818fd621018164775facc",
+  "runner_source_sha256": "614f942f6413ddc082d07b922148866cc28636d3d926b594ce5b7991cd5addcd",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r683-output-fixed-component/lie-output-fixed-20261031-r683-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

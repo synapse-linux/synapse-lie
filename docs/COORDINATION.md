@@ -1,3 +1,32 @@
+## 2026-10-31 — R683 actual output FINE
+
+Plan `d0bf32ca75a26ee16022f3773c3fbeab0a683191351818fd621018164775facc`.
+All three fixtures/preflights/frozen review/driver exit 0; 76 hashes, exact
+saved full-array CPU replay and two external scans pass.
+Strong `d28df631416673000e894820a9ef84f39afd8a52d085ebe31278ffe85c7fcd34`;
+release `9a62816d3a9b345cc42433dcf49cb73e06aa8985654ec16dbd9fd414949a81d1`
+at `2026-10-31T20:05:54.562817+00:00`.
+Owned PID/start/groups absent, KFD empty, boot/model metadata and registry
+links exact. Scans precede CPU replay; no later scan or waived-lock/port
+operation claimed. Owner-waived leases=[]/ports=[]; no owned job, lease,
+waiter, reservation or future grant. Operator improves; shared-model PP/TG
+and default admission remain open. New GPU work requires a fresh frozen
+plan and live admission; no remote cleanup.
+
+## 2026-10-31 — R683 exact-shape output operator scope frozen
+
+Run `lie-output-fixed-20261031-r683`, plan `d0bf32ca75a26ee16022f3773c3fbeab0a683191351818fd621018164775facc`.
+Three complete synthetic Q8_0/F16/F32 output comparisons, native/full,
+shape/full and native/shape, exact M2560/K6144/2048 rows. 252 full array pairs,
+4032 independent FP64 witnesses, actual graphs/3-or12-argument frames and
+complete loaded images required. Native fallback at other numerical rows is
+explicitly separate. All warmups, balanced AB/BA pairs and negative results
+retained. CPU100C,900s/command,4800s whole;stop first failure. No model inference,
+PP/TG/default selection, remote build/install/tuning/model hash/conversion/cleanup.
+R680 strong/release,53hashes and saved CPU replay verified. Fresh boot/registry/
+KFD/model-stat/RAM/disk/temperature checks pass and repeat before stage.
+Owner-waived leases=[]/ports=[];no waived actions or future grant inferred.
+
 ## 2026-10-31 — R680 actual packed HC FINE
 
 Run`lie-hc-down-packed-20261031-r680`,plan`546720fcd2980ceae5c8d17de84b88594be3f3fc41e0acbf465ed6949eaf4b21`.

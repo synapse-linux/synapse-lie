@@ -70,6 +70,17 @@
       complete loaded images/53hashes/exactCPUreplay/two external scans pass.
       Complete latency+6.089417%native/+5.137672%matched,0/24fasterpairs and
       both orders slower. All28pairs retained;privateOFF,normalR654unchanged.
+- [x] R681 price current plain Q8 output from 36 original tensors, the actual
+      caller and closed trace: 70.022423 ms/chunk; source bytes are not DRAM.
+- [x] R682 exact-shape/complete-tile body preserves arithmetic, K16 order and
+      48 KiB LDS; 4 CPU/sanitizer/bounds tests and exact native ISA/metadata.
+- [x] R683 actual GPU: 252 full pairs/4032 FP64/9 graphs/76 hashes, exact CPU
+      replay and two scans pass. Native/full −3.165927%, shape/full −3.953313%;
+      all 24 pairs and both orders improve. Shape-only is mixed. All 42 pairs
+      and original local failures retained; normal R654 unchanged.
+- [ ] Connect the exact qualified complete-tile object through the shared C17
+      owner, preserving all normal R654 images and native AR/tail paths. Then
+      measure matched PP2048/TG128 C1 AR corpus walk before default selection.
 - [ ] Complete the remaining current Q8/F16 source-byte and producer/consumer
       accounting and implement a distinct material reduction. Do not repeat
       R668/R680 unchanged or promote solely from lower logical read counts.

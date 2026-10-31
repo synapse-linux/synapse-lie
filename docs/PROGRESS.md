@@ -1,3 +1,16 @@
+## 2026-10-31 — R681/R682/R683 actual output GPU test
+
+Three actual comparisons/preflights/review/driver exit 0. Complete-tile latency
+improves 3.134656→3.035415 ms (−3.165927%) against native and −3.953313% against
+shape-only: all 24 measured pairs and both orders improve. All 252 complete
+array pairs, 4032 FP64 witnesses, graphs/images, 76 hashes, exact CPU replay and
+two external retirement scans pass. Shape-only is mixed; retain complete tile
+for shared C17 model qualification. Normal R654 and MTP remain unchanged.
+Four preparation and three qualifier CPU/sanitizer CTests pass. All original
+local failures and 42 warmup/measured pairs are retained. No new model PP/TG.
+
+[Actual GPU tests and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-FIXED-R683.md).
+
 ## 2026-10-31 — R678/R679/R680 current HC implementation and actual GPU result
 
 R680 completes a new actual .157 GPU test of packed-LDS HCdown after R678

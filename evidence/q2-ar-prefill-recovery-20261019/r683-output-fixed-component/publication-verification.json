@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "all_frozen_sources_unchanged": true,
+  "published_samples": 42,
+  "published_order_strata": 6,
+  "decimal_rate_recomputation": true,
+  "normal_R654_artifacts_unchanged": true,
+  "actual_model_PP_TG_claimed": false,
+  "next_shared_model_gate_pending": true,
+  "goal_complete": false
+}

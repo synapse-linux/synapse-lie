@@ -1,0 +1,30 @@
+{
+  "GPU_work_affected": false,
+  "preserved_local_failures": [
+    {
+      "scope": "first qualifier CTest",
+      "observed_exit": 8,
+      "details": "LSan refused sandbox ptrace; selected Python3.11 lacked NumPy. Original CTest/build commands retained under initial-local-failure. Corrected /usr/bin/python3 and unsandboxed sanitizer run pass; no dependency installed."
+    },
+    {
+      "scope": "method helper creation",
+      "observed_exit": 1,
+      "details": "Nested quoting produced invalid Python before any method stage. failed-prepare-method.py and thermal command log retained; corrected helper passes."
+    },
+    {
+      "scope": "premature method invocation",
+      "observed_exit": 2,
+      "details": "Method file did not exist after helper creation failed. No GPU work; thermal command log retained."
+    },
+    {
+      "scope": "publication heredoc creation",
+      "observed_exit": 1,
+      "details": "Nested Python heredoc quoting failed before publish.py existed. No evidence data changed; observed CLI error was SyntaxError invalid decimal literal. Corrected publisher created directly through apply_patch."
+    },
+    {
+      "scope": "premature publication invocation",
+      "observed_exit": 2,
+      "details": "publish.py did not yet exist. Original publication-thermal log/result retained. Corrected publication and independent decimal/source verification pass."
+    }
+  ]
+}

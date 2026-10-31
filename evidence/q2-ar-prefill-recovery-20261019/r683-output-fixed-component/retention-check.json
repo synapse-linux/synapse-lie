@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r682-output-fixed-preparation/CTest.log",
+      "sha256": "a61afa4cea338c7d609ee80f0147d64b99673a688590d51d66ca39d5a1211892",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r682-output-fixed-preparation/CTest.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r682-output-fixed-preparation/guard-only-build/CTest.log",
+      "sha256": "9528cc2e77a1308895749bd73389d8d3b88413feb82c3c6821c0234a58599b31",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r682-output-fixed-preparation/guard-only-build/CTest.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r682-output-fixed-preparation/initial-nontemplate/build.log",
+      "sha256": "c3e75f282ee1fe0a6cb80057bff850ee562612e51f4b9c22d0c785c8f1bb5d53",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r682-output-fixed-preparation/initial-nontemplate/build.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r683-output-fixed-component/CTest.log",
+      "sha256": "9f0a7b545daddcf1f7475291216fd7091409ae1b9bafae35a195ae2c6e601512",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r683-output-fixed-component/CTest.log.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r683-output-fixed-component/initial-local-failure/CTest.log",
+      "sha256": "4890c4df157f46cfa5c9b2bc6a6cc3d5791e24f146bd31ff8896d087e644e515",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r683-output-fixed-component/initial-local-failure/CTest.log.raw.json"
+    }
+  ],
+  "raw_arrays_and_binaries_not_staged": true,
+  "files": 210,
+  "new_GPU_work": false
+}

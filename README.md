@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R683 actual Q8/F16 output GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-FIXED-R683.md):
+complete-tile latency 3.134656→3.035415 ms (−3.165927%), all 12 pairs and both
+orders favorable; the matched shape-only comparison improves −3.953313%.
+All 252 complete pairs/4032 FP64/76 hashes/replay/retirement checks pass.
+Retained for shared-model qualification; normal R654 unchanged, no new PP/TG.
+
 [R680 actual packed-HC GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PACKED-R680.md)
 R680 completes a new actual .157 GPU test of packed-LDS HCdown after R678
 current attribution and R679 implementation. All240full pairs/432FP64/graphs/
