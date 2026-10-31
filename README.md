@@ -3,13 +3,17 @@
 
 [R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641-PLAN.md)
 is admitted and running: same binary OFF/ON, full PP2048/TG128 C1 AR corpus
-walk through256K, no MTP. Both masked preflights passed; results and closure
-remain pending. R639 below remains the latest completed GPU operator test.
+walk through256K, no MTP. Both profiles, both warmups and the first measured
+control/candidate pair passed; candidate-b is running. Six of eight model
+commands are complete. First-pair PP-0.054863% is provisional; the opposite
+order, final result and closure remain pending. R639 below remains the latest
+completed GPU operator test.
 
 [R640 shared attention caller](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL-PREPARATION-R640.md)
 now passes five host contracts, including sanitizers, and all three client
 links/masked preflights with unchanged qualified GPU objects. Its original-model
-GPU dispatch/PP/TG gate remains **untested**; these host checks are not throughput.
+GPU dispatch is now verified in R641 above; the complete ABBA PP/TG gate is
+still running. The R640 host checks themselves are not throughput evidence.
 
 The [latest experiment/test index](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 separates actual GPU results from CPU preparation. R639 now completes the private

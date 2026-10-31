@@ -8,7 +8,7 @@ Admission `2026-10-31T01:35:18.433538+00:00`, supervisor PID/start
 `181426/81164564`; both GPU-masked preflights exited 0. Both original-model
 256K profiles and their case reviews have now exited 0. Both full warmups
 and their 128-frontier/output-ID reviews also exited 0. The first measured
-walk, control-a, also passed; candidate-a is running at this checkpoint.
+pair, control-a/candidate-a, also passed; candidate-b is running at this checkpoint.
 Its KFD process resolves to this run's
 `qwen-bench`, not another installed client.
 
@@ -18,32 +18,36 @@ Both complete images are resident in both arms, and all other dispatch/geometry
 and AR counts agree. The profiled interval ledger closes with zero residual.
 Profiled late-attention sums are 21.286205 s native and 22.211975 s candidate;
 this adverse diagnostic is retained, not treated as unprofiled model throughput.
-Three measured corpus walks, their outputs, final frozen review and closure
+Two measured corpus walks, their outputs, final frozen review and closure
 are still pending. No speed/promotion claim follows from these profiles.
 The [complete signed diagnostic ledger](ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md)
 accounts for all 5.920182 s of the profiled kernel-time difference; only
 0.925770 s is in the edited late-attention family. Cause remains unproven.
 
-## First measured native walk: provisional visibility
+## First measured AB pair: provisional visibility
 
-The first unprofiled control-a walk and its physical-prefix/output-ID case
-review exited 0. These are single-repetition control values, not candidate
-results, ABBA means or speedup evidence. The final collected strong inventory
-and exact CPU replay are still pending. All 128 points and integer durations
-are retained in the [read-only observation](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-4-observation.json).
+Control-a and candidate-a and their physical-prefix/output-ID case reviews
+exited 0 at all 128 frontiers. The first AB pair is complete; the BA pair,
+final collected strong inventory and exact CPU replay are still pending.
+These are single-repetition values, not final ABBA means or admission evidence.
+All 128 paired values, integer durations and source hashes remain in the [provisional pair](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/first-measured-pair-provisional.json).
 
-| Context | Control PP tok/s | Control ordinary AR tok/s |
-|---:|---:|---:|
-| 2048 | 1697.692 | 27.747 |
-| 8192 | 1569.235 | 27.752 |
-| 16384 | 1525.021 | 27.688 |
-| 32768 | 1486.604 | 27.547 |
-| 65536 | 1448.782 | 27.236 |
-| 131072 | 1380.342 | 26.587 |
-| 262144 | 1279.721 | 25.409 |
+| Context | Control PP tok/s | Candidate PP tok/s | PP change | Control AR tok/s | Candidate AR tok/s |
+|---:|---:|---:|---:|---:|---:|
+| 2048 | 1697.692 | 1703.472 | +0.340444% | 27.747 | 27.775 |
+| 8192 | 1569.235 | 1566.165 | -0.195670% | 27.752 | 27.792 |
+| 16384 | 1525.021 | 1526.818 | +0.117851% | 27.688 | 27.737 |
+| 32768 | 1486.604 | 1489.959 | +0.225630% | 27.547 | 27.582 |
+| 65536 | 1448.782 | 1446.724 | -0.142086% | 27.236 | 27.241 |
+| 131072 | 1380.342 | 1378.571 | -0.128276% | 26.587 | 26.629 |
+| 262144 | 1279.721 | 1280.408 | +0.053635% | 25.409 | 25.448 |
 
-These values must not be paired with candidate warmup timings. The four
-unprofiled measured walks remain the comparison required for a decision.
+First-pair whole-curve PP changes -0.054863%; the pre-existing earlier
+unchanged region changes -0.050595% and late-V-eligible region -0.056146%.
+The earlier region is not used to rescale or correct the later measurements.
+Ordinary AR dispatch is unchanged; its +0.137098% variation is a guard
+observation, not an isolated decode improvement. No decision is made before
+the opposite-order pair and final verification.
 
 ## Fixed comparison
 

@@ -20,7 +20,7 @@
     "status": "closed_released_and_CPU_replayed"
   },
   "owned_gpu_work_remaining": true,
-  "next": "Poll SAME active R641 driver37074 and scope; finish candidate-a,candidate-b,control-b without restart. After terminal keeper collect/hash and two external scans,exact CPUreplay,analyze-result.py,region-summary.py,decision,publish-result.py and verify-result.py;never substitute provisional curves or profiles for complete ABBA. NormalR627selected,MTPpaused.",
+  "next": "Poll SAME active R641 driver37074 and scope; finish candidate-b and control-b without restart. After terminal keeper collect/hash and two external scans,exact CPUreplay,analyze-result.py,region-summary.py,decision,publish-result.py and verify-result.py. First AB pair is provisional; no admission before complete ABBA. NormalR627selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -4982,7 +4982,10 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: bothfull256Kwarmups and IDreviews0; diagnosticledgerclosed; three CPUexportchecks and compiled owner-span audit; checkpoint7f84b719f",
+  "previous_goal_turn_classification": {
+    "classification": "progress",
+    "evidence": "d6e664233: latest experiment test index corrected; first native measured curve and exact CPU qualification evidence committed; same R641 GPU job verified live"
+  },
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6360,7 +6363,10 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress and verified wait: control-a measured full256Kwalk/review0; actual single native curve retained; candidate-a same live scope; predeclared-region report host-tested without changing GPU work",
+  "current_goal_turn_classification": {
+    "classification": "progress_and_verified_wait",
+    "evidence": "Candidate-a/full128frontier output review0; first measured AB pair retained with all integer times and opposing cells; candidate-b PID182480/start81557733 verified live in same R641 run; driver37074 remains active"
+  },
   "last_completed_block": "R639 complete GPU attention qualification with mixed operator timing;all raw data/closure verified",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11720,7 +11726,7 @@
     "local_driver_session": 37074,
     "local_launcher_pid": 348462,
     "local_launcher_start_ticks": 43195301,
-    "status": "CONTROL_A_MEASURED_256K_AND_ID_REVIEW_EXIT0_CANDIDATE_A_RUNNING",
+    "status": "CONTROL_A_CANDIDATE_A_MEASURED_256K_AND_ID_REVIEWS_EXIT0_CANDIDATE_B_RUNNING",
     "preflight_exits": {
       "qwen-candidate": 0,
       "qwen-control": 0
@@ -14184,7 +14190,7 @@
     "local_driver_session": 37074,
     "local_launcher_pid": 348462,
     "local_launcher_start_ticks": 43195301,
-    "status": "CONTROL_A_MEASURED_256K_AND_ID_REVIEW_EXIT0_CANDIDATE_A_RUNNING",
+    "status": "CONTROL_A_CANDIDATE_A_MEASURED_256K_AND_ID_REVIEWS_EXIT0_CANDIDATE_B_RUNNING",
     "preflight_exits": {
       "qwen-candidate": 0,
       "qwen-control": 0
@@ -18846,7 +18852,7 @@
     "latest_original_model": "R636:PP2048/TG128 C1 AR through256K; global32 remains OFF",
     "latest_accepted_normal_delivery": "R628:selected R627",
     "pending": "R641: complete unprofiled ABBA PP/TG comparison, final review, strong closure, collection/hash, external scans and exact CPU replay; actual model launches already verified",
-    "active_original_model": "R641:two profiles,two fullwarmups and measuredcontrol-a/IDreviews0;candidate-a running;three measured walks/finalcomparison/closure pending"
+    "active_original_model": "R641: two profiles,two fullwarmups and control-a/candidate-a measured walks/reviews0; candidate-b running; two measured walks/finalcomparison/closure pending"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -19729,7 +19735,7 @@
     "next": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused."
   },
   "r641": {
-    "status": "FIRST_MEASURED_WALK_PASSED_CANDIDATE_A_IN_PROGRESS",
+    "status": "FIRST_MEASURED_AB_PAIR_PASSED_CANDIDATE_B_IN_PROGRESS",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-plan.json",
     "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
     "method_controls": 51,
@@ -19744,7 +19750,7 @@
     "MTP_paused": true,
     "control_profile_exit": 0,
     "control_profile_case_review_exit": 0,
-    "completed_model_commands": 5,
+    "completed_model_commands": 6,
     "candidate_profile_exit": 0,
     "candidate_profile_case_review_exit": 0,
     "actual_late_V_wave_launches": 1152,
@@ -19769,7 +19775,7 @@
     "candidate_full256K_warmup_exit": 0,
     "candidate_full256K_warmup_review_exit": 0,
     "both_warmups_128_frontiers_IDs_verified": true,
-    "measured_walks_completed": 1,
+    "measured_walks_completed": 2,
     "control_a_exit": 0,
     "control_a_case_review_exit": 0,
     "regional_metrics_CPU_test_passed": true,
@@ -19779,6 +19785,25 @@
       "sha256": "a4675e6e58dc00a1191159816a30a490f863f693c0774f6c34f7020334e23f0e",
       "single_measured_repetition": true,
       "complete_ABBA": false
+    },
+    "candidate_a_exit": 0,
+    "candidate_a_case_review_exit": 0,
+    "first_measured_pair_provisional": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/first-measured-pair-provisional.json",
+      "sha256": "c669ccaa81a658aaca569540d156fee38fb95b533c06e40924cb27e79069a0d1",
+      "PP_delta_percent": -0.05486251085239369,
+      "AR_guard_delta_percent": 0.13709778186861143,
+      "complete_ABBA": false,
+      "causal_gain_claimed": false
+    },
+    "native_profile_costs": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/long-profile-costs.json",
+      "diagnostic_only": true,
+      "new_GPU_work": false,
+      "reached_names": 57,
+      "classified_families": 13,
+      "unclassified_ns": 0,
+      "final_inventory_crosscheck_pending": true
     }
   }
 }

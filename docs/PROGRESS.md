@@ -1,3 +1,25 @@
+## 2026-10-31 — R641 first measured AB pair complete; two walks remain
+
+Same driver37074 and admitted R641 scope remain active. Candidate-a and its
+128-frontier/output-ID review exited0;candidate-b PID182480/start81557733 is
+verified live in this run. Six of eight model commands and two of four
+measured walks complete. First AB pair PP1389.058367to1388.296295tok/s
+(-0.054863%);earlier unchanged region-0.050595%,late-V region-0.056146%.
+AR+0.137098% is an unchanged-dispatch guard,not an isolated gain. All128
+paired cells and integer durations retained;no early/late rescaling or fitted
+cutoff. Opposite-order pair,final review,strong closure,collection,replay and
+normal-admission decision remain pending. NormalR627selected,MTPpaused.
+
+CPU-only reuse of both completed diagnostic profiles now classifies all57
+reached names into13families,zero unclassified time and exact kernel-time
+closure. Native means per2048chunk:routed373.695ms,attention/indexer313.394ms,
+denseQ8/F16306.553ms,HC306.427ms. These average all128frontiers;not isolated
+256K or unprofiled throughput. Largest late-attention166.298ms/11.173650%
+sets the measured scope of the current axis. Existing qualified classifier
+and R636 reader reused with only plan/count/schema changes;CPUrun0,peak51.5C.
+No new GPUcommand,bandwidth/occupancy claim or kernel admission. Final strong
+inventory crosscheck remains pending.
+
 ## 2026-10-31 — R641 control-a measured walk passed; candidate-a running
 
 Same driver37074/supervisor181426 remains active. Control-a,including all128

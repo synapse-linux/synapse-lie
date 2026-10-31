@@ -7,14 +7,19 @@ full 2K–256K C1 AR PP2048/TG128 ABBA walks, same frozen R640 binary OFF/ON.
 Both masked preflights and both 256K profiles/case reviews passed. Actual ON
 private launches=1,152, OFF=0; earlier and unrelated geometry/AR counts agree,
 both complete images are resident in both arms. Both full 128-frontier warmups
-and output-ID case reviews also passed. Control-a now passed through256K;
-candidate-a is running. Three measured walks remain to be completed.
+and output-ID case reviews also passed. Control-a and candidate-a now passed
+through256K;candidate-b is running. Two measured walks remain. The first
+measured AB pair gives PP-0.054863%;the opposite-order pair is still pending.
 Profiled late-attention sums21.286to22.212s are adverse diagnostic evidence,
 retained separately from the pending unprofiled throughput comparison.
 The [complete diagnostic ledger](ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md)
 prices all signed kernel differences with zero interval residual:0.926s of the
 5.920s increase is in the edited family,4.994s outside it. Cause is unproven.
 No complete model throughput result, normal admission or release is claimed.
+The [native stage cost table](ATTENTION-WAVE-MODEL256K-R641-STAGES.md) reuses
+those closed diagnostic profiles:57names/13families,zero unclassified time,
+no new GPUrun. It prepares the next operator choice;final inventory replay
+and the second measured pair remain pending.
 
 [R640 shared model integration](ATTENTION-WAVE-MODEL-PREPARATION-R640.md) now
 passes five host contracts, including ASan/UBSan/LSan, the original
@@ -56,7 +61,7 @@ engine. R636 below is the latest original-model experiment.
 | [R638 private HIP staging](ATTENTION-WAVE-STAGING-PREPARATION-R638.md) | Actual HIP compilation, native preservation, five CPU CTests and both run-envelope readers | Implemented/compiled;actual GPU qualification now R639 |
 | [R639 complete attention operator](ATTENTION-WAVE-STAGING-R639.md) | 101,117,952 bit-exact elements,graphs/full images,96timings,30hashes/replay/closure | Actual-mask latency -0.547/+0.759/-0.441/-0.411% across8K/32K/128K/256K;private model follow-up retained |
 | [R640 shared model caller](ATTENTION-WAVE-MODEL-PREPARATION-R640.md) | Five CPU contracts, normal/sanitizers, 21 build/link/preflight commands, all 37 complete images | Preparation complete; R641 verifies actual model dispatch and measures PP/TG |
-| [R641 original-model attention](ATTENTION-WAVE-MODEL256K-R641-PLAN.md) | Both GPU profiles, both full256K warmups and measured control-a pass with case reviews; candidate-a is running | 5/8 model commands complete; 1/4 measured walks complete. Full ABBA throughput, final review and closure remain pending |
+| [R641 original-model attention](ATTENTION-WAVE-MODEL256K-R641-PLAN.md) | Both GPU profiles, both full256K warmups and measured control-a/candidate-a pass with case reviews; candidate-b is running | 6/8 model commands complete; 2/4 measured walks complete. Provisional first-pair PP-0.054863%; full ABBA, final review and closure pending |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.
