@@ -23,7 +23,27 @@ def compose(raw):
         reversible_coordinate_edits=1,reverse_projection_exact=True,
         numerical_values_or_order_changed=False,no_guard_removed=True,
         no_persistent_numerical_copy=True,grid=[16,64,1],rows=2048)
+
+def kernel_declaration(raw):
+    """Reuse the qualified declaration without its owning TU or private entry."""
+    source=raw.decode()
+    before='#include "lie/qwen_ssm_grid.h"\n'
+    after='#include "ssm-grid4-fixed-entry.inc"'
+    if source.count(before)!=1 or source.count(after)!=1:
+        raise ValueError('Qualified SSM declaration anchors changed')
+    prefix,body=source.split(before)
+    if prefix.count('#include ')!=1 or not body.startswith('\nnamespace '):
+        raise ValueError('Qualified SSM owner boundary changed')
+    declaration,tail=body.split(after)
+    if tail.strip() or declaration.count('DenseF16SsmGrid4FixedKernel(')!=1 or \
+            declaration.count('#include "ssm-grid4-fixed-body.inc"')!=1:
+        raise ValueError('Qualified SSM declaration is incomplete')
+    return declaration.encode()
+
 if __name__=='__main__':
     import sys
-    source,out=map(Path,sys.argv[1:]);body,proof=compose(source.read_bytes())
-    out.write_bytes(body);out.with_suffix('.composition.json').write_text(json.dumps(proof,indent=2)+'\n')
+    if sys.argv[1:2]==['--kernel-declaration']:
+        source,out=map(Path,sys.argv[2:]);out.write_bytes(kernel_declaration(source.read_bytes()))
+    else:
+        source,out=map(Path,sys.argv[1:]);body,proof=compose(source.read_bytes())
+        out.write_bytes(body);out.with_suffix('.composition.json').write_text(json.dumps(proof,indent=2)+'\n')

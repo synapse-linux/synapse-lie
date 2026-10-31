@@ -1,3 +1,21 @@
+## 2026-10-31 — R654 automatic shared SSM source/build integration complete
+
+One C17 exact-envelope/borrowed-span owner now selects the qualified fixed grid
+in normal optimized gfx1151 builds, without the private comparator or environment
+switch. Existing fallbacks, sticky failure and the HC owner are preserved.
+The32-byte plan ABI and old enum values are checked; no session/KV/reactive or
+metrics/CLI contract changes. No numerical body copy or extra native TU.
+
+All65CPU CTests/sanitizers,4composition tests,12SSM+HC/10retained HC CMake cases,
+real HIP/C17 compiles and three actual links/masked preflights pass. All27old
+GPU functions/full metadata and the qualified fixed-grid function are exact;
+36other complete images and all untouched archive members remain unchanged.
+This is an incremental normal preparation,not a clean whole-product or GPU run.
+Normal R648 remains selected. Next actual normal model gate must verify automatic
+launches/outputs and report PP together with the retained negative AR guard.
+MTP stays paused;broader P01/P05/E/F and2300PP/37AR remain open.
+[Actual implementation,tests,artifacts and remaining gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-NORMAL-PREPARATION-R654.md).
+
 ## 2026-10-31 — R653 full 256K SSM comparison complete and independently verified
 
 Eight model commands, both masked preflights, frozen review and original driver

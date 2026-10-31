@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "CPU_CTests": 65,
+  "composition_tests": 4,
+  "SSM_HC_CMake_cases": 12,
+  "retained_HC_CMake_cases": 10,
+  "host_checks_sha256": "7c7ba58b99f9444312670a81d7176c765fe403044ea48adeb18f265e3162df4b",
+  "build_receipt_sha256": "b25fc5508e59dce0ea20cd49223d2aafcea65da2f417c24ba92ec1fdaa95072e",
+  "full_function_identity_sha256": "dc168843f1611f0d4471d4e2ee25543b54336ab9c208ce50a33025abd2067e30",
+  "actual_normal_GPU_gate_pending": true,
+  "normal_R648_selected": true,
+  "MTP_paused": true,
+  "future_grant": false,
+  "goal_complete": false,
+  "generated_from_one_canonical_numerical_body": true,
+  "shared_bench_server_captured": true,
+  "plan_layout_bytes": 32,
+  "preexisting_enum_values_preserved": true,
+  "additional_verified_source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "tools/qualification/hc-up-panel-view.hip": "f5be8296ae0eff9b53cb60524277ce8d4593848f9b15e564f93ff416fbd92813",
+    "tools/qualification/hc-up-panel-compose.py": "3cb828253b7d0c22579cb3137c31eaaeed32260c3ced9f47dc6bb46180b8592d",
+    "include/lie/qwen_ssm_grid.h": "9c6f6217fa4a820968c205fecbd783dca34202f2f214d2710322918c8c6a3015",
+    "tests/qwen_ssm_buffer_delivery_policy.cmake": "2afc08f6a7bcb1ab948bce1ac85cc99b0296eecb624b0999ba5f5afaa919cb1d",
+    "tools/qualification/test-ssm-grid4-fixed-compose.py": "26a149a8c8103f4b2d327c3143780c99b311997bbe88115af7bcd53726fa34a6"
+  }
+}

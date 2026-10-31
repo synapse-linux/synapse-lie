@@ -30,11 +30,16 @@
       and all AB/BA integer strata verified. PP+0.322904%,both orders positive;
       all128means improve,120positive in both orders,eight opposing.
       ARguard-0.070467%/contrary profile and offline publisher failure retained.
-- [ ] P01 automatic normal shared SSM delivery/caller qualification, preserving
-      all accepted numerical bodies/current HC. Verify both PP benefit and the
-      negative AR guard; use current normal-selection metadata in the new plan.
+- [x] P01 R654 automatic normal shared SSM implementation, same C17 owner/ABI,
+      no private comparator/environment override, retained HC and one native TU.
+      65CPU/sanitizer tests,4composition,12SSM+HC/10HC CMake cases,real HIP/C17
+      compiles and3links pass. All27old functions/newqualified function exact;
+      36other complete images/all untouched archive members unchanged.
+- [ ] P01 actual automatic normal GPU/model delivery and artifact selection.
+      Verify launches/outputs/PP benefit and the retained negative AR guard;
+      use current R648 selection metadata in the fresh bounded plan.
       Small positive retained without a gain floor; R648 stays selected until
-      the normal delivery gates pass. No context cutoff fitted to these samples.
+      the normal GPU gates pass. No context cutoff fitted to these samples.
 - [ ] Existing shared-build alternate optimized source-profile debt remains;
       retained normal profile is qualified,alternate profiles are not.
 

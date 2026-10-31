@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R654 automatic shared SSM integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-NORMAL-PREPARATION-R654.md)
+passes65CPU/sanitizer tests, actual CMake bindings, HIP/C17 compilation and
+bench/server/captured links. All existing GPU functions and the qualified new
+function remain exact. Normal GPU/model/PP/AR qualification is pending;
+R648 stays selected. This is a source/build milestone, not a new rate result.
+
 [R653 complete current-model SSM comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653.md)
 passes eight model commands/review/driver, 148 hashes, exact CPU replay and
 two external scans. PP2048/TG128 C1 ordinary AR/noMTP, all 128 frontiers through

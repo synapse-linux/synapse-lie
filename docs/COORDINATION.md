@@ -1,3 +1,11 @@
+## 2026-10-31 — R654 local normal preparation only
+
+Automatic shared SSM implementation,CPU/sanitizer/CMake tests,local masked HIP
+compilation and bench/server/captured links pass. No .157 stage,job,FD,lease,
+waiter,reservation or GPU admission was started for R654. R653 remains the latest
+owned release; a next model comparison still requires a fresh frozen plan and
+live boot/registry/KFD/model-stat/resource gates. No future grant. R648 selected.
+
 ## 2026-10-31 — R653 full-context SSM FINE
 
 Run `lie-ssm-grid4-fixed-model256k-20261031-r653`, plan SHA256 `b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812`.

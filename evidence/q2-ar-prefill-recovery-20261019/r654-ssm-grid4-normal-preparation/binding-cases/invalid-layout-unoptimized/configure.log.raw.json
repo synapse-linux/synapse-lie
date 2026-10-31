@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r654-ssm-grid4-normal-preparation/binding-cases/invalid-layout-unoptimized/configure.log",
+  "sha256": "6ff797b563d601879dc208735d2a2704be327d0889254ce8861ecacb28dc4bed",
+  "utf8": "-- The CXX compiler identification is GNU 16.2.1\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring incomplete, errors occurred!\nCMake Error at CMakeLists.txt:40 (message):\n  SSM LDS layout comparison requires isolated optimized gfx1151 buffer\n  delivery\n\n\n",
+  "unchanged_frozen_source": true
+}

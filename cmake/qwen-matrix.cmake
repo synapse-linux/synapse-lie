@@ -28,6 +28,7 @@ list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_ssm_q8_address.h)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_ssm_lds_layout.h)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES cmake/qwen-ssm-delivery.cmake)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_ssm_grid.h)
 set(LIE_QWEN_DISPATCH_RECEIPT_FILES src/dispatch.c include/lie/dispatch.h
   ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES}
   ${LIE_QWEN_MATRIX_CONTRACT_FILES} include/lie/kernel_plan.h include/lie/gguf.h
@@ -59,6 +60,9 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/ssm_q8_address_kernel.inc
   kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc
   kernels/hip/qwen_flash/ssm_q8_model_entry.inc)
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  tools/qualification/ssm-grid4-fixed-compose.py
+  tools/qualification/ssm-grid4-fixed-probe.hip)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-mtp-hc-pair-candidate-edits.json
   third_party/gufo/qwen-hc-pair-candidate.json)

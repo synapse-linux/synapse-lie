@@ -13,6 +13,9 @@
 #include <type_traits>
 #include <vector>
 
+static_assert(sizeof(lie_qwen_f16_projection_plan)==32);
+static_assert(LIE_QWEN_F16_CONV_LDS_COLOUR==24);
+
 struct __half {};
 using hipStream_t=void *;
 struct dim3 { unsigned x,y,z;explicit dim3(unsigned a=1,unsigned b=1,unsigned c=1):x(a),y(b),z(c){} };
@@ -21,6 +24,7 @@ static lie_qwen_f16_projection_plan observed_native{};
 namespace lie::qwen_hip::f16_projection {
 template<int Mode> inline constexpr int DenseF16SsmQ8AddressKernel=Mode+20;
 template<int...> inline constexpr int DenseF16SsmLdsColourKernel=30;
+template<int...> inline constexpr int DenseF16SsmGrid4FixedKernel=31;
 inline constexpr int SsmConvBoundaryKernel=29;
 struct AttentionProjectionOutput { std::array<uint64_t,9> words; };
 static_assert(sizeof(AttentionProjectionOutput)==72);
@@ -71,6 +75,11 @@ int main() {
 #else
   const bool coloured=false;
 #endif
+#if defined(LIE_QWEN_SSM_GRID4_FIXED_ENABLED) && LIE_QWEN_SSM_GRID4_FIXED_ENABLED
+  const bool fixed_grid=true;
+#else
+  const bool fixed_grid=false;
+#endif
   unsigned valid=0,refused=0,fallbacks=0,selected=0,sticky=0,policy_checks=0;
   auto call=[&](const auto &b,bool tile,uint32_t n,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps){
     return lie_hip_qwen_f16_ssm_variant(tile,ptr(b[0]),ptr(b[1]),static_cast<const float *>(ptr(b[2])),
@@ -84,7 +93,7 @@ int main() {
       if(enabled&&!tile&&n==2048) {
         assert(native_calls==0&&queries==2&&launches.size()==2&&attention_frames==1);++selected;
         const auto &a=launches[0];const auto &z=launches[1];
-        assert(a.kernel==(coloured?30:22)&&a.grid.x==16&&a.grid.y==64&&a.grid.z==1&&a.block.x==256&&a.stream==stream);
+        assert(a.kernel==(fixed_grid?31:coloured?30:22)&&a.grid.x==16&&a.grid.y==64&&a.grid.z==1&&a.block.x==256&&a.stream==stream);
         assert((a.args==std::vector<uintptr_t>{b[0],b[1],b[4],n,16384,2560,0,0,0,b[2],b[5],0}));
         assert(z.kernel==29&&z.grid.x==40&&z.grid.y==64&&z.grid.z==3&&z.block.x==256&&z.stream==stream);
         assert((z.args==std::vector<uintptr_t>{b[4],b[2],b[3],b[5],n,10240,16384}));
@@ -121,8 +130,9 @@ int main() {
     assert(!call(base,false,2048,16384,2560,10240,4)&&native_calls==0&&queries==failure&&launches.size()==failure);++sticky;
   }
   unsigned layout_checks=0;
-  auto layout=[&](const auto &b,bool qualified,bool tile,uint32_t n,lie_qwen_f16_projection_plan *out) {
-    return lie_qwen_ssm_lds_layout_plan(qualified,tile,ptr(b[0]),ptr(b[1]),
+  auto layout=[&](const auto &b,bool qualified,bool tile,uint32_t n,lie_qwen_f16_projection_plan *out,bool fixed=false) {
+    const auto make=fixed?lie_qwen_ssm_grid4_fixed_plan:lie_qwen_ssm_lds_layout_plan;
+    return make(qualified,tile,ptr(b[0]),ptr(b[1]),
       static_cast<const float *>(ptr(b[2])),static_cast<const float *>(ptr(b[3])),
       static_cast<const float *>(ptr(b[4])),static_cast<const float *>(ptr(b[5])),
       n,16384,2560,10240,4,out);
@@ -145,5 +155,26 @@ int main() {
   assert(!layout(base,true,true,2048,&layout_plan));
   assert(!layout(base,true,false,2047,&layout_plan));
   assert(!layout(base,true,false,2048,nullptr));layout_checks+=4;
-  std::printf("{\"GPU_used\":false,\"enabled\":%s,\"layout_enabled\":%s,\"valid_calls\":%u,\"native_fallbacks\":%u,\"buffer_calls\":%u,\"refusals\":%u,\"policy_checks\":%u,\"layout_checks\":%u,\"sticky_failure_checks\":%u}\n",enabled?"true":"false",coloured?"true":"false",valid,fallbacks,selected,refused,policy_checks,layout_checks,sticky);
+  assert(layout(base,true,false,2048,&layout_plan,true));
+  assert(layout_plan.route==LIE_QWEN_F16_CONV_GRID4_FIXED);
+  layout_plan.route=p.route;assert(!std::memcmp(&layout_plan,&p,sizeof p));++layout_checks;
+  for(unsigned i=0;i<6;++i)for(unsigned j=0;j<6;++j)if(i!=j) {
+    auto b=base;b[i]=b[j];layout_plan=p;
+    assert(!layout(b,true,false,2048,&layout_plan,true));
+    assert(!std::memcmp(&layout_plan,&p,sizeof p));++layout_checks;
+  }
+  for(unsigned i=0;i<6;++i) {
+    auto b=base;b[i]=UINTPTR_MAX-15;layout_plan=p;
+    assert(!layout(b,true,false,2048,&layout_plan,true));
+    assert(!std::memcmp(&layout_plan,&p,sizeof p));++layout_checks;
+  }
+  for(uint32_t rows:{0u,1u,32u,1023u,1024u,2047u,2049u,8192u,UINT32_MAX}) {
+    layout_plan=p;
+    assert(!layout(base,true,false,rows,&layout_plan,true));
+    assert(!std::memcmp(&layout_plan,&p,sizeof p));++layout_checks;
+  }
+  assert(!layout(base,false,false,2048,&layout_plan,true));
+  assert(!layout(base,true,true,2048,&layout_plan,true));
+  assert(!layout(base,true,false,2048,nullptr,true));layout_checks+=3;
+  std::printf("{\"GPU_used\":false,\"enabled\":%s,\"layout_enabled\":%s,\"fixed_grid_enabled\":%s,\"valid_calls\":%u,\"native_fallbacks\":%u,\"buffer_calls\":%u,\"refusals\":%u,\"policy_checks\":%u,\"layout_checks\":%u,\"sticky_failure_checks\":%u}\n",enabled?"true":"false",coloured?"true":"false",fixed_grid?"true":"false",valid,fallbacks,selected,refused,policy_checks,layout_checks,sticky);
 }

@@ -38,3 +38,15 @@ bool lie_qwen_ssm_lds_layout_plan(bool qualified,bool tile128,const void *weight
     p.route=LIE_QWEN_F16_CONV_LDS_COLOUR;
     *out=p;return true;
 }
+
+bool lie_qwen_ssm_grid4_fixed_plan(bool qualified,bool tile128,const void *weights,
+    const void *input,const float *coefficients,const float *history,
+    const float *qkv,const float *convolved,uint32_t rows,uint32_t m,uint32_t k,
+    uint32_t channels,uint32_t taps,lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if (!out || !lie_qwen_ssm_prefill_component_plan(qualified,tile128,weights,
+            input,coefficients,history,qkv,convolved,rows,m,k,channels,taps,&p))
+        return false;
+    p.route=LIE_QWEN_F16_CONV_GRID4_FIXED;
+    *out=p;return true;
+}

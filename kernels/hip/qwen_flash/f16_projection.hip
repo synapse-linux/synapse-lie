@@ -606,6 +606,10 @@ extern "C" bool lie_hip_qwen_f16_ssm(const void* w,const void* input,const float
   return lie_hip_qwen_f16_ssm_variant(false,w,input,conv_w,history,qkv,convolved,
                                     n,m,k,channels,taps,stream);
 }
+#if defined(LIE_QWEN_SSM_GRID4_FIXED_ENABLED) && LIE_QWEN_SSM_GRID4_FIXED_ENABLED
+#include "lie/qwen_ssm_grid.h"
+#include "ssm-grid4-fixed-kernel.inc"
+#endif
 #include "ssm_q8_model_entry.inc"
 
 extern "C" bool lie_hip_qwen_f16_ssm_schedule(lie_qwen_ssm_schedule schedule,

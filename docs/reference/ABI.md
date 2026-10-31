@@ -1,5 +1,17 @@
 # Experimental transitional execution ABI 6
 
+## Shared automatic SSM traversal — R654
+
+The additive C17 `lie_qwen_ssm_grid4_fixed_plan` shares the existing checked
+2048-row tensor/span owner. `LIE_QWEN_F16_CONV_GRID4_FIXED` is appended after
+all existing route values; the32-byte projection plan layout is preserved.
+Normal optimized gfx1151 builds select the qualified traversal without an
+environment override. Existing tail/tile/native fallbacks and sticky enqueue
+failure remain. The same owner links once for bench and server; numerical
+argument frames, session/KV/reactive state, metrics and public execution ABI6
+are unchanged. CPU/sanitizer, CMake binding, actual HIP compilation and three
+links pass. Actual normal GPU/model/PP/AR qualification remains pending.
+
 ## Shared automatic HC panel selection — R648
 
 The additive C17 `lie_qwen_hc_up_panel_mode_resolve` selects the qualified

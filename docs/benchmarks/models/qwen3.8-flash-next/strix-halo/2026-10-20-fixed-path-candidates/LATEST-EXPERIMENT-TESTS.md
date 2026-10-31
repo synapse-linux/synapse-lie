@@ -5,6 +5,7 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R654 automatic shared SSM delivery | 65 CTests / sanitizers, 4 composition tests, 12 SSM+HC and 10 retained HC CMake cases; actual HIP/C17 compiles and 3 links pass | Not executed yet; all old GPU functions and the qualified new function statically match | Normal original-model selection and PP/AR guard qualification pending; R648 stays selected |
 | R650 SSM fixed-grid implementation | 5 focused CTests / sanitizers; HIP build and complete-function ISA checks pass | Completed later by R651 | Completed later by R652 |
 | R651 SSM fixed-grid operator | Saved full-array CPU replay passes | Projection plus boundary: 4.741735 -> 4.610621 ms (-2.765112%); all 6 measured pairs improve | No model throughput measured in this operator fixture |
 | R652 SSM fixed-grid model, 2K–8K | 30 focused CPU / sanitizer checks; exact saved review replay passes | Selected candidate launches and complete loaded images verified | PP 1613.185551 -> 1619.587811 tok/s (+0.396871%); 24 raw warmup / measured samples retained |
@@ -13,6 +14,8 @@
 Operator milliseconds and model tok/s are different measurements. R650's
 compilation alone is not a GPU execution test. The reports below link the
 completed GPU follow-ups, numerical checks, original samples and closure receipts.
+
+[R654 normal shared implementation and actual build/tests](SSM-GRID4-FIXED-NORMAL-PREPARATION-R654.md) are complete; the automatic normal GPU/model gate is still pending.
 
 **R653 complete full 2K–256K model comparison.** All eight commands, frozen
 review and driver exit 0; 148 hashes, exact CPU replay, two external scans and
