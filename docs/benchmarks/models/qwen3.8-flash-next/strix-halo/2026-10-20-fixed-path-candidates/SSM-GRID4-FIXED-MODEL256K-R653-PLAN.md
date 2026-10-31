@@ -49,3 +49,16 @@ Actual4608SSMtargetcalls/profile,newkernel0/4608OFF/ON,normal96HCpacks,
 128chunks/profile and required complete loaded images pass. The exact case
 proof hashes are retained for final strong-inventory crosscheck. Full warmups
 and measured ABBA remain active/pending;these profiles are not throughput.
+
+## Subsequent first warmup gate
+
+The terminal control warmup exits0 with its frozen case review. All128physical
+frontiers through262144and128complete output streams match the retained
+reference. Case proofSHA256 `2aa246d549c90dec5d406a1a3ea42952bf289b9fc908eec4d3eebbe142c6d828`.
+This is a warmup/conformance check,not a measured throughput sample. Candidate
+warmup and four ABBA walks remain. Final inventory crosscheck/strong closure/
+external release remain mandatory;the original supervisor is still active.
+
+[Normal-delivery source-boundary intake](SSM-GRID4-FIXED-NORMAL-DELIVERY-INTAKE-R653.md)
+records the existing shared C17/HC ownership and the diagnostic-flag conflict.
+No normal implementation or qualified source changed during this run.

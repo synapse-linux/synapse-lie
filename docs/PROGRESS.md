@@ -1,3 +1,15 @@
+## 2026-10-31 — R653 first full256K warmup conformance passes
+
+Both full256Kdiagnostics and the control warmup/case review exit0. All128warmup
+frontiers/full128output streams match the frozen reference. Candidate warmup
+is active;unprofiled ABBA/finalreview/closure remain pending. No warmup rate is
+promoted to a performance result. The bounded read-only frontier observer
+records exact current model PID/start and completed points without rereading
+the whole growing corpus JSONL. All frozen source/binary hashes still match.
+Normal delivery remains unimplemented:source intake records the real shared
+SSM boundary and HCdiagnostic incompatibility before any future promotion.
+[Scope/gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md).
+
 ## 2026-10-31 — R653 both full256K diagnostic gates pass
 
 Both complete256Kdiagnostic cases now exit0 with their frozen case reviews.

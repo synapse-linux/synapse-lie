@@ -1,0 +1,15 @@
+docs/PROGRESS.md
+docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md
+docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md
+docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-NORMAL-DELIVERY-INTAKE-R653.md
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/frontier-observation-20261031T104525534506Z.json
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/frontier-observation-20261031T105013682029Z.json
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/frontier-observation-20261031T105255826873Z.json
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/frontier-observation-20261031T105625618376Z.json
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/live-warmup-checkpoint.json
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/normal-delivery-intake.json
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/observe-frontier.py
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/read-warmup-gates.py
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/warmup-gates-latest.json
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/warmup-gates-observation-20261031T105411453786Z.json
+evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/warmup-stage-paths.txt

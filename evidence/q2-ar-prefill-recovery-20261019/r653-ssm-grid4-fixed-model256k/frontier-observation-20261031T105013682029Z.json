@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"plan_sha256\": \"b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812\", \"current_case\": \"control-warmup\", \"completed_cases\": [{\"actual_exit_code\": 0, \"case\": \"profile-control-262144\", \"event\": \"case_complete\", \"index\": 0}, {\"actual_exit_code\": 0, \"case\": \"profile-candidate-262144\", \"event\": \"case_complete\", \"index\": 1}], \"latest_complete_frontier_in_bounded_tail\": {\"context\": 235520, \"point\": 114, \"output_tokens\": 128, \"warmup\": true, \"measured\": false}, \"bytes_read\": 3145728, \"tail_offset\": 64762354, \"partial_last_line\": false, \"actual_owned_GPU_clients\": [{\"pid\": 189076, \"start_ticks\": 84420567, \"executable\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-grid4-fixed-model256k-20261031-r653/qwen-control\"}], \"performance_result_claimed\": false, \"restarted\": false, \"release_present\": false}\n",
+  "stderr": "",
+  "metadata_only": true
+}

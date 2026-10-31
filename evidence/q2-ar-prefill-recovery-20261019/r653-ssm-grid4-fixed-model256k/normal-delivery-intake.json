@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "scope": "source-derived intake before normal delivery;not an implementation or product qualification",
+  "GPU_used": false,
+  "new_model_requests": 0,
+  "normal_grid4_automatic_delivery_present": false,
+  "selected_R648_unchanged": true,
+  "existing_C17_shape_alias_owner_reusable": true,
+  "actual_private_model_boundary": "tools/qualification/ssm-grid4-fixed-model-entry.cpp:lie_hip_qwen_f16_ssm_variant",
+  "actual_normal_model_boundary": "kernels/hip/qwen_flash/ssm_q8_model_entry.inc:lie_hip_qwen_f16_ssm_variant",
+  "actual_normal_numerical_delivery": "LieSsmQ8BufferEnqueue<true> -> DenseF16SsmLdsColourKernel<> + SsmConvBoundaryKernel",
+  "actual_normal_HC_module_owner": "cmake/qwen-hc-up-panel-delivery.cmake replaces attention_fixed_surface.hip with hc-up-panel-view.hip and copies source properties",
+  "diagnostic_flag_compatibility_risk": "A new enabled LIE_*_DIAGNOSTIC variable disables automatic normal HC through other_diagnostic;do not silently reuse the private comparator as normal delivery.",
+  "no_runtime_test_of_new_normal_build_claimed": true,
+  "source_sha256": {
+    "cmake/qwen-ssm-delivery.cmake": "00663f0a077126e618d97479d7590db6e76f467567cc0ea466815065abdda0e4",
+    "cmake/qwen-hc-up-panel-delivery.cmake": "1cdd104365dbfa74b4c9a5809d068f9151839489467d3be85c5459ce77b3836e",
+    "cmake/gufo-runtime/CMakeLists.txt": "5a2b7f3746340005bbc1d816293c881d45711b77bee5e04d090f35c734e4e118",
+    "kernels/hip/qwen_flash/f16_projection.hip": "66381bce137281e8148a516000a29401e0a545efe374098896c2371a3f457dd5",
+    "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "5d8c66bf6a76c67b2e04521ca3f8d6f1cb11e1491bd365255459b3cdc7aec4bd",
+    "kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc": "a0b95be900e7bb4a45a3e22d5214c16869e95da80638306984132080ed32f472",
+    "src/models/qwen_ssm_component.c": "bbb0265d668e75eaae51dfae8efa8a91ba5a3df5abba84e96351ffc7e274b2cc",
+    "tools/qualification/ssm-grid4-fixed-model-entry.cpp": "5bd6fc476459e19d9a4b5256ea3e106668587baaaf883c8fca62d7ac2d4c6849",
+    "tools/qualification/ssm-grid4-fixed-hc-view.hip": "e6d983678a5bab014dccb23e37492d3073e466a0e0c16e5a74b9c756beb4d90a",
+    "tools/qualification/ssm-grid4-fixed-compose.py": "f6e06fc8615cf9493f182fb584d0a72dae42be104bc43884c12070a27e3d1eb3",
+    "include/lie/qwen_ssm_grid.h": "9c6f6217fa4a820968c205fecbd783dca34202f2f214d2710322918c8c6a3015"
+  },
+  "required_before_default": [
+    "Complete R653 model,full outputs,hashes,replay,strong closure and external release.",
+    "If justified by full-context evidence,wire the same qualified numerical function through the shared normal C17 envelope.",
+    "Preserve all old native functions/full metadata,the qualified fixed4 function and36other complete images;preserve HC source-property inheritance.",
+    "No permanent private environment override,renamed retained dispatcher or second full projection TU in normal delivery.",
+    "Retain native ragged/alternate-shape/tile128/decode paths and sticky enqueue failure.",
+    "Verify owning-TU build selection for normal/diagnostic/unoptimized/other-device profiles,bench/server shared owner and actual automatic GPU calls."
+  ],
+  "algorithms_changed": false,
+  "qualified_sources_modified": false,
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "future_grant": false
+}
