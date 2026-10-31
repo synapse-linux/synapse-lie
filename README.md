@@ -1,11 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R660 actual reuse-aware Q2 GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-COMPONENT-R660.md)
+passes all 33 complete array pairs, 1056 FP64 witnesses, three changed-descriptor
+graph replays, actual full loaded images, 40 hashes and exact CPU replay.
+Complete operator latency changes **-1.424602% for skewed routing** (all six
+pairs and both orders) and **+0.181066% for uniform40** (opposing order signs).
+All warmups and counterevidence are published. The private instance proceeds
+toward a matched original-model screen; no PP/TG or normal promotion is claimed.
+
 [R659 reuse-aware Q2 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-PREPARATION-R659.md)
 keeps native coordinates for descriptor groups without repeated experts.
 Six CPU/sanitizer tests, four wrong-map mutants, actual local HIP compilation
-and complete native/ABI/ISA checks pass. GPU numerical/operator timing remains
-pending; this checkpoint supplies no new model PP/TG or normal promotion.
+and complete native/ABI/ISA checks pass. R660 above subsequently closes its
+GPU numerical/operator gate; the R659 checkpoint itself supplied no model rate.
 
 [R658 actual Q2 grid-traversal GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md)
 passes 33 complete output-array pairs, 1056 FP64 witnesses, graphs, full loaded

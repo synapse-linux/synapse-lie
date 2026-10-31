@@ -5,17 +5,17 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R658 complete Q2 grid traversal GPU test:33full pairs/1056FP64/3graphs/38hashes/replay;uniform+2.397271%latency,skew-2.051434%;private routing-dependent follow-up.",
-  "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. R658 private Q2 is not admitted.",
+  "latest_completed_block": "R660 complete reuse-aware Q2 GPU operator:33full arrays/1056FP64/3changed-descriptor graphs/40hashes/replay;skew-1.424602% all6pairs,uniform+0.181066% opposing orders;private model screen pending.",
+  "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. Private R660 Q2 model screen is pending.",
   "latest_release": {
-    "label": "lie-q2-grid4-20261031-r658",
-    "plan_sha256": "a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138",
-    "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
-    "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832",
-    "released_at": "2026-10-31T13:57:15.709142+00:00",
+    "label": "lie-q2-reuse4-20261031-r660",
+    "plan_sha256": "0773676f25e8ef60d818d291ceb971dea99d54b82fabbcfc229ba7f95b7033e2",
+    "strong_sha256": "28051478c62a26a560e8386e33697ef6077b61efe17ac9e87ba4f55a1eb90462",
+    "release_sha256": "9a6e0b6348b4e2f78ffb9ac8ba813833e78bb38ab3f23bde1996b78ed8620424",
+    "released_at": "2026-10-31T14:45:00.280823+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 38,
+    "artifact_hashes_verified": 40,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Investigate routing-aware operand reuse and retain the native route where no weight-panel reuse exists;qualify any new selector and complete operator before original-model PP/AR and normal admission.",
+  "next": "Wire this exact private instance through the shared ordinary-prefill owner for a matched original-model C1 PP2048/TG128 ABBA screen;retain uniform overhead and all phase/context counterevidence. Normal admission requires its own model qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,14 +50,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-grid4-20261031-r658",
-    "plan_sha256": "a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138",
-    "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
-    "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832",
-    "released_at": "2026-10-31T13:57:15.709142+00:00",
+    "label": "lie-q2-reuse4-20261031-r660",
+    "plan_sha256": "0773676f25e8ef60d818d291ceb971dea99d54b82fabbcfc229ba7f95b7033e2",
+    "strong_sha256": "28051478c62a26a560e8386e33697ef6077b61efe17ac9e87ba4f55a1eb90462",
+    "release_sha256": "9a6e0b6348b4e2f78ffb9ac8ba813833e78bb38ab3f23bde1996b78ed8620424",
+    "released_at": "2026-10-31T14:45:00.280823+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 38,
+    "artifact_hashes_verified": 40,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -19079,7 +19079,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Investigate routing-aware operand reuse and retain the native route where no weight-panel reuse exists;qualify any new selector and complete operator before original-model PP/AR and normal admission.",
+  "next_CPU_action": "Wire this exact private instance through the shared ordinary-prefill owner for a matched original-model C1 PP2048/TG128 ABBA screen;retain uniform overhead and all phase/context counterevidence. Normal admission requires its own model qualification.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -22665,6 +22665,22 @@
   "r658": {
     "receipt": "docs/development/validation/qwen-q2-grid4-component-r658-2026-10-31.json",
     "receipt_sha256": "445c9f2d9cbf69b77c88327e0331fdfb680c63fe543f39a458ec1ae287e25fa0",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true,
+    "subsequent_followups": [
+      "r659",
+      "r660"
+    ]
+  },
+  "r659": {
+    "receipt": "docs/development/validation/qwen-q2-reuse4-preparation-r659-2026-10-31.json",
+    "receipt_sha256": "da3f41bb8342c9c6d7d8ab9e00eba86cfb314b80e9e7e11ad3453ad3752a26b5",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
+  },
+  "r660": {
+    "receipt": "docs/development/validation/qwen-q2-reuse4-component-r660-2026-10-31.json",
+    "receipt_sha256": "90e28d0e8fc2f6955d34b63c0a94fd01b4036cec2f656c2341ecc2a654d8cade",
     "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
     "scope_is_receipt_not_whole_goal": true
   }

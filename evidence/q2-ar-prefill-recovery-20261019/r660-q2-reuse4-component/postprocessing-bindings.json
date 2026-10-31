@@ -1,0 +1,29 @@
+{
+  "CPU_only": true,
+  "GPU_relaunch": false,
+  "newly_added_after_freeze": [
+    "collect.py",
+    "replay.py",
+    "replay-source.py",
+    "publish-result.py",
+    "verify-result.py"
+  ],
+  "donor": "evidence/q2-ar-prefill-recovery-20261019/r658-q2-grid4-component",
+  "donor_sha256": {
+    "collect.py": "4691678ece1ba48a0a79211fc9ba6490dff7b61ce4ceccc387617ec081aaf6ab",
+    "replay.py": "d76eafc961b6517363f93e364010402b3252d0319250101ab597331e5724b94e",
+    "replay-source.py": "ab36bab7cbaab2548ab2653f51cb818d9ddde395289ce58e34c78ac91f7b4e43"
+  },
+  "adaptations": [
+    "One unchanged generic metadata collector",
+    "One unchanged generic post-release replay launcher",
+    "Exact R660 run/reader identities and added changed-descriptor replay assertion"
+  ],
+  "new_CPU_analysis_source_sha256": {
+    "collect.py": "4691678ece1ba48a0a79211fc9ba6490dff7b61ce4ceccc387617ec081aaf6ab",
+    "replay.py": "d76eafc961b6517363f93e364010402b3252d0319250101ab597331e5724b94e",
+    "replay-source.py": "3e55108d4cbad0d70e6b383be3e81b6e58da844c8ace27fa6ede691162fcd3a2",
+    "publish-result.py": "3bc21b3abb77acc32f7132d168897dc5ed12f31de1aba0ad4ccaaf3c14e31717",
+    "verify-result.py": "32a9d1091613c4f78c6e6306fd85e0db3006a5ce0c9f91afac142fe819c9ab0d"
+  }
+}

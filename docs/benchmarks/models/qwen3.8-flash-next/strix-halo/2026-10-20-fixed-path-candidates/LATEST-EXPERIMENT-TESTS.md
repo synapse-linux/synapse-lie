@@ -5,7 +5,8 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
-| R659 reuse-aware Q2 traversal | Actual local HIP/client build; six CTests/sanitizers; 21,453,200 coordinates/mode; four wrong-map mutants; reader/ABI/full-function checks pass | Pending fresh scope; changed-descriptor graph fixture implemented, not run on GPU | None; operator and model performance remain unmeasured |
+| R660 actual reuse-aware Q2 operator | Exact R659 numerical objects;47 keeper/18 fresh-state controls;full saved replay | Fixture/review/driver0;33 full arrays/1056FP64/three changed-descriptor graphs/typed frame/full loaded images/40hashes/two scans pass | No model test;skew operator latency-1.424602% in6/6pairs/both orders;uniform+0.181066% with opposing orders |
+| R659 reuse-aware Q2 traversal | Actual local HIP/client build; six CTests/sanitizers; 21,453,200 coordinates/mode; four wrong-map mutants; reader/ABI/full-function checks pass | Completed subsequently by R660; R659 itself is CPU/static preparation | None at this preparation checkpoint;normal R654 retained |
 | R658 actual Q2 group4 operator | Exact R657 numerical objects; 41 new + 76 inherited reader controls; 47 keeper + 17 fresh-state controls | Fixture/review/driver 0; 33 full arrays, 1056 FP64, graphs/typed arguments/full images, 38 hashes/replay/retirement pass | No model test; operator latency +2.397271% uniform40 / -2.051434% skew; global instance remains private |
 | R657 private Q2 group4 traversal | Five CTests/sanitizers, actual HIP/client build, 42 native functions/full metadata exact; three expected capability refusals | Completed subsequently by R658; R657 itself was CPU/static only | None; normal R654 unchanged |
 | R656 current selected-kernel intake | Actual closed R655 raw CSVs, all 110 kernel / 26 family rows, phase totals and current static Q2 function verified | No new GPU request; reuses R655 diagnostic data | Not a new rate test; original Q2 down costs 149.885 ms/chunk2048 |
@@ -23,7 +24,15 @@ completed GPU follow-ups, numerical checks, original samples and closure receipt
 [R659 preparation](Q2-REUSE4-PREPARATION-R659.md) is the new private reuse-aware
 follow-up. It does not replace R658's actual numbers with a prediction. Six
 final CPU tests pass after retaining/correcting a Python selection failure;
-the GPU numerical/operator gate is explicitly open.
+R660 now closes the separate actual GPU numerical/operator gate.
+
+[R660 actual GPU qualification](Q2-REUSE4-COMPONENT-R660.md) retains both
+distributions and all16warmup/measured pairs. Skew improves every pair and both
+orders;uniform mean is slower with opposing order signs. Full33array/1056FP64
+and three changed-descriptor graph replays pass,as do actual full loaded images,
+40hashes and exact CPU replay. No normal/model promotion or noninferiority claim.
+The next gate is a private original-model C1 PP2048/TG128 ABBA screen through
+the shared prefill owner. The latest actual model-rate result remains R655.
 
 [R658 actual GPU comparison](Q2-GRID4-COMPONENT-R658.md) now follows
 [R657 implementation/CPU tests](Q2-GRID4-PREPARATION-R657.md) and

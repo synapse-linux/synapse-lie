@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_GPU_execution": false,
+  "numerical_objects_reused_exact": true,
+  "client": {
+    "path": "build/q2-reuse4-r659/lie-q2-reuse4-qualify",
+    "sha256": "51c9965c0553c6062136bebceafcd4718529bb078bdb70b4557f0dc3c7992bf1",
+    "bytes": 2532488,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "q2-reuse4",
+      "timing_conditioning_calls": 2,
+      "timing_repeats": 8,
+      "performance_assessed": false
+    },
+    "images": {
+      "parent": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r659-q2-reuse4-preparation/original-images/co00.hsaco",
+        "sha256": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+        "bytes": 2174480,
+        "symbol": "_ZN3lie8qwen_hip6routed25RoutedQ2HalfStorageKernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+        "display_name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+      },
+      "candidate": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r659-q2-reuse4-preparation/candidate-images/co00.hsaco",
+        "sha256": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915",
+        "bytes": 107640,
+        "symbol": "_ZN3lie8qwen_hip6routed20RoutedQ2Reuse4KernelILNS1_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_j",
+        "display_name": "void lie::qwen_hip::routed::RoutedQ2Reuse4Kernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*, unsigned int)"
+      }
+    }
+  },
+  "prior_preparation_sha256": "da3f41bb8342c9c6d7d8ab9e00eba86cfb314b80e9e7e11ad3453ad3752a26b5",
+  "source_sha256": {
+    "tools/qualification/q2-reuse4-map.h": "1cd5fc872f99e793b1630b7240e2df37c718396d563c726b7dbef127ad926794",
+    "tools/qualification/q2-reuse4-probe.h": "0bc7bc9a908a783a01e5b80ae6c31320b1053f17234659a3b070d4d2c04e618f",
+    "tools/qualification/q2-reuse4-probe.hip": "92f3173c985392beebae2a49190f56493e5390711d9be53d0317e4b9fa6b2fa2",
+    "tools/qualification/q2-reuse4-compose.py": "55b97539638165a1c3b627a543e0e1b4328e77220d218f5033e7cad43fbc3bf5",
+    "tools/qualification/test-q2-reuse4-map.c": "12d77678de0562fad7f026bd99e4fe54c547e5f411c870a81743a1eb0a8447a2",
+    "tools/qualification/test-q2-reuse4-compose.py": "8fce02b5eeccf55dab834185f123a8ab3090bc3c34f4cde1e84363d2c3845ce4",
+    "tools/qualification/review-q2-reuse4.py": "bce5f3bb52a40783a3012da8c86569d2d0e034701819c2a931d425809adb5e2d",
+    "tools/qualification/test-q2-reuse4-review.py": "3b1eaf8399c748cd49c884934e479718c8c294fb3503b036d92f9dee920053eb",
+    "tools/qualification/audit-q2-private-traversal.py": "25fab5317d0ec6e048662b0b526e6c7ddea40edc92ad13e7905c448d808902f5",
+    "tools/qualification/q2_reuse4/CMakeLists.txt": "2d359ba186be4ab05dbd46b5593e73576a83bb255f01f8948b7b4a3e53b1e2fc",
+    "tools/qualification/q2-grid4-map.h": "a7a869589806a6bd83b0eb1dbd7739f2437d9cfb4774b4c2d609879f8ef8c7e0",
+    "tools/qualification/q2-grid4-entry.inc": "4b107cdd71fc023f2a83f6c35e321e7e4ec58397c9c40b521712943b84b2ebf6",
+    "tools/qualification/q2-grid4-compose.py": "8a09475698f8815e0423a3419604762334d05629b616e0139be4f8d568f3d22b",
+    "tools/qualification/q2-wave-gpu.cpp": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+    "tools/qualification/test-q2-grid4-entry.cpp": "97ebdd6cb4c7a4e87fa06821956e7e26d7cf646a4155106779543f124e6aaa99",
+    "tools/qualification/review-q2-grid4.py": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11",
+    "tools/qualification/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "tools/qualification/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "tools/qualification/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "kernels/hip/qwen_flash/routed.hpp": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4",
+    "kernels/hip/qwen_flash/routed.hip": "85b2a2ffe2248fc8b8942804fd81fe3cb19fc4726cd1f4d16ff815bbd85aebf4",
+    "src/models/qwen_routed.c": "4be7e6963316a06f4cf5afc3c9e08d2f9ce5ccd1d8a0bca4210fc8752a49ab23"
+  }
+}

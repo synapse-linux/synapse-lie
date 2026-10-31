@@ -1,0 +1,21 @@
+{
+  "state": "GPU_COMPONENT_QUALIFIED_MODEL_SCREEN_PENDING",
+  "favorable_distributions": [
+    "skewed"
+  ],
+  "regressing_mean_distributions": [
+    "uniform40"
+  ],
+  "all_pairs_and_both_orders_favorable": [
+    "skewed"
+  ],
+  "opposite_order_signs": [
+    "uniform40"
+  ],
+  "retain_favorable_and_contrary_evidence": true,
+  "normal_model_admission": false,
+  "minimum_gain_threshold": null,
+  "context_or_routing_cutoff_fitted": false,
+  "next_action": "Wire this exact private instance through the shared ordinary-prefill owner for a matched original-model C1 PP2048/TG128 ABBA screen;retain uniform overhead and all phase/context counterevidence. Normal admission requires its own model qualification.",
+  "unchanged_component_retry_planned": false
+}

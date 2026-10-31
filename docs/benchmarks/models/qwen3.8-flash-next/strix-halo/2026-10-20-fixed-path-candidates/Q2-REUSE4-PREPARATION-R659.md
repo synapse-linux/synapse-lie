@@ -7,6 +7,12 @@ Implementation, compilation and CPU/static checks pass. **GPU numerical and
 performance qualification is pending.** No new model PP/TG result or normal
 promotion is established by this checkpoint; normal R654 remains selected.
 
+**Follow-up:** [R660 actual GPU qualification](Q2-REUSE4-COMPONENT-R660.md)
+subsequently passes the complete numerical/graph/image gate and measures both
+distributions. Skew improves1.424602%;uniform mean is slower0.181066% with
+opposing order signs. The original-model screen remains open. Statements below
+describe the R659 preparation checkpoint,not the later completed GPU follow-up.
+
 ## Measured motivation and one hypothesis
 
 The current R655 trace intake, R656, prices original routed Q2 down at

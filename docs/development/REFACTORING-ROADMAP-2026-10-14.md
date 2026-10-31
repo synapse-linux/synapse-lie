@@ -24,9 +24,11 @@
       per physical group; preserve native coordinates for groups without reuse.
       Reversible canonical body, six CPU/sanitizer tests, four wrong-map mutants,
       reader refusals and full native/ABI/resource/ISA checks pass.
-- [ ] Qualify the new selector on GPU: complete arrays/FP64, changed-descriptor
-      graphs, actual loaded images and complete-operator timings, including
-      predicate overhead. No pattern label or context cutoff fitted to R658.
+- [x] R660 qualify the selector on GPU:33 full pairs/1056 FP64,three changed-
+      descriptor graph replays,actual full loaded images/typed frame,40hashes,
+      exact CPU replay and two retirement scans pass. Skew latency-1.424602%
+      in6/6pairs/both orders;uniform+0.181066% with opposing orders retained.
+      All selector cost is timed;no fitted pattern/context cutoff or gain floor.
 - [ ] Original-model PP2048/TG128 ordinary-AR screen, full context qualification
       and normal/shared admission of a supported improvement. The global R657
       instance stays private after its uniform regression; keep skew evidence.
@@ -36,7 +38,8 @@ P03 instance, not a new phase or completion of the larger optimization goal.
 [Measured motivation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-KERNEL-COSTS-R656.md).
 [Code, actual tests and remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-PREPARATION-R657.md).
 [Actual GPU comparison and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md).
-[Reuse-aware implementation and pending GPU gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-PREPARATION-R659.md).
+[Reuse-aware source/build/CPU checkpoint](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-PREPARATION-R659.md).
+[Actual reuse-aware GPU result and every sample](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-COMPONENT-R660.md).
 
 ## October 31 — current P05 HC and P01 SSM delivery complete; broader optimization remains open
 

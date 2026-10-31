@@ -1,0 +1,86 @@
+{
+  "artifact_hashes": {
+    "admission.json": "3f1592dfac75f4d2c714c79414c550ee3a57c67603b5057e300e7c7c0ca1c809",
+    "case-0-native-reuse4.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-native-reuse4.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-native-reuse4.observations.json": "9f131a5359e5e37129743e63931c917b90c2a28d8402dde2cce5e0c75de8f725",
+    "case-0-native-reuse4.usage.json": "de723ae6da30036c333af87dea90ba3d0b4f45210a388486621aaf30660f083b",
+    "component.json": "22122bf441ea7461122623195afb3edf783818877854fb7a3e6d52efa9b7eccb",
+    "core-case.py": "963bff02c7584ea2fee79d9c0a1e5776d917f16c5ac09b24ca318e273ff9cacd",
+    "expected-candidate.hsaco": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915",
+    "expected-parent.hsaco": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+    "fixture": "51c9965c0553c6062136bebceafcd4718529bb078bdb70b4557f0dc3c7992bf1",
+    "fixture-preflight.log": "fc703f9e66f16e805db4cf605199607c232247fab5d47296c5ca95df2ffd9e42",
+    "independent-review.json": "ad4ec2444b5cc5bdd9a3804a4a02baccb8ada5c04830b067972371612204502a",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "f5b7394cc40fc105adf759adfc28d77e8bc50b355d1bb6bfb38c04499bc27e14",
+    "independent-review.usage.json": "c056a6514aac04d7432b59e41106b1d99b850241c83c852e4e7ef930176bfca1",
+    "native-reuse4/arrays.bin.gz": "e18fca98419842668da1e8328f424536fb8b16cfff19b0f2f1ca30316bc5340a",
+    "native-reuse4/arrays.bin.gz.witness.jsonl": "65807ee9ae65215cd85dcd2c44954cab2c9b4603431561462354869500939651",
+    "native-reuse4/expected-candidate.hsaco": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915",
+    "native-reuse4/expected-parent.hsaco": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+    "native-reuse4/fixture": "51c9965c0553c6062136bebceafcd4718529bb078bdb70b4557f0dc3c7992bf1",
+    "native-reuse4/fixture-exit.json": "73fb37d2dd8d808979d24a0d9533188ecb5d24678d79e4d398a3bdd569f8fc4b",
+    "native-reuse4/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-reuse4/fixture.stdout.jsonl": "e200fdcf4867fba299dfe794cc0e953b7d3b4c0909e0abfc8b17125da7fd6a09",
+    "native-reuse4/loaded-candidate-storage.hsaco": "587054114734b005ad41c382f0cf2da5321b68422f3e7e2b5f713d9c512ca915",
+    "native-reuse4/loaded-codeobjects.json": "0f52f716f9453da076b6f76453949befb8181e7db6d3f2d08e57c8a226c1fb75",
+    "native-reuse4/loaded-parent-storage.hsaco": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+    "native-reuse4/plan.json": "22122bf441ea7461122623195afb3edf783818877854fb7a3e6d52efa9b7eccb",
+    "native-reuse4/q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "native-reuse4/review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "native-reuse4/review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "native-reuse4/review-q2-grid4.py": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11",
+    "native-reuse4/review-q2-reuse4.py": "bce5f3bb52a40783a3012da8c86569d2d0e034701819c2a931d425809adb5e2d",
+    "plan.json": "0773676f25e8ef60d818d291ceb971dea99d54b82fabbcfc229ba7f95b7033e2",
+    "q2-array-oracle.py": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+    "review-attention-mask-union-run.py": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+    "review-q2-code-reuse.py": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+    "review-q2-grid4.py": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11",
+    "review-q2-reuse4-window.py": "e78a3ff03cdb7f49a100f3046f298bda44abd2df9c0dfa7fe19ff0bb36a6fa4f",
+    "review-q2-reuse4.py": "bce5f3bb52a40783a3012da8c86569d2d0e034701819c2a931d425809adb5e2d"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "native-reuse4",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "ad4ec2444b5cc5bdd9a3804a4a02baccb8ada5c04830b067972371612204502a",
+  "label": "lie-q2-reuse4-20261031-r660",
+  "owned_identities": [
+    {
+      "pid": 192334,
+      "process_group": 192334,
+      "start_ticks": 85904570
+    },
+    {
+      "pid": 192343,
+      "process_group": 192343,
+      "start_ticks": 85906026
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "0773676f25e8ef60d818d291ceb971dea99d54b82fabbcfc229ba7f95b7033e2",
+  "scans": [
+    {
+      "groups": {
+        "192334": [],
+        "192343": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "192334": [],
+        "192343": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-10-31T14:45:00.280566+00:00"
+}

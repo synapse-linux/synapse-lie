@@ -1,3 +1,29 @@
+## 2026-10-31 — R660 actual reuse-aware Q2 GPU qualification complete
+
+The exact R659 client passed one bounded GPU fixture,masked preflight,frozen
+review and original driver (all exit0). All33 full array pairs/1056 independent
+FP64 witnesses,112 invalid calls,guards/tails/sparse descriptors/zero input,
+one two-node graph/one edge,typed13th count/100-byte frame and both complete
+actually loaded images pass. Three graph replays change activations and
+descriptor order at the same addresses;the same657-descriptor multiset is
+preserved. Reuse/native groups109/56,0/165,109/56 are checked input properties,
+not hardware counters. Original order is restored before timing.
+
+Complete eager operator plus stream synchronization includes selector cost.
+Skew2.927963271 ->2.886251438ms (-1.424602%),all6pairs/both orders favorable.
+Uniform40 2.930010333 ->2.935315583ms (+0.181066%),2/6favorable and opposing
+orders. All16pairs/warmups retained;no cutoff,gain floor or noninferiority
+claim. These operator numbers do not predict model PP/TG or identify a cache
+cause. Retain both signs and prepare a private shared-prefill model screen.
+
+All40 hashes,exact full saved CPU replay and two external scans pass.
+Strong28051478c62a26a560e8386e33697ef6077b61efe17ac9e87ba4f55a1eb90462;
+release9a6e0b6348b4e2f78ffb9ac8ba813833e78bb38ab3f23bde1996b78ed8620424.
+Independent publication verification checks every pair/order and the unchanged
+R654 selection/history. No new model inference,normal promotion or MTP work.
+Broader P03/2300PP/37ordinary-AR remain open.
+[Actual test,tables,samples and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-COMPONENT-R660.md).
+
 ## 2026-10-31 — R659 descriptor-reuse Q2 traversal implemented, GPU gate pending
 
 R658's retained uniform regression and skew benefit now have a distinct

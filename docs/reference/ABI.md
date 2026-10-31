@@ -9,7 +9,10 @@ ABI remains6. Expert equality is evaluated from current device descriptor
 contents per physical group; no new mutable host state or borrowed buffer is
 added. The fixture preserves addresses while changing descriptor order between
 graph replays. CPU/static checks pass; actual GPU contents/replays, loaded
-images and timing remain pending for this new instance.
+images and timing were pending at that checkpoint. R660 subsequently verifies
+all three changed-descriptor GPU graph replays,complete arrays,typed count and
+both complete actually loaded images. This remains a private numerical ABI,
+not a normal-model admission or a public execution-ABI change.
 
 ## Private Q2 coordinate qualifier — R657
 

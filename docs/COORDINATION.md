@@ -1,3 +1,20 @@
+## 2026-10-31 — R660 reuse-aware Q2 actual GPU FINE
+
+Run `lie-q2-reuse4-20261031-r660`,plan SHA256
+`0773676f25e8ef60d818d291ceb971dea99d54b82fabbcfc229ba7f95b7033e2`.
+Admitted `2026-10-31T14:44:35.876193+00:00`,supervisor PID/start
+`192326/85903914`. Masked preflight,single fixture,frozen review and original
+driver exit0. All40 hashes and independent full saved CPU replay pass.
+Strong SHA256 `28051478c62a26a560e8386e33697ef6077b61efe17ac9e87ba4f55a1eb90462`.
+Release SHA256 `9a6e0b6348b4e2f78ffb9ac8ba813833e78bb38ab3f23bde1996b78ed8620424`
+at `2026-10-31T14:45:00.280823+00:00`.
+Two external scans find owned PID/start/groups absent,KFD empty,unchanged
+boot/model stat and exact registry/receipt links. Scans precede CPU replay;
+no extra later scan or waived lock/port operation is claimed. Owner-waived
+leases=[]/ports=[];no own job/FD/lease/waiter/reservation/future grant remains.
+Normal R654 selected,MTPpaused;new model scope still requires fresh admission.
+[Scope and actual closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-COMPONENT-R660-PLAN.md).
+
 ## 2026-10-31 — R659 local reuse-aware Q2 preparation only
 
 Local GPU-masked compilation, CPU/sanitizer tests and static ISA/image audits
