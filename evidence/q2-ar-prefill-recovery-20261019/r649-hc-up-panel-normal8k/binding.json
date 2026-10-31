@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "accepted_full_GPU_images_exact": true,
+  "actual_host_call_chain_built": true,
+  "build_receipt_sha256": "4f5d298db6b98bba9cab20899664b992316f217f1016d87af9257bdc8bb02d3f",
+  "binary_sha256_by_arm": {
+    "OFF": "32f8576a5f00830633de4c5d3aa838a6d23e01ae64fc15684e51ae87d78caf93",
+    "ON": "b3fd9b2f73dcff76139f1dafc1ac2ecf548e03e9fb4d67f9f134b3bf8a26f794"
+  },
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_hc_kernels": {
+    "deferred": "lie::qwen_hip::hc::HcMixDeferredNormKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)",
+    "view": "void lie::qwen_hip::f16_projection::(anonymous namespace)::HcQ8NormViewMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)"
+  },
+  "candidate_hc_kernels": {
+    "deferred": "lie::qwen_hip::hc::HcMixDeferredPanelKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)",
+    "view": "void lie::qwen_hip::f16_projection::HcQ8NormViewPanelMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)"
+  },
+  "pack_kernel": "lie::qwen_hip::hc_panel::HcUpPanelPackKernel(unsigned short const*, unsigned short*)",
+  "expected_image": {
+    "native-deferred": {
+      "bytes": 1078456,
+      "sha256": "44911939a1f5e8c37e40a1b5b8b303c20f867c8c347dd045d976900d8bdc224f"
+    },
+    "native-view": {
+      "bytes": 2089040,
+      "sha256": "3934e218c14046b2d645438e120a8272848db51c9f731daba9fcd410b3761dad"
+    },
+    "panel-deferred": {
+      "bytes": 1143272,
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59"
+    },
+    "panel-view": {
+      "bytes": 2173840,
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799"
+    },
+    "pack": {
+      "bytes": 41136,
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6"
+    }
+  }
+}

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+**Next actual normal delivery test: R649 frozen, not yet admitted.**
+Two actual normal binaries, no HC diagnostic override; PP2048/TG128 C1AR,
+2K–8K ABBA plus separate profiles and warmups. R648 remains CPU/build-only
+until this actual scope passes. [Frozen scope](HC-UP-PANEL-NORMAL8K-R649-PLAN.md).
+
 **Latest host delivery block: R648, prepared and verified; normal GPU gate pending.**
 The shared C17 owner now selects HC panels automatically in normal gfx1151
 builds. Bench/server/captured link and masked preflights pass;all37complete

@@ -1,3 +1,13 @@
+## 2026-10-31 — R649 frozen normal HC delivery scope
+
+Run `lie-hc-up-panel-normal8k-20261031-r649`, planSHA256 `737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6`.
+Two actual normal binaries, two diagnostic8K profiles, two warmups, four
+PP2048/TG128 C1AR/noMTP ABBA walks through8K. Whole2400s/CPU100C.
+R647 strong/release/artifacts/replay and fresh read-only registry/KFD/model
+checks pass. Runtime repeats live gates. Owner-waived leases=[]/ports=[];
+not admission, no future grant. Normal R627 selected until actual result.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649-PLAN.md).
+
 ## 2026-10-31 — R647 full-context HC panel FINE
 
 Run`lie-hc-up-panel-model256k-20261031-r647`,plan SHA256`e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0`.

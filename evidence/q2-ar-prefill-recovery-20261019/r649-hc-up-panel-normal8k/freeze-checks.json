@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "negative_controls": [
+    "boot_id",
+    "tail",
+    "strong_sha256",
+    "release_sha256",
+    "kfd",
+    "model_stat",
+    "memory_available_kib",
+    "disk_free_bytes",
+    "CPU_mC",
+    "profiler_sha256",
+    "installed_files",
+    "storage",
+    "hc_inventory",
+    "tail-event",
+    "tail-label",
+    "tail-boot_id",
+    "tail-receipt",
+    "tail-receipt_sha256",
+    "tail-strong_closure_sha256",
+    "tail-future_grant"
+  ],
+  "actual_R647_174_artifacts_and_exact_replay_reverified": true,
+  "source_sha256": {
+    "freeze-plan.py": "139606cb4c2dadff34180e3a6bb951537db77b3148c832427164e094ac226843",
+    "test-freeze.py": "a7782f0d21742059612448b2da927c802a8096b99e96e9946ff65d5ee7a3d2d7"
+  }
+}

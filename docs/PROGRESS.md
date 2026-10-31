@@ -1,3 +1,11 @@
+## 2026-10-31 — R649 automatic normal delivery GPU comparison frozen
+
+R648 host tests do not close the actual GPU gate. R649 now compares saved
+R627 against automatic normal R648, without HC diagnostic overrides, using
+2K–8K PP2048/TG128 C1AR/noMTP warmups/ABBA plus two separate launch profiles.
+Method/fresh-state CPU tests pass; no GPU admission or result yet.
+[Exact bounded scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649-PLAN.md).
+
 ## 2026-10-31 — R648 shared automatic HC normal delivery prepared
 
 Normal bench/server/captured now use one C17 HC selection and immutable owner,
