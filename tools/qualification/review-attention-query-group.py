@@ -99,8 +99,9 @@ def fp64(s, mask, rows):
     return result.reshape(len(rows),WIDTH)
 
 
-def check_archive(path, expected=None):
+def check_archive(path, expected=None, *, exact_pair=False, candidate_queries=1):
     assert __debug__, 'Assertions must remain enabled'
+    assert candidate_queries in (1,4)
     path = Path(path)
     expected = specs() if expected is None else expected
     assert path.is_file() and not path.is_symlink() and 12 <= path.stat().st_size < 2**31
@@ -130,6 +131,8 @@ def check_archive(path, expected=None):
             for a in (parent,candidate):
                 assert np.isfinite(a).all() and np.all(a != -12345), 'Nonfinite/unwritten result'
             delta = np.abs(parent.astype(np.float64)-candidate)
+            if exact_pair:
+                assert parent.tobytes()==candidate.tobytes(), 'Full-output exact-to-parent bits differ'
             assert np.all(delta <= PAIR_ABS+PAIR_REL*np.abs(parent.astype(np.float64))), 'Full-output paired bound'
             for a in (parent,candidate):
                 tail = np.frombuffer(take((n-first)*WIDTH*4),dtype='<f4').reshape(n-first,WIDTH)
@@ -148,7 +151,7 @@ def check_archive(path, expected=None):
             by_dim = np.max(delta.reshape(n,24,256),axis=(0,1))
             per_head = np.max(delta.reshape(n,24,256),axis=2)
             native_row = ((np.arange(n)[:,None]%4)*12 + np.arange(24)[None,:]%12)%16
-            candidate_row = np.broadcast_to(np.arange(24)[None,:]%12,(n,24))
+            candidate_row = ((np.arange(n)[:,None]%candidate_queries)*12 + np.arange(24)[None,:]%12)%16
             native_mod = [float(np.max(per_head[native_row==i])) if np.any(native_row==i) else 0 for i in range(16)]
             candidate_mod = [float(np.max(per_head[candidate_row==i])) if np.any(candidate_row==i) else 0 for i in range(16)]
             records.append(dict(index=s['index'],rows=n,start=s['start'],complete_elements=n*WIDTH,
@@ -165,8 +168,9 @@ def check_archive(path, expected=None):
                 actual_GPU_launch_proven=False,model_performance_assessed=False)
 
 
-def check_log(path, expected=None):
+def check_log(path, expected=None, *, wave_staging=False):
     expected = specs() if expected is None else expected
+    arm_field = 'arm' if wave_staging else 'width'
     events = [json.loads(line) for line in Path(path).read_text().splitlines()]
     assert events and all(isinstance(e,dict) and e.get('event') in ('graph','numeric','timing','final') for e in events)
     numeric = [e for e in events if e['event']=='numeric']
@@ -178,6 +182,8 @@ def check_log(path, expected=None):
         assert e['refusals']==8
         for k in ('pair_max_abs','parent_FP64_max_abs','candidate_FP64_max_abs'):
             assert type(e[k]) in (float,int) and math.isfinite(e[k]) and e[k]>=0
+        if wave_staging:
+            assert e['pair_max_abs']==0, 'Exact-to-parent numerical log differs'
     timings = [e for e in events if e['event']=='timing']
     assert len(timings)==12*sum(s['timed'] for s in expected)
     for s in expected:
@@ -185,7 +191,7 @@ def check_log(path, expected=None):
         assert len(rows)==(12 if s['timed'] else 0)
         for j,e in enumerate(rows):
             width = (1 if j%2 else 4) if j<4 else (4 if (j-4)%4 in (0,3) else 1)
-            assert e['sample']==j and e['width']==width and e['warmup'] is (j<4)
+            assert e['sample']==j and e[arm_field]==width and e['warmup'] is (j<4)
             assert all(type(e[k]) in (float,int) and math.isfinite(e[k]) and e[k]>0 for k in ('hip_ms','wall_ms'))
             assert events.index(next(n for n in numeric if n['index']==s['index'])) < events.index(e)
     graphs = [e for e in events if e['event']=='graph']
@@ -193,10 +199,12 @@ def check_log(path, expected=None):
     assert len(graphs)==(2 if graph_cases else 0)
     for e,width in zip(graphs,(4,1)):
         s=graph_cases[0]
-        symbol = ('_ZN3lie8qwen_hip9attention25WmmaCausalAttentionKernelILj'+str(width)+
+        stem = 'WmmaWaveOwnedKAttentionKernel' if wave_staging and width==1 else 'WmmaCausalAttentionKernel'
+        query_rows = 4 if wave_staging else width
+        symbol = ('_ZN3lie8qwen_hip9attention'+str(len(stem))+stem+'ILj'+str(query_rows)+
                   'ELj16ELb1ELb'+str(int(s['start']>=65536))+'ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj')
-        assert e['width']==width and e['symbol']==symbol and e['nodes']==1 and e['edges']==0
-        assert e['grid']==[s['n'] if width==1 else (s['n']+3)//4,2,1]
+        assert e[arm_field]==width and e['symbol']==symbol and e['nodes']==1 and e['edges']==0
+        assert e['grid']==[(s['n']+query_rows-1)//query_rows,2,1]
         assert e['block']==[256,1,1] and e['arguments_exact'] is True
     final = [e for e in events if e['event']=='final']
     assert len(final)==1 and events[-1] is final[0]
@@ -214,9 +222,12 @@ def main():
     p.add_argument('root',type=Path)
     p.add_argument('--log',required=True,type=Path)
     p.add_argument('--output',required=True,type=Path)
+    p.add_argument('--wave-staging',action='store_true',help='Require exact bits and native four-query geometry in both arms')
     a=p.parse_args()
-    result=check_archive(a.root/'arrays.bin')
-    result['log']=check_log(a.log)
+    result=check_archive(a.root/'arrays.bin',exact_pair=a.wave_staging,
+                         candidate_queries=4 if a.wave_staging else 1)
+    result['log']=check_log(a.log,wave_staging=a.wave_staging)
+    result['exactness_class']='exact-to-parent' if a.wave_staging else 'tolerance'
     numeric = [e for e in map(json.loads,a.log.read_text().splitlines()) if e.get('event')=='numeric']
     for actual,logged in zip(result['records'],numeric):
         assert actual['index']==logged['index']

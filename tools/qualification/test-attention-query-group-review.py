@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import numpy as np
+import argparse
 
 path=Path(__file__).with_name('review-attention-query-group.py')
 spec=importlib.util.spec_from_file_location('query_group_review',path)
@@ -55,13 +56,23 @@ def archive(cases,root):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--wave-staging',action='store_true')
+    parser.add_argument('--cpu-binary')
+    args=parser.parse_args()
+    arm_field='arm' if args.wave_staging else 'width'
+    def check_archive(path,cases):
+        return m.check_archive(path,cases,exact_pair=args.wave_staging,
+                               candidate_queries=4 if args.wave_staging else 1)
+    def check_log(path,cases):
+        return m.check_log(path,cases,wave_staging=args.wave_staging)
     cases=method_cases();rejected=[]
     with tempfile.TemporaryDirectory(prefix='lie-attention-query-review-') as tmp:
         root=Path(tmp);p=root/'arrays.bin';data,offset=archive(cases,root);p.write_bytes(data)
-        result=m.check_archive(p,cases);assert result['passed'] and result['complete_array_records']==9
+        result=check_archive(p,cases);assert result['passed'] and result['complete_array_records']==9
         def refuse(name,change):
             broken=bytearray(data);change(broken);p.write_bytes(broken)
-            try:m.check_archive(p,cases)
+            try:check_archive(p,cases)
             except (AssertionError,ValueError,OverflowError,IndexError):rejected.append(name)
             else:raise AssertionError('Accepted corrupt archive: '+name)
         refuse('magic',lambda b:b.__setitem__(0,0))
@@ -74,6 +85,13 @@ def main():
         refuse('parent-inf',lambda b:struct.pack_into('<f',b,offset[2]['parent'],float('inf')))
         refuse('candidate-poison',lambda b:struct.pack_into('<f',b,offset[2]['candidate'],-12345))
         refuse('one-corrupt-output',lambda b:struct.pack_into('<f',b,offset[2]['candidate']+123*4,1.0))
+        if args.wave_staging:
+            def one_ulp(b):
+                at=offset[2]['candidate']+123*4
+                bits=struct.unpack_from('<I',b,at)[0]
+                struct.pack_into('<I',b,at,bits^1)
+            refuse('one-ULP-output-under-old-tolerance',one_ulp)
+            refuse('signed-zero-output',lambda b:struct.pack_into('<I',b,offset[4]['candidate'],0x80000000))
         refuse('FP64-NaN',lambda b:struct.pack_into('<d',b,offset[2]['truth'],float('nan')))
         refuse('FP64-value',lambda b:struct.pack_into('<d',b,offset[2]['truth'],0.5))
         refuse('tail',lambda b:struct.pack_into('<f',b,offset[2]['tail'],0.5))
@@ -108,10 +126,18 @@ def main():
                     warmup=j<4,hip_ms=.01,wall_ms=.02))
         events.append(dict(event='final',complete=True,records=len(cases),cleanup=True,
                            archive_closed=True,loaded_images=True,model_inference=False,model_performance_assessed=False))
-        log=root/'fixture.log';log.write_text(''.join(json.dumps(e)+'\n'for e in events));assert m.check_log(log,cases)['passed']
+        if args.wave_staging:
+            for e in events:
+                if 'width' not in e:continue
+                e['arm']=e.pop('width')
+                if e['event']=='graph':
+                    stem='WmmaWaveOwnedKAttentionKernel' if e['arm']==1 else 'WmmaCausalAttentionKernel'
+                    e['symbol']='_ZN3lie8qwen_hip9attention'+str(len(stem))+stem+'ILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj'
+                    e['grid']=[2,2,1]
+        log=root/'fixture.log';log.write_text(''.join(json.dumps(e)+'\n'for e in events));assert check_log(log,cases)['passed']
         def bad_log(name,change):
             broken=json.loads(json.dumps(events));change(broken);log.write_text(''.join(json.dumps(e)+'\n'for e in broken))
-            try:m.check_log(log,cases)
+            try:check_log(log,cases)
             except (AssertionError,StopIteration):rejected.append('log-'+name)
             else:raise AssertionError(name)
         for key in ('passed','immutable','guards','replay','last_group'):
@@ -120,7 +146,7 @@ def main():
             bad_log(key,lambda b,k=key:b[-1].__setitem__(k,False))
         timing=next(i for i,e in enumerate(events)if e['event']=='timing')
         graph=next(i for i,e in enumerate(events)if e['event']=='graph')
-        for key,v in [('width',2),('warmup',False),('hip_ms',0),('wall_ms',float('nan')),('index',999),('sample',2)]:
+        for key,v in [(arm_field,2),('warmup',False),('hip_ms',0),('wall_ms',float('nan')),('index',999),('sample',2)]:
             bad_log('timing-'+key,lambda b,k=key,value=v:b[timing].__setitem__(k,value))
         bad_log('timing-missing',lambda b:b.pop(timing))
         bad_log('timing-duplicate',lambda b:b.insert(timing,b[timing].copy()))
@@ -132,15 +158,15 @@ def main():
         bad_log('numeric-duplicate',lambda b:b.insert(0,b[0].copy()))
         bad_log('final-missing',lambda b:b.pop())
         bad_log('extra-event',lambda b:b.insert(0,dict(event='unknown')))
-        if len(sys.argv)==3 and sys.argv[1]=='--cpu-binary':
+        if args.cpu_binary:
             cpu=root/'native-CPU-oracle';cpu.mkdir()
-            call=subprocess.run([sys.argv[2],'--cpu-oracle-self-test',str(cpu)],
+            call=subprocess.run([args.cpu_binary,'--cpu-oracle-self-test',str(cpu)],
                                 capture_output=True,text=True,timeout=30)
             assert call.returncode==0,(call.returncode,call.stdout,call.stderr)
             info=json.loads(call.stdout)
             assert info==dict(CPU_oracle_self_test=True,records=5,GPU_used=False,
                               model_inference=False,performance_assessed=False)
-            direct=m.check_archive(cpu/'arrays.bin',toy())
+            direct=check_archive(cpu/'arrays.bin',toy())
             assert direct['passed'] and direct['complete_array_records']==5
             print(json.dumps(dict(native_Cpp_FP64_oracle_matches_independent_Python=True,
                                   complete_CPU_only_records=5,GPU_used=False)))

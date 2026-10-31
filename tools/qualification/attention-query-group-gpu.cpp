@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Private synthetic component qualifier; no host model forward or model speed.
 #include "attention-query-group.h"
+#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
+#include "attention-wave-staging.h"
+#include "lie/hip_qwen_attention.h"
+#endif
 #include "capture-loaded-hip-code.hpp"
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
@@ -22,7 +26,18 @@ namespace {
 static_assert(std::endian::native == std::endian::little);
 constexpr size_t Width=24*256, KvWidth=2*256, Guard=128;
 constexpr float Poison=-12345;
+#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
+constexpr bool WaveStaging=true;
+constexpr const char* ArmField="arm";
+constexpr double PairAbs=0, PairRel=0, OracleAbs=1e-3, OracleRel=1e-3;
+#else
+constexpr bool WaveStaging=false;
+constexpr const char* ArmField="width";
 constexpr double PairAbs=5e-4, PairRel=5e-4, OracleAbs=1e-3, OracleRel=1e-3;
+#endif
+// The original archive's role4/role1 identifiers are retained. In wave-staging
+// mode both roles have four actual query rows per CTA; logs name the field arm.
+unsigned query_rows(unsigned arm){return WaveStaging?4:arm;}
 void require(bool ok,const char*why){if(!ok)throw std::runtime_error(why);}
 void check(hipError_t rc){require(rc==hipSuccess,hipGetErrorString(rc));}
 void retire(hipError_t rc,bool&ok)noexcept{if(rc!=hipSuccess){ok=false;std::fprintf(stderr,"Resource closure: %s\n",hipGetErrorString(rc));}}
@@ -111,23 +126,36 @@ lie_diag_attention_query_group_view view(Spec s,const Device<float>&q,const Devi
  return {q.p,s.gate?g.p:nullptr,k.p,v.p,m.p,out.p,q.count*4,s.gate?g.count*4:0,
   k.count*2,v.count*2,m.count*4,out.count*4,s.n,s.start,2050,last};
 }
-void enqueue(const lie_diag_attention_query_group_view&v,unsigned width,hipStream_t stream){require(lie_diag_attention_query_group_submit(&v,width,stream)==0,"Private entry refused");check(hipGetLastError());}
+int submit_entry(const lie_diag_attention_query_group_view&v,unsigned width,hipStream_t stream){
+#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
+ if(width==1)return lie_diag_attention_wave_staging_submit(&v,stream);
+ lie_diag_attention_query_group_plan plan{};
+ if(width!=4||!lie_diag_attention_query_group_plan_make(&v,4,&plan))return -1;
+ return lie_hip_qwen_attention_wmma(v.q,v.gate,v.k,v.v,v.mask,v.mask_words,v.out,
+   v.rows,v.start_pos,24,2,256,4,stream,v.last_only,nullptr)?0:-1;
+#else
+ return lie_diag_attention_query_group_submit(&v,width,stream);
+#endif
+}
+void enqueue(const lie_diag_attention_query_group_view&v,unsigned width,hipStream_t stream){
+ require(submit_entry(v,width,stream)==0,"Private entry refused");check(hipGetLastError());}
 void graph_check(Graph&g,const lie_diag_attention_query_group_view&v,unsigned width,hipStream_t stream){
  size_t n=0,edges=0;check(hipGraphGetNodes(g.g,nullptr,&n));require(n==1,"Graph kernel count differs");
  hipGraphNode_t node{};check(hipGraphGetNodes(g.g,&node,&n));hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));require(type==hipGraphNodeTypeKernel,"Graph node type differs");
  hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(node,&p));const char*symbol=hipKernelNameRefByPtr(p.func,stream);
- const std::string expected="_ZN3lie8qwen_hip9attention25WmmaCausalAttentionKernelILj"+std::to_string(width)+"ELj16ELb1ELb"+(v.start_pos>=65536?"1":"0")+"ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj";
- require(symbol&&symbol==expected,"Graph function differs");lie_diag_attention_query_group_plan plan{};require(lie_diag_attention_query_group_plan_make(&v,width,&plan),"Graph plan refused");
+ const std::string stem=WaveStaging&&width==1?"WmmaWaveOwnedKAttentionKernel":"WmmaCausalAttentionKernel";
+ const std::string expected="_ZN3lie8qwen_hip9attention"+std::to_string(stem.size())+stem+"ILj"+std::to_string(query_rows(width))+"ELj16ELb1ELb"+(v.start_pos>=65536?"1":"0")+"ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj";
+ require(symbol&&symbol==expected,"Graph function differs");lie_diag_attention_query_group_plan plan{};require(lie_diag_attention_query_group_plan_make(&v,query_rows(width),&plan),"Graph plan refused");
  require(p.gridDim.x==plan.native.launch.x&&p.gridDim.y==2&&p.gridDim.z==1&&p.blockDim.x==256&&p.blockDim.y==1&&p.blockDim.z==1&&p.sharedMemBytes==0&&p.kernelParams,"Graph dimensions differ");
  std::array<uintptr_t,6>ptr{};for(unsigned i=0;i<5;++i)std::memcpy(&ptr[i],p.kernelParams[i],sizeof(uintptr_t));std::memcpy(&ptr[5],p.kernelParams[6],sizeof(uintptr_t));
  require(ptr==std::array<uintptr_t,6>{uintptr_t(v.q),uintptr_t(v.gate),uintptr_t(v.k),uintptr_t(v.v),uintptr_t(v.mask),uintptr_t(v.out)},"Graph pointers differ");
  std::array<uint32_t,4>u{};std::memcpy(&u[0],p.kernelParams[5],4);for(unsigned i=1;i<4;++i)std::memcpy(&u[i],p.kernelParams[6+i],4);
  require(u==std::array<uint32_t,4>{v.mask_words,v.start_pos,v.rows,plan.native.first_query_group},"Graph scalar arguments differ");
  check(hipGraphGetEdges(g.g,nullptr,nullptr,&edges));require(edges==0,"Graph edges differ");
- std::printf("{\"event\":\"graph\",\"width\":%u,\"symbol\":\"%s\",\"nodes\":1,\"edges\":0,\"grid\":[%u,2,1],\"block\":[256,1,1],\"arguments_exact\":true}\n",width,symbol,p.gridDim.x);
+ std::printf("{\"event\":\"graph\",\"%s\":%u,\"symbol\":\"%s\",\"nodes\":1,\"edges\":0,\"grid\":[%u,2,1],\"block\":[256,1,1],\"arguments_exact\":true}\n",ArmField,width,symbol,p.gridDim.x);
 }
 bool finite_pair(const std::vector<float>&a,const std::vector<float>&b,double&worst){
- bool good=a.size()==b.size();for(size_t i=0;i<a.size()&&good;++i){double delta=std::abs(double(a[i])-b[i]);worst=std::max(worst,delta);good=std::isfinite(a[i])&&std::isfinite(b[i])&&a[i]!=Poison&&b[i]!=Poison&&delta<=PairAbs+PairRel*std::abs(double(a[i]));}return good;
+ bool good=a.size()==b.size();if(WaveStaging&&good)good=!std::memcmp(a.data(),b.data(),a.size()*sizeof(float));for(size_t i=0;i<a.size()&&good;++i){double delta=std::abs(double(a[i])-b[i]);worst=std::max(worst,delta);good=std::isfinite(a[i])&&std::isfinite(b[i])&&a[i]!=Poison&&b[i]!=Poison&&delta<=PairAbs+PairRel*std::abs(double(a[i]));}return good;
 }
 void archive_record(std::ofstream&file,Spec s,const std::vector<uint32_t>&m,
  const std::vector<uint32_t>&after,const std::vector<float>&parent,const std::vector<float>&candidate,
@@ -172,7 +200,9 @@ void run_group(std::ofstream&file,const std::filesystem::path&root,const std::ve
   dp.put(blank);dc.put(blank);submit(4,true);submit(1,true);check(hipStreamSynchronize(stream.x));auto pl=dp.get(),cl=dc.get();size_t begin=size_t((s.n-1)/4*4)*Width;
   for(size_t i=0;i<count;++i)require(i<begin?(pl[i]==Poison&&cl[i]==Poison):(pl[i]==parent[i]&&cl[i]==candidate[i]),"Final-group ownership or results differ");
   // Malformed descriptors must reject before any launch, in both arms.
-  for(unsigned width:{4u,1u})for(unsigned fault=0;fault<4;++fault){auto bad=width==4?pv:cv;if(fault==0)bad.rows=0;if(fault==1)bad.out_bytes=1;if(fault==2)bad.start_pos=UINT32_MAX;if(fault==3)bad.mask_words=0;require(lie_diag_attention_query_group_submit(&bad,width,stream.x)!=0,"Malformed launch accepted");}
+  for(unsigned width:{4u,1u})for(unsigned fault=0;fault<4;++fault){auto bad=width==4?pv:cv;if(fault==0)bad.rows=0;if(fault==1)bad.out_bytes=1;if(fault==2)bad.start_pos=UINT32_MAX;if(fault==3)bad.mask_words=0;
+   require(submit_entry(bad,width,stream.x)!=0,"Malformed launch accepted");
+  }
   check(hipStreamSynchronize(stream.x));pr=dp.get();cr=dc.get();require(!std::memcmp(pr.data(),pl.data(),count*4)&&!std::memcmp(cr.data(),cl.data(),count*4),"Rejected launch touched output");
   dq.unchanged(q);dg.unchanged(g);dk.unchanged(k);dv.unchanged(v);dm.unchanged(m);auto after=dm.get();auto gp=dp.guards(),gc=dc.guards();
   archive_record(file,s,m,after,parent,candidate,pl,cl,rows,exact,gp,gc);
@@ -184,7 +214,7 @@ void run_group(std::ofstream&file,const std::filesystem::path&root,const std::ve
    // of the operator scope; they cannot support a model throughput claim.
    dp.put(blank);dc.put(blank);for(unsigned repeat=0;repeat<12;++repeat){unsigned width=repeat<4?(repeat%2?1:4):(((repeat-4)%4==0||(repeat-4)%4==3)?4:1);
     check(hipStreamSynchronize(stream.x));auto start=std::chrono::steady_clock::now();check(hipEventRecord(events.a,stream.x));submit(width);check(hipEventRecord(events.b,stream.x));check(hipEventSynchronize(events.b));float ms=0;check(hipEventElapsedTime(&ms,events.a,events.b));double wall=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();require(std::isfinite(ms)&&ms>0&&std::isfinite(wall)&&wall>0,"Invalid operator timing");
-    std::printf("{\"event\":\"timing\",\"index\":%u,\"sample\":%u,\"width\":%u,\"warmup\":%s,\"hip_ms\":%.9g,\"wall_ms\":%.9g}\n",s.i,repeat,width,repeat<4?"true":"false",ms,wall);
+    std::printf("{\"event\":\"timing\",\"index\":%u,\"sample\":%u,\"%s\":%u,\"warmup\":%s,\"hip_ms\":%.9g,\"wall_ms\":%.9g}\n",s.i,repeat,ArmField,width,repeat<4?"true":"false",ms,wall);
    }
    pr=dp.get();cr=dc.get();require(!std::memcmp(pr.data(),parent.data(),count*4)&&!std::memcmp(cr.data(),candidate.data(),count*4),"Timed complete output differs");
    dq.unchanged(q);dg.unchanged(g);dk.unchanged(k);dv.unchanged(v);dm.unchanged(m);
@@ -197,7 +227,13 @@ void run_group(std::ofstream&file,const std::filesystem::path&root,const std::ve
 int main(int argc,char**argv){
  std::setvbuf(stdout,nullptr,_IONBF,0);
  if(argc==3&&!std::strcmp(argv[1],"--cpu-oracle-self-test"))try{return cpu_oracle_test(argv[2]);}catch(const std::exception&e){std::fprintf(stderr,"CPU oracle self-test: %s\n",e.what());return 1;}
- if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"attention-single-query\",\"records\":23,\"graph_replays\":3,\"timed_cases\":8,\"timing_samples_per_case\":12,\"pair_abs\":0.0005,\"pair_rel\":0.0005,\"FP64_abs\":0.001,\"FP64_rel\":0.001,\"model_performance_assessed\":false}");return 0;}
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){
+#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"attention-wave-owned-k\",\"records\":23,\"graph_replays\":3,\"timed_cases\":8,\"timing_samples_per_case\":12,\"exactness_class\":\"exact-to-parent\",\"parent_queries_per_CTA\":4,\"candidate_queries_per_CTA\":4,\"pair_abs\":0,\"pair_rel\":0,\"FP64_abs\":0.001,\"FP64_rel\":0.001,\"model_performance_assessed\":false}");
+#else
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"attention-single-query\",\"records\":23,\"graph_replays\":3,\"timed_cases\":8,\"timing_samples_per_case\":12,\"pair_abs\":0.0005,\"pair_rel\":0.0005,\"FP64_abs\":0.001,\"FP64_rel\":0.001,\"model_performance_assessed\":false}");
+#endif
+  return 0;}
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;std::filesystem::path root=argv[2];auto path=root/"arrays.bin";if(!std::filesystem::is_directory(root)||std::filesystem::exists(path))return 2;
  std::ofstream file(path,std::ios::binary);if(!file)return 2;bool cleanup=true,complete=false,captured=false,started=false;unsigned records=0;
  try{hipDeviceProp_t dev{};check(hipGetDeviceProperties(&dev,0));require(!std::strncmp(dev.gcnArchName,"gfx1151",7)&&(dev.gcnArchName[7]=='\0'||dev.gcnArchName[7]==':')&&dev.warpSize==32,"Unexpected GPU");started=true;

@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_wave_staging",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-r638",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-r638",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-wave-staging-r638",
+        "--output-on-failure",
+        "--stop-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r638-attention-wave-staging-preparation/ctest.xml"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "CPU_CTests": 2,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "d40ca0176794fe1b421541d77fdf63d23c8e30956647f584664e73c439fa4d35",
+    "kernels/hip/qwen_flash/attention_k_wave_layout.h": "7d6ef20d3bdbfb5f960598a01016f2ec45922958623197e790ddcd132140dab3",
+    "tools/qualification/attention-wave-staging.h": "fef171f1617ed29c0fcc76fe50b0c90d3e7e5c272da99de0f08dcb1ee04571ab",
+    "tools/qualification/attention-wave-staging.hip": "e83a52b795bef8c1d007811360c7c699462ab0668cb4ca164f68ed13d4b4e814",
+    "tools/qualification/attention_wave_staging/CMakeLists.txt": "a09b9509202e6d3fd13f48d49498683cc8b795ab2d1fdbb2ec4c4789c98454da",
+    "tools/qualification/attention-query-group-plan.c": "5e153de50c98393edc4d377aa65c5eebc3f9a59d120894fb1535b9499db708c2",
+    "tools/qualification/test-attention-query-group.c": "a69f78e57c1235000673914db9663559cbdb7ec387fbd5382570ebf648314ee0",
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66"
+  },
+  "objects": {
+    "attention_wave_staging": {
+      "path": "build/attention-wave-staging-r638/CMakeFiles/attention_wave_staging.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-wave-staging.hip.o",
+      "sha256": "f6c2387c49dd8859df1d2d1fe4f211372f1e1cd1821a76ee08823db6c1d94a63"
+    },
+    "attention_native_rebuilt": {
+      "path": "build/attention-wave-staging-r638/CMakeFiles/attention_native_rebuilt.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention.hip.o",
+      "sha256": "b2f007cb4e3c6037ac38b5c178aabc0c749d430fcb698e98830a454868e13baf"
+    }
+  },
+  "native_comparison_requires_retained_parent": true,
+  "actual_candidate_GPU_launch_verified": false,
+  "performance_assessed": false,
+  "default_changed": false,
+  "build_source_sha256": "3cf832a0f38efa0f34fd807f93e84347b45a044073fc372b458fa2e5b2a82469"
+}

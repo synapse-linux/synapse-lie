@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-cc"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="1"
+	timestamp="2026-10-31T01:27:35"
+	>
+	<testcase name="attention_query_group_reader_normal" classname="attention_query_group_reader_normal" time="0.461133" status="run">
+		<properties/>
+		<system-out>{"native_Cpp_FP64_oracle_matches_independent_Python": true, "complete_CPU_only_records": 5, "GPU_used": false}
+{"passed": true, "CPU_only_records": 9, "negative_controls": 49, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "one-ULP-output-under-old-tolerance", "signed-zero-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-arm", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missi...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="attention_query_group_reader_sanitized" classname="attention_query_group_reader_sanitized" time="0.503985" status="run">
+		<properties/>
+		<system-out>{"native_Cpp_FP64_oracle_matches_independent_Python": true, "complete_CPU_only_records": 5, "GPU_used": false}
+{"passed": true, "CPU_only_records": 9, "negative_controls": 49, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "one-ULP-output-under-old-tolerance", "signed-zero-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-arm", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missi...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="attention_query_group_legacy_reader" classname="attention_query_group_legacy_reader" time="0.304837" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only_records": 9, "negative_controls": 47, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-width", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missing", "log-numeric-missing", "log-numeric-duplicate", "log-final-missing", "log-extra-event"], "GPU_used": false}
+</system-out>
+	</testcase>
+</testsuite>

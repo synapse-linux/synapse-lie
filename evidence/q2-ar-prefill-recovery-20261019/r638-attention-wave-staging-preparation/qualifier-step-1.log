@@ -1,0 +1,10 @@
+[1/10] Building C object CMakeFiles/lie-attention-wave-staging-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[2/10] Building C object CMakeFiles/lie-attention-wave-staging-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[3/10] Building C object CMakeFiles/lie-attention-wave-staging-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[4/10] Building HIP object CMakeFiles/lie-attention-wave-staging-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-gpu.cpp.o
+[5/10] Building C object CMakeFiles/lie-attention-wave-staging-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[6/10] Building C object CMakeFiles/lie-attention-wave-staging-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[7/10] Building C object CMakeFiles/lie-attention-wave-staging-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[8/10] Linking HIP executable lie-attention-wave-staging-qualify
+[9/10] Building HIP object CMakeFiles/lie-attention-wave-staging-qualify-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-gpu.cpp.o
+[10/10] Linking HIP executable lie-attention-wave-staging-qualify-sanitized

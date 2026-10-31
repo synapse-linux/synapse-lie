@@ -8,6 +8,9 @@
 #include "f16_math.hpp"
 #include <algorithm>
 #include <cmath>
+#if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
+#include "attention_k_wave_layout.h"
+#endif
 namespace lie::qwen_hip::attention {
 using scalar::SigmoidF;
 using namespace f16_math;
@@ -95,6 +98,18 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   static_assert(kWmmaKStride % 8 == 0 && kVtStride % 8 == 0,
                 "fragment rows must start on a 16-byte boundary");
   static_assert(kSoftmaxLanes * (kKeys / kSoftmaxLanes) == kKeys, "softmax");
+#if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
+  static_assert(kPackHeads && kQueryRows == 4 && kKeys == 16 &&
+                kMaskCapacity == kWmmaMaxMaskWords,
+                "private wave-owned K staging retains native sparse four-query geometry");
+  static_assert(kWmmaKStride == LIE_ATTN_K_STAGE_K_STRIDE &&
+                kVtStride == LIE_ATTN_K_STAGE_V_STRIDE &&
+                kHeadDim == LIE_ATTN_K_STAGE_DIM,
+                "packet ownership is specific to the native K/V LDS alias");
+#if defined(__AMDGCN_WAVEFRONT_SIZE)
+  static_assert(__AMDGCN_WAVEFRONT_SIZE == 32, "wave-owned K staging requires wave32");
+#endif
+#endif
 
   const std::uint32_t tid = threadIdx.x;
   const std::uint32_t lane = tid & 31u;
@@ -334,6 +349,16 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   const auto* v_base =
       v_cache + (static_cast<std::size_t>(kv_head) * kHeadDim) + v_slice;
   const auto* k_base = k_cache + (static_cast<std::size_t>(kv_head) * kHeadDim);
+#if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
+  static_assert(kKRegs == LIE_ATTN_K_STAGE_PACKETS_PER_THREAD,
+                "each thread retains the same two K vectors");
+  // This integer map changes the writer, never a K source/destination pair.
+  // Hoist its coordinates out of the key sweep; no lookup table or LDS is added.
+  std::uint32_t k_stage_packet[kKRegs];
+#pragma unroll
+  for (std::uint32_t n = 0; n < kKRegs; ++n)
+    k_stage_packet[n] = lie_attn_k_wave_packet(tid, n);
+#endif
 
   const auto load_v = [&](const Tile& tile, uint4* dst) {
     const std::uint32_t key_position = tile_key(tile, v_key);
@@ -347,13 +372,20 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
                     : make_uint4(0u, 0u, 0u, 0u);
     }
   };
-  // Coalesced: a wave reads one key row's 512 contiguous bytes.
+  // Native: a wave reads one key row's 512 contiguous bytes. The private
+  // ownership experiment changes lane/source grouping; measure its coalescing.
   const auto load_k = [&](const Tile& tile, uint4* dst) {
 #pragma unroll
     for (std::uint32_t n = 0; n < kKRegs; ++n) {
+#if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
+      const std::uint32_t packet = k_stage_packet[n];
+      const std::uint32_t key_position = tile_key(tile, packet / 33u);
+      const std::uint32_t d8 = (packet % 33u) * 8u;
+#else
       const std::uint32_t idx = tid + (n * 256);
       const std::uint32_t key_position = tile_key(tile, idx / (kHeadDim / 8));
       const std::uint32_t d8 = (idx % (kHeadDim / 8)) * 8;
+#endif
       const bool live = key_position < context_end;
       dst[n] =
           live ? *reinterpret_cast<const uint4*>(
@@ -378,15 +410,28 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
 
   while (cur.count != 0) {
     // --- stage K from the registers the previous iteration prefetched
+#if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
+    // Only this wave read the prior V cells that its K packets overwrite.
+    // Wave synchronization must order those LDS reads before these writes.
+    // All lanes participate; other shared buffers are not written here.
+    __syncwarp();
+#else
     __syncthreads();
+#endif
 #pragma unroll
     for (std::uint32_t n = 0; n < kKRegs; ++n) {
+#if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
+      *reinterpret_cast<uint4*>(&kv_lds[k_stage_packet[n] * 8u]) = k_cur[n];
+#else
       const std::uint32_t idx = tid + (n * 256);
       const std::uint32_t key_row = idx / (kHeadDim / 8);
       const std::uint32_t d8 = (idx % (kHeadDim / 8)) * 8;
       *reinterpret_cast<uint4*>(&kv_lds[(key_row * kWmmaKStride) + d8]) =
           k_cur[n];
+#endif
     }
+    // Keep this block barrier in both variants: QK consumes K across waves;
+    // it also retires the prior PV reads before later S/P/row-scale writes.
     __syncthreads();
 
     // --- prefetch the next tile. Everything below covers its latency.

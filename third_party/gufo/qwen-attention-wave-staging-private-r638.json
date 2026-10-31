@@ -1,0 +1,40 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-attention-port.json",
+  "integer_map_provenance": "third_party/gufo/qwen-attention-wave-staging.json",
+  "parent_function": "WmmaCausalAttentionKernel<4,16,true,lateV,2048>",
+  "private_function": "WmmaWaveOwnedKAttentionKernel<4,16,true,lateV,2048>",
+  "shared_file": "kernels/hip/qwen_flash/attention_wmma.hpp",
+  "private_entry": "tools/qualification/attention-wave-staging.hip:lie_diag_attention_wave_staging_submit",
+  "actual_production_caller": "src/models/qwen_attention.c -> lie_hip_qwen_attention_wmma",
+  "production_caller_selects_private_variant": false,
+  "arithmetic_changed": false,
+  "precision_changed": false,
+  "changes": [
+    "K packet writer ownership",
+    "one loop-entry block barrier replaced with wavefront synchronization"
+  ],
+  "GPU_built": true,
+  "GPU_launch_verified": false,
+  "GPU_numerics_verified": false,
+  "performance_measured": false,
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "d40ca0176794fe1b421541d77fdf63d23c8e30956647f584664e73c439fa4d35",
+    "kernels/hip/qwen_flash/attention_k_wave_layout.h": "7d6ef20d3bdbfb5f960598a01016f2ec45922958623197e790ddcd132140dab3",
+    "tools/qualification/attention-wave-staging.h": "fef171f1617ed29c0fcc76fe50b0c90d3e7e5c272da99de0f08dcb1ee04571ab",
+    "tools/qualification/attention-wave-staging.hip": "e83a52b795bef8c1d007811360c7c699462ab0668cb4ca164f68ed13d4b4e814",
+    "tools/qualification/attention_wave_staging/CMakeLists.txt": "a09b9509202e6d3fd13f48d49498683cc8b795ab2d1fdbb2ec4c4789c98454da",
+    "tools/qualification/attention-query-group-plan.c": "5e153de50c98393edc4d377aa65c5eebc3f9a59d120894fb1535b9499db708c2",
+    "tools/qualification/test-attention-query-group.c": "a69f78e57c1235000673914db9663559cbdb7ec387fbd5382570ebf648314ee0",
+    "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+    "tools/qualification/attention-query-group-gpu.cpp": "739c1c29356f908f933cd2fb8ee4070746cf597b0c162450b54b4e197de99a4d",
+    "tools/qualification/review-attention-query-group.py": "eb91333ea53452e12a4868a7a6d4d3ee6a07e81d86f1db9b7e582f29288938bc",
+    "tools/qualification/test-attention-query-group-review.py": "32a2df6cda3956004d915d1900aa4ad4ff691903e093cee3147feb00f3f64718",
+    "tools/qualification/attention_query_group_qualification/CMakeLists.txt": "e0e34d2b1ea3675aca769144a5bb29c79bed01fedc453382628e476eef39ac4b",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/review-attention-query-group-run.py": "8e6553498c4a317f0d345898d25ee25f6c1cd09c06ce9346713785428bbd4052",
+    "tools/qualification/test-attention-query-group-run-review.py": "062dd0e1c4fffa6a0ffd0e92f7c34f0325b34ee29f5d521620a6f2ca7f5db8e9"
+  }
+}

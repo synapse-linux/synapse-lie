@@ -1,3 +1,21 @@
+## 2026-10-31 — R638 private HIP staging implemented, actual CPU/ISA gates pass
+
+Shared numerical-body specialization changes K packet ownership and only the
+loop-entry block barrier to wave synchronization, preserving native four-query
+reuse, arithmetic, masks/tails and the post-K block barrier. Distinct private
+symbols compile for early/late V; production selection remains unchanged.
+Complete ISA: static barriers7to6, WMMA14, LDS29744 unchanged, scratch0;
+VGPR231to234 early/223to226 late and instruction counts increase. No speed or
+occupancy claim. All seven native functions/metadata remain byte-exact; the
+frozen qualifier links the exact retained parent and both full expected images.
+Five CPU CTests pass: C17 plan normal/sanitized76,680,365checks each, fixture
+normal/sanitizer49rejecting controls each and legacy reader47. Wave run-envelope
+45refusals and legacy43pass; missing arrays cannot qualify. Exact pair gate
+rejects1ULP/signed-zero changes. Full CTest log retained despite JUnit truncation.
+GPU masked; actual GPU numerical/graph/module/complete-timing gate remains next.
+R636 latest actual model release, R627selected/MTPpaused/2300PP37AR still open.
+[Implementation, tests and pending GPU checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-STAGING-PREPARATION-R638.md).
+
 ## 2026-10-31 — R637 attention staging CPU tests published; GPU gates remain open
 
 Two executed C17 CTests pass, normal and ASan/UBSan/LSan, with 2,215,952 checks

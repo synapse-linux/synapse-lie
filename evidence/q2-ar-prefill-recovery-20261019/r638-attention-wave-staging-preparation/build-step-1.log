@@ -1,0 +1,12 @@
+[1/12] Building C object CMakeFiles/attention_staging_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[2/12] Building C object CMakeFiles/attention_staging_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[3/12] Building C object CMakeFiles/attention_staging_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c.o
+[4/12] Building C object CMakeFiles/attention_staging_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[5/12] Building C object CMakeFiles/attention_staging_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[6/12] Building C object CMakeFiles/attention_staging_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c.o
+[7/12] Building C object CMakeFiles/attention_staging_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[8/12] Building C object CMakeFiles/attention_staging_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[9/12] Building HIP object CMakeFiles/attention_wave_staging.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-wave-staging.hip.o
+[10/12] Linking C executable attention_staging_plan_normal
+[11/12] Linking C executable attention_staging_plan_sanitized
+[12/12] Building HIP object CMakeFiles/attention_native_rebuilt.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention.hip.o

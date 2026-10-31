@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "native_functions_exact": 7, "variants": [{"late_v": true, "VGPR": 226, "LDS": 29744, "scratch": 0, "barriers": 6, "instructions": 5057}, {"late_v": false, "VGPR": 234, "LDS": 29744, "scratch": 0, "barriers": 6, "instructions": 5054}]}

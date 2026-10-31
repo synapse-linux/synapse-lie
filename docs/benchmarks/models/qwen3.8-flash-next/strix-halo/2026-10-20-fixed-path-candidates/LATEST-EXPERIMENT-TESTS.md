@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+[R638 private attention staging](ATTENTION-WAVE-STAGING-PREPARATION-R638.md)
+implements and compiles the proposed kernel: static block barriers7to6,
+LDS unchanged, scratch0, usedVGPR+3. Five CPU CTests,49 rejecting numerical
+controls per mode and45 run-envelope refusals pass. **Actual GPU numerical and
+operator timing tests are still pending.** No untested normal default is enabled.
+
 [R637 attention staging audit](ATTENTION-CURRENT-ISA-LAYOUT-R637.md) is the
 latest CPU/static block: two actual CTests pass, including ASan/UBSan/LSan,
 with 2,215,952 checks each. Independent mapping, complete native ISA and four
@@ -14,6 +20,7 @@ latest actual GPU/model experiment.
 | [R635 global32, 2K–8K](Q2-CODE-GLOBAL32-MODEL8K-R635.md) | Original-model ABBA, profiles, warmups, 147 hashes and replay | PP +0.044945%; retained for R636 follow-up |
 | [R636 global32, 2K–256K](Q2-CODE-GLOBAL32-MODEL256K-R636.md) | 128 contexts, 768 warmup/measured samples; all eight commands and review pass | PP -0.116217%; candidate remains OFF |
 | [R637 attention ownership](ATTENTION-CURRENT-ISA-LAYOUT-R637.md) | C17, ASan/UBSan/LSan, independent integer oracle and static ISA/binding audit | GPU implementation, numerical comparison and timing remain pending |
+| [R638 private HIP staging](ATTENTION-WAVE-STAGING-PREPARATION-R638.md) | Actual HIP compilation, native preservation, five CPU CTests and both run-envelope readers | Implemented/compiled; actual GPU outputs, graphs, loaded images and complete timing remain pending |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.

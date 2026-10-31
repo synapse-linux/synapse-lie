@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R637 attention native ISA/layout CPU verification published; no GPU implementation or benchmark",
+  "latest_completed_block": "R638 private attention staging implemented/compiled; CPU/static verification passed, no actual GPU test yet",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-q2-code-global32-model256k-20261030-r636",
@@ -20,7 +20,7 @@
     "status": "GPU_MODEL_NUMERICALLY_QUALIFIED_PERFORMANCE_NOT_PROMOTED"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Implement one private wave-owned K staging variant in the shared HIP attention body; retain post-K block barrier, native four-query K/V reuse, mask/tail order and precision. Then compile/inspect ISA and freeze GPU numerical/operator qualification; R637 CPU tests are not GPU qualification. No active GPU window; MTP paused.",
+  "next": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3210,7 +3210,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Implement one private wave-owned K staging variant in the shared HIP attention body; retain post-K block barrier, native four-query K/V reuse, mask/tail order and precision. Then compile/inspect ISA and freeze GPU numerical/operator qualification; R637 CPU tests are not GPU qualification. No active GPU window; MTP paused.",
+  "next_action": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3670,7 +3670,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R637 CPU/static block complete; private GPU attention implementation and all GPU gates pending",
+  "current_work": "R638 private HIP staging implementation/compilation/CPU/static gates complete; actual GPU qualification remains next",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress",
+  "previous_goal_turn_classification": "progress: R637 CPU proof/source and actual-test visibility published in commit1b80c609e",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6360,8 +6360,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress",
-  "last_completed_block": "R637 attention native ISA/layout CPU verification published; no GPU implementation or benchmark",
+  "current_goal_turn_classification": "progress: implemented the distinct shared-body HIP candidate,compiled both variants,bound retained parent,completed emitted ISA/wave-order and actual CPU/sanitizer/rejecting-oracle tests",
+  "last_completed_block": "R638 private attention staging implemented/compiled; CPU/static verification passed, no actual GPU test yet",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8168,7 +8168,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Implement one private wave-owned K staging variant in the shared HIP attention body; retain post-K block barrier, native four-query K/V reuse, mask/tail order and precision. Then compile/inspect ISA and freeze GPU numerical/operator qualification; R637 CPU tests are not GPU qualification. No active GPU window; MTP paused.",
+  "next_available_safe_action": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -18807,7 +18807,7 @@
     "normal_default_changed": false,
     "actual_GPU_qualification_result": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json"
   },
-  "latest_test_visibility": "R636 latest actual GPU/model: full256K PP-0.116217%, privateOFF; R637 two CPU/sanitizer CTests and ISA/binding only",
+  "latest_test_visibility": "R638 compiled/private and CPU/static only;R636 latest actual GPU/model test with global32 privateOFF",
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
     "actual_GPU_test": true,
@@ -19054,7 +19054,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Implement one private wave-owned K staging variant in the shared HIP attention body; retain post-K block barrier, native four-query K/V reuse, mask/tail order and precision. Then compile/inspect ISA and freeze GPU numerical/operator qualification; R637 CPU tests are not GPU qualification. No active GPU window; MTP paused.",
+  "next_CPU_action": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19640,5 +19640,13 @@
     "checks_per_test": 2215952,
     "default_changed": false,
     "next": "Implement one private wave-owned K staging variant in the shared HIP attention body; retain post-K block barrier, native four-query K/V reuse, mask/tail order and precision. Then compile/inspect ISA and freeze GPU numerical/operator qualification; R637 CPU tests are not GPU qualification. No active GPU window; MTP paused."
+  },
+  "r638": {
+    "status": "IMPLEMENTED_COMPILED_CPU_STATIC_PASSED_GPU_QUALIFICATION_PENDING",
+    "receipt": "docs/development/validation/qwen-attention-wave-staging-preparation-r638-2026-10-31.json",
+    "receipt_sha256": "88704b8110f2bbbd353d6d94530211c12ba015cf34b693fbe455f5dc4286b749",
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "next": "Freeze one bounded complete GPU attention wave-staging comparison against the current verified R636 release. Run full exact-to-parent arrays/FP64 witnesses/changed-input graphs/loaded images,then both-order operator timing,collection/exact CPU replay/strong closure and external scans. No new model throughput before that prerequisite;normalR627 selected,MTPpaused."
   }
 }
