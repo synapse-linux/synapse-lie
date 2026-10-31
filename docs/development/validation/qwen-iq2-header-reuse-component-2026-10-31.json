@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "GPU_operator_qualified": true,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "decision": "RETAIN_FOR_MATCHED_MODEL_QUALIFICATION",
+  "cases": {
+    "gather0": {
+      "native_ms": 222.1811983335,
+      "candidate_ms": 221.5707070555,
+      "latency_delta_percent": -0.27477180003485646,
+      "favorable_pairs": 6,
+      "measured_pairs": 6,
+      "native_range_ms": [
+        221.421829,
+        222.813307667
+      ],
+      "candidate_range_ms": [
+        221.112570667,
+        221.929067
+      ],
+      "execution_orders": {
+        "AB": {
+          "native_ms": 221.93445733333334,
+          "candidate_ms": 221.58360333333334,
+          "latency_delta_percent": -0.15808901610669945
+        },
+        "BA": {
+          "native_ms": 222.42793933366667,
+          "candidate_ms": 221.55781077766667,
+          "latency_delta_percent": -0.3911957097685992
+        }
+      }
+    },
+    "gather1": {
+      "native_ms": 222.766906167,
+      "candidate_ms": 222.28730200016668,
+      "latency_delta_percent": -0.21529417231920256,
+      "favorable_pairs": 5,
+      "measured_pairs": 6,
+      "native_range_ms": [
+        222.184230667,
+        223.231904667
+      ],
+      "candidate_range_ms": [
+        221.609295667,
+        223.109130667
+      ],
+      "execution_orders": {
+        "AB": {
+          "native_ms": 222.58662733366666,
+          "candidate_ms": 222.08826822233334,
+          "latency_delta_percent": -0.22389445282633424
+        },
+        "BA": {
+          "native_ms": 222.94718500033332,
+          "candidate_ms": 222.486335778,
+          "latency_delta_percent": -0.2067078004741929
+        }
+      }
+    }
+  },
+  "full_array_pairs": 870,
+  "encoded_FP64_witnesses": 3264,
+  "artifact_hashes_verified": 86,
+  "exact_CPU_replay": true,
+  "external_retirement_passed": true,
+  "plan_sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+  "strong_sha256": "6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039",
+  "release_sha256": "461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae",
+  "analysis_path": "evidence/q2-ar-prefill-recovery-20261019/r673-iq2-header-reuse-component/analysis.json",
+  "analysis_sha256": "38193dddcb15a0ab5bb4142b573eddd5207b68261a08976666dc29d5be64835b",
+  "report_path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-COMPONENT-R673.md",
+  "report_sha256": "a37da367e5ea0c612b08db7a023703baf08ec0fae8830382a112cf1a12e654bc",
+  "full_arrays_retained_remote": true,
+  "goal_complete": false,
+  "future_grant": false
+}

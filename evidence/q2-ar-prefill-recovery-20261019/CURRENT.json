@@ -5,17 +5,17 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R671 actual local current-parent IQ2 raw-half header reuse:two CPU/sanitizer CTests,three refresh mutants/three compiler refusals,HIP control/candidate objects,exact selected control ISA/ABI/tables.No GPU numerical/timing or default change.",
+  "latest_completed_block": "R672 exact-object qualifier and R673 actual GPU header-reuse qualification complete:870pairs/3264FP64/graphs/images/hashes/replay/retirement pass.Small complete-operator benefit in both gathers/orders retained for model gate.",
   "selected": "R654automatic shared HC/SSM delivery qualified byR655;R648retained.PrivateR662Q2,R665SSMloop,R668Q8pairedtransport allOFF;no model/default change from these negatives.",
   "latest_release": {
-    "label": "lie-current-iq2-route-capture-20261031-r670",
-    "plan_sha256": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be",
-    "strong_sha256": "065560bc59f8eba63eb36a9dccc87110c35b02c6bbe6b0044204d9de3851ec95",
-    "release_sha256": "dd61ab16d5b64734afb31deda17a6ed13bfd117b80b6eabf68153e4df7764e0f",
-    "released_at": "2026-10-31T17:32:43.718085+00:00",
+    "label": "lie-iq2-header-reuse-20261031-r673",
+    "plan_sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+    "strong_sha256": "6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039",
+    "release_sha256": "461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae",
+    "released_at": "2026-10-31T18:09:55.837793+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 34,
+    "artifact_hashes_verified": 86,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare the existing same-feature mixed-route qualifier for the exact R671 header-reuse object,using R670 current48maps and unchanged native64tail.Complete GPU arrays/FP64/graphs/images and both-order timing before canonical PP2048/TG128 model comparison.No unchanged historical retry or default admission.",
+  "next": "Connect the exact qualified R671 header-reuse object through shared C17 model ownership for bench/server/captured,then matched canonical C1 AR PP2048/TG128 comparison before default admission.No recompile or unchanged negative retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,14 +50,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-current-iq2-route-capture-20261031-r670",
-    "plan_sha256": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be",
-    "strong_sha256": "065560bc59f8eba63eb36a9dccc87110c35b02c6bbe6b0044204d9de3851ec95",
-    "release_sha256": "dd61ab16d5b64734afb31deda17a6ed13bfd117b80b6eabf68153e4df7764e0f",
-    "released_at": "2026-10-31T17:32:43.718085+00:00",
+    "label": "lie-iq2-header-reuse-20261031-r673",
+    "plan_sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
+    "strong_sha256": "6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039",
+    "release_sha256": "461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae",
+    "released_at": "2026-10-31T18:09:55.837793+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 34,
+    "artifact_hashes_verified": 86,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -3676,7 +3676,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R671 exact-object mixed-route GPU qualification remains next;normal R654 selected,MTP optimization paused.",
+  "current_work": "R673 positive component retained;shared C17 model caller and canonical PP2048/TG128 comparison remain next.NormalR654selected,MTPpaused.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6363,7 +6363,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:current-parent private numerical change implemented,compiled and statically/CPU-verified;old model counterevidence retained",
+  "current_goal_turn_classification": "progress:R672 actual qualifier and R673 complete GPU arrays/graphs/operator timing/retirement/replay;positive instance retained",
   "last_completed_block": {
     "id": "R648",
     "result": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending"
@@ -22982,7 +22982,22 @@
       "path": "build/iq2-feature-header-reuse-r671/candidate.o",
       "sha256": "dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115"
     },
-    "GPU_numerical_qualification_pending": true,
-    "model_PP_TG_pending": true
+    "GPU_numerical_qualification_pending": false,
+    "model_PP_TG_pending": true,
+    "GPU_qualified_by": "R673"
+  },
+  "r672": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "validation": "docs/development/validation/qwen-iq2-header-reuse-qualifier-2026-10-31.json"
+  },
+  "r673": {
+    "passed": true,
+    "GPU_operator_qualified": true,
+    "model_PP_TG_pending": true,
+    "normal_default_changed": false,
+    "decision": "RETAIN_FOR_MATCHED_MODEL_QUALIFICATION",
+    "validation": "docs/development/validation/qwen-iq2-header-reuse-component-2026-10-31.json"
   }
 }

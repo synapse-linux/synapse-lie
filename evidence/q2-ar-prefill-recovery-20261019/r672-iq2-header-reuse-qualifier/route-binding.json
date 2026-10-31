@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_current_counts_state_maps_exact": true,
+  "events": 48,
+  "header_sha256": "649c996ab9b939fe67c4265da745a9af58643711a5c81749d1ce49a736a262bb",
+  "data_sha256": "aae7ab3d75a33884988aa49de9673448f3fd726111c9158dcb969077ef2650ee",
+  "current_capture_plan_sha256": "e42e90e70bcc884b3b642ee6cf0c0c3d2bef19e6e3a9807a66abb4905080f8be"
+}

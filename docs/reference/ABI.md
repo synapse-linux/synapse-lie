@@ -1,3 +1,12 @@
+## 2026-10-31 — IQ2 header lifetime actual GPU qualification
+
+R673 verifies the unchanged original-format header lifetime on GPU:870full
+array pairs,3264FP64,two graphs/384nodes/4608arguments,42refusals and actual
+three complete images. Private same-feature protocol is explicit;normal model
+ABI/selection remain unchanged. Keep exact object for later shared C17 model
+delivery,not a production admission or model-quality result. All numerical
+objects are reused without recompilation. No new lossy conversion or copy.
+
 ## 2026-10-31 — private IQ2 wide-header lifetime probe
 
 The R671 qualifier-only entry preserves the existing C17 routed request and

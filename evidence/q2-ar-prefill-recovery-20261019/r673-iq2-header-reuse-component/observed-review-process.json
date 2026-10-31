@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"supervisor_live\": false, \"children\": [], \"strong_exists\": true, \"released\": true}\n",
+  "stderr": ""
+}

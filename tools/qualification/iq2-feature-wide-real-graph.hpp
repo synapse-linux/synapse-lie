@@ -29,6 +29,11 @@ static void real_graph_binding(Device&d,const std::vector<RealBank>&banks,const 
       node.kernelParams,12,grid,block,node.sharedMemBytes);
   need(name && !std::strcmp(name,expected) && binding,
        "Weight-address graph symbol/geometry/arguments differ");
+#elif defined(LIE_IQ2_FEATURE_HEADER_REUSE_QUALIFIER)
+  bool binding=lie_iq2_same_shape_graph_node(&request,&b,candidate,
+      node.kernelParams,12,grid,block,node.sharedMemBytes);
+  need(name && !std::strcmp(name,expected) && binding,
+       "Header-reuse graph symbol/geometry/arguments differ");
 #elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
   bool binding=lie_iq2_same_shape_graph_node(&request,&b,candidate,
       node.kernelParams,12,grid,block,node.sharedMemBytes);
@@ -55,6 +60,9 @@ static void real_graph_binding(Device&d,const std::vector<RealBank>&banks,const 
 #if defined(LIE_IQ2_WEIGHT_ADDRESS_QUALIFIER)
  std::printf("{\"binding\":\"%s\",\"nodes\":192,\"candidate_tile_rows\":128,\"control_features\":128,\"candidate_features\":128,\"native64\":\"%s\",\"native128\":\"%s\",\"candidate\":\"%s\",\"threads\":256,\"explicit_arguments\":2304,\"edges\":191}\n",
   LIE_IQ2_WEIGHT_GRAPH,LIE_IQ2_FEATURE_NATIVE64_SYMBOL,LIE_REAL_WIDE_SYMBOL,LIE_IQ2_FEATURE_CANDIDATE_SYMBOL);
+#elif defined(LIE_IQ2_FEATURE_HEADER_REUSE_QUALIFIER)
+ std::printf("{\"binding\":\"iq2-feature-header-reuse-real-graph-v1\",\"nodes\":192,\"candidate_tile_rows\":128,\"control_features\":128,\"candidate_features\":128,\"native64\":\"%s\",\"native128\":\"%s\",\"candidate\":\"%s\",\"threads\":256,\"explicit_arguments\":2304,\"edges\":191}\n",
+  LIE_IQ2_FEATURE_NATIVE64_SYMBOL,LIE_REAL_WIDE_SYMBOL,LIE_IQ2_FEATURE_CANDIDATE_SYMBOL);
 #elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
  std::printf("{\"binding\":\"iq2-feature-half-stage-real-graph-v1\",\"nodes\":192,\"candidate_tile_rows\":128,\"control_features\":128,\"candidate_features\":128,\"native64\":\"%s\",\"native128\":\"%s\",\"candidate\":\"%s\",\"threads\":256,\"explicit_arguments\":2304,\"edges\":191}\n",
   LIE_IQ2_FEATURE_NATIVE64_SYMBOL,LIE_REAL_WIDE_SYMBOL,LIE_IQ2_FEATURE_CANDIDATE_SYMBOL);

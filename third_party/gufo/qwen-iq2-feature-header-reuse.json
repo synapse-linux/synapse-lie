@@ -18,11 +18,13 @@
   },
   "CPU_tests_passed": true,
   "compiled": true,
-  "GPU_numerical_qualified": false,
+  "GPU_numerical_qualified": true,
   "model_caller_connected": false,
-  "performance_qualified": false,
+  "performance_qualified": true,
   "default_selected": false,
   "historical_mechanism_and_negative_preserved": true,
   "no_new_weight_format": true,
-  "SPDX-License-Identifier": "MIT"
+  "SPDX-License-Identifier": "MIT",
+  "performance_scope": "Synthetic complete mixed-route operator only;model pending",
+  "qualification": "docs/development/validation/qwen-iq2-header-reuse-component-2026-10-31.json"
 }

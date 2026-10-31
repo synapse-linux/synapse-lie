@@ -104,3 +104,7 @@ The 2300 PP / 37 ordinary-AR goals remain open.
 
 [Current actual route capture](IQ2-CURRENT-ROUTE-CAPTURE-R670.md).
 [Historical scale reuse and model regression](../../../../../Q2-IQ2-PREFILL-REUSE.md).
+
+[R672](IQ2-HEADER-REUSE-QUALIFIER-R672.md) now completes qualifier construction; actual-device results remain a separate gate.
+
+[R673 actual GPU qualification](IQ2-HEADER-REUSE-COMPONENT-R673.md) now closes the separate operator gate;model/default admission is still pending.

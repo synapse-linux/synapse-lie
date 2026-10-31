@@ -1,3 +1,32 @@
+## 2026-10-31 — R673 actual IQ2 header-reuse FINE
+
+Run `lie-iq2-header-reuse-20261031-r673`,plan SHA256`4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5`.
+Admitted2026-10-31T18:04:46.822760+00:00,supervisor194772/start87105615;
+released2026-10-31T18:09:55.837793+00:00. Masked preflight,two fixtures,frozen review
+and driver0;870array pairs/3264FP64/86hashes/exact saved CPUreplay pass.
+Strong`6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039`;
+release`461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae`.
+Two external scans find ownedPID/start/groups absent,KFDempty,boot/modelstat
+unchanged and registry receipts exact. Scans precede CPUreplay;no later scan or
+waived-lock/port action claimed. Waivedleases=[]/ports=[];no ownedGPUjob,lease,
+waiter,reservation or futuregrant. No model inference/build/install/tuning/
+hash/conversion/cleanup. New model scope still requires fresh frozen/live gates.
+
+## 2026-10-31 — R673 current IQ2 header-reuse scope frozen
+
+Run `lie-iq2-header-reuse-20261031-r673`,plan SHA256
+`4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5`.
+One GPU-masked preflight,two complete synthetic mixed-route gathers over the
+R670-verified48-map envelope. Exact saved R671 candidate,current wide128 control
+and native64 tail objects;no numerical rebuild.870full output pairs/3264FP64,
+two actual192-node graphs,changed-input replays,guards/images and all16timing
+pairs retained.900s per command/4800s whole/CPU100C;no model inference or PP/TG.
+Nine qualifier CTests,70scope/stage/failure controls and20fresh-state refusals
+pass. Fresh read-only R670release/boot/registry/KFD/model-stat/resource checks
+pass;runtime repeats them before stage. Owner-waived leases=[]/ports=[];no
+waived operation,admission or future grant is inferred by this frozen record.
+No remote build/install/tuning/conversion/model hash/cleanup/default selection.
+
 ## 2026-10-31 — R671 local IQ2 header-reuse preparation only
 
 Local GPU-masked HIP compilation, C17 sanitizer/pipeline tests and static

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "old_fixture_preprocessing_exact": true,
+  "unchanged_numerical_oracles": true,
+  "reader_only_adds_new_variant": true,
+  "GPU_used": false
+}

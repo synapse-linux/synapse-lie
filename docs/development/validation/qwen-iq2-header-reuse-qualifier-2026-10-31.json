@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "numerical_objects_recompiled": false,
+  "exact_saved_candidate": true,
+  "exact_selected_control_and_tail": true,
+  "three_complete_images_exact": true,
+  "actual_current_routes_rebound": true,
+  "nine_CTests_passed": true,
+  "normal_default_changed": false,
+  "build_result_path": "evidence/q2-ar-prefill-recovery-20261019/r672-iq2-header-reuse-qualifier/build-result.json",
+  "build_result_sha256": "0842a4d08df7bbd68dfbc0b2fa69a5fb1199a02a5c6409fc7f32edb962996e6c",
+  "report_path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-QUALIFIER-R672.md",
+  "report_sha256": "658de7abfddc70252bd94c66319d23edc59f8404ef964a9ed4705e96205cb3e7",
+  "actual_GPU_qualification_at_this_checkpoint": false,
+  "goal_complete": false,
+  "future_grant": false
+}

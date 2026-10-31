@@ -35,9 +35,16 @@
       refresh schedules/three compiler refusals, exact selected control ISA/ABI
       and unchanged normal executables. Historical scale-reuse model regression
       preserved; current compact-prefetch/eight-wave instance is distinct.
-- [ ] Qualify this exact R671 object in the complete same-feature mixed-route
-      GPU fixture before model timing or normal selection. Arrays/FP64/guards,
-      graphs/arguments/images, unchanged tails and both-order timings required.
+- [x] R672 builds the explicit same-feature header-reuse qualifier from exact
+      saved numerical objects; three complete images, current48maps and nine
+      CPU/sanitizer/reader CTests pass. No numerical recompile or speed claim.
+- [x] R673 actual GPU qualification:870full pairs/3264FP64/384nodes/4608args,
+      42refusals/three complete images/86hashes/exactCPUreplay/two scans.
+      Complete mixed operator -0.274772%/-0.215294%,both orders favorable,
+      11/12 measured pairs faster;retain all16pairs and old counterevidence.
+- [ ] Connect the exact qualified R671 object through the shared C17 model
+      owner,then canonical C1 AR PP2048/TG128 corpus-walk comparison and
+      supported full-context/default admission. No operator-to-model prediction.
 - [ ] Use that current envelope for a distinct material work/byte reduction;
       do not repeat R668 unchanged or select its favorable order stratum.
       The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling

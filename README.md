@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R673 actual current-IQ2 header-reuse GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-COMPONENT-R673.md)
+passes 870 complete output pairs / 3264 FP64 witnesses, actual graphs and
+three loaded images, all 86 hashes and exact saved CPU replay. Complete
+mixed-operator latency improves **0.274772% / 0.215294%**, with both order means
+favorable and all samples retained. Keep for a matched model comparison;
+normal R654 remains selected. These milliseconds are not new model PP/TG.
+
+[R672 actual header-reuse qualifier build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-QUALIFIER-R672.md)
+links the exact saved R671 candidate and selected current wide128/native64
+objects without numerical recompilation. Three full images, all current route
+counts/maps and nine focused CPU/sanitizer/reader CTests pass. Actual GPU
+qualification belongs to R673; this build itself supplies no timing result.
+
 [R671 current IQ2 header-reuse preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-HEADER-REUSE-PREPARATION-R671.md)
 builds a private variant over the exact selected wide128 control. Two CPU /
 sanitizer tests, three expected compiler refusals and complete ISA/ABI/table

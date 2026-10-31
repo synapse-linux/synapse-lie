@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-iq2-header-reuse-20261031-r673/gather0/fixture-numerical",
+    "--qualify",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-iq2-header-reuse-20261031-r673/gather0/arrays.bin.gz",
+    "0"
+  ],
+  "gather_mode": 0,
+  "profiled": false,
+  "model_inference": false
+}

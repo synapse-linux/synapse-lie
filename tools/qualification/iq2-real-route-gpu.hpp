@@ -17,7 +17,10 @@ static_assert(LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==64 || LIE_IQ2_FEATURE_CANDIDA
 #include "iq2-feature-wave-output-graph.h"
 static_assert(LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128);
 #endif
-#if defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
+#if defined(LIE_IQ2_FEATURE_HEADER_REUSE_QUALIFIER)
+#include "iq2-feature-same-shape-graph.h"
+static_assert(LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128);
+#elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
 #include "iq2-feature-same-shape-graph.h"
 static_assert(LIE_IQ2_FEATURE_CANDIDATE_TILE_ROWS==128);
 #endif
@@ -75,6 +78,10 @@ static void real_launch(const RealBank&b,const __half*x,unsigned arm,hipStream_t
  need(arm?LIE_IQ2_WEIGHT_ENTRY(&wide,&wb,stream):
       lie_hip_qwen_iq2_feature_wide128(&wide,&wb,stream),"Wide weight-address route refused");
  need(lie_hip_qwen_routed(&tail,&tb,stream),"Native tail refused");
+#elif defined(LIE_IQ2_FEATURE_HEADER_REUSE_QUALIFIER)
+ need(arm?lie_qualify_iq2_feature_header_reuse(&wide,&wb,stream):
+      lie_hip_qwen_iq2_feature_wide128(&wide,&wb,stream),"Wide header-reuse route refused");
+ need(lie_hip_qwen_routed(&tail,&tb,stream),"Native tail refused");
 #elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
  need(arm?lie_qualify_iq2_feature_half_stage(&wide,&wb,stream):
       lie_hip_qwen_iq2_feature_wide128(&wide,&wb,stream),"Wide producer-stage route refused");
@@ -130,6 +137,9 @@ int main(int argc,char**argv) {
 #if defined(LIE_IQ2_WEIGHT_ADDRESS_QUALIFIER)
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
   std::printf("{\"synthetic\":true,\"model_inference\":false,\"real_route_records\":48,\"operator\":\"%s\",\"target\":\"gfx1151\",\"candidate_tile_rows\":128,\"candidate_features\":128,\"native_features\":128,\"native_tail_features\":64,\"threads\":256,\"weight_banks\":48,\"performance_assessed\":false}\n",LIE_IQ2_WEIGHT_OPERATOR);return 0;}
+#elif defined(LIE_IQ2_FEATURE_HEADER_REUSE_QUALIFIER)
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){
+  std::printf("{\"synthetic\":true,\"model_inference\":false,\"real_route_records\":48,\"operator\":\"iq2-feature-header-reuse-real\",\"target\":\"gfx1151\",\"candidate_tile_rows\":128,\"candidate_features\":128,\"native_features\":128,\"native_tail_features\":64,\"threads\":256,\"weight_banks\":48,\"performance_assessed\":false}\n");return 0;}
 #elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
   std::printf("{\"synthetic\":true,\"model_inference\":false,\"real_route_records\":48,\"operator\":\"iq2-feature-half-stage-real\",\"target\":\"gfx1151\",\"candidate_tile_rows\":128,\"candidate_features\":128,\"native_features\":128,\"native_tail_features\":64,\"threads\":256,\"weight_banks\":48,\"performance_assessed\":false}\n");return 0;}
@@ -236,6 +246,8 @@ int main(int argc,char**argv) {
     }
 #if defined(LIE_IQ2_WEIGHT_ADDRESS_QUALIFIER)
     need(!LIE_IQ2_WEIGHT_ENTRY(rp,bp,d.stream),"Invalid weight-address binding admitted");
+#elif defined(LIE_IQ2_FEATURE_HEADER_REUSE_QUALIFIER)
+    need(!lie_qualify_iq2_feature_header_reuse(rp,bp,d.stream),"Invalid header-reuse binding admitted");
 #elif defined(LIE_IQ2_FEATURE_HALF_STAGE_QUALIFIER)
     need(!lie_qualify_iq2_feature_half_stage(rp,bp,d.stream),"Invalid producer-stage binding admitted");
 #elif defined(LIE_IQ2_FEATURE_WAVE_OUTPUT_QUALIFIER)

@@ -1,0 +1,65 @@
+[
+  {
+    "label": "configure",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2_feature_header_reuse",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-qualifier-r672/fixture-build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_IQ2_HEADER_REUSE_GPU_QUALIFIER=ON",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+      "-DLIE_REAL_ROUTE_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-iq2-feature-wide-qualifier-r388b/iq2-real-route-data.h",
+      "-DLIE_IQ2_ROUTED_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-qualifier-r672/routed.hip.o",
+      "-DLIE_IQ2_ROUTED_OBJECT_SHA256=be291ca879cffc8b770b0c83888bb29ec3ce9cd054c225c576629e2a028b5c4c",
+      "-DLIE_IQ2_WIDE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-qualifier-r672/iq2_feature_wide.hip.o",
+      "-DLIE_IQ2_WIDE_OBJECT_SHA256=926324a3feff9d9adf08d3bd6ebd47071c5df77efce95e29e622a76d718d89f8",
+      "-DLIE_IQ2_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-feature-header-reuse-r671/candidate.o",
+      "-DLIE_IQ2_CANDIDATE_OBJECT_SHA256=dabb61ce0b56622c54e48ab2e33f9b759d3a8862fc849e80026145d0ebc2f115",
+      "-DLIE_IQ2_NATIVE64_SYMBOL=_ZN3lie8qwen_hip6routed26RoutedIq2FixedBoundsKernelILNS1_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS3_10EntT5_Ef6__halfE4typeEPKiSD_SD_SD_PKfPfPS7_mmS5_",
+      "-DLIE_IQ2_CONTROL_SYMBOL=_ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_",
+      "-DLIE_IQ2_CANDIDATE_SYMBOL=_ZN3lie8qwen_hip6routed33RoutedIq2FeatureHeaderReuseKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-qualifier-r672/fixture-build",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "CPU-CTest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-qualifier-r672/fixture-build",
+      "--output-on-failure",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "label": "masked-build-info",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/iq2-header-reuse-qualifier-r672/fixture-build/lie-iq2-header-reuse-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  }
+]

@@ -1,0 +1,16 @@
+[1/16] Building C object CMakeFiles/iq2-header-reuse-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-iq2-feature-header-reuse.c.o
+[2/16] Building C object CMakeFiles/iq2-header-reuse-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-iq2-feature-header-reuse.c.o
+[3/16] Building C object CMakeFiles/iq2-header-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-iq2-feature-wave-output-graph.c.o
+[4/16] Building C object CMakeFiles/iq2-header-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[5/16] Building C object CMakeFiles/iq2-header-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-iq2-feature-wave-output-graph.c.o
+[6/16] Building C object CMakeFiles/iq2-header-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[7/16] Building HIP object CMakeFiles/lie-iq2-header-reuse-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-feature-header-reuse-gpu.cpp.o
+[8/16] Building C object CMakeFiles/lie-iq2-header-reuse-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/iq2-real-route-fixture.c.o
+[9/16] Building C object CMakeFiles/lie-iq2-header-reuse-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[10/16] Building C object CMakeFiles/lie-iq2-header-reuse-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_iq2_commit.c.o
+[11/16] Building C object CMakeFiles/lie-iq2-header-reuse-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_route.c.o
+[12/16] Linking C executable iq2-header-reuse-normal
+[13/16] Linking C executable iq2-header-reuse-sanitized
+[14/16] Linking C executable iq2-header-graph-normal
+[15/16] Linking C executable iq2-header-graph-sanitized
+[16/16] Linking HIP executable lie-iq2-header-reuse-qualify

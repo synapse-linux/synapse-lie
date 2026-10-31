@@ -1,3 +1,25 @@
+## 2026-10-31 — R673 current IQ2 header reuse GPU qualified
+
+Both current-parent mixed-route gathers pass arrays/FP64/graphs/refusals and
+actual full loaded images. All870pairs/3264witnesses/86hashes/exactCPUreplay and
+two external scans pass; workload/review/driver0. Complete operator latency
+-0.274772%/-0.215294%, both order means favorable,11/12 measured pairs faster.
+All16pairs/warmups retained. Keep this exact object for shared-model admission;
+no gain floor, normal promotion, PP/TG or task-quality claim. Historical generic
+scale-reuse model regression remains separate. NormalR654selected,MTPpaused,
+no ownedGPUwork/futuregrant. Broader targets remain open.
+[Actual results and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-COMPONENT-R673.md).
+
+## 2026-10-31 — R672 exact-object mixed IQ2 qualifier complete
+
+Explicit header-reuse protocol, same C17 graph and full-array/FP64 oracles;
+three exact linked code objects and unchanged normal executables. No numerical
+recompile. All48 R670 count/state/maps and 24576 header counts are exact.
+Nine CPU/sanitizer/reader CTests and masked build-info pass; old fixture
+preprocessing and numerical-reader functions remain unchanged. This checkpoint
+has no GPU execution or performance result; separate R673 supplies that gate.
+[Actual build and remaining boundary](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-QUALIFIER-R672.md).
+
 ## 2026-10-31 — R671 current-parent IQ2 header lifetime implemented
 
 One private change reuses original raw-half headers over four BK2 stages in
