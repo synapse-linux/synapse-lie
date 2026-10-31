@@ -31,9 +31,12 @@
     "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878"
   },
   "qualification": "docs/development/validation/qwen-ssm-grid4-fixed-preparation-r650-2026-10-31.json",
-  "GPU_numerical_qualified": false,
+  "GPU_numerical_qualified": true,
   "performance_assessed": false,
   "normal_default_changed": false,
   "original_weight_file_changed": false,
-  "new_precision_conversion": false
+  "new_precision_conversion": false,
+  "actual_GPU_followup": "docs/development/validation/qwen-ssm-grid4-fixed-component-r651-2026-10-31.json",
+  "operator_performance_assessed": true,
+  "model_performance_assessed": false
 }

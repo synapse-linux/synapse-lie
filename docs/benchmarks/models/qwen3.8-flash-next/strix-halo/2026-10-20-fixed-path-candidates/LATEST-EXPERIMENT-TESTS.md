@@ -1,17 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**Latest implementation: R650 private SSM fixed-grid kernel, GPU test pending.**
+**Latest completed GPU test: R651 current SSM fixed-grid operator.**
+
+Fixture/review/driver and exact post-release full-array CPU replay all exit0.
+22full array pairs/44FP64/three changed-input graphs/actual complete loaded
+image pass;five private2048-row cases and six native-tail controls are separate.
+All32hashes verified (31local metadata,one retained raw archive remote).
+Complete projection+boundary latency **4.741735 -> 4.610621ms (-2.765112%)**,
+all6measured pairs and both first-arm orders improve. All8rounds/warmups retained.
+Retain for actual shared-model qualification;this is not model PP/TG or a
+hardware-cache/occupancy cause. Normal R648 remains selected,MTPpaused.
+[All tests,arrays,orders,samples and closure](SSM-GRID4-FIXED-COMPONENT-R651.md).
+[Every raw event sample](SSM-GRID4-FIXED-COMPONENT-R651-SAMPLES.csv).
+
+**R650 implementation checkpoint; R651 above closes its GPU operator gate.**
 The current-buffer/current-LDS candidate is implemented and actually compiled.
 Five CPU CTests/sanitizers pass; all26preexisting GPU functions/metadata are
 byte-identical. Both SSM instances use211VGPR/48KiBLDS/160-byte ABI/zero spills.
 The new function has3551encoded packets versus3872;this is static compiler
-evidence,not a measured speedup. No new GPU execution or model-rate result.
-The complete numerical/operator fixture and GPU qualification remain open.
+evidence,not a measured speedup. R650 itself ran no GPU execution or model-rate test. R651 above now
+completes its numerical/operator qualification;actual model integration remains open.
 Selected R648 and MTP pause unchanged.
 [Actual R650 code,tests,ISA and every remaining gate](SSM-GRID4-FIXED-PREPARATION-R650.md).
 
-**Latest actual test: R649 automatic normal delivery, complete and selected.**
+**Latest original-model benchmark: R649 automatic normal delivery, complete and selected.**
 
 | Block | Actual tests | Result / follow-up |
 |---|---|---|

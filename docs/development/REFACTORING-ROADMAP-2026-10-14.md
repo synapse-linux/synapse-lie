@@ -12,11 +12,15 @@
       both orders positive. All4means improve;negative4K BApair retained.
 - [x] P01 current-parent SSM fixed16x64group4 variant implemented/compiled by R650:
       5CPU/sanitizer CTests,26native functions exact,160-byte ABI,no spills.
-- [ ] P01 link complete operator fixture and validate new reader/negative controls.
-- [ ] P01 fresh GPU full-output/FP64/graphs/loaded image and both-order latency.
+- [x] P01 R651 links the exact R650 object;16CPU CTests,60method and20fresh-state
+      controls pass;all numerical/graph/timing oracles preserved.
+- [x] P01 R651 actual GPU:22full pairs/44FP64/3graphs/full image/32hashes/exact
+      CPUreplay/two scans pass. Operator4.741735to4.610621ms(-2.765112%),6/6pairs
+      and both orders improve. All8rounds retained;not a model-rate claim.
 - [ ] P01 if qualified/beneficial,shared model caller and PP2048/TG128 corpus
       comparison against selected R648,then existing full-context follow-up.
-      Static3551vs3872packets is not a speedup;no default change from R650.
+      R651 qualifies the operator benefit;normalR648 stillselected,no model/default
+      claim from this component. Existing full-context/delivery gates remain.
 - [ ] Existing shared-build alternate optimized source-profile debt remains;
       retained normal profile is qualified,alternate profiles are not.
 

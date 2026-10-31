@@ -1,3 +1,16 @@
+## 2026-10-31 — R651 SSM component FINE
+
+Run `lie-ssm-grid4-fixed-20261031-r651`, planSHA256 `ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06`.
+Fixture/review/driver0;32hashes/exactfull CPUreplay and two external scans pass.
+StrongSHA256 `c4e554b1c85a343352847c4f4fcb025da658892fd0ef581c4367154b6e8225f8`;
+releaseSHA256 `474dcb51d5fe89efce50c58d59ccdfe6ee89ca2af410e9c723aae5382ee75030` at `2026-10-31T09:47:06.255656+00:00`.
+OwnedPID/start/groups absent,KFDempty,boot/modelstat and registry tail exact.
+Scans precede CPUreplay;no later fresh scan,port availability check or peer
+notice claimed. Owner-waivedleases=[]/ports=[];no waived operation,own job/FD/
+lease/waiter/reservation or futuregrant remains. Fresh scope/live gates still
+required next. NormalR648selected,MTPpaused.
+[Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-COMPONENT-R651.md).
+
 ## 2026-10-31 — R651 frozen SSM component scope
 
 Run `lie-ssm-grid4-fixed-20261031-r651`, planSHA256 `ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06`.

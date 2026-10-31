@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R651 actual SSM GPU operator qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-COMPONENT-R651.md)
+passes complete arrays/FP64/graphs/loaded image,32hashes and exact CPU replay.
+Complete operator4.741735to4.610621ms(-2.765112%),all6pairs improve. Retain for
+shared-model follow-up;no new model PP/TG/default claim. R648 remains selected.
+
 [Latest experiment tests and results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 now include [R649 actual normal delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md):
 eight model commands/review/driver0,169 hashes,exact CPU replay and two external

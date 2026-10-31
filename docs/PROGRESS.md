@@ -1,3 +1,19 @@
+## 2026-10-31 — R651 actual SSM GPU numerics/operator timing complete
+
+Fixture/frozen review/driver0;32hashes and exact unchanged full-array CPU replay
+pass.22full pairs,44FP64,three changed-input graphs,16captured nodes/152argument
+values/13edges,complete loaded image and48timed-array checks pass. Five2048-row
+private cases/10pairs,separate from six native-tail controls. All8rounds retained.
+Complete operator4.741734928to4.610620656ms(-2.765112%);all6measured pairs and
+both first-arm orders improve. Retain component benefit for shared-model work;
+no gain floor,model PP/TG extrapolation or hardware-cache/occupancy cause claim.
+Two external scans verify own retirement/KFD/boot/modelstat/registry after
+strong closure/release. Raw4.8GBuncompressed array archive retained remotely;
+31metadata hashes local,one raw archive independently verified remotely before
+and after CPU replay. No own GPU work or futuregrant remains.
+NormalR648selected,MTPpaused;actual model caller/full-context/delivery gates
+remain. [Complete result and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-COMPONENT-R651.md).
+
 ## 2026-10-31 — R651 complete SSM GPU operator comparison frozen
 
 The exact R650 object is linked without numerical recompilation. Shared

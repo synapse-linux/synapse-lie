@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"admission\": {\"at\": \"2026-10-31T09:46:32.059163+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06\", \"preflight_exits\": {\"fixture-numerical\": 0}, \"supervisor_pid\": 187966, \"supervisor_start_ticks\": 84116129}, \"kfd\": [], \"last_fixture_records\": [\"{\\\"timing_round\\\":7,\\\"warmup\\\":false,\\\"first\\\":1,\\\"calls\\\":3,\\\"native_ms\\\":14.2560043,\\\"candidate_ms\\\":13.8318548}\", \"{\\\"timing_full_arrays_verified\\\":true,\\\"round\\\":7,\\\"banks\\\":3,\\\"arms\\\":2,\\\"reference_case\\\":10,\\\"deduplicated_to_retained_full_arrays\\\":true}\", \"{\\\"complete\\\":true,\\\"cases\\\":11,\\\"graph_replays\\\":3,\\\"refusals\\\":25,\\\"closed\\\":true,\\\"archive_closed\\\":true,\\\"performance_assessed\\\":true}\"]}\n",
+  "stderr": ""
+}
