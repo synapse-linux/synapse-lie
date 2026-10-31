@@ -1,3 +1,21 @@
+## 2026-10-31 — R655 normal SSM model FINE
+
+Run `lie-ssm-grid4-normal8k-20261031-r655`, plan SHA256
+`f2d10ec56106ddbe3ee447112e05d4a43c3c6efaf341ae04c3ed423d294f0aa3`.
+Admitted `2026-10-31T12:57:21.226752+00:00`, supervisor PID/start
+`190915/85260406`. Eight model commands, both masked preflights, frozen review
+and original driver exit 0; 148 hashes and exact saved CPU replay pass.
+Strong SHA256 `41104f3aa8df9348dc570863cce8100786a9b324855d441efee0915c32bd2080`.
+Release SHA256 `10f8b7942f297e445f082d985943a4857f6bad21b1e6c92386fc51b7c24f72f1`
+at `2026-10-31T13:01:35.130351+00:00`.
+Two external scans verify owned PID/start identities and groups absent, KFD
+empty, unchanged boot/model metadata and exact registry release. These precede
+CPU replay; no extra later scan, port check, peer notice or waived-lock action
+is claimed. Owner-waived `leases=[]`, `ports=[]`; no owned GPU work, waiter,
+reservation or future grant remains. Current normal selection is R654 under
+the predeclared PP/AR rule. A later GPU window requires fresh scope/live gates.
+[Complete test result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-NORMAL8K-R655.md).
+
 ## 2026-10-31 — R654 local normal preparation only
 
 Automatic shared SSM implementation,CPU/sanitizer/CMake tests,local masked HIP

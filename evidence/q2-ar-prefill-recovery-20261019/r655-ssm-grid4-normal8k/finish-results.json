@@ -1,0 +1,14 @@
+[
+  {
+    "script": "context-orders.py",
+    "actual_exit_code": 0
+  },
+  {
+    "script": "publish-result.py",
+    "actual_exit_code": 0
+  },
+  {
+    "script": "verify-publication.py",
+    "actual_exit_code": 0
+  }
+]

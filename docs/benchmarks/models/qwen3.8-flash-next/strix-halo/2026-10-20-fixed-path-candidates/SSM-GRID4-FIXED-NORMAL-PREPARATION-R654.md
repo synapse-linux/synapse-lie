@@ -6,6 +6,10 @@ selection in the existing shared C17/HIP owner. This checkpoint compiles and
 links it; no new GPU execution, model throughput or task quality is claimed.
 The selected normal artifact remains R648 until the normal model gate passes.
 
+**Follow-up:** [R655 actual normal model qualification](SSM-GRID4-NORMAL8K-R655.md)
+now closes that gate and selects R654 under the frozen PP/AR rule. The text
+below records the original preparation checkpoint; it is not a second GPU test.
+
 ## Implementation
 
 - `lie_qwen_ssm_grid4_fixed_plan` reuses the C17 exact2048-row, M16384/K2560,

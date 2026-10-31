@@ -5,7 +5,8 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
-| R654 automatic shared SSM delivery | 65 CTests / sanitizers, 4 composition tests, 12 SSM+HC and 10 retained HC CMake cases; actual HIP/C17 compiles and 3 links pass | Not executed yet; all old GPU functions and the qualified new function statically match | Normal original-model selection and PP/AR guard qualification pending; R648 stays selected |
+| R655 automatic normal SSM model delivery | Independent integer-duration/selection replay passes; inherits R654 CPU/build gates | Eight commands/preflights/review/driver 0; actual automatic selection, images, 148 hashes, replay and retirement pass | PP 1613.905706 -> 1615.980464 tok/s (+0.128555%) through 8K; both orders positive; 2K -0.095278%, AR -0.020972% with opposing order signs; R654 selected |
+| R654 automatic shared SSM delivery | 65 CTests / sanitizers, 4 composition tests, 12 SSM+HC and 10 retained HC CMake cases; actual HIP/C17 compiles and 3 links pass | Completed subsequently by R655; no GPU run at the R654 preparation checkpoint | Normal delivery now qualified by R655; R654 itself is source/build evidence |
 | R650 SSM fixed-grid implementation | 5 focused CTests / sanitizers; HIP build and complete-function ISA checks pass | Completed later by R651 | Completed later by R652 |
 | R651 SSM fixed-grid operator | Saved full-array CPU replay passes | Projection plus boundary: 4.741735 -> 4.610621 ms (-2.765112%); all 6 measured pairs improve | No model throughput measured in this operator fixture |
 | R652 SSM fixed-grid model, 2K–8K | 30 focused CPU / sanitizer checks; exact saved review replay passes | Selected candidate launches and complete loaded images verified | PP 1613.185551 -> 1619.587811 tok/s (+0.396871%); 24 raw warmup / measured samples retained |
@@ -15,7 +16,19 @@ Operator milliseconds and model tok/s are different measurements. R650's
 compilation alone is not a GPU execution test. The reports below link the
 completed GPU follow-ups, numerical checks, original samples and closure receipts.
 
-[R654 normal shared implementation and actual build/tests](SSM-GRID4-FIXED-NORMAL-PREPARATION-R654.md) are complete; the automatic normal GPU/model gate is still pending.
+[R655 normal original-model delivery](SSM-GRID4-NORMAL8K-R655.md) is complete.
+PP2048/chunk2048/TG128, C1 AR/noMTP, physical 2K/4K/6K/8K, same frozen
+capacity and cache policy: two separate diagnostic profiles, two process
+warmups and four measured ABBA walks. All 24 unprofiled samples and 26 complete
+input/output frontiers pass. PP AB/BA +0.208465% / +0.048678%; AR guard
+-0.081846% / +0.039889%. No decode improvement or noninferiority is inferred.
+The negative 2K PP mean and both negative 4K AR pairs are published.
+The predeclared rule selects normal R654 and retains R648; no new precision
+conversion or private SSM override. All later checkpoint-time selections
+below are historical. MTP remains paused; the larger PP/AR targets remain open.
+[All 24 samples](SSM-GRID4-NORMAL8K-R655-SAMPLES.csv).
+[Every integer-duration AB/BA stratum](SSM-GRID4-NORMAL8K-R655-ORDERS.csv).
+[R654 source/build checks](SSM-GRID4-FIXED-NORMAL-PREPARATION-R654.md).
 
 **R653 complete full 2K–256K model comparison.** All eight commands, frozen
 review and driver exit 0; 148 hashes, exact CPU replay, two external scans and
@@ -24,7 +37,8 @@ independent publication verification pass. PP **1390.895401 -> 1395.386656 tok/s
 120 improve in both orders, eight have opposing signs. All 768 samples and
 128 integer-duration AB/BA strata are published. AR guard -0.070467% and the
 contrary diagnostic profile are retained; no causal AR or hardware claim.
-Retain for automatic shared delivery qualification; normal R648 remains selected.
+This was retained for automatic shared delivery qualification; R655 above now
+closes that separate normal-build gate. R653 remains the prior full-256K curve.
 [Complete result and scope notes](SSM-GRID4-FIXED-MODEL256K-R653.md).
 [Every raw sample](SSM-GRID4-FIXED-MODEL256K-R653-SAMPLES.csv).
 [Every AB/BA stratum](SSM-GRID4-FIXED-MODEL256K-R653-ORDERS.csv).
@@ -61,7 +75,7 @@ completes its numerical/operator qualification;R652above closes the first actual
 Selected R648 and MTP pause unchanged.
 [Actual R650 code,tests,ISA and every remaining gate](SSM-GRID4-FIXED-PREPARATION-R650.md).
 
-**Latest normal-delivery benchmark: R649, complete and selected.**
+**Previous normal-delivery benchmark: R649, complete; subsequently followed by R655.**
 
 | Block | Actual tests | Result / follow-up |
 |---|---|---|
@@ -153,7 +167,8 @@ shared C17 ownership/accounting and real caller links; R646/R647 subsequently cl
 [All96samples](HC-UP-PANEL-COMPONENT-R644-SAMPLES.csv).
 R643 and R642 remain the earlier implementation and coordinate checkpoints.
 
-The latest completed **normal-delivery model benchmark is R649 through8K**;the current private SSM comparison is R653 through256K above. R647 is the previous full256K HC comparison; R646 is the
+The latest completed **normal-delivery model benchmark is R655 through 8K**;
+R653 supplies the prior same-body SSM comparison through 256K. R647 is the previous full256K HC comparison; R646 is the
 previous8Ktest,R641the earlier attention comparison. The latest standalone **attention** operator
 test is R639. Their measured results and raw-sample links follow below.
 

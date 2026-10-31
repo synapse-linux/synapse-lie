@@ -1,0 +1,1 @@
+{"label": "lie-ssm-grid4-normal8k-20261031-r655", "plan_sha256": "f2d10ec56106ddbe3ee447112e05d4a43c3c6efaf341ae04c3ed423d294f0aa3", "GPU_started": false, "predecessor_release_verified": true, "cases": ["profile-control-8192", "profile-candidate-8192", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

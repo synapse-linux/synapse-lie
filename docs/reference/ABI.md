@@ -10,7 +10,9 @@ environment override. Existing tail/tile/native fallbacks and sticky enqueue
 failure remain. The same owner links once for bench and server; numerical
 argument frames, session/KV/reactive state, metrics and public execution ABI6
 are unchanged. CPU/sanitizer, CMake binding, actual HIP compilation and three
-links pass. Actual normal GPU/model/PP/AR qualification remains pending.
+links pass. R655 now verifies actual automatic original-model launches,
+loaded images, outputs and PP/AR guards, selecting normal R654. No ABI or
+numerical argument changes accompany that qualification.
 
 ## Shared automatic HC panel selection — R648
 
@@ -22,8 +24,9 @@ target, memory and ordinary-2048-row consumer checks still apply. Bench and
 server share this model owner. No numerical argument, session/KV/reactive
 contract, metrics schema, CLI option or public execution ABI version changes.
 R648 verifies current source generation, host contracts, three product links
-and all 37 complete unchanged GPU images. Actual normal model/launch/performance
-qualification remains pending before selected-artifact promotion.
+and all 37 complete unchanged GPU images. R649 completes its actual normal
+model/launch/performance qualification; R655 preserves the HC route while
+qualifying the subsequent SSM traversal. These are separate delivery tests.
 
 ## Private shared immutable weight mirrors — R645
 

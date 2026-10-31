@@ -1,3 +1,32 @@
+## 2026-10-31 — R655 normal GPU/model qualification complete; R654 selected
+
+Actual original-Q2 C1 corpus walks compare retained normal R648 with automatic
+normal R654, without private SSM switches. Two diagnostic profiles, two declared
+warmups, four measured ABBA walks, both masked preflights, frozen review and
+driver exit 0. All 148 hashes, exact unchanged CPU review replay, two external
+retirement scans and independent Fraction-based rate/selection checks pass.
+
+PP2048/chunk2048/TG128 through 8K: aggregate 1613.905706 -> 1615.980464 tok/s
+(+0.128555%), AB +0.208465% / BA +0.048678%. The negative 2K mean (-0.095278%)
+and every signed sample are retained. Ordinary AR 27.762394 -> 27.756572 tok/s
+(-0.020972%), orders -0.081846% / +0.039889%; no causal AR gain or noninferiority
+is claimed. Both 4K AR pairs are negative and remain explicit guard evidence.
+
+Actual automatic fixed-grid calls are 0/144 in the control/candidate profiles.
+Normal HC remains 96 packs, 600 MiB per model and 376 consumers/profile; selected
+loaded images, non-target geometry and profiled first-AR-step counts pass.
+The frozen decision rule selects R654 and retains R648; no fitted context cutoff
+or arbitrary gain floor. R653 supplies prior same-body full-256K evidence;
+there is no fresh normal-build 256K curve or task-quality/MTP/concurrency claim.
+An initial successful offline report's inherited pending-selection fields were
+clarified, with original files retained and independent CPU verification repeated;
+no measured duration, frozen reviewer, model or kernel was changed.
+
+Source/provenance qualification annotations are updated only after the closed
+test; their before/after hashes are recorded separately from frozen run hashes.
+MTP stays paused; broader P01/P05/E/F and 2300 PP / 37 AR remain open.
+[All actual tests, rates, samples and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-NORMAL8K-R655.md).
+
 ## 2026-10-31 — R654 automatic shared SSM source/build integration complete
 
 One C17 exact-envelope/borrowed-span owner now selects the qualified fixed grid

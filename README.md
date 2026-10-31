@@ -1,11 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R655 actual normal-build GPU/model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-NORMAL8K-R655.md)
+completes two separate profiles, two process warmups and four measured ABBA
+corpus walks on the original Qwen Q2 model. All eight commands, review, 148
+artifact hashes, exact CPU replay and external retirement checks pass.
+PP2048/chunk2048/TG128, C1 AR/noMTP, 2K–8K: PP **1613.905706 -> 1615.980464
+tok/s (+0.128555%)**, positive in both orders. The 2K mean is **-0.095278%**;
+all samples remain published. AR **27.762394 -> 27.756572 (-0.020972%)** has
+opposing order signs; no decode improvement or noninferiority is claimed.
+The predeclared normal-delivery rule selects **R654**, retaining R648.
+[Test matrix and open gates](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+R653 is prior same-body 256K evidence, not a fresh normal-build 256K curve.
+MTP optimization remains paused. Earlier checkpoint-time selections below
+are historical; current selected build: `build/ssm-grid4-normal-r654`.
+
 [R654 automatic shared SSM integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-NORMAL-PREPARATION-R654.md)
 passes65CPU/sanitizer tests, actual CMake bindings, HIP/C17 compilation and
 bench/server/captured links. All existing GPU functions and the qualified new
-function remain exact. Normal GPU/model/PP/AR qualification is pending;
-R648 stays selected. This is a source/build milestone, not a new rate result.
+function remain exact. R655 above now completes its actual normal GPU/model
+qualification. R654 itself remains a source/build milestone, not a rate test.
 
 [R653 complete current-model SSM comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653.md)
 passes eight model commands/review/driver, 148 hashes, exact CPU replay and

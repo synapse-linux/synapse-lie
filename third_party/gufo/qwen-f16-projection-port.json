@@ -42,7 +42,8 @@
     "change": "K32-dependent permutation of four existing 16-byte LDS slots at the two operand stores and two WMMA reads; sole canonical numerical body retained",
     "arithmetic_or_precision_or_geometry_changed": false,
     "normal_source_build_verified": true,
-    "normal_runtime_delivery_qualification_pending": true
+    "normal_runtime_delivery_qualification_pending": false,
+    "normal_runtime_delivery_receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json"
   },
   "normal_ssm_fixed_grid": {
     "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
@@ -53,12 +54,15 @@
     "qualified_original_model_receipt": "docs/development/validation/qwen-ssm-grid4-fixed-model256k-r653-2026-10-31.json",
     "change": "Fixed 16x64 block traversal over four feature tiles; original Q8 decoding, F32 accumulation and convolution order retained",
     "arithmetic_or_precision_or_shape_changed": false,
-    "normal_implementation_pending_qualification": true,
+    "normal_implementation_pending_qualification": false,
     "normal_source_build_verified": true,
-    "normal_runtime_delivery_qualification_pending": true,
+    "normal_runtime_delivery_qualification_pending": false,
     "incremental_normal_source_build": true,
     "clean_full_product_build_claimed": false,
     "normal_preparation_receipt": "docs/development/validation/qwen-ssm-grid4-normal-preparation-r654-2026-10-31.json",
-    "actual_normal_GPU_launch_verified": false
+    "actual_normal_GPU_launch_verified": true,
+    "normal_runtime_delivery_receipt": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json",
+    "normal_runtime_delivery_measured_through": 8192,
+    "fresh_normal_256K_curve_claimed": false
   }
 }

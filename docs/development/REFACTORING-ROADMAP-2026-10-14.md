@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## October 31 — current P05 HC delivery complete; broader optimization remains open
+## October 31 — current P05 HC and P01 SSM delivery complete; broader optimization remains open
 
 - [x] R644 operator numerics/graphs/images/timings and exact CPU replay.
 - [x] R645 shared C17 ownership and actual model/executor builds.
@@ -35,18 +35,23 @@
       65CPU/sanitizer tests,4composition,12SSM+HC/10HC CMake cases,real HIP/C17
       compiles and3links pass. All27old functions/newqualified function exact;
       36other complete images/all untouched archive members unchanged.
-- [ ] P01 actual automatic normal GPU/model delivery and artifact selection.
-      Verify launches/outputs/PP benefit and the retained negative AR guard;
-      use current R648 selection metadata in the fresh bounded plan.
-      Small positive retained without a gain floor; R648 stays selected until
-      the normal GPU gates pass. No context cutoff fitted to these samples.
+- [x] P01 R655 actual automatic normal GPU/model delivery and artifact selection.
+      Eight commands/review/driver 0; 148 hashes, exact CPU replay/two scans,
+      all outputs/images and automatic 0/144 fixed-grid calls pass. Normal HC
+      preserved. PP +0.128555%, both aggregate order pairs positive; negative
+      2K mean retained. AR -0.020972% has opposing aggregate order signs.
+      Frozen rule selects R654; no gain floor or fitted context cutoff.
+- [ ] Existing P01/P05 optimization and ordinary-AR cost attribution remain;
+      the R655 4K AR guard is negative in both pairs. Unchanged dispatch alone
+      does not establish noninferiority. Reuse saved profiles before new runs.
 - [ ] Existing shared-build alternate optimized source-profile debt remains;
       retained normal profile is qualified,alternate profiles are not.
 
-Selected normal:R648;R627retained. MTPoptimizationpaused. This closes this
-HC delivery block,not wholeP05 or2300PP/37AR. Same-body256KevidenceR647,
-no fresh normal256Kcurve. Older dated checkpoint states follow as history.
-[Actual tests,all samples and selection](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md).
+Selected normal: R654; R648 retained. MTP optimization paused. This closes
+these HC/SSM delivery instances, not whole P01/P05 or 2300 PP / 37 AR.
+Same-body 256K evidence is R647 (HC) and R653 (SSM); no fresh normal 256K
+curve is claimed. Older dated checkpoint states follow as history.
+[Actual tests, all samples and selection](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-NORMAL8K-R655.md).
 
 ## October 31 — existing P05: R647 full-context comparison complete
 
