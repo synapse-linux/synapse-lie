@@ -1,0 +1,15 @@
+{
+  "state": "GPU_COMPONENT_QUALIFIED_ROUTING_DEPENDENT",
+  "favorable_distributions": [
+    "skewed"
+  ],
+  "regressing_distributions": [
+    "uniform40"
+  ],
+  "retain_favorable_evidence": true,
+  "global_normal_admission": false,
+  "minimum_gain_threshold": null,
+  "context_or_routing_cutoff_fitted": false,
+  "next_action": "Investigate routing-aware operand reuse and retain the native route where no weight-panel reuse exists;qualify any new selector and complete operator before original-model PP/AR and normal admission.",
+  "unchanged_global_retry_planned": false
+}

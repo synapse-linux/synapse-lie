@@ -1,0 +1,123 @@
+{
+  "schema": "lie.qwen.q2-grid4-component-result.v1",
+  "passed": true,
+  "GPU_used": true,
+  "label": "lie-q2-grid4-20261031-r658",
+  "plan_sha256": "a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138",
+  "source_commit": "8b2abb17d86bfc69732fec71f08132bedf8f3efa",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "actual_driver_exit": 0,
+  "actual_case_exits": [
+    0
+  ],
+  "actual_independent_review_exit": 0,
+  "actual_independent_CPU_replay_exit": 0,
+  "summary": [
+    {
+      "distribution": "uniform40",
+      "control_ms": 2.9246324166666664,
+      "candidate_ms": 2.9947437916666666,
+      "latency_delta_percent": 2.39727134939951,
+      "faster_pairs": 0,
+      "measured_pairs": 6,
+      "orders": {
+        "AB": {
+          "native_ms": 2.9136441666666664,
+          "candidate_ms": 2.999099708333334,
+          "latency_delta_percent": 2.9329436533230613
+        },
+        "BA": {
+          "native_ms": 2.9356206666666664,
+          "candidate_ms": 2.9903878749999997,
+          "latency_delta_percent": 1.8656091693045607
+        }
+      }
+    },
+    {
+      "distribution": "skewed",
+      "control_ms": 2.9279334583333334,
+      "candidate_ms": 2.867868833333333,
+      "latency_delta_percent": -2.051434086695092,
+      "faster_pairs": 6,
+      "measured_pairs": 6,
+      "orders": {
+        "AB": {
+          "native_ms": 2.940953125,
+          "candidate_ms": 2.863299375,
+          "latency_delta_percent": -2.640428007501827
+        },
+        "BA": {
+          "native_ms": 2.9149137916666668,
+          "candidate_ms": 2.8724382916666666,
+          "latency_delta_percent": -1.4571786006650211
+        }
+      }
+    }
+  ],
+  "decision": {
+    "state": "GPU_COMPONENT_QUALIFIED_ROUTING_DEPENDENT",
+    "favorable_distributions": [
+      "skewed"
+    ],
+    "regressing_distributions": [
+      "uniform40"
+    ],
+    "retain_favorable_evidence": true,
+    "global_normal_admission": false,
+    "minimum_gain_threshold": null,
+    "context_or_routing_cutoff_fitted": false,
+    "next_action": "Investigate routing-aware operand reuse and retain the native route where no weight-panel reuse exists;qualify any new selector and complete operator before original-model PP/AR and normal admission.",
+    "unchanged_global_retry_planned": false
+  },
+  "complete_array_pairs": 33,
+  "FP64_witnesses": 1056,
+  "changed_input_graph_replays": 3,
+  "graph_dependency_edges": 1,
+  "original_argument_prefix": 12,
+  "candidate_arguments": 13,
+  "candidate_private_frame_bytes": 100,
+  "complete_loaded_image_roles": 2,
+  "artifact_hashes_verified": 38,
+  "raw_archives": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/arrays.bin.gz",
+      "sha256": "e18fca98419842668da1e8328f424536fb8b16cfff19b0f2f1ca30316bc5340a",
+      "bytes": 2038240371
+    }
+  ],
+  "raw_arrays_copied_locally": false,
+  "all_frozen_bytes_and_full_outputs_CPU_replayed": true,
+  "all_hashes_reverified_after_replay": true,
+  "model_inference": false,
+  "model_performance_measured": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "selected_build": "build/ssm-grid4-normal-r654",
+  "MTP_paused": true,
+  "CPU_limit_C": 100,
+  "observed_peaks_mC": {
+    "amdgpu/temp1_input": 54000,
+    "k10temp/temp1_input": 63875
+  },
+  "CPU_replay_peaks_mC": {
+    "/sys/class/hwmon/hwmon3/temp1_input": 52125
+  },
+  "driver_elapsed_s": 28.225865747022908,
+  "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
+  "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832",
+  "released_at": "2026-10-31T13:57:15.709142+00:00",
+  "external_scans": 2,
+  "external_scans_precede_CPU_replay": true,
+  "leases": [],
+  "ports": [],
+  "lease_policy": "owner-waived-five-fds",
+  "waived_checks_claimed": false,
+  "performance_files_sha256": {
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md": "b6e621d329338c5261caf25546614a1e1c54474b8e4a8bacd2b6131f934cb052",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658-SAMPLES.csv": "9589e497060753846cf8759c14561d202225ec8753ba3333759d424f9fee8211"
+  },
+  "verification_sha256": "03727e6876e5e10aa6e0d52ac20ae3c7fd625b39dfb269a336962180e2c55bec",
+  "replay_sha256": "d15e5a39196ad3b07a62e78a518a6bfcb26445f2e9b2a0c5b65cd6dac067a9d0",
+  "future_grant": false,
+  "goal_complete": false
+}

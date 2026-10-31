@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "previous_sha256": "e411525a8ea8f145817f32c9fdd47eade9c262b635272d113e0d0bbf1a61dd0b",
+  "current_sha256": "af72c21e0ec2eaecff8990487749cc77b095d936c2e3566e172e42009ba850c8",
+  "selection_receipt": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json",
+  "selection_decision_sha256": "bfdee06cca50c5cf2f0e86971390797bb8da3c6c047c26231ebc57e34ea194e9",
+  "selected_build_reconciled_to_already_qualified_R654": true,
+  "R658_model_promotion_claimed": false,
+  "latest_release_bound_to_R658": true,
+  "prior_fields_retained": "campaign-state-before-R658.json"
+}

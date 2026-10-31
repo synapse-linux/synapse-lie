@@ -1,3 +1,29 @@
+## 2026-10-31 — R658 actual Q2 traversal GPU comparison complete; routing-dependent result
+
+One full synthetic fixture, masked preflight, frozen independent review and
+original driver exit 0. All 33 full output-array pairs, 1056 independent encoded
+FP64 witnesses, 112 invalid-call refusals, three changed-input graph replays,
+the graph dependency edge, original argument prefix plus typed 13th count, and
+both complete actual loaded images pass. All 38 hashes, exact independent
+GPU-masked CPU replay and two external retirement scans pass.
+
+Complete eager operator plus stream synchronization, two conditioning calls/
+eight calls per timing, two warmup and six balanced pairs per distribution:
+uniform40 2.924632417 -> 2.994743792 ms (+2.397271%, 0/6 faster pairs);
+skewed 2.927933458 -> 2.867868833 ms (-2.051434%, 6/6 faster pairs).
+Both order strata retain their distribution's sign; every warmup/sample is
+published. No minimum gain floor, fitted context/routing cutoff, cache cause,
+occupancy or model-throughput estimate is claimed. Preserve the favorable
+skew result for a routing-aware follow-up; private global admission stays off.
+
+The campaign pointer was stale (selected_build R627, latest release R651),
+although its selection prose named R648. It is reconciled to already-qualified
+R654/R655 and the R658 release, with prior fields retained. Independent checks
+prove the frozen R655 benchmark already pinned R648/R654 correctly; no old
+result or baseline is changed by the metadata correction.
+Normal R654 selected, MTP paused; P01/P03/P05/E/F and 2300 PP / 37 AR remain open.
+[All actual tests, timing signs, samples and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md).
+
 ## 2026-10-31 — R656 current cost intake and R657 private Q2 traversal implemented
 
 CPU-only re-attribution of the closed R655 raw profiles verifies all 110 kernel

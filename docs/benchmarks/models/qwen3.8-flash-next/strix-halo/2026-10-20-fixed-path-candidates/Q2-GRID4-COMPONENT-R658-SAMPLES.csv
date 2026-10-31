@@ -1,0 +1,17 @@
+distribution,round,warmup,order,case,control_ms,candidate_ms,latency_delta_percent,calls_per_arm,conditioning_calls,timing_scope
+uniform40,0,True,AB,8,2.92367925,3.00168325,2.6680081270884948,8,2,eager_stream_sync_wall_conditioned2
+uniform40,1,True,BA,9,2.930437875,2.9888475,1.993204684470573,8,2,eager_stream_sync_wall_conditioned2
+uniform40,2,False,AB,10,2.911392125,2.992356125,2.780937658818461,8,2,eager_stream_sync_wall_conditioned2
+uniform40,3,False,BA,11,2.930945375,2.974637875,1.4907306145205856,8,2,eager_stream_sync_wall_conditioned2
+uniform40,4,False,AB,12,2.910218375,3.00030475,3.0955194212874293,8,2,eager_stream_sync_wall_conditioned2
+uniform40,5,False,BA,13,2.941410125,2.98895125,1.6162698494824879,8,2,eager_stream_sync_wall_conditioned2
+uniform40,6,False,AB,14,2.919322,3.00463825,2.9224679566008716,8,2,eager_stream_sync_wall_conditioned2
+uniform40,7,False,BA,15,2.9345065,3.0075745,2.489958703448103,8,2,eager_stream_sync_wall_conditioned2
+skewed,0,True,AB,20,2.933821625,2.85778625,-2.5916836372081753,8,2,eager_stream_sync_wall_conditioned2
+skewed,1,True,BA,21,2.916777125,2.8841155,-1.1197847350095325,8,2,eager_stream_sync_wall_conditioned2
+skewed,2,False,AB,22,2.940209,2.858827375,-2.767885718328178,8,2,eager_stream_sync_wall_conditioned2
+skewed,3,False,BA,23,2.91650825,2.868474625,-1.6469565961282684,8,2,eager_stream_sync_wall_conditioned2
+skewed,4,False,AB,24,2.945243875,2.867952125,-2.624290322987266,8,2,eager_stream_sync_wall_conditioned2
+skewed,5,False,BA,25,2.9126585,2.87598075,-1.2592533590875865,8,2,eager_stream_sync_wall_conditioned2
+skewed,6,False,AB,26,2.9374065,2.863118625,-2.5290294346390296,8,2,eager_stream_sync_wall_conditioned2
+skewed,7,False,BA,27,2.915574625,2.8728595,-1.4650671134853854,8,2,eager_stream_sync_wall_conditioned2

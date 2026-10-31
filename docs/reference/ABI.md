@@ -9,6 +9,10 @@ keeps the original 12-argument prefix and appends one uint32 descriptor count;
 the checked device frame is 100 bytes, without implicit HSA grid arguments.
 The native control remains byte-identical. CPU/static qualification does not
 establish actual GPU numerical correctness, runtime image selection or speed.
+R658 subsequently verifies complete GPU arrays, all original borrowed argument
+values, the typed 13th count, graph edge/replays and both full loaded images.
+Its timing is routing-dependent; this private frame is not a public model ABI
+or a normal-dispatch promotion.
 
 ## Shared automatic SSM traversal — R654
 

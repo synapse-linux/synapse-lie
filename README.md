@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R658 actual Q2 grid-traversal GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md)
+passes 33 complete output-array pairs, 1056 FP64 witnesses, graphs, full loaded
+images, 38 hashes and exact independent CPU replay. Complete operator latency
+changes **+2.397271% for uniform40** and **-2.051434% for skewed routing**;
+all six pairs per distribution have their respective sign. Both results and
+all warmups are retained. The candidate remains private for a routing-aware
+follow-up; no new model PP/TG or normal promotion follows from this fixture.
+
 [R655 actual normal-build GPU/model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-NORMAL8K-R655.md)
 completes two separate profiles, two process warmups and four measured ABBA
 corpus walks on the original Qwen Q2 model. All eight commands, review, 148
@@ -21,8 +29,8 @@ reuses the closed R655 traces: all reached time is classified. Routed work
 original Q2 down projection (149.885 ms/chunk2048). Its distinct
 [R657 private grid traversal](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-PREPARATION-R657.md)
 is implemented and compiled; five CPU/sanitizer tests and native-function
-preservation pass. GPU numerical/timing qualification remains pending;
-there is no new performance or normal-selection claim for R657.
+preservation pass. R658 above now completes the separate actual GPU numerical/
+timing gate. R657 itself remains a source/build checkpoint.
 
 [R654 automatic shared SSM integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-NORMAL-PREPARATION-R654.md)
 passes65CPU/sanitizer tests, actual CMake bindings, HIP/C17 compilation and

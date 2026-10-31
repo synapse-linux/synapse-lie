@@ -5,17 +5,17 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R651 complete current SSM GPU operator qualification:fixture/review/driver0,22arraypairs/44FP64/3graphs/32hashes/full exact CPUreplay;latency-2.765112%,6/6pairs and both orders improve;private for model",
-  "selected": "R648 automatic original-F16 HC panel accepted by R649;R627 retained;existing SSM/IQ2/defaults preserved",
+  "latest_completed_block": "R658 complete Q2 grid traversal GPU test:33full pairs/1056FP64/3graphs/38hashes/replay;uniform+2.397271%latency,skew-2.051434%;private routing-dependent follow-up.",
+  "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. R658 private Q2 is not admitted.",
   "latest_release": {
-    "label": "lie-ssm-grid4-fixed-20261031-r651",
-    "plan_sha256": "ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06",
-    "strong_sha256": "c4e554b1c85a343352847c4f4fcb025da658892fd0ef581c4367154b6e8225f8",
-    "release_sha256": "474dcb51d5fe89efce50c58d59ccdfe6ee89ca2af410e9c723aae5382ee75030",
-    "released_at": "2026-10-31T09:47:06.255656+00:00",
+    "label": "lie-q2-grid4-20261031-r658",
+    "plan_sha256": "a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138",
+    "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
+    "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832",
+    "released_at": "2026-10-31T13:57:15.709142+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 38,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Integrate the exact R651-qualified private SSM fixed-grid operator through the actual shared C17 model/core caller while preserving every R648 HC/SSM/default and fallback image,then qualify original-model outputs/launches and canonical PP2048/TG128 C1AR warmups/ABBA against saved R648. Full-context/normal delivery remain;no promotion from component alone,MTPpaused. Any GPU follow-up needs fresh frozen/live admission.",
+  "next": "Investigate routing-aware operand reuse and retain the native route where no weight-panel reuse exists;qualify any new selector and complete operator before original-model PP/AR and normal admission.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,14 +50,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-grid4-fixed-20261031-r651",
-    "plan_sha256": "ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06",
-    "strong_sha256": "c4e554b1c85a343352847c4f4fcb025da658892fd0ef581c4367154b6e8225f8",
-    "release_sha256": "474dcb51d5fe89efce50c58d59ccdfe6ee89ca2af410e9c723aae5382ee75030",
-    "released_at": "2026-10-31T09:47:06.255656+00:00",
+    "label": "lie-q2-grid4-20261031-r658",
+    "plan_sha256": "a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138",
+    "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
+    "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832",
+    "released_at": "2026-10-31T13:57:15.709142+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 32,
+    "artifact_hashes_verified": 38,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -6098,50 +6098,43 @@
     "next_source_intake": "evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/model-scope-intake.json"
   },
   "selected_normal_build": {
-    "build_root": "build/q2-ssm-lds-layout-normal-r627",
+    "build_root": "build/ssm-grid4-normal-r654",
     "binaries": {
       "bench": {
-        "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench",
-        "sha256": "e68b3796afc2511be5ccd9a5c532fc96184e1b46a16d0643c66f9f54ef10bf30"
+        "path": "build/ssm-grid4-normal-r654/synapse-lie-bench",
+        "sha256": "4254184f12603242e7eed57b681599d727806259672b72665e1c54f36aa30359"
       },
       "server": {
-        "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-server",
-        "sha256": "1b94ad6f855174ae385795de1134d58fff2614bfac21f3f7577f2298454f70af"
+        "path": "build/ssm-grid4-normal-r654/synapse-lie-server",
+        "sha256": "3c63437d380072ff9826103a2043232ca3d5a851f865dd91908ec6b204192c63"
       },
       "captured": {
-        "path": "build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench-captured",
-        "sha256": "32f8576a5f00830633de4c5d3aa838a6d23e01ae64fc15684e51ae87d78caf93"
+        "path": "build/ssm-grid4-normal-r654/synapse-lie-bench-captured",
+        "sha256": "a03dda7bf1aeaf8b42cf60e0a2d69360241668e8babb719e4ea718078aba4d9c"
       }
     },
-    "hip_fatbin_sha256": "0318ba0f22744c83609e6da997aa5a62ce21179fd7dd5e43bc708909dade7df8",
-    "preparation": "docs/development/validation/qwen-ssm-lds-layout-normal-preparation-r627-2026-10-30.json",
-    "qualification": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json",
-    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r628-ssm-lds-layout-normal8k/decision.json",
+    "hip_fatbin_sha256": "36ff024cf22693392c05bd5e467184e74e34eb173208f55f1595df4e1f68ed22",
+    "preparation": "docs/development/validation/qwen-ssm-grid4-normal-preparation-r654-2026-10-31.json",
+    "qualification": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json",
+    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r655-ssm-grid4-normal8k/decision.json",
     "normal_GPU_delivery_measured_through": 8192,
     "fresh_normal_256K_curve": false,
     "accepted_same_body_model_envelope_through": 262144,
-    "full_256K_envelope_evidence": "R623 actual complete same-numerical-body comparison;R627entire candidate function/full metadata exact,not a new normal R627256Krun.",
+    "full_256K_envelope_evidence": "R647 HC and R653 SSM same-body complete comparisons;not a fresh normal R654256Kcurve.",
     "ordinary_AR_dispatch_changed": false,
     "all_context_PP_noninferiority_proven": false,
     "all_context_AR_noninferiority_proven": false,
     "HTTP_qualification_new": false,
     "MTP_optimization_paused": true,
     "root_build_policy": {
-      "cmake/gufo-runtime/CMakeLists.txt": "275adf91cf7341e736e621a7532e1825fec52423e3270d07d08f0a230f261ae6",
-      "cmake/qwen-ssm-delivery.cmake": "00663f0a077126e618d97479d7590db6e76f467567cc0ea466815065abdda0e4",
-      "cmake/qwen-matrix.cmake": "9ffa3539444800a56105f43d9709ff21e3ea28c2bfe85364e42bea29ea3a7a13",
-      "include/lie/qwen_f16_projection.h": "b4c2f30ba2aa2b74a90c8028448b9c0da452bdf294579f77ce0faf142b6ddf81",
-      "include/lie/qwen_ssm_component.h": "94754edd544fe1983d27c24b52210dc9a6f533ff5ce14266fb049a2adc4277d2",
-      "src/models/qwen_ssm_component.c": "bbb0265d668e75eaae51dfae8efa8a91ba5a3df5abba84e96351ffc7e274b2cc",
-      "include/lie/qwen_ssm_lds_layout.h": "093ee2f2c21d0ce961992b1c465fd8bf3e76cd064377046457389fb4103250b1",
-      "kernels/hip/qwen_flash/f16_projection.hip": "66381bce137281e8148a516000a29401e0a545efe374098896c2371a3f457dd5",
-      "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
-      "kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc": "a0b95be900e7bb4a45a3e22d5214c16869e95da80638306984132080ed32f472",
-      "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "5d8c66bf6a76c67b2e04521ca3f8d6f1cb11e1491bd365255459b3cdc7aec4bd",
-      "tests/test_ssm_q8_model_entry.cpp": "d6157324a27da36934cb418abf9b3bd150d47ecfc38e756f5cc86b2e0ef2cce1",
-      "tests/qwen_ssm_buffer_delivery_policy.cmake": "8652a7a71241368f3bf5cf4724fb7837554371d095ddbf20cd0b7e0533cac73a",
-      "tests/test_ssm_lds_build_binding.py": "ad74fd6851e7821f826f496bd27e4f49a8409829f170d4812362a16c9907a62e",
-      "tools/qualification/ssm_q8_buffer_model/CMakeLists.txt": "0404bc4abcce82887a7f31e18df1444517a443c5f0e04a4a7f63d536cbe120b0"
+      "include/lie/qwen_f16_projection.h": "4d28a9c43dea06425bb079331f58da9a2335d9dd69621872763fd54578fbec14",
+      "include/lie/qwen_ssm_component.h": "8b7cfaace43c9e6467cbae3541bab60d4dd1984e5a9e6b379321e126cf8751e0",
+      "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+      "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "8bbbd607792ce51eaa72bbdd5bef7df45a17d5bfb50cc663e4a0dfcac0843dad",
+      "kernels/hip/qwen_flash/f16_projection.hip": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+      "cmake/qwen-ssm-delivery.cmake": "3b85c7ef1b5ef428b493778a285324683fdf32fd655568935f452b413c1bbe49",
+      "cmake/gufo-runtime/CMakeLists.txt": "19bb32a33a51bbdc21f7dc1b180a269cfc4a16e30820945d9ef0603a5e46cb1a",
+      "cmake/qwen-matrix.cmake": "ecfa21f7268bde626069d3f1ee61a485ae79420339920d3af7db2bdc7a5cbead"
     }
   },
   "r334": {
@@ -9898,7 +9891,7 @@
     },
     "actual_GPU_numeric_and_timing_pending": true
   },
-  "selected_build": "build/q2-ssm-lds-layout-normal-r627",
+  "selected_build": "build/ssm-grid4-normal-r654",
   "r416": {
     "report": "docs/development/validation/qwen-hc-moe-rounded-sums-model256k-2026-10-26.json",
     "decision": "docs/development/validation/qwen-hc-moe-rounded-sums-model256k-delivery-2026-10-26.json",
@@ -19086,7 +19079,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Integrate the exact R651-qualified private SSM fixed-grid operator through the actual shared C17 model/core caller while preserving every R648 HC/SSM/default and fallback image,then qualify original-model outputs/launches and canonical PP2048/TG128 C1AR warmups/ABBA against saved R648. Full-context/normal delivery remain;no promotion from component alone,MTPpaused. Any GPU follow-up needs fresh frozen/live admission.",
+  "next_CPU_action": "Investigate routing-aware operand reuse and retain the native route where no weight-panel reuse exists;qualify any new selector and complete operator before original-model PP/AR and normal admission.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -22611,7 +22604,13 @@
     "artifact_hashes_verified": 32,
     "external_passed": true,
     "exact_full_array_CPU_replay": true,
-    "future_grant": false
+    "future_grant": false,
+    "subsequent_model_and_normal_followups": [
+      "r652",
+      "r653",
+      "r654",
+      "r655"
+    ]
   },
   "previous_latest_release_before_R651": {
     "label": "lie-hc-up-panel-normal8k-20261031-r649",
@@ -22626,5 +22625,47 @@
     "leases": [],
     "ports": [],
     "future_grant": false
+  },
+  "r652": {
+    "receipt": "docs/development/validation/qwen-ssm-grid4-fixed-model8k-r652-2026-10-31.json",
+    "receipt_sha256": "125191d9c020da1a06a282ac692b20c762d13f07860252bbe55cf18927d5eba0",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
+  },
+  "r653": {
+    "receipt": "docs/development/validation/qwen-ssm-grid4-fixed-model256k-r653-2026-10-31.json",
+    "receipt_sha256": "78076d00d1900b739dd91df6f21a65b4be2156fbbcacc98360d59839e58e9820",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
+  },
+  "r654": {
+    "receipt": "docs/development/validation/qwen-ssm-grid4-normal-preparation-r654-2026-10-31.json",
+    "receipt_sha256": "830b3b13e0e90cf2a6aaa3ec4512057e2b3c2cf5053e9a9fe2b5b61c6491279e",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
+  },
+  "r655": {
+    "receipt": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json",
+    "receipt_sha256": "63f9562f6219be988978934296e786b03b35afba5ae95c390686d066524b9a72",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
+  },
+  "r656": {
+    "receipt": "docs/development/validation/qwen-selected-kernel-intake-r656-2026-10-31.json",
+    "receipt_sha256": "123ea064f632899bcca3258b48255b43e5c22f26d1cb64159e26ebc64e9c0139",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
+  },
+  "r657": {
+    "receipt": "docs/development/validation/qwen-q2-grid4-preparation-r657-2026-10-31.json",
+    "receipt_sha256": "d116148c673cd73f6f33868f85a891d086717aecb4a349aa6246f908241d4d79",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
+  },
+  "r658": {
+    "receipt": "docs/development/validation/qwen-q2-grid4-component-r658-2026-10-31.json",
+    "receipt_sha256": "445c9f2d9cbf69b77c88327e0331fdfb680c63fe543f39a458ec1ae287e25fa0",
+    "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
   }
 }

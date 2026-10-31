@@ -1,3 +1,32 @@
+## 2026-10-31 — R658 actual Q2 operator FINE
+
+Run `lie-q2-grid4-20261031-r658`, plan SHA256
+`a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138`.
+Admitted `2026-10-31T13:56:51.308126+00:00`, supervisor PID/start
+`191886/85617907`. Masked preflight, single complete fixture, frozen independent
+review and original driver exit 0. All 38 hashes and full saved CPU replay pass.
+Strong SHA256 `2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b`.
+Release SHA256 `55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832`
+at `2026-10-31T13:57:15.709142+00:00`.
+Two external scans verify owned PID/start/groups absent, KFD empty, unchanged
+boot/model metadata and exact registry release. They precede CPU replay; no
+later fresh scan or waived port/lock action is claimed. Owner-waived leases=[]/
+ports=[]; no owned job, FD, lease, waiter, reservation or future grant remains.
+Uniform regression/skew benefit retained; normal R654 remains selected.
+[Complete actual test and all timing samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md).
+
+## 2026-10-31 — R658 Q2 operator scope frozen
+
+Run `lie-q2-grid4-20261031-r658`, plan SHA256
+`a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138`.
+One masked preflight and one complete synthetic Q2 comparison, fixture600s,
+whole1800s, CPU100 C; frozen review/owned strong closure/release/external scans.
+No original-model inference or remote numerical build. R655 closure/replay and
+fresh read-only registry/KFD/model/boot/resource gates pass; runtime repeats
+them before stage. Owner-waived leases=[]/ports=[]; no waived action, admission
+or future grant is claimed by the freeze. Normal R654 selected, MTP paused.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658-PLAN.md).
+
 ## 2026-10-31 — R656/R657 local analysis and preparation only
 
 Closed R655 profiles were read locally, followed by masked local HIP compilation,

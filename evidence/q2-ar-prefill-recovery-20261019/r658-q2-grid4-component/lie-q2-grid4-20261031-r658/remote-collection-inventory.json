@@ -1,0 +1,246 @@
+{
+  "passed": true,
+  "actual_all_artifact_hashes_verified": true,
+  "artifact_hashes_verified": 38,
+  "raw_archives": [
+    {
+      "name": "native-grid4/arrays.bin.gz",
+      "sha256": "e18fca98419842668da1e8328f424536fb8b16cfff19b0f2f1ca30316bc5340a",
+      "bytes": 2038240371,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/arrays.bin.gz"
+    }
+  ],
+  "raw_arrays_copied_locally": false,
+  "files": [
+    {
+      "name": "admission.json",
+      "sha256": "a240db7303eab67ce9309c1f22d9fcae70dac6d284546f04c96029ba03ea5bb6",
+      "bytes": 286,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/admission.json"
+    },
+    {
+      "name": "case-0-native-grid4.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/case-0-native-grid4.log"
+    },
+    {
+      "name": "case-0-native-grid4.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/case-0-native-grid4.log.stderr"
+    },
+    {
+      "name": "case-0-native-grid4.observations.json",
+      "sha256": "a797079713aaffb8151cbf6e0f68d0962292101faad7e77f4176a674a06b99e4",
+      "bytes": 20368,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/case-0-native-grid4.observations.json"
+    },
+    {
+      "name": "case-0-native-grid4.usage.json",
+      "sha256": "47e58b430e790578a84d89080912184a484c1252dc03242533a3e8652fe7f743",
+      "bytes": 236,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/case-0-native-grid4.usage.json"
+    },
+    {
+      "name": "component.json",
+      "sha256": "f2fbe68b574700dca2501de828c94560281926a2bcc8a161b0590bd8ffbc1840",
+      "bytes": 3471,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/component.json"
+    },
+    {
+      "name": "core-case.py",
+      "sha256": "7945a891e364b28f42078ea144f10e8cef0ed49be8a1d4d6f1685fd65c81fdb1",
+      "bytes": 1754,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/core-case.py"
+    },
+    {
+      "name": "expected-candidate.hsaco",
+      "sha256": "5f33175da9e0955d3443687399577fc414c45197c53b68717dc02400fb56142e",
+      "bytes": 106912,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/expected-candidate.hsaco"
+    },
+    {
+      "name": "expected-parent.hsaco",
+      "sha256": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+      "bytes": 2174480,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/expected-parent.hsaco"
+    },
+    {
+      "name": "fixture",
+      "sha256": "4953e73bdbe6f6be8e4f22659690f55d8c073a0892f631303e631e209a03d7d1",
+      "bytes": 3392344,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/fixture"
+    },
+    {
+      "name": "fixture-preflight.log",
+      "sha256": "40aaf43aed1118f4fc261520c3dcb7c49ea044fa6866818bf35eb3fd899843df",
+      "bytes": 162,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/fixture-preflight.log"
+    },
+    {
+      "name": "independent-review.json",
+      "sha256": "f465ef71f792c82c3087278158bc81857a1e1b713907c875f0a1b807d72ba90d",
+      "bytes": 18403,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/independent-review.json"
+    },
+    {
+      "name": "independent-review.log",
+      "sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "bytes": 32,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/independent-review.log"
+    },
+    {
+      "name": "independent-review.log.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/independent-review.log.stderr"
+    },
+    {
+      "name": "independent-review.observations.json",
+      "sha256": "9ff9b0d39563ab508245090f35d33a931afa67edd8d8164f6f0bc833c2c5b71c",
+      "bytes": 9569,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/independent-review.observations.json"
+    },
+    {
+      "name": "independent-review.usage.json",
+      "sha256": "c80f2f5e89180f178f85e31a4354ce01e688f10248bd9c7ab7886b5948c7dbf3",
+      "bytes": 223,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/independent-review.usage.json"
+    },
+    {
+      "name": "native-grid4/arrays.bin.gz",
+      "sha256": "e18fca98419842668da1e8328f424536fb8b16cfff19b0f2f1ca30316bc5340a",
+      "bytes": 2038240371,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/arrays.bin.gz"
+    },
+    {
+      "name": "native-grid4/arrays.bin.gz.witness.jsonl",
+      "sha256": "65807ee9ae65215cd85dcd2c44954cab2c9b4603431561462354869500939651",
+      "bytes": 5008281,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/arrays.bin.gz.witness.jsonl"
+    },
+    {
+      "name": "native-grid4/expected-candidate.hsaco",
+      "sha256": "5f33175da9e0955d3443687399577fc414c45197c53b68717dc02400fb56142e",
+      "bytes": 106912,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/expected-candidate.hsaco"
+    },
+    {
+      "name": "native-grid4/expected-parent.hsaco",
+      "sha256": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+      "bytes": 2174480,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/expected-parent.hsaco"
+    },
+    {
+      "name": "native-grid4/fixture",
+      "sha256": "4953e73bdbe6f6be8e4f22659690f55d8c073a0892f631303e631e209a03d7d1",
+      "bytes": 3392344,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/fixture"
+    },
+    {
+      "name": "native-grid4/fixture-exit.json",
+      "sha256": "73fb37d2dd8d808979d24a0d9533188ecb5d24678d79e4d398a3bdd569f8fc4b",
+      "bytes": 97,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/fixture-exit.json"
+    },
+    {
+      "name": "native-grid4/fixture.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/fixture.stderr.log"
+    },
+    {
+      "name": "native-grid4/fixture.stdout.jsonl",
+      "sha256": "9b468ae1f31d7270c1d355008521205210eb0541630e6311e1473c4b72d6e149",
+      "bytes": 12671,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/fixture.stdout.jsonl"
+    },
+    {
+      "name": "native-grid4/loaded-candidate-storage.hsaco",
+      "sha256": "5f33175da9e0955d3443687399577fc414c45197c53b68717dc02400fb56142e",
+      "bytes": 106912,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/loaded-candidate-storage.hsaco"
+    },
+    {
+      "name": "native-grid4/loaded-codeobjects.json",
+      "sha256": "dd3e79b0ecbad89912dc5b132fe0f404475b558656fbaf40c644ce51904aedbb",
+      "bytes": 219,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/loaded-codeobjects.json"
+    },
+    {
+      "name": "native-grid4/loaded-parent-storage.hsaco",
+      "sha256": "962765af6dd70a9fbebc1a333cb4941f8b399dec512b1e4d9de3aeec3c6f2c9e",
+      "bytes": 2174480,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/loaded-parent-storage.hsaco"
+    },
+    {
+      "name": "native-grid4/plan.json",
+      "sha256": "f2fbe68b574700dca2501de828c94560281926a2bcc8a161b0590bd8ffbc1840",
+      "bytes": 3471,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/plan.json"
+    },
+    {
+      "name": "native-grid4/q2-array-oracle.py",
+      "sha256": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+      "bytes": 2036,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/q2-array-oracle.py"
+    },
+    {
+      "name": "native-grid4/review-attention-mask-union-run.py",
+      "sha256": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "bytes": 8144,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/review-attention-mask-union-run.py"
+    },
+    {
+      "name": "native-grid4/review-q2-code-reuse.py",
+      "sha256": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+      "bytes": 13858,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/review-q2-code-reuse.py"
+    },
+    {
+      "name": "native-grid4/review-q2-grid4.py",
+      "sha256": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11",
+      "bytes": 3862,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/native-grid4/review-q2-grid4.py"
+    },
+    {
+      "name": "plan.json",
+      "sha256": "a74be124baf76921a335d5e760a6c24b8844ac40b59215424ff648251d4c5138",
+      "bytes": 12779,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/plan.json"
+    },
+    {
+      "name": "q2-array-oracle.py",
+      "sha256": "465a904112a86c11e628420311c0544da2a85776f8e34184a107d5a3686b07e1",
+      "bytes": 2036,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/q2-array-oracle.py"
+    },
+    {
+      "name": "review-attention-mask-union-run.py",
+      "sha256": "feedc83adb9076c55ded2ecf506b768381e1436da1ca423571a80f458e094dd3",
+      "bytes": 8144,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/review-attention-mask-union-run.py"
+    },
+    {
+      "name": "review-q2-code-reuse.py",
+      "sha256": "5a2717e9400f846ff4084677d62989126612185bfbdf24a9324535a9cb15321c",
+      "bytes": 13858,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/review-q2-code-reuse.py"
+    },
+    {
+      "name": "review-q2-grid4-window.py",
+      "sha256": "30c8ebdd015b7bda8bc832d4c5d73dd14fe28438532211b7a07b4001c395e387",
+      "bytes": 2604,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/review-q2-grid4-window.py"
+    },
+    {
+      "name": "review-q2-grid4.py",
+      "sha256": "425cb71d4a49fde8b13c0161b8735fb15b29b9b0c611d0afc89bcd5b49b6ae11",
+      "bytes": 3862,
+      "remote_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-grid4-20261031-r658/review-q2-grid4.py"
+    }
+  ],
+  "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
+  "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832"
+}

@@ -5,6 +5,11 @@ The distinct R656 hypothesis is now implemented and compiled. This is not a
 GPU numerical test or a performance result. R654 remains the selected normal
 build; the new entry is reachable only from the standalone operator fixture.
 
+**Follow-up:** [R658 actual GPU qualification](Q2-GRID4-COMPONENT-R658.md)
+now completes the numerical/graph/image/timing gate. The uniform regression
+and skewed benefit are both retained; no global promotion. The preparation
+text below records R657's earlier scope, not an additional GPU execution.
+
 ## Concrete change
 
 The sole canonical `RoutedQ2HalfStorageKernel` body is transformed reversibly:

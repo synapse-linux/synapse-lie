@@ -1,0 +1,4 @@
+[1/4] Building HIP object CMakeFiles/lie-q2-grid4-component.dir/q2-grid4-component.cpp.o
+[2/4] Building C object CMakeFiles/lie-q2-grid4-component.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[3/4] Building CXX object CMakeFiles/lie-q2-grid4-component.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o
+[4/4] Linking HIP executable lie-q2-grid4-component

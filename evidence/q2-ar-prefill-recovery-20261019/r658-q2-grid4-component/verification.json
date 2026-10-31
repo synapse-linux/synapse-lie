@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "actual_launch_exit": 0,
+  "external_passed": true,
+  "external_checker_sha256": "b11c0079391420b51f6b70a3e20bd8ab6746ecde2180e69b3cff31c9525b38a7",
+  "artifact_hashes_verified": 38,
+  "strong_sha256": "2f3dc9ca68eb5d11fcf40fa0b3fc66b89652e6c4c0553e5e362b3fc17a903e4b",
+  "release_sha256": "55d87881ae85a8a80061c4d67a0f6df6a795f1de25ed315f7239739c06a79832",
+  "raw_arrays_copied_locally": false,
+  "one_full_raw_archive_remotely_hashed": true,
+  "archive_sha256": "c79ddac13dd9a65366146da5d158aaaf8402d01aaa2a902c7159a8751e00eb35",
+  "exact_independent_CPU_replay_pending": false,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "actual_independent_CPU_replay_exit": 0,
+  "exact_saved_review_reproduced": true,
+  "all_saved_hashes_reverified_after_replay": true,
+  "independent_replay_sha256": "d15e5a39196ad3b07a62e78a518a6bfcb26445f2e9b2a0c5b65cd6dac067a9d0"
+}
