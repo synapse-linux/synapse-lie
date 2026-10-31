@@ -8,7 +8,8 @@
 - [x] Current57-name profile attribution closes100%kernel time;HC-up scope5.76%,
       larger fixed/routed costs retained for the next priced ISA/caller intake.
 - [x] Both original-model full256Kwarmups/case-reviews0 (R647).
-- [x] First measured control-a full256Kwalk/case-review0;candidate-a active.
+- [x] First measured full256KABpair control-a/candidate-a,model/case-reviews0;
+      second BApair remains active.
 - [x] Exact-existing-driver post-exit CPU collection/replay armed;10identity
       controls pass,no GPU restart/default action.
 - [x] Current reached SSM code/type/byteprice/prior audit;no new SSMvariant

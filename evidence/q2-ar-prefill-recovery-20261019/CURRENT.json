@@ -3674,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R647 original-model HCpanel full256K comparison remains active. Same driver session60756/PID2503977/start44959032;bothprofiles,bothwarmups,andcontrol-a passed. Candidate-a then candidate-b/control-b/review/strong/release remain. Post-exit CPU collector session65139 is armed and never restarts GPU work.",
+  "current_work": "Same active R647driver60756/PID2503977/start44959032. Both256Kprofiles,bothwarmups,control-a/candidate-a pass;candidate-b/control-b/finalreview/closure remain. Post-exit CPUcollector65139 remains armed;never duplicate collection or restart GPUwork.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4986,7 +4986,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress_current_SSM_source_prior_audit_and_bothwarmups_passed",
+  "previous_goal_turn_classification": "progress_post_exit_completion_armed_and_authoritative_metadata_reconciled",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6364,7 +6364,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress_post_exit_completion_armed_identity_checked_and_first_measured_control_passed",
+  "current_goal_turn_classification": "progress_first_original_model_full256K_AB_pair_finished_under_verified_live_R647",
   "last_completed_block": {
     "id": "R642",
     "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
@@ -21935,7 +21935,7 @@
     "future_grant": false
   },
   "r647": {
-    "status": "CONTROL_A_FULL256K_PASSED_CANDIDATE_A_ACTIVE",
+    "status": "FIRST_FULL256K_AB_PAIR_PASSED_CANDIDATE_B_ACTIVE",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/window-plan.json",
     "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md",
@@ -22067,7 +22067,8 @@
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
     "first_full256K_warmup_exit": {
       "actual_exit_code": 0,
@@ -22103,7 +22104,15 @@
       "independent_case_review_exit": 0,
       "elapsed_s": 866.567678538966
     },
-    "post_exit_collection_armed": true
+    "post_exit_collection_armed": true,
+    "candidate_a_exit": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 866.8058295779629
+    }
   },
   "runtime": {
     "local_exec_session": 60756,
@@ -22112,7 +22121,7 @@
     "remote_supervisor_pid": 185207,
     "remote_supervisor_start_ticks": 82928131,
     "status": "active",
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0014.json",
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0016.json",
     "postprocessor": {
       "local_exec_session": 65139,
       "pid": 2740590,

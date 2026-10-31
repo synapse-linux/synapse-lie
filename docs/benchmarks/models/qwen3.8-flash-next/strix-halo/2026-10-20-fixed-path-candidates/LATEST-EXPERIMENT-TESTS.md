@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**R647 full-context follow-up is admitted and active:five of eight model commands pass.**
-Both256Kdiagnostic profiles,both fullwarmups and measuredcontrol-a have
-model/case-review0;candidate-a is running,candidate-b/control-b and final
+**R647 full-context follow-up is admitted and active:six of eight model commands pass.**
+Both256Kdiagnostic profiles,both fullwarmups and measuredcontrol-a/candidate-a
+have model/case-review0;candidate-b is running,control-b and final
 review/closure remain. Exactly the R646 executable/core/GPUobjects are reused.
 CPU-only collection/hash/external verification/exact replay is armed for the
 same driver's terminal receipt;it never restarts GPUwork or changes defaults.

@@ -1,3 +1,11 @@
+## 2026-10-31 — R647 first measured full256K AB pair passes
+
+Control-a and candidate-a both finish all128frontiers with actual model/case
+review0. Six of eight model commands now pass;candidate-b then control-b,
+finalreview/retirement/collection/replay remain under the same live driver.
+No single-order throughput/default decision. Post-exit CPUcollection65139
+is armed;no manual duplicate or new GPUscope. NormalR627selected,MTPpaused.
+
 ## 2026-10-31 — R647 first measured control passes;post-exit CPU collection armed
 
 Control-a completed all128frontiers and case-review0;candidate-a is active.
