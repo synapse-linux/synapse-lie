@@ -1,3 +1,17 @@
+## 2026-10-31 — R647 both full256K warmups pass;measured ABBA active
+
+Both original-model warmups and case reviews now exit0 after the two passed
+256Kprofiles. Control-a is active under the same keeper;four full measured
+walks/finalreview/closure remain. No completed throughput/default claim.
+A local source/ELF/prior audit binds the actually reached SSM code to accepted
+LDS-colour bytes:Q8_0stored,F16operands,F32accumulation,M16384/K2560,
+36calls/chunk,211usedVGPR/49152LDS/zero scratch/160byteABI. Exact source
+byte prices and prior expansion/tile/token/group/lifetime trials are retained.
+Old F16 expansion was+18.219%latency;no unchanged retry. No new SSMkernel,
+precision conversion,allocation or GPUrequest. Current core/source/image hashes
+remain frozen-exact;normalR627selected,MTPpaused.
+[SSM prior/current intake](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PRIOR-INTAKE-R647.md).
+
 ## 2026-10-31 — R647 current full-profile attribution and independent table checks
 
 Both completed diagnostic profiles classify all57names with zero unclassified

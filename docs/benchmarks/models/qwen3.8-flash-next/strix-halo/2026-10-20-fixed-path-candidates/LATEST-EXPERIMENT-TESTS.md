@@ -6,7 +6,8 @@ It reuses exactly the R646 executable/core/GPU objects through all128frontiers
 2K-256K. Two256K profiles,two full warmups and four ABBA walks precede final
 review/closure;no new final throughput result is claimed yet. NormalR627unchanged.
 [Exact frozen scope](HC-UP-PANEL-MODEL256K-R647-PLAN.md).
-Both actual256Kdiagnostic profiles and the fullcontrolwarmup now pass.
+Both actual256Kdiagnostic profiles and both fullwarmups now pass;measured
+ABBA is active.
 [Current full-profile costs](HC-UP-PANEL-MODEL256K-R647-STAGES.md) classify
 all57names;HC-up touches5.76%ofnativekernel time. Warmups/ABBA/finalclosure
 are still active;diagnostics supply no final throughput/default decision.

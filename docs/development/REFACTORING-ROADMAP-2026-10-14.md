@@ -7,7 +7,9 @@
 - [x] Independent integer/Fraction/serialized128-row checks;8corruptions refused.
 - [x] Current57-name profile attribution closes100%kernel time;HC-up scope5.76%,
       larger fixed/routed costs retained for the next priced ISA/caller intake.
-- [x] First original-model full256Kcontrolwarmup/case-review0 (R647).
+- [x] Both original-model full256Kwarmups/case-reviews0 (R647).
+- [x] Current reached SSM code/type/byteprice/prior audit;no new SSMvariant
+      implemented or scheduled by that intake.
 - [ ] Finish the same admitted fullwarmups/fourABBAwalks and finalclosure.
 - [ ] Decide the fullcandidate and any normaldelivery from complete evidence.
 
@@ -22,14 +24,15 @@ remain open. No new phase ID,default change,MTPwork or futuregrant.
 
 ## October 31 — current optimization checkpoint, existing proposal IDs
 
-The selected normal build is R627, qualified by R628. R641 is the latest
-completed GPU/model comparison: eight commands and independent review pass,
-147 artifacts are hash-verified, exact CPU replay and two external scans pass,
-and all 128 published context rows and 768 raw samples are checked. Its private
-attention candidate remains OFF: PP -0.012633%, with opposite AB/BA signs.
-The existing late-V interval is also slightly negative. The older chronological
-entries below retain their checkpoint decisions; they are not current admission
-or pending-run notices. Existing refactoring phase IDs remain unchanged.
+The selected normal build is R627, qualified by R628. R646 is the latest
+completed model comparison through8K: PP+0.249338%,both orders/all8pairs
+positive,174hashes/replay/external closure verified. R647 extends that exact
+binary through256K and is active:both profiles/warmups pass;measured ABBA
+and final closure remain. R641 is the latest completed full2K-256Kcomparison:
+128rows/768samples,147hashes/replay/closure verified. Its private attention
+candidate remains OFF:PP-0.012633%,opposing orders. Historical entries below
+retain their own decisions;they are not new admissions or pending notices.
+Existing phase IDs and the broader targets remain unchanged.
 
 Within the existing P07 attention/indexer item:
 

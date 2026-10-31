@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "frozen_runtime_unchanged": true,
+  "new_GPU_work": false,
+  "measured_ABBA_still_active": true,
+  "files": {
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/audit-ssm-priors.py": "59e6f64516dcbea41a151279a0d51f67fa5e482e21ce164229e79c2bf31b85ec",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-prior-audit.json": "91dcf3e592c9b3b5a3511203d7b3a05ddab0956b06b596efb0dd5c94ea8e55fd",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/both-warmups-observed.json": "6983314ce878e0321afdc61b4bf2b4cb3ba2a8706bf23d4cb1bc469e57d3cd3e",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0012.json": "794921d0b28ca85524a60d00a88cc52d295bd8b33703831072b2d87ea25e6225",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-audit-thermal/plan.json": "8ef83e7a3eb45cfc32ea3296c4aa3a6fc357004ee690d89bb8d1b736fdfcd1de",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-audit-thermal/temperatures.jsonl": "b80b00f25ca97a285238e4d334f010c408e1bad5f6204d38fabb8c175909af40",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-audit-thermal/command.log": "93c8b810122b09e77e628a9235de8c694078ced798c8344f4d18ba27011f4b4d",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-audit-thermal/result.json": "5517d218eaa51a22a40001c198ae05a5d1ad8ff8dd80a00b20618b71244c7940",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-audit-final-thermal/plan.json": "8ef83e7a3eb45cfc32ea3296c4aa3a6fc357004ee690d89bb8d1b736fdfcd1de",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-audit-final-thermal/temperatures.jsonl": "ed31e2f3f698709c8de60e5f9aab26b746ecb2d57463cce88740881fb98ebeca",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-audit-final-thermal/command.log": "93c8b810122b09e77e628a9235de8c694078ced798c8344f4d18ba27011f4b4d",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/SSM-audit-final-thermal/result.json": "b3eea11c47425314f2c8cd8ade01359b5373fdacf3a6bf8cea337ecfa87ff4ce",
+    "docs/PROGRESS.md": "b4caecb348f9d2dd02119d4508e8f25977a6e8499f65b63e91922850e2097e3d",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "b83ef2e7244c5a60769bdb655e2da044703012cdb2f7c9387624c2803f9df44c",
+    "evidence/q2-ar-prefill-recovery-20261019/CURRENT.json": "3b772edba2c0e97ac24dad991362a39bb33952e90e3aded23303ddc125a8d1e2",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PRIOR-INTAKE-R647.md": "911854d16593edc3c4672898c7d7f6c73666519a93b2f9481d6e47de31b72e47",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md": "f7d0f808e37970cef569d0c9d4b8ab33d79c50c69079fac389a48446c652cd77"
+  }
+}

@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue the existing R647 warmups/fourfullABBAwalks;collect/replay only after its driver is terminal. DiagnosticHCsumunchanged,notanunprofileddecision.",
+  "next_action": "Continue the same R647four measured full256KABBAwalks;collect/replay after terminaldriver. After complete decision,SSM needs a distinct current-parent mechanism,not unchanged expansion/tile retry.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -4986,7 +4986,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress_both_full_profile_gates_and_report_arithmetic_verified",
+  "previous_goal_turn_classification": "progress_current_stage_attribution_and_independent_128row_checks",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6364,7 +6364,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress_current_full_profile_stage_attribution_and_independent_allrow_verifier_tested",
+  "current_goal_turn_classification": "progress_both_original_model_warmups_passed_and_current_SSM_prior_source_audit_completed",
   "last_completed_block": {
     "id": "R642",
     "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
@@ -21931,7 +21931,7 @@
     "future_grant": false
   },
   "r647": {
-    "status": "TWO_PROFILES_AND_CONTROL_FULL256K_WARMUP_PASSED_CANDIDATE_WARMUP_ACTIVE",
+    "status": "BOTH_PROFILES_AND_BOTH_FULL256K_WARMUPS_PASSED_MEASURED_ABBA_ACTIVE",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/window-plan.json",
     "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md",
@@ -22061,7 +22061,8 @@
     "completed_model_case_indices_observed": [
       0,
       1,
-      2
+      2,
+      3
     ],
     "first_full256K_warmup_exit": {
       "actual_exit_code": 0,
@@ -22070,6 +22071,24 @@
       "error": null,
       "independent_case_review_exit": 0,
       "elapsed_s": 869.0518841790035
+    },
+    "second_full256K_warmup_exit": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 875.7614305799361
+    },
+    "SSM_prior_audit": {
+      "passed": true,
+      "CPU_only": true,
+      "no_new_GPU_work": true,
+      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PRIOR-INTAKE-R647.md",
+      "actual_current_code_bound": true,
+      "source_format": "Q8_0",
+      "new_variant_implemented": false,
+      "unchanged_F16_expansion_retry_justified": false
     }
   },
   "runtime": {
@@ -22079,6 +22098,6 @@
     "remote_supervisor_pid": 185207,
     "remote_supervisor_start_ticks": 82928131,
     "status": "active",
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0009.json"
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0012.json"
   }
 }
