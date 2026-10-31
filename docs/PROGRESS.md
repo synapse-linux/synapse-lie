@@ -1,3 +1,21 @@
+## 2026-10-31 — R641 control-a measured walk passed; candidate-a running
+
+Same driver37074/supervisor181426 remains active. Control-a,including all128
+frontiers and output-ID review,exited0;candidate-a running. Five of eight
+original-model commands complete;three measured walks remain. Provisional
+single native observation:2K PP1697.692/AR27.747,128K PP1380.342/AR26.587,
+256K PP1279.721/AR25.409 tok/s. These are one measured control repetition,
+not an ABBA mean,comparison or final admission. Its128 integer time samples
+and source-proof hashes are retained for final-inventory crosscheck.
+
+The region report now has a CPU-checked partition at the pre-existing late-V
+boundary:32 earlier contexts and96eligible contexts,with per-order values.
+Ten malformed-input controls refuse;altering warmup times does not alter
+measured regional rates. No fitted cutoff or early-to-late renormalization.
+Initial local helper syntax error is retained;corrected helper/test pass,
+without modifying or repeating the frozen GPU workload. No current R641
+regional performance result is produced before the complete ABBA/replay.
+
 ## 2026-10-31 — R641 both full256K warmups passed; measured ABBA started
 
 Both full128-frontier warmups and their output-ID case reviews now exit0;

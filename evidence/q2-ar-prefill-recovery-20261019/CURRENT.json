@@ -20,7 +20,7 @@
     "status": "closed_released_and_CPU_replayed"
   },
   "owned_gpu_work_remaining": true,
-  "next": "Continue polling the SAME active R641 driver session37074 and owned .157 scope; do not restart on observation timeout. Complete two diagnostic profiles,two warmups,four full256KABBA walks,collection/hash/review/strong closure/release/two external scans and exact CPU replay before evaluating the candidate. No second GPU window. NormalR627selected,MTPpaused.",
+  "next": "Poll SAME active R641 driver37074 and scope; finish candidate-a,candidate-b,control-b without restart. After terminal keeper collect/hash and two external scans,exact CPUreplay,analyze-result.py,region-summary.py,decision,publish-result.py and verify-result.py;never substitute provisional curves or profiles for complete ABBA. NormalR627selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -4982,7 +4982,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: R641 admitted, actual1152private model launches verified, both full loaded images, both256Kprofiles/case reviews0, checkpointad190543a",
+  "previous_goal_turn_classification": "progress: bothfull256Kwarmups and IDreviews0; diagnosticledgerclosed; three CPUexportchecks and compiled owner-span audit; checkpoint7f84b719f",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6360,7 +6360,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: native full128-frontier warmup and review0; complete diagnostic ledger and three actual CPU exporter/verifier checks; same R641 still running",
+  "current_goal_turn_classification": "progress and verified wait: control-a measured full256Kwalk/review0; actual single native curve retained; candidate-a same live scope; predeclared-region report host-tested without changing GPU work",
   "last_completed_block": "R639 complete GPU attention qualification with mixed operator timing;all raw data/closure verified",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11720,7 +11720,7 @@
     "local_driver_session": 37074,
     "local_launcher_pid": 348462,
     "local_launcher_start_ticks": 43195301,
-    "status": "BOTH_FULL256K_WARMUPS_AND_ID_REVIEWS_EXIT0_CONTROL_A_RUNNING",
+    "status": "CONTROL_A_MEASURED_256K_AND_ID_REVIEW_EXIT0_CANDIDATE_A_RUNNING",
     "preflight_exits": {
       "qwen-candidate": 0,
       "qwen-control": 0
@@ -14184,7 +14184,7 @@
     "local_driver_session": 37074,
     "local_launcher_pid": 348462,
     "local_launcher_start_ticks": 43195301,
-    "status": "BOTH_FULL256K_WARMUPS_AND_ID_REVIEWS_EXIT0_CONTROL_A_RUNNING",
+    "status": "CONTROL_A_MEASURED_256K_AND_ID_REVIEW_EXIT0_CANDIDATE_A_RUNNING",
     "preflight_exits": {
       "qwen-candidate": 0,
       "qwen-control": 0
@@ -18845,8 +18845,8 @@
     "latest_GPU_operator": "R639:101117952 bit-exact elements and 96 retained timing samples",
     "latest_original_model": "R636:PP2048/TG128 C1 AR through256K; global32 remains OFF",
     "latest_accepted_normal_delivery": "R628:selected R627",
-    "pending": "R640 original-model launch/residency/PP/TG qualification",
-    "active_original_model": "R641:both256Kprofiles and bothfull128-frontier warmups/IDreviews0;control-a running;complete measured PP/TG/closure pending"
+    "pending": "R641: complete unprofiled ABBA PP/TG comparison, final review, strong closure, collection/hash, external scans and exact CPU replay; actual model launches already verified",
+    "active_original_model": "R641:two profiles,two fullwarmups and measuredcontrol-a/IDreviews0;candidate-a running;three measured walks/finalcomparison/closure pending"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -19729,7 +19729,7 @@
     "next": "Qualify the built R640 shared C17 private attention caller on the original model: separate native/late-V launch and equal-residency traces,then matched cache-off PP2048/chunk2048/TG128 C1AR warmup/ABBA corpus walks through256K. Existing late-V start>=65536 only; earlier prefixes/AR unchanged. Retain all small gains,opposing signs and R639 identical-mask counterevidence. No normal admission until model result;MTP remains paused."
   },
   "r641": {
-    "status": "BOTH_FULL_WARMUPS_PASSED_MEASURED_ABBA_IN_PROGRESS",
+    "status": "FIRST_MEASURED_WALK_PASSED_CANDIDATE_A_IN_PROGRESS",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/window-plan.json",
     "plan_sha256": "31833237c25814466923be1769fcf8312034e4464a07e0f64d62bed46a311932",
     "method_controls": 51,
@@ -19744,7 +19744,7 @@
     "MTP_paused": true,
     "control_profile_exit": 0,
     "control_profile_case_review_exit": 0,
-    "completed_model_commands": 4,
+    "completed_model_commands": 5,
     "candidate_profile_exit": 0,
     "candidate_profile_case_review_exit": 0,
     "actual_late_V_wave_launches": 1152,
@@ -19769,6 +19769,16 @@
     "candidate_full256K_warmup_exit": 0,
     "candidate_full256K_warmup_review_exit": 0,
     "both_warmups_128_frontiers_IDs_verified": true,
-    "measured_walks_completed": 0
+    "measured_walks_completed": 1,
+    "control_a_exit": 0,
+    "control_a_case_review_exit": 0,
+    "regional_metrics_CPU_test_passed": true,
+    "regional_metrics_refusals": 10,
+    "interim_control_a_observation": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-4-observation.json",
+      "sha256": "a4675e6e58dc00a1191159816a30a490f863f693c0774f6c34f7020334e23f0e",
+      "single_measured_repetition": true,
+      "complete_ABBA": false
+    }
   }
 }

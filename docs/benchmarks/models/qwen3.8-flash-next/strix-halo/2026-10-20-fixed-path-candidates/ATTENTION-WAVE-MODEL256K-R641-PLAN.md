@@ -8,7 +8,8 @@ Admission `2026-10-31T01:35:18.433538+00:00`, supervisor PID/start
 `181426/81164564`; both GPU-masked preflights exited 0. Both original-model
 256K profiles and their case reviews have now exited 0. Both full warmups
 and their 128-frontier/output-ID reviews also exited 0. The first measured
-walk, control-a, is running at this checkpoint. Its KFD process resolves to this run's
+walk, control-a, also passed; candidate-a is running at this checkpoint.
+Its KFD process resolves to this run's
 `qwen-bench`, not another installed client.
 
 A read-only check of the saved profile proofs confirms 1,152 actual private
@@ -17,11 +18,32 @@ Both complete images are resident in both arms, and all other dispatch/geometry
 and AR counts agree. The profiled interval ledger closes with zero residual.
 Profiled late-attention sums are 21.286205 s native and 22.211975 s candidate;
 this adverse diagnostic is retained, not treated as unprofiled model throughput.
-The four measured corpus walks, their outputs, final frozen review and
-closure are still pending. No speed/promotion claim follows from these profiles.
+Three measured corpus walks, their outputs, final frozen review and closure
+are still pending. No speed/promotion claim follows from these profiles.
 The [complete signed diagnostic ledger](ATTENTION-WAVE-MODEL256K-R641-DIAGNOSTIC.md)
 accounts for all 5.920182 s of the profiled kernel-time difference; only
 0.925770 s is in the edited late-attention family. Cause remains unproven.
+
+## First measured native walk: provisional visibility
+
+The first unprofiled control-a walk and its physical-prefix/output-ID case
+review exited 0. These are single-repetition control values, not candidate
+results, ABBA means or speedup evidence. The final collected strong inventory
+and exact CPU replay are still pending. All 128 points and integer durations
+are retained in the [read-only observation](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r641-attention-wave-model256k/measured-walk-4-observation.json).
+
+| Context | Control PP tok/s | Control ordinary AR tok/s |
+|---:|---:|---:|
+| 2048 | 1697.692 | 27.747 |
+| 8192 | 1569.235 | 27.752 |
+| 16384 | 1525.021 | 27.688 |
+| 32768 | 1486.604 | 27.547 |
+| 65536 | 1448.782 | 27.236 |
+| 131072 | 1380.342 | 26.587 |
+| 262144 | 1279.721 | 25.409 |
+
+These values must not be paired with candidate warmup timings. The four
+unprofiled measured walks remain the comparison required for a decision.
 
 ## Fixed comparison
 
