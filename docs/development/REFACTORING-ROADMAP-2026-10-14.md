@@ -17,10 +17,14 @@
 - [x] P01 R651 actual GPU:22full pairs/44FP64/3graphs/full image/32hashes/exact
       CPUreplay/two scans pass. Operator4.741735to4.610621ms(-2.765112%),6/6pairs
       and both orders improve. All8rounds retained;not a model-rate claim.
-- [ ] P01 if qualified/beneficial,shared model caller and PP2048/TG128 corpus
-      comparison against selected R648,then existing full-context follow-up.
-      R651 qualifies the operator benefit;normalR648 stillselected,no model/default
-      claim from this component. Existing full-context/delivery gates remain.
+- [x] P01 R652 shared-model caller with normal HC preserved;30host/sanitizer
+      tests/208method refusals,all existing functions/full metadata exact.
+- [x] P01 R652 actual original-model PP2048/TG128 C1AR2K-8K ABBA,profiles,
+      outputs/images,148hashes/replay/two scans. PP+0.396871%,both orders/all8pairs
+      positive;ordinaryARguard has opposing order signs,no causal ARclaim.
+- [ ] P01 existing full2K-256K qualification of this exact private SSM caller,
+      then normal shared delivery/caller checks if supported. Small positive
+      retained without a gain floor;normalR648 stays selected until those gates.
 - [ ] Existing shared-build alternate optimized source-profile debt remains;
       retained normal profile is qualified,alternate profiles are not.
 

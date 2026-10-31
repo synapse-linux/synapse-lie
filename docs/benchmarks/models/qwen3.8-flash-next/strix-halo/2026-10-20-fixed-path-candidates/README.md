@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+**Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
+R652 completes the current SSM original-model comparison (+0.396871%PP
+through8K);R651 is its separate GPU operator qualification. The entries below preserve older historical checkpoints and are
+not the current selected build/result.
+
+
 [R636 full256K qualification](Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)
 is admitted and running on the same binary. Both256Kdiagnostic profiles/gates
 exit0;full warmups/four ABBA walks and final qualification remain. No new

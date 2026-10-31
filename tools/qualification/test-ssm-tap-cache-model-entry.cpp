@@ -2,7 +2,13 @@
 #include "lie/qwen_ssm_tap_cache.h"
 #include "lie/kernel_plan.h"
 #include "ssm-q8-tap-cache-probe.h"
-#if defined(LIE_TEST_SSM_LDS_COLOUR)
+#if defined(LIE_TEST_SSM_GRID4_FIXED)
+#include "lie/qwen_ssm_component.h"
+#include "ssm-grid4-fixed-probe.h"
+#define lie_qualify_ssm_q8_tap_cache_candidate lie_qualify_ssm_grid4_fixed
+#define lie_qwen_ssm_tap_cache_plan lie_qwen_ssm_prefill_component_plan
+#define LIE_PRIVATE_SSM_ENV "LIE_DIAG_SSM_GRID4_FIXED"
+#elif defined(LIE_TEST_SSM_LDS_COLOUR)
 #include "lie/qwen_ssm_component.h"
 #include "ssm-lds-colour-probe.h"
 #define lie_qualify_ssm_q8_tap_cache_candidate lie_qualify_ssm_lds_colour
@@ -26,7 +32,9 @@ extern "C" bool lie_hip_qwen_f16_ssm_variant_retained(bool tile,ARGS){++native_c
 extern "C" bool lie_qualify_ssm_q8_tap_cache_candidate(ARGS){++candidate_calls;seen_tile=false;SAVE();return candidate_ok;}
 #undef ARGS
 #undef SAVE
-#if defined(LIE_TEST_SSM_LDS_COLOUR)
+#if defined(LIE_TEST_SSM_GRID4_FIXED)
+#include "ssm-grid4-fixed-model-entry.cpp"
+#elif defined(LIE_TEST_SSM_LDS_COLOUR)
 #include "ssm-lds-colour-model-entry.cpp"
 #else
 #include "ssm-tap-cache-model-entry.cpp"

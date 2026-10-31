@@ -1,3 +1,24 @@
+## 2026-10-31 — R652 model benchmark FINE
+
+Run `lie-ssm-grid4-fixed-model8k-20261031-r652`,planSHA256 `bfff6f6867a251e232e26e7eefc86d6e6171d35edb7e0e537c9062bbe04fa98d`.
+All8commands/review/driver0;148hashes/exactCPUreplay/two external scans pass.
+StrongSHA256 `f78222f2294ca212937cf4de75c62bb49fdc7e01603e77c8f822b3c98586edd1`;
+releaseSHA256 `c1ba20564eeb5d1973ef08f05753bf26209b6007c97ba0589beedc6d9a9de25c` at `2026-10-31T10:16:13.059490+00:00`.
+OwnedPID/start/groups absent,KFDempty,boot/modelstat and registry release exact.
+External scans precedeCPUreplay;no later fresh scan,port availability check,
+peer notice or waived lock action claimed. Owner-waivedleases=[]/ports=[];
+no own GPUjob/FD/lease/waiter/reservation or futuregrant remains. Next scope
+still needs fresh frozen plan/live gates. R648selected,MTPpaused.
+
+## 2026-10-31 — R652 START, actual shared-model SSM comparison
+
+Run `lie-ssm-grid4-fixed-model8k-20261031-r652`,planSHA256 `bfff6f6867a251e232e26e7eefc86d6e6171d35edb7e0e537c9062bbe04fa98d`.
+Admitted10:11:50.673190UTC,supervisor188184/start84267567,both masked
+preflights0. Two diagnostic profiles,two warmups,four unprofiled8K ABBA
+walks,then review/strong owned retirement/release/external checks.
+Owner-waivedleases=[]/ports=[];no waived operation or futuregrant.
+Not released at this START record. R648selected,MTPpaused.
+
 ## 2026-10-31 — R651 SSM component FINE
 
 Run `lie-ssm-grid4-fixed-20261031-r651`, planSHA256 `ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06`.

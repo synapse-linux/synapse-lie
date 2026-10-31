@@ -1,0 +1,1 @@
+{"prepared": true, "GPU_work": false, "normal_HC_panel_preserved": true, "cases": ["profile-control-8192", "profile-candidate-8192", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

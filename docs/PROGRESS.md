@@ -1,3 +1,27 @@
+## 2026-10-31 — R652 actual current-model SSM benchmark complete
+
+All8commands/preflights/review/driver0;148hashes,exact unchanged saved CPUreplay
+and two external scans pass. PP2048/TG128 C1AR/noMTP2K-8K:
+1613.185551to1619.587811tok/s(+0.396871%),AB+0.382567%/BA+0.411183%;all4means/
+8PPpairs improve. At2K1717.467871PP;ARguard27.743810to27.749303,opposing order
+signs,not causal. Actual new SSM0/144profilecalls,376HCconsumers/96packs both,
+full loaded images/output arrays and unchanged non-target geometry pass.
+Thirty host/sanitizer tests,208 method refusals;normal HC and all existing
+GPUfunctions/metadata preserved. Retain small PPbenefit for existing full256K
+follow-up;normalR648stillselected,MTPpaused,no new quality/default claim.
+[Alltests,table,samples and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL8K-R652.md).
+
+## 2026-10-31 — R652 actual SSM shared-model benchmark admitted
+
+Private SSM integration retains selected R648 HC delivery and every existing
+numerical function/full metadata;newSSM bytes match R651. Thirty host/sanitizer
+tests and208 method refusals pass. Actual .157 admission10:11:50UTC,
+planSHA256 `bfff6f6867a251e232e26e7eefc86d6e6171d35edb7e0e537c9062bbe04fa98d`,supervisor188184/start84267567.
+Two profiles,two warmups,four PP2048/TG128 C1AR/noMTP ABBA walks through8K;
+all outputs/selection/images/HC packs and independent closure required.
+No new model gain/default claimed;R648selected,MTPpaused.
+[Exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL8K-R652-PLAN.md).
+
 ## 2026-10-31 — R651 actual SSM GPU numerics/operator timing complete
 
 Fixture/frozen review/driver0;32hashes and exact unchanged full-array CPU replay

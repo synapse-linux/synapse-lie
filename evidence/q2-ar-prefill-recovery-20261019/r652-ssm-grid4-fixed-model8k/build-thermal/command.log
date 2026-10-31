@@ -1,0 +1,17 @@
+compose-grid4 0
+compose-HC-view 0
+compile-combined-HIP 0
+retain-normal-dispatcher 0
+compile-model-entry 0
+configure-host-tests 0
+build-host-tests 0
+host-tests 0
+copy-model 0
+bind-private-model 0
+link-bench 0
+masked-bench 0
+link-server 0
+masked-server 0
+link-captured 0
+masked-captured 0
+{"passed": true, "GPU_used": false, "binaries": {"bench": {"path": "build/q2-ssm-grid4-fixed-model-r652/synapse-lie-bench", "sha256": "db4893e2c6d059a7fe47f287080eb02724daf80bd9315e1bf29946d39f76397e"}, "server": {"path": "build/q2-ssm-grid4-fixed-model-r652/synapse-lie-server", "sha256": "64efde3a9fd3f9d979b81905e891cdc3d2f91249f10caf77fc0e360d3be9e10f"}, "captured": {"path": "build/q2-ssm-grid4-fixed-model-r652/synapse-lie-bench-captured", "sha256": "71fc243c225865e5148d46798b3a902a074e910f6a6ab05ad9e2020daff68ce6"}}}

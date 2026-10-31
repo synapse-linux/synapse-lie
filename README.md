@@ -1,10 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R652 actual current-model SSM comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL8K-R652.md)
+completes8commands/review/driver0,148hashes,exact CPU replay and two external
+scans. PP2048/TG128 C1AR/noMTP through8K:1613.185551to1619.587811tok/s
+(+0.396871%),both orders/all8PPpairs improve. At2K1717.467871PP;ARunchanged.
+Normal HC is preserved. Retain for full256Kqualification;R648selected,MTPpaused.
+[All24warmup/measured samples](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL8K-R652-SAMPLES.csv).
+
 [R651 actual SSM GPU operator qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-COMPONENT-R651.md)
 passes complete arrays/FP64/graphs/loaded image,32hashes and exact CPU replay.
 Complete operator4.741735to4.610621ms(-2.765112%),all6pairs improve. Retain for
-shared-model follow-up;no new model PP/TG/default claim. R648 remains selected.
+its measured R652model follow-up above;this operator result itself is not model PP/TG. R648 remains selected.
 
 [Latest experiment tests and results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
 now include [R649 actual normal delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md):

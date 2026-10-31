@@ -1,0 +1,860 @@
+{
+  "schema": "lie.qualification-retention.v1",
+  "all_original_run_artifacts_retained_locally": true,
+  "no_cleanup_performed": true,
+  "not_all_raw_artifacts_in_git": true,
+  "saved_raw_inventory_bound_by_strong_sha256": "f78222f2294ca212937cf4de75c62bb49fdc7e01603e77c8f822b3c98586edd1",
+  "raw_transport_archive_sha256": "9aa078cfc87290e2b0fee41e563ac597f1020b08e6f4e424f48fade21fd1d806",
+  "retained_text": [
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-model.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/compose-grid4.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-commands.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/compose-HC-view.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/compile-combined-HIP.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/retain-normal-dispatcher.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/compile-model-entry.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/configure-host-tests.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-host-tests.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/host-tests.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/copy-model.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/bind-private-model.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/link-bench.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/masked-bench.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/link-server.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/masked-server.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/link-captured.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/masked-captured.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-receipt.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-model-before-capture-scope.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/rebind-capture.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-receipt-before-capture-scope.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/link-captured-two-role.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/masked-captured-two-role.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/prepare-method.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/core-case.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/walk-review.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/profile-review.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/review.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/test-method.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/storage-inspect.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/window_progress.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/created-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/reference-frontiers.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/launch-window.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/drive-window.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/replay.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/collect.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/external-check.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/observe.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/binding.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/window-runner.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/method-draft.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/method-checks.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-plan.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/test-freeze.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-checks.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-lookup.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-live.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/window-plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/window-plan.sha256",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/actual-window-stdout.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/actual-window-stderr.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652-stdout.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652-stderr.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/observation-20261031T101205280159Z.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/observation-20261031T101232080489Z.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/analyze-result.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/publish-result.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/observation-20261031T101451531008Z.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/verify-publication.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/observation-20261031T101612398725Z.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652-launch.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/actual-window-driver-result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/external-check.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/verification.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/independent-exact-CPU-replay.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/finish-results.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/analyze-result.py.stdout.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/analyze-result.py.stderr.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/samples.csv",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/profile-attribution.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/analysis.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/finish-results.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/publish-result.py.stdout.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/publish-result.py.stderr.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/decision.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/verify-publication.py.stdout.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/verify-publication.py.stderr.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/publication-verification.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/capture-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/capture-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/capture-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/capture-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/prepare-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/prepare-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/prepare-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/prepare-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/method-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/method-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/method-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/method-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-tests-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-tests-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-tests-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-tests-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/freeze-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/collection-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/collection-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/collection-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/collection-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/binding.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/core-case.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/created-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/profile-review.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/reference-frontiers.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/review.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/storage-inspect.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/walk-review.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/window_progress.py",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/qwen-control-preflight.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/qwen-candidate-preflight.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/admission.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/keeper-progress.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-0-profile-control-8192.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-command.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-exit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-0-profile-control-8192.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-0-profile-control-8192.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-1-profile-candidate-8192.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-command.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-exit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-1-profile-candidate-8192.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-1-profile-candidate-8192.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-2-control-warmup.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-command.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-exit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-2-control-warmup.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-2-control-warmup.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-3-candidate-warmup.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-command.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-exit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-3-candidate-warmup.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-3-candidate-warmup.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-4-control-a.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-command.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-exit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-4-control-a.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-4-control-a.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-5-candidate-a.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-command.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-exit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-5-candidate-a.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-5-candidate-a.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-6-candidate-b.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-command.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-exit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-6-candidate-b.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-6-candidate-b.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-7-control-b.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-command.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-storage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-exit.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-case-review.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-7-control-b.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-7-control-b.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/independent-review.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/independent-review.observations.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/independent-review.usage.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/strong-closure.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/release.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/replay-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/replay-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/replay-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/replay-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/publication-thermal/plan.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/publication-thermal/temperatures.jsonl",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/publication-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/publication-thermal/result.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-images/loaded-codeobjects.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-images/loaded-codeobjects.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-images/loaded-codeobjects.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-images/loaded-codeobjects.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-images/loaded-codeobjects.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-images/loaded-codeobjects.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-images/loaded-codeobjects.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-images/loaded-codeobjects.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-profile/cachyos-x8664/188277_agent_info.csv",
+    "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-profile/cachyos-x8664/188208_agent_info.csv"
+  ],
+  "retained_binary_or_large_artifacts": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/collected.tar.zst",
+      "bytes": 1530518,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/collection-transport.stderr",
+      "bytes": 456,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/external-check.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-view-images/co00.hsaco",
+      "bytes": 2173840,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/combined-images/co00.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co00.hsaco",
+      "bytes": 343904,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co01.hsaco",
+      "bytes": 2173840,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co02.hsaco",
+      "bytes": 1245528,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co03.hsaco",
+      "bytes": 1143272,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co04.hsaco",
+      "bytes": 141640,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co05.hsaco",
+      "bytes": 1206560,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co06.hsaco",
+      "bytes": 58736,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co07.hsaco",
+      "bytes": 130144,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co08.hsaco",
+      "bytes": 39608,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co09.hsaco",
+      "bytes": 131304,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co10.hsaco",
+      "bytes": 200800,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co11.hsaco",
+      "bytes": 49864,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co12.hsaco",
+      "bytes": 13296,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co13.hsaco",
+      "bytes": 66080,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co14.hsaco",
+      "bytes": 59168,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co15.hsaco",
+      "bytes": 381944,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co16.hsaco",
+      "bytes": 153680,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co17.hsaco",
+      "bytes": 61544,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co18.hsaco",
+      "bytes": 89200,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co19.hsaco",
+      "bytes": 101728,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co20.hsaco",
+      "bytes": 604904,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co21.hsaco",
+      "bytes": 247352,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co22.hsaco",
+      "bytes": 2173616,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co23.hsaco",
+      "bytes": 50136,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co24.hsaco",
+      "bytes": 96192,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co25.hsaco",
+      "bytes": 52136,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co26.hsaco",
+      "bytes": 1350640,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co27.hsaco",
+      "bytes": 102144,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co28.hsaco",
+      "bytes": 45048,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co29.hsaco",
+      "bytes": 41136,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co30.hsaco",
+      "bytes": 16322272,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co31.hsaco",
+      "bytes": 69552,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co32.hsaco",
+      "bytes": 87088,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co33.hsaco",
+      "bytes": 39832,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co34.hsaco",
+      "bytes": 1972600,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co35.hsaco",
+      "bytes": 181528,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/selected-complete-images/co36.hsaco",
+      "bytes": 2094056,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co00.hsaco",
+      "bytes": 343904,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co01.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co02.hsaco",
+      "bytes": 1245528,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co03.hsaco",
+      "bytes": 1143272,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co04.hsaco",
+      "bytes": 141640,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co05.hsaco",
+      "bytes": 1206560,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co06.hsaco",
+      "bytes": 58736,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co07.hsaco",
+      "bytes": 130144,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co08.hsaco",
+      "bytes": 39608,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co09.hsaco",
+      "bytes": 131304,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co10.hsaco",
+      "bytes": 200800,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co11.hsaco",
+      "bytes": 49864,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co12.hsaco",
+      "bytes": 13296,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co13.hsaco",
+      "bytes": 66080,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co14.hsaco",
+      "bytes": 59168,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co15.hsaco",
+      "bytes": 381944,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co16.hsaco",
+      "bytes": 153680,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co17.hsaco",
+      "bytes": 61544,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co18.hsaco",
+      "bytes": 89200,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co19.hsaco",
+      "bytes": 101728,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co20.hsaco",
+      "bytes": 604904,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co21.hsaco",
+      "bytes": 247352,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co22.hsaco",
+      "bytes": 2173616,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co23.hsaco",
+      "bytes": 50136,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co24.hsaco",
+      "bytes": 96192,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co25.hsaco",
+      "bytes": 52136,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co26.hsaco",
+      "bytes": 1350640,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co27.hsaco",
+      "bytes": 102144,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co28.hsaco",
+      "bytes": 45048,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co29.hsaco",
+      "bytes": 41136,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co30.hsaco",
+      "bytes": 16322272,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co31.hsaco",
+      "bytes": 69552,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co32.hsaco",
+      "bytes": 87088,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co33.hsaco",
+      "bytes": 39832,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co34.hsaco",
+      "bytes": 1972600,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co35.hsaco",
+      "bytes": 181528,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/private-complete-images/co36.hsaco",
+      "bytes": 2094056,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/tokens.json",
+      "bytes": 1294594,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-0-profile-control-8192.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-1-profile-candidate-8192.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-2-control-warmup.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-3-candidate-warmup.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-4-control-a.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-5-candidate-a.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-6-candidate-b.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/case-7-control-b.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/independent-review.log.stderr",
+      "bytes": 0,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/independent-review.json",
+      "bytes": 959581,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-images/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-images/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-images/loaded-parent-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-images/loaded-candidate-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-images/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-images/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-images/loaded-parent-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-images/loaded-candidate-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-images/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-images/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/2-control-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-images/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-images/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/3-candidate-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-images/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-images/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-images/loaded-parent-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/4-control-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-images/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-images/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-images/loaded-parent-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/5-candidate-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-images/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-images/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-images/loaded-parent-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/6-candidate-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-images/expected-candidate.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-images/expected-parent.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-images/loaded-parent-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/7-control-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 2303848,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/1-profile-candidate-8192-profile/cachyos-x8664/188277_kernel_trace.csv",
+      "bytes": 2703405,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/lie-ssm-grid4-fixed-model8k-20261031-r652/0-profile-control-8192-profile/cachyos-x8664/188208_kernel_trace.csv",
+      "bytes": 2703112,
+      "retained_locally": true
+    }
+  ]
+}

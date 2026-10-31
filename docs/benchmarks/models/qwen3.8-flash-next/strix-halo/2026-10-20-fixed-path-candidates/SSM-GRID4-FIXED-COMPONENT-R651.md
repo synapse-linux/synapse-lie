@@ -71,6 +71,13 @@ inferred from static packets or this timing. Original logical source-request
 bytes are unchanged. The next model comparison must retain current R648 HC/
 SSM defaults, verify actual new launches and measure the canonical corpus.
 
+## Subsequent actual-model follow-up
+
+[R652 completes the first shared-model comparison](SSM-GRID4-FIXED-MODEL8K-R652.md):
+PP+0.396871%through8K,both orders/all8PPpairs improve,148hashes/replay/closure
+pass. Its exact functions/metadata preserve this operator qualification and
+normal HC. Full256K and normal delivery remain open;R648selected,MTPpaused.
+
 ## Closure and remaining gate
 
 Run `lie-ssm-grid4-fixed-20261031-r651`,planSHA256 `ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06`.
@@ -85,8 +92,8 @@ Observed peakCPU 72.375C; no tuning.
 
 - [x] Execute complete GPU numerics,actual graphs/loaded image and all timings.
 - [x] Strong closure/release,external scans,hashes and exact full CPU replay.
-- [ ] Wire the qualified private operator into the actual shared model caller.
-- [ ] Measure PP2048/chunk2048/TG128 C1AR corpus against selected R648,
+- [x] Qualified private operator wired into actual shared caller by R652.
+- [x] R652 measures PP2048/chunk2048/TG128 C1AR corpus against selected R648,
       retaining warmups,ABBA,all outputs,unchanged decode guard and closure.
 - [ ] Complete the existing full-context/normal-delivery gates before default.
 Overall P01/P05 and2300PP/37ordinaryAR remain open.

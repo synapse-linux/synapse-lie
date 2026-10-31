@@ -1,0 +1,1 @@
+{"frozen": true, "plan_sha256": "bfff6f6867a251e232e26e7eefc86d6e6171d35edb7e0e537c9062bbe04fa98d", "GPU_started": false, "cases": ["profile-control-8192", "profile-candidate-8192", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

@@ -1,7 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**Latest completed GPU test: R651 current SSM fixed-grid operator.**
+**R652 original-model SSM comparison complete.** Eight commands/review/driver0,
+148hashes,exact saved CPU replay and two external scans pass. Matched unprofiled
+PP **1613.185551 -> 1619.587811 tok/s (+0.396871%)**;AB +0.382567%,BA +0.411183%.
+All4context means/all8PPpairs improve. At2K1717.467871PP;ordinaryAR guard27.749303.
+Normal HC remains enabled in both arms. Retain the small prefill benefit for
+full256Kqualification;R648stillselected,MTPpaused,no default or quality claim.
+[Actual tests,table and closure](SSM-GRID4-FIXED-MODEL8K-R652.md).
+[Every24sample](SSM-GRID4-FIXED-MODEL8K-R652-SAMPLES.csv).
+
+**Previous standalone operator test: R651 current SSM fixed-grid operator.**
 
 Fixture/review/driver and exact post-release full-array CPU replay all exit0.
 22full array pairs/44FP64/three changed-input graphs/actual complete loaded
@@ -9,7 +18,7 @@ image pass;five private2048-row cases and six native-tail controls are separate.
 All32hashes verified (31local metadata,one retained raw archive remote).
 Complete projection+boundary latency **4.741735 -> 4.610621ms (-2.765112%)**,
 all6measured pairs and both first-arm orders improve. All8rounds/warmups retained.
-Retain for actual shared-model qualification;this is not model PP/TG or a
+Its actual shared-model follow-up is R652above;this operator rate is not model PP/TG or a
 hardware-cache/occupancy cause. Normal R648 remains selected,MTPpaused.
 [All tests,arrays,orders,samples and closure](SSM-GRID4-FIXED-COMPONENT-R651.md).
 [Every raw event sample](SSM-GRID4-FIXED-COMPONENT-R651-SAMPLES.csv).
@@ -20,11 +29,11 @@ Five CPU CTests/sanitizers pass; all26preexisting GPU functions/metadata are
 byte-identical. Both SSM instances use211VGPR/48KiBLDS/160-byte ABI/zero spills.
 The new function has3551encoded packets versus3872;this is static compiler
 evidence,not a measured speedup. R650 itself ran no GPU execution or model-rate test. R651 above now
-completes its numerical/operator qualification;actual model integration remains open.
+completes its numerical/operator qualification;R652above closes the first actual model comparison.
 Selected R648 and MTP pause unchanged.
 [Actual R650 code,tests,ISA and every remaining gate](SSM-GRID4-FIXED-PREPARATION-R650.md).
 
-**Latest original-model benchmark: R649 automatic normal delivery, complete and selected.**
+**Latest normal-delivery benchmark: R649, complete and selected.**
 
 | Block | Actual tests | Result / follow-up |
 |---|---|---|
@@ -116,7 +125,7 @@ shared C17 ownership/accounting and real caller links; R646/R647 subsequently cl
 [All96samples](HC-UP-PANEL-COMPONENT-R644-SAMPLES.csv).
 R643 and R642 remain the earlier implementation and coordinate checkpoints.
 
-The latest completed **normal model benchmark is R649 through8K**. R647 is the latest full256K comparison; R646 is the
+The latest completed **normal-delivery model benchmark is R649 through8K**;the current private SSM comparison is R652above. R647 is the latest full256K comparison; R646 is the
 previous8Ktest,R641the earlier attention comparison. The latest standalone **attention** operator
 test is R639. Their measured results and raw-sample links follow below.
 
