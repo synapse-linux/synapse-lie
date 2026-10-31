@@ -1,0 +1,16 @@
+[1/8] Building HIP object CMakeFiles/lie-ssm-k32-loop-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp.o
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp:531:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  531 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx1151.
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-wave16-gpu.cpp:531:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  531 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.
+[2/8] Linking HIP executable lie-ssm-k32-loop-qualify
+[3/8] Linking C executable ssm-graph-compact-q8-normal
+[4/8] Linking C executable ssm-graph-scale-register-normal
+[5/8] Linking C executable ssm-graph-full-tokens-normal
+[6/8] Linking C executable ssm-graph-compact-q8-sanitized
+[7/8] Linking C executable ssm-graph-scale-register-sanitized
+[8/8] Linking C executable ssm-graph-full-tokens-sanitized

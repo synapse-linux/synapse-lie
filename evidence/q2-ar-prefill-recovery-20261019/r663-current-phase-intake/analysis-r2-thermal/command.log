@@ -1,0 +1,1 @@
+{"passed": true, "rows": 194, "families": 58, "largest_priced_single_prefill_target": "DenseF16SsmGrid4FixedKernel", "ms_per_chunk": 150.96320175, "unclassified_ns": 0, "GPU_used": false}

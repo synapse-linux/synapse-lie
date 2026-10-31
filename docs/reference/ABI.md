@@ -1,3 +1,14 @@
+## 2026-10-31 — private SSM K32 qualification,public ABI unchanged
+
+R664/R665 reuse the existing C17 SSM span/shape/alias owner and the complete
+160-byte/12-argument HIP frame. Only an isolated compiler-unroll variant and
+its qualification kind are added;no normal model selector,session state,
+reactive completion owner,public provider ABI or production metrics change.
+The shared fixed-row fixture routes2048 control calls to the exact current
+fixed-grid enqueue and separate neighbor controls to the original dynamic
+path. Complete arrays,graph functions/arguments and loaded images verify that
+binding. Actual latency regresses,so the instance remains private OFF.
+
 # Experimental transitional execution ABI 6
 
 ## Private reuse-aware Q2 shared model owner — R661

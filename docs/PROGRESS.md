@@ -1,3 +1,27 @@
+## 2026-10-31 — R663 attribution,R664 implementation,R665 actual GPU result
+
+Both closed R662 traces are fully re-attributed:194kernel rows/58family rows,
+all preparation/prefill/decode work,no unknown duration. Current SSM is the
+largest single prefill kernel at150.963ms/chunk2048. Q8/small dense owns55.210%
+of observed decode kernel time;HC20.552%. These are diagnostic costs,not t/s.
+
+A private reversible K32 loop edit over the current buffer/LDS-colour/grid4
+body compiles with3551->3415 static packets,211->210VGPR,48KiBLDS/zero spills.
+All28native functions/full metadata remain exact.3CPU/sanitizer tests and17
+qualifier tests pass,including unchanged full numerical/graph/timing oracles.
+Local link/header/native-inventory failures remain with actual exits;corrected
+host-boundary extraction preserves all29GPUbodies and avoids unrelatedHCcalls.
+
+R665 masked preflight,one actual GPU fixture,frozen reviewer and driver0.
+22full-array pairs/44FP64/3changed-input graphs/48timed full-output comparisons,
+actual loaded image/ABI and25invalid bindings pass.32hashes/full CPU replay/
+two external retirement scans pass. Complete operator4.572170->4.727304ms,
+latency+3.393001%,all6pairs and both orders slower. Private option OFF;no
+unchanged model retry,no normal/default/MTP change or speed extrapolation.
+Next:price actual current Q8-cooperative decode tensors/callers before selecting
+a distinct specialization;do not invent a bandwidth ceiling. Broader goals open.
+[Actual GPU result and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-K32-LOOP-COMPONENT-R665.md).
+
 ## 2026-10-31 — R662 actual original-model Q2 comparison complete
 
 R662 now closes the original-model gate left pending by R661: two profiles,

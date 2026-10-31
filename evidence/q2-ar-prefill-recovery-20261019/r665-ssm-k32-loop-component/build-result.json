@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "object": {
+    "path": "build/ssm-k32-loop-r664/CMakeFiles/ssm_k32_loop.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-k32-loop-probe.hip.o",
+    "sha256": "15eceed58826217bd4d5e935ae1199635615244ff4aef4a4339817ca40152778"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r664-ssm-k32-loop-preparation/images-final-r4/co00.hsaco",
+    "sha256": "6deaae9e75cf28378263e6ed4284a6f8ce01961cddc0f80a0b1bcca9718bf4c6",
+    "bytes": 2426664
+  },
+  "binary": {
+    "path": "build/ssm-k32-loop-qualifier-r665/lie-ssm-k32-loop-qualify",
+    "sha256": "629f5df727f506bb2c49f049c7ca39cff1104f314c3f8d1a43a7fa2e68b55c4f",
+    "bytes": 2649480,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-k32-loop",
+      "rows": 2048,
+      "full_kernel_ABI": true,
+      "native_tail_cases_separate": true,
+      "performance_assessed": false
+    }
+  },
+  "symbols": {
+    "NATIVE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "CANDIDATE": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_124DenseF16SsmK32LoopKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "BOUNDARY": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj"
+  },
+  "CPU_CTests": 17,
+  "source_sha256": {
+    "tools/qualification/ssm-wave16-gpu.cpp": "703dcf0d6921a694f43c1cb0049af5fa64db28ce3c45aa1a01475882b4463c4f",
+    "tools/qualification/ssm-grid4-fixed-probe.h": "6faaaa579efc461aa5cac42a0dd4511a45533180a29ab73a29906858461d0597",
+    "tools/qualification/ssm-probe-graph.h": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d",
+    "tools/qualification/ssm-probe-binding.h": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98",
+    "tools/qualification/review-ssm-grid4-fixed.py": "9b81cbb721dbdb95f6d1966f6b1745131c5445fdcf33e41332fa9ec951a351d5",
+    "tools/qualification/review-ssm-k32-loop.py": "a1bc03f0b14526feb244d4290a9b30ead35b59d428d77c68d8501665ccfaebe7",
+    "tools/qualification/ssm-k32-loop-probe.h": "7ae8e96127642eeae7e1d16a7ede0cc165aaf9ae8d7a87f47aeebec51db1e019",
+    "tools/qualification/ssm-k32-loop-compose.py": "5588e192d0e0e0173b81c416e2a046c005cee657dbb756f5beb8c6505abbcad5",
+    "tools/qualification/test-ssm-grid4-fixed-review.py": "a24820721260d89ae492c61e5a600c01f5714a05d063caf3f88e752223ece417",
+    "tools/qualification/review-ssm-register-b.py": "bc290470c82c1b478de4321c4087006169c1f3c9509892a15bf867d2e69445cd",
+    "tools/qualification/review-ssm-wave16.py": "07a9196d864d828d007ed1d0f49180c55f0fe8cb1c67b3d189cd7a60293a8353",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/ssm_full_tokens_component/CMakeLists.txt": "ae81116773b8bf731bdffedee52904eadbe2d84ffb3b34b6d6b76dd9a3ce42ee",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878",
+    "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+    "src/models/qwen_stage.c": "2eb7759a010bd603873d044ec314d20d75ebb049ba20b2072939e6e8f9dbcfd1",
+    "src/models/qwen_ssm_operand.c": "dc9348c08e8861eff0e1b158716f9f4b64be805dee60bd8d60b8d34ebeff5182",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72"
+  },
+  "actual_GPU_numerics_qualified": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

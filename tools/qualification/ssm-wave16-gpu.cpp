@@ -106,7 +106,13 @@ static constexpr bool kScaleRegister=false;
 #if defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
 #include "ssm-probe-graph.h"
 #include "ssm-full-tokens-symbols.h"
-#if defined(LIE_SSM_GRID4_FIXED_COMPARISON)
+#if defined(LIE_SSM_K32_LOOP_COMPARISON)
+#include "ssm-k32-loop-probe.h"
+#include "ssm-grid4-fixed-probe.h"
+#define LIE_SSM_FIXED_ROWS_ENTRY lie_qualify_ssm_k32_loop
+#define LIE_SSM_FIXED_ROWS_FIELD "k32_loop"
+#define LIE_SSM_FIXED_ROWS_OPERATOR "ssm-k32-loop"
+#elif defined(LIE_SSM_GRID4_FIXED_COMPARISON)
 #include "ssm-grid4-fixed-probe.h"
 #define LIE_SSM_FIXED_ROWS_ENTRY lie_qualify_ssm_grid4_fixed
 #define LIE_SSM_FIXED_ROWS_FIELD "grid4_fixed"
@@ -361,7 +367,18 @@ static constexpr const char *kVariantField="wave_variant";
 static constexpr const char *kOperator="ssm-wave16";
 #endif
 
-#if defined(LIE_SSM_BUFFER_STAGES_COMPARISON)
+#if defined(LIE_SSM_K32_LOOP_COMPARISON)
+// The measured parent uses the currently selected fixed2048 traversal.
+// Separate non2048 controls retain the native dynamic-row implementation;
+// neither fixed2048 kernel may be used to qualify the native tail envelope.
+static bool ParentSsm(const void *w,const void *x,const float *conv,
+    const float *history,float *qkv,float *convolved,uint32_t n,uint32_t m,
+    uint32_t k,uint32_t channels,uint32_t taps,void *stream) {
+  return n==2048?lie_qualify_ssm_grid4_fixed(w,x,conv,history,qkv,convolved,
+      n,m,k,channels,taps,stream):lie_hip_qwen_f16_ssm(w,x,conv,history,qkv,
+      convolved,n,m,k,channels,taps,stream);
+}
+#elif defined(LIE_SSM_BUFFER_STAGES_COMPARISON)
 static constexpr auto ParentSsm=lie_hip_qwen_f16_ssm;
 #elif defined(LIE_SSM_Q8_TOKEN_BUFFER_COMPARISON)
 static constexpr auto ParentSsm=lie_qualify_ssm_q8_token_buffer_parent;

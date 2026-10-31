@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R665 actual SSM GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-K32-LOOP-COMPONENT-R665.md)
+passes complete numerical/graph/image checks but regresses operator latency
+**4.572170 ->4.727304ms(+3.393001%)** in all six pairs and both orders.
+The private variant stays OFF;normal R654 and MTP state remain unchanged.
+[Current phase table](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PHASE-COSTS-R663.md)
+accounts for every194kernel/58family row from the closed R662 traces.
+
 [R662 actual original-model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL8K-R662.md)
 now completes R661's pending model gate. PP2048/TG128,C1AR2K–8K:
 **1618.482 ->1619.254 PP tok/s(+0.047752%)**, opposing aggregate order signs;

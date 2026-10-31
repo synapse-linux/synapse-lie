@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "canonical_body_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+  "source_sha256": {
+    "tools/qualification/ssm-k32-loop-compose.py": "5588e192d0e0e0173b81c416e2a046c005cee657dbb756f5beb8c6505abbcad5",
+    "tools/qualification/test-ssm-k32-loop-compose.py": "87a2457a9bd0c10838ae86790165a22ad4629124157ce4fab4c251ac979177dd",
+    "tools/qualification/ssm-k32-loop-probe.hip": "bbaddfed19c2d7e8fdaf506f2f926ea4a6cecc07fd25ad66e3c7bd2064948a95",
+    "tools/qualification/ssm-k32-loop-probe.h": "7ae8e96127642eeae7e1d16a7ede0cc165aaf9ae8d7a87f47aeebec51db1e019",
+    "tools/qualification/ssm_k32_loop/CMakeLists.txt": "3b5155f4548b8b8aa532a92647b50c02cb4750f9b260223854d753bed147fcf6",
+    "tools/qualification/ssm-grid4-fixed-compose.py": "73e4b7ec1730ff495036532308a8b74f6da07d4b8c74021ecca63d6ab4c4a115",
+    "tools/qualification/ssm-grid4-fixed-probe.hip": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+    "tools/qualification/ssm-grid4-fixed-entry.inc": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74",
+    "tools/qualification/test-ssm-grid4-fixed-entry.cpp": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3",
+    "tools/qualification/hc-up-panel-view.hip": "f5be8296ae0eff9b53cb60524277ce8d4593848f9b15e564f93ff416fbd92813",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+    "src/models/qwen_f16_projection.c": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878"
+  },
+  "generated_sha256": {
+    "build/ssm-k32-loop-r664/ssm-grid4-fixed-body.inc": "42f80424b6e5a522bd6a8d9bb8f466f669c4ef2d0a606f7a2ddd77708a11478f",
+    "build/ssm-k32-loop-r664/ssm-grid4-fixed-kernel.inc": "9753f5b386aa817307f676330ea3303b382ca9d8fc565917cb863a76771aca4a",
+    "build/ssm-k32-loop-r664/hc-up-panel-view-body.inc": "c90df8d43c1fc11103b41de8e8e4c547a3bfa5edb6183115214c05d4b4947b05",
+    "build/ssm-k32-loop-r664/ssm-k32-loop-body.inc": "408e2fa4c9ef99ac950e6ba2c407fa37625665feddf1b713fd2c162502a3a98e",
+    "build/ssm-k32-loop-r664/ssm-k32-loop-entry.inc": "2d48f6563cbcc4d39f206cdf5bcf9969729991a735a07c2bb2868e9fb9c55bab",
+    "build/ssm-k32-loop-r664/ssm-k32-native-hc-declaration.inc": "a5e06f4a27191592d56c9c2304d4a7e64e173d7363642cef73b1249d727c6aa5"
+  },
+  "native_functions_preserved": 28,
+  "explicit_argument_count": 12,
+  "argument_bytes": 160,
+  "source_owner": "C17 shared span/shape planning;HIPnumerical qualification only",
+  "normal_selection_changed": false,
+  "numerical_body_reversible": true,
+  "late_host_boundary_correction": "Original logs and exact pre-isolation source/images retained;final all29GPUbodies exact",
+  "GPU_gate": "R665 complete operator only;no original-model launch"
+}

@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-ssm-k32-loop-20261031-r665", "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-k32-loop-20261031-r665", "error": null}

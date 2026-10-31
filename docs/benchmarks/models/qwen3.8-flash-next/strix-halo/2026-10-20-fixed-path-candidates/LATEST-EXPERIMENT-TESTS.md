@@ -3,10 +3,15 @@
 
 ## Most recent test coverage
 
+[Latest actual GPU experiment and all samples](SSM-K32-LOOP-COMPONENT-R665.md).
+
 [Latest complete model table and raw samples](Q2-REUSE4-MODEL8K-R662.md).
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R665 complete SSM K32-loop operator |17qualifier CTests/sanitizers,60method/20fresh-state controls,full savedCPUreplay|Fixture/review/driver0;22full-array/44FP64/3graphs/loaded29-functionimage/32hashes/two scans|Operator4.572170→4.727304ms(+3.393001%),0/6favorable,both orders slower;privateOFF,no model retry|
+| R664 current-parent K32 loop |Actual HIP build;3CPU/sanitizer/recipe tests;28native functions/full metadata exact;all29bodies retained through corrected host isolation|Completed subsequently by R665|R664 itself is source/static evidence;no model rate|
+| R663 current complete phase intake |Every194kernel/58family row,all phase intervals/raw hashes/one-step divisor verified;zero unknown|Reuses closed R662 traces,no new GPU request|Not new throughput;SSM150.963ms/chunk;Q8/small dense55.210%of observed decode time|
 | R662 actual shared Q2 model screen |203 method/22 fresh-state controls;exact saved CPU replay and independent integer-duration publication check|Two8K profiles,two warmups,four measured ABBA walks;all8commands/preflights/review/driver0;147hashes,images/launches/outputs/two scans pass|PP1618.481546→1619.254409(+0.047752%);AB+0.096253%,BA-0.000596%;8K-0.063177%;private option OFF,normalR654 retained|
 | R661 shared reuse-aware model caller | Three CTests/sanitizers;actual source/runtime CMake binding and object refusals;host compilation;three links/masked preflights;all37 current images plus exact R660 image | No new GPU run;R660 numerical object reused unchanged | Completed subsequently by R662; R661 itself is source/build evidence;normal R654 remains selected |
 | R660 actual reuse-aware Q2 operator | Exact R659 numerical objects;47 keeper/18 fresh-state controls;full saved replay | Fixture/review/driver0;33 full arrays/1056FP64/three changed-descriptor graphs/typed frame/full loaded images/40hashes/two scans pass | No model test;skew operator latency-1.424602% in6/6pairs/both orders;uniform+0.181066% with opposing orders |

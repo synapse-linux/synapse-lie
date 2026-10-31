@@ -17,13 +17,14 @@ if(NOT DEFINED LIE_SSM_FIXED_ROWS_KIND)
   set(LIE_SSM_FIXED_ROWS_KIND "full-tokens")
 endif()
 if(NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "full-tokens" AND
-   NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
+   NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed" AND
+   NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "k32-loop")
   message(FATAL_ERROR "Unknown fixed-row SSM qualification kind")
 endif()
 if(NOT IS_ABSOLUTE "${LIE_SSM_OBJECT}" OR NOT EXISTS "${LIE_SSM_OBJECT}")
   message(FATAL_ERROR "The exact audited native/private numerical object is required")
 endif()
-if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
+if(NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "full-tokens")
   file(SHA256 "${LIE_SSM_OBJECT}" actual_digest)
   if(NOT actual_digest STREQUAL LIE_SSM_OBJECT_SHA256)
     message(FATAL_ERROR "The audited fixed-grid numerical object digest differs")
@@ -50,6 +51,9 @@ target_compile_definitions(${name} PRIVATE LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC=1
 if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
   target_compile_definitions(${name} PRIVATE LIE_SSM_GRID4_FIXED_COMPARISON=1)
   target_sources(${name} PRIVATE "${LIE_ROOT}/src/models/qwen_ssm_component.c")
+elseif(LIE_SSM_FIXED_ROWS_KIND STREQUAL "k32-loop")
+  target_compile_definitions(${name} PRIVATE LIE_SSM_K32_LOOP_COMPARISON=1)
+  target_sources(${name} PRIVATE "${LIE_ROOT}/src/models/qwen_ssm_component.c")
 endif()
 target_include_directories(${name} PRIVATE "${LIE_ROOT}/include"
   "${CMAKE_CURRENT_BINARY_DIR}" "${LIE_HSA_INCLUDE}")
@@ -59,9 +63,21 @@ set_source_files_properties(../ssm-wave16-gpu.cpp ../capture-loaded-main.cpp
   PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 enable_testing()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
+if(NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "full-tokens")
   add_test(NAME test-ssm-grid4-fixed-review COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-grid4-fixed-review.py")
+endif()
+if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "k32-loop")
+  execute_process(COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_LIST_DIR}/../ssm-k32-loop-compose.py" --review-test
+    "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-grid4-fixed-review.py"
+    "${CMAKE_CURRENT_BINARY_DIR}/test-ssm-k32-loop-review.py"
+    RESULT_VARIABLE composed)
+  if(NOT composed EQUAL 0)
+    message(FATAL_ERROR "Canonical fixed-row reader controls changed")
+  endif()
+  add_test(NAME test-ssm-k32-loop-review COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_BINARY_DIR}/test-ssm-k32-loop-review.py")
 endif()
 foreach(test IN ITEMS test-ssm-reviewer-dispatch test-ssm-stages
     test-ssm-register-b-review test-ssm-b-striped-review test-ssm-small-tile-review

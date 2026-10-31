@@ -1,3 +1,19 @@
+## 2026-10-31 — R665 SSM K32-loop actual GPU FINE
+
+Run `lie-ssm-k32-loop-20261031-r665`,plan SHA256
+`1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add`.
+Admitted16:16:56.536401UTC,supervisor193556/start86458413. One masked
+preflight,one full synthetic fixture,frozen review,original driver and full
+saved CPU replay exit0.32hashes verified(31local,full raw array archive remote).
+Strong`0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c`;
+release`86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7`
+at16:17:30.730446UTC. Two external scans:ownedPID/start/groups absent,KFDempty,
+boot/modelstat unchanged,registry links exact. Scans precedeCPUreplay;no later
+scan or waived-lock/port operation claimed. Owner-waivedleases=[]/ports=[];
+no owned GPUjob,FD,lease,waiter,reservation or futuregrant remains. NormalR654
+selected,MTPpaused. No model inference/build/install/tuning/cleanup occurred.
+Actual operator latency+3.393001%,all6pairs/both orders slower;private OFF.
+
 ## 2026-10-31 — R662 original-model Q2 FINE
 
 Run `lie-q2-reuse4-model8k-20261031-r662`,plan SHA256

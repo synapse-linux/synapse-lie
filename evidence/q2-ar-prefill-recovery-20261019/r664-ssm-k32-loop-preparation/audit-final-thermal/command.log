@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r664-ssm-k32-loop-preparation/audit-r3.py", line 23, in <module>
+    old,new=metadata(parent),metadata(image);assert len(new)==len(old)+1
+                                                    ^^^^^^^^^^^^^^^^^^^^
+AssertionError

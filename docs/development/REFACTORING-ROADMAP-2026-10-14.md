@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October31 — existing P01/P05: current stage intake and concrete SSM loop test
+
+- [x] R663 re-attribute every194kernel/58family row in both current R662 traces,
+      separating preparation,prefill and actual one-step decode;zero unknown.
+- [x] R664 implement reversible current-parent K32 unroll policy;3CPU/sanitizer
+      tests,actual HIP build and full28-native-function/metadata preservation.
+- [x] R66517qualifier CTests,60method/20fresh-state controls,actual GPU22full
+      pairs/44FP64/3graphs/48timed comparisons/image/32hashes/full CPUreplay/
+      two external scans. All6latency pairs and both orders regress+3.393001%.
+- [x] Keep this exact private option OFF;preserve every warmup/negative sample
+      and local build/method failure. NormalR654 and MTP stay unchanged.
+- [ ] Price current Q8-cooperative decode tensors/callers and inspect the exact
+      current ISA before choosing a distinct shape/instruction specialization.
+      The SSM family and broader2300PP/37ordinaryAR goals remain open;no ceiling
+      or global algorithm veto follows from this single negative instance.
+
+
 ## October 31 — existing P03: current-parent Q2 traversal intake and implementation
 
 - [x] R656 re-attribute both closed R655 traces: all 110 kernel rows / 26 family

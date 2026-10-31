@@ -5,17 +5,17 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R662 actual original-model Q2 reuse screen:8commands/review/driver0,147hashes/exactCPUreplay/two scans;PP+0.047752%,opposing order signs,private option OFF;normal R654 retained.",
+  "latest_completed_block": "R663 full current attribution/R664 compiled K32 loop/R665 actual GPU:22fullpairs/44FP64/3graphs,32hashes/fullCPUreplay/two scans;latency+3.393001%,all6pairs regress;privateOFF,normalR654retained.",
   "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. Private R660 Q2 model screen is pending.",
   "latest_release": {
-    "label": "lie-q2-reuse4-model8k-20261031-r662",
-    "plan_sha256": "caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096",
-    "strong_sha256": "352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5",
-    "release_sha256": "4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9",
-    "released_at": "2026-10-31T15:43:25.477460+00:00",
+    "label": "lie-ssm-k32-loop-20261031-r665",
+    "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add",
+    "strong_sha256": "0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c",
+    "release_sha256": "86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7",
+    "released_at": "2026-10-31T16:17:30.730446+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 147,
+    "artifact_hashes_verified": 32,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Reuse the verified R662 per-chunk/current-parent profiles to select a distinct larger Q2 or ordinary-AR bottleneck;preserve the exact normal R654 baseline and all signed evidence. No fresh GPU window started.",
+  "next": "Price current Q8 cooperative decode tensor shapes/storage and real caller/ISA from closed R662/R663 evidence before implementing a distinct specialization;no bandwidth ceiling assumption,no new GPU scope yet.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,14 +50,14 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-reuse4-model8k-20261031-r662",
-    "plan_sha256": "caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096",
-    "strong_sha256": "352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5",
-    "release_sha256": "4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9",
-    "released_at": "2026-10-31T15:43:25.477460+00:00",
+    "label": "lie-ssm-k32-loop-20261031-r665",
+    "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add",
+    "strong_sha256": "0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c",
+    "release_sha256": "86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7",
+    "released_at": "2026-10-31T16:17:30.730446+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 147,
+    "artifact_hashes_verified": 32,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -3216,7 +3216,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Integrate the exact R651-qualified private SSM fixed-grid operator through the actual shared C17 model/core caller while preserving every R648 HC/SSM/default and fallback image,then qualify original-model outputs/launches and canonical PP2048/TG128 C1AR warmups/ABBA against saved R648. Full-context/normal delivery remain;no promotion from component alone,MTPpaused. Any GPU follow-up needs fresh frozen/live admission.",
+  "next_action": "Price current Q8 cooperative decode tensor shapes/storage and real caller/ISA from closed R662/R663 evidence before implementing a distinct specialization;no bandwidth ceiling assumption,no new GPU scope yet.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3676,7 +3676,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R648 normal shared C17 selection/source/build preparation is verified. Bench/server/captured binaries are built with automatic HC panel selection and no diagnostic environment override. R627 remains selected;actual normal GPU delivery comparison pending. No active GPUwindow;MTPpaused.",
+  "current_work": "R665 complete negative operator result published;no active GPU scope. Normal R654 retained.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6363,7 +6363,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress_R648_shared_automatic_HC_normal_source_tests_and_build_complete",
+  "current_goal_turn_classification": "progress:closed R663 phase attribution,implemented/compiled R664,qualified and measured R665 on GPU;negative all6pairs retained with32hashes/fullCPUreplay;normal artifacts unchanged.",
   "last_completed_block": {
     "id": "R648",
     "result": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending"
@@ -8737,7 +8737,9 @@
     "active_gpu_window",
     "runtime",
     "latest_actual_release",
-    "r647"
+    "r663",
+    "r664",
+    "r665"
   ],
   "r363": {
     "state": "current_saved_trace_attribution_complete",
@@ -17526,14 +17528,14 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q2-reuse4-model8k-20261031-r662",
-    "plan_sha256": "caed0c58b3dc6db2704bd207af5eceaceb295a34d0a0ca0b280bc9d9fb471096",
-    "strong_sha256": "352beaf67f9e712d56774bb3ffa1b6b14975519728637a8642f70401317e88f5",
-    "release_sha256": "4193913280aa3abdf6ceb92e6217d2f0b3d4ce74460b443e54253d4b1ec9c4c9",
-    "released_at": "2026-10-31T15:43:25.477460+00:00",
+    "label": "lie-ssm-k32-loop-20261031-r665",
+    "plan_sha256": "1d77a2e77dc364a9f4eb57c8ea9472adaab7928657ac0c6d29c45563c0f57add",
+    "strong_sha256": "0fa5acbddf069b4a1f3c3d103606e224d0bcb4225f6b57a7186466c34010016c",
+    "release_sha256": "86b8bd8ece8a376afc0522c5b8b0d39dde3d6d900ec0a0821d01a47b9aad63f7",
+    "released_at": "2026-10-31T16:17:30.730446+00:00",
     "passed": true,
     "actual_exit_code": 0,
-    "artifact_hashes_verified": 147,
+    "artifact_hashes_verified": 32,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -19080,7 +19082,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Reuse the verified R662 per-chunk/current-parent profiles to select a distinct larger Q2 or ordinary-AR bottleneck;preserve the exact normal R654 baseline and all signed evidence. No fresh GPU window started.",
+  "next_CPU_action": "Price current Q8 cooperative decode tensor shapes/storage and real caller/ISA from closed R662/R663 evidence before implementing a distinct specialization;no bandwidth ceiling assumption,no new GPU scope yet.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -22210,9 +22212,10 @@
     "no_historical_measurements_changed": true
   },
   "current_state_semantics": {
-    "active_operation": "active_gpu_window and runtime;owned_gpu_work_remaining remains true until verified retirement",
-    "last_completed_release": "latest_release/latest_actual_release/latest_remote_window",
-    "canonical_rates": "selected normal R627/R628 scope;private R646 and active R647 do not replace canonical rates"
+    "active_operation": "active_gpu_window/runtime;None after verified owned retirement",
+    "last_completed_release": "latest_release/latest_actual_release/latest_remote_window,R665",
+    "canonical_rates": "selected normal R654 qualified by R655;R662 private comparison and R665 operator result do not replace canonical rates",
+    "historical_records": "checkpoint-time rNNN objects and explicitly historical/previous fields retain their original scope"
   },
   "metadata_reconciliation_R647_completion": {
     "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
@@ -22709,5 +22712,53 @@
     },
     "full_context_tested": false,
     "normal_selected_changed": false
+  },
+  "r663": {
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r663-current-phase-intake",
+    "passed": true,
+    "kernel_rows": 194,
+    "family_rows": 58,
+    "unclassified_ns": 0,
+    "source": "closedR662",
+    "new_GPU_work": false
+  },
+  "r664": {
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r664-ssm-k32-loop-preparation",
+    "passed": true,
+    "CPU_CTests": 3,
+    "native_functions_unchanged": 28,
+    "normal_changed": false,
+    "GPU_followup": "R665"
+  },
+  "r665": {
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r665-ssm-k32-loop-component",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-K32-LOOP-COMPONENT-R665.md",
+    "passed": true,
+    "decision": "NEGATIVE_COMPLETE_OPERATOR_RETAIN_OFF",
+    "latency_delta_percent": 3.3930009650170976,
+    "model_inference": false
+  },
+  "historical_current_semantics_before_R665": {
+    "current_state_semantics": {
+      "active_operation": "active_gpu_window and runtime;owned_gpu_work_remaining remains true until verified retirement",
+      "last_completed_release": "latest_release/latest_actual_release/latest_remote_window",
+      "canonical_rates": "selected normal R627/R628 scope;private R646 and active R647 do not replace canonical rates"
+    },
+    "authoritative_current_fields": [
+      "selected_build",
+      "selected_normal_build",
+      "selected_artifacts",
+      "latest_canonical_C1_AR_points",
+      "latest_canonical_C1_AR_points_scope",
+      "latest_release",
+      "latest_completed_block",
+      "owned_gpu_work_remaining",
+      "current_work",
+      "next_action",
+      "active_gpu_window",
+      "runtime",
+      "latest_actual_release",
+      "r647"
+    ]
   }
 }
