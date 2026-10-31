@@ -62,3 +62,19 @@ external release remain mandatory;the original supervisor is still active.
 [Normal-delivery source-boundary intake](SSM-GRID4-FIXED-NORMAL-DELIVERY-INTAKE-R653.md)
 records the existing shared C17/HC ownership and the diagnostic-flag conflict.
 No normal implementation or qualified source changed during this run.
+
+## Subsequent both-warmup gate
+
+Both full256Kwarmups now exit0 with frozen case reviews. Each arm checks
+all128physical frontiers and all128full output streams;the complete output
+stream digests are identical. The two diagnostic256Kcases also pass. These
+are conformance/warmup gates,not a measured long-throughput comparison.
+The original supervisor is now executing control-a,then candidate-a,
+candidate-b and control-b. Final review,hash inventory,exact CPUreplay,
+strong closure,release and external verification remain pending.
+
+The new128-context analysis math was separately replayed on the closed R623
+historical samples:776independent Fraction comparisons pass,all768raw rows
+and512measured rows are counted,warmups cannot alter means,and final-point
+loss/corruption is detected. Those historical timings are not R653results.
+The final publication verifier binds the exact tested arithmetic sources.

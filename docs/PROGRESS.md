@@ -1,3 +1,19 @@
+## 2026-10-31 — R653 both full256K warmups pass;measured ABBA started
+
+Both full256Kwarmups now exit0 with frozen case reviews. Each arm checks
+all128physical frontiers and all128full output streams;the complete output
+stream digests are identical. The two diagnostic256Kcases also pass. These
+are conformance/warmup gates,not a measured long-throughput comparison.
+The original supervisor is now executing control-a,then candidate-a,
+candidate-b and control-b. Final review,hash inventory,exact CPUreplay,
+strong closure,release and external verification remain pending.
+
+The derived-table arithmetic independently passes776Fraction comparisons
+against real closed historical data across128contexts/768raw rows. Warmup
+exclusion and missing/corrupt final frontiers are checked. No historical
+rate is used as a newR653result;the current measured comparison is incomplete.
+[Scope and actual gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md).
+
 ## 2026-10-31 — R653 first full256K warmup conformance passes
 
 Both full256Kdiagnostics and the control warmup/case review exit0. All128warmup

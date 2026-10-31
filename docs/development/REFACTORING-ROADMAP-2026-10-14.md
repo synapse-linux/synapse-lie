@@ -22,6 +22,9 @@
 - [x] P01 R652 actual original-model PP2048/TG128 C1AR2K-8K ABBA,profiles,
       outputs/images,148hashes/replay/two scans. PP+0.396871%,both orders/all8pairs
       positive;ordinaryARguard has opposing order signs,no causal ARclaim.
+- [x] P01 R653 both256Kdiagnostics and both full128frontier warmups pass,
+      actual4608SSMcalls/profile,HCpreserved,and identical full output digests.
+      These gates are not a measured long-curve gain.
 - [ ] P01 existing full2K-256K qualification of this exact private SSM caller,
       then normal shared delivery/caller checks if supported. Small positive
       retained without a gain floor;normalR648 stays selected until those gates.

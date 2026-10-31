@@ -3,8 +3,8 @@
 
 **R653 full256K follow-up is admitted and running;no result yet.** The exact R652binary
 has completed both diagnostic profiles with actual selection/image checks;
-the control warmup also passes all128contexts/full output streams. Candidate
-warmup and four ABBA walks remain;no final long-throughput result yet. [Bounded scope](SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md).
+both warmups also pass all128contexts/full output streams,with identical
+output digests. Measured ABBA is running;no final long-throughput result yet. [Bounded scope](SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md).
 
 **R652 original-model SSM comparison complete.** Eight commands/review/driver0,
 148hashes,exact saved CPU replay and two external scans pass. Matched unprofiled

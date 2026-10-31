@@ -10,6 +10,11 @@ def sha(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def close(a,b):assert math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-10),(a,b)
 p=read(H/'window-plan.json');root=H/p['label'];r=read(H/'result.json');v=read(H/'verification.json')
+rate_checks=read(H/'postprocessing-rate-checks.json')
+assert rate_checks['passed'] and rate_checks['CPU_only'] and not rate_checks['actual_R653_qualification']
+assert rate_checks['points']==128 and rate_checks['raw_warmup_and_measured_samples']==768
+assert rate_checks['warmup_timings_cannot_change_means'] and rate_checks['no_historical_timings_reused_as_R653_results']
+for name,want in rate_checks['source_sha256'].items():assert sha(H/name)==want,name
 s=read(root/'strong-closure.json');release=read(root/'release.json');review=read(root/'independent-review.json')
 assert r['passed'] and r['actual_original_model_test'] and v['passed']
 assert sha(root/'strong-closure.json')==r['strong_sha256']==release['strong_closure_sha256']
@@ -53,5 +58,7 @@ assert read(R/'docs/development/validation/qwen-ssm-grid4-fixed-model256k-r653-2
 out=dict(passed=True,CPU_only=True,new_GPU_work=False,all768integer_samples_recomputed_with_Fraction=True,
     warmups_preserved_and_excluded_from_means=True,aggregate_contexts_and_both_orders_verified=True,
     actual_SSM_HC_selection_and_unchanged_decode_verified=True,exact_review_replay_and_closure_bound=True,
+    full_range_arithmetic_replay_sha256=sha(H/'postprocessing-rate-checks.json'),
+    analysis_source_sha256={name:sha(H/name) for name in ['analyze-result.py','publish-result.py','verify-publication.py','test-postprocessing-rates.py']},
     normal_R648_unchanged=True,MTP_paused=True,future_grant=False,goal_complete=False)
 (H/'publication-verification.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out))
