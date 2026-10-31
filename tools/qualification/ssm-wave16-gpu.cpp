@@ -106,6 +106,16 @@ static constexpr bool kScaleRegister=false;
 #if defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
 #include "ssm-probe-graph.h"
 #include "ssm-full-tokens-symbols.h"
+#if defined(LIE_SSM_GRID4_FIXED_COMPARISON)
+#include "ssm-grid4-fixed-probe.h"
+#define LIE_SSM_FIXED_ROWS_ENTRY lie_qualify_ssm_grid4_fixed
+#define LIE_SSM_FIXED_ROWS_FIELD "grid4_fixed"
+#define LIE_SSM_FIXED_ROWS_OPERATOR "ssm-grid4-fixed"
+#else
+#define LIE_SSM_FIXED_ROWS_ENTRY lie_hip_qwen_f16_ssm_full_tokens
+#define LIE_SSM_FIXED_ROWS_FIELD "full_tokens"
+#define LIE_SSM_FIXED_ROWS_OPERATOR "ssm-full-tokens"
+#endif
 static constexpr bool kFullTokens=true;
 static_assert(!kScaleRegister && !kSmallTile && !kRegisterBProbe && !kCompactQ8 &&
               !kWavePartition && !kRegisterAProbe && !kTokenReuse && !kStage &&
@@ -258,11 +268,11 @@ static constexpr unsigned kVariant=1;
 static constexpr const char *kVariantField="b_pingpong";
 static constexpr const char *kOperator="ssm-b-pingpong";
 #elif defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
-static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_full_tokens;
+static constexpr auto CandidateSsm=LIE_SSM_FIXED_ROWS_ENTRY;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
-static constexpr const char *kVariantField="full_tokens";
-static constexpr const char *kOperator="ssm-full-tokens";
+static constexpr const char *kVariantField=LIE_SSM_FIXED_ROWS_FIELD;
+static constexpr const char *kOperator=LIE_SSM_FIXED_ROWS_OPERATOR;
 #elif defined(LIE_SSM_SCALE_REGISTER_COMPARISON)
 static constexpr auto CandidateSsm=(LIE_SSM_SCALE_REGISTER_COMPARISON==1 ||
     LIE_SSM_SCALE_REGISTER_COMPARISON==4)?
@@ -613,7 +623,7 @@ int main(int argc,char**argv) {
 #elif defined(LIE_SSM_Q8_ADDRESS_COMPARISON)
     std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-q8-native-address\",\"comparison\":%u,\"full_kernel_ABI\":true,\"performance_assessed\":false}\n",kVariant);
 #elif defined(LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC) && LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC
-    std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-full-tokens\",\"rows\":2048,\"full_kernel_ABI\":true,\"native_tail_cases_separate\":true,\"performance_assessed\":false}");
+    std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"rows\":2048,\"full_kernel_ABI\":true,\"native_tail_cases_separate\":true,\"performance_assessed\":false}\n",kOperator);
 #elif defined(LIE_SSM_SCALE_REGISTER_COMPARISON)
     std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-scale-register\",\"comparison\":%u,\"full_kernel_ABI\":true,\"performance_assessed\":false}\n",kVariant);
 #elif defined(LIE_SSM_SMALL_COMPARISON)

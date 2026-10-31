@@ -13,8 +13,21 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_HIP_STANDARD 20)
 set(CMAKE_HIP_STANDARD_REQUIRED ON)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+if(NOT DEFINED LIE_SSM_FIXED_ROWS_KIND)
+  set(LIE_SSM_FIXED_ROWS_KIND "full-tokens")
+endif()
+if(NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "full-tokens" AND
+   NOT LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
+  message(FATAL_ERROR "Unknown fixed-row SSM qualification kind")
+endif()
 if(NOT IS_ABSOLUTE "${LIE_SSM_OBJECT}" OR NOT EXISTS "${LIE_SSM_OBJECT}")
   message(FATAL_ERROR "The exact audited native/private numerical object is required")
+endif()
+if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
+  file(SHA256 "${LIE_SSM_OBJECT}" actual_digest)
+  if(NOT actual_digest STREQUAL LIE_SSM_OBJECT_SHA256)
+    message(FATAL_ERROR "The audited fixed-grid numerical object digest differs")
+  endif()
 endif()
 foreach(role IN ITEMS NATIVE CANDIDATE BOUNDARY)
   if(NOT LIE_SSM_${role}_SYMBOL MATCHES "^_Z[A-Za-z0-9_]+$")
@@ -27,13 +40,17 @@ configure_file(../ssm_compact_q8/symbols.h.in
 find_package(ZLIB REQUIRED)
 find_path(LIE_HSA_INCLUDE hsa/hsa.h PATHS /opt/rocm/include REQUIRED)
 find_library(LIE_HSA_RUNTIME NAMES hsa-runtime64 PATHS /opt/rocm/lib REQUIRED)
-set(name "lie-ssm-full-tokens-qualify")
+set(name "lie-ssm-${LIE_SSM_FIXED_ROWS_KIND}-qualify")
 add_executable(${name} ../ssm-wave16-gpu.cpp ../capture-loaded-main.cpp
   "${LIE_SSM_OBJECT}" "${LIE_ROOT}/src/models/qwen_f16_projection.c"
   "${LIE_ROOT}/src/models/qwen_stage.c"
   "${LIE_ROOT}/src/models/qwen_ssm_operand.c"
   "${LIE_ROOT}/src/models/qwen_q8_planar.c")
 target_compile_definitions(${name} PRIVATE LIE_QWEN_SSM_FULL_TOKENS_DIAGNOSTIC=1)
+if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
+  target_compile_definitions(${name} PRIVATE LIE_SSM_GRID4_FIXED_COMPARISON=1)
+  target_sources(${name} PRIVATE "${LIE_ROOT}/src/models/qwen_ssm_component.c")
+endif()
 target_include_directories(${name} PRIVATE "${LIE_ROOT}/include"
   "${CMAKE_CURRENT_BINARY_DIR}" "${LIE_HSA_INCLUDE}")
 target_link_libraries(${name} PRIVATE ZLIB::ZLIB dl "${LIE_HSA_RUNTIME}")
@@ -42,6 +59,10 @@ set_source_files_properties(../ssm-wave16-gpu.cpp ../capture-loaded-main.cpp
   PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 enable_testing()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+if(LIE_SSM_FIXED_ROWS_KIND STREQUAL "grid4-fixed")
+  add_test(NAME test-ssm-grid4-fixed-review COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_LIST_DIR}/../test-ssm-grid4-fixed-review.py")
+endif()
 foreach(test IN ITEMS test-ssm-reviewer-dispatch test-ssm-stages
     test-ssm-register-b-review test-ssm-b-striped-review test-ssm-small-tile-review
     test-ssm-small-window test-ssm-scale-register-review test-ssm-scale-window

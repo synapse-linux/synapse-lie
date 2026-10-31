@@ -1,3 +1,14 @@
+## 2026-10-31 — R651 complete SSM GPU operator comparison frozen
+
+The exact R650 object is linked without numerical recompilation. Shared
+fixed-row harness/readers now distinguish the new grid4 kind,keeping all
+original numerical/graph/timing oracles. Sixteen CPU CTests pass;60method and
+20fresh-state refusals pass. Five private2048-row numerical cases and six
+separate native-tail controls;full arrays/44FP64/three changed-input graphs,
+complete loaded images and eight ordered latency rounds required. R649closed
+predecessor and fresh live state verified;scope frozen,not yet admitted.
+[Bounded GPU scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-COMPONENT-R651-PLAN.md).
+
 ## 2026-10-31 — R650 costly SSM fixed-grid variant implemented and compiled
 
 Moves from HC delivery to the reached current SSM projection:36calls/chunk,

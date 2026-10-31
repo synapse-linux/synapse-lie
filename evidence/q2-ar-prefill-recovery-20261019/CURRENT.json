@@ -22587,5 +22587,14 @@
     "MTP_paused": true,
     "current_SSM_ms_per_chunk": 148.11970225,
     "future_grant": false
+  },
+  "r651": {
+    "status": "FROZEN_NOT_ADMITTED",
+    "label": "lie-ssm-grid4-fixed-20261031-r651",
+    "plan_sha256": "ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06",
+    "GPU_started": false,
+    "fixture_built": true,
+    "CPU_CTests": 16,
+    "future_grant": false
   }
 }

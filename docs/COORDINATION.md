@@ -1,3 +1,14 @@
+## 2026-10-31 — R651 frozen SSM component scope
+
+Run `lie-ssm-grid4-fixed-20261031-r651`, planSHA256 `ba57d3a7b780c36f5055f2493c23b00b69b4e6de8ce80c9d3f59afd0f564aa06`.
+One masked preflight, one saved synthetic complete-operator fixture;no model
+inference or remote build. Full arrays/FP64/changed-input graphs/loaded image
+and all8latency rounds retained. Fixture900s/review600s/whole2400s/CPU100C.
+R649strong/release/169hashes/exactreplay and fresh read-only state verified;
+runtime repeats live gates. Owner-waived leases=[]/ports=[];not admission,
+no future grant. NormalR648selected,MTPpaused.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-COMPONENT-R651-PLAN.md).
+
 ## 2026-10-31 — R649 normal HC delivery FINE
 
 Run `lie-hc-up-panel-normal8k-20261031-r649`, planSHA256 `737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6`.
