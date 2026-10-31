@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## October 31 — existing P05: R647 full-context follow-up frozen
+## October 31 — existing P05: R647 full-context follow-up active
 
 - [x] Both actual256Kdiagnostic model/launch/image/numeric gates pass (R647).
 - [x] All768sample reporting/order arithmetic and13corruptions CPU-tested.
@@ -8,13 +8,16 @@
 - [x] Current57-name profile attribution closes100%kernel time;HC-up scope5.76%,
       larger fixed/routed costs retained for the next priced ISA/caller intake.
 - [x] Both original-model full256Kwarmups/case-reviews0 (R647).
+- [x] First measured control-a full256Kwalk/case-review0;candidate-a active.
+- [x] Exact-existing-driver post-exit CPU collection/replay armed;10identity
+      controls pass,no GPU restart/default action.
 - [x] Current reached SSM code/type/byteprice/prior audit;no new SSMvariant
       implemented or scheduled by that intake.
 - [ ] Finish the same admitted fullwarmups/fourABBAwalks and finalclosure.
 - [ ] Decide the fullcandidate and any normaldelivery from complete evidence.
 
 
-R646 actual original-model PP gain through8K is retained. R647 now freezes
+R646 actual original-model PP gain through8K is retained. R647 now measures
 the same exact binary and consumers for all128frontiers2K-256K;method/fresh
 state tests pass. Actual execution is now admitted;completion/closure and normal-delivery gates
 remain open. No new phase ID,default change,MTPwork or futuregrant.

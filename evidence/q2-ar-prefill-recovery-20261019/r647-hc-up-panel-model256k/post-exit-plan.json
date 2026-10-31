@@ -1,0 +1,118 @@
+{
+  "schema": "lie.R647.post-exit-only.v1",
+  "label": "lie-hc-up-panel-model256k-20261031-r647",
+  "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+  "GPU_work": false,
+  "new_admission": false,
+  "future_grant": false,
+  "normal_default_changed": false,
+  "local_identity": {
+    "pid": 2503977,
+    "start_ticks": 44959032
+  },
+  "wait_deadline_uptime_s": 462250.32,
+  "steps": [
+    {
+      "name": "collection",
+      "stem": "post-exit-collection",
+      "seconds": 1500,
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/thermal-run.py",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-collection-thermal",
+        "--timeout",
+        "1500",
+        "--limit-c",
+        "98",
+        "--",
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/collect.py"
+      ]
+    },
+    {
+      "name": "exact-CPU-replay",
+      "stem": "post-exit-exact-CPU-replay",
+      "seconds": 360,
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/thermal-run.py",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-exact-CPU-replay-thermal",
+        "--timeout",
+        "360",
+        "--limit-c",
+        "98",
+        "--",
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/replay.py"
+      ]
+    },
+    {
+      "name": "raw-metric-analysis",
+      "stem": "post-exit-raw-metric-analysis",
+      "seconds": 180,
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/thermal-run.py",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-raw-metric-analysis-thermal",
+        "--timeout",
+        "180",
+        "--limit-c",
+        "98",
+        "--",
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/analyze-result.py"
+      ]
+    },
+    {
+      "name": "closed-profile-costs",
+      "stem": "post-exit-closed-profile-costs",
+      "seconds": 180,
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/thermal-run.py",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-closed-profile-costs-thermal",
+        "--timeout",
+        "180",
+        "--limit-c",
+        "98",
+        "--",
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/long-profile-costs.py"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/finish-post-exit.py": "cce0ea01b5944ee618bd9f053b864f3533a7b460303abacd92042c968f88057a",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/collect.py": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/external-check.py": "6f2ac04ea4092920a9127072ce4e406d62383f7675dce1e5f0498f6710ef269d",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/replay.py": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/analyze-result.py": "8021a46fa682644c489d81c6dc7137400a7a8da2bc0936237258d50c6e4b14f7",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/long-profile-costs.py": "1f4d9e3155be6ad023b9a967bcafccd78d5b9812513275b7f574f3b89dae66e1",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "tools/thermal-run.py": "17c0582bc6c6a15ba53fee2824b407cc62f46f5c3d2c6723e52317bf6f88f670"
+  }
+}

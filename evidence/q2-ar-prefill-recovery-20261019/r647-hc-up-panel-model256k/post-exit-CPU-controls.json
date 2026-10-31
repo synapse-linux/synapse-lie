@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "children_spawned": 0,
+  "GPU_work": false,
+  "active_missing_zombie_and_terminal_cases_checked": true,
+  "all_real_failure_exits_preserved": true,
+  "identity_corruptions_refused": [
+    "wrong-current-pid",
+    "reused-current-pid",
+    "wrong-receipt-pid",
+    "wrong-receipt-start",
+    "boolean-exit",
+    "string-exit",
+    "integer-timeout",
+    "missing-identity",
+    "boolean-identity",
+    "extra-identity-key"
+  ],
+  "source_sha256": "cce0ea01b5944ee618bd9f053b864f3533a7b460303abacd92042c968f88057a"
+}

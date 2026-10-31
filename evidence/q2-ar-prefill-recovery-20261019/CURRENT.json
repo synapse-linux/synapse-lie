@@ -8,20 +8,20 @@
   "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
-    "label": "lie-hc-up-panel-20261031-r644",
-    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
-    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
-    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
-    "released_at": "2026-10-31T04:40:38.660122+00:00",
+    "label": "lie-hc-up-panel-model8k-20261031-r646",
+    "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+    "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
+    "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
+    "released_at": "2026-10-31T06:00:25.729490+00:00",
     "passed": true,
-    "artifact_hashes_verified": 36,
+    "artifact_hashes_verified": 174,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
     "ports": [],
     "future_grant": false
   },
-  "owned_gpu_work_remaining": false,
+  "owned_gpu_work_remaining": true,
   "next": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue the same R647four measured full256KABBAwalks;collect/replay after terminaldriver. After complete decision,SSM needs a distinct current-parent mechanism,not unchanged expansion/tile retry.",
+  "next_action": "Observe the same R647 GPU driver60756 and post-exit CPU collector65139. Do not manually duplicate collection. After post-exit-result,inspect raw result/all128rows/orders,write decision,publish,verify,and update active/release fields from final evidence. No new GPU grant.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3674,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Continue polling the SAME active R641 driver session37074 and owned .157 scope; do not restart on observation timeout. Complete two diagnostic profiles,two warmups,four full256KABBA walks,collection/hash/review/strong closure/release/two external scans and exact CPU replay before evaluating the candidate. No second GPU window. NormalR627selected,MTPpaused.",
+  "current_work": "R647 original-model HCpanel full256K comparison remains active. Same driver session60756/PID2503977/start44959032;bothprofiles,bothwarmups,andcontrol-a passed. Candidate-a then candidate-b/control-b/review/strong/release remain. Post-exit CPU collector session65139 is armed and never restarts GPU work.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4986,7 +4986,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress_current_stage_attribution_and_independent_128row_checks",
+  "previous_goal_turn_classification": "progress_current_SSM_source_prior_audit_and_bothwarmups_passed",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6364,7 +6364,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress_both_original_model_warmups_passed_and_current_SSM_prior_source_audit_completed",
+  "current_goal_turn_classification": "progress_post_exit_completion_armed_identity_checked_and_first_measured_control_passed",
   "last_completed_block": {
     "id": "R642",
     "result": "CPU/compiler delivery intake and raw panel-coordinate qualification only; private GPU implementation/numerical/timing/model gates remain open"
@@ -8734,7 +8734,11 @@
     "latest_completed_block",
     "owned_gpu_work_remaining",
     "current_work",
-    "next_action"
+    "next_action",
+    "active_gpu_window",
+    "runtime",
+    "latest_actual_release",
+    "r647"
   ],
   "r363": {
     "state": "current_saved_trace_attribution_complete",
@@ -21931,7 +21935,7 @@
     "future_grant": false
   },
   "r647": {
-    "status": "BOTH_PROFILES_AND_BOTH_FULL256K_WARMUPS_PASSED_MEASURED_ABBA_ACTIVE",
+    "status": "CONTROL_A_FULL256K_PASSED_CANDIDATE_A_ACTIVE",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/window-plan.json",
     "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647-PLAN.md",
@@ -22062,7 +22066,8 @@
       0,
       1,
       2,
-      3
+      3,
+      4
     ],
     "first_full256K_warmup_exit": {
       "actual_exit_code": 0,
@@ -22089,7 +22094,16 @@
       "source_format": "Q8_0",
       "new_variant_implemented": false,
       "unchanged_F16_expansion_retry_justified": false
-    }
+    },
+    "control_a_exit": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 866.567678538966
+    },
+    "post_exit_collection_armed": true
   },
   "runtime": {
     "local_exec_session": 60756,
@@ -22098,6 +22112,42 @@
     "remote_supervisor_pid": 185207,
     "remote_supervisor_start_ticks": 82928131,
     "status": "active",
-    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0012.json"
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0014.json",
+    "postprocessor": {
+      "local_exec_session": 65139,
+      "pid": 2740590,
+      "start_ticks": 45270242,
+      "scope_sha256": "58c5bfcdc1eb940e05371a1db718e1d0abd81f9febb64a8623d08078de055274",
+      "status": "waiting_existing_driver_terminal",
+      "GPU_work": false,
+      "new_admission": false,
+      "future_grant": false
+    }
+  },
+  "metadata_reconciliation_R647": {
+    "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
+    "previous_latest_release": {
+      "label": "lie-hc-up-panel-20261031-r644",
+      "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+      "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+      "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+      "released_at": "2026-10-31T04:40:38.660122+00:00",
+      "passed": true,
+      "artifact_hashes_verified": 36,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "previous_current_work": "Continue polling the SAME active R641 driver session37074 and owned .157 scope; do not restart on observation timeout. Complete two diagnostic profiles,two warmups,four full256KABBA walks,collection/hash/review/strong closure/release/two external scans and exact CPU replay before evaluating the candidate. No second GPU window. NormalR627selected,MTPpaused.",
+    "previous_owned_gpu_work_remaining": false,
+    "source_observation": "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0014.json",
+    "no_historical_measurements_changed": true
+  },
+  "current_state_semantics": {
+    "active_operation": "active_gpu_window and runtime;owned_gpu_work_remaining remains true until verified retirement",
+    "last_completed_release": "latest_release/latest_actual_release/latest_remote_window",
+    "canonical_rates": "selected normal R627/R628 scope;private R646 and active R647 do not replace canonical rates"
   }
 }

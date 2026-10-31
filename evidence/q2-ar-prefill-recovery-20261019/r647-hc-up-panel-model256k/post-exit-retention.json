@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "post_exit_only": true,
+  "normal_default_changed": false,
+  "files": {
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/finish-post-exit.py": "cce0ea01b5944ee618bd9f053b864f3533a7b460303abacd92042c968f88057a",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/test-post-exit.py": "7ae8897803010bdbfe2e78c2105c6185ca032f4110c518647efbead2ab517c03",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-CPU-controls.json": "980639d87592cf75f67dc6464448976bcf9af3840939569dd2c37d044132a109",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-plan.json": "58c5bfcdc1eb940e05371a1db718e1d0abd81f9febb64a8623d08078de055274",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-start.json": "8a705bb345bba0868da84c9d065d84f1c84e1dd209c16264c602e7f4c64d7cd3",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/metadata-reconciliation.json": "1d80cbfd90e8faf2e71c7171b5fcd1f7f8fbde65d08f8ce9a479adf35d7d3db4",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/live-observations/0014.json": "0add3ab8c46e6f8a2f5767aca8c68850204587b13cea2d4147bc8bafe9b0ad35",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-tests-thermal/plan.json": "c9e21883e5d314ec9ec60eb25c5eec92b1f8224f788e17e0b9ed9727a49a590a",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-tests-thermal/temperatures.jsonl": "1c088c29142cc2002899d605bf7dc469e3541afde7dbf2f1dd4d4023c4f36181",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-tests-thermal/command.log": "54f7278a2bce639a5d390764b6151a6485fa1fff5aac3b4f2a50de23c49c9e5a",
+    "evidence/q2-ar-prefill-recovery-20261019/r647-hc-up-panel-model256k/post-exit-tests-thermal/result.json": "135cea33d498f5e99e91007efb9a5c5bb92ace55826dc681280d26b43f363eb5",
+    "docs/PROGRESS.md": "20666c4db50a06a4f523e1951ea8b75e2af12d12602488d7b430a0f72deb053e",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "cc0f909a5727c0e5b1b782f5b3e83f457ecaf97e9ed5a912a30846b7c94e41e9",
+    "evidence/q2-ar-prefill-recovery-20261019/CURRENT.json": "15e03d7c48687a0d4102bea85fa0ea7be5fce74f6df6985119d1ff23319263e2",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md": "a86a7f8a3f8d3fd15af82062da4e7ec7bde6f564ce547619dafbec718b57d8ea"
+  }
+}

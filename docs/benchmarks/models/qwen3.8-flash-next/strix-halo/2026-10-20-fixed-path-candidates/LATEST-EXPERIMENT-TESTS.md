@@ -1,17 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**R647 full-context follow-up is admitted and active.**
-It reuses exactly the R646 executable/core/GPU objects through all128frontiers
-2K-256K. Two256K profiles,two full warmups and four ABBA walks precede final
-review/closure;no new final throughput result is claimed yet. NormalR627unchanged.
+**R647 full-context follow-up is admitted and active:five of eight model commands pass.**
+Both256Kdiagnostic profiles,both fullwarmups and measuredcontrol-a have
+model/case-review0;candidate-a is running,candidate-b/control-b and final
+review/closure remain. Exactly the R646 executable/core/GPUobjects are reused.
+CPU-only collection/hash/external verification/exact replay is armed for the
+same driver's terminal receipt;it never restarts GPUwork or changes defaults.
+No final unprofiled delta or promotion is claimed. NormalR627selected,MTPpaused.
 [Exact frozen scope](HC-UP-PANEL-MODEL256K-R647-PLAN.md).
-Both actual256Kdiagnostic profiles and both fullwarmups now pass;measured
-ABBA is active.
-[Current full-profile costs](HC-UP-PANEL-MODEL256K-R647-STAGES.md) classify
-all57names;HC-up touches5.76%ofnativekernel time. Warmups/ABBA/finalclosure
-are still active;diagnostics supply no final throughput/default decision.
-
+[Current profile attribution](HC-UP-PANEL-MODEL256K-R647-STAGES.md) classifies
+all57names;HC-up touches5.76%ofnativekernel time. Profile timings remain diagnostic.
 
 **Latest original-model test: R646, complete, closed and exactly replayed.**
 Eight actual model commands/review/driver exit0;174artifact hashes,two external

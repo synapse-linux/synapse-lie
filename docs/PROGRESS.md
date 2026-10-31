@@ -1,3 +1,19 @@
+## 2026-10-31 — R647 first measured control passes;post-exit CPU collection armed
+
+Control-a completed all128frontiers and case-review0;candidate-a is active.
+Same GPU driver60756 and owned keeper,with no restart or new GPU scope.
+CPU-only completion process65139 waits for the exact driver PID/start and
+terminal receipt,then collects/hash-checks/externally-verifies,replays the
+unchanged saved reviewer,and computes raw metrics/profile closure. Ten CPU
+identity/type/terminal controls pass. It preserves failed exits and stops on
+failure;it never changes defaults or admits GPUwork. Manual duplicate collection
+must not run while this process is armed.
+
+Authoritative CURRENT fields had stale R641work/R644release/idle values.
+They now name activeR647 and last completed releaseR646;previous values stay
+under metadata_reconciliation_R647. Canonical R627build/rates unchanged.
+No historical measurement,plan,frozen script or workload was rewritten.
+
 ## 2026-10-31 — R647 both full256K warmups pass;measured ABBA active
 
 Both original-model warmups and case reviews now exit0 after the two passed
