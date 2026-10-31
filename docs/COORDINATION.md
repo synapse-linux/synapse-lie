@@ -1,3 +1,30 @@
+## 2026-10-31 — R675 failed model scope FINE
+
+Run`lie-iq2-header-reuse-model8k-20261031-r675`,plan`201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21`.
+Driver1 without timeout;control profile0/candidate command1 at loaded-image
+guard,no warmup/ABBA. Strong`e72a0a08377db590aef87714c500db91a64285e4cc2012183152cb35b1fa89d4`;
+release`3deb2a0dc1947f5cece3d39ad6a015f8e11e9d60133bb5f91c911faddecaf818`. All49hashes and CPU failure diagnosis pass.
+Two external scans confirm owned identities/groups absent,KFDempty,unchanged
+modelstat and exact registry receipts. Waivedleases=[]/ports=[];no waived
+operation,ownedGPUjob,waiter,reservation or futuregrant remains. R676 is local
+GPU-masked host-only correction/client linking;no numerical rebuild or model
+run. A new model attempt needs a fresh frozen scope and live checks.
+
+## 2026-10-31 — R675 frozen current IQ2 shared-model screen
+
+Run `lie-iq2-header-reuse-model8k-20261031-r675`,plan SHA256`201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21`.
+Same R674 executable/path/fatbin;sole private IQ2 header-reuse OFF/ON,exact
+R671/R673 numerical object. Two separate8K diagnostic profiles,two process
+warmups,four measured ordinary C1 AR PP2048/chunk2048/TG128 corpus walks through
+physical2K/4K/6K/8K. Existing native tails,normalHC/SSM,capacity262273/Yarn2 and
+RAM0/liveoff/SSD0/restoreauto remain. All full inputs/outputs,actual launches,
+complete two loaded images,signed samples and retirement/replay gates retained.
+CPU100C/whole2400s;no remote build/install/tuning/conversion/model hash/cleanup.
+Fresh read-only boot/R673strong-release/registry/KFD/model-stat/resource and
+installed-tool checks pass;runtime repeats them before stage. Owner-waived
+leases=[]/ports=[];no waived action,future grant or GPU admission inferred from
+this frozen record. R674 source/client integration is committed9d6bfee27.
+
 ## 2026-10-31 — R673 actual IQ2 header-reuse FINE
 
 Run `lie-iq2-header-reuse-20261031-r673`,plan SHA256`4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5`.

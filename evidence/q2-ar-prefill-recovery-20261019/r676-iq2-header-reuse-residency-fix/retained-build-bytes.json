@@ -1,0 +1,14 @@
+{
+  "build/iq2-header-reuse-model-r676/iq2_header_reuse_residency.hip.o": "2ba452dc3a125c5045daca815d148b2d42daa65f21ec6a4faf65c69f432445f7",
+  "build/iq2-header-reuse-model-r676/libgufo_qwen38_flash_next.a": "46daeb82df11d60694b068035e670a620bbfb7891e460d81cdb2bf9bb498cd35",
+  "build/iq2-header-reuse-model-r676/bench-link.map": "7317a0e2498c53bd0dce50c08d9f0e9dd2ad20b8c7aa79bd3cf593db3bb527c3",
+  "build/iq2-header-reuse-model-r676/synapse-lie-bench": "5886aa8dd2730837e4e2d6f607cb877f8c08dd6957025f207068a5c9593ef05d",
+  "build/iq2-header-reuse-model-r676/bench-link.d": "fbff50ce700b516e8803b237d07de510662d018eca62e929940c57bebf9d32bc",
+  "build/iq2-header-reuse-model-r676/server-link.map": "bdf717d698e570beed19cf4ea8f514b97f45bd3ec507c6291f187700c003bd62",
+  "build/iq2-header-reuse-model-r676/synapse-lie-server": "a445e3a12552595981d93e5a1d1925785a4801165a06d259437a5f34901e445d",
+  "build/iq2-header-reuse-model-r676/server-link.d": "fe83e46ee073be2b67a12088eec9eb0ffcf4e2bb1bf8691b364ca20203cd3c7a",
+  "build/iq2-header-reuse-model-r676/captured-link.map": "ddba0e3d1496d9f2e426cf0ebb7c0f6de4195f6f9a804b408798ec1a83905a86",
+  "build/iq2-header-reuse-model-r676/synapse-lie-bench-captured": "88352ba845bc6a3c7f4249a78790ce4e30fe30102c0f6fd616b4ff239a478e14",
+  "build/iq2-header-reuse-model-r676/captured-link.d": "a309ddfadde90ea4f5e105b11306d7221f36ae6555617b803b700f5fb15c2aae",
+  "build/iq2-header-reuse-model-r676/test-residency.o": "37c0dd23c2f4cb9812c0c3d303e106c7fcfa17b9f9c92c74834d7cc73e87decf"
+}

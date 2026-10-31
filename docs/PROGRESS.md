@@ -1,3 +1,13 @@
+## 2026-10-31 — R675 actual model attempt fails observer; R676 host fix passes
+
+R675 control profile0,candidate command1:the exact candidate module is resident
+but the native-wide module remains lazy in ON. No warmup/ABBA or new PP/TG.
+All49hashes,independent CPU failure/trace diagnosis and two external retirement
+scans pass;the original failure is retained. R676 queries both exact symbols
+in both arms,without numerical rebuild. Three clients relink;an actual CPU
+interceptor passes and rejects the real old single-module bridge. All38images
+and the full fatbin remain exact. Fresh model retry pending,normalR654 selected.
+
 ## 2026-10-31 — R674 IQ2 shared model caller and client links complete
 
 Exact R671/R673 header-reuse object now reaches the common C17 model owner and

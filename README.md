@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R675 actual model attempt](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-MODEL8K-R675-FAILURE.md)
+stopped at the strict loaded-image guard before ABBA. [R676](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HEADER-REUSE-RESIDENCY-FIX-R676.md)
+corrects host-only residency and rejects the actual old bridge in a CPU test;
+all numerical images remain exact. Fresh model PP/TG qualification is pending.
+
 R674 links the GPU-qualified IQ2 header-reuse object through the shared C17
 bench/server model caller. CPU/sanitizer, source binding and three client-link
 checks pass; model PP/TG qualification remains pending.

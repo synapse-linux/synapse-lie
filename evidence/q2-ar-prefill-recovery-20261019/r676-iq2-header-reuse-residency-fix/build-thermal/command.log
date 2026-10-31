@@ -1,0 +1,18 @@
+{"completed": "compile-host-only-residency", "actual_exit_code": 0}
+{"completed": "copy-private-model", "actual_exit_code": 0}
+{"completed": "replace-host-residency", "actual_exit_code": 0}
+{"completed": "link-bench", "actual_exit_code": 0}
+{"completed": "masked-bench", "actual_exit_code": 0}
+{"completed": "link-server", "actual_exit_code": 0}
+{"completed": "masked-server", "actual_exit_code": 0}
+{"completed": "link-captured", "actual_exit_code": 0}
+{"completed": "masked-captured", "actual_exit_code": 0}
+{"completed": "compile-CPU-interceptor", "actual_exit_code": 0}
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r676-iq2-header-reuse-residency-fix/build.py", line 52, in <module>
+    run('link-CPU-interceptor',link);run('CPU-two-module-residency',[B/'test-residency'])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r676-iq2-header-reuse-residency-fix/build.py", line 23, in run
+    assert child.returncode==expected,(label,child.returncode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('link-CPU-interceptor', 1)

@@ -46,6 +46,12 @@
       C17 model owner:3 focused CTests/sanitizers,actual runtime binding/four
       object refusals,three client links,37 native images plus exact candidate.
       No numerical rebuild or normal-default change;model launch/PP/TG pending.
+- [x] R675 actual original-model attempt:control profile0,candidate command1
+      at strict loaded-image guard;no ABBA/PP/TG.49hashes/CPU failure diagnosis
+      and external retirement verified. Failure preserved,normal unchanged.
+- [x] R676 host residency queries both actual symbols;CPU interception passes
+      and rejects the real old bridge.Three clients linked,all38images exact,
+      no numerical rebuild. Actual model fix verification remains pending.
 - [ ] Qualify the connected exact R671 object through the shared C17 model
       owner,then canonical C1 AR PP2048/TG128 corpus-walk comparison and
       supported full-context/default admission. No operator-to-model prediction.

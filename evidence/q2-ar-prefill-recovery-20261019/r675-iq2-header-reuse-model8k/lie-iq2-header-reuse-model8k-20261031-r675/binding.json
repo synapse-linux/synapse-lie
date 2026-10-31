@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all37_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "fe1330394dfced47cf06ff0153f21a5ec410a76ec730e5d76dcf4959fd37aebe",
+  "binary_sha256": "f5aa0a673da2cb7133101cc668096aabb83d98f789710e38043b5a715da49bae",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_iq2_kernel": "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "candidate_iq2_kernel": "void lie::qwen_hip::routed::RoutedIq2FeatureHeaderReuseKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "expected_image": {
+    "parent": {
+      "bytes": 131304,
+      "sha256": "74b7f4c606cf4be3344e69f70a4e4c73d193cd1b304a1a6e54379e65de27a641"
+    },
+    "candidate": {
+      "bytes": 131408,
+      "sha256": "42f1791b5e07e3fe58b67838c9ecc8a022b8aa0a0f1b71283dc0efac9f2cd4ab"
+    }
+  }
+}

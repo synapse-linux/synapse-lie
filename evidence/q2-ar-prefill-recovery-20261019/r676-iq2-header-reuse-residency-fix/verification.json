@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "all_source_and_artifact_hashes_verified": true,
+  "actual_CPU_bridge_and_old_mutant_executed": true,
+  "all_numerical_fatbin_bytes_unchanged": true,
+  "model_GPU_fix_pending": true,
+  "future_grant": false
+}

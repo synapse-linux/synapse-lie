@@ -1,0 +1,3 @@
+                 U _ZN3lie8qwen_hip6routed26RoutedIq2FeatureWideKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_
+                 U _ZN3lie8qwen_hip6routed33RoutedIq2FeatureHeaderReuseKernelILi128EEEvPKvPK6__halfPKiS9_S9_S9_PKfPfPS5_mmS4_
+                 U hipFuncGetAttributes

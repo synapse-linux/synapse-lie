@@ -5,25 +5,26 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R674 private shared C17 IQ2 model caller and three clients ready:3 CTests/sanitizers,actual runtime binding,37 native images plus exact R671/R673 image;model PP/TG gate open.",
+  "latest_completed_block": "R675 failed loaded-image gate preserved/released with49hashes;R676 corrects only host residency,actual CPU bridge/old mutant and three client links pass;fresh model retry pending.",
   "selected": "R654automatic shared HC/SSM delivery qualified byR655;R648retained.PrivateR662Q2,R665SSMloop,R668Q8pairedtransport allOFF;no model/default change from these negatives.",
   "latest_release": {
-    "label": "lie-iq2-header-reuse-20261031-r673",
-    "plan_sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
-    "strong_sha256": "6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039",
-    "release_sha256": "461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae",
-    "released_at": "2026-10-31T18:09:55.837793+00:00",
-    "passed": true,
-    "actual_exit_code": 0,
-    "artifact_hashes_verified": 86,
+    "label": "lie-iq2-header-reuse-model8k-20261031-r675",
+    "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+    "strong_sha256": "e72a0a08377db590aef87714c500db91a64285e4cc2012183152cb35b1fa89d4",
+    "release_sha256": "3deb2a0dc1947f5cece3d39ad6a015f8e11e9d60133bb5f91c911faddecaf818",
+    "released_at": "2026-10-31T18:41:44.592359+00:00",
+    "passed": false,
+    "actual_exit_code": 1,
+    "artifact_hashes_verified": 49,
     "external_retirement_passed": true,
-    "exact_CPU_replay": true,
+    "full_frozen_reviewer_ran": false,
+    "CPU_failure_analysis_passed": true,
     "leases": [],
     "ports": [],
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze the exact R674 original-model C1 AR PP2048/chunk2048/TG128 2K..8K ABBA screen against the latest actual release;verify actual OFF/ON launches,loaded images,full outputs and every signed sample before any default selection.",
+  "next": "Freeze fresh same-binary PP2048/TG128 C1 AR 2K..8K IQ2 header-reuse model screen over R676 against the actual failed-but-retired R675 release;no unchanged numerical rebuild or relaxation of image guard.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -50,16 +51,17 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-iq2-header-reuse-20261031-r673",
-    "plan_sha256": "4341d5d1423c49a7d6d699465480ae39bfdcbf906970abfd800ab14c5b0bb5d5",
-    "strong_sha256": "6bafe4cbe1235f7dd10f119e60fe63c573340f06fa9e5d6981395aae851ac039",
-    "release_sha256": "461c77f9d19e04c949bd44a50303176341d5d2fa210007dee838bb376807cbae",
-    "released_at": "2026-10-31T18:09:55.837793+00:00",
-    "passed": true,
-    "actual_exit_code": 0,
-    "artifact_hashes_verified": 86,
+    "label": "lie-iq2-header-reuse-model8k-20261031-r675",
+    "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+    "strong_sha256": "e72a0a08377db590aef87714c500db91a64285e4cc2012183152cb35b1fa89d4",
+    "release_sha256": "3deb2a0dc1947f5cece3d39ad6a015f8e11e9d60133bb5f91c911faddecaf818",
+    "released_at": "2026-10-31T18:41:44.592359+00:00",
+    "passed": false,
+    "actual_exit_code": 1,
+    "artifact_hashes_verified": 49,
     "external_retirement_passed": true,
-    "exact_CPU_replay": true,
+    "full_frozen_reviewer_ran": false,
+    "CPU_failure_analysis_passed": true,
     "leases": [],
     "ports": [],
     "future_grant": false
@@ -3216,7 +3218,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze the exact R674 original-model C1 AR PP2048/chunk2048/TG128 2K..8K ABBA screen against the latest actual release;verify actual OFF/ON launches,loaded images,full outputs and every signed sample before any default selection.",
+  "next_action": "Freeze fresh same-binary PP2048/TG128 C1 AR 2K..8K IQ2 header-reuse model screen over R676 against the actual failed-but-retired R675 release;no unchanged numerical rebuild or relaxation of image guard.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -6421,15 +6423,17 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-hc-up-panel-20261031-r644",
-    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
-    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
-    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
-    "released_at": "2026-10-31T04:40:38.660122+00:00",
-    "passed": true,
-    "artifact_hashes_verified": 36,
+    "label": "lie-iq2-header-reuse-model8k-20261031-r675",
+    "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+    "strong_sha256": "e72a0a08377db590aef87714c500db91a64285e4cc2012183152cb35b1fa89d4",
+    "release_sha256": "3deb2a0dc1947f5cece3d39ad6a015f8e11e9d60133bb5f91c911faddecaf818",
+    "released_at": "2026-10-31T18:41:44.592359+00:00",
+    "passed": false,
+    "actual_exit_code": 1,
+    "artifact_hashes_verified": 49,
     "external_retirement_passed": true,
-    "exact_CPU_replay": true,
+    "full_frozen_reviewer_ran": false,
+    "CPU_failure_analysis_passed": true,
     "leases": [],
     "ports": [],
     "future_grant": false
@@ -8176,7 +8180,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Freeze the exact R674 original-model C1 AR PP2048/chunk2048/TG128 2K..8K ABBA screen against the latest actual release;verify actual OFF/ON launches,loaded images,full outputs and every signed sample before any default selection.",
+  "next_available_safe_action": "Freeze fresh same-binary PP2048/TG128 C1 AR 2K..8K IQ2 header-reuse model screen over R676 against the actual failed-but-retired R675 release;no unchanged numerical rebuild or relaxation of image guard.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17528,16 +17532,17 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q8-k-paired-transport-20261031-r668",
-    "plan_sha256": "83d9a5400f8fd703a6439e89aac4fcce41902bd1762bdf5b3ee1e8f2a32cda58",
-    "strong_sha256": "bf3a434b9eb173eea2a0102cb805b2a931723cace00cfdc1e78fdcf4b6a1b2a7",
-    "release_sha256": "3e304f7fac6a979e8af046197fdde3c4e9d2fe4f7f74ffe05e514f9d0283de35",
-    "released_at": "2026-10-31T16:51:48.278628+00:00",
-    "passed": true,
-    "actual_exit_code": 0,
-    "artifact_hashes_verified": 29,
+    "label": "lie-iq2-header-reuse-model8k-20261031-r675",
+    "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+    "strong_sha256": "e72a0a08377db590aef87714c500db91a64285e4cc2012183152cb35b1fa89d4",
+    "release_sha256": "3deb2a0dc1947f5cece3d39ad6a015f8e11e9d60133bb5f91c911faddecaf818",
+    "released_at": "2026-10-31T18:41:44.592359+00:00",
+    "passed": false,
+    "actual_exit_code": 1,
+    "artifact_hashes_verified": 49,
     "external_retirement_passed": true,
-    "exact_CPU_replay": true,
+    "full_frozen_reviewer_ran": false,
+    "CPU_failure_analysis_passed": true,
     "leases": [],
     "ports": [],
     "future_grant": false
@@ -19082,7 +19087,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Freeze the exact R674 original-model C1 AR PP2048/chunk2048/TG128 2K..8K ABBA screen against the latest actual release;verify actual OFF/ON launches,loaded images,full outputs and every signed sample before any default selection.",
+  "next_CPU_action": "Freeze fresh same-binary PP2048/TG128 C1 AR 2K..8K IQ2 header-reuse model screen over R676 against the actual failed-but-retired R675 release;no unchanged numerical rebuild or relaxation of image guard.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -23005,5 +23010,30 @@
     "receipt_sha256": "6f260c853dfff531322220ca6b05560f69e9945e59792064f9496b939a5d831b",
     "status": "SHARED_C17_MODEL_CALLER_AND_BUILD_TESTS_COMPLETE_MODEL_GPU_GATE_OPEN",
     "scope_is_receipt_not_whole_goal": true
+  },
+  "r675": {
+    "status": "FAILED_LOADED_IMAGE_GATE_STRONGLY_RETIRED_AND_RELEASED",
+    "scope": "Same-binary original-model C1 AR PP2048/TG128 2K..8K IQ2 header-reuse ABBA",
+    "goal_complete": false,
+    "runtime": {
+      "run_id": "lie-iq2-header-reuse-model8k-20261031-r675",
+      "plan_sha256": "201a163977094c068dbbf4d0f3df62f5b9b5ae01e73302192f43ed5eeca6cc21",
+      "admission": "2026-10-31T18:41:10.432619+00:00",
+      "supervisor_pid": 195176,
+      "supervisor_start_ticks": 87322792,
+      "local_driver_session": 61999,
+      "local_launcher_pid": 1799621,
+      "local_launcher_start_ticks": 49353735,
+      "live_observation": "evidence/q2-ar-prefill-recovery-20261019/r675-iq2-header-reuse-model8k/observation-20261031T184129293101Z.json",
+      "future_grant": false
+    },
+    "model_PP_TG_measured": false,
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r675-iq2-header-reuse-model8k/verification.json",
+    "failure_analysis": "evidence/q2-ar-prefill-recovery-20261019/r675-iq2-header-reuse-model8k/failure-analysis.json"
+  },
+  "r676": {
+    "receipt": "docs/development/validation/qwen-iq2-header-reuse-residency-fix-r676-2026-10-31.json",
+    "receipt_sha256": "ad1a095f7d1ba87fd4f7a05c5f2e17921a940b1181a09d15dd0e141a7cbd2436",
+    "status": "HOST_RESIDENCY_FIX_LINKED_CPU_TESTED_MODEL_RETRY_PENDING"
   }
 }

@@ -1,0 +1,1 @@
+test-single-module-mutant: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-iq2-header-reuse-residency.cpp:18: int main(): Assertion `calls == 2 && symbols[0] != symbols[1]' failed.
