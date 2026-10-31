@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R661 shared Q2 model preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL-PREPARATION-R661.md)
+links the R660-qualified instance through one C17 submission owner for bench,
+server and captured bench. Focused sanitizer/recipe tests, actual runtime CMake
+binding and all three links pass; all 37 current device images plus the exact
+private image are preserved. Original-model GPU launches and PP/TG measurement
+remain pending. Normal R654 remains selected; no precision change.
+
 [R660 actual reuse-aware Q2 GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-COMPONENT-R660.md)
 passes all 33 complete array pairs, 1056 FP64 witnesses, three changed-descriptor
 graph replays, actual full loaded images, 40 hashes and exact CPU replay.

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R660 complete reuse-aware Q2 GPU operator:33full arrays/1056FP64/3changed-descriptor graphs/40hashes/replay;skew-1.424602% all6pairs,uniform+0.181066% opposing orders;private model screen pending.",
+  "latest_completed_block": "R661 private shared C17 model caller/build ready:3 CTests,actual runtime binding,all37 native images plus exact R660 image,3 client links;original-model GPU/performance gate open.",
   "selected": "R654 automatic shared HC/SSM delivery, qualified by R655;R648 retained. Private R660 Q2 model screen is pending.",
   "latest_release": {
     "label": "lie-q2-reuse4-20261031-r660",
@@ -23,7 +23,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Wire this exact private instance through the shared ordinary-prefill owner for a matched original-model C1 PP2048/TG128 ABBA screen;retain uniform overhead and all phase/context counterevidence. Normal admission requires its own model qualification.",
+  "next": "Freeze the private R661 original-model C1 PP2048/TG128 ABBA screen against the latest R660 release;verify actual OFF/ON launches,loaded images,all samples and phase/context counterevidence before any normal admission.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -19079,7 +19079,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Wire this exact private instance through the shared ordinary-prefill owner for a matched original-model C1 PP2048/TG128 ABBA screen;retain uniform overhead and all phase/context counterevidence. Normal admission requires its own model qualification.",
+  "next_CPU_action": "Freeze the private R661 original-model C1 PP2048/TG128 ABBA screen against the latest R660 release;verify actual OFF/ON launches,loaded images,all samples and phase/context counterevidence before any normal admission.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -22682,6 +22682,12 @@
     "receipt": "docs/development/validation/qwen-q2-reuse4-component-r660-2026-10-31.json",
     "receipt_sha256": "90e28d0e8fc2f6955d34b63c0a94fd01b4036cec2f656c2341ecc2a654d8cade",
     "status": "CLOSED_VERIFIED_IN_DECLARED_SCOPE",
+    "scope_is_receipt_not_whole_goal": true
+  },
+  "r661": {
+    "receipt": "docs/development/validation/qwen-q2-reuse4-model-preparation-r661-2026-10-31.json",
+    "receipt_sha256": "4754cd4f786d68cf48dcf971c9d88b04539ce22fae1f869a308c7d5678dbcda7",
+    "status": "CPU_AND_LINK_PREPARATION_COMPLETE_MODEL_GPU_GATE_OPEN",
     "scope_is_receipt_not_whole_goal": true
   }
 }

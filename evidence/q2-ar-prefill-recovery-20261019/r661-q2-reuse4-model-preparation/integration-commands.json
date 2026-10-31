@@ -1,0 +1,41 @@
+[
+  {
+    "label": "integration-configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2_reuse4_model",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-model-contract-r661",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "integration-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-model-contract-r661",
+      "--parallel",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "integration-ctest",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-model-contract-r661",
+      "--parallel",
+      "1",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/integration-junit.xml"
+    ],
+    "actual_exit_code": 0
+  }
+]

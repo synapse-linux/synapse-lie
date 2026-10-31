@@ -1,3 +1,13 @@
+## 2026-10-31 — R661 local shared-model preparation only
+
+Local GPU-masked host compilation,three links,CPU/sanitizer contracts and
+actual runtime CMake binding only. The exact already-qualified R659/R660
+numerical object is reused;no model payload or .157 request was accessed.
+No stage,GPU job,FD/lease,waiter or reservation is created by this checkpoint.
+The latest owned release remains R660;no current-free-machine claim is inferred
+from its historical receipt. A fresh original-model scope and live admission
+remain required. No future grant;normal R654 selected,MTP optimization paused.
+
 ## 2026-10-31 — R660 reuse-aware Q2 actual GPU FINE
 
 Run `lie-q2-reuse4-20261031-r660`,plan SHA256

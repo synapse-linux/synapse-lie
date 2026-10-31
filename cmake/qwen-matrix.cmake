@@ -285,6 +285,16 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 
 # Private fixed-surface instance and common session entry are part of identity.
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/hip_qwen_q2_reuse4_model.h
+  src/models/qwen_q2_reuse4_submit.c
+  kernels/hip/qwen_flash/q2_reuse4_residency.hip
+  cmake/qwen-q2-reuse4-model.cmake
+  tools/qualification/q2-reuse4-compose.py
+  tools/qualification/q2-reuse4-map.h
+  tools/qualification/q2-grid4-map.h
+  adapters/gufo-state/qwen-q2-reuse4-model-entry-edits.json
+  third_party/gufo/qwen-q2-reuse4-model.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/q2_code_model_entry.hpp
   kernels/hip/qwen_flash/q2_code_address.hip
   adapters/gufo-state/qwen-q2-code-address-model-entry-edits.json

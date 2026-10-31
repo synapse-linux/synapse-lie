@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "GPU_used": false,
+  "cause": "The fixture omitted the existing ENGINE_ENABLE_HIP=ON forwarded by cmake/provider/Build.cmake; the upstream MMQ target was therefore absent",
+  "correction": "Use the existing actual runtime configuration flag, preserving the already-owned complete fixture source",
+  "evidence": "binding-corrected-thermal/command.log",
+  "numerical_or_model_failure": false
+}

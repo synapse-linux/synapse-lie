@@ -5,6 +5,7 @@
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R661 shared reuse-aware model caller | Three CTests/sanitizers;actual source/runtime CMake binding and object refusals;host compilation;three links/masked preflights;all37 current images plus exact R660 image | No new GPU run;R660 numerical object reused unchanged | Pending private original-model PP2048/TG128 C1 screen;normal R654 remains selected |
 | R660 actual reuse-aware Q2 operator | Exact R659 numerical objects;47 keeper/18 fresh-state controls;full saved replay | Fixture/review/driver0;33 full arrays/1056FP64/three changed-descriptor graphs/typed frame/full loaded images/40hashes/two scans pass | No model test;skew operator latency-1.424602% in6/6pairs/both orders;uniform+0.181066% with opposing orders |
 | R659 reuse-aware Q2 traversal | Actual local HIP/client build; six CTests/sanitizers; 21,453,200 coordinates/mode; four wrong-map mutants; reader/ABI/full-function checks pass | Completed subsequently by R660; R659 itself is CPU/static preparation | None at this preparation checkpoint;normal R654 retained |
 | R658 actual Q2 group4 operator | Exact R657 numerical objects; 41 new + 76 inherited reader controls; 47 keeper + 17 fresh-state controls | Fixture/review/driver 0; 33 full arrays, 1056 FP64, graphs/typed arguments/full images, 38 hashes/replay/retirement pass | No model test; operator latency +2.397271% uniform40 / -2.051434% skew; global instance remains private |
@@ -31,8 +32,10 @@ distributions and all16warmup/measured pairs. Skew improves every pair and both
 orders;uniform mean is slower with opposing order signs. Full33array/1056FP64
 and three changed-descriptor graph replays pass,as do actual full loaded images,
 40hashes and exact CPU replay. No normal/model promotion or noninferiority claim.
-The next gate is a private original-model C1 PP2048/TG128 ABBA screen through
-the shared prefill owner. The latest actual model-rate result remains R655.
+R661 now connects this exact instance to the shared C17 prefill owner and
+actually links all three clients. Its actual model launch and matched C1
+PP2048/TG128 ABBA gate remain open. The latest model-rate result remains R655.
+[Shared model preparation and actual CPU/build checks](Q2-REUSE4-MODEL-PREPARATION-R661.md).
 
 [R658 actual GPU comparison](Q2-GRID4-COMPONENT-R658.md) now follows
 [R657 implementation/CPU tests](Q2-GRID4-PREPARATION-R657.md) and

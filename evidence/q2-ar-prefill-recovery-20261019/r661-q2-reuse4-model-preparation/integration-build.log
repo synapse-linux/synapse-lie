@@ -1,0 +1,8 @@
+[1/8] Building C object CMakeFiles/q2-reuse4-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_reuse4_model.c.o
+[2/8] Building C object CMakeFiles/q2-reuse4-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q2_reuse4_submit.c.o
+[3/8] Building C object CMakeFiles/q2-reuse4-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[4/8] Building C object CMakeFiles/q2-reuse4-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q2_reuse4_model.c.o
+[5/8] Building C object CMakeFiles/q2-reuse4-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q2_reuse4_submit.c.o
+[6/8] Building C object CMakeFiles/q2-reuse4-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c.o
+[7/8] Linking C executable q2-reuse4-model-normal
+[8/8] Linking C executable q2-reuse4-model-sanitized

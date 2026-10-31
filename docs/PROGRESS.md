@@ -1,3 +1,32 @@
+## 2026-10-31 — R661 shared C17 reuse-aware model caller built and linked
+
+The shared Executor::Moe now has an opt-in qualification recipe calling one
+C17 phase/shape/binding/submission owner. Both comparison arms force the exact
+R660 candidate module resident. Original borrowed tensors/maps/inverse/output
+and stream remain; unsupported phases/shapes stay native and accepted failures
+never retry another path. Existing MTP/speculative/vision/steering/session
+scope and reactive lifetime owners are preserved. No normal admission.
+
+Actual C17 normal/sanitized owner tests and canonical source recipe pass
+(three CTests;30 fallback recordings/nine missing-binding refusals per mode,
+three bad-envelope refusals). Final actual runtime CMake binding and five
+object-pin refusals pass. Host executor,C17 submit and host-only residency
+compile;bench/server/captured link and masked preflights pass. All37 current
+R654 images plus precisely the exact qualified R660 image are present;the
+residency wrapper has no device module. No numerical GPU object is rebuilt.
+
+Both configuration fixture failures are retained:an incomplete three-file
+overlay was first mistaken for a full tree,then the existing HIP enable flag
+was omitted. Correcting the fixture/source/configuration resolves both.
+Final include/provenance binding changes are recorded separately from the
+initial host compile checks;compiled source bytes remain unchanged.
+
+Independent verification passes. This is incremental private model preparation,
+not a clean full product build,actual model inference or new PP/TG result.
+No .157 stage/job/lease was started. R660 remains latest owned GPU release;
+normal R654 selected,MTP optimization paused,broader P03/2300PP/37AR open.
+[Source,actual tests,binaries and pending model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL-PREPARATION-R661.md).
+
 ## 2026-10-31 — R660 actual reuse-aware Q2 GPU qualification complete
 
 The exact R659 client passed one bounded GPU fixture,masked preflight,frozen

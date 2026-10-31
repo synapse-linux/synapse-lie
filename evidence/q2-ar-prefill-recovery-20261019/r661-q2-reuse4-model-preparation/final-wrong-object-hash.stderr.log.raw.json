@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-wrong-object-hash.stderr.log",
+  "sha256": "5b20d2e4d945129fee4ee339228590e3f23091f35adf72095fbde8ba22a7fd5f",
+  "utf8": "CMake Error at cmake/qwen-q2-reuse4-model.cmake:33 (message):\n  Q2 reuse-aware qualified numerical object differs\nCall Stack (most recent call first):\n  evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/object-check.cmake:4 (lie_qwen_q2_reuse4_model_object_check)\n\n\n",
+  "unchanged_frozen_source": true
+}

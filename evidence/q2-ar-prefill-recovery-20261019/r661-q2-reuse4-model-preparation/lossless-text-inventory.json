@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/corrected-runtime-leaf-configure.stderr.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/corrected-runtime-leaf-configure.stderr.log.raw.json",
+      "sha256": "379db745ee73be887f62bf8e4820552dcb537e770103cee32dc64e2da2605473",
+      "bytes": 181
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-malformed-object-hash.stderr.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-malformed-object-hash.stderr.log.raw.json",
+      "sha256": "926cb2f313e3bd98876c0b493e0f0522868fb2059437972cd66c819796e1bea3",
+      "bytes": 308
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-missing-object.stderr.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-missing-object.stderr.log.raw.json",
+      "sha256": "3011a08f725821fb1b9700ad0a65006a057f4c7c0df468e08e7db10be9cba984",
+      "bytes": 315
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-relative-object.stderr.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-relative-object.stderr.log.raw.json",
+      "sha256": "3011a08f725821fb1b9700ad0a65006a057f4c7c0df468e08e7db10be9cba984",
+      "bytes": 315
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-symlink-object.stderr.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-symlink-object.stderr.log.raw.json",
+      "sha256": "3011a08f725821fb1b9700ad0a65006a057f4c7c0df468e08e7db10be9cba984",
+      "bytes": 315
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-wrong-object-hash.stderr.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/final-wrong-object-hash.stderr.log.raw.json",
+      "sha256": "5b20d2e4d945129fee4ee339228590e3f23091f35adf72095fbde8ba22a7fd5f",
+      "bytes": 290
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/runtime-leaf-configure.stderr.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/runtime-leaf-configure.stderr.log.raw.json",
+      "sha256": "45ee4b15869876b8a8418cfe6c9f8eb6c5aa77db28a7ca6f3215928135592723",
+      "bytes": 388
+    }
+  ],
+  "original_bytes_unchanged": true
+}

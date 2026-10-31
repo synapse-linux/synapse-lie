@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r661-q2-reuse4-model-preparation/runtime-leaf-configure.stderr.log",
+  "sha256": "45ee4b15869876b8a8418cfe6c9f8eb6c5aa77db28a7ca6f3215928135592723",
+  "utf8": "CMake Error at CMakeLists.txt:40 (file):\n  file failed to open for reading (No such file or directory):\n\n    /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-reuse4-binding-r661/source/src/models/qwen38_flash_next/ngram.hpp\n\n\nCMake Error at CMakeLists.txt:42 (message):\n  C17 row reader requires the verified owned source variant\n\n\n",
+  "unchanged_frozen_source": true
+}

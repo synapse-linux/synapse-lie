@@ -1,5 +1,17 @@
 # Experimental transitional execution ABI 6
 
+## Private reuse-aware Q2 shared model owner — R661
+
+`lie_qwen_q2_reuse4_model_submit` uses LIE-owned routed request/binding types,
+rows,ordinary-phase and candidate flags,and the borrowed stream. The C17 owner
+reuses the existing exact ordinary-prefill policy and binding validation.
+Both comparison arms pay the same candidate-module residency query;an accepted
+submission failure is sticky with no native retry. No session,model tensor,
+scratch,graph lifetime or public execution-ABI layout changes. The new entry
+exists only in explicitly enabled private qualification builds. The numerical
+entry is the exact retained13-argument/100-byte R660 object. All clients link
+the same owner and fatbin;actual model launches remain a separate pending gate.
+
 ## Private reuse-aware Q2 qualifier — R659
 
 The private `lie_qualify_q2_reuse4` entry reuses the existing C17 routed

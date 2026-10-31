@@ -29,6 +29,11 @@
       exact CPU replay and two retirement scans pass. Skew latency-1.424602%
       in6/6pairs/both orders;uniform+0.181066% with opposing orders retained.
       All selector cost is timed;no fitted pattern/context cutoff or gain floor.
+- [x] R661 shared C17 model submit owner and actual executor recipe;three
+      CPU/sanitizer/recipe CTests,actual runtime CMake binding/five object-pin
+      refusals,host compilation and bench/server/captured links pass. All37
+      selected images plus the exact R660 image are preserved;no numerical
+      rebuild,normal promotion or actual model launch is claimed.
 - [ ] Original-model PP2048/TG128 ordinary-AR screen, full context qualification
       and normal/shared admission of a supported improvement. The global R657
       instance stays private after its uniform regression; keep skew evidence.
@@ -40,6 +45,7 @@ P03 instance, not a new phase or completion of the larger optimization goal.
 [Actual GPU comparison and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-GRID4-COMPONENT-R658.md).
 [Reuse-aware source/build/CPU checkpoint](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-PREPARATION-R659.md).
 [Actual reuse-aware GPU result and every sample](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-COMPONENT-R660.md).
+[Shared C17 model caller and pending model screen](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-REUSE4-MODEL-PREPARATION-R661.md).
 
 ## October 31 — current P05 HC and P01 SSM delivery complete; broader optimization remains open
 

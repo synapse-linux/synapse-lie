@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "previous_sha256": "af76707879aec1e54aa645bc8aae3fc2b80ddb69867169fb2bf6efcf4d19bdf7",
+  "current_sha256": "94ab60a4836269385c01254b3f3e3e5339942984de3cd83488e1bf375948b85e",
+  "changed_top_level_keys": [
+    "latest_completed_block",
+    "next",
+    "next_CPU_action",
+    "r661"
+  ],
+  "normal_selection_and_latest_GPU_release_unchanged": true,
+  "model_GPU_launch_claimed": false,
+  "prior_fields_retained": "campaign-state-before-R661.json"
+}

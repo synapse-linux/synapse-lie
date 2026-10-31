@@ -340,6 +340,8 @@ set_property(SOURCE
   "LIE_QWEN_HC_MOE_NEXT_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
 option(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC
   "Build the internal original Q2 global32 prefill comparison" OFF)
+option(LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC
+  "Build the internal qualified reuse-aware Q2 prefill comparison" OFF)
 option(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC
   "Build the internal qualified late-V attention staging comparison" OFF)
 option(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
@@ -614,6 +616,37 @@ if(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC)
     "${LIE_ROOT}/src/models/qwen_attention_wave_submit.c"
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
     "LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC=1")
+endif()
+if(LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC)
+  include("${LIE_ROOT}/cmake/qwen-q2-reuse4-model.cmake")
+  lie_qwen_q2_reuse4_model_check("${LIE_QWEN_Q2_OPTIMIZED}" "${LIE_HIP_ARCHITECTURE}")
+  lie_qwen_q2_reuse4_model_object_check()
+  set(reuse4_generated "${CMAKE_CURRENT_BINARY_DIR}/lie-q2-reuse4")
+  file(MAKE_DIRECTORY "${reuse4_generated}")
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  execute_process(COMMAND "${Python3_EXECUTABLE}" -B
+    "${LIE_ROOT}/tools/qualification/q2-reuse4-compose.py"
+    --canonical "${LIE_ROOT}/kernels/hip/qwen_flash/routed.hpp"
+    --output "${reuse4_generated}/q2-reuse4-generated.hpp"
+    COMMAND_ERROR_IS_FATAL ANY)
+  set_source_files_properties("${LIE_QWEN_Q2_REUSE4_QUALIFIED_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+  target_sources(gufo_qwen38_flash_next PRIVATE
+    "${LIE_QWEN_Q2_REUSE4_QUALIFIED_OBJECT}"
+    "${LIE_ROOT}/src/models/qwen_q2_reuse4_submit.c"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/q2_reuse4_residency.hip")
+  target_include_directories(gufo_qwen38_flash_next PRIVATE
+    "${LIE_ROOT}/tools/qualification" "${LIE_ROOT}/kernels/hip/qwen_flash"
+    "${reuse4_generated}")
+  set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/q2_reuse4_residency.hip"
+    PROPERTIES LANGUAGE HIP)
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/q2_reuse4_residency.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS --offload-host-only)
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/src/models/qwen_q2_reuse4_submit.c"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/q2_reuse4_residency.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC=1")
 endif()
 if(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
