@@ -25,9 +25,16 @@
 - [x] P01 R653 both256Kdiagnostics and both full128frontier warmups pass,
       actual4608SSMcalls/profile,HCpreserved,and identical full output digests.
       These gates are not a measured long-curve gain.
-- [ ] P01 existing full2K-256K qualification of this exact private SSM caller,
-      then normal shared delivery/caller checks if supported. Small positive
-      retained without a gain floor;normalR648 stays selected until those gates.
+- [x] P01 R653 complete full2K-256K qualification of the exact private SSM caller:
+      8commands/review/driver0,148hashes,exactCPUreplay/two scans;128rows/768samples
+      and all AB/BA integer strata verified. PP+0.322904%,both orders positive;
+      all128means improve,120positive in both orders,eight opposing.
+      ARguard-0.070467%/contrary profile and offline publisher failure retained.
+- [ ] P01 automatic normal shared SSM delivery/caller qualification, preserving
+      all accepted numerical bodies/current HC. Verify both PP benefit and the
+      negative AR guard; use current normal-selection metadata in the new plan.
+      Small positive retained without a gain floor; R648 stays selected until
+      the normal delivery gates pass. No context cutoff fitted to these samples.
 - [ ] Existing shared-build alternate optimized source-profile debt remains;
       retained normal profile is qualified,alternate profiles are not.
 

@@ -1,11 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[R653 complete current-model SSM comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653.md)
+passes eight model commands/review/driver, 148 hashes, exact CPU replay and
+two external scans. PP2048/TG128 C1 ordinary AR/noMTP, all 128 frontiers through
+256K: 1390.895401 -> 1395.386656 tok/s (+0.322904%), both orders positive.
+All 128 PP means improve; all 768 samples and signed AB/BA strata are published.
+AR guard -0.070467% and contrary diagnostic profile remain visible. Retain for
+normal shared delivery qualification; R648 remains selected, MTP paused.
+
 [R652 actual current-model SSM comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL8K-R652.md)
 completes8commands/review/driver0,148hashes,exact CPU replay and two external
 scans. PP2048/TG128 C1AR/noMTP through8K:1613.185551to1619.587811tok/s
 (+0.396871%),both orders/all8PPpairs improve. At2K1717.467871PP;ARunchanged.
-Normal HC is preserved. Retain for full256Kqualification;R648selected,MTPpaused.
+Normal HC is preserved. R653 above closes full256K qualification; normal delivery remains pending, R648 selected, MTP paused.
 [All24warmup/measured samples](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL8K-R652-SAMPLES.csv).
 
 [R651 actual SSM GPU operator qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-COMPONENT-R651.md)

@@ -10,12 +10,17 @@ def sha(p):
 def put(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 p=read(H/'window-plan.json');root=H/p['label'];a=read(H/'analysis.json');v=read(H/'verification.json')
 s=read(root/'strong-closure.json');release=read(root/'release.json');review=read(root/'independent-review.json')
+orders_by_context=read(H/'context-orders.json')
+assert orders_by_context['passed'] and orders_by_context['source_review_sha256']==sha(root/'independent-review.json')
+assert len(orders_by_context['rows'])==128
 assert a['passed'] and v['passed'] and v['external_passed'] and s['passed'] and release['passed']
 assert s['independent_review_exit_code']==v['actual_launch_exit']==0
 assert read(H/'independent-exact-CPU-replay.json')['saved_review_exactly_reproduced']
 assert sha(root/'strong-closure.json')==v['strong_sha256']==release['strong_closure_sha256']
 assert sha(root/'release.json')==v['release_sha256']
 assert [x['actual_grid4_fixed_calls'] for x in review['profiles']]==[0,4608]
+build_receipt=R/p['base_preparation_receipt']
+assert sha(build_receipt)==p['build_receipt_sha256']
 assert all(x['HC_preparation_calls']==96 for x in review['profiles'])
 assert all(x['policy']['HC_preparation']['pack_calls']==96 for x in review['profiles']+review['runs'])
 pp=a['aggregate']['PP']['delta_percent'];orders=a['whole_curve_pair_delta_percent']['PP']
@@ -30,13 +35,16 @@ decision=dict(retain_for_normal_delivery=retain,normal_default_changed=False,rea
     arbitrary_gain_floor=None,posthoc_context_cutoff=False,ordinary_AR_dispatch_changed=False,
     causal_AR_gain_claimed=False,selected='R648',MTP_paused=True)
 result=dict(a,schema='lie.qwen.ssm-grid4-fixed.model256k.v1',label=p['label'],decision=decision,
+    context_orders=orders_by_context['rows'],PP_context_order_sign_counts=orders_by_context['PP_sign_counts'],
+    AR_context_order_sign_counts=orders_by_context['AR_sign_counts'],
     actual_GPU_test=True,actual_original_model_test=True,actual_model_launch_verified=True,
     actual_candidate_profile_calls=4608,normal_HC_panel_preserved_both=True,HC_packs_per_model_both=96,
     HC_mirror_bytes_both=629145600,all_existing_numerical_functions_and_metadata_exact=True,
     R651_candidate_full_instructions_and_metadata_exact=True,numerical_GPU_module_recompiled_for_HC_composition=True,
     other36_complete_images_exact=True,shared_bench_server_captured_fatbin=True,
     same_binary_OFF_ON=True,shared_C17_selector=True,no_new_precision_narrowing=True,
-    build_receipt_sha256=sha(H/'build-receipt.json'),source_sha256=p['source_sha256'],
+    base_preparation_receipt=p['base_preparation_receipt'],
+    build_receipt_sha256=sha(build_receipt),source_sha256=p['source_sha256'],
     strong_sha256=v['strong_sha256'],release_sha256=v['release_sha256'],released_at=release['released_at'],
     artifact_hashes_verified=v['artifact_hashes_verified'],exact_saved_CPU_replay=True,
     external_two_scans_pass=True,external_scans_precede_CPU_replay=True,extra_post_replay_scan_claimed=False,
@@ -49,6 +57,7 @@ put(H/'decision.json',decision);put(H/'result.json',result)
 receipt=R/'docs/development/validation/qwen-ssm-grid4-fixed-model256k-r653-2026-10-31.json';put(receipt,result)
 stem='SSM-GRID4-FIXED-MODEL256K-R653'
 shutil.copyfile(H/'samples.csv',D/(stem+'-SAMPLES.csv'))
+shutil.copyfile(H/'context-orders.csv',D/(stem+'-ORDERS.csv'))
 put(D/(stem+'-PROFILE.json'),read(H/'profile-attribution.json'))
 table=['| Context | Native PP | Fixed4 PP | Change | Native AR | Fixed4 AR |',
        '|---|---:|---:|---:|---:|---:|']
@@ -64,6 +73,9 @@ text=f'''<!-- SPDX-License-Identifier: MIT -->
 Rates are tok/s. Complete unprofiled aggregate PP:
 **{a['aggregate']['PP']['control_tps']:.6f} -> {a['aggregate']['PP']['candidate_tps']:.6f} ({pp:+.6f}%)**.
 Whole-curve AB/BA paired changes:{orders['a']:+.6f}%/{orders['b']:+.6f}%.
+Exact per-context PP order signs:{orders_by_context['PP_sign_counts']}.
+All128AB/BA strata,including negative/opposed/tied cells,are retained with
+the original integer durations in [{stem}-ORDERS.csv]({stem}-ORDERS.csv).
 Ordinary AR:{a['aggregate']['AR']['control_tps']:.6f} -> {a['aggregate']['AR']['candidate_tps']:.6f};
 this is an unchanged-dispatch guard,not an isolated decode effect.
 

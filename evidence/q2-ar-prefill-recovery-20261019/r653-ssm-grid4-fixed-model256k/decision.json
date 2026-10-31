@@ -1,0 +1,12 @@
+{
+  "retain_for_normal_delivery": true,
+  "normal_default_changed": false,
+  "reason": "Matched original-model PP improves across the full256Kcurve in both order pairs;retain the small benefit for normal shared delivery qualification.",
+  "next": "Prepare automatic shared normal delivery preserving all qualified numerical bodies;verify its actual caller before replacing the selected R648 artifact.",
+  "arbitrary_gain_floor": null,
+  "posthoc_context_cutoff": false,
+  "ordinary_AR_dispatch_changed": false,
+  "causal_AR_gain_claimed": false,
+  "selected": "R648",
+  "MTP_paused": true
+}

@@ -1,0 +1,2967 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "source_review_sha256": "6508e6cd72b91cf66c5beb5fc5a867c748b6ecb8fb249524457ae177425d80d8",
+  "plan_sha256": "b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812",
+  "rows": [
+    {
+      "context": 2048,
+      "AB": {
+        "PP_control_ns": 1201458567,
+        "PP_candidate_ns": 1198285527,
+        "PP_delta_percent": 0.26479832464837905,
+        "PP_sign": 1,
+        "AR_control_ns": 4605040733,
+        "AR_candidate_ns": 4609418582,
+        "AR_delta_percent": -0.09497616504380205,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1201658251,
+        "PP_candidate_ns": 1196206917,
+        "PP_delta_percent": 0.4557183144929098,
+        "PP_sign": 1,
+        "AR_control_ns": 4604120512,
+        "AR_candidate_ns": 4611618373,
+        "AR_delta_percent": -0.1625863285630552,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 4096,
+      "AB": {
+        "PP_control_ns": 1282686024,
+        "PP_candidate_ns": 1277353405,
+        "PP_delta_percent": 0.4174740505741244,
+        "PP_sign": 1,
+        "AR_control_ns": 4603124424,
+        "AR_candidate_ns": 4610314986,
+        "AR_delta_percent": -0.15596682703536213,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1278371533,
+        "PP_candidate_ns": 1279926462,
+        "PP_delta_percent": -0.12148580767447248,
+        "PP_sign": -1,
+        "AR_control_ns": 4608774826,
+        "AR_candidate_ns": 4611402391,
+        "AR_delta_percent": -0.05697973798877705,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 6144,
+      "AB": {
+        "PP_control_ns": 1303146346,
+        "PP_candidate_ns": 1298046891,
+        "PP_delta_percent": 0.3928559927501109,
+        "PP_sign": 1,
+        "AR_control_ns": 4600804176,
+        "AR_candidate_ns": 4610769201,
+        "AR_delta_percent": -0.21612500139540167,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1302183643,
+        "PP_candidate_ns": 1297375611,
+        "PP_delta_percent": 0.37059676158811344,
+        "PP_sign": 1,
+        "AR_control_ns": 4603523827,
+        "AR_candidate_ns": 4616100702,
+        "AR_delta_percent": -0.2724566861063249,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 8192,
+      "AB": {
+        "PP_control_ns": 1305677613,
+        "PP_candidate_ns": 1299084348,
+        "PP_delta_percent": 0.5075317095576307,
+        "PP_sign": 1,
+        "AR_control_ns": 4611367978,
+        "AR_candidate_ns": 4605584875,
+        "AR_delta_percent": 0.12556717891340566,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1303589822,
+        "PP_candidate_ns": 1300875726,
+        "PP_delta_percent": 0.20863607074485452,
+        "PP_sign": 1,
+        "AR_control_ns": 4604782632,
+        "AR_candidate_ns": 4612016338,
+        "AR_delta_percent": -0.15684476094325578,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 10240,
+      "AB": {
+        "PP_control_ns": 1319076133,
+        "PP_candidate_ns": 1314603002,
+        "PP_delta_percent": 0.3402647790393529,
+        "PP_sign": 1,
+        "AR_control_ns": 4605092903,
+        "AR_candidate_ns": 4604417670,
+        "AR_delta_percent": 0.014664894638022705,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1317726275,
+        "PP_candidate_ns": 1314654973,
+        "PP_delta_percent": 0.23362038428922446,
+        "PP_sign": 1,
+        "AR_control_ns": 4604715350,
+        "AR_candidate_ns": 4611088666,
+        "AR_delta_percent": -0.1382171643541326,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 12288,
+      "AB": {
+        "PP_control_ns": 1328796587,
+        "PP_candidate_ns": 1321983354,
+        "PP_delta_percent": 0.5153796361644657,
+        "PP_sign": 1,
+        "AR_control_ns": 4607763105,
+        "AR_candidate_ns": 4607100351,
+        "AR_delta_percent": 0.014385490862080855,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1328436712,
+        "PP_candidate_ns": 1322812966,
+        "PP_delta_percent": 0.4251353853149335,
+        "PP_sign": 1,
+        "AR_control_ns": 4612066789,
+        "AR_candidate_ns": 4614943640,
+        "AR_delta_percent": -0.06233772770408091,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 14336,
+      "AB": {
+        "PP_control_ns": 1334359295,
+        "PP_candidate_ns": 1327785995,
+        "PP_delta_percent": 0.4950571872841602,
+        "PP_sign": 1,
+        "AR_control_ns": 4611350419,
+        "AR_candidate_ns": 4615709237,
+        "AR_delta_percent": -0.09443441465201635,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1330546374,
+        "PP_candidate_ns": 1327502264,
+        "PP_delta_percent": 0.22931109667772287,
+        "PP_sign": 1,
+        "AR_control_ns": 4611402781,
+        "AR_candidate_ns": 4624918489,
+        "AR_delta_percent": -0.2922366747034793,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 16384,
+      "AB": {
+        "PP_control_ns": 1345317530,
+        "PP_candidate_ns": 1333481170,
+        "PP_delta_percent": 0.8876285819619035,
+        "PP_sign": 1,
+        "AR_control_ns": 4620977827,
+        "AR_candidate_ns": 4614108694,
+        "AR_delta_percent": 0.1488723707122969,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1340665694,
+        "PP_candidate_ns": 1335583138,
+        "PP_delta_percent": 0.3805495783370694,
+        "PP_sign": 1,
+        "AR_control_ns": 4614255868,
+        "AR_candidate_ns": 4620094146,
+        "AR_delta_percent": -0.12636707858117313,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 18432,
+      "AB": {
+        "PP_control_ns": 1346065476,
+        "PP_candidate_ns": 1339295070,
+        "PP_delta_percent": 0.5055201166386732,
+        "PP_sign": 1,
+        "AR_control_ns": 4615012099,
+        "AR_candidate_ns": 4614860312,
+        "AR_delta_percent": 0.0032890919711114322,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1341838139,
+        "PP_candidate_ns": 1340846184,
+        "PP_delta_percent": 0.07397977574435935,
+        "PP_sign": 1,
+        "AR_control_ns": 4616012713,
+        "AR_candidate_ns": 4621601644,
+        "AR_delta_percent": -0.12093060870479472,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 20480,
+      "AB": {
+        "PP_control_ns": 1348270930,
+        "PP_candidate_ns": 1342535585,
+        "PP_delta_percent": 0.4272024566112339,
+        "PP_sign": 1,
+        "AR_control_ns": 4618279443,
+        "AR_candidate_ns": 4618747255,
+        "AR_delta_percent": -0.01012854729155341,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1347401468,
+        "PP_candidate_ns": 1341947463,
+        "PP_delta_percent": 0.4064246291585262,
+        "PP_sign": 1,
+        "AR_control_ns": 4624542045,
+        "AR_candidate_ns": 4626878151,
+        "AR_delta_percent": -0.05048989672431942,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 22528,
+      "AB": {
+        "PP_control_ns": 1355049871,
+        "PP_candidate_ns": 1349477407,
+        "PP_delta_percent": 0.4129349606814129,
+        "PP_sign": 1,
+        "AR_control_ns": 4622411708,
+        "AR_candidate_ns": 4625866108,
+        "AR_delta_percent": -0.07467574545717916,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1352214335,
+        "PP_candidate_ns": 1350413609,
+        "PP_delta_percent": 0.13334625688002824,
+        "PP_sign": 1,
+        "AR_control_ns": 4621773079,
+        "AR_candidate_ns": 4633689484,
+        "AR_delta_percent": -0.25716882931294843,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 24576,
+      "AB": {
+        "PP_control_ns": 1357078340,
+        "PP_candidate_ns": 1350546225,
+        "PP_delta_percent": 0.48366467426910914,
+        "PP_sign": 1,
+        "AR_control_ns": 4632768042,
+        "AR_candidate_ns": 4625090665,
+        "AR_delta_percent": 0.1659940865180856,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1359437175,
+        "PP_candidate_ns": 1352656562,
+        "PP_delta_percent": 0.5012811966087221,
+        "PP_sign": 1,
+        "AR_control_ns": 4625822178,
+        "AR_candidate_ns": 4633635582,
+        "AR_delta_percent": -0.1686236187919536,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 26624,
+      "AB": {
+        "PP_control_ns": 1363085328,
+        "PP_candidate_ns": 1355537697,
+        "PP_delta_percent": 0.5567997862917419,
+        "PP_sign": 1,
+        "AR_control_ns": 4626995645,
+        "AR_candidate_ns": 4628481810,
+        "AR_delta_percent": -0.03210912478448306,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1358000953,
+        "PP_candidate_ns": 1355223708,
+        "PP_delta_percent": 0.2049288972444688,
+        "PP_sign": 1,
+        "AR_control_ns": 4627475496,
+        "AR_candidate_ns": 4633039013,
+        "AR_delta_percent": -0.12008353446601983,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 28672,
+      "AB": {
+        "PP_control_ns": 1367764216,
+        "PP_candidate_ns": 1361113683,
+        "PP_delta_percent": 0.4886096645022119,
+        "PP_sign": 1,
+        "AR_control_ns": 4632300198,
+        "AR_candidate_ns": 4632654037,
+        "AR_delta_percent": -0.007637932752456041,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1363432356,
+        "PP_candidate_ns": 1359557366,
+        "PP_delta_percent": 0.2850184991752676,
+        "PP_sign": 1,
+        "AR_control_ns": 4640111730,
+        "AR_candidate_ns": 4640667930,
+        "AR_delta_percent": -0.011985343670129829,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 30720,
+      "AB": {
+        "PP_control_ns": 1370835221,
+        "PP_candidate_ns": 1362882804,
+        "PP_delta_percent": 0.5834996946663361,
+        "PP_sign": 1,
+        "AR_control_ns": 4634763065,
+        "AR_candidate_ns": 4642131603,
+        "AR_delta_percent": -0.15873177734207378,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1367357945,
+        "PP_candidate_ns": 1362940395,
+        "PP_delta_percent": 0.32411908959525704,
+        "PP_sign": 1,
+        "AR_control_ns": 4634161791,
+        "AR_candidate_ns": 4646261164,
+        "AR_delta_percent": -0.26041095351565563,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 32768,
+      "AB": {
+        "PP_control_ns": 1375588899,
+        "PP_candidate_ns": 1369954354,
+        "PP_delta_percent": 0.4112943605418842,
+        "PP_sign": 1,
+        "AR_control_ns": 4644717212,
+        "AR_candidate_ns": 4637949284,
+        "AR_delta_percent": 0.14592501093851978,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1371924258,
+        "PP_candidate_ns": 1368227622,
+        "PP_delta_percent": 0.27017697498289506,
+        "PP_sign": 1,
+        "AR_control_ns": 4638369378,
+        "AR_candidate_ns": 4645848054,
+        "AR_delta_percent": -0.16097547558751907,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 34816,
+      "AB": {
+        "PP_control_ns": 1374060900,
+        "PP_candidate_ns": 1367574885,
+        "PP_delta_percent": 0.4742712864312363,
+        "PP_sign": 1,
+        "AR_control_ns": 4639899658,
+        "AR_candidate_ns": 4641226433,
+        "AR_delta_percent": -0.02858673282058333,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1369645476,
+        "PP_candidate_ns": 1368465481,
+        "PP_delta_percent": 0.08622760430447424,
+        "PP_sign": 1,
+        "AR_control_ns": 4640615262,
+        "AR_candidate_ns": 4647224545,
+        "AR_delta_percent": -0.14222000542476476,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 36864,
+      "AB": {
+        "PP_control_ns": 1374644123,
+        "PP_candidate_ns": 1369814885,
+        "PP_delta_percent": 0.3525467603602512,
+        "PP_sign": 1,
+        "AR_control_ns": 4645430410,
+        "AR_candidate_ns": 4646419705,
+        "AR_delta_percent": -0.021291554848896287,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1376430357,
+        "PP_candidate_ns": 1372222083,
+        "PP_delta_percent": 0.30667586917124406,
+        "PP_sign": 1,
+        "AR_control_ns": 4654194743,
+        "AR_candidate_ns": 4653914999,
+        "AR_delta_percent": 0.006010939178307068,
+        "AR_sign": 1
+      }
+    },
+    {
+      "context": 38912,
+      "AB": {
+        "PP_control_ns": 1381771866,
+        "PP_candidate_ns": 1376910654,
+        "PP_delta_percent": 0.35305210152001626,
+        "PP_sign": 1,
+        "AR_control_ns": 4648223964,
+        "AR_candidate_ns": 4653267927,
+        "AR_delta_percent": -0.10839614393860798,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1378554789,
+        "PP_candidate_ns": 1375877817,
+        "PP_delta_percent": 0.19456466024264712,
+        "PP_sign": 1,
+        "AR_control_ns": 4646913298,
+        "AR_candidate_ns": 4656076234,
+        "AR_delta_percent": -0.19679523142446897,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 40960,
+      "AB": {
+        "PP_control_ns": 1385407779,
+        "PP_candidate_ns": 1379033816,
+        "PP_delta_percent": 0.4622049819262735,
+        "PP_sign": 1,
+        "AR_control_ns": 4654089609,
+        "AR_candidate_ns": 4652124414,
+        "AR_delta_percent": 0.042242958810086544,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1383370647,
+        "PP_candidate_ns": 1380536478,
+        "PP_delta_percent": 0.20529475643453443,
+        "PP_sign": 1,
+        "AR_control_ns": 4651225213,
+        "AR_candidate_ns": 4658332059,
+        "AR_delta_percent": -0.1525620310014057,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 43008,
+      "AB": {
+        "PP_control_ns": 1382939054,
+        "PP_candidate_ns": 1379786482,
+        "PP_delta_percent": 0.228482597932859,
+        "PP_sign": 1,
+        "AR_control_ns": 4654425812,
+        "AR_candidate_ns": 4654430178,
+        "AR_delta_percent": -9.380310441945574e-05,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1385884530,
+        "PP_candidate_ns": 1381644119,
+        "PP_delta_percent": 0.30691050913089724,
+        "PP_sign": 1,
+        "AR_control_ns": 4655311543,
+        "AR_candidate_ns": 4661576292,
+        "AR_delta_percent": -0.134391214635944,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 45056,
+      "AB": {
+        "PP_control_ns": 1385847895,
+        "PP_candidate_ns": 1381896304,
+        "PP_delta_percent": 0.28595423466737924,
+        "PP_sign": 1,
+        "AR_control_ns": 4658231967,
+        "AR_candidate_ns": 4658732703,
+        "AR_delta_percent": -0.010748330756936325,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1387746310,
+        "PP_candidate_ns": 1385802411,
+        "PP_delta_percent": 0.1402724504279997,
+        "PP_sign": 1,
+        "AR_control_ns": 4665073987,
+        "AR_candidate_ns": 4668769978,
+        "AR_delta_percent": -0.0791641271130535,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 47104,
+      "AB": {
+        "PP_control_ns": 1388549960,
+        "PP_candidate_ns": 1386109405,
+        "PP_delta_percent": 0.17607232092909722,
+        "PP_sign": 1,
+        "AR_control_ns": 4660330281,
+        "AR_candidate_ns": 4660339923,
+        "AR_delta_percent": -0.00020689477933603513,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1389096121,
+        "PP_candidate_ns": 1383392303,
+        "PP_delta_percent": 0.41230661668644547,
+        "PP_sign": 1,
+        "AR_control_ns": 4658172664,
+        "AR_candidate_ns": 4668176580,
+        "AR_delta_percent": -0.21430029109995663,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 49152,
+      "AB": {
+        "PP_control_ns": 1393609632,
+        "PP_candidate_ns": 1389665222,
+        "PP_delta_percent": 0.28383886547316933,
+        "PP_sign": 1,
+        "AR_control_ns": 4665823108,
+        "AR_candidate_ns": 4664115642,
+        "AR_delta_percent": 0.036608569149195205,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1394346008,
+        "PP_candidate_ns": 1391002828,
+        "PP_delta_percent": 0.2403431490363584,
+        "PP_sign": 1,
+        "AR_control_ns": 4665250103,
+        "AR_candidate_ns": 4671714690,
+        "AR_delta_percent": -0.13837717902246294,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 51200,
+      "AB": {
+        "PP_control_ns": 1391868541,
+        "PP_candidate_ns": 1387472070,
+        "PP_delta_percent": 0.3168691532651897,
+        "PP_sign": 1,
+        "AR_control_ns": 4664698209,
+        "AR_candidate_ns": 4665961316,
+        "AR_delta_percent": -0.02707067021041715,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1389564377,
+        "PP_candidate_ns": 1383089034,
+        "PP_delta_percent": 0.4681797657865025,
+        "PP_sign": 1,
+        "AR_control_ns": 4666066583,
+        "AR_candidate_ns": 4671878858,
+        "AR_delta_percent": -0.12440979692885692,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 53248,
+      "AB": {
+        "PP_control_ns": 1396344216,
+        "PP_candidate_ns": 1394311176,
+        "PP_delta_percent": 0.14580963238295094,
+        "PP_sign": 1,
+        "AR_control_ns": 4671006470,
+        "AR_candidate_ns": 4672874437,
+        "AR_delta_percent": -0.039974688496000776,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1396242510,
+        "PP_candidate_ns": 1391014114,
+        "PP_delta_percent": 0.37586937094155176,
+        "PP_sign": 1,
+        "AR_control_ns": 4674299704,
+        "AR_candidate_ns": 4683250063,
+        "AR_delta_percent": -0.191114266366263,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 55296,
+      "AB": {
+        "PP_control_ns": 1399668038,
+        "PP_candidate_ns": 1394696381,
+        "PP_delta_percent": 0.3564687675202335,
+        "PP_sign": 1,
+        "AR_control_ns": 4675882675,
+        "AR_candidate_ns": 4676128679,
+        "AR_delta_percent": -0.005260847527673436,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1397695999,
+        "PP_candidate_ns": 1393288090,
+        "PP_delta_percent": 0.31636737812062976,
+        "PP_sign": 1,
+        "AR_control_ns": 4673477385,
+        "AR_candidate_ns": 4679840034,
+        "AR_delta_percent": -0.13595868563399705,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 57344,
+      "AB": {
+        "PP_control_ns": 1402709067,
+        "PP_candidate_ns": 1397575885,
+        "PP_delta_percent": 0.36729182687636314,
+        "PP_sign": 1,
+        "AR_control_ns": 4677265131,
+        "AR_candidate_ns": 4678118862,
+        "AR_delta_percent": -0.018249450798157166,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1402175475,
+        "PP_candidate_ns": 1397694399,
+        "PP_delta_percent": 0.32060484775542125,
+        "PP_sign": 1,
+        "AR_control_ns": 4678373297,
+        "AR_candidate_ns": 4683862487,
+        "AR_delta_percent": -0.11719366260720028,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 59392,
+      "AB": {
+        "PP_control_ns": 1401820617,
+        "PP_candidate_ns": 1398765619,
+        "PP_delta_percent": 0.21840671221130437,
+        "PP_sign": 1,
+        "AR_control_ns": 4679212285,
+        "AR_candidate_ns": 4678710148,
+        "AR_delta_percent": 0.010732381022035477,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1402876943,
+        "PP_candidate_ns": 1397696998,
+        "PP_delta_percent": 0.3706057183647181,
+        "PP_sign": 1,
+        "AR_control_ns": 4678104555,
+        "AR_candidate_ns": 4685094154,
+        "AR_delta_percent": -0.149188015656686,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 61440,
+      "AB": {
+        "PP_control_ns": 1403533597,
+        "PP_candidate_ns": 1401158335,
+        "PP_delta_percent": 0.16952131252175723,
+        "PP_sign": 1,
+        "AR_control_ns": 4681832665,
+        "AR_candidate_ns": 4684199735,
+        "AR_delta_percent": -0.050533071472452916,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1402016337,
+        "PP_candidate_ns": 1398710993,
+        "PP_delta_percent": 0.23631357846917272,
+        "PP_sign": 1,
+        "AR_control_ns": 4681850236,
+        "AR_candidate_ns": 4687849529,
+        "AR_delta_percent": -0.12797537469765488,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 63488,
+      "AB": {
+        "PP_control_ns": 1409744524,
+        "PP_candidate_ns": 1403513302,
+        "PP_delta_percent": 0.4439731344990131,
+        "PP_sign": 1,
+        "AR_control_ns": 4694072472,
+        "AR_candidate_ns": 4687991104,
+        "AR_delta_percent": 0.12972225981425412,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1406328598,
+        "PP_candidate_ns": 1401461099,
+        "PP_delta_percent": 0.3473160263580031,
+        "PP_sign": 1,
+        "AR_control_ns": 4687583588,
+        "AR_candidate_ns": 4694682281,
+        "AR_delta_percent": -0.15120710146306066,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 65536,
+      "AB": {
+        "PP_control_ns": 1412465891,
+        "PP_candidate_ns": 1406599590,
+        "PP_delta_percent": 0.41705550333624086,
+        "PP_sign": 1,
+        "AR_control_ns": 4691090713,
+        "AR_candidate_ns": 4692329999,
+        "AR_delta_percent": -0.026410887560425395,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1410479322,
+        "PP_candidate_ns": 1405668195,
+        "PP_delta_percent": 0.3422661917736568,
+        "PP_sign": 1,
+        "AR_control_ns": 4692220898,
+        "AR_candidate_ns": 4698555211,
+        "AR_delta_percent": -0.13481405912120503,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 67584,
+      "AB": {
+        "PP_control_ns": 1423427027,
+        "PP_candidate_ns": 1412822232,
+        "PP_delta_percent": 0.7506107109447016,
+        "PP_sign": 1,
+        "AR_control_ns": 4693465642,
+        "AR_candidate_ns": 4694019999,
+        "AR_delta_percent": -0.011809855946887712,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1418650480,
+        "PP_candidate_ns": 1413682061,
+        "PP_delta_percent": 0.3514523623851799,
+        "PP_sign": 1,
+        "AR_control_ns": 4698057068,
+        "AR_candidate_ns": 4700801300,
+        "AR_delta_percent": -0.05837796207212587,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 69632,
+      "AB": {
+        "PP_control_ns": 1423131664,
+        "PP_candidate_ns": 1417342485,
+        "PP_delta_percent": 0.408453077591899,
+        "PP_sign": 1,
+        "AR_control_ns": 4694427194,
+        "AR_candidate_ns": 4696145990,
+        "AR_delta_percent": -0.036600139852125846,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1422598038,
+        "PP_candidate_ns": 1417422376,
+        "PP_delta_percent": 0.36514606285572,
+        "PP_sign": 1,
+        "AR_control_ns": 4696259254,
+        "AR_candidate_ns": 4701395617,
+        "AR_delta_percent": -0.10925187791955182,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 71680,
+      "AB": {
+        "PP_control_ns": 1431016571,
+        "PP_candidate_ns": 1423587327,
+        "PP_delta_percent": 0.52186780951865,
+        "PP_sign": 1,
+        "AR_control_ns": 4703592865,
+        "AR_candidate_ns": 4700284471,
+        "AR_delta_percent": 0.07038710147039524,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1426632375,
+        "PP_candidate_ns": 1426790033,
+        "PP_delta_percent": -0.011049838893849352,
+        "PP_sign": -1,
+        "AR_control_ns": 4699094456,
+        "AR_candidate_ns": 4706198360,
+        "AR_delta_percent": -0.1509478236272217,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 73728,
+      "AB": {
+        "PP_control_ns": 1432723603,
+        "PP_candidate_ns": 1422439479,
+        "PP_delta_percent": 0.7229920254484162,
+        "PP_sign": 1,
+        "AR_control_ns": 4703390917,
+        "AR_candidate_ns": 4700681894,
+        "AR_delta_percent": 0.05763042599112749,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1426391316,
+        "PP_candidate_ns": 1423408070,
+        "PP_delta_percent": 0.20958473278853898,
+        "PP_sign": 1,
+        "AR_control_ns": 4702494167,
+        "AR_candidate_ns": 4708942849,
+        "AR_delta_percent": -0.13694542929883838,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 75776,
+      "AB": {
+        "PP_control_ns": 1430620624,
+        "PP_candidate_ns": 1424584651,
+        "PP_delta_percent": 0.423700549894525,
+        "PP_sign": 1,
+        "AR_control_ns": 4703629658,
+        "AR_candidate_ns": 4703596625,
+        "AR_delta_percent": 0.0007022923654725601,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1428723104,
+        "PP_candidate_ns": 1423184637,
+        "PP_delta_percent": 0.3891601171071382,
+        "PP_sign": 1,
+        "AR_control_ns": 4705223574,
+        "AR_candidate_ns": 4711179382,
+        "AR_delta_percent": -0.1264186208395153,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 77824,
+      "AB": {
+        "PP_control_ns": 1435846334,
+        "PP_candidate_ns": 1426285304,
+        "PP_delta_percent": 0.6703448442738775,
+        "PP_sign": 1,
+        "AR_control_ns": 4707336050,
+        "AR_candidate_ns": 4708623645,
+        "AR_delta_percent": -0.027345464345345866,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1429634036,
+        "PP_candidate_ns": 1427442430,
+        "PP_delta_percent": 0.15353375757507784,
+        "PP_sign": 1,
+        "AR_control_ns": 4709787035,
+        "AR_candidate_ns": 4716146884,
+        "AR_delta_percent": -0.13485264891932064,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 79872,
+      "AB": {
+        "PP_control_ns": 1434738202,
+        "PP_candidate_ns": 1430476076,
+        "PP_delta_percent": 0.29795157510904086,
+        "PP_sign": 1,
+        "AR_control_ns": 4709902659,
+        "AR_candidate_ns": 4712051543,
+        "AR_delta_percent": -0.04560400030411976,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1434802967,
+        "PP_candidate_ns": 1432242502,
+        "PP_delta_percent": 0.17877314745404754,
+        "PP_sign": 1,
+        "AR_control_ns": 4710241148,
+        "AR_candidate_ns": 4716914511,
+        "AR_delta_percent": -0.14147729377832685,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 81920,
+      "AB": {
+        "PP_control_ns": 1440006261,
+        "PP_candidate_ns": 1433331271,
+        "PP_delta_percent": 0.46569764680728853,
+        "PP_sign": 1,
+        "AR_control_ns": 4715642175,
+        "AR_candidate_ns": 4715377445,
+        "AR_delta_percent": 0.005614184719840598,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1435303069,
+        "PP_candidate_ns": 1432897628,
+        "PP_delta_percent": 0.16787249507541233,
+        "PP_sign": 1,
+        "AR_control_ns": 4715834185,
+        "AR_candidate_ns": 4723222974,
+        "AR_delta_percent": -0.15643532055702608,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 83968,
+      "AB": {
+        "PP_control_ns": 1438945449,
+        "PP_candidate_ns": 1430551664,
+        "PP_delta_percent": 0.5867516155641618,
+        "PP_sign": 1,
+        "AR_control_ns": 4717813946,
+        "AR_candidate_ns": 4719128966,
+        "AR_delta_percent": -0.027865735593885017,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1435218976,
+        "PP_candidate_ns": 1433473367,
+        "PP_delta_percent": 0.12177477727774205,
+        "PP_sign": 1,
+        "AR_control_ns": 4716980911,
+        "AR_candidate_ns": 4724368705,
+        "AR_delta_percent": -0.1563763216063383,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 86016,
+      "AB": {
+        "PP_control_ns": 1443002427,
+        "PP_candidate_ns": 1433215813,
+        "PP_delta_percent": 0.6828430101894222,
+        "PP_sign": 1,
+        "AR_control_ns": 4722012519,
+        "AR_candidate_ns": 4723987690,
+        "AR_delta_percent": -0.04181151877641747,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1436722305,
+        "PP_candidate_ns": 1434500825,
+        "PP_delta_percent": 0.15486083808979337,
+        "PP_sign": 1,
+        "AR_control_ns": 4723469097,
+        "AR_candidate_ns": 4730480054,
+        "AR_delta_percent": -0.1482081505464054,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 88064,
+      "AB": {
+        "PP_control_ns": 1442457522,
+        "PP_candidate_ns": 1436089168,
+        "PP_delta_percent": 0.44345115483804,
+        "PP_sign": 1,
+        "AR_control_ns": 4731329743,
+        "AR_candidate_ns": 4730235930,
+        "AR_delta_percent": 0.02312385716456219,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1438976285,
+        "PP_candidate_ns": 1438906427,
+        "PP_delta_percent": 0.004854936963875275,
+        "PP_sign": 1,
+        "AR_control_ns": 4730465921,
+        "AR_candidate_ns": 4737858574,
+        "AR_delta_percent": -0.15603363596728584,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 90112,
+      "AB": {
+        "PP_control_ns": 1446665238,
+        "PP_candidate_ns": 1440158063,
+        "PP_delta_percent": 0.4518375563891142,
+        "PP_sign": 1,
+        "AR_control_ns": 4736310090,
+        "AR_candidate_ns": 4738497281,
+        "AR_delta_percent": -0.04615790345116376,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1442637711,
+        "PP_candidate_ns": 1438556047,
+        "PP_delta_percent": 0.2837334011776602,
+        "PP_sign": 1,
+        "AR_control_ns": 4739654592,
+        "AR_candidate_ns": 4744959532,
+        "AR_delta_percent": -0.11180158575059476,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 92160,
+      "AB": {
+        "PP_control_ns": 1445492918,
+        "PP_candidate_ns": 1443153454,
+        "PP_delta_percent": 0.1621077781794922,
+        "PP_sign": 1,
+        "AR_control_ns": 4742428561,
+        "AR_candidate_ns": 4741860033,
+        "AR_delta_percent": 0.011989556757125817,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1443132964,
+        "PP_candidate_ns": 1439578857,
+        "PP_delta_percent": 0.24688519025672243,
+        "PP_sign": 1,
+        "AR_control_ns": 4740973864,
+        "AR_candidate_ns": 4747601222,
+        "AR_delta_percent": -0.1395938220187778,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 94208,
+      "AB": {
+        "PP_control_ns": 1449020440,
+        "PP_candidate_ns": 1440496785,
+        "PP_delta_percent": 0.5917163501340269,
+        "PP_sign": 1,
+        "AR_control_ns": 4745720789,
+        "AR_candidate_ns": 4744252428,
+        "AR_delta_percent": 0.03095031350637905,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1445323737,
+        "PP_candidate_ns": 1442319747,
+        "PP_delta_percent": 0.20827489925505402,
+        "PP_sign": 1,
+        "AR_control_ns": 4744090513,
+        "AR_candidate_ns": 4751615762,
+        "AR_delta_percent": -0.158372422706851,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 96256,
+      "AB": {
+        "PP_control_ns": 1449907243,
+        "PP_candidate_ns": 1442598979,
+        "PP_delta_percent": 0.5066039908794362,
+        "PP_sign": 1,
+        "AR_control_ns": 4747090574,
+        "AR_candidate_ns": 4748216575,
+        "AR_delta_percent": -0.023714187889586735,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1447595256,
+        "PP_candidate_ns": 1444662737,
+        "PP_delta_percent": 0.20298986918494874,
+        "PP_sign": 1,
+        "AR_control_ns": 4746663564,
+        "AR_candidate_ns": 4753028793,
+        "AR_delta_percent": -0.13391942858360883,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 98304,
+      "AB": {
+        "PP_control_ns": 1456316127,
+        "PP_candidate_ns": 1444262643,
+        "PP_delta_percent": 0.834577011211942,
+        "PP_sign": 1,
+        "AR_control_ns": 4752828125,
+        "AR_candidate_ns": 4753457891,
+        "AR_delta_percent": -0.013248586911695859,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1452522722,
+        "PP_candidate_ns": 1447181332,
+        "PP_delta_percent": 0.3690891999427754,
+        "PP_sign": 1,
+        "AR_control_ns": 4757566005,
+        "AR_candidate_ns": 4761129740,
+        "AR_delta_percent": -0.07485061728227553,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 100352,
+      "AB": {
+        "PP_control_ns": 1451361218,
+        "PP_candidate_ns": 1447036300,
+        "PP_delta_percent": 0.29888109925093104,
+        "PP_sign": 1,
+        "AR_control_ns": 4752111130,
+        "AR_candidate_ns": 4751904204,
+        "AR_delta_percent": 0.004354591151602264,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1450957765,
+        "PP_candidate_ns": 1446853094,
+        "PP_delta_percent": 0.2836964593725367,
+        "PP_sign": 1,
+        "AR_control_ns": 4752874212,
+        "AR_candidate_ns": 4760330143,
+        "AR_delta_percent": -0.15662634262801803,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 102400,
+      "AB": {
+        "PP_control_ns": 1453833016,
+        "PP_candidate_ns": 1446364752,
+        "PP_delta_percent": 0.5163472070010733,
+        "PP_sign": 1,
+        "AR_control_ns": 4764274992,
+        "AR_candidate_ns": 4761486803,
+        "AR_delta_percent": 0.05855710863764837,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1449080876,
+        "PP_candidate_ns": 1447122771,
+        "PP_delta_percent": 0.13531021964687195,
+        "PP_sign": 1,
+        "AR_control_ns": 4761801721,
+        "AR_candidate_ns": 4768099290,
+        "AR_delta_percent": -0.13207713633832488,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 104448,
+      "AB": {
+        "PP_control_ns": 1461241896,
+        "PP_candidate_ns": 1453283507,
+        "PP_delta_percent": 0.5476143479002545,
+        "PP_sign": 1,
+        "AR_control_ns": 4759513565,
+        "AR_candidate_ns": 4759405320,
+        "AR_delta_percent": 0.0022743387612971784,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1459835621,
+        "PP_candidate_ns": 1457110756,
+        "PP_delta_percent": 0.18700465896499086,
+        "PP_sign": 1,
+        "AR_control_ns": 4759521211,
+        "AR_candidate_ns": 4766776187,
+        "AR_delta_percent": -0.152198796742038,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 106496,
+      "AB": {
+        "PP_control_ns": 1459938672,
+        "PP_candidate_ns": 1455520647,
+        "PP_delta_percent": 0.3035357148046008,
+        "PP_sign": 1,
+        "AR_control_ns": 4761545568,
+        "AR_candidate_ns": 4762277364,
+        "AR_delta_percent": -0.015366513625013631,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1457391606,
+        "PP_candidate_ns": 1455440159,
+        "PP_delta_percent": 0.13407950769620064,
+        "PP_sign": 1,
+        "AR_control_ns": 4762431945,
+        "AR_candidate_ns": 4770120548,
+        "AR_delta_percent": -0.16118257227741659,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 108544,
+      "AB": {
+        "PP_control_ns": 1462051058,
+        "PP_candidate_ns": 1453468333,
+        "PP_delta_percent": 0.5904996211568649,
+        "PP_sign": 1,
+        "AR_control_ns": 4764843051,
+        "AR_candidate_ns": 4766048686,
+        "AR_delta_percent": -0.025296321532373035,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1458365907,
+        "PP_candidate_ns": 1455296407,
+        "PP_delta_percent": 0.21091923165862664,
+        "PP_sign": 1,
+        "AR_control_ns": 4766107552,
+        "AR_candidate_ns": 4771383127,
+        "AR_delta_percent": -0.11056699618496178,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 110592,
+      "AB": {
+        "PP_control_ns": 1464192574,
+        "PP_candidate_ns": 1458319739,
+        "PP_delta_percent": 0.4027124397306125,
+        "PP_sign": 1,
+        "AR_control_ns": 4769030796,
+        "AR_candidate_ns": 4769970086,
+        "AR_delta_percent": -0.019691737748143187,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1460613568,
+        "PP_candidate_ns": 1458443090,
+        "PP_delta_percent": 0.14882157657588133,
+        "PP_sign": 1,
+        "AR_control_ns": 4768132098,
+        "AR_candidate_ns": 4776321742,
+        "AR_delta_percent": -0.1714634072488327,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 112640,
+      "AB": {
+        "PP_control_ns": 1465289094,
+        "PP_candidate_ns": 1458792513,
+        "PP_delta_percent": 0.44533961767049457,
+        "PP_sign": 1,
+        "AR_control_ns": 4771827043,
+        "AR_candidate_ns": 4771674240,
+        "AR_delta_percent": 0.003202293206000584,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1467048548,
+        "PP_candidate_ns": 1462313755,
+        "PP_delta_percent": 0.3237877633175925,
+        "PP_sign": 1,
+        "AR_control_ns": 4772445409,
+        "AR_candidate_ns": 4778328476,
+        "AR_delta_percent": -0.12311976938271918,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 114688,
+      "AB": {
+        "PP_control_ns": 1470898988,
+        "PP_candidate_ns": 1462150886,
+        "PP_delta_percent": 0.5983036418308473,
+        "PP_sign": 1,
+        "AR_control_ns": 4776071437,
+        "AR_candidate_ns": 4776875457,
+        "AR_delta_percent": -0.01683150434290253,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1466114426,
+        "PP_candidate_ns": 1464065341,
+        "PP_delta_percent": 0.13995857579692544,
+        "PP_sign": 1,
+        "AR_control_ns": 4777336626,
+        "AR_candidate_ns": 4785240467,
+        "AR_delta_percent": -0.16517123965883238,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 116736,
+      "AB": {
+        "PP_control_ns": 1469414970,
+        "PP_candidate_ns": 1464019385,
+        "PP_delta_percent": 0.36854600801614384,
+        "PP_sign": 1,
+        "AR_control_ns": 4785173455,
+        "AR_candidate_ns": 4780891815,
+        "AR_delta_percent": 0.08955734966782553,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1465982525,
+        "PP_candidate_ns": 1462728208,
+        "PP_delta_percent": 0.22248268558720513,
+        "PP_sign": 1,
+        "AR_control_ns": 4782330740,
+        "AR_candidate_ns": 4789778924,
+        "AR_delta_percent": -0.15550162373214368,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 118784,
+      "AB": {
+        "PP_control_ns": 1471678683,
+        "PP_candidate_ns": 1460919458,
+        "PP_delta_percent": 0.736469415961465,
+        "PP_sign": 1,
+        "AR_control_ns": 4784011599,
+        "AR_candidate_ns": 4783841908,
+        "AR_delta_percent": 0.003547169895314191,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1466949647,
+        "PP_candidate_ns": 1462856421,
+        "PP_delta_percent": 0.27981050916821315,
+        "PP_sign": 1,
+        "AR_control_ns": 4785612537,
+        "AR_candidate_ns": 4791380630,
+        "AR_delta_percent": -0.12038477936577541,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 120832,
+      "AB": {
+        "PP_control_ns": 1475366723,
+        "PP_candidate_ns": 1465097030,
+        "PP_delta_percent": 0.7009565093446405,
+        "PP_sign": 1,
+        "AR_control_ns": 4785617358,
+        "AR_candidate_ns": 4786021450,
+        "AR_delta_percent": -0.00844317151984348,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1471911392,
+        "PP_candidate_ns": 1469035534,
+        "PP_delta_percent": 0.19576503994899283,
+        "PP_sign": 1,
+        "AR_control_ns": 4784349783,
+        "AR_candidate_ns": 4791342845,
+        "AR_delta_percent": -0.14595202694162454,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 122880,
+      "AB": {
+        "PP_control_ns": 1472780262,
+        "PP_candidate_ns": 1466973370,
+        "PP_delta_percent": 0.3958416777531551,
+        "PP_sign": 1,
+        "AR_control_ns": 4792470372,
+        "AR_candidate_ns": 4792052009,
+        "AR_delta_percent": 0.008730351824526703,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1468341495,
+        "PP_candidate_ns": 1466514620,
+        "PP_delta_percent": 0.12457257330308784,
+        "PP_sign": 1,
+        "AR_control_ns": 4790036592,
+        "AR_candidate_ns": 4797393649,
+        "AR_delta_percent": -0.1533552911909481,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 124928,
+      "AB": {
+        "PP_control_ns": 1477907258,
+        "PP_candidate_ns": 1469900144,
+        "PP_delta_percent": 0.5447386363410003,
+        "PP_sign": 1,
+        "AR_control_ns": 4792817232,
+        "AR_candidate_ns": 4792284840,
+        "AR_delta_percent": 0.011109356346189139,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1473769019,
+        "PP_candidate_ns": 1468692396,
+        "PP_delta_percent": 0.34565597356030703,
+        "PP_sign": 1,
+        "AR_control_ns": 4792315473,
+        "AR_candidate_ns": 4800959361,
+        "AR_delta_percent": -0.18004501496549952,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 126976,
+      "AB": {
+        "PP_control_ns": 1477381778,
+        "PP_candidate_ns": 1471401323,
+        "PP_delta_percent": 0.40644621603347575,
+        "PP_sign": 1,
+        "AR_control_ns": 4796521243,
+        "AR_candidate_ns": 4796748686,
+        "AR_delta_percent": -0.004741607594824075,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1478123540,
+        "PP_candidate_ns": 1471486599,
+        "PP_delta_percent": 0.45103645554844773,
+        "PP_sign": 1,
+        "AR_control_ns": 4797258760,
+        "AR_candidate_ns": 4803062998,
+        "AR_delta_percent": -0.12084451114667641,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 129024,
+      "AB": {
+        "PP_control_ns": 1481257584,
+        "PP_candidate_ns": 1472909522,
+        "PP_delta_percent": 0.5667735780989811,
+        "PP_sign": 1,
+        "AR_control_ns": 4798772230,
+        "AR_candidate_ns": 4799593464,
+        "AR_delta_percent": -0.017110490839688335,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1475597136,
+        "PP_candidate_ns": 1475805265,
+        "PP_delta_percent": -0.014102741393865402,
+        "PP_sign": -1,
+        "AR_control_ns": 4799119091,
+        "AR_candidate_ns": 4804997101,
+        "AR_delta_percent": -0.12233118722957581,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 131072,
+      "AB": {
+        "PP_control_ns": 1483557198,
+        "PP_candidate_ns": 1474293373,
+        "PP_delta_percent": 0.6283569586390592,
+        "PP_sign": 1,
+        "AR_control_ns": 4805309014,
+        "AR_candidate_ns": 4804850340,
+        "AR_delta_percent": 0.009546062156849614,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1480709578,
+        "PP_candidate_ns": 1476278032,
+        "PP_delta_percent": 0.30018369873026735,
+        "PP_sign": 1,
+        "AR_control_ns": 4805316987,
+        "AR_candidate_ns": 4812343527,
+        "AR_delta_percent": -0.14601077334934823,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 133120,
+      "AB": {
+        "PP_control_ns": 1483707743,
+        "PP_candidate_ns": 1480596063,
+        "PP_delta_percent": 0.21016400608921518,
+        "PP_sign": 1,
+        "AR_control_ns": 4807371336,
+        "AR_candidate_ns": 4807351006,
+        "AR_delta_percent": 0.0004228940215646072,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1482291266,
+        "PP_candidate_ns": 1480170570,
+        "PP_delta_percent": 0.14327375796966427,
+        "PP_sign": 1,
+        "AR_control_ns": 4807183749,
+        "AR_candidate_ns": 4812943042,
+        "AR_delta_percent": -0.11966260455903396,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 135168,
+      "AB": {
+        "PP_control_ns": 1487467013,
+        "PP_candidate_ns": 1480418614,
+        "PP_delta_percent": 0.4761085096704951,
+        "PP_sign": 1,
+        "AR_control_ns": 4822608935,
+        "AR_candidate_ns": 4812643233,
+        "AR_delta_percent": 0.20707335901539078,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1482930846,
+        "PP_candidate_ns": 1480044850,
+        "PP_delta_percent": 0.19499382062644927,
+        "PP_sign": 1,
+        "AR_control_ns": 4811901671,
+        "AR_candidate_ns": 4817632521,
+        "AR_delta_percent": -0.11895573136845321,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 137216,
+      "AB": {
+        "PP_control_ns": 1488234973,
+        "PP_candidate_ns": 1482441710,
+        "PP_delta_percent": 0.3907919590308883,
+        "PP_sign": 1,
+        "AR_control_ns": 4812767482,
+        "AR_candidate_ns": 4813435481,
+        "AR_delta_percent": -0.013877801055748689,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1485707505,
+        "PP_candidate_ns": 1482880783,
+        "PP_delta_percent": 0.19062368549151265,
+        "PP_sign": 1,
+        "AR_control_ns": 4814584863,
+        "AR_candidate_ns": 4819582646,
+        "AR_delta_percent": -0.10369742293241713,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 139264,
+      "AB": {
+        "PP_control_ns": 1491946984,
+        "PP_candidate_ns": 1483738934,
+        "PP_delta_percent": 0.5532004190165707,
+        "PP_sign": 1,
+        "AR_control_ns": 4819353250,
+        "AR_candidate_ns": 4820957243,
+        "AR_delta_percent": -0.03327125546132955,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1488715158,
+        "PP_candidate_ns": 1485147018,
+        "PP_delta_percent": 0.24025500214821158,
+        "PP_sign": 1,
+        "AR_control_ns": 4819711547,
+        "AR_candidate_ns": 4825105398,
+        "AR_delta_percent": -0.111787216134921,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 141312,
+      "AB": {
+        "PP_control_ns": 1493993225,
+        "PP_candidate_ns": 1488127242,
+        "PP_delta_percent": 0.39418557999894477,
+        "PP_sign": 1,
+        "AR_control_ns": 4821503452,
+        "AR_candidate_ns": 4822608440,
+        "AR_delta_percent": -0.022912662592196684,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1487678669,
+        "PP_candidate_ns": 1484098691,
+        "PP_delta_percent": 0.24122236760331459,
+        "PP_sign": 1,
+        "AR_control_ns": 4822373559,
+        "AR_candidate_ns": 4829223784,
+        "AR_delta_percent": -0.1418494007814652,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 143360,
+      "AB": {
+        "PP_control_ns": 1493666412,
+        "PP_candidate_ns": 1493076096,
+        "PP_delta_percent": 0.03953689979911111,
+        "PP_sign": 1,
+        "AR_control_ns": 4827572582,
+        "AR_candidate_ns": 4826950321,
+        "AR_delta_percent": 0.012891390186735671,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1491621010,
+        "PP_candidate_ns": 1486748159,
+        "PP_delta_percent": 0.3277522807411796,
+        "PP_sign": 1,
+        "AR_control_ns": 4827090543,
+        "AR_candidate_ns": 4833817959,
+        "AR_delta_percent": -0.13917396263287787,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 145408,
+      "AB": {
+        "PP_control_ns": 1497377143,
+        "PP_candidate_ns": 1490796899,
+        "PP_delta_percent": 0.44139104424042674,
+        "PP_sign": 1,
+        "AR_control_ns": 4829230928,
+        "AR_candidate_ns": 4829968304,
+        "AR_delta_percent": -0.015266684035779958,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1494003359,
+        "PP_candidate_ns": 1488610475,
+        "PP_delta_percent": 0.3622763705192925,
+        "PP_sign": 1,
+        "AR_control_ns": 4829027484,
+        "AR_candidate_ns": 4836959648,
+        "AR_delta_percent": -0.16399070030033874,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 147456,
+      "AB": {
+        "PP_control_ns": 1499919153,
+        "PP_candidate_ns": 1492717597,
+        "PP_delta_percent": 0.4824459773552197,
+        "PP_sign": 1,
+        "AR_control_ns": 4834677174,
+        "AR_candidate_ns": 4834393903,
+        "AR_delta_percent": 0.005859493572176963,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1501130721,
+        "PP_candidate_ns": 1493686385,
+        "PP_delta_percent": 0.49838681498057574,
+        "PP_sign": 1,
+        "AR_control_ns": 4836136629,
+        "AR_candidate_ns": 4841380089,
+        "AR_delta_percent": -0.10830506805102036,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 149504,
+      "AB": {
+        "PP_control_ns": 1498335292,
+        "PP_candidate_ns": 1494914980,
+        "PP_delta_percent": 0.22879642292433247,
+        "PP_sign": 1,
+        "AR_control_ns": 4837888574,
+        "AR_candidate_ns": 4837025687,
+        "AR_delta_percent": 0.017839206484247062,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1497165233,
+        "PP_candidate_ns": 1493947119,
+        "PP_delta_percent": 0.21541016807570149,
+        "PP_sign": 1,
+        "AR_control_ns": 4838410952,
+        "AR_candidate_ns": 4843439376,
+        "AR_delta_percent": -0.10381928232480059,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 151552,
+      "AB": {
+        "PP_control_ns": 1499557362,
+        "PP_candidate_ns": 1492304891,
+        "PP_delta_percent": 0.48599123702798347,
+        "PP_sign": 1,
+        "AR_control_ns": 4843047589,
+        "AR_candidate_ns": 4843573723,
+        "AR_delta_percent": -0.010862516606315317,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1496790619,
+        "PP_candidate_ns": 1492246178,
+        "PP_delta_percent": 0.3045369502028639,
+        "PP_sign": 1,
+        "AR_control_ns": 4845332071,
+        "AR_candidate_ns": 4851621639,
+        "AR_delta_percent": -0.12963846870170165,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 153600,
+      "AB": {
+        "PP_control_ns": 1505249717,
+        "PP_candidate_ns": 1498232541,
+        "PP_delta_percent": 0.46836360898398083,
+        "PP_sign": 1,
+        "AR_control_ns": 4845222185,
+        "AR_candidate_ns": 4847354839,
+        "AR_delta_percent": -0.04399624271038434,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1501740286,
+        "PP_candidate_ns": 1503874766,
+        "PP_delta_percent": -0.14193203106115554,
+        "PP_sign": -1,
+        "AR_control_ns": 4846005243,
+        "AR_candidate_ns": 4853508150,
+        "AR_delta_percent": -0.1545872957893354,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 155648,
+      "AB": {
+        "PP_control_ns": 1505344396,
+        "PP_candidate_ns": 1501770470,
+        "PP_delta_percent": 0.23798084137318268,
+        "PP_sign": 1,
+        "AR_control_ns": 4852151078,
+        "AR_candidate_ns": 4854321085,
+        "AR_delta_percent": -0.04470258481058016,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1507630429,
+        "PP_candidate_ns": 1502957928,
+        "PP_delta_percent": 0.3108870124007889,
+        "PP_sign": 1,
+        "AR_control_ns": 4853376663,
+        "AR_candidate_ns": 4861682295,
+        "AR_delta_percent": -0.17083864177101685,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 157696,
+      "AB": {
+        "PP_control_ns": 1503856932,
+        "PP_candidate_ns": 1501971141,
+        "PP_delta_percent": 0.12555440970353504,
+        "PP_sign": 1,
+        "AR_control_ns": 4854829264,
+        "AR_candidate_ns": 4855910335,
+        "AR_delta_percent": -0.022262993453729,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1502733774,
+        "PP_candidate_ns": 1497583495,
+        "PP_delta_percent": 0.34390596699251147,
+        "PP_sign": 1,
+        "AR_control_ns": 4856656202,
+        "AR_candidate_ns": 4862454065,
+        "AR_delta_percent": -0.11923738347952907,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 159744,
+      "AB": {
+        "PP_control_ns": 1507303631,
+        "PP_candidate_ns": 1498874114,
+        "PP_delta_percent": 0.5623899246284535,
+        "PP_sign": 1,
+        "AR_control_ns": 4862474721,
+        "AR_candidate_ns": 4861044886,
+        "AR_delta_percent": 0.029414149293662786,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1503959710,
+        "PP_candidate_ns": 1503103835,
+        "PP_delta_percent": 0.05694051069998102,
+        "PP_sign": 1,
+        "AR_control_ns": 4860694782,
+        "AR_candidate_ns": 4867706549,
+        "AR_delta_percent": -0.14404662502591628,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 161792,
+      "AB": {
+        "PP_control_ns": 1514462571,
+        "PP_candidate_ns": 1506182781,
+        "PP_delta_percent": 0.5497201338673384,
+        "PP_sign": 1,
+        "AR_control_ns": 4862490612,
+        "AR_candidate_ns": 4863457456,
+        "AR_delta_percent": -0.019879766786223534,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1508758791,
+        "PP_candidate_ns": 1507835536,
+        "PP_delta_percent": 0.061230484224374986,
+        "PP_sign": 1,
+        "AR_control_ns": 4863769936,
+        "AR_candidate_ns": 4869078105,
+        "AR_delta_percent": -0.10901794724855826,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 163840,
+      "AB": {
+        "PP_control_ns": 1511760228,
+        "PP_candidate_ns": 1506160718,
+        "PP_delta_percent": 0.37177373789401935,
+        "PP_sign": 1,
+        "AR_control_ns": 4866496318,
+        "AR_candidate_ns": 4868606668,
+        "AR_delta_percent": -0.04334607709985579,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1508320908,
+        "PP_candidate_ns": 1503156927,
+        "PP_delta_percent": 0.34354237453479136,
+        "PP_sign": 1,
+        "AR_control_ns": 4865828675,
+        "AR_candidate_ns": 4873741696,
+        "AR_delta_percent": -0.16236028689198714,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 165888,
+      "AB": {
+        "PP_control_ns": 1520186478,
+        "PP_candidate_ns": 1504950404,
+        "PP_delta_percent": 1.0123970836184446,
+        "PP_sign": 1,
+        "AR_control_ns": 4869677963,
+        "AR_candidate_ns": 4868993558,
+        "AR_delta_percent": 0.014056395676997525,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1508083360,
+        "PP_candidate_ns": 1510675962,
+        "PP_delta_percent": -0.1716186703975634,
+        "PP_sign": -1,
+        "AR_control_ns": 4868874480,
+        "AR_candidate_ns": 4877650504,
+        "AR_delta_percent": -0.17992318213047598,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 167936,
+      "AB": {
+        "PP_control_ns": 1513410893,
+        "PP_candidate_ns": 1504711217,
+        "PP_delta_percent": 0.5781625006654018,
+        "PP_sign": 1,
+        "AR_control_ns": 4875669403,
+        "AR_candidate_ns": 4873509976,
+        "AR_delta_percent": 0.0443094814750411,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1507920521,
+        "PP_candidate_ns": 1505238621,
+        "PP_delta_percent": 0.1781710861377108,
+        "PP_sign": 1,
+        "AR_control_ns": 4876558783,
+        "AR_candidate_ns": 4881453066,
+        "AR_delta_percent": -0.10026283022343004,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 169984,
+      "AB": {
+        "PP_control_ns": 1517788250,
+        "PP_candidate_ns": 1508711525,
+        "PP_delta_percent": 0.6016209758853668,
+        "PP_sign": 1,
+        "AR_control_ns": 4877276947,
+        "AR_candidate_ns": 4875708141,
+        "AR_delta_percent": 0.032175962027092136,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1510725169,
+        "PP_candidate_ns": 1510522518,
+        "PP_delta_percent": 0.013415953591232726,
+        "PP_sign": 1,
+        "AR_control_ns": 4876727338,
+        "AR_candidate_ns": 4884170693,
+        "AR_delta_percent": -0.15239751982189784,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 172032,
+      "AB": {
+        "PP_control_ns": 1518033026,
+        "PP_candidate_ns": 1510395490,
+        "PP_delta_percent": 0.5056646454896393,
+        "PP_sign": 1,
+        "AR_control_ns": 4885358908,
+        "AR_candidate_ns": 4886036725,
+        "AR_delta_percent": -0.013872531832023837,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1514651261,
+        "PP_candidate_ns": 1511973417,
+        "PP_delta_percent": 0.1771091984747507,
+        "PP_sign": 1,
+        "AR_control_ns": 4886539339,
+        "AR_candidate_ns": 4892246265,
+        "AR_delta_percent": -0.11665246782093461,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 174080,
+      "AB": {
+        "PP_control_ns": 1522422703,
+        "PP_candidate_ns": 1513051950,
+        "PP_delta_percent": 0.619327908734396,
+        "PP_sign": 1,
+        "AR_control_ns": 4883692853,
+        "AR_candidate_ns": 4884384196,
+        "AR_delta_percent": -0.014154148655344638,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1515869587,
+        "PP_candidate_ns": 1513718297,
+        "PP_delta_percent": 0.1421195743133704,
+        "PP_sign": 1,
+        "AR_control_ns": 4882463847,
+        "AR_candidate_ns": 4891495045,
+        "AR_delta_percent": -0.18463062758760293,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 176128,
+      "AB": {
+        "PP_control_ns": 1519168535,
+        "PP_candidate_ns": 1513629604,
+        "PP_delta_percent": 0.36593701559235625,
+        "PP_sign": 1,
+        "AR_control_ns": 4886738245,
+        "AR_candidate_ns": 4890279810,
+        "AR_delta_percent": -0.07242049816368279,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1517011847,
+        "PP_candidate_ns": 1513051735,
+        "PP_delta_percent": 0.2617301119581347,
+        "PP_sign": 1,
+        "AR_control_ns": 4887035195,
+        "AR_candidate_ns": 4895014296,
+        "AR_delta_percent": -0.1630046516211441,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 178176,
+      "AB": {
+        "PP_control_ns": 1524830392,
+        "PP_candidate_ns": 1517297199,
+        "PP_delta_percent": 0.4964876363684634,
+        "PP_sign": 1,
+        "AR_control_ns": 4891184993,
+        "AR_candidate_ns": 4891164418,
+        "AR_delta_percent": 0.0004206564785326339,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1520158327,
+        "PP_candidate_ns": 1516837528,
+        "PP_delta_percent": 0.21892911657971584,
+        "PP_sign": 1,
+        "AR_control_ns": 4888069101,
+        "AR_candidate_ns": 4897117061,
+        "AR_delta_percent": -0.18476094990778902,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 180224,
+      "AB": {
+        "PP_control_ns": 1527899761,
+        "PP_candidate_ns": 1520606574,
+        "PP_delta_percent": 0.47962353475922825,
+        "PP_sign": 1,
+        "AR_control_ns": 4893596262,
+        "AR_candidate_ns": 4892621392,
+        "AR_delta_percent": 0.01992531041935975,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1522531926,
+        "PP_candidate_ns": 1522186645,
+        "PP_delta_percent": 0.02268322358064047,
+        "PP_sign": 1,
+        "AR_control_ns": 4892621990,
+        "AR_candidate_ns": 4900718930,
+        "AR_delta_percent": -0.16521943240682851,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 182272,
+      "AB": {
+        "PP_control_ns": 1527069325,
+        "PP_candidate_ns": 1520474774,
+        "PP_delta_percent": 0.43371656753313553,
+        "PP_sign": 1,
+        "AR_control_ns": 4896486051,
+        "AR_candidate_ns": 4896009628,
+        "AR_delta_percent": 0.009730842792370424,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1523189567,
+        "PP_candidate_ns": 1522004613,
+        "PP_delta_percent": 0.07785482316406094,
+        "PP_sign": 1,
+        "AR_control_ns": 4897812053,
+        "AR_candidate_ns": 4906120718,
+        "AR_delta_percent": -0.1693530485199121,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 184320,
+      "AB": {
+        "PP_control_ns": 1528311128,
+        "PP_candidate_ns": 1519598874,
+        "PP_delta_percent": 0.573325905215168,
+        "PP_sign": 1,
+        "AR_control_ns": 4901853939,
+        "AR_candidate_ns": 4903698739,
+        "AR_delta_percent": -0.03762058189521255,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1527404431,
+        "PP_candidate_ns": 1521601265,
+        "PP_delta_percent": 0.3813854610590114,
+        "PP_sign": 1,
+        "AR_control_ns": 4901077554,
+        "AR_candidate_ns": 4908167385,
+        "AR_delta_percent": -0.14444965796536297,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 186368,
+      "AB": {
+        "PP_control_ns": 1530390952,
+        "PP_candidate_ns": 1523931433,
+        "PP_delta_percent": 0.4238720233812514,
+        "PP_sign": 1,
+        "AR_control_ns": 4902954971,
+        "AR_candidate_ns": 4904005042,
+        "AR_delta_percent": -0.021412518767960922,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1527449337,
+        "PP_candidate_ns": 1524334434,
+        "PP_delta_percent": 0.20434511813960637,
+        "PP_sign": 1,
+        "AR_control_ns": 4902196128,
+        "AR_candidate_ns": 4910929617,
+        "AR_delta_percent": -0.17783779612250142,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 188416,
+      "AB": {
+        "PP_control_ns": 1528646168,
+        "PP_candidate_ns": 1523276136,
+        "PP_delta_percent": 0.35253174871506027,
+        "PP_sign": 1,
+        "AR_control_ns": 4907900031,
+        "AR_candidate_ns": 4907705541,
+        "AR_delta_percent": 0.003962951696575717,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1527101493,
+        "PP_candidate_ns": 1524488324,
+        "PP_delta_percent": 0.1714128576034932,
+        "PP_sign": 1,
+        "AR_control_ns": 4906933973,
+        "AR_candidate_ns": 4913677139,
+        "AR_delta_percent": -0.1372325818169715,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 190464,
+      "AB": {
+        "PP_control_ns": 1529996850,
+        "PP_candidate_ns": 1524017135,
+        "PP_delta_percent": 0.3923653391206786,
+        "PP_sign": 1,
+        "AR_control_ns": 4911343488,
+        "AR_candidate_ns": 4910206649,
+        "AR_delta_percent": 0.023152569357371665,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1523604515,
+        "PP_candidate_ns": 1524710652,
+        "PP_delta_percent": -0.07254733864087938,
+        "PP_sign": -1,
+        "AR_control_ns": 4909367204,
+        "AR_candidate_ns": 4915680630,
+        "AR_delta_percent": -0.12843442190832483,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 192512,
+      "AB": {
+        "PP_control_ns": 1534574113,
+        "PP_candidate_ns": 1526409123,
+        "PP_delta_percent": 0.5349149108826441,
+        "PP_sign": 1,
+        "AR_control_ns": 4912598848,
+        "AR_candidate_ns": 4913123728,
+        "AR_delta_percent": -0.010683223730123004,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1530944264,
+        "PP_candidate_ns": 1526322558,
+        "PP_delta_percent": 0.30280008480356874,
+        "PP_sign": 1,
+        "AR_control_ns": 4913881325,
+        "AR_candidate_ns": 4920750208,
+        "AR_delta_percent": -0.13959015820052778,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 194560,
+      "AB": {
+        "PP_control_ns": 1535924545,
+        "PP_candidate_ns": 1530126678,
+        "PP_delta_percent": 0.3789141829471455,
+        "PP_sign": 1,
+        "AR_control_ns": 4916375938,
+        "AR_candidate_ns": 4915287426,
+        "AR_delta_percent": 0.02214543943538654,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1533482449,
+        "PP_candidate_ns": 1529372910,
+        "PP_delta_percent": 0.26870745343593144,
+        "PP_sign": 1,
+        "AR_control_ns": 4917694872,
+        "AR_candidate_ns": 4921985348,
+        "AR_delta_percent": -0.0871696215378494,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 196608,
+      "AB": {
+        "PP_control_ns": 1538270744,
+        "PP_candidate_ns": 1530213383,
+        "PP_delta_percent": 0.5265514659271543,
+        "PP_sign": 1,
+        "AR_control_ns": 4920640956,
+        "AR_candidate_ns": 4920967986,
+        "AR_delta_percent": -0.006645643721527759,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1534937580,
+        "PP_candidate_ns": 1528224121,
+        "PP_delta_percent": 0.43929806549624534,
+        "PP_sign": 1,
+        "AR_control_ns": 4920195343,
+        "AR_candidate_ns": 4927886608,
+        "AR_delta_percent": -0.15607633884095248,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 198656,
+      "AB": {
+        "PP_control_ns": 1537456279,
+        "PP_candidate_ns": 1529764501,
+        "PP_delta_percent": 0.5028079808997999,
+        "PP_sign": 1,
+        "AR_control_ns": 4923779293,
+        "AR_candidate_ns": 4923312399,
+        "AR_delta_percent": 0.009483330777361057,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1534415860,
+        "PP_candidate_ns": 1531541157,
+        "PP_delta_percent": 0.18770001621314575,
+        "PP_sign": 1,
+        "AR_control_ns": 4922356931,
+        "AR_candidate_ns": 4928986742,
+        "AR_delta_percent": -0.134506569950924,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 200704,
+      "AB": {
+        "PP_control_ns": 1535947880,
+        "PP_candidate_ns": 1531165934,
+        "PP_delta_percent": 0.31230749677846475,
+        "PP_sign": 1,
+        "AR_control_ns": 4929320611,
+        "AR_candidate_ns": 4927392889,
+        "AR_delta_percent": 0.039122555140741484,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1534890495,
+        "PP_candidate_ns": 1533841497,
+        "PP_delta_percent": 0.06839024775713184,
+        "PP_sign": 1,
+        "AR_control_ns": 4928521511,
+        "AR_candidate_ns": 4932908550,
+        "AR_delta_percent": -0.08893412386491535,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 202752,
+      "AB": {
+        "PP_control_ns": 1545231230,
+        "PP_candidate_ns": 1536251956,
+        "PP_delta_percent": 0.5844922745211463,
+        "PP_sign": 1,
+        "AR_control_ns": 4932043438,
+        "AR_candidate_ns": 4931587777,
+        "AR_delta_percent": 0.009239640874387705,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1541153990,
+        "PP_candidate_ns": 1536815401,
+        "PP_delta_percent": 0.282310354072252,
+        "PP_sign": 1,
+        "AR_control_ns": 4930235781,
+        "AR_candidate_ns": 4939303300,
+        "AR_delta_percent": -0.18357890676606153,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 204800,
+      "AB": {
+        "PP_control_ns": 1540629678,
+        "PP_candidate_ns": 1534309611,
+        "PP_delta_percent": 0.41191601451814147,
+        "PP_sign": 1,
+        "AR_control_ns": 4936047345,
+        "AR_candidate_ns": 4933764174,
+        "AR_delta_percent": 0.04627645180188947,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1540585201,
+        "PP_candidate_ns": 1536062444,
+        "PP_delta_percent": 0.29443835552820796,
+        "PP_sign": 1,
+        "AR_control_ns": 4935242101,
+        "AR_candidate_ns": 4941649636,
+        "AR_delta_percent": -0.12966388700083067,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 206848,
+      "AB": {
+        "PP_control_ns": 1546563430,
+        "PP_candidate_ns": 1540353069,
+        "PP_delta_percent": 0.4031777600204204,
+        "PP_sign": 1,
+        "AR_control_ns": 4936159937,
+        "AR_candidate_ns": 4936845099,
+        "AR_delta_percent": -0.013878539558366645,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1540277206,
+        "PP_candidate_ns": 1539225624,
+        "PP_delta_percent": 0.06831889903620783,
+        "PP_sign": 1,
+        "AR_control_ns": 4937518456,
+        "AR_candidate_ns": 4943995013,
+        "AR_delta_percent": -0.13099845333521173,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 208896,
+      "AB": {
+        "PP_control_ns": 1545691867,
+        "PP_candidate_ns": 1541182466,
+        "PP_delta_percent": 0.2925935831403366,
+        "PP_sign": 1,
+        "AR_control_ns": 4943742298,
+        "AR_candidate_ns": 4946129091,
+        "AR_delta_percent": -0.048255776509008225,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1543165903,
+        "PP_candidate_ns": 1539256908,
+        "PP_delta_percent": 0.25395338358942743,
+        "PP_sign": 1,
+        "AR_control_ns": 4940400167,
+        "AR_candidate_ns": 4949006077,
+        "AR_delta_percent": -0.17389168382708373,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 210944,
+      "AB": {
+        "PP_control_ns": 1549479381,
+        "PP_candidate_ns": 1542558868,
+        "PP_delta_percent": 0.44863850213851286,
+        "PP_sign": 1,
+        "AR_control_ns": 4945793814,
+        "AR_candidate_ns": 4945519738,
+        "AR_delta_percent": 0.005541904886034043,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1544401180,
+        "PP_candidate_ns": 1542201894,
+        "PP_delta_percent": 0.14260687971895333,
+        "PP_sign": 1,
+        "AR_control_ns": 4943725848,
+        "AR_candidate_ns": 4951360275,
+        "AR_delta_percent": -0.15418847702412444,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 212992,
+      "AB": {
+        "PP_control_ns": 1547651721,
+        "PP_candidate_ns": 1541076612,
+        "PP_delta_percent": 0.42665685461716685,
+        "PP_sign": 1,
+        "AR_control_ns": 4947687243,
+        "AR_candidate_ns": 4948827126,
+        "AR_delta_percent": -0.023033397024747878,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1546517797,
+        "PP_candidate_ns": 1542493593,
+        "PP_delta_percent": 0.26088951151967604,
+        "PP_sign": 1,
+        "AR_control_ns": 4948788726,
+        "AR_candidate_ns": 4955880321,
+        "AR_delta_percent": -0.14309455718593814,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 215040,
+      "AB": {
+        "PP_control_ns": 1553180473,
+        "PP_candidate_ns": 1546226250,
+        "PP_delta_percent": 0.4497545556479849,
+        "PP_sign": 1,
+        "AR_control_ns": 4952433605,
+        "AR_candidate_ns": 4949993386,
+        "AR_delta_percent": 0.049297419404673117,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1549840783,
+        "PP_candidate_ns": 1546272139,
+        "PP_delta_percent": 0.23079016364531418,
+        "PP_sign": 1,
+        "AR_control_ns": 4949985019,
+        "AR_candidate_ns": 4958164371,
+        "AR_delta_percent": -0.16496734250765321,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 217088,
+      "AB": {
+        "PP_control_ns": 1554050339,
+        "PP_candidate_ns": 1548897047,
+        "PP_delta_percent": 0.3327072002610642,
+        "PP_sign": 1,
+        "AR_control_ns": 4958795697,
+        "AR_candidate_ns": 4958216982,
+        "AR_delta_percent": 0.011671836914377298,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1549082619,
+        "PP_candidate_ns": 1547305710,
+        "PP_delta_percent": 0.11483890924179424,
+        "PP_sign": 1,
+        "AR_control_ns": 4960261550,
+        "AR_candidate_ns": 4964694032,
+        "AR_delta_percent": -0.08928006381521962,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 219136,
+      "AB": {
+        "PP_control_ns": 1557655297,
+        "PP_candidate_ns": 1549273494,
+        "PP_delta_percent": 0.5410150649617969,
+        "PP_sign": 1,
+        "AR_control_ns": 4959446739,
+        "AR_candidate_ns": 4958506407,
+        "AR_delta_percent": 0.018964017040948435,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1553759752,
+        "PP_candidate_ns": 1552397556,
+        "PP_delta_percent": 0.08774788357113338,
+        "PP_sign": 1,
+        "AR_control_ns": 4957703495,
+        "AR_candidate_ns": 4964635449,
+        "AR_delta_percent": -0.13962664673387581,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 221184,
+      "AB": {
+        "PP_control_ns": 1555745471,
+        "PP_candidate_ns": 1552903734,
+        "PP_delta_percent": 0.18299505228699514,
+        "PP_sign": 1,
+        "AR_control_ns": 4960584799,
+        "AR_candidate_ns": 4961287031,
+        "AR_delta_percent": -0.014154230456979984,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1555217814,
+        "PP_candidate_ns": 1551760287,
+        "PP_delta_percent": 0.22281321599513262,
+        "PP_sign": 1,
+        "AR_control_ns": 4962440342,
+        "AR_candidate_ns": 4969165997,
+        "AR_delta_percent": -0.13534776266400506,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 223232,
+      "AB": {
+        "PP_control_ns": 1558284556,
+        "PP_candidate_ns": 1554470837,
+        "PP_delta_percent": 0.2453387293749532,
+        "PP_sign": 1,
+        "AR_control_ns": 4965397931,
+        "AR_candidate_ns": 4963108099,
+        "AR_delta_percent": 0.04613705674598082,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1554923799,
+        "PP_candidate_ns": 1551667985,
+        "PP_delta_percent": 0.20982671753712828,
+        "PP_sign": 1,
+        "AR_control_ns": 4963698593,
+        "AR_candidate_ns": 4973125200,
+        "AR_delta_percent": -0.18955096887566797,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 225280,
+      "AB": {
+        "PP_control_ns": 1561005337,
+        "PP_candidate_ns": 1553970484,
+        "PP_delta_percent": 0.45270184166509564,
+        "PP_sign": 1,
+        "AR_control_ns": 4968247000,
+        "AR_candidate_ns": 4965291291,
+        "AR_delta_percent": 0.05952740386767371,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1555444314,
+        "PP_candidate_ns": 1554590672,
+        "PP_delta_percent": 0.05491104606344891,
+        "PP_sign": 1,
+        "AR_control_ns": 4967155441,
+        "AR_candidate_ns": 4974849886,
+        "AR_delta_percent": -0.15466687792235426,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 227328,
+      "AB": {
+        "PP_control_ns": 1563252828,
+        "PP_candidate_ns": 1559555934,
+        "PP_delta_percent": 0.23704786211278012,
+        "PP_sign": 1,
+        "AR_control_ns": 4969925459,
+        "AR_candidate_ns": 4969958995,
+        "AR_delta_percent": -0.0006747741788964197,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1561829666,
+        "PP_candidate_ns": 1556115703,
+        "PP_delta_percent": 0.3671939682238397,
+        "PP_sign": 1,
+        "AR_control_ns": 4969424628,
+        "AR_candidate_ns": 4978416019,
+        "AR_delta_percent": -0.1806074656212856,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 229376,
+      "AB": {
+        "PP_control_ns": 1561802751,
+        "PP_candidate_ns": 1556917509,
+        "PP_delta_percent": 0.31377654703991126,
+        "PP_sign": 1,
+        "AR_control_ns": 4973834815,
+        "AR_candidate_ns": 4974482953,
+        "AR_delta_percent": -0.013029253615375692,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1561572060,
+        "PP_candidate_ns": 1557700932,
+        "PP_delta_percent": 0.24851548333027512,
+        "PP_sign": 1,
+        "AR_control_ns": 4972192433,
+        "AR_candidate_ns": 4980311893,
+        "AR_delta_percent": -0.16303115496465553,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 231424,
+      "AB": {
+        "PP_control_ns": 1564589911,
+        "PP_candidate_ns": 1564156246,
+        "PP_delta_percent": 0.027725171389303777,
+        "PP_sign": 1,
+        "AR_control_ns": 4975491724,
+        "AR_candidate_ns": 4975548207,
+        "AR_delta_percent": -0.0011352115917706352,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1563470241,
+        "PP_candidate_ns": 1560109801,
+        "PP_delta_percent": 0.21539765969331284,
+        "PP_sign": 1,
+        "AR_control_ns": 4974338593,
+        "AR_candidate_ns": 4982391451,
+        "AR_delta_percent": -0.16162636113996495,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 233472,
+      "AB": {
+        "PP_control_ns": 1569822371,
+        "PP_candidate_ns": 1561901465,
+        "PP_delta_percent": 0.5071322472957666,
+        "PP_sign": 1,
+        "AR_control_ns": 4981148097,
+        "AR_candidate_ns": 4980735527,
+        "AR_delta_percent": 0.008283314738626554,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1566694981,
+        "PP_candidate_ns": 1568896379,
+        "PP_delta_percent": -0.140315066658714,
+        "PP_sign": -1,
+        "AR_control_ns": 4979903411,
+        "AR_candidate_ns": 4986673789,
+        "AR_delta_percent": -0.13576941838334475,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 235520,
+      "AB": {
+        "PP_control_ns": 1574269941,
+        "PP_candidate_ns": 1567379539,
+        "PP_delta_percent": 0.4396128588227028,
+        "PP_sign": 1,
+        "AR_control_ns": 4987455735,
+        "AR_candidate_ns": 4983494990,
+        "AR_delta_percent": 0.07947725457631091,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1569890630,
+        "PP_candidate_ns": 1567390372,
+        "PP_delta_percent": 0.15951724884016322,
+        "PP_sign": 1,
+        "AR_control_ns": 4985817308,
+        "AR_candidate_ns": 4992177047,
+        "AR_delta_percent": -0.12739409961074644,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 237568,
+      "AB": {
+        "PP_control_ns": 1574050144,
+        "PP_candidate_ns": 1566618207,
+        "PP_delta_percent": 0.47439363124930156,
+        "PP_sign": 1,
+        "AR_control_ns": 4990717597,
+        "AR_candidate_ns": 4992387175,
+        "AR_delta_percent": -0.03344247834704447,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1572149343,
+        "PP_candidate_ns": 1571630418,
+        "PP_delta_percent": 0.03301825887668713,
+        "PP_sign": 1,
+        "AR_control_ns": 4993534963,
+        "AR_candidate_ns": 4996467995,
+        "AR_delta_percent": -0.05870210722724743,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 239616,
+      "AB": {
+        "PP_control_ns": 1575111486,
+        "PP_candidate_ns": 1568136357,
+        "PP_delta_percent": 0.4448037295266919,
+        "PP_sign": 1,
+        "AR_control_ns": 4994121526,
+        "AR_candidate_ns": 4992452550,
+        "AR_delta_percent": 0.0334299822238671,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1571698472,
+        "PP_candidate_ns": 1568787863,
+        "PP_delta_percent": 0.18553235071783572,
+        "PP_sign": 1,
+        "AR_control_ns": 4993991515,
+        "AR_candidate_ns": 4998152516,
+        "AR_delta_percent": -0.083250780897139,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 241664,
+      "AB": {
+        "PP_control_ns": 1575891675,
+        "PP_candidate_ns": 1566953836,
+        "PP_delta_percent": 0.5703958083931708,
+        "PP_sign": 1,
+        "AR_control_ns": 4997782701,
+        "AR_candidate_ns": 4999494400,
+        "AR_delta_percent": -0.034237442090144156,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1572008802,
+        "PP_candidate_ns": 1570603588,
+        "PP_delta_percent": 0.08946967972926852,
+        "PP_sign": 1,
+        "AR_control_ns": 4997877674,
+        "AR_candidate_ns": 5002117632,
+        "AR_delta_percent": -0.0847632605214191,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 243712,
+      "AB": {
+        "PP_control_ns": 1578755694,
+        "PP_candidate_ns": 1573485521,
+        "PP_delta_percent": 0.3349362246848409,
+        "PP_sign": 1,
+        "AR_control_ns": 5001020164,
+        "AR_candidate_ns": 5002040967,
+        "AR_delta_percent": -0.02040772969942771,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1578366565,
+        "PP_candidate_ns": 1575128718,
+        "PP_delta_percent": 0.20556078769938343,
+        "PP_sign": 1,
+        "AR_control_ns": 5000800175,
+        "AR_candidate_ns": 5008592579,
+        "AR_delta_percent": -0.15558071208810134,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 245760,
+      "AB": {
+        "PP_control_ns": 1584914722,
+        "PP_candidate_ns": 1574825646,
+        "PP_delta_percent": 0.6406471742205804,
+        "PP_sign": 1,
+        "AR_control_ns": 5006853785,
+        "AR_candidate_ns": 5005195313,
+        "AR_delta_percent": 0.033135010649683314,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1577241660,
+        "PP_candidate_ns": 1575407889,
+        "PP_delta_percent": 0.11639975988466057,
+        "PP_sign": 1,
+        "AR_control_ns": 5007034896,
+        "AR_candidate_ns": 5012935657,
+        "AR_delta_percent": -0.11771068698558403,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 247808,
+      "AB": {
+        "PP_control_ns": 1584680166,
+        "PP_candidate_ns": 1579221917,
+        "PP_delta_percent": 0.34562900509694483,
+        "PP_sign": 1,
+        "AR_control_ns": 5008217216,
+        "AR_candidate_ns": 5010939936,
+        "AR_delta_percent": -0.0543355145895726,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1579876253,
+        "PP_candidate_ns": 1579204007,
+        "PP_delta_percent": 0.04256866098491352,
+        "PP_sign": 1,
+        "AR_control_ns": 5009172157,
+        "AR_candidate_ns": 5014876924,
+        "AR_delta_percent": -0.11375686953947665,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 249856,
+      "AB": {
+        "PP_control_ns": 1585181273,
+        "PP_candidate_ns": 1578889131,
+        "PP_delta_percent": 0.39851702544907824,
+        "PP_sign": 1,
+        "AR_control_ns": 5014048748,
+        "AR_candidate_ns": 5013971271,
+        "AR_delta_percent": 0.0015452222562206222,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1583867914,
+        "PP_candidate_ns": 1583040873,
+        "PP_delta_percent": 0.05224381847025121,
+        "PP_sign": 1,
+        "AR_control_ns": 5013367438,
+        "AR_candidate_ns": 5018664166,
+        "AR_delta_percent": -0.10554059456466129,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 251904,
+      "AB": {
+        "PP_control_ns": 1591716312,
+        "PP_candidate_ns": 1583780413,
+        "PP_delta_percent": 0.5010731875997761,
+        "PP_sign": 1,
+        "AR_control_ns": 5015861159,
+        "AR_candidate_ns": 5015812812,
+        "AR_delta_percent": 0.0009638916325651748,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1588081169,
+        "PP_candidate_ns": 1584172634,
+        "PP_delta_percent": 0.2467240574741553,
+        "PP_sign": 1,
+        "AR_control_ns": 5016103245,
+        "AR_candidate_ns": 5022273233,
+        "AR_delta_percent": -0.12285249554840379,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 253952,
+      "AB": {
+        "PP_control_ns": 1593153205,
+        "PP_candidate_ns": 1587383793,
+        "PP_delta_percent": 0.3634541328594754,
+        "PP_sign": 1,
+        "AR_control_ns": 5018598257,
+        "AR_candidate_ns": 5020480565,
+        "AR_delta_percent": -0.03749258613054705,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1591708269,
+        "PP_candidate_ns": 1587658180,
+        "PP_delta_percent": 0.2550982982999527,
+        "PP_sign": 1,
+        "AR_control_ns": 5021532296,
+        "AR_candidate_ns": 5027255107,
+        "AR_delta_percent": -0.11383569916775262,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 256000,
+      "AB": {
+        "PP_control_ns": 1589629771,
+        "PP_candidate_ns": 1587764422,
+        "PP_delta_percent": 0.11748273069693459,
+        "PP_sign": 1,
+        "AR_control_ns": 5023258639,
+        "AR_candidate_ns": 5024440825,
+        "AR_delta_percent": -0.02352870779406582,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1590019358,
+        "PP_candidate_ns": 1587643439,
+        "PP_delta_percent": 0.14965066724909634,
+        "PP_sign": 1,
+        "AR_control_ns": 5023946820,
+        "AR_candidate_ns": 5031166958,
+        "AR_delta_percent": -0.14350821708509082,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 258048,
+      "AB": {
+        "PP_control_ns": 1593945295,
+        "PP_candidate_ns": 1589243328,
+        "PP_delta_percent": 0.2958619940168155,
+        "PP_sign": 1,
+        "AR_control_ns": 5025476191,
+        "AR_candidate_ns": 5027807011,
+        "AR_delta_percent": -0.04635858128405796,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1589249474,
+        "PP_candidate_ns": 1591576753,
+        "PP_delta_percent": -0.14622474194934412,
+        "PP_sign": -1,
+        "AR_control_ns": 5025769440,
+        "AR_candidate_ns": 5033098147,
+        "AR_delta_percent": -0.145610254081143,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 260096,
+      "AB": {
+        "PP_control_ns": 1597144266,
+        "PP_candidate_ns": 1590999980,
+        "PP_delta_percent": 0.3861901997006939,
+        "PP_sign": 1,
+        "AR_control_ns": 5024528721,
+        "AR_candidate_ns": 5025580901,
+        "AR_delta_percent": -0.020936485169120153,
+        "AR_sign": -1
+      },
+      "BA": {
+        "PP_control_ns": 1595096600,
+        "PP_candidate_ns": 1589293536,
+        "PP_delta_percent": 0.3651348142147103,
+        "PP_sign": 1,
+        "AR_control_ns": 5025148279,
+        "AR_candidate_ns": 5030839567,
+        "AR_delta_percent": -0.1131279963156098,
+        "AR_sign": -1
+      }
+    },
+    {
+      "context": 262144,
+      "AB": {
+        "PP_control_ns": 1595738079,
+        "PP_candidate_ns": 1593654044,
+        "PP_delta_percent": 0.13077085380269646,
+        "PP_sign": 1,
+        "AR_control_ns": 5029840900,
+        "AR_candidate_ns": 5029373918,
+        "AR_delta_percent": 0.009285092093246109,
+        "AR_sign": 1
+      },
+      "BA": {
+        "PP_control_ns": 1595115977,
+        "PP_candidate_ns": 1592095938,
+        "PP_delta_percent": 0.18968951103498136,
+        "PP_sign": 1,
+        "AR_control_ns": 5030339556,
+        "AR_candidate_ns": 5037734448,
+        "AR_delta_percent": -0.14679003183535808,
+        "AR_sign": -1
+      }
+    }
+  ],
+  "PP_sign_counts": {
+    "both_positive": 120,
+    "both_negative": 0,
+    "opposed": 8,
+    "includes_tie": 0
+  },
+  "AR_sign_counts": {
+    "both_positive": 0,
+    "both_negative": 68,
+    "opposed": 60,
+    "includes_tie": 0
+  },
+  "arbitrary_gain_floor": null,
+  "posthoc_context_cutoff": false
+}

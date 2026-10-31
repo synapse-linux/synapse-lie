@@ -1,20 +1,15 @@
 {
   "passed": true,
-  "scope": "frozen and admitted;both diagnostic cases pass;full unprofiled curve still active",
+  "scope": "complete original-model full2K-256K qualification; all data, exact replay and publication verified",
   "plan_sha256": "b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812",
-  "actual_model_test_complete": false,
-  "final_strong_release_and_external_retirement_pending": true,
+  "actual_model_test_complete": true,
+  "final_strong_release_and_external_retirement_pending": false,
   "unchanged_binary_and_numerical_objects": true,
   "lossless_frozen_text_wrappers": [
     "evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/replay.py"
   ],
   "CPU_method_refusals": 209,
   "CPU_max_C": 93.875,
-  "active_local_driver_identity": {
-    "pid": 3447624,
-    "start_ticks": 46403524
-  },
-  "active_tool_session_id": 19430,
   "exact_profile_gate_receipts": {
     "passed": true,
     "plan_sha256": "b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812",
@@ -50,5 +45,24 @@
   "normal_R648_selected": true,
   "MTP_paused": true,
   "future_grant": false,
-  "goal_complete": false
+  "goal_complete": false,
+  "strong_sha256": "5f4ae7b204c7134404a5cb113e89fe88c0567409777e7a93463c854c1ce1d25d",
+  "release_sha256": "3085fa428adef51f70a004adbcfaa044236cd9154949a18e5f0442a18d44279a",
+  "released_at": "2026-10-31T12:04:22.929289+00:00",
+  "artifact_hashes_verified": 148,
+  "terminated_local_driver_identity": {
+    "pid": 3447624,
+    "start_ticks": 46403524
+  },
+  "all768_raw_samples_retained": true,
+  "all128_AB_BA_strata_verified": true,
+  "normal_delivery_GPU_gate_pending": true,
+  "small_PP_benefit_retained": true,
+  "AR_negative_guard_retained": true,
+  "contrary_diagnostic_profile_retained": true,
+  "offline_publication_failure_and_CPU_path_fix_retained": true,
+  "collected_archive_local_and_original_raw_run_remote_not_committed": true,
+  "lossless_saved_text_wrappers": [
+    "evidence/q2-ar-prefill-recovery-20261019/r653-ssm-grid4-fixed-model256k/results-thermal/command.log"
+  ]
 }

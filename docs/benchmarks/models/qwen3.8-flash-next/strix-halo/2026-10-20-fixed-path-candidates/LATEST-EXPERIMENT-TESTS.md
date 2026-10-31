@@ -1,17 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**R653 full256K follow-up is admitted and running;no result yet.** The exact R652binary
-has completed both diagnostic profiles with actual selection/image checks;
-both warmups also pass all128contexts/full output streams,with identical
-output digests. Measured ABBA is running;no final long-throughput result yet. [Bounded scope](SSM-GRID4-FIXED-MODEL256K-R653-PLAN.md).
+## Most recent test coverage
+
+| Experiment | CPU / build checks | Actual GPU test | Original-model performance |
+|---|---|---|---|
+| R650 SSM fixed-grid implementation | 5 focused CTests / sanitizers; HIP build and complete-function ISA checks pass | Completed later by R651 | Completed later by R652 |
+| R651 SSM fixed-grid operator | Saved full-array CPU replay passes | Projection plus boundary: 4.741735 -> 4.610621 ms (-2.765112%); all 6 measured pairs improve | No model throughput measured in this operator fixture |
+| R652 SSM fixed-grid model, 2K–8K | 30 focused CPU / sanitizer checks; exact saved review replay passes | Selected candidate launches and complete loaded images verified | PP 1613.185551 -> 1619.587811 tok/s (+0.396871%); 24 raw warmup / measured samples retained |
+| R653 same candidate, 2K–256K | 209 method refusal controls; full-range report arithmetic checked separately | Both diagnostic traces and both complete warmups pass | All 8 commands / review / driver 0; 148 hashes and exact CPU replay pass; PP +0.322904% through 256K; AR guard -0.070467% |
+
+Operator milliseconds and model tok/s are different measurements. R650's
+compilation alone is not a GPU execution test. The reports below link the
+completed GPU follow-ups, numerical checks, original samples and closure receipts.
+
+**R653 complete full 2K–256K model comparison.** All eight commands, frozen
+review and driver exit 0; 148 hashes, exact CPU replay, two external scans and
+independent publication verification pass. PP **1390.895401 -> 1395.386656 tok/s
+(+0.322904%)**; AB +0.434606%, BA +0.211236%. All 128 context means improve;
+120 improve in both orders, eight have opposing signs. All 768 samples and
+128 integer-duration AB/BA strata are published. AR guard -0.070467% and the
+contrary diagnostic profile are retained; no causal AR or hardware claim.
+Retain for automatic shared delivery qualification; normal R648 remains selected.
+[Complete result and scope notes](SSM-GRID4-FIXED-MODEL256K-R653.md).
+[Every raw sample](SSM-GRID4-FIXED-MODEL256K-R653-SAMPLES.csv).
+[Every AB/BA stratum](SSM-GRID4-FIXED-MODEL256K-R653-ORDERS.csv).
 
 **R652 original-model SSM comparison complete.** Eight commands/review/driver0,
 148hashes,exact saved CPU replay and two external scans pass. Matched unprofiled
 PP **1613.185551 -> 1619.587811 tok/s (+0.396871%)**;AB +0.382567%,BA +0.411183%.
 All4context means/all8PPpairs improve. At2K1717.467871PP;ordinaryAR guard27.749303.
-Normal HC remains enabled in both arms. Retain the small prefill benefit for
-full256Kqualification;R648stillselected,MTPpaused,no default or quality claim.
+Normal HC remains enabled in both arms. R653 above now completes full256K
+qualification; normal delivery remains pending, R648 selected, MTP paused.
 [Actual tests,table and closure](SSM-GRID4-FIXED-MODEL8K-R652.md).
 [Every24sample](SSM-GRID4-FIXED-MODEL8K-R652-SAMPLES.csv).
 
@@ -75,7 +95,7 @@ binding cases,5 actual host compiles and full current source regeneration pass.
 At that preparation checkpoint no model/PP/TG result was claimed. R649 now closes its normal GPU gate.
 [Actual R648 implementation/tests and pending normal GPU gate](HC-UP-PANEL-NORMAL-PREPARATION-R648.md).
 
-**Latest original-model test: R647, complete2K-256K, closed and exactly replayed.**
+**Earlier HC original-model test: R647, complete2K-256K, closed and exactly replayed.**
 All 8 commands/final review/driver0;174 hashes/exact unchanged CPU replay and two
 external scans pass. Full PP2048/TG128 C1ordinary AR/noMTP,128 contexts,768 samples,
 770 physical-prefix/full-output checks. PP 1391.085244 to 1393.913065 tok/s
@@ -130,7 +150,7 @@ shared C17 ownership/accounting and real caller links; R646/R647 subsequently cl
 [All96samples](HC-UP-PANEL-COMPONENT-R644-SAMPLES.csv).
 R643 and R642 remain the earlier implementation and coordinate checkpoints.
 
-The latest completed **normal-delivery model benchmark is R649 through8K**;the current private SSM comparison is R652above. R647 is the latest full256K comparison; R646 is the
+The latest completed **normal-delivery model benchmark is R649 through8K**;the current private SSM comparison is R653 through256K above. R647 is the previous full256K HC comparison; R646 is the
 previous8Ktest,R641the earlier attention comparison. The latest standalone **attention** operator
 test is R639. Their measured results and raw-sample links follow below.
 

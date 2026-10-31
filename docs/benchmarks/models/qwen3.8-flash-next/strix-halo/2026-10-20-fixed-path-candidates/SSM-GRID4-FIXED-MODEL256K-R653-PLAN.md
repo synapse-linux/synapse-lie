@@ -78,3 +78,21 @@ historical samples:776independent Fraction comparisons pass,all768raw rows
 and512measured rows are counted,warmups cannot alter means,and final-point
 loss/corruption is detected. Those historical timings are not R653results.
 The final publication verifier binds the exact tested arithmetic sources.
+
+## Subsequent FINE and complete publication
+
+All eight commands, both preflights, the independent frozen review and original
+driver exit 0. All 148 artifact hashes, exact unchanged CPU review replay,
+two external retirement scans and all 768 integer sample calculations pass.
+The earlier profile/warmup proof hashes match the final strong inventory.
+Full-range arithmetic coverage now includes 1288 independent Fraction checks
+and all 128 AB/BA PP/AR strata; the initial offline reporting failure is retained.
+
+PP 1390.895401 -> 1395.386656 tok/s
+(+0.322904%), both orders positive; all 128 means
+improve. AR guard -0.070467% with unchanged
+dispatch; its negative orders and contrary profile remain visible.
+Strong `5f4ae7b204c7134404a5cb113e89fe88c0567409777e7a93463c854c1ce1d25d`; release `3085fa428adef51f70a004adbcfaa044236cd9154949a18e5f0442a18d44279a` at `2026-10-31T12:04:22.929289+00:00`.
+No owned GPU work remains. Owner-waived leases/ports are empty; no waived action
+or future window is claimed. Normal R648 remains selected; MTP stays paused.
+[Complete result, samples, order signs and scope notes](SSM-GRID4-FIXED-MODEL256K-R653.md).

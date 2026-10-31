@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "staged_files": 94,
+  "new_files": 82,
+  "new_artifact_size_guard_passed": true,
+  "existing_large_documents_are_not_new_artifacts": true,
+  "no_runtime_source_or_GPU_binary_changed": true,
+  "initial_guard_failure_retained": true,
+  "no_publication": true
+}

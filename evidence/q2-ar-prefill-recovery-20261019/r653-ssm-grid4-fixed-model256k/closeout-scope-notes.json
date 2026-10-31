@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "plan_sha256": "b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812",
+  "result_sha256": "78076d00d1900b739dd91df6f21a65b4be2156fbbcacc98360d59839e58e9820",
+  "initial_reporting_failure": {
+    "script": "publish-result.py",
+    "actual_exit_code": 1,
+    "reason": "Searched for a new local build receipt although R653 reuses the pinned R652 build",
+    "retained_log": "results-thermal/command.log",
+    "source_before_fix_sha256": "a69a0edfb9f251799b4e55fcad62cde2de34a4aed06d1d511a37c37516311f41"
+  },
+  "corrected_build_receipt": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r652-ssm-grid4-fixed-model8k/build-receipt.json",
+    "sha256": "1e811e1d54f2ee49035cefbd0d8df9853a927a07caf94a00162c6df9c74b263c",
+    "matches_frozen_plan": true
+  },
+  "stale_descriptive_plan_annotation": {
+    "field": "selected_normal_build_unchanged",
+    "frozen_value": "build/q2-ssm-q8-buffer-normal-r584",
+    "frozen_manifest_left_unchanged": true,
+    "actual_run_binding": "local_inputs + binary hashes + loaded image and launch checks",
+    "actual_same_executable_path": "build/q2-ssm-grid4-fixed-model-r652/synapse-lie-bench-captured",
+    "actual_executable_sha256": "f426eff37a33fa7d1738b80679535699fa64882cb277d56902c81501ab38a616"
+  },
+  "selected_normal_decision": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r649-hc-up-panel-normal8k/decision.json",
+    "sha256": "65fab4b77eb73f276f1afbdea349356171015941ec8c49390224992ed4af652f",
+    "selected_build": "build/hc-up-panel-normal-r648"
+  },
+  "ordinary_AR_guard": {
+    "delta_percent": -0.07046680503941527,
+    "orders": {
+      "a": -0.0019483724030378013,
+      "b": -0.1388917223665631
+    },
+    "unchanged_dispatch": true,
+    "noninferiority_proven": false,
+    "causal_explanation_established": false
+  },
+  "contrary_diagnostic_profile_retained": {
+    "SSM_delta_ns": 467175552,
+    "kernel_delta_ns": 5071412307,
+    "span_delta_ns": 5018448441,
+    "profile_timing_is_not_throughput": true
+  },
+  "no_measurements_repeated_or_changed": true,
+  "normal_default_changed": false,
+  "MTP_paused": true,
+  "future_grant": false
+}

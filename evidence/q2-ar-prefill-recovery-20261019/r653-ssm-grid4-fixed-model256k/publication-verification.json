@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "all768integer_samples_recomputed_with_Fraction": true,
+  "warmups_preserved_and_excluded_from_means": true,
+  "aggregate_contexts_and_both_orders_verified": true,
+  "actual_SSM_HC_selection_and_unchanged_decode_verified": true,
+  "exact_review_replay_and_closure_bound": true,
+  "interim_profile_and_warmup_proofs_crosschecked_against_final_inventory": true,
+  "interim_proof_sha256": {
+    "profile-gates.json": "5df7e2510a17702eb6d7d72ee4b59bc05bc78a0048f5bd6e3cb6d4ae06178a5e",
+    "warmup-gates-latest.json": "96763eaedba3a573f7b13877daea2b277d47bf0c75ef1c3486f9aec112845710"
+  },
+  "full_range_arithmetic_replay_sha256": "4de09f4b9ca5656c9f9c87ae67c950ff107fe94408f30b9a774e9a8a0390a37e",
+  "all128_AB_BA_integer_strata_independently_verified": true,
+  "published_order_CSV_and_sign_counts_independently_verified": true,
+  "analysis_source_sha256": {
+    "analyze-result.py": "ae21b4134216d8c3b2b5b350823329cbf67084e4a8241941bea18b0ccd90069f",
+    "context-orders.py": "f1605631641b753e0dac3527f8587cbbc922c708219a582d39241c7d875b0f32",
+    "publish-result.py": "6ec23fafa29ab1ad1fcd2d4bab6f69d9a1b1a3b5ab0dfdda53fd55f5d82faf0b",
+    "verify-publication.py": "98e4b19984f6afcea2b23183f5f7168450fe56ee287f2bef83c4040a74858d18",
+    "test-postprocessing-rates.py": "ef3b9261ed1f90685160c3921c61269ece76623af189928a175ec73beeb2594c"
+  },
+  "normal_R648_unchanged": true,
+  "MTP_paused": true,
+  "future_grant": false,
+  "goal_complete": false
+}

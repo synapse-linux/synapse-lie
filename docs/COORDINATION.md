@@ -1,3 +1,17 @@
+## 2026-10-31 — R653 full-context SSM FINE
+
+Run `lie-ssm-grid4-fixed-model256k-20261031-r653`, plan SHA256 `b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812`.
+Eight commands / frozen review / original driver exit 0; 148 artifact hashes,
+exact unchanged CPU review replay and independent publication verification pass.
+Strong SHA256 `5f4ae7b204c7134404a5cb113e89fe88c0567409777e7a93463c854c1ce1d25d`.
+Release SHA256 `3085fa428adef51f70a004adbcfaa044236cd9154949a18e5f0442a18d44279a` at `2026-10-31T12:04:22.929289+00:00`.
+Two external scans verify owned PID/start/groups absent, KFD empty, unchanged
+boot/model metadata and exact registry release tail. These scans precede CPU
+replay; no extra post-replay scan or port availability check is claimed.
+Owner-waived leases=[] / ports=[]; no waived lock action, peer notice or future
+grant claimed. No owned GPU work remains. Normal R648 selected, MTP paused.
+A later GPU window requires a fresh frozen plan and live admission gates.
+
 ## 2026-10-31 — R653 START, active full-context SSM scope
 
 Run `lie-ssm-grid4-fixed-model256k-20261031-r653`,planSHA256 `b5b07d2d2b907d4f42d77a67b5407c59ba34cb6706bda9766131172b5277e812`.

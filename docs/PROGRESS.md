@@ -1,3 +1,23 @@
+## 2026-10-31 — R653 full 256K SSM comparison complete and independently verified
+
+Eight model commands, both masked preflights, frozen review and original driver
+exit 0. All 148 hashes, exact unchanged CPU replay, two external retirement
+scans and independent integer-duration publication checks pass. All 128 physical
+frontiers / 768 raw samples and per-context AB/BA strata are retained.
+PP 1390.895401 -> 1395.386656 tok/s (+0.322904%), AB +0.434606% / BA +0.211236%;
+all 128 PP means improve, 120 in both orders, eight opposing. Ordinary AR guard
+-0.070467% and contrary diagnostic timings are retained, not dismissed.
+The original loaded candidate executes 4608 times per ON profile, zero in OFF;
+96 HC packs / 12032 consumers and all complete images match in both arms.
+
+The offline publisher's missing R652 receipt path was corrected after its real
+exit 1; original logs/source and successful CPU-only continuation are retained.
+The inherited R584 descriptive selection annotation is documented separately
+from actual R652 input bindings and the selected R648 normal artifact.
+Retain this small PP benefit for normal shared delivery; no new default, MTP
+or task-quality claim. P01/P05/E/F and 2300 PP / 37 ordinary AR remain open.
+[All results, samples, signs and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID4-FIXED-MODEL256K-R653.md).
+
 ## 2026-10-31 — R653 both full256K warmups pass;measured ABBA started
 
 Both full256Kwarmups now exit0 with frozen case reviews. Each arm checks

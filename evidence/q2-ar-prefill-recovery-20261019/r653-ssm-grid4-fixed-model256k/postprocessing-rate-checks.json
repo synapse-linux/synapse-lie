@@ -10,16 +10,20 @@
   "points": 128,
   "raw_warmup_and_measured_samples": 768,
   "measured_samples": 512,
-  "independent_Fraction_comparisons": 776,
+  "independent_Fraction_comparisons": 1288,
   "warmup_timings_cannot_change_means": true,
+  "all128_AB_BA_PP_AR_strata_checked": true,
+  "all9_order_sign_pairs_checked": true,
   "negative_controls": [
     "last-frontier-PP",
     "last-frontier-AR",
-    "missing-last-frontier"
+    "missing-last-frontier",
+    "last-context-BA-stratum"
   ],
   "source_sha256": {
     "review.py": "1dacacff3a8b66d90152629aac614cd0e3486dbfc0aca7eb7da28334a36e0a06",
-    "analyze-result.py": "ae21b4134216d8c3b2b5b350823329cbf67084e4a8241941bea18b0ccd90069f"
+    "analyze-result.py": "ae21b4134216d8c3b2b5b350823329cbf67084e4a8241941bea18b0ccd90069f",
+    "context-orders.py": "f1605631641b753e0dac3527f8587cbbc922c708219a582d39241c7d875b0f32"
   },
   "no_historical_timings_reused_as_R653_results": true
 }
