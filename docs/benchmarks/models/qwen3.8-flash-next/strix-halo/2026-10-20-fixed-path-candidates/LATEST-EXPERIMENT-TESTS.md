@@ -1,17 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**Latest block: R645, shared model integration built and host-tested.**
+**Latest original-model test: R646, complete, closed and exactly replayed.**
+Eight actual model commands/review/driver exit0;174artifact hashes,two external
+scans and exact unchanged saved CPUreplay pass. Same-binary C1AR/noMTP,
+PP2048/chunk2048/TG128,2K-8K. PP1611.193613to1615.210931tok/s(+0.249338%),
+AB+0.220791%/BA+0.277878%;all4means/all8PPpairs improve. At2K:
+1707.475929to1711.777925PP;at8K1570.352295to1573.587032PP. AR+0.020009%
+is an unchanged-dispatch guard. Actual96originalF16 sources/600MiBmirrors,
+96pre-inferenceGPU packs/model,376targetcalls/profile and three full loaded
+images in BOTH arms are verified. Retain the small prefill gain for complete
+2K-256K qualification;normal R627unchanged,MTPpaused,no future grant.
+[All contexts,orders,preparation costs and actual tests](HC-UP-PANEL-MODEL8K-R646.md).
+[Every24warmup/measured sample](HC-UP-PANEL-MODEL8K-R646-SAMPLES.csv).
+
+
+**Earlier integration block: R645, built and host-tested.**
 The real DeviceModel/Executor/engine callers now compile and bench/server/
 captured link the same C17 lifetime and all three exact R644 GPU images.
 13focused CPU CTests, including sanitizers and actual adapter bodies with
 fake vendor leaves, pass. No new GPU/model run or PP/TG result is claimed.
-Next is the matched original-model qualification, including preparation,
-actual tensor inventory/memory and launch/output checks.
+R646 above now closes the actual8K model follow-up, including preparation,
+actual tensor inventory/memory and launch/output checks;full-context gates remain.
 [Actual R645 implementation/tests/open gates](HC-UP-PANEL-MODEL-INTEGRATION-R645.md).
 
 
-**Latest GPU operator test: R644, complete and closed.**
+**Latest standalone GPU operator test: R644, complete and closed.**
 Fixture/review/driver0;121bit-exact full output-array pairs,560FP64 witnesses,
 38graphs,three complete loaded images,36artifact hashes,two external scans
 and exact saved CPUreplay pass. All96timing samples are retained. Resident
@@ -24,9 +38,9 @@ shared C17 ownership/accounting and real caller links; model tests remain open.
 [All96samples](HC-UP-PANEL-COMPONENT-R644-SAMPLES.csv).
 R643 and R642 remain the earlier implementation and coordinate checkpoints.
 
-The latest completed **model benchmark is R641**; the latest **attention**
-GPU operator test is R639. Their measured results and raw-sample links follow
-below. R644 above measures HC operators,not new model throughput.
+The latest completed **model benchmark is R646 through8K**. The latest full
+**2K-256K benchmark remains R641**; the latest standalone **attention** operator
+test is R639. Their measured results and raw-sample links follow below.
 
 [R641 full256K attention model comparison](ATTENTION-WAVE-MODEL256K-R641.md)
 is **complete, closed and independently replayed**. All eight model commands,
@@ -95,6 +109,7 @@ engine. R636 below is the preceding original-model experiment.
 | [R643 private HC panel implementation](HC-UP-PANEL-IMPLEMENTATION-R643.md) | Three CTests,three reader unit tests,three HIP objects,50native functions exact,linked exact images and masked preflight | Packer/both consumers implemented;actual GPU numerics/timings,model caller and default admission remain open |
 | [R644 actual HC panel GPU component](HC-UP-PANEL-COMPONENT-R644.md) | 121bit-exact full array pairs,560FP64,38graphs,three complete images,96samples,36hashes/replay/closure | Resident latency-6.080/-3.297/-8.349%in both orders;preparation scopes mixed. Retain for C17 model integration;normalR627unchanged |
 | [R645 HC model integration](HC-UP-PANEL-MODEL-INTEGRATION-R645.md) | 13 CPU CTests/sanitizers, 16 current-source compiles, three client links, exact qualified images | Actual caller integration built; no new GPU model test or model rate yet |
+| [R646 HC original model,2K-8K](HC-UP-PANEL-MODEL8K-R646.md) | Eight commands/review/driver0,174hashes,replay/two scans,actual96mirrors/376targetcalls/three images per arm | PP+0.249338%,bothorders/all8PPpairs positive;ARguardunchanged. Retained for full256K;normalR627unchanged |
 
 [R636 full256K comparison](Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "exact_staged_text_records": 228,
+  "lossless_wrappers": 3,
+  "raw_binary_or_trace_staged": false,
+  "source_and_evidence_bindings_exact": true,
+  "actual_GPU_model_test_verified": true,
+  "all24samples_and8PPpairs_verified": true,
+  "released_no_active_owned_window": true,
+  "normal_default_changed": false,
+  "full256K_gate_open": true,
+  "goal_complete": false
+}

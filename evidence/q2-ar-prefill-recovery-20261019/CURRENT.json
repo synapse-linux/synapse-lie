@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R645 common C17 HC mirror owner/budget/source policy and real model integration built:13 CPU CTests/sanitizers,16 actual compiles,3 client links with exact qualified GPU images. No new model/GPU workload.",
+  "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
   "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
   "latest_release": {
     "label": "lie-hc-up-panel-20261031-r644",
@@ -22,7 +22,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
+  "next": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -49,13 +49,13 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-hc-up-panel-20261031-r644",
-    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
-    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
-    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
-    "released_at": "2026-10-31T04:40:38.660122+00:00",
+    "label": "lie-hc-up-panel-model8k-20261031-r646",
+    "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+    "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
+    "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
+    "released_at": "2026-10-31T06:00:25.729490+00:00",
     "passed": true,
-    "artifact_hashes_verified": 36,
+    "artifact_hashes_verified": 174,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
+  "next_action": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8129,7 +8129,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: implemented shared C17 mirror lifetime/budget, actual model callers and all-client links; focused tests pass; model qualification and overall targets remain open",
+  "last_goal_turn_classification": "progress: actual R646 original-model launches/fit/numerics/performance and exact replay/closure complete; small PP gain retained for full context; overall goal remains open",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -8183,7 +8183,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
+  "next_available_safe_action": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -9918,7 +9918,7 @@
     "normal_reference_changed": false
   },
   "continuation": "evidence/q2-ar-prefill-recovery-20261019/r428-attention-mask-observer-model256k/continuation.json",
-  "next_scope_intake": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
+  "next_scope_intake": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
   "r421": {
     "state": "CLOSED_REPLAYED_PUBLISHED_SELECTED",
     "plan": "evidence/q2-ar-prefill-recovery-20261019/r421-indexer-query-reuse4-model256k/window-plan.json",
@@ -17529,13 +17529,13 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-hc-up-panel-20261031-r644",
-    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
-    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
-    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
-    "released_at": "2026-10-31T04:40:38.660122+00:00",
+    "label": "lie-hc-up-panel-model8k-20261031-r646",
+    "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+    "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
+    "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
+    "released_at": "2026-10-31T06:00:25.729490+00:00",
     "passed": true,
-    "artifact_hashes_verified": 36,
+    "artifact_hashes_verified": 174,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -18830,9 +18830,11 @@
     "latest_GPU_operator": "R644 actual HC panel:121bit-exact full array pairs,560FP64,38graphs,96samples,three complete images,36hashes/replay/closure pass",
     "latest_original_model": "R641:full2K-256K ABBA/eight commands/review/replay0,147hashes/two scans;PP-0.012633%,privateOFF",
     "latest_accepted_normal_delivery": "R628:selected R627",
-    "pending": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
+    "pending": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
     "active_original_model": null,
-    "latest_preparation": "R645 shared model integration built/tested:13 CTests/sanitizers,16 actual source compiles,three links,exact GPU images"
+    "latest_preparation": "R645 shared model integration built/tested:13 CTests/sanitizers,16 actual source compiles,three links,exact GPU images",
+    "latest_model": "R646 actual C1 2K-8K model test complete:PP+0.249338%,bothorders/all8pairs positive;174hashes/replay/external scans",
+    "latest_full256K_model": "R641 complete native/wave-attention comparison,private attention OFF"
   },
   "r615": {
     "receipt": "docs/development/validation/qwen-ssm-input-buffer-component-2026-10-30.json",
@@ -19080,7 +19082,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
+  "next_CPU_action": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -21780,6 +21782,142 @@
       }
     },
     "next": "Freeze the matched HC panel original-Q2 model qualification over R645 shared clients; fresh live checks, actual tensor inventory/fit/preparation/residency, exact private launches/outputs, then C1 PP2048/chunk2048/TG128 ABBA. No new GPU window admitted; R627 selected, MTP paused.",
+    "future_grant": false,
+    "actual_model_followup_R646": "8K actual model preparation/fit/launches/outputs verified and small PP benefit retained; full256K/default gates open"
+  },
+  "r646": {
+    "status": "MODEL8K_COMPLETE_REPLAYED_CLOSED_PREFILL_GAIN_RETAINED_FOR_FULL_CONTEXT",
+    "plan": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window-plan.json",
+    "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+    "GPU_started": true,
+    "same_binary": true,
+    "source_commit": "c59fe7f1f",
+    "normal_default_changed": false,
+    "MTP_paused": true,
+    "future_grant": false,
+    "admission": {
+      "at": "2026-10-31T05:56:12.972696+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 184376,
+      "supervisor_start_ticks": 82730507
+    },
+    "model_inference": true,
+    "model_performance_assessed": true,
+    "released": true,
+    "release": {
+      "label": "lie-hc-up-panel-model8k-20261031-r646",
+      "plan_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+      "strong_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
+      "release_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
+      "released_at": "2026-10-31T06:00:25.729490+00:00",
+      "passed": true,
+      "artifact_hashes_verified": 174,
+      "external_retirement_passed": true,
+      "exact_CPU_replay": true,
+      "leases": [],
+      "ports": [],
+      "future_grant": false
+    },
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL8K-R646.md",
+    "receipt": "docs/development/validation/qwen-hc-up-panel-model8k-r646-2026-10-31.json",
+    "receipt_sha256": "ece4191fe0db27af2eb44443ec035e82ddf7d6f9833a1d47b5b14a492218c569",
+    "points": [
+      {
+        "context": 2048,
+        "control": {
+          "PP": 1707.475929151978,
+          "AR": 27.76824603506063
+        },
+        "candidate": {
+          "PP": 1711.7779249983876,
+          "AR": 27.77572568329453
+        },
+        "PP_delta_percent": 0.25195059988611934,
+        "AR_delta_percent": 0.02693597652676516
+      },
+      {
+        "context": 4096,
+        "control": {
+          "PP": 1599.7652075847307,
+          "AR": 27.758063026149593
+        },
+        "candidate": {
+          "PP": 1604.310438726154,
+          "AR": 27.762604836436694
+        },
+        "PP_delta_percent": 0.2841186394024309,
+        "AR_delta_percent": 0.01636212974522877
+      },
+      {
+        "context": 6144,
+        "control": {
+          "PP": 1574.604315371197,
+          "AR": 27.786136909639257
+        },
+        "candidate": {
+          "PP": 1578.638354182444,
+          "AR": 27.79427771382199
+        },
+        "PP_delta_percent": 0.2561938114780338,
+        "AR_delta_percent": 0.02929807842380061
+      },
+      {
+        "context": 8192,
+        "control": {
+          "PP": 1570.3522952224098,
+          "AR": 27.743320838206905
+        },
+        "candidate": {
+          "PP": 1573.5870324746484,
+          "AR": 27.745390691002488
+        },
+        "PP_delta_percent": 0.2059879978575374,
+        "AR_delta_percent": 0.007460724718755252
+      }
+    ],
+    "aggregate": {
+      "control": {
+        "PP": 1611.1936127992867,
+        "AR": 27.76393296016904
+      },
+      "candidate": {
+        "PP": 1615.2109312660166,
+        "AR": 27.769488194591286
+      },
+      "PP_delta_percent": 0.24933803329509896,
+      "AR_delta_percent": 0.020008816583061417
+    },
+    "pairs": [
+      {
+        "order": "AB",
+        "PP_delta_percent": 0.2207907379044638,
+        "AR_delta_percent": -0.0048389890352829035
+      },
+      {
+        "order": "BA",
+        "PP_delta_percent": 0.2778777123030318,
+        "AR_delta_percent": 0.0448341453862966
+      }
+    ],
+    "next": "Freeze the complete2K-256K HC panel comparison over the same R645 model/core/numerical objects and prepared-native control; retain all128contexts/allorders/outputs,prepare/fit/launch/residency checks and ordinaryAR guards before normal delivery. R6468Kbenefit retained,no gain floor or fitted cutoff. No GPUwindow admitted;R627selected,MTPpaused."
+  },
+  "previous_latest_release_before_R646": {
+    "label": "lie-hc-up-panel-20261031-r644",
+    "plan_sha256": "cd1d3b2a305c9a99b5a01ec257164de10225679f69e6652093148749c311cbdc",
+    "strong_sha256": "a3914128d5aaf2501d8cb0e59ad7c167a52baa46fd93647341f748df490853c9",
+    "release_sha256": "0ce2fced9bae3e8f93b6b5b6c436c313e77e1e89acdec1e9fe4fb66b9dd30a19",
+    "released_at": "2026-10-31T04:40:38.660122+00:00",
+    "passed": true,
+    "artifact_hashes_verified": 36,
+    "external_retirement_passed": true,
+    "exact_CPU_replay": true,
+    "leases": [],
+    "ports": [],
     "future_grant": false
   }
 }

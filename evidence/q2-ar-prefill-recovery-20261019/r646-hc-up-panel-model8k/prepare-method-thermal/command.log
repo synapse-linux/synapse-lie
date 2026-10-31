@@ -1,0 +1,1 @@
+{"prepared": true, "GPU_used": false, "cases": ["profile-control-8192", "profile-candidate-8192", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"], "same_binary": true, "images": 3}

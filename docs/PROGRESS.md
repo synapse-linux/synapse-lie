@@ -1,3 +1,28 @@
+## 2026-10-31 — R646 actual HC original-model 8K comparison: small gain retained
+
+Eight original-Q2 model commands, frozen independent review and driver exit0;
+174 hashes, exact unchanged saved CPU replay and two external retirement scans
+pass. C1AR/noMTP,PP2048/chunk2048/TG128,same binary/path,prepared-native/panel,
+original physical corpus,capacity262273/Yarn2 and the retained automatic prefix
+snapshot protocol. Both arms prepare96original-F16 mirrors once/model(600MiB);
+actual model metadata/fit,96GPU packs,376targetcalls/profile and all three
+complete loaded images in both arms pass. All output vectors/physical prefixes
+and unchanged other dispatch geometry pass. No numerical GPU object rebuilt.
+
+PP1611.193613to1615.210931tok/s(+0.249338%);AB+0.220791%,BA+0.277878%.
+All4means/all8PPpairs improve. 2K1707.475929to1711.777925PP;
+8K1570.352295to1573.587032PP. AR27.763933to27.769488 is a guard on the
+unchanged decode dispatch,not a decode optimization. Model preparation costs
+20.015–22.488ms once/load;it is published separately,not assumed free. The
+separate profile target delta-8.142619ms plus other+0.799733ms and gap+0.893093ms
+close the prefill span delta exactly;no cache/bandwidth/occupancy cause claimed.
+
+Retain this small improvement for the full2K-256K comparison. NormalR627 stays
+selected;MTPpaused. No gain floor,fitted context cutoff,task-quality or full-
+context/default admission claim. Releasea9ac877d/two external scans pass;no own
+GPUjob/FD/lease/waiter/reservation or future grant. Overall P05/targets open.
+[All results,orders,preparation and samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL8K-R646.md).
+
 ## 2026-10-31 — R645 shared HC model owner and actual callers built/tested
 
 The qualified R644 panel kernels now have real shared DeviceModel/Executor/

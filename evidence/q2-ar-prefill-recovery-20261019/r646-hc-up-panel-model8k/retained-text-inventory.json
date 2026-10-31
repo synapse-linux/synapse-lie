@@ -1,0 +1,1930 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "text_files": [
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/actual-window-driver-result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/actual-window-driver-result.json",
+      "bytes": 219,
+      "source_sha256": "df84589b9e92d4fa45485efd9460d30be6bc3ffa5796aeab0fc2c740f2a66404",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/actual-window-stderr.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/actual-window-stderr.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/actual-window-stdout.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/actual-window-stdout.log",
+      "bytes": 542,
+      "source_sha256": "7199acefb5fb51b2e04cf0797c02dd787898c99b77adb38428698860c540a6b0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/admission-readonly.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/admission-readonly.json",
+      "bytes": 470,
+      "source_sha256": "1dee21a49582b426e5ac7fef312ee20671300b2d6a5abdd887f02b7cfba23fa2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-result.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-result.py",
+      "bytes": 6669,
+      "source_sha256": "032f879659d8cefe0fba1ebb2c7f975259f824ece3f8ea328cc8129f85bfa9b9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-thermal/command.log",
+      "bytes": 1423,
+      "source_sha256": "3b437b9457b2debfc4973a471784a80fda9a37be0b8912de177b06c04d9d164e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-thermal/plan.json",
+      "bytes": 953,
+      "source_sha256": "8454fd5192359bf62f41d9c9025b96d8933e5638b371a216716581337255ad0f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-thermal/result.json",
+      "bytes": 446,
+      "source_sha256": "17d1f17fde0bff3b6480a9507cbd99e087362f45775354f219b0772f7b76c889",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/analyze-thermal/temperatures.jsonl",
+      "bytes": 1827,
+      "source_sha256": "4234554814807904ab7609b726a647a0996ce49231b881c9fc16c2bd3e30a7e6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/binding.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/binding.json",
+      "bytes": 1919,
+      "source_sha256": "2b83b17b21584540d7daff78b1befe910cf92044d7f158ae7bd0424dd1e4018e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture-thermal/command.log",
+      "bytes": 247,
+      "source_sha256": "c2d8673cfee8540f7ef45186b27a8a48845eba649ea3e0d769bb088e8cf5d2e1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture-thermal/plan.json",
+      "bytes": 952,
+      "source_sha256": "b3faeca0c0427ad1ab6921f9a5d167ec29b3d5c76e0fb77a7b21769346521341",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture-thermal/result.json",
+      "bytes": 445,
+      "source_sha256": "d1e93c14abb9b8d842236e54f1da38b20c016c76713c69ffb8f2847b5ea1b070",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture-thermal/temperatures.jsonl",
+      "bytes": 2439,
+      "source_sha256": "6264dad6a79489bfeabe462ab6c780f49dda32e713206e4309193ab8690ea32b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-capture.py",
+      "bytes": 3591,
+      "source_sha256": "76178b1742341d86d40cdea57a5b6c2af5b26b222efdeaba9c5d335d9b9da357",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-commands.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/build-commands.json",
+      "bytes": 5757,
+      "source_sha256": "4deda4a4f93d4f9ec3073ab23ade036594c64603006ffffaaafac2815f61dcf0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/capture-build-receipt.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/capture-build-receipt.json",
+      "bytes": 12021,
+      "source_sha256": "2aa76d8013f5919427de7a37567829ad33c0eff10488105a5e03a59a1cd5c97f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/capture-main.cpp",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/capture-main.cpp",
+      "bytes": 1896,
+      "source_sha256": "7914c3214ed63aead21dd2bfdd87c4f2691642e3c7e25c6fd1d9dc34da8d13c9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/collect.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/collect.py",
+      "bytes": 5579,
+      "source_sha256": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/collection-transport.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/collection-transport.stderr",
+      "bytes": 448,
+      "source_sha256": "1c2a2e07d9859531500a9b97fe0ba8566a861e6ff8698a8ffbc17519e3fd7c17",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/compile-capture.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/compile-capture.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/core-case.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/core-case.py",
+      "bytes": 4305,
+      "source_sha256": "52beb04fa095d9f0881471eaadba53489df6f356fe9104f45aac694d2e881ef8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/created-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/created-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/drive-window.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/drive-window.py",
+      "bytes": 2771,
+      "source_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/expected-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/expected-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/external-check.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/external-check.json",
+      "bytes": 1099,
+      "source_sha256": "713e7e97545ff70ab93cb7f53414f421e3c9eb8cc94af06c71974820812c536b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/external-check.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/external-check.py",
+      "bytes": 3458,
+      "source_sha256": "aa88209abc346120bc392eec64cbb6ce4a2d5fa955d554e027caf4298f7f9a3b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/external-check.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/external-check.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-checks.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-checks.json",
+      "bytes": 767,
+      "source_sha256": "a61cb9b225eb59267dbf5bf8612721c8cfd8a6a6e761db73f402bfd0de4c1067",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-live.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-live.json",
+      "bytes": 35930,
+      "source_sha256": "aa0a302cb98568fd85dddc7c583613b40c6ae89cdd738f54c9e0383d07494b87",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-lookup.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-lookup.json",
+      "bytes": 26825,
+      "source_sha256": "a537eee208350868f2beb2458e1f55d4c610df140bd9795ab3f6e1df9af3b66a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-plan.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-plan.py",
+      "bytes": 8379,
+      "source_sha256": "4f9e3b55d1ec9a7b2612f15786d732081faab466be455623d6739e910cbdd473",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-tests-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-tests-thermal/command.log",
+      "bytes": 93,
+      "source_sha256": "99a5e6abb655427b68449e0926a167188d516dccf356d6dc9549eef0c5aca8ea",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-tests-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-tests-thermal/plan.json",
+      "bytes": 950,
+      "source_sha256": "74609e0b28d0949fb6cf0fa6c0ab68779c260927a4d38fe45869d99f9c2ba5a4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-tests-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-tests-thermal/result.json",
+      "bytes": 444,
+      "source_sha256": "fc51e4c9b7e332a608b17f9cab5a90fecbdb33980cde0074e69098ff36c61988",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-tests-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/freeze-tests-thermal/temperatures.jsonl",
+      "bytes": 1831,
+      "source_sha256": "d9be07018538e0477a04e99e4f3e89ca0ed0fc060678820f36c211f19570981a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/hc-inventory.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/hc-inventory.py",
+      "bytes": 3585,
+      "source_sha256": "e331e596e5079ef8698eaccf206f3696d46b95846fc81188610493ced460727c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/independent-exact-CPU-replay.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/independent-exact-CPU-replay.json",
+      "bytes": 718,
+      "source_sha256": "e0ec06ca13ef222f32a0cf63ba370d66a61a4aa50ac27af914c9bf1ec54c85b7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-initial-failure.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-initial-failure.json",
+      "bytes": 189,
+      "source_sha256": "5e0bcb90798e69d81998ea0dcabcb6a9b7c1706d6e5ef8ea8dfaa94f576faf90",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests-thermal/command.log",
+      "bytes": 123,
+      "source_sha256": "b73d263792c3bcbfc6d78524cf25b4f927b8a102ec8242912d9119aa08ab6ac4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests-thermal/plan.json",
+      "bytes": 953,
+      "source_sha256": "759b825d07d6b6a231ed4e69dcc4a18db00440d1542b00528860b4ac63557dc0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests-thermal/result.json",
+      "bytes": 448,
+      "source_sha256": "6028f83360d7d9714ba6308a1b6003e1992a509578b0624aaf3956fe5719dd9e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests-thermal/temperatures.jsonl",
+      "bytes": 1832,
+      "source_sha256": "79ccb69ff9ab4482204434e88bf53c3dbb1184655ed1f762dd6253f438890e00",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/inventory-tests.json",
+      "bytes": 221,
+      "source_sha256": "dd4b8a22a6389030c2a4f5d8ab531883135a15ead24731b094d9bcd675dca6ea",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/launch-window.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/launch-window.py",
+      "bytes": 3524,
+      "source_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-case-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-case-review.json",
+      "bytes": 453422,
+      "source_sha256": "5904be6f017d28282a190773801cc940afdde0a1294de8414b22894468a7d1af",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-command.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-command.json",
+      "bytes": 2523,
+      "source_sha256": "3c95c90b8a567eb68aad9a551a054042117ed3eb5c15c8c6c3a52b09bf96bed2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-exit.json",
+      "bytes": 155,
+      "source_sha256": "3ab85ed57510e28f9acae90c353e948eaeae6a068c421bb6f7b6ae3ee5b3dd28",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-images/loaded-codeobjects.json",
+      "bytes": 298,
+      "source_sha256": "3029e5d2dfb5bb8eafc168de25169a807f6160be5601da12fd342941d21f1b20",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-profile/cachyos-x8664/184405_agent_info.csv",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-profile/cachyos-x8664/184405_agent_info.csv",
+      "bytes": 1335,
+      "source_sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192.jsonl",
+      "bytes": 65937,
+      "source_sha256": "494829753d10c7b687ee10e37996b238cc1311422216d2313efb7ce3339c1c43",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192.log",
+      "bytes": 3015,
+      "source_sha256": "5ede8ba5334b6690fbe9bb5da1521fb4914ee8d0c1e3bec72c58cefea66dcbf5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-case-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-case-review.json",
+      "bytes": 453369,
+      "source_sha256": "858cd488c9c61e35d8cdff85d3287ee79cb85f1645ec028fa693cc38e9c1c99e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-command.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-command.json",
+      "bytes": 2514,
+      "source_sha256": "eecbb6c906e76a44670b30ccf8d40998179b620f5ad105e25e28e82599c4f987",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-exit.json",
+      "bytes": 155,
+      "source_sha256": "533ac3fc70be8d53cebfb84798c35225c29aa88cc950f4bc68ecacc139bd4dd8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-images/loaded-codeobjects.json",
+      "bytes": 298,
+      "source_sha256": "3029e5d2dfb5bb8eafc168de25169a807f6160be5601da12fd342941d21f1b20",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-profile/cachyos-x8664/184467_agent_info.csv",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-profile/cachyos-x8664/184467_agent_info.csv",
+      "bytes": 1335,
+      "source_sha256": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192.jsonl",
+      "bytes": 65937,
+      "source_sha256": "c638323de99b9ee8430743c10d31c6cbcb88ce2c63330fab16d122375cf43a0b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192.log",
+      "bytes": 3022,
+      "source_sha256": "6afa9865abdb36d15d277c5bb717b9c940def21f5e5877b2530b64a427c31929",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-case-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-case-review.json",
+      "bytes": 53670,
+      "source_sha256": "c1f53fc7331d442544470f93d06133dc7632dfeaa1dc196fd2f0480516441c39",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-command.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-command.json",
+      "bytes": 2250,
+      "source_sha256": "697c6d050515175e888b8912a2d5186dced131919a2435a4107b51312c9db8f8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-exit.json",
+      "bytes": 154,
+      "source_sha256": "8f82cdbe14c8ddd804c625144b1940b7deb7fc80d4a930bea73974aee9f8d6a8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-images/loaded-codeobjects.json",
+      "bytes": 298,
+      "source_sha256": "3029e5d2dfb5bb8eafc168de25169a807f6160be5601da12fd342941d21f1b20",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup.jsonl",
+      "bytes": 138926,
+      "source_sha256": "58d225a5060e61e1cf48c396eeee1ff45792f10921c1f4ac2d39e1f0ee2cfbd0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup.log",
+      "bytes": 429,
+      "source_sha256": "8b4513eae9e924d5adf9a12c94dfd0e3801a95976a849165ba95faf9cf472c0a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-case-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-case-review.json",
+      "bytes": 53669,
+      "source_sha256": "ed08b70114fac3ffc15c5eddf29e5c3764be19ba181410cc49198c31b93b19e9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-command.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-command.json",
+      "bytes": 2239,
+      "source_sha256": "37d61b41c4015bd2db26aaa1fa6be5f9c84073c221a000f6520d096017d6d5b4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-exit.json",
+      "bytes": 155,
+      "source_sha256": "f69f55f41802ccc54ff6032e3770084199034a09a32edd1e4bdc7d60cb2e8eb2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-images/loaded-codeobjects.json",
+      "bytes": 298,
+      "source_sha256": "3029e5d2dfb5bb8eafc168de25169a807f6160be5601da12fd342941d21f1b20",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup.jsonl",
+      "bytes": 138926,
+      "source_sha256": "337ec722ab95f50dc079d3febe0f2a6cf4062f4eafe9bf13c2dd3576a29ff6d3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup.log",
+      "bytes": 428,
+      "source_sha256": "398d134b37db84b133625fbdca67d60a0edbd38be3c52453b36bb7df4f55e60c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-case-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-case-review.json",
+      "bytes": 53665,
+      "source_sha256": "682bef5e528a277caf03f1866bc8c77758dba19cad8e5f6e1cb7b2ce52ba94ed",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-command.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-command.json",
+      "bytes": 2240,
+      "source_sha256": "b8778e462af198afe765c713ca351971842aa0a6a33caf4028c3208c77b0bd64",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-exit.json",
+      "bytes": 154,
+      "source_sha256": "2103b251718613a303a71d0df3f597fff727e359b6af5cf4c5803dfe56c211bb",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-images/loaded-codeobjects.json",
+      "bytes": 298,
+      "source_sha256": "3029e5d2dfb5bb8eafc168de25169a807f6160be5601da12fd342941d21f1b20",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a.jsonl",
+      "bytes": 138924,
+      "source_sha256": "f4aee8619f33e7afdaa6cb46317caa242c7e05fb207e39c545dd37bd6fa0f839",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a.log",
+      "bytes": 429,
+      "source_sha256": "2e2c7eec9f756d2efdea62561d0ea02170816a317b71e4acaecee19d9662c7fc",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-case-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-case-review.json",
+      "bytes": 53665,
+      "source_sha256": "3c94db1c7251b9cf2184a608b8138eeb8f41970a889e89ed0c238aaf0a0ebb36",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-command.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-command.json",
+      "bytes": 2229,
+      "source_sha256": "6c8f830305dc6b012736cc3576c92b4d617de85e5dcb799e8ea8fec42238639d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-exit.json",
+      "bytes": 154,
+      "source_sha256": "0f158ed7935ef0a210be9803c238be8de48e2497d4d9b99a78af55f6313952f7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-images/loaded-codeobjects.json",
+      "bytes": 298,
+      "source_sha256": "3029e5d2dfb5bb8eafc168de25169a807f6160be5601da12fd342941d21f1b20",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a.jsonl",
+      "bytes": 138925,
+      "source_sha256": "e9264391f7b6f4c442bc87e662b1dca8995891f2c5807a2d309da8d6ea64edd4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a.log",
+      "bytes": 428,
+      "source_sha256": "9d649228cb430da11208ebc00c38cd0f57f6b482c389d78e4e5b6190a5831935",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-case-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-case-review.json",
+      "bytes": 53665,
+      "source_sha256": "ea26cf1d56578e6b77cbed3b5c7fb37ffb749bde5170ae111b72bb6cbc1abdc1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-command.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-command.json",
+      "bytes": 2229,
+      "source_sha256": "70382c0713d8aabe172911e4c67fd216c191f8a6c4b379c803599b7cafa8f28e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-exit.json",
+      "bytes": 155,
+      "source_sha256": "388f300767631b4fd3009fe2d9711b44a6ac0a49e0284ee4af700cc907037090",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-images/loaded-codeobjects.json",
+      "bytes": 298,
+      "source_sha256": "3029e5d2dfb5bb8eafc168de25169a807f6160be5601da12fd342941d21f1b20",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b.jsonl",
+      "bytes": 138924,
+      "source_sha256": "45b044efe78934abe302f5daffdd1eb45f7df297f5152b7953026de80c2df1f9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b.log",
+      "bytes": 428,
+      "source_sha256": "886d2a2f72587d7e2da3e3819c609d7da4b926eca1c375a44d774403e8e2fadc",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-case-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-case-review.json",
+      "bytes": 53666,
+      "source_sha256": "b7ae97fae75bdf9dafa0fd3ceadf55d9ef62f327ac97fdaefa7749e56953eeff",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-command.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-command.json",
+      "bytes": 2240,
+      "source_sha256": "cf7162ab90a7d70d16205ddfd06bea54e24a9b00b91b3a03ca285f8186ec6640",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-exit.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-exit.json",
+      "bytes": 154,
+      "source_sha256": "1828b12f23b822d76fa9be7d8583e39d8b604603ebf1b80093e50cc67af0d8a1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-images/loaded-codeobjects.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-images/loaded-codeobjects.json",
+      "bytes": 298,
+      "source_sha256": "3029e5d2dfb5bb8eafc168de25169a807f6160be5601da12fd342941d21f1b20",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b.jsonl",
+      "bytes": 138926,
+      "source_sha256": "0a2f499a4ecb05f4947c0239543c39bdac15778e8b27848c4227eb4887855b31",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b.log",
+      "bytes": 429,
+      "source_sha256": "92066e6821964fdb78db4071e7ead97def93732f88fa07aa2f41538182374985",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/admission.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/admission.json",
+      "bytes": 316,
+      "source_sha256": "8030c9df0aa116ada52bf662b423efd04b37433cb946db91c2637986f20c3f3d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/binding.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/binding.json",
+      "bytes": 1919,
+      "source_sha256": "2b83b17b21584540d7daff78b1befe910cf92044d7f158ae7bd0424dd1e4018e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-0-profile-control-8192.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-0-profile-control-8192.log",
+      "bytes": 962,
+      "source_sha256": "cdedb26b89c0ac814ef55efb867ad4e5264b82e744c045cfdefb88cb87ecbd71",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-0-profile-control-8192.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-0-profile-control-8192.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-0-profile-control-8192.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-0-profile-control-8192.observations.json",
+      "bytes": 24549,
+      "source_sha256": "8481f44434a5efb5e4ae841ec983a5a409f903ca55c686cfaedce1727bd883bd",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-0-profile-control-8192.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-0-profile-control-8192.usage.json",
+      "bytes": 244,
+      "source_sha256": "3450ffbac38551302e4832e06d899edfbedcd979dc9e372a61d1639240e17187",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-1-profile-candidate-8192.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-1-profile-candidate-8192.log",
+      "bytes": 962,
+      "source_sha256": "cdedb26b89c0ac814ef55efb867ad4e5264b82e744c045cfdefb88cb87ecbd71",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-1-profile-candidate-8192.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-1-profile-candidate-8192.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-1-profile-candidate-8192.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-1-profile-candidate-8192.observations.json",
+      "bytes": 23853,
+      "source_sha256": "ac972321e4f068d271b81657ab26dafed864f99e221872407e269c7ccd26dd69",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-1-profile-candidate-8192.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-1-profile-candidate-8192.usage.json",
+      "bytes": 244,
+      "source_sha256": "e9e7d42106871d0ced79cb8365f8838286ed45bc86673132b71a2d9bbebaaef4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-2-control-warmup.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-2-control-warmup.log",
+      "bytes": 962,
+      "source_sha256": "cdedb26b89c0ac814ef55efb867ad4e5264b82e744c045cfdefb88cb87ecbd71",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-2-control-warmup.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-2-control-warmup.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-2-control-warmup.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-2-control-warmup.observations.json",
+      "bytes": 50853,
+      "source_sha256": "899ae5f6b2825b4b2c332a6f3bb3fae47c0910486e7c78e6ae0e4071819e0558",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-2-control-warmup.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-2-control-warmup.usage.json",
+      "bytes": 225,
+      "source_sha256": "63eb2e74e151365583bb7db532dfead9c50011f7ea5768d13259ca58c0859938",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-3-candidate-warmup.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-3-candidate-warmup.log",
+      "bytes": 962,
+      "source_sha256": "cdedb26b89c0ac814ef55efb867ad4e5264b82e744c045cfdefb88cb87ecbd71",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-3-candidate-warmup.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-3-candidate-warmup.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-3-candidate-warmup.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-3-candidate-warmup.observations.json",
+      "bytes": 50848,
+      "source_sha256": "ee53006aa31d30c20a6b9ee49e26fa6ea93eb614f109e6281c24ad67ba4be24b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-3-candidate-warmup.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-3-candidate-warmup.usage.json",
+      "bytes": 235,
+      "source_sha256": "f6b4416e71043b563ed9831d80ecc9e647e9311f6557f4c033012c340ff31aba",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-4-control-a.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-4-control-a.log",
+      "bytes": 962,
+      "source_sha256": "cdedb26b89c0ac814ef55efb867ad4e5264b82e744c045cfdefb88cb87ecbd71",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-4-control-a.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-4-control-a.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-4-control-a.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-4-control-a.observations.json",
+      "bytes": 50852,
+      "source_sha256": "c6ac9055ebc04c32027b950a11ca729918bdbd6f04743b0ddcf30de2285d87d8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-4-control-a.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-4-control-a.usage.json",
+      "bytes": 243,
+      "source_sha256": "835357efa1e87e18fa85dd306bae1878346c34c8e31edbb634c99281f3fce9d7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-5-candidate-a.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-5-candidate-a.log",
+      "bytes": 962,
+      "source_sha256": "cdedb26b89c0ac814ef55efb867ad4e5264b82e744c045cfdefb88cb87ecbd71",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-5-candidate-a.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-5-candidate-a.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-5-candidate-a.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-5-candidate-a.observations.json",
+      "bytes": 50852,
+      "source_sha256": "c68a229e973bd091826406b99425bc91e892cfcf6a3d836045c18623ab66d547",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-5-candidate-a.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-5-candidate-a.usage.json",
+      "bytes": 242,
+      "source_sha256": "368dccf5896509625b1e715246f7475ac16fd8c79ae3bae0a62bdd56a910f9c1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-6-candidate-b.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-6-candidate-b.log",
+      "bytes": 962,
+      "source_sha256": "cdedb26b89c0ac814ef55efb867ad4e5264b82e744c045cfdefb88cb87ecbd71",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-6-candidate-b.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-6-candidate-b.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-6-candidate-b.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-6-candidate-b.observations.json",
+      "bytes": 50848,
+      "source_sha256": "e759efe3d7b33d3cce0b2e07d28054d71e6df6e0347d3ff9a827db3dd29e99e2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-6-candidate-b.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-6-candidate-b.usage.json",
+      "bytes": 243,
+      "source_sha256": "faa744dd89e8963a8775f0021aa4339d096fbb090bb18fd0d05ce4a133765469",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-7-control-b.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-7-control-b.log",
+      "bytes": 962,
+      "source_sha256": "cdedb26b89c0ac814ef55efb867ad4e5264b82e744c045cfdefb88cb87ecbd71",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-7-control-b.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-7-control-b.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-7-control-b.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-7-control-b.observations.json",
+      "bytes": 50837,
+      "source_sha256": "ff239fb907af33beb83f9807847df5e6e32ae0178a3b033b7f4a9d31eb22fa74",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-7-control-b.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/case-7-control-b.usage.json",
+      "bytes": 242,
+      "source_sha256": "e25367c8806781f6eaeb875f7caaf36dc7321cc7f66ddf06c9cbf532d4744c0b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/core-case.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/core-case.py",
+      "bytes": 4305,
+      "source_sha256": "52beb04fa095d9f0881471eaadba53489df6f356fe9104f45aac694d2e881ef8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/created-storage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/created-storage.json",
+      "bytes": 434,
+      "source_sha256": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/expected-hc-inventory.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/expected-hc-inventory.json",
+      "bytes": 31293,
+      "source_sha256": "0010de8ff7222c2807e43278688afe444b67848e76d2d718dde32570f9b0372c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/hc-inventory.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/hc-inventory.py",
+      "bytes": 3585,
+      "source_sha256": "e331e596e5079ef8698eaccf206f3696d46b95846fc81188610493ced460727c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.json",
+      "bytes": 1386239,
+      "source_sha256": "c708e2aa64e493847d47cb1cf19c6be5569fe6bd22c117e661b026b08ae269f1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.log",
+      "bytes": 1689,
+      "source_sha256": "6ecee1fd5743cf7cc1ca29dbf38e457c7d62cc6f37bc10450475dced2dcb6c54",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.log.stderr",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.log.stderr",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.observations.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.observations.json",
+      "bytes": 566,
+      "source_sha256": "774403026897ebb0ffa9bc8e596707803e37af4a6f7f9b680eeb9bde2a015bc6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.usage.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/independent-review.usage.json",
+      "bytes": 246,
+      "source_sha256": "9d6a7da72e574e26cb5afa66d4de5e0a8073908b7bd5bbf4872b55731d352e7e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/keeper-progress.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/keeper-progress.jsonl",
+      "bytes": 869,
+      "source_sha256": "61866647fcd1976251cada650001094d0a1b2102add79051226cbb49eb8480d5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/plan.json",
+      "bytes": 79453,
+      "source_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/profile-review.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/profile-review.py.raw.json",
+      "bytes": 7413,
+      "source_sha256": "f5bc39cabb019a8f6fe0de7b655ce780e0b2f8d81f969b4fe1519d5cbb41ef23",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/qwen-candidate-preflight.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/qwen-candidate-preflight.log",
+      "bytes": 1884,
+      "source_sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/qwen-control-preflight.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/qwen-control-preflight.log",
+      "bytes": 1884,
+      "source_sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/reference-frontiers.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/reference-frontiers.json",
+      "bytes": 12445,
+      "source_sha256": "6326b6cd3e18e06388a7db8b3e6df4b3125f297cc3d719dd70339833dce3b125",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/release.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/release.json",
+      "bytes": 322,
+      "source_sha256": "a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/review.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/review.py",
+      "bytes": 13461,
+      "source_sha256": "2525f614467e940a9094e40f37cb1fe947fa06072212a76bc8f2b139643469f8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/storage-inspect.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/storage-inspect.py",
+      "bytes": 2201,
+      "source_sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/strong-closure.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/strong-closure.json",
+      "bytes": 21861,
+      "source_sha256": "cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/tokens.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/tokens.json",
+      "bytes": 1294594,
+      "source_sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/walk-review.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/walk-review.py",
+      "bytes": 11504,
+      "source_sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/window_progress.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/window_progress.py",
+      "bytes": 2810,
+      "source_sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646-launch.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646-launch.json",
+      "bytes": 560,
+      "source_sha256": "dd8303cccf46e439af390163fe4ea029cb4aaa9f8b59f81e3c0badb485bb5130",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646-stderr.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646-stderr.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646-stdout.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646-stdout.jsonl",
+      "bytes": 869,
+      "source_sha256": "61866647fcd1976251cada650001094d0a1b2102add79051226cbb49eb8480d5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/link-captured.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/link-captured.log",
+      "bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/masked-captured.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/masked-captured.log",
+      "bytes": 1884,
+      "source_sha256": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-checks.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-checks.json",
+      "bytes": 4278,
+      "source_sha256": "eec57f6c6a3e304cefae46f4945d9ea5fb9cc9e7f7e9b278b5bd28c7a768475b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-draft.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-draft.json",
+      "bytes": 75066,
+      "source_sha256": "008e7bb337e8d198a6a804c5142974e39f792ca823e6157c178e7ed2fdf477e9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-tests-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-tests-thermal/command.log",
+      "bytes": 127,
+      "source_sha256": "6e0d5f173ce4e4a7f7244a431506c8f1abc80916e6d45b0c5c91aec038506428",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-tests-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-tests-thermal/plan.json",
+      "bytes": 950,
+      "source_sha256": "e42008fa8a56735fe89083c12030b573fbd6ae192c11399fc62c9bfa546aa4f9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-tests-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-tests-thermal/result.json",
+      "bytes": 440,
+      "source_sha256": "95405d5f26679b3a662ac5a5f7685eca3c52c23d4b19c2d11f8464434ee29ea5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-tests-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/method-tests-thermal/temperatures.jsonl",
+      "bytes": 3653,
+      "source_sha256": "c4d03255fed79a4b10f55d8a36c0c6b6fb686ccf41293db0acd24498670b75cb",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method-thermal/command.log",
+      "bytes": 227,
+      "source_sha256": "a776599828d77359d5c14baadc4267d5c5d884da9ca6beb3d1a73572237a824d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method-thermal/plan.json",
+      "bytes": 953,
+      "source_sha256": "34942c77ebfea0ba70caa7cddece393f20d02f7800acd19127fa65e70a1117b7",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method-thermal/result.json",
+      "bytes": 447,
+      "source_sha256": "38f1e6c00d6ea49202e92c49690fe4548eabf623c687181041494ff0da0a298c",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method-thermal/temperatures.jsonl",
+      "bytes": 1830,
+      "source_sha256": "3388d852bc147938dc0381921b60627d0ea5d2b0aa9877b29248cf7b3edc57b4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/prepare-method.py",
+      "bytes": 13573,
+      "source_sha256": "eaf95fbc6a78c9c0e64ec8ab97a922be6c309a76530331d73f94a854e01c62be",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/profile-review.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/profile-review.py.raw.json",
+      "bytes": 7413,
+      "source_sha256": "f5bc39cabb019a8f6fe0de7b655ce780e0b2f8d81f969b4fe1519d5cbb41ef23",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-check-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-check-thermal/command.log",
+      "bytes": 423,
+      "source_sha256": "d6590345f4ec8ffda0b3d5039cef87d87629f87ce4551fb83425dc6ef94322f1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-check-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-check-thermal/plan.json",
+      "bytes": 957,
+      "source_sha256": "e713db929305b53ce31ec705fe11eae1c44e543cd4b6417388efbae3c2b1abb6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-check-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-check-thermal/result.json",
+      "bytes": 451,
+      "source_sha256": "d7511a767ca23d6b39d0a294924b6fb9f1679b29f6b718a7aeb575913f4fe8a1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-check-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-check-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "source_sha256": "740ce73fe71ff9a4fc62e029bd8c3914fa01757797b0823445d486dc02d329c5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-check-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-check-thermal/command.log",
+      "bytes": 423,
+      "source_sha256": "d6590345f4ec8ffda0b3d5039cef87d87629f87ce4551fb83425dc6ef94322f1",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-check-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-check-thermal/plan.json",
+      "bytes": 957,
+      "source_sha256": "e713db929305b53ce31ec705fe11eae1c44e543cd4b6417388efbae3c2b1abb6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-check-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-check-thermal/result.json",
+      "bytes": 450,
+      "source_sha256": "43561b4980cb9b000fa6ecc7f39e32e135f4ab332501f99ed6c6207e3295a830",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-check-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-check-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "source_sha256": "4c1cf0dea634d43d4459856a1dccef0a121c4c8e9974ffe2c1e9beeb0f7799f9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-thermal/command.log",
+      "bytes": 91,
+      "source_sha256": "ad99bdaa5a3a6a10d49fbd8031d1ccfedd404788fd11a58027b8ed9f353b1866",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-thermal/plan.json",
+      "bytes": 954,
+      "source_sha256": "d6c6e1fafb872631275df363744827a828507a08b97d6fca23e8c5b400ecbf3a",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-thermal/result.json",
+      "bytes": 447,
+      "source_sha256": "543e7f8deada04584fadfb21e59b6ecb210c1ca65c4dc2706fa582dbe3271cb3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-final-thermal/temperatures.jsonl",
+      "bytes": 1832,
+      "source_sha256": "4087c65c7e2bc859b43868a6a3bfd718f61b7a6e13456a61e14ee64eed13154d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-thermal/command.log",
+      "bytes": 91,
+      "source_sha256": "ad99bdaa5a3a6a10d49fbd8031d1ccfedd404788fd11a58027b8ed9f353b1866",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-thermal/plan.json",
+      "bytes": 953,
+      "source_sha256": "4d43c035158dbbb131a61d62d88d8c4b0fdc7016e15d0d342edb90b5f6ea9123",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-thermal/result.json",
+      "bytes": 446,
+      "source_sha256": "b7518aa79bd685b22133c21ecdfc341bb03135d052bc98bdebf1b9d6a096ca5f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "source_sha256": "fd2c18ed76a6372c548b80481eeb14ad3ed6cbc34991af025dbcb2aa97c78561",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-verification.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication-verification.json",
+      "bytes": 451,
+      "source_sha256": "3b27452cdedaa0f3906ba469fadda91248cdab736684fc6bc1f1f24e00feb4ba",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publication.json",
+      "bytes": 362,
+      "source_sha256": "3e2e585f38cbe35a1ffbc7269f51caf460f75616e65ff81705de3e693853cd78",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publish-result.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/publish-result.py",
+      "bytes": 10807,
+      "source_sha256": "e5ab2cd5f923ae0bf4f6fc359740a864dbb21ff3be08139ca848deb36464ab0b",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/readonly-live.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/readonly-live.json",
+      "bytes": 35047,
+      "source_sha256": "538d5bedd7c7da9ccee56a5c15a0d5c88a93a5302cfa0e7baaf1128375ad69f6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/readonly-probe-result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/readonly-probe-result.json",
+      "bytes": 26002,
+      "source_sha256": "3a1d1338ebe1c536ab2c34ed6e2d94385daaba2770d96d844f1de14184be25d6",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/readonly-probe.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/readonly-probe.py",
+      "bytes": 18078,
+      "source_sha256": "0f6e5bd017a437bba2f29d5becaeb9ba0c995d024ae4d0445a269e26676da8f4",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/reference-frontiers.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/reference-frontiers.json",
+      "bytes": 12445,
+      "source_sha256": "6326b6cd3e18e06388a7db8b3e6df4b3125f297cc3d719dd70339833dce3b125",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay-thermal/command.log",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay-thermal/command.log",
+      "bytes": 692,
+      "source_sha256": "fdd4a66048b55ac48874627733df2235b50370e05d47a92363d42a5de96a45b5",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay-thermal/plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay-thermal/plan.json",
+      "bytes": 945,
+      "source_sha256": "a2b6d7e0436af89666f1e9b103767444c97e8f366cee2f302ef7549183196de0",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay-thermal/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay-thermal/result.json",
+      "bytes": 439,
+      "source_sha256": "623cd8e4f79dbec890de71416ca7d90b7b174a17f4cf87b9208b3ee0c9344243",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay-thermal/temperatures.jsonl",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay-thermal/temperatures.jsonl",
+      "bytes": 1829,
+      "source_sha256": "359bca46067b2af15dc52965da6381ec9ee9e8c13c21e09c1bca5b9ecc2ff4f3",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/replay.py.raw.json",
+      "bytes": 3759,
+      "source_sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "wrapped": true
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/result.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/result.json",
+      "bytes": 53204,
+      "source_sha256": "20523987b8606d1845a5681f8a83216b327f472be2b768557f8e1b77ed301417",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/retain-result.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/retain-result.py",
+      "bytes": 2777,
+      "source_sha256": "8568334027b6825084ca9def3b1dac2a53bfe35ab0f649e3b8babc65b7fea57f",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/review.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/review.py",
+      "bytes": 13461,
+      "source_sha256": "2525f614467e940a9094e40f37cb1fe947fa06072212a76bc8f2b139643469f8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/samples.csv",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/samples.csv",
+      "bytes": 2386,
+      "source_sha256": "6af957dcf031edcc07c8e2c2a7b698a9bc2c673db157a687056bacbfd1c01d39",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/storage-inspect.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/storage-inspect.py",
+      "bytes": 2201,
+      "source_sha256": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/test-freeze.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/test-freeze.py",
+      "bytes": 2137,
+      "source_sha256": "f898cd4f9b9fdb26fb54c6d6d4ce48e5d12c3b300c77a97afe7d92ef31b52587",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/test-inventory-initial.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/test-inventory-initial.py",
+      "bytes": 1765,
+      "source_sha256": "c0684bdbd8d46c2d96e0e8e575e5636324adcad99d77064eeaefd7dc7d8959b2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/test-inventory.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/test-inventory.py",
+      "bytes": 1767,
+      "source_sha256": "3846361a24c0d17590dc3032be003303f8209a50dac2c77842818c230872ba0d",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/test-method.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/test-method.py",
+      "bytes": 10930,
+      "source_sha256": "ee3da473137a4eee1d6c072423e54a7c1d77c17fb9bd9de465e5ddd4f8bc22e2",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/verification.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/verification.json",
+      "bytes": 782,
+      "source_sha256": "7a7b3eee9e42b7a671c4b57d1c566904c548f89515c74e0b525ab3948ade81c8",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/verify-publication.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/verify-publication.py",
+      "bytes": 4669,
+      "source_sha256": "76dce5ae3393994dbbea36c70fda2739c7c5ce20516ec1824c777d329397b1d9",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/walk-review.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/walk-review.py",
+      "bytes": 11504,
+      "source_sha256": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window-plan.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window-plan.json",
+      "bytes": 79453,
+      "source_sha256": "1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window-plan.sha256",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window-plan.sha256",
+      "bytes": 65,
+      "source_sha256": "f703669418b7ff0d31fb102c8b507896c91cc59d5e16687b543fc3a980404481",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window-runner.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window-runner.py",
+      "bytes": 75194,
+      "source_sha256": "42f27fe3cd7a029007b3a12028cff896722e2919b29cb66e8762e4c82d44afed",
+      "wrapped": false
+    },
+    {
+      "source_path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window_progress.py",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/window_progress.py",
+      "bytes": 2810,
+      "source_sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f",
+      "wrapped": false
+    }
+  ],
+  "local_raw_traces_images_and_archive": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/collected.tar.zst",
+      "sha256": "c02824e095f4983d4be3ac7387d54cb04c53e71ad184b539f93a32c7ecaeb748",
+      "bytes": 1816498,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/0-profile-control-8192-profile/cachyos-x8664/184405_kernel_trace.csv",
+      "sha256": "5a4dcaea4f2f2d956e3615383d9045c9fc39c40a64660ff5f17ca9b3fd171aaf",
+      "bytes": 2706355,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/1-profile-candidate-8192-profile/cachyos-x8664/184467_kernel_trace.csv",
+      "sha256": "21f6fd42996ca68dd1312678a42889bd0fcdfe1f2410cc3dab67fb755dfcb654",
+      "bytes": 2703670,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/2-control-warmup-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/3-candidate-warmup-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/4-control-a-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/5-candidate-a-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/6-candidate-b-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-images/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-images/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-images/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-images/loaded-candidate-storage.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-images/loaded-carry-storage.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/7-control-b-images/loaded-parent-storage.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/expected-candidate.hsaco",
+      "sha256": "a4683554e772e661f6168e544f76ae65642e67d9aaecf7da210099001dfdb799",
+      "bytes": 2173840,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/expected-carry.hsaco",
+      "sha256": "4228a9d7b86300f3107178f0ad307cc950cd632c4b720a79c857733be772eec6",
+      "bytes": 41136,
+      "added_to_Git": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r646-hc-up-panel-model8k/lie-hc-up-panel-model8k-20261031-r646/expected-parent.hsaco",
+      "sha256": "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+      "bytes": 1143272,
+      "added_to_Git": false
+    }
+  ],
+  "all_original_bytes_retained": true,
+  "frozen_GPU_workload_or_reviewer_changed": false
+}

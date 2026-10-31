@@ -35,7 +35,7 @@ paused. No new GPU window, default change or whole-phase closure follows here.
 [Latest actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 [Complete R641 result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md).
 
-### P05 next delivery axis — R645 shared model integration built, model gates open
+### P05 next delivery axis — R646 original-model 8K gain retained, full-context gate open
 
 - [x] Price the actual two-kernel HC-up/mix scope from the closed R641 trace.
 - [x] Test compiler legality; exclude direct-to-LDS on gfx1151 with a valid
@@ -56,12 +56,17 @@ paused. No new GPU window, default change or whole-phase closure follows here.
   lifetimes, and links bench/server/captured with exact R644 GPU images.
   13 CPU CTests/sanitizers and 16 actual current-source compilations pass.
   Actual original-model tensor count, fit and launches remain unverified.
-- [ ] Qualify actual model outputs,preparation/memory fit and matched C1
-  PP2048/TG128 walks before normal admission. Broader P05/targets remain open.
+- [x] R646 qualifies actual original-model outputs,preparation/memory fit,
+  all3loaded images and376targetcalls/profile;174hashes/replay/two scans pass.
+  Matched C1PP2048/TG128 through8K improves+0.249338%,bothorders/all8PPpairs.
+  Retain the small gain;ordinary AR is unchanged-dispatch guard evidence.
+- [ ] Extend the same candidate/control to complete2K-256K and qualify any
+  normal/shared automatic delivery. Broader P05/targets remain open.
 
-This adds no phase or default. R644 supplies GPU operator evidence; R645 is
-shared model integration preparation within existing P05. It supplies no new
-GPU/model performance result or precision conversion.
+This adds no phase or default. R644 supplies GPU operator evidence,R645 the
+shared integration and R646 actual model evidence through8K within existing P05.
+The complete context and normal-delivery gates remain;no precision conversion.
+[R646 original-model results and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL8K-R646.md).
 [R645 actual integration and tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL-INTEGRATION-R645.md).
 [Source, actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DELIVERY-PANEL-INTAKE-R642.md).
 [R643 implementation and actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-IMPLEMENTATION-R643.md).

@@ -1,3 +1,30 @@
+## 2026-10-31 — R646 original-model HC panel 8K FINE
+
+Run`lie-hc-up-panel-model8k-20261031-r646`,planSHA256`1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69`.
+All8original-model commands,review,driver0;174hashes/exactCPUreplay pass.
+Actual96originalF16 sources/600MiBmirrors,96packs/model,376targetcalls/profile,
+three complete loaded images/botharms and all outputs verified. PP+0.249338%
+through8K in bothorders/all8pairs;retained forfull256K,normalR627unchanged.
+StrongSHA256`cc4d4182c87cfe90f69479dabe9b1e81c803ddc8fda8599c43467c2547ea64d8`;
+releaseSHA256`a9ac877dc25fdfbfebefd559c65d0306df8208ea2ce117a99cd663c6515f8ebf`at`2026-10-31T06:00:25.729490+00:00`.
+Two external scans:ownedPID/start/groups absent,KFDempty,boot/model unchanged,
+exact release tail. Scans precede CPUreplay;no later fresh scan claimed.
+Owner-waivedleases=[]/ports=[];no waived action,port check,peer notice or future
+grant. No own GPUjob/FD/lease/waiter/reservation remains. Any next window needs
+fresh scope/live admission. [Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL8K-R646.md).
+
+## 2026-10-31 — R646 frozen original-model HC panel 8K scope
+
+Run`lie-hc-up-panel-model8k-20261031-r646`,planSHA256`1750e2accaf98626cfc1f8f62ffbb85d2ed41489e32c69f43a121724dab49b69`.
+One same-binary prepared-native/panel C1AR/noMTP comparison:two diagnostic8K
+profiles,two full process warmups,four PP2048/chunk2048/TG128 ABBA walks through8K.
+Original96F16 tensors,600MiB mirrors,actual construction/launch/output/whole-image
+checks and matched timing. CPU100C,whole2400s. Fresh live admission checks remain;
+owner-waivedleases=[]/ports=[],no waived actions or future grant. R644 strong/
+release/external scans/exact replay reverified;source R645 c59fe7f1f built/tested.
+Scope frozen,not admission. No own stage/job yet at this record.
+[Scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL8K-R646-PLAN.md).
+
 ## 2026-10-31 — R644 HC-up panel component FINE
 
 Run`lie-hc-up-panel-20261031-r644`,planSHA256

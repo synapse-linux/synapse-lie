@@ -1,0 +1,4 @@
+compile-capture 0
+link-captured 0
+masked-captured 0
+{"passed": true, "binary": {"path": "build/hc-up-panel-model8k-r646/synapse-lie-bench-captured", "sha256": "c8408f6f5b3c18d953f974d3a8070130cdfb070c9d18ca7e7860bc91a89ff1ea"}, "GPU_used": false}
