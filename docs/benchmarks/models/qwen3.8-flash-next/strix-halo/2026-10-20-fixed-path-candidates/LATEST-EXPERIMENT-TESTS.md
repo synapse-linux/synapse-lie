@@ -1,17 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-**Next actual normal delivery test: R649 frozen, not yet admitted.**
-Two actual normal binaries, no HC diagnostic override; PP2048/TG128 C1AR,
-2K–8K ABBA plus separate profiles and warmups. R648 remains CPU/build-only
-until this actual scope passes. [Frozen scope](HC-UP-PANEL-NORMAL8K-R649-PLAN.md).
+**Latest actual test: R649 automatic normal delivery, complete and selected.**
 
-**Latest host delivery block: R648, prepared and verified; normal GPU gate pending.**
+| Block | Actual tests | Result / follow-up |
+|---|---|---|
+| [R649 normal delivery](HC-UP-PANEL-NORMAL8K-R649.md) | 8 model commands, warmups/ABBA, profiles, 169 hashes, exact CPU replay, two external scans | PP +0.195155% through 8K; both orders positive; R648 selected |
+| [R648 normal integration](HC-UP-PANEL-NORMAL-PREPARATION-R648.md) | 7 CPU/sanitizer tests, 10 CMake cases, 5 host compiles, 3 links | GPU follow-up completed by R649; this original preparation checkpoint alone ran no GPU |
+| [R647 complete curve](HC-UP-PANEL-MODEL256K-R647.md) | 8 model commands, 128 frontiers, 768 samples, 174 hashes/replay/closure | PP +0.203282% through 256K; all four negative means retained |
+| [R646 model screen](HC-UP-PANEL-MODEL8K-R646.md) | 8 model commands, 24 samples, 174 hashes/replay/closure | PP +0.249338% through 8K; followed by R647/R649 |
+| [R645 model integration](HC-UP-PANEL-MODEL-INTEGRATION-R645.md) | 13 CPU/sanitizer tests, actual caller builds and links | Actual GPU model gates subsequently completed by R646/R647 |
+| [R644 operator](HC-UP-PANEL-COMPONENT-R644.md) | GPU full arrays/FP64/graphs, 96 timings, loaded images, 36 hashes/replay/closure | Resident latency -6.080/-3.297/-8.349%; separate preparation counterevidence retained |
+
+R649 uses actual normal R627 versus automatic R648, without HC diagnostic
+feature overrides. PP2048/chunk2048/TG128 C1 ordinary AR/noMTP, same physical
+corpus and capacity262273/Yarn2. PP 1611.046034 -> 1614.190070 tok/s;
+AB +0.172775%, BA +0.217525%; all four context means and 7/8 PP pairs improve.
+The negative 4K BA pair (-0.014203%) and both warmups remain published.
+AR 27.764801 -> 27.768221 is an unchanged-dispatch guard, not a causal gain.
+Actual automatic panel launches, all complete selected images, exact full
+outputs, 96 source tensors and headroom fit pass. Additional memory600MiB;
+candidate one-time preparation20.5–22.2ms is disclosed separately.
+[All four rows, orders, costs and closure](HC-UP-PANEL-NORMAL8K-R649.md).
+[All24samples](HC-UP-PANEL-NORMAL8K-R649-SAMPLES.csv).
+
+R648 is now the selected normal build; R627 remains retained. Same numerical-
+body full256K evidence is R647; R649 is not a fresh normal256K curve. MTP
+optimization remains paused; no task-quality/Terminal Bench result is claimed.
+The older checkpoints below describe their original scope; the follow-up
+matrix above records the gates that are now complete.
+
+**R648 historical host delivery checkpoint, followed by R649 above.**
 The shared C17 owner now selects HC panels automatically in normal gfx1151
 builds. Bench/server/captured link and masked preflights pass;all37complete
 GPU images match R645/R646/R647. Seven CPU/ASan/UBSan/LSan tests,10 CMake
 binding cases,5 actual host compiles and full current source regeneration pass.
-No new model/PP/TG result is claimed. Normal R627 remains selected,MTPpaused.
+At that preparation checkpoint no model/PP/TG result was claimed. R649 now closes its normal GPU gate.
 [Actual R648 implementation/tests and pending normal GPU gate](HC-UP-PANEL-NORMAL-PREPARATION-R648.md).
 
 **Latest original-model test: R647, complete2K-256K, closed and exactly replayed.**
@@ -52,7 +76,7 @@ captured link the same C17 lifetime and all three exact R644 GPU images.
 13focused CPU CTests, including sanitizers and actual adapter bodies with
 fake vendor leaves, pass. No new GPU/model run or PP/TG result is claimed.
 R646 above closes the actual8K model follow-up;R647closes full2K-256K.
-Normal/shared delivery remains open after both actual model qualifications.
+Normal/shared delivery is subsequently qualified by R649 above.
 [Actual R645 implementation/tests/open gates](HC-UP-PANEL-MODEL-INTEGRATION-R645.md).
 
 
@@ -64,12 +88,12 @@ consumer latency improves6.079578%deferred,3.296614%with optional injection
 and8.349495%Q8norm-view,in both orders/all6pairs. Preparation-plus-consumer
 measurements have opposite order signs;retain their complete counterevidence.
 No model PP/TG or normal/default admission is claimed. R645 above completes
-shared C17 ownership/accounting and real caller links; model tests remain open.
+shared C17 ownership/accounting and real caller links; R646/R647 subsequently close the model gates.
 [Complete R644 numerical/timing result](HC-UP-PANEL-COMPONENT-R644.md).
 [All96samples](HC-UP-PANEL-COMPONENT-R644-SAMPLES.csv).
 R643 and R642 remain the earlier implementation and coordinate checkpoints.
 
-The latest completed **model benchmark is R647 through256K**;R646is the
+The latest completed **normal model benchmark is R649 through8K**. R647 is the latest full256K comparison; R646 is the
 previous8Ktest,R641the earlier attention comparison. The latest standalone **attention** operator
 test is R639. Their measured results and raw-sample links follow below.
 

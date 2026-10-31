@@ -1,3 +1,15 @@
+## 2026-10-31 — R649 normal HC delivery FINE
+
+Run `lie-hc-up-panel-normal8k-20261031-r649`, planSHA256 `737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6`.
+All8commands/review/driver0;169hashes/exactCPUreplay and two external scans pass.
+StrongSHA256 `f7f6338a523ea9b72a96001016d5677254d00351a22fa017d80c1061f52b9905`;
+releaseSHA256 `7065945ef845350286eff67dbecb7670009602e56db304e7fe0937e28a792329` at `2026-10-31T09:10:24.201995+00:00`.
+OwnedPID/start/groups absent,KFDempty,boot/modelstat/registry release exact.
+Scans precedeCPUreplay;no later fresh scan,portcheck or peernotice claimed.
+Owner-waivedleases=[]/ports=[];no waived operation,job/FD/lease/waiter/reservation
+or futuregrant remains. R648normalselected;MTPpaused. A next window still needs
+fresh frozen scope/live gates. [Complete result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md).
+
 ## 2026-10-31 — R649 frozen normal HC delivery scope
 
 Run `lie-hc-up-panel-normal8k-20261031-r649`, planSHA256 `737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6`.

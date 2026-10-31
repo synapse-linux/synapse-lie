@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 31 — current P05 HC delivery complete; broader optimization remains open
+
+- [x] R644 operator numerics/graphs/images/timings and exact CPU replay.
+- [x] R645 shared C17 ownership and actual model/executor builds.
+- [x] R646 2K–8K original-model ABBA,outputs and actual launches.
+- [x] R647 full2K–256K comparison,all128rows/768samples,closure/replay.
+- [x] R648 automatic normal selection,CPU/sanitizer/build/binding tests.
+- [x] R649 actual automatic normal GPU comparison and artifact selection.
+      All8commands/review/driver0,169hashes,replay/two scans;PP+0.195155%,
+      both orders positive. All4means improve;negative4K BApair retained.
+- [ ] Existing P05/P01 next largest-cost work from current full profile and
+      priced SSM/operator audit;no new variant implemented by this result.
+- [ ] Existing shared-build alternate optimized source-profile debt remains;
+      retained normal profile is qualified,alternate profiles are not.
+
+Selected normal:R648;R627retained. MTPoptimizationpaused. This closes this
+HC delivery block,not wholeP05 or2300PP/37AR. Same-body256KevidenceR647,
+no fresh normal256Kcurve. Older dated checkpoint states follow as history.
+[Actual tests,all samples and selection](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md).
+
 ## October 31 — existing P05: R647 full-context comparison complete
 
 - [x] Both actual256K diagnostic model/launch/image/numeric gates pass.
@@ -16,9 +36,9 @@
 - [x] R648 shared automatic C17 selection, current source recipe and target
       binding; 7 CPU/sanitizer tests, 10 CMake cases, 5 host compiles and 3 links pass.
       All 37 GPU images exact; normal ignores diagnostic environment settings.
-- [ ] Qualify actual normal model preparation/launches and PP2048/TG128 corpus
-      performance with fresh live gates and full closure before selecting R648.
-      R627 remains selected; no new GPU admission from this CPU milestone.
+- [x] R649 qualifies actual automatic normal preparation/launches and PP2048/TG128
+      corpus performance:8commands/review/driver0,169hashes,replay/two scans;
+      PP+0.195155%,both orders positive,R648 selected and R627 retained.
 - [ ] Reconcile pre-existing alternate optimized source-profile dependencies:
       non-native MTP/indexer and native-without-grouped/down signatures refuse
       exact anchors. The retained normal profile regenerates all five host files
@@ -65,7 +85,7 @@ paused. No new GPU window, default change or whole-phase closure follows here.
 [Latest actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 [Complete R641 result and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md).
 
-### P05 delivery axis — R646/R647 model gain retained, normal delivery open
+### P05 delivery axis — normal automatic delivery closed by R648/R649
 
 - [x] Price the actual two-kernel HC-up/mix scope from the closed R641 trace.
 - [x] Test compiler legality; exclude direct-to-LDS on gfx1151 with a valid
@@ -93,11 +113,12 @@ paused. No new GPU window, default change or whole-phase closure follows here.
 - [x] R647 extends the exact candidate/control through all128frontiers2K-256K:
   8commands/review/driver0,174hashes/replay/two scans,all outputs and loaded
   images pass. PP+0.203282%,bothorderspositive,all128rows/768samples published.
-- [ ] Qualify normal/shared automatic delivery. Broader P05/targets remain open.
+- [x] R648/R649 qualify normal/shared automatic delivery;R648 selected.
+      Broader P05/targets remain open;no fresh normal256K curve claimed.
 
 This adds no phase or default. R644 supplies GPU operator evidence,R645 the
 shared integration and R646 actual model evidence through8K within existing P05.
-R647closes the complete-context gate;normal delivery remains,no precision conversion.
+R647closes the complete-context gate;R649closes normal delivery,no precision conversion.
 [R646 original-model results and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL8K-R646.md).
 [R645 actual integration and tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL-INTEGRATION-R645.md).
 [Source, actual tests and open gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DELIVERY-PANEL-INTAKE-R642.md).

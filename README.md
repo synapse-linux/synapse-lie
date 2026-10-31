@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[Latest experiment tests and results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md)
+now include [R649 actual normal delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md):
+eight model commands/review/driver0,169 hashes,exact CPU replay and two external
+scans pass. PP2048/TG128 C1AR/noMTP,2K–8K:1611.046to1614.190tok/s(+0.195155%),
+both orders positive,all four means improve. R648 automatic HC is selected;
+R627 retained. Extra600MiB/20.5–22.2ms preparation disclosed;ARunchanged.
+R647 remains the same-body full256K evidence,not a fresh normal256Kcurve.
+MTP optimization remains paused. Older checkpoint summaries follow.
+
 [R647 complete original-model HC panel comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-MODEL256K-R647.md)
 passes all eight commands,174artifact hashes,exact CPUreplay and two external
 scans. Full2K-256K PP2048/TG128:1391.085to1393.913tok/s(+0.203282%),
@@ -9,7 +18,7 @@ All128rows/768samples are published. Small prefill benefit retained for normal
 shared delivery qualification;R627remains selected,MTPoptimization paused.
 
 [R648 shared automatic delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL-PREPARATION-R648.md)
-is built and host-tested; actual normal GPU qualification remains before artifact selection.
+is built and host-tested; R649 above completes its actual normal GPU qualification and selection.
 
 [R641 original-model attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-WAVE-MODEL256K-R641.md)
 is complete:all eight commands/review/driver0,147hashes,exact CPUreplay,two

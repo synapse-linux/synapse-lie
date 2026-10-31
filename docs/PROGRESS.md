@@ -1,3 +1,18 @@
+## 2026-10-31 — R649 actual normal GPU delivery complete and selected
+
+Eight original-model commands,masked preflights,frozen review and driver0;
+169 hashes,exact unchanged saved CPU replay,two external scans and all24
+integer-duration samples pass. Normal R627 versus automatic R648,no HC
+feature override. PP2048/TG128 C1AR/noMTP,2K–8K PP1611.046034to1614.190070
+(+0.195155%);AB+0.172775%/BA+0.217525%,all4means and7/8pairs improve.
+The4K BA-0.014203%pair and warmups remain. AR27.764801to27.768221,unchanged
+route guard. Actual96mirrors/600MiB/96packs before inference,376panelcalls,
+complete images and outputs verified. Preparation20.5–22.2ms disclosed.
+Select R648 normal artifacts;retain R627. Same-body256KenvelopeR647 reused;
+no fresh normal256Kcurve,no task-quality/MTP-resumption claim. BroaderP05
+and2300PP/37AR remain open;source-profile debt remains separately tracked.
+[Every row/order/cost/test and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md).
+
 ## 2026-10-31 — R649 automatic normal delivery GPU comparison frozen
 
 R648 host tests do not close the actual GPU gate. R649 now compares saved

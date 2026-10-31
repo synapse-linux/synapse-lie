@@ -5,16 +5,16 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R648 shared automatic HC panel normal preparation:7CPU/sanitizer tests,10CMake binding cases,5actual host compiles,3product links,all37GPUimages exact;normal GPUdelivery/selection pending",
-  "selected": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
+  "latest_completed_block": "R649 actual normal HC delivery:8model commands/review/driver0,all hashes,exact CPU replay,two external scans and every24sample verified",
+  "selected": "R648 automatic original-F16 HC panel accepted by R649;R627 retained;existing SSM/IQ2/defaults preserved",
   "latest_release": {
-    "label": "lie-hc-up-panel-model256k-20261031-r647",
-    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
-    "strong_sha256": "e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3",
-    "release_sha256": "7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382",
-    "released_at": "2026-10-31T08:03:14.504113+00:00",
+    "label": "lie-hc-up-panel-normal8k-20261031-r649",
+    "plan_sha256": "737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6",
+    "strong_sha256": "f7f6338a523ea9b72a96001016d5677254d00351a22fa017d80c1061f52b9905",
+    "release_sha256": "7065945ef845350286eff67dbecb7670009602e56db304e7fe0937e28a792329",
+    "released_at": "2026-10-31T09:10:24.201995+00:00",
     "passed": true,
-    "artifact_hashes_verified": 174,
+    "artifact_hashes_verified": 169,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -22,7 +22,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
+  "next": "Continue existing P05/P01 largest-cost intake from retained full current profile and priced SSM/operator evidence. HC normal delivery comparison complete;preserve all results,existing MTP pause and shared build-profile debt. No new GPU admission or unchanged retry follows.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -49,13 +49,13 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-hc-up-panel-model256k-20261031-r647",
-    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
-    "strong_sha256": "e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3",
-    "release_sha256": "7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382",
-    "released_at": "2026-10-31T08:03:14.504113+00:00",
+    "label": "lie-hc-up-panel-normal8k-20261031-r649",
+    "plan_sha256": "737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6",
+    "strong_sha256": "f7f6338a523ea9b72a96001016d5677254d00351a22fa017d80c1061f52b9905",
+    "release_sha256": "7065945ef845350286eff67dbecb7670009602e56db304e7fe0937e28a792329",
+    "released_at": "2026-10-31T09:10:24.201995+00:00",
     "passed": true,
-    "artifact_hashes_verified": 174,
+    "artifact_hashes_verified": 169,
     "external_retirement_passed": true,
     "exact_CPU_replay": true,
     "leases": [],
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
+  "next_action": "Continue existing P05/P01 largest-cost intake from retained full current profile and priced SSM/operator evidence. HC normal delivery comparison complete;preserve all results,existing MTP pause and shared build-profile debt. No new GPU admission or unchanged retry follows.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3578,7 +3578,7 @@
     "quality_assessed": false,
     "commit": "83c9cbffe8b7453ecef4f66106b1bbcc77cb8ad1"
   },
-  "latest_implementation_commit": "3e71f4baa63550bd8b876bb165053148b4d593e9",
+  "latest_implementation_commit": "a3dee46491a110726faf03aca18bb600252720b6",
   "r216": {
     "status": "closed_verified",
     "plan_sha256": "80507f1258eecc62aacb63990e3b0f0b573cc8e4bc46a3965f90cc70cbdd564e",
@@ -3719,7 +3719,7 @@
     ],
     "result_commit": "7e0fe104"
   },
-  "latest_result_commit": "6cb3f369e",
+  "latest_result_commit": null,
   "r223": {
     "status": "normal_default_admitted_by_R224",
     "record": "docs/development/validation/qwen-hc-q8-normalized-view-normal-preparation-2026-10-22.json",
@@ -3755,37 +3755,39 @@
     "admission_commit": "01220f5b"
   },
   "selected_artifacts": {
-    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench",
-    "binary_sha256": "e68b3796afc2511be5ccd9a5c532fc96184e1b46a16d0643c66f9f54ef10bf30",
-    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/synapse-lie-server",
-    "server_binary_sha256": "1b94ad6f855174ae385795de1134d58fff2614bfac21f3f7577f2298454f70af",
-    "captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench-captured",
-    "captured_binary_sha256": "32f8576a5f00830633de4c5d3aa838a6d23e01ae64fc15684e51ae87d78caf93",
-    "hip_fatbin_sha256": "0318ba0f22744c83609e6da997aa5a62ce21179fd7dd5e43bc708909dade7df8",
-    "normal_qualification": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json",
-    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r628-ssm-lds-layout-normal8k/decision.json",
-    "reference_for_future_experiments": "R627 selected after R628normal8Kacceptance;R584retained. Full256Ksame-body evidence is R623,not a new normalR627curve."
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-bench",
+    "binary_sha256": "72acd8d6267d699579eab0dbe3503d6ce377375ff1f5b2a5ef6cd98f332c5cf2",
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-server",
+    "server_binary_sha256": "853d329a36b23279f056f8d470074fddd34b6d106cdadce0125c3f2cfe5fde25",
+    "captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-bench-captured",
+    "captured_binary_sha256": "056dd3e93555e37409962a367b802be9fae4b8e66185fc1f564773cbe73de94d",
+    "qualification_captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal8k-r649/synapse-lie-bench-captured",
+    "qualification_captured_binary_sha256": "b3fd9b2f73dcff76139f1dafc1ac2ecf548e03e9fb4d67f9f134b3bf8a26f794",
+    "hip_fatbin_sha256": "807fd389374c03ef55248097cee4b83a8de118f4936215439140236e90fa2486",
+    "normal_qualification": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
+    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r649-hc-up-panel-normal8k/decision.json",
+    "reference_for_future_experiments": "R648 automatic HC accepted by R649normal8K;R627 retained. Full256Ksame numerical-body evidence is R647,not a fresh normal256Kcurve."
   },
   "latest_canonical_C1_AR_points": [
     {
       "context": 2048,
-      "PP_tps": 1707.5115896463292,
-      "AR_tps": 27.76579992622406
+      "PP_tps": 1708.4571660814347,
+      "AR_tps": 27.76241162033634
     },
     {
       "context": 4096,
-      "PP_tps": 1599.9198827619332,
-      "AR_tps": 27.78172958411461
+      "PP_tps": 1604.6298391015682,
+      "AR_tps": 27.768949469505635
     },
     {
       "context": 6144,
-      "PP_tps": 1572.916193234957,
-      "AR_tps": 27.781517189284177
+      "PP_tps": 1577.2314764017906,
+      "AR_tps": 27.78173467634827
     },
     {
       "context": 8192,
-      "PP_tps": 1570.3376094973394,
-      "AR_tps": 27.77869647617799
+      "PP_tps": 1573.6124886543394,
+      "AR_tps": 27.75980031903714
     }
   ],
   "last_goal_turn": {
@@ -4011,18 +4013,20 @@
     "commit": "19edb410"
   },
   "latest_canonical_C1_AR_points_scope": {
-    "label": "lie-ssm-lds-layout-normal8k-20261030-r628",
-    "build": "build/q2-ssm-lds-layout-normal-r627",
+    "label": "lie-hc-up-panel-normal8k-20261031-r649",
+    "build": "build/hc-up-panel-normal-r648",
     "PP": 2048,
     "TG": 128,
     "chunk": 2048,
     "C": 1,
     "mode": "AR",
     "MTP": false,
+    "ctx_max": 8192,
     "capacity": 262273,
-    "cache": "RAM0/liveOFF/SSD0",
-    "receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json",
-    "full256K_retained_separately": "R623same-body comparison;not measured R627normal256K"
+    "rope": "yarn2",
+    "cache": "RAM0/liveOFF/SSD0;temporary snapshotsauto",
+    "rates": "total tokens / summed phase time;four ABBAwalks/two repetitions per arm",
+    "fresh_normal256K_curve": false
   },
   "r228": {
     "status": "closed_verified_negative",
@@ -19080,7 +19084,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
+  "next_CPU_action": "Continue existing P05/P01 largest-cost intake from retained full current profile and priced SSM/operator evidence. HC normal delivery comparison complete;preserve all results,existing MTP pause and shared build-profile debt. No new GPU admission or unchanged retry follows.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -19110,14 +19114,7 @@
       "next": "Deliver the accepted R623 ordinary-prefill LDS layout through the normal shared C17/kernel-plan/source/build path,retaining current control/numerics and unsupported-shape fallback;MTP paused. Reprice the next measured hotspot after delivery."
     }
   },
-  "normal_delivery_pending": {
-    "candidate": "R647 qualified original-F16 HC panel",
-    "prepared_by": "R648",
-    "scope": "ordinary_prefill2048_rows_gfx1151",
-    "selected": false,
-    "remaining": "Fresh actual normal model/launch/performance and retirement qualification",
-    "future_grant": false
-  },
+  "normal_delivery_pending": null,
   "r627": {
     "status": "NORMAL_SOURCE_AND_BUILD_VERIFIED_GPU_DELIVERY_PENDING",
     "receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-preparation-r627-2026-10-30.json",
@@ -19196,16 +19193,14 @@
     "reference_for_future_experiments": "R584automatic normal selected after R586 canonical PP2048/chunk2048/TG1288Kdelivery;R509retained historicalcontrol. R580full256Ksame-body evidence remains separate;no all-cell noninferiority claim."
   },
   "normal_delivery": {
-    "candidate": "R623 K32-dependent SSM LDS layout",
-    "phase": "ordinary_prefill",
-    "accepted_from_complete_model_curve": true,
-    "algorithm_arithmetic_or_model_precision_changed": false,
-    "remaining": null,
-    "source_and_shared_build_verified": true,
-    "preparation_receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-preparation-r627-2026-10-30.json",
-    "actual_normal_GPU_launch_verified": true,
+    "candidate": "R647 qualified lossless original-F16 HC panel",
+    "prepared_by": "R648",
+    "phase": "ordinary_prefill2048_rows",
     "status": "DELIVERED",
-    "normal_delivery_receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json"
+    "source_and_shared_build_verified": true,
+    "actual_normal_GPU_launch_verified": true,
+    "normal_delivery_receipt": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
+    "remaining": null
   },
   "r629": {
     "status": "CLOSED_PROFILE_CPU_ANALYSIS",
@@ -22356,12 +22351,12 @@
     "build_binding_cases": 10,
     "actual_source_compiles": 5,
     "all37GPUimages_exact": true,
-    "actual_normal_GPU_launch_verified": false,
-    "normal_artifact_selected": false,
-    "selected_R627_unchanged": true,
+    "actual_normal_GPU_launch_verified": true,
+    "normal_artifact_selected": true,
+    "selected_R627_unchanged": false,
     "MTP_paused": true,
     "future_grant": false,
-    "next": "Freeze and qualify a fresh actual normal R648 versus selected R627 PP2048/chunk2048/TG128 C1 corpus-walk comparison, preserving outputs/launch/image/preparation checks, all warmups/ABBA samples and closure/release/replay before artifact selection. Reuse R647 full256K same-numerical-body envelope. No future GPUgrant;fresh live gates required.",
+    "next": "Actual normal delivery completed by R649;source-profile debt remains separately tracked.",
     "source_profile_scope": {
       "retained_native_capability_profile_regenerates_exactly": true,
       "normal_AR_test_enables_MTP": false,
@@ -22370,15 +22365,206 @@
       "these_alternate_profiles_qualified": false,
       "HC_numeric_or_MTP_algorithm_changed_to_hide_error": false,
       "followup": "Reconcile alternate-profile source recipe dependencies under existing shared-engine/build work; normal R648 qualification is scoped to the retained native-capability profile"
-    }
+    },
+    "delivery_followup": "R649"
   },
   "R649_normal_delivery_scope": {
-    "status": "FROZEN_NOT_ADMITTED",
+    "status": "COMPLETE_RELEASED_REPLAYED",
     "run": "lie-hc-up-panel-normal8k-20261031-r649",
     "plan_sha256": "737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6",
     "scope": "normal R627 vs R648 automatic;two profiles,two warmups,four2K-8KABBA",
     "normal_selected": "R627",
     "MTP_paused": true,
+    "future_grant": false,
+    "GPU_used": true
+  },
+  "previous_latest_release_before_R649": {
+    "label": "lie-hc-up-panel-model256k-20261031-r647",
+    "plan_sha256": "e380f5e6d6d193a661ee2db3b4ad4fafc8ef54094a46592a92132c65ddd927f0",
+    "strong_sha256": "e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3",
+    "release_sha256": "7e47aa1b40293e6f998dbe0161fd2a310e64b1cca39868f100b225b756d50382",
+    "released_at": "2026-10-31T08:03:14.504113+00:00",
+    "passed": true,
+    "artifact_hashes_verified": 174,
+    "external_retirement_passed": true,
+    "exact_CPU_replay": true,
+    "leases": [],
+    "ports": [],
     "future_grant": false
-  }
+  },
+  "r649": {
+    "status": "NORMAL_PREFILL_DELIVERED",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-PANEL-NORMAL8K-R649.md",
+    "receipt": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
+    "receipt_sha256": "4bf62e40cde5c0d4b7f1f7ac4e699231adc4c5fddff90dca3268ef8123e4f2e7",
+    "decision": {
+      "passed": true,
+      "state": "NORMAL_PREFILL_DELIVERED",
+      "selected_build": "build/hc-up-panel-normal-r648",
+      "normal_selected_artifact_changed": true,
+      "normal_delivery_GPU_verified": true,
+      "measured_normal_through": 8192,
+      "accepted_same_body_model_envelope_through": 262144,
+      "fresh_normal_256K_curve": false,
+      "accepted_full256K_receipt": "docs/development/validation/qwen-hc-up-panel-model256k-r647-2026-10-31.json",
+      "normal8K_PP_delta_percent": 0.19515493910484683,
+      "normal8K_PP_orders": [
+        {
+          "order": "AB",
+          "PP_delta_percent": 0.17277541312157307,
+          "AR_delta_percent": 0.01084199571403932
+        },
+        {
+          "order": "BA",
+          "PP_delta_percent": 0.2175245256267777,
+          "AR_delta_percent": 0.013792327157124973
+        }
+      ],
+      "negative_PP_means": [],
+      "negative_in_both_PP_orders": [],
+      "no_diagnostic_HC_override": true,
+      "ordinary_AR_dispatch_changed": false,
+      "AR_delta_is_noncausal_guard": true,
+      "quantified_hardware_cause_established": false,
+      "minimum_gain_cutoff": null,
+      "posthoc_context_cutoff": false,
+      "additional_HC_mirror_bytes": 629145600,
+      "original_tensor_bits_preserved": true,
+      "no_new_quantization_or_precision_narrowing": true,
+      "new_HTTP_qualification": false,
+      "quality_assessed": false,
+      "MTP_paused": true,
+      "goal_complete": false,
+      "future_grant": false
+    },
+    "future_grant": false,
+    "result_path": "evidence/q2-ar-prefill-recovery-20261019/r649-hc-up-panel-normal8k/result.json",
+    "result_sha256": "f368c399c92d8466b60e844368d34ff18e79eadad09759f72b720a20c1e24411",
+    "aggregate": {
+      "control": {
+        "PP": 1611.0460343992077,
+        "AR": 27.764801274579906
+      },
+      "candidate": {
+        "PP": 1614.1900703065903,
+        "AR": 27.76822143069614
+      },
+      "PP_delta_percent": 0.19515493910484683,
+      "AR_delta_percent": 0.012318316570714138
+    },
+    "points": [
+      {
+        "context": 2048,
+        "control": {
+          "PP": 1706.8813859442132,
+          "AR": 27.7697476321566
+        },
+        "candidate": {
+          "PP": 1708.4571660814347,
+          "AR": 27.76241162033634
+        },
+        "PP_delta_percent": 0.09231925253845308,
+        "AR_delta_percent": -0.026417279398560645
+      },
+      {
+        "context": 4096,
+        "control": {
+          "PP": 1602.358826168789,
+          "AR": 27.760400339482544
+        },
+        "candidate": {
+          "PP": 1604.6298391015682,
+          "AR": 27.768949469505635
+        },
+        "PP_delta_percent": 0.14172936146950033,
+        "AR_delta_percent": 0.03079613376804069
+      },
+      {
+        "context": 6144,
+        "control": {
+          "PP": 1573.1888104791938,
+          "AR": 27.77536456694453
+        },
+        "candidate": {
+          "PP": 1577.2314764017906,
+          "AR": 27.78173467634827
+        },
+        "PP_delta_percent": 0.2569727101838115,
+        "AR_delta_percent": 0.022934386291817432
+      },
+      {
+        "context": 8192,
+        "control": {
+          "PP": 1569.2094286426639,
+          "AR": 27.75370259417014
+        },
+        "candidate": {
+          "PP": 1573.6124886543394,
+          "AR": 27.75980031903714
+        },
+        "PP_delta_percent": 0.2805909734740819,
+        "AR_delta_percent": 0.02197085180368763
+      }
+    ],
+    "pairs": [
+      {
+        "order": "AB",
+        "PP_delta_percent": 0.17277541312157307,
+        "AR_delta_percent": 0.01084199571403932
+      },
+      {
+        "order": "BA",
+        "PP_delta_percent": 0.2175245256267777,
+        "AR_delta_percent": 0.013792327157124973
+      }
+    ]
+  },
+  "previous_selected_artifacts_R627": {
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench",
+    "binary_sha256": "e68b3796afc2511be5ccd9a5c532fc96184e1b46a16d0643c66f9f54ef10bf30",
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/synapse-lie-server",
+    "server_binary_sha256": "1b94ad6f855174ae385795de1134d58fff2614bfac21f3f7577f2298454f70af",
+    "captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-lds-layout-normal-r627/synapse-lie-bench-captured",
+    "captured_binary_sha256": "32f8576a5f00830633de4c5d3aa838a6d23e01ae64fc15684e51ae87d78caf93",
+    "hip_fatbin_sha256": "0318ba0f22744c83609e6da997aa5a62ce21179fd7dd5e43bc708909dade7df8",
+    "normal_qualification": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json",
+    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r628-ssm-lds-layout-normal8k/decision.json",
+    "reference_for_future_experiments": "R627 selected after R628normal8Kacceptance;R584retained. Full256Ksame-body evidence is R623,not a new normalR627curve."
+  },
+  "previous_selected_normal_build_R627": "R627 normal SSM LDS layout accepted byR628;R584 buffer/native fallback retained;IQ2global32 automatic hold afterR593",
+  "previous_normal_delivery_R628": {
+    "candidate": "R623 K32-dependent SSM LDS layout",
+    "phase": "ordinary_prefill",
+    "accepted_from_complete_model_curve": true,
+    "algorithm_arithmetic_or_model_precision_changed": false,
+    "remaining": null,
+    "source_and_shared_build_verified": true,
+    "preparation_receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-preparation-r627-2026-10-30.json",
+    "actual_normal_GPU_launch_verified": true,
+    "status": "DELIVERED",
+    "normal_delivery_receipt": "docs/development/validation/qwen-ssm-lds-layout-normal-delivery-r628-2026-10-30.json"
+  },
+  "previous_canonical_C1_AR_points_R628": [
+    {
+      "context": 2048,
+      "PP_tps": 1707.5115896463292,
+      "AR_tps": 27.76579992622406
+    },
+    {
+      "context": 4096,
+      "PP_tps": 1599.9198827619332,
+      "AR_tps": 27.78172958411461
+    },
+    {
+      "context": 6144,
+      "PP_tps": 1572.916193234957,
+      "AR_tps": 27.781517189284177
+    },
+    {
+      "context": 8192,
+      "PP_tps": 1570.3376094973394,
+      "AR_tps": 27.77869647617799
+    }
+  ],
+  "latest_result_commit_reference": "Git history for HC-UP-PANEL-NORMAL8K-R649.md; CURRENT cannot bind its own commit hash."
 }

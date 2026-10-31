@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"admission\": {\"at\": \"2026-10-31T09:06:04.744493+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 187087, \"supervisor_start_ticks\": 83873217}, \"progress\": [\"{\\\"event\\\":\\\"admitted\\\",\\\"label\\\":\\\"lie-hc-up-panel-normal8k-20261031-r649\\\",\\\"plan_sha256\\\":\\\"737196e11d89e96b3268e8bd3cd5daadc40db9250ea3d84146eb67c106a13de6\\\"}\", \"{\\\"actual_exit_code\\\":0,\\\"case\\\":\\\"profile-control-8192\\\",\\\"event\\\":\\\"case_complete\\\",\\\"index\\\":0}\"], \"kfd\": [\"187165\"]}\n",
+  "stderr": ""
+}
