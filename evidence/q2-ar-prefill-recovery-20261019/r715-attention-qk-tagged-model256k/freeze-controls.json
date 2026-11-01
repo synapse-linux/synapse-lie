@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_local_predecessor_verified": true,
+  "negative_controls": [
+    "boot_id",
+    "kfd",
+    "strong_sha256",
+    "release_sha256",
+    "model_stat",
+    "memory_available_kib",
+    "disk_free_bytes",
+    "CPU_mC",
+    "CPU_mC",
+    "profiler_sha256",
+    "installed_files",
+    "storage",
+    "tail-boot_id",
+    "tail-event",
+    "tail-label",
+    "tail-receipt",
+    "tail-future_grant",
+    "tail-strong_closure_sha256",
+    "tail-receipt_sha256"
+  ],
+  "source_sha256": {
+    "freeze-plan.py": "92ad379e2d14fac124da78e6cb1e1d3b8c63955a5efeb77b8021a2338c5b5445",
+    "test-freeze.py": "fff19a32d4f8ac82f1bce853bf0745468ab5386f1030c8ce75581af9e5adb487"
+  }
+}

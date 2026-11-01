@@ -20,8 +20,8 @@
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Freeze and run the fixed original-Q2 shared-core PP2048/TG128 C1 AR comparison through256K;verify both early/late dispatch and unchanged other routes. Retain identical256K counterevidence;no fitted cutoff.",
+  "owned_gpu_work_remaining": true,
+  "next": "Observe the same R715 keeper/launcher through all8 frozen commands and retirement. Do not restart on observation timeout or begin another GPU window. Publish actual model results only after terminal review/hash/replay/external verification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -460,7 +460,7 @@
     "artifact_hashes": 31,
     "external_passed": true
   },
-  "optimization_status": "active_goal;normalR654selected;R714model_binding_complete;model_GPU_gate_next;MTPpaused",
+  "optimization_status": "active_goal;R715_full256K_model_window_admitted_and_running;normalR654selected;MTPpaused",
   "r79": {
     "report": "r79-planar-decode-balanced/REPORT.md",
     "jobs": 48,
@@ -3212,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and run the fixed original-Q2 shared-core PP2048/TG128 C1 AR comparison through256K;verify both early/late dispatch and unchanged other routes. Retain identical256K counterevidence;no fitted cutoff.",
+  "next_action": "Observe the same R715 keeper/launcher through all8 frozen commands and retirement. Do not restart on observation timeout or begin another GPU window. Publish actual model results only after terminal review/hash/replay/external verification.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Freeze and run the fixed original-Q2 shared-core PP2048/TG128 C1 AR comparison through256K;verify both early/late dispatch and unchanged other routes. Retain identical256K counterevidence;no fitted cutoff.",
+  "next_available_safe_action": "Observe the same R715 keeper/launcher through all8 frozen commands and retirement. Do not restart on observation timeout or begin another GPU window. Publish actual model results only after terminal review/hash/replay/external verification.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -14161,7 +14161,22 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-q2-attention-tagged-model256k-20261101-r715",
+    "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+    "admitted_at": "2026-11-01T05:28:30.890289+00:00",
+    "remote_supervisor_pid": 202954,
+    "remote_supervisor_start_ticks": 91207935,
+    "observation_sha256": "0e2a4a107cf4b498c58017995d2791b46038efc3cc38768ed2e349b87aea588d",
+    "observed_at": "2026-11-01T05:33:06.447971+00:00",
+    "tool_session_id": 48485,
+    "status": "admitted_and_running_at_observation",
+    "model_GPU_client_owned": true,
+    "current_case": "profile-candidate-262144",
+    "completed_commands": 1,
+    "model_PP_TG_result_complete": false,
+    "future_grant": false
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -23397,7 +23412,22 @@
     "physical_bandwidth_measured": false,
     "diagnostic_times_are_not_PP_TG": true
   },
-  "active_window": null,
+  "active_window": {
+    "label": "lie-q2-attention-tagged-model256k-20261101-r715",
+    "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+    "admitted_at": "2026-11-01T05:28:30.890289+00:00",
+    "remote_supervisor_pid": 202954,
+    "remote_supervisor_start_ticks": 91207935,
+    "observation_sha256": "0e2a4a107cf4b498c58017995d2791b46038efc3cc38768ed2e349b87aea588d",
+    "observed_at": "2026-11-01T05:33:06.447971+00:00",
+    "tool_session_id": 48485,
+    "status": "admitted_and_running_at_observation",
+    "model_GPU_client_owned": true,
+    "current_case": "profile-candidate-262144",
+    "completed_commands": 1,
+    "model_PP_TG_result_complete": false,
+    "future_grant": false
+  },
   "latest_postprocessing_preparation": {
     "label": "R702",
     "validation": "docs/development/validation/qwen-ssm-group8-full256k-analysis-preparation-r702-2026-11-01.json",

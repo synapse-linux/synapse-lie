@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-11-01T05:29:51.772762+00:00",
+  "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+  "admission": {
+    "at": "2026-11-01T05:28:30.890289+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 202954,
+    "supervisor_start_ticks": 91207935
+  },
+  "keeper_live_now": true,
+  "keeper": {
+    "pid": 202954,
+    "state": "S",
+    "ppid": 202951,
+    "group": 202951,
+    "start_ticks": 91207935
+  },
+  "kfd": [
+    {
+      "identity": {
+        "pid": 202975,
+        "state": "S",
+        "ppid": 202974,
+        "group": 202974,
+        "start_ticks": 91208074
+      },
+      "owned_by_keeper": true,
+      "ancestry": [
+        {
+          "pid": 202975,
+          "state": "S",
+          "ppid": 202974,
+          "group": 202974,
+          "start_ticks": 91208074
+        },
+        {
+          "pid": 202974,
+          "state": "S",
+          "ppid": 202954,
+          "group": 202974,
+          "start_ticks": 91208071
+        },
+        {
+          "pid": 202954,
+          "state": "S",
+          "ppid": 202951,
+          "group": 202951,
+          "start_ticks": 91207935
+        }
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "event": "admitted",
+      "label": "lie-q2-attention-tagged-model256k-20261101-r715",
+      "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483"
+    }
+  ],
+  "case_exits": {},
+  "walk_points": {
+    "0-profile-control-262144.jsonl": {
+      "bytes": 12446,
+      "last_records": []
+    }
+  },
+  "temperatures": [
+    {
+      "sensor": "amdgpu/temp1_input",
+      "C": 80.0
+    },
+    {
+      "sensor": "k10temp/temp1_input",
+      "C": 81.5
+    }
+  ],
+  "release_present": false,
+  "read_only": true
+}

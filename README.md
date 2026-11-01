@@ -2,6 +2,13 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R715 full256K model comparison is admitted](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md):
+both masked preflights exit0;the256K control profile/model and its independent
+case review exit0. Candidate diagnostic is live at the latest retained
+observation. Same R714 binary/path OFF/ON,PP2048/chunk2048/TG128,C1AR/noMTP;
+full warmups/four ABBA walks/final review remain pending. NormalR654 unchanged;
+R702 remains the latest completed model PP/TG comparison.
+
 [R714 shared-core model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md):
 bench/server/captured links,16 CPU/sanitizer CTests and actual HIP handle-key
 interception pass. All37 selected images and the saved R713 image stay exact;

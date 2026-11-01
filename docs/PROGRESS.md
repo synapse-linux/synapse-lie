@@ -37781,3 +37781,7 @@ CPU/GPU90.25/86C,CPUlimit100C. Leases=[]under ownerwaiver,ports=[];no lock or
 port check claimed. External scans precede local CPUreplay. No own GPUjob or
 futuregrant remains;R584selected,MTPpaused,larger P01/P05/E/F/targets stay open.
 [Every context and sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/OUTPUT-Q8-ADDRESS-MODEL256K-R601.md).
+
+## 2026-11-01 — R715 original-model full256K comparison started
+
+Exact R714 captured binary now runs OFF/ON original Qwen Q2 through shared core. Both masked preflights pass and the first control diagnostic has a live keeper/owned GPU client at the retained observation. Frozen eight-command scope includes all128frontiers,full process warmups,ABBA,PP2048/chunk2048/TG128,C1AR/noMTP,output-ID witnesses and exact early/late dispatch. All terminal qualification/results remain pending;normalR654 selected,R702 latest completed model result,MTPpaused. No new PP/TG claim. [Frozen scope/admission](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md).

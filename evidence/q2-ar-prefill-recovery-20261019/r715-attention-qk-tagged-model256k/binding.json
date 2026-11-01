@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all37_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "actual_host_call_chain_verified": true,
+  "host_call_chain_evidence": "R71416CPU/sanitizer contracts,public host/import targets,exact source inversion,three actual link maps and actual saved-handle interception;model launch pending",
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "0bb9ee3032fc5908a079934c736adf30b4382d76ad757cb70d930ecb825040a2",
+  "binary_sha256": "3e9a2e118ee1bdfb1f2b9db69c1c1cdb26f82fb0b58aa5ba97b1bcbbe5d0090a",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_attention_kernel": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "candidate_attention_kernel": "void lie::qwen_hip::attention::WmmaQkTaggedAttentionKernel<4u, 16u, true, true, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "native_dense_kernel": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "native_early_kernel": "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "candidate_early_kernel": "void lie::qwen_hip::attention::WmmaQkTaggedAttentionKernel<4u, 16u, true, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+  "expected_image": {
+    "parent": {
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528"
+    },
+    "candidate": {
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6"
+    }
+  },
+  "actual_model_launch_verified": false,
+  "model_performance_assessed": false
+}

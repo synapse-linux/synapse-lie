@@ -1,0 +1,16 @@
+{
+  "label": "lie-q2-attention-tagged-model256k-20261101-r715",
+  "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+  "admitted_at": "2026-11-01T05:28:30.890289+00:00",
+  "remote_supervisor_pid": 202954,
+  "remote_supervisor_start_ticks": 91207935,
+  "observation_sha256": "3d864c2038a3570a704158c3c5fa454ba8edfa797255efb35ecc2fe88d5998cf",
+  "observed_at": "2026-11-01T05:29:51.772762+00:00",
+  "tool_session_id": 48485,
+  "status": "admitted_and_running_at_observation",
+  "model_GPU_client_owned": true,
+  "current_case": "profile-control-262144",
+  "completed_commands": 0,
+  "model_PP_TG_result_complete": false,
+  "future_grant": false
+}

@@ -3,6 +3,14 @@
 
 ## Measured results at a glance
 
+[R715 full256K original-model gate](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
+is admitted and its first control diagnostic GPU client is live at the retained
+observation. Both masked preflights pass; all eight commands/final review and
+model PP/TG remain pending. Same R714 binary,canonical PP2048/chunk2048/TG128
+C1AR/noMTP,full warmups/ABBA,all128 frontiers and actual early/late dispatch.
+R702 remains the latest completed model result; R713 remains latest completed
+GPU operator timing. No new acceleration is inferred from this admission.
+
 [R714 shared-core model binding](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md)
 completes16 normal/sanitizer CTests,actual saved-handle interception and all
 three frontend links. Normal HC-panel/source/flags,37 selected GPU images and
