@@ -5,7 +5,8 @@
 
 R702 is [in progress through256K](SSM-GROUP8-MODEL256K-R702-PREPARATION.md).
 Both complete native/candidate profiles and both full-context warmups pass.
-Four measured ABBA walks, complete review, retirement and long-context
+The first measured control-a walk also passes. The remaining three measured
+partners, complete review, retirement and long-context
 rates are not yet complete at the recorded observation. This is not a new
 performance row or a normal promotion. The last completed throughput remains
 R701 below.
@@ -60,7 +61,7 @@ unmeasured speedup is inferred, and active R702 remains the next GPU gate.
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
 | R703 current Q8 shape pricing | Both closed R701 catalogs/raw trace hashes/source identities checked; actual shape counts reconcile by route and grid | No new GPU work; existing same-process trace/caller evidence only | No new rates. K6144 has85.207101% of generic Q8 logical weight bytes; per-K time unresolved. [Source prices and limits](Q8-CURRENT-SHAPE-PRICE-R703.md) |
-| R702 group8 full256K comparison | 212 method/22 fresh-state refusals;24 unchanged ownership helpers; same saved R700/R701 binary;1288 independent CPU rate checks | In progress: both profiles and both complete control/candidate warmups exit0; four measured ABBA walks remain open | No final256K rates yet; final collection/review/replay/retirement open. [Frozen scope and live observation](SSM-GROUP8-MODEL256K-R702-PREPARATION.md) |
+| R702 group8 full256K comparison | 212 method/22 fresh-state refusals;24 unchanged helpers;1288 CPU rate checks; corrected CPU dependency order rejects the actual old order/four mutants/missing stage | In progress: both profiles, both complete warmups and measured control-a exit0; three ABBA partners remain open | No final256K rates yet; collection/review/replay/retirement open. CPU wait replaced before any completion step; original GPU runner unchanged. [Scope and observation](SSM-GROUP8-MODEL256K-R702-PREPARATION.md) |
 | R701 group8 model comparison | 211 method/22 fresh-state refusals;24 unchanged ownership helpers;independent integer-time publication verification | All8 model commands/review/driver0;144 target calls/profile,full outputs/images,147 hashes/exact CPU replay/two scans pass | PP1609.556->1617.130(+0.470563%);AB+0.024602%/BA+0.917574%;4K/6K both positive,2K/8K opposing signs. AR guards/full-context remain open;normalR654 retained. [Every sample](SSM-GROUP8-MODEL8K-R701.md) |
 | R700 host lookup and selector correction | 14 host/sanitizer CTests;compiler-key proof;actual linked bridge passes and actual old-key object is rejected;all38 numerical images exact | Actual follow-up completed by R701 with unchanged HC ownership guard | Host integration defect corrected;no numerical arithmetic or benchmark-protocol change. [Proof and old-runner regression](SSM-GROUP8-HOST-FIX-R700.md) |
 | R699 group8 model attempt | 205 method/22 fresh-state controls; independent saved failure/retirement audit | First OFF/control profile exits1;1855 partial dispatches,zero target group4/group8;30 hashes/two external scans pass | No warmup or ABBA;no valid PP/TG from this failed attempt. R700 corrects the host binding/selector and R701 passes; the original failure remains. [Failure evidence](SSM-GROUP8-MODEL8K-R699-FAILURE.md) |

@@ -1,3 +1,22 @@
+## 2026-11-01 — R702 first measured walk passes; CPU completion order corrected
+
+The original GPU launcher remains live. Both profiles, both full256K warmups
+and control-a now pass command/per-case review0; three measured partners,
+combined review/replay and final retirement remain. No full-curve rates yet.
+
+Review of the actual completion programs found a CPU dependency inversion:
+family attribution requires the later publication-verification receipt. The
+first CPU wait was intentionally interrupted before any completion stage,
+actual exit130 preserved. The GPU launcher was not signalled or restarted.
+The new CPU-only wait moves attribution after publication verification; all
+eight analysis programs, their nine bound source hashes and the frozen GPU
+plan/runner stay unchanged. The source-derived checker validates15 dependency
+edges and rejects the actual original order, four bad orders and a missing
+stage. The new exact CPU PID/start/session is recorded separately; actual
+completion/publication is not yet claimed. Normal R654 and MTP pause remain.
+
+[Correction and process/source evidence](development/validation/qwen-ssm-group8-completion-order-r702-2026-11-01.json).
+
 ## 2026-11-01 — R703 prices current reached Q8 decode shapes without a new GPU request
 
 Both closed R701 host-dispatch catalogs already carry the missing generic-Q8

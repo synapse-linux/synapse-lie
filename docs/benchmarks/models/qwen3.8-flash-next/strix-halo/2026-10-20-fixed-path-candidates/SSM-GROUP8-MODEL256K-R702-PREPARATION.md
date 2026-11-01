@@ -25,7 +25,8 @@ warmup must independently establish all128 outputs before other walks pass.
 - [x] Complete control process warmup through256K; command and per-case review exit0.
 - [x] CPU analysis readiness:1288 independent rate comparisons and8 decision/8 malformed-input checks.
 - [x] Complete candidate process warmup through256K; command and per-case review exit0.
-- [ ] Four complete measured ABBA walks through all128 frontiers.
+- [x] First measured ABBA walk, control-a: all128 frontiers, command and per-case review exit0.
+- [ ] Remaining measured walks: candidate-a, candidate-b and control-b through all128 frontiers.
 - [ ] Collection/hash, full independent model review and exact saved CPU replay.
 - [ ] Owned retirement, strong/release receipts and external verification.
 - [ ] Publish all contexts/orders, AR guards and normal-admission decision.
@@ -40,6 +41,10 @@ warmups have exit0. The original exact launcher identity is live; the measured
 ABBA campaign remains in progress. The immutable
 `through-warmups-observation.json` preserves this observation without implying
 future liveness or a final rate result.
+
+The original progress transcript subsequently records control-a exit0. Its
+candidate-a/candidate-b/control-b partners and the final combined review are
+still required; one measured control is not a completed comparison.
 
 The same local launcher is retained: PID2821121/start51267998, live tool
 session36268. Its host PID namespace must be used for process checks; a sandbox
@@ -57,6 +62,20 @@ The first readiness observer rejected a relative command argument; its exit1
 and source are retained. Resolving the argument against the verified process
 working directory passes with both exact PID/start identities; no GPU work
 or frozen workload file was changed.
+
+The completion-order audit then found a separate CPU orchestration defect:
+`re-attribute.py` reads `publication-verification.json`, which the first wait
+scheduled too late. The eight analysis programs and their nine bound source
+hashes are unchanged. Only the CPU wait is replaced, before any completion
+stage ran, with the valid order: collection, replay, rates, context orders,
+target intervals, publication, independent publication verification, family
+attribution. The source-derived dependency check covers15 producer/consumer
+edges and rejects the actual old order, four bad reorderings and a missing
+stage. The old CPU wait's intentional SIGINT/exit130 and error are retained
+in `completion-first-withdrawal.json` and `completion-error.json`; these do
+not describe a GPU workload failure. Current CPU completion uses
+`finish-after-driver-r2.py`, session26223, with `completion-r2-*` receipts.
+It observes the same GPU launcher2821121/start51267998 and never restarts it.
 
 Limits: CPU100C,900s/profile,1500s/walk,600s review,12000s whole. The comparable
 earlier full-context campaign took5707.606s; this historical elapsed time is

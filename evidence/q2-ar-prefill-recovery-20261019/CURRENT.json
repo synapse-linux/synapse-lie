@@ -23345,7 +23345,7 @@
   },
   "active_window": {
     "schema": "lie.active-window-observation.v1",
-    "observed_at": "2026-11-01T00:37:03.892332+00:00",
+    "observed_at": "2026-11-01T00:59:44.285799+00:00",
     "label": "lie-ssm-group8-model256k-20261101-r702",
     "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
     "verified_local_launcher_PID": 2821121,
@@ -23377,6 +23377,12 @@
         "case": "candidate-warmup",
         "event": "case_complete",
         "index": 3
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "control-a",
+        "event": "case_complete",
+        "index": 4
       }
     ],
     "terminal": false,
@@ -23393,26 +23399,34 @@
     "CPU_only": true,
     "arithmetic_comparisons": 1288,
     "actual_R702_qualification": false,
-    "final_model_PP_TG_available": false
+    "final_model_PP_TG_available": false,
+    "dependency_order_correction": {
+      "validation": "docs/development/validation/qwen-ssm-group8-completion-order-r702-2026-11-01.json",
+      "actual_source_dependency_edges": 15,
+      "passed": true,
+      "original_order_rejected": true
+    }
   },
   "active_CPU_completion_worker": {
-    "pid": 2922158,
-    "start_ticks": 51421596,
+    "pid": 3032638,
+    "start_ticks": 51609675,
+    "script": "finish-after-driver-r2.py",
     "live_identity_verified": true,
-    "original_model_will_not_be_restarted": true,
-    "observed_at": "2026-11-01T00:34:24.762148+00:00",
-    "local_tool_session_id": 32498,
+    "local_tool_session_id": 26223,
+    "observed_at": "2026-11-01T00:58:05.623203+00:00",
     "sources_sha256": {
       "collect.py": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
       "replay.py": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
       "analyze-result.py": "d057547ce68cfcee290b0a699a660811932fac2007cab85556cb79c9c3c56068",
       "context-orders.py": "f1605631641b753e0dac3527f8587cbbc922c708219a582d39241c7d875b0f32",
       "per-call-attribution.py": "0d35b08d7ea247ba321aff353330b1cf8b5a689123e25d44d88e47aaa8c2932a",
-      "re-attribute.py": "46be2aede9a9cffdceeaff870ed7b589a439d5dff223845d5bed3ebc75997095",
       "publish-result.py": "8e883df474231f8d63941c64267efc3d792af0acb66aafb23681a3a4029b2658",
       "verify-result.py": "e2e0768690916d38662be68e0d1ef56173f3dcfdd802d14b6790d7e10cfaf347",
+      "re-attribute.py": "46be2aede9a9cffdceeaff870ed7b589a439d5dff223845d5bed3ebc75997095",
       "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551"
-    }
+    },
+    "original_worker_superseded_before_any_stage": true,
+    "old_worker_actual_exit": 130
   },
   "latest_current_decode_source_price": {
     "label": "R703",
