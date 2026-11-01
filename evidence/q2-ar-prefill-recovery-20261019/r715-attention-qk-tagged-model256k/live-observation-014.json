@@ -1,0 +1,310 @@
+{
+  "observed_at": "2026-11-01T06:29:30.170898+00:00",
+  "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+  "admission": {
+    "at": "2026-11-01T05:28:30.890289+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 202954,
+    "supervisor_start_ticks": 91207935
+  },
+  "keeper_live_now": true,
+  "keeper": {
+    "pid": 202954,
+    "state": "S",
+    "ppid": 202951,
+    "group": 202951,
+    "start_ticks": 91207935
+  },
+  "kfd": [
+    {
+      "identity": {
+        "pid": 203735,
+        "state": "S",
+        "ppid": 203734,
+        "group": 203734,
+        "start_ticks": 91509625
+      },
+      "owned_by_keeper": true,
+      "ancestry": [
+        {
+          "pid": 203735,
+          "state": "S",
+          "ppid": 203734,
+          "group": 203734,
+          "start_ticks": 91509625
+        },
+        {
+          "pid": 203734,
+          "state": "S",
+          "ppid": 202954,
+          "group": 203734,
+          "start_ticks": 91509623
+        },
+        {
+          "pid": 202954,
+          "state": "S",
+          "ppid": 202951,
+          "group": 202951,
+          "start_ticks": 91207935
+        }
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "event": "admitted",
+      "label": "lie-q2-attention-tagged-model256k-20261101-r715",
+      "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483"
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-262144",
+      "event": "case_complete",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-262144",
+      "event": "case_complete",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "event": "case_complete",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "event": "case_complete",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "event": "case_complete",
+      "index": 4
+    }
+  ],
+  "case_exits": {
+    "0-profile-control-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 205.5574772969121
+    },
+    "1-profile-candidate-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 212.18914060108364
+    },
+    "2-control-warmup-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.6113594810013
+    },
+    "3-candidate-warmup-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.0676618359284
+    },
+    "4-control-a-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.8545688999584
+    }
+  },
+  "walk_points": {
+    "0-profile-control-262144.jsonl": {
+      "bytes": 1320143,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "1-profile-candidate-262144.jsonl": {
+      "bytes": 1320143,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "2-control-warmup.jsonl": {
+      "bytes": 84007721,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "3-candidate-warmup.jsonl": {
+      "bytes": 84007715,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "4-control-a.jsonl": {
+      "bytes": 84007714,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "5-candidate-a.jsonl": {
+      "bytes": 47466668,
+      "last_records": [
+        {
+          "event": "sample",
+          "prefill_attention_dispatch": {
+            "scope": "model-cohort-delta",
+            "supported": true,
+            "exact": true,
+            "pending": false,
+            "overflowed": false,
+            "model_domain": 1,
+            "confirmed_batches": 1,
+            "unconfirmed_batches": 0,
+            "confirmed": {
+              "matrix_dense": 0,
+              "matrix_sparse": 12,
+              "scalar_dense": 0,
+              "scalar_sparse": 0,
+              "geometry_refusals": 0,
+              "mask_pitch_refusals": 0,
+              "attention_rows": 24576
+            },
+            "unconfirmed": {
+              "matrix_dense": 0,
+              "matrix_sparse": 0,
+              "scalar_dense": 0,
+              "scalar_sparse": 0,
+              "geometry_refusals": 0,
+              "mask_pitch_refusals": 0,
+              "attention_rows": 0
+            },
+            "lifetime_max_rows": 2048,
+            "lifetime_max_mask_words": 2050
+          },
+          "rep": 95,
+          "warmup": 0,
+          "users": 1,
+          "output_tokens": 128,
+          "wall_ns": 6918916979,
+          "output_per_total_wall_tps": 18.50000518701122,
+          "decode_batches": 0,
+          "decode_batch_rows": 0,
+          "decode_single_calls": 128,
+          "cache_hits": 0,
+          "cache_misses": 0,
+          "cache_captures": 0,
+          "cache_evictions": 0,
+          "cache_skipped": 0,
+          "cache_retained_bytes": 0,
+          "cache_budget_bytes": 0,
+          "cache_budget_status": "off",
+          "cache_desired_bytes": 0,
+          "cache_largest_state_bytes": 0,
+          "cache_observed_tokens": 0,
+          "cache_context_tokens": 0,
+          "cache_expanded_bytes": 0,
+          "cache_compressed_captures": 0,
+          "ssd_hits": 0,
+          "ssd_misses": 0,
+          "ssd_writes": 0,
+          "ssd_read_ns": 0,
+          "ssd_evictions": 0,
+          "ssd_skipped": 0,
+          "ssd_errors": 0,
+          "ssd_write_ns": 0,
+          "ssd_disk_bytes": 0,
+          "preparation": {
+            "scope": "core lifetime including warmups; observed read wait overlaps compute; reader output borrows stage",
+            "available": true,
+            "timing_valid": true,
+            "tickets": 0,
+            "io_outstanding": 0,
+            "owned_bytes": 3696,
+            "peak_owned_bytes": 142960,
+            "staged_bytes": 680,
+            "peak_staged_bytes": 21103272,
+            "reader_owned_bytes": 5703936,
+            "reader_output_bytes": 0,
+            "submitted": 96,
+            "bound": 96,
+            "consumed": 96,
+            "discarded": 0,
+            "io_failures": 0,
+            "prepared_bytes": 2013265920,
+            "consumed_bytes": 2013265920,
+            "discarded_bytes": 0,
+            "observed_wait_ns": 137581142816,
+            "read_calls": 3123147,
+            "read_bytes": 999407040,
+            "cache_hits": 142809
+          }
+        },
+        {
+          "event": "walk_point",
+          "point": 95,
+          "prompt_tokens": 196608,
+          "cached_tokens": 194560,
+          "prefill_tokens": 2048,
+          "output_tokens": 128,
+          "prefill_ns": 1525675437,
+          "decode_ns": 4923517009,
+          "restore_method": "snapshot",
+          "replayed_tokens": 0,
+          "replay_ns": 0,
+          "snapshot_payload_bytes": 6313756764,
+          "checkpoint_capture_ns": 217705680,
+          "checkpoint_restore_ns": 76527013,
+          "prefill_scope": "core_sync_elapsed",
+          "prefill_tps": 1342.3562773135213,
+          "decode_tps": 25.997676003966458
+        }
+      ]
+    }
+  },
+  "temperatures": [
+    {
+      "sensor": "amdgpu/temp1_input",
+      "C": 63.0
+    },
+    {
+      "sensor": "k10temp/temp1_input",
+      "C": 79.25
+    }
+  ],
+  "release_present": false,
+  "read_only": true
+}

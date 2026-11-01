@@ -12,6 +12,7 @@ R = H.parents[2]
 D = R / 'docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates'
 sys.path.insert(0, str(R / 'tools/qualification'))
 from amdgpu_function_isa import count_function
+from hip_codeobjects import extract_codeobjects
 read = lambda path: json.loads(path.read_bytes())
 
 def sha(path):
@@ -21,11 +22,25 @@ def sha(path):
 assert all(os.environ.get(key) == '-1' for key in ('ROCR_VISIBLE_DEVICES', 'HIP_VISIBLE_DEVICES', 'CUDA_VISIBLE_DEVICES'))
 mapping, audit = read(H / 'schedule-checks.json'), read(H / 'static-audit.json')
 final = read(H / 'imported-control-audit.json')
+entry = read(H / 'entry-checks.json')
 assert mapping['passed'] and audit['passed'] and final['passed']
+assert entry['passed'] and entry['record']['actual_object_launches_intercepted'] == 16
+assert entry['record']['refusals_before_enqueue'] == 54
 assert final['actual_selected_native_object_imported'] and final['full_native_image_exact']
 assert final['candidate_full_functions_and_metadata_unchanged'] and final['actual_host_link_exit'] == 0
 for name, digest in mapping['source_sha256'].items():
     assert sha(R / name) == digest
+for name, digest in entry['source_sha256'].items():
+    assert sha(R / name) == digest
+entry_images = {}
+expected_images = sorted(item['sha256'] for item in final['images'].values())
+for mode in ('normal', 'sanitized'):
+    binary = R / ('build/hc-up-subwave-entry-r716/hc-up-subwave-entry-' + mode)
+    folder = H / ('entry-' + mode + '-images')
+    images = sorted(folder.glob('*.hsaco')) if folder.exists() else extract_codeobjects(binary, folder)
+    assert len(images) == 2 and sorted(sha(path) for path in images) == expected_images
+    entry_images[mode] = dict(binary=str(binary.relative_to(R)), sha256=sha(binary),
+        full_images=[dict(path=str(path.relative_to(R)), sha256=sha(path)) for path in images])
 assert (H / 'native-control.inc').read_bytes() == (R / 'tools/qualification/hc_pair/reference_up.inc').read_bytes()
 native_image = R / final['images']['native']['path']
 actual_native = {}
@@ -40,6 +55,8 @@ for row in audit['native_controls']:
 sources = ['tools/qualification/hc-up-subwave-map.h', 'tools/qualification/test-hc-up-subwave-map.c',
     'tools/qualification/hc_up_subwave/CMakeLists.txt', 'tools/qualification/hc-up-subwave-compose.py',
     'tools/qualification/hc-up-subwave-probe.hip', 'tools/qualification/hc_up_subwave_kernel/CMakeLists.txt',
+    'tools/qualification/hc-up-subwave-binding.h', 'tools/qualification/hc-up-subwave-entry.c',
+    'tools/qualification/test-hc-up-subwave-entry.cpp', 'tools/qualification/hc_up_subwave_entry/CMakeLists.txt',
     'kernels/hip/qwen_flash/scalar.hpp', 'tools/qualification/hc_pair/reference_up.inc']
 sources += [str(path.relative_to(R)) for path in H.glob('*.py')]
 result = dict(passed=True, stage='private_numerical_preparation', CPU_only=True, GPU_used=False,
@@ -49,15 +66,16 @@ result = dict(passed=True, stage='private_numerical_preparation', CPU_only=True,
     reference_source='tools/qualification/hc_pair/reference_up.inc',
     reference_source_sha256=sha(H / 'native-control.inc'),
     candidate_source='tools/qualification/hc-up-subwave-compose.py',
-    actual_qualification_entry='lie_qualify_hcu_subwave', actual_model_caller=None,
+    actual_qualification_entry='lie_qualify_hcu_submit', HIP_bridge='lie_qualify_hcu_subwave', actual_model_caller=None,
     format_difference='None: original F16 weights and F32 low/norm/injection values',
     C17_coordinate_and_ordered_addition_tree_checks=2,
     private_HIP_build_passed=True, native_control_imported_without_recompilation=True,
     standalone_recompiled_control_not_used=True, complete_native_image_verified=True,
     candidate_metadata=audit['ISA']['candidate-normal']['full_metadata'],
     candidate_ISA=audit['ISA']['candidate-normal']['ISA'], selected_normal_ISA=actual_native['normal'],
-    actual_host_link_passed=True, linked_executable_executed=False,
-    enqueue_argument_interception_pending=True, complete_GPU_oracle_pending=True,
+    actual_host_link_passed=True, link_only_proof_executable_executed=False,
+    actual_host_entry_executables_executed=True, entry_checks=entry, entry_full_images=entry_images,
+    enqueue_argument_interception_pending=False, complete_GPU_oracle_pending=True,
     actual_GPU_launch_verified=False, GPU_operator_times_measured=False, model_PP_TG_measured=False,
     source_sha256={name: sha(R / name) for name in sources},
     normal_model_default_changed=False, current_R715_frozen_sources_unchanged=True,
@@ -70,8 +88,8 @@ text = f'''<!-- SPDX-License-Identifier: MIT -->
 # R716: private C1 HC-up/mix subwave preparation
 
 A distinct private numerical instance is implemented and compiled for gfx1151.
-Two C17 normal/ASan/UBSan/LSan tests,source composition,actual host link and
-complete native-image import pass. GPU numerics,launches,complete operator
+Four focused normal/ASan/UBSan/LSan tests,source composition,actual host link,
+compiled-entry interception and complete native-image import pass. GPU numerics,launches,complete operator
 timing and original-model PP/TG remain untested. Normal R654 is unchanged;
 the independent R715 full256K model comparison continues under its own plan.
 
@@ -121,8 +139,14 @@ objects,images,logs and mismatch remain. It is not used as the comparator.
 The corrected link imports the actual R654 hc_scalar_up_mix.hip.o unchanged;
 both full embedded images match their expected bytes. The private candidate's
 complete functions/metadata remain identical between the two builds. The
-link-only proof executable was not executed;argument/launch interception is
-still pending and no GPU execution is inferred from linking.
+link-only proof executable was not executed. Separate normal/sanitized entry
+executables now intercept16 actual-object launches per mode,checking all seven
+pointer positions,the real function keys,320/160-block grids,256threads and
+the same stream. Enqueue failures propagate. The C17 span owner refuses54
+bad bindings per mode before launch,covering missing/short/misaligned/
+overflowed/overlapping spans and disabled optional outputs. GPU launch/config/
+last-error calls are intercepted;no kernel executes. This does not replace
+GPU numerics or actual device-argument/graph verification.
 
 | Complete normal function | Actual native | Private candidate |
 |---|---:|---:|
@@ -139,7 +163,8 @@ a speedup,occupancy benefit,less physical traffic or a hardware ceiling.
 
 ## Remaining gates
 
-- Actual compiled seven-pointer entry/refusal/enqueue-error recorder.
+- Completed:actual compiled seven-pointer entry/refusal/enqueue-error recorder
+  on CPU,including ASan/UBSan/LSan. Device-side launch/arguments remain unverified.
 - Full native/candidate/gate/injection arrays,FP64 witnesses,guards,tails,
   changed-input graphs and complete loaded-image checks in a bounded GPU fixture.
 - Matched complete-operator ABBA over distinct F16 weight banks,preserving all

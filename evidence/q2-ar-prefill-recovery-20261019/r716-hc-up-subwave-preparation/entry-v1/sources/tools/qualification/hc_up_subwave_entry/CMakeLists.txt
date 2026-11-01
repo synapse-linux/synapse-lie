@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.25)
+project(lie_hc_up_subwave_entry LANGUAGES C CXX)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+foreach(name LIE_HCU_NATIVE_OBJECT LIE_HCU_PRIVATE_OBJECT)
+    if(NOT IS_ABSOLUTE "${${name}}" OR NOT EXISTS "${${name}}")
+        message(FATAL_ERROR "Both exact saved HC numerical objects are required")
+    endif()
+endforeach()
+find_library(HIP_LIBRARY amdhip64 PATHS /opt/rocm/lib NO_DEFAULT_PATH REQUIRED)
+set_source_files_properties("${LIE_HCU_NATIVE_OBJECT}" "${LIE_HCU_PRIVATE_OBJECT}"
+    PROPERTIES EXTERNAL_OBJECT TRUE)
+enable_testing()
+foreach(mode normal sanitized)
+    set(name hc-up-subwave-entry-${mode})
+    add_executable(${name} ../test-hc-up-subwave-entry.cpp ../hc-up-subwave-entry.c
+        "${LIE_HCU_NATIVE_OBJECT}" "${LIE_HCU_PRIVATE_OBJECT}")
+    target_include_directories(${name} PRIVATE "${LIE_ROOT}/tools/qualification" /opt/rocm/include)
+    target_compile_definitions(${name} PRIVATE __HIP_PLATFORM_AMD__=1)
+    target_compile_options(${name} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+    target_link_libraries(${name} PRIVATE "${HIP_LIBRARY}")
+    target_link_options(${name} PRIVATE -no-pie
+        -Wl,--wrap=hipLaunchKernel -Wl,--wrap=hipGetLastError
+        -Wl,--wrap=__hipPushCallConfiguration -Wl,--wrap=__hipPopCallConfiguration)
+    if(mode STREQUAL sanitized)
+        target_compile_options(${name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+        target_link_options(${name} PRIVATE -fsanitize=address,undefined)
+    endif()
+    add_test(NAME ${name} COMMAND ${name})
+    set_tests_properties(${name} PROPERTIES TIMEOUT 30 ENVIRONMENT
+        "ROCR_VISIBLE_DEVICES=-1;HIP_VISIBLE_DEVICES=-1;CUDA_VISIBLE_DEVICES=-1;ASAN_OPTIONS=detect_leaks=1:halt_on_error=1;UBSAN_OPTIONS=halt_on_error=1")
+endforeach()

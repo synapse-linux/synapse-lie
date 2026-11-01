@@ -3,15 +3,16 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 [R716 private HC-up preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-PREPARATION-R716.md)
-passes two CPU/sanitizer tests,local HIP compilation and an actual native-object
-link;GPU numerics and timing remain untested. It does not alter R715 or normal selection.
+passes four CPU/sanitizer tests,local HIP compilation and actual native-object
+entry interception;GPU numerics and timing remain untested. It does not alter R715 or normal selection.
 
 [R715 full256K model comparison is admitted](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md):
 both masked preflights and both256K model diagnostic/case reviews exit0;
 actual early/late candidate dispatch passes. Both complete process warmups
-also exit0;the first measured control walk is live at the retained
-2026-11-01T06:04:48Z observation. Same R714 binary/path OFF/ON,PP2048/chunk2048/TG128,
-C1AR/noMTP;four measured ABBA walks/final review remain pending. NormalR654
+also exit0;the first measured control/candidate walks pass and the second
+candidate walk is live at the retained2026-11-01T06:36:29Z observation.
+Same R714 binary/path OFF/ON,PP2048/chunk2048/TG128,C1AR/noMTP;
+second candidate/final control walks and final review remain pending. NormalR654
 unchanged;R702 remains the latest completed model PP/TG comparison.
 
 [R714 shared-core model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md):

@@ -2,8 +2,8 @@
 # R716: private C1 HC-up/mix subwave preparation
 
 A distinct private numerical instance is implemented and compiled for gfx1151.
-Two C17 normal/ASan/UBSan/LSan tests,source composition,actual host link and
-complete native-image import pass. GPU numerics,launches,complete operator
+Four focused normal/ASan/UBSan/LSan tests,source composition,actual host link,
+compiled-entry interception and complete native-image import pass. GPU numerics,launches,complete operator
 timing and original-model PP/TG remain untested. Normal R654 is unchanged;
 the independent R715 full256K model comparison continues under its own plan.
 
@@ -53,8 +53,14 @@ objects,images,logs and mismatch remain. It is not used as the comparator.
 The corrected link imports the actual R654 hc_scalar_up_mix.hip.o unchanged;
 both full embedded images match their expected bytes. The private candidate's
 complete functions/metadata remain identical between the two builds. The
-link-only proof executable was not executed;argument/launch interception is
-still pending and no GPU execution is inferred from linking.
+link-only proof executable was not executed. Separate normal/sanitized entry
+executables now intercept16 actual-object launches per mode,checking all seven
+pointer positions,the real function keys,320/160-block grids,256threads and
+the same stream. Enqueue failures propagate. The C17 span owner refuses54
+bad bindings per mode before launch,covering missing/short/misaligned/
+overflowed/overlapping spans and disabled optional outputs. GPU launch/config/
+last-error calls are intercepted;no kernel executes. This does not replace
+GPU numerics or actual device-argument/graph verification.
 
 | Complete normal function | Actual native | Private candidate |
 |---|---:|---:|
@@ -71,7 +77,8 @@ a speedup,occupancy benefit,less physical traffic or a hardware ceiling.
 
 ## Remaining gates
 
-- Actual compiled seven-pointer entry/refusal/enqueue-error recorder.
+- Completed:actual compiled seven-pointer entry/refusal/enqueue-error recorder
+  on CPU,including ASan/UBSan/LSan. Device-side launch/arguments remain unverified.
 - Full native/candidate/gate/injection arrays,FP64 witnesses,guards,tails,
   changed-input graphs and complete loaded-image checks in a bounded GPU fixture.
 - Matched complete-operator ABBA over distinct F16 weight banks,preserving all

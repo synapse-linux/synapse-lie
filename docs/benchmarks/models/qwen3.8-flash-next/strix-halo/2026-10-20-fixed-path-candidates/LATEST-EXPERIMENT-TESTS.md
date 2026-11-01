@@ -4,8 +4,9 @@
 ## Measured results at a glance
 
 [R716 private HC-up subwave preparation](HC-UP-SUBWAVE-PREPARATION-R716.md)
-passes two C17/sanitizer schedule tests,a local HIP build and actual host link
-with the unchanged selected native control object. No R716 GPU run,numerical
+passes four CPU/sanitizer schedule/entry tests,a local HIP build and actual
+compiled host-entry interception with the unchanged selected native control
+object:16 intercepted calls and54 pre-enqueue refusals per mode. No R716 GPU run,numerical
 qualification or timing has occurred. Its higher67VGPR and half as many blocks
 are hypotheses,not speed evidence. Entry/oracle/operator/model gates remain
 explicitly open;normalR654 unchanged,R715 remains the active GPU comparison.
@@ -13,8 +14,8 @@ explicitly open;normalR654 unchanged,R715 remains the active GPU comparison.
 [R715 full256K original-model gate](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
 has completed both256K diagnostics and their independent case reviews with
 exit0,including actual early/late candidate dispatch. Both full process
-warmups also exit0;the first measured control-walk GPU client is live
-at2026-11-01T06:04:48Z. Four measured ABBA walks/final
+warmups also exit0. First measured control/candidate walks pass;the second
+candidate-walk GPU client is live at2026-11-01T06:36:29Z. Two remaining walks/final
 review and model PP/TG remain pending. Same R714 binary,canonical PP2048/chunk2048/TG128
 C1AR/noMTP,full warmups/ABBA,all128 frontiers and actual early/late dispatch.
 R702 remains the latest completed model result; R713 remains latest completed

@@ -15,8 +15,12 @@ normal bodies have509/568static packets,44/67VGPR,128B LDS and zero scratch/
 spills. No occupancy,bandwidth or speed conclusion follows. The link-proof
 executable was not executed. No public model path or normal default changes.
 
-Next gates are the actual seven-pointer entry/refusal recorder,full GPU
-numerics/FP64/graphs/images and complete-operator timing. Only a supported
+The actual seven-pointer entry/refusal recorder now passes in normal and
+ASan/UBSan/LSan modes:16 intercepted launches and54 pre-enqueue refusals per
+mode,exact function keys/grids/pointer order/stream and propagated errors.
+Both actual test executables embed the exact two expected full images. The
+span/alias/optional-output owner is C17;no numerical object is rebuilt.
+Next gates are full GPU numerics/FP64/graphs/images and complete-operator timing. Only a supported
 result can justify shared C17 C1-AR model delivery. R715 remains the sole
 active GPU scope;no R716 remote stage,run or future admission is granted.
 [Implementation and explicit remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-PREPARATION-R716.md).
@@ -35,9 +39,10 @@ late attention interval pairs,including the signed other-kernel and gap/overlap
 ledger. Syntax and unchanged frozen-source checks pass;execution on R715's
 completed data remains pending. No workload,reviewer,model default or GPU kernel
 has changed. R715 remains live under its existing bounded supervisor;the two
-256K diagnostic case reviews and both complete process warmups pass. Read-only
-observation2026-11-01T06:04:48Z verifies that supervisor and its owned first
-measured control-walk GPU client live. Four measured ABBA walks remain open;
+256K diagnostic case reviews,both complete process warmups and first measured
+control/candidate walks pass. Read-only observation2026-11-01T06:36:29Z verifies
+that supervisor and its owned second candidate-walk GPU client live. Two
+remaining measured walks remain open;
 no warmup rate is published as the model result.
 
 The final publisher and independent integer-time/CSV/table verifier are now

@@ -5,6 +5,26 @@
   "binaries_not_staged": true,
   "excluded": [
     {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/entry-normal-images/co00.hsaco",
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+      "deleted": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/entry-normal-images/co01.hsaco",
+      "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+      "deleted": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/entry-sanitized-images/co00.hsaco",
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+      "deleted": false
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/entry-sanitized-images/co01.hsaco",
+      "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+      "deleted": false
+    },
+    {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/link-only-images/co00.hsaco",
       "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
       "deleted": false
@@ -36,6 +56,11 @@
     }
   ],
   "wrappers": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/entry-v1/command-2.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/entry-v1/command-2.log.raw.json",
+      "sha256": "cc669a475e0ed8837424d063b89bbc2fdd4668eada059af5e2b29818423b8257"
+    },
     {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/schedule-command-2.stdout",
       "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/schedule-command-2.stdout.raw.json",
