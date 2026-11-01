@@ -3,6 +3,21 @@
 
 ## Measured results at a glance
 
+Status checked at **2026-11-01T06:52:58Z**. A passing preparation test is not
+a completed GPU numerical or performance test. The latest experiments have
+the following actual evidence:
+
+| Experiment | Completed tests | Still missing |
+|---|---|---|
+| R716 HC-up subwave / R717 fixture preparation | Four normal/sanitizer schedule and entry CTests; 16 intercepted actual-object launches and 54 rejected bindings per mode. The GPU-masked fixture configure/build/build-info commands also exit0. | Actual GPU numerical arrays, graphs and complete-operator timings; then model PP/TG if supported. No GPU speed result exists yet. |
+| R715 compact-tag attention in the original model | Both 256K diagnostic commands, both full warmups and the first three measured walks exit0: **7/8 commands**. Actual native/candidate model dispatch is verified. | Last control walk, final review, collection/hash replay, external release verification and model PP/TG report. Last control is at physical 98304 tokens (96K), with the original keeper live. |
+| R713 compact-tag attention operator | GPU numerics, all 23 full arrays, graphs/images, 96 timing samples, independent replay and external retirement pass. | Its component timings are not a model PP/TG result; that follow-up is R715. |
+
+The R715 checkpoint is retained in the corresponding immutable live-observation
+JSON. It reports progress only: no partial or warmup throughput is published
+as a completed model comparison. No second GPU workload is started alongside
+the admitted R715 window.
+
 [R716 private HC-up subwave preparation](HC-UP-SUBWAVE-PREPARATION-R716.md)
 passes four CPU/sanitizer schedule/entry tests,a local HIP build and actual
 compiled host-entry interception with the unchanged selected native control
@@ -14,8 +29,9 @@ explicitly open;normalR654 unchanged,R715 remains the active GPU comparison.
 [R715 full256K original-model gate](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
 has completed both256K diagnostics and their independent case reviews with
 exit0,including actual early/late candidate dispatch. Both full process
-warmups also exit0. First measured control/candidate walks pass;the second
-candidate-walk GPU client is live at2026-11-01T06:36:29Z. Two remaining walks/final
+warmups also exit0. The measured control-a,candidate-a and candidate-b walks
+pass;the final control-b GPU client is live at2026-11-01T06:52:58Z,at96K.
+One remaining walk/final
 review and model PP/TG remain pending. Same R714 binary,canonical PP2048/chunk2048/TG128
 C1AR/noMTP,full warmups/ABBA,all128 frontiers and actual early/late dispatch.
 R702 remains the latest completed model result; R713 remains latest completed

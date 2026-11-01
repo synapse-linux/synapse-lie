@@ -1,3 +1,22 @@
+## 2026-11-01 — Explicit latest-test checkpoint: R715 7/8; HC GPU tests still open
+
+At2026-11-01T06:52:58Z,read-only observation verifies the original R715 keeper
+and final control GPU client live at98304 physical tokens. Both diagnostic
+commands,both complete warmups and three measured walks exit0. This is7/8
+commands,not a completed PP/TG comparison. Final control,review,collection,
+exact saved CPU replay and external release verification remain pending.
+
+HC-up R716 has four passing CPU/sanitizer schedule/entry CTests,including
+16 actual-object intercepted calls and54 refused bindings per mode. The R717
+fixture's GPU-masked configure/build/build-info commands exit0 and its source
+and binary hashes match the saved build receipt. No R716/R717 GPU kernel has
+executed: numerical arrays,graphs,complete-operator timing and subsequent
+model PP/TG remain open. Compiling the fixture does not close these gates.
+
+R713 is the latest completed GPU operator test;R702 is the latest completed
+original-model PP/TG comparison. NormalR654 remains selected. No second GPU
+workload overlaps R715. [Tests and remaining work in one table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
 ## 2026-11-01 — R716 private HC-up subwave implementation; GPU gate still open
 
 The reached original-F16/F32 C1 HC-up/mix path costs3.210715ms/97calls in

@@ -9,10 +9,10 @@ entry interception;GPU numerics and timing remain untested. It does not alter R7
 [R715 full256K model comparison is admitted](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md):
 both masked preflights and both256K model diagnostic/case reviews exit0;
 actual early/late candidate dispatch passes. Both complete process warmups
-also exit0;the first measured control/candidate walks pass and the second
-candidate walk is live at the retained2026-11-01T06:36:29Z observation.
+also exit0;three measured walks pass (**7/8 commands completed**),and the final
+control walk is live at96K at the retained2026-11-01T06:52:58Z observation.
 Same R714 binary/path OFF/ON,PP2048/chunk2048/TG128,C1AR/noMTP;
-second candidate/final control walks and final review remain pending. NormalR654
+Final control walk,review and independently verified results remain pending. NormalR654
 unchanged;R702 remains the latest completed model PP/TG comparison.
 
 [R714 shared-core model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md):
