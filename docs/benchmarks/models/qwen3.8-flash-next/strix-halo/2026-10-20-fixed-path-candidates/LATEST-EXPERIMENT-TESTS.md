@@ -26,6 +26,11 @@ match;15 malformed-input controls are refused. This CPU-only preparation
 does not read active R715 model results. Postprocessing will retain all1524
 early/late attention intervals and the signed other-kernel/gap/overlap ledger
 after frozen review,replay and external release verification have passed.
+The prepared publisher reuses the prior tested comparison policy unchanged;
+an independent verifier will recalculate raw rates/orders,all768 CSV samples,
+all128 report rows,actual calls and signed interval closure. Four premature
+report-entry refusals pass on CPU;the completed R715 publication path itself
+has not yet run and is not counted as a GPU test.
 
 [R713 actual compact-tag attention GPU comparison](ATTENTION-QK-TAGGED-R713.md)
 passes23 complete arrays/101117952 bit-exact elements,graphs/images,36 hashes,

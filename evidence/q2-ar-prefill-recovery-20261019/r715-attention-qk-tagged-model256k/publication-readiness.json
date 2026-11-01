@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "active_campaign_results_read": false,
+  "current_R715_successful_publication_tested": false,
+  "premature_report_refusals": [
+    {
+      "source": "analyze-result.py",
+      "actual_exit_code": 1,
+      "missing_gate": "actual-window-driver-result.json"
+    },
+    {
+      "source": "per-call-attribution.py",
+      "actual_exit_code": 1,
+      "missing_gate": "analysis.json"
+    },
+    {
+      "source": "publish-result.py",
+      "actual_exit_code": 1,
+      "missing_gate": "verification.json"
+    },
+    {
+      "source": "verify-result.py",
+      "actual_exit_code": 1,
+      "missing_gate": "result.json"
+    }
+  ],
+  "reused_unchanged_policy_sha256": "8e883df474231f8d63941c64267efc3d792af0acb66aafb23681a3a4029b2658",
+  "frozen_workload_or_reviewer_changed": false,
+  "sources_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/analyze-result.py": "c01a0a6b634a67efb3bb0702aecb72313cd4bcccdf05e98d6a3b137c6bb34d89",
+    "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/per-call-attribution.py": "2fadd2222d1a1af9ba09f73964c19104f62dcf75355001e097d0df5cbdb975af",
+    "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/publish-result.py": "4c5801a8c30d6778482eee44a8ba2dc54b657484682a59a54dae9732f59415a6",
+    "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/verify-result.py": "4341a5c525c9884f263ace3a1fd8309dc0667b1f627ae5eabbcb9605ab9e9049",
+    "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/test-publication-readiness.py": "aaf800c1652541db71729df8b74719bb994de7c18fd0fb5dddbf2dd24494be52"
+  },
+  "future_grant": false
+}

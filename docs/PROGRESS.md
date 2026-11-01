@@ -17,6 +17,14 @@ observation2026-11-01T05:49:57Z verifies that supervisor and its owned candidate
 warmup GPU client live. Candidate warmup/four measured ABBA walks remain open;
 no warmup rate is published as the model result.
 
+The final publisher and independent integer-time/CSV/table verifier are now
+prepared. They reuse the unchanged,previously tested full-curve comparison
+policy. A GPU-masked CPU run exits0 and confirms all four reporting entry
+points refuse the current unclosed campaign,without reading its partial data
+or writing results. Successful execution against R715 remains pending until
+the admitted model window,collection,review,replay and external release gates
+complete;this refusal test is not a new GPU/performance qualification.
+
 [Latest actual GPU tests and pending gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
 ## 2026-11-01 — R714 shared-core attention model binding complete; model GPU gate pending
