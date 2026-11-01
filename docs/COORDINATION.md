@@ -17186,3 +17186,14 @@ metadata/resources checks pass; runtime repeats gates before stage. CPU100C,
 no waived operation, remote build/install/tuning/model hash/conversion/cleanup
 or future grant. The owner keeper retains the existing bounded retirement and
 release flow; external verification and CPU replay follow release.
+
+## 2026-11-01 — R709 Q8 eight-block tile comparison closed
+
+One frozen scope `lie-q8-weight-tile-20261101-r709`,plan`691f85e60d850bfc79038d15a53c3e67a57500dcb05be0f21b066220357e9f0f`,completed fixture/review/driver0.27 artifact hashes/exact saved CPU replay and two external retirement scans pass. Strong`d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62`;release`af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac` at`2026-11-01T04:03:58.314363+00:00`.
+
+Owned PID/start/groups absent,KFD empty,boot/model metadata and registry links
+unchanged. Owner-waived leases=[]/ports=[];no five-lock or port check claimed.
+External scans precede saved CPU replay;no later live scan claimed. No owned
+job/waiter/reservation or future grant remains. No model inference,remote
+build/install/tuning/hash/conversion/foreign cleanup. Both operator shapes
+regress;private OFF,normalR654 remains,MTPpaused. No new window is implied.

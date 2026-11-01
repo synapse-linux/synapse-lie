@@ -1,0 +1,24 @@
+[  5%] Building HIP object CMakeFiles/q8_weight_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o
+[  5%] Built target q8_weight_original
+[ 11%] Building HIP object CMakeFiles/q8_weight_tile.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-tile-probe.hip.o
+[ 11%] Built target q8_weight_tile
+[ 16%] Building C object CMakeFiles/q8-weight-tile-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_weight_tile.c.o
+[ 22%] Building C object CMakeFiles/q8-weight-tile-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_weight_tile.c.o
+[ 27%] Building C object CMakeFiles/q8-weight-tile-layout-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[ 33%] Linking C executable q8-weight-tile-layout-normal
+[ 33%] Built target q8-weight-tile-layout-normal
+[ 38%] Building CXX object CMakeFiles/q8-weight-tile-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_weight_tile_entry.cpp.o
+[ 44%] Building C object CMakeFiles/q8-weight-tile-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_weight_tile.c.o
+[ 50%] Building C object CMakeFiles/q8-weight-tile-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[ 55%] Linking CXX executable q8-weight-tile-entry-normal
+[ 55%] Built target q8-weight-tile-entry-normal
+[ 61%] Building C object CMakeFiles/q8-weight-tile-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_weight_tile.c.o
+[ 66%] Building C object CMakeFiles/q8-weight-tile-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_weight_tile.c.o
+[ 72%] Building C object CMakeFiles/q8-weight-tile-layout-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[ 77%] Linking C executable q8-weight-tile-layout-sanitized
+[ 77%] Built target q8-weight-tile-layout-sanitized
+[ 83%] Building CXX object CMakeFiles/q8-weight-tile-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_q8_weight_tile_entry.cpp.o
+[ 88%] Building C object CMakeFiles/q8-weight-tile-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_weight_tile.c.o
+[ 94%] Building C object CMakeFiles/q8-weight-tile-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c.o
+[100%] Linking CXX executable q8-weight-tile-entry-sanitized
+[100%] Built target q8-weight-tile-entry-sanitized

@@ -1,0 +1,28 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_weight_tile",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708",
+      "--parallel",
+      "1"
+    ],
+    "actual_exit_code": 0
+  }
+]

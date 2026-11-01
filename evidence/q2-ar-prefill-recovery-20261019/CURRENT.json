@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R707 actual original-F16 HC-down GPU arrays,complete operator timings,exact saved CPU replay and retirement pass;30.678953->31.873262us(+3.892926%),0/6 faster,both orders worse;privateOFF,normalR654 retained.",
+  "latest_completed_block": "R709 actual Q8 tile packing/arrays/FP64/graphs/images/replay/retirement pass;M16384 latency+0.338800%,M13312+0.679479%,0/12faster each,both orders worse;privateOFF,normalR654retained.",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-hc-down-rowpair-20261101-r707",
-    "plan_sha256": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
-    "strong_sha256": "31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603",
-    "release_sha256": "0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76",
-    "released_at": "2026-11-01T03:31:18.886865+00:00",
+    "label": "lie-q8-weight-tile-20261101-r709",
+    "plan_sha256": "691f85e60d850bfc79038d15a53c3e67a57500dcb05be0f21b066220357e9f0f",
+    "strong_sha256": "d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62",
+    "release_sha256": "af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac",
+    "released_at": "2026-11-01T04:03:58.314363+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -21,7 +21,7 @@
     "external_scans": 2
   },
   "owned_gpu_work_remaining": false,
-  "next": "Re-audit current dominant ordinary-AR Q8 delivery/layout and its historical evidence for a distinct lossless reduction. Keep HC rowpair and fixed6144 OFF, normal R654 and MTP pause; no unchanged retry or unmeasured hardware ceiling.",
+  "next": "Use current fixed-path cost ledger for a distinct improvement. No unchanged tiledQ8/HCrowpair/fixed6144 retry, new model gain or unmeasured hardware ceiling. NormalR654,MTPpaused,PP2300/AR37open.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -48,11 +48,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-hc-down-rowpair-20261101-r707",
-    "plan_sha256": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
-    "strong_sha256": "31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603",
-    "release_sha256": "0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76",
-    "released_at": "2026-11-01T03:31:18.886865+00:00",
+    "label": "lie-q8-weight-tile-20261101-r709",
+    "plan_sha256": "691f85e60d850bfc79038d15a53c3e67a57500dcb05be0f21b066220357e9f0f",
+    "strong_sha256": "d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62",
+    "release_sha256": "af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac",
+    "released_at": "2026-11-01T04:03:58.314363+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -460,7 +460,7 @@
     "artifact_hashes": 31,
     "external_passed": true
   },
-  "optimization_status": "active_goal;normalR627selected;SSMlayoutdeliveryclosed;MTPpaused",
+  "optimization_status": "active_goal;normalR654selected;latestGPUoperatorR709closed;MTPpaused",
   "r79": {
     "report": "r79-planar-decode-balanced/REPORT.md",
     "jobs": 48,
@@ -3212,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Re-audit current dominant ordinary-AR Q8 delivery/layout and its historical evidence for a distinct lossless reduction. Keep HC rowpair and fixed6144 OFF, normal R654 and MTP pause; no unchanged retry or unmeasured hardware ceiling.",
+  "next_action": "Use current fixed-path cost ledger for a distinct improvement. No unchanged tiledQ8/HCrowpair/fixed6144 retry, new model gain or unmeasured hardware ceiling. NormalR654,MTPpaused,PP2300/AR37open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Re-audit current dominant ordinary-AR Q8 delivery/layout and its historical evidence for a distinct lossless reduction. Keep HC rowpair and fixed6144 OFF, normal R654 and MTP pause; no unchanged retry or unmeasured hardware ceiling.",
+  "next_available_safe_action": "Use current fixed-path cost ledger for a distinct improvement. No unchanged tiledQ8/HCrowpair/fixed6144 retry, new model gain or unmeasured hardware ceiling. NormalR654,MTPpaused,PP2300/AR37open.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -24354,5 +24354,233 @@
     },
     "GPU_work_remaining": false,
     "next": "Re-audit current dominant ordinary-AR Q8 delivery/layout and its historical evidence for a distinct lossless reduction. Keep HC rowpair and fixed6144 OFF, normal R654 and MTP pause; no unchanged retry or unmeasured hardware ceiling."
+  },
+  "latest_q8_weight_tile_preparation": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "CTests": 5,
+    "native_functions_exact": 96,
+    "actual_entry_refusals_per_mode": 98,
+    "composition_negative_controls": 10,
+    "all_scale_patterns": 65536,
+    "source_sha256": {
+      "include/lie/qwen_q8_weight_tile.h": "081068f8b764b54d944bcdd79ea33cc360d614eb5d435575fecf709a9c61f0c6",
+      "include/lie/qwen_q8_weight_tile_layout.h": "b19e03ff77fe8500b914de9d27e7f910ee332167a22f05ba1310a3bef847f5a4",
+      "src/models/qwen_q8_weight_tile.c": "468a9bfb927506020bd4020db9d718100f22944501b25c9ba1a345767d0659c3",
+      "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+      "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+      "kernels/hip/qwen_flash/vector.hip": "4da80646e98dd7f3c7a657758d01bb99b30c6ee30172baea20d92bc33ab5c63a",
+      "kernels/hip/qwen_flash/q8_weight_tile_entry.inc": "8befebee415865309827670c26b2cfe7de61cfc19ffcc606c57834fdb2bec91e",
+      "tools/qualification/q8-weight-tile-compose.py": "f15db22d54d90d785ca5c74cc11cabcd20d1740cafc8db866f9490eb35e661c8",
+      "tools/qualification/q8-weight-tile-probe.hip": "a25a6e2afec234675731bcec890e530cf2a889fee02aae73f81e9f0c2b9469cd",
+      "tools/qualification/q8_weight_tile/CMakeLists.txt": "aa71ecb30a7046923b49f9bc62fea0fff8df7384dec61f49c310a6f8fb7da240",
+      "tests/test_qwen_q8_weight_tile.c": "4afad225c4d6d4acd8e73797c49f77de753c19305551af1e7115316d4d2d92c5",
+      "tests/test_qwen_q8_weight_tile_entry.cpp": "7adc0c48a3104b78f968397ca586f9a0b46a785ef78786f403b957add4f99722",
+      "tools/qualification/test-q8-weight-tile-compose.py": "f38f1a59f0866289df586193d01824c15d05893441a8297baa7311416577082a"
+    },
+    "static_audit_sha256": "6134557a6a39ff3e9b46bb788a2ad83e35388ead50ef89e74e5c6ab276fe44b0",
+    "model_caller_connected": false,
+    "model_performance_measured": false,
+    "default_enabled": false,
+    "later_GPU_followup": "docs/development/validation/qwen-q8-weight-tile-component-r709-2026-11-01.json",
+    "future_grant": false
+  },
+  "latest_q8_weight_tile_GPU_component": {
+    "passed": true,
+    "decision": "NUMERICALLY_QUALIFIED_OPERATOR_REGRESSION_BOTH_SHAPES",
+    "summary": {
+      "16384": {
+        "native_us": 191.72420755208333,
+        "candidate_us": 192.3737690972222,
+        "latency_delta_percent": 0.3387999634644105,
+        "improving_pairs": 0,
+        "measured_pairs": 12,
+        "order_latency_delta_percent": {
+          "native_first": 0.320532608801948,
+          "candidate_first": 0.3570690175028976
+        }
+      },
+      "13312": {
+        "native_us": 156.51950572916667,
+        "candidate_us": 157.58302317708333,
+        "latency_delta_percent": 0.6794791760695454,
+        "improving_pairs": 0,
+        "measured_pairs": 12,
+        "order_latency_delta_percent": {
+          "native_first": 0.6704551378008853,
+          "candidate_first": 0.6885036948643933
+        }
+      }
+    },
+    "actual_GPU_launch_verified": true,
+    "full_output_pairs": 103,
+    "full_rows_FP64_checked": 286720,
+    "timed_complete_arrays": 168,
+    "packing_cases": 8,
+    "encoded_operand_cases": 19,
+    "changed_input_graph_replays": 3,
+    "graph_contract": {
+      "graphs": 5,
+      "nodes": 14,
+      "edges": 9,
+      "explicit_pointer_arguments": 42,
+      "both_consumers_threads": 64
+    },
+    "numerical_object_recompiled": false,
+    "actual_image_sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+    "artifact_hashes_verified": 27,
+    "exact_saved_CPU_replay": true,
+    "reader_negative_controls": 222,
+    "method_negative_controls": 60,
+    "fresh_state_negative_controls": 20,
+    "GPU_sampled_peak_C": {
+      "k10temp/temp1_input": 68.375,
+      "amdgpu/temp1_input": 54.0
+    },
+    "normal_selected": "R654",
+    "default_enabled": false,
+    "model_caller_connected": false,
+    "model_inference": false,
+    "model_performance_measured": false,
+    "quality_assessed": false,
+    "MTP_optimization_paused": true,
+    "receipt": {
+      "label": "lie-q8-weight-tile-20261101-r709",
+      "plan_sha256": "691f85e60d850bfc79038d15a53c3e67a57500dcb05be0f21b066220357e9f0f",
+      "strong_sha256": "d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62",
+      "release_sha256": "af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac",
+      "released_at": "2026-11-01T04:03:58.314363+00:00",
+      "passed": true,
+      "future_grant": false,
+      "leases": [],
+      "ports": [],
+      "lease_policy": "owner-waived-five-fds",
+      "external_scans": 2
+    },
+    "all_slow_samples_retained": true,
+    "no_arbitrary_minimum_gain_threshold": true,
+    "packing_observations": [
+      {
+        "packing_ms": 0.511748016,
+        "m": 16384,
+        "pattern": 0,
+        "salt": 0,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.522346973,
+        "m": 16384,
+        "pattern": 1,
+        "salt": 0,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.509307027,
+        "m": 16384,
+        "pattern": 2,
+        "salt": 0,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.52334702,
+        "m": 16384,
+        "pattern": 3,
+        "salt": 0,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.508548021,
+        "m": 16384,
+        "pattern": 4,
+        "salt": 0,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.437189013,
+        "m": 13312,
+        "pattern": 0,
+        "salt": 0,
+        "mirror_bytes": 36208640
+      },
+      {
+        "packing_ms": 0.442748994,
+        "m": 13312,
+        "pattern": 1,
+        "salt": 0,
+        "mirror_bytes": 36208640
+      },
+      {
+        "packing_ms": 0.437788993,
+        "m": 13312,
+        "pattern": 2,
+        "salt": 0,
+        "mirror_bytes": 36208640
+      },
+      {
+        "packing_ms": 0.437348992,
+        "m": 13312,
+        "pattern": 3,
+        "salt": 0,
+        "mirror_bytes": 36208640
+      },
+      {
+        "packing_ms": 0.438829005,
+        "m": 13312,
+        "pattern": 4,
+        "salt": 0,
+        "mirror_bytes": 36208640
+      },
+      {
+        "packing_ms": 0.524667025,
+        "m": 16384,
+        "pattern": 0,
+        "salt": 0,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.519867003,
+        "m": 16384,
+        "pattern": 0,
+        "salt": 23,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.511826992,
+        "m": 16384,
+        "pattern": 0,
+        "salt": 24,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.523146987,
+        "m": 16384,
+        "pattern": 0,
+        "salt": 25,
+        "mirror_bytes": 44564480
+      },
+      {
+        "packing_ms": 0.43314901,
+        "m": 13312,
+        "pattern": 0,
+        "salt": 23,
+        "mirror_bytes": 36208640
+      },
+      {
+        "packing_ms": 0.437029004,
+        "m": 13312,
+        "pattern": 0,
+        "salt": 24,
+        "mirror_bytes": 36208640
+      },
+      {
+        "packing_ms": 0.433948994,
+        "m": 13312,
+        "pattern": 0,
+        "salt": 25,
+        "mirror_bytes": 36208640
+      }
+    ],
+    "packing_in_steady_state_timer": false
   }
 }

@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-q8-weight-tile-20261101-r709", "plan_sha256": "691f85e60d850bfc79038d15a53c3e67a57500dcb05be0f21b066220357e9f0f"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-tile-20261101-r709", "error": null}

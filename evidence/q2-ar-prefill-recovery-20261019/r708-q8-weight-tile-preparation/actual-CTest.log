@@ -1,0 +1,83 @@
+Start testing: Nov 01 04:56 CET
+----------------------------------------------------------
+1/5 Testing: q8-weight-tile-compose
+1/5 Test: q8-weight-tile-compose
+Command: "/home/paperboy/.local/bin/python3.11" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-tile-compose.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708
+"q8-weight-tile-compose" start time: Nov 01 04:56 CET
+Output:
+----------------------------------------------------------
+{"passed": true, "GPU_used": false, "reversible_edits": 3, "negative_controls": 10, "canonical_sha256": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78"}
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"q8-weight-tile-compose" end time: Nov 01 04:56 CET
+"q8-weight-tile-compose" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: q8-weight-tile-layout-normal
+2/5 Test: q8-weight-tile-layout-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708/q8-weight-tile-layout-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708
+"q8-weight-tile-layout-normal" start time: Nov 01 04:56 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"layout_cases":8,"all_scale_bits_copied":65536,"all_signed_codes_covered":256,"mapped_bytes":2255186,"partial_tiles_and_guards":true,"independent_inverse":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-weight-tile-layout-normal" end time: Nov 01 04:56 CET
+"q8-weight-tile-layout-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: q8-weight-tile-entry-normal
+3/5 Test: q8-weight-tile-entry-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708/q8-weight-tile-entry-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708
+"q8-weight-tile-entry-normal" start time: Nov 01 04:56 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"shapes":2,"pre_enqueue_refusals":98,"actual_entry_launches":8,"ordinary_non_MTP_gate":true,"errors_preserved":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-weight-tile-entry-normal" end time: Nov 01 04:56 CET
+"q8-weight-tile-entry-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: q8-weight-tile-layout-sanitized
+4/5 Test: q8-weight-tile-layout-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708/q8-weight-tile-layout-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708
+"q8-weight-tile-layout-sanitized" start time: Nov 01 04:56 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"layout_cases":8,"all_scale_bits_copied":65536,"all_signed_codes_covered":256,"mapped_bytes":2255186,"partial_tiles_and_guards":true,"independent_inverse":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-weight-tile-layout-sanitized" end time: Nov 01 04:56 CET
+"q8-weight-tile-layout-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: q8-weight-tile-entry-sanitized
+5/5 Test: q8-weight-tile-entry-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708/q8-weight-tile-entry-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-weight-tile-r708
+"q8-weight-tile-entry-sanitized" start time: Nov 01 04:56 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"shapes":2,"pre_enqueue_refusals":98,"actual_entry_launches":8,"ordinary_non_MTP_gate":true,"errors_preserved":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-weight-tile-entry-sanitized" end time: Nov 01 04:56 CET
+"q8-weight-tile-entry-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 01 04:56 CET

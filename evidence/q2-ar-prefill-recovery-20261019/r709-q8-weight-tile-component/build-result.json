@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "numerical_object_recompiled": false,
+  "object": {
+    "path": "build/q8-weight-tile-r708/CMakeFiles/q8_weight_tile.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-tile-probe.hip.o",
+    "sha256": "7644c764690b8ce14611ef5c93042134f3432a56a6247bb83e140cc3d154eb82"
+  },
+  "image": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r708-q8-weight-tile-preparation/tile-images/co00.hsaco",
+    "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+    "bytes": 1249912
+  },
+  "binary": {
+    "path": "build/q8-weight-tile-qualifier-r709/lie-q8-weight-tile-qualify",
+    "sha256": "4b84f8b8df074c5e80e7badc46710f6613348ecb63c0286602be49ae4da9120d",
+    "bytes": 2207048,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "q8-weight-eight-block-tiles",
+      "control_threads": 64,
+      "candidate_threads": 64
+    }
+  },
+  "graph_symbols": {
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "candidate": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_tileEPKhPKNS_11hip_formats10block_q8_1EPf"
+  },
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "expected_image_bytes": 1249912,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/binary-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "function_sha256": "396525e3ce4a093d1dd4bf4cdd4d9647f2b676f72d795e660ca5625d67b14dd3",
+      "function_bytes": 1036
+    },
+    "candidate": {
+      "expected_image_sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "expected_image_bytes": 1249912,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/binary-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_tileEPKhPKNS_11hip_formats10block_q8_1EPf",
+      "function_sha256": "0d4f54c19f0be3978914c3ea6e2637e2519d7be27990169a725db263e4e8a3d3",
+      "function_bytes": 1632
+    }
+  },
+  "source_sha256": {
+    "tools/qualification/q8-weight-tile-gpu.cpp": "3a39f90642ea988673efe51a15c2f1128e83fc9508b8569e6c5bd6964e52dd4f",
+    "tools/qualification/q8_weight_tile_component/CMakeLists.txt": "4478838cd65f7bde96cd9bccd40aa6236e83d8b97b1d0f633c043550e991f3b8",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "src/models/qwen_q8_weight_tile.c": "468a9bfb927506020bd4020db9d718100f22944501b25c9ba1a345767d0659c3",
+    "include/lie/qwen_q8_weight_tile.h": "081068f8b764b54d944bcdd79ea33cc360d614eb5d435575fecf709a9c61f0c6",
+    "include/lie/qwen_q8_weight_tile_layout.h": "b19e03ff77fe8500b914de9d27e7f910ee332167a22f05ba1310a3bef847f5a4"
+  },
+  "actual_GPU_numerics_qualified": false,
+  "operator_performance_measured": false,
+  "model_inference": false,
+  "future_grant": false
+}

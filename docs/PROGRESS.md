@@ -1,3 +1,27 @@
+## 2026-11-01 — R708/R709 lossless Q8 tile tested; private OFF
+
+R708 implements a lossless eight-original-block272-byte layout over the one
+shared numerical body. Five CTests,normal/ASan/UBSan/LSan,98 invalid-entry
+refusals per mode,10 composition controls and96 exact native functions/full
+metadata pass. No canonical numerical-body or normal-caller change.
+
+R709 runs the exact R708 object on .157. Eight exhaustive/partial GPU packing
+cases,103 full output pairs,286720 independent FP64 rows,168 timed arrays,
+three changed-input replays,five graphs/14nodes/9edges/42arguments pass.
+Fixture/frozen review/driver/collector/exact saved CPU replay exit0;27 hashes
+and two external retirement scans pass. All warmups/slow samples remain.
+M16384 latency191.724207->192.373769us(+0.338800%);M13312
+156.519506->157.583023us(+0.679479%). Both have0/12 faster measured pairs and
+both order means slower. Packing cost is separate. Keep private OFF;no
+unchanged model retry,arbitrary gain floor,precision change or cache cause.
+
+R702 remains the latest full original-model PP2048/chunk2048/TG128 test through
+256K;normalR654 and MTP pause remain. The README's stale R702-in-progress
+summary is corrected;the latest test index now links actual R709 results.
+No own GPU job/lease/waiter/reservation or future grant remains.
+
+[Actual tests and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-TILE-COMPONENT-R709.md).
+
 ## 2026-11-01 — R707 actual HC-down GPU comparison completed; private OFF
 
 The exact R70633-function object runs on .157 without numerical recompilation.

@@ -2,10 +2,19 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
-[R702 full256K comparison in progress](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-PREPARATION.md):
-both native/candidate diagnostic profiles pass; complete warmups/ABBA,
-retirement and final long-context PP/TG remain open. Same R701 binary;
-normalR654 unchanged and MTP optimization paused.
+[R709 actual Q8 tiled-weight GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-TILE-COMPONENT-R709.md):
+packing/full numerics/graphs/images/replay/27 hashes/retirement pass. M16384
+latency191.724207 to192.373769us(+0.338800%); M13312 156.519506 to157.583023us
+(+0.679479%);0/12 faster pairs each,both orders worse. Private OFF,normalR654
+unchanged;these are operator times,not new model PP/TG.
+[R708 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-TILE-PREPARATION-R708.md)
+separately records five CPU/sanitizer CTests and96 exact native functions.
+
+[R702 full256K comparison is complete](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md):
+all8 commands/review/147 hashes/replay/retirement pass. PP1394.441 to1394.517
+tok/s(+0.005462%),opposing AB/BA signs;AR26.5902 to26.5815. Group8 stays
+private;normalR654 unchanged,MTP optimization paused. This supersedes the old
+in-progress README status;R702 remains the latest complete model PP/TG gate.
 
 [R701 actual group8 model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md):
 all eight commands/review/replay pass; PP1609.556 to1617.130 tok/s(+0.470563%)

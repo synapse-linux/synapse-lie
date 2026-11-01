@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "retained_compiler_and_test_sources": {
+    "compile-commands.json": {
+      "source": "build/q8-weight-tile-r708/compile_commands.json",
+      "sha256": "12a509ee2f5a12906c85c484f9b7173a1f1ac374b02cc6c18719175241ae3689"
+    },
+    "actual-CTest.log": {
+      "source": "build/q8-weight-tile-r708/Testing/Temporary/LastTest.log",
+      "sha256": "7af4f590a658574f457ce4a83f1557fac4a90978edee7d4e6921b9d13b265bcd"
+    }
+  },
+  "numerical_binaries_excluded_from_Git": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r708-q8-weight-tile-preparation/original-images/co00.hsaco",
+      "sha256": "dda04698e15056ddd480b56e52b8e36f5d6b3050bd03adc0030786ff9e9116a8",
+      "bytes": 1236576,
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r708-q8-weight-tile-preparation/tile-images/co00.hsaco",
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "bytes": 1249912,
+      "retained_locally": true
+    }
+  ],
+  "local_raw_deleted": false,
+  "lossless_frozen_text_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r708-q8-weight-tile-preparation/tests-thermal/command.log",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r708-q8-weight-tile-preparation/tests-thermal/command.log.raw.json",
+      "sha256": "687f945dccd58f88895ade46fb45b8d01e85e53451b715ddbe620e36c533dd29"
+    }
+  ],
+  "original_bytes_unchanged": true,
+  "model_PP_TG_measured": false,
+  "operator_GPU_timing_measured": false,
+  "future_grant": false
+}

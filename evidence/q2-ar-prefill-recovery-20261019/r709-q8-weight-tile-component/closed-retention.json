@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "text_size_limit_bytes": 4194304,
+  "local_raw_deleted": false,
+  "original_frozen_bytes_unchanged": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/qualifier-build-1.log",
+      "sha256": "50af16ce3fd2093f43d1a40bff439b2e7f180e5c9db9cb59db957b45fc5c7ee9",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/qualifier-build-1.log.raw.json"
+    }
+  ],
+  "omitted_from_Git_but_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/binary-images/co00.hsaco",
+      "bytes": 1249912,
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/lie-q8-weight-tile-20261101-r709/expected-numerical.hsaco",
+      "bytes": 1249912,
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/lie-q8-weight-tile-20261101-r709/fixture-numerical",
+      "bytes": 2207048,
+      "sha256": "4b84f8b8df074c5e80e7badc46710f6613348ecb63c0286602be49ae4da9120d",
+      "reason": "non_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/lie-q8-weight-tile-20261101-r709/numerical/loaded-images/expected-candidate.hsaco",
+      "bytes": 1249912,
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/lie-q8-weight-tile-20261101-r709/numerical/loaded-images/expected-parent.hsaco",
+      "bytes": 1249912,
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/lie-q8-weight-tile-20261101-r709/numerical/loaded-images/loaded-candidate-storage.hsaco",
+      "bytes": 1249912,
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/lie-q8-weight-tile-20261101-r709/numerical/loaded-images/loaded-parent-storage.hsaco",
+      "bytes": 1249912,
+      "sha256": "49eec5b837b7dd9f698f48d3ef0dc5ba19d3f0f89e876e8f8140a3385d54ce14",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/metadata.tar.gz",
+      "bytes": 1720768,
+      "sha256": "a70853c53e7f0c4dffb93930048484702dd2264491905a36b21f240508cd4d6d",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    }
+  ],
+  "collected_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r709-q8-weight-tile-component/metadata.tar.gz",
+    "bytes": 1720768,
+    "sha256": "a70853c53e7f0c4dffb93930048484702dd2264491905a36b21f240508cd4d6d",
+    "retained_locally": true
+  },
+  "raw_arrays_retained_remote": {
+    "numerical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-tile-20261101-r709/numerical/arrays.bin.gz"
+  },
+  "raw_arrays_bytes": {
+    "numerical": 1422692150
+  },
+  "artifact_hashes_verified": 27,
+  "clean_checkout_without_raw_archive_can_replay_full_array_review": false,
+  "all_twenty_eight_warmup_and_measured_pairs_retained": true,
+  "new_GPU_work": false,
+  "future_grant": false
+}
