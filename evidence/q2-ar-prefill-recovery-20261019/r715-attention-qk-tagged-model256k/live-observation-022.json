@@ -1,0 +1,231 @@
+{
+  "observed_at": "2026-11-01T07:02:38.275428+00:00",
+  "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+  "admission": {
+    "at": "2026-11-01T05:28:30.890289+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+    "preflight_exits": {
+      "qwen-candidate": 0,
+      "qwen-control": 0
+    },
+    "supervisor_pid": 202954,
+    "supervisor_start_ticks": 91207935
+  },
+  "keeper_live_now": false,
+  "keeper": null,
+  "kfd": [],
+  "progress": [
+    {
+      "event": "admitted",
+      "label": "lie-q2-attention-tagged-model256k-20261101-r715",
+      "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483"
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-262144",
+      "event": "case_complete",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "profile-candidate-262144",
+      "event": "case_complete",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-warmup",
+      "event": "case_complete",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-warmup",
+      "event": "case_complete",
+      "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "event": "case_complete",
+      "index": 4
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-a",
+      "event": "case_complete",
+      "index": 5
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "candidate-b",
+      "event": "case_complete",
+      "index": 6
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-b",
+      "event": "case_complete",
+      "index": 7
+    },
+    {
+      "admitted": true,
+      "error": null,
+      "event": "window_complete",
+      "passed": true
+    }
+  ],
+  "case_exits": {
+    "0-profile-control-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 205.5574772969121
+    },
+    "1-profile-candidate-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 212.18914060108364
+    },
+    "2-control-warmup-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.6113594810013
+    },
+    "3-candidate-warmup-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.0676618359284
+    },
+    "4-control-a-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.8545688999584
+    },
+    "5-candidate-a-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.8560269199079
+    },
+    "6-candidate-b-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 865.311524030054
+    },
+    "7-control-b-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 866.4151835649973
+    }
+  },
+  "walk_points": {
+    "0-profile-control-262144.jsonl": {
+      "bytes": 1320143,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "1-profile-candidate-262144.jsonl": {
+      "bytes": 1320143,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "2-control-warmup.jsonl": {
+      "bytes": 84007721,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "3-candidate-warmup.jsonl": {
+      "bytes": 84007715,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "4-control-a.jsonl": {
+      "bytes": 84007714,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "5-candidate-a.jsonl": {
+      "bytes": 84007725,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "6-candidate-b.jsonl": {
+      "bytes": 84007718,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    },
+    "7-control-b.jsonl": {
+      "bytes": 84007713,
+      "last_records": [
+        {
+          "event": "complete",
+          "exit_code": 0
+        }
+      ]
+    }
+  },
+  "temperatures": [
+    {
+      "sensor": "amdgpu/temp1_input",
+      "C": 42.0
+    },
+    {
+      "sensor": "k10temp/temp1_input",
+      "C": 43.625
+    }
+  ],
+  "release_present": true,
+  "read_only": true
+}

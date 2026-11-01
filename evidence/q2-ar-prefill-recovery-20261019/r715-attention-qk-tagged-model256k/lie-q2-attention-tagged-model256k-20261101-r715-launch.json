@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+  "runner_source_sha256": "1050e21448a3231449da0a97c00af74bc616b24691b2e8715f7c29af030992a8",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

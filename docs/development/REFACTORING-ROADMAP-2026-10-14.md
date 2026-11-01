@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## November1 — existing P01/P05: full-context attention result and HC-up GPU gate
+
+- [x] R712/R713 compact-tag attention implementation and actual GPU operator
+      arrays/FP64/graphs/images/timings,replay/hash/external retirement. Actual
+      mask means improve through256K;identical256K loss remains visible.
+- [x] R714 shared C17 bench/server model binding,actual handle interception,
+      CPU/sanitizer tests and complete native/private image preservation.
+- [x] R715 actual original-Q2 PP2048/chunk2048/TG128 C1 AR full2K..256K:
+      all8 commands/review,147 hashes,replay/two scans/publication verifier.
+      PP+0.181577%,AB+0.187331%/BA+0.175820%;AR order signs oppose,aggregate
+      +0.039659%. All768 samples,128 contexts and local losses retained.
+- [ ] Deliver the qualified compact-tag path as the automatic normal shared
+      core selection and verify its actual default artifact/caller/launch.
+      NormalR654 remains selected;the report alone does not promote a build.
+- [x] R716 distinct HC-up subwave scheduling,exact selected native object,
+      C17 span/entry owner,four CPU/sanitizer CTests and static image/ISA gate.
+- [ ] Complete HC-up GPU numerics,changed-input graphs,full loaded images and
+      operator timing. R717's compiled fixture and tested saved-array reader
+      are preparation only. Model/default delivery needs supported GPU evidence.
+
+No phase renumbering,context-fitted selector,small-gain floor or unchanged
+negative retry. Broader2300PP/37ordinaryAR remains open;MTP work stays paused.
+[R715 complete model evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715.md).
+
 ## October31 — existing P01/P05: current stage intake and concrete SSM loop test
 
 - [x] R663 re-attribute every194kernel/58family row in both current R662 traces,
@@ -135,10 +159,12 @@
       arrays/32hashes/exactreplay/two scans pass. Latency-0.364879%,both order
       means favorable,5/6pairs faster;losing pair retained. Small positive
       preserved without a gain floor;normalR654 unchanged.
-- [ ] Connect exact R697 object through shared C17 SSM model submission and
-      run original-Q2 C1 AR PP2048/chunk2048/TG128 ABBA corpus-walk through8K.
-      Actual model dispatch,PP/TG and normal admission remain open;component
-      timing alone does not qualify them. No fitted context cutoff or MTP work.
+- [x] R698/R700 connect exact R697 through shared C17 SSM model submission;
+      R701 original-Q2 PP2048/TG128 ABBA through8K and R702 full256K complete.
+      Actual dispatch/images/768 outputs/review/hash/replay/retirement pass.
+      R702 PP aggregate+0.005462% has opposing order signs:privateOFF,
+      normalR654 retained. This completes the comparison,not normal promotion;
+      no fitted context cutoff or unchanged retry follows the mixed result.
 - [ ] Further isolate current Q8 reconstruction/operand delivery/matrix costs
       if the model gate does not explain the next action. Four outer marks
       do not split these costs;the failed eight-marker build closes none.

@@ -2,23 +2,34 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R715 complete original-model comparison through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715.md):
+all8 commands,147 hashes,exact CPU replay,publication verification and external
+retirement pass. Aggregate PP1395.992 to1398.527 tok/s(+0.181577%),both full-curve
+orders positive;AR26.5964 to26.6069. At2K PP1713.862 to1714.631;at256K
+1286.997 to1288.723. The8K PP loss(-0.092580%) and every signed cell remain.
+Retained for automatic normal delivery qualification;normalR654 is still selected,
+MTP optimization paused. This completed result supersedes the earlier live checkpoint.
+
 [R716 private HC-up preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-PREPARATION-R716.md)
 passes four CPU/sanitizer tests,local HIP compilation and actual native-object
 entry interception;GPU numerics and timing remain untested. It does not alter R715 or normal selection.
+[R717 compiled GPU fixture and independent reader](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-QUALIFIER-R717.md)
+adds15 passing CPU reader tests and exact embedded native/private images. The
+synthetic reader archive is not a GPU numerical or performance result.
 
-[R715 full256K model comparison is admitted](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md):
+[R715 frozen admission and earlier live checkpoint](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md):
 both masked preflights and both256K model diagnostic/case reviews exit0;
 actual early/late candidate dispatch passes. Both complete process warmups
 also exit0;three measured walks pass (**7/8 commands completed**),and the final
 control walk is live at96K at the retained2026-11-01T06:52:58Z observation.
 Same R714 binary/path OFF/ON,PP2048/chunk2048/TG128,C1AR/noMTP;
-Final control walk,review and independently verified results remain pending. NormalR654
-unchanged;R702 remains the latest completed model PP/TG comparison.
+Final control,review and independent results were pending at that checkpoint;
+the completed result above now closes them. NormalR654 remains selected.
 
 [R714 shared-core model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md):
 bench/server/captured links,16 CPU/sanitizer CTests and actual HIP handle-key
 interception pass. All37 selected images and the saved R713 image stay exact;
-normal HC-panel preserved. This is preparation; original-model PP/TG is pending.
+normal HC-panel preserved. R714 is preparation;subsequent model PP/TG is R715 above.
 
 [R713 actual compact-tag attention GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md):
 full numerics/graphs/images/replay/36 hashes/retirement pass. Saved-actual mask
@@ -35,7 +46,7 @@ in all eight cells through256K: +11.829 to +16.792% on saved actual masks and
 +2.278 to +3.089% on identical masks. Private OFF, normal R654 unchanged.
 [R710 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-PRUNE-PREPARATION-R710.md)
 separately records six CPU/sanitizer CTests and the machine-branch audit.
-These are operator timings; the latest full model PP/TG test remains R702 below.
+These are operator timings;the latest full model PP/TG test is R715 above.
 
 [R709 actual Q8 tiled-weight GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-TILE-COMPONENT-R709.md):
 packing/full numerics/graphs/images/replay/27 hashes/retirement pass. M16384

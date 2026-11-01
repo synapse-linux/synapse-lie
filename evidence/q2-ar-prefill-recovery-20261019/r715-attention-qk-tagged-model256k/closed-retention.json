@@ -1,0 +1,432 @@
+{
+  "passed": true,
+  "text_size_limit_bytes": 4194304,
+  "local_raw_deleted": false,
+  "original_frozen_bytes_unchanged": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/replay.py",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/replay.py.raw.json"
+    }
+  ],
+  "omitted_from_Git_but_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/collected.tar.zst",
+      "bytes": 12843525,
+      "sha256": "c34593e8ea4e1f09f21222eb333df004143de30b0e9f729107744747a5f4e656",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/0-profile-control-262144-case-review.json",
+      "bytes": 11754461,
+      "sha256": "228d5be7265114ffef6774b1e3f3402c58cf1a009fb60cba72f695dadd6d98da",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/0-profile-control-262144-images/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/0-profile-control-262144-images/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/0-profile-control-262144-images/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/0-profile-control-262144-images/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/0-profile-control-262144-profile/cachyos-x8664/202975_kernel_trace.csv",
+      "bytes": 67715034,
+      "sha256": "4b3b67c634b4029cb27ca5d7965f230674440ff222b18a3e741d59766cf05ba4",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/0-profile-control-262144.jsonl",
+      "bytes": 1320143,
+      "sha256": "1dd0f98baec57c606895f86e79fbe977b777f9e50dc87d1ffc241cba4adf70da",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/1-profile-candidate-262144-case-review.json",
+      "bytes": 11754382,
+      "sha256": "5a8ab56c1ce92bce7b160f2b43f4eeb12c638346c0bf89bd4a838dcaea3cd8ea",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/1-profile-candidate-262144-images/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/1-profile-candidate-262144-images/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/1-profile-candidate-262144-images/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/1-profile-candidate-262144-images/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/1-profile-candidate-262144-profile/cachyos-x8664/203062_kernel_trace.csv",
+      "bytes": 67713341,
+      "sha256": "ce3d241c8baabcb3d4751b56eb36bd7f6373a3331390c870ca5825cadba7062f",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/1-profile-candidate-262144.jsonl",
+      "bytes": 1320143,
+      "sha256": "e7ee052a61781a38027db8818b58f3c43efbea3682c0b3d0aee79a77a77fd3eb",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/2-control-warmup-images/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/2-control-warmup-images/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/2-control-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/2-control-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/2-control-warmup.jsonl",
+      "bytes": 84007721,
+      "sha256": "413a1c168244d26f74f0de7930158aa30aae8f43b49b9ab5a2dc194af58d4bda",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/3-candidate-warmup-images/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/3-candidate-warmup-images/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/3-candidate-warmup-images/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/3-candidate-warmup-images/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/3-candidate-warmup.jsonl",
+      "bytes": 84007715,
+      "sha256": "d95411ec908eedd22d08e6fe808cdd354287b4bd58f874592336e2e4f89e3517",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/4-control-a-images/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/4-control-a-images/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/4-control-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/4-control-a-images/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/4-control-a.jsonl",
+      "bytes": 84007714,
+      "sha256": "ae25f8675ac17b3f956a68d1be1dc6d3e96f5149ad642ed75db5e04c6a02ff1c",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/5-candidate-a-images/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/5-candidate-a-images/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/5-candidate-a-images/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/5-candidate-a-images/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/5-candidate-a.jsonl",
+      "bytes": 84007725,
+      "sha256": "723ae36ffbf482c9bef2234fe28648552b166ad43a1a24f1086f20bb33b4b64e",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/6-candidate-b-images/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/6-candidate-b-images/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/6-candidate-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/6-candidate-b-images/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/6-candidate-b.jsonl",
+      "bytes": 84007718,
+      "sha256": "726d5564839711be5af7c2582f2acab3885e4558af2f14875f255f7ccdad774e",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/7-control-b-images/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/7-control-b-images/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/7-control-b-images/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/7-control-b-images/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/7-control-b.jsonl",
+      "bytes": 84007713,
+      "sha256": "baa4bec50864b71611add746fed78111fa3a6568d4d74457d13b6031bb616415",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/case-0-profile-control-262144.observations.json",
+      "bytes": 290311,
+      "sha256": "1cb72ed210bba456811f7f3d24fb55bf0fb0600d26b60a60a484c5a9a840980e",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/case-1-profile-candidate-262144.observations.json",
+      "bytes": 299708,
+      "sha256": "5d42f394feda019d05d87e65673cd702c19cff99157d6804c06817e95f221476",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/case-2-control-warmup.observations.json",
+      "bytes": 1225152,
+      "sha256": "de2217d672caf1174d211d9e8a7d467301de6a130472a864930093899c68d551",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/case-3-candidate-warmup.observations.json",
+      "bytes": 1224173,
+      "sha256": "1689a039b560ceb4a8ee07679c13e7ea5d68a051517b9af44ca18b147f89ce52",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/case-4-control-a.observations.json",
+      "bytes": 1225427,
+      "sha256": "d8ca95153da99fbd94f52c62f9d6575a7fea250127d3157a47b85e7c23ab279e",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/case-5-candidate-a.observations.json",
+      "bytes": 1225582,
+      "sha256": "e06e9c63dcf9b50c4c38d35c66958e2503bbbf061ae4798c9bb375745840c3c8",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/case-6-candidate-b.observations.json",
+      "bytes": 1224702,
+      "sha256": "cc2553eefdd004b60448607d22b0c903ec9b714c0b6c903ab6023052ceca38de",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/case-7-control-b.observations.json",
+      "bytes": 1226277,
+      "sha256": "93ff1616d050215ccfea78fe6908b78642b5dd251a669932936d27eb5b481f2f",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/independent-review.json",
+      "bytes": 28284230,
+      "sha256": "c63f79b7c67c37f642478fa625fe84fd97c8189c22dc4f98defb14020086e775",
+      "reason": "large_raw_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/independent-review.observations.json",
+      "bytes": 22537,
+      "sha256": "ca454541aef5e9f9929c79831991232226c0eb40eae5d2e6f219738455e45aac",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/lie-q2-attention-tagged-model256k-20261101-r715/tokens.json",
+      "bytes": 1294594,
+      "sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "reason": "full_raw_history_in_verified_local_archive",
+      "retained_locally": true
+    }
+  ],
+  "collected_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r715-attention-qk-tagged-model256k/collected.tar.zst",
+    "bytes": 12843525,
+    "sha256": "c34593e8ea4e1f09f21222eb333df004143de30b0e9f729107744747a5f4e656",
+    "retained_locally": true,
+    "artifact_hashes_verified": 147
+  },
+  "clean_checkout_without_raw_archive_can_replay_full_model_review": false,
+  "all_768_rates_and_128_context_orders_retained": true,
+  "new_GPU_work": false,
+  "future_grant": false
+}

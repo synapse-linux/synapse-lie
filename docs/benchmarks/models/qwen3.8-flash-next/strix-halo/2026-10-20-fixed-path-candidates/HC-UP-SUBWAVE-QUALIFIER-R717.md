@@ -1,0 +1,45 @@
+<!-- SPDX-License-Identifier: MIT -->
+# R717: compiled HC-up fixture and tested independent saved-data reader
+
+This is CPU/static preparation. No R716/R717 GPU kernel executes and no
+operator speed or model PP/TG result is available. Normal R654 is unchanged;
+MTP work remains paused. R715's separate original-model window is now closed.
+
+The GPU-masked configure,host build and build-info commands exit0. The fixture
+imports the unchanged selected native HC-up object and R716 private object;
+no numerical recompilation occurs. Both complete embedded images and all four
+normal/witness function bodies match the already audited expected bytes.
+
+Fifteen reader unit tests exit0,including a complete263-record synthetic
+archive,all destination bits/guards/disabled outputs,all declared input
+families and all rows through an independent FP64 formula. One-bit and signed-
+zero corruption,shared wrong outputs,invalid headers,truncation,nonfinite data,
+19 graph defects,8 timing defects and9 loaded-image defects are rejected.
+These generated CPU arrays discriminate the checker;they do not qualify the
+GPU numerical objects. R716 separately retains four CPU/sanitizer schedule and
+actual-object entry CTests. The full frozen-reviewer entry/lifecycle gates are
+still to be qualified before GPU admission.
+
+The prepared GPU fixture covers23 eager/changed-graph cases at payload origins
+4,16,128,all optional injection/witness combinations,extreme finite half values,
+half subnormals,sparse inputs,signed zeros and asymmetric/cancellation patterns.
+The reader requires39 encoded operand sets,all263 full native/candidate output
+pairs,three changed-input graph replays,34 actual kernel nodes/238 arguments/
+31 dependencies,and both complete loaded numerical images. FP64 checks would
+cover99840 mixed outputs,1480 injection outputs and215040 gate rows. No original
+model forward is implemented on the CPU.
+
+Complete-operator timing is prepared over16 distinct original-F16 weight banks:
+14 alternating-order pairs,first2 declared warmups then12 measured pairs,
+128 equal conditioning graph replays/arm and192 complete calls/event. Every
+warmup and slow sample remains. The292432200-byte raw numerical archive and
+timing protocol have not yet run on the GPU. Timing copies,archive writes and
+CPU oracles remain outside GPU events. Component latency cannot establish a
+model throughput gain,physical bandwidth ceiling or task quality.
+
+Remaining:qualify the frozen reviewer/owned lifecycle,freeze a fresh bounded
+scope against the latest released registry state,then actual GPU numerical/
+graph/image/operator testing. Only supported GPU evidence warrants a shared
+C17 ordinary-AR model caller and the canonical PP2048/TG128 model comparison.
+There is no remote stage,job,waiter,reservation or future grant from this
+preparation. [Original scheduling/source/ISA contract](HC-UP-SUBWAVE-PREPARATION-R716.md).

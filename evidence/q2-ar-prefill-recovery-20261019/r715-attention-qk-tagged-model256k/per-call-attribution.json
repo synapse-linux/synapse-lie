@@ -1,0 +1,3541 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "traces": [
+    {
+      "path": "0-profile-control-262144-profile/cachyos-x8664/202975_kernel_trace.csv",
+      "sha256": "4b3b67c634b4029cb27ca5d7965f230674440ff222b18a3e741d59766cf05ba4"
+    },
+    {
+      "path": "1-profile-candidate-262144-profile/cachyos-x8664/203062_kernel_trace.csv",
+      "sha256": "ce3d241c8baabcb3d4751b56eb36bd7f6373a3331390c870ca5825cadba7062f"
+    }
+  ],
+  "source_review_sha256": "c63f79b7c67c37f642478fa625fe84fd97c8189c22dc4f98defb14020086e775",
+  "chunks": [
+    {
+      "context": 2048,
+      "late_V": false,
+      "control_target_ns": 0,
+      "candidate_target_ns": 0,
+      "delta_ns": 0,
+      "faster_calls": 0,
+      "calls": 0
+    },
+    {
+      "context": 4096,
+      "late_V": false,
+      "control_target_ns": 92114573,
+      "candidate_target_ns": 93030555,
+      "delta_ns": 915982,
+      "faster_calls": 3,
+      "calls": 12
+    },
+    {
+      "context": 6144,
+      "late_V": false,
+      "control_target_ns": 113426740,
+      "candidate_target_ns": 113791458,
+      "delta_ns": 364718,
+      "faster_calls": 6,
+      "calls": 12
+    },
+    {
+      "context": 8192,
+      "late_V": false,
+      "control_target_ns": 128278275,
+      "candidate_target_ns": 128560755,
+      "delta_ns": 282480,
+      "faster_calls": 4,
+      "calls": 12
+    },
+    {
+      "context": 10240,
+      "late_V": false,
+      "control_target_ns": 139757854,
+      "candidate_target_ns": 140023376,
+      "delta_ns": 265522,
+      "faster_calls": 5,
+      "calls": 12
+    },
+    {
+      "context": 12288,
+      "late_V": false,
+      "control_target_ns": 148523391,
+      "candidate_target_ns": 148212526,
+      "delta_ns": -310865,
+      "faster_calls": 7,
+      "calls": 12
+    },
+    {
+      "context": 14336,
+      "late_V": false,
+      "control_target_ns": 153641857,
+      "candidate_target_ns": 152932124,
+      "delta_ns": -709733,
+      "faster_calls": 6,
+      "calls": 12
+    },
+    {
+      "context": 16384,
+      "late_V": false,
+      "control_target_ns": 160717833,
+      "candidate_target_ns": 162656793,
+      "delta_ns": 1938960,
+      "faster_calls": 6,
+      "calls": 12
+    },
+    {
+      "context": 18432,
+      "late_V": false,
+      "control_target_ns": 163424604,
+      "candidate_target_ns": 164099476,
+      "delta_ns": 674872,
+      "faster_calls": 5,
+      "calls": 12
+    },
+    {
+      "context": 20480,
+      "late_V": false,
+      "control_target_ns": 167988126,
+      "candidate_target_ns": 168227408,
+      "delta_ns": 239282,
+      "faster_calls": 4,
+      "calls": 12
+    },
+    {
+      "context": 22528,
+      "late_V": false,
+      "control_target_ns": 171480795,
+      "candidate_target_ns": 171311212,
+      "delta_ns": -169583,
+      "faster_calls": 6,
+      "calls": 12
+    },
+    {
+      "context": 24576,
+      "late_V": false,
+      "control_target_ns": 175605210,
+      "candidate_target_ns": 175512520,
+      "delta_ns": -92690,
+      "faster_calls": 7,
+      "calls": 12
+    },
+    {
+      "context": 26624,
+      "late_V": false,
+      "control_target_ns": 175822124,
+      "candidate_target_ns": 176180644,
+      "delta_ns": 358520,
+      "faster_calls": 4,
+      "calls": 12
+    },
+    {
+      "context": 28672,
+      "late_V": false,
+      "control_target_ns": 178990401,
+      "candidate_target_ns": 178794375,
+      "delta_ns": -196026,
+      "faster_calls": 8,
+      "calls": 12
+    },
+    {
+      "context": 30720,
+      "late_V": false,
+      "control_target_ns": 182213319,
+      "candidate_target_ns": 182877470,
+      "delta_ns": 664151,
+      "faster_calls": 2,
+      "calls": 12
+    },
+    {
+      "context": 32768,
+      "late_V": false,
+      "control_target_ns": 185157963,
+      "candidate_target_ns": 185345446,
+      "delta_ns": 187483,
+      "faster_calls": 4,
+      "calls": 12
+    },
+    {
+      "context": 34816,
+      "late_V": false,
+      "control_target_ns": 182704787,
+      "candidate_target_ns": 183183024,
+      "delta_ns": 478237,
+      "faster_calls": 4,
+      "calls": 12
+    },
+    {
+      "context": 36864,
+      "late_V": false,
+      "control_target_ns": 185925341,
+      "candidate_target_ns": 186072988,
+      "delta_ns": 147647,
+      "faster_calls": 7,
+      "calls": 12
+    },
+    {
+      "context": 38912,
+      "late_V": false,
+      "control_target_ns": 188932302,
+      "candidate_target_ns": 189253062,
+      "delta_ns": 320760,
+      "faster_calls": 3,
+      "calls": 12
+    },
+    {
+      "context": 40960,
+      "late_V": false,
+      "control_target_ns": 190948210,
+      "candidate_target_ns": 191604482,
+      "delta_ns": 656272,
+      "faster_calls": 5,
+      "calls": 12
+    },
+    {
+      "context": 43008,
+      "late_V": false,
+      "control_target_ns": 189979518,
+      "candidate_target_ns": 190333557,
+      "delta_ns": 354039,
+      "faster_calls": 4,
+      "calls": 12
+    },
+    {
+      "context": 45056,
+      "late_V": false,
+      "control_target_ns": 191755668,
+      "candidate_target_ns": 191690560,
+      "delta_ns": -65108,
+      "faster_calls": 7,
+      "calls": 12
+    },
+    {
+      "context": 47104,
+      "late_V": false,
+      "control_target_ns": 192707326,
+      "candidate_target_ns": 195139433,
+      "delta_ns": 2432107,
+      "faster_calls": 1,
+      "calls": 12
+    },
+    {
+      "context": 49152,
+      "late_V": false,
+      "control_target_ns": 196418590,
+      "candidate_target_ns": 199999467,
+      "delta_ns": 3580877,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 51200,
+      "late_V": false,
+      "control_target_ns": 193179753,
+      "candidate_target_ns": 198138156,
+      "delta_ns": 4958403,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 53248,
+      "late_V": false,
+      "control_target_ns": 196868697,
+      "candidate_target_ns": 201622625,
+      "delta_ns": 4753928,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 55296,
+      "late_V": false,
+      "control_target_ns": 197427044,
+      "candidate_target_ns": 202980752,
+      "delta_ns": 5553708,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 57344,
+      "late_V": false,
+      "control_target_ns": 198788289,
+      "candidate_target_ns": 204441030,
+      "delta_ns": 5652741,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 59392,
+      "late_V": false,
+      "control_target_ns": 197730555,
+      "candidate_target_ns": 204082043,
+      "delta_ns": 6351488,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 61440,
+      "late_V": false,
+      "control_target_ns": 198016229,
+      "candidate_target_ns": 204419113,
+      "delta_ns": 6402884,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 63488,
+      "late_V": false,
+      "control_target_ns": 199154998,
+      "candidate_target_ns": 206056072,
+      "delta_ns": 6901074,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 65536,
+      "late_V": false,
+      "control_target_ns": 201158586,
+      "candidate_target_ns": 208362169,
+      "delta_ns": 7203583,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 67584,
+      "late_V": true,
+      "control_target_ns": 210524986,
+      "candidate_target_ns": 216637079,
+      "delta_ns": 6112093,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 69632,
+      "late_V": true,
+      "control_target_ns": 213643344,
+      "candidate_target_ns": 219394003,
+      "delta_ns": 5750659,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 71680,
+      "late_V": true,
+      "control_target_ns": 216595307,
+      "candidate_target_ns": 222804156,
+      "delta_ns": 6208849,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 73728,
+      "late_V": true,
+      "control_target_ns": 214605477,
+      "candidate_target_ns": 221023366,
+      "delta_ns": 6417889,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 75776,
+      "late_V": true,
+      "control_target_ns": 213331672,
+      "candidate_target_ns": 219516241,
+      "delta_ns": 6184569,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 77824,
+      "late_V": true,
+      "control_target_ns": 213086162,
+      "candidate_target_ns": 219790518,
+      "delta_ns": 6704356,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 79872,
+      "late_V": true,
+      "control_target_ns": 215929604,
+      "candidate_target_ns": 223022234,
+      "delta_ns": 7092630,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 81920,
+      "late_V": true,
+      "control_target_ns": 216628986,
+      "candidate_target_ns": 223510658,
+      "delta_ns": 6881672,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 83968,
+      "late_V": true,
+      "control_target_ns": 214987071,
+      "candidate_target_ns": 221706626,
+      "delta_ns": 6719555,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 86016,
+      "late_V": true,
+      "control_target_ns": 216197995,
+      "candidate_target_ns": 222757077,
+      "delta_ns": 6559082,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 88064,
+      "late_V": true,
+      "control_target_ns": 215806607,
+      "candidate_target_ns": 222717878,
+      "delta_ns": 6911271,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 90112,
+      "late_V": true,
+      "control_target_ns": 217642842,
+      "candidate_target_ns": 224597635,
+      "delta_ns": 6954793,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 92160,
+      "late_V": true,
+      "control_target_ns": 216779942,
+      "candidate_target_ns": 223334903,
+      "delta_ns": 6554961,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 94208,
+      "late_V": true,
+      "control_target_ns": 218444260,
+      "candidate_target_ns": 225439287,
+      "delta_ns": 6995027,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 96256,
+      "late_V": true,
+      "control_target_ns": 217396409,
+      "candidate_target_ns": 224039804,
+      "delta_ns": 6643395,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 98304,
+      "late_V": true,
+      "control_target_ns": 217801197,
+      "candidate_target_ns": 224979261,
+      "delta_ns": 7178064,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 100352,
+      "late_V": true,
+      "control_target_ns": 216475349,
+      "candidate_target_ns": 223188068,
+      "delta_ns": 6712719,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 102400,
+      "late_V": true,
+      "control_target_ns": 215440137,
+      "candidate_target_ns": 222119537,
+      "delta_ns": 6679400,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 104448,
+      "late_V": true,
+      "control_target_ns": 218535576,
+      "candidate_target_ns": 225227176,
+      "delta_ns": 6691600,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 106496,
+      "late_V": true,
+      "control_target_ns": 218184021,
+      "candidate_target_ns": 224950705,
+      "delta_ns": 6766684,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 108544,
+      "late_V": true,
+      "control_target_ns": 217157891,
+      "candidate_target_ns": 224080045,
+      "delta_ns": 6922154,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 110592,
+      "late_V": true,
+      "control_target_ns": 219806744,
+      "candidate_target_ns": 226223552,
+      "delta_ns": 6416808,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 112640,
+      "late_V": true,
+      "control_target_ns": 220035741,
+      "candidate_target_ns": 227069729,
+      "delta_ns": 7033988,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 114688,
+      "late_V": true,
+      "control_target_ns": 220488164,
+      "candidate_target_ns": 227330923,
+      "delta_ns": 6842759,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 116736,
+      "late_V": true,
+      "control_target_ns": 218709734,
+      "candidate_target_ns": 224793827,
+      "delta_ns": 6084093,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 118784,
+      "late_V": true,
+      "control_target_ns": 218155787,
+      "candidate_target_ns": 224738752,
+      "delta_ns": 6582965,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 120832,
+      "late_V": true,
+      "control_target_ns": 219457675,
+      "candidate_target_ns": 225751044,
+      "delta_ns": 6293369,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 122880,
+      "late_V": true,
+      "control_target_ns": 220120460,
+      "candidate_target_ns": 226310828,
+      "delta_ns": 6190368,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 124928,
+      "late_V": true,
+      "control_target_ns": 218979286,
+      "candidate_target_ns": 225289695,
+      "delta_ns": 6310409,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 126976,
+      "late_V": true,
+      "control_target_ns": 220777520,
+      "candidate_target_ns": 226682141,
+      "delta_ns": 5904621,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 129024,
+      "late_V": true,
+      "control_target_ns": 222663551,
+      "candidate_target_ns": 228642287,
+      "delta_ns": 5978736,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 131072,
+      "late_V": true,
+      "control_target_ns": 221741574,
+      "candidate_target_ns": 227909069,
+      "delta_ns": 6167495,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 133120,
+      "late_V": true,
+      "control_target_ns": 221402424,
+      "candidate_target_ns": 227218364,
+      "delta_ns": 5815940,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 135168,
+      "late_V": true,
+      "control_target_ns": 221919811,
+      "candidate_target_ns": 228299860,
+      "delta_ns": 6380049,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 137216,
+      "late_V": true,
+      "control_target_ns": 222816469,
+      "candidate_target_ns": 230008295,
+      "delta_ns": 7191826,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 139264,
+      "late_V": true,
+      "control_target_ns": 223882357,
+      "candidate_target_ns": 230375643,
+      "delta_ns": 6493286,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 141312,
+      "late_V": true,
+      "control_target_ns": 222643390,
+      "candidate_target_ns": 229676465,
+      "delta_ns": 7033075,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 143360,
+      "late_V": true,
+      "control_target_ns": 223034542,
+      "candidate_target_ns": 229504709,
+      "delta_ns": 6470167,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 145408,
+      "late_V": true,
+      "control_target_ns": 223553404,
+      "candidate_target_ns": 230119570,
+      "delta_ns": 6566166,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 147456,
+      "late_V": true,
+      "control_target_ns": 223096020,
+      "candidate_target_ns": 230096571,
+      "delta_ns": 7000551,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 149504,
+      "late_V": true,
+      "control_target_ns": 223000502,
+      "candidate_target_ns": 229509587,
+      "delta_ns": 6509085,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 151552,
+      "late_V": true,
+      "control_target_ns": 222359959,
+      "candidate_target_ns": 229096837,
+      "delta_ns": 6736878,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 153600,
+      "late_V": true,
+      "control_target_ns": 224361270,
+      "candidate_target_ns": 231545856,
+      "delta_ns": 7184586,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 155648,
+      "late_V": true,
+      "control_target_ns": 224727660,
+      "candidate_target_ns": 231578454,
+      "delta_ns": 6850794,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 157696,
+      "late_V": true,
+      "control_target_ns": 221516821,
+      "candidate_target_ns": 228613690,
+      "delta_ns": 7096869,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 159744,
+      "late_V": true,
+      "control_target_ns": 223201818,
+      "candidate_target_ns": 230068134,
+      "delta_ns": 6866316,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 161792,
+      "late_V": true,
+      "control_target_ns": 225038690,
+      "candidate_target_ns": 232077962,
+      "delta_ns": 7039272,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 163840,
+      "late_V": true,
+      "control_target_ns": 224383466,
+      "candidate_target_ns": 231034989,
+      "delta_ns": 6651523,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 165888,
+      "late_V": true,
+      "control_target_ns": 222818509,
+      "candidate_target_ns": 230701436,
+      "delta_ns": 7882927,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 167936,
+      "late_V": true,
+      "control_target_ns": 222690873,
+      "candidate_target_ns": 230022214,
+      "delta_ns": 7331341,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 169984,
+      "late_V": true,
+      "control_target_ns": 223884763,
+      "candidate_target_ns": 231640694,
+      "delta_ns": 7755931,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 172032,
+      "late_V": true,
+      "control_target_ns": 224690540,
+      "candidate_target_ns": 232305477,
+      "delta_ns": 7614937,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 174080,
+      "late_V": true,
+      "control_target_ns": 223347098,
+      "candidate_target_ns": 230728073,
+      "delta_ns": 7380975,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 176128,
+      "late_V": true,
+      "control_target_ns": 224076836,
+      "candidate_target_ns": 231240621,
+      "delta_ns": 7163785,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 178176,
+      "late_V": true,
+      "control_target_ns": 224683101,
+      "candidate_target_ns": 232178159,
+      "delta_ns": 7495058,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 180224,
+      "late_V": true,
+      "control_target_ns": 224416830,
+      "candidate_target_ns": 232233598,
+      "delta_ns": 7816768,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 182272,
+      "late_V": true,
+      "control_target_ns": 224374428,
+      "candidate_target_ns": 232310196,
+      "delta_ns": 7935768,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 184320,
+      "late_V": true,
+      "control_target_ns": 224048317,
+      "candidate_target_ns": 231326863,
+      "delta_ns": 7278546,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 186368,
+      "late_V": true,
+      "control_target_ns": 226641929,
+      "candidate_target_ns": 234069429,
+      "delta_ns": 7427500,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 188416,
+      "late_V": true,
+      "control_target_ns": 223109263,
+      "candidate_target_ns": 231196225,
+      "delta_ns": 8086962,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 190464,
+      "late_V": true,
+      "control_target_ns": 220788963,
+      "candidate_target_ns": 228301737,
+      "delta_ns": 7512774,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 192512,
+      "late_V": true,
+      "control_target_ns": 222317002,
+      "candidate_target_ns": 229745821,
+      "delta_ns": 7428819,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 194560,
+      "late_V": true,
+      "control_target_ns": 224278432,
+      "candidate_target_ns": 231053667,
+      "delta_ns": 6775235,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 196608,
+      "late_V": true,
+      "control_target_ns": 223487536,
+      "candidate_target_ns": 230387962,
+      "delta_ns": 6900426,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 198656,
+      "late_V": true,
+      "control_target_ns": 222249726,
+      "candidate_target_ns": 229491269,
+      "delta_ns": 7241543,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 200704,
+      "late_V": true,
+      "control_target_ns": 222423164,
+      "candidate_target_ns": 230920833,
+      "delta_ns": 8497669,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 202752,
+      "late_V": true,
+      "control_target_ns": 224091078,
+      "candidate_target_ns": 232051681,
+      "delta_ns": 7960603,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 204800,
+      "late_V": true,
+      "control_target_ns": 222363604,
+      "candidate_target_ns": 230609958,
+      "delta_ns": 8246354,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 206848,
+      "late_V": true,
+      "control_target_ns": 222366844,
+      "candidate_target_ns": 230417523,
+      "delta_ns": 8050679,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 208896,
+      "late_V": true,
+      "control_target_ns": 221978654,
+      "candidate_target_ns": 229544664,
+      "delta_ns": 7566010,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 210944,
+      "late_V": true,
+      "control_target_ns": 222878028,
+      "candidate_target_ns": 230883392,
+      "delta_ns": 8005364,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 212992,
+      "late_V": true,
+      "control_target_ns": 222030253,
+      "candidate_target_ns": 229968016,
+      "delta_ns": 7937763,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 215040,
+      "late_V": true,
+      "control_target_ns": 221550024,
+      "candidate_target_ns": 229710064,
+      "delta_ns": 8160040,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 217088,
+      "late_V": true,
+      "control_target_ns": 224232953,
+      "candidate_target_ns": 232041323,
+      "delta_ns": 7808370,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 219136,
+      "late_V": true,
+      "control_target_ns": 224645067,
+      "candidate_target_ns": 232575629,
+      "delta_ns": 7930562,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 221184,
+      "late_V": true,
+      "control_target_ns": 224452390,
+      "candidate_target_ns": 232123159,
+      "delta_ns": 7670769,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 223232,
+      "late_V": true,
+      "control_target_ns": 221820658,
+      "candidate_target_ns": 229856181,
+      "delta_ns": 8035523,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 225280,
+      "late_V": true,
+      "control_target_ns": 222094650,
+      "candidate_target_ns": 230263369,
+      "delta_ns": 8168719,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 227328,
+      "late_V": true,
+      "control_target_ns": 223531733,
+      "candidate_target_ns": 231292982,
+      "delta_ns": 7761249,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 229376,
+      "late_V": true,
+      "control_target_ns": 223941161,
+      "candidate_target_ns": 230988311,
+      "delta_ns": 7047150,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 231424,
+      "late_V": true,
+      "control_target_ns": 224171720,
+      "candidate_target_ns": 232571109,
+      "delta_ns": 8399389,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 233472,
+      "late_V": true,
+      "control_target_ns": 223622769,
+      "candidate_target_ns": 231668653,
+      "delta_ns": 8045884,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 235520,
+      "late_V": true,
+      "control_target_ns": 227123600,
+      "candidate_target_ns": 235122204,
+      "delta_ns": 7998604,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 237568,
+      "late_V": true,
+      "control_target_ns": 225233528,
+      "candidate_target_ns": 233247692,
+      "delta_ns": 8014164,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 239616,
+      "late_V": true,
+      "control_target_ns": 223234459,
+      "candidate_target_ns": 231329265,
+      "delta_ns": 8094806,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 241664,
+      "late_V": true,
+      "control_target_ns": 223022665,
+      "candidate_target_ns": 230855196,
+      "delta_ns": 7832531,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 243712,
+      "late_V": true,
+      "control_target_ns": 223584213,
+      "candidate_target_ns": 231638215,
+      "delta_ns": 8054002,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 245760,
+      "late_V": true,
+      "control_target_ns": 224064916,
+      "candidate_target_ns": 232243800,
+      "delta_ns": 8178884,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 247808,
+      "late_V": true,
+      "control_target_ns": 224165595,
+      "candidate_target_ns": 232848944,
+      "delta_ns": 8683349,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 249856,
+      "late_V": true,
+      "control_target_ns": 224811900,
+      "candidate_target_ns": 232575670,
+      "delta_ns": 7763770,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 251904,
+      "late_V": true,
+      "control_target_ns": 226206263,
+      "candidate_target_ns": 233772800,
+      "delta_ns": 7566537,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 253952,
+      "late_V": true,
+      "control_target_ns": 232271947,
+      "candidate_target_ns": 234792133,
+      "delta_ns": 2520186,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 256000,
+      "late_V": true,
+      "control_target_ns": 231188095,
+      "candidate_target_ns": 233353330,
+      "delta_ns": 2165235,
+      "faster_calls": 0,
+      "calls": 12
+    },
+    {
+      "context": 258048,
+      "late_V": true,
+      "control_target_ns": 231277454,
+      "candidate_target_ns": 232814905,
+      "delta_ns": 1537451,
+      "faster_calls": 2,
+      "calls": 12
+    },
+    {
+      "context": 260096,
+      "late_V": true,
+      "control_target_ns": 232617219,
+      "candidate_target_ns": 233559367,
+      "delta_ns": 942148,
+      "faster_calls": 3,
+      "calls": 12
+    },
+    {
+      "context": 262144,
+      "late_V": true,
+      "control_target_ns": 230384196,
+      "candidate_target_ns": 231089750,
+      "delta_ns": 705554,
+      "faster_calls": 4,
+      "calls": 12
+    }
+  ],
+  "actual_target_dispatches_per_arm": 1524,
+  "early_calls_per_arm": 372,
+  "late_calls_per_arm": 1152,
+  "full_normalized_prefill_sequence_equal": false,
+  "observed_target_resources_by_arm": [
+    [
+      [],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "232",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ]
+    ],
+    [
+      [],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "224",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ],
+      [
+        [
+          "30208",
+          "0",
+          "216",
+          "0",
+          "128"
+        ]
+      ]
+    ]
+  ],
+  "target_delta_ns": 719807742,
+  "other_kernel_delta_ns": 4678437711,
+  "signed_interval_deltas_ns": {
+    "kernel_ns": 5398245453,
+    "union_ns": 5398240492,
+    "span_ns": 5358242220,
+    "gap_ns": -39998272,
+    "overlap_ns": 4961
+  },
+  "signed_per_kernel_deltas_ns": {
+    "(anonymous namespace)::IndexerQueryFloatCarry4Score(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 446036388,
+    "Attention complete early/late sparse": 719807742,
+    "__amd_rocclr_copyBuffer": -3266693,
+    "__amd_rocclr_fillBufferAligned": -711016,
+    "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)": 3922,
+    "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)": 262561,
+    "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)": 357367,
+    "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 83809811,
+    "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 561701,
+    "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)": 283153,
+    "lie::qwen_hip::f16_projection::(anonymous namespace)::SsmConvBoundaryKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int)": -25841793,
+    "lie::qwen_hip::hc::HcCombineMoeHalfDeferredNormKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*)": 341119,
+    "lie::qwen_hip::hc::HcMixDeferredPanelKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)": 112692948,
+    "lie::qwen_hip::hc::HcMoeHalfIssueFenceKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)": 13013662,
+    "lie::qwen_hip::hc::HcQ8NormViewRegisterEvenProducer(float*, float const*, float const*, unsigned int, float const*, float*, __half*, unsigned int, float, float const*, float*, float*)": 36403342,
+    "lie::qwen_hip::hc_down::(anonymous namespace)::HcDownFixedSurfaceKernel(unsigned short const*, unsigned short const*, float*, __half*)": 177343032,
+    "lie::qwen_hip::q8_stage::(anonymous namespace)::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)": 4939036,
+    "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)": 160081,
+    "lie::qwen_hip::recurrent::GdnPrepAbKernel(float const*, float const*, float const*, float*, unsigned long, unsigned int)": 2073812,
+    "lie::qwen_hip::recurrent::GdnPrepKqKernel(float const*, float*, unsigned int, unsigned int, unsigned int, float)": 12691480,
+    "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)": -8209,
+    "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 2951889,
+    "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)": -2100713,
+    "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)": -1746601,
+    "lie::qwen_hip::routed::PackQ2ScaledWaveRowsKernel(float const*, __half*, float*, unsigned int)": 5578507,
+    "lie::qwen_hip::routed::RoutedPadBoundsKernel(unsigned int const*, int*, int*, unsigned int)": 867873,
+    "lie::qwen_hip::routed::RoutedScatterKernel(int const*, int const*, int*, int*, int*, unsigned int, unsigned int)": 1154466,
+    "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)": -159593,
+    "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)": -181113,
+    "lie::qwen_hip::token_ops::ExpertCountsKernel(int const*, unsigned int*, unsigned long)": 695125,
+    "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)": 576091,
+    "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)": -80032,
+    "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)": 238117,
+    "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 1075414,
+    "void lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionFixedShapeKernel<256, 128, 2, 8, 1, 1, false, false, true, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, __half const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 248192597,
+    "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 63156519,
+    "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 3673638,
+    "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 137034729,
+    "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<64, 64, 2, 2, 4, 1, false, false, false, true, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 106583692,
+    "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid4FixedKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 843906383,
+    "void lie::qwen_hip::f16_projection::HcQ8NormViewPanelMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)": 126454523,
+    "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)": 465800,
+    "void lie::qwen_hip::hc_mix::HcMixEpilogueVec4Kernel<float, false>(float const*, float const*, float const*, float*, float*, unsigned int)": -728625,
+    "void lie::qwen_hip::q8_gemm::(anonymous namespace)::SharedQ8PairKernel<128, 128, 2, 4, 2>(void const*, void const*, void const*, __half*, unsigned long, unsigned long, unsigned long)": 144839598,
+    "void lie::qwen_hip::q8_gemm::(anonymous namespace)::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)": 19468265,
+    "void lie::qwen_hip::q8_wave64::WKQuantA8BlockedWmmaGEMMKernel<128, 128, 2, 4, 1, (lie::qwen_hip::q8_wave64::WeightFormat)0, 64>(void const*, void const*, float*, unsigned long, unsigned long, unsigned long)": 147794265,
+    "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)": 9959043,
+    "void lie::qwen_hip::recurrent::GdnRowSplitKernel<4>(float const*, float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int)": 397685973,
+    "void lie::qwen_hip::routed::RoutedIq2DirectCommitKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 843578537,
+    "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 2582865,
+    "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 169337436,
+    "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 526589971,
+    "void lie::qwen_hip::token_ops::MoeEpilogueVec4Kernel<__half>(__half const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)": -434966,
+    "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)": 17922646,
+    "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)": 351971,
+    "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)": 7717
+  },
+  "closure_residual_ns": 0,
+  "ordinal_pairing_is_not_observed_tensor_pointer_identity": true,
+  "synthetic_graph_event_and_model_kernel_intervals_have_different_timing_scope": true,
+  "physical_DRAM_or_cache_cause_measured": false,
+  "CPU_or_GPU_resource_cause_proven": false,
+  "actual_model_performance_measured_elsewhere": "analysis.json",
+  "postprocessor_sha256": "2fadd2222d1a1af9ba09f73964c19104f62dcf75355001e097d0df5cbdb975af"
+}

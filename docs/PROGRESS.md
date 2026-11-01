@@ -1,3 +1,42 @@
+## 2026-11-01 — R715 complete: full-context prefill positive; normal delivery next
+
+All8 original-Q2 C1 AR PP2048/chunk2048/TG128 commands through256K,independent
+review,147 collected hashes,exact saved CPU replay and two external scans pass.
+The independent integer-ns publication verifier reproduces all768 samples,
+128 context rows and both order strata. Aggregate PP1395.992423 to1398.527218
+tok/s(+0.181577%);AB+0.187331%,BA+0.175820%. Aggregate AR26.596356 to26.606904,
+with opposing order signs. All8K/other local losses and warmups remain.
+
+Retain the small positive for automatic normal-source delivery qualification;
+normalR654 is still selected. No fitted context cutoff or gain floor. Both
+profiles have slower target/other-kernel sums and unequal normalized launch
+ordering;the signed interval ledger closes exactly,but does not establish
+hardware cause for the unprofiled throughput result. All output IDs and actual
+early/late dispatch/images pass. No task-quality claim or MTP work.
+
+Strong47a13beb2707b5909aeb897a2553ae6ca8404126f78296129990f61c73a71f32,
+releasea806781f39bf375cde80127ec18b19defdaefca2f3b5d29c9ee733fc59206b0b
+at2026-11-01T07:02:25.954895Z. Driver0/5638.555s;sampled CPU/GPU peaks88/84C.
+No owned GPU job,waiter,reservation or future grant remains from this window.
+[Complete table,orders,samples and per-call ledger](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715.md).
+
+## 2026-11-01 — R717 HC-up fixture and complete-reader preparation; GPU gate open
+
+GPU-masked host configure/build/build-info exit0,without numerical recompile.
+Both exact native/private module images and all four normal/witness function
+bodies match the audited selected objects. Fifteen reader tests exit0,including
+the complete synthetic263-record archive,39 operand sets,all three destinations,
+full-row FP64,changed-input checks,graph roles/orders/arguments,event ordering,
+signed zeros/one-bit/incorrect-common-output refusals and loaded-image defects.
+CPU tests do not qualify the GPU numerical objects or supply timings.
+
+The prepared fixture covers23 eager/graph cases,16 distinct timing banks,
+14 alternating-order pairs with2 declared warmups,192 complete calls/event
+and exact native-parent comparisons. Actual frozen reviewer/lifecycle controls
+and fresh bounded GPU admission remain;no R717 remote stage or GPU job exists.
+Original model caller/default/PP/TG requires supported operator evidence.
+[Preparation contract and explicit remaining work](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-QUALIFIER-R717.md).
+
 ## 2026-11-01 — Explicit latest-test checkpoint: R715 7/8; HC GPU tests still open
 
 At2026-11-01T06:52:58Z,read-only observation verifies the original R715 keeper

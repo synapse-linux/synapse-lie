@@ -3,20 +3,40 @@
 
 ## Measured results at a glance
 
-Status checked at **2026-11-01T06:52:58Z**. A passing preparation test is not
+**R715 is now complete**, with the independent publication verifier passing.
+[All128 context rows and every sample](ATTENTION-QK-TAGGED-MODEL256K-R715.md).
+
+| Complete original-Q2 corpus-walk | Native PP tok/s | Candidate PP tok/s | PP change | Native AR tok/s | Candidate AR tok/s |
+|---|---:|---:|---:|---:|---:|
+| 2K frontier | 1713.862 | 1714.631 | +0.044889% | 27.7816 | 27.7875 |
+| 8K frontier | 1577.500 | 1576.040 | -0.092580% | 27.7771 | 27.7830 |
+| 128K frontier | 1388.778 | 1391.968 | +0.229695% | 26.6179 | 26.6258 |
+| 256K frontier | 1286.997 | 1288.723 | +0.134111% | 25.4265 | 25.4407 |
+| All128 frontiers aggregate | 1395.992 | 1398.527 | +0.181577% | 26.5964 | 26.6069 |
+
+All8 commands/review,147 hashes,exact saved replay and two external scans pass;
+768 unprofiled samples and all128 contexts remain. Whole-curve PP AB+0.187331%
+and BA+0.175820% support retaining this small positive for automatic normal
+delivery qualification. AR order signs oppose,with no both-order loss. Normal
+R654 remains selected until its artifact/caller/default qualification completes.
+The two profiles are diagnostics,not throughput:their target and other-kernel
+sums increase even though unprofiled PP improves. Every signed interval and
+the unequal normalized launch ordering remain in the report;no hardware cause
+is inferred from this comparison. MTP optimization remains paused.
+
+A passing preparation test is not
 a completed GPU numerical or performance test. The latest experiments have
 the following actual evidence:
 
 | Experiment | Completed tests | Still missing |
 |---|---|---|
-| R716 HC-up subwave / R717 fixture preparation | Four normal/sanitizer schedule and entry CTests; 16 intercepted actual-object launches and 54 rejected bindings per mode. The GPU-masked fixture configure/build/build-info commands also exit0. | Actual GPU numerical arrays, graphs and complete-operator timings; then model PP/TG if supported. No GPU speed result exists yet. |
-| R715 compact-tag attention in the original model | Both 256K diagnostic commands, both full warmups and the first three measured walks exit0: **7/8 commands**. Actual native/candidate model dispatch is verified. | Last control walk, final review, collection/hash replay, external release verification and model PP/TG report. Last control is at physical 98304 tokens (96K), with the original keeper live. |
+| [R716](HC-UP-SUBWAVE-PREPARATION-R716.md) / [R717 HC-up fixture](HC-UP-SUBWAVE-QUALIFIER-R717.md) | Four normal/sanitizer schedule/entry CTests;16 intercepted calls/54 rejected bindings per mode. Fixture build/build-info,15 independent-reader tests and both complete embedded images/four functions pass. | Frozen reviewer/lifecycle gate,then actual GPU arrays/graphs/images/operator timings;model PP/TG if supported. No GPU speed result exists yet. |
+| R715 compact-tag attention in the original model | Both 256K diagnostic commands,both full warmups,all four measured walks,review/hash/replay/external retirement and publication verification pass. **8/8 commands complete.** | Automatic normal-source/artifact delivery qualification. The model comparison and PP/TG report are complete. |
 | R713 compact-tag attention operator | GPU numerics, all 23 full arrays, graphs/images, 96 timing samples, independent replay and external retirement pass. | Its component timings are not a model PP/TG result; that follow-up is R715. |
 
-The R715 checkpoint is retained in the corresponding immutable live-observation
-JSON. It reports progress only: no partial or warmup throughput is published
-as a completed model comparison. No second GPU workload is started alongside
-the admitted R715 window.
+Earlier R715 live checkpoints remain immutable history and are superseded by
+the terminal receipts. No partial or warmup throughput is published as a model
+result. No second GPU workload overlapped this window.
 
 [R716 private HC-up subwave preparation](HC-UP-SUBWAVE-PREPARATION-R716.md)
 passes four CPU/sanitizer schedule/entry tests,a local HIP build and actual
@@ -24,37 +44,36 @@ compiled host-entry interception with the unchanged selected native control
 object:16 intercepted calls and54 pre-enqueue refusals per mode. No R716 GPU run,numerical
 qualification or timing has occurred. Its higher67VGPR and half as many blocks
 are hypotheses,not speed evidence. Entry/oracle/operator/model gates remain
-explicitly open;normalR654 unchanged,R715 remains the active GPU comparison.
+explicitly open;normalR654 unchanged,R715 is now closed as reported above.
+[R717 fixture and independent-reader preparation](HC-UP-SUBWAVE-QUALIFIER-R717.md)
+adds15 passing CPU reader tests,including a complete synthetic263-record
+archive,and verifies both exact embedded native/private images/four functions.
+Those synthetic arrays do not qualify the GPU objects;actual numerics/timing
+and frozen reviewer/lifecycle qualification remain open.
 
-[R715 full256K original-model gate](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
-has completed both256K diagnostics and their independent case reviews with
-exit0,including actual early/late candidate dispatch. Both full process
-warmups also exit0. The measured control-a,candidate-a and candidate-b walks
-pass;the final control-b GPU client is live at2026-11-01T06:52:58Z,at96K.
-One remaining walk/final
-review and model PP/TG remain pending. Same R714 binary,canonical PP2048/chunk2048/TG128
-C1AR/noMTP,full warmups/ABBA,all128 frontiers and actual early/late dispatch.
-R702 remains the latest completed model result; R713 remains latest completed
-GPU operator timing. No new acceleration is inferred from this admission.
+[R715 frozen full256K scope](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
+is now closed. The complete result above uses the same R714 binary,canonical
+PP2048/chunk2048/TG128 C1AR/noMTP,full warmups/ABBA,all128 frontiers and actual
+early/late dispatch. R715 supersedes R702 as the latest completed model
+comparison;R713 remains the latest completed GPU operator timing.
 
 [R714 shared-core model binding](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md)
 completes16 normal/sanitizer CTests,actual saved-handle interception and all
 three frontend links. Normal HC-panel/source/flags,37 selected GPU images and
 the exact R713 private image are retained. R714 itself is CPU/static evidence;
-R715 above now verifies actual early/late model launches. The new unprofiled
-model PP/TG gate remains pending;normalR654 selected,MTPpaused.
+R715 above now verifies actual early/late model launches and unprofiled
+PP/TG;normalR654 selected pending automatic delivery qualification,MTPpaused.
 
 R715's local rate calculator is independently checked against closed R702:
 all128 context rates,all768 samples,both orders and all9 sign combinations
 match;15 malformed-input controls are refused. This CPU-only preparation
-does not read active R715 model results. Postprocessing will retain all1524
-early/late attention intervals and the signed other-kernel/gap/overlap ledger
-after frozen review,replay and external release verification have passed.
-The prepared publisher reuses the prior tested comparison policy unchanged;
-an independent verifier will recalculate raw rates/orders,all768 CSV samples,
-all128 report rows,actual calls and signed interval closure. Four premature
-report-entry refusals pass on CPU;the completed R715 publication path itself
-has not yet run and is not counted as a GPU test.
+did not read partial R715 model results. Completed postprocessing now retains
+all1524 early/late attention intervals and the signed other-kernel/gap/overlap
+ledger,after review,replay and external release passed. The publisher reused
+the prior tested comparison policy unchanged;the independent verifier passes
+raw rates/orders,all768 CSV samples,all128 report rows,actual calls and exact
+signed interval closure. Four earlier premature-report refusals are separate
+CPU preparation evidence;the completed model evidence is R715 itself.
 
 [R713 actual compact-tag attention GPU comparison](ATTENTION-QK-TAGGED-R713.md)
 passes23 complete arrays/101117952 bit-exact elements,graphs/images,36 hashes,
@@ -63,7 +82,7 @@ improve in both order strata:8K -0.413925%,32K -0.377964%,128K -1.241052%,
 256K -0.670832%. Identical-mask means improve through128K but lose+0.370037%
 at256K; two identical short cells have opposing order signs. All96 samples and
 that counterevidence remain. Retain for the shared-core model gate;normalR654
-unchanged,no new modelPP/TG. [R712 CPU/static preparation](ATTENTION-QK-TAGGED-PREPARATION-R712.md)
+unchanged;the subsequent modelPP/TG is R715 above. [R712 CPU/static preparation](ATTENTION-QK-TAGGED-PREPARATION-R712.md)
 records six CTests and48 branch mutants;actual GPU evidence belongs to R713.
 
 [R711 actual masked-QK attention GPU comparison](ATTENTION-QK-PRUNE-R711.md)
@@ -75,7 +94,7 @@ at8K,+16.252679% at32K,+16.297248% at128K,+16.792024% at256K; identical masks
 +2.278471% to +3.088559%. All96 samples remain. Private OFF,normalR654 unchanged;
 no new model PP/TG. [R710 CPU/static preparation](ATTENTION-QK-PRUNE-PREPARATION-R710.md)
 has six focused normal/sanitizer CTests and48 machine-branch mutation controls.
-The latest full original-model test remains R702 through256K, below.
+The latest full original-model test is now R715 through256K, above.
 
 [R709 actual GPU tile-layout comparison](Q8-WEIGHT-TILE-COMPONENT-R709.md)
 completes R708's separate packing/numerical/operator gate:103 full output pairs,
@@ -117,7 +136,8 @@ Normal R654 remains selected. [Context table and interpretation](SSM-GROUP8-MODE
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
-| [R714](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md) | Shared C17 model caller,16 CPU/sanitizer CTests,actual HIP key interception,three frontend links and38 exact images | No new model/GPU timing at this preparation checkpoint | Model launch/full PP2048-TG128 through256K remains pending;normalR654 retained |
+| [R715](ATTENTION-QK-TAGGED-MODEL256K-R715.md) | Original-Q2 C1 AR PP2048/chunk2048/TG128,every2K frontier through256K | Aggregate PP1395.992 ->1398.527 tok/s(+0.181577%);AR26.5964 ->26.6069 | All8 commands/review/hash/replay/external/publication gates pass;PP positive in both orders,retain for automatic normal delivery;all local losses retained |
+| [R714](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md) | Shared C17 model caller,16 CPU/sanitizer CTests,actual HIP key interception,three frontend links and38 exact images | No new model/GPU timing at this preparation checkpoint | Subsequent model launch/full PP2048-TG128 through256K completed by R715;normalR654 retained pending automatic delivery |
 | [R713](ATTENTION-QK-TAGGED-R713.md) | Actual GPU complete attention; eight cells through256K | All saved-actual masks improve -0.377964% to -1.241052% in both orders;identical256K +0.370037% retained | Numerics/images/replay/36 hashes/two scans pass;retain for shared-core model gate,no default switch |
 | [R712](ATTENTION-QK-TAGGED-PREPARATION-R712.md) | Actual HIP/C17 build,six normal/sanitizer CTests,seven exact native functions,48 branch mutants | CPU/static preparation only | Actual operator follow-up completed by R713;model gate remains |
 | [R711](ATTENTION-QK-PRUNE-R711.md) | Actual GPU full attention; saved actual/identical masks at8K/32K/128K/256K; four measured pairs/cell | Actual masks latency +11.829206% to +16.792024%; identical +2.278471% to +3.088559% | All23 arrays/101117952 bit-exact elements,graphs/images/replay/36 hashes/two scans pass;all eight cells/both orders slower;privateOFF,no modelPP/TG |

@@ -1,3 +1,22 @@
+## 2026-11-01 — R715 FINE: original-model compact-tag full256K window released
+
+Run `lie-q2-attention-tagged-model256k-20261101-r715`,plan
+`56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483`.
+All8 original-Q2 commands,two masked preflights,independent review and driver
+exit0;147 hashes,exact saved CPU replay and independent publication verification
+pass. Driver5638.555s,CPU/GPU sampled peaks88/84C,CPU100C bound. Retain the
+small model PP positive for normal delivery qualification;normalR654 unchanged.
+
+Strong `47a13beb2707b5909aeb897a2553ae6ca8404126f78296129990f61c73a71f32`;
+release `a806781f39bf375cde80127ec18b19defdaefca2f3b5d29c9ee733fc59206b0b`
+at `2026-11-01T07:02:25.954895+00:00`. Two saved external scans verify owned
+PID/start/groups absent,KFD empty,unchanged boot/model metadata and exact
+registry/receipt links. Scans precede saved CPU replay;no later live scan is
+asserted. Owner-waived leases=[]/ports=[];no lock reacquisition or port-scan
+claim. No owned job,waiter,reservation or future grant remains from this scope.
+No remote build,install,tuning,model hash/conversion,cleanup or foreign kill.
+Any subsequent bounded scope needs fresh live admission against this release.
+
 ## 2026-11-01 — R707 FINE: HC-down row-pair operator released
 
 Run `lie-hc-down-rowpair-20261101-r707`, frozen plan
