@@ -1,3 +1,24 @@
+## 2026-11-01 — R715 full-curve postprocessing prepared while the model window runs
+
+The shared pure rate calculator independently reproduces closed R702's all128
+context rates,768 samples,AB/BA strata and9 sign combinations. Fifteen invalid
+sample/order/warmup/duration/frontier controls are refused. The actual GPU-masked
+thermal run exits0;this is arithmetic evidence,not a new R715 model result.
+
+R715 postprocessors are prepared to require the actual terminal driver,frozen
+review,exact saved replay,strong/release hashes and external retirement before
+writing any result. They retain all768 samples,all128 contexts and1524 early/
+late attention interval pairs,including the signed other-kernel and gap/overlap
+ledger. Syntax and unchanged frozen-source checks pass;execution on R715's
+completed data remains pending. No workload,reviewer,model default or GPU kernel
+has changed. R715 remains live under its existing bounded supervisor;the two
+256K diagnostic case reviews and complete control warmup pass. Read-only
+observation2026-11-01T05:49:57Z verifies that supervisor and its owned candidate
+warmup GPU client live. Candidate warmup/four measured ABBA walks remain open;
+no warmup rate is published as the model result.
+
+[Latest actual GPU tests and pending gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
 ## 2026-11-01 — R714 shared-core attention model binding complete; model GPU gate pending
 
 A single C17 request/region planner now owns both the preserved late-only

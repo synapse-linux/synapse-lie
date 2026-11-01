@@ -5,9 +5,10 @@
 
 [R715 full256K original-model gate](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
 has completed both256K diagnostics and their independent case reviews with
-exit0,including actual early/late candidate dispatch. A control process warmup
-GPU client is live at the retained observation. Full warmups/four measured ABBA
-walks/final review and model PP/TG remain pending. Same R714 binary,canonical PP2048/chunk2048/TG128
+exit0,including actual early/late candidate dispatch. The complete control
+warmup and its independent review also exit0;the candidate warmup GPU client
+is live at2026-11-01T05:49:57Z. Candidate warmup/four measured ABBA walks/final
+review and model PP/TG remain pending. Same R714 binary,canonical PP2048/chunk2048/TG128
 C1AR/noMTP,full warmups/ABBA,all128 frontiers and actual early/late dispatch.
 R702 remains the latest completed model result; R713 remains latest completed
 GPU operator timing. No new acceleration is inferred from this admission.
@@ -15,9 +16,16 @@ GPU operator timing. No new acceleration is inferred from this admission.
 [R714 shared-core model binding](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md)
 completes16 normal/sanitizer CTests,actual saved-handle interception and all
 three frontend links. Normal HC-panel/source/flags,37 selected GPU images and
-the exact R713 private image are retained. CPU/static evidence only: the new
-original-model PP/TG and actual model-launch gate remain pending. R713 below
-remains the latest actual GPU measurement;normalR654 selected,MTPpaused.
+the exact R713 private image are retained. R714 itself is CPU/static evidence;
+R715 above now verifies actual early/late model launches. The new unprofiled
+model PP/TG gate remains pending;normalR654 selected,MTPpaused.
+
+R715's local rate calculator is independently checked against closed R702:
+all128 context rates,all768 samples,both orders and all9 sign combinations
+match;15 malformed-input controls are refused. This CPU-only preparation
+does not read active R715 model results. Postprocessing will retain all1524
+early/late attention intervals and the signed other-kernel/gap/overlap ledger
+after frozen review,replay and external release verification have passed.
 
 [R713 actual compact-tag attention GPU comparison](ATTENTION-QK-TAGGED-R713.md)
 passes23 complete arrays/101117952 bit-exact elements,graphs/images,36 hashes,

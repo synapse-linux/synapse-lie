@@ -4,9 +4,10 @@
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 [R715 full256K model comparison is admitted](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md):
 both masked preflights and both256K model diagnostic/case reviews exit0;
-actual early/late candidate dispatch passes. Control process warmup is live
-at the retained observation. Same R714 binary/path OFF/ON,PP2048/chunk2048/TG128,
-C1AR/noMTP;full warmups/four ABBA walks/final review remain pending. NormalR654
+actual early/late candidate dispatch passes. The complete control warmup and
+independent case review also exit0;candidate warmup is live at the retained
+2026-11-01T05:49:57Z observation. Same R714 binary/path OFF/ON,PP2048/chunk2048/TG128,
+C1AR/noMTP;candidate warmup/four ABBA walks/final review remain pending. NormalR654
 unchanged;R702 remains the latest completed model PP/TG comparison.
 
 [R714 shared-core model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md):
