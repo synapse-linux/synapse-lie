@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "text_size_limit_bytes": 4194304,
+  "local_raw_deleted": false,
+  "original_frozen_bytes_unchanged": true,
+  "lossless_wrappers": [],
+  "omitted_from_Git_but_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/binary-images/co00.hsaco",
+      "bytes": 1240096,
+      "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/lie-q8-fixed6144-20261101-r705/expected-numerical.hsaco",
+      "bytes": 1240096,
+      "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/lie-q8-fixed6144-20261101-r705/fixture-numerical",
+      "bytes": 2119448,
+      "sha256": "c8b2af71c9489c4845ae0c7b5ae5cc732e0097eda8407db7a103a70d03ff323a",
+      "reason": "non_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/lie-q8-fixed6144-20261101-r705/numerical/expected-candidate.hsaco",
+      "bytes": 1240096,
+      "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/lie-q8-fixed6144-20261101-r705/numerical/expected-parent.hsaco",
+      "bytes": 1240096,
+      "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/lie-q8-fixed6144-20261101-r705/numerical/loaded-candidate-storage.hsaco",
+      "bytes": 1240096,
+      "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/lie-q8-fixed6144-20261101-r705/numerical/loaded-parent-storage.hsaco",
+      "bytes": 1240096,
+      "sha256": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/metadata.tar.gz",
+      "bytes": 1673219,
+      "sha256": "3bc5d3ed59d33853f72d40b48400ab4f43c4a76141012d22c01c7ccacebed522",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    }
+  ],
+  "collected_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/metadata.tar.gz",
+    "bytes": 1673219,
+    "sha256": "3bc5d3ed59d33853f72d40b48400ab4f43c4a76141012d22c01c7ccacebed522",
+    "retained_locally": true
+  },
+  "raw_arrays_retained_remote": {
+    "numerical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-fixed6144-20261101-r705/numerical/arrays.bin.gz"
+  },
+  "raw_arrays_bytes": {
+    "numerical": 299105089
+  },
+  "artifact_hashes_verified": 29,
+  "clean_checkout_without_raw_archive_can_replay_full_array_review": false,
+  "all_eight_warmup_and_measured_pairs_retained": true,
+  "new_GPU_work": false,
+  "future_grant": false
+}

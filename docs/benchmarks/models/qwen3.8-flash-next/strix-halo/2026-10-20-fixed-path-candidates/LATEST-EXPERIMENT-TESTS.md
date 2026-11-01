@@ -3,6 +3,13 @@
 
 ## Measured results at a glance
 
+[R705 actual GPU qualification](Q8-FIXED6144-COMPONENT-R705.md) now completes
+R704's separate numerical/operator gate. All45 full output pairs,53760 FP64
+row checks, changed-input graphs,29 hashes and exact saved CPU replay pass.
+Complete matvec latency76.329950 ->76.350845 us (+0.027374%) is slower in
+both order means;2/6 measured pairs improve. All samples remain; private OFF,
+normal R654 unchanged. This is operator time, not a new model PP/TG result.
+
 R702 has [completed through256K](SSM-GROUP8-MODEL256K-R702.md): both profiles,
 both complete warmups, all four ABBA walks, independent review,147 artifact
 hashes, saved CPU replay and external retirement pass. It retains all768
@@ -13,7 +20,8 @@ Normal R654 remains selected. [Context table and interpretation](SSM-GROUP8-MODE
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
-| [R704](Q8-FIXED6144-PREPARATION-R704.md) | New fixed6144 AR kernel and real caller compile; six CPU/source/sanitizer CTests and complete native-function ISA audit | No new GPU numerics, operator time or model PP/TG | Implemented, private OFF; GPU qualification remains open |
+| [R705](Q8-FIXED6144-COMPONENT-R705.md) | Actual GPU fixed6144 Q8 complete matvec, numerical/graph/image checks and six timed pairs | 76.329950 ->76.350845 us/call (latency +0.027374%) | Numerics/review/replay/29 hashes/two scans pass; both order means slower, private OFF; no model PP/TG |
+| [R704](Q8-FIXED6144-PREPARATION-R704.md) | New fixed6144 AR kernel and real caller compile; six CPU/source/sanitizer CTests and complete native-function ISA audit | Preparation itself has no GPU timing or model PP/TG | Actual GPU follow-up is R705 above; no default promotion |
 | [R702](SSM-GROUP8-MODEL256K-R702.md) | Original-Q2 C1 AR corpus-walk PP2048/chunk2048/TG128, every2K frontier through256K | Aggregate PP1394.441 ->1394.517 tok/s (+0.005462%); AR26.5902 ->26.5815 | All8 commands/review/replay/147 hashes/768 output streams pass; PP AB-0.010203% / BA+0.021117%, mixed; normal unchanged |
 | [R703](Q8-CURRENT-SHAPE-PRICE-R703.md) | CPU analysis of saved R701 traces and reached Q8 shapes | No new GPU measurement or candidate PP/TG | Proposed AR K6144 specialization is implemented later in R704; R703 itself is analysis only |
 | [R701](SSM-GROUP8-MODEL8K-R701.md) | Original-Q2 C1 AR corpus-walk PP2048/TG128,2K/4K/6K/8K | Aggregate PP1609.556 ->1617.130 tok/s(+0.470563%) | All8 commands/review/replay/147 hashes pass;both whole-curve orders positive,2K/8K cell signs oppose; later full-context R702 is mixed |
@@ -54,13 +62,14 @@ individual time is not directly argument-labelled in the trace. A separate
 source-order inference preserves all97 M2560 events per arm, without claiming
 direct argument capture or compiled-C++-object identity. No hardware ceiling,
 new GPU test or unmeasured speedup is inferred. R702 is closed; the distinct
-K6144 candidate is now implemented in R704, with GPU qualification still open.
+K6144 candidate is implemented in R704 and actually GPU-qualified in R705;
+R703 itself remains analysis only.
 
 [Latest complete original-model PP/TG test](SSM-GROUP8-MODEL256K-R702.md);
 [previous complete-tile model comparison](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
 [latest failed model attempt](SSM-GROUP8-MODEL8K-R699-FAILURE.md);
 [latest actual model metadata diagnostic](OUTPUT-MODEL-LOANS-R690.md);
-[latest GPU operator timings](SSM-GRID8-COMPONENT-R697.md);
+[latest GPU operator timings](Q8-FIXED6144-COMPONENT-R705.md);
 [latest qualified GPU stage observation](SSM-CURRENT-STAGES-R695.md);
 [previous allocation-origin diagnostic](OUTPUT-ALLOCATION-ORIGIN-R688.md).
 
@@ -68,9 +77,11 @@ K6144 candidate is now implemented in R704, with GPU qualification still open.
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R705 fixed6144 complete operator |19 reader controls,60 method/20 fresh-state refusals, source/object/image binding and independent Fraction timing recomputation | Actual fixture/review/driver0;45 full pairs/53760 FP64 rows/3 changed-input replays/48 timed arrays/29 hashes/exact CPU replay/two external scans pass | No model PP/TG. Complete operator76.329950->76.350845us(+0.027374%),2/6 faster,both order means slower;privateOFF. [All8 event pairs](Q8-FIXED6144-COMPONENT-R705.md) |
+| R704 fixed6144 preparation |Six CPU/source/sanitizer CTests;41 actual-entry refusals;96 native functions/full metadata exact;real executor OFF/ON compiled | Completed subsequently by R705 above;R704 itself was CPU/static preparation | No linked model benchmark or default change;negative operator instance stays private |
 | R703 current Q8 shape pricing | Both closed R701 catalogs/raw trace hashes/source identities checked; actual shape counts reconcile by route and grid | No new GPU work; existing same-process trace/caller evidence only | No new rates. K6144 has85.207101% of generic Q8 logical weight bytes; per-K time unresolved. [Source prices and limits](Q8-CURRENT-SHAPE-PRICE-R703.md) |
-| R702 group8 full256K comparison | 212 method/22 fresh-state refusals;24 unchanged helpers;1288 CPU rate checks; corrected CPU dependency order rejects the actual old order/four mutants/missing stage | In progress: both profiles, both warmups and control-a/candidate-a/candidate-b exit0; control-b remains open | No final256K rates yet; collection/review/replay/retirement open. Source audit also identifies the no-MTP session-envelope proof required before normal admission. [Scope and observation](SSM-GROUP8-MODEL256K-R702-PREPARATION.md) |
-| R701 group8 model comparison | 211 method/22 fresh-state refusals;24 unchanged ownership helpers;independent integer-time publication verification | All8 model commands/review/driver0;144 target calls/profile,full outputs/images,147 hashes/exact CPU replay/two scans pass | PP1609.556->1617.130(+0.470563%);AB+0.024602%/BA+0.917574%;4K/6K both positive,2K/8K opposing signs. AR guards/full-context remain open;normalR654 retained. [Every sample](SSM-GROUP8-MODEL8K-R701.md) |
+| R702 group8 full256K comparison |212 method/22 fresh-state refusals;24 unchanged helpers;1288 CPU rate checks;corrected CPU completion chain and independent publication verification pass | All8 commands/review/driver0;147 hashes/768 full output streams/128 frontiers/exact CPU replay/two scans pass | PP1394.441->1394.517(+0.005462%),AB-0.010203%/BA+0.021117%;AR26.5902->26.5815,opposed order signs;normalR654 retained. [Complete result and samples](SSM-GROUP8-MODEL256K-R702.md) |
+| R701 group8 model comparison |211 method/22 fresh-state refusals;24 unchanged ownership helpers;independent integer-time publication verification |All8 model commands/review/driver0;144 target calls/profile,full outputs/images,147 hashes/exact CPU replay/two scans pass |PP1609.556->1617.130(+0.470563%);AB+0.024602%/BA+0.917574%;4K/6K both positive,2K/8K opposing signs. Later R702 full-context evidence is mixed;normalR654 retained. [Every sample](SSM-GROUP8-MODEL8K-R701.md) |
 | R700 host lookup and selector correction | 14 host/sanitizer CTests;compiler-key proof;actual linked bridge passes and actual old-key object is rejected;all38 numerical images exact | Actual follow-up completed by R701 with unchanged HC ownership guard | Host integration defect corrected;no numerical arithmetic or benchmark-protocol change. [Proof and old-runner regression](SSM-GROUP8-HOST-FIX-R700.md) |
 | R699 group8 model attempt | 205 method/22 fresh-state controls; independent saved failure/retirement audit | First OFF/control profile exits1;1855 partial dispatches,zero target group4/group8;30 hashes/two external scans pass | No warmup or ABBA;no valid PP/TG from this failed attempt. R700 corrects the host binding/selector and R701 passes; the original failure remains. [Failure evidence](SSM-GROUP8-MODEL8K-R699-FAILURE.md) |
 | R698 shared C17 group8 integration | 14 C17/host/sanitizer tests,14 CMake refusals,three client links/call chains;37 original images plus exact private image | R699 first attempt fails; after R700 host correction, actual model follow-up completes in R701 | R698 itself is CPU/link evidence; actual model performance is R701 above, with full-context R702 completed mixed |
@@ -148,7 +159,7 @@ PP2048/TG128 ABBA gate. Normal R654 remains selected.
 pairs regress for uniform40 and improve for skewed routing, with the same sign
 in both orders. Both results and all warmups are retained. The favorable skew
 scope motivates a routing-aware follow-up; no model/default promotion is claimed.
-R685 above is the latest private model comparison; R655 below remains selected normal-delivery evidence.
+R702 above is the latest private model comparison; R655 below remains selected normal-delivery evidence.
 
 [R655 normal original-model delivery](SSM-GRID4-NORMAL8K-R655.md) is complete.
 PP2048/chunk2048/TG128, C1 AR/noMTP, physical 2K/4K/6K/8K, same frozen

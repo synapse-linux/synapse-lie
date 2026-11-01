@@ -48,9 +48,13 @@
   "provider_source_integrated": true,
   "provider_caller_compiled": true,
   "clients_linked": false,
-  "actual_candidate_GPU_launch_verified": false,
-  "GPU_numerically_qualified": false,
-  "operator_performance_measured": false,
+  "actual_candidate_GPU_launch_verified": true,
+  "GPU_numerically_qualified": true,
+  "operator_performance_measured": true,
   "model_performance_measured": false,
-  "default_enabled": false
+  "default_enabled": false,
+  "GPU_qualification_scope": "R705 standalone complete original-format encoded-input matvec, not actual original-model selection",
+  "GPU_qualification": "docs/development/validation/qwen-q8-fixed6144-component-r705-2026-11-01.json",
+  "operator_latency_delta_percent": 0.027374257401212396,
+  "private_option_retained_OFF": true
 }

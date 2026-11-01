@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R704: private fixed6144 Q8 implementation and actual local tests
 
+**Subsequent actual GPU test:** [R705](Q8-FIXED6144-COMPONENT-R705.md)
+passes45 full pairs,53760 FP64 rows, graphs, loaded-image checks and saved
+CPU replay. Operator76.329950 ->76.350845 us (+0.027374%) supplies no
+observed gain; both order means are slower. Private OFF, no unchanged model
+retry. The preparation-time statements below retain R704's original scope.
+
 This is implemented and locally built, with no new GPU execution or PP/TG
 measurement. The normal R654 artifact remains selected. R702 is still the
 latest completed model benchmark. MTP optimization remains paused.
@@ -82,7 +88,7 @@ forward or runtime result is inferred from compilation. An initial audit's
 mangled/demangled trace-key mismatch is preserved; its corrected exact binding
 passes against the actual R702 symbol. All source/build/test exits are retained.
 
-## Remaining qualification
+## Qualification gates at the R704 checkpoint
 
 1. Complete GPU arrays, FP64 checks, guards, input immutability and changed-input
    graph replay with a reviewer that rejects deliberately corrupted output.
@@ -95,6 +101,8 @@ passes against the actual R702 symbol. All source/build/test exits are retained.
 
 No numerical GPU pass, operator latency, model PP/TG, quality result or future
 GPU window is claimed by R704.
+R705 subsequently closes gates1/2; linked-model gates3/4 were not run for
+this non-improving operator instance. No missing model result is reported as PASS.
 
 [Typed validation](../../../../../development/validation/qwen-q8-fixed6144-preparation-r704-2026-11-01.json).
 [Current source pricing](Q8-CURRENT-SHAPE-PRICE-R703.md).

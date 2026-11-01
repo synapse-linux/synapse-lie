@@ -5,23 +5,23 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R704 private fixed6144 implementation, six CPU/source/sanitizer CTests,96 native functions exact, actual executor OFF/ON compilation; no new GPU result",
+  "latest_completed_block": "R705 actual GPU fixed6144 numerical/operator comparison, independent replay and retirement pass;76.329950->76.350845us(+0.027374%),both order means slower;privateOFF,normalR654 retained.",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
-    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
-    "strong_sha256": "888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074",
-    "release_sha256": "c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1",
-    "released_at": "2026-11-01T01:34:17.869058+00:00",
-    "future_grant": false,
-    "label": "lie-ssm-group8-model256k-20261101-r702",
+    "label": "lie-q8-fixed6144-20261101-r705",
+    "plan_sha256": "51b0061a8fee89317d82279784208939e19df2b839b5d99990305b7ba112d63a",
+    "strong_sha256": "ad89b65b9b582feb05be38b4374c3ae09c97566e75bc5abb0403a55699d57f37",
+    "release_sha256": "bd6c561e426a05bdf7b7885be438c3b2372abf7ab9fcc3b02f45ec553518f914",
+    "released_at": "2026-11-01T02:46:29.208134+00:00",
     "passed": true,
+    "future_grant": false,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2
   },
   "owned_gpu_work_remaining": false,
-  "next": "Qualify R704 fixed6144 with complete GPU numerical arrays/FP64/guard/changed-input graphs, then matched complete-operator timings before any model ABBA/default. Retain normal R654, MTP pause, all original precision/order/fallbacks and every signed sample; use a fresh bounded GPU plan and live checks.",
+  "next": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -48,13 +48,13 @@
     ]
   },
   "latest_remote_window": {
-    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
-    "strong_sha256": "888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074",
-    "release_sha256": "c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1",
-    "released_at": "2026-11-01T01:34:17.869058+00:00",
-    "future_grant": false,
-    "label": "lie-ssm-group8-model256k-20261101-r702",
+    "label": "lie-q8-fixed6144-20261101-r705",
+    "plan_sha256": "51b0061a8fee89317d82279784208939e19df2b839b5d99990305b7ba112d63a",
+    "strong_sha256": "ad89b65b9b582feb05be38b4374c3ae09c97566e75bc5abb0403a55699d57f37",
+    "release_sha256": "bd6c561e426a05bdf7b7885be438c3b2372abf7ab9fcc3b02f45ec553518f914",
+    "released_at": "2026-11-01T02:46:29.208134+00:00",
     "passed": true,
+    "future_grant": false,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
@@ -3212,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Qualify R704 fixed6144 with complete GPU numerical arrays/FP64/guard/changed-input graphs, then matched complete-operator timings before any model ABBA/default. Retain normal R654, MTP pause, all original precision/order/fallbacks and every signed sample; use a fresh bounded GPU plan and live checks.",
+  "next_action": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3672,7 +3672,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Qualify R704 fixed6144 with complete GPU numerical arrays/FP64/guard/changed-input graphs, then matched complete-operator timings before any model ABBA/default. Retain normal R654, MTP pause, all original precision/order/fallbacks and every signed sample; use a fresh bounded GPU plan and live checks.",
+  "current_work": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: reached AR K6144 kernel implemented and actual C17/entry/source/ISA/CXX caller gates passed; GPU/model qualification explicitly open",
+  "current_goal_turn_classification": "progress: actual R705 GPU arrays, complete operator timings, exact replay/retirement and test publication completed; no new performance promotion; next distinct current HC AR intake.",
   "last_completed_block": "R704 private fixed6144 implementation, six CPU/source/sanitizer CTests,96 native functions exact, actual executor OFF/ON compilation; no new GPU result",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Reuse the new closed R677 control profile to reprice complete uncompressed Q8/F16/HC stage work and current callers before implementing a distinct material work/byte reduction. Preserve R673 component positive and R677 model counterevidence;do not repeat this unchanged IQ2 instance or fit context cutoffs. No bandwidth ceiling assumption;MTP optimization paused.",
+  "next_available_safe_action": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11586,7 +11586,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-01T02:22:44.711292+00:00",
+  "updated_at": "2026-11-01T03:01:29.181128+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17516,13 +17516,13 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
-    "strong_sha256": "888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074",
-    "release_sha256": "c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1",
-    "released_at": "2026-11-01T01:34:17.869058+00:00",
-    "future_grant": false,
-    "label": "lie-ssm-group8-model256k-20261101-r702",
+    "label": "lie-q8-fixed6144-20261101-r705",
+    "plan_sha256": "51b0061a8fee89317d82279784208939e19df2b839b5d99990305b7ba112d63a",
+    "strong_sha256": "ad89b65b9b582feb05be38b4374c3ae09c97566e75bc5abb0403a55699d57f37",
+    "release_sha256": "bd6c561e426a05bdf7b7885be438c3b2372abf7ab9fcc3b02f45ec553518f914",
+    "released_at": "2026-11-01T02:46:29.208134+00:00",
     "passed": true,
+    "future_grant": false,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
@@ -19057,7 +19057,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
+  "next_CPU_action": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -23197,14 +23197,115 @@
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-FIXED6144-PREPARATION-R704.md"
   },
   "latest_operator_qualification": {
-    "label": "R697",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID8-COMPONENT-R697.md",
+    "label": "R705",
     "passed": true,
-    "latency_delta_percent": -0.36487856276382863,
-    "faster_pairs": 5,
-    "model_PP_TG_measured": false,
-    "normal_promotion": false,
-    "model_gate_pending": true
+    "decision": "NUMERICALLY_QUALIFIED_OPERATOR_NO_OBSERVED_GAIN",
+    "full_output_pairs": 45,
+    "full_rows_FP64_checked": 53760,
+    "artifact_hashes_verified": 29,
+    "exact_CPU_replay": true,
+    "external_retirement_passed": true,
+    "model_performance_assessed": false,
+    "normal_default_changed": false,
+    "timing": {
+      "native_ms_per_call": 0.07632994984375,
+      "candidate_ms_per_call": 0.07635084460069444,
+      "latency_delta_percent": 0.027374257401212396,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "native_ms_per_call": 0.07633682756944445,
+          "candidate_ms_per_call": 0.07633862399305555,
+          "latency_delta_percent": 0.002353285652952875
+        },
+        {
+          "first_arm": 1,
+          "native_ms_per_call": 0.07632307211805556,
+          "candidate_ms_per_call": 0.07636306520833333,
+          "latency_delta_percent": 0.05239973859531882
+        }
+      ],
+      "measured_pairs": 6,
+      "warmup_pairs": 2,
+      "faster_pairs": 2,
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32781601,
+          "candidate_ms": 7.33101606
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32861519,
+          "candidate_ms": 7.33205605
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32165623,
+          "candidate_ms": 7.3262558
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32709599,
+          "candidate_ms": 7.32773495
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.33493519,
+          "candidate_ms": 7.3311348
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32761478,
+          "candidate_ms": 7.33413506
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32841492,
+          "candidate_ms": 7.32813311
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.326334,
+          "candidate_ms": 7.33069277
+        }
+      ]
+    },
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-FIXED6144-COMPONENT-R705.md",
+    "model_gate_pending": false,
+    "model_gate_run": false
   },
   "latest_model_qualification": {
     "passed": true,
@@ -23783,6 +23884,184 @@
     "operator_performance_measured": false,
     "model_performance_measured": false,
     "normal_default_changed": false,
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-FIXED6144-PREPARATION-R704.md"
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-FIXED6144-PREPARATION-R704.md",
+    "subsequent_GPU_qualification": "R705: passed full numerical/operator gate; no observed gain, private OFF; preparation-time booleans above retain original scope."
+  },
+  "previous_latest_release_before_R705": {
+    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+    "strong_sha256": "888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074",
+    "release_sha256": "c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1",
+    "released_at": "2026-11-01T01:34:17.869058+00:00",
+    "future_grant": false,
+    "label": "lie-ssm-group8-model256k-20261101-r702",
+    "passed": true,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
+  },
+  "previous_latest_operator_qualification_R697": {
+    "label": "R697",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID8-COMPONENT-R697.md",
+    "passed": true,
+    "latency_delta_percent": -0.36487856276382863,
+    "faster_pairs": 5,
+    "model_PP_TG_measured": false,
+    "normal_promotion": false,
+    "model_gate_pending": true
+  },
+  "r705": {
+    "result": "evidence/q2-ar-prefill-recovery-20261019/r705-q8-fixed6144-component/result.json",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-FIXED6144-COMPONENT-R705.md",
+    "label": "R705",
+    "passed": true,
+    "decision": "NUMERICALLY_QUALIFIED_OPERATOR_NO_OBSERVED_GAIN",
+    "actual_GPU_launch_proven": true,
+    "full_output_pairs": 45,
+    "full_rows_FP64_checked": 53760,
+    "encoded_operand_cases": 21,
+    "timed_complete_arrays": 48,
+    "graph_contract": {
+      "graphs": 3,
+      "nodes": 8,
+      "edges": 5,
+      "explicit_arguments": 44,
+      "native_arguments": 8,
+      "candidate_arguments": 3
+    },
+    "one_bit_defects_rejected": 21,
+    "invalid_GPU_bindings_refused": 22,
+    "timing": {
+      "native_ms_per_call": 0.07632994984375,
+      "candidate_ms_per_call": 0.07635084460069444,
+      "latency_delta_percent": 0.027374257401212396,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "native_ms_per_call": 0.07633682756944445,
+          "candidate_ms_per_call": 0.07633862399305555,
+          "latency_delta_percent": 0.002353285652952875
+        },
+        {
+          "first_arm": 1,
+          "native_ms_per_call": 0.07632307211805556,
+          "candidate_ms_per_call": 0.07636306520833333,
+          "latency_delta_percent": 0.05239973859531882
+        }
+      ],
+      "measured_pairs": 6,
+      "warmup_pairs": 2,
+      "faster_pairs": 2,
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32781601,
+          "candidate_ms": 7.33101606
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32861519,
+          "candidate_ms": 7.33205605
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32165623,
+          "candidate_ms": 7.3262558
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32709599,
+          "candidate_ms": 7.32773495
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.33493519,
+          "candidate_ms": 7.3311348
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32761478,
+          "candidate_ms": 7.33413506
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.32841492,
+          "candidate_ms": 7.32813311
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 96,
+          "conditioning_replays": 8,
+          "native_ms": 7.326334,
+          "candidate_ms": 7.33069277
+        }
+      ]
+    },
+    "artifact_hashes_verified": 29,
+    "local_artifact_hashes_verified": 28,
+    "exact_CPU_replay": true,
+    "external_retirement_passed": true,
+    "CPU_sampled_peak_C": 55.875,
+    "GPU_sampled_peak_C": 43.0,
+    "sampled_clocks_event_aligned": false,
+    "model_inference": false,
+    "model_performance_assessed": false,
+    "quality_assessed": false,
+    "private_option_enabled": false,
+    "normal_default_changed": false,
+    "normal_selected": "R654",
+    "MTP_optimization_paused": true,
+    "raw_arrays_retained_remote": {
+      "numerical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-fixed6144-20261101-r705/numerical/arrays.bin.gz"
+    },
+    "raw_arrays_bytes": {
+      "numerical": 299105089
+    },
+    "raw_arrays_collected_locally": false,
+    "receipt": {
+      "label": "lie-q8-fixed6144-20261101-r705",
+      "plan_sha256": "51b0061a8fee89317d82279784208939e19df2b839b5d99990305b7ba112d63a",
+      "strong_sha256": "ad89b65b9b582feb05be38b4374c3ae09c97566e75bc5abb0403a55699d57f37",
+      "release_sha256": "bd6c561e426a05bdf7b7885be438c3b2372abf7ab9fcc3b02f45ec553518f914",
+      "released_at": "2026-11-01T02:46:29.208134+00:00",
+      "passed": true,
+      "future_grant": false,
+      "leases": [],
+      "ports": [],
+      "lease_policy": "owner-waived-five-fds",
+      "external_scans": 2
+    },
+    "GPU_work_remaining": false,
+    "next": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry."
   }
 }

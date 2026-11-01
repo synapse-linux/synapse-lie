@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8_fixed6144_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-fixed6144-qualifier-r705",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_VECTOR_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-fixed6144-r704/CMakeFiles/q8_fixed6144.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o",
+      "-DLIE_VECTOR_OBJECT_SHA256=5a2b7cf3cdf7eedd40e29ba346b5b3108f7cdcb8f433560dd33de892a80b9185",
+      "-DLIE_Q8_FIXED6144_NATIVE_SYMBOL=_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+      "-DLIE_Q8_FIXED6144_CANDIDATE_SYMBOL=_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_fixed6144ILi1EEEvPKvPKNS_11hip_formats10block_q8_1EPf"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-fixed6144-qualifier-r705",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0
+  }
+]

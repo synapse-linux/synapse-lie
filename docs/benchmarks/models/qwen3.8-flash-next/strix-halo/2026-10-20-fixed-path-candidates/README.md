@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
+[R705](Q8-FIXED6144-COMPONENT-R705.md) is the latest actual GPU operator
+test:45 full output pairs/53760 FP64 rows/replay pass; fixed6144 latency
+76.329950 ->76.350845 us (+0.027374%), both order means slower. Private OFF.
+This is separate from original-model throughput below.
+
 [R702](SSM-GROUP8-MODEL256K-R702.md) is the latest completed original-Q2
 C1 AR corpus-walk comparison, PP2048/chunk2048/TG128 through256K. All eight
 commands, independent review,147 artifact hashes, exact saved CPU replay and
@@ -16,7 +21,8 @@ does not confirm a stable gain even in that prior short domain. The new
 [R703 Q8 shape analysis](Q8-CURRENT-SHAPE-PRICE-R703.md) reuses saved traces;
 its proposed AR K6144 specialization is implemented in
 [R704](Q8-FIXED6144-PREPARATION-R704.md). Six CPU/source/sanitizer tests and
-real executor compilation pass; GPU numerics and timings remain open.
+real executor compilation pass; R705 above completes GPU numerics and operator
+timing without an observed gain. No fixed6144 model PP/TG or promotion is claimed.
 
 ## Historical checkpoints
 

@@ -1,3 +1,31 @@
+## 2026-11-01 — R705 completes actual fixed6144 GPU tests; no observed operator gain
+
+The exact R704 object runs on .157/gfx1151 without numerical recompilation.
+45 full control/candidate output pairs,53760 FP64 row checks,21 encoded cases,
+48 timed complete arrays, three changed-input graph replays and actual loaded
+97-function image pass. All44 graph arguments/8 nodes/5 edges verify. The
+reviewer rejects21 one-bit defects;22 invalid GPU bindings refuse. All29 hashes,
+exact saved CPU replay and two external retirement scans pass; driver/review/
+collection exit0. The first missing publication-script invocation exits2 and
+is preserved; publication-r2 passes without restarting GPU work.
+
+Complete encoded-input Q8 matvec76.329950 ->76.350845us, latency+0.027374%;
+control-first+0.002353% and candidate-first+0.052400%. Two of six pairs improve;
+all eight measured/warmup pairs remain. This supplies no observed benefit for
+the private instance, which stays OFF. Normal R654 is unchanged. No original
+model PP/TG, new precision, occupancy/cache/physical-bandwidth cause or quality
+claim. R702 remains the latest complete model test; its stale in-progress
+ledger row is corrected. Source-only R703 and CPU preparation R704 are labelled.
+
+Strongad89b65b9b582feb05be38b4374c3ae09c97566e75bc5abb0403a55699d57f37;
+releasebd6c561e426a05bdf7b7885be438c3b2372abf7ab9fcc3b02f45ec553518f914.
+Owner-waived leases/ports remain empty sets; no owned job or future grant.
+Next distinct intake is current HC ordinary-AR source bytes/reuse from saved
+R702 traces and actual callers. No unchanged fixed6144 model retry; MTP paused.
+
+[Actual test, all event pairs and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-FIXED6144-COMPONENT-R705.md).
+[Current test coverage](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
 ## 2026-11-01 — R704 implements reached AR Q8 fixed6144 and completes local tests
 
 The current generic Q8 numerical body is extracted once; all96 selected native

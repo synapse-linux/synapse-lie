@@ -1,3 +1,26 @@
+## 2026-11-01 — R705 FINE: actual fixed6144 operator scope closed
+
+Run `lie-q8-fixed6144-20261101-r705`, plan
+`51b0061a8fee89317d82279784208939e19df2b839b5d99990305b7ba112d63a`.
+One bounded synthetic complete Q8 matvec comparison on gfx1151, one masked
+build-info preflight; fixture/review/driver/collector and saved-array CPU
+replay exit0. All29 hashes verify,45 full output pairs/53760 FP64 rows/three
+changed-input graph replays pass. Operator timing supplies no observed gain;
+private OFF, normal R654 unchanged. No model inference, PP/TG or quality gate.
+CPU100C bound,900s/command,2400s whole; actual driver5.804s. Coarse fixture
+CPU/GPU sampled peaks55.875/43C; samples are not event-aligned.
+
+Strong `ad89b65b9b582feb05be38b4374c3ae09c97566e75bc5abb0403a55699d57f37`;
+release `bd6c561e426a05bdf7b7885be438c3b2372abf7ab9fcc3b02f45ec553518f914`
+at `2026-11-01T02:46:29.208134+00:00`. Two external scans verify owned
+PID/start/groups absent,KFD empty,boot/modelstat unchanged and exact receipt/
+registry links. Scans precede saved CPU replay; no later live scan claimed.
+Owner-waived leases=[]/ports=[]; no five-lock or port-scan claim. No owned
+job, waiter, reservation or future grant remains. Fresh live checks apply to
+any later bounded scope. No remote build/install/tuning/model hash/conversion/
+cleanup/deployment/foreign termination. Raw numerical archive is retained
+remotely, metadata and exact CPU replay receipts locally; no raw deletion.
+
 ## 2026-11-01 — R702 FINE: complete full256K comparison released
 
 Run `lie-ssm-group8-model256k-20261101-r702`, plan
