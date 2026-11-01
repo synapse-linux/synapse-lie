@@ -1,3 +1,41 @@
+## 2026-11-01 — R702 full256K model test completed and published
+
+All eight original-Q2 C1 ordinary-AR commands, independent review and driver
+exit0. PP2048/chunk2048/TG128 is measured at all128 frontiers through256K;
+all768 output streams,147 hashes, exact saved CPU replay and external owned
+retirement pass. The corrected CPU completion chain finishes all8 stages0;
+its earlier withdrawn wait/exit130 and CPU schema failure remain preserved.
+The original GPU work was not restarted.
+
+Whole-curve PP1394.440729 ->1394.516896 tok/s (+0.005462%) has AB-0.010203%
+and BA+0.021117%; it is mixed under the frozen rule, not rejected for size.
+AR26.590235 ->26.581526 tok/s has unchanged dispatch and opposite order signs.
+R697's operator positive and R701's short positive stay scoped; the prior8K
+domain also has opposed PP orders in R702. Normal R654 remains selected.
+No new quality or MTP claim, fitted context cutoff or physical-bandwidth cause.
+
+Strong888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074;
+releasec9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1.
+Two external scans pass; waived ports/leases remain empty sets. No owned job
+or future grant remains. Next distinct implementation is reached ordinary-AR
+Q8 M2560/K6144 from R703; R703 itself remains saved-trace source analysis.
+
+[All128 contexts and raw sample tables](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702.md).
+[Interpretation and selected-context table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md).
+
+## 2026-11-01 — R703 source-order interpretation retained while R702 finishes
+
+Further CPU-only analysis joins the existing R701 GDN/attention/router/shared
+gate/PLE marker order to the reached C17 catalog, preserving all97 M2560
+events per arm and exact interval totals on one queue. The interpretation
+assigns K6144 output3.637345/3.635866ms, shared-down0.481547/0.491988ms and
+PLE-value0.036079/0.036839ms in OFF/ON. Four altered event orders/queues per
+arm are rejected. This is explicitly source-order inference, without direct
+argument capture or compiled-C++-object identity, not a new GPU run, speedup
+or qualified candidate. The original geometry-only ambiguity remains retained.
+Use it to target the later fixed-operand K6144 hypothesis after R702 closes;
+normal R654 and MTP pause remain unchanged.
+
 ## 2026-11-01 — R702 first pair passes; normal source-boundary audit completed
 
 The original GPU campaign now completes control-a and candidate-a through all

@@ -1,3 +1,23 @@
+## 2026-11-01 — R702 FINE: complete full256K comparison released
+
+Run `lie-ssm-group8-model256k-20261101-r702`, plan
+`2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6`.
+All8 original-model commands/preflights, independent review and driver exit0;
+147 hashes,768 output streams,128 physical frontiers, exact saved CPU replay
+and publication verification pass. Original driver elapsed5657.962s; no GPU
+restart. CPU/GPU sampled peaks86.25/85C, CPU100C bound. PP order evidence is
+mixed; normal R654 remains selected. No new task-quality qualification.
+
+Strong `888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074`;
+release `c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1`
+at `2026-11-01T01:34:17.869058+00:00`. Two saved external scans verify owned
+PID/start/groups absent, KFD empty, boot/modelstat unchanged, and receipt /
+registry-tail links. They are release-time evidence, not a new live scan.
+Owner-waived leases=[] and ports=[]; no five-lock reacquisition or port scan
+is claimed. No owned workload, waiter, reservation or future grant remains
+from this scope. A later GPU scope requires fresh bounded admission checks.
+No remote cleanup, deployment, install, model change or foreign termination.
+
 ## 2026-11-01 — R702 full256K SSM group8 comparison frozen
 
 Run `lie-ssm-group8-model256k-20261101-r702`, plan

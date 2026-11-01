@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "original_driver_exit": 0,
+  "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+  "post_release_CPU_stages": [
+    {
+      "script": "collect.py",
+      "actual_exit_code": 0,
+      "timeout": false,
+      "error": null
+    },
+    {
+      "script": "replay.py",
+      "actual_exit_code": 0,
+      "timeout": false,
+      "error": null
+    },
+    {
+      "script": "analyze-result.py",
+      "actual_exit_code": 0,
+      "timeout": false,
+      "error": null
+    },
+    {
+      "script": "context-orders.py",
+      "actual_exit_code": 0,
+      "timeout": false,
+      "error": null
+    },
+    {
+      "script": "per-call-attribution.py",
+      "actual_exit_code": 0,
+      "timeout": false,
+      "error": null
+    },
+    {
+      "script": "publish-result.py",
+      "actual_exit_code": 0,
+      "timeout": false,
+      "error": null
+    },
+    {
+      "script": "verify-result.py",
+      "actual_exit_code": 0,
+      "timeout": false,
+      "error": null
+    },
+    {
+      "script": "re-attribute.py",
+      "actual_exit_code": 0,
+      "timeout": false,
+      "error": null
+    }
+  ],
+  "new_model_requests": 0,
+  "GPU_work_restarted": false,
+  "no_new_GPU_work": true,
+  "future_grant": false
+}

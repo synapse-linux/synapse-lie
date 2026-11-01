@@ -1,0 +1,1 @@
+{"passed": true, "rows": 198, "families": 58, "largest_measured_single_prefill_target": "WmmaCausalAttentionKernel", "ms_per_chunk": 166.5894990078125, "unclassified_ns": 0, "GPU_used": false}

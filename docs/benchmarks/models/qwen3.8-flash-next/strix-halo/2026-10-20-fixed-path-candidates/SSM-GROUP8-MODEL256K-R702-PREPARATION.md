@@ -1,7 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
-# R702: full-context group8 qualification in progress
+# R702: full-context group8 qualification completed
 
-This is an admitted test, not a completed performance result. The same saved
+This admitted test is now completed. All eight commands, combined review,
+147 artifact hashes, exact CPU replay and external retirement pass. Whole-curve
+PP is+0.005462%, with opposite AB/BA signs; normal R654 remains selected.
+[Complete result](SSM-GROUP8-MODEL256K-R702.md) and
+[closed-window interpretation](SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md).
+
+The same saved
 R700/R701 executable and numerical images are reused; no model or kernel
 build, quantization, precision or default change occurs. R701's small positive
 through8K is retained with all context/order losses and AR guard limits.
@@ -27,15 +33,21 @@ warmup must independently establish all128 outputs before other walks pass.
 - [x] Complete candidate process warmup through256K; command and per-case review exit0.
 - [x] First measured ABBA walk, control-a: all128 frontiers, command and per-case review exit0.
 - [x] Second measured ABBA walk, candidate-a: all128 frontiers, command and per-case review exit0.
-- [ ] Remaining measured walks: candidate-b and control-b through all128 frontiers.
-- [ ] Collection/hash, full independent model review and exact saved CPU replay.
-- [ ] Owned retirement, strong/release receipts and external verification.
-- [ ] Publish all contexts/orders, AR guards and normal-admission decision.
+- [x] Third measured ABBA walk, candidate-b: all128 frontiers, command and per-case review exit0.
+- [x] Last measured walk: control-b through all128 frontiers.
+- [x] Collection/hash, full independent model review and exact saved CPU replay.
+- [x] Owned retirement, strong/release receipts and external verification.
+- [x] Publish all contexts/orders, AR guards and normal-admission decision.
 
 Both profiled paths reach4608 target calls over128 chunks with the required
-geometry. The full comparison/ledger and all unprofiled throughput checks are
-still open; profile timing is not PP/TG. NormalR654 remains selected and MTP
-optimization remains paused.
+geometry. The final driver exits0 after5657.962s, and every CPU completion
+stage exits0. Publication verification and the additional closed-window audit
+pass. Actual report/closure receipts supersede the observations below.
+
+## Historical preparation and progress observations
+
+The following paragraphs retain their checkpoint-time status. Neither old
+PID liveness nor a pending gate here describes the completed current scope.
 
 At `2026-11-01T00:37:03.892332+00:00`, both profiles and both full-context
 warmups have exit0. The original exact launcher identity is live; the measured
@@ -43,9 +55,9 @@ ABBA campaign remains in progress. The immutable
 `through-warmups-observation.json` preserves this observation without implying
 future liveness or a final rate result.
 
-The original progress transcript subsequently records control-a and candidate-a
-exit0. Their candidate-b/control-b partners and the final combined review are
-still required; the first pair is not a completed comparison.
+The original progress transcript subsequently records control-a, candidate-a
+and candidate-b exit0. Control-b and the final combined review are still
+required; three measured walks are not a completed comparison.
 
 The same local launcher is retained: PID2821121/start51267998, live tool
 session36268. Its host PID namespace must be used for process checks; a sandbox
@@ -93,7 +105,8 @@ caller, or add the missing C17 admission context. A draft-row fallback test
 is insufficient for that question. This is a source-level qualification gap,
 not a claim of an observed MTP regression; the current runs are no-MTP.
 
-After the full R702 decision, any retained normal implementation must compile
+R702 finishes mixed, so unchanged group8 normal delivery is not admitted.
+If a distinct later scope qualifies, its normal implementation must compile
 the exact qualified body inside the common numerical owner, retain shape/
 alias/overflow/error fallbacks and unchanged AR/MTP paths, and qualify the
 actual automatic default for bench/server/captured. No imported qualification

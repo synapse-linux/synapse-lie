@@ -1,19 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
-[R701](SSM-GROUP8-MODEL8K-R701.md) is the latest completed original-Q2
-C1 AR corpus-walk comparison, PP2048/chunk2048/TG128 through8K. Aggregate
-PP1609.556 ->1617.130 tok/s (+0.470563%); all8 commands, independent review,
-147 artifact hashes, exact CPU replay and external retirement pass. Context
-and order losses remain in the report; the observed AR aggregate is not a
-causal decode gain.
+[R702](SSM-GROUP8-MODEL256K-R702.md) is the latest completed original-Q2
+C1 AR corpus-walk comparison, PP2048/chunk2048/TG128 through256K. All eight
+commands, independent review,147 artifact hashes, exact saved CPU replay and
+external retirement pass. Whole-curve PP1394.441 ->1394.517 tok/s (+0.005462%)
+has opposite AB/BA signs; AR26.5902 ->26.5815 tok/s has unchanged dispatch.
+The result is mixed; normal R654 remains selected. See the
+[selected-context table and decision](SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md)
+and the complete128-frontier report above.
 
-[R702](SSM-GROUP8-MODEL256K-R702-PREPARATION.md) is the same candidate's
-active full256K qualification. Both diagnostic profiles and both complete
-control/candidate warmups and the first measured control-a/candidate-a pair
-pass. The remaining candidate-b/control-b walks and final
-review/retirement remain open at the recorded observation. No final256K
-rates or normal promotion are claimed. Normal R654 remains selected.
+[R701](SSM-GROUP8-MODEL8K-R701.md) retains the earlier through8K PP result,
+1609.556 ->1617.130 tok/s (+0.470563%), with every context/order loss. R702
+does not confirm a stable gain even in that prior short domain. The new
+[R703 Q8 shape analysis](Q8-CURRENT-SHAPE-PRICE-R703.md) reuses saved traces;
+its proposed AR K6144 specialization is not yet implemented or GPU-tested.
 
 ## Historical checkpoints
 

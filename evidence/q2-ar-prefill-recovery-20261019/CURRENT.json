@@ -5,19 +5,23 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R700 host key and stale-selector correction qualified; R701 actual model ABBA,147 hashes/replay/retirement pass; observed PP+0.470563%,full-context/AR guards open",
+  "latest_completed_block": "R702 full256K original-model ABBA and all8 commands/review/replay/147 hashes/768 outputs/128 frontiers pass; PP +0.005462% has opposed orders, normal R654 retained",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
-    "plan_sha256": "e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e",
-    "strong_sha256": "727cacd2295861ac151bfe46b912d4f8e35b912abc16eb99303c271dd7357433",
-    "release_sha256": "7e77c9aeb4c65ef85b8a63b730a58e38e21a307832dd26840999d7499a2f9e39",
-    "released_at": "2026-10-31T23:48:12.585748+00:00",
-    "passed": true,
+    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+    "strong_sha256": "888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074",
+    "release_sha256": "c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1",
+    "released_at": "2026-11-01T01:34:17.869058+00:00",
     "future_grant": false,
-    "label": "lie-ssm-group8-model8k-20261101-r701"
+    "label": "lie-ssm-group8-model256k-20261101-r702",
+    "passed": true,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Continue admitted R702 full256K on the same live session36268; never restart from an observation timeout or sandbox PID absence. After terminal collect/hash/review/replay and verify retirement/release. No full256K PP/TG yet; normalR654 retained and MTP optimization paused.",
+  "owned_gpu_work_remaining": false,
+  "next": "Implement the distinct reached ordinary-AR M2560/K6144 Q8 private specialization from R703 through the shared C17 caller, preserving dot/scale/F32 update/reduction and all fallback regimes. Qualify static identity, full numerics and complete operator before a fresh model window. Keep normal R654 and MTP paused; no unchanged group8 full-curve retry, fitted context cutoff, new quantization or minimum gain floor.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -44,13 +48,17 @@
     ]
   },
   "latest_remote_window": {
-    "plan_sha256": "e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e",
-    "strong_sha256": "727cacd2295861ac151bfe46b912d4f8e35b912abc16eb99303c271dd7357433",
-    "release_sha256": "7e77c9aeb4c65ef85b8a63b730a58e38e21a307832dd26840999d7499a2f9e39",
-    "released_at": "2026-10-31T23:48:12.585748+00:00",
-    "passed": true,
+    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+    "strong_sha256": "888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074",
+    "release_sha256": "c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1",
+    "released_at": "2026-11-01T01:34:17.869058+00:00",
     "future_grant": false,
-    "label": "lie-ssm-group8-model8k-20261101-r701"
+    "label": "lie-ssm-group8-model256k-20261101-r702",
+    "passed": true,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3204,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
+  "next_action": "Implement the distinct reached ordinary-AR M2560/K6144 Q8 private specialization from R703 through the shared C17 caller, preserving dot/scale/F32 update/reduction and all fallback regimes. Qualify static identity, full numerics and complete operator before a fresh model window. Keep normal R654 and MTP paused; no unchanged group8 full-curve retry, fitted context cutoff, new quantization or minimum gain floor.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3664,7 +3672,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
+  "current_work": "Implement the distinct reached ordinary-AR M2560/K6144 Q8 private specialization from R703 through the shared C17 caller, preserving dot/scale/F32 update/reduction and all fallback regimes. Qualify static identity, full numerics and complete operator before a fresh model window. Keep normal R654 and MTP paused; no unchanged group8 full-curve retry, fitted context cutoff, new quantization or minimum gain floor.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3782,7 +3790,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R678current phase/sourceprice,R679distinct HCpacked source/build/8tests/ISA,R680actual240GPUarraypairs/432FP64/timings/53hashes/CPUreplay/closure",
+    "closed": "R702 full256K original-model ABBA and all8 commands/review/replay/147 hashes/768 outputs/128 frontiers pass; PP +0.005462% has opposed orders, normal R654 retained",
     "goal_complete": false
   },
   "r225": {
@@ -6351,8 +6359,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: distinct current-parent group8 implementation and actual positive complete GPU operator test",
-  "last_completed_block": "R696/R697 current group8 operator passes;small positive in both orders,one losing pair retained;shared-model gate pending",
+  "current_goal_turn_classification": "progress: R702 actual complete full256K model test, independent publication, raw evidence and release reconciled; R703 remains source analysis only",
+  "last_completed_block": "R702 full256K original-model ABBA and all8 commands/review/replay/147 hashes/768 outputs/128 frontiers pass; PP +0.005462% has opposed orders, normal R654 retained",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8102,7 +8110,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress:R669currentfixedpathpricing and C17observer attached to current normal binary,4CPUtests/LSan and exactGPU/link-input checks",
+  "last_goal_turn_classification": "progress: R702 actual complete full256K model test, independent publication, raw evidence and release reconciled; R703 remains source analysis only",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -11578,7 +11586,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-10-31T03:48:43.702434+00:00",
+  "updated_at": "2026-11-01T01:57:54.994236+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -17508,13 +17516,17 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-grid8-20261031-r697",
-    "plan_sha256": "5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33",
-    "strong_sha256": "4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392",
-    "release_sha256": "2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480",
-    "released_at": "2026-10-31T22:59:11.246701+00:00",
+    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+    "strong_sha256": "888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074",
+    "release_sha256": "c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1",
+    "released_at": "2026-11-01T01:34:17.869058+00:00",
+    "future_grant": false,
+    "label": "lie-ssm-group8-model256k-20261101-r702",
     "passed": true,
-    "future_grant": false
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -22175,10 +22187,11 @@
     "no_historical_measurements_changed": true
   },
   "current_state_semantics": {
-    "active_operation": "active_gpu_window/runtime;None after verified owned retirement",
-    "last_completed_release": "latest_release/latest_actual_release/latest_remote_window,R665",
+    "active_operation": "active_window/active_gpu_window/runtime are null after verified R702 retirement; historical observations are not current liveness",
+    "last_completed_release": "R702: latest_release/latest_actual_release/latest_remote_window; leases and ports owner-waived empty sets",
     "canonical_rates": "selected normal R654 qualified by R655;R662 private comparison and R665 operator result do not replace canonical rates",
-    "historical_records": "checkpoint-time rNNN objects and explicitly historical/previous fields retain their original scope"
+    "historical_records": "checkpoint-time rNNN objects and explicitly historical/previous fields retain their original scope",
+    "latest_model_result": "R702 full256K private comparison mixed; canonical selected normal R654 rates remain distinct"
   },
   "metadata_reconciliation_R647_completion": {
     "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
@@ -23044,7 +23057,7 @@
     "ports": [],
     "future_grant": false
   },
-  "owned_GPU_work_remaining": true,
+  "owned_GPU_work_remaining": false,
   "r678_current_phase_intake": {
     "record": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PHASE-COSTS-R678.md",
     "GPU_used": false,
@@ -23186,50 +23199,69 @@
     "model_gate_pending": true
   },
   "latest_model_qualification": {
-    "label": "R701",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md",
     "passed": true,
-    "normal_promotion": false,
     "aggregate": {
       "PP": {
-        "control_tps": 1609.5563144935586,
-        "candidate_tps": 1617.1302854337227,
-        "delta_percent": 0.47056265580538437
+        "control_tps": 1394.4407285664404,
+        "candidate_tps": 1394.5168962578919,
+        "delta_percent": 0.005462239440601202
       },
       "AR": {
-        "control_tps": 27.473264475779338,
-        "candidate_tps": 27.766784779334568,
-        "delta_percent": 1.068385243457315
+        "control_tps": 26.590234759244062,
+        "candidate_tps": 26.581525913073573,
+        "delta_percent": -0.03275204694257461
       }
     },
-    "order_pair_delta_percent": {
-      "PP": {
-        "a": 0.02460203887764134,
-        "b": 0.9175735526281814
-      },
-      "AR": {
-        "a": 2.238741928850718,
-        "b": -0.10183451781952124
-      }
+    "decision": {
+      "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+      "retain_PP_positive": false,
+      "AR_guard_negative_both_orders": false,
+      "retain_for_normal_delivery": false,
+      "normal_artifact_promoted": false,
+      "minimum_gain_threshold": null,
+      "post_hoc_context_selector": false,
+      "all_signed_samples_retained": true
     },
+    "normal_promotion": false,
     "context_order_sign_counts": {
       "PP": {
-        "both_positive": 2,
-        "both_negative": 0,
-        "opposed": 2,
+        "both_positive": 27,
+        "both_negative": 36,
+        "opposed": 65,
         "includes_tie": 0
       },
       "AR": {
         "both_positive": 1,
-        "both_negative": 2,
-        "opposed": 1,
+        "both_negative": 4,
+        "opposed": 123,
         "includes_tie": 0
       }
     },
-    "all_context_noninferiority_proven": false,
-    "full_context_gate_pending": true,
+    "order_pair_delta_percent": {
+      "PP": {
+        "a": -0.010202747866583373,
+        "b": 0.021116850755498184
+      },
+      "AR": {
+        "a": -0.15449735189311253,
+        "b": 0.0891216564371744
+      }
+    },
     "artifact_hashes_verified": 147,
-    "quality_assessed": false
+    "full_output_ID_streams": 768,
+    "complete_physical_frontiers": 128,
+    "quality_assessed": false,
+    "driver_elapsed_s": 5657.962284273002,
+    "CPU_peak_C": 86.25,
+    "GPU_peak_C": 85.0,
+    "label": "R702",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702.md",
+    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md",
+    "full_context_gate_pending": false,
+    "all_context_noninferiority_proven": false,
+    "actual_model_test": true,
+    "exact_CPU_replay": true,
+    "external_retirement_passed": true
   },
   "latest_model_origin_capture": {
     "label": "R690",
@@ -23279,50 +23311,69 @@
     "future_grant": false
   },
   "latest_model_attempt": {
-    "label": "R701",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md",
     "passed": true,
-    "normal_promotion": false,
     "aggregate": {
       "PP": {
-        "control_tps": 1609.5563144935586,
-        "candidate_tps": 1617.1302854337227,
-        "delta_percent": 0.47056265580538437
+        "control_tps": 1394.4407285664404,
+        "candidate_tps": 1394.5168962578919,
+        "delta_percent": 0.005462239440601202
       },
       "AR": {
-        "control_tps": 27.473264475779338,
-        "candidate_tps": 27.766784779334568,
-        "delta_percent": 1.068385243457315
+        "control_tps": 26.590234759244062,
+        "candidate_tps": 26.581525913073573,
+        "delta_percent": -0.03275204694257461
       }
     },
-    "order_pair_delta_percent": {
-      "PP": {
-        "a": 0.02460203887764134,
-        "b": 0.9175735526281814
-      },
-      "AR": {
-        "a": 2.238741928850718,
-        "b": -0.10183451781952124
-      }
+    "decision": {
+      "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+      "retain_PP_positive": false,
+      "AR_guard_negative_both_orders": false,
+      "retain_for_normal_delivery": false,
+      "normal_artifact_promoted": false,
+      "minimum_gain_threshold": null,
+      "post_hoc_context_selector": false,
+      "all_signed_samples_retained": true
     },
+    "normal_promotion": false,
     "context_order_sign_counts": {
       "PP": {
-        "both_positive": 2,
-        "both_negative": 0,
-        "opposed": 2,
+        "both_positive": 27,
+        "both_negative": 36,
+        "opposed": 65,
         "includes_tie": 0
       },
       "AR": {
         "both_positive": 1,
-        "both_negative": 2,
-        "opposed": 1,
+        "both_negative": 4,
+        "opposed": 123,
         "includes_tie": 0
       }
     },
-    "all_context_noninferiority_proven": false,
-    "full_context_gate_pending": true,
+    "order_pair_delta_percent": {
+      "PP": {
+        "a": -0.010202747866583373,
+        "b": 0.021116850755498184
+      },
+      "AR": {
+        "a": -0.15449735189311253,
+        "b": 0.0891216564371744
+      }
+    },
     "artifact_hashes_verified": 147,
-    "quality_assessed": false
+    "full_output_ID_streams": 768,
+    "complete_physical_frontiers": 128,
+    "quality_assessed": false,
+    "driver_elapsed_s": 5657.962284273002,
+    "CPU_peak_C": 86.25,
+    "GPU_peak_C": 85.0,
+    "label": "R702",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702.md",
+    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md",
+    "full_context_gate_pending": false,
+    "all_context_noninferiority_proven": false,
+    "actual_model_test": true,
+    "exact_CPU_replay": true,
+    "external_retirement_passed": true
   },
   "previous_latest_release_before_R701": {
     "label": "lie-ssm-group8-model8k-20261101-r699",
@@ -23335,105 +23386,32 @@
     "future_grant": false
   },
   "latest_current_phase_attribution": {
-    "label": "R701",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md",
-    "kernel_rows": 194,
+    "label": "R702",
+    "source": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/intake.json",
+    "kernel_rows": 198,
     "family_rows": 58,
     "unclassified_ns": 0,
-    "source": "r701-ssm-group8-model8k/intake.json",
-    "physical_bandwidth_measured": false
+    "physical_bandwidth_measured": false,
+    "diagnostic_times_are_not_PP_TG": true
   },
-  "active_window": {
-    "schema": "lie.active-window-observation.v1",
-    "observed_at": "2026-11-01T01:09:48.962377+00:00",
-    "label": "lie-ssm-group8-model256k-20261101-r702",
-    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
-    "verified_local_launcher_PID": 2821121,
-    "verified_local_launcher_start_ticks": 51267998,
-    "live_process_verified": true,
-    "local_tool_session_id": 36268,
-    "observation_scope": "Host PID namespace matching the escalated owned launcher; sandbox PID view is not authoritative",
-    "completed_cases": [
-      {
-        "actual_exit_code": 0,
-        "case": "profile-control-262144",
-        "event": "case_complete",
-        "index": 0
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "profile-candidate-262144",
-        "event": "case_complete",
-        "index": 1
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-warmup",
-        "event": "case_complete",
-        "index": 2
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-warmup",
-        "event": "case_complete",
-        "index": 3
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "control-a",
-        "event": "case_complete",
-        "index": 4
-      },
-      {
-        "actual_exit_code": 0,
-        "case": "candidate-a",
-        "event": "case_complete",
-        "index": 5
-      }
-    ],
-    "terminal": false,
-    "performance_result_available": false,
-    "expected_whole_bound_s": 12000,
-    "observer_uses_GPU": false,
-    "restart_requested": false,
-    "future_grant": false
-  },
+  "active_window": null,
   "latest_postprocessing_preparation": {
     "label": "R702",
     "validation": "docs/development/validation/qwen-ssm-group8-full256k-analysis-preparation-r702-2026-11-01.json",
     "passed": true,
     "CPU_only": true,
     "arithmetic_comparisons": 1288,
-    "actual_R702_qualification": false,
-    "final_model_PP_TG_available": false,
+    "actual_R702_qualification": true,
+    "final_model_PP_TG_available": true,
     "dependency_order_correction": {
       "validation": "docs/development/validation/qwen-ssm-group8-completion-order-r702-2026-11-01.json",
       "actual_source_dependency_edges": 15,
       "passed": true,
       "original_order_rejected": true
-    }
-  },
-  "active_CPU_completion_worker": {
-    "pid": 3032638,
-    "start_ticks": 51609675,
-    "script": "finish-after-driver-r2.py",
-    "live_identity_verified": true,
-    "local_tool_session_id": 26223,
-    "observed_at": "2026-11-01T00:58:05.623203+00:00",
-    "sources_sha256": {
-      "collect.py": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
-      "replay.py": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
-      "analyze-result.py": "d057547ce68cfcee290b0a699a660811932fac2007cab85556cb79c9c3c56068",
-      "context-orders.py": "f1605631641b753e0dac3527f8587cbbc922c708219a582d39241c7d875b0f32",
-      "per-call-attribution.py": "0d35b08d7ea247ba321aff353330b1cf8b5a689123e25d44d88e47aaa8c2932a",
-      "publish-result.py": "8e883df474231f8d63941c64267efc3d792af0acb66aafb23681a3a4029b2658",
-      "verify-result.py": "e2e0768690916d38662be68e0d1ef56173f3dcfdd802d14b6790d7e10cfaf347",
-      "re-attribute.py": "46be2aede9a9cffdceeaff870ed7b589a439d5dff223845d5bed3ebc75997095",
-      "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551"
     },
-    "original_worker_superseded_before_any_stage": true,
-    "old_worker_actual_exit": 130
+    "completed_all8_CPU_stages_exit0": true
   },
+  "active_CPU_completion_worker": null,
   "latest_current_decode_source_price": {
     "label": "R703",
     "passed": true,
@@ -23445,7 +23423,15 @@
     "generic_weight_bytes_per_step": 941424640,
     "K6144_generic_weight_share_percent": 85.20710059171599,
     "proposed_candidate_implemented": false,
-    "active_R702_unchanged": true
+    "active_R702_unchanged": false,
+    "additional_source_order_interpretation": {
+      "receipt": "evidence/q2-ar-prefill-recovery-20261019/r703-current-q8-shape-price/source-order-inference.json",
+      "receipt_sha256": "14137ca0920707eb238297249e50f92e76d548a8702d4e2931867c9783810e95",
+      "direct_argument_capture": false,
+      "compiled_CPP_object_identity_verified": false,
+      "new_GPU_work": false
+    },
+    "R702_status": "Closed without normal promotion; no new GPU run in R703"
   },
   "latest_normal_delivery_source_audit": {
     "label": "R702",
@@ -23457,5 +23443,320 @@
     "MTP_session_exclusion_at_shared_caller_verified": false,
     "no_MTP_regression_claimed": true,
     "normal_R654_unchanged": true
+  },
+  "historical_preclosure_status_R702": {
+    "active_window": {
+      "schema": "lie.active-window-observation.v1",
+      "observed_at": "2026-11-01T01:20:58.028398+00:00",
+      "label": "lie-ssm-group8-model256k-20261101-r702",
+      "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+      "verified_local_launcher_PID": 2821121,
+      "verified_local_launcher_start_ticks": 51267998,
+      "live_process_verified": true,
+      "local_tool_session_id": 36268,
+      "observation_scope": "Host PID namespace matching the escalated owned launcher; sandbox PID view is not authoritative",
+      "completed_cases": [
+        {
+          "actual_exit_code": 0,
+          "case": "profile-control-262144",
+          "event": "case_complete",
+          "index": 0
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "profile-candidate-262144",
+          "event": "case_complete",
+          "index": 1
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "control-warmup",
+          "event": "case_complete",
+          "index": 2
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "candidate-warmup",
+          "event": "case_complete",
+          "index": 3
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "control-a",
+          "event": "case_complete",
+          "index": 4
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "candidate-a",
+          "event": "case_complete",
+          "index": 5
+        },
+        {
+          "actual_exit_code": 0,
+          "case": "candidate-b",
+          "event": "case_complete",
+          "index": 6
+        }
+      ],
+      "terminal": false,
+      "performance_result_available": false,
+      "expected_whole_bound_s": 12000,
+      "observer_uses_GPU": false,
+      "restart_requested": false,
+      "future_grant": false
+    },
+    "active_CPU_completion_worker": {
+      "pid": 3032638,
+      "start_ticks": 51609675,
+      "script": "finish-after-driver-r2.py",
+      "live_identity_verified": true,
+      "local_tool_session_id": 26223,
+      "observed_at": "2026-11-01T00:58:05.623203+00:00",
+      "sources_sha256": {
+        "collect.py": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+        "replay.py": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+        "analyze-result.py": "d057547ce68cfcee290b0a699a660811932fac2007cab85556cb79c9c3c56068",
+        "context-orders.py": "f1605631641b753e0dac3527f8587cbbc922c708219a582d39241c7d875b0f32",
+        "per-call-attribution.py": "0d35b08d7ea247ba321aff353330b1cf8b5a689123e25d44d88e47aaa8c2932a",
+        "publish-result.py": "8e883df474231f8d63941c64267efc3d792af0acb66aafb23681a3a4029b2658",
+        "verify-result.py": "e2e0768690916d38662be68e0d1ef56173f3dcfdd802d14b6790d7e10cfaf347",
+        "re-attribute.py": "46be2aede9a9cffdceeaff870ed7b589a439d5dff223845d5bed3ebc75997095",
+        "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551"
+      },
+      "original_worker_superseded_before_any_stage": true,
+      "old_worker_actual_exit": 130
+    },
+    "latest_release": {
+      "plan_sha256": "e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e",
+      "strong_sha256": "727cacd2295861ac151bfe46b912d4f8e35b912abc16eb99303c271dd7357433",
+      "release_sha256": "7e77c9aeb4c65ef85b8a63b730a58e38e21a307832dd26840999d7499a2f9e39",
+      "released_at": "2026-10-31T23:48:12.585748+00:00",
+      "passed": true,
+      "future_grant": false,
+      "label": "lie-ssm-group8-model8k-20261101-r701"
+    },
+    "latest_actual_release": {
+      "label": "lie-ssm-grid8-20261031-r697",
+      "plan_sha256": "5862e3170fe43a6dbd59a21c4fcf8714a9aa38cfabf207d723a7ac8daf467b33",
+      "strong_sha256": "4c89ec489f45cc619f3ebc3c1d804019aa42b534fa89581c71a4ac6f37641392",
+      "release_sha256": "2c299dbe9f5f389522a7caaa836e78b45ba438ae32eb698b15236b8fcda62480",
+      "released_at": "2026-10-31T22:59:11.246701+00:00",
+      "passed": true,
+      "future_grant": false
+    },
+    "latest_remote_window": {
+      "plan_sha256": "e25bd920495bcf84dd91082adad1ce425255c7788a1fd85ba031eab9db309a5e",
+      "strong_sha256": "727cacd2295861ac151bfe46b912d4f8e35b912abc16eb99303c271dd7357433",
+      "release_sha256": "7e77c9aeb4c65ef85b8a63b730a58e38e21a307832dd26840999d7499a2f9e39",
+      "released_at": "2026-10-31T23:48:12.585748+00:00",
+      "passed": true,
+      "future_grant": false,
+      "label": "lie-ssm-group8-model8k-20261101-r701"
+    },
+    "latest_model_qualification": {
+      "label": "R701",
+      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md",
+      "passed": true,
+      "normal_promotion": false,
+      "aggregate": {
+        "PP": {
+          "control_tps": 1609.5563144935586,
+          "candidate_tps": 1617.1302854337227,
+          "delta_percent": 0.47056265580538437
+        },
+        "AR": {
+          "control_tps": 27.473264475779338,
+          "candidate_tps": 27.766784779334568,
+          "delta_percent": 1.068385243457315
+        }
+      },
+      "order_pair_delta_percent": {
+        "PP": {
+          "a": 0.02460203887764134,
+          "b": 0.9175735526281814
+        },
+        "AR": {
+          "a": 2.238741928850718,
+          "b": -0.10183451781952124
+        }
+      },
+      "context_order_sign_counts": {
+        "PP": {
+          "both_positive": 2,
+          "both_negative": 0,
+          "opposed": 2,
+          "includes_tie": 0
+        },
+        "AR": {
+          "both_positive": 1,
+          "both_negative": 2,
+          "opposed": 1,
+          "includes_tie": 0
+        }
+      },
+      "all_context_noninferiority_proven": false,
+      "full_context_gate_pending": true,
+      "artifact_hashes_verified": 147,
+      "quality_assessed": false
+    },
+    "latest_model_attempt": {
+      "label": "R701",
+      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md",
+      "passed": true,
+      "normal_promotion": false,
+      "aggregate": {
+        "PP": {
+          "control_tps": 1609.5563144935586,
+          "candidate_tps": 1617.1302854337227,
+          "delta_percent": 0.47056265580538437
+        },
+        "AR": {
+          "control_tps": 27.473264475779338,
+          "candidate_tps": 27.766784779334568,
+          "delta_percent": 1.068385243457315
+        }
+      },
+      "order_pair_delta_percent": {
+        "PP": {
+          "a": 0.02460203887764134,
+          "b": 0.9175735526281814
+        },
+        "AR": {
+          "a": 2.238741928850718,
+          "b": -0.10183451781952124
+        }
+      },
+      "context_order_sign_counts": {
+        "PP": {
+          "both_positive": 2,
+          "both_negative": 0,
+          "opposed": 2,
+          "includes_tie": 0
+        },
+        "AR": {
+          "both_positive": 1,
+          "both_negative": 2,
+          "opposed": 1,
+          "includes_tie": 0
+        }
+      },
+      "all_context_noninferiority_proven": false,
+      "full_context_gate_pending": true,
+      "artifact_hashes_verified": 147,
+      "quality_assessed": false
+    },
+    "current_work": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
+    "next": "Continue admitted R702 full256K on the same live session36268; never restart from an observation timeout or sandbox PID absence. After terminal collect/hash/review/replay and verify retirement/release. No full256K PP/TG yet; normalR654 retained and MTP optimization paused.",
+    "next_action": "Retain the small positive group8 component result and its one losing pair. Connect the exact qualified object through the shared C17 SSM bench/server submit owner, then measure original-Q2 C1 AR PP2048/chunk2048/TG128 corpus-walk ABBA through8K before normal admission. No arbitrary gain floor, model-speed claim from operator timings, fitted context cutoff or unchanged lookahead retry. Keep normal R654 selected and MTP paused.",
+    "latest_current_phase_attribution": {
+      "label": "R701",
+      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md",
+      "kernel_rows": 194,
+      "family_rows": 58,
+      "unclassified_ns": 0,
+      "source": "r701-ssm-group8-model8k/intake.json",
+      "physical_bandwidth_measured": false
+    },
+    "latest_postprocessing_preparation": {
+      "label": "R702",
+      "validation": "docs/development/validation/qwen-ssm-group8-full256k-analysis-preparation-r702-2026-11-01.json",
+      "passed": true,
+      "CPU_only": true,
+      "arithmetic_comparisons": 1288,
+      "actual_R702_qualification": true,
+      "final_model_PP_TG_available": true,
+      "dependency_order_correction": {
+        "validation": "docs/development/validation/qwen-ssm-group8-completion-order-r702-2026-11-01.json",
+        "actual_source_dependency_edges": 15,
+        "passed": true,
+        "original_order_rejected": true
+      },
+      "completed_all8_CPU_stages_exit0": true
+    },
+    "last_completed_block": "R696/R697 current group8 operator passes;small positive in both orders,one losing pair retained;shared-model gate pending"
+  },
+  "r702": {
+    "passed": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1394.4407285664404,
+        "candidate_tps": 1394.5168962578919,
+        "delta_percent": 0.005462239440601202
+      },
+      "AR": {
+        "control_tps": 26.590234759244062,
+        "candidate_tps": 26.581525913073573,
+        "delta_percent": -0.03275204694257461
+      }
+    },
+    "decision": {
+      "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+      "retain_PP_positive": false,
+      "AR_guard_negative_both_orders": false,
+      "retain_for_normal_delivery": false,
+      "normal_artifact_promoted": false,
+      "minimum_gain_threshold": null,
+      "post_hoc_context_selector": false,
+      "all_signed_samples_retained": true
+    },
+    "normal_promotion": false,
+    "context_order_sign_counts": {
+      "PP": {
+        "both_positive": 27,
+        "both_negative": 36,
+        "opposed": 65,
+        "includes_tie": 0
+      },
+      "AR": {
+        "both_positive": 1,
+        "both_negative": 4,
+        "opposed": 123,
+        "includes_tie": 0
+      }
+    },
+    "order_pair_delta_percent": {
+      "PP": {
+        "a": -0.010202747866583373,
+        "b": 0.021116850755498184
+      },
+      "AR": {
+        "a": -0.15449735189311253,
+        "b": 0.0891216564371744
+      }
+    },
+    "artifact_hashes_verified": 147,
+    "full_output_ID_streams": 768,
+    "complete_physical_frontiers": 128,
+    "quality_assessed": false,
+    "driver_elapsed_s": 5657.962284273002,
+    "CPU_peak_C": 86.25,
+    "GPU_peak_C": 85.0,
+    "label": "R702",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702.md",
+    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md",
+    "full_context_gate_pending": false,
+    "all_context_noninferiority_proven": false,
+    "actual_model_test": true,
+    "exact_CPU_replay": true,
+    "external_retirement_passed": true,
+    "release": {
+      "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+      "strong_sha256": "888976e7fa278ff9637dee61faf17bff15ab39956e452a93699af79fcfe39074",
+      "release_sha256": "c9c23440cefde36d305dc01742dcf1a5f728e4d2666a5c92950b5f53355d9be1",
+      "released_at": "2026-11-01T01:34:17.869058+00:00",
+      "future_grant": false,
+      "label": "lie-ssm-group8-model256k-20261101-r702",
+      "passed": true,
+      "leases": [],
+      "ports": [],
+      "lease_policy": "owner-waived-five-fds",
+      "external_scans": 2
+    },
+    "completion_result": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/completion-r2-result.json",
+    "publication_verification": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/publication-verification.json",
+    "additional_audit": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/closed-window-audit.json",
+    "GPU_restarted": false,
+    "all_original_commands_exit0": true
   }
 }
