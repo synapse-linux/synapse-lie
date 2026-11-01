@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "initial_failed_image_sha256": "1288b409f1559fae7a97bd53a0cc9bfde33dad137210655760a5f1bf55cc9e17",
+  "functions": {
+    "late": {
+      "symbol": "_ZN3lie8qwen_hip9attention27WmmaQkPrunedAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "private_bytes": 24,
+      "ISA_path": "initial-late-prune-ISA.txt",
+      "ISA_sha256": "cd8cbf66f2581cb3333ba2fc8b73b8a08fd6315e7be251520af09edeee98bbf4"
+    },
+    "early": {
+      "symbol": "_ZN3lie8qwen_hip9attention27WmmaQkPrunedAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "private_bytes": 24,
+      "ISA_path": "initial-early-prune-ISA.txt",
+      "ISA_sha256": "1a30579dcf84cb583c180dc68432caaedd1010e52932c2e7f8ac437089e4e426"
+    }
+  },
+  "qualified_revision_unchanged": true
+}

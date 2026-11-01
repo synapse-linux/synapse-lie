@@ -1,0 +1,146 @@
+[
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/opt/rocm/llvm/bin/clang++  -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -Wall -Wextra -Werror -o CMakeFiles/attention_qk_prune.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-qk-prune.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-qk-prune.hip",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-qk-prune.hip",
+  "output": "CMakeFiles/attention_qk_prune.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-qk-prune.hip.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/opt/rocm/llvm/bin/clang++  -DLIE_LONG_CONTEXT_WMMA=1 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -Wall -Wextra -Werror -o CMakeFiles/attention_native_rebuilt.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention.hip",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention.hip",
+  "output": "CMakeFiles/attention_native_rebuilt.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention.hip.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_visibility_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c",
+  "output": "CMakeFiles/attention_qk_visibility_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c",
+  "output": "CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c",
+  "output": "CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c",
+  "output": "CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c",
+  "output": "CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c",
+  "output": "CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/c++  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c++20 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp",
+  "output": "CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c",
+  "output": "CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c",
+  "output": "CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c",
+  "output": "CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -o CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c",
+  "output": "CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_visibility_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c",
+  "output": "CMakeFiles/attention_qk_visibility_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c",
+  "output": "CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c",
+  "output": "CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c",
+  "output": "CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c",
+  "output": "CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c",
+  "output": "CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/c++  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c++20 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp",
+  "output": "CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c",
+  "output": "CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c",
+  "output": "CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c",
+  "output": "CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-qk-prune-r710",
+  "command": "/usr/bin/cc  -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -O2 -g -UNDEBUG -Wall -Wextra -Werror -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c",
+  "output": "CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o"
+}
+]

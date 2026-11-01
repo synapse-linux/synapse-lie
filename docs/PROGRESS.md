@@ -1,3 +1,32 @@
+## 2026-11-01 — R710/R711 masked-QK attention tested; private OFF
+
+R710 adds one private shared-body QK-only predicate for wholly masked row tiles.
+It preserves query/KV reuse, ordering, masks/tails, softmax/PV and all seven
+barriers. Six normal/sanitizer CTests pass; seven native functions/full metadata
+remain exact. The actual branch skips eight QK WMMA/16 LDS reads, with score
+stores, all six PV sites and all barriers outside.48 machine mutants fail.
+The initial24-byte scratch implementation failed static qualification; its
+source/image/ISA/failure remain. Fixed unrolling removes scratch, without
+claiming a speedup from that resource change.
+
+R711 actually tests the exact qualified object on .157. All23 full output
+arrays/101117952 elements compare bit for bit, FP64 witnesses, three graph
+replays and full loaded images pass. Fixture/frozen review/driver/collector and
+saved independent CPU replay exit0;36 hashes and two external scans pass.
+Complete attention regresses in all eight cells and both orders: actual masks
++11.829206% at8K,+16.252679% at32K,+16.297248% at128K,+16.792024% at256K;
+identical masks +2.278471% to +3.088559%. All96 warmup/measured samples remain.
+Keep this per-tile predicate instance OFF. No dynamic attribution establishes
+its cause; visibility reuse during existing mask compaction is a distinct,
+unimplemented proposal. No unchanged model retry or fitted context cutoff.
+
+R702 remains the latest full model PP2048/chunk2048/TG128 through256K;normal
+R654 and MTP pause remain. The latest-test index and both README summaries now
+identify R711, distinguishing preparation/operator/model gates. No owned GPU
+job/lease/waiter/reservation/future grant remains.
+
+[Actual test and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-PRUNE-R711.md).
+
 ## 2026-11-01 — R708/R709 lossless Q8 tile tested; private OFF
 
 R708 implements a lossless eight-original-block272-byte layout over the one

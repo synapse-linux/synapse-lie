@@ -58,6 +58,8 @@ def archive(cases,root):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--wave-staging',action='store_true')
+    parser.add_argument('--candidate-stem',default='WmmaWaveOwnedKAttentionKernel',
+                        choices=['WmmaWaveOwnedKAttentionKernel','WmmaQkPrunedAttentionKernel'])
     parser.add_argument('--cpu-binary')
     args=parser.parse_args()
     arm_field='arm' if args.wave_staging else 'width'
@@ -65,7 +67,7 @@ def main():
         return m.check_archive(path,cases,exact_pair=args.wave_staging,
                                candidate_queries=4 if args.wave_staging else 1)
     def check_log(path,cases):
-        return m.check_log(path,cases,wave_staging=args.wave_staging)
+        return m.check_log(path,cases,wave_staging=args.wave_staging,candidate_stem=args.candidate_stem)
     cases=method_cases();rejected=[]
     with tempfile.TemporaryDirectory(prefix='lie-attention-query-review-') as tmp:
         root=Path(tmp);p=root/'arrays.bin';data,offset=archive(cases,root);p.write_bytes(data)
@@ -131,7 +133,7 @@ def main():
                 if 'width' not in e:continue
                 e['arm']=e.pop('width')
                 if e['event']=='graph':
-                    stem='WmmaWaveOwnedKAttentionKernel' if e['arm']==1 else 'WmmaCausalAttentionKernel'
+                    stem=args.candidate_stem if e['arm']==1 else 'WmmaCausalAttentionKernel'
                     e['symbol']='_ZN3lie8qwen_hip9attention'+str(len(stem))+stem+'ILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj'
                     e['grid']=[2,2,1]
         log=root/'fixture.log';log.write_text(''.join(json.dumps(e)+'\n'for e in events));assert check_log(log,cases)['passed']

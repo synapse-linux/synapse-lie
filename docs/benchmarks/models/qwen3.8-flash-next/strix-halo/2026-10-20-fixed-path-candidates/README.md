@@ -1,10 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
-[R707](HC-DOWN-ROWPAIR-COMPONENT-R707.md) is the latest actual GPU operator
-test:162 full pairs/10880 FP64 rows/replay pass; HC rowpair latency
-30.678953 ->31.873262 us (+3.892926%),0/6 pairs faster,both order means worse.
-Private OFF, normal R654 unchanged; this is not original-model PP/TG.
+[R711](ATTENTION-QK-PRUNE-R711.md) is the latest actual GPU operator test:
+23 complete arrays / 101,117,952 bit-exact elements, graphs/images,36 hashes,
+independent saved replay and retirement pass. All eight attention cells regress
+through256K: +11.829 to +16.792% on saved actual masks,+2.278 to +3.089% on
+identical masks. Private OFF, normal R654 unchanged; no new model PP/TG.
+[R710](ATTENTION-QK-PRUNE-PREPARATION-R710.md) is its separate CPU/static
+preparation, with six CTests and48 rejected machine-branch mutations.
+
+[R709](Q8-WEIGHT-TILE-COMPONENT-R709.md) retains the preceding actual Q8 GPU
+test:103 full output pairs/286720 FP64 rows/replay/27 hashes pass. Latency
++0.338800%/+0.679479% at the two reached shapes; private OFF.
+[R707](HC-DOWN-ROWPAIR-COMPONENT-R707.md) likewise retains its actual HC
+rowpair regression (+3.892926%); these component tests are not model PP/TG.
 
 [R706](HC-DOWN-ROWPAIR-PREPARATION-R706.md) implements private ordinary-AR
 HC-down input reuse across two output rows. CPU/sanitizer/ISA gates pass;

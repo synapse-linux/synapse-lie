@@ -1,0 +1,38 @@
+[  3%] Building HIP object CMakeFiles/attention_qk_prune.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-qk-prune.hip.o
+[  3%] Built target attention_qk_prune
+[  6%] Building HIP object CMakeFiles/attention_native_rebuilt.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/attention.hip.o
+[  6%] Built target attention_native_rebuilt
+[ 10%] Building C object CMakeFiles/attention_qk_visibility_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c.o
+[ 13%] Linking C executable attention_qk_visibility_normal
+[ 13%] Built target attention_qk_visibility_normal
+[ 16%] Building C object CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c.o
+[ 20%] Building C object CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[ 23%] Building C object CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[ 26%] Building C object CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o
+[ 30%] Building C object CMakeFiles/attention_qk_plan_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[ 33%] Linking C executable attention_qk_plan_normal
+[ 33%] Built target attention_qk_plan_normal
+[ 36%] Building CXX object CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp.o
+[ 40%] Building C object CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[ 43%] Building C object CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[ 46%] Building C object CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o
+[ 50%] Building C object CMakeFiles/attention_qk_entry_normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[ 53%] Linking CXX executable attention_qk_entry_normal
+[ 53%] Built target attention_qk_entry_normal
+[ 56%] Building C object CMakeFiles/attention_qk_visibility_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-tile-visibility.c.o
+[ 60%] Linking C executable attention_qk_visibility_sanitized
+[ 60%] Built target attention_qk_visibility_sanitized
+[ 63%] Building C object CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-query-group.c.o
+[ 66%] Building C object CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[ 70%] Building C object CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[ 73%] Building C object CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o
+[ 76%] Building C object CMakeFiles/attention_qk_plan_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[ 80%] Linking C executable attention_qk_plan_sanitized
+[ 80%] Built target attention_qk_plan_sanitized
+[ 83%] Building CXX object CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-attention-qk-entry.cpp.o
+[ 86%] Building C object CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c.o
+[ 90%] Building C object CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention.c.o
+[ 93%] Building C object CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_view.c.o
+[ 96%] Building C object CMakeFiles/attention_qk_entry_sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dispatch.c.o
+[100%] Linking CXX executable attention_qk_entry_sanitized
+[100%] Built target attention_qk_entry_sanitized

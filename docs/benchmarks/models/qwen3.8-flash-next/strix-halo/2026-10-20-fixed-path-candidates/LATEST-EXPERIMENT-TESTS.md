@@ -3,6 +3,17 @@
 
 ## Measured results at a glance
 
+[R711 actual masked-QK attention GPU comparison](ATTENTION-QK-PRUNE-R711.md)
+completes R710's separate GPU gate. All23 complete output arrays /101117952
+bit-exact elements, FP64 witnesses, actual graphs/images,36 artifact hashes,
+independent saved CPU replay and two external scans pass. All eight complete
+attention cells and both order strata regress: saved actual masks +11.829206%
+at8K,+16.252679% at32K,+16.297248% at128K,+16.792024% at256K; identical masks
++2.278471% to +3.088559%. All96 samples remain. Private OFF,normalR654 unchanged;
+no new model PP/TG. [R710 CPU/static preparation](ATTENTION-QK-PRUNE-PREPARATION-R710.md)
+has six focused normal/sanitizer CTests and48 machine-branch mutation controls.
+The latest full original-model test remains R702 through256K, below.
+
 [R709 actual GPU tile-layout comparison](Q8-WEIGHT-TILE-COMPONENT-R709.md)
 completes R708's separate packing/numerical/operator gate:103 full output pairs,
 286720 FP64 rows,168 timed arrays,graphs/images,27 hashes,exact saved CPU replay
@@ -43,6 +54,8 @@ Normal R654 remains selected. [Context table and interpretation](SSM-GROUP8-MODE
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
+| [R711](ATTENTION-QK-PRUNE-R711.md) | Actual GPU full attention; saved actual/identical masks at8K/32K/128K/256K; four measured pairs/cell | Actual masks latency +11.829206% to +16.792024%; identical +2.278471% to +3.088559% | All23 arrays/101117952 bit-exact elements,graphs/images/replay/36 hashes/two scans pass;all eight cells/both orders slower;privateOFF,no modelPP/TG |
+| [R710](ATTENTION-QK-PRUNE-PREPARATION-R710.md) | Actual HIP/C17 build,six CPU/sanitizer CTests,seven native functions/full metadata exact,48 branch mutants rejected | Preparation itself has no GPU/operator/model rate | Actual GPU follow-up completed by R711;no model/default promotion |
 | [R709](Q8-WEIGHT-TILE-COMPONENT-R709.md) | Actual GPU Q8 pack/full matvec,two reached shapes,12 measured pairs each | M16384 191.724207->192.373769us(+0.338800%);M13312 156.519506->157.583023us(+0.679479%) | Numerics/replay/27 hashes/two scans pass;0/12 faster each,both orders worse;privateOFF,no modelPP/TG |
 | [R708](Q8-WEIGHT-TILE-PREPARATION-R708.md) | Actual HIP/C17 build,five CPU/sanitizer CTests,96 native functions/full metadata exact | Preparation itself has no GPU/operator/model rate | Actual GPU follow-up completed by R709;no model/default promotion |
 | [R707](HC-DOWN-ROWPAIR-COMPONENT-R707.md) | Actual GPU HC-down complete matvec; six measured pairs,16 distinct matrices | 30.678953 ->31.873262 us/call (latency +3.892926%) | Numerics/replay/29 hashes/two scans pass;0/6 faster,both orders worse;privateOFF |

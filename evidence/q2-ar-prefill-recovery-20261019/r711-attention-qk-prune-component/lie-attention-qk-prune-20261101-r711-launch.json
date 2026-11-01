@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.matched-clients-launch.v1",
+  "plan_sha256": "69ae6c9c991ff71fe9390e1d81216e325e1ff1d1ca213bd3ec4444cffbacf57c",
+  "runner_source_sha256": "c103f22ec834e5bce8bda11fd5a68d5ecc5ebfe4e8e73bd5e6bcc6aa0ded025e",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r711-attention-qk-prune-component/lie-attention-qk-prune-20261101-r711-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}

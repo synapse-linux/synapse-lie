@@ -1,0 +1,32 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "84e3a09a2a472b9fcc718a0daf4777f7c17ee3cd96929a55965ab05420c838c3",
+  "tail": {
+    "at": "2026-11-01T04:03:58.314404+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q8-weight-tile-20261101-r709",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-tile-20261101-r709/release.json",
+    "receipt_sha256": "af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac",
+    "strong_closure_sha256": "d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62"
+  },
+  "strong_sha256": "d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62",
+  "release_sha256": "af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127838156,
+  "disk_free_bytes": 289512067072,
+  "CPU_mC": [
+    39500
+  ],
+  "numpy_version": "2.5.2",
+  "installed_files": {}
+}

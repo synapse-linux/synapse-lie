@@ -168,7 +168,10 @@ def check_archive(path, expected=None, *, exact_pair=False, candidate_queries=1)
                 actual_GPU_launch_proven=False,model_performance_assessed=False)
 
 
-def check_log(path, expected=None, *, wave_staging=False):
+def check_log(path, expected=None, *, wave_staging=False,
+              candidate_stem='WmmaWaveOwnedKAttentionKernel'):
+    assert candidate_stem in ('WmmaWaveOwnedKAttentionKernel','WmmaQkPrunedAttentionKernel')
+    assert wave_staging or candidate_stem=='WmmaWaveOwnedKAttentionKernel'
     expected = specs() if expected is None else expected
     arm_field = 'arm' if wave_staging else 'width'
     events = [json.loads(line) for line in Path(path).read_text().splitlines()]
@@ -199,7 +202,7 @@ def check_log(path, expected=None, *, wave_staging=False):
     assert len(graphs)==(2 if graph_cases else 0)
     for e,width in zip(graphs,(4,1)):
         s=graph_cases[0]
-        stem = 'WmmaWaveOwnedKAttentionKernel' if wave_staging and width==1 else 'WmmaCausalAttentionKernel'
+        stem = candidate_stem if wave_staging and width==1 else 'WmmaCausalAttentionKernel'
         query_rows = 4 if wave_staging else width
         symbol = ('_ZN3lie8qwen_hip9attention'+str(len(stem))+stem+'ILj'+str(query_rows)+
                   'ELj16ELb1ELb'+str(int(s['start']>=65536))+'ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj')

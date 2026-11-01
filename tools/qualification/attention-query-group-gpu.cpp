@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Private synthetic component qualifier; no host model forward or model speed.
 #include "attention-query-group.h"
-#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
+#if defined(LIE_ATTN_QK_PRUNE_FIXTURE)
+#include "attention-qk-prune.h"
+#include "lie/hip_qwen_attention.h"
+#elif defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
 #include "attention-wave-staging.h"
 #include "lie/hip_qwen_attention.h"
 #endif
@@ -26,7 +29,7 @@ namespace {
 static_assert(std::endian::native == std::endian::little);
 constexpr size_t Width=24*256, KvWidth=2*256, Guard=128;
 constexpr float Poison=-12345;
-#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
+#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE) || defined(LIE_ATTN_QK_PRUNE_FIXTURE)
 constexpr bool WaveStaging=true;
 constexpr const char* ArmField="arm";
 constexpr double PairAbs=0, PairRel=0, OracleAbs=1e-3, OracleRel=1e-3;
@@ -34,6 +37,11 @@ constexpr double PairAbs=0, PairRel=0, OracleAbs=1e-3, OracleRel=1e-3;
 constexpr bool WaveStaging=false;
 constexpr const char* ArmField="width";
 constexpr double PairAbs=5e-4, PairRel=5e-4, OracleAbs=1e-3, OracleRel=1e-3;
+#endif
+#if defined(LIE_ATTN_QK_PRUNE_FIXTURE)
+constexpr const char *CandidateStem="WmmaQkPrunedAttentionKernel";
+#else
+constexpr const char *CandidateStem="WmmaWaveOwnedKAttentionKernel";
 #endif
 // The original archive's role4/role1 identifiers are retained. In wave-staging
 // mode both roles have four actual query rows per CTA; logs name the field arm.
@@ -127,8 +135,13 @@ lie_diag_attention_query_group_view view(Spec s,const Device<float>&q,const Devi
   k.count*2,v.count*2,m.count*4,out.count*4,s.n,s.start,2050,last};
 }
 int submit_entry(const lie_diag_attention_query_group_view&v,unsigned width,hipStream_t stream){
+#if defined(LIE_ATTN_QK_PRUNE_FIXTURE)
+ if(width==1)return lie_diag_attention_qk_prune_submit(&v,stream);
+#endif
 #if defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
  if(width==1)return lie_diag_attention_wave_staging_submit(&v,stream);
+#endif
+#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE) || defined(LIE_ATTN_QK_PRUNE_FIXTURE)
  lie_diag_attention_query_group_plan plan{};
  if(width!=4||!lie_diag_attention_query_group_plan_make(&v,4,&plan))return -1;
  return lie_hip_qwen_attention_wmma(v.q,v.gate,v.k,v.v,v.mask,v.mask_words,v.out,
@@ -143,7 +156,7 @@ void graph_check(Graph&g,const lie_diag_attention_query_group_view&v,unsigned wi
  size_t n=0,edges=0;check(hipGraphGetNodes(g.g,nullptr,&n));require(n==1,"Graph kernel count differs");
  hipGraphNode_t node{};check(hipGraphGetNodes(g.g,&node,&n));hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));require(type==hipGraphNodeTypeKernel,"Graph node type differs");
  hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(node,&p));const char*symbol=hipKernelNameRefByPtr(p.func,stream);
- const std::string stem=WaveStaging&&width==1?"WmmaWaveOwnedKAttentionKernel":"WmmaCausalAttentionKernel";
+ const std::string stem=WaveStaging&&width==1?CandidateStem:"WmmaCausalAttentionKernel";
  const std::string expected="_ZN3lie8qwen_hip9attention"+std::to_string(stem.size())+stem+"ILj"+std::to_string(query_rows(width))+"ELj16ELb1ELb"+(v.start_pos>=65536?"1":"0")+"ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj";
  require(symbol&&symbol==expected,"Graph function differs");lie_diag_attention_query_group_plan plan{};require(lie_diag_attention_query_group_plan_make(&v,query_rows(width),&plan),"Graph plan refused");
  require(p.gridDim.x==plan.native.launch.x&&p.gridDim.y==2&&p.gridDim.z==1&&p.blockDim.x==256&&p.blockDim.y==1&&p.blockDim.z==1&&p.sharedMemBytes==0&&p.kernelParams,"Graph dimensions differ");
@@ -228,7 +241,9 @@ int main(int argc,char**argv){
  std::setvbuf(stdout,nullptr,_IONBF,0);
  if(argc==3&&!std::strcmp(argv[1],"--cpu-oracle-self-test"))try{return cpu_oracle_test(argv[2]);}catch(const std::exception&e){std::fprintf(stderr,"CPU oracle self-test: %s\n",e.what());return 1;}
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
-#if defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
+#if defined(LIE_ATTN_QK_PRUNE_FIXTURE)
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"attention-qk-masked-tile-prune\",\"records\":23,\"graph_replays\":3,\"timed_cases\":8,\"timing_samples_per_case\":12,\"exactness_class\":\"exact-to-parent\",\"parent_queries_per_CTA\":4,\"candidate_queries_per_CTA\":4,\"pair_abs\":0,\"pair_rel\":0,\"FP64_abs\":0.001,\"FP64_rel\":0.001,\"model_performance_assessed\":false}");
+#elif defined(LIE_ATTN_WAVE_STAGING_FIXTURE)
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"attention-wave-owned-k\",\"records\":23,\"graph_replays\":3,\"timed_cases\":8,\"timing_samples_per_case\":12,\"exactness_class\":\"exact-to-parent\",\"parent_queries_per_CTA\":4,\"candidate_queries_per_CTA\":4,\"pair_abs\":0,\"pair_rel\":0,\"FP64_abs\":0.001,\"FP64_rel\":0.001,\"model_performance_assessed\":false}");
 #else
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"attention-single-query\",\"records\":23,\"graph_replays\":3,\"timed_cases\":8,\"timing_samples_per_case\":12,\"pair_abs\":0.0005,\"pair_rel\":0.0005,\"FP64_abs\":0.001,\"FP64_rel\":0.001,\"model_performance_assessed\":false}");

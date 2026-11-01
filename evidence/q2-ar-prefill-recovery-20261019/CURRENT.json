@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R709 actual Q8 tile packing/arrays/FP64/graphs/images/replay/retirement pass;M16384 latency+0.338800%,M13312+0.679479%,0/12faster each,both orders worse;privateOFF,normalR654retained.",
+  "latest_completed_block": "R710/R711 private QK tile pruning implemented,CPU/ISA/GPU exact arrays/replay/36hashes/retirement pass;all8operator cells regress,privateOFF,normalR654retained.",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-q8-weight-tile-20261101-r709",
-    "plan_sha256": "691f85e60d850bfc79038d15a53c3e67a57500dcb05be0f21b066220357e9f0f",
-    "strong_sha256": "d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62",
-    "release_sha256": "af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac",
-    "released_at": "2026-11-01T04:03:58.314363+00:00",
+    "label": "lie-attention-qk-prune-20261101-r711",
+    "plan_sha256": "69ae6c9c991ff71fe9390e1d81216e325e1ff1d1ca213bd3ec4444cffbacf57c",
+    "strong_sha256": "cf91e23a076c43b456a78053009f48636f7a2f4fba320b02cd039a2f02d24e0d",
+    "release_sha256": "ba7e6ed35c7f04bd03e0aaf2d0246377dd3a1348051ce977182509ad6578d8cd",
+    "released_at": "2026-11-01T04:35:41.635674+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -21,7 +21,7 @@
     "external_scans": 2
   },
   "owned_gpu_work_remaining": false,
-  "next": "Use current fixed-path cost ledger for a distinct improvement. No unchanged tiledQ8/HCrowpair/fixed6144 retry, new model gain or unmeasured hardware ceiling. NormalR654,MTPpaused,PP2300/AR37open.",
+  "next": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -48,11 +48,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q8-weight-tile-20261101-r709",
-    "plan_sha256": "691f85e60d850bfc79038d15a53c3e67a57500dcb05be0f21b066220357e9f0f",
-    "strong_sha256": "d8386a4f62d81ff0cc0f07980e3586328a0db54a3e002a37a008fc4564ad8e62",
-    "release_sha256": "af711876d97e98e443716accf3b67ae83e6a90bd9de71602646bab61b6824cac",
-    "released_at": "2026-11-01T04:03:58.314363+00:00",
+    "label": "lie-attention-qk-prune-20261101-r711",
+    "plan_sha256": "69ae6c9c991ff71fe9390e1d81216e325e1ff1d1ca213bd3ec4444cffbacf57c",
+    "strong_sha256": "cf91e23a076c43b456a78053009f48636f7a2f4fba320b02cd039a2f02d24e0d",
+    "release_sha256": "ba7e6ed35c7f04bd03e0aaf2d0246377dd3a1348051ce977182509ad6578d8cd",
+    "released_at": "2026-11-01T04:35:41.635674+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -460,7 +460,7 @@
     "artifact_hashes": 31,
     "external_passed": true
   },
-  "optimization_status": "active_goal;normalR654selected;latestGPUoperatorR709closed;MTPpaused",
+  "optimization_status": "active_goal;normalR654selected;latestGPUoperatorR711closed;MTPpaused",
   "r79": {
     "report": "r79-planar-decode-balanced/REPORT.md",
     "jobs": 48,
@@ -3212,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Use current fixed-path cost ledger for a distinct improvement. No unchanged tiledQ8/HCrowpair/fixed6144 retry, new model gain or unmeasured hardware ceiling. NormalR654,MTPpaused,PP2300/AR37open.",
+  "next_action": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Use current fixed-path cost ledger for a distinct improvement. No unchanged tiledQ8/HCrowpair/fixed6144 retry, new model gain or unmeasured hardware ceiling. NormalR654,MTPpaused,PP2300/AR37open.",
+  "next_available_safe_action": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -24582,5 +24582,367 @@
       }
     ],
     "packing_in_steady_state_timer": false
+  },
+  "latest_attention_qk_prune_preparation": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "CTests": 6,
+    "native_functions_byte_metadata_exact": 7,
+    "independent_key_visibility_checks_per_mode": 2803228,
+    "actual_entry_refusals_per_mode": 27,
+    "actual_entry_recorded_launches_per_mode": 120,
+    "negative_machine_controls": 48,
+    "source_sha256": {
+      "kernels/hip/qwen_flash/attention_wmma.hpp": "eeeac277dd1ff6fb2f4823cb5d820fcfb0dfa28496f34b796c4923e91ac635af",
+      "kernels/hip/qwen_flash/attention_qk_tile_visibility.h": "af56479e4ec2a1791face5e17020834f543dc57a084430df6d3a8fb11e0eddcb",
+      "tools/qualification/attention-qk-prune.h": "9beb3b2578f1e73f41c3982d66d85d06a55cb893a6679bed65c2496688f07df1",
+      "tools/qualification/attention-qk-prune.hip": "e1b283c7085cfc67a1b75a022017ffefb2b3b2cd41159da29904a2bdc57d5b9c",
+      "tools/qualification/attention-qk-prune-entry.inc": "0b8830f216fcfb26b7e8e846e569ec82f779fd357c194b0584178bd6cc606330",
+      "tools/qualification/test-attention-qk-tile-visibility.c": "f8834de73712a380b406e20bc8a4a20088e2d01764f07291357e00b1bc5c2bb5",
+      "tools/qualification/test-attention-qk-entry.cpp": "8a05f7a24207c00bce9e62c1324da9a1204c5a34b81de93dcc9cd5570f9221d8",
+      "tools/qualification/attention_qk_prune/CMakeLists.txt": "48f3918a377e697900ac2bcff29ee9ffc184395cd8455eb478e0359de4b9ffec",
+      "tools/qualification/attention-query-group-plan.c": "ade7d12bed3ec464adcb0ffb5c0e10598fefdb7036a18ab1c2eac85f630bcf74",
+      "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+      "src/models/qwen_attention_view.c": "b10eeeaaddac01f17fc6c8f7bd0a227c9b1970fc6e31704aec073292bb991ad6"
+    },
+    "static_audit_sha256": "73647999211e6300dd286ad52a6ede7beac804877b23cc6a757a462e85398dd9",
+    "machine_proof_sha256": "c5597fdb0a082b0da88d51fcde5a337a0f1e8c08f8af85e5814f21fbfe172c5d",
+    "current_cost_intake_sha256": "a6e22e18d554d20bb5a30eecc1e43a99398913c1812d9a2bac5dc9995178f59b",
+    "current_late_prefill_ms_per_chunk": 166.5894990078125,
+    "first_compile_scratch_bytes": 24,
+    "qualified_compile_scratch_bytes": 0,
+    "new_precision": false,
+    "new_quantization": false,
+    "implementation_complete": true,
+    "model_caller_connected": false,
+    "model_PP_TG_measured": false,
+    "default_enabled": false,
+    "later_GPU_followup": "docs/development/validation/qwen-attention-qk-prune-component-r711-2026-11-01.json",
+    "future_grant": false
+  },
+  "latest_attention_qk_prune_component": {
+    "passed": true,
+    "decision": "EXACT_NUMERICS_COMPLETE_OPERATOR_REGRESSION_ALL_EIGHT_CELLS",
+    "cells": [
+      {
+        "index": 15,
+        "context": 8192,
+        "mask": "retained-actual-ordinal0",
+        "native_ms": 10.37980295,
+        "candidate_ms": 11.60765125,
+        "latency_delta_percent": 11.829206256752688,
+        "order_delta_percent": {
+          "AB": 11.925913125822834,
+          "BA": 11.732142276909615
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "delta_percent": 12.081304837615432
+          },
+          {
+            "first": 1,
+            "delta_percent": 11.575770990374085
+          },
+          {
+            "first": 4,
+            "delta_percent": 11.769986146877393
+          },
+          {
+            "first": 1,
+            "delta_percent": 11.888712306019718
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 16,
+        "context": 8192,
+        "mask": "identical",
+        "native_ms": 6.024965165,
+        "candidate_ms": 6.1622911675,
+        "latency_delta_percent": 2.2792829292648698,
+        "order_delta_percent": {
+          "AB": 2.774236642671054,
+          "BA": 1.7867581778026973
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "delta_percent": 3.004654387202742
+          },
+          {
+            "first": 1,
+            "delta_percent": 2.094332727747342
+          },
+          {
+            "first": 4,
+            "delta_percent": 2.544197370490455
+          },
+          {
+            "first": 1,
+            "delta_percent": 1.4810134877466659
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 17,
+        "context": 32768,
+        "mask": "retained-actual-ordinal0",
+        "native_ms": 14.1484456,
+        "candidate_ms": 16.447947025,
+        "latency_delta_percent": 16.25267884551219,
+        "order_delta_percent": {
+          "AB": 16.334651911081217,
+          "BA": 16.170638895854214
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "delta_percent": 16.01702086725143
+          },
+          {
+            "first": 1,
+            "delta_percent": 16.322480279078537
+          },
+          {
+            "first": 4,
+            "delta_percent": 16.653602481182844
+          },
+          {
+            "first": 1,
+            "delta_percent": 16.01912011823263
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 18,
+        "context": 32768,
+        "mask": "identical",
+        "native_ms": 6.0463944675,
+        "candidate_ms": 6.19910109,
+        "latency_delta_percent": 2.5255815398881762,
+        "order_delta_percent": {
+          "AB": 2.904938896508652,
+          "BA": 2.1486669819980926
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "delta_percent": 3.248922426155164
+          },
+          {
+            "first": 1,
+            "delta_percent": 2.35939815994717
+          },
+          {
+            "first": 4,
+            "delta_percent": 2.560857240871858
+          },
+          {
+            "first": 1,
+            "delta_percent": 1.9390030536277454
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 19,
+        "context": 131072,
+        "mask": "retained-actual-ordinal0",
+        "native_ms": 17.457402225,
+        "candidate_ms": 20.302478325,
+        "latency_delta_percent": 16.297247799708067,
+        "order_delta_percent": {
+          "AB": 16.555851839757732,
+          "BA": 16.038331614582138
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "delta_percent": 16.17527297826833
+          },
+          {
+            "first": 1,
+            "delta_percent": 15.939526050040506
+          },
+          {
+            "first": 4,
+            "delta_percent": 16.935269076955887
+          },
+          {
+            "first": 1,
+            "delta_percent": 16.1373262828319
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 20,
+        "context": 131072,
+        "mask": "identical",
+        "native_ms": 6.2474093425,
+        "candidate_ms": 6.44036424,
+        "latency_delta_percent": 3.088558583593404,
+        "order_delta_percent": {
+          "AB": 2.624579034002098,
+          "BA": 3.554051194854257
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "delta_percent": 3.0488727612194704
+          },
+          {
+            "first": 1,
+            "delta_percent": 2.8203164609384963
+          },
+          {
+            "first": 4,
+            "delta_percent": 2.2023766006129923
+          },
+          {
+            "first": 1,
+            "delta_percent": 4.296904684173288
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 21,
+        "context": 262144,
+        "mask": "retained-actual-ordinal0",
+        "native_ms": 16.496925825,
+        "candidate_ms": 19.26709365,
+        "latency_delta_percent": 16.792024492235964,
+        "order_delta_percent": {
+          "AB": 16.70651034659541,
+          "BA": 16.877573798225868
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "delta_percent": 16.83325549501293
+          },
+          {
+            "first": 1,
+            "delta_percent": 16.943473015174835
+          },
+          {
+            "first": 4,
+            "delta_percent": 16.580363830307423
+          },
+          {
+            "first": 1,
+            "delta_percent": 16.811644846369045
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 22,
+        "context": 262144,
+        "mask": "identical",
+        "native_ms": 6.33125758,
+        "candidate_ms": 6.475513455,
+        "latency_delta_percent": 2.278471112211486,
+        "order_delta_percent": {
+          "AB": 1.7164454100451125,
+          "BA": 2.84698569176956
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "delta_percent": 0.8182627421893935
+          },
+          {
+            "first": 1,
+            "delta_percent": 4.1117024554491906
+          },
+          {
+            "first": 4,
+            "delta_percent": 2.617883720194405
+          },
+          {
+            "first": 1,
+            "delta_percent": 1.598921946771065
+          }
+        ],
+        "improving_pairs": 0
+      }
+    ],
+    "actual_GPU_launch_verified": true,
+    "complete_array_records": 23,
+    "full_output_elements": 101117952,
+    "changed_input_graph_replays": 3,
+    "exact_saved_CPU_replay": true,
+    "artifact_hashes_verified": 36,
+    "raw_arrays_bytes": {
+      "numerical": 1086929404
+    },
+    "native_image": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/selected-images-r2/co00.hsaco",
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "bytes": 604904
+    },
+    "candidate_image": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r710-attention-qk-prune-preparation/prune-images-r2/co00.hsaco",
+      "sha256": "b6bfe331df1a51d808c8dab1fb414d1b0b485ffcfabbb5f82d74536c5a8739b0",
+      "bytes": 223808
+    },
+    "numerical_objects_recompiled": false,
+    "source_sha256": {
+      "kernels/hip/qwen_flash/attention_wmma.hpp": "eeeac277dd1ff6fb2f4823cb5d820fcfb0dfa28496f34b796c4923e91ac635af",
+      "kernels/hip/qwen_flash/attention_qk_tile_visibility.h": "af56479e4ec2a1791face5e17020834f543dc57a084430df6d3a8fb11e0eddcb",
+      "tools/qualification/attention-qk-prune.h": "9beb3b2578f1e73f41c3982d66d85d06a55cb893a6679bed65c2496688f07df1",
+      "tools/qualification/attention-qk-prune.hip": "e1b283c7085cfc67a1b75a022017ffefb2b3b2cd41159da29904a2bdc57d5b9c",
+      "tools/qualification/attention-qk-prune-entry.inc": "0b8830f216fcfb26b7e8e846e569ec82f779fd357c194b0584178bd6cc606330",
+      "tools/qualification/test-attention-qk-tile-visibility.c": "f8834de73712a380b406e20bc8a4a20088e2d01764f07291357e00b1bc5c2bb5",
+      "tools/qualification/test-attention-qk-entry.cpp": "8a05f7a24207c00bce9e62c1324da9a1204c5a34b81de93dcc9cd5570f9221d8",
+      "tools/qualification/attention_qk_prune/CMakeLists.txt": "48f3918a377e697900ac2bcff29ee9ffc184395cd8455eb478e0359de4b9ffec",
+      "tools/qualification/attention-query-group-plan.c": "ade7d12bed3ec464adcb0ffb5c0e10598fefdb7036a18ab1c2eac85f630bcf74",
+      "src/models/qwen_attention.c": "3ff013f5a489bd9eb7fe8d258b0aa07cb490b2681da1d25bf3b816b4ed3c7f66",
+      "src/models/qwen_attention_view.c": "b10eeeaaddac01f17fc6c8f7bd0a227c9b1970fc6e31704aec073292bb991ad6",
+      "tools/qualification/attention-query-group-gpu.cpp": "c2ed6c1eb217a6cf6b171723e2eea39d1c0e2b49ecbd0a870d7134df0d6ab76f",
+      "tools/qualification/attention_query_group_qualification/CMakeLists.txt": "52acaa9e7e507a3cd11a5092c7b7c58067029a5f222a1a18cb9f5b0083d266b1",
+      "tools/qualification/review-attention-query-group.py": "e6b6160bf8b3e769b387b065751c41943f844b261784639a5ae5f10b7683d76b",
+      "tools/qualification/test-attention-query-group-review.py": "186d5a7f19c267a20cb2320d5e73329e16df05374152ba8f63e68ffee198fd82",
+      "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+    },
+    "CPU_reader_controls_per_exact_mode": 49,
+    "CPU_loaded_image_controls": 16,
+    "CPU_method_controls": 60,
+    "CPU_fresh_state_controls": 20,
+    "sampled_whole_fixture_peaks_C": {
+      "k10temp/temp1_input": 53.875,
+      "amdgpu/temp1_input": 59.0
+    },
+    "receipt": {
+      "label": "lie-attention-qk-prune-20261101-r711",
+      "plan_sha256": "69ae6c9c991ff71fe9390e1d81216e325e1ff1d1ca213bd3ec4444cffbacf57c",
+      "strong_sha256": "cf91e23a076c43b456a78053009f48636f7a2f4fba320b02cd039a2f02d24e0d",
+      "release_sha256": "ba7e6ed35c7f04bd03e0aaf2d0246377dd3a1348051ce977182509ad6578d8cd",
+      "released_at": "2026-11-01T04:35:41.635674+00:00",
+      "passed": true,
+      "future_grant": false,
+      "leases": [],
+      "ports": [],
+      "lease_policy": "owner-waived-five-fds",
+      "external_scans": 2
+    },
+    "default_enabled": false,
+    "model_caller_connected": false,
+    "selected_normal": "R654",
+    "MTP_optimization_paused": true,
+    "model_inference": false,
+    "model_performance_measured": false,
+    "quality_assessed": false,
+    "no_arbitrary_minimum_gain_threshold": true,
+    "all_warmups_and_slow_samples_retained": true,
+    "cause_of_timing_delta_identified": false,
+    "next": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs."
   }
 }

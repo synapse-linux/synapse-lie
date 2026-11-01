@@ -11,6 +11,12 @@
 #if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
 #include "attention_k_wave_layout.h"
 #endif
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
+#include "attention_qk_tile_visibility.h"
+#if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
+#error "QK tile pruning is a separate axis from K staging ownership"
+#endif
+#endif
 namespace lie::qwen_hip::attention {
 using scalar::SigmoidF;
 using namespace f16_math;
@@ -98,6 +104,11 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   static_assert(kWmmaKStride % 8 == 0 && kVtStride % 8 == 0,
                 "fragment rows must start on a 16-byte boundary");
   static_assert(kSoftmaxLanes * (kKeys / kSoftmaxLanes) == kKeys, "softmax");
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
+  static_assert(kPackHeads && kQueryRows==4 && kKeys==16 &&
+                kMaskCapacity==kWmmaMaxMaskWords,
+                "private QK pruning retains native four-query sparse geometry");
+#endif
 #if defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
   static_assert(kPackHeads && kQueryRows == 4 && kKeys == 16 &&
                 kMaskCapacity == kWmmaMaxMaskWords,
@@ -155,6 +166,11 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   __shared__ __half p_lds[kRows][kKeys + 8];
   __shared__ float row_sum[kRows];
   __shared__ float row_scale[kRows];
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
+  // Four integer producers reuse the existing post-K block barrier. The
+  // original loop-entry barrier retires readers before the next overwrite.
+  __shared__ std::uint32_t qk_query_live[4];
+#endif
 
   const std::uint32_t s_tile = wave % kSTiles;
   const std::uint32_t s_kh = wave / kSTiles;
@@ -430,6 +446,14 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
           k_cur[n];
 #endif
     }
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
+    if(tid<4) {
+      const std::uint32_t query=query_start+tid;
+      qk_query_live[tid]=query<n_tokens && mask!=nullptr &&
+          lie_attn_qk_query_tile_live(cur.block,cur.count,start_pos+query,
+              mask+static_cast<std::size_t>(query)*mask_words,mask_words);
+    }
+#endif
     // Keep this block barrier in both variants: QK consumes K across waves;
     // it also retires the prior PV reads before later S/P/row-scale writes.
     __syncthreads();
@@ -445,6 +469,14 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
     // --- S = Q K^T ---
     if (wave < 2 * kSTiles) {
       v8f s_acc = {};
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
+      // Row tiles cover queries(0,1),(1,2),(2,3). If both are wholly masked,
+      // their scores are discarded by the unchanged softmax. Publish zeros
+      // rather than leaving score LDS uninitialized. PV always runs unchanged,
+      // including multiplication by zero and its NaN/Inf behavior.
+      if(qk_query_live[(s_rb*16)/kWmmaGqa] |
+         qk_query_live[(s_rb*16+15)/kWmmaGqa]) {
+#endif
 #pragma unroll
       for (std::uint32_t ks = 0; ks < kKStepsPerWave; ++ks) {
         const std::uint32_t d0 = ((s_kh * kKStepsPerWave) + ks) * 16;
@@ -452,6 +484,9 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
             LoadFrag(&kv_lds[(((s_kb * 16) + sub) * kWmmaKStride) + d0]);
         s_acc = Wmma(q_frag[ks], k_frag, s_acc);
       }
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
+      }
+#endif
       // Each half writes its own slot; the reader sums them.
 #pragma unroll
       for (std::uint32_t i = 0; i < 8; ++i) {

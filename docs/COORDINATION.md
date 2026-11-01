@@ -17197,3 +17197,25 @@ External scans precede saved CPU replay;no later live scan claimed. No owned
 job/waiter/reservation or future grant remains. No model inference,remote
 build/install/tuning/hash/conversion/foreign cleanup. Both operator shapes
 regress;private OFF,normalR654 remains,MTPpaused. No new window is implied.
+
+## 2026-11-01 — R711 masked-QK attention comparison closed
+
+Run `lie-attention-qk-prune-20261101-r711`,plan
+`69ae6c9c991ff71fe9390e1d81216e325e1ff1d1ca213bd3ec4444cffbacf57c`.
+Fresh R709 predecessor/boot/registry/KFD/model-stat/resources pass before
+stage. One masked preflight and one bounded synthetic attention qualifier;
+fixture/review/driver/collector/exact saved CPU replay exit0.36 hashes and two
+external scans pass. No model inference or new model PP/TG/quality claim.
+All eight operator cells regress;privateOFF,normalR654 unchanged,MTPpaused.
+
+Strong `cf91e23a076c43b456a78053009f48636f7a2f4fba320b02cd039a2f02d24e0d`;
+release `ba7e6ed35c7f04bd03e0aaf2d0246377dd3a1348051ce977182509ad6578d8cd`
+at `2026-11-01T04:35:41.635674+00:00`. Two external scans verify owned
+PID/start/groups absent,KFD empty,unchanged boot/model metadata and exact
+registry/receipt links. Owner-waived leases=[]/ports=[];no five-lock or port
+check claimed. Scans precede saved CPU replay;no later live scan asserted.
+CPU100C,900s/command,2400s window;driver29.817s. Whole-fixture sampled CPU/GPU
+peaks53.875/59C are not event-aligned. No owned job/waiter/reservation or future
+grant remains. No remote build/install/tuning/model hash/conversion/foreign
+cleanup occurred. Full1086929404-byte raw arrays remain hash-bound remotely;
+small metadata/replay receipts are local. A later window needs fresh gates.

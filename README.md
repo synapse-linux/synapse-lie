@@ -2,6 +2,15 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R711 actual masked-QK attention GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-PRUNE-R711.md):
+23 full arrays / 101,117,952 elements compare bit for bit; graphs, loaded images,
+36 hashes, independent replay and retirement pass. Complete attention is slower
+in all eight cells through256K: +11.829 to +16.792% on saved actual masks and
++2.278 to +3.089% on identical masks. Private OFF, normal R654 unchanged.
+[R710 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-PRUNE-PREPARATION-R710.md)
+separately records six CPU/sanitizer CTests and the machine-branch audit.
+These are operator timings; the latest full model PP/TG test remains R702 below.
+
 [R709 actual Q8 tiled-weight GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-TILE-COMPONENT-R709.md):
 packing/full numerics/graphs/images/replay/27 hashes/retirement pass. M16384
 latency191.724207 to192.373769us(+0.338800%); M13312 156.519506 to157.583023us
