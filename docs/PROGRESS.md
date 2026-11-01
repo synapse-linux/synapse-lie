@@ -1,3 +1,26 @@
+## 2026-11-01 — R716 private HC-up subwave implementation; GPU gate still open
+
+The reached original-F16/F32 C1 HC-up/mix path costs3.210715ms/97calls in
+the closed R702 decode diagnostic. A distinct private instance assigns two
+output owners per wave,retaining each native low/high FMA chain and ordered
+XOR16-then-XOR8..1 reduction. The injection suffix stays byte-identical.
+Two C17 normal/ASan/UBSan/LSan tests cover819200 coordinates,all2560 output/
+injection owners and16 exact ordered reduction trees. Local gfx1151 build0.
+
+Initial standalone native code differs by24bytes despite exact metadata;the
+source/object/image mismatch remains. The corrected actual link imports the
+unchanged selected R654 native object and embeds both expected full images;
+candidate function bytes/metadata remain exact between builds. Native/candidate
+normal bodies have509/568static packets,44/67VGPR,128B LDS and zero scratch/
+spills. No occupancy,bandwidth or speed conclusion follows. The link-proof
+executable was not executed. No public model path or normal default changes.
+
+Next gates are the actual seven-pointer entry/refusal recorder,full GPU
+numerics/FP64/graphs/images and complete-operator timing. Only a supported
+result can justify shared C17 C1-AR model delivery. R715 remains the sole
+active GPU scope;no R716 remote stage,run or future admission is granted.
+[Implementation and explicit remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-PREPARATION-R716.md).
+
 ## 2026-11-01 — R715 full-curve postprocessing prepared while the model window runs
 
 The shared pure rate calculator independently reproduces closed R702's all128

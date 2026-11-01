@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_GPU_numerics": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "parent_source": {
+    "path": "build/attention-tagged-model-r714/source/src/models/qwen38_flash_next/kernels/rocm/q2_hc_scalar_up_mix.inc",
+    "sha256": "232c4e2e421296d1e6b9b724ceb4dac0136d7cd0f7ec28eab6c81e42111a01f0",
+    "retained_exact_copy": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/native-control.inc"
+  },
+  "objects": {
+    "build/hc-up-subwave-kernel-r716/CMakeFiles/hc_up_subwave.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-subwave-probe.hip.o": "26ac226c5e0d52c97d70b55fd34ecacac10178977638c945592650bc10ea9f3f"
+  },
+  "source_sha256": {
+    "tools/qualification/hc-up-subwave-map.h": "b93c43157749bd66bdc5d430c39702900e15e906df3d67161d97703da63d0549",
+    "tools/qualification/hc-up-subwave-compose.py": "8c3d1d3d920379fdd2901790a363496968e0416f40547c5b18ee9ad3789dbb97",
+    "tools/qualification/hc-up-subwave-probe.hip": "efbd0af5db8c610fd6d00f5c2ca43bc353f853d66a12e059cca31cae1a29cbfc",
+    "tools/qualification/hc_up_subwave_kernel/CMakeLists.txt": "7a8c75acb2e8291156d98cd07c898741c4422f979c669ff713f2713ba56d51d7",
+    "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+    "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/build-kernel.py": "c49770ec359baadb6ed3ab6bc5cd84f4c326b4e5344ebf91021d15bf748ea045"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc_up_subwave_kernel",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-kernel-r716",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DLIE_HCU_PARENT_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/native-control.inc"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-kernel-r716",
+        "--parallel",
+        "1"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "native_selected_ISA_parity_verified": false,
+  "actual_private_launch_verified": false,
+  "future_grant": false
+}

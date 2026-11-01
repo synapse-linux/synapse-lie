@@ -3,6 +3,13 @@
 
 ## Measured results at a glance
 
+[R716 private HC-up subwave preparation](HC-UP-SUBWAVE-PREPARATION-R716.md)
+passes two C17/sanitizer schedule tests,a local HIP build and actual host link
+with the unchanged selected native control object. No R716 GPU run,numerical
+qualification or timing has occurred. Its higher67VGPR and half as many blocks
+are hypotheses,not speed evidence. Entry/oracle/operator/model gates remain
+explicitly open;normalR654 unchanged,R715 remains the active GPU comparison.
+
 [R715 full256K original-model gate](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
 has completed both256K diagnostics and their independent case reviews with
 exit0,including actual early/late candidate dispatch. Both full process

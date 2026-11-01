@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/usr/bin/c++",
+    "-std=c++20",
+    "-O2",
+    "-no-pie",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/link-only-main.cpp",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-imported-r716/CMakeFiles/hc_up_subwave.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-subwave-probe.hip.o",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/selected-hc_scalar_up_mix.hip.o",
+    "-L/opt/rocm/lib",
+    "-Wl,-rpath,/opt/rocm/lib",
+    "-lamdhip64",
+    "-o",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-subwave-imported-r716/link-only-proof"
+  ],
+  "actual_exit_code": 0
+}

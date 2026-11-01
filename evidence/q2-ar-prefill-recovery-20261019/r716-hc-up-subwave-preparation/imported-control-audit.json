@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "linked_executable_executed": false,
+  "actual_selected_native_object_imported": true,
+  "full_native_image_exact": true,
+  "initial_standalone_native_function_mismatch_retained": true,
+  "candidate_full_functions_and_metadata_unchanged": true,
+  "actual_host_link_exit": 0,
+  "images": {
+    "native": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/selected-images/co00.hsaco",
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/private-imported-images/co00.hsaco",
+      "sha256": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72"
+    }
+  },
+  "selected_object": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/selected-hc_scalar_up_mix.hip.o",
+    "sha256": "cf8556d3a00fb3e6e40fad6bf4fd2fd0f3989ba9c41de2881c90fd4b33fba280"
+  },
+  "private_object": {
+    "path": "build/hc-up-subwave-imported-r716/CMakeFiles/hc_up_subwave.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-subwave-probe.hip.o",
+    "sha256": "4f9410871d545c7281f2553b560d2e7ec9c5e92d73f68489626e6e8bf11dc52b"
+  },
+  "link_binary": {
+    "path": "build/hc-up-subwave-imported-r716/link-only-proof",
+    "sha256": "73e24ac96f5e9087443428cf1ee42c9849a156be53d632d93a747b00394a664f"
+  },
+  "two_complete_images_in_actual_link": true,
+  "current_R715_frozen_sources_unchanged": true,
+  "enqueue_argument_interception_tested": false,
+  "actual_GPU_launch_verified": false,
+  "GPU_numerics_verified": false,
+  "performance_assessed": false,
+  "model_caller_connected": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}
