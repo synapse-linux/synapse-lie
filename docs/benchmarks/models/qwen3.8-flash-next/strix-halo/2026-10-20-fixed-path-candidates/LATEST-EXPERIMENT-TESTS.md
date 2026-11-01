@@ -13,8 +13,9 @@ Normal R654 remains selected. [Context table and interpretation](SSM-GROUP8-MODE
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
+| [R704](Q8-FIXED6144-PREPARATION-R704.md) | New fixed6144 AR kernel and real caller compile; six CPU/source/sanitizer CTests and complete native-function ISA audit | No new GPU numerics, operator time or model PP/TG | Implemented, private OFF; GPU qualification remains open |
 | [R702](SSM-GROUP8-MODEL256K-R702.md) | Original-Q2 C1 AR corpus-walk PP2048/chunk2048/TG128, every2K frontier through256K | Aggregate PP1394.441 ->1394.517 tok/s (+0.005462%); AR26.5902 ->26.5815 | All8 commands/review/replay/147 hashes/768 output streams pass; PP AB-0.010203% / BA+0.021117%, mixed; normal unchanged |
-| [R703](Q8-CURRENT-SHAPE-PRICE-R703.md) | CPU analysis of saved R701 traces and reached Q8 shapes | No new GPU measurement or candidate PP/TG | Proposed AR K6144 specialization is not implemented; source-order timing inference is labelled separately |
+| [R703](Q8-CURRENT-SHAPE-PRICE-R703.md) | CPU analysis of saved R701 traces and reached Q8 shapes | No new GPU measurement or candidate PP/TG | Proposed AR K6144 specialization is implemented later in R704; R703 itself is analysis only |
 | [R701](SSM-GROUP8-MODEL8K-R701.md) | Original-Q2 C1 AR corpus-walk PP2048/TG128,2K/4K/6K/8K | Aggregate PP1609.556 ->1617.130 tok/s(+0.470563%) | All8 commands/review/replay/147 hashes pass;both whole-curve orders positive,2K/8K cell signs oppose; later full-context R702 is mixed |
 | [R699](SSM-GROUP8-MODEL8K-R699-FAILURE.md) | Shared-core original-Q2 8K model attempt | First control exits 1: HC normalized-view ownership changed | Partial GPU execution; target SSM not reached, ABBA not started, no valid new PP/TG; retired and released |
 | [R697](SSM-GRID8-COMPONENT-R697.md) | Complete GPU SSM projection + convolution, group4 vs group8 | 4.608376 -> 4.591561 ms/call (latency -0.364879%) | Numerics/replay pass;5/6 pairs and both order means favorable;retained for model test |
@@ -53,7 +54,7 @@ individual time is not directly argument-labelled in the trace. A separate
 source-order inference preserves all97 M2560 events per arm, without claiming
 direct argument capture or compiled-C++-object identity. No hardware ceiling,
 new GPU test or unmeasured speedup is inferred. R702 is closed; the distinct
-K6144 candidate still needs implementation and its own qualification.
+K6144 candidate is now implemented in R704, with GPU qualification still open.
 
 [Latest complete original-model PP/TG test](SSM-GROUP8-MODEL256K-R702.md);
 [previous complete-tile model comparison](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);

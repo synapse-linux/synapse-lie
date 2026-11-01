@@ -3,8 +3,11 @@
 
 CPU-only analysis of both closed, hash-verified R701 traces and their existing
 C17 reached-dispatch catalogs. No new model request, GPU build, benchmark or
-candidate is introduced. R702 continues on its original unchanged runner;
-normal R654 remains selected and MTP optimization stays paused.
+candidate is introduced by this source intake. It was recorded while R702
+was active. R702 has since closed with mixed model evidence. The proposed
+kernel is now implemented in [R704](Q8-FIXED6144-PREPARATION-R704.md), with
+GPU qualification still open. Normal R654 remains selected and MTP
+optimization stays paused.
 
 The C17 host catalog is not GPU-launch proof by itself. Here its per-shape
 counts and route masks also reconcile with the selected GPU symbols, complete
@@ -86,9 +89,8 @@ Keep the generic fallback for every other envelope, prefill and MTP. This is
 not a repeat of the K2560 transport variants and has no performance prediction.
 Inspect emitted code and numerical invariants before any admitted GPU test.
 
-This source intake does not start another window or supersede the active
-SSM group8 full-context gate. Complete R702 and its normal-admission decision
-first. Static eligibility, implemented source, actual selection, numerics,
+This source intake started no new window. The then-pending R702 full-context
+gate is now completed, with no group8 normal promotion. Static eligibility, implemented source, actual selection, numerics,
 operator timing and model benefit remain distinct requirements.
 
 [Every reached shape in both arms](Q8-CURRENT-SHAPE-PRICE-R703.csv).

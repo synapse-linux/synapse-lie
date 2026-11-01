@@ -1,0 +1,84 @@
+{
+  "schema": "lie.kernel-preparation.v1",
+  "passed": true,
+  "label": "R704",
+  "CPU_only": true,
+  "GPU_used": false,
+  "actual_model_requests": 0,
+  "CPU_CTests": 6,
+  "CPU_binding_refusals_per_mode": 41,
+  "configuration_refusals": 4,
+  "normal_functions_preserved": 96,
+  "normal_metadata_exact": true,
+  "original_ordered_lane_blocks_verified": 768,
+  "static_numerical_opcode_order_preserved": true,
+  "private_scalar_loop_in_ISA": true,
+  "resources": {
+    "native": {
+      "VGPR": 14,
+      "SGPR": 12,
+      "LDS": 0,
+      "scratch": 0,
+      "packets": 82
+    },
+    "fixed6144": {
+      "VGPR": 13,
+      "SGPR": 10,
+      "LDS": 0,
+      "scratch": 0,
+      "packets": 81
+    }
+  },
+  "actual_provider_caller_compiled": true,
+  "private_reference_compiled_in_ON_only": true,
+  "clients_linked": false,
+  "actual_GPU_launch_verified": false,
+  "GPU_numerics_verified": false,
+  "operator_performance_measured": false,
+  "model_performance_measured": false,
+  "normal_default_changed": false,
+  "MTP_optimization_paused": true,
+  "source_audit": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/static-audit.json",
+    "sha256": "e955cfddfbc279f847619fcc7002b6046023f07abc0bf19bbbfb29b3096b65c1"
+  },
+  "caller_audit": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r704-q8-fixed6144-preparation/caller-compile-result.json",
+    "sha256": "b50e499f69a58f399f709f6f221107a8644b50d127a0e2ef54dc76891028c23d"
+  },
+  "preserved_failures": [
+    {
+      "phase": "initial HIP compilation",
+      "exit": 1,
+      "reason": "Non-template discarded branch still evaluated static_assert; wrapper made dependent."
+    },
+    {
+      "phase": "sandbox sanitizer",
+      "exit": 8,
+      "reason": "LSan rejects ptrace; same tests pass on host with GPU masked."
+    },
+    {
+      "phase": "base build-profile source composition",
+      "exit": 8,
+      "reason": "Existing OFF profile fails indexer-pair header anchor before fixed6144 edits; private screen now explicitly requires current selected native build profile."
+    },
+    {
+      "phase": "first CXX caller compilation",
+      "exit": 1,
+      "reason": "GCC16 format attribute collides with HIP __noinline__ macro; private executor now parses chrono first."
+    },
+    {
+      "phase": "first current-trace symbol bind",
+      "exit": 1,
+      "reason": "Mangled versus demangled key mismatch; checker now matches exact demangled current symbol."
+    }
+  ],
+  "remaining": [
+    "Complete full-array GPU numerical/FP64/guard/changed-input graph qualification with failure-detecting reviewer.",
+    "Measure complete operator with matched operands/order and retain every timing.",
+    "If qualified, link actual shared bench/server/captured private builds and verify loaded image and phase selection.",
+    "Run original-Q2 PP2048/TG128 corpus-walk model comparison only after operator qualification."
+  ],
+  "future_grant": false,
+  "goal_complete": false
+}

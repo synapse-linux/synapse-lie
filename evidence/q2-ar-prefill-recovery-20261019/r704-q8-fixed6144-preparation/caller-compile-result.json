@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CXX_standard": 20,
+  "forced_include_chrono_before_HIP": true,
+  "actual_selected_executor_compiled": true,
+  "compilation_recipe_source": "build/ssm-group8-model-r698/runtime/compile_commands.json",
+  "original_recipe_sha256": "c91e7ec0da488d6ce92196e98b1fac64ffef3f9664c380a1d5e859bf517ea032",
+  "source": "build/q8-fixed6144-r704/fixed6144-executor.cpp",
+  "source_sha256": "c8009d4c08263e0a55dc0d1a50655f5787da5cb7df752e47a581d768f9f05aba",
+  "objects": {
+    "0": {
+      "path": "build/q8-fixed6144-r704/fixed6144-executor-0.o",
+      "sha256": "75cc8806fc139a94a90e49a475662cbcc601fb944deb77a4e7ef1a2cacdf54d5",
+      "private_entry_reference_present": false
+    },
+    "1": {
+      "path": "build/q8-fixed6144-r704/fixed6144-executor-1.o",
+      "sha256": "19842ae77257f99bb37cda634631ba477196a6344a60cea9fb0a47d939e2f32f",
+      "private_entry_reference_present": true
+    }
+  },
+  "actual_kernel_calls_verified": false,
+  "clients_linked": false,
+  "model_performance_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

@@ -1144,6 +1144,19 @@ if(BUILD_TESTING)
   add_executable(test-qwen-vector tests/test_qwen_vector.c)
   target_link_libraries(test-qwen-vector PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q8-vector-policy COMMAND test-qwen-vector)
+  add_executable(test-qwen-q8-fixed6144 tests/test_qwen_q8_fixed6144.cpp)
+  target_compile_features(test-qwen-q8-fixed6144 PRIVATE cxx_std_20)
+  target_compile_definitions(test-qwen-q8-fixed6144 PRIVATE LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC=1)
+  target_link_libraries(test-qwen-q8-fixed6144 PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-q8-fixed6144-private-binding COMMAND test-qwen-q8-fixed6144)
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
+    add_test(NAME qwen-q8-fixed6144-recipe-native COMMAND ${CMAKE_COMMAND}
+      -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DNATIVE_SIGNATURE=ON
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_fixed6144_recipe.cmake)
+  endif()
+  add_test(NAME qwen-q8-fixed6144-guard-refusals COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_fixed6144_guards.cmake)
   add_executable(test-qwen-q8-planar tests/test_qwen_q8_planar.c)
   target_link_libraries(test-qwen-q8-planar PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q8-planar-contract COMMAND test-qwen-q8-planar)

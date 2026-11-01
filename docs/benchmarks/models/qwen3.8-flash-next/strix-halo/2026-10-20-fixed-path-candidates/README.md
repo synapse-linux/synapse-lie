@@ -14,7 +14,9 @@ and the complete128-frontier report above.
 1609.556 ->1617.130 tok/s (+0.470563%), with every context/order loss. R702
 does not confirm a stable gain even in that prior short domain. The new
 [R703 Q8 shape analysis](Q8-CURRENT-SHAPE-PRICE-R703.md) reuses saved traces;
-its proposed AR K6144 specialization is not yet implemented or GPU-tested.
+its proposed AR K6144 specialization is implemented in
+[R704](Q8-FIXED6144-PREPARATION-R704.md). Six CPU/source/sanitizer tests and
+real executor compilation pass; GPU numerics and timings remain open.
 
 ## Historical checkpoints
 

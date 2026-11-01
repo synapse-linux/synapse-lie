@@ -285,6 +285,23 @@ if(LIE_QWEN_HC_DOWN_HALF_ONLY_DIAGNOSTIC)
 endif()
 option(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
   "Build the internal original-product Q8 K-cooperation comparison" OFF)
+option(LIE_QWEN_Q8_FIXED6144_MODEL_SCREEN
+  "Build the private ordinary-AR Q8 fixed6144 comparison" OFF)
+if(LIE_QWEN_Q8_FIXED6144_MODEL_SCREEN)
+  include("${LIE_ROOT}/cmake/qwen-q8-fixed6144-model.cmake")
+  lie_qwen_q8_fixed6144_model_check("${LIE_QWEN_Q2_OPTIMIZED}" "${LIE_HIP_ARCHITECTURE}")
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/vector.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC=1")
+  # Parse libstdc++ chrono/format before HIP's legacy __noinline__ macro.
+  # The numerical HIP recipe already uses this include order.
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS
+    "-include" "chrono")
+endif()
 option(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC
   "Build the internal R501 clock-free HC MoE model comparison" OFF)
 if(LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC)

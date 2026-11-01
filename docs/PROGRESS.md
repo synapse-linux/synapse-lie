@@ -1,3 +1,24 @@
+## 2026-11-01 — R704 implements reached AR Q8 fixed6144 and completes local tests
+
+The current generic Q8 numerical body is extracted once; all96 selected native
+functions and full metadata remain exact in both compiled objects. Private
+M2560/K6144 keeps every per-lane block and original dot/scale/FMA/butterfly,
+but expresses24 equal groups with scalar loop control instead of per-lane
+EXEC retirement. Static metadata14->13VGPR,12->10SGPR,zero LDS/scratch;
+this is not an occupancy or performance measurement.
+
+Six CTests pass, including ASan/UBSan/LSan1 and actual-entry41-refusal checks,
+selected-profile source composition and four configuration refusals. The real
+executor compiles in C++20 OFF/ON; only ON references the new entry. The private
+recipe carries explicit ordinary non-MTP semantics to SSM/attention outputs.
+All failures are preserved, including the unqualified base-profile indexer
+anchor and GCC16/HIP include-order correction. Actual clients, GPU arrays,
+loaded module and timings remain to qualify; normal R654 is unchanged.
+No new GPU/model request or PP/TG result. Next: complete-operator GPU numerical
+and timing qualification before model ABBA, preserving every signed sample.
+
+[Implementation, actual tests and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-FIXED6144-PREPARATION-R704.md).
+
 ## 2026-11-01 — R702 full256K model test completed and published
 
 All eight original-Q2 C1 ordinary-AR commands, independent review and driver

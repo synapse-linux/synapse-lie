@@ -1,0 +1,26 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-fixed6144-r704
+    Start 1: q8-fixed6144-binding-normal
+1/4 Test #1: q8-fixed6144-binding-normal .......   Passed    0.00 sec
+    Start 2: q8-fixed6144-original-normal
+2/4 Test #2: q8-fixed6144-original-normal ......   Passed    0.00 sec
+    Start 3: q8-fixed6144-binding-sanitized
+3/4 Test #3: q8-fixed6144-binding-sanitized ....Subprocess aborted***Exception:   0.00 sec
+==88==LeakSanitizer has encountered a fatal error.
+==88==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==88==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 4: q8-fixed6144-original-sanitized
+4/4 Test #4: q8-fixed6144-original-sanitized ...Subprocess aborted***Exception:   0.00 sec
+==91==LeakSanitizer has encountered a fatal error.
+==91==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==91==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+50% tests passed, 2 tests failed out of 4
+
+Total Test time (real) =   0.01 sec
+
+The following tests FAILED:
+	  3 - q8-fixed6144-binding-sanitized (Subprocess aborted)
+	  4 - q8-fixed6144-original-sanitized (Subprocess aborted)
+Errors while running CTest

@@ -1,0 +1,265 @@
+{
+  "axis": "compile-time reached shape and loop/address bounds",
+  "hypothesis": "Fixed M2560/K6144 permits simpler address and loop control than the current generic one-wave Q8 operator; measure instead of assuming.",
+  "control": "selected R654 generic one-wave original Q8_0/Q8_1, native32-lane butterfly",
+  "candidate": "same shared numerical body with M2560/K6144/rows1 constant; private only",
+  "current_stage_table": [
+    {
+      "arm": "OFF",
+      "phase": "preparation",
+      "family": "runtime buffer operations",
+      "ms_per_unit": 72.172618,
+      "share_percent": 82.80391347136269,
+      "calls_per_unit": 1561.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "preparation",
+      "family": "one-time model preparation",
+      "ms_per_unit": 6.544993,
+      "share_percent": 7.5090948487233,
+      "calls_per_unit": 1.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "preparation",
+      "family": "HC one-time panel preparation",
+      "ms_per_unit": 6.077286,
+      "share_percent": 6.972492865434421,
+      "calls_per_unit": 96.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "preparation",
+      "family": "activation and casts",
+      "ms_per_unit": 2.365981,
+      "share_percent": 2.7144988144795876,
+      "calls_per_unit": 180.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "routed experts and preparation",
+      "ms_per_unit": 374.0152736328125,
+      "share_percent": 25.166744177567463,
+      "calls_per_unit": 288.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "attention and indexer",
+      "ms_per_unit": 313.937773375,
+      "share_percent": 21.124248626167965,
+      "calls_per_unit": 143.15625
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "dense Q8/F16 matrix projection",
+      "ms_per_unit": 305.221606140625,
+      "share_percent": 20.537755061705237,
+      "calls_per_unit": 218.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "HC projection and mixing",
+      "ms_per_unit": 304.56634971875,
+      "share_percent": 20.49366415980205,
+      "calls_per_unit": 292.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "GDN and PLE recurrent state",
+      "ms_per_unit": 121.5396605234375,
+      "share_percent": 8.178162121862076,
+      "calls_per_unit": 257.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "Q8 and small dense projection",
+      "ms_per_unit": 50.058881921875,
+      "share_percent": 3.368362641734534,
+      "calls_per_unit": 84.90625
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "normalization",
+      "ms_per_unit": 5.2509356953125,
+      "share_percent": 0.3533250234762432,
+      "calls_per_unit": 17.90625
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "Q8 activation quantization",
+      "ms_per_unit": 5.0541855859375,
+      "share_percent": 0.3400860997781426,
+      "calls_per_unit": 25.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "expert router",
+      "ms_per_unit": 3.15231653125,
+      "share_percent": 0.2121131122216439,
+      "calls_per_unit": 48.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "activation and casts",
+      "ms_per_unit": 1.3413266796875,
+      "share_percent": 0.09025520556516596,
+      "calls_per_unit": 4.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "expert counts and combine",
+      "ms_per_unit": 0.8230374375,
+      "share_percent": 0.05538055287672079,
+      "calls_per_unit": 49.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "runtime buffer operations",
+      "ms_per_unit": 0.6106139453125,
+      "share_percent": 0.04108699840964647,
+      "calls_per_unit": 242.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "prefill",
+      "family": "embedding",
+      "ms_per_unit": 0.57686678125,
+      "share_percent": 0.038816218833106673,
+      "calls_per_unit": 1.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "Q8 and small dense projection",
+      "ms_per_unit": 18.989995,
+      "share_percent": 50.961801610457755,
+      "calls_per_unit": 303.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "HC projection and mixing",
+      "ms_per_unit": 7.023254,
+      "share_percent": 18.847697274688798,
+      "calls_per_unit": 290.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "routed experts and preparation",
+      "ms_per_unit": 4.771998,
+      "share_percent": 12.806196913769657,
+      "calls_per_unit": 96.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "attention and indexer",
+      "ms_per_unit": 4.013418,
+      "share_percent": 10.770461598112067,
+      "calls_per_unit": 96.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "GDN and PLE recurrent state",
+      "ms_per_unit": 1.296841,
+      "share_percent": 3.4802196505216383,
+      "calls_per_unit": 149.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "Q8 activation quantization",
+      "ms_per_unit": 0.434989,
+      "share_percent": 1.1673422305130365,
+      "calls_per_unit": 314.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "expert router",
+      "ms_per_unit": 0.28327,
+      "share_percent": 0.7601871165418617,
+      "calls_per_unit": 48.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "expert counts and combine",
+      "ms_per_unit": 0.163834,
+      "share_percent": 0.4396670881191773,
+      "calls_per_unit": 48.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "activation and casts",
+      "ms_per_unit": 0.145478,
+      "share_percent": 0.3904066838714899,
+      "calls_per_unit": 109.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "normalization",
+      "ms_per_unit": 0.125278,
+      "share_percent": 0.3361976968479943,
+      "calls_per_unit": 18.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "runtime buffer operations",
+      "ms_per_unit": 0.007519,
+      "share_percent": 0.020178087793547704,
+      "calls_per_unit": 1.0
+    },
+    {
+      "arm": "OFF",
+      "phase": "decode",
+      "family": "embedding",
+      "ms_per_unit": 0.00732,
+      "share_percent": 0.019644048762969702,
+      "calls_per_unit": 1.0
+    }
+  ],
+  "source_price_evidence": "r703-current-q8-shape-price/intake.json",
+  "bandwidth_verdict": "UNVERIFIED: logical source requests are not physical counters or a ceiling",
+  "boundaries": {
+    "ordinary_AR_only": true,
+    "explicit_non_MTP_gate": true,
+    "rows": 1,
+    "m": 2560,
+    "k": 6144,
+    "storage": "original Q8_0 weights / Q8_1 input / F32 output",
+    "no_precision_conversion": true
+  },
+  "normal_default_changed": false,
+  "implemented_shared_C17_policy": true,
+  "actual_provider_caller_connected": false,
+  "GPU_numerics": false,
+  "operator_timing": false,
+  "model_benchmark": false,
+  "quality_assessed": false,
+  "MTP_paused": true,
+  "future_grant": false,
+  "actual_provider_source_connected": true,
+  "actual_provider_caller_compiled": true,
+  "clients_linked": false,
+  "uniform_24_group_loop": true,
+  "CPU_CTests": 6
+}

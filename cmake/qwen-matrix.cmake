@@ -245,6 +245,14 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/f16_project
 
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/q8_ahead_body.inc)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/q8_k_cooperative_body.inc)
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  kernels/hip/qwen_flash/q8_vector_body.inc
+  kernels/hip/qwen_flash/q8_fixed6144_entry.inc)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q8_fixed6144.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_q8_fixed6144.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  cmake/qwen-q8-fixed6144-model.cmake
+  adapters/gufo-state/qwen-q8-fixed6144-model-edits.json)
 
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/gdn_rows_body.inc
