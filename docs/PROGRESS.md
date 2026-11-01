@@ -1,3 +1,29 @@
+## 2026-11-01 — R702 analysis readiness checked while the original GPU window continues
+
+R701 remains the latest completed model throughput test; R702 is still active.
+Both control/candidate warmups through all128 frontiers now complete with
+command/review0; the four measured ABBA walks remain open at observation.
+The actual original launcher and CPU-only completion worker both pass exact
+PID/start/owner/working-directory checks. No second GPU workload is launched.
+
+The full-context calculator passes1288 independent Fraction comparisons on
+saved historical R653 raw data, including all128 AB/BA PP/AR strata, full768
+sample accounting, warmup exclusion and corrupted-last-frontier controls.
+Decision checks cover8 cases and8 malformed inputs, including retention of
+tiny positives and the frozen repeatable-AR-loss guard. These are CPU-only
+method checks, not new R702 rates. All worker stage sources are unchanged;
+their actual execution follows terminal collection/retirement. The first
+observer's relative-argument refusal and exit1 remain; corrected path
+resolution passes without changing the frozen model plan or workload.
+
+The benchmark README and latest-test ledger now point to R701 and active R702;
+historical unfinished statuses no longer conceal their completed follow-ups.
+Normal R654 and the MTP optimization pause remain unchanged. Full-model
+review, all signed context/order results and final normal-admission decision
+are still required; no goal completion or full256K speedup is claimed.
+
+[CPU readiness receipt](development/validation/qwen-ssm-group8-full256k-analysis-preparation-r702-2026-11-01.json).
+
 ## 2026-11-01 — R702 full256K group8 comparison admitted, still in progress
 
 The previous goal turn made progress:06995adc1 corrected the host lookup and

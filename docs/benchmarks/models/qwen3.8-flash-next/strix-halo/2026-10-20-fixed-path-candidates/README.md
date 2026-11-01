@@ -1,9 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
-R652 completes the current SSM original-model comparison (+0.396871%PP
-through8K);R651 is its separate GPU operator qualification. The entries below preserve older historical checkpoints and are
-not the current selected build/result.
+[R701](SSM-GROUP8-MODEL8K-R701.md) is the latest completed original-Q2
+C1 AR corpus-walk comparison, PP2048/chunk2048/TG128 through8K. Aggregate
+PP1609.556 ->1617.130 tok/s (+0.470563%); all8 commands, independent review,
+147 artifact hashes, exact CPU replay and external retirement pass. Context
+and order losses remain in the report; the observed AR aggregate is not a
+causal decode gain.
+
+[R702](SSM-GROUP8-MODEL256K-R702-PREPARATION.md) is the same candidate's
+active full256K qualification. Both diagnostic profiles and both complete
+control/candidate warmups pass. Four measured ABBA walks and final
+review/retirement remain open at the recorded observation. No final256K
+rates or normal promotion are claimed. Normal R654 remains selected.
+
+## Historical checkpoints
+
+The entries below preserve their original checkpoint status. References to
+running campaigns or selected builds here are historical; use the current
+test ledger above for present status.
 
 
 [R636 full256K qualification](Q2-CODE-GLOBAL32-MODEL256K-R636-PLAN.md)

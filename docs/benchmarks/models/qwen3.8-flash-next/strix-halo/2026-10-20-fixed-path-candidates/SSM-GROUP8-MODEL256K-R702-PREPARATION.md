@@ -22,7 +22,9 @@ warmup must independently establish all128 outputs before other walks pass.
 - [x] Live boot/registry/KFD/modelstat/storage/CPU/RAM/disk/profiler gates pass.
 - [x] Native256K profile command and per-case review exit0.
 - [x] Group8 256K profile command and per-case review exit0.
-- [ ] Complete control and candidate process warmups through256K.
+- [x] Complete control process warmup through256K; command and per-case review exit0.
+- [x] CPU analysis readiness:1288 independent rate comparisons and8 decision/8 malformed-input checks.
+- [x] Complete candidate process warmup through256K; command and per-case review exit0.
 - [ ] Four complete measured ABBA walks through all128 frontiers.
 - [ ] Collection/hash, full independent model review and exact saved CPU replay.
 - [ ] Owned retirement, strong/release receipts and external verification.
@@ -33,11 +35,28 @@ geometry. The full comparison/ledger and all unprofiled throughput checks are
 still open; profile timing is not PP/TG. NormalR654 remains selected and MTP
 optimization remains paused.
 
+At `2026-11-01T00:37:03.892332+00:00`, both profiles and both full-context
+warmups have exit0. The original exact launcher identity is live; the measured
+ABBA campaign remains in progress. The immutable
+`through-warmups-observation.json` preserves this observation without implying
+future liveness or a final rate result.
+
 The same local launcher is retained: PID2821121/start51267998, live tool
 session36268. Its host PID namespace must be used for process checks; a sandbox
 PID-view absence is not evidence that this host launcher ended. Read its
 actual driver result when terminal; never restart solely from an observation
 timeout. The existing keeper bounds requests and handles failure retirement.
+
+The CPU-only completion worker waits for that original driver's terminal
+receipt, then collects, replays, analyzes all128 context/order strata and
+verifies publication. Its sources are hash-bound; it cannot start or restart
+a model request. The rate-calculator checks use the saved historical R653
+raw review, explicitly not R702 timings. Actual R702 review/replay/publication
+remain pending. Syntax and source identities pass for all completion stages.
+The first readiness observer rejected a relative command argument; its exit1
+and source are retained. Resolving the argument against the verified process
+working directory passes with both exact PID/start identities; no GPU work
+or frozen workload file was changed.
 
 Limits: CPU100C,900s/profile,1500s/walk,600s review,12000s whole. The comparable
 earlier full-context campaign took5707.606s; this historical elapsed time is
