@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: MIT -->
+# R702: full-context group8 qualification in progress
+
+This is an admitted test, not a completed performance result. The same saved
+R700/R701 executable and numerical images are reused; no model or kernel
+build, quantization, precision or default change occurs. R701's small positive
+through8K is retained with all context/order losses and AR guard limits.
+
+The new scope measures every2048-token frontier through262144, C1 ordinary AR,
+PP2048/chunk2048/TG128, same physical IDs,capacity262273/Yarn2,RAM0/liveOFF/
+SSD0/restoreauto and temporary snapshot timing policy. It requires two256K/TG1
+profiles, two complete process warmups and four complete ABBA walks. All768
+unprofiled full128-ID output streams and128 prefixes remain mandatory.
+The old full-context receipt supplies only a hash-bound regression oracle;
+its timings are not reused. First4 oracle vectors match R701; the new control
+warmup must independently establish all128 outputs before other walks pass.
+
+- [x] Saved source/binary/numerical image identities reverified; no rebuild.
+- [x] 212 CPU method refusals and24 unchanged ownership helpers pass.
+- [x] 22 fresh-state/external-binding refusals pass.
+- [x] R701147hash/replay/strong/release/retirement verified before fresh freeze.
+- [x] Live boot/registry/KFD/modelstat/storage/CPU/RAM/disk/profiler gates pass.
+- [x] Native256K profile command and per-case review exit0.
+- [x] Group8 256K profile command and per-case review exit0.
+- [ ] Complete control and candidate process warmups through256K.
+- [ ] Four complete measured ABBA walks through all128 frontiers.
+- [ ] Collection/hash, full independent model review and exact saved CPU replay.
+- [ ] Owned retirement, strong/release receipts and external verification.
+- [ ] Publish all contexts/orders, AR guards and normal-admission decision.
+
+Both profiled paths reach4608 target calls over128 chunks with the required
+geometry. The full comparison/ledger and all unprofiled throughput checks are
+still open; profile timing is not PP/TG. NormalR654 remains selected and MTP
+optimization remains paused.
+
+The same local launcher is retained: PID2821121/start51267998, live tool
+session36268. Its host PID namespace must be used for process checks; a sandbox
+PID-view absence is not evidence that this host launcher ended. Read its
+actual driver result when terminal; never restart solely from an observation
+timeout. The existing keeper bounds requests and handles failure retirement.
+
+Limits: CPU100C,900s/profile,1500s/walk,600s review,12000s whole. The comparable
+earlier full-context campaign took5707.606s; this historical elapsed time is
+not a completion estimate or a new speed result. Owner-waived leases/ports
+are empty. No new remote build/install/tuning/model hash/conversion/cleanup,
+foreign process termination, Terminal Bench, reservation or future grant.
+
+Plan `2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6`.
+Local evidence: `evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/`.
+`active-observation.json` is a timestamped observation, not proof of future
+liveness. `observe-active.py` checks the existing exact PID/start in the host
+namespace and never launches or restarts a workload.
+
+[Prior actual model result](SSM-GROUP8-MODEL8K-R701.md).
+[Experiment/test index](LATEST-EXPERIMENT-TESTS.md).

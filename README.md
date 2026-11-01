@@ -2,6 +2,11 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R702 full256K comparison in progress](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-PREPARATION.md):
+both native/candidate diagnostic profiles pass; complete warmups/ABBA,
+retirement and final long-context PP/TG remain open. Same R701 binary;
+normalR654 unchanged and MTP optimization paused.
+
 [R701 actual group8 model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL8K-R701.md):
 all eight commands/review/replay pass; PP1609.556 to1617.130 tok/s(+0.470563%)
 through8K. Both whole-curve orders improve,2K/8K cell signs oppose. All147

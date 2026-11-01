@@ -1,3 +1,23 @@
+## 2026-11-01 — R702 full256K SSM group8 comparison frozen
+
+Run `lie-ssm-group8-model256k-20261101-r702`, plan
+`2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6`.
+Same exact R700/R701 saved binary and38 numerical images; sole
+LIE_DIAG_SSM_GROUP8 OFF/ON. C1 ordinary AR PP2048/chunk2048/TG128,
+128physical frontiers2K..256K,capacity262273/Yarn2,RAM0/liveOFF/SSD0,
+restoreauto/temporary snapshot measurement unchanged,noMTP. Two256K/TG1
+profiles, two complete full-context process warmups,four measured ABBA walks;
+768 full128-ID output streams and4608target calls/profile required. No new
+binary/kernel build,precision conversion or context-fitted selector.
+212 method/22 fresh-state controls and24 unchanged owned helpers pass.
+R701147hashes/exact replay/strong/release/retirement verified;fresh boot/
+registry/KFD/modelstat/source-storage/CPU/RAM/disk/profiler checks pass.
+Runtime repeats gates before stage. Owner-waived leases=[]/ports=[],CPU100C,
+900s/profile,1500s/walk,600s review,12000s whole;stop first failure. Keeper
+owns collection/hash/review/strong retirement/release;external verification
+and final notice follow. No remote build/install/tuning/model hash/cleanup/
+Terminal Bench/foreign termination or future grant. NormalR654 stays selected.
+
 ## 2026-11-01 — R701 FINE: actual model comparison and retirement pass
 
 Run `lie-ssm-group8-model8k-20261101-r701`, plan

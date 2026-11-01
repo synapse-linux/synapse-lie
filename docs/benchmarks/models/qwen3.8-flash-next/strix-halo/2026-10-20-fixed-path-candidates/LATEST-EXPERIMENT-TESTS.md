@@ -3,6 +3,12 @@
 
 ## Measured results at a glance
 
+R702 is [in progress through256K](SSM-GROUP8-MODEL256K-R702-PREPARATION.md).
+Both complete native/candidate profiles pass; warmups/ABBA, complete review,
+retirement and long-context rates are not yet complete. This is not a new
+performance row or a normal promotion. The last completed throughput remains
+R701 below.
+
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
 | [R701](SSM-GROUP8-MODEL8K-R701.md) | Original-Q2 C1 AR corpus-walk PP2048/TG128,2K/4K/6K/8K | Aggregate PP1609.556 ->1617.130 tok/s(+0.470563%) | All8 commands/review/replay/147 hashes pass;both whole-curve orders positive,2K/8K cell signs oppose;normal admission/full-context guards open |

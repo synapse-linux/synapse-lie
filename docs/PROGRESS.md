@@ -1,3 +1,23 @@
+## 2026-11-01 — R702 full256K group8 comparison admitted, still in progress
+
+The previous goal turn made progress:06995adc1 corrected the host lookup and
+stale selector and qualified the actual R701 model ABBA. R702 reuses those
+exact saved binaries/numerical images; no production source or algorithm edit.
+212 CPU method/22 fresh-state controls and24 unchanged ownership helpers pass.
+The long oracle's128 complete output vectors and physical input hash are bound;
+first4 match R701. Historical timings are not reused.
+
+Fresh R701 release/boot/registry/KFD/modelstat/CPU/RAM/disk/storage gates pass;
+the new bounded scope is admitted. Both256K diagnostic profiles exit0 and
+reach4608 target calls each. The original local launcher remains active under
+PID2821121/start51267998/session36268. Warmups and four full ABBA walks, all
+context/order rates, complete review/hash/replay and retirement remain open.
+Do not confuse profile passage or a timestamped status file with a finished
+benchmark. CPU100C,900s/profile,1500s/walk,12000s whole,stop first failure.
+NormalR654 is unchanged; MTP optimization stays paused; broader targets open.
+
+[Exact scope and completion checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-PREPARATION.md).
+
 ## 2026-11-01 — R700 host correction and R701 actual model benchmark completed
 
 The previous turn made progress by independently auditing/publishing the failed

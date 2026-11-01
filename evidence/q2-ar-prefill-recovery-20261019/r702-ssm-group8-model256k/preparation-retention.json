@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "scope": "Frozen preparation and immutable live-process observation only",
+  "files": 45,
+  "lossless_wrappers": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/replay.py",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/replay.py.raw.json"
+    }
+  ],
+  "original_frozen_bytes_unchanged": true,
+  "active_workload_files_excluded": true,
+  "model_result_claimed": false,
+  "observer_uses_GPU": false,
+  "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+  "future_grant": false
+}

@@ -16,8 +16,8 @@
     "future_grant": false,
     "label": "lie-ssm-group8-model8k-20261101-r701"
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Retain the small positive without a gain floor. Qualify the same supported variant through256K before normal admission; preserve every context/order loss and unchanged AR guards. Re-attribution of both closed traces accounts for194kernel/58family rows: prioritize current routed/HC/dense prefill and Q8/HC decode. No new GPU plan or fitted context cutoff; targets remain open.",
+  "owned_gpu_work_remaining": true,
+  "next": "Continue admitted R702 full256K on the same live session36268; never restart from an observation timeout or sandbox PID absence. After terminal collect/hash/review/replay and verify retirement/release. No full256K PP/TG yet; normalR654 retained and MTP optimization paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -23044,7 +23044,7 @@
     "ports": [],
     "future_grant": false
   },
-  "owned_GPU_work_remaining": false,
+  "owned_GPU_work_remaining": true,
   "r678_current_phase_intake": {
     "record": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PHASE-COSTS-R678.md",
     "GPU_used": false,
@@ -23167,12 +23167,13 @@
     "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred."
   },
   "latest_local_preparation": {
-    "label": "R700",
+    "label": "R702",
     "passed": true,
-    "GPU_used": false,
-    "host_CTests": 14,
-    "actual_old_key_object_rejected": true,
-    "all38_numerical_images_exact": true
+    "new_binary_or_kernel": false,
+    "method_refusals": 212,
+    "fresh_state_refusals": 22,
+    "owned_helpers_unchanged": 24,
+    "actual_GPU_qualification": "in_progress"
   },
   "latest_operator_qualification": {
     "label": "R697",
@@ -23341,5 +23342,36 @@
     "unclassified_ns": 0,
     "source": "r701-ssm-group8-model8k/intake.json",
     "physical_bandwidth_measured": false
+  },
+  "active_window": {
+    "schema": "lie.active-window-observation.v1",
+    "observed_at": "2026-11-01T00:09:10.301685+00:00",
+    "label": "lie-ssm-group8-model256k-20261101-r702",
+    "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
+    "verified_local_launcher_PID": 2821121,
+    "verified_local_launcher_start_ticks": 51267998,
+    "live_process_verified": true,
+    "local_tool_session_id": 36268,
+    "observation_scope": "Host PID namespace matching the escalated owned launcher; sandbox PID view is not authoritative",
+    "completed_cases": [
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      }
+    ],
+    "terminal": false,
+    "performance_result_available": false,
+    "expected_whole_bound_s": 12000,
+    "observer_uses_GPU": false,
+    "restart_requested": false,
+    "future_grant": false
   }
 }
