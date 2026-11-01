@@ -37785,3 +37785,5 @@ futuregrant remains;R584selected,MTPpaused,larger P01/P05/E/F/targets stay open.
 ## 2026-11-01 — R715 original-model full256K comparison started
 
 Exact R714 captured binary now runs OFF/ON original Qwen Q2 through shared core. Both masked preflights pass and the first control diagnostic has a live keeper/owned GPU client at the retained observation. Frozen eight-command scope includes all128frontiers,full process warmups,ABBA,PP2048/chunk2048/TG128,C1AR/noMTP,output-ID witnesses and exact early/late dispatch. All terminal qualification/results remain pending;normalR654 selected,R702 latest completed model result,MTPpaused. No new PP/TG claim. [Frozen scope/admission](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md).
+
+R715 checkpoint 2026-11-01T05:36:28.921874+00:00: both256K diagnostic/model commands and independent case reviews exit0;actual early/late compact-tag dispatch verified through shared core. Same keeper/owned GPU client live in control warmup at14K. Full unprofiled warmups/ABBA/final review remain pending;no new model PP/TG result.
