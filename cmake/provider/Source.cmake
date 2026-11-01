@@ -110,6 +110,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
   lie_qwen_f32_prefill_selection("${state_access}" attention_wave_precise)
   lie_qwen_attention_wave_model_check("${attention_wave_optimized}"
     "${LIE_HIP_ARCHITECTURE}" "${attention_wave_precise}")
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-attention-tagged-model.cmake")
+  lie_qwen_attention_tagged_model_check("${attention_wave_optimized}"
+    "${LIE_HIP_ARCHITECTURE}" "${attention_wave_precise}")
   include("${LIE_SOURCE_ROOT}/cmake/qwen-q2-reuse4-model.cmake")
   lie_qwen_q2_reuse4_model_check("${attention_wave_optimized}" "${LIE_HIP_ARCHITECTURE}")
   include("${LIE_SOURCE_ROOT}/cmake/qwen-iq2-header-reuse-model.cmake")
@@ -424,6 +427,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
       endif()
       if(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC)
         list(APPEND manifests qwen-attention-wave-model-entry-edits.json)
+      endif()
+      if(LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC)
+        list(APPEND manifests qwen-attention-tagged-model-entry-edits.json)
       endif()
       # One common model/borrow lifetime and both HC consumers. Definitions on
       # the owning target keep unqualified builds preprocessor-native.

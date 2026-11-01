@@ -18,6 +18,7 @@ foreach(mode IN ITEMS normal sanitized)
     set(target attention_wave_${contract}_${mode})
     add_executable(${target} ${source} ../attention-query-group-plan.c
       "${LIE_ROOT}/src/models/qwen_attention_view.c"
+      "${LIE_ROOT}/src/models/qwen_attention_model.c"
       "${LIE_ROOT}/src/models/qwen_attention.c" "${LIE_ROOT}/src/dispatch.c")
     target_include_directories(${target} PRIVATE "${LIE_ROOT}/include")
     target_compile_definitions(${target} PRIVATE LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC=1)

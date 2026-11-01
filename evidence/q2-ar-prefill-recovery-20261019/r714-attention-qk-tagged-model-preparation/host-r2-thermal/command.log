@@ -1,0 +1,7 @@
+{"role": "tagged", "step": 0, "actual_exit_code": 0}
+{"role": "tagged", "step": 1, "actual_exit_code": 0}
+{"role": "tagged", "step": 2, "actual_exit_code": 0}
+{"role": "legacy", "step": 0, "actual_exit_code": 0}
+{"role": "legacy", "step": 1, "actual_exit_code": 0}
+{"role": "legacy", "step": 2, "actual_exit_code": 0}
+{"passed": true, "CTests": 16, "GPU_used": false}

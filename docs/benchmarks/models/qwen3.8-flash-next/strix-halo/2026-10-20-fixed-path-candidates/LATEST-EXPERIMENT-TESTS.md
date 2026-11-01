@@ -3,6 +3,13 @@
 
 ## Measured results at a glance
 
+[R714 shared-core model binding](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md)
+completes16 normal/sanitizer CTests,actual saved-handle interception and all
+three frontend links. Normal HC-panel/source/flags,37 selected GPU images and
+the exact R713 private image are retained. CPU/static evidence only: the new
+original-model PP/TG and actual model-launch gate remain pending. R713 below
+remains the latest actual GPU measurement;normalR654 selected,MTPpaused.
+
 [R713 actual compact-tag attention GPU comparison](ATTENTION-QK-TAGGED-R713.md)
 passes23 complete arrays/101117952 bit-exact elements,graphs/images,36 hashes,
 independent replay and external retirement. All four saved-actual mask means
@@ -64,6 +71,7 @@ Normal R654 remains selected. [Context table and interpretation](SSM-GROUP8-MODE
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
+| [R714](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md) | Shared C17 model caller,16 CPU/sanitizer CTests,actual HIP key interception,three frontend links and38 exact images | No new model/GPU timing at this preparation checkpoint | Model launch/full PP2048-TG128 through256K remains pending;normalR654 retained |
 | [R713](ATTENTION-QK-TAGGED-R713.md) | Actual GPU complete attention; eight cells through256K | All saved-actual masks improve -0.377964% to -1.241052% in both orders;identical256K +0.370037% retained | Numerics/images/replay/36 hashes/two scans pass;retain for shared-core model gate,no default switch |
 | [R712](ATTENTION-QK-TAGGED-PREPARATION-R712.md) | Actual HIP/C17 build,six normal/sanitizer CTests,seven exact native functions,48 branch mutants | CPU/static preparation only | Actual operator follow-up completed by R713;model gate remains |
 | [R711](ATTENTION-QK-PRUNE-R711.md) | Actual GPU full attention; saved actual/identical masks at8K/32K/128K/256K; four measured pairs/cell | Actual masks latency +11.829206% to +16.792024%; identical +2.278471% to +3.088559% | All23 arrays/101117952 bit-exact elements,graphs/images/replay/36 hashes/two scans pass;all eight cells/both orders slower;privateOFF,no modelPP/TG |

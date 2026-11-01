@@ -1,0 +1,40 @@
+[
+  {
+    "role": "tagged",
+    "argv": [
+      "cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_tagged_model",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-contract-r714",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "role": "tagged",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-contract-r714",
+      "-j",
+      "1"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "role": "tagged",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-contract-r714",
+      "-j",
+      "1",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 8
+  }
+]

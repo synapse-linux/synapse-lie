@@ -361,6 +361,8 @@ option(LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC
   "Build the internal qualified reuse-aware Q2 prefill comparison" OFF)
 option(LIE_QWEN_IQ2_HEADER_REUSE_MODEL_DIAGNOSTIC
   "Build the internal qualified IQ2 header-reuse prefill comparison" OFF)
+option(LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC
+  "Build the internal qualified compact-tag QK model comparison" OFF)
 option(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC
   "Build the internal qualified late-V attention staging comparison" OFF)
 option(LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC
@@ -615,6 +617,8 @@ if(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC)
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
     "LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC=1")
 endif()
+include("${LIE_ROOT}/cmake/qwen-attention-tagged-model.cmake")
+lie_qwen_attention_tagged_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")
 if(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC)
   include("${LIE_ROOT}/cmake/qwen-attention-wave-model.cmake")
   lie_qwen_attention_wave_model_check("${LIE_QWEN_Q2_OPTIMIZED}"

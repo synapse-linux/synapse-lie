@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_only": true,
+  "CTests": 16,
+  "commands": [
+    {
+      "role": "tagged",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_tagged_model",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-contract-r714",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "role": "tagged",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-contract-r714",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "role": "tagged",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-contract-r714",
+        "-j",
+        "1",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "role": "legacy",
+      "argv": [
+        "cmake",
+        "-G",
+        "Ninja",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention_wave_model",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-legacy-model-contract-r714",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "role": "legacy",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-legacy-model-contract-r714",
+        "-j",
+        "1"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "role": "legacy",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-legacy-model-contract-r714",
+        "-j",
+        "1",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "include/lie/qwen_attention_model.h": "3592e39628b0482f2d257abdb85e2447e22d321b02b48e6827fda82cf4951617",
+    "include/lie/qwen_attention_wave_model.h": "74a6631b2be81e24bc536d1bf585063b9d662c8e40456d0f3379e21c05283f9b",
+    "include/lie/hip_qwen_attention_tagged_model.h": "34db7f6461ae1b7b9c31942c78ceaa58e9d92fc03cb38c1f23cc030441ee62d0",
+    "src/models/qwen_attention_model.c": "850ede729328fe1c8e9f84033769e46d7a6c87ce7e8a1ef0a283f0a4bc0175de",
+    "src/models/qwen_attention_wave_model.c": "de457bf759aacebaa56ec7dee87c7115d0713701ebfd33ec93c5ff0ef6bcf6cc",
+    "src/models/qwen_attention_wave_submit.c": "36799fc55d753816a8b4d0ba5365e33115563792527f7a6c8687dfdf070e2d1f",
+    "src/models/qwen_attention_tagged_submit.c": "aa160cd843bcfe36adae25bb1f69995273488af34291b68a21bd9985cbd9ff64",
+    "kernels/hip/qwen_flash/attention_tagged_residency.hip": "75f3a0a378fc1683d84d8d756a9aab6eae30614038d69d35f496bdbb9f69748b",
+    "cmake/qwen-attention-tagged-model.cmake": "efd34d48cff6bb342c3af2cb08945d42586b4ae8c1864fd3ace98c35e835d5bb",
+    "cmake/qwen-matrix.cmake": "92786f7d72963530ac076bb39a46a1f5f2055c060a6674438b30fdb9403ea0f7",
+    "cmake/provider/Source.cmake": "8dbed2e0b59cd5ed217f2d42eacccf4307cd9118c94683f6967ae7025f212304",
+    "cmake/provider/Build.cmake": "ca2b409b730f9d9cb373a9b67d72b026eb920c41ed748acbffea421081f5e12f",
+    "cmake/gufo-runtime/CMakeLists.txt": "1242b8707ef6ed2ecef7f7446029683b7760646a234206a3fe8f22ff983f56bd",
+    "adapters/gufo-state/qwen-attention-tagged-model-entry-edits.json": "00151c2772120ed201d7407b5495b0ba5d96959755031a643b9a1ab76b4a2f6f",
+    "tests/qwen_attention_tagged_model_recipe.cmake": "4e42032ea547b82eae72fd3cd1059afd99ab9b88a2054a2dfdf95133fbf8c371",
+    "tests/test_qwen_attention_tagged_residency.cpp": "6f701c7ee73574c360961fe52133b8b77041b1f2d2169295df25b4e3a62d9cb1",
+    "tools/qualification/attention_tagged_model/CMakeLists.txt": "5ea3a428f62ea4448bc20adce2dc066f883b00100a769565daf9c3e21a647826",
+    "tools/qualification/test-attention-tagged-model.c": "75c70b965d6c4f95bddcf585ee2261586ca1a11007ef1ffcf00e2d9643fc060e",
+    "tools/qualification/attention_wave_model/CMakeLists.txt": "a2b67ed3a0b5e54f28753d1d01c20f9da2cda332a7260be583e37884e1637f6d"
+  }
+}

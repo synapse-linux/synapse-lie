@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R712/R713 compact-list QK query tags implemented and GPU-qualified. Actual-mask operator positives at8K/32K/128K/256K retained with identical256K counterevidence;shared-core model gate next,normalR654 unchanged.",
+  "latest_completed_block": "R714 shared-core compact-tag model caller built and linked;16 CPU/sanitizer tests and actual HIP key interceptor pass. R713 operator positives retained;new model GPU gate pending,normalR654 selected.",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
     "label": "lie-attention-qk-tagged-20261101-r713",
@@ -21,7 +21,7 @@
     "external_scans": 2
   },
   "owned_gpu_work_remaining": false,
-  "next": "Retain the compact-tag candidate for shared-core original-model qualification,including the dense256K loss and every order/sample. No automatic context cutoff,no minimum-gain floor and no default promotion before the model gate.",
+  "next": "Freeze and run the fixed original-Q2 shared-core PP2048/TG128 C1 AR comparison through256K;verify both early/late dispatch and unchanged other routes. Retain identical256K counterevidence;no fitted cutoff.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -460,7 +460,7 @@
     "artifact_hashes": 31,
     "external_passed": true
   },
-  "optimization_status": "active_goal;normalR654selected;R713operatorpositive_retained_for_model_gate;MTPpaused",
+  "optimization_status": "active_goal;normalR654selected;R714model_binding_complete;model_GPU_gate_next;MTPpaused",
   "r79": {
     "report": "r79-planar-decode-balanced/REPORT.md",
     "jobs": 48,
@@ -3212,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain the compact-tag candidate for shared-core original-model qualification,including the dense256K loss and every order/sample. No automatic context cutoff,no minimum-gain floor and no default promotion before the model gate.",
+  "next_action": "Freeze and run the fixed original-Q2 shared-core PP2048/TG128 C1 AR comparison through256K;verify both early/late dispatch and unchanged other routes. Retain identical256K counterevidence;no fitted cutoff.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Retain the compact-tag candidate for shared-core original-model qualification,including the dense256K loss and every order/sample. No automatic context cutoff,no minimum-gain floor and no default promotion before the model gate.",
+  "next_available_safe_action": "Freeze and run the fixed original-Q2 shared-core PP2048/TG128 C1 AR comparison through256K;verify both early/late dispatch and unchanged other routes. Retain identical256K counterevidence;no fitted cutoff.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -24989,5 +24989,12 @@
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md",
     "decision": "RETAIN_OPERATOR_POSITIVE_WITH_DENSE256K_COUNTEREVIDENCE_FOR_MODEL_GATE",
     "model_performance_measured": false
+  },
+  "latest_attention_qk_tagged_model_preparation": {
+    "label": "R714",
+    "passed": true,
+    "CPU_only": true,
+    "validation": "docs/development/validation/qwen-attention-qk-tagged-model-preparation-r714-2026-11-01.json",
+    "model_caller_GPU_execution_verified": false
   }
 }

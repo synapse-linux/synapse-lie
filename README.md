@@ -2,6 +2,11 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R714 shared-core model binding](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md):
+bench/server/captured links,16 CPU/sanitizer CTests and actual HIP handle-key
+interception pass. All37 selected images and the saved R713 image stay exact;
+normal HC-panel preserved. This is preparation; original-model PP/TG is pending.
+
 [R713 actual compact-tag attention GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md):
 full numerics/graphs/images/replay/36 hashes/retirement pass. Saved-actual mask
 latency improves0.414%/0.378%/1.241%/0.671% at8K/32K/128K/256K,with both order

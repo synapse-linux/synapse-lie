@@ -19,7 +19,7 @@
   },
   "candidate": "tools/qualification/attention-qk-tagged.hip:WmmaQkTaggedAttentionKernel",
   "integer_adapter": "kernels/hip/qwen_flash/attention_qk_compact_tag.h",
-  "caller": "lie_diag_attention_qk_tagged_submit;shared C17 view-plan;no model caller yet",
+  "caller": "Shared executor ordinary_indexer_prefill -> lie_qwen_attention_tagged_model_submit -> exact native/private enqueue",
   "target": "gfx1151/wave32",
   "shape": {
     "query_heads": 24,
@@ -29,7 +29,7 @@
     "keys_per_tile": 16
   },
   "source_arithmetic_and_precision_retained": true,
-  "model_caller_connected": false,
+  "model_caller_connected": true,
   "default_enabled": false,
   "actual_candidate_GPU_launch_verified": true,
   "GPU_numerically_qualified": true,
@@ -40,5 +40,9 @@
   "decision": "RETAIN_OPERATOR_POSITIVE_WITH_DENSE256K_COUNTEREVIDENCE_FOR_MODEL_GATE",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "parent_provenance": "third_party/gufo/qwen-attention-port.json",
-  "SPDX_License_Identifier": "MIT"
+  "SPDX_License_Identifier": "MIT",
+  "model_caller_built_and_linked": true,
+  "model_caller_GPU_execution_verified": false,
+  "shared_C17_request_owner": "src/models/qwen_attention_model.c",
+  "model_preparation": "docs/development/validation/qwen-attention-qk-tagged-model-preparation-r714-2026-11-01.json"
 }

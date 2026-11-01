@@ -22,9 +22,9 @@ set(LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_matrix.h include/lie/qwen_st
   include/lie/qwen_snapshot_host.h include/lie/qwen_vision_sidecar.h include/lie/qwen_vision_resize.h include/lie/qwen_vision_identity.h include/lie/qwen_vision_prompt_plan.h include/lie/qwen_vision_prompt_scope.h include/lie/qwen_vision_prepare.h include/lie/qwen_vision_pixels.h include/lie/vision_image_orientation.h adapters/gufo_matrix_observer.hpp adapters/gufo_matrix_plan.hpp)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_route_tail16.h)
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES
-  src/models/qwen_attention_view.c src/models/qwen_attention_wave_model.c)
+  src/models/qwen_attention_view.c src/models/qwen_attention_model.c src/models/qwen_attention_wave_model.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES
-  include/lie/qwen_attention_view.h include/lie/qwen_attention_wave_model.h)
+  include/lie/qwen_attention_view.h include/lie/qwen_attention_model.h include/lie/qwen_attention_wave_model.h)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_ssm_q8_address.h)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_ssm_lds_layout.h)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES cmake/qwen-ssm-delivery.cmake)
@@ -41,6 +41,13 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   tools/qualification/attention-query-group-plan.c
   adapters/gufo-state/qwen-attention-wave-model-entry-edits.json
   cmake/qwen-attention-wave-model.cmake)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/hip_qwen_attention_tagged_model.h src/models/qwen_attention_tagged_submit.c
+  kernels/hip/qwen_flash/attention_tagged_residency.hip
+  tools/qualification/attention-qk-tagged.h tools/qualification/attention-qk-tagged.hip
+  tools/qualification/attention-qk-prune-entry.inc kernels/hip/qwen_flash/attention_qk_compact_tag.h
+  adapters/gufo-state/qwen-attention-tagged-model-entry-edits.json
+  cmake/qwen-attention-tagged-model.cmake)
 set(LIE_QWEN_NUMERICAL_SOURCES kernels/hip/qwen_flash/small.hip kernels/hip/qwen_flash/activations.hip
   kernels/hip/qwen_flash/q8_stage.hip kernels/hip/qwen_flash/q8_gemm.hip
   kernels/hip/qwen_flash/q8_wave64.hip kernels/hip/qwen_flash/f16_projection.hip kernels/hip/qwen_flash/hc_down_f16.hip kernels/hip/qwen_flash/vector.hip kernels/hip/qwen_flash/hc.hip kernels/hip/qwen_flash/attention_prepare.hip kernels/hip/qwen_flash/indexer.hip kernels/hip/qwen_flash/attention.hip kernels/hip/qwen_flash/recurrent.hip kernels/hip/qwen_flash/routed.hip kernels/hip/qwen_flash/embedding_norm.hip kernels/hip/qwen_flash/router_moe.hip kernels/hip/qwen_flash/mtp_hidden.hip kernels/hip/selection.hip kernels/hip/qwen_flash/moe_vector.hip kernels/hip/qwen_flash/moe_batch_wave64.hip)

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r714-attention-qk-tagged-model-preparation/build-model.py", line 24, in <module>
+    assert sha(native)=='c14002eef37472c8581ad8f295dee99cdaa3831c0151e03d4b32ce7d5547a201'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

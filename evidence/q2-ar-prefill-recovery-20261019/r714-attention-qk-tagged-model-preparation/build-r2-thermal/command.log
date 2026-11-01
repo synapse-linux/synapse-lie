@@ -1,0 +1,6 @@
+{"label": "configure-public-runtime", "actual_exit_code": 0}
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r714-attention-qk-tagged-model-preparation/build-model.py", line 67, in <module>
+    row,=matches;argv=shlex.split(row['command']);assert '-std=c17'in argv
+    ^^^^
+ValueError: not enough values to unpack (expected 1, got 0)

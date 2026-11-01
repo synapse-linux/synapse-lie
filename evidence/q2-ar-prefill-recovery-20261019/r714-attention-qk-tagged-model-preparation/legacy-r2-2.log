@@ -1,0 +1,20 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-legacy-model-contract-r714
+    Start 1: attention_wave_model_normal
+1/5 Test #1: attention_wave_model_normal ..............   Passed    0.00 sec
+    Start 2: attention_wave_compatibility_normal
+2/5 Test #2: attention_wave_compatibility_normal ......   Passed    0.02 sec
+    Start 3: attention_wave_model_sanitized
+3/5 Test #3: attention_wave_model_sanitized ...........   Passed    0.00 sec
+    Start 4: attention_wave_compatibility_sanitized
+4/5 Test #4: attention_wave_compatibility_sanitized ...   Passed    0.07 sec
+    Start 5: attention_wave_source_recipe
+5/5 Test #5: attention_wave_source_recipe .............   Passed   41.85 sec
+
+100% tests passed out of 5
+
+Label Time Summary:
+host               =  41.94 sec*proc (5 tests)
+not-inference      =  41.94 sec*proc (5 tests)
+source-contract    =  41.85 sec*proc (1 test)
+
+Total Test time (real) =  41.94 sec

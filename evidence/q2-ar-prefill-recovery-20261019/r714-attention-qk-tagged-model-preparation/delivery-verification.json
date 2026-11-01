@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "CPU_only": true,
+  "source_build_proofs_reverified": true,
+  "CTests": 16,
+  "all37normal_images_exact": true,
+  "qualified_R713_image_exact": true,
+  "selected_HC_panel_preserved": true,
+  "actual_linked_handle_key_tested": true,
+  "model_caller_built_and_linked": true,
+  "actual_model_GPU_launch_verified": false,
+  "model_PP_TG_measured": false,
+  "selected_normal": "R654",
+  "original_reference_and_release_unchanged": true,
+  "model_gate_pending": true,
+  "future_grant": false
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "build_receipt_sha256": "0bb9ee3032fc5908a079934c736adf30b4382d76ad757cb70d930ecb825040a2",
+  "validation_sha256": "99d20d176854a62bef382f3dc61397e56b6e5e2e4cb2b1353ae51651ebfe3be4",
+  "report_sha256": "e66827b485ddc9fb6e2b1a9895fb76aa6b7793d3d940d494dbd8e4ced5dcd8e1"
+}

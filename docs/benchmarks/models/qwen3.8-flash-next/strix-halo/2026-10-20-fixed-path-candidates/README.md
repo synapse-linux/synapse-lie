@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
+[R714 shared-core model binding](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md)
+completes16 normal/sanitizer CTests,actual saved-handle interception and all
+three frontend links. Normal HC-panel/source/flags,37 selected GPU images and
+the exact R713 private image are retained. CPU/static evidence only: the new
+original-model PP/TG and actual model-launch gate remain pending. R713 below
+remains the latest actual GPU measurement;normalR654 selected,MTPpaused.
+
 [R713 actual compact-tag attention GPU comparison](ATTENTION-QK-TAGGED-R713.md)
 passes23 complete arrays/101117952 bit-exact elements,graphs/images,36 hashes,
 independent replay and external retirement. All four saved-actual mask means

@@ -1,0 +1,5 @@
+/usr/bin/ld: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-r714/libgufo_qwen38_flash_next.a(attention-query-group-plan.c.o): in function `lie_diag_attention_query_group_plan_make':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/attention-query-group-plan.c:6:(.text+0x1): undefined reference to `lie_qwen_attention_view_plan_make'
+/usr/bin/ld: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-model-r714/libgufo_core.a(qwen_attention_model.c.o): in function `lie_qwen_attention_model_view_plan':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_attention_model.c:19:(.text+0x1f8): undefined reference to `lie_qwen_attention_view_plan_make'
+collect2: error: ld returned 1 exit status

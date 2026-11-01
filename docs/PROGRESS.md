@@ -1,3 +1,33 @@
+## 2026-11-01 — R714 shared-core attention model binding complete; model GPU gate pending
+
+A single C17 request/region planner now owns both the preserved late-only
+wave-staging envelope and the new early/late compact-tag envelope. Two exact
+executor edits connect the new submission in the one bench/server model path.
+Borrowed spans/ordered stream,phase refusals and accepted-failure propagation
+are preserved. AR/MTP/speculation/vision/tails stay on their native source route.
+Sixteen focused normal/ASan/UBSan/LSan CTests pass,including the previous entry.
+
+Actual public runtime host/import targets build the shared region/submission/
+residency pieces. The private executor uses current R648/R654 normal HC-panel
+source/headers/flags plus one diagnostic definition; the obsolete pre-panel
+source is explicitly refused. All other archive members,37 selected GPU images
+and the exact R713 private image are preserved. Bench/server/captured share
+one38-image fatbin. The actual linked early/late HIP bridge uses saved handle
+addresses; its compiled stored-stub-key mutation is rejected with SIGABRT(-6).
+
+Initial source-recipe typo,obsolete-baseline checksum refusal,root-matrix target
+assumption and missing region-owner link failure are preserved with actual
+statuses. Corrected16tests/public imports/three links/masked info/key checks pass.
+No numerical rebuild,remote stage or model/GPU job occurred. This is an
+incremental controlled build,not a clean full-product build or new PP/TG result.
+
+Next is the fixed C1AR/noMTP PP2048/chunk2048/TG128 full256K model comparison,
+with actual early/late calls,both module images,all output IDs and both orders.
+The small R713 positives and identical256K loss remain;no fitted selector or
+promotion. NormalR654 stays selected,MTPpaused,PP2300/ordinary-AR37 remain open.
+
+[Build and exact evidence scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md).
+
 ## 2026-11-01 — R712/R713 compact-mask query tags qualify for model follow-up
 
 R712 replaces R711's repeated per-tile mask probes with lossless four-bit query
