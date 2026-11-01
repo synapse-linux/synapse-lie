@@ -1,3 +1,19 @@
+## 2026-11-01 — R702 first pair passes; normal source-boundary audit completed
+
+The original GPU campaign now completes control-a and candidate-a through all
+128frontiers with command/per-case review0. Candidate-b/control-b, combined
+review, collected replay and retirement remain. No complete ABBA rates yet.
+
+Read-only source audit confirms group8 is private-only, while shared normal
+delivery still selects group4. Its real13-argument submit boundary carries
+shape/addresses but no session-MTP or semantic phase. The GDN speculative-row
+flag alone does not establish MTP-session prefill exclusion. Before an accepted
+automatic normal delivery, verify the outer no-MTP caller guard or supply the
+missing shared C17 context; row1/2/8 fallback tests do not prove the2048-row
+MTP-prefill case. Full outer-caller exclusion is not yet verified and no MTP
+regression or new MTP test is claimed. No production/frozen source changed.
+Normal R654 and the MTP pause remain; complete R702's frozen rule first.
+
 ## 2026-11-01 — R702 first measured walk passes; CPU completion order corrected
 
 The original GPU launcher remains live. Both profiles, both full256K warmups

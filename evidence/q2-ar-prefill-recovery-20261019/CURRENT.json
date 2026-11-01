@@ -23345,7 +23345,7 @@
   },
   "active_window": {
     "schema": "lie.active-window-observation.v1",
-    "observed_at": "2026-11-01T00:59:44.285799+00:00",
+    "observed_at": "2026-11-01T01:09:48.962377+00:00",
     "label": "lie-ssm-group8-model256k-20261101-r702",
     "plan_sha256": "2bd471df6bbf9c484ce919916fd0bb5aea5554d5f1d918c516afe0b2ce8d51d6",
     "verified_local_launcher_PID": 2821121,
@@ -23383,6 +23383,12 @@
         "case": "control-a",
         "event": "case_complete",
         "index": 4
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "candidate-a",
+        "event": "case_complete",
+        "index": 5
       }
     ],
     "terminal": false,
@@ -23440,5 +23446,16 @@
     "K6144_generic_weight_share_percent": 85.20710059171599,
     "proposed_candidate_implemented": false,
     "active_R702_unchanged": true
+  },
+  "latest_normal_delivery_source_audit": {
+    "label": "R702",
+    "CPU_only": true,
+    "passed": true,
+    "receipt": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/normal-delivery-source-audit.json",
+    "receipt_sha256": "3ceaaff7eeebb8199a720b8b0d98959ed481a036bd0945c047e6c227e5830712",
+    "normal_group8_implemented": false,
+    "MTP_session_exclusion_at_shared_caller_verified": false,
+    "no_MTP_regression_claimed": true,
+    "normal_R654_unchanged": true
   }
 }

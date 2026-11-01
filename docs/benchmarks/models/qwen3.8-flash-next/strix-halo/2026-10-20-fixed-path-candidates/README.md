@@ -10,8 +10,8 @@ causal decode gain.
 
 [R702](SSM-GROUP8-MODEL256K-R702-PREPARATION.md) is the same candidate's
 active full256K qualification. Both diagnostic profiles and both complete
-control/candidate warmups and the first measured control-a walk pass. The
-three measured partners and final
+control/candidate warmups and the first measured control-a/candidate-a pair
+pass. The remaining candidate-b/control-b walks and final
 review/retirement remain open at the recorded observation. No final256K
 rates or normal promotion are claimed. Normal R654 remains selected.
 

@@ -26,7 +26,8 @@ warmup must independently establish all128 outputs before other walks pass.
 - [x] CPU analysis readiness:1288 independent rate comparisons and8 decision/8 malformed-input checks.
 - [x] Complete candidate process warmup through256K; command and per-case review exit0.
 - [x] First measured ABBA walk, control-a: all128 frontiers, command and per-case review exit0.
-- [ ] Remaining measured walks: candidate-a, candidate-b and control-b through all128 frontiers.
+- [x] Second measured ABBA walk, candidate-a: all128 frontiers, command and per-case review exit0.
+- [ ] Remaining measured walks: candidate-b and control-b through all128 frontiers.
 - [ ] Collection/hash, full independent model review and exact saved CPU replay.
 - [ ] Owned retirement, strong/release receipts and external verification.
 - [ ] Publish all contexts/orders, AR guards and normal-admission decision.
@@ -42,9 +43,9 @@ ABBA campaign remains in progress. The immutable
 `through-warmups-observation.json` preserves this observation without implying
 future liveness or a final rate result.
 
-The original progress transcript subsequently records control-a exit0. Its
-candidate-a/candidate-b/control-b partners and the final combined review are
-still required; one measured control is not a completed comparison.
+The original progress transcript subsequently records control-a and candidate-a
+exit0. Their candidate-b/control-b partners and the final combined review are
+still required; the first pair is not a completed comparison.
 
 The same local launcher is retained: PID2821121/start51267998, live tool
 session36268. Its host PID namespace must be used for process checks; a sandbox
@@ -76,6 +77,28 @@ in `completion-first-withdrawal.json` and `completion-error.json`; these do
 not describe a GPU workload failure. Current CPU completion uses
 `finish-after-driver-r2.py`, session26223, with `completion-r2-*` receipts.
 It observes the same GPU launcher2821121/start51267998 and never restarts it.
+
+## Normal-delivery source boundary
+
+The source audit verifies the actual13-argument C17 submit ABI, its private
+qualification-only header, the shape/span owner and the current normal
+group4 enqueue. Group8 remains private; source/build linkage is not normal
+admission. No production source is edited by this audit.
+
+The13-argument boundary has no session-MTP or semantic-phase argument. The
+GDN host request has a speculative-row flag, which does not by itself prove
+exclusion of an MTP-enabled session's ordinary2048-row prefill. Before normal
+group8 admission, prove any existing outer session guard through the shared
+caller, or add the missing C17 admission context. A draft-row fallback test
+is insufficient for that question. This is a source-level qualification gap,
+not a claim of an observed MTP regression; the current runs are no-MTP.
+
+After the full R702 decision, any retained normal implementation must compile
+the exact qualified body inside the common numerical owner, retain shape/
+alias/overflow/error fallbacks and unchanged AR/MTP paths, and qualify the
+actual automatic default for bench/server/captured. No imported qualification
+object or permanent user switch closes that gate. The source audit is retained
+in `normal-delivery-source-audit.json`; normal R654 remains selected.
 
 Limits: CPU100C,900s/profile,1500s/walk,600s review,12000s whole. The comparable
 earlier full-context campaign took5707.606s; this historical elapsed time is
