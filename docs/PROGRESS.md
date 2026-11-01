@@ -1,3 +1,31 @@
+## 2026-11-01 — R712/R713 compact-mask query tags qualify for model follow-up
+
+R712 replaces R711's repeated per-tile mask probes with lossless four-bit query
+metadata in the existing ordered compact list. Original block IDs/order,KV,
+softmax/PV,all barriers and precision remain. Wide bitmap masks run native QK.
+Six normal/sanitizer CTests pass,seven native functions/full metadata stay exact,
+zero scratch/extra LDS and48 machine-branch mutation controls pass. Per mode:
+434384 independent physical-word,1595155 ID/tag/list and410343 row-tile checks;
+120 recorded real-entry calls/27 refusals and shared geometry tests pass.
+
+R713 actually tests the saved exact object on .157. All23 full arrays /
+101117952 elements compare bit for bit,FP64 witnesses,graphs and full loaded
+images pass. Fixture/review/driver/collector/exact saved CPU replay exit0;
+36 hashes and two external scans pass. Saved-actual masks improve in both
+orders at8K -0.413925%,32K -0.377964%,128K -1.241052%,256K -0.670832%.
+Identical masks improve through128K but regress+0.370037% at256K;two short
+identical cells have opposing order signs. Every96 warmup/measured sample and
+the dense counterevidence remain. No pooled/fitted selector or gain floor.
+
+Retain the operator positive for shared-core model qualification,including the
+wide-mask guard. No model caller/default promotion yet;R654 stays selected,
+R702 remains latest complete model PP2048/chunk2048/TG128 through256K,MTPpaused.
+No owned GPU job/lease/waiter/reservation/future grant remains. The next action
+is caller/build integration and the matched model gate,not an unchanged
+operator retry. Overall PP2300/ordinary-AR37 remain open.
+
+[Actual GPU results and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md).
+
 ## 2026-11-01 — R710/R711 masked-QK attention tested; private OFF
 
 R710 adds one private shared-body QK-only predicate for wholly masked row tiles.

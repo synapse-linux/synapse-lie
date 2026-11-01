@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "text_size_limit_bytes": 4194304,
+  "local_raw_deleted": false,
+  "original_frozen_bytes_unchanged": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/reader-tests-thermal/command.log",
+      "sha256": "66b43f3ad7a684c3b2cc1b034d2fc139b8948b2c2c3ae390deb39ae6a2a82f21",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/reader-tests-thermal/command.log.raw.json"
+    }
+  ],
+  "omitted_from_Git_but_retained_locally": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/binary-images/co00.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/binary-images/co01.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/fixture-numerical",
+      "bytes": 1670848,
+      "sha256": "8164ba903f4e797dd2f3f571d002c0ba685d1773bc0dee4a847dc03142d1dd60",
+      "reason": "non_text",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/mask-131072.bin",
+      "bytes": 16793600,
+      "sha256": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/mask-262144.bin",
+      "bytes": 16793600,
+      "sha256": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/mask-32768.bin",
+      "bytes": 16793600,
+      "sha256": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/mask-8192.bin",
+      "bytes": 16793600,
+      "sha256": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/numerical/expected-candidate.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/numerical/expected-parent.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/numerical/loaded-candidate-storage.hsaco",
+      "bytes": 260568,
+      "sha256": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/numerical/loaded-parent-storage.hsaco",
+      "bytes": 604904,
+      "sha256": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/numerical/mask-131072.bin",
+      "bytes": 16793600,
+      "sha256": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/numerical/mask-262144.bin",
+      "bytes": 16793600,
+      "sha256": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/numerical/mask-32768.bin",
+      "bytes": 16793600,
+      "sha256": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/lie-attention-qk-tagged-20261101-r713/numerical/mask-8192.bin",
+      "bytes": 16793600,
+      "sha256": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/metadata.tar.gz",
+      "bytes": 7856638,
+      "sha256": "4cb9e0757f4558196ca7ab0bcdde138c1afd21825d315fd58bcb26460afbc41f",
+      "reason": "binary_or_archive",
+      "retained_locally": true
+    }
+  ],
+  "collected_archive": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/metadata.tar.gz",
+    "bytes": 7856638,
+    "sha256": "4cb9e0757f4558196ca7ab0bcdde138c1afd21825d315fd58bcb26460afbc41f",
+    "retained_locally": true
+  },
+  "raw_arrays_retained_remote": {
+    "numerical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-qk-tagged-20261101-r713/numerical/arrays.bin"
+  },
+  "raw_arrays_bytes": {
+    "numerical": 1086929404
+  },
+  "artifact_hashes_verified": 36,
+  "clean_checkout_without_raw_archive_can_replay_full_array_review": false,
+  "all_ninety_six_warmup_and_measured_samples_retained": true,
+  "new_GPU_work": false,
+  "future_grant": false
+}

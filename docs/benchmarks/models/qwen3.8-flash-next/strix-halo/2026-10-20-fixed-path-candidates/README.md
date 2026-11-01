@@ -1,13 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
-[R711](ATTENTION-QK-PRUNE-R711.md) is the latest actual GPU operator test:
-23 complete arrays / 101,117,952 bit-exact elements, graphs/images,36 hashes,
-independent saved replay and retirement pass. All eight attention cells regress
-through256K: +11.829 to +16.792% on saved actual masks,+2.278 to +3.089% on
-identical masks. Private OFF, normal R654 unchanged; no new model PP/TG.
-[R710](ATTENTION-QK-PRUNE-PREPARATION-R710.md) is its separate CPU/static
-preparation, with six CTests and48 rejected machine-branch mutations.
+[R713 actual compact-tag attention GPU comparison](ATTENTION-QK-TAGGED-R713.md)
+passes23 complete arrays/101117952 bit-exact elements,graphs/images,36 hashes,
+independent replay and external retirement. All four saved-actual mask means
+improve in both order strata:8K -0.413925%,32K -0.377964%,128K -1.241052%,
+256K -0.670832%. Identical-mask means improve through128K but lose+0.370037%
+at256K; two identical short cells have opposing order signs. All96 samples and
+that counterevidence remain. Retain for the shared-core model gate;normalR654
+unchanged,no new modelPP/TG. [R712 CPU/static preparation](ATTENTION-QK-TAGGED-PREPARATION-R712.md)
+records six CTests and48 branch mutants;actual GPU evidence belongs to R713.
 
 [R709](Q8-WEIGHT-TILE-COMPONENT-R709.md) retains the preceding actual Q8 GPU
 test:103 full output pairs/286720 FP64 rows/replay/27 hashes pass. Latency

@@ -17,6 +17,12 @@
 #error "QK tile pruning is a separate axis from K staging ownership"
 #endif
 #endif
+#if defined(LIE_PRIVATE_ATTN_QK_TAGGED)
+#include "attention_qk_compact_tag.h"
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE) || defined(LIE_PRIVATE_ATTN_WAVE_OWNED_K)
+#error "Compact QK tags are a separate axis from per-tile probes or K ownership"
+#endif
+#endif
 namespace lie::qwen_hip::attention {
 using scalar::SigmoidF;
 using namespace f16_math;
@@ -104,7 +110,7 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   static_assert(kWmmaKStride % 8 == 0 && kVtStride % 8 == 0,
                 "fragment rows must start on a 16-byte boundary");
   static_assert(kSoftmaxLanes * (kKeys / kSoftmaxLanes) == kKeys, "softmax");
-#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE) || defined(LIE_PRIVATE_ATTN_QK_TAGGED)
   static_assert(kPackHeads && kQueryRows==4 && kKeys==16 &&
                 kMaskCapacity==kWmmaMaxMaskWords,
                 "private QK pruning retains native four-query sparse geometry");
@@ -289,9 +295,29 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
       const unsigned word = tid * words_per_thread + j;
       unsigned bits = local_words[j];
       if (compact) {
+#if defined(LIE_PRIVATE_ATTN_QK_TAGGED)
+        // Prepare once per selected mask word, outside the key-tile sweep.
+        // Four flags occupy unused high bits of each original 16-bit block ID.
+        // Only these local four words live across the bit-emission loop.
+        unsigned visible[4] = {};
+        if(bits) {
+#pragma unroll
+          for(unsigned row=0;row<4;++row) {
+            if(row<live_rows)
+              visible[row]=lie_attn_qk_visible_word(
+                  mask[size_t(query_start+row)*mask_words+word],word,
+                  start_pos+query_start+row);
+          }
+        }
+#endif
         while (bits) {
           unsigned bit = __builtin_ctz(bits);
+#if defined(LIE_PRIVATE_ATTN_QK_TAGGED)
+          union_words[prefix++] = lie_attn_qk_tag_block(word*32+bit,bit,
+              visible[0],visible[1],visible[2],visible[3]);
+#else
           union_words[prefix++] = word * 32 + bit;
+#endif
           bits &= bits - 1;
         }
       } else if (j < words_per_thread && word < word_count) {
@@ -320,17 +346,36 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
   struct Tile {
     std::uint32_t block[kBlocksPerTile];
     std::uint32_t count;
+#if defined(LIE_PRIVATE_ATTN_QK_TAGGED)
+    std::uint32_t query_flags;
+#endif
   };
   // Gathers the next tile starting the search at block `b`; returns the
   // block to continue from.
   const auto gather_tile = [&](std::uint32_t b, Tile& tile) {
     if (compact) {
       tile.count = min(kBlocksPerTile, selected - min(b, selected));
+#if defined(LIE_PRIVATE_ATTN_QK_TAGGED)
+      tile.query_flags=0;
+#pragma unroll
+      for (unsigned i = 0; i < kBlocksPerTile; ++i) {
+        const bool have=b+i<selected;
+        const unsigned entry=have?union_words[b+i]:0;
+        tile.block[i]=have?lie_attn_qk_tag_id(entry):n_blocks;
+        tile.query_flags|=lie_attn_qk_tag_flags(entry);
+      }
+#else
 #pragma unroll
       for (unsigned i = 0; i < kBlocksPerTile; ++i)
         tile.block[i] = b + i < selected ? union_words[b + i] : n_blocks;
+#endif
       return b + tile.count;
     }
+#if defined(LIE_PRIVATE_ATTN_QK_TAGGED)
+    // Wider/full-word masks retain native QK. No per-tile mask probing and
+    // no timing-derived context cutoff is introduced by this fallback.
+    tile.query_flags=15u;
+#endif
     tile.count = 0;
 #pragma unroll
     for (std::uint32_t i = 0; i < kBlocksPerTile; ++i) {
@@ -476,6 +521,9 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
       // including multiplication by zero and its NaN/Inf behavior.
       if(qk_query_live[(s_rb*16)/kWmmaGqa] |
          qk_query_live[(s_rb*16+15)/kWmmaGqa]) {
+#elif defined(LIE_PRIVATE_ATTN_QK_TAGGED)
+      if(cur.query_flags & ((1u<<((s_rb*16)/kWmmaGqa)) |
+                            (1u<<((s_rb*16+15)/kWmmaGqa)))) {
 #endif
 #pragma unroll
       for (std::uint32_t ks = 0; ks < kKStepsPerWave; ++ks) {
@@ -484,7 +532,7 @@ __launch_bounds__(256, 2) __global__ void WmmaCausalAttentionKernel(
             LoadFrag(&kv_lds[(((s_kb * 16) + sub) * kWmmaKStride) + d0]);
         s_acc = Wmma(q_frag[ks], k_frag, s_acc);
       }
-#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE)
+#if defined(LIE_PRIVATE_ATTN_QK_TILE_PRUNE) || defined(LIE_PRIVATE_ATTN_QK_TAGGED)
       }
 #endif
       // Each half writes its own slot; the reader sums them.

@@ -17219,3 +17219,13 @@ peaks53.875/59C are not event-aligned. No owned job/waiter/reservation or future
 grant remains. No remote build/install/tuning/model hash/conversion/foreign
 cleanup occurred. Full1086929404-byte raw arrays remain hash-bound remotely;
 small metadata/replay receipts are local. A later window needs fresh gates.
+
+## 2026-11-01 — R713 compact-mask QK tag scope frozen
+
+Run `lie-attention-qk-tagged-20261101-r713`,plan `1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d`. One masked preflight and one synthetic attention comparison,actual/identical masks at8K/32K/128K/256K. Exact selected R654 parent and R712 private two-function image;four-query geometry and every native barrier/softmax/PV/order/precision retained. Only lossless compact-list visibility tags differ;wide bitmap fallback always runs native QK. No model inference or throughput claim.
+
+Fresh R711 strong/release/36hashes/saved CPU replay/two scans verified;fresh boot/registry/KFD/model-stat/resources pass and repeat before stage. CPU100C,command900s,whole2400s,stop firstfailure. Owner-waived leases=[]/ports=[];no five-lock action or peer permission is claimed. Bounded owned keeper retains collection/review/retirement/strong/release/external verification. No remote build/install/tuning/model hash/conversion/foreign cleanup or future grant.
+
+## 2026-11-01 — R713 FINE: compact-tag attention scope released
+
+Plan `1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d`;strong `0c6bce6d7e1fffeaa0c75b435fd6db1313f889b4f72841ade4a2c3c7e23d10ff`;release `34de3b1fd1dcfc6dfce168906e615f903311f9df7d7f709039847d626d640bc0` at `2026-11-01T04:54:33.037421+00:00`. Fixture/review/driver/collector/exact saved CPU replay exit0;36 hashes and two external scans pass. Owned PID/start/groups absent,KFD empty,boot/model metadata and registry/receipt links unchanged. Owner-waived leases=[]/ports=[];no waived lock/port action claimed. Scans precede saved CPU replay;no later live check asserted. No owned job/waiter/reservation/future grant remains. No model inference,remote build/install/tuning/hash/conversion or foreign cleanup. Operator positives retained with identical256K loss;shared-core model gate is separate and not granted by this receipt.

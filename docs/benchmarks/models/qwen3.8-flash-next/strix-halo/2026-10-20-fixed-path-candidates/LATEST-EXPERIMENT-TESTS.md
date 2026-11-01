@@ -3,6 +3,16 @@
 
 ## Measured results at a glance
 
+[R713 actual compact-tag attention GPU comparison](ATTENTION-QK-TAGGED-R713.md)
+passes23 complete arrays/101117952 bit-exact elements,graphs/images,36 hashes,
+independent replay and external retirement. All four saved-actual mask means
+improve in both order strata:8K -0.413925%,32K -0.377964%,128K -1.241052%,
+256K -0.670832%. Identical-mask means improve through128K but lose+0.370037%
+at256K; two identical short cells have opposing order signs. All96 samples and
+that counterevidence remain. Retain for the shared-core model gate;normalR654
+unchanged,no new modelPP/TG. [R712 CPU/static preparation](ATTENTION-QK-TAGGED-PREPARATION-R712.md)
+records six CTests and48 branch mutants;actual GPU evidence belongs to R713.
+
 [R711 actual masked-QK attention GPU comparison](ATTENTION-QK-PRUNE-R711.md)
 completes R710's separate GPU gate. All23 complete output arrays /101117952
 bit-exact elements, FP64 witnesses, actual graphs/images,36 artifact hashes,
@@ -54,6 +64,8 @@ Normal R654 remains selected. [Context table and interpretation](SSM-GROUP8-MODE
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
+| [R713](ATTENTION-QK-TAGGED-R713.md) | Actual GPU complete attention; eight cells through256K | All saved-actual masks improve -0.377964% to -1.241052% in both orders;identical256K +0.370037% retained | Numerics/images/replay/36 hashes/two scans pass;retain for shared-core model gate,no default switch |
+| [R712](ATTENTION-QK-TAGGED-PREPARATION-R712.md) | Actual HIP/C17 build,six normal/sanitizer CTests,seven exact native functions,48 branch mutants | CPU/static preparation only | Actual operator follow-up completed by R713;model gate remains |
 | [R711](ATTENTION-QK-PRUNE-R711.md) | Actual GPU full attention; saved actual/identical masks at8K/32K/128K/256K; four measured pairs/cell | Actual masks latency +11.829206% to +16.792024%; identical +2.278471% to +3.088559% | All23 arrays/101117952 bit-exact elements,graphs/images/replay/36 hashes/two scans pass;all eight cells/both orders slower;privateOFF,no modelPP/TG |
 | [R710](ATTENTION-QK-PRUNE-PREPARATION-R710.md) | Actual HIP/C17 build,six CPU/sanitizer CTests,seven native functions/full metadata exact,48 branch mutants rejected | Preparation itself has no GPU/operator/model rate | Actual GPU follow-up completed by R711;no model/default promotion |
 | [R709](Q8-WEIGHT-TILE-COMPONENT-R709.md) | Actual GPU Q8 pack/full matvec,two reached shapes,12 measured pairs each | M16384 191.724207->192.373769us(+0.338800%);M13312 156.519506->157.583023us(+0.679479%) | Numerics/replay/27 hashes/two scans pass;0/12 faster each,both orders worse;privateOFF,no modelPP/TG |

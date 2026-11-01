@@ -1,0 +1,82 @@
+{
+  "artifact_hashes": {
+    "admission.json": "f6fa572dd1fb608bb95d730a0308bd8e5b97d729899d00d46c1bd69c80eb0d7b",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "03aa1ec1a615a6e36687f5789c1e4c854726ddba1355f3655b20eded31a841e7",
+    "case-0-numerical.usage.json": "7306fa3d1f9b0e48f42660da1024e519ad7519855f2db199488972d77c11d59f",
+    "core-case.py": "291711dc26fb6d2543e550b6b40d2a0230e8785f9da764a8b6ab7a6bac2481f2",
+    "expected-candidate.hsaco": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+    "expected-parent.hsaco": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+    "fixture-numerical": "8164ba903f4e797dd2f3f571d002c0ba685d1773bc0dee4a847dc03142d1dd60",
+    "fixture-numerical-preflight.log": "1819198f427acfe9b160c55e4c3d29ca7a7ab86f8671ff8de81b4fb7f5e5134e",
+    "independent-review.json": "7290302979ea35ed10ee2f2cdb18dbb967f3fca8b13fc3bbf8da9e4fa6da7d15",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "3d3f168d583b3b77f1d05a80f0274de0dd18b3c17c715de9539410b9f0f3e231",
+    "independent-review.usage.json": "538744e2d262940642f6f1ccb0674cc58ed2ba927bd19b2d6c7fe96cffe02c9f",
+    "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "numerical/arrays.bin": "5d965e53d0a4726abda57469816f9919ea57708f63ecb938a7e9674a14754e5b",
+    "numerical/expected-candidate.hsaco": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+    "numerical/expected-parent.hsaco": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+    "numerical/fixture-exit.json": "dfaeca9c89c88b8a7aeed97dbf7dbd622fa8a4e33bfee60ffe9827fae74994f5",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/fixture.stdout.jsonl": "dfcfe01a0e8bc8702a94dec8328355dd8812a56bf264dc42b05e2f13055a8689",
+    "numerical/loaded-candidate-storage.hsaco": "95ef3e0d9c18823b1504b73d52de8450f124243f69b9e0ed0787e139e36210e6",
+    "numerical/loaded-codeobjects.json": "2688d1836491a35d15d97264756a6e2d21ba8e0e77e71570e578d427faa45505",
+    "numerical/loaded-parent-storage.hsaco": "ab5dbe1f5d59c0d24e2b541556f7c5924b2969f9f611762ca4d09d0148d3f528",
+    "numerical/mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "numerical/mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "numerical/mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "numerical/mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "numerical/plan.json": "ad60a6e0d7caab7d4abcc7829bc5dc90565b94d8e1ac7aed654d22b69390f20f",
+    "plan.json": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d",
+    "review-attention-query-group.py": "fae52da0946677274cca10c8d50c0ecdd503e93d3c6f4bacdd527a1abaaa055d",
+    "review.py": "0352d5e46f22088a790a07d082f0fba1bfac7b723b417bbaa06ee5856c9ffa97"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "7290302979ea35ed10ee2f2cdb18dbb967f3fca8b13fc3bbf8da9e4fa6da7d15",
+  "label": "lie-attention-qk-tagged-20261101-r713",
+  "owned_identities": [
+    {
+      "pid": 202651,
+      "process_group": 202651,
+      "start_ticks": 91001730
+    },
+    {
+      "pid": 202672,
+      "process_group": 202672,
+      "start_ticks": 91003838
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d",
+  "scans": [
+    {
+      "groups": {
+        "202651": [],
+        "202672": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "202651": [],
+        "202672": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-01T04:54:33.037213+00:00"
+}

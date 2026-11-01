@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R710/R711 private QK tile pruning implemented,CPU/ISA/GPU exact arrays/replay/36hashes/retirement pass;all8operator cells regress,privateOFF,normalR654retained.",
+  "latest_completed_block": "R712/R713 compact-list QK query tags implemented and GPU-qualified. Actual-mask operator positives at8K/32K/128K/256K retained with identical256K counterevidence;shared-core model gate next,normalR654 unchanged.",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-attention-qk-prune-20261101-r711",
-    "plan_sha256": "69ae6c9c991ff71fe9390e1d81216e325e1ff1d1ca213bd3ec4444cffbacf57c",
-    "strong_sha256": "cf91e23a076c43b456a78053009f48636f7a2f4fba320b02cd039a2f02d24e0d",
-    "release_sha256": "ba7e6ed35c7f04bd03e0aaf2d0246377dd3a1348051ce977182509ad6578d8cd",
-    "released_at": "2026-11-01T04:35:41.635674+00:00",
+    "label": "lie-attention-qk-tagged-20261101-r713",
+    "plan_sha256": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d",
+    "strong_sha256": "0c6bce6d7e1fffeaa0c75b435fd6db1313f889b4f72841ade4a2c3c7e23d10ff",
+    "release_sha256": "34de3b1fd1dcfc6dfce168906e615f903311f9df7d7f709039847d626d640bc0",
+    "released_at": "2026-11-01T04:54:33.037421+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -21,7 +21,7 @@
     "external_scans": 2
   },
   "owned_gpu_work_remaining": false,
-  "next": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs.",
+  "next": "Retain the compact-tag candidate for shared-core original-model qualification,including the dense256K loss and every order/sample. No automatic context cutoff,no minimum-gain floor and no default promotion before the model gate.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -48,11 +48,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-attention-qk-prune-20261101-r711",
-    "plan_sha256": "69ae6c9c991ff71fe9390e1d81216e325e1ff1d1ca213bd3ec4444cffbacf57c",
-    "strong_sha256": "cf91e23a076c43b456a78053009f48636f7a2f4fba320b02cd039a2f02d24e0d",
-    "release_sha256": "ba7e6ed35c7f04bd03e0aaf2d0246377dd3a1348051ce977182509ad6578d8cd",
-    "released_at": "2026-11-01T04:35:41.635674+00:00",
+    "label": "lie-attention-qk-tagged-20261101-r713",
+    "plan_sha256": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d",
+    "strong_sha256": "0c6bce6d7e1fffeaa0c75b435fd6db1313f889b4f72841ade4a2c3c7e23d10ff",
+    "release_sha256": "34de3b1fd1dcfc6dfce168906e615f903311f9df7d7f709039847d626d640bc0",
+    "released_at": "2026-11-01T04:54:33.037421+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -460,7 +460,7 @@
     "artifact_hashes": 31,
     "external_passed": true
   },
-  "optimization_status": "active_goal;normalR654selected;latestGPUoperatorR711closed;MTPpaused",
+  "optimization_status": "active_goal;normalR654selected;R713operatorpositive_retained_for_model_gate;MTPpaused",
   "r79": {
     "report": "r79-planar-decode-balanced/REPORT.md",
     "jobs": 48,
@@ -3212,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs.",
+  "next_action": "Retain the compact-tag candidate for shared-core original-model qualification,including the dense256K loss and every order/sample. No automatic context cutoff,no minimum-gain floor and no default promotion before the model gate.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs.",
+  "next_available_safe_action": "Retain the compact-tag candidate for shared-core original-model qualification,including the dense256K loss and every order/sample. No automatic context cutoff,no minimum-gain floor and no default promotion before the model gate.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -17516,11 +17516,11 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-hc-down-rowpair-20261101-r707",
-    "plan_sha256": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
-    "strong_sha256": "31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603",
-    "release_sha256": "0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76",
-    "released_at": "2026-11-01T03:31:18.886865+00:00",
+    "label": "lie-attention-qk-tagged-20261101-r713",
+    "plan_sha256": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d",
+    "strong_sha256": "0c6bce6d7e1fffeaa0c75b435fd6db1313f889b4f72841ade4a2c3c7e23d10ff",
+    "release_sha256": "34de3b1fd1dcfc6dfce168906e615f903311f9df7d7f709039847d626d640bc0",
+    "released_at": "2026-11-01T04:54:33.037421+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -23195,115 +23195,11 @@
     "subsequent_GPU_qualification": "R707: full numerical/operator/replay gate passed;latency+3.892926%,all6pairs regress;privateOFF,model gate not run. Earlier booleans retain preparation scope."
   },
   "latest_operator_qualification": {
-    "label": "R707",
+    "label": "R713",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md",
     "passed": true,
-    "decision": "NUMERICALLY_QUALIFIED_OPERATOR_REGRESSION",
-    "full_output_pairs": 162,
-    "full_rows_FP64_checked": 10880,
-    "artifact_hashes_verified": 29,
-    "exact_CPU_replay": true,
-    "external_retirement_passed": true,
-    "model_performance_assessed": false,
-    "normal_default_changed": false,
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-COMPONENT-R707.md",
-    "timing": {
-      "native_ms_per_call": 0.03067895314236111,
-      "candidate_ms_per_call": 0.031873262178819445,
-      "latency_delta_percent": 3.892926303307418,
-      "order_strata": [
-        {
-          "first_arm": 0,
-          "native_ms_per_call": 0.030663674895833333,
-          "candidate_ms_per_call": 0.03188517194444444,
-          "latency_delta_percent": 3.9835311741355945
-        },
-        {
-          "first_arm": 1,
-          "native_ms_per_call": 0.03069423138888889,
-          "candidate_ms_per_call": 0.031861352413194446,
-          "latency_delta_percent": 3.802411630766704
-        }
-      ],
-      "measured_pairs": 6,
-      "warmup_pairs": 2,
-      "faster_pairs": 0,
-      "all_pairs": [
-        {
-          "timing_round": 0,
-          "warmup": true,
-          "first": 0,
-          "calls": 192,
-          "conditioning_replays": 128,
-          "native_ms": 5.88660097,
-          "candidate_ms": 6.12259197
-        },
-        {
-          "timing_round": 1,
-          "warmup": true,
-          "first": 1,
-          "calls": 192,
-          "conditioning_replays": 128,
-          "native_ms": 5.89271879,
-          "candidate_ms": 6.12495279
-        },
-        {
-          "timing_round": 2,
-          "warmup": false,
-          "first": 0,
-          "calls": 192,
-          "conditioning_replays": 128,
-          "native_ms": 5.88923883,
-          "candidate_ms": 6.13027287
-        },
-        {
-          "timing_round": 3,
-          "warmup": false,
-          "first": 1,
-          "calls": 192,
-          "conditioning_replays": 128,
-          "native_ms": 5.90247917,
-          "candidate_ms": 6.11391306
-        },
-        {
-          "timing_round": 4,
-          "warmup": false,
-          "first": 0,
-          "calls": 192,
-          "conditioning_replays": 128,
-          "native_ms": 5.88751793,
-          "candidate_ms": 6.11887312
-        },
-        {
-          "timing_round": 5,
-          "warmup": false,
-          "first": 1,
-          "calls": 192,
-          "conditioning_replays": 128,
-          "native_ms": 5.89395905,
-          "candidate_ms": 6.11479282
-        },
-        {
-          "timing_round": 6,
-          "warmup": false,
-          "first": 0,
-          "calls": 192,
-          "conditioning_replays": 128,
-          "native_ms": 5.88551998,
-          "candidate_ms": 6.11671305
-        },
-        {
-          "timing_round": 7,
-          "warmup": false,
-          "first": 1,
-          "calls": 192,
-          "conditioning_replays": 128,
-          "native_ms": 5.88343906,
-          "candidate_ms": 6.12343311
-        }
-      ]
-    },
-    "model_gate_pending": false,
-    "model_gate_run": false
+    "model_PP_TG_measured": false,
+    "decision": "RETAIN_OPERATOR_POSITIVE_WITH_DENSE256K_COUNTEREVIDENCE_FOR_MODEL_GATE"
   },
   "latest_model_qualification": {
     "passed": true,
@@ -24944,5 +24840,154 @@
     "all_warmups_and_slow_samples_retained": true,
     "cause_of_timing_delta_identified": false,
     "next": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs."
+  },
+  "latest_actual_operator_result": {
+    "label": "R713",
+    "passed": true,
+    "result": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/result.json",
+    "result_sha256": "f8a3f010f9b792c0a8460e66fef7f74d47f94c8e856441758a473b2db4579def",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md",
+    "decision": "RETAIN_OPERATOR_POSITIVE_WITH_DENSE256K_COUNTEREVIDENCE_FOR_MODEL_GATE",
+    "model_performance_measured": false
+  },
+  "historical_latest_actual_release_before_R713": {
+    "label": "lie-hc-down-rowpair-20261101-r707",
+    "plan_sha256": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
+    "strong_sha256": "31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603",
+    "release_sha256": "0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76",
+    "released_at": "2026-11-01T03:31:18.886865+00:00",
+    "passed": true,
+    "future_grant": false,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
+  },
+  "historical_latest_operator_qualification_before_R713": {
+    "label": "R707",
+    "passed": true,
+    "decision": "NUMERICALLY_QUALIFIED_OPERATOR_REGRESSION",
+    "full_output_pairs": 162,
+    "full_rows_FP64_checked": 10880,
+    "artifact_hashes_verified": 29,
+    "exact_CPU_replay": true,
+    "external_retirement_passed": true,
+    "model_performance_assessed": false,
+    "normal_default_changed": false,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-COMPONENT-R707.md",
+    "timing": {
+      "native_ms_per_call": 0.03067895314236111,
+      "candidate_ms_per_call": 0.031873262178819445,
+      "latency_delta_percent": 3.892926303307418,
+      "order_strata": [
+        {
+          "first_arm": 0,
+          "native_ms_per_call": 0.030663674895833333,
+          "candidate_ms_per_call": 0.03188517194444444,
+          "latency_delta_percent": 3.9835311741355945
+        },
+        {
+          "first_arm": 1,
+          "native_ms_per_call": 0.03069423138888889,
+          "candidate_ms_per_call": 0.031861352413194446,
+          "latency_delta_percent": 3.802411630766704
+        }
+      ],
+      "measured_pairs": 6,
+      "warmup_pairs": 2,
+      "faster_pairs": 0,
+      "all_pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 192,
+          "conditioning_replays": 128,
+          "native_ms": 5.88660097,
+          "candidate_ms": 6.12259197
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 192,
+          "conditioning_replays": 128,
+          "native_ms": 5.89271879,
+          "candidate_ms": 6.12495279
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 192,
+          "conditioning_replays": 128,
+          "native_ms": 5.88923883,
+          "candidate_ms": 6.13027287
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 192,
+          "conditioning_replays": 128,
+          "native_ms": 5.90247917,
+          "candidate_ms": 6.11391306
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 192,
+          "conditioning_replays": 128,
+          "native_ms": 5.88751793,
+          "candidate_ms": 6.11887312
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 192,
+          "conditioning_replays": 128,
+          "native_ms": 5.89395905,
+          "candidate_ms": 6.11479282
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 192,
+          "conditioning_replays": 128,
+          "native_ms": 5.88551998,
+          "candidate_ms": 6.11671305
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 192,
+          "conditioning_replays": 128,
+          "native_ms": 5.88343906,
+          "candidate_ms": 6.12343311
+        }
+      ]
+    },
+    "model_gate_pending": false,
+    "model_gate_run": false
+  },
+  "latest_attention_qk_tagged_preparation": {
+    "label": "R712",
+    "passed": true,
+    "CPU_only": true,
+    "validation": "docs/development/validation/qwen-attention-qk-tagged-preparation-r712-2026-11-01.json",
+    "sha256": "3cf18eaa325618606685b9746becdb2ff9670cdc50e0dedf736f1ee59200fe60"
+  },
+  "latest_attention_qk_tagged_component": {
+    "label": "R713",
+    "passed": true,
+    "result": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/result.json",
+    "result_sha256": "f8a3f010f9b792c0a8460e66fef7f74d47f94c8e856441758a473b2db4579def",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md",
+    "decision": "RETAIN_OPERATOR_POSITIVE_WITH_DENSE256K_COUNTEREVIDENCE_FOR_MODEL_GATE",
+    "model_performance_measured": false
   }
 }

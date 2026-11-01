@@ -59,7 +59,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--wave-staging',action='store_true')
     parser.add_argument('--candidate-stem',default='WmmaWaveOwnedKAttentionKernel',
-                        choices=['WmmaWaveOwnedKAttentionKernel','WmmaQkPrunedAttentionKernel'])
+                        choices=['WmmaWaveOwnedKAttentionKernel','WmmaQkPrunedAttentionKernel','WmmaQkTaggedAttentionKernel'])
     parser.add_argument('--cpu-binary')
     args=parser.parse_args()
     arm_field='arm' if args.wave_staging else 'width'

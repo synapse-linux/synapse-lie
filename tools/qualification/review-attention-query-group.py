@@ -170,7 +170,7 @@ def check_archive(path, expected=None, *, exact_pair=False, candidate_queries=1)
 
 def check_log(path, expected=None, *, wave_staging=False,
               candidate_stem='WmmaWaveOwnedKAttentionKernel'):
-    assert candidate_stem in ('WmmaWaveOwnedKAttentionKernel','WmmaQkPrunedAttentionKernel')
+    assert candidate_stem in ('WmmaWaveOwnedKAttentionKernel','WmmaQkPrunedAttentionKernel','WmmaQkTaggedAttentionKernel')
     assert wave_staging or candidate_stem=='WmmaWaveOwnedKAttentionKernel'
     expected = specs() if expected is None else expected
     arm_field = 'arm' if wave_staging else 'width'

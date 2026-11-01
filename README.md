@@ -2,6 +2,14 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+[R713 actual compact-tag attention GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md):
+full numerics/graphs/images/replay/36 hashes/retirement pass. Saved-actual mask
+latency improves0.414%/0.378%/1.241%/0.671% at8K/32K/128K/256K,with both order
+means favorable. Identical256K loses0.370%;all samples/counterevidence retained.
+Candidate retained for shared-core model qualification;normalR654 unchanged,
+no new modelPP/TG. [R712 preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-PREPARATION-R712.md)
+records the separate six CPU/sanitizer CTests and actual ISA gates.
+
 [R711 actual masked-QK attention GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-PRUNE-R711.md):
 23 full arrays / 101,117,952 elements compare bit for bit; graphs, loaded images,
 36 hashes, independent replay and retirement pass. Complete attention is slower

@@ -1,0 +1,32 @@
+{
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_sha256": "93e93b1bf42ce77cc0404b041cc2491c0850ffbfa168ac34e48eccbb386971b7",
+  "tail": {
+    "at": "2026-11-01T04:35:41.635712+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-attention-qk-prune-20261101-r711",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-qk-prune-20261101-r711/release.json",
+    "receipt_sha256": "ba7e6ed35c7f04bd03e0aaf2d0246377dd3a1348051ce977182509ad6578d8cd",
+    "strong_closure_sha256": "cf91e23a076c43b456a78053009f48636f7a2f4fba320b02cd039a2f02d24e0d"
+  },
+  "strong_sha256": "cf91e23a076c43b456a78053009f48636f7a2f4fba320b02cd039a2f02d24e0d",
+  "release_sha256": "ba7e6ed35c7f04bd03e0aaf2d0246377dd3a1348051ce977182509ad6578d8cd",
+  "kfd": [],
+  "model_stat": {
+    "device": 52,
+    "inode": 3116203,
+    "bytes": 147207127040,
+    "mtime_ns": 1789830972390000000,
+    "ctime_ns": 1790245042601989314
+  },
+  "memory_available_kib": 127833948,
+  "disk_free_bytes": 288677093376,
+  "CPU_mC": [
+    38125
+  ],
+  "numpy_version": "2.5.2",
+  "installed_files": {}
+}
