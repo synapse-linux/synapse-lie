@@ -12,9 +12,9 @@ late attention interval pairs,including the signed other-kernel and gap/overlap
 ledger. Syntax and unchanged frozen-source checks pass;execution on R715's
 completed data remains pending. No workload,reviewer,model default or GPU kernel
 has changed. R715 remains live under its existing bounded supervisor;the two
-256K diagnostic case reviews and complete control warmup pass. Read-only
-observation2026-11-01T05:49:57Z verifies that supervisor and its owned candidate
-warmup GPU client live. Candidate warmup/four measured ABBA walks remain open;
+256K diagnostic case reviews and both complete process warmups pass. Read-only
+observation2026-11-01T06:04:48Z verifies that supervisor and its owned first
+measured control-walk GPU client live. Four measured ABBA walks remain open;
 no warmup rate is published as the model result.
 
 The final publisher and independent integer-time/CSV/table verifier are now

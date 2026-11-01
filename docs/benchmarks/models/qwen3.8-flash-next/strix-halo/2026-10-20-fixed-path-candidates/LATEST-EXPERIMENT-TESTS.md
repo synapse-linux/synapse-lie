@@ -5,9 +5,9 @@
 
 [R715 full256K original-model gate](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
 has completed both256K diagnostics and their independent case reviews with
-exit0,including actual early/late candidate dispatch. The complete control
-warmup and its independent review also exit0;the candidate warmup GPU client
-is live at2026-11-01T05:49:57Z. Candidate warmup/four measured ABBA walks/final
+exit0,including actual early/late candidate dispatch. Both full process
+warmups also exit0;the first measured control-walk GPU client is live
+at2026-11-01T06:04:48Z. Four measured ABBA walks/final
 review and model PP/TG remain pending. Same R714 binary,canonical PP2048/chunk2048/TG128
 C1AR/noMTP,full warmups/ABBA,all128 frontiers and actual early/late dispatch.
 R702 remains the latest completed model result; R713 remains latest completed
