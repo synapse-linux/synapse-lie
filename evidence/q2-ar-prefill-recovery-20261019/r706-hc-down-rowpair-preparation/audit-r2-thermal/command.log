@@ -1,0 +1,1 @@
+{"passed": true, "CPU_only": true, "CTests": 2, "native_functions_exact": 32, "candidate_GPU_launch_verified": false, "resources": {"native": {".group_segment_fixed_size": 64, ".private_segment_fixed_size": 0, ".sgpr_count": 14, ".vgpr_count": 13}, "rowpair": {".group_segment_fixed_size": 128, ".private_segment_fixed_size": 0, ".sgpr_count": 14, ".vgpr_count": 16}}}

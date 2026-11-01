@@ -1,0 +1,38 @@
+[
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706",
+  "command": "/opt/rocm/llvm/bin/clang++  -DLIE_HC_CACHE_PACKED_GFX1151=1 -DLIE_QWEN_HC_DOWN_ROWPAIR_DIAGNOSTIC=1 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/hcd_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/small.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/small.hip",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/small.hip",
+  "output": "CMakeFiles/hcd_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/small.hip.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706",
+  "command": "/opt/rocm/llvm/bin/clang++  -DLIE_HC_CACHE_PACKED_GFX1151=1 -DLIE_QWEN_HC_DOWN_ROWPAIR_DIAGNOSTIC=1 -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/hcd_rowpair.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-rowpair-probe.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-rowpair-probe.hip",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-rowpair-probe.hip",
+  "output": "CMakeFiles/hcd_rowpair.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-rowpair-probe.hip.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706",
+  "command": "/usr/bin/c++ -DLIE_QWEN_HC_DOWN_ROWPAIR_DIAGNOSTIC=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-rowpair-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp",
+  "output": "CMakeFiles/hc-down-rowpair-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706",
+  "command": "/usr/bin/cc -DLIE_QWEN_HC_DOWN_ROWPAIR_DIAGNOSTIC=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-rowpair-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c",
+  "output": "CMakeFiles/hc-down-rowpair-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706",
+  "command": "/usr/bin/c++ -DLIE_QWEN_HC_DOWN_ROWPAIR_DIAGNOSTIC=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c++20 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-rowpair-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp",
+  "output": "CMakeFiles/hc-down-rowpair-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706",
+  "command": "/usr/bin/cc -DLIE_QWEN_HC_DOWN_ROWPAIR_DIAGNOSTIC=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-rowpair-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c",
+  "output": "CMakeFiles/hc-down-rowpair-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c.o"
+}
+]

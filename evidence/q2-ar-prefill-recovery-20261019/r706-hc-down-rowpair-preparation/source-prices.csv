@@ -1,0 +1,5 @@
+arm,operator,calls_per_actual_step,elapsed_ns,original_F16_weight_bytes_per_call,original_F16_weight_bytes_per_step,logical_F32_input_requests_per_call,source_weight_bytes_per_interval_GB_s,physical_DRAM_counter,physical_bandwidth_bound_verdict
+OFF,HcDownF16VecKernel,97,2986440,6553600,635699200,13107200,212.86186898112803,False,UNVERIFIED
+OFF,HcScalarUpMixKernel,97,3210715,6553600,635699200,3276800,197.99303270455334,False,UNVERIFIED
+ON,HcDownF16VecKernel,97,2994565,6553600,635699200,13107200,212.28432176292716,False,UNVERIFIED
+ON,HcScalarUpMixKernel,97,3204765,6553600,635699200,3276800,198.36062862643595,False,UNVERIFIED

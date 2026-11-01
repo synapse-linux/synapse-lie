@@ -1,0 +1,12 @@
+[ 12%] Building HIP object CMakeFiles/hcd_original.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/small.hip.o
+[ 12%] Built target hcd_original
+[ 25%] Building HIP object CMakeFiles/hcd_rowpair.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-rowpair-probe.hip.o
+[ 25%] Built target hcd_rowpair
+[ 37%] Building CXX object CMakeFiles/hc-down-rowpair-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp.o
+[ 50%] Building C object CMakeFiles/hc-down-rowpair-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c.o
+[ 62%] Linking CXX executable hc-down-rowpair-normal
+[ 62%] Built target hc-down-rowpair-normal
+[ 75%] Building CXX object CMakeFiles/hc-down-rowpair-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_hc_down_rowpair.cpp.o
+[ 87%] Building C object CMakeFiles/hc-down-rowpair-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_hc_down_rowpair.c.o
+[100%] Linking CXX executable hc-down-rowpair-sanitized
+[100%] Built target hc-down-rowpair-sanitized

@@ -1,0 +1,35 @@
+Start testing: Nov 01 04:08 CET
+----------------------------------------------------------
+1/2 Testing: hc-down-rowpair-normal
+1/2 Test: hc-down-rowpair-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706/hc-down-rowpair-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706
+"hc-down-rowpair-normal" start time: Nov 01 04:08 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"refusals":42,"actual_entry_launches":2,"ordered_K_elements_per_row":10240,"all_320_rows_covered":true,"enqueue_error_preserved":true}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"hc-down-rowpair-normal" end time: Nov 01 04:08 CET
+"hc-down-rowpair-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: hc-down-rowpair-sanitized
+2/2 Test: hc-down-rowpair-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706/hc-down-rowpair-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-rowpair-r706
+"hc-down-rowpair-sanitized" start time: Nov 01 04:08 CET
+Output:
+----------------------------------------------------------
+{"GPU_used":false,"refusals":42,"actual_entry_launches":2,"ordered_K_elements_per_row":10240,"all_320_rows_covered":true,"enqueue_error_preserved":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"hc-down-rowpair-sanitized" end time: Nov 01 04:08 CET
+"hc-down-rowpair-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 01 04:08 CET

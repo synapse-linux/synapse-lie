@@ -1,0 +1,25 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-hc-port.json",
+  "source": "kernels/hip/qwen_flash/small.hip:HcDownF16VecKernel",
+  "source_sha256": "2e17fe3bd497a81bd6561765b21d66cf7d1d78e6a7be423a8e861180d999a115",
+  "candidate": "tools/qualification/hc-down-rowpair-probe.hip:HcDownRowPairF16Kernel",
+  "variant": "hc.down.ar.rowpair.v1",
+  "target": "gfx1151/wave32",
+  "original_storage": "F16 weights;F32 input/accumulation/output",
+  "regime": "ordinary single-row non-MTP AR",
+  "shape": {
+    "M": 320,
+    "K": 10240,
+    "rows": 1,
+    "output_rows_per_block": 2
+  },
+  "change": "Reuse each F32 input load across two independent output-row accumulators; original ordered FMA and reduction per row. No weight packing or precision change.",
+  "C17_binding": "src/models/qwen_hc_down_rowpair.c",
+  "GPU_qualification_pending": true,
+  "model_caller_connected": false,
+  "default_enabled": false,
+  "evidence": "docs/development/validation/qwen-hc-down-rowpair-preparation-r706-2026-11-01.json",
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-PREPARATION-R706.md"
+}

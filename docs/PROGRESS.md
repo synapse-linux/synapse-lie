@@ -1,3 +1,30 @@
+## 2026-11-01 — R706 implements a distinct current HC ordinary-AR reuse instance
+
+Current R702 source/catalog/trace pricing confirms97 F16 down M320/K10240
+calls and97 fused scalar-up calls per actual decode step. Their original
+weight budgets total1,271,398,400 logical bytes; down2.986440ms and up3.210715ms
+are diagnostic intervals, not new t/s or physical-bandwidth measurements.
+Up already reuses its low-rank input and fuses mixing. The new private down
+instance shares each F32 input load across two output rows, halving logical
+input requests while retaining every original F16 weight, five K groups,
+per-row F32 FMA order and wave32/16-wave reduction.
+
+Actual HIP build and two serial C17/entry/sanitizer CTests pass,42 refusals
+per mode. All32 native functions/full metadata are byte-exact to the selected
+normal archive/image. Actual mixed-FMA operands/half selectors retain both
+independent3,1,2,0 chains;24 corrupted-machine controls are rejected. Static
+VGPR13->16,LDS64->128B,zero spill;no occupancy/speed inference. Sampled local
+CPU stays below98C. No GPU/model request,normal caller or default change.
+The initial static receipt before machine-order completion remains retained.
+
+GPU full arrays/FP64/graphs and complete-operator timing remain required,
+then shared bench/server integration and PP2048/TG128 model testing only if
+the component benefit qualifies. Normal R654 stays selected,MTP paused;
+2300PP/37ordinaryAR targets remain open. R705 is still the latest actual
+GPU operator test and R702 the latest original-model comparison.
+
+[Implementation, measured source costs and open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-PREPARATION-R706.md).
+
 ## 2026-11-01 — R705 completes actual fixed6144 GPU tests; no observed operator gain
 
 The exact R704 object runs on .157/gfx1151 without numerical recompilation.

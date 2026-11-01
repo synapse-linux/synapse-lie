@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R705 actual GPU fixed6144 numerical/operator comparison, independent replay and retirement pass;76.329950->76.350845us(+0.027374%),both order means slower;privateOFF,normalR654 retained.",
+  "latest_completed_block": "R706 current HC ordinary-AR source pricing, private two-output-row input-reuse implementation, actual HIP/C17 build, CPU/sanitizer and full-native-function/machine-order audits; no GPU launch or timing yet.",
   "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
   "latest_release": {
     "label": "lie-q8-fixed6144-20261101-r705",
@@ -21,7 +21,7 @@
     "external_scans": 2
   },
   "owned_gpu_work_remaining": false,
-  "next": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
+  "next": "Complete the R706 full-array/FP64/graph GPU qualifier and bounded complete-operator numerical/timing gate on exact selected/native objects before shared-model integration. Preserve normal R654, original arithmetic/precision, MTP pause, all order/context losses and existing Q8 dominance; no unchanged fixed6144 retry or model-speed claim from static reuse.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3212,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
+  "next_action": "Complete the R706 full-array/FP64/graph GPU qualifier and bounded complete-operator numerical/timing gate on exact selected/native objects before shared-model integration. Preserve normal R654, original arithmetic/precision, MTP pause, all order/context losses and existing Q8 dominance; no unchanged fixed6144 retry or model-speed claim from static reuse.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3672,7 +3672,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
+  "current_work": "Complete the R706 full-array/FP64/graph GPU qualifier and bounded complete-operator numerical/timing gate on exact selected/native objects before shared-model integration. Preserve normal R654, original arithmetic/precision, MTP pause, all order/context losses and existing Q8 dominance; no unchanged fixed6144 retry or model-speed claim from static reuse.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6359,7 +6359,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: actual R705 GPU arrays, complete operator timings, exact replay/retirement and test publication completed; no new performance promotion; next distinct current HC AR intake.",
+  "current_goal_turn_classification": "progress: current HC AR source/catalog/trace inventory bound; distinct private input-reuse kernel implemented and actual CPU/ISA gates passed. GPU/model qualification remains open.",
   "last_completed_block": "R704 private fixed6144 implementation, six CPU/source/sanitizer CTests,96 native functions exact, actual executor OFF/ON compilation; no new GPU result",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8164,7 +8164,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
+  "next_available_safe_action": "Complete the R706 full-array/FP64/graph GPU qualifier and bounded complete-operator numerical/timing gate on exact selected/native objects before shared-model integration. Preserve normal R654, original arithmetic/precision, MTP pause, all order/context losses and existing Q8 dominance; no unchanged fixed6144 retry or model-speed claim from static reuse.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -11586,7 +11586,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-01T03:01:29.181128+00:00",
+  "updated_at": "2026-11-01T03:15:56.441588+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -19057,7 +19057,7 @@
     "HC_down_LDS": 50688,
     "next_axis_implemented": false
   },
-  "next_CPU_action": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry.",
+  "next_CPU_action": "Complete the R706 full-array/FP64/graph GPU qualifier and bounded complete-operator numerical/timing gate on exact selected/native objects before shared-model integration. Preserve normal R654, original arithmetic/precision, MTP pause, all order/context losses and existing Q8 dominance; no unchanged fixed6144 retry or model-speed claim from static reuse.",
   "r625": {
     "status": "CPU_STATIC_COMPLETE_GPU_QUALIFICATION_PENDING",
     "receipt": "docs/development/validation/qwen-hc-down-buffer-preparation-r625-2026-10-30.json",
@@ -23180,21 +23180,18 @@
     "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred."
   },
   "latest_local_preparation": {
-    "label": "R704",
-    "validation": "docs/development/validation/qwen-q8-fixed6144-preparation-r704-2026-11-01.json",
+    "label": "R706",
     "passed": true,
     "CPU_only": true,
-    "CPU_CTests": 6,
-    "private_kernel_implemented": true,
-    "actual_provider_source_connected": true,
-    "actual_provider_caller_compiled": true,
-    "clients_linked": false,
-    "native_functions_preserved": 96,
-    "GPU_numerics_verified": false,
-    "operator_performance_measured": false,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-PREPARATION-R706.md",
+    "validation": "docs/development/validation/qwen-hc-down-rowpair-preparation-r706-2026-11-01.json",
+    "CTests": 2,
+    "entry_refusals_per_mode": 42,
+    "machine_negative_controls": 24,
+    "native_functions_exact": 32,
+    "candidate_GPU_launch_verified": false,
     "model_performance_measured": false,
-    "normal_default_changed": false,
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-FIXED6144-PREPARATION-R704.md"
+    "default_enabled": false
   },
   "latest_operator_qualification": {
     "label": "R705",
@@ -24063,5 +24060,19 @@
     },
     "GPU_work_remaining": false,
     "next": "Reprice current HC ordinary-AR shapes and reuse from closed R702 traces and actual callers before a distinct variant; no unchanged fixed6144 model retry."
+  },
+  "r706": {
+    "label": "R706",
+    "passed": true,
+    "CPU_only": true,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-PREPARATION-R706.md",
+    "validation": "docs/development/validation/qwen-hc-down-rowpair-preparation-r706-2026-11-01.json",
+    "CTests": 2,
+    "entry_refusals_per_mode": 42,
+    "machine_negative_controls": 24,
+    "native_functions_exact": 32,
+    "candidate_GPU_launch_verified": false,
+    "model_performance_measured": false,
+    "default_enabled": false
   }
 }
