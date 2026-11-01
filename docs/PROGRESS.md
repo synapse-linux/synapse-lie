@@ -1,3 +1,23 @@
+## 2026-11-01 — R703 prices current reached Q8 decode shapes without a new GPU request
+
+Both closed R701 host-dispatch catalogs already carry the missing generic-Q8
+shape counts; their routes reconcile with the same-process GPU symbols and
+geometry in both arms. The current generic body has122 calls/step,4.437160ms
+in OFF. Forty-eight M2560/K6144 SSM/attention output calls contribute85.207101%
+of its941424640 logical weight bytes. They are outside the existing K2560
+cooperative envelope. Its current generic body is one wave with no CTA barrier.
+The97 M2560 events mix three K values; per-K latency is not resolved, so no
+K6144 speedup or time share is inferred from byte share. Existing K2560 and
+vocabulary source prices are updated against these current closed traces;
+logical byte/time ratios are not physical bandwidth or hardware ceilings.
+
+No candidate is implemented or GPU window opened by this CPU-only intake.
+Fixed-K6144 loop/address specialization is a distinct later hypothesis, with
+the original arithmetic/fallback required. Complete active R702 and its normal
+admission decision first. Normal R654 and paused MTP optimization remain.
+
+[Current shapes, measured intervals, source limits and next envelope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CURRENT-SHAPE-PRICE-R703.md).
+
 ## 2026-11-01 — R702 analysis readiness checked while the original GPU window continues
 
 R701 remains the latest completed model throughput test; R702 is still active.

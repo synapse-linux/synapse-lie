@@ -40,6 +40,13 @@ R694/R695, and no new model benchmark follows the negative R693 operator test.
 
 ## Most recent test coverage
 
+[R703 current Q8 source pricing](Q8-CURRENT-SHAPE-PRICE-R703.md) reuses the
+closed R701 traces and their existing C17 catalogs. It is CPU-only analysis,
+not a new candidate or performance run:122 generic calls,941424640 logical
+weight bytes/step;48 K6144 calls account for85.207101% of those bytes. Their
+individual time remains mixed with other K values. No hardware ceiling or
+unmeasured speedup is inferred, and active R702 remains the next GPU gate.
+
 [Latest complete original-model PP/TG test](SSM-GROUP8-MODEL8K-R701.md);
 [previous complete-tile model comparison](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
 [latest failed model attempt](SSM-GROUP8-MODEL8K-R699-FAILURE.md);
@@ -52,6 +59,7 @@ R694/R695, and no new model benchmark follows the negative R693 operator test.
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
+| R703 current Q8 shape pricing | Both closed R701 catalogs/raw trace hashes/source identities checked; actual shape counts reconcile by route and grid | No new GPU work; existing same-process trace/caller evidence only | No new rates. K6144 has85.207101% of generic Q8 logical weight bytes; per-K time unresolved. [Source prices and limits](Q8-CURRENT-SHAPE-PRICE-R703.md) |
 | R702 group8 full256K comparison | 212 method/22 fresh-state refusals;24 unchanged ownership helpers; same saved R700/R701 binary;1288 independent CPU rate checks | In progress: both profiles and both complete control/candidate warmups exit0; four measured ABBA walks remain open | No final256K rates yet; final collection/review/replay/retirement open. [Frozen scope and live observation](SSM-GROUP8-MODEL256K-R702-PREPARATION.md) |
 | R701 group8 model comparison | 211 method/22 fresh-state refusals;24 unchanged ownership helpers;independent integer-time publication verification | All8 model commands/review/driver0;144 target calls/profile,full outputs/images,147 hashes/exact CPU replay/two scans pass | PP1609.556->1617.130(+0.470563%);AB+0.024602%/BA+0.917574%;4K/6K both positive,2K/8K opposing signs. AR guards/full-context remain open;normalR654 retained. [Every sample](SSM-GROUP8-MODEL8K-R701.md) |
 | R700 host lookup and selector correction | 14 host/sanitizer CTests;compiler-key proof;actual linked bridge passes and actual old-key object is rejected;all38 numerical images exact | Actual follow-up completed by R701 with unchanged HC ownership guard | Host integration defect corrected;no numerical arithmetic or benchmark-protocol change. [Proof and old-runner regression](SSM-GROUP8-HOST-FIX-R700.md) |

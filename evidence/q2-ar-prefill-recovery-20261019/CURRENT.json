@@ -23413,5 +23413,18 @@
       "verify-result.py": "e2e0768690916d38662be68e0d1ef56173f3dcfdd802d14b6790d7e10cfaf347",
       "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551"
     }
+  },
+  "latest_current_decode_source_price": {
+    "label": "R703",
+    "passed": true,
+    "CPU_only": true,
+    "validation": "docs/development/validation/qwen-current-q8-shape-price-r703-2026-11-01.json",
+    "actual_model_requests": 0,
+    "profile_source": "R701",
+    "generic_calls_per_diagnostic_step": 122,
+    "generic_weight_bytes_per_step": 941424640,
+    "K6144_generic_weight_share_percent": 85.20710059171599,
+    "proposed_candidate_implemented": false,
+    "active_R702_unchanged": true
   }
 }
