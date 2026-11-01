@@ -3,11 +3,18 @@
 
 ## Measured results at a glance
 
+[R707 actual HC-down GPU comparison](HC-DOWN-ROWPAIR-COMPONENT-R707.md)
+completes R706's numerical/operator gate:162 full pairs,10880 FP64 rows,
+256 timed arrays, actual graphs/images,29 hashes and exact CPU replay pass.
+Latency30.678953 ->31.873262 us (+3.892926%);0/6 pairs improve and both order
+means regress. Private OFF, normal R654 unchanged; no original-model PP/TG.
+
 [R706 HC-down row-pair preparation](HC-DOWN-ROWPAIR-PREPARATION-R706.md)
 implements a distinct ordinary-AR F16 input-reuse instance. Two actual
 CPU/sanitizer CTests and24 machine-arithmetic negative controls pass;
-all32 native functions/full metadata stay exact. GPU numerics/timings and
-model caller integration remain open: no new speed measurement from R706.
+all32 native functions/full metadata stay exact. R707 above subsequently
+completes GPU qualification with a regression; no model caller integration or
+speed measurement is claimed by the R706 preparation checkpoint itself.
 
 [R705 actual GPU qualification](Q8-FIXED6144-COMPONENT-R705.md) now completes
 R704's separate numerical/operator gate. All45 full output pairs,53760 FP64
@@ -26,7 +33,8 @@ Normal R654 remains selected. [Context table and interpretation](SSM-GROUP8-MODE
 
 | Test | Actual measurement | Control -> candidate | Outcome |
 |---|---|---|---|
-| [R706](HC-DOWN-ROWPAIR-PREPARATION-R706.md) | Actual HIP/C17 build, CPU entry/sanitizer tests and source/ISA analysis | No new GPU/operator/model rate | Private HC-down candidate implemented; GPU numerical/timing gate pending |
+| [R707](HC-DOWN-ROWPAIR-COMPONENT-R707.md) | Actual GPU HC-down complete matvec; six measured pairs,16 distinct matrices | 30.678953 ->31.873262 us/call (latency +3.892926%) | Numerics/replay/29 hashes/two scans pass;0/6 faster,both orders worse;privateOFF |
+| [R706](HC-DOWN-ROWPAIR-PREPARATION-R706.md) | Actual HIP/C17 build, CPU entry/sanitizer tests and source/ISA analysis | Preparation itself has no GPU/operator/model rate | Actual follow-up completed by R707 above; no model/default promotion |
 | [R705](Q8-FIXED6144-COMPONENT-R705.md) | Actual GPU fixed6144 Q8 complete matvec, numerical/graph/image checks and six timed pairs | 76.329950 ->76.350845 us/call (latency +0.027374%) | Numerics/review/replay/29 hashes/two scans pass; both order means slower, private OFF; no model PP/TG |
 | [R704](Q8-FIXED6144-PREPARATION-R704.md) | New fixed6144 AR kernel and real caller compile; six CPU/source/sanitizer CTests and complete native-function ISA audit | Preparation itself has no GPU timing or model PP/TG | Actual GPU follow-up is R705 above; no default promotion |
 | [R702](SSM-GROUP8-MODEL256K-R702.md) | Original-Q2 C1 AR corpus-walk PP2048/chunk2048/TG128, every2K frontier through256K | Aggregate PP1394.441 ->1394.517 tok/s (+0.005462%); AR26.5902 ->26.5815 | All8 commands/review/replay/147 hashes/768 output streams pass; PP AB-0.010203% / BA+0.021117%, mixed; normal unchanged |
@@ -76,7 +84,7 @@ R703 itself remains analysis only.
 [previous complete-tile model comparison](OUTPUT-COMPLETE-TILE-MODEL8K-R685.md);
 [latest failed model attempt](SSM-GROUP8-MODEL8K-R699-FAILURE.md);
 [latest actual model metadata diagnostic](OUTPUT-MODEL-LOANS-R690.md);
-[latest GPU operator timings](Q8-FIXED6144-COMPONENT-R705.md);
+[latest GPU operator timings](HC-DOWN-ROWPAIR-COMPONENT-R707.md);
 [latest qualified GPU stage observation](SSM-CURRENT-STAGES-R695.md);
 [previous allocation-origin diagnostic](OUTPUT-ALLOCATION-ORIGIN-R688.md).
 
@@ -84,7 +92,8 @@ R703 itself remains analysis only.
 
 | Experiment | CPU / build checks | Actual GPU test | Original-model performance |
 |---|---|---|---|
-| R706 HC-down output-row reuse |Two normal/sanitizer CTests,42 entry refusals/mode;24 machine-order negative controls;32 native functions/full metadata exact against selected archive | Not run; only CPU/static preparation completed | No rates, no model integration or default change. [Implementation and exact open gates](HC-DOWN-ROWPAIR-PREPARATION-R706.md) |
+| R707 HC-down complete operator |32 reader/60 method/20 fresh-state controls;exact R706 object imported;independent Fraction timing verification | Fixture/review/driver0;162 full pairs/10880 FP64 rows/3 changed-input replays/256 timed arrays/29 hashes/exact CPU replay/two scans pass | No model PP/TG. Operator30.678953->31.873262us(+3.892926%),0/6 faster,both order means worse;privateOFF. [Every sample](HC-DOWN-ROWPAIR-COMPONENT-R707.md) |
+| R706 HC-down output-row reuse |Two normal/sanitizer CTests,42 entry refusals/mode;24 machine-order negative controls;32 native functions/full metadata exact against selected archive | Completed subsequently by R707 above;R706 itself was CPU/static preparation | No model integration or default change;negative operator instance stays private. [Implementation and preparation scope](HC-DOWN-ROWPAIR-PREPARATION-R706.md) |
 | R705 fixed6144 complete operator |19 reader controls,60 method/20 fresh-state refusals, source/object/image binding and independent Fraction timing recomputation | Actual fixture/review/driver0;45 full pairs/53760 FP64 rows/3 changed-input replays/48 timed arrays/29 hashes/exact CPU replay/two external scans pass | No model PP/TG. Complete operator76.329950->76.350845us(+0.027374%),2/6 faster,both order means slower;privateOFF. [All8 event pairs](Q8-FIXED6144-COMPONENT-R705.md) |
 | R704 fixed6144 preparation |Six CPU/source/sanitizer CTests;41 actual-entry refusals;96 native functions/full metadata exact;real executor OFF/ON compiled | Completed subsequently by R705 above;R704 itself was CPU/static preparation | No linked model benchmark or default change;negative operator instance stays private |
 | R703 current Q8 shape pricing | Both closed R701 catalogs/raw trace hashes/source identities checked; actual shape counts reconcile by route and grid | No new GPU work; existing same-process trace/caller evidence only | No new rates. K6144 has85.207101% of generic Q8 logical weight bytes; per-K time unresolved. [Source prices and limits](Q8-CURRENT-SHAPE-PRICE-R703.md) |

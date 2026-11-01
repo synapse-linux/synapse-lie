@@ -1,0 +1,267 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "array_archive_uncompressed_bytes": 225024136,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "3ff6e25e669cc0297c3961860e0316389f770b54767ab310b8893c30d7e0ce6b",
+  "case_image_files": {
+    "numerical": "expected-numerical.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "284cda6240f50c38c3b7f36cd9558ec5c3dbda83b12529a4a71ea63443c79851"
+  },
+  "child_plans": {
+    "numerical": {
+      "graph_symbols": {
+        "candidate": "_ZN3lie8qwen_hip15hc_down_rowpair22HcDownRowPairF16KernelEPK6__halfPKfPf",
+        "native": "_ZN3lie8qwen_hip5small12_GLOBAL__N_118HcDownF16VecKernelEPK6__halfPKfPf"
+      },
+      "loaded_images": {
+        "candidate": {
+          "bytes": 351808,
+          "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15"
+        },
+        "parent": {
+          "bytes": 351808,
+          "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15"
+        }
+      },
+      "performance_assessed": false,
+      "schema": "synapse-lie.hc-down-rowpair-component.v1",
+      "staged_sha256": {}
+    }
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 192,
+    "conditioning_graph_replays_per_arm": 128,
+    "discard_slow_samples": false,
+    "distinct_weight_banks": 16,
+    "k": 10240,
+    "m": 320,
+    "measured_pairs": 6,
+    "minimum_gain_threshold": null,
+    "original_weight_bytes_per_bank": 6553600,
+    "predeclared_warmups": 2,
+    "rounds": 8,
+    "rows": 1,
+    "timing_scope": "GPU events over12sixteen-bank graph replays/192complete F16-weight F32-input/output HC-down matvecs per arm;equal128graph conditioning. All original weights and activations are consumed, outputs/guards written;copies/archive/oracle/graph construction excluded. Not modelPP/TG, physical-cache or clock cause."
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-numerical.hsaco": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15"
+  },
+  "external_checker_sha256": "04a0d32e8226e17f1b106674a709bddbb0e36abd6ad7319184692d5f86d3e58c",
+  "fixed_environment": {},
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "candidate": "_ZN3lie8qwen_hip15hc_down_rowpair22HcDownRowPairF16KernelEPK6__halfPKfPf",
+    "native": "_ZN3lie8qwen_hip5small12_GLOBAL__N_118HcDownF16VecKernelEPK6__halfPKfPf"
+  },
+  "hypothesis": "Share each original F32 input load across two output rows in registers. Same original F16 weights and independent F32 ordered FMA and wave32/16wave reduction. Current32native functions exact;actual paired loads and original order checked with24bad-machine controls;static16VGPR/14SGPR/128LDS/zeroScratch. No speedup, precision or model promotion is inferred.",
+  "image_role_purpose": {
+    "numerical": "Exact R706 complete33function module;32 selected native functions remain byte/metadata exact."
+  },
+  "installed_files": [],
+  "label": "lie-hc-down-rowpair-20261101-r707",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 351808,
+        "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15"
+      },
+      "parent": {
+        "bytes": 351808,
+        "sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/core-case.py",
+    "expected-numerical.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r706-hc-down-rowpair-preparation/rowpair-images/co00.hsaco",
+    "fixture-numerical": "build/hc-down-rowpair-qualifier-r707/lie-hc-down-rowpair-qualify",
+    "review-hc-down-rowpair.py": "tools/qualification/review-hc-down-rowpair.py",
+    "review-q8-fixed-k.py": "tools/qualification/review-q8-fixed-k.py",
+    "review-q8-k-row-pairs.py": "tools/qualification/review-q8-k-row-pairs.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/review.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "F32_output": true,
+    "borrowed_origins": [
+      1,
+      16,
+      128
+    ],
+    "candidate_threads": 512,
+    "exact_original_ordered_FMA_wave32_and_16wave_reduction": true,
+    "explicit_ordinary_non_MTP_gate": true,
+    "k": 10240,
+    "m": 320,
+    "native_threads": 512,
+    "new_quantization": false,
+    "numerical_object_recompiled": false,
+    "operator": "hc-down-rowpair",
+    "original_F16_weights": true,
+    "original_F32_input": true,
+    "rows": 1,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "actual_graph_argument_values": 102,
+    "calls_per_timing_arm": 192,
+    "captured_edges": 31,
+    "captured_graphs": 3,
+    "captured_nodes": 34,
+    "conditioning_graph_replays_per_arm": 128,
+    "distinct_timing_weight_banks": 16,
+    "encoded_operand_cases": 34,
+    "fixture_FP64_witnesses": 136,
+    "full_output_pairs": 162,
+    "graph_replays": 3,
+    "independent_full_rows_FP64": 10880,
+    "invalid_bindings_refused": 22,
+    "measured_pairs": 6,
+    "numerical_cases": 18,
+    "original_model_inference": false,
+    "predeclared_warmup_pairs": 2,
+    "timed_complete_arrays": 256,
+    "timing_pairs": 8
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_artifact_hashes": {
+    "admission.json": "c18a2ad1a296c872e6f92f17a9a91d75c64b362b7144433dc470ddc93c8853df",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "1a5b710939c6926dd50beb7561d79a404a55f5956567fe76feabd6f636b5e62c",
+    "case-0-numerical.usage.json": "acfcc1e0f019b49b0adf6fe85a107be2f07634b6c4708effaad4eb5188f720a4",
+    "core-case.py": "fe5b2ad0d5b11e24d2f22192ca6ba224a97494447f85eddbdb5feaaa05c15d5c",
+    "expected-numerical.hsaco": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+    "fixture-numerical": "c8b2af71c9489c4845ae0c7b5ae5cc732e0097eda8407db7a103a70d03ff323a",
+    "fixture-numerical-preflight.log": "844a1275d6bfd325c5cf592971b0f2d4fb0880e81d0bf17f74428c494554c78f",
+    "independent-review.json": "ace4e03fcac05aae7e7b5ce05032b05938edb28139a42e072fa1bc3b394a03c1",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "bb420aac7ba8798e48b227559128d8e0355685bb706d07b72ba0b033dd8e7ce4",
+    "independent-review.usage.json": "870f1a6d10c87b13a01108b1c1bb938329f6a97400045eb2a94eb31146e73273",
+    "numerical/arrays.bin.gz": "8fb06dfeb55b43ff140b579f3bede40d4889065db45d68e0a0eadc596788962b",
+    "numerical/expected-candidate.hsaco": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+    "numerical/expected-parent.hsaco": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+    "numerical/fixture-exit.json": "5d46bd1173f94084bc7931e2e995e1a03a2e4800a96008af107a88f124b3f5ad",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/fixture.stdout.jsonl": "940a85aa2025ed84f45abb03477a82b7a7f612a4ab5fd9cdba60685e88f66646",
+    "numerical/loaded-candidate-storage.hsaco": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+    "numerical/loaded-codeobjects.json": "aca5c885303180edbc5a54cdb94ec60336b894fd571faeedc4584ff0bf5b83c4",
+    "numerical/loaded-parent-storage.hsaco": "271c505c44f4e5fff1500c5d6eb0cd01631d8462f03ddae827585289ee811c00",
+    "numerical/plan.json": "11b8d47cd10a9a400fc6045bbb01525ee0d70401f6e57bc2a4118582b21046d6",
+    "plan.json": "51b0061a8fee89317d82279784208939e19df2b839b5d99990305b7ba112d63a",
+    "review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "review-q8-fixed6144.py": "76d21ddfd58cd4c2f751e12f0952268a8acba54d824a618d25e72108384b6901",
+    "review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "review.py": "bdcb01ae9bb1565b7dafa92cef940644a9817a539478c5a1d8bf7bf8f369fe67"
+  },
+  "predecessor_pending": "lie-q8-fixed6144-20261101-r705",
+  "predecessor_pending_plan_sha256": "51b0061a8fee89317d82279784208939e19df2b839b5d99990305b7ba112d63a",
+  "preflight_identities": {
+    "fixture-numerical": {
+      "conditioning_replays": 128,
+      "k": 10240,
+      "m": 320,
+      "model_inference": false,
+      "operator": "hc-down-rowpair",
+      "rows": 1,
+      "synthetic": true,
+      "target": "gfx1151",
+      "threads": 512,
+      "timing_banks": 16
+    }
+  },
+  "prior_CPU_static_preparation_sha256": "3ff6e25e669cc0297c3961860e0316389f770b54767ab310b8893c30d7e0ce6b",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+  "reader_verification_sha256": "149cb71390d9659401e7ff3d3a3c67c2d9eb59563ffa9656ab06e5f16bf7ebd7",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "4e07188a65245247da928662350feb51126f49c62327c192fa57ed98db331af3",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.hc-down-rowpair-window.v1",
+  "source_commit": "1a1d1738de25c41bab98bafac4dc3233ff0abdf1",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/core-case.py": "fe5b2ad0d5b11e24d2f22192ca6ba224a97494447f85eddbdb5feaaa05c15d5c",
+    "evidence/q2-ar-prefill-recovery-20261019/r707-hc-down-rowpair-component/review.py": "9f1d9101b5337f11870f2407f41a326f1b972bb446cc687b6d0da9c8b3dbffa7",
+    "include/lie/qwen_hc_down_rowpair.h": "20f389430d14c48d2350f9cbb9329ac4b8b071e0dcb990e7702e7e60607988c4",
+    "src/models/qwen_hc.c": "7f2d8f63f5b3ed8dacacd0b6a812faaf9000a3b7ccfc00ceeb628a926583f0d4",
+    "src/models/qwen_hc_down_rowpair.c": "0e19308b264cf9f41054acf4931ed796442cd819643efe3d5db62b4e98f6bc4b",
+    "src/models/qwen_token_ops.c": "3ce8c3574b2385c0a9d75adcbe73c80e33f7a54d680b48915d3e309d512b880e",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+    "tools/qualification/hc-down-rowpair-gpu.cpp": "b115eaa00f76460e8cd9d4999b434970da8024ee6e93c01ea5d6c39ad376bb69",
+    "tools/qualification/hc_down_rowpair_component/CMakeLists.txt": "d78ad46ff73eb5ed819e9701b1c9732889b2ae158f5fa6e43cb9927e3ba84add",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/review-hc-down-rowpair.py": "915bd9a21a3f94a922e3d79516cf91ff94c59518ccaa4ed3d98b3a0bfa8ea7d2",
+    "tools/qualification/review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "tools/qualification/review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380"
+  },
+  "staged_sha256": {
+    "core-case.py": "fe5b2ad0d5b11e24d2f22192ca6ba224a97494447f85eddbdb5feaaa05c15d5c",
+    "expected-numerical.hsaco": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+    "fixture-numerical": "9cef0de0c6c57d39f7b2b19bdc9b05b9a07a2033ae0e49f70f5b0d7c65283df7",
+    "review-hc-down-rowpair.py": "915bd9a21a3f94a922e3d79516cf91ff94c59518ccaa4ed3d98b3a0bfa8ea7d2",
+    "review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "review.py": "9f1d9101b5337f11870f2407f41a326f1b972bb446cc687b6d0da9c8b3dbffa7"
+  },
+  "staged_sizes": {
+    "core-case.py": 1547,
+    "expected-numerical.hsaco": 351808,
+    "fixture-numerical": 1120472,
+    "review-hc-down-rowpair.py": 11508,
+    "review-q8-fixed-k.py": 4422,
+    "review-q8-k-row-pairs.py": 10800,
+    "review.py": 2309
+  },
+  "whole_seconds": 2400
+}

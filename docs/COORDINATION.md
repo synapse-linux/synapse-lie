@@ -1,3 +1,27 @@
+## 2026-11-01 — R707 FINE: HC-down row-pair operator released
+
+Run `lie-hc-down-rowpair-20261101-r707`, frozen plan
+`e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0`.
+Fresh R705 predecessor/boot/registry/KFD/modelstat/resources pass before stage.
+One masked preflight and one synthetic original-F16 HC-down comparison;
+fixture/review/driver/collector and exact CPU replay exit0. All29 artifact
+hashes verify,162 full output pairs/10880 FP64 rows/three changed-input graphs
+pass. Operator regresses;privateOFF,normalR654 unchanged,no model/quality claim.
+CPU100C,900s/command,2400s whole;actual driver7.216s. Coarse fixture CPU/GPU
+sampled peaks58.25/50C are not event-aligned clocks or performance causes.
+
+Strong `31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603`;
+release `0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76`
+at `2026-11-01T03:31:18.886865+00:00`. Two external scans verify owned
+PID/start/groups absent,KFD empty,unchanged boot/model metadata and exact
+registry/receipt links. Scans precede CPU replay;no later live scan asserted.
+Owner-waived leases=[]/ports=[];no five-lock/port-scan claim,no owned GPU job,
+waiter,reservation or future grant remains from this scope. No remote build,
+install,tuning,model hash/conversion,cleanup,deployment or foreign termination.
+The full225024136-byte numerical archive is hash-bound and retained remotely
+(180912380 compressed bytes);small metadata/replay receipts are local. A later
+window needs fresh bounded admission checks;this FINE grants none.
+
 ## 2026-11-01 — R705 FINE: actual fixed6144 operator scope closed
 
 Run `lie-q8-fixed6144-20261101-r705`, plan

@@ -1,3 +1,30 @@
+## 2026-11-01 — R707 actual HC-down GPU comparison completed; private OFF
+
+The exact R70633-function object runs on .157 without numerical recompilation.
+All162 full output pairs,10880 independent FP64 rows,34 encoded cases,256
+complete timed arrays, three changed-input graph replays and all102 graph
+arguments/34 nodes/31 edges pass. Thirty-four one-bit output mutants and22
+invalid GPU bindings are rejected. Fixture/frozen review/driver/collection/
+exact saved CPU replay exit0;29 hashes and two external retirement scans pass.
+The first local link failure at an existing C17 inject-parts dependency stays
+retained; linking the existing token-ops source fixes it, with no GPU work or
+numerical rebuild from that failure.
+
+Sixteen distinct F16 matrices,128 conditioning graph replays/arm and192
+complete calls/event: native30.678953 ->rowpair31.873262us(+3.892926%),
+native-first+3.983531%,candidate-first+3.802412%,0/6 measured pairs faster.
+All warmups/losses remain. Sharing logical input reads supplies no measured
+gain for this instance. Keep it OFF,normalR654 selected;no unchanged model
+retry or occupancy/cache/bandwidth cause. R702 remains latest model PP/TG.
+
+Strong31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603;
+release0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76.
+Owner-waived leases/ports remain empty;no owned job or future grant. Next
+distinct intake re-audits dominant ordinary-AR Q8 lossless delivery/layout and
+its historical evidence;preserve original math/precision and paused MTP.
+
+[Actual numerical/timing tests and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-COMPONENT-R707.md).
+
 ## 2026-11-01 — R706 implements a distinct current HC ordinary-AR reuse instance
 
 Current R702 source/catalog/trace pricing confirms97 F16 down M320/K10240

@@ -1,0 +1,152 @@
+{
+  "label": "R707",
+  "passed": true,
+  "decision": "NUMERICALLY_QUALIFIED_OPERATOR_REGRESSION",
+  "actual_GPU_launch_proven": true,
+  "full_output_pairs": 162,
+  "full_rows_FP64_checked": 10880,
+  "encoded_operand_cases": 34,
+  "timed_complete_arrays": 256,
+  "graph_contract": {
+    "graphs": 3,
+    "nodes": 34,
+    "edges": 31,
+    "explicit_arguments": 102,
+    "native_arguments": 3,
+    "candidate_arguments": 3
+  },
+  "one_bit_defects_rejected": 34,
+  "invalid_GPU_bindings_refused": 22,
+  "timing": {
+    "native_ms_per_call": 0.03067895314236111,
+    "candidate_ms_per_call": 0.031873262178819445,
+    "latency_delta_percent": 3.892926303307418,
+    "order_strata": [
+      {
+        "first_arm": 0,
+        "native_ms_per_call": 0.030663674895833333,
+        "candidate_ms_per_call": 0.03188517194444444,
+        "latency_delta_percent": 3.9835311741355945
+      },
+      {
+        "first_arm": 1,
+        "native_ms_per_call": 0.03069423138888889,
+        "candidate_ms_per_call": 0.031861352413194446,
+        "latency_delta_percent": 3.802411630766704
+      }
+    ],
+    "measured_pairs": 6,
+    "warmup_pairs": 2,
+    "faster_pairs": 0,
+    "all_pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 192,
+        "conditioning_replays": 128,
+        "native_ms": 5.88660097,
+        "candidate_ms": 6.12259197
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 192,
+        "conditioning_replays": 128,
+        "native_ms": 5.89271879,
+        "candidate_ms": 6.12495279
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 192,
+        "conditioning_replays": 128,
+        "native_ms": 5.88923883,
+        "candidate_ms": 6.13027287
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 192,
+        "conditioning_replays": 128,
+        "native_ms": 5.90247917,
+        "candidate_ms": 6.11391306
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 192,
+        "conditioning_replays": 128,
+        "native_ms": 5.88751793,
+        "candidate_ms": 6.11887312
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 192,
+        "conditioning_replays": 128,
+        "native_ms": 5.89395905,
+        "candidate_ms": 6.11479282
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 192,
+        "conditioning_replays": 128,
+        "native_ms": 5.88551998,
+        "candidate_ms": 6.11671305
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 192,
+        "conditioning_replays": 128,
+        "native_ms": 5.88343906,
+        "candidate_ms": 6.12343311
+      }
+    ]
+  },
+  "artifact_hashes_verified": 29,
+  "local_artifact_hashes_verified": 28,
+  "exact_CPU_replay": true,
+  "external_retirement_passed": true,
+  "CPU_sampled_peak_C": 58.25,
+  "GPU_sampled_peak_C": 50.0,
+  "sampled_clocks_event_aligned": false,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "private_option_enabled": false,
+  "normal_default_changed": false,
+  "normal_selected": "R654",
+  "MTP_optimization_paused": true,
+  "raw_arrays_retained_remote": {
+    "numerical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-rowpair-20261101-r707/numerical/arrays.bin.gz"
+  },
+  "raw_arrays_bytes": {
+    "numerical": 180912380
+  },
+  "raw_arrays_collected_locally": false,
+  "receipt": {
+    "label": "lie-hc-down-rowpair-20261101-r707",
+    "plan_sha256": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
+    "strong_sha256": "31cd607598ccd7f93cce557c92255bffa901fde5a237912c89141300e00d6603",
+    "release_sha256": "0350fbdf81b6265080648094ad395f39a041c1b5b6553f70018be026c0839f76",
+    "released_at": "2026-11-01T03:31:18.886865+00:00",
+    "passed": true,
+    "future_grant": false,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
+  },
+  "GPU_work_remaining": false,
+  "next": "Re-audit current dominant ordinary-AR Q8 delivery/layout and its historical evidence for a distinct lossless reduction. Keep HC rowpair and fixed6144 OFF, normal R654 and MTP pause; no unchanged retry or unmeasured hardware ceiling."
+}

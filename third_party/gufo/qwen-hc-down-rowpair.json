@@ -17,9 +17,16 @@
   },
   "change": "Reuse each F32 input load across two independent output-row accumulators; original ordered FMA and reduction per row. No weight packing or precision change.",
   "C17_binding": "src/models/qwen_hc_down_rowpair.c",
-  "GPU_qualification_pending": true,
+  "GPU_qualification_pending": false,
   "model_caller_connected": false,
   "default_enabled": false,
   "evidence": "docs/development/validation/qwen-hc-down-rowpair-preparation-r706-2026-11-01.json",
-  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-PREPARATION-R706.md"
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-PREPARATION-R706.md",
+  "actual_candidate_GPU_launch_verified": true,
+  "GPU_numerically_qualified": true,
+  "operator_performance_measured": true,
+  "model_performance_measured": false,
+  "operator_latency_delta_percent": 3.892926303307418,
+  "GPU_qualification": "docs/development/validation/qwen-hc-down-rowpair-component-r707-2026-11-01.json",
+  "GPU_scope": "Standalone complete F16-weight/F32-input/output ordinary-AR matvec;not actual original-model selection."
 }

@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "plan_sha256": "e1f129a3aaf97e140955bd950b2e1af3e8c3c4d2301d366d849a450f240669d0",
+  "actual_GPU_launch_proven": true,
+  "full_output_pairs": 162,
+  "full_rows_FP64_checked": 10880,
+  "changed_input_graph_replays": 3,
+  "case_results": {
+    "numerical": {
+      "full_output_pairs": 162,
+      "encoded_operand_cases": 34,
+      "full_rows_FP64_checked": 10880,
+      "FP64_max_abs": 0.000864565372467041,
+      "one_bit_defects_rejected": 34,
+      "timed_complete_arrays": 256,
+      "complete_archive_bytes": 225024136,
+      "changed_graph_inputs_verified": true,
+      "passed": true,
+      "graph_contract": {
+        "graphs": 3,
+        "nodes": 34,
+        "edges": 31,
+        "explicit_arguments": 102,
+        "native_arguments": 3,
+        "candidate_arguments": 3
+      },
+      "timing": {
+        "all_pairs": [
+          {
+            "timing_round": 0,
+            "warmup": true,
+            "first": 0,
+            "calls": 192,
+            "conditioning_replays": 128,
+            "native_ms": 5.88660097,
+            "candidate_ms": 6.12259197
+          },
+          {
+            "timing_round": 1,
+            "warmup": true,
+            "first": 1,
+            "calls": 192,
+            "conditioning_replays": 128,
+            "native_ms": 5.89271879,
+            "candidate_ms": 6.12495279
+          },
+          {
+            "timing_round": 2,
+            "warmup": false,
+            "first": 0,
+            "calls": 192,
+            "conditioning_replays": 128,
+            "native_ms": 5.88923883,
+            "candidate_ms": 6.13027287
+          },
+          {
+            "timing_round": 3,
+            "warmup": false,
+            "first": 1,
+            "calls": 192,
+            "conditioning_replays": 128,
+            "native_ms": 5.90247917,
+            "candidate_ms": 6.11391306
+          },
+          {
+            "timing_round": 4,
+            "warmup": false,
+            "first": 0,
+            "calls": 192,
+            "conditioning_replays": 128,
+            "native_ms": 5.88751793,
+            "candidate_ms": 6.11887312
+          },
+          {
+            "timing_round": 5,
+            "warmup": false,
+            "first": 1,
+            "calls": 192,
+            "conditioning_replays": 128,
+            "native_ms": 5.89395905,
+            "candidate_ms": 6.11479282
+          },
+          {
+            "timing_round": 6,
+            "warmup": false,
+            "first": 0,
+            "calls": 192,
+            "conditioning_replays": 128,
+            "native_ms": 5.88551998,
+            "candidate_ms": 6.11671305
+          },
+          {
+            "timing_round": 7,
+            "warmup": false,
+            "first": 1,
+            "calls": 192,
+            "conditioning_replays": 128,
+            "native_ms": 5.88343906,
+            "candidate_ms": 6.12343311
+          }
+        ],
+        "measured_pairs": 6,
+        "warmup_pairs": 2,
+        "native_ms_per_call": 0.030678953142361114,
+        "candidate_ms_per_call": 0.031873262178819445,
+        "latency_delta_percent": 3.892926303307398,
+        "improving_pairs": 0,
+        "order_strata": [
+          {
+            "first_arm": 0,
+            "latency_delta_percent": 3.9835311741355905
+          },
+          {
+            "first_arm": 1,
+            "latency_delta_percent": 3.802411630766711
+          }
+        ],
+        "model_throughput_claim": false
+      },
+      "loaded_codeobjects": {
+        "parent": {
+          "expected_sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+          "actual_storage_sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+          "actual_storage_bytes": 351808
+        },
+        "candidate": {
+          "expected_sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+          "actual_storage_sha256": "ecce631a4a662328d5c61e1ca07422c4d1f132a6636f46b7a83e0163cbefad15",
+          "actual_storage_bytes": 351808
+        }
+      },
+      "actual_GPU_launch_proven": true,
+      "model_inference": false,
+      "model_performance_assessed": false,
+      "quality_assessed": false,
+      "normal_default_changed": false
+    }
+  },
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "operator_performance_assessed": true,
+  "normal_default_changed": false
+}

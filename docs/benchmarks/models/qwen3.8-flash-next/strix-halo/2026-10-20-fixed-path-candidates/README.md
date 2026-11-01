@@ -1,11 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
+[R707](HC-DOWN-ROWPAIR-COMPONENT-R707.md) is the latest actual GPU operator
+test:162 full pairs/10880 FP64 rows/replay pass; HC rowpair latency
+30.678953 ->31.873262 us (+3.892926%),0/6 pairs faster,both order means worse.
+Private OFF, normal R654 unchanged; this is not original-model PP/TG.
+
 [R706](HC-DOWN-ROWPAIR-PREPARATION-R706.md) implements private ordinary-AR
 HC-down input reuse across two output rows. CPU/sanitizer/ISA gates pass;
-no GPU timing or model-rate result is claimed for this preparation.
+R707 above subsequently completes GPU qualification; the R706 preparation
+itself remains CPU/static evidence.
 
-[R705](Q8-FIXED6144-COMPONENT-R705.md) is the latest actual GPU operator
+[R705](Q8-FIXED6144-COMPONENT-R705.md) retains the preceding GPU Q8 operator
 test:45 full output pairs/53760 FP64 rows/replay pass; fixed6144 latency
 76.329950 ->76.350845 us (+0.027374%), both order means slower. Private OFF.
 This is separate from original-model throughput below.
