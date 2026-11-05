@@ -14,6 +14,10 @@
 - [ ] Deliver the qualified compact-tag path as the automatic normal shared
       core selection and verify its actual default artifact/caller/launch.
       NormalR654 remains selected;the report alone does not promote a build.
+      R718: 19 focused CPU/sanitizer CTests pass and match current sources.
+      Public bench/server/captured build and complete image audit now pass;
+      1,246 collected hashes/external retirement pass. Actual default GPU
+      launch and model PP/TG remain open;all earlier failures are retained.
 - [x] R716 distinct HC-up subwave scheduling,exact selected native object,
       C17 span/entry owner,four CPU/sanitizer CTests and static image/ISA gate.
 - [ ] Complete HC-up GPU numerics,changed-input graphs,full loaded images and

@@ -1,3 +1,19 @@
+## 2026-11-05 — R718 r2 FINE: masked build released; no GPU/model execution
+
+Run `lie-attention-tagged-normal-build-20261105-r718-r2`, plan
+`b1b777c977ec7561a7d9ab3babf0fb29136b63d6d893b6ada38de3c3a07da8a9`.
+One bounded CPU-only build using installed tools, GPU visibility masked;
+build/review/driver exit0,1,246 collected hashes pass. No model payload access,
+forward,inference,installation,tuning,deployment or performance claim. Only
+owned scratch files and processes;owner-waived leases=[]/ports=[].
+Strong `81e2acb2ac56cec047f225a372447902a9d64edfcf033d98e21271ac00aca1e7`;
+release `b756d0f9dfb23f206dc65dd71b391ee5d4e7ef2780ee4dddf8d0bb3d13664623`
+at2026-11-05T07:23:53Z. Two external scans find owned identities/groups absent,
+KFD empty,boot/model metadata unchanged and exact registry/receipt links.
+The earlier r1 incomplete-package workload remains exit1;its successful
+retirement does not qualify the build. No owned job,waiter,reservation or future
+grant remains. Any actual GPU/model test requires its own fresh bounded scope.
+
 ## 2026-11-01 — R715 FINE: original-model compact-tag full256K window released
 
 Run `lie-q2-attention-tagged-model256k-20261101-r715`,plan

@@ -2,6 +2,12 @@
 # Synapse LIE
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
+**Latest preparation is not benchmarked:** R716/R717 HC-up has no GPU timings;
+[R718 automatic attention delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md)
+has 19 passing CPU/sanitizer CTests and passing three-frontend build/image audits;
+actual default GPU launch and model PP/TG are still untested. R715 below remains the latest completed model performance test.
+
 [R715 complete original-model comparison through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715.md):
 all8 commands,147 hashes,exact CPU replay,publication verification and external
 retirement pass. Aggregate PP1395.992 to1398.527 tok/s(+0.181577%),both full-curve

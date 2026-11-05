@@ -10,8 +10,8 @@ set(CMAKE_C_EXTENSIONS OFF)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 include(CTest)
 foreach(mode IN ITEMS normal sanitized)
-  foreach(contract IN ITEMS model compatibility)
-    if(contract STREQUAL "model")
+  foreach(contract IN ITEMS model automatic compatibility)
+    if(contract STREQUAL "model" OR contract STREQUAL "automatic")
       set(source ../test-attention-tagged-model.c
                 "${LIE_ROOT}/src/models/qwen_attention_tagged_submit.c")
     else()
@@ -23,7 +23,15 @@ foreach(mode IN ITEMS normal sanitized)
       "${LIE_ROOT}/src/models/qwen_attention_model.c"
       "${LIE_ROOT}/src/models/qwen_attention.c" "${LIE_ROOT}/src/dispatch.c")
     target_include_directories(${target} PRIVATE "${LIE_ROOT}/include")
-    target_compile_definitions(${target} PRIVATE LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=1)
+    if(contract STREQUAL "automatic")
+      target_compile_definitions(${target} PRIVATE
+        LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1
+        LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=0)
+    else()
+      target_compile_definitions(${target} PRIVATE
+        LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=0
+        LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=1)
+    endif()
     target_compile_options(${target} PRIVATE -O2 -g -UNDEBUG -Wall -Wextra -Werror
       -ffunction-sections -fdata-sections)
     target_link_options(${target} PRIVATE -Wl,--gc-sections)
@@ -62,4 +70,9 @@ add_test(NAME attention_tagged_source_recipe COMMAND "${CMAKE_COMMAND}"
   "-DOUTPUT_HEADER=${CMAKE_CURRENT_BINARY_DIR}/executor.hpp"
   -P "${LIE_ROOT}/tests/qwen_attention_tagged_model_recipe.cmake")
 set_tests_properties(attention_tagged_source_recipe PROPERTIES TIMEOUT 240
+  LABELS "host;source-contract;not-inference")
+add_test(NAME attention_tagged_automatic_policy COMMAND "${CMAKE_COMMAND}"
+  "-DREPOSITORY=${LIE_ROOT}"
+  -P "${LIE_ROOT}/tests/qwen_attention_tagged_default.cmake")
+set_tests_properties(attention_tagged_automatic_policy PROPERTIES TIMEOUT 60
   LABELS "host;source-contract;not-inference")

@@ -14,3 +14,12 @@ bool lie_qwen_attention_tagged_model_submit(const lie_qwen_attention_model_reque
     return lie_hip_qwen_attention_wmma(v->q,v->gate,v->k,v->v,v->mask,v->mask_words,
         v->out,v->rows,v->start_pos,24,2,256,4,stream,v->last_only,NULL);
 }
+bool lie_qwen_attention_tagged_model_submit_automatic(const lie_qwen_attention_model_request *r,
+        const lie_qwen_attention_view *v,void *stream) {
+#if LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT
+    return lie_qwen_attention_tagged_model_submit(r,v,true,stream);
+#else
+    (void)r;(void)v;(void)stream;
+    return false;
+#endif
+}

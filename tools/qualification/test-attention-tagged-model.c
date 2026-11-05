@@ -73,6 +73,8 @@ static void reject(const lie_qwen_attention_model_request *r,const lie_qwen_atte
         reset(v,NULL);CHECK(!lie_qwen_attention_tagged_model_submit(r,v,arm!=0,NULL));
         CHECK(count==0);++refused;
     }
+    reset(v,NULL);CHECK(!lie_qwen_attention_tagged_model_submit_automatic(r,v,NULL));
+    CHECK(count==0);++refused;
 }
 static void reject_request(lie_qwen_attention_model_request r){
     lie_qwen_attention_model_request original=request(65536);
@@ -96,6 +98,14 @@ int main(void){
             CHECK(lie_qwen_attention_view_plan_make(&v,4,&a));
             CHECK(lie_diag_attention_query_group_plan_make(&v,4,&b));
             CHECK(!memcmp(&a,&b,sizeof(a)));CHECK(a.native.late_v==(starts[s]>=65536)&&a.native.mask_capacity==2048);
+            reset(&v,handle);native_ok=false;
+#if LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT
+            CHECK(lie_qwen_attention_tagged_model_submit_automatic(&r,&v,handle));
+            CHECK(count==2&&calls[0]=='R'&&calls[1]=='C');++accepted;
+#else
+            CHECK(!lie_qwen_attention_tagged_model_submit_automatic(&r,&v,handle));
+            CHECK(count==0);
+#endif
         }
     lie_qwen_attention_model_request r=request(65536),bad;
     lie_qwen_attention_view v=view(&r),changed;
@@ -130,6 +140,14 @@ int main(void){
         CHECK(!lie_qwen_attention_tagged_model_submit(&r,&v,arm!=0,NULL));
         CHECK(count==2&&calls[0]=='R'&&calls[1]==(arm?'C':'N'));++failures;
     }
+#if LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT
+    reset(&v,NULL);residency_ok=false;
+    CHECK(!lie_qwen_attention_tagged_model_submit_automatic(&r,&v,NULL));
+    CHECK(count==1&&calls[0]=='R');++failures;
+    reset(&v,NULL);candidate_code=-3;
+    CHECK(!lie_qwen_attention_tagged_model_submit_automatic(&r,&v,NULL));
+    CHECK(count==2&&calls[0]=='R'&&calls[1]=='C');++failures;
+#endif
     printf("attention model integration: %u checks, %u accepted, %u refused, %u sticky failures; GPU/model used: false\n",
         checks,accepted,refused,failures);
     return 0;

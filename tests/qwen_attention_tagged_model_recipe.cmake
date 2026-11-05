@@ -53,8 +53,12 @@ foreach(i RANGE 0 ${last})
   endif()
   string(REPLACE "${new}" "${old}" restored "${restored}")
 endforeach()
-if(NOT restored STREQUAL normal_code)
-  message(FATAL_ERROR "Private attention caller changes more than its exact two edits")
+if(NOT code STREQUAL normal_code)
+  message(FATAL_ERROR "Automatic and diagnostic attention must share one caller source")
+endif()
+string(SHA256 native_reference_sha "${restored}")
+if(NOT native_reference_sha STREQUAL "61c3606d9920b7af46729289b73f22898f57bfcbda8ecf211c203c7e0037dbd7")
+  message(FATAL_ERROR "Attention source inversion differs from the retained R654 executor")
 endif()
 string(JSON n LENGTH "${normal}")
 string(JSON m LENGTH "${changed}")
@@ -78,7 +82,10 @@ foreach(fragment
     "mask != nullptr, last_only, ordinary_indexer_prefill"
     "s_.q, s_.attn_gate, s.k_cache, s.v_cache, mask, s_.ctx,"
     "query_bytes, query_bytes, kv_bytes, kv_bytes,"
-    "lie_qwen_attention_tagged_model_submit(&tagged_request, &view, tagged_enabled, stream_)"
+    "lie_qwen_attention_tagged_model_submit_automatic("
+    "&tagged_request, &view, stream_);"
+    "&tagged_request, &view, tagged_enabled, stream_);"
+    "#if LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT"
     "return false; // Accepted work must not retry another producer."
     "wmma_complete = attention_route.prefer_wmma &&"
     "prefill_phase && !session.mtp_enabled_ && !speculative &&"
@@ -89,9 +96,6 @@ foreach(fragment
     message(FATAL_ERROR "Attention shared caller lost ${fragment}")
   endif()
 endforeach()
-if(normal_code MATCHES "LIE_DIAG_ATTENTION_QK_TAGGED|lie_qwen_attention_tagged_model_submit")
-  message(FATAL_ERROR "Normal executor acquired the private attention entry")
-endif()
 include("${REPOSITORY}/cmake/qwen-matrix.cmake")
 foreach(path IN ITEMS
     include/lie/qwen_attention_view.h include/lie/qwen_attention_model.h
@@ -110,7 +114,7 @@ endforeach()
 if(DEFINED OUTPUT_EXECUTOR)
   file(WRITE "${OUTPUT_EXECUTOR}" "${code}")
   file(WRITE "${OUTPUT_HEADER}" "${declaration}")
-  file(WRITE "${OUTPUT_EXECUTOR}.native" "${normal_code}")
+  file(WRITE "${OUTPUT_EXECUTOR}.native" "${restored}")
 endif()
 set(negatives TARGET FORMAT F32 STATE
   LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC

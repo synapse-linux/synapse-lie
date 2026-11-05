@@ -1,5 +1,22 @@
 # SPDX-License-Identifier: MIT
 include_guard(GLOBAL)
+# R715 qualifies the existing sparse PP2048 envelope through256K. Automatic
+# delivery is distinct from an isolated comparison and has no runtime switch.
+function(lie_qwen_attention_tagged_default output optimized architecture precise_attention)
+  set(enabled OFF)
+  if(optimized AND architecture STREQUAL "gfx1151" AND NOT precise_attention)
+    set(enabled ON)
+    get_cmake_property(names VARIABLES)
+    foreach(name IN LISTS names)
+      if(name MATCHES "^LIE_.*(_DIAGNOSTIC|_MODEL_SCREEN)$")
+        if(${name})
+          set(enabled OFF)
+        endif()
+      endif()
+    endforeach()
+  endif()
+  set(${output} "${enabled}" PARENT_SCOPE)
+endfunction()
 function(lie_qwen_attention_tagged_model_check optimized architecture precise_attention)
   if(NOT LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC)
     return()
@@ -29,12 +46,13 @@ function(lie_qwen_attention_tagged_object_check)
   endif()
 endfunction()
 function(lie_qwen_attention_tagged_bind_target target root)
-  if(NOT LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC)
+  lie_qwen_attention_tagged_default(enabled "${LIE_QWEN_Q2_OPTIMIZED}"
+    "${LIE_HIP_ARCHITECTURE}" "${LIE_QWEN_F32_PREFILL_ATTENTION}")
+  if(NOT enabled AND NOT LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC)
     return()
   endif()
   lie_qwen_attention_tagged_model_check("${LIE_QWEN_Q2_OPTIMIZED}"
     "${LIE_HIP_ARCHITECTURE}" "${LIE_QWEN_F32_PREFILL_ATTENTION}")
-  lie_qwen_attention_tagged_object_check()
   if(NOT ENGINE_ENABLE_HIP)
     message(FATAL_ERROR "Compact-tag attention requires HIP")
   endif()
@@ -42,11 +60,30 @@ function(lie_qwen_attention_tagged_bind_target target root)
   set(directory "${CMAKE_CURRENT_BINARY_DIR}/lie-attention-tagged")
   file(MAKE_DIRECTORY "${directory}")
   set(qualified "${directory}/attention-qk-tagged-qualified.o")
+  if(enabled)
+    # Use the exact already-qualified source and arithmetic flags. Normal
+    # checkouts build it themselves; no external retained .o is required.
+    add_library(lie_attention_tagged_numeric OBJECT
+      "${root}/tools/qualification/attention-qk-tagged.hip")
+    set_target_properties(lie_attention_tagged_numeric PROPERTIES
+      HIP_STANDARD 20 HIP_STANDARD_REQUIRED TRUE HIP_EXTENSIONS OFF
+      HIP_ARCHITECTURES gfx1151)
+    target_include_directories(lie_attention_tagged_numeric PRIVATE
+      "${root}/include" "${root}/kernels/hip")
+    target_compile_options(lie_attention_tagged_numeric PRIVATE
+      -O3 -g -ffast-math -fno-finite-math-only -include chrono -Wall -Wextra -Werror)
+    set(numerical "$<TARGET_OBJECTS:lie_attention_tagged_numeric>")
+    set(numerical_dependency lie_attention_tagged_numeric)
+  else()
+    lie_qwen_attention_tagged_object_check()
+    set(numerical "${LIE_QWEN_ATTENTION_QK_TAGGED_QUALIFIED_OBJECT}")
+    set(numerical_dependency "${numerical}")
+  endif()
   add_custom_command(OUTPUT "${qualified}" COMMAND "${LIE_ATTN_OBJCOPY}"
     --redefine-sym "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj=lie_attn_qk_tagged_early_handle"
     --redefine-sym "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj=lie_attn_qk_tagged_late_handle"
-    "${LIE_QWEN_ATTENTION_QK_TAGGED_QUALIFIED_OBJECT}" "${qualified}"
-    DEPENDS "${LIE_QWEN_ATTENTION_QK_TAGGED_QUALIFIED_OBJECT}" VERBATIM)
+    "${numerical}" "${qualified}"
+    DEPENDS "${numerical}" ${numerical_dependency} VERBATIM)
   add_custom_target(lie_attention_tagged_bound_object DEPENDS "${qualified}")
   add_dependencies(${target} lie_attention_tagged_bound_object)
   set_source_files_properties("${qualified}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
@@ -62,5 +99,6 @@ function(lie_qwen_attention_tagged_bind_target target root)
     "${root}/kernels/hip/qwen_flash/attention_tagged_residency.hip"
     "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
     TARGET_DIRECTORY ${target} APPEND PROPERTY COMPILE_DEFINITIONS
-    LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=1)
+    "LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=$<BOOL:${enabled}>"
+    "LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC=$<BOOL:${LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC}>")
 endfunction()

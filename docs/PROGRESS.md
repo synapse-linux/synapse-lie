@@ -1,3 +1,17 @@
+## 2026-11-05 — R718 build passes; latest missing GPU tests remain explicit
+
+R718 automatic shared-C17 attention delivery passes19 focused normal/sanitizer
+CTests and the actual masked public bench/server/captured build. Independent
+review verifies all10,557 frozen inputs, both qualified function bodies/full
+metadata and all37 unchanged native images among38 per frontend. All1,246
+collected hashes and two external retirement checks pass; driver exits0 after
+39.818s. The first incomplete-package failure and earlier shell/connection
+failures remain preserved separately. No GPU/model forward runs in this scope.
+Actual automatic default GPU dispatch and canonical original-model PP/TG stay
+open. R716/R717 still has no GPU numerical or timing result. R715 remains the
+latest completed model comparison;normalR654 selected,MTP optimization paused.
+[Completed tests, identities and concrete remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md).
+
 ## 2026-11-01 — R715 complete: full-context prefill positive; normal delivery next
 
 All8 original-Q2 C1 AR PP2048/chunk2048/TG128 commands through256K,independent

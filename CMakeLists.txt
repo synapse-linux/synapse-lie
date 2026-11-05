@@ -2127,6 +2127,11 @@ if(BUILD_TESTING)
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_tagged_model_recipe.cmake)
   set_tests_properties(qwen-attention-tagged-model-source-contract PROPERTIES TIMEOUT 240
     LABELS "host;source-contract;not-inference")
+  add_test(NAME qwen-attention-tagged-automatic-policy COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_tagged_default.cmake)
+  set_tests_properties(qwen-attention-tagged-automatic-policy PROPERTIES TIMEOUT 60
+    LABELS "host;source-contract;not-inference")
   add_test(NAME qwen-attention-wave-model-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_wave_model_recipe.cmake)
