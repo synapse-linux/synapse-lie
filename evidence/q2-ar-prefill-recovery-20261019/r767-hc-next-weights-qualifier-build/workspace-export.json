@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_work_started": false,
+  "native_control_copy_required_exact": true,
+  "numerical_recompile": false,
+  "inputs": 1262,
+  "archive_sha256": "44c8593b1d912fc487cf06946083bc30d598d20a8856a464ec7c4c3b57288dd0",
+  "manifest_sha256": "d7c298ec49d31a9a99e7c02fc8d926a99e70132a788a3e509e471dac92e880e3",
+  "stage_unpacked_bytes": 7660277
+}

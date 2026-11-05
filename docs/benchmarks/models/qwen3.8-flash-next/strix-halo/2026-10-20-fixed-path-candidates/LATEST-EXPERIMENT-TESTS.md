@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — Latest HC experiment actually tested on GPU: R769
+
+| Experiment | Executed checks | Actual measurement | Decision |
+|---|---|---|---|
+| R765/R766/R768 F32 coefficient addressing, GPU R769 |10/10 CTests, exact current control and linked image;96 full GPU output pairs,737,856 FP64 witness values,three changed-input graphs;30/30 hashes and exact saved CPU replay|1.702920576 to1.718016823ms/call: latency+0.886492%;all6pairs slower|Private OFF;no unchanged model rerun|
+| HC unroll4 R764 |120 full GPU pairs,216 FP64 witnesses,guards/graphs and saved CPU replay|Latency+1.285531%|Private OFF|
+| Normal Q8 R758 |Original-model C1 AR PP2048/chunk2048/TG128,full2K..256K ABBA;8commands,148hashes,exact replay|AR26.570994 to26.625397tok/s(+0.204746%);PP1396.401189 to1396.688741(+0.020592%,opposing order signs)|Normal R757 selected locally|
+
+R769 is an executed GPU correctness/timing test, not only source preparation.
+It supplies no new model t/s. The R767 host include-order failure is retained;
+R768 corrects only the fixture include order and links the same R766 numerical
+object without recompiling it. Original F32 values and precision remain.
+[All R769 checks and eight timing pairs](HC-NEXT-WEIGHTS-COMPONENT-R769.md).
+
+The latest actual model t/s remain the full [R758 curve](Q8-CU-NORMAL-MODEL256K-R758.md).
+All new windows are closed, released and externally checked. MTP stays paused.
+Entries below describe the state at their publication time.
+
 ## 2026-11-05 — Latest experiments now have actual GPU/model results
 
 | Experiment | Actually executed | Measured result | Disposition |

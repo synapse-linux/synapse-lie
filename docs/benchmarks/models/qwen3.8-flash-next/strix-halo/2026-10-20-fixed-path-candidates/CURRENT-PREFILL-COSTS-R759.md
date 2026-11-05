@@ -2,9 +2,10 @@
 # R759: complete current prefill attribution and next bounded hypothesis
 
 CPU/read-only analysis of the two completed R758 diagnostic profiles. The full
-R758 model window remains active; final review and retirement are pending.
-These instrumented durations are not unprofiled model PP/TG or a causal
-comparison of the two artifacts. Normal R718 stays selected; MTP is paused.
+R758 model window is now closed and externally verified; normal R757 is selected
+locally and R718 is retained. These instrumented durations are not unprofiled
+model PP/TG or a causal comparison of the two artifacts. MTP stays paused.
+[Actual model result and all contexts](Q8-CU-NORMAL-MODEL256K-R758.md).
 
 Both maps contain all 57 reached names and 213,756 calls over 128 complete
 2048-token chunks. The retained family classifier, with the existing exact
@@ -76,11 +77,13 @@ correctly suppresses their LDS stores. This adds 6.6667% logical operand
 requests. BK160 is left unimplemented rather than justified only by reduced
 LDS/registers. No physical bandwidth or occupancy conclusion follows.
 
-The distinct next private preparation instead changes only the K16 compiler
-unroll hint from 2 to 4. It keeps BK256 and every original load, store, barrier,
-F32 rounding boundary and ordered WMMA update. It targets loop/address-control
-instructions without adding source traffic. Compiler behavior and benefit
-remain unmeasured until actual HIP/ISA and GPU qualification.
+The distinct private preparation changed only the K16 compiler unroll hint
+from2to4, keeping BK256 and the original arithmetic. Actual R763 HIP/10CTests
+and R764 complete GPU qualification now close that attempt: latency+1.285531%,
+candidateOFF. [Measured result](HC-DOWN-UNROLL4-COMPONENT-R764.md).
+The later original-F32 HC coefficient address variant is also GPU-tested:
+R76996exact pairs/737856FP64 values/graphs pass, but latency+0.886492%,OFF.
+[All latest tests and timings](HC-NEXT-WEIGHTS-COMPONENT-R769.md).
 [R760 source, actual CPU tests and remaining GPU gates](HC-DOWN-UNROLL4-PREPARATION-R760.md).
 
 [Every family in both diagnostic arms](CURRENT-PREFILL-COSTS-R759-FAMILIES.csv).

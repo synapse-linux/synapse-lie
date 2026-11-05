@@ -17676,3 +17676,16 @@ Plan `bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2`;admitted
 
 
 R758 read-only update at20261105T211645542205Z:same supervisor267075/start131405154 live,both256Kprofiles/case reviews0,native48/CU0 versus native0/CU48,all128prefill chunks and36/12shape calls perprofile. KFD267256 observed while the bounded keeper and current warmup remain active. Separate frozen pair-reader comparison passes allothergeometry and zero prefill/decode interval residuals. No release,unprofiled PP/TG result,promotion,new window or future grant.
+
+
+## 2026-11-06 — R766/R768 masked builds and R769 GPU test closed
+
+lie-hc-next-weights-build-20261106-r766: workload/review result PASS. Strong `1a1ab33f636d7732251ccebc5001bbce2a7a6c8f3c08d40e805832886e36779a`; release `9b198fe41fa44fd94c11d0701611be94bd49efdf77bbc1b6dd64feddec3b4e46`. All 1342 collected hashes and two independent external retirement scans pass. GPU visibility was masked; no GPU/model forward. R766 executes all10 CTests and compiles one numerical TU. R768 fixes only fixture include order and links the unchanged R766 object/image; R767 failure stays retained.
+
+lie-hc-next-weights-qualifier-build-20261106-r767: workload/review result FAIL (fixture HIP include order). Strong `9c0fd3417689192ce8892a07c1d72f98e2191bd83b004b9a95a1e4962d7d7261`; release `cdd6a2e4dee96edbebcd11e73931770586353c4be7e39b41aa9e3da3db1802b9`. All 1307 collected hashes and two independent external retirement scans pass. GPU visibility was masked; no GPU/model forward. R766 executes all10 CTests and compiles one numerical TU. R768 fixes only fixture include order and links the unchanged R766 object/image; R767 failure stays retained.
+
+lie-hc-next-weights-qualifier-build-20261106-r768: workload/review result PASS. Strong `c027f2d0ee3e5e113f67f6021d4461b4e95275fee5e74e9d1e975c7e2a210508`; release `cf86d6fd43ad63e5d720406c6c9faeea339358309414b2a03e22f875d18b05b5`. All 1325 collected hashes and two independent external retirement scans pass. GPU visibility was masked; no GPU/model forward. R766 executes all10 CTests and compiles one numerical TU. R768 fixes only fixture include order and links the unchanged R766 object/image; R767 failure stays retained.
+
+R769 plan `4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623`: one bounded complete HC synthetic GPU fixture, frozen review and driver exit0;96 exact output pairs/737856FP64 witness values/three changed graphs/32timed arrays/actual loaded pair images pass. All30 hashes and unchanged saved-array CPU replay pass. Strong `a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443`; release `56e92b79bc8cb687480541cf4f0ccb43aee040fee2d87c5ecee54c8e4e509f8a` at `2026-11-05T23:41:31.879760+00:00`. Two external scans verify owned PID/start/groups absent,KFD empty,boot/model metadata unchanged and registry receipt links exact. Scans precede CPU replay;no later live scan claimed. CPU/GPU peaks77.500/38.000C under CPU100C.
+
+Original F32 coefficient values and arithmetic source are preserved. Operator latency+0.886492%,all6measured pairs slower;privateOFF,no unchanged model rerun. Owner-waived leases=[]/ports=[] remain;no waived check claimed. No owned GPU work,model hash/conversion,installation,tuning,cleanup,deployment,merge or future grant. NormalR757 remains selected and MTPoptimization paused.

@@ -1,0 +1,41 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/tools/qualification/hc_next_weights_gpu",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/client-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DLIE_HC_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/retained/candidate.o",
+      "-DLIE_HC_OBJECT_SHA256=ad75ceb0cd598a671cdd43b710d2f3a0e3ec195318e401975c0107a8c16cd6e2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/client-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "build-info",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/client-build/lie-hc-next-weights-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

@@ -1,0 +1,2591 @@
+{
+  "passed": true,
+  "raw_numerical_arrays_or_binaries_included": false,
+  "records": [
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/audit-controls-thermal/command.log",
+      "original_sha256": "586b8825af0c5e967534266f44f61880174b9978f2a00f2dbf74edb37657b0e4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/audit-controls-thermal/command.log",
+      "retained_sha256": "586b8825af0c5e967534266f44f61880174b9978f2a00f2dbf74edb37657b0e4",
+      "bytes": 194
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/audit-controls-thermal/plan.json",
+      "original_sha256": "ae2d5d951462b49169163dd075a1e0e3427c90df8ade6e5d2c4b8cec46a59fbb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/audit-controls-thermal/plan.json",
+      "retained_sha256": "ae2d5d951462b49169163dd075a1e0e3427c90df8ade6e5d2c4b8cec46a59fbb",
+      "bytes": 1050
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/audit-controls-thermal/result.json",
+      "original_sha256": "1f90bf32e7c5322d011874a823ea291885cba801ce0d401a80e647798e040074",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/audit-controls-thermal/result.json",
+      "retained_sha256": "1f90bf32e7c5322d011874a823ea291885cba801ce0d401a80e647798e040074",
+      "bytes": 540
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/audit-controls-thermal/temperatures.jsonl",
+      "original_sha256": "4bce4a55944b965425b3186f49391e94f086293f258b6ff937a49e207b9ea690",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/audit-controls-thermal/temperatures.jsonl",
+      "retained_sha256": "4bce4a55944b965425b3186f49391e94f086293f258b6ff937a49e207b9ea690",
+      "bytes": 1838
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/commands-normal.json",
+      "original_sha256": "9fb75a9b5b31c326a77b1c9036e72c3e8e9beefd2e87de2bffc3defd60948777",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/commands-normal.json",
+      "retained_sha256": "9fb75a9b5b31c326a77b1c9036e72c3e8e9beefd2e87de2bffc3defd60948777",
+      "bytes": 5318
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/commands-sanitized.json",
+      "original_sha256": "013c3dafaaaea200c5a58b6da58be91c1dab489231c5766eba1d0c52ccb7ba31",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/commands-sanitized.json",
+      "retained_sha256": "013c3dafaaaea200c5a58b6da58be91c1dab489231c5766eba1d0c52ccb7ba31",
+      "bytes": 5099
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-address-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-address-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-address-normal.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-address-normal.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-address-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-address-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-address-sanitized.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-address-sanitized.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-binding-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-binding-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-binding-normal.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-binding-normal.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-binding-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-binding-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-binding-sanitized.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-binding-sanitized.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-entry-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-entry-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-entry-normal.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-entry-normal.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-entry-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-entry-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-entry-sanitized.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-entry-sanitized.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-graph-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-graph-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-graph-normal.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-graph-normal.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-graph-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-graph-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-graph-sanitized.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compile-graph-sanitized.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compose.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compose.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compose.stdout",
+      "original_sha256": "9beae5c984a5a3e16428353b76706a02b51dd15f88238dabf67306b8db3cf32e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/compose.stdout",
+      "retained_sha256": "9beae5c984a5a3e16428353b76706a02b51dd15f88238dabf67306b8db3cf32e",
+      "bytes": 1257
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/composition-controls.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/composition-controls.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/composition-controls.stdout",
+      "original_sha256": "b00fc49c5a0a69b25ff80e6a87873973e4c16ad6df327d487a0902e1f8b8a3a1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/composition-controls.stdout",
+      "retained_sha256": "b00fc49c5a0a69b25ff80e6a87873973e4c16ad6df327d487a0902e1f8b8a3a1",
+      "bytes": 157
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/host-normal.json",
+      "original_sha256": "92bfbfea01e9c27dcc34aa0068c8100a659bdf1eac8bc331a6ead94810984f46",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/host-normal.json",
+      "retained_sha256": "92bfbfea01e9c27dcc34aa0068c8100a659bdf1eac8bc331a6ead94810984f46",
+      "bytes": 6904
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/host-sanitized.json",
+      "original_sha256": "cf3d7cd057e0ab02cda885e2ac673f55cd6127404e7a90a2be6d6d104e9bef14",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/host-sanitized.json",
+      "retained_sha256": "cf3d7cd057e0ab02cda885e2ac673f55cd6127404e7a90a2be6d6d104e9bef14",
+      "bytes": 6682
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/host-tests.py",
+      "original_sha256": "c8cdd5c9e224d358532d6b25279175984e630591e2eaf36a5624ab3791392b5e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/host-tests.py",
+      "retained_sha256": "c8cdd5c9e224d358532d6b25279175984e630591e2eaf36a5624ab3791392b5e",
+      "bytes": 2995
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/native-read-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/native-read-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/native-read-source.py",
+      "original_sha256": "a165849377d5f455805099bfd8e92b36fe329fc081a54c6bf02e926f16d12df9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/native-read-source.py",
+      "retained_sha256": "a165849377d5f455805099bfd8e92b36fe329fc081a54c6bf02e926f16d12df9",
+      "bytes": 1158
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/native-read.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/native-read.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/native-read.stdout.json",
+      "original_sha256": "73fb0d33a6304d8db4000f48953564f3e9e0fabb3f8fe1cf84002a33ad79172c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/native-read.stdout.json",
+      "retained_sha256": "73fb0d33a6304d8db4000f48953564f3e9e0fabb3f8fe1cf84002a33ad79172c",
+      "bytes": 2298
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/normal-thermal/command.log",
+      "original_sha256": "b62166e154a768ca108eb47f12ba0d472ca614d72707842f10a1e62f6ac789f8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/normal-thermal/command.log",
+      "retained_sha256": "b62166e154a768ca108eb47f12ba0d472ca614d72707842f10a1e62f6ac789f8",
+      "bytes": 80
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/normal-thermal/plan.json",
+      "original_sha256": "dd65b890e6ac799d5e1545a67f106ed7b8b854dce8ba77d6b212910320e32dd1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/normal-thermal/plan.json",
+      "retained_sha256": "dd65b890e6ac799d5e1545a67f106ed7b8b854dce8ba77d6b212910320e32dd1",
+      "bytes": 974
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/normal-thermal/result.json",
+      "original_sha256": "e5bb22790b70ba4542bd84b97633450b6b0de151cc095125b69248bdb0d372d8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/normal-thermal/result.json",
+      "retained_sha256": "e5bb22790b70ba4542bd84b97633450b6b0de151cc095125b69248bdb0d372d8",
+      "bytes": 466
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/normal-thermal/temperatures.jsonl",
+      "original_sha256": "a80e7be7834260f4dd9ded8745aa6a5d7ce2af9ff4cb3e377da2f051464306e2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/normal-thermal/temperatures.jsonl",
+      "retained_sha256": "a80e7be7834260f4dd9ded8745aa6a5d7ce2af9ff4cb3e377da2f051464306e2",
+      "bytes": 1839
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/read-native.py",
+      "original_sha256": "6bf3e3ea0c811851f173575f1aab51d7931d02b29ca264eecc9daf32e4fc4c63",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/read-native.py",
+      "retained_sha256": "6bf3e3ea0c811851f173575f1aab51d7931d02b29ca264eecc9daf32e4fc4c63",
+      "bytes": 2804
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-address-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-address-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-address-normal.stdout",
+      "original_sha256": "897bf5b965a9c6b805a5466cf48f5a0cddd5a4fa2045f04b204338ca0008d2be",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-address-normal.stdout",
+      "retained_sha256": "897bf5b965a9c6b805a5466cf48f5a0cddd5a4fa2045f04b204338ca0008d2be",
+      "bytes": 128
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-address-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-address-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-address-sanitized.stdout",
+      "original_sha256": "897bf5b965a9c6b805a5466cf48f5a0cddd5a4fa2045f04b204338ca0008d2be",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-address-sanitized.stdout",
+      "retained_sha256": "897bf5b965a9c6b805a5466cf48f5a0cddd5a4fa2045f04b204338ca0008d2be",
+      "bytes": 128
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-binding-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-binding-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-binding-normal.stdout",
+      "original_sha256": "b263e9a14c6ba1c0c7e53743404e4aeef269803f2250a689d4d2edf51f8ce7bf",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-binding-normal.stdout",
+      "retained_sha256": "b263e9a14c6ba1c0c7e53743404e4aeef269803f2250a689d4d2edf51f8ce7bf",
+      "bytes": 46
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-binding-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-binding-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-binding-sanitized.stdout",
+      "original_sha256": "b263e9a14c6ba1c0c7e53743404e4aeef269803f2250a689d4d2edf51f8ce7bf",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-binding-sanitized.stdout",
+      "retained_sha256": "b263e9a14c6ba1c0c7e53743404e4aeef269803f2250a689d4d2edf51f8ce7bf",
+      "bytes": 46
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-entry-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-entry-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-entry-normal.stdout",
+      "original_sha256": "14afe526ea19b66080b1d76b95befe2b42a1c8d64e9406bf6fa1a7cf6af90e63",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-entry-normal.stdout",
+      "retained_sha256": "14afe526ea19b66080b1d76b95befe2b42a1c8d64e9406bf6fa1a7cf6af90e63",
+      "bytes": 153
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-entry-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-entry-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-entry-sanitized.stdout",
+      "original_sha256": "14afe526ea19b66080b1d76b95befe2b42a1c8d64e9406bf6fa1a7cf6af90e63",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-entry-sanitized.stdout",
+      "retained_sha256": "14afe526ea19b66080b1d76b95befe2b42a1c8d64e9406bf6fa1a7cf6af90e63",
+      "bytes": 153
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-graph-normal.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-graph-normal.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-graph-normal.stdout",
+      "original_sha256": "c99522c74d81cf60131d80ecdb87884f1f2c30c576f57d7eaf0c78cc694d9a58",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-graph-normal.stdout",
+      "retained_sha256": "c99522c74d81cf60131d80ecdb87884f1f2c30c576f57d7eaf0c78cc694d9a58",
+      "bytes": 547
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-graph-sanitized.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-graph-sanitized.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-graph-sanitized.stdout",
+      "original_sha256": "c99522c74d81cf60131d80ecdb87884f1f2c30c576f57d7eaf0c78cc694d9a58",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/run-graph-sanitized.stdout",
+      "retained_sha256": "c99522c74d81cf60131d80ecdb87884f1f2c30c576f57d7eaf0c78cc694d9a58",
+      "bytes": 547
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/sanitized-thermal/command.log",
+      "original_sha256": "aae2e8a5d33a2eaaa3d266fa218cff72aaf1f9d2ff25ffb96b78c3373f9d5193",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/sanitized-thermal/command.log",
+      "retained_sha256": "aae2e8a5d33a2eaaa3d266fa218cff72aaf1f9d2ff25ffb96b78c3373f9d5193",
+      "bytes": 83
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/sanitized-thermal/plan.json",
+      "original_sha256": "241aef6b8db50253f12e8b27b6f7a839ddf3f8c93c90c1100ce05b45ea567ed1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/sanitized-thermal/plan.json",
+      "retained_sha256": "241aef6b8db50253f12e8b27b6f7a839ddf3f8c93c90c1100ce05b45ea567ed1",
+      "bytes": 983
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/sanitized-thermal/result.json",
+      "original_sha256": "e39e8b51263dceb9c2b9c7263ea2e2ba432120ee05319fba1170ad7e0dd858b7",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/sanitized-thermal/result.json",
+      "retained_sha256": "e39e8b51263dceb9c2b9c7263ea2e2ba432120ee05319fba1170ad7e0dd858b7",
+      "bytes": 469
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/sanitized-thermal/temperatures.jsonl",
+      "original_sha256": "b08f054015b38f3e7fd0191d1b532ea56b584a5ba710ea169b1f008144968a40",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r765-hc-next-weights-preparation/sanitized-thermal/temperatures.jsonl",
+      "retained_sha256": "b08f054015b38f3e7fd0191d1b532ea56b584a5ba710ea169b1f008144968a40",
+      "bytes": 2450
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/actual-masked-build-driver-result.json",
+      "original_sha256": "df23adf7b70fffa30f3275881dbadf4080e7b5654b541a7c04509cded66fadf8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/actual-masked-build-driver-result.json",
+      "retained_sha256": "df23adf7b70fffa30f3275881dbadf4080e7b5654b541a7c04509cded66fadf8",
+      "bytes": 218
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/actual-masked-build-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/actual-masked-build-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/actual-masked-build-stdout.log",
+      "original_sha256": "2a146d14c0a79eb262e53edaacfe1a8d8c32d6ad807f0757b983c9d5425f3b53",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/actual-masked-build-stdout.log",
+      "retained_sha256": "2a146d14c0a79eb262e53edaacfe1a8d8c32d6ad807f0757b983c9d5425f3b53",
+      "bytes": 589
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/build-case.py",
+      "original_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/build-case.py",
+      "retained_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "bytes": 3629
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/build-controller-base.py",
+      "original_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/build-controller-base.py",
+      "retained_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "bytes": 9535
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/build-controller.py",
+      "original_sha256": "59e9946b758fda3a3caae3ae0b2934035ec6901dec48846ca7f7a715ea745979",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/build-controller.py",
+      "retained_sha256": "59e9946b758fda3a3caae3ae0b2934035ec6901dec48846ca7f7a715ea745979",
+      "bytes": 21390
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/build-review.py",
+      "original_sha256": "d9246976dec0f299ba83cb7c3a4eea886a778b9657347e147f60e409a68c4a8b",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/build-review.py",
+      "retained_sha256": "d9246976dec0f299ba83cb7c3a4eea886a778b9657347e147f60e409a68c4a8b",
+      "bytes": 3986
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/collect-build.py",
+      "original_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/collect-build.py",
+      "retained_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "bytes": 5619
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/collection-transport-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/collection-transport-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/collection-transport.stderr",
+      "original_sha256": "9e5766427e594275d8ee83fb8d1e14b43b6768161ba13ef5e98e33c9b7edf289",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/collection-transport.stderr",
+      "retained_sha256": "9e5766427e594275d8ee83fb8d1e14b43b6768161ba13ef5e98e33c9b7edf289",
+      "bytes": 127
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/drive-build.py",
+      "original_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/drive-build.py",
+      "retained_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "bytes": 2856
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/export-thermal/command.log",
+      "original_sha256": "d18b472be0ce0a844495c4046a1e6478b6e9db24214d2d23a730401a8c312bd7",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/export-thermal/command.log",
+      "retained_sha256": "d18b472be0ce0a844495c4046a1e6478b6e9db24214d2d23a730401a8c312bd7",
+      "bytes": 412
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/export-thermal/plan.json",
+      "original_sha256": "b504d5fdc7b6349e5196a438e59b9190908bc36a98d82ba4b3bc53e2019e60ae",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/export-thermal/plan.json",
+      "retained_sha256": "b504d5fdc7b6349e5196a438e59b9190908bc36a98d82ba4b3bc53e2019e60ae",
+      "bytes": 951
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/export-thermal/result.json",
+      "original_sha256": "40436fb2f501d8efce32b1b2413f0841d925e41b2008c295c9616da72d90c26e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/export-thermal/result.json",
+      "retained_sha256": "40436fb2f501d8efce32b1b2413f0841d925e41b2008c295c9616da72d90c26e",
+      "bytes": 441
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/export-thermal/temperatures.jsonl",
+      "original_sha256": "67821569dc8f342a4cc2bd0beac89f83f81babf28693fb319134ed0552f07343",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/export-thermal/temperatures.jsonl",
+      "retained_sha256": "67821569dc8f342a4cc2bd0beac89f83f81babf28693fb319134ed0552f07343",
+      "bytes": 1835
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/external-build-check.py",
+      "original_sha256": "3e914113b8658b4feebd4bf87d8791903caa35ea7886849b56dba55e943ab8f8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/external-build-check.py",
+      "retained_sha256": "3e914113b8658b4feebd4bf87d8791903caa35ea7886849b56dba55e943ab8f8",
+      "bytes": 3460
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/external-check-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/external-check-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/external-check.json",
+      "original_sha256": "106509f7f9aab3ddc73ede889e99f3f50a53771cd35dd65fbb2a3cfd8d4882d5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/external-check.json",
+      "retained_sha256": "106509f7f9aab3ddc73ede889e99f3f50a53771cd35dd65fbb2a3cfd8d4882d5",
+      "bytes": 907
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/external-check.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/external-check.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/freeze-build.py",
+      "original_sha256": "a3959a5d38e64484409e128169b4bd425974ffe99e92be37b256c05c8c0f223f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/freeze-build.py",
+      "retained_sha256": "a3959a5d38e64484409e128169b4bd425974ffe99e92be37b256c05c8c0f223f",
+      "bytes": 5228
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/helper-preservation.json",
+      "original_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/helper-preservation.json",
+      "retained_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "bytes": 1897
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/launch-build.py",
+      "original_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/launch-build.py",
+      "retained_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "bytes": 4097
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/launcher-inputs.json",
+      "original_sha256": "192b901a14f14900e231e0790bb96cfbd7d4d1ab90d9f8513e4c64d051ecef2e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/launcher-inputs.json",
+      "retained_sha256": "192b901a14f14900e231e0790bb96cfbd7d4d1ab90d9f8513e4c64d051ecef2e",
+      "bytes": 180
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/admission.json",
+      "original_sha256": "bd0c96410129d84fa0ca3aea85f7d3e816f6b3a5ee969ac849798c3e3337c27f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/admission.json",
+      "retained_sha256": "bd0c96410129d84fa0ca3aea85f7d3e816f6b3a5ee969ac849798c3e3337c27f",
+      "bytes": 292
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build-case-result.json",
+      "original_sha256": "fcdd8e5c85faeed5188ce17dd8512225156787c1b37bbc33ec2972d0ab921cbb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build-case-result.json",
+      "retained_sha256": "fcdd8e5c85faeed5188ce17dd8512225156787c1b37bbc33ec2972d0ab921cbb",
+      "bytes": 308
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build-case.py",
+      "original_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build-case.py",
+      "retained_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "bytes": 3629
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build-controller.py",
+      "original_sha256": "59e9946b758fda3a3caae3ae0b2934035ec6901dec48846ca7f7a715ea745979",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build-controller.py",
+      "retained_sha256": "59e9946b758fda3a3caae3ae0b2934035ec6901dec48846ca7f7a715ea745979",
+      "bytes": 21390
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build-review.py",
+      "original_sha256": "d9246976dec0f299ba83cb7c3a4eea886a778b9657347e147f60e409a68c4a8b",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build-review.py",
+      "retained_sha256": "d9246976dec0f299ba83cb7c3a4eea886a778b9657347e147f60e409a68c4a8b",
+      "bytes": 3986
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.log",
+      "original_sha256": "d03d1e3b5429744fc898d49ef305ee50afae4ac16256752f316e34c0d6199d51",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.log",
+      "retained_sha256": "d03d1e3b5429744fc898d49ef305ee50afae4ac16256752f316e34c0d6199d51",
+      "bytes": 278
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.observations.json",
+      "original_sha256": "cf5c62012d9969f9e2ab26390974c8b7f065c8e821703225d801d12741cae3c6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.observations.json",
+      "retained_sha256": "cf5c62012d9969f9e2ab26390974c8b7f065c8e821703225d801d12741cae3c6",
+      "bytes": 7317
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.stdout.log",
+      "original_sha256": "9f067137414512c7c51398b03c07cfdc2d86d83b181f3f0d1a7cb2a6b9243c55",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.stdout.log",
+      "retained_sha256": "9f067137414512c7c51398b03c07cfdc2d86d83b181f3f0d1a7cb2a6b9243c55",
+      "bytes": 87
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.usage.json",
+      "original_sha256": "a225be40ca53beb3c089509d554a411907474dfd8a6e4ea3acecceac495b442e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/build.usage.json",
+      "retained_sha256": "a225be40ca53beb3c089509d554a411907474dfd8a6e4ea3acecceac495b442e",
+      "bytes": 232
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/independent-numerical-images/audit.json",
+      "original_sha256": "bc69ef130d4d90b81e6d0afd2a7e3a3c35f91100f64924e7f09e35dfb68f3853",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/independent-numerical-images/audit.json",
+      "retained_sha256": "bc69ef130d4d90b81e6d0afd2a7e3a3c35f91100f64924e7f09e35dfb68f3853",
+      "bytes": 16126
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/independent-numerical-images/candidate-ISA.txt",
+      "original_sha256": "f57eb1b935ab13f4370446ffd4cd5189a3e78622ae207c58c054a0506506b200",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/independent-numerical-images/candidate-ISA.txt",
+      "retained_sha256": "f57eb1b935ab13f4370446ffd4cd5189a3e78622ae207c58c054a0506506b200",
+      "bytes": 276144
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/independent-numerical-images/parent-ISA.txt",
+      "original_sha256": "ec9e83226bab893f1227763ebbf9f3d4c867c0bf5d5d767a24173ee6f5e3bb14",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/independent-numerical-images/parent-ISA.txt",
+      "retained_sha256": "ec9e83226bab893f1227763ebbf9f3d4c867c0bf5d5d767a24173ee6f5e3bb14",
+      "bytes": 279320
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/independent-review.json",
+      "original_sha256": "8241bca642e875c7ed6b827337d83e6b5b01c74dc8d3a4971453687a37a3828b",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/independent-review.json",
+      "retained_sha256": "8241bca642e875c7ed6b827337d83e6b5b01c74dc8d3a4971453687a37a3828b",
+      "bytes": 624
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/frozen-text/r766-hc-next-weights-build__lie-hc-next-weights-build-20261106-r766__owned-build-helpers.py.json",
+      "retained_sha256": "d5675dc5916b4ef1a14b64e5a9f48976355a1bc256eeb305aa591eb54c784719",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/plan.json",
+      "original_sha256": "1f58d08bc4d3c7295a1c513da97a3b4ededa6022e067a769be9d2bd2b75b8752",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/plan.json",
+      "retained_sha256": "1f58d08bc4d3c7295a1c513da97a3b4ededa6022e067a769be9d2bd2b75b8752",
+      "bytes": 8361
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/release.json",
+      "original_sha256": "9b198fe41fa44fd94c11d0701611be94bd49efdf77bbc1b6dd64feddec3b4e46",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/release.json",
+      "retained_sha256": "9b198fe41fa44fd94c11d0701611be94bd49efdf77bbc1b6dd64feddec3b4e46",
+      "bytes": 322
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/review.log",
+      "original_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/review.log",
+      "retained_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "bytes": 32
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/review.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/review.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/review.observations.json",
+      "original_sha256": "9e9448323e842ae3d244c55ce9ea7c17c59a3ba96eedd4a6c4941fa7d2f4264a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/review.observations.json",
+      "retained_sha256": "9e9448323e842ae3d244c55ce9ea7c17c59a3ba96eedd4a6c4941fa7d2f4264a",
+      "bytes": 566
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/review.usage.json",
+      "original_sha256": "fd2929e921b0ec5e40a63134936b2ae57ec05d31823b946b34a1acc87e14ddc6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/review.usage.json",
+      "retained_sha256": "fd2929e921b0ec5e40a63134936b2ae57ec05d31823b946b34a1acc87e14ddc6",
+      "bytes": 247
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/strong-closure.json",
+      "original_sha256": "1a1ab33f636d7732251ccebc5001bbce2a7a6c8f3c08d40e805832886e36779a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/strong-closure.json",
+      "retained_sha256": "1a1ab33f636d7732251ccebc5001bbce2a7a6c8f3c08d40e805832886e36779a",
+      "bytes": 169173
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/CTest.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/CTest.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/CTest.stdout",
+      "original_sha256": "19ebf198c51dd91d1915f8d9aedccd02aa50563a147ba417fa1dc8f8f7fdd29b",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/CTest.stdout",
+      "retained_sha256": "19ebf198c51dd91d1915f8d9aedccd02aa50563a147ba417fa1dc8f8f7fdd29b",
+      "bytes": 1447
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/CTest.xml",
+      "original_sha256": "b966543225a3004c754f063d56bc7e23678730d649e6994179d48b11eb27adb1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/CTest.xml",
+      "retained_sha256": "b966543225a3004c754f063d56bc7e23678730d649e6994179d48b11eb27adb1",
+      "bytes": 4113
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/build-hc.py",
+      "original_sha256": "fa0e40775b98f675a9e7366386c9d46fa8431e2b0b24e58596d6beb3d89e1164",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/build-hc.py",
+      "retained_sha256": "fa0e40775b98f675a9e7366386c9d46fa8431e2b0b24e58596d6beb3d89e1164",
+      "bytes": 4155
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/build-receipt.json",
+      "original_sha256": "171cbbc204632e1e55d34d7c8b60af493ea5e852b6118b8014106a3bf5167b1c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/build-receipt.json",
+      "retained_sha256": "171cbbc204632e1e55d34d7c8b60af493ea5e852b6118b8014106a3bf5167b1c",
+      "bytes": 166938
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/build.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/build.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/build.stdout",
+      "original_sha256": "40574e81cd01d7a84394bca985a49fa7c48464ab68294e6fe7c7a42623143cd8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/build.stdout",
+      "retained_sha256": "40574e81cd01d7a84394bca985a49fa7c48464ab68294e6fe7c7a42623143cd8",
+      "bytes": 2085
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/commands.json",
+      "original_sha256": "969b56936326db7999943c029593a698d01d38357598ad145c515337b7534c89",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/commands.json",
+      "retained_sha256": "969b56936326db7999943c029593a698d01d38357598ad145c515337b7534c89",
+      "bytes": 1777
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/configure.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/configure.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/configure.stdout",
+      "original_sha256": "2ad3eb8fee6fc7e62c3d4b2ce0c4450dc09bcbab8bf674d94ffee4ccdad464ca",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/configure.stdout",
+      "retained_sha256": "2ad3eb8fee6fc7e62c3d4b2ce0c4450dc09bcbab8bf674d94ffee4ccdad464ca",
+      "bytes": 2347
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/input-contract.json",
+      "original_sha256": "e2194f8ba89da8640ea4ea1b52b2f358947b7a6c7841ce263fb55c8684bfe9d8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/input-contract.json",
+      "retained_sha256": "e2194f8ba89da8640ea4ea1b52b2f358947b7a6c7841ce263fb55c8684bfe9d8",
+      "bytes": 144739
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/numerical-images/audit.json",
+      "original_sha256": "e0126e1d639c275617bff05c0985ec27dc08567ddc0e24a2e0f445397cfc9783",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/numerical-images/audit.json",
+      "retained_sha256": "e0126e1d639c275617bff05c0985ec27dc08567ddc0e24a2e0f445397cfc9783",
+      "bytes": 16120
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/numerical-images/candidate-ISA.txt",
+      "original_sha256": "621ace96c9cd8a57c328206ce09d69e668e02a76382713e56fb66131062de7c4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/numerical-images/candidate-ISA.txt",
+      "retained_sha256": "621ace96c9cd8a57c328206ce09d69e668e02a76382713e56fb66131062de7c4",
+      "bytes": 276142
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/numerical-images/parent-ISA.txt",
+      "original_sha256": "7c9e7dcacc5c1832bf33a132c866f0fb6de3e55e089d63508225c4aebd57f7b7",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace/numerical-images/parent-ISA.txt",
+      "retained_sha256": "7c9e7dcacc5c1832bf33a132c866f0fb6de3e55e089d63508225c4aebd57f7b7",
+      "bytes": 279318
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace-inputs.json",
+      "original_sha256": "baf33ab568ce2c9a065a72d6783bf6e06ef7fcddfcaefaa21fb5fb3ddb1017de",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766/workspace-inputs.json",
+      "retained_sha256": "baf33ab568ce2c9a065a72d6783bf6e06ef7fcddfcaefaa21fb5fb3ddb1017de",
+      "bytes": 190356
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766-launch.json",
+      "original_sha256": "109f23eeaf6c81fc0da3f7b28c066f2c1588f13b86a74b9434982d278449c91f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766-launch.json",
+      "retained_sha256": "109f23eeaf6c81fc0da3f7b28c066f2c1588f13b86a74b9434982d278449c91f",
+      "bytes": 611
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766-stdout.jsonl",
+      "original_sha256": "2aa894afecd16f3c93466bcfd7e383058144732f7887e4e5d4dbf9fe0b36a059",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/lie-hc-next-weights-build-20261106-r766-stdout.jsonl",
+      "retained_sha256": "2aa894afecd16f3c93466bcfd7e383058144732f7887e4e5d4dbf9fe0b36a059",
+      "bytes": 258
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-method-checks.json",
+      "original_sha256": "820b1933bbc31bde854a59db518135673c1f9684db6c214467c466182f111276",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-method-checks.json",
+      "retained_sha256": "820b1933bbc31bde854a59db518135673c1f9684db6c214467c466182f111276",
+      "bytes": 778
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-plan.json",
+      "original_sha256": "1f58d08bc4d3c7295a1c513da97a3b4ededa6022e067a769be9d2bd2b75b8752",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-plan.json",
+      "retained_sha256": "1f58d08bc4d3c7295a1c513da97a3b4ededa6022e067a769be9d2bd2b75b8752",
+      "bytes": 8361
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-plan.sha256",
+      "original_sha256": "6b2e4f9f713115b928e8e9e72294ecebc2847d19426c33816c361765ab98d5b4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-plan.sha256",
+      "retained_sha256": "6b2e4f9f713115b928e8e9e72294ecebc2847d19426c33816c361765ab98d5b4",
+      "bytes": 65
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-preflight-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-preflight-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-preflight.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-preflight.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-preflight.stdout.json",
+      "original_sha256": "77658b176808aec1cd25100df29a32544740b64c249b7d77a3ae76a093c8b6e9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/masked-build-preflight.stdout.json",
+      "retained_sha256": "77658b176808aec1cd25100df29a32544740b64c249b7d77a3ae76a093c8b6e9",
+      "bytes": 4301
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/method-thermal/command.log",
+      "original_sha256": "3b61dcda2437a14ff6f7bdfc9901b0a8cc81302382078c7add6bbce877538204",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/method-thermal/command.log",
+      "retained_sha256": "3b61dcda2437a14ff6f7bdfc9901b0a8cc81302382078c7add6bbce877538204",
+      "bytes": 734
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/method-thermal/plan.json",
+      "original_sha256": "a5a624d50a0c03740cdf4f46a20b79b5257e0be88fe667968ecccbc100307ff5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/method-thermal/plan.json",
+      "retained_sha256": "a5a624d50a0c03740cdf4f46a20b79b5257e0be88fe667968ecccbc100307ff5",
+      "bytes": 961
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/method-thermal/result.json",
+      "original_sha256": "7be065165597fec690b652c4fa948926faaeee6533f783114feb1e4fcaa513d6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/method-thermal/result.json",
+      "retained_sha256": "7be065165597fec690b652c4fa948926faaeee6533f783114feb1e4fcaa513d6",
+      "bytes": 453
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/method-thermal/temperatures.jsonl",
+      "original_sha256": "71f964276643a06477fb183ce7944259b9908bb37e618fa34952735853839054",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/method-thermal/temperatures.jsonl",
+      "retained_sha256": "71f964276643a06477fb183ce7944259b9908bb37e618fa34952735853839054",
+      "bytes": 1840
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/frozen-text/r766-hc-next-weights-build__owned-build-helpers.py.json",
+      "retained_sha256": "99630f453955bd4b7f00ffe69661cb0a3437ee791a873b67b40547f1824d4d28",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/prepare.py",
+      "original_sha256": "94fd6952f673cabc4f7f485dac58f18f68e4de8787bde32a0703a1115b173842",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/prepare.py",
+      "retained_sha256": "94fd6952f673cabc4f7f485dac58f18f68e4de8787bde32a0703a1115b173842",
+      "bytes": 3938
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/test-build-method.py",
+      "original_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/test-build-method.py",
+      "retained_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "bytes": 5551
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/verification.json",
+      "original_sha256": "4cc9b79c2554757fd528d34693f22bdc383e0c5e76827b12260256416cd820f5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/verification.json",
+      "retained_sha256": "4cc9b79c2554757fd528d34693f22bdc383e0c5e76827b12260256416cd820f5",
+      "bytes": 519
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/workspace-export.json",
+      "original_sha256": "0a570ed2ca0653e76b9d550c459c161d0c0b074a3eff7760dcca8598e4bb001c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/workspace-export.json",
+      "retained_sha256": "0a570ed2ca0653e76b9d550c459c161d0c0b074a3eff7760dcca8598e4bb001c",
+      "bytes": 434
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/workspace-inputs.json",
+      "original_sha256": "baf33ab568ce2c9a065a72d6783bf6e06ef7fcddfcaefaa21fb5fb3ddb1017de",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r766-hc-next-weights-build/workspace-inputs.json",
+      "retained_sha256": "baf33ab568ce2c9a065a72d6783bf6e06ef7fcddfcaefaa21fb5fb3ddb1017de",
+      "bytes": 190356
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/actual-masked-build-driver-result.json",
+      "original_sha256": "f0fd7f7c57635212c738ceb1521371d442aca37a86c120718714f17ca7c7b5f1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/actual-masked-build-driver-result.json",
+      "retained_sha256": "f0fd7f7c57635212c738ceb1521371d442aca37a86c120718714f17ca7c7b5f1",
+      "bytes": 218
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/actual-masked-build-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/actual-masked-build-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/actual-masked-build-stdout.log",
+      "original_sha256": "711e50f5b4045a0feeae4eac064c7bb7b45f871a69e95d8ad6f45cf71447f9b1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/actual-masked-build-stdout.log",
+      "retained_sha256": "711e50f5b4045a0feeae4eac064c7bb7b45f871a69e95d8ad6f45cf71447f9b1",
+      "bytes": 609
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/build-case.py",
+      "original_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/build-case.py",
+      "retained_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "bytes": 3629
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/build-controller-base.py",
+      "original_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/build-controller-base.py",
+      "retained_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "bytes": 9535
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/build-controller.py",
+      "original_sha256": "234af04532ec2c1e635a59fb9f8ac6a3379447495c86f125fe483b914f8022b1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/build-controller.py",
+      "retained_sha256": "234af04532ec2c1e635a59fb9f8ac6a3379447495c86f125fe483b914f8022b1",
+      "bytes": 21410
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/build-review.py",
+      "original_sha256": "0cab7069a20a0250f7c43a41fabc203d0a27fefd50b07e11daba59584e073ed5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/build-review.py",
+      "retained_sha256": "0cab7069a20a0250f7c43a41fabc203d0a27fefd50b07e11daba59584e073ed5",
+      "bytes": 3438
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/collect-build.py",
+      "original_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/collect-build.py",
+      "retained_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "bytes": 5619
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/collection-transport-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/collection-transport-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/collection-transport.stderr",
+      "original_sha256": "6821faed3c1af7a102796784a924333b340562007b1aaa472617a5e7c404ac02",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/collection-transport.stderr",
+      "retained_sha256": "6821faed3c1af7a102796784a924333b340562007b1aaa472617a5e7c404ac02",
+      "bytes": 127
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/drive-build.py",
+      "original_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/drive-build.py",
+      "retained_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "bytes": 2856
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/export-thermal/command.log",
+      "original_sha256": "9885fdcfe3864b108783a2591ed213b2033f1fd6c71ff0bc6286ff6ef7a39e97",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/export-thermal/command.log",
+      "retained_sha256": "9885fdcfe3864b108783a2591ed213b2033f1fd6c71ff0bc6286ff6ef7a39e97",
+      "bytes": 340
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/export-thermal/plan.json",
+      "original_sha256": "ffd631b9e790dad757f8fc301a723109d0df4b58d4b44503d97d7316a74e153f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/export-thermal/plan.json",
+      "retained_sha256": "ffd631b9e790dad757f8fc301a723109d0df4b58d4b44503d97d7316a74e153f",
+      "bytes": 874
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/export-thermal/result.json",
+      "original_sha256": "2f67670ae0778af04a29d87874d3efe9150e61a01d0f5357a75625d2fb7679fc",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/export-thermal/result.json",
+      "retained_sha256": "2f67670ae0778af04a29d87874d3efe9150e61a01d0f5357a75625d2fb7679fc",
+      "bytes": 364
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/export-thermal/temperatures.jsonl",
+      "original_sha256": "b74cd7df5289ad23d03a4e7e00e32738b9af9358bef2dc1b0d7e33009979de35",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/export-thermal/temperatures.jsonl",
+      "retained_sha256": "b74cd7df5289ad23d03a4e7e00e32738b9af9358bef2dc1b0d7e33009979de35",
+      "bytes": 1838
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/external-build-check.py",
+      "original_sha256": "cca0909c13dd0d73ca03b5b916b7faf206defc923b3473a87fb6028177ed1204",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/external-build-check.py",
+      "retained_sha256": "cca0909c13dd0d73ca03b5b916b7faf206defc923b3473a87fb6028177ed1204",
+      "bytes": 3470
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/external-check-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/external-check-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/external-check.json",
+      "original_sha256": "fade37816f90032d9ea185522b637c5982792d49e0a956666c884a3ab3c43b3a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/external-check.json",
+      "retained_sha256": "fade37816f90032d9ea185522b637c5982792d49e0a956666c884a3ab3c43b3a",
+      "bytes": 899
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/external-check.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/external-check.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/freeze-build.py",
+      "original_sha256": "b6e50cb69e57977c023f20a17f16baf661423c2b9a920d56ea5d1a3370d537b4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/freeze-build.py",
+      "retained_sha256": "b6e50cb69e57977c023f20a17f16baf661423c2b9a920d56ea5d1a3370d537b4",
+      "bytes": 5334
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/helper-preservation.json",
+      "original_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/helper-preservation.json",
+      "retained_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "bytes": 1897
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/launch-build.py",
+      "original_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/launch-build.py",
+      "retained_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "bytes": 4097
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/launcher-inputs.json",
+      "original_sha256": "192b901a14f14900e231e0790bb96cfbd7d4d1ab90d9f8513e4c64d051ecef2e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/launcher-inputs.json",
+      "retained_sha256": "192b901a14f14900e231e0790bb96cfbd7d4d1ab90d9f8513e4c64d051ecef2e",
+      "bytes": 180
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/admission.json",
+      "original_sha256": "6e9dee2168f677534e01d68116e6bf198ab4e692070a3892e8786168bd80ffc8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/admission.json",
+      "retained_sha256": "6e9dee2168f677534e01d68116e6bf198ab4e692070a3892e8786168bd80ffc8",
+      "bytes": 292
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build-case-result.json",
+      "original_sha256": "11aca33a4e09d0cc832cc0be7d9ccc2ec16c1e8cc061fc3b849c448fc6c2cd9c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build-case-result.json",
+      "retained_sha256": "11aca33a4e09d0cc832cc0be7d9ccc2ec16c1e8cc061fc3b849c448fc6c2cd9c",
+      "bytes": 318
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build-case.py",
+      "original_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build-case.py",
+      "retained_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "bytes": 3629
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build-controller.py",
+      "original_sha256": "234af04532ec2c1e635a59fb9f8ac6a3379447495c86f125fe483b914f8022b1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build-controller.py",
+      "retained_sha256": "234af04532ec2c1e635a59fb9f8ac6a3379447495c86f125fe483b914f8022b1",
+      "bytes": 21410
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build-review.py",
+      "original_sha256": "0cab7069a20a0250f7c43a41fabc203d0a27fefd50b07e11daba59584e073ed5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build-review.py",
+      "retained_sha256": "0cab7069a20a0250f7c43a41fabc203d0a27fefd50b07e11daba59584e073ed5",
+      "bytes": 3438
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.log",
+      "original_sha256": "88874ee46ccb38c6b4fff02502ca46afe4f3c74143183d924ad27a039391cee6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.log",
+      "retained_sha256": "88874ee46ccb38c6b4fff02502ca46afe4f3c74143183d924ad27a039391cee6",
+      "bytes": 288
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.observations.json",
+      "original_sha256": "151c0707aae094f72f8200127eb9fff26a1ceba325093dc5e732abf04fdf9a11",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.observations.json",
+      "retained_sha256": "151c0707aae094f72f8200127eb9fff26a1ceba325093dc5e732abf04fdf9a11",
+      "bytes": 2253
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.stdout.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.stdout.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.usage.json",
+      "original_sha256": "4029c5b5d5f36f3f5378e649c6de1a506da9fff74757c40953184e5070f05c42",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/build.usage.json",
+      "retained_sha256": "4029c5b5d5f36f3f5378e649c6de1a506da9fff74757c40953184e5070f05c42",
+      "bytes": 224
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/frozen-text/r767-hc-next-weights-qualifier-build__lie-hc-next-weights-qualifier-build-20261106-r767__owned-build-helpers.py.json",
+      "retained_sha256": "679777e312d18b9dba17bd26c2eb078ec274b49697134999eb87043b502944ed",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/plan.json",
+      "original_sha256": "338043edb411a00f86df2d79b9114df4d78ea56f32d970e85259259491ff9333",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/plan.json",
+      "retained_sha256": "338043edb411a00f86df2d79b9114df4d78ea56f32d970e85259259491ff9333",
+      "bytes": 8536
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/release.json",
+      "original_sha256": "cdd6a2e4dee96edbebcd11e73931770586353c4be7e39b41aa9e3da3db1802b9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/release.json",
+      "retained_sha256": "cdd6a2e4dee96edbebcd11e73931770586353c4be7e39b41aa9e3da3db1802b9",
+      "bytes": 323
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/strong-closure.json",
+      "original_sha256": "9c0fd3417689192ce8892a07c1d72f98e2191bd83b004b9a95a1e4962d7d7261",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/strong-closure.json",
+      "retained_sha256": "9c0fd3417689192ce8892a07c1d72f98e2191bd83b004b9a95a1e4962d7d7261",
+      "bytes": 163883
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/build-hc.py",
+      "original_sha256": "b9950d6dd9ec204026d7cf8f8a12a5e654dde4c0161d0a2f82a228722c6e0ed2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/build-hc.py",
+      "retained_sha256": "b9950d6dd9ec204026d7cf8f8a12a5e654dde4c0161d0a2f82a228722c6e0ed2",
+      "bytes": 3737
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/build.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/build.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/build.stdout",
+      "original_sha256": "94edd344b1a95b715ed3a97f9b14abcdceaa291b545dc655f0345fd7dbf33061",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/frozen-text/r767-hc-next-weights-qualifier-build__lie-hc-next-weights-qualifier-build-20261106-r767__workspace__build.stdout.json",
+      "retained_sha256": "844a45dc148b56d969fb4954e4a8d477adaea07ad3140aeb4acdaa8f9db96b80",
+      "bytes": 4863
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/commands.json",
+      "original_sha256": "55423cf1572f20c75ce5dab5cb4eb1b01e5bd1c3652adc6f30aa51c9945545cd",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/commands.json",
+      "retained_sha256": "55423cf1572f20c75ce5dab5cb4eb1b01e5bd1c3652adc6f30aa51c9945545cd",
+      "bytes": 1268
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/configure.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/configure.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/configure.stdout",
+      "original_sha256": "1490bd783805b4ed9f5d15107e53186617ab9f793843ca135d1ffeaf7c5ff779",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/configure.stdout",
+      "retained_sha256": "1490bd783805b4ed9f5d15107e53186617ab9f793843ca135d1ffeaf7c5ff779",
+      "bytes": 1063
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/input-contract.json",
+      "original_sha256": "2ea63645e4fcc61782e2dff47f6958a4fc0e6ff9ddae75c7f52d320e4f4484d6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace/input-contract.json",
+      "retained_sha256": "2ea63645e4fcc61782e2dff47f6958a4fc0e6ff9ddae75c7f52d320e4f4484d6",
+      "bytes": 145817
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace-inputs.json",
+      "original_sha256": "d7c298ec49d31a9a99e7c02fc8d926a99e70132a788a3e509e471dac92e880e3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767/workspace-inputs.json",
+      "retained_sha256": "d7c298ec49d31a9a99e7c02fc8d926a99e70132a788a3e509e471dac92e880e3",
+      "bytes": 191727
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767-launch.json",
+      "original_sha256": "61aca40a61e53eef4f7562bb1b2272ea2ffb1c045c7a2a9232d3e989fae497d4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767-launch.json",
+      "retained_sha256": "61aca40a61e53eef4f7562bb1b2272ea2ffb1c045c7a2a9232d3e989fae497d4",
+      "bytes": 631
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767-stdout.jsonl",
+      "original_sha256": "50e3cd2bb6d6eedd32b8641823dba2781f5b4df431cab045f2c900b3af8c2393",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/lie-hc-next-weights-qualifier-build-20261106-r767-stdout.jsonl",
+      "retained_sha256": "50e3cd2bb6d6eedd32b8641823dba2781f5b4df431cab045f2c900b3af8c2393",
+      "bytes": 217
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-method-checks.json",
+      "original_sha256": "c260afe76641fda616d279f6d12836fcada7e05aeef351da08ef7ba38fbe46d8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-method-checks.json",
+      "retained_sha256": "c260afe76641fda616d279f6d12836fcada7e05aeef351da08ef7ba38fbe46d8",
+      "bytes": 778
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-plan.json",
+      "original_sha256": "338043edb411a00f86df2d79b9114df4d78ea56f32d970e85259259491ff9333",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-plan.json",
+      "retained_sha256": "338043edb411a00f86df2d79b9114df4d78ea56f32d970e85259259491ff9333",
+      "bytes": 8536
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-plan.sha256",
+      "original_sha256": "c876890bc13641adbdfa903304fee8cc0e4c52ceba887dc4139b28c6e1df543e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-plan.sha256",
+      "retained_sha256": "c876890bc13641adbdfa903304fee8cc0e4c52ceba887dc4139b28c6e1df543e",
+      "bytes": 65
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-preflight-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-preflight-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-preflight.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-preflight.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-preflight.stdout.json",
+      "original_sha256": "57a7ed5da8efd62395a18ab72ea7c343700e652426f85b59516d058d23c0d801",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/masked-build-preflight.stdout.json",
+      "retained_sha256": "57a7ed5da8efd62395a18ab72ea7c343700e652426f85b59516d058d23c0d801",
+      "bytes": 4313
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/method-thermal/command.log",
+      "original_sha256": "d1bcaa13d03252a13791175826181f64db4401695949a76c792a077f0b56ec23",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/method-thermal/command.log",
+      "retained_sha256": "d1bcaa13d03252a13791175826181f64db4401695949a76c792a077f0b56ec23",
+      "bytes": 734
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/method-thermal/plan.json",
+      "original_sha256": "6e9a0e6615de4ac9e4b45b3dba889d03533b67198d23d2643296a0c6f19b067a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/method-thermal/plan.json",
+      "retained_sha256": "6e9a0e6615de4ac9e4b45b3dba889d03533b67198d23d2643296a0c6f19b067a",
+      "bytes": 971
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/method-thermal/result.json",
+      "original_sha256": "52b45698441378ebcaf54c16f806877e89a8093f54c857a3fd0d3095abc01f7e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/method-thermal/result.json",
+      "retained_sha256": "52b45698441378ebcaf54c16f806877e89a8093f54c857a3fd0d3095abc01f7e",
+      "bytes": 461
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/method-thermal/temperatures.jsonl",
+      "original_sha256": "d52972c7c530cfbd201cde7e66365eb28b5dc21824eadcf705c2945d121eeedd",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/method-thermal/temperatures.jsonl",
+      "retained_sha256": "d52972c7c530cfbd201cde7e66365eb28b5dc21824eadcf705c2945d121eeedd",
+      "bytes": 1834
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/native-build-receipt.json",
+      "original_sha256": "171cbbc204632e1e55d34d7c8b60af493ea5e852b6118b8014106a3bf5167b1c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/native-build-receipt.json",
+      "retained_sha256": "171cbbc204632e1e55d34d7c8b60af493ea5e852b6118b8014106a3bf5167b1c",
+      "bytes": 166938
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/frozen-text/r767-hc-next-weights-qualifier-build__owned-build-helpers.py.json",
+      "retained_sha256": "79cf491dfb0272753bcb0bcac8cfbdb6b87d27743b346ac71324c4e3c1e09f34",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/test-build-method.py",
+      "original_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/test-build-method.py",
+      "retained_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "bytes": 5551
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/verification.json",
+      "original_sha256": "0f3142c8cd209f2037772cb1bb3a27f13b2ff296779d90818f6fdd99be5d3cb5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/verification.json",
+      "retained_sha256": "0f3142c8cd209f2037772cb1bb3a27f13b2ff296779d90818f6fdd99be5d3cb5",
+      "bytes": 520
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/workspace-export.json",
+      "original_sha256": "e64b9774c7228ec97941ee51bcbed8b39a8533447a2f2e394c243e3d365714c2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/workspace-export.json",
+      "retained_sha256": "e64b9774c7228ec97941ee51bcbed8b39a8533447a2f2e394c243e3d365714c2",
+      "bytes": 358
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/workspace-inputs.json",
+      "original_sha256": "d7c298ec49d31a9a99e7c02fc8d926a99e70132a788a3e509e471dac92e880e3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r767-hc-next-weights-qualifier-build/workspace-inputs.json",
+      "retained_sha256": "d7c298ec49d31a9a99e7c02fc8d926a99e70132a788a3e509e471dac92e880e3",
+      "bytes": 191727
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/actual-masked-build-driver-result.json",
+      "original_sha256": "052519a2e28acd48904c7484ea2e4b09757b6d3a17726c70898c316443ad4a0f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/actual-masked-build-driver-result.json",
+      "retained_sha256": "052519a2e28acd48904c7484ea2e4b09757b6d3a17726c70898c316443ad4a0f",
+      "bytes": 218
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/actual-masked-build-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/actual-masked-build-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/actual-masked-build-stdout.log",
+      "original_sha256": "a1d98d6bcb180c42dcc1fc3fd76d6357e035347559505dde68f084e526623edf",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/actual-masked-build-stdout.log",
+      "retained_sha256": "a1d98d6bcb180c42dcc1fc3fd76d6357e035347559505dde68f084e526623edf",
+      "bytes": 612
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/build-case.py",
+      "original_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/build-case.py",
+      "retained_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "bytes": 3629
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/build-controller-base.py",
+      "original_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/build-controller-base.py",
+      "retained_sha256": "0dc34416a3d666fdccc0b514640c1537f509f358ea41c516c58faeb24a7b43cb",
+      "bytes": 9535
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/build-controller.py",
+      "original_sha256": "bfbc28bac0ac3c5b20911dab5e3600b7a7a0bcbc9f898ca5bd67b991606aa324",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/build-controller.py",
+      "retained_sha256": "bfbc28bac0ac3c5b20911dab5e3600b7a7a0bcbc9f898ca5bd67b991606aa324",
+      "bytes": 21410
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/build-review.py",
+      "original_sha256": "0cab7069a20a0250f7c43a41fabc203d0a27fefd50b07e11daba59584e073ed5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/build-review.py",
+      "retained_sha256": "0cab7069a20a0250f7c43a41fabc203d0a27fefd50b07e11daba59584e073ed5",
+      "bytes": 3438
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/collect-build.py",
+      "original_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/collect-build.py",
+      "retained_sha256": "dccdaec5c25025d533b30b9487f858880238da51c9d4a041b81153de2e4f0779",
+      "bytes": 5619
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/collection-transport-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/collection-transport-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/collection-transport.stderr",
+      "original_sha256": "b5b1ca0db78d975a0d3b0f97fc0326000797e6c929e351d711486a8995dbbd6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/collection-transport.stderr",
+      "retained_sha256": "b5b1ca0db78d975a0d3b0f97fc0326000797e6c929e351d711486a8995dbbd6d",
+      "bytes": 127
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/drive-build.py",
+      "original_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/drive-build.py",
+      "retained_sha256": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+      "bytes": 2856
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/external-build-check.py",
+      "original_sha256": "7628c436ba564af59a3343b010d6199eaf61bf7b408fa3a5d5b549eee3b515f1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/external-build-check.py",
+      "retained_sha256": "7628c436ba564af59a3343b010d6199eaf61bf7b408fa3a5d5b549eee3b515f1",
+      "bytes": 3470
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/external-check-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/external-check-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/external-check.json",
+      "original_sha256": "9fa5c94caab778a4ffd6a5eb16e453c5a52249b31de8ba32d0309dbb77e9a23f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/external-check.json",
+      "retained_sha256": "9fa5c94caab778a4ffd6a5eb16e453c5a52249b31de8ba32d0309dbb77e9a23f",
+      "bytes": 927
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/external-check.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/external-check.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/freeze-build.py",
+      "original_sha256": "5fb45718d712fda871c4fce1b0cadb1f2b99038ece17572dd4850e5a2100eb4a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/freeze-build.py",
+      "retained_sha256": "5fb45718d712fda871c4fce1b0cadb1f2b99038ece17572dd4850e5a2100eb4a",
+      "bytes": 5531
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/helper-preservation.json",
+      "original_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/helper-preservation.json",
+      "retained_sha256": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce",
+      "bytes": 1897
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/launch-build.py",
+      "original_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/launch-build.py",
+      "retained_sha256": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+      "bytes": 4097
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/launcher-inputs.json",
+      "original_sha256": "192b901a14f14900e231e0790bb96cfbd7d4d1ab90d9f8513e4c64d051ecef2e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/launcher-inputs.json",
+      "retained_sha256": "192b901a14f14900e231e0790bb96cfbd7d4d1ab90d9f8513e4c64d051ecef2e",
+      "bytes": 180
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/admission.json",
+      "original_sha256": "a0705e26c4500f2b7fa636e22de2d85941bf5f952091d97f90bcd096373479a7",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/admission.json",
+      "retained_sha256": "a0705e26c4500f2b7fa636e22de2d85941bf5f952091d97f90bcd096373479a7",
+      "bytes": 292
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build-case-result.json",
+      "original_sha256": "fe0763a43de8b8a9df8d70b8ad557d1528d7f34a90d599881c1dc1de0c1a45b7",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build-case-result.json",
+      "retained_sha256": "fe0763a43de8b8a9df8d70b8ad557d1528d7f34a90d599881c1dc1de0c1a45b7",
+      "bytes": 318
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build-case.py",
+      "original_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build-case.py",
+      "retained_sha256": "12b31514ae715d342937e5172b0b6062253d04737a861c064a73ec2bd4db474d",
+      "bytes": 3629
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build-controller.py",
+      "original_sha256": "bfbc28bac0ac3c5b20911dab5e3600b7a7a0bcbc9f898ca5bd67b991606aa324",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build-controller.py",
+      "retained_sha256": "bfbc28bac0ac3c5b20911dab5e3600b7a7a0bcbc9f898ca5bd67b991606aa324",
+      "bytes": 21410
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build-review.py",
+      "original_sha256": "0cab7069a20a0250f7c43a41fabc203d0a27fefd50b07e11daba59584e073ed5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build-review.py",
+      "retained_sha256": "0cab7069a20a0250f7c43a41fabc203d0a27fefd50b07e11daba59584e073ed5",
+      "bytes": 3438
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.log",
+      "original_sha256": "198602aa1c3c07b112ae93a458b0dcb89bca9a04067924d5195088dd17c36fda",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.log",
+      "retained_sha256": "198602aa1c3c07b112ae93a458b0dcb89bca9a04067924d5195088dd17c36fda",
+      "bytes": 288
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.observations.json",
+      "original_sha256": "d4f3511629d4313788a38d793e3660ee631fb28934df267dff4a471e4c959891",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.observations.json",
+      "retained_sha256": "d4f3511629d4313788a38d793e3660ee631fb28934df267dff4a471e4c959891",
+      "bytes": 3379
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.stdout.log",
+      "original_sha256": "6ac668d310a16a1b01617811f27bba2aef34b429628b0022cb28b017f55f82e9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.stdout.log",
+      "retained_sha256": "6ac668d310a16a1b01617811f27bba2aef34b429628b0022cb28b017f55f82e9",
+      "bytes": 94
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.usage.json",
+      "original_sha256": "231d8bc5e28ee30bd6d97a0e1831ab8b0fb017a7f5dccec764a59ef6ec78da15",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/build.usage.json",
+      "retained_sha256": "231d8bc5e28ee30bd6d97a0e1831ab8b0fb017a7f5dccec764a59ef6ec78da15",
+      "bytes": 244
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/independent-linked-images/audit.json",
+      "original_sha256": "413854e9f12f038e9fb5b06c2b356bc235db50bf4546bda8a52c9dfb2571900d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/independent-linked-images/audit.json",
+      "retained_sha256": "413854e9f12f038e9fb5b06c2b356bc235db50bf4546bda8a52c9dfb2571900d",
+      "bytes": 16147
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/independent-linked-images/candidate-ISA.txt",
+      "original_sha256": "48fff0d344e8edadf17ceb877f66a8fbd0d4c1a8a8ebfa14a8d5e563eafc2739",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/independent-linked-images/candidate-ISA.txt",
+      "retained_sha256": "48fff0d344e8edadf17ceb877f66a8fbd0d4c1a8a8ebfa14a8d5e563eafc2739",
+      "bytes": 276151
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/independent-linked-images/parent-ISA.txt",
+      "original_sha256": "8462246d707d299eea20072594b875169e572f0d4757f08e8afebf3bcae12666",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/independent-linked-images/parent-ISA.txt",
+      "retained_sha256": "8462246d707d299eea20072594b875169e572f0d4757f08e8afebf3bcae12666",
+      "bytes": 279327
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/independent-review.json",
+      "original_sha256": "a0dc8e53f9bf2ebe4f899871023715eff190535401d2f8223135c780c02de503",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/independent-review.json",
+      "retained_sha256": "a0dc8e53f9bf2ebe4f899871023715eff190535401d2f8223135c780c02de503",
+      "bytes": 867
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/frozen-text/r768-hc-next-weights-qualifier-build-r2__lie-hc-next-weights-qualifier-build-20261106-r768__owned-build-helpers.py.json",
+      "retained_sha256": "3105bb902f8d1c044807d9a0bc33db74e7f9162870f929cab3b0b63e53b47b1a",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/plan.json",
+      "original_sha256": "3701dcd58e2b14c1a74e48b6918c79b1bac239a3ed8d28184010e7628226f8ad",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/plan.json",
+      "retained_sha256": "3701dcd58e2b14c1a74e48b6918c79b1bac239a3ed8d28184010e7628226f8ad",
+      "bytes": 8629
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/release.json",
+      "original_sha256": "cf86d6fd43ad63e5d720406c6c9faeea339358309414b2a03e22f875d18b05b5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/release.json",
+      "retained_sha256": "cf86d6fd43ad63e5d720406c6c9faeea339358309414b2a03e22f875d18b05b5",
+      "bytes": 322
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/review.log",
+      "original_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/review.log",
+      "retained_sha256": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+      "bytes": 32
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/review.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/review.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/review.observations.json",
+      "original_sha256": "291c1052da804b9692ea3d2782b6425f88c30cc108bed2cfc0cf2a669dbafdd3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/review.observations.json",
+      "retained_sha256": "291c1052da804b9692ea3d2782b6425f88c30cc108bed2cfc0cf2a669dbafdd3",
+      "bytes": 566
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/review.usage.json",
+      "original_sha256": "95cc8ddc26b53fedb29b29524eb92a504889b3adc935bdfddc53abfe20ad2737",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/review.usage.json",
+      "retained_sha256": "95cc8ddc26b53fedb29b29524eb92a504889b3adc935bdfddc53abfe20ad2737",
+      "bytes": 235
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/strong-closure.json",
+      "original_sha256": "c027f2d0ee3e5e113f67f6021d4461b4e95275fee5e74e9d1e975c7e2a210508",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/strong-closure.json",
+      "retained_sha256": "c027f2d0ee3e5e113f67f6021d4461b4e95275fee5e74e9d1e975c7e2a210508",
+      "bytes": 166183
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build-hc.py",
+      "original_sha256": "b9950d6dd9ec204026d7cf8f8a12a5e654dde4c0161d0a2f82a228722c6e0ed2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build-hc.py",
+      "retained_sha256": "b9950d6dd9ec204026d7cf8f8a12a5e654dde4c0161d0a2f82a228722c6e0ed2",
+      "bytes": 3737
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build-info.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build-info.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build-info.stdout",
+      "original_sha256": "243b67d202f73e1a58c9dc80237500372a01f9170898f10c60918da75382ef74",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build-info.stdout",
+      "retained_sha256": "243b67d202f73e1a58c9dc80237500372a01f9170898f10c60918da75382ef74",
+      "bytes": 138
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build-receipt.json",
+      "original_sha256": "fb8020083825c7da1ab209f4883f4bff595232c769f827a92989ee87f0fc2c00",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build-receipt.json",
+      "retained_sha256": "fb8020083825c7da1ab209f4883f4bff595232c769f827a92989ee87f0fc2c00",
+      "bytes": 168184
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build.stdout",
+      "original_sha256": "efe6fba6dbc67bcdc9df9838eb639b3bb5c29c1f7e64d0a381c513bda52cef7a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/build.stdout",
+      "retained_sha256": "efe6fba6dbc67bcdc9df9838eb639b3bb5c29c1f7e64d0a381c513bda52cef7a",
+      "bytes": 533
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/commands.json",
+      "original_sha256": "237f908948f7098a93c00ebd733542d5e037d8e2069cf94105f583224566ca0a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/commands.json",
+      "retained_sha256": "237f908948f7098a93c00ebd733542d5e037d8e2069cf94105f583224566ca0a",
+      "bytes": 1545
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/configure.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/configure.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/configure.stdout",
+      "original_sha256": "141fdb1fb5b9aca01a6a2be824eaac647c95e3974ff4e46467328adad6b244f6",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/configure.stdout",
+      "retained_sha256": "141fdb1fb5b9aca01a6a2be824eaac647c95e3974ff4e46467328adad6b244f6",
+      "bytes": 1063
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/input-contract.json",
+      "original_sha256": "fe3ae0f5415b8b8187b860d0e9a805ebc4562d322683ce31e2388d861058ef51",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/input-contract.json",
+      "retained_sha256": "fe3ae0f5415b8b8187b860d0e9a805ebc4562d322683ce31e2388d861058ef51",
+      "bytes": 145817
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/linked-images/audit.json",
+      "original_sha256": "7279db01b58f84d2ee869cdea6165df860ab36ed2d9f75dbf46dce75f75cb9ee",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/linked-images/audit.json",
+      "retained_sha256": "7279db01b58f84d2ee869cdea6165df860ab36ed2d9f75dbf46dce75f75cb9ee",
+      "bytes": 16141
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/linked-images/candidate-ISA.txt",
+      "original_sha256": "58180ddf7a570a527435d2c4db764425fad9779432d3d6c0f6f6288e753f24f3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/linked-images/candidate-ISA.txt",
+      "retained_sha256": "58180ddf7a570a527435d2c4db764425fad9779432d3d6c0f6f6288e753f24f3",
+      "bytes": 276149
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/linked-images/parent-ISA.txt",
+      "original_sha256": "d4165f09a6f16429d5acb3adc36ef4cfb2e5e4eec94bc743dc959ecfc6f2d276",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/linked-images/parent-ISA.txt",
+      "retained_sha256": "d4165f09a6f16429d5acb3adc36ef4cfb2e5e4eec94bc743dc959ecfc6f2d276",
+      "bytes": 279325
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace-inputs.json",
+      "original_sha256": "dd75cac059ba8d211cf593e311b9435d4ace34841fbcbc3d915a25ff5d767446",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768/workspace-inputs.json",
+      "retained_sha256": "dd75cac059ba8d211cf593e311b9435d4ace34841fbcbc3d915a25ff5d767446",
+      "bytes": 191727
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768-launch.json",
+      "original_sha256": "688ed0cf939962872d280fef255ab6dabdbccd000514ad8acc8302e2fed83cf2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768-launch.json",
+      "retained_sha256": "688ed0cf939962872d280fef255ab6dabdbccd000514ad8acc8302e2fed83cf2",
+      "bytes": 634
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768-stdout.jsonl",
+      "original_sha256": "fc29f493d42214f4ff574997fbab53fc5e77bc5bba2cdcb3c84aba2dd6e7ed46",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768-stdout.jsonl",
+      "retained_sha256": "fc29f493d42214f4ff574997fbab53fc5e77bc5bba2cdcb3c84aba2dd6e7ed46",
+      "bytes": 268
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-method-checks.json",
+      "original_sha256": "63c4228b566c29bf8146211bd4949a6913b74b2dccebdef9fa31beeb83888ba9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-method-checks.json",
+      "retained_sha256": "63c4228b566c29bf8146211bd4949a6913b74b2dccebdef9fa31beeb83888ba9",
+      "bytes": 778
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-plan.json",
+      "original_sha256": "3701dcd58e2b14c1a74e48b6918c79b1bac239a3ed8d28184010e7628226f8ad",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-plan.json",
+      "retained_sha256": "3701dcd58e2b14c1a74e48b6918c79b1bac239a3ed8d28184010e7628226f8ad",
+      "bytes": 8629
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-plan.sha256",
+      "original_sha256": "adb0faa0a1644a5d5a5aea42d24a7bfe537541d781467cafb843c05965cf840f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-plan.sha256",
+      "retained_sha256": "adb0faa0a1644a5d5a5aea42d24a7bfe537541d781467cafb843c05965cf840f",
+      "bytes": 65
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-preflight-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-preflight-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-preflight.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-preflight.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-preflight.stdout.json",
+      "original_sha256": "f7908df619756d55ea027425cf1927629a0bf71ca44b5f67456c0a39fd3d3e4e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/masked-build-preflight.stdout.json",
+      "retained_sha256": "f7908df619756d55ea027425cf1927629a0bf71ca44b5f67456c0a39fd3d3e4e",
+      "bytes": 4333
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/method-thermal/command.log",
+      "original_sha256": "a8f85fbfe30600c144351e504441a450f33b288a9d8db6a300baa34405da9900",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/method-thermal/command.log",
+      "retained_sha256": "a8f85fbfe30600c144351e504441a450f33b288a9d8db6a300baa34405da9900",
+      "bytes": 734
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/method-thermal/plan.json",
+      "original_sha256": "ca97604a8a101553ac2703f9f745102802d8fae4af59434bb0ab8f6f7ccd3163",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/method-thermal/plan.json",
+      "retained_sha256": "ca97604a8a101553ac2703f9f745102802d8fae4af59434bb0ab8f6f7ccd3163",
+      "bytes": 974
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/method-thermal/result.json",
+      "original_sha256": "ee2f9234fc36b10776b9382ce61927415b0cd94e9582d91212130af53a9bbd7d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/method-thermal/result.json",
+      "retained_sha256": "ee2f9234fc36b10776b9382ce61927415b0cd94e9582d91212130af53a9bbd7d",
+      "bytes": 466
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/method-thermal/temperatures.jsonl",
+      "original_sha256": "c705c576dee997cb3fec1fa90d15c8a974c18ad60deb2d4182b021dba28a2251",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/method-thermal/temperatures.jsonl",
+      "retained_sha256": "c705c576dee997cb3fec1fa90d15c8a974c18ad60deb2d4182b021dba28a2251",
+      "bytes": 1837
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/owned-build-helpers.py",
+      "original_sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/frozen-text/r768-hc-next-weights-qualifier-build-r2__owned-build-helpers.py.json",
+      "retained_sha256": "d0a5cf1ba42b41575da9c886d095ad08a2a64b3c7693bd78c5a0bb72882ddf31",
+      "bytes": 11463
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/test-build-method.py",
+      "original_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/test-build-method.py",
+      "retained_sha256": "09f9715d96ae3196398f232e9d08b57573187dc28e126f5d1c4c1e9c62254e0d",
+      "bytes": 5551
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/verification.json",
+      "original_sha256": "a7c32c03b6d432021f220da37eb0df7bbf7f5c8902a04132b62ec540c57280dc",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/verification.json",
+      "retained_sha256": "a7c32c03b6d432021f220da37eb0df7bbf7f5c8902a04132b62ec540c57280dc",
+      "bytes": 519
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/workspace-export.json",
+      "original_sha256": "652488edabed609fe882cb7163f3e6f1caec0d118f331a1bb59eb8e8ff9a4bdd",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/workspace-export.json",
+      "retained_sha256": "652488edabed609fe882cb7163f3e6f1caec0d118f331a1bb59eb8e8ff9a4bdd",
+      "bytes": 358
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/workspace-inputs.json",
+      "original_sha256": "dd75cac059ba8d211cf593e311b9435d4ace34841fbcbc3d915a25ff5d767446",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/workspace-inputs.json",
+      "retained_sha256": "dd75cac059ba8d211cf593e311b9435d4ace34841fbcbc3d915a25ff5d767446",
+      "bytes": 191727
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/actual-window-driver-result.json",
+      "original_sha256": "f094be5f061be63290c8191922c8b0fca6ce45dca302a5549b1c6287ca889c76",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/actual-window-driver-result.json",
+      "retained_sha256": "f094be5f061be63290c8191922c8b0fca6ce45dca302a5549b1c6287ca889c76",
+      "bytes": 219
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/actual-window-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/actual-window-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/actual-window-stdout.log",
+      "original_sha256": "4a86044b415e8379d50a7dc2e9d3e4681f46f1333ffc8ff2ef00fe8bc826f71f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/actual-window-stdout.log",
+      "retained_sha256": "4a86044b415e8379d50a7dc2e9d3e4681f46f1333ffc8ff2ef00fe8bc826f71f",
+      "bytes": 544
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/collect.py",
+      "original_sha256": "cdd87463c6945e716ad2b3507a4244290622d1a048d08b219ef75d73a37bd85f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/collect.py",
+      "retained_sha256": "cdd87463c6945e716ad2b3507a4244290622d1a048d08b219ef75d73a37bd85f",
+      "bytes": 5472
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/core-case.py",
+      "original_sha256": "e78d245c0397b658fc778ff75d062e198756abfb6a07dbed2cd21dcaef96a188",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/core-case.py",
+      "retained_sha256": "e78d245c0397b658fc778ff75d062e198756abfb6a07dbed2cd21dcaef96a188",
+      "bytes": 1064
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/drive-window.py",
+      "original_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/drive-window.py",
+      "retained_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+      "bytes": 2771
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/external-check-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/external-check-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/external-check.json",
+      "original_sha256": "0787d4a2a3a8995250929fc73e9a3ef648c4357679721863dde36c4501f563d4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/external-check.json",
+      "retained_sha256": "0787d4a2a3a8995250929fc73e9a3ef648c4357679721863dde36c4501f563d4",
+      "bytes": 895
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/external-check.py",
+      "original_sha256": "a325352e8e4feb91e1905300d57f258cd4992b3f05704bca3477e83f4e34d962",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/external-check.py",
+      "retained_sha256": "a325352e8e4feb91e1905300d57f258cd4992b3f05704bca3477e83f4e34d962",
+      "bytes": 3385
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/external-check.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/external-check.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check-thermal/command.log",
+      "original_sha256": "4473c7840a6d031fb15938433ca4b56caefef9abcf174d11009e0dc02b040da0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check-thermal/command.log",
+      "retained_sha256": "4473c7840a6d031fb15938433ca4b56caefef9abcf174d11009e0dc02b040da0",
+      "bytes": 2067
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check-thermal/plan.json",
+      "original_sha256": "e9aed5b05111a2af976411923955f32ab05a99adec8ea36568f6895d3f2d95cc",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check-thermal/plan.json",
+      "retained_sha256": "e9aed5b05111a2af976411923955f32ab05a99adec8ea36568f6895d3f2d95cc",
+      "bytes": 959
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check-thermal/result.json",
+      "original_sha256": "5c503fd7f571473fa6f00fd1d4335180bf23e0180cbf5f205b1a7e048fc04688",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check-thermal/result.json",
+      "retained_sha256": "5c503fd7f571473fa6f00fd1d4335180bf23e0180cbf5f205b1a7e048fc04688",
+      "bytes": 449
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check-thermal/temperatures.jsonl",
+      "original_sha256": "65bf71b31cf3807cc60a2029a53f3bd34c5aa5a4de2444a4b7e8e7b0da7ac698",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check-thermal/temperatures.jsonl",
+      "retained_sha256": "65bf71b31cf3807cc60a2029a53f3bd34c5aa5a4de2444a4b7e8e7b0da7ac698",
+      "bytes": 1836
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check.json",
+      "original_sha256": "4e4b2ad0f98e5cdf7e313819ec8443ada6da6bfd1316b5300d771f37b8d0524a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check.json",
+      "retained_sha256": "4e4b2ad0f98e5cdf7e313819ec8443ada6da6bfd1316b5300d771f37b8d0524a",
+      "bytes": 2153
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check.py",
+      "original_sha256": "b60927a65d7222337853a0dab7d2fb681dccd5f64f7e5a9dd6af3d2fbdf027bc",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/final-check.py",
+      "retained_sha256": "b60927a65d7222337853a0dab7d2fb681dccd5f64f7e5a9dd6af3d2fbdf027bc",
+      "bytes": 4956
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/freeze-live.json",
+      "original_sha256": "31b2e59b4b9d4c5413e9a5e63cb0c8896f57bc92f2d893aaf30789aafd0850b7",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/freeze-live.json",
+      "retained_sha256": "31b2e59b4b9d4c5413e9a5e63cb0c8896f57bc92f2d893aaf30789aafd0850b7",
+      "bytes": 1203
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/freeze-lookup.json",
+      "original_sha256": "888a38640dc3d4ae16e17d9fc68dacba332dd61f4ff0e31fb86057e552aa5e3a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/freeze-lookup.json",
+      "retained_sha256": "888a38640dc3d4ae16e17d9fc68dacba332dd61f4ff0e31fb86057e552aa5e3a",
+      "bytes": 1241
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/freeze-plan.py",
+      "original_sha256": "279f8bbbbeed0f8bc2653d840bf08b3ba5ffa7840f754c37142de62f57d52cea",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/freeze-plan.py",
+      "retained_sha256": "279f8bbbbeed0f8bc2653d840bf08b3ba5ffa7840f754c37142de62f57d52cea",
+      "bytes": 7933
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/launch-window.py",
+      "original_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/launch-window.py",
+      "retained_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+      "bytes": 3524
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/admission.json",
+      "original_sha256": "e15a642a73b53c87b6a59d3a224fd15f15283d559f1be8864d6b7ec7c2111725",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/admission.json",
+      "retained_sha256": "e15a642a73b53c87b6a59d3a224fd15f15283d559f1be8864d6b7ec7c2111725",
+      "bytes": 287
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/case-0-fixture.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/case-0-fixture.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/case-0-fixture.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/case-0-fixture.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/case-0-fixture.observations.json",
+      "original_sha256": "3a3316a13b4b01db3219fccecdedc956942f67c314822930240cd7dd2eb40ff4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/case-0-fixture.observations.json",
+      "retained_sha256": "3a3316a13b4b01db3219fccecdedc956942f67c314822930240cd7dd2eb40ff4",
+      "bytes": 18287
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/case-0-fixture.usage.json",
+      "original_sha256": "436e02b277119305113044de11d704751a7ffbc367e502d0ef6df48bb5f54f49",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/case-0-fixture.usage.json",
+      "retained_sha256": "436e02b277119305113044de11d704751a7ffbc367e502d0ef6df48bb5f54f49",
+      "bytes": 235
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/core-case.py",
+      "original_sha256": "e78d245c0397b658fc778ff75d062e198756abfb6a07dbed2cd21dcaef96a188",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/core-case.py",
+      "retained_sha256": "e78d245c0397b658fc778ff75d062e198756abfb6a07dbed2cd21dcaef96a188",
+      "bytes": 1064
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/fixture-exit.json",
+      "original_sha256": "0dc939f831e79388aba0fbbf5726602b7ebf68c569ff91ea8f0f11573d8e4790",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/fixture-exit.json",
+      "retained_sha256": "0dc939f831e79388aba0fbbf5726602b7ebf68c569ff91ea8f0f11573d8e4790",
+      "bytes": 44
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/fixture-preflight.log",
+      "original_sha256": "243b67d202f73e1a58c9dc80237500372a01f9170898f10c60918da75382ef74",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/fixture-preflight.log",
+      "retained_sha256": "243b67d202f73e1a58c9dc80237500372a01f9170898f10c60918da75382ef74",
+      "bytes": 138
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/fixture.jsonl",
+      "original_sha256": "b8847180963079610b249e8acc6d3e0391f587a7b14d0b3a1e896f78e7a70ab4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/fixture.jsonl",
+      "retained_sha256": "b8847180963079610b249e8acc6d3e0391f587a7b14d0b3a1e896f78e7a70ab4",
+      "bytes": 6203
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/fixture.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/fixture.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.json",
+      "original_sha256": "f1ebad8e2fceefbc3d9101403844142e5b842f031b82356a1d10c3c6b87ad763",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.json",
+      "retained_sha256": "f1ebad8e2fceefbc3d9101403844142e5b842f031b82356a1d10c3c6b87ad763",
+      "bytes": 4404
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.log",
+      "original_sha256": "4ba819a301367e401f925f3f55de4e02309a82ab7701cf1e420c9bfbe8ff41fd",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.log",
+      "retained_sha256": "4ba819a301367e401f925f3f55de4e02309a82ab7701cf1e420c9bfbe8ff41fd",
+      "bytes": 3464
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.log.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.log.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.observations.json",
+      "original_sha256": "03e8498ded762dd08932322b68b4d4bd06c3ea90a69da9b57209fda4f947dea5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.observations.json",
+      "retained_sha256": "03e8498ded762dd08932322b68b4d4bd06c3ea90a69da9b57209fda4f947dea5",
+      "bytes": 17497
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.usage.json",
+      "original_sha256": "5946b182db23f6e2d68ad905462a04125ef5a1d0d8bcc0cc028a056103836a63",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/independent-review.usage.json",
+      "retained_sha256": "5946b182db23f6e2d68ad905462a04125ef5a1d0d8bcc0cc028a056103836a63",
+      "bytes": 244
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/loaded-images/loaded-codeobjects.json",
+      "original_sha256": "f2fa24bedbe4894432e7e83d8288c363ef09739014cbb7fd24cbdc7d974640d2",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/loaded-images/loaded-codeobjects.json",
+      "retained_sha256": "f2fa24bedbe4894432e7e83d8288c363ef09739014cbb7fd24cbdc7d974640d2",
+      "bytes": 217
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/plan.json",
+      "original_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/plan.json",
+      "retained_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+      "bytes": 15733
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/release.json",
+      "original_sha256": "56e92b79bc8cb687480541cf4f0ccb43aee040fee2d87c5ecee54c8e4e509f8a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/release.json",
+      "retained_sha256": "56e92b79bc8cb687480541cf4f0ccb43aee040fee2d87c5ecee54c8e4e509f8a",
+      "bytes": 322
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review-hc-moe-next.py",
+      "original_sha256": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review-hc-moe-next.py",
+      "retained_sha256": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+      "bytes": 5672
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review-hc-moe-register-even.py",
+      "original_sha256": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review-hc-moe-register-even.py",
+      "retained_sha256": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+      "bytes": 4657
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review-hc-moe-wave-scale.py",
+      "original_sha256": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review-hc-moe-wave-scale.py",
+      "retained_sha256": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+      "bytes": 1204
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review-hc-next-weights.py",
+      "original_sha256": "8eb38f2a6b9a29be2af1dd4996e43a29282f82921cf3762b56a4d03d02edeeda",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review-hc-next-weights.py",
+      "retained_sha256": "8eb38f2a6b9a29be2af1dd4996e43a29282f82921cf3762b56a4d03d02edeeda",
+      "bytes": 1052
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review.py",
+      "original_sha256": "0b623ccfa59c4cce874dbe48fd801328b76684560141b4fa29df6f9e9ebb70c3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/review.py",
+      "retained_sha256": "0b623ccfa59c4cce874dbe48fd801328b76684560141b4fa29df6f9e9ebb70c3",
+      "bytes": 1994
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/strong-closure.json",
+      "original_sha256": "a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769/strong-closure.json",
+      "retained_sha256": "a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443",
+      "bytes": 3923
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769-launch.json",
+      "original_sha256": "b64579f52eedacb6d0d4734764d4e614e5a840b4cffb019231114127420b7957",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769-launch.json",
+      "retained_sha256": "b64579f52eedacb6d0d4734764d4e614e5a840b4cffb019231114127420b7957",
+      "bytes": 562
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769-stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769-stderr.log",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769-stdout.jsonl",
+      "original_sha256": "3ed06cbaa84b05e2451c4bbc812931b647d15313e84082c5d35b06f391a2f594",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/lie-hc-next-weights-20261106-r769-stdout.jsonl",
+      "retained_sha256": "3ed06cbaa84b05e2451c4bbc812931b647d15313e84082c5d35b06f391a2f594",
+      "bytes": 361
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-checks.json",
+      "original_sha256": "8c04a7f1555035563ed83f38751df0d4f16bb14b39f249d2931d9b349de31db8",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-checks.json",
+      "retained_sha256": "8c04a7f1555035563ed83f38751df0d4f16bb14b39f249d2931d9b349de31db8",
+      "bytes": 2680
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-draft.json",
+      "original_sha256": "957a4d28d360ff0474d3802746c343caff121bb4a79815ca148ea8c61d54d61c",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-draft.json",
+      "retained_sha256": "957a4d28d360ff0474d3802746c343caff121bb4a79815ca148ea8c61d54d61c",
+      "bytes": 12988
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-verified-thermal/command.log",
+      "original_sha256": "98ccb92ca153fbebad2632b2b475188d8e39b0f8e1642574a3c3f7e7f490cc43",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-verified-thermal/command.log",
+      "retained_sha256": "98ccb92ca153fbebad2632b2b475188d8e39b0f8e1642574a3c3f7e7f490cc43",
+      "bytes": 80
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-verified-thermal/plan.json",
+      "original_sha256": "381d03ab8ae1f31118a1abefa5b07af461d8b14812b111e9a2ddcda653d999d4",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-verified-thermal/plan.json",
+      "retained_sha256": "381d03ab8ae1f31118a1abefa5b07af461d8b14812b111e9a2ddcda653d999d4",
+      "bytes": 959
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-verified-thermal/result.json",
+      "original_sha256": "c921e8c8a0bf5f7c9382a7e692abbad9395e0fd67627042022ee2c1a5aeb098a",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-verified-thermal/result.json",
+      "retained_sha256": "c921e8c8a0bf5f7c9382a7e692abbad9395e0fd67627042022ee2c1a5aeb098a",
+      "bytes": 451
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-verified-thermal/temperatures.jsonl",
+      "original_sha256": "5b943f9867972dda979b9328149b81bd287423b088d1a8a3d41974c6563a96ed",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/method-verified-thermal/temperatures.jsonl",
+      "retained_sha256": "5b943f9867972dda979b9328149b81bd287423b088d1a8a3d41974c6563a96ed",
+      "bytes": 1839
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/prepare-method.py",
+      "original_sha256": "ed4d9afa9d4cfec9dcc7365cd613a37e37b5a5281069bd23ef7687db30c0e595",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/prepare-method.py",
+      "retained_sha256": "ed4d9afa9d4cfec9dcc7365cd613a37e37b5a5281069bd23ef7687db30c0e595",
+      "bytes": 6374
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-lf-thermal/command.log",
+      "original_sha256": "bf35aa841bd86cde2f9b149df790dad3f8ec3756c1ad341554ac570784197577",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-lf-thermal/command.log",
+      "retained_sha256": "bf35aa841bd86cde2f9b149df790dad3f8ec3756c1ad341554ac570784197577",
+      "bytes": 125
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-lf-thermal/plan.json",
+      "original_sha256": "9353720e5b7ff1bd9c828127029451ac67a2b66e59f5837dd79a74c732d0fe05",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-lf-thermal/plan.json",
+      "retained_sha256": "9353720e5b7ff1bd9c828127029451ac67a2b66e59f5837dd79a74c732d0fe05",
+      "bytes": 955
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-lf-thermal/result.json",
+      "original_sha256": "eead8669ffff7fa53878bf086c792916bdb9ad3ffefce46931350ef0f541b82e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-lf-thermal/result.json",
+      "retained_sha256": "eead8669ffff7fa53878bf086c792916bdb9ad3ffefce46931350ef0f541b82e",
+      "bytes": 445
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-lf-thermal/temperatures.jsonl",
+      "original_sha256": "529bff3769bea1429996bc10dcee3f86a9f3616839a76013803190a7f9d714aa",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-lf-thermal/temperatures.jsonl",
+      "retained_sha256": "529bff3769bea1429996bc10dcee3f86a9f3616839a76013803190a7f9d714aa",
+      "bytes": 1839
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-thermal/command.log",
+      "original_sha256": "bf35aa841bd86cde2f9b149df790dad3f8ec3756c1ad341554ac570784197577",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-thermal/command.log",
+      "retained_sha256": "bf35aa841bd86cde2f9b149df790dad3f8ec3756c1ad341554ac570784197577",
+      "bytes": 125
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-thermal/plan.json",
+      "original_sha256": "9353720e5b7ff1bd9c828127029451ac67a2b66e59f5837dd79a74c732d0fe05",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-thermal/plan.json",
+      "retained_sha256": "9353720e5b7ff1bd9c828127029451ac67a2b66e59f5837dd79a74c732d0fe05",
+      "bytes": 955
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-thermal/result.json",
+      "original_sha256": "a93003eac56c5fe2e0652267b3ca49b787c2f51ea2da7cc55009b951edd8dbc9",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-thermal/result.json",
+      "retained_sha256": "a93003eac56c5fe2e0652267b3ca49b787c2f51ea2da7cc55009b951edd8dbc9",
+      "bytes": 445
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-thermal/temperatures.jsonl",
+      "original_sha256": "3c070045811dc08a04f8fd60bd181fdded41712aa8aa1f019842315f34925d96",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publication-thermal/temperatures.jsonl",
+      "retained_sha256": "3c070045811dc08a04f8fd60bd181fdded41712aa8aa1f019842315f34925d96",
+      "bytes": 1836
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publish.py",
+      "original_sha256": "833eeaa476f998cb96c75aabe2cef742c8497eb81032a8c6840feb9fd1798eaf",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/publish.py",
+      "retained_sha256": "833eeaa476f998cb96c75aabe2cef742c8497eb81032a8c6840feb9fd1798eaf",
+      "bytes": 9784
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests-thermal/command.log",
+      "original_sha256": "9ed516aea9fa12ef19ecd22a76d25dc799f167d649ae208e9836f5500b17ee39",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests-thermal/command.log",
+      "retained_sha256": "9ed516aea9fa12ef19ecd22a76d25dc799f167d649ae208e9836f5500b17ee39",
+      "bytes": 63
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests-thermal/plan.json",
+      "original_sha256": "ffd631b9e790dad757f8fc301a723109d0df4b58d4b44503d97d7316a74e153f",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests-thermal/plan.json",
+      "retained_sha256": "ffd631b9e790dad757f8fc301a723109d0df4b58d4b44503d97d7316a74e153f",
+      "bytes": 874
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests-thermal/result.json",
+      "original_sha256": "70a10f5d9c039d2da7323f7a2d7b26f9457aa1a0f37700305eb88b3dc83b77b1",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests-thermal/result.json",
+      "retained_sha256": "70a10f5d9c039d2da7323f7a2d7b26f9457aa1a0f37700305eb88b3dc83b77b1",
+      "bytes": 366
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests-thermal/temperatures.jsonl",
+      "original_sha256": "799d4e295268f73d56f26effcbdb4ff34994455f73d7bffbc3ff5cdaa5f2d690",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests-thermal/temperatures.jsonl",
+      "retained_sha256": "799d4e295268f73d56f26effcbdb4ff34994455f73d7bffbc3ff5cdaa5f2d690",
+      "bytes": 1838
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests.json",
+      "original_sha256": "4423cc5bf42f8ea74b98be0530591942d5c94ae9d6169edb956d650f12490837",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-direct-tests.json",
+      "retained_sha256": "4423cc5bf42f8ea74b98be0530591942d5c94ae9d6169edb956d650f12490837",
+      "bytes": 330
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-tests-thermal/command.log",
+      "original_sha256": "e70fec2825d9bf206d27463a792768195039599cb39bcca66339f47283f84cce",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-tests-thermal/command.log",
+      "retained_sha256": "e70fec2825d9bf206d27463a792768195039599cb39bcca66339f47283f84cce",
+      "bytes": 108
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-tests-thermal/plan.json",
+      "original_sha256": "a88bba08af24447c670f336a23439450ca416f3e66dc9ebe09f5af5c7e751015",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-tests-thermal/plan.json",
+      "retained_sha256": "a88bba08af24447c670f336a23439450ca416f3e66dc9ebe09f5af5c7e751015",
+      "bytes": 979
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-tests-thermal/result.json",
+      "original_sha256": "87042cfe8e7849773fa0e2a4c921c7ff164e87804a2a4d2c606b030f13184507",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-tests-thermal/result.json",
+      "retained_sha256": "87042cfe8e7849773fa0e2a4c921c7ff164e87804a2a4d2c606b030f13184507",
+      "bytes": 471
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-tests-thermal/temperatures.jsonl",
+      "original_sha256": "e26835c5060d970ffeb5bdf43e4f74cea79c73b3a222aa2af7fbd512d978a742",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/reader-tests-thermal/temperatures.jsonl",
+      "retained_sha256": "e26835c5060d970ffeb5bdf43e4f74cea79c73b3a222aa2af7fbd512d978a742",
+      "bytes": 1839
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/remote-full-array-replay-exit.json",
+      "original_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/remote-full-array-replay-exit.json",
+      "retained_sha256": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+      "bytes": 24
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/remote-full-array-replay.json",
+      "original_sha256": "e2dddf87b92e9b518db6a0a52dc88628e258231cc5468446f8eca2f55e7cef16",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/remote-full-array-replay.json",
+      "retained_sha256": "e2dddf87b92e9b518db6a0a52dc88628e258231cc5468446f8eca2f55e7cef16",
+      "bytes": 6545
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/remote-full-array-replay.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/remote-full-array-replay.stderr",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/replay-source.py",
+      "original_sha256": "a8ffd88ec2dbdb9760dc879dae7aa62741ff696ae44be54f35ad98268351452e",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/replay-source.py",
+      "retained_sha256": "a8ffd88ec2dbdb9760dc879dae7aa62741ff696ae44be54f35ad98268351452e",
+      "bytes": 1968
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/result.json",
+      "original_sha256": "ac8577488d7f02c239348d161d32f6ec061214fdcdcb2b3d41baad9f7a68a3e5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/result.json",
+      "retained_sha256": "ac8577488d7f02c239348d161d32f6ec061214fdcdcb2b3d41baad9f7a68a3e5",
+      "bytes": 4085
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/retain-text.py",
+      "original_sha256": "7f974e7aa6fec6898dfd8eff60c956babc50992fde8611678370d8899e316c36",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/retain-text.py",
+      "retained_sha256": "7f974e7aa6fec6898dfd8eff60c956babc50992fde8611678370d8899e316c36",
+      "bytes": 3181
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/review.py",
+      "original_sha256": "0b623ccfa59c4cce874dbe48fd801328b76684560141b4fa29df6f9e9ebb70c3",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/review.py",
+      "retained_sha256": "0b623ccfa59c4cce874dbe48fd801328b76684560141b4fa29df6f9e9ebb70c3",
+      "bytes": 1994
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-next-review.py.stderr",
+      "original_sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-next-review.py.stderr",
+      "retained_sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+      "bytes": 100
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-next-review.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-next-review.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-register-even-review.py.stderr",
+      "original_sha256": "cdd7c11fc7a4be8bad0438f1b3fb77c77848629c171490d56014f74a1502dff5",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-register-even-review.py.stderr",
+      "retained_sha256": "cdd7c11fc7a4be8bad0438f1b3fb77c77848629c171490d56014f74a1502dff5",
+      "bytes": 102
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-register-even-review.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-register-even-review.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-wave-scale-review.py.stderr",
+      "original_sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-wave-scale-review.py.stderr",
+      "retained_sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0",
+      "bytes": 101
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-wave-scale-review.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-moe-wave-scale-review.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-next-weights-review.py.stderr",
+      "original_sha256": "fe008aab760eb03ccac7578e2b84665b1b50b0d7f855b17a0c7a8d039435b658",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-next-weights-review.py.stderr",
+      "retained_sha256": "fe008aab760eb03ccac7578e2b84665b1b50b0d7f855b17a0c7a8d039435b658",
+      "bytes": 100
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-next-weights-review.py.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-hc-next-weights-review.py.stdout",
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-method.py",
+      "original_sha256": "e79d31d9a7a1e4023b53536df56a7d87f9ef6d147db6a3c6dd0b0c7471553434",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/test-method.py",
+      "retained_sha256": "e79d31d9a7a1e4023b53536df56a7d87f9ef6d147db6a3c6dd0b0c7471553434",
+      "bytes": 6322
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/verification.json",
+      "original_sha256": "7284d66320b3e579de1ecc7837f50289326a84754f3c8b514164f14f8912f664",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/verification.json",
+      "retained_sha256": "7284d66320b3e579de1ecc7837f50289326a84754f3c8b514164f14f8912f664",
+      "bytes": 556
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/window-plan.json",
+      "original_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/window-plan.json",
+      "retained_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+      "bytes": 15733
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/window-plan.sha256",
+      "original_sha256": "cb9fc149dbdd2477021b3af6a1a3188f4f7d6ca0694bf213b4a7a822251e637d",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/window-plan.sha256",
+      "retained_sha256": "cb9fc149dbdd2477021b3af6a1a3188f4f7d6ca0694bf213b4a7a822251e637d",
+      "bytes": 65
+    },
+    {
+      "original_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/window-runner.py",
+      "original_sha256": "1fc0deaf01618f2bf87277a7a69b7ab1bb1038cbf64398d1854b840b47376a65",
+      "retained_path": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/window-runner.py",
+      "retained_sha256": "1fc0deaf01618f2bf87277a7a69b7ab1bb1038cbf64398d1854b840b47376a65",
+      "bytes": 27364
+    }
+  ],
+  "original_frozen_sources_unchanged": true,
+  "total_original_bytes": 5675905
+}

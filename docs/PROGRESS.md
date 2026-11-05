@@ -1,3 +1,31 @@
+## 2026-11-06 — Latest HC experiment has executed GPU tests and timings, R769
+
+The new original-F32 coefficient-addressing candidate is fully tested rather
+than left at source preparation. R765 normal and ASan/UBSan/LSan host tests
+pass. R766 executes all 10 CTests and one HIP compile; the complete current
+control function, metadata and ABI are exact. R767 fixture include-order
+failure is preserved. R768 corrects that order and links the unchanged R766
+numerical object; the full linked pair image is identical.
+
+R769 executes 96 complete GPU output pairs, 737,856 FP64 witness values over
+36 rows, all guards, three changed-input graph replays, 32 graph argument
+checks and 32 timed full-array comparisons. Both actually loaded HSA images
+match. Frozen review, 30 hashes, exact saved-array CPU replay and two external
+retirement scans pass. The original zero-test discovery exit5 is preserved;
+four directly invoked reader test programs then execute and pass.
+
+Complete operator latency is 1.702920576 to 1.718016823 ms/call (+0.886492%).
+All six measured pairs and both orders are slower. Keep the private candidate
+OFF; no unchanged model rerun or default change. F32 values and arithmetic
+source remain. Static instructions fall while used VGPR rises from 91 to 93; no
+physical-bandwidth, occupancy or hardware-stall cause is established.
+
+R769 release at 2026-11-05T23:41:31.879760Z and external retirement are verified.
+No owned GPU work remains. R758 still supplies the latest actual model t/s;
+normal R757 stays selected, R718 retained, MTP paused. Existing P01/P05/E/F and
+2300 PP / 37 AR remain open.
+[All tests and timing samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md).
+
 ## 2026-11-05 — R758 normal model and R764 complete HC GPU gates closed
 
 R758 completes8original-Q2C1AR PP2048/chunk2048/TG128 commands through256K,

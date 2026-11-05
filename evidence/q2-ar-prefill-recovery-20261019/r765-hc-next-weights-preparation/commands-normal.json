@@ -1,0 +1,125 @@
+[
+  {
+    "name": "compose",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/prepare-hc-next-weights.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "composition-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-next-weights-compose.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-address-normal",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-next-weights-address.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/address-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "run-address-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/address-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-binding-normal",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-moe-next-binding.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/binding-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "run-binding-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/binding-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-entry-normal",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/actual-next-weights-entry.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/entry-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "run-entry-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/entry-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-graph-normal",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/actual-next-weights-graph.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/graph-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "run-graph-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-next-weights-host-r765/graph-normal"
+    ],
+    "actual_exit_code": 0
+  }
+]

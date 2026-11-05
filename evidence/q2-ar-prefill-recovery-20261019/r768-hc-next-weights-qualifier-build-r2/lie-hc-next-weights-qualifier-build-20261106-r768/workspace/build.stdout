@@ -1,0 +1,3 @@
+[1/3] Building CXX object CMakeFiles/lie-hc-next-weights-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/tools/qualification/capture-loaded-main.cpp.o
+[2/3] Building HIP object CMakeFiles/lie-hc-next-weights-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-qualifier-build-20261106-r768/workspace/tools/qualification/hc-next-weights-gpu.cpp.o
+[3/3] Linking HIP executable lie-hc-next-weights-qualify

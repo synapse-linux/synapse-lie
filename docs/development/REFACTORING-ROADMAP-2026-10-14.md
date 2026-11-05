@@ -7322,17 +7322,17 @@ P01/P05/E/F and2300PP/37AR stay open;R584selected,MTPpaused.
   All 38 native numerical images and qualified CU function/metadata stay exact.
 - [x] Preserve R752–R756 failed exits; correct exact base/replay/grouped signature
   dependencies without changing selected normal source or numerical algorithms.
-- [ ] Measure the new R757 normal artifact with the original shared-core
-  corpus-walk PP2048/chunk2048/TG128, C1 AR, through 256K before selection.
+- [x] Measure the new R757 normal artifact with the original shared-core
+  corpus-walk PP2048/chunk2048/TG128, C1 AR, through256K before selection:
+  R758 complete,148hashes,all768samples/replay/external retirement;R757 selected.
 
-This closes the source/build/test block only. R718 remains selected; R746 is the
-latest completed model comparison, R750 SSM CU is negative OFF, MTP optimization
-paused. Broader P01/P05 and the 2300 PP/37 AR targets remain open. Existing phase
-identifiers and earlier task checklists are unchanged.
+At original publication this closed source/build/tests only. R758 subsequently
+closed the model gate above and selected R757;R718 retained,R750negativeOFF,
+MTPpaused. Broader P01/P05 and2300PP/37AR remain open;phase IDs unchanged.
 [Tests and remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md).
 
 
-R758 executes the remaining normal-artifact model gate above: admitted
+Historical admission checkpoint for the now-complete R758 model gate: admitted
 2026-11-05T21:08:11Z, both masked preflights/profiles passed, same
 supervisor267075/start131405154 live;CU0/48 and other geometry/interval closure
 verified. Full warmups/ABBA/closure remain;
@@ -7353,12 +7353,12 @@ no checklist item or selected artifact is prematurely closed.
 - [x] HIP compile and actual full-function/resource/ABI audit: R762/R763;10CTests pass,original review failure retained and separate saved audit passes.
 - [x] Exact-object complete-array/FP64/guard/graph qualification and balanced
   full-operator timings: R764,declared256-byte payload origins in both arms;actual HCmodel origins remain unobserved. All samples retained;candidate1.285531%slower,OFF.
-- [ ] Shared-core original-model qualification through256K if useful, before
-  normal admission; no minimum gain floor or fitted context cutoff.
+- [x] Resolve the conditional model gate before admission: R764complete operator
+  is slower, so no unchanged original-model run or normal admission is warranted.
 
-These are source/CPU checks, not a new GPU speed result. R758 alone remains
-active; both profiles and both full warmups pass, measured ABBA is in progress
-at21:50:27UTC. NormalR718 selected,MTPpaused,P01/P05/E/F and2300PP/37AR stay open.
+The source/CPU-only and liveR758 notes were the original preparation checkpoint.
+Actual R763/R764GPU results and R758 normal-model completion now supersede it;
+normalR757 selected,MTPpaused,P01/P05/E/F and2300PP/37AR stay open.
 [Current costs and retained negatives](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md).
 [Actual preparation tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md).
 
@@ -7368,10 +7368,9 @@ FP64 and timing oracles remain; the actual CPU reader checks120pairs and rejects
 pass normal andASan/UBSan/LSan,31composition and48metadata controls pass. Both arms
 use the declared256-byte-aligned payload envelope, preserving guards/raw owners;
 a consistent misaligned graph is refused. Initial guarded checks and AST failure
-are retained. Four numerical and six qualifier CTests are defined, not executed.
-The HIP/ISA/GPU numerical/timing/model checkboxes above remain open. R758 still
-owns the sole GPU window, with its first measured control complete. No scope,
-algorithm, selected artifact or performance target is redefined.
+are retained. At R761 publication the ten CTests and GPU gates were not executed;
+R763 subsequently executes all10 and R764 closes the GPU gate as negative.
+R758 is also complete. No scope,algorithm or performance target is redefined.
 [Full qualifier record](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-QUALIFIER-R761.md).
 
 ### P01/P05 measured follow-up — R758 and R762–R764
@@ -7391,3 +7390,22 @@ The conditional model gate for this HCvariant is unnecessary because its
 complete operator is slower. The broader P01/P05/E/F items and2300PP/37AR
 target remain open. Earlier live/pending notes above are historical.
 [Complete tests and results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
+### P05 original-F32 coefficient addressing — R765–R769
+
+- [x] Price the actual current HC next-injection load and bind its original
+  F32 tensor/46calls-per-chunk/72.819065ms profile cost;no DRAM ceiling claim.
+- [x] Reversible one-site load change;four actual C17/C++20 host programs per
+  mode pass normal andASan/UBSan/LSan;coordinate/binding/entry/graph controls.
+- [x] R766one HIP compile,10/10CTests and independent full native/ABI/ISA audit.
+- [x] R768link the unchanged R766numerical object and exact full pair image;
+  preserve R767include-order failure and zero-test discovery exit5.
+- [x] R769actualGPU96full pairs/737856FP64 values/guards/three changed graphs/
+  loaded images/32timed arrays,30hashes/exact CPUreplay/two external scans pass.
+- [x] Measure all eight timing pairs: six measured pairs all slower,
+  1.702920576to1.718016823ms/call(+0.886492%latency),both orders lose.
+- [x] Keep privateOFF;no unchanged model run,normal admission or MTPchange.
+- [ ] Broader existing P01/P05 dominant-family optimization and2300PP/37AR
+  objectives remain open;no new family or phase is declared complete.
+
+[All executed checks and timings](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md).

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R758: original-model Q8 CU-mode through256K
 
+Subsequent [artifact admission](Q8-CU-NORMAL-MODEL256K-R758-ADMISSION.md) selects
+normalR757 locally after this measurement. References below to R718 still
+selected describe the earlier result-publication state; R718 is now retained
+as the control. No measured value or frozen receipt is changed.
+
 The full-context ordinary-AR aggregate is positive in both whole-curve orders. Retain the gain without a minimum-gain floor; normal source/build delivery is qualified by R757; artifact selection needs its separate admission receipt.
 
 Decision: `POSITIVE_AR_NORMAL_FULL_CONTEXT_ADMISSION_READY`. All eight model commands, both masked preflights,

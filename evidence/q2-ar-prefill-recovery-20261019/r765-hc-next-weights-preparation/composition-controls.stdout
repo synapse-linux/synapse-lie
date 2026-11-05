@@ -1,0 +1,1 @@
+{"passed": true, "actual_GPU_test": false, "rejected_corruptions": 6, "exact_reverse_projection": true, "numerical_operations_and_barriers_preserved": true}

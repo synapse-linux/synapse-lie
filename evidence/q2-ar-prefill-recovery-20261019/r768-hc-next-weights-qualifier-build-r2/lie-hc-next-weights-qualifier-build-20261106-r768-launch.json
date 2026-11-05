@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "3701dcd58e2b14c1a74e48b6918c79b1bac239a3ed8d28184010e7628226f8ad",
+  "runner_source_sha256": "bfbc28bac0ac3c5b20911dab5e3600b7a7a0bcbc9f898ca5bd67b991606aa324",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r768-hc-next-weights-qualifier-build-r2/lie-hc-next-weights-qualifier-build-20261106-r768-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

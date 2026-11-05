@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-hc-next-weights-20261106-r769", "plan_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623"}
+{"case": "fixture", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-20261106-r769", "error": null}

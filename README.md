@@ -3,6 +3,14 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[Latest HC experiment R769 is GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md):
+10/10 CTests, 96 complete GPU output pairs,737,856 FP64 witness values,guards,
+changed-input graphs,loaded images,30 hashes and saved CPU replay pass.
+Original-F32 coefficient addressing is slower: 1.702921 to 1.718017 ms/call
+(+0.886492% latency),all6pairs lose. Private OFF; no unchanged model rerun.
+R767 include-order failure is preserved;R768 links the same numerical object.
+The latest model t/s remain R758 below;normal R757 and MTP pause are unchanged.
+
 [R758 normal-model comparison is complete](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758.md):
 original Q2 C1AR PP2048/chunk2048/TG128,full2K..256K ABBA. All8commands,
 148hashes,exact CPUreplay and external retirement pass. AR+0.204746%,

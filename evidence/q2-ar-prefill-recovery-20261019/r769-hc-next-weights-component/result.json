@@ -1,0 +1,82 @@
+{
+  "schema": "lie.hc-next-weights-result.v1",
+  "passed": true,
+  "decision": "RETAIN_NEGATIVE_PRIVATE_OFF",
+  "exact_parent_array_pairs": 96,
+  "fp64_witness_values": 737856,
+  "fp64_complete_rows": 36,
+  "changed_input_graph_replays": 3,
+  "graph_argument_values_checked": 32,
+  "timed_complete_array_checks": 32,
+  "all_samples_retained": true,
+  "discarded_samples": 0,
+  "timing": {
+    "native": 1.7029205758333334,
+    "candidate": 1.7180168233333333
+  },
+  "latency_change_percent": 0.8864915788930672,
+  "favorable_pairs": 0,
+  "measured_pairs": 6,
+  "order_changes_percent": {
+    "AB": 0.35526396008360717,
+    "BA": 1.420617775576516
+  },
+  "actual_loaded_images_exact": true,
+  "original_F32_coefficients_retained": true,
+  "CPU_peak_mC": 77500,
+  "GPU_peak_mC": 38000,
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 29,
+    "artifact_hashes_verified": 30,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443",
+    "release_sha256": "56e92b79bc8cb687480541cf4f0ccb43aee040fee2d87c5ecee54c8e4e509f8a",
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "operator_performance_assessed": true,
+    "error": null
+  },
+  "release": {
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "passed": true,
+    "plan_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+    "released_at": "2026-11-05T23:41:31.879760+00:00",
+    "strong_closure_sha256": "a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443"
+  },
+  "plan_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+  "source_sha256": {
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/capture-loaded-main.cpp": "ee54d9171128dedf5946964053ba75546a94f81f0ec2cc791689115c007ee08f",
+    "tools/qualification/hc-moe-next-gpu.cpp": "43331c8593a61a492f2bfe02a43fca68062231c3f84b47450c310f61daab8c3c",
+    "tools/qualification/hc-moe-register-even-gpu.cpp": "efe8d4eef4cc49dd139287ec9cc39059600d4d12ac785365978c440fa5c589ac",
+    "tools/qualification/hc-moe-wave-scale-graph.inc": "625a85b51d6c8ae698c54db5cf44407c6ae6199c08d75de591a20869831c896f",
+    "tools/qualification/hc-next-weights-address.h": "7126e312998e018946320601b8a2e338544819b6f1546882296cb81428828992",
+    "tools/qualification/hc-next-weights-buffer.hpp": "6290d5fb8858f375305c942d5eccda6b2bbc998f8a4edea07b1cb7c14d4c2ea9",
+    "tools/qualification/hc-next-weights-gpu.cpp": "6e625bf67479f7a4b894e62a67b0272afa5942c77fdc7b7507df79e09da2cc93",
+    "tools/qualification/hc-next-weights-probe.h": "85e27390b48f5c52a7f7d05945b5f8bfecd858e6d6ab318802e74d8d0b5f6d7e",
+    "tools/qualification/hc-next-weights-probe.hip": "70da414829be1877be7969bf806e154785a1b2186b5c0ed4e392d689c37d4049",
+    "tools/qualification/review-hc-moe-next.py": "f08fda8b428019bd93e2475a2dcf9b65b5ed4554e4a018d18472e8dc79f5ec8c",
+    "tools/qualification/review-hc-moe-register-even.py": "4cd843fa3d1b67933e34c390cb2be7c141c4360b6967e962e5627de2ddf40c99",
+    "tools/qualification/review-hc-moe-wave-scale.py": "28ecdbd69a34d3c301bd468c74e80a7b13e45991b0037df58d23a430626e4abf",
+    "tools/qualification/review-hc-next-weights.py": "8eb38f2a6b9a29be2af1dd4996e43a29282f82921cf3762b56a4d03d02edeeda"
+  },
+  "raw_array_archive": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-20261106-r769/arrays.bin.gz",
+    "bytes": 1669204888,
+    "sha256": "df60b7efe5dc6d2870e105c6755b2ea1ff7fa890e01680a8f07c132bf8673b48"
+  },
+  "actual_model_performance_assessed": false,
+  "normal_selected": "R757",
+  "native_control_retained": "R718",
+  "model_candidate_connected": false,
+  "default_enabled": false,
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "unchanged_model_rerun_needed": false
+}

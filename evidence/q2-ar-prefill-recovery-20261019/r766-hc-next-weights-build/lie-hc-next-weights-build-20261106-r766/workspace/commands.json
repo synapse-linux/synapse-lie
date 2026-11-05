@@ -1,0 +1,47 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/tools/qualification/hc_next_weights",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/numerical-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DLIE_HNW_BUILD_HIP=ON",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_HNW_NATIVE_RECORD=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/retained/native-record.json",
+      "-DLIE_HNW_NATIVE_RECORD_SHA256=73fb0d33a6304d8db4000f48953564f3e9e0fabb3f8fe1cf84002a33ad79172c"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/numerical-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/numerical-build",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-next-weights-build-20261106-r766/workspace/CTest.xml"
+    ],
+    "actual_exit_code": 0
+  }
+]

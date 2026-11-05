@@ -5,24 +5,24 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R758 full256K normal-model test and local R757admission;R76310CTests and R764complete numericalGPUqualification close HCpreparation with slower resultOFF.",
-  "selected": "Normal R757 selected after R758 full256K actual qualification;R718 control retained. HCunroll4 R764slowerOFF,MTPpaused.",
+  "latest_completed_block": "R765/R766 source and ten actual CTests; R768 unchanged-object qualifier link; R769 complete GPU numerical/timing test, 30 hashes, exact saved CPU replay and external retirement. Candidate slower, OFF.",
+  "selected": "Normal R757 selected after R758 full256K qualification; R718 control retained. R764 unroll and R769 F32-coefficient addressing are slower and OFF. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-hc-down-unroll4-20261105-r764",
+    "label": "lie-hc-next-weights-20261106-r769",
     "state": "closed_verified",
-    "plan_sha256": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
-    "strong_sha256": "36b806c7cf96313cdec19a1028d31e1dda2d7890d7d44743da0a90c55943eefa",
-    "release_sha256": "70617963d0468a7da5a964a31414d283f0508a271170467f694be898389e299c",
-    "released_at": "2026-11-05T22:56:21.688435+00:00",
+    "plan_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+    "strong_sha256": "a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443",
+    "release_sha256": "56e92b79bc8cb687480541cf4f0ccb43aee040fee2d87c5ecee54c8e4e509f8a",
+    "released_at": "2026-11-05T23:41:31.879760+00:00",
     "actual_GPU_workload_exit_code": 0,
     "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 33,
+    "artifact_hashes_verified": 30,
     "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Monitor same R758 live supervisor267075/start131405154. Both256Kprofiles/case reviews0 and early frozen pair comparison passes:CU0/48,all128prefill chunks/other decode geometry match,zero signed closure residuals. Control warmup active;two warmups/four ABBA walks/review/replay/retirement/admission pending. No new unprofiled PP/TG result.",
+  "owned_gpu_work_remaining": false,
+  "next": "Use the current R759 attribution and retained negatives for a distinct dominant-family hypothesis. No unchanged negative model retry or new GPU window frozen. Retain selected R757, R718 control and MTP pause.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -49,15 +49,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-hc-down-unroll4-20261105-r764",
+    "label": "lie-hc-next-weights-20261106-r769",
     "state": "closed_verified",
-    "plan_sha256": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
-    "strong_sha256": "36b806c7cf96313cdec19a1028d31e1dda2d7890d7d44743da0a90c55943eefa",
-    "release_sha256": "70617963d0468a7da5a964a31414d283f0508a271170467f694be898389e299c",
-    "released_at": "2026-11-05T22:56:21.688435+00:00",
+    "plan_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+    "strong_sha256": "a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443",
+    "release_sha256": "56e92b79bc8cb687480541cf4f0ccb43aee040fee2d87c5ecee54c8e4e509f8a",
+    "released_at": "2026-11-05T23:41:31.879760+00:00",
     "actual_GPU_workload_exit_code": 0,
     "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 33,
+    "artifact_hashes_verified": 30,
     "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Use current attribution and retained negatives to choose a distinct phase/shape delivery hypothesis;retain selected R757 and R718control,MTPpaused. No unchanged HCunroll4 model retry.",
+  "next_action": "Use the current R759 attribution and retained negatives for a distinct dominant-family hypothesis. No unchanged negative model retry or new GPU window frozen. Retain selected R757, R718 control and MTP pause.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -22783,15 +22783,15 @@
   "runtime": {
     "state": "no_owned_work",
     "last_closed": {
-      "label": "lie-hc-down-unroll4-20261105-r764",
+      "label": "lie-hc-next-weights-20261106-r769",
       "state": "closed_verified",
-      "plan_sha256": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
-      "strong_sha256": "36b806c7cf96313cdec19a1028d31e1dda2d7890d7d44743da0a90c55943eefa",
-      "release_sha256": "70617963d0468a7da5a964a31414d283f0508a271170467f694be898389e299c",
-      "released_at": "2026-11-05T22:56:21.688435+00:00",
+      "plan_sha256": "4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623",
+      "strong_sha256": "a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443",
+      "release_sha256": "56e92b79bc8cb687480541cf4f0ccb43aee040fee2d87c5ecee54c8e4e509f8a",
+      "released_at": "2026-11-05T23:41:31.879760+00:00",
       "actual_GPU_workload_exit_code": 0,
       "actual_frozen_review_exit_code": 0,
-      "artifact_hashes_verified": 33,
+      "artifact_hashes_verified": 30,
       "external_retirement_passed": true,
       "owned_GPU_work_remaining": false,
       "future_grant": false
@@ -23813,32 +23813,35 @@
     "next": "Do not retry this unchanged HC tile or add a model caller. Price remaining current Q8/F16 fixed paths and choose a distinct work/byte reduction. Keep wider HC family open;no measured cause or bandwidth ceiling inferred."
   },
   "latest_local_preparation": {
-    "label": "R706",
+    "experiment": "R765",
     "passed": true,
-    "CPU_only": true,
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-ROWPAIR-PREPARATION-R706.md",
-    "validation": "docs/development/validation/qwen-hc-down-rowpair-preparation-r706-2026-11-01.json",
-    "CTests": 2,
-    "entry_refusals_per_mode": 42,
-    "machine_negative_controls": 24,
-    "native_functions_exact": 32,
-    "candidate_GPU_launch_verified": false,
-    "model_performance_measured": false,
-    "default_enabled": false,
-    "subsequent_GPU_qualification": "R707: full numerical/operator/replay gate passed;latency+3.892926%,all6pairs regress;privateOFF,model gate not run. Earlier booleans retain preparation scope."
+    "normal_and_sanitized": true,
+    "actual_CPU_programs_per_mode": 4,
+    "GPU_followup": "R769",
+    "actual_HIP_and_CTests": "R766",
+    "actual_qualifier_link": "R768"
   },
   "latest_operator_qualification": {
-    "label": "R713",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md",
-    "passed": true,
-    "model_PP_TG_measured": false,
-    "decision": "RETAIN_OPERATOR_POSITIVE_WITH_DENSE256K_COUNTEREVIDENCE_FOR_MODEL_GATE"
+    "experiment": "R769",
+    "state": "closed_verified",
+    "decision": "RETAIN_NEGATIVE_PRIVATE_OFF",
+    "native_ms": 1.7029205758333334,
+    "candidate_ms": 1.7180168233333333,
+    "latency_change_percent": 0.8864915788930672,
+    "favorable_pairs": 0,
+    "measured_pairs": 6,
+    "exact_parent_array_pairs": 96,
+    "FP64_witness_values": 737856,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md",
+    "result": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/result.json",
+    "model_throughput_assessed": false,
+    "default_enabled": false
   },
   "latest_model_qualification": {
     "passed": true,
     "decision": "POSITIVE_AR_NORMAL_FULL_CONTEXT_ADMISSION_READY",
     "actual_original_model_test": true,
-    "selected_normal_build": "build/attention-tagged-normal-r718",
+    "selected_normal_build": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/build/model",
     "normal_default_changed": false,
     "shared_C17_model_entry_verified": true,
     "same_binary_OFF_ON": false,
@@ -27246,7 +27249,9 @@
     "owned_GPU_work_remaining": false,
     "future_grant": false,
     "goal_complete": false,
-    "next": "Retain the small positive without a gain floor. Complete the normal-artifact admission receipt using all guards and context/order evidence; no fitted selector, deployment or implied achievement of the broader targets."
+    "next": "Retain the small positive without a gain floor. Complete the normal-artifact admission receipt using all guards and context/order evidence; no fitted selector, deployment or implied achievement of the broader targets.",
+    "selected_normal_build_at_result_publication": "build/attention-tagged-normal-r718",
+    "subsequent_artifact_selection": "R758 normal-admission.json; frozen original result retains its publication-time R718 selection field"
   },
   "latest_model_origin_capture": {
     "label": "R690",
@@ -30609,12 +30614,13 @@
     "source": "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analysis.json",
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md",
     "diagnostic_only": true,
-    "source_R758_final_review_pending": true,
+    "source_R758_final_review_pending": false,
     "kernel_names_per_arm": 57,
     "kernel_calls_per_arm": 213756,
     "unclassified_ns": 0,
     "physical_bandwidth_measured": false,
-    "diagnostic_times_are_not_PP_TG": true
+    "diagnostic_times_are_not_PP_TG": true,
+    "source_R758_final_review_and_external_retirement_verified": true
   },
   "active_window": null,
   "latest_postprocessing_preparation": {
@@ -32059,13 +32065,20 @@
     "next": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs."
   },
   "latest_actual_operator_result": {
-    "label": "R730",
-    "passed": true,
-    "result": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/result.json",
-    "result_sha256": "b8a26f79ff37f2126f8f9b61836d980f1cf76378afaa1697c410c862a2526bbe",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-R730.md",
-    "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE",
-    "model_performance_measured": false
+    "experiment": "R769",
+    "state": "closed_verified",
+    "decision": "RETAIN_NEGATIVE_PRIVATE_OFF",
+    "native_ms": 1.7029205758333334,
+    "candidate_ms": 1.7180168233333333,
+    "latency_change_percent": 0.8864915788930672,
+    "favorable_pairs": 0,
+    "measured_pairs": 6,
+    "exact_parent_array_pairs": 96,
+    "FP64_witness_values": 737856,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md",
+    "result": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/result.json",
+    "model_throughput_assessed": false,
+    "default_enabled": false
   },
   "historical_latest_actual_release_before_R713": {
     "label": "lie-hc-down-rowpair-20261101-r707",
@@ -32305,7 +32318,7 @@
     "passed": true,
     "decision": "POSITIVE_AR_NORMAL_FULL_CONTEXT_ADMISSION_READY",
     "actual_original_model_test": true,
-    "selected_normal_build": "build/attention-tagged-normal-r718",
+    "selected_normal_build": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/build/model",
     "normal_default_changed": false,
     "shared_C17_model_entry_verified": true,
     "same_binary_OFF_ON": false,
@@ -35713,7 +35726,9 @@
     "owned_GPU_work_remaining": false,
     "future_grant": false,
     "goal_complete": false,
-    "next": "Retain the small positive without a gain floor. Complete the normal-artifact admission receipt using all guards and context/order evidence; no fitted selector, deployment or implied achievement of the broader targets."
+    "next": "Retain the small positive without a gain floor. Complete the normal-artifact admission receipt using all guards and context/order evidence; no fitted selector, deployment or implied achievement of the broader targets.",
+    "selected_normal_build_at_result_publication": "build/attention-tagged-normal-r718",
+    "subsequent_artifact_selection": "R758 normal-admission.json; frozen original result retains its publication-time R718 selection field"
   },
   "latest_chunk_model_preparation": {
     "passed": true,
@@ -36692,91 +36707,20 @@
   },
   "active_component_scope": null,
   "latest_actual_component_result": {
-    "passed": true,
-    "decision": "NUMERICAL_GPU_PASS_OPERATOR_SLOWER_KEEP_OFF",
-    "actual_GPU_test": true,
-    "complete_array_pairs": 120,
-    "selected_shape_array_pairs": 104,
-    "native_fallback_array_pairs": 16,
-    "FP64_witnesses": 216,
-    "timed_complete_arrays": 168,
-    "all_elements_bit_exact_to_parent": true,
-    "actual_graphs": 3,
-    "actual_graph_arguments": 32,
-    "changed_input_graphs_checked": true,
-    "payload_alignment": 256,
-    "model_HC_pointer_alignment_measured": false,
-    "native_control_full_function_metadata_descriptor_exact": true,
-    "actual_CTests": 10,
-    "timing": {
-      "parent_ms_per_call": 0.7185348671875,
-      "candidate_ms_per_call": 0.7277718585069445,
-      "latency_delta_percent": 1.2855313974671878
-    },
-    "whole_order_strata": {
-      "0": {
-        "parent_ms_per_call": 0.717181907986111,
-        "candidate_ms_per_call": 0.7270054288194445,
-        "latency_delta_percent": 1.3697390751139515
-      },
-      "1": {
-        "parent_ms_per_call": 0.7198878263888889,
-        "candidate_ms_per_call": 0.7285382881944444,
-        "latency_delta_percent": 1.2016402401118675
-      }
-    },
-    "improving_pairs": 2,
-    "measured_pairs": 12,
-    "warmup_pairs_retained": 2,
-    "all_samples_retained": true,
-    "resources": {
-      "parent": {
-        "function_bytes": 3652,
-        "static_packets": 598,
-        "used_VGPR": 138,
-        "descriptor_reserved_VGPR": 248,
-        "SGPR": 17,
-        "LDS_bytes": 50688,
-        "scratch_bytes": 0
-      },
-      "candidate": {
-        "function_bytes": 3756,
-        "static_packets": 612,
-        "used_VGPR": 170,
-        "descriptor_reserved_VGPR": 248,
-        "SGPR": 17,
-        "LDS_bytes": 50688,
-        "scratch_bytes": 0
-      }
-    },
-    "resource_change_is_not_a_proven_silicon_cause": true,
-    "original_GPU_review_exit_code": 0,
-    "masked_build_original_review_exit_code": 1,
-    "corrected_saved_build_artifact_review_passed": true,
-    "all_build_and_postprocessing_failures_preserved": true,
-    "full_array_CPU_replay": true,
-    "identical_to_frozen_GPU_review": true,
-    "artifact_hashes_verified": 33,
-    "external_retirement_passed": true,
-    "plan_sha256": "6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556",
-    "strong_sha256": "36b806c7cf96313cdec19a1028d31e1dda2d7890d7d44743da0a90c55943eefa",
-    "release_sha256": "70617963d0468a7da5a964a31414d283f0508a271170467f694be898389e299c",
-    "released_at": "2026-11-05T22:56:21.688435+00:00",
-    "arrays_remote": {
-      "k16-unroll4": {
-        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-20261105-r764/k16-unroll4/arrays.bin.gz",
-        "bytes": 1065569544,
-        "sha256": "f7fe5c70066de5a1a5dd7ec41c976b72e4c3d129647051e56b443ee202d04dda"
-      }
-    },
-    "normal_default_changed": false,
-    "model_PP_TG_measured": false,
-    "quality_assessed": false,
-    "MTP_optimization_paused": true,
-    "new_quantization": false,
-    "future_grant": false,
-    "owned_GPU_work_remaining": false,
-    "goal_complete": false
+    "experiment": "R769",
+    "state": "closed_verified",
+    "decision": "RETAIN_NEGATIVE_PRIVATE_OFF",
+    "native_ms": 1.7029205758333334,
+    "candidate_ms": 1.7180168233333333,
+    "latency_change_percent": 0.8864915788930672,
+    "favorable_pairs": 0,
+    "measured_pairs": 6,
+    "exact_parent_array_pairs": 96,
+    "FP64_witness_values": 737856,
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md",
+    "result": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/result.json",
+    "model_throughput_assessed": false,
+    "default_enabled": false
   },
   "latest_normal_delivery_preparation": {
     "record": "docs/development/validation/qwen-q8-cu-normal-preparation-r751-2026-11-05.json",
@@ -36939,15 +36883,11 @@
     }
   },
   "latest_local_qualifier_preparation": {
-    "label": "R761",
-    "record": "docs/development/validation/qwen-hc-down-unroll4-qualifier-preparation-r761-2026-11-05.json",
-    "CPU_tests_passed": true,
-    "HIP_compiled": true,
-    "GPU_tested": true,
-    "operator_timing_measured": true,
-    "normal_default_changed": false,
-    "actual_followup": "R763/R764",
-    "disposition": "SLOWER_OFF"
+    "experiment": "R768",
+    "passed": true,
+    "complete_pair_image_exact": true,
+    "numerical_object_recompiled": false,
+    "GPU_followup": "R769"
   },
   "completed_R758_first_pair": {
     "source": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/completed-walks-20261105T222519285402Z.json",
@@ -36965,5 +36905,11 @@
       }
     },
     "normal_default_changed": false
-  }
+  },
+  "historical_before_R769_status_reconciliation": {
+    "next": "Monitor same R758 live supervisor267075/start131405154. Both256Kprofiles/case reviews0 and early frozen pair comparison passes:CU0/48,all128prefill chunks/other decode geometry match,zero signed closure residuals. Control warmup active;two warmups/four ABBA walks/review/replay/retirement/admission pending. No new unprofiled PP/TG result.",
+    "owned_gpu_work_remaining": true,
+    "pending_normal_Q8_model": null
+  },
+  "latest_experiment_test_record": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md"
 }
