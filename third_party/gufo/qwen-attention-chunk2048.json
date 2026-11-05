@@ -26,7 +26,9 @@
   "GPU_qualification": "docs/development/validation/qwen-attention-chunk2048-component-r730-2026-11-05.json",
   "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE",
   "model_caller_built_and_linked": true,
-  "model_caller_GPU_execution_verified": false,
+  "model_caller_GPU_execution_verified": true,
   "model_preparation": "docs/development/validation/qwen-attention-chunk2048-model-preparation-r733-2026-11-05.json",
-  "model_scope": "R735 full128frontier original-Q2 scope active;final numerical/launch/performance verdict pending"
+  "model_scope": "R735actual full256K profile pair verified;1524candidate calls,other counts/geometry and target images exact. Full warmup/measured ABBA walks still pending;no new modelPP/TG.",
+  "actual_model_launch_proof": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/actual-model-launch-proof.json",
+  "actual_model_launch_proof_sha256": "e12c168844358f68bb63a36000d00a9a0a8993c9d7852bdf7f92dce3be79711a"
 }

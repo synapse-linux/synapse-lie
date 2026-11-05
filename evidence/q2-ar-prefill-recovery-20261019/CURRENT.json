@@ -11701,7 +11701,7 @@
     "label": "lie-q2-attention-chunk2048-model256k-20261105-r735",
     "pid": 254679,
     "start_ticks": 128203742,
-    "observed_at": "2026-11-05T12:18:46.739980+00:00",
+    "observed_at": "2026-11-05T12:24:34.346030+00:00",
     "tool_session_id": 41070
   },
   "r473_gate_diagnostic_result": {
@@ -14157,16 +14157,18 @@
     "admitted_at": "2026-11-05T12:14:37.197252+00:00",
     "remote_supervisor_pid": 254679,
     "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T12:18:46.739980+00:00",
-    "observation_sha256": "505543e52e91d826e84348263f491e7193f9a7ebd7c5ba965936c68e1eb32030",
+    "observed_at": "2026-11-05T12:24:34.346030+00:00",
+    "observation_sha256": "07e090d07b0a1e825221d18f4e0441c15a5c9de84276216b867f115d2d4f844e",
     "tool_session_id": 41070,
     "status": "admitted_and_running_at_observation",
     "model_GPU_client_owned": true,
-    "current_case": "profile-candidate-262144",
-    "completed_commands": 1,
+    "current_case": "control-warmup",
+    "completed_commands": 2,
     "model_PP_TG_result_complete": false,
     "future_grant": false,
-    "completed_case_reviews_passed": true
+    "completed_case_reviews_passed": true,
+    "actual_model_control_and_candidate_profile_reviews_passed": true,
+    "actual_candidate_model_GPU_launch_verified": true
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -23406,16 +23408,18 @@
     "admitted_at": "2026-11-05T12:14:37.197252+00:00",
     "remote_supervisor_pid": 254679,
     "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T12:18:46.739980+00:00",
-    "observation_sha256": "505543e52e91d826e84348263f491e7193f9a7ebd7c5ba965936c68e1eb32030",
+    "observed_at": "2026-11-05T12:24:34.346030+00:00",
+    "observation_sha256": "07e090d07b0a1e825221d18f4e0441c15a5c9de84276216b867f115d2d4f844e",
     "tool_session_id": 41070,
     "status": "admitted_and_running_at_observation",
     "model_GPU_client_owned": true,
-    "current_case": "profile-candidate-262144",
-    "completed_commands": 1,
+    "current_case": "control-warmup",
+    "completed_commands": 2,
     "model_PP_TG_result_complete": false,
     "future_grant": false,
-    "completed_case_reviews_passed": true
+    "completed_case_reviews_passed": true,
+    "actual_model_control_and_candidate_profile_reviews_passed": true,
+    "actual_candidate_model_GPU_launch_verified": true
   },
   "latest_postprocessing_preparation": {
     "label": "R702",
@@ -25115,5 +25119,11 @@
     "record": "docs/development/validation/qwen-attention-chunk2048-model-preparation-r733-2026-11-05.json",
     "sha256": "b51a049b0b68cfa25d2e942c8e7a4c98143d532bf4dcf7b6a45b0f8074714ec8",
     "actual_model_benchmark_complete": false
+  },
+  "latest_chunk_model_launch_proof": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/actual-model-launch-proof.json",
+    "sha256": "e12c168844358f68bb63a36000d00a9a0a8993c9d7852bdf7f92dce3be79711a",
+    "passed": true,
+    "model_PP_TG_complete": false
   }
 }

@@ -47,3 +47,11 @@ Later observation `2026-11-05T12:18:46.739980+00:00` verifies the same superviso
 owned GPU client alive. The control256K profile and its independent case
 review exit0;the candidate profile is active. Completed commands1/8. No
 measured ABBA walk or new PP/TG result is complete at this checkpoint.
+
+At `2026-11-05T12:24:34.346030+00:00`,both full256K profile commands and case reviews
+exit0. Independent read-only inspection proves1524actual candidate model
+launches:372early/1152late,12dense calls unchanged,all128prefill chunks,
+exact unrelated counts/geometry and loaded target images. The profile ledger
+closes and profile outputIDs match. The same keeper and owned KFD client are
+live during control warmup. Full ABBA throughput/output-stream qualification
+remains pending;no PP/TG result is inferred from these diagnostic traces.
