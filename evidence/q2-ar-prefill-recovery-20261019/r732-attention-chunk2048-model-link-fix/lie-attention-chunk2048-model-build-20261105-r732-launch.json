@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "c489796c9f6ff7bacf617fea375dcd69650941f08184eaee66b00a699514298d",
+  "runner_source_sha256": "0b04366ce3515ce7cc4b017d6524370696cae621a3affe3613df1e88800ba9c1",
+  "actual_exit_code": 1,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r732-attention-chunk2048-model-link-fix/lie-attention-chunk2048-model-build-20261105-r732-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## R733 binding complete; R735 full-model comparison in progress
+
+[R733](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md) links the qualified
+R730 candidate through the shared C17 phase/view owner. The executor and all
+38 selected images stay exact;three frontends share39images. All18host/
+sanitizer/actual handle tests pass;the original CTest-format review failure
+is retained separately from the independent post-release797hash/static pass.
+[R735](ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md) is admitted and observed
+live under the canonical full128frontier model scope. No completed new model
+PP/TG or promotion yet;normalR718 selected,MTPpaused. R730below remains the
+latest completed GPU operator result,R720the latest completed model curve.
+
 ## R729/R730 complete: actual GPU test of the latest attention candidate
 
 R729 imports the exact R728 numerical objects and builds only the host/C17

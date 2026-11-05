@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: MIT -->
+# R735: frozen complete original-Q2 model comparison
+
+The model test is admitted and its supervisor and descendant GPU client were
+verified live at the observation below. This is not a completed result. No new
+PP/TG, model quality or default promotion is claimed.
+
+The same exact private binary/path compares the retained R718 tagged attention
+with the exact R728/R730 complete-chunk specialization. Both target images are
+materialized in both arms. The shared C17 request/view owner requires explicit
+ordinary-prefill semantics; the original executor, all other model members and
+all 38 selected GPU images remain exact. The candidate is imported without
+numerical recompilation. [Actual host/link checks and retained failures](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md).
+
+The canonical protocol is original Qwen Q2, C1 ordinary AR/no MTP,
+PP2048/chunk2048/TG128, all 128 physical frontiers from 2K through 256K,
+capacity262273/Yarn2, RAM0/liveOFF/SSD0, unchanged restore/temporary-snapshot
+policy. Two separate 256K/TG1 diagnostic traces precede two complete process
+warmups and four complete measured ABBA walks. All 768 full output-ID streams,
+actual early/late target calls, unrelated counts/geometry and loaded target
+images must pass review. Warmups and profiles are not throughput samples.
+CPU100C,900s/profile,1500s/walk,12000s whole,stop first failure;the keeper owns
+collection/review,retirement,strong closure and release. External verification
+and exact CPU replay follow. Owner-waived leases=[]/ports=[],no future grant.
+
+R734 stopped locally before spawning SSH with E2BIG:156482-byte source cannot
+fit in one shell argument. No R734 remote stage or inference occurred. R735
+reuses the exact successful R720 framed-stdin launcher,not a new transport or
+benchmark protocol. Its local checks pass53scope controls,six streaming-stage
+controls,eight trace mutations and19fresh-state controls. A real saved R720
+selected trace and full128-frontier walk are replayed on CPU;that is reader
+qualification,not new GPU execution.
+
+## Saved live observation
+
+Plan `a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f`;admission `2026-11-05T12:14:37.197252+00:00`;supervisor `254679/128203742`.
+
+At `2026-11-05T12:16:05.140513+00:00`,that exact supervisor is live,KFD clients[254697]belong to its descendant chain,and no release exists. Completed commands:0/8. No later state is inferred from this checkpoint.
+
+A transient observation timeout must re-poll the same handle or remote
+identity;it is not evidence of failure and must not start another run. Normal
+R718 remains selected,MTPoptimization paused,the PP2300/ordinaryAR37 objective
+is open. The next action is to finish this exact scope and publish every
+context/order/sample and loss before deciding admission.
+
+Later observation `2026-11-05T12:18:46.739980+00:00` verifies the same supervisor and its
+owned GPU client alive. The control256K profile and its independent case
+review exit0;the candidate profile is active. Completed commands1/8. No
+measured ABBA walk or new PP/TG result is complete at this checkpoint.

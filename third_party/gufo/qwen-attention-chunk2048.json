@@ -10,10 +10,13 @@
     "tools/qualification/attention-chunk2048-compose.py": "1e7e0633f14edddee0d515c81716b91bf094197b3db0aa5d72854a244df98477",
     "tools/qualification/attention-chunk2048-plan.c": "0d6b6a41135fa3d8caa38eb5f404cc9bb9a77f1a39a5e3fc6302b4bce989ba66",
     "tools/qualification/attention-chunk2048-entry.inc": "e3f2c64abda413de9663ee25abae8e2933c0eb28e68f9e3a86d6283dfc4e4dfb",
-    "kernels/hip/qwen_flash/attention_wmma.hpp": "c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384"
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384",
+    "tools/qualification/attention-chunk2048-model.h": "c058fef995a34c0de5b8a66cb6d2459b7031bd0b9436ceae21125f2395fa7ec9",
+    "tools/qualification/attention-chunk2048-model-submit.c": "00f566085be14b59f02b40c30e370b48691f15d04f1f668b398ece3a13e0cedf",
+    "tools/qualification/attention-chunk2048-model-residency.hip": "93fdc6fef5d8a9863287ba661a0e67d0f85bf88c26c8173609324dabb120f887"
   },
   "candidate": "WmmaTaggedChunk2048Kernel",
-  "caller": "Private C17 borrowed-view plan -> lie_diag_attention_chunk2048_submit;ordinary-prefill model caller not connected.",
+  "caller": "Existing R718 executor -> shared C17 ordinary-prefill request/view owner -> private same-binary OFF/ON submit. Exact numerical object imported; no executor recompile.",
   "target": "gfx1151/wave32",
   "no_arithmetic_or_precision_change": true,
   "actual_GPU_numerics": true,
@@ -21,5 +24,9 @@
   "model_performance": false,
   "default_enabled": false,
   "GPU_qualification": "docs/development/validation/qwen-attention-chunk2048-component-r730-2026-11-05.json",
-  "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE"
+  "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE",
+  "model_caller_built_and_linked": true,
+  "model_caller_GPU_execution_verified": false,
+  "model_preparation": "docs/development/validation/qwen-attention-chunk2048-model-preparation-r733-2026-11-05.json",
+  "model_scope": "R735 full128frontier original-Q2 scope active;final numerical/launch/performance verdict pending"
 }

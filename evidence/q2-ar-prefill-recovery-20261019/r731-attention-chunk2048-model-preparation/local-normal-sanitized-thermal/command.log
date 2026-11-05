@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/local-tests.py", line 20, in <module>
+    run(mode+'-model-'+str(setting),[str(binary)],own)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r731-attention-chunk2048-model-preparation/local-tests.py", line 10, in run
+    assert c.returncode==0,tag
+           ^^^^^^^^^^^^^^^
+AssertionError: sanitized-model-None

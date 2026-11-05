@@ -1,0 +1,7 @@
+{
+  "package_v1_exit_code": 1,
+  "reason": "Source closure regex matched .c before .cpp; actual missing-source protection stayed closed",
+  "freeze_v1_exit_code": 1,
+  "remote_stage": false,
+  "GPU_work": false
+}

@@ -47,8 +47,14 @@
       37hashes/full saved CPUreplay/two external scans. Mixed operator result:
       both256K cells improve,both128K real-mask orders regress;all retained.
       [Full matrix](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-R730.md).
-- [ ] If supported,bind the exact object through the ordinary-prefill shared
-      C17model owner and measure original-model PP2048/TG128 before admission.
+- [ ] Bind the exact object through the ordinary-prefill shared C17model
+      owner and measure original-model PP2048/TG128 before admission. Binding
+      is complete:R73318host/sanitizer/actual handle CTests,unchanged executor
+      and all38selected images;original review-format failure retained,
+      independent797hash/post-release artifact audit passes. R735complete
+      128frontier model scope is admitted and observed live;final PP/TG,
+      review/release/replay are still pending.
+      [Scope and checks](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md).
       Broader PP2300/AR37 remains open;Q8/IQ2/dense families are not finished.
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged

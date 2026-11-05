@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "original_frozen_build_gate_passed": false,
+  "original_review_failure_preserved": true,
+  "actual_compile_link_commands_exit0": true,
+  "actual_CTests": 18,
+  "corrected_CTest_reader_negative_controls": [
+    "missing",
+    "duplicate",
+    "failed",
+    "summary",
+    "identity",
+    "wrong-number"
+  ],
+  "all797_artifact_hashes_verified": true,
+  "all105_parent_link_inputs_locally_reverified": true,
+  "executor_and_all_other_model_members_exact": true,
+  "all_three_frontends_share_same_fatbin": true,
+  "all38_selected_images_exact": true,
+  "exact_R730_candidate_image": true,
+  "numerical_objects_recompiled": false,
+  "binaries": {
+    "bench": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/synapse-lie-bench",
+      "sha256": "ccf7a4edfa46fe52afcbe98870f2361fd3d52c82b5f55520dccb72796127d96f"
+    },
+    "server": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/synapse-lie-server",
+      "sha256": "130607485017428a7b7a6dc50237cd533e863bcbfc2a9a326429f8234bd51da8"
+    },
+    "captured": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r733-attention-chunk2048-model-input-fix/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/synapse-lie-bench-captured",
+      "sha256": "61f17e37147d836d2b29078be0fc58fe524112f0c9033e424eb9440d0ef28a81"
+    }
+  },
+  "build_receipt_sha256": "1b9e8f92677284859ddbcbee9b9786efa735f77dfd929cd09445be570d13c0a5",
+  "original_strong_sha256": "af8b624f414a4b08264d76d8da8858030fc38ce40a21a245fc5bcebac8e386d5",
+  "original_release_sha256": "fdb3472286f8a2b8f2f99340256eaff1a4afc1582bf474c9ced99da6fbd7bf69",
+  "model_GPU_execution": false,
+  "model_performance_assessed": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

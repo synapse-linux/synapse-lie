@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
+[R733 shared C17 binding](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md) is complete;
+[R735 full-model scope](ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md) is admitted
+and observed live. Final model results are pending.
 [R728 private complete-chunk implementation](ATTENTION-CHUNK2048-PREPARATION-R728.md)
 is now GPU-qualified by [R730](ATTENTION-CHUNK2048-R730.md):29full pairs,
 176615424exact values,nine graph replays and96timings pass. Operator results

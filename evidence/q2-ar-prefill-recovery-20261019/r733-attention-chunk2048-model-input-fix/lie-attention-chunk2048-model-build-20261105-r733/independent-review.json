@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "plan_sha256": "fa804cdeb6f9d070474488ac2d4debedc2e6d3edabd701d2c6f0e60a0dcb47be",
+  "GPU_used": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/build-review.py\", line 32, in <module>\n    try:out.update(check(root))\n                   ~~~~~^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/build-review.py\", line 16, in check\n    assert sorted(map(int,re.findall(r'^\\s*(\\d+)/18 Test #\\d+:.*Passed',ct,re.M)))==list(range(1,19))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

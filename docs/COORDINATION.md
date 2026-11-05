@@ -17384,3 +17384,29 @@ no later live scan asserted. No owned job/waiter/reservation/futuregrant remains
 No model inference,remote numerical build,install,tuning,model payload/hash/
 conversion,foreign cleanup,deployment or merge. New model scope needs fresh
 bounded admission. NormalR718 retained,MTPpaused;operator result mixed.
+
+## 2026-11-05 — R731/R732/R733 masked builds closed; R735 model scope live
+
+R731strong057073e87a8a43b108be5b78aabeecf303f830ce8157ff78ff67a9207bf9562d,
+released54ba68ce15a96ca28df6a58e926dfbfc14f22d10de669ffbb72ade245cb2789.
+R732strongb7a346cfe21343a72ad391fe01fac79c2aa5791839fff604784aa021555f5d49,
+release7c6fe2786cfcb03250bef5053762fd1d60d344eccfd2a2974625b3a65553ea87.
+R733strongaf8b624f414a4b08264d76d8da8858030fc38ce40a21a245fc5bcebac8e386d5,
+releasefdb3472286f8a2b8f2f99340256eaff1a4afc1582bf474c9ced99da6fbd7bf69.
+Allthree original windows stay failed;608/572/797hashes and twoexternal scans
+perwindow pass. GPUmasked,zero modelforward. R733build/link/18CTests0,review1
+from spaced CTestcolumns;independent post-release static artifact audit passes
+without rebuilding. No model or device numerical object altered.
+
+R734stops locally before SSH with E2BIG,no remote stage/admission.
+R735run`lie-q2-attention-chunk2048-model256k-20261105-r735`,plan`a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f`
+admitted`2026-11-05T12:14:37.197252+00:00`,supervisor254679/128203742.
+At2026-11-05T12:16:05.140513+00:00,sameidentitylive andKFD[254697]owned;no release.
+Same binary OFF/ON;originalQ2C1AR/noMTP PP2048/chunk2048/TG128,all128
+frontiers2K..256K. Two diagnosticprofiles,two fullwarmups,fourABBAwalks.
+CPU100C,900s/profile,1500s/walk,12000swhole,stopfirstfailure. Fresh registry/
+boot/KFD/modelstat/storage/profiler/resources checked before stage and repeated
+by keeper. Owner-waived leases=[]/ports=[];no waived operation or peer grant
+claimed. Keeper owns bounded groups through review/strong closure/release;
+external verification follows. No second window or futuregrant. This snapshot
+is not final PP/TG,quality,retirement or release evidence.

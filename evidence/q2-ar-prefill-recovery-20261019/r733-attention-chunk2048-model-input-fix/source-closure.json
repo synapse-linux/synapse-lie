@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "all_CMake_sources_present": true,
+  "source_inputs": [
+    "src/dispatch.c",
+    "src/models/qwen_attention.c",
+    "src/models/qwen_attention_model.c",
+    "src/models/qwen_attention_view.c",
+    "tools/qualification/attention-chunk2048-model-residency.hip",
+    "tools/qualification/attention-chunk2048-model-submit.c",
+    "tools/qualification/attention-chunk2048-plan.c",
+    "tools/qualification/attention-query-group-plan.c",
+    "tools/qualification/test-attention-chunk2048-model.c",
+    "tools/qualification/test-attention-chunk2048-residency.cpp",
+    "tools/qualification/test-attention-tagged-linked-residency.cpp"
+  ],
+  "GPU_used": false
+}

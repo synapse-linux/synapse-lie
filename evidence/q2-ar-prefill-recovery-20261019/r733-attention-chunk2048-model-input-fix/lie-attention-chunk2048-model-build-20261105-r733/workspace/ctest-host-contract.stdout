@@ -1,0 +1,41 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-model-build-20261105-r733/workspace/build/model/contract
+      Start  1: chunk_residency_normal_normal
+ 1/18 Test  #1: chunk_residency_normal_normal ..........   Passed    0.00 sec
+      Start  2: chunk_residency_null_early_normal
+ 2/18 Test  #2: chunk_residency_null_early_normal ......   Passed    0.00 sec
+      Start  3: chunk_residency_null_late_normal
+ 3/18 Test  #3: chunk_residency_null_late_normal .......   Passed    0.00 sec
+      Start  4: chunk_residency_linked_normal
+ 4/18 Test  #4: chunk_residency_linked_normal ..........   Passed    0.01 sec
+      Start  5: chunk_model_normal_unset
+ 5/18 Test  #5: chunk_model_normal_unset ...............   Passed    0.01 sec
+      Start  6: chunk_model_normal_0
+ 6/18 Test  #6: chunk_model_normal_0 ...................   Passed    0.01 sec
+      Start  7: chunk_model_normal_1
+ 7/18 Test  #7: chunk_model_normal_1 ...................   Passed    0.01 sec
+      Start  8: chunk_model_normal_invalid
+ 8/18 Test  #8: chunk_model_normal_invalid .............   Passed    0.01 sec
+      Start  9: chunk_model_normal_empty
+ 9/18 Test  #9: chunk_model_normal_empty ...............   Passed    0.01 sec
+      Start 10: chunk_residency_normal_sanitized
+10/18 Test #10: chunk_residency_normal_sanitized .......   Passed    0.01 sec
+      Start 11: chunk_residency_null_early_sanitized
+11/18 Test #11: chunk_residency_null_early_sanitized ...   Passed    0.01 sec
+      Start 12: chunk_residency_null_late_sanitized
+12/18 Test #12: chunk_residency_null_late_sanitized ....   Passed    0.01 sec
+      Start 13: chunk_residency_linked_sanitized
+13/18 Test #13: chunk_residency_linked_sanitized .......   Passed    0.02 sec
+      Start 14: chunk_model_sanitized_unset
+14/18 Test #14: chunk_model_sanitized_unset ............   Passed    0.01 sec
+      Start 15: chunk_model_sanitized_0
+15/18 Test #15: chunk_model_sanitized_0 ................   Passed    0.01 sec
+      Start 16: chunk_model_sanitized_1
+16/18 Test #16: chunk_model_sanitized_1 ................   Passed    0.01 sec
+      Start 17: chunk_model_sanitized_invalid
+17/18 Test #17: chunk_model_sanitized_invalid ..........   Passed    0.01 sec
+      Start 18: chunk_model_sanitized_empty
+18/18 Test #18: chunk_model_sanitized_empty ............   Passed    0.01 sec
+
+100% tests passed out of 18
+
+Total Test time (real) =   0.14 sec

@@ -1,3 +1,21 @@
+## 2026-11-05 — shared C17 chunk caller linked; full model scope R735 live
+
+The exact R730 numerical candidate is imported through the existing C17
+ordinary-prefill request/view owner. The R718executor and every other original
+model member remain exact;all three frontends share39GPUimages,all38selected
+images preserved. Local16normal/sanitized checks and remote18CTests including
+actual linked handle-address interception pass. R731link/R732package failures
+remain failed. R733compile/link/tests0 but frozen review1 from CTest spacing;
+independent post-release18record/797hash/image/archive audit passes without
+rebuild or retrospective window pass.
+
+R734launch fails locally with E2BIG before SSH. R735uses the exact qualified
+R720stdin bootstrap and is admitted with live exact supervisor/owned KFD
+client verified. Complete128frontier C1AR/noMTP PP2048/chunk2048/TG128 protocol:
+two profiles,two full warmups,four full ABBA walks. Final PP/TG/review/release
+remain pending;normalR718 selected,MTPpaused. No second GPU window or new
+throughput claim. [Frozen scope and saved live observation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md).
+
 ## 2026-11-05 — R730 closes the latest candidate GPU test gap
 
 R729builds only the host/C17 qualifier over both exact R728 numerical objects:
