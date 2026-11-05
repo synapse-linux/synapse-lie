@@ -1,0 +1,291 @@
+{
+  "MTP_optimization_paused": true,
+  "authorization": "Standing user authorization for necessary .157 tests, CPU100C and owner-waived leases/ports. One bounded synthetic HC qualification, no model inference/build/install/tuning/cleanup/deployment/future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "f964578bd1eb911154295bedc7fd4cd3cddcfad0baafc3059bc60c9b6532a43c",
+  "case_seconds": {
+    "k16-unroll4": 300
+  },
+  "cases": [
+    "k16-unroll4"
+  ],
+  "comparison_contract": {
+    "all_samples_retained": true,
+    "arithmetic_oracle_unchanged": true,
+    "minimum_gain_threshold": null,
+    "payload_alignment": 256,
+    "timing_scope": "Same-process events over complete down/SiLU/F32/RN-half;3distinct operand banks,500ms idle and64graph replays per arm outside events,48calls per event,2warmup+12balanced pairs;not model PP/TG"
+  },
+  "component_specs": [
+    {
+      "binary": "fixture",
+      "case": "k16-unroll4",
+      "comparison_id": 1,
+      "copies": {
+        "fixture": "fixture",
+        "loaded-images/expected-candidate.hsaco": "expected-candidate.hsaco",
+        "loaded-images/expected-parent.hsaco": "expected-parent.hsaco",
+        "review-hc-down-unroll4-base.py": "review-hc-down-unroll4-base.py",
+        "review-hc-down-unroll4.py": "review-hc-down-unroll4.py"
+      },
+      "directory": "k16-unroll4",
+      "function_symbols": {
+        "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_119HcDownUnroll4KernelEPKtS4_PfP6__half",
+        "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half"
+      },
+      "plan_file": "component.json",
+      "plan_sha256": "306fceaab7ca294e6621d390bc62a8c3a4784e52b0289a14c11652398a147237"
+    }
+  ],
+  "cpu_limit_mc": 100000,
+  "external_checker_sha256": "a404eb8888e30946f75c52ac08a762abb687fd83e4ec1a21aec323f78a5cdb89",
+  "fixed_environment": {},
+  "fixture_argv": [
+    "./fixture",
+    "--qualify",
+    "arrays.bin.gz"
+  ],
+  "future_grant": false,
+  "hypothesis": "Only K16 compiler unroll hint2to4. Same original F16 operands, BK256 tile, two ordered F32 chains, all barriers and both F32/half outputs. Declared256-byte payload envelope in both arms; model HC pointer alignment is not claimed measured. Full arrays/FP64/graph/module gates precede timing interpretation.",
+  "installed_files": [
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 55792,
+      "path": "/usr/bin/ar",
+      "sha256": "0c1aceed56dde02eeed19228a4ba712f5e5d571bc7efb84f94960dd191b66656"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 697536,
+      "path": "/opt/rocm/lib/libhipblas.so",
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "bytes": 66299912,
+      "path": "/opt/rocm/lib/libhipblaslt.so",
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "bytes": 287095592,
+      "path": "/opt/rocm/lib/librocblas.so",
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "bytes": 6954536,
+      "path": "/usr/lib/libcrypto.so",
+      "sha256": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2"
+    },
+    {
+      "bytes": 1054232,
+      "path": "/usr/lib/libcurl.so",
+      "sha256": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241"
+    },
+    {
+      "bytes": 4024880,
+      "path": "/usr/lib/libicui18n.so",
+      "sha256": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022"
+    },
+    {
+      "bytes": 2451504,
+      "path": "/usr/lib/libicuuc.so",
+      "sha256": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27"
+    },
+    {
+      "bytes": 686104,
+      "path": "/usr/lib/libjpeg.so",
+      "sha256": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665"
+    },
+    {
+      "bytes": 92472,
+      "path": "/usr/lib/libjson-c.so",
+      "sha256": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e"
+    },
+    {
+      "bytes": 75648,
+      "path": "/usr/lib/libllhttp.so",
+      "sha256": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450"
+    },
+    {
+      "bytes": 362520,
+      "path": "/usr/lib/libpng.so",
+      "sha256": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 1439688,
+      "path": "/usr/lib/libzstd.so",
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    }
+  ],
+  "label": "lie-hc-down-unroll4-20261105-r764",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "candidate": {
+      "bytes": 62104,
+      "sha256": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60"
+    },
+    "parent": {
+      "bytes": 62104,
+      "sha256": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "component.json": "evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/component.json",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r763-hc-down-unroll4-build-r2/lie-hc-down-unroll4-build-20261105-r763/workspace/expected-hc-pair.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r763-hc-down-unroll4-build-r2/lie-hc-down-unroll4-build-20261105-r763/workspace/expected-hc-pair.hsaco",
+    "fixture": "build/hc-down-unroll4-qualifier-r763/lie-hc-down-unroll4-qualify",
+    "review-hc-down-unroll4-base.py": "evidence/q2-ar-prefill-recovery-20261019/r763-hc-down-unroll4-build-r2/lie-hc-down-unroll4-build-20261105-r763/workspace/client-build/review-hc-down-unroll4-base.py",
+    "review-hc-down-unroll4-window.py": "evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/review-hc-down-unroll4-window.py",
+    "review-hc-down-unroll4.py": "evidence/q2-ar-prefill-recovery-20261019/r763-hc-down-unroll4-build-r2/lie-hc-down-unroll4-build-20261105-r763/workspace/client-build/review-hc-down-unroll4.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "operation_contract": {
+    "FP64_witnesses": 216,
+    "K": 10240,
+    "M": 320,
+    "actual_graphs": 3,
+    "calls_per_event": 48,
+    "changed_input_graph_replays": 3,
+    "comparisons": 1,
+    "complete_array_pairs": 120,
+    "distinct_timing_banks": 3,
+    "equal_idle_ms_per_arm": 500,
+    "explicit_graph_arguments": 32,
+    "explicit_selected_shape_array_pairs": 104,
+    "graph_dependency_edges": 5,
+    "graph_kernel_nodes": 8,
+    "measured_pairs_per_comparison": 12,
+    "prewarm_calls_per_arm": 192,
+    "prewarm_graph_replays_per_arm": 64,
+    "private_rows": 2048,
+    "separately_labelled_native_fallback_pairs": 16,
+    "threads": 256,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_comparison": 14,
+    "warmup_pairs_per_comparison": 2
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 600,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_pending": "lie-hc-down-unroll4-build-20261105-r763",
+  "predecessor_pending_plan_sha256": "91414a9c9cc578763df5bba893a467309588e05af542a0c081008711054db12b",
+  "prior_CPU_static_preparation_sha256": "cc8186eb4700d08f79b54fc0a042ddc66844a9c75885f2033643a8be9cb5c9ac",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": {
+    "copy_raw_locally": false,
+    "independent_GPU_masked_CPU_replay_of_all_arrays": true,
+    "retain_all_complete_raw_archives_remotely": true
+  },
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "be5d0e53d45bd208df4c72d2b7135d87144bdeea455487206242150c9023077a",
+  "runtime_min_memory_available_kib": 16777216,
+  "schema": "synapse-lie.hc-down-unroll4-window.v1",
+  "source_commit": "01e9b2097c4eab0203cdb243efa00677aada30c1",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/core-case.py": "9e44f7cc6a73215cdafee1f8eb1be4412e24f0fc9579bebf3e62221b1b285c2c",
+    "evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/prepare-method.py": "9032d4b05ef957649816633f1d962529e28abe3185d8c1b365b362b203d4be7f",
+    "evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/review-hc-down-unroll4-window.py": "01adfe999ba4b868cc609817fcafc1ff30923b2151bfe870ad4dd74c00420b25"
+  },
+  "staged_sha256": {
+    "component.json": "306fceaab7ca294e6621d390bc62a8c3a4784e52b0289a14c11652398a147237",
+    "core-case.py": "9e44f7cc6a73215cdafee1f8eb1be4412e24f0fc9579bebf3e62221b1b285c2c",
+    "expected-candidate.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "expected-parent.hsaco": "34039dac2070845738ac5b57fe8ce6bad89af70727ec7fb793c559f37ac49f60",
+    "fixture": "2e853d970d4a37d20964ac29f2f3b33865feb878081952076d92e55fcc063648",
+    "review-hc-down-unroll4-base.py": "c5268b74a24d2b4919d3424793bfaabab9340448a44cd8700d4a89a07ed735e3",
+    "review-hc-down-unroll4-window.py": "01adfe999ba4b868cc609817fcafc1ff30923b2151bfe870ad4dd74c00420b25",
+    "review-hc-down-unroll4.py": "845fe45bfc23d250424afcd9f54965d7e7f5566df2f4e40dcfe556f9aa6654f4"
+  },
+  "staged_sizes": {
+    "component.json": 1639,
+    "core-case.py": 1793,
+    "expected-candidate.hsaco": 62104,
+    "expected-parent.hsaco": 62104,
+    "fixture": 303872,
+    "review-hc-down-unroll4-base.py": 17261,
+    "review-hc-down-unroll4-window.py": 3393,
+    "review-hc-down-unroll4.py": 2391
+  },
+  "whole_seconds": 1200
+}

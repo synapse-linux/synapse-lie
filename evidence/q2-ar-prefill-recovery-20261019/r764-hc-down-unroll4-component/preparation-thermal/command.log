@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/prepare-method.py", line 89, in <module>
+    p['numerical_contract'].update(payload_alignment=256, arithmetic_oracle_unchanged=True)
+    ~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'numerical_contract'

@@ -16,6 +16,9 @@ set(CMAKE_HIP_EXTENSIONS OFF)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 find_package(ZLIB REQUIRED)
+# The retained complete reader stores and removes its large CPU fixture under
+# the repository build directory. An isolated source export has no prior build.
+file(MAKE_DIRECTORY "${LIE_ROOT}/build")
 find_path(LIE_HSA_INCLUDE NAMES hsa/hsa_ven_amd_loader.h HINTS /opt/rocm/include REQUIRED)
 find_library(LIE_HSA_RUNTIME NAMES hsa-runtime64 HINTS /opt/rocm/lib REQUIRED)
 foreach(role IN ITEMS NUMERICAL FALLBACK)

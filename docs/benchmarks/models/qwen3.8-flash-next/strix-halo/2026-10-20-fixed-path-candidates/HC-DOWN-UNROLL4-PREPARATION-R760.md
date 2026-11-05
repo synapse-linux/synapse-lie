@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R760: HC-down K16 loop-control preparation
 
+## Actual follow-up completed: R763/R764
+
+The preparation below is now followed by actual HIP compilation,10executed
+CTests and complete GPUqualification. Numerical checks pass;operator latency
+regresses1.285531% in both orders,so the variant stays OFF. Original failures
+and exact saved CPUrecoveries remain visible. No model-throughput gain claimed.
+[Complete result and all timing pairs](HC-DOWN-UNROLL4-COMPONENT-R764.md).
+
+
 Private source and actual C17/C++20 CPU tests pass. HIP compilation, machine-code
 audit, GPU outputs/graphs and operator timings are not yet executed. There is
 no model selector, default change or performance claim. R758 remains the sole

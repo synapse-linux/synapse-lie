@@ -1,0 +1,11 @@
+[1/11] Building C object CMakeFiles/hc-down-unroll4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/src/models/qwen_hc.c.o
+[2/11] Building CXX object CMakeFiles/hc-down-unroll4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/tools/qualification/test-hc-down-unroll4-entry.cpp.o
+[3/11] Building C object CMakeFiles/hc-down-unroll4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/src/models/qwen_hc_state.c.o
+[4/11] Building C object CMakeFiles/hc-down-unroll4-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/src/models/qwen_token_ops.c.o
+[5/11] Building C object CMakeFiles/hc-down-unroll4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/src/models/qwen_hc.c.o
+[6/11] Building CXX object CMakeFiles/hc-down-unroll4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/tools/qualification/test-hc-down-unroll4-entry.cpp.o
+[7/11] Building C object CMakeFiles/hc-down-unroll4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/src/models/qwen_hc_state.c.o
+[8/11] Building C object CMakeFiles/hc-down-unroll4-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/src/models/qwen_token_ops.c.o
+[9/11] Linking CXX executable hc-down-unroll4-entry-normal
+[10/11] Linking CXX executable hc-down-unroll4-entry-sanitized
+[11/11] Building HIP object CMakeFiles/hc_down_unroll4.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/tools/qualification/hc-down-unroll4-probe.hip.o

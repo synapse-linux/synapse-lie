@@ -1,0 +1,92 @@
+[
+  {
+    "name": "numerical-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/tools/qualification/hc_down_unroll4",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/numerical-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_HCD_REFERENCE_RECORD=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/retained/native-record.json",
+      "-DLIE_HCD_REFERENCE_RECORD_SHA256=a89cf90b3178ceffb930ee3b6be889c8b1cb04bfe58c520ba3756d9508395963"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "numerical-build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/numerical-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "numerical-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/numerical-build",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/numerical-CTest.xml"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/tools/qualification/hc_down_unroll4_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/client-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_NUMERICAL_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/candidate.o",
+      "-DLIE_NUMERICAL_SHA256=0dc2385e8d06746ac66af50f7a683cfb5645643467913093a38953ab73a17830",
+      "-DLIE_FALLBACK_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/fallback.o",
+      "-DLIE_FALLBACK_SHA256=67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/client-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/client-build",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/workspace/qualifier-CTest.xml"
+    ],
+    "actual_exit_code": 0
+  }
+]

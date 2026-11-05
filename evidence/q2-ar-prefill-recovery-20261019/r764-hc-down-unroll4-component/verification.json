@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "original_GPU_workload_exit_code": 0,
+  "original_frozen_review_exit_code": 0,
+  "original_collector_failed_on_stale_filename": true,
+  "collector_failure_preserved": true,
+  "frozen_reviewer_changed": false,
+  "local_artifact_hashes_verified": 32,
+  "artifact_hashes_verified": 33,
+  "raw_arrays_retained_remote": true,
+  "raw_arrays_collected_locally": false,
+  "full_array_CPU_replay": true,
+  "all_artifacts_rehashed_before_and_after_replay": true,
+  "actual_launch_exit": 0,
+  "external_passed": true,
+  "strong_sha256": "36b806c7cf96313cdec19a1028d31e1dda2d7890d7d44743da0a90c55943eefa",
+  "release_sha256": "70617963d0468a7da5a964a31414d283f0508a271170467f694be898389e299c",
+  "quality_assessed": false,
+  "operator_performance_assessed": true,
+  "model_performance_assessed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

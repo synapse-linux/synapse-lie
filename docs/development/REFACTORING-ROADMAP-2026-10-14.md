@@ -7350,9 +7350,9 @@ no checklist item or selected artifact is prematurely closed.
   canonical HC-down body. Actual C17/C++20 and ASan/UBSan/LSan entry tests pass,
   including borrowed streams, sticky errors,164pre-enqueue refusals per mode,
   complete reversal and640unchanged ordered K16 updates. No math/type change.
-- [ ] HIP compile and actual new ISA/resource/ABI audit after R758 closes.
-- [ ] Exact-object complete-array/FP64/guard/graph qualification and balanced
-  full-operator timings with model-aligned origins. Keep every sample.
+- [x] HIP compile and actual full-function/resource/ABI audit: R762/R763;10CTests pass,original review failure retained and separate saved audit passes.
+- [x] Exact-object complete-array/FP64/guard/graph qualification and balanced
+  full-operator timings: R764,declared256-byte payload origins in both arms;actual HCmodel origins remain unobserved. All samples retained;candidate1.285531%slower,OFF.
 - [ ] Shared-core original-model qualification through256K if useful, before
   normal admission; no minimum gain floor or fitted context cutoff.
 
@@ -7373,3 +7373,21 @@ The HIP/ISA/GPU numerical/timing/model checkboxes above remain open. R758 still
 owns the sole GPU window, with its first measured control complete. No scope,
 algorithm, selected artifact or performance target is redefined.
 [Full qualifier record](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-QUALIFIER-R761.md).
+
+### P01/P05 measured follow-up — R758 and R762–R764
+
+- [x] Complete normal Q8 original-model ABBA through256K;148hashes,exact CPUreplay,
+  all768samples and signed order/profile ledgers published. AR+0.204746%,both
+  orders positive;PPguard+0.020592%,opposing order signs retained.
+- [x] Select already qualified normalR757 internally;retainR718control,MTPpaused.
+- [x] Execute HCcandidate HIP/10CTests/full-machine audit and complete GPUtest;
+  all120arraypairs/216FP64/3graphs pass,but operator loses in both orders,OFF.
+- [x] Preserve R762directory,R763review-header andR764collector filename failures;
+  corrected saved CPUchecks do not alter frozen failures or rerun GPUwork.
+- [ ] Continue a distinct measured hypothesis on dominant current prefill/AR
+  families;do not retry unchanged negative HCvariants or add fitted selectors.
+
+The conditional model gate for this HCvariant is unnecessary because its
+complete operator is slower. The broader P01/P05/E/F items and2300PP/37AR
+target remain open. Earlier live/pending notes above are historical.
+[Complete tests and results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).

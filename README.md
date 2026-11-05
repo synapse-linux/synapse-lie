@@ -3,34 +3,21 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
-[R758 normal-model qualification is running](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md):
-original Q2 C1AR PP2048/TG128, 2K..256K, selected R718 versus automatic R757.
-Both masked preflights/profiles pass; CU0/48 and other geometry are verified.
-Both full warmups pass; measured ABBA is active at the 21:50:27 UTC observation.
-No new normal PP/TG result or artifact promotion is claimed.
+[R758 normal-model comparison is complete](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758.md):
+original Q2 C1AR PP2048/chunk2048/TG128,full2K..256K ABBA. All8commands,
+148hashes,exact CPUreplay and external retirement pass. AR+0.204746%,
+PPguard+0.020592% with opposing PPorder signs. NormalR757 is selected locally;
+R718 remains the control. No deployment or MTP resumption.
+
+[R760/R761 HC preparation now has actual GPU tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-COMPONENT-R764.md):
+10CTests,HIP/ISA audit,120complete array pairs,216FP64 witnesses,guards and
+changed-input graphs pass. Complete operator latency worsens1.285531%,so this
+variant stays OFF. Build/reviewer/collector failures and CPUrecoveries remain
+visible. No owned GPUjob remains;this is not a model speedup.
 
 [R759 current prefill attribution](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md)
-accounts for all 57 reached kernels and all duration. The next private
-[HC-down loop-control preparation R760](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md)
-passes actual C17/C++20 and sanitizer entry tests; HIP/GPU timing remains open.
-No second GPU workload is started while R758 runs.
-
-[R761 complete HC fixture and reader construction](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-QUALIFIER-R761.md)
-now passes actual CPU full-array-reader, graph, aligned-allocation and sanitizer
-checks. HIP/loaded-image/GPU timing gates remain open. R758 has completed its
-first measured control walk; its partial unprofiled rates are retained separately
-from the pending four-walk decision.
-
-R758's first AB pair is now complete: aggregate ordinary AR+0.116921%,
-prefill guard-0.182139%. Both signs remain provisional; candidate-b/control-b,
-final review and retirement are pending. No artifact promotion.
-
-[R757 normal Q8 integration tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md):
-actual HIP compile, 26/26 CTests, normal/sanitizer lifetime checks and shared
-bench/server/captured links pass. All 38 native numerical images and the
-qualified CU function/metadata remain exact; 7,364 hashes and external retirement
-pass. Earlier source-signature failures remain preserved. GPU-masked build;
-the new normal-artifact model benchmark is pending. R718 remains selected.
+accounts for all57reached names and all duration. The next measured hypothesis
+must use that current cost table and the retained negatives.
 
 [R750 latest actual SSM GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md):
 exact complete arrays, but4.621908to4.806569ms per full operator(+3.995355%);

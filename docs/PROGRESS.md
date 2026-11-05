@@ -1,3 +1,27 @@
+## 2026-11-05 — R758 normal model and R764 complete HC GPU gates closed
+
+R758 completes8original-Q2C1AR PP2048/chunk2048/TG128 commands through256K,
+all reviews,148hashes,exact CPUreplay and integer-time publication. AR26.570994
+to26.625397tok/s(+0.204746%),both whole-curve orders positive;all128context
+means improve. PP1396.401189to1396.688741(+0.020592%) has opposing order signs,
+so no causal PPgain or statistical noninferiority is claimed. NormalR757 is
+selected as the tested local artifact by a separate receipt;R718 retained.
+
+R762/R763actually compile the R760/R761HCcandidate. All10CTests pass inR763;
+native function/metadata/descriptor exact,VGPR138to170,scratch0,LDS50688bytes.
+R762missing temporary-directory failure andR763review-path digest failure stay
+preserved;separate saved CPUartifact audit passes without a rebuild.
+R764actualGPU120complete pairs/216FP64/168timed arrays/guards/3changed graphs,
+33hashes and unchanged full CPUreplay pass. Latency0.718534867to0.727771859ms
+(+1.285531%);2/12pairs faster,both orders lose. PrivateOFF,no model rerun.
+The collector's stale reader filename is fixed only in saved CPUpostprocessing.
+
+All windows released and externally checked;no ownedGPUjob,future grant,
+model conversion,precision change,installation,tuning,deployment ormerge.
+MTPpaused;P01/P05/E/F and2300PP/37ARremain open.
+[Full model table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758.md).
+[HC tests and all timings](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-COMPONENT-R764.md).
+
 ## 2026-11-05 — R761 complete HC qualifier source and affected CPU gates pass
 
 The unroll4 fixture retains complete F32/F16 arrays, all guards, FP64 witnesses,

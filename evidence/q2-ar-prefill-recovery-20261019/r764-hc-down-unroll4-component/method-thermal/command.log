@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r764-hc-down-unroll4-component/test-method.py", line 47, in <module>
+    run=subprocess.run([str(stage/name),'--build-info'],capture_output=True,timeout=20);assert run.returncode==0
+                                                                                               ^^^^^^^^^^^^^^^^^
+AssertionError

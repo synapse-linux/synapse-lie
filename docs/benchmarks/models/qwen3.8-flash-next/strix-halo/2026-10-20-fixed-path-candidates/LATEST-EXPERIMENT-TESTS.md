@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-05 — Latest experiments now have actual GPU/model results
+
+| Experiment | Actually executed | Measured result | Disposition |
+|---|---|---|---|
+| R757/R758 automatic normal Q8 CU |26CTests,8original-model commands,full2K..256K ABBA,148hashes,exact CPUreplay|AR26.570994to26.625397tok/s(+0.204746%);PP1396.401189to1396.688741(+0.020592%)|NormalR757 selected locally;R718 retained|
+| R760/R761 HC unroll4, built R762/R763 and tested R764 |10CTests,HIP/full-function audit,120GPU array pairs,216FP64 witnesses,33hashes,exact saved CPUreplay|0.718534867to0.727771859ms/call(+1.285531% latency);2/12pairs faster,both orders slower|PrivateOFF;no model throughput claim|
+| R759 attribution |All57current names/213756calls per trace,exact signed ledger|No new speed measurement|Analysis only|
+
+R758 whole-curve AR orders are+0.116921%/+0.292556%. PP orders are
+-0.182139%/+0.223729%;the initial negative PP pair is retained,not hidden.
+All128ARcontext means improve. Selection is an internal artifact choice after
+actual normal-path qualification,not deployment or a new serving/quality test.
+[Complete model curve and all768samples](Q8-CU-NORMAL-MODEL256K-R758.md).
+[Separate normal artifact receipt](Q8-CU-NORMAL-MODEL256K-R758-ADMISSION.md).
+
+R762's missing reader temporary directory and R763's disassembly-header pathname
+comparison failure are retained. All10R763CTests pass;the independent saved CPU
+audit proves exact instructions/metadata/images after one header-path correction.
+R764's GPU workload and frozen numerical review exit0;the collector's stale reader
+filename is corrected only for saved CPUreplay,without another GPUlaunch.
+[Full HC numerical tests and every timing pair](HC-DOWN-UNROLL4-COMPONENT-R764.md).
+
+Both model and HC windows are strongly closed,released and externally checked.
+No owned GPUjob remains. MTP stays paused;the overall2300PP/37AR objective and
+broader roadmap remain open. Entries below are historical at their stated time.
+
+
 ## 2026-11-05 — R761 complete HC fixture/reader construction tested on CPU
 
 Actual C17/C++20 normal and ASan/UBSan/LSan graph/allocation tests pass; the

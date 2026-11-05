@@ -1,0 +1,4 @@
+{"event": "admitted", "label": "lie-hc-down-unroll4-build-20261105-r763", "GPU_masked": true}
+{"event": "build_complete", "actual_exit_code": 0}
+{"event": "review_complete", "actual_exit_code": 1}
+{"event": "released", "passed": false, "future_grant": false}

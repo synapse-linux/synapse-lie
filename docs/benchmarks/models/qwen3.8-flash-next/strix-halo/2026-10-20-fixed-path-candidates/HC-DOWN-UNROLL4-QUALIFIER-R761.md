@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R761: complete HC unroll fixture and CPU verifier construction
 
+## Actual follow-up completed: R763/R764
+
+The preparation below is now followed by actual HIP compilation,10executed
+CTests and complete GPUqualification. Numerical checks pass;operator latency
+regresses1.285531% in both orders,so the variant stays OFF. Original failures
+and exact saved CPUrecoveries remain visible. No model-throughput gain claimed.
+[Complete result and all timing pairs](HC-DOWN-UNROLL4-COMPONENT-R764.md).
+
+
 The private R760 numerical source now has a complete-array GPU fixture,
 strict reader, graph observer and static-audit path prepared. Actual CPU
 composition, reader, graph, allocation-view and sanitizer tests pass. HIP

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "actual_CPU_artifact_review": true,
+  "new_GPU_work": false,
+  "new_HIP_compile": false,
+  "original_frozen_review_passed": false,
+  "original_review_exit_code": 1,
+  "failure_preserved": true,
+  "actual_CTests": 10,
+  "skipped_CTests": 0,
+  "artifact_hashes_verified": 1401,
+  "all_artifacts_rehashed_before_and_after": true,
+  "complete_function_metadata_descriptor_exact": true,
+  "disassembly_header_reconciliation": {
+    "parent": {
+      "exact_after_one_header_path_substitution": true,
+      "normalized_sha256": "45965717d77a10b8d9e514e5912e6d08b7f1099e738c73c3bf48a83271b5e32d",
+      "full_function_code_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+      "native_metadata_and_descriptor_compared": true
+    },
+    "candidate": {
+      "exact_after_one_header_path_substitution": true,
+      "normalized_sha256": "3d8760d46500af9267063da9dadd9a95d3c557b1dde103d8c84e0af79065d6fc",
+      "full_function_code_sha256": "cbccdaba8b6504a9763c883745d0eefc70a618d910f4ba144c037514800fc9d5",
+      "native_metadata_and_descriptor_compared": true
+    }
+  },
+  "complete_linked_images_reverified": true,
+  "numerical_GPU_qualified": false,
+  "operator_performance_assessed": false,
+  "normal_default_changed": false,
+  "binary": {
+    "path": "client-build/lie-hc-down-unroll4-qualify",
+    "bytes": 303872,
+    "sha256": "2e853d970d4a37d20964ac29f2f3b33865feb878081952076d92e55fcc063648",
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "hc-down-k16-unroll4",
+      "private_rows": 2048,
+      "parent_kernels": 1,
+      "candidate_kernels": 1,
+      "performance_assessed": false
+    }
+  },
+  "source_sha256": "25725b1fd2227fe93e4e710b31e7929abd86e53aab4efbfe40eb1983ce371b99",
+  "plan_sha256": "91414a9c9cc578763df5bba893a467309588e05af542a0c081008711054db12b",
+  "strong_sha256": "2aef46708ca1e3fa786032cba30ad4532a140cc12e87880d23eea933d64d8e67",
+  "release_sha256": "b8dcc5dd45e0556d14977a8a275f0f079235c4b96928ad7332a7b7f396444e96",
+  "future_grant": false
+}

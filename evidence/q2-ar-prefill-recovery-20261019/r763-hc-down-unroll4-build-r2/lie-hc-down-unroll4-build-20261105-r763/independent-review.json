@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "GPU_used": false,
+  "plan_sha256": "91414a9c9cc578763df5bba893a467309588e05af542a0c081008711054db12b",
+  "error": "AssertionError('resources')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/build-review.py\", line 92, in <module>\n    result.update(check(root))\n                  ~~~~~^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-unroll4-build-20261105-r763/build-review.py\", line 66, in check\n    assert actual[key] == expected[key], key\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: resources\n"
+}

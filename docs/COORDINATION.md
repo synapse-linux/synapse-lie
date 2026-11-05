@@ -1,3 +1,26 @@
+## 2026-11-05 — R758 model and R764 HC FINE, externally retired
+
+R758 normal original-Q2C1AR full256K scope plan
+`bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2`:
+all8commands/reviews,148hashes and exact CPUreplay pass. Strong
+`f2b86607dc4ef3a359b8b328b210826945e50c8698e0a37774bc1afffb03faa4`;
+release`f518bc0a27c4a5731b07d9522029bdadf23f473d3217196c6e3903720c284453`.
+Separate local artifact admission selectsR757;R718control retained.
+
+R764 synthetic HC unroll4 plan
+`6d54b125ee03001b281c6d84a4cad28e93f48d8afb8a8667a0e5891b9f5e0556`:
+GPUfixture/frozenreview/driver0,33hashes and unchanged complete CPUreplay pass.
+Strong`36b806c7cf96313cdec19a1028d31e1dda2d7890d7d44743da0a90c55943eefa`;
+release`70617963d0468a7da5a964a31414d283f0508a271170467f694be898389e299c`
+at2026-11-05T22:56:21.688435Z. Correct numerical outputs but1.285531%slower,OFF.
+R762/R763masked-build and postprocessing failures remain preserved;separate
+CPUrecoveries change neither original exits nor GPUdata. All scopes have two
+external scans:ownedPID/start/groups absent,KFDempty,boot/modelstat and
+receipt/registry links exact. No waivedlock/portscan claim:leases=[]/ports=[],
+owner-waived-five-fds. CPU100C,no modelpayloadhash/conversion,foreignkill,
+install,tuning,cleanup,deployment,merge orfuture grant. No ownedGPUwork remains.
+A later window requires fresh frozen admission/live checks.
+
 ## 2026-11-05 — R746 FINE:full256K comparison strongly closed/released
 
 Run lie-q8-cu-mode-model256k-20261105-r746,plan `ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139`.
