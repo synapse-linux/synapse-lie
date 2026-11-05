@@ -6343,7 +6343,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "verified_wait: same admitted R735 keeper and owned GPU descendant confirmed live repeatedly; first measured full256K control-a and review completed exit0, candidate-a active. No model restart or new GPU work.",
+  "current_goal_turn_classification": "progress: measured control-a/candidate-a and their frozen reviews complete exit0. Source-bound read-only CPU inspection confirms every128-frontier full output stream and command/loaded images. Same admitted R735 keeper confirmed live with candidate-b active; transient observation timeout retained, no restart.",
   "last_completed_block": "R704 private fixed6144 implementation, six CPU/source/sanitizer CTests,96 native functions exact, actual executor OFF/ON compilation; no new GPU result",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11570,7 +11570,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-05T13:04:58.878697+00:00",
+  "updated_at": "2026-11-05T13:20:50.926152+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14157,21 +14157,21 @@
     "admitted_at": "2026-11-05T12:14:37.197252+00:00",
     "remote_supervisor_pid": 254679,
     "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T13:04:58.878697+00:00",
-    "observation_sha256": "937547beee875af21d00d7f09e621dd4ace2458c95745f8b70fd2300925190bc",
+    "observed_at": "2026-11-05T13:19:48.996245+00:00",
+    "observation_sha256": "34a4a398b1685ed6a7a05bc2b8222d21ea0e2312b8063fc263138cc07fb91a25",
     "tool_session_id": 41070,
     "status": "admitted_and_running_at_observation",
     "model_GPU_client_owned": true,
-    "current_case": "candidate-a",
-    "completed_commands": 5,
+    "current_case": "candidate-b",
+    "completed_commands": 6,
     "model_PP_TG_result_complete": false,
     "future_grant": false,
     "completed_case_reviews_passed": true,
     "actual_model_control_and_candidate_profile_reviews_passed": true,
     "actual_candidate_model_GPU_launch_verified": true,
-    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-15.stdout.json",
+    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-25.stdout.json",
     "current_case_basis": "Current frozen command record and live owned GPU ancestry; bounded progress-only tail.",
-    "last_observed_completed_frontier": null
+    "last_observed_completed_frontier": 4096
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -23411,21 +23411,21 @@
     "admitted_at": "2026-11-05T12:14:37.197252+00:00",
     "remote_supervisor_pid": 254679,
     "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T13:04:58.878697+00:00",
-    "observation_sha256": "937547beee875af21d00d7f09e621dd4ace2458c95745f8b70fd2300925190bc",
+    "observed_at": "2026-11-05T13:19:48.996245+00:00",
+    "observation_sha256": "34a4a398b1685ed6a7a05bc2b8222d21ea0e2312b8063fc263138cc07fb91a25",
     "tool_session_id": 41070,
     "status": "admitted_and_running_at_observation",
     "model_GPU_client_owned": true,
-    "current_case": "candidate-a",
-    "completed_commands": 5,
+    "current_case": "candidate-b",
+    "completed_commands": 6,
     "model_PP_TG_result_complete": false,
     "future_grant": false,
     "completed_case_reviews_passed": true,
     "actual_model_control_and_candidate_profile_reviews_passed": true,
     "actual_candidate_model_GPU_launch_verified": true,
-    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-15.stdout.json",
+    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-25.stdout.json",
     "current_case_basis": "Current frozen command record and live owned GPU ancestry; bounded progress-only tail.",
-    "last_observed_completed_frontier": null
+    "last_observed_completed_frontier": 4096
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -25149,6 +25149,20 @@
     "slower_sparse_chunk_totals": 127,
     "cause_identified": false,
     "model_throughput_assessed": false,
+    "new_GPU_work": false
+  },
+  "latest_chunk_model_first_measured_pair": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/first-measured-pair-proof.json",
+    "sha256": "9881ec7d80daa76db255ee665a05a2a5099b19ad86d9a74a3d024fe2c1a04ec1",
+    "passed": true,
+    "complete_original_model_walks": 2,
+    "frontiers_per_walk": 128,
+    "full_output_streams": 256,
+    "all_output_streams_match_fixed_reference": true,
+    "command_and_loaded_image_identity_verified": true,
+    "model_throughput_assessed": false,
+    "full_ABBA_qualification_complete": false,
+    "quality_assessed": false,
     "new_GPU_work": false
   }
 }

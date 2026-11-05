@@ -145,3 +145,25 @@ extended invocation has a retained remote Python string-escaping failure
 (`live-10` and `observe-window-frontier-v1.raw.json`);corrected observations
 `live-11` through `live-15` verify continued progress of the same keeper.
 No benchmark command failed or restarted because of that observer error.
+
+## First measured pair completed and inspected
+
+At `2026-11-05T13:19:48.996245+00:00`,control-a and candidate-a have both
+completed with model/command/case-review exit0:6/8 commands complete,and
+candidate-b is active under the same verified supervisor and owned GPU client.
+The preceding `live-24` SSH connection timeout remains retained;the successful
+same-keeper observation disproves a terminal-state interpretation. No restart.
+
+A separate GPU-masked CPU inspection verifies the two closed case-review
+identities,uses the unchanged frozen command/image checker,and compares all256
+complete A-pair output streams against all128 fixed reference vectors. Every
+stream has128 IDs and matches exactly. Full loaded parent/candidate images,
+source storage metadata and both OFF/ON commands pass. No live walk samples
+are read. The inspector and local thermal wrapper exit0;source hashes and
+case-review hashes are retained in `first-measured-pair-proof.json` and its
+exit record under the R735 evidence directory.
+
+This closes the first pair's functional inspection,not the full ABBA gate or
+model quality. Candidate-b/control-b,final review,retirement/release,external
+verification and exact saved CPU replay remain pending. No partial PP/TG or
+default promotion is published.
