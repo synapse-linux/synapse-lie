@@ -3,6 +3,12 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R758 normal-model qualification is running](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md):
+original Q2 C1AR PP2048/TG128, 2K..256K, selected R718 versus automatic R757.
+Both masked preflights/profiles pass; CU0/48 and other geometry are verified.
+Warmups and full ABBA are pending.
+No new normal PP/TG result or artifact promotion is claimed.
+
 [R757 normal Q8 integration tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md):
 actual HIP compile, 26/26 CTests, normal/sanitizer lifetime checks and shared
 bench/server/captured links pass. All 38 native numerical images and the

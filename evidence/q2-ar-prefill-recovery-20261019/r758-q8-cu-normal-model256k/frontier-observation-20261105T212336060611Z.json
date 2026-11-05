@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-11-05T21:23:36.060611+00:00",
+  "supervisor_identity_matches": true,
+  "release_exists": false,
+  "case_index": 2,
+  "case": "control-warmup",
+  "measured": false,
+  "last_complete_point": {
+    "prompt_tokens": 155648,
+    "prefill_tokens": 2048,
+    "output_tokens": 128
+  },
+  "completed_indices": [
+    0,
+    1
+  ],
+  "read_only": true,
+  "workload_started_or_restarted": false,
+  "source": "Read-only bounded4MiB scalar frontier observation, no model input/output arrays transferred"
+}

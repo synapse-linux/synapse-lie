@@ -1,3 +1,17 @@
+## 2026-11-05 — R758 normal model admitted; both profiles and pair comparison passed
+
+The exact prebuilt R757 normal artifact is admitted against selected R718 under
+plan `bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2`.
+Supervisor267075/start131405154 is confirmed live. Both masked preflights exit0;
+both256Kprofiles/case reviews0,128prefill chunks/native48/CU0 versus native0/CU48.
+The frozen pair reader confirms unchanged other geometry and zero interval
+closure residuals. First warmup active;two warmups/four full original-Q2 C1AR
+PP2048/TG128 ABBA walks through
+256K,final review/replay/publication/retirement are pending. No new throughput
+or quality claim. R718selected,MTPpaused,no second window/future grant.
+
+[Exact scope and open checks](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md).
+
 ## 2026-11-05 — R757 normal Q8 build, all 26 CTests and three client links complete
 
 Actual canonical provider composition and public HIP compilation pass. All

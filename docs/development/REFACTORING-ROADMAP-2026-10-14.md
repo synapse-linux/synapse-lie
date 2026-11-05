@@ -7330,3 +7330,11 @@ latest completed model comparison, R750 SSM CU is negative OFF, MTP optimization
 paused. Broader P01/P05 and the 2300 PP/37 AR targets remain open. Existing phase
 identifiers and earlier task checklists are unchanged.
 [Tests and remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md).
+
+
+R758 executes the remaining normal-artifact model gate above: admitted
+2026-11-05T21:08:11Z, both masked preflights/profiles passed, same
+supervisor267075/start131405154 live;CU0/48 and other geometry/interval closure
+verified. Full warmups/ABBA/closure remain;
+no checklist item or selected artifact is prematurely closed.
+[R758 scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md).

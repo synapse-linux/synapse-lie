@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-05 — R758 actual normal-model comparison admitted
+
+The new normal artifact is now being measured against selected R718, with the
+same original Q2 C1AR PP2048/chunk2048/TG128 full 2K..256K corpus-walk protocol.
+Both actual masked preflights and both 256K profile/case reviews pass:
+control native48/CU0 versus candidate native0/CU48. All 128 prefill chunks and
+other decode geometry agree; signed interval closure residuals are zero. The
+same supervisor is live in the first warmup. Two warmups/four ABBA walks,
+final review/replay and external retirement remain. No new PP/TG result yet.
+[Exact scope and live checkpoint](Q8-CU-NORMAL-MODEL256K-R758-PLAN.md).
+
 ## 2026-11-05 — R757 normal integration: actual 26/26 CTests and three links PASS
 
 The public normal CU module compiles, all 26 CTests execute and pass with none

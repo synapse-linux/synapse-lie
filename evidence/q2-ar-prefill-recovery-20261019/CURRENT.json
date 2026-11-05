@@ -26,8 +26,8 @@
     "future_grant": false,
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/verification.json"
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Qualify the R757 normal automatic artifact on original-model corpus-walk-core PP2048/chunk2048/TG128 C1AR2K..256K before artifact selection. No GPU/model run under R757;R746 remains latest completed model test,R750SSMnegativeOFF,MTPpaused.",
+  "owned_gpu_work_remaining": true,
+  "next": "Monitor same R758 live supervisor267075/start131405154. Both256Kprofiles/case reviews0 and early frozen pair comparison passes:CU0/48,all128prefill chunks/other decode geometry match,zero signed closure residuals. Control warmup active;two warmups/four ABBA walks/review/replay/retirement/admission pending. No new unprofiled PP/TG result.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -54,23 +54,51 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q8-cu-normal-build-20261105-r757",
-    "plan_sha256": "432ee1b372a535915ef75147ff0d457df83bdd247617254ecb075ad3595c98c2",
-    "strong_sha256": "7fef1f10a4b0ff7a1adc5191a291f6c5e2eee6682d70f6144968dcf5a0d0d001",
-    "release_sha256": "fdae192682fc05d57e7030b8c9c5743d0b67fdbc48244234fde665c871b62cbf",
-    "released_at": "2026-11-05T20:44:32.220942+00:00",
-    "passed": true,
-    "retirement_passed": true,
-    "actual_launch_exit": 0,
-    "actual_build_exit": 0,
-    "GPU_used": false,
-    "GPU_masked": true,
-    "leases": [],
-    "ports": [],
-    "lease_policy": "owner-waived-five-fds",
-    "external_scans": 2,
+    "label": "lie-q8-cu-normal-model256k-20261105-r758",
+    "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+    "state": "control_warmup_active",
+    "admitted_at": "2026-11-05T21:08:11.773472+00:00",
+    "supervisor_pid": 267075,
+    "supervisor_start_ticks": 131405154,
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T211645542205Z.json",
+    "completed_case_indices": [
+      0,
+      1
+    ],
+    "completed_profile_proofs": [
+      {
+        "case": "profile-control-262144",
+        "depth": 262144,
+        "candidate": false,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 0,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      },
+      {
+        "case": "profile-candidate-262144",
+        "depth": 262144,
+        "candidate": true,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 48,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      }
+    ],
+    "normal_selected": "R718",
+    "MTP_optimization_paused": true,
     "future_grant": false,
-    "verification": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/verification.json"
+    "actual_normal_CU_calls_verified": 48,
+    "early_profile_pair_geometry_and_interval_closure_verified": true,
+    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+    "latest_frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/frontier-observation-20261105T212336060611Z.json",
+    "last_complete_warmup_context": 155648
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -36692,5 +36720,52 @@
     "normal_client_links": 3,
     "normal_model_qualified": false,
     "normal_selected": "R718"
+  },
+  "pending_normal_Q8_model": {
+    "label": "lie-q8-cu-normal-model256k-20261105-r758",
+    "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+    "state": "control_warmup_active",
+    "admitted_at": "2026-11-05T21:08:11.773472+00:00",
+    "supervisor_pid": 267075,
+    "supervisor_start_ticks": 131405154,
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T211645542205Z.json",
+    "completed_case_indices": [
+      0,
+      1
+    ],
+    "completed_profile_proofs": [
+      {
+        "case": "profile-control-262144",
+        "depth": 262144,
+        "candidate": false,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 0,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      },
+      {
+        "case": "profile-candidate-262144",
+        "depth": 262144,
+        "candidate": true,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 48,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      }
+    ],
+    "normal_selected": "R718",
+    "MTP_optimization_paused": true,
+    "future_grant": false,
+    "actual_normal_CU_calls_verified": 48,
+    "early_profile_pair_geometry_and_interval_closure_verified": true,
+    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+    "latest_frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/frontier-observation-20261105T212336060611Z.json",
+    "last_complete_warmup_context": 155648
   }
 }
