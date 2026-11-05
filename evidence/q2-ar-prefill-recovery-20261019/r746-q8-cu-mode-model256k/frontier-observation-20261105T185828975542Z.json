@@ -1,0 +1,8 @@
+{
+  "observed_at": "20261105T185828975542Z",
+  "actual_exit_code": 0,
+  "stdout": "{\"supervisor_identity_verified\": true, \"completed_commands\": 7, \"case\": \"control-b\", \"latest_completed_context_in_bounded_tail\": 225280, \"total_context\": 262144, \"bytes_examined\": 4194304, \"log_file_bytes\": 62174841, \"release_exists\": false, \"read_only\": true, \"workload_started_or_restarted\": false}\n",
+  "stderr": "",
+  "read_only": true,
+  "workload_started_or_restarted": false
+}

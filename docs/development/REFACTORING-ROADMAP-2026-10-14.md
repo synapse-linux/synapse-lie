@@ -91,6 +91,12 @@
       768streams and full ABBA/replay/retirement are required. No final result
       yet;long-context/default gates stay open,normalR718/MTPpause unchanged.
       [Frozen long-context scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746-PLAN.md).
+      R746 is now complete:8commands/review/147hashes/exact CPU replay/two
+      external scans pass. All128ARmeans improve,whole-curve AR+0.188101%,
+      both orders positive. Unchanged-prefill guard-0.005144%,mixed
+      orders. Retain the small gain for automatic normal delivery;that gate
+      remains open,normalR718selected,MTPpaused.
+      [Complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746.md).
       While R746 runs,R747 prepares a distinct prefill SSM CU-mode source.
       Current object/source audit andnormal/sanitizer C17/C++20 enqueue tests
       pass;ten source refusals,456invalid views and16sticky errors per mode.

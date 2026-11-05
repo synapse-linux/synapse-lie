@@ -1,11 +1,14 @@
-[Latest original-model Q8 CU-mode result](Q8-CU-MODE-MODEL8K-R745.md):
-8/8 commands, review, 147 hashes, exact replay and external retirement pass.
-C1 PP2048/TG128 corpus-walk through8K: AR27.7685 to27.7892 (+0.074536%),
-both whole-curve orders positive. All24samples and local losses retained;
-long-context/default gate pending, normalR718 unchanged. [Full operator
-qualification](Q8-CU-MODE-COMPONENT-R743.md) also passes.
+[Latest original-model Q8 CU-mode result through256K](Q8-CU-MODE-MODEL256K-R746.md):
+All eight original-model commands,all reviews,147hashes,exact saved CPU replay,
+integer-time publication and two external retirement scans pass. Ordinary AR
+26.600333 to26.650369tok/s (+0.188101%);whole-curve
+AB/BA +0.304078%/+0.072384%. All128ARcontext means
+improve. PP1398.553010 to1398.481065 (-0.005144%) is an unchanged-dispatch
+guard with mixed order signs. All768samples/local losses remain;no gain floor
+or fitted context selector. Retain the small benefit for normal shared-core
+delivery;normalR718 remains selected,MTPoptimization paused.
 
-[Latest actual Q8 GPU test and all timing samples](Q8-SUBWAVE-PAIRS-COMPONENT-R741.md):R741 full
+[Earlier Q8 subwave operator test and all timing samples](Q8-SUBWAVE-PAIRS-COMPONENT-R741.md):R741 full
 correctness pass,both shapes slower,privateOFF. Its model retry was not run.
 
 <!-- SPDX-License-Identifier: MIT -->

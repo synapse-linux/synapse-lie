@@ -3,22 +3,25 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
-[R746 full-context Q8 validation is running](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746-PLAN.md):
-same qualified binary through256K, PP2048/TG128; both256K profiles and both
-full256K warmups and measured control-a/candidate-a/candidate-b pass at18:48:31UTC:
-7/8 commands complete.
-Final ABBA performance and retirement remain pending. R745 below stays the
-latest completed model result; normalR718 unchanged, MTP optimization paused.
+[R746 completed original-model Q8 CU-mode test through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746.md):
+All eight original-model commands,all reviews,147hashes,exact saved CPU replay,
+integer-time publication and two external retirement scans pass. Ordinary AR
+26.600333 to26.650369tok/s (+0.188101%);whole-curve
+AB/BA +0.304078%/+0.072384%. All128ARcontext means
+improve. PP1398.553010 to1398.481065 (-0.005144%) is an unchanged-dispatch
+guard with mixed order signs. All768samples/local losses remain;no gain floor
+or fitted context selector. Retain the small benefit for normal shared-core
+delivery;normalR718 remains selected,MTPoptimization paused.
 
-[R745 latest original-model test: Q8 CU-mode](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md):
+[R745 preceding8K model test: Q8 CU-mode](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md):
 all eight commands, review, 147 hashes, exact CPU replay and external retirement
 pass. Canonical C1 corpus-walk, PP2048/chunk2048/TG128, 2K/4K/6K/8K, no MTP.
 Aggregate ordinary AR 27.7685 to 27.7892 tok/s (+0.074536%), positive in both
 whole-curve orders. PP 1619.488 to 1619.912 is an unchanged-dispatch guard
 with mixed order signs. All 24 samples and local losses remain published.
-Small benefit retained; long-context/default gate open, normal R718 selected.
+R746 above closes its long-context gate;normal delivery remains pending.
 
-[R735 latest complete 256K private-model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md):
+[R735 earlier complete256K attention comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md):
 eight commands through256K, review,147 hashes,768 output streams and saved
 replay pass. Chunk-attention PP1398.563 to1397.040tok/s(-0.108879%),both
 orders negative;candidate stays OFF and normalR718 remains selected.
@@ -30,7 +33,7 @@ CPU replay pass. Latency191.692to190.092us(-0.834707%) and156.555to155.484us
 R744shared C17bench/server/captured link passes13CTest cases and861hashes;
 all38selected images plus the exact qualified CU image agree. No numerical
 recompile ororiginal archive replacement. R745 above closes the 2K..8K model
-PP2048/TG128 gate; long-context/default checks remain. MTP optimization paused.
+PP2048/TG128 gate;R746 closes long-context qualification,normal delivery pending. MTP optimization paused.
 
 [R720 actual normal-artifact model result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md)
 is complete through256K:8/8commands,148hashes,exact CPU replay,publication

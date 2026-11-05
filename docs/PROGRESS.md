@@ -1,3 +1,20 @@
+## 2026-11-05 — R746 full256K model result and retirement complete
+
+All eight original-model commands,all reviews,147hashes,exact saved CPU replay,
+integer-time publication and two external retirement scans pass. Ordinary AR
+26.600333 to26.650369tok/s (+0.188101%);whole-curve
+AB/BA +0.304078%/+0.072384%. All128ARcontext means
+improve. PP1398.553010 to1398.481065 (-0.005144%) is an unchanged-dispatch
+guard with mixed order signs. All768samples/local losses remain;no gain floor
+or fitted context selector. Retain the small benefit for normal shared-core
+delivery;normalR718 remains selected,MTPoptimization paused.
+
+Strong `bfd75a7486cc952c70525e4eb3e40cb336b9a690702e96e837a64e44278bac28`;release `b5194fd2f0d357d58f039d1e4ff9adaf66dc0952cfbf314f8161c26d6781e00a` at `2026-11-05T19:00:58.116378+00:00`.
+CPU/GPU peaks87.375/85.000C. No owned GPU job remains.
+[Full curve and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746.md).
+
+Earlier START/checkpoint statements below are historical.
+
 ## 2026-11-05 — R747 prefill SSM source/host preparation; R746 remains active
 
 The selected SSM fixed4 Q8 input projection remains156.917ms/chunk and10.272%

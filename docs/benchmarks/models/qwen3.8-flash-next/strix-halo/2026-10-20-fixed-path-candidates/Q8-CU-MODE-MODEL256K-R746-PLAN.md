@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R746: frozen full-context Q8 CU-mode qualification
 
-This is an admitted, running comparison, not a completed performance result.
-The last completed model result remains [R745 through8K](Q8-CU-MODE-MODEL8K-R745.md).
+This frozen scope is now complete:all eight commands/review/hash/replay and
+external retirement pass. See the [complete R746 result](Q8-CU-MODE-MODEL256K-R746.md).
+The preceding short comparison is [R745 through8K](Q8-CU-MODE-MODEL8K-R745.md).
 NormalR718 remains selected and MTP optimization remains paused.
 
-At the verified2026-11-05T18:48:31Z checkpoint, both actual GPU-masked
+At the historical2026-11-05T18:48:31Z live checkpoint, both actual GPU-masked
 preflights pass; both256K profiles,both full256K warmups and measured control-a/
 candidate-a/candidate-b,including their frozen per-case reviews, exit0:7/8 model commands complete.
 Each proves128 prefill chunks and48ordinary-AR target calls, including
@@ -39,7 +40,7 @@ and a corrected ledger-depth label remain recorded; all happened before freeze.
 Full CPU validation was rerun after the depth-label correction. Postprocessing
 has six sign controls so positive, negative and mixed results remain publishable.
 
-Final acceptance still requires all768complete128-token output streams,
+Final acceptance required all768complete128-token output streams,
 both actual256K dispatch/image proofs, every measured context/order and signed
 profile ledger,147artifact hashes, exact CPU replay, independent integer-time
 publication and two external retirement scans. No gain floor or fitted context
@@ -50,4 +51,5 @@ Plan SHA `ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139`.
 Admission2026-11-05T17:26:55.044432Z. Predecessor R745 release
 `290b2a3a4dca7ddfbe35943494f6fa2c0bf531ff86bbfa812fc8d9f4eb5fe93a`.
 Evidence: `evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/`.
-Release and final result remain pending. This grants no future window.
+Final review and release now pass;the complete result above binds their exact
+receipts. This scope grants no future window.

@@ -91,6 +91,13 @@ corrected before freezing and the full CPU method rerun. No GPU work preceded
 the fresh frozen plan. The actual remote masked preflights and live admission
 pass; local synthetic method records are not model-performance evidence.
 
+A read-only progress observer initially refused a log larger than its32MiB
+cap; a bounded4MiB tail recovered progress without a workload restart. The
+first local retention inventory included its parent's still-changing thermal
+logs. Independent verification caught those two mismatches after exit;the
+corrected snapshot excludes mutable parent logs. Original attempts/failures
+remain. No model result,frozen reviewer or numerical source was changed.
+
 Elapsed driver {x['driver_elapsed_s']:.3f}s, sampled CPU/GPU peaks
 {x['CPU_peak_C']:.3f}/{x['GPU_peak_C']:.3f}C, remote CPU bound100C.
 Strong closure and release pass. Two external scans verify owned PID/start/

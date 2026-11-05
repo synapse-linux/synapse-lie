@@ -3,7 +3,8 @@
 
 Actual source/host tests pass. The candidate HIP object has NOT been compiled,
 run on GPU or timed. No model speedup, default admission or task-quality claim.
-The only active GPU workload remains the separately frozen R746 Q8 comparison.
+The separately frozen R746 comparison is now closed;this SSM preparation
+creates no new GPU admission or model result.
 
 ## Measured target and actual current object
 
@@ -139,7 +140,7 @@ The build driver will compile one private HIP TU,run six named CTests,inspect
 both code objects and link the complete operator against the original archives.
 It checks the embedded images and a masked build-info result. **That driver
 has not run:**no HIP configure,compile,link or new remote stage is claimed.
-R746 must retire first,followed by a fresh frozen build scope/live checks.
+R746 has now retired;the next build still needs its own fresh frozen scope/live checks.
 
 [Build preparation and actual CPU export evidence](../../../../../development/validation/qwen-ssm-cu-mode-build-preparation-r747-2026-11-05.json).
 
@@ -155,8 +156,8 @@ R746 must retire first,followed by a fresh frozen build scope/live checks.
 - [ ] Shared-model PP2048/TG128 evidence and automatic admission if qualified.
 
 No remote stage,build,job,lease or future GPU grant is created by this record.
-R746 must strongly close/release first; any later compile or GPU scope needs
-its own fresh frozen plan and live checks. NormalR718 and MTPpause remain.
+R746 has now strongly closed/released;any later compile or GPU scope still
+needs its own fresh frozen plan and live checks. NormalR718 and MTPpause remain.
 No source,build or service outside this worktree is changed.
 
 [Current phase costs](CURRENT-PHASE-COSTS-R727.md).

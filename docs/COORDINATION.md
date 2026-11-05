@@ -1,3 +1,17 @@
+## 2026-11-05 — R746 FINE:full256K comparison strongly closed/released
+
+Run lie-q8-cu-mode-model256k-20261105-r746,plan `ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139`.
+Eight commands,masked preflights,per-case/final review and driver exit0.
+147collected hashes,exact CPU replay and integer-time publication pass.
+Strong `bfd75a7486cc952c70525e4eb3e40cb336b9a690702e96e837a64e44278bac28`;
+release `b5194fd2f0d357d58f039d1e4ff9adaf66dc0952cfbf314f8161c26d6781e00a` at `2026-11-05T19:00:58.116378+00:00`.
+Two external scans:owned PID/start/groups absent,KFDempty,unchanged boot/modelstat
+and registry/receipt links. Scans precede CPU replay;no later live check claimed.
+CPU100C;owner-waived leases=[]/ports=[],no waived-lock or port claim. No owned
+job,waiter,reservation or future grant. No model hash/conversion,remote build,
+install,tuning,foreign cleanup,deployment ormerge. A later scope needs fresh
+freeze/live checks. Earlier live START/checkpoint statements are historical.
+
 ## 2026-11-05 — R746 START: one full-context Q8 CU-mode comparison active
 
 At18:48:31Z the same supervisor identity remains live;both profiles,both

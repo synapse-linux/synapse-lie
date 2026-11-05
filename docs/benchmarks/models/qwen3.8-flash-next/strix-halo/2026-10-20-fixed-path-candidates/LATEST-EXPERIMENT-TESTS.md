@@ -1,35 +1,43 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-Latest verified checkpoint: **2026-11-05 18:48:31 UTC**. A passed source or
-host test does not mean that a candidate has GPU numerical or model timing
-coverage. The newest preparation is still missing those tests.
+## R746 complete: actual Q8 CU-mode model test through256K
 
-| Experiment | Tests actually completed | Performance evidence | Still required |
-|---|---|---|---|
-| [R747 SSM CU-mode](SSM-CU-MODE-PREPARATION-R747.md) | Native-image/implicit-ABI audit,source/host/sanitizer tests;26 qualifier methods plus3 new ABI-reader methods;both composers and CPU tests pass from the exact isolated export | **Not measured**; no candidate HIP compile or GPU execution | HIP/ISA/ABI audit,full GPU outputs/FP64/graphs/images,full-operator timings,then eligible model comparison |
-| [R746 Q8 through256K](Q8-CU-MODE-MODEL256K-R746-PLAN.md) | Both actual masked preflights,both256K profiles,both full256K warmups and measured control-a/candidate-a/candidate-b exit0 with per-case review;7/8 commands complete | **Running**; no final ABBA result yet | Final control walk,final review/hash/replay,publication and external retirement |
-| [R745 Q8 through8K](Q8-CU-MODE-MODEL8K-R745.md) | Eight model commands,all reviews,147 hashes,exact CPU replay and two external retirement scans | AR27.7685 to27.7892tok/s,+0.074536%;PP1619.488 to1619.912tok/s,unchanged-path guard | Full256K/default admission,covered by the running R746 scope |
-| [R743 Q8 operator](Q8-CU-MODE-COMPONENT-R743.md) | Actual GPU103 full pairs,76 FP64 witnesses,guards,graphs,loaded images and replay | Latency -0.834707%/-0.684132% for the two reached shapes;all24 measured pairs faster | Operator gate complete;model follow-up is R745/R746 |
+All eight original-model commands,all reviews,147hashes,exact saved CPU replay,
+integer-time publication and two external retirement scans pass. Ordinary AR
+26.600333 to26.650369tok/s (+0.188101%);whole-curve
+AB/BA +0.304078%/+0.072384%. All128ARcontext means
+improve. PP1398.553010 to1398.481065 (-0.005144%) is an unchanged-dispatch
+guard with mixed order signs. All768samples/local losses remain;no gain floor
+or fitted context selector. Retain the small benefit for normal shared-core
+delivery;normalR718 remains selected,MTPoptimization paused.
 
-R746 is the only active GPU workload. R747 is private and is not selected by
-the normal build. Its preparation must not be counted as a performance test.
+| Context | Native PP tok/s | CU PP tok/s | Native AR tok/s | CU AR tok/s |
+|---|---:|---:|---:|---:|
+| 2K | 1711.567 | 1712.727 | 27.7744 | 27.8299 |
+| 8K | 1575.997 | 1575.547 | 27.7765 | 27.8271 |
+| 32K | 1496.873 | 1498.378 | 27.5728 | 27.6249 |
+| 128K | 1390.133 | 1390.735 | 26.6228 | 26.6727 |
+| 256K | 1286.432 | 1289.379 | 25.4268 | 25.4758 |
+| Aggregate | 1398.553 | 1398.481 | 26.6003 | 26.6504 |
 
-## R746 active: same Q8 CU-mode binary through256K
+[All128contexts,all768samples,orders and signed profile ledger](Q8-CU-MODE-MODEL256K-R746.md).
+Protocol:C1 corpus-walk-core,PP2048/chunk2048/TG128,noMTP,all2K..256K
+physical frontiers;cache/snapshot protocol unchanged. Same private R744 binary
+OFF/ON;the normal-artifact reference remains R720. No owned GPU job remains
+at the recorded external scans. No future grant.
 
-Both actual masked preflights and both256K profiles/per-case reviews pass.
-The full comparison is still running; no final speed result yet. It requires
-all128contexts with PP2048/chunk2048/TG128, two warmups, four ABBA walks,
-all768complete output streams and the unchanged cache/snapshot protocol.
-[Frozen scope and live checkpoint](Q8-CU-MODE-MODEL256K-R746-PLAN.md).
-R745 below remains the latest completed model test. NormalR718 selected;
-MTP optimization paused. No additional GPU window or normal promotion.
+## R747 SSM preparation: CPU/static gates only
 
-Parallel [R747 SSM prefill preparation](SSM-CU-MODE-PREPARATION-R747.md) passes
-actual source/host normal/sanitizer tests and a fresh selected-image audit.
-Its HIP/GPU numerical/performance gates remain untested. R746 has now also
-passed both full256K warmups and measured control-a/candidate-a/candidate-b;
-the final control walk and final performance remain pending at the verified checkpoint above.
+Actual source/host/sanitizer and separate-image qualifier tests pass. Native
+implicit ABI is inspected;three new reader methods reject33 corrupt metadata
+envelopes. Both composers and CPU tests pass from the isolated112-input export.
+The first export's missing C++ input was caught locally and corrected;failure
+retained. No candidate HIP compile,GPU test or performance result yet.
+[Actual preparation tests and remaining gates](SSM-CU-MODE-PREPARATION-R747.md).
+
+Earlier experiment entries below retain their original scopes. R746 above
+supersedes their historical 'latest result' and pending long-context statements.
 
 ## R745-r2 complete: latest Q8 tested on the original model
 

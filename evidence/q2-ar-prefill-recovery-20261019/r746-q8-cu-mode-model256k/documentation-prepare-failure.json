@@ -1,0 +1,7 @@
+{
+  "scope": "Local documentation helper preparation only",
+  "actual_exit_code": 1,
+  "reason": "Nested local Python string delimiters failed before any file mutation",
+  "benchmark_or_frozen_reviewer_changed": false,
+  "recovered_by_direct_document_update": true
+}
