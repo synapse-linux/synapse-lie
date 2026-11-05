@@ -1,3 +1,25 @@
+## 2026-11-05 — R745-r2 FINE: model comparison and external retirement pass
+
+Run `lie-q8-cu-mode-model8k-20261105-r745-r2`, plan
+`4eb3ee7035428f5f1f385a247567e2a9e13e04a58c9ebd136118efae31dc2bbf`.
+Both masked preflights, eight original-model commands, all case/final reviews
+and driver exit0. 147 collected hashes, exact saved CPU replay and integer-time
+publication checks pass. Strong
+`494dde42fd625093e4768acab18297264c1b6713aa94ff9625011405303e1f14`;
+release `290b2a3a4dca7ddfbe35943494f6fa2c0bf531ff86bbfa812fc8d9f4eb5fe93a`
+at2026-11-05T17:07:04.625025Z. Two external scans verify owned PID/start/groups
+absent, KFD empty, unchanged boot/modelstat and exact registry/receipt links.
+CPU100C, owner-waived leases=[]/ports=[]; no waived-lock or port-scan claim.
+No owned job, waiter, reservation or future grant remains.
+
+The earlier R745-r1 request was withdrawn before stage after local method and
+transport preparation errors. R2 alone was admitted. The local replay JSON-key
+correction changes postprocessing representation only; the original failure
+and frozen reviewer remain. No second GPU run for that correction. No model
+hash/conversion, build, install, tuning, foreign cleanup, deployment or merge.
+Any long-context follow-up needs a fresh frozen scope and live admission.
+NormalR718 selected, MTP optimization paused.
+
 ## 2026-11-05 — R742/R743/R744 terminal and independently released
 
 R742masked CU compile/eight CTests/review0;702hashes. Strong

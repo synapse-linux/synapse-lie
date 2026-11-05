@@ -5,27 +5,27 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R742native-CU compile/eight CTests702hashes;R743full103pairs/76FP64/graphs/31hashes/exact CPU replay pass. CU improves all24pairs,latency-0.834707%/-0.684132%. R744shared C17bench/server/captured link,13CTests,all38native+exactCU images,861hashes pass. Model rates unmeasured;normalR718 selected,MTPpaused.",
+  "latest_completed_block": "R745-r2 closes original-Q2 C1AR 2K..8K PP2048/TG128:8commands/review/147hashes/exact CPU replay/integer-time publication/two external scans pass. AR+0.074536%,both whole-curve orders positive;all24samples/local losses retained. Long-context/default gate pending, normalR718 selected, MTPpaused.",
   "selected": "Normal R718 selected by completed R720 automatic delivery. R735 complete-chunk variant tested and excluded for PP regression;MTP optimization paused.",
   "latest_release": {
-    "label": "lie-q8-cu-mode-model-build-20261105-r744",
-    "plan_sha256": "fb3cb7b3a7c2e2e29cc71b111d0d3f76636bd29d76c4d8968486e899a9bc0cff",
-    "strong_sha256": "1d4c8a35b70252ed0f699b6d5ac1e74063643c0220b9baf11f8b662e3bdd386b",
-    "release_sha256": "e8dcc829c1fb0dd255cfe3ce7b4124b65203bf269fd0528699c11e27ab2efe91",
-    "released_at": "2026-11-05T16:37:03.328925+00:00",
+    "label": "lie-q8-cu-mode-model8k-20261105-r745-r2",
+    "plan_sha256": "4eb3ee7035428f5f1f385a247567e2a9e13e04a58c9ebd136118efae31dc2bbf",
+    "strong_sha256": "494dde42fd625093e4768acab18297264c1b6713aa94ff9625011405303e1f14",
+    "release_sha256": "290b2a3a4dca7ddfbe35943494f6fa2c0bf531ff86bbfa812fc8d9f4eb5fe93a",
+    "released_at": "2026-11-05T17:07:04.625025+00:00",
     "passed": true,
     "retirement_passed": true,
     "actual_launch_exit": 0,
-    "GPU_used": false,
+    "GPU_used": true,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2,
     "future_grant": false,
-    "verification": "evidence/q2-ar-prefill-recovery-20261019/r744-q8-cu-mode-model-build/verification.json"
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/verification.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze and run one canonical same-binary Q8-CU model2K..8K scope using exact R744captured artifact. Reuse qualified ownership/walk gates;adapt profile target to48ordinary-AR Q8calls,not SSMprefill. Bind current R735reference prefixes and R718ON trace counts;unchanged RAM0/liveOFF/SSD0/restoreauto/PP2048/TG128/C1AR/noMTP. No numerical rebuild or gain floor;normalR718/MTPpause remain until model evidence.",
+  "next": "Retain the small positive. Qualify the same supported AR path through256K before automatic normal admission; no fitted context selector or unchanged negative retry.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3220,7 +3220,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and run one canonical same-binary Q8-CU model2K..8K scope using exact R744captured artifact. Reuse qualified ownership/walk gates;adapt profile target to48ordinary-AR Q8calls,not SSMprefill. Bind current R735reference prefixes and R718ON trace counts;unchanged RAM0/liveOFF/SSD0/restoreauto/PP2048/TG128/C1AR/noMTP. No numerical rebuild or gain floor;normalR718/MTPpause remain until model evidence.",
+  "next_action": "Retain the small positive. Qualify the same supported AR path through256K before automatic normal admission; no fitted context selector or unchanged negative retry.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3680,7 +3680,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Close and retain the completed R735 negative qualification;all samples and existing-envelope counterevidence remain. Selected normalR718 and MTP pause preserved.",
+  "current_work": "Completed and retained the R745-r2 small positive model comparison; no GPU job remains.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6976,7 +6976,7 @@
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
   "current_goal_turn_classification": "progress: R735 full8command GPU scope,147hashes,768streams,exact replay and independent publication complete;both existing variant envelopes lose PP in both orders. NormalR718/canonicalR720 pointers reconciled;negative kept private OFF, no new GPU work.",
-  "last_completed_block": "R735 complete original-Q2 C1AR2K..256K model test:8commands/review/147hashes/768streams/replay/publication/two scans pass. PP-0.108879%,both orders and both existing early/late envelopes negative. Private OFF;normalR718 selected;broader2300PP/37AR target open.",
+  "last_completed_block": "R745-r2 closes original-Q2 C1AR 2K..8K PP2048/TG128:8commands/review/147hashes/exact CPU replay/integer-time publication/two external scans pass. AR+0.074536%,both whole-curve orders positive;all24samples/local losses retained. Long-context/default gate pending, normalR718 selected, MTPpaused.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -12205,7 +12205,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-05T13:48:34.458875+00:00",
+  "updated_at": "2026-11-05T17:07:04.625025+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -18135,19 +18135,21 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q2-attention-chunk2048-model256k-20261105-r735",
-    "plan_sha256": "a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f",
-    "strong_sha256": "a0d8ceb717bac7a36a78674060a419a341ce19bcbcbbd34deb60d44cf770ed49",
-    "release_sha256": "a0897a480c3dabf9055f15cc6b65fd1d49a3ad216e5d12092db1d146c5d138cc",
-    "released_at": "2026-11-05T13:48:34.458875+00:00",
+    "label": "lie-q8-cu-mode-model8k-20261105-r745-r2",
+    "plan_sha256": "4eb3ee7035428f5f1f385a247567e2a9e13e04a58c9ebd136118efae31dc2bbf",
+    "strong_sha256": "494dde42fd625093e4768acab18297264c1b6713aa94ff9625011405303e1f14",
+    "release_sha256": "290b2a3a4dca7ddfbe35943494f6fa2c0bf531ff86bbfa812fc8d9f4eb5fe93a",
+    "released_at": "2026-11-05T17:07:04.625025+00:00",
     "passed": true,
-    "future_grant": false,
+    "retirement_passed": true,
+    "actual_launch_exit": 0,
+    "GPU_used": true,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2,
-    "verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/verification.json",
-    "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/external-check.json"
+    "future_grant": false,
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/verification.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -23822,78 +23824,202 @@
   },
   "latest_model_qualification": {
     "passed": true,
+    "decision": "SMALL_POSITIVE_AR_MODEL_RETAIN_LONG_CONTEXT_GATE_PENDING",
+    "actual_original_model_test": true,
+    "selected_normal_build": "build/attention-tagged-normal-r718",
+    "normal_default_changed": false,
+    "shared_C17_model_entry_verified": true,
+    "same_binary_OFF_ON": true,
+    "diagnostic_environment": "LIE_DIAG_Q8_CU_MODE",
+    "actual_CU_calls_OFF_ON": [
+      0,
+      48
+    ],
+    "actual_target_calls_per_profile": 48,
+    "prefill_dispatch_unchanged": true,
+    "unchanged_other_dispatch_geometry_verified": true,
     "aggregate": {
       "PP": {
-        "control_tps": 1398.56300159454,
-        "candidate_tps": 1397.0402639891413,
-        "delta_percent": -0.1088787279273551,
-        "control_ns": 374876211799,
-        "candidate_ns": 375284817134,
-        "tokens_per_arm": 524288
+        "control_tps": 1619.4880587882737,
+        "candidate_tps": 1619.9118815473892,
+        "delta_percent": 0.02617016882684453
       },
       "AR": {
-        "control_tps": 26.5923211205771,
-        "candidate_tps": 26.59629843512656,
-        "delta_percent": 0.014956628010863329,
-        "control_ns": 1232235420572,
-        "candidate_ns": 1232051147265,
-        "tokens_per_arm": 32768
+        "control_tps": 27.76850445693951,
+        "candidate_tps": 27.789202115969672,
+        "delta_percent": 0.07453645572543799
       }
     },
-    "decision": {
-      "state": "FULL_CONTEXT_MODEL_PP_NEGATIVE",
-      "retain_PP_positive": false,
-      "AR_guard_negative_both_orders": false,
-      "retain_for_normal_delivery": false,
-      "normal_artifact_promoted": false,
-      "minimum_gain_threshold": null,
-      "post_hoc_context_selector": false,
-      "all_signed_samples_retained": true
-    },
-    "order_pair_delta_percent": {
-      "PP": {
-        "a": -0.16432534983743555,
-        "b": -0.05337239188583676
+    "per_context": [
+      {
+        "context": 2048,
+        "PP": {
+          "control_tps": 1713.916580936735,
+          "candidate_tps": 1715.5842787514039,
+          "delta_percent": 0.09730332463189217
+        },
+        "AR": {
+          "control_tps": 27.757159873271636,
+          "candidate_tps": 27.782006493988238,
+          "delta_percent": 0.08951427606440632
+        }
       },
-      "AR": {
-        "a": 0.06066414247561529,
-        "b": -0.03071909663670183
-      }
-    },
-    "context_order_sign_counts": {
-      "PP": {
-        "both_positive": 3,
-        "both_negative": 73,
-        "opposed": 52,
-        "includes_tie": 0
+      {
+        "context": 4096,
+        "PP": {
+          "control_tps": 1609.8796294219496,
+          "candidate_tps": 1608.2847168548162,
+          "delta_percent": -0.0990702992935022
+        },
+        "AR": {
+          "control_tps": 27.75717534869015,
+          "candidate_tps": 27.780283733600193,
+          "delta_percent": 0.08325193258951202
+        }
       },
-      "AR": {
-        "both_positive": 24,
-        "both_negative": 11,
-        "opposed": 93,
-        "includes_tie": 0
+      {
+        "context": 6144,
+        "PP": {
+          "control_tps": 1583.2281700949627,
+          "candidate_tps": 1583.2505867153282,
+          "delta_percent": 0.0014158805906161476
+        },
+        "AR": {
+          "control_tps": 27.77721770636408,
+          "candidate_tps": 27.798556073349136,
+          "delta_percent": 0.07681967002823864
+        }
+      },
+      {
+        "context": 8192,
+        "PP": {
+          "control_tps": 1578.1034788835022,
+          "candidate_tps": 1579.8139915204063,
+          "delta_percent": 0.10839039770156322
+        },
+        "AR": {
+          "control_tps": 27.782483927371544,
+          "candidate_tps": 27.795971685937026,
+          "delta_percent": 0.048547705816148756
+        }
+      }
+    ],
+    "whole_curve_orders": {
+      "AB": {
+        "PP": {
+          "control_tps": 1619.8644835847408,
+          "candidate_tps": 1619.733562615688,
+          "delta_percent": -0.008082217394078661
+        },
+        "AR": {
+          "control_tps": 27.780284971104074,
+          "candidate_tps": 27.818810219488846,
+          "delta_percent": 0.1386783772191036
+        }
+      },
+      "BA": {
+        "PP": {
+          "control_tps": 1619.1118088986698,
+          "candidate_tps": 1620.0902397462182,
+          "delta_percent": 0.06043009767273677
+        },
+        "AR": {
+          "control_tps": 27.756733929835036,
+          "candidate_tps": 27.75965697040982,
+          "delta_percent": 0.01053092407117262
+        }
       }
     },
-    "artifact_hashes_verified": 147,
-    "full_output_ID_streams": 768,
-    "complete_physical_frontiers": 128,
+    "context_orders": [
+      {
+        "context": 2048,
+        "order": "AB",
+        "PP_delta_percent": -0.14108061066933075,
+        "AR_delta_percent": 0.24887427373239124
+      },
+      {
+        "context": 2048,
+        "order": "BA",
+        "PP_delta_percent": 0.33609801242551196,
+        "AR_delta_percent": -0.06923909122037442
+      },
+      {
+        "context": 4096,
+        "order": "AB",
+        "PP_delta_percent": 0.05595114786327571,
+        "AR_delta_percent": 0.20201385391878102
+      },
+      {
+        "context": 4096,
+        "order": "BA",
+        "PP_delta_percent": -0.2540384576680821,
+        "AR_delta_percent": -0.03514210805258822
+      },
+      {
+        "context": 6144,
+        "order": "AB",
+        "PP_delta_percent": -0.07067703758087962,
+        "AR_delta_percent": 0.06225894757181383
+      },
+      {
+        "context": 6144,
+        "order": "BA",
+        "PP_delta_percent": 0.07350869454147979,
+        "AR_delta_percent": 0.0913584170201931
+      },
+      {
+        "context": 8192,
+        "order": "AB",
+        "PP_delta_percent": 0.11408975172599867,
+        "AR_delta_percent": 0.04171482529449211
+      },
+      {
+        "context": 8192,
+        "order": "BA",
+        "PP_delta_percent": 0.1026932502960376,
+        "AR_delta_percent": 0.05537999620361944
+      }
+    ],
+    "all24_unprofiled_samples_retained": true,
+    "measured_frontiers": 16,
+    "predeclared_warmup_frontiers": 8,
+    "diagnostic_frontiers": 2,
+    "all_full128_output_streams_identical": true,
+    "excluded_samples": 0,
+    "minimum_gain_threshold": null,
+    "post_hoc_context_fitting": false,
+    "isolated_component_positive_retained": true,
+    "full_context_tested": false,
     "quality_assessed": false,
-    "driver_elapsed_s": 5647.2482207099965,
-    "CPU_peak_C": 87.125,
-    "GPU_peak_C": 85.0,
+    "MTP_optimization_paused": true,
+    "profile_target_control_ns": 8768576,
+    "profile_target_candidate_ns": 8707939,
+    "profile_target_delta_ns": -60637,
+    "profile_other_decode_kernel_delta_ns": 10535,
+    "achieved_bandwidth_or_hardware_cause_proven": false,
+    "CPU_peak_C": 81.375,
+    "GPU_peak_C": 76.0,
+    "driver_elapsed_s": 264.15258767800697,
+    "artifact_hashes_verified": 147,
     "exact_CPU_replay": true,
+    "integer_time_publication_verified": true,
     "external_retirement_passed": true,
-    "label": "R735",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md",
-    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md",
-    "result_sha256": "0c9cb97f030d1665e455db211a9d0fa605430ccc51768bcc5c5448fb4095f8f0",
-    "publication_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/publication-verification.json",
-    "publication_verification_sha256": "c93b0eac038f217269b866c840d7180895cf52ae340eabe6007c2c5024eba652",
-    "model_gate_pending": false,
-    "actual_model_test": true,
-    "normal_selected": "R718",
-    "candidate_default_enabled": false,
-    "both_existing_variant_envelopes_PP_negative": true
+    "plan_sha256": "4eb3ee7035428f5f1f385a247567e2a9e13e04a58c9ebd136118efae31dc2bbf",
+    "strong_sha256": "494dde42fd625093e4768acab18297264c1b6713aa94ff9625011405303e1f14",
+    "release_sha256": "290b2a3a4dca7ddfbe35943494f6fa2c0bf531ff86bbfa812fc8d9f4eb5fe93a",
+    "released_at": "2026-11-05T17:07:04.625025+00:00",
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
+    "goal_complete": false,
+    "next": "Retain the small positive. Qualify the same supported AR path through256K before automatic normal admission; no fitted context selector or unchanged negative retry.",
+    "label": "R745-r2",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md",
+    "record": "docs/development/validation/qwen-q8-cu-mode-model8k-r745-2026-11-05.json",
+    "source_result": "evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/result.json",
+    "source_result_sha256": "a92ba1e5870b9671d6c71f501ecd0023cc8d38d7b59dc0f3dda6c2f4987935a2"
   },
   "latest_model_origin_capture": {
     "label": "R690",
@@ -23944,68 +24070,202 @@
   },
   "latest_model_attempt": {
     "passed": true,
+    "decision": "SMALL_POSITIVE_AR_MODEL_RETAIN_LONG_CONTEXT_GATE_PENDING",
+    "actual_original_model_test": true,
+    "selected_normal_build": "build/attention-tagged-normal-r718",
+    "normal_default_changed": false,
+    "shared_C17_model_entry_verified": true,
+    "same_binary_OFF_ON": true,
+    "diagnostic_environment": "LIE_DIAG_Q8_CU_MODE",
+    "actual_CU_calls_OFF_ON": [
+      0,
+      48
+    ],
+    "actual_target_calls_per_profile": 48,
+    "prefill_dispatch_unchanged": true,
+    "unchanged_other_dispatch_geometry_verified": true,
     "aggregate": {
       "PP": {
-        "control_tps": 1394.4407285664404,
-        "candidate_tps": 1394.5168962578919,
-        "delta_percent": 0.005462239440601202
+        "control_tps": 1619.4880587882737,
+        "candidate_tps": 1619.9118815473892,
+        "delta_percent": 0.02617016882684453
       },
       "AR": {
-        "control_tps": 26.590234759244062,
-        "candidate_tps": 26.581525913073573,
-        "delta_percent": -0.03275204694257461
+        "control_tps": 27.76850445693951,
+        "candidate_tps": 27.789202115969672,
+        "delta_percent": 0.07453645572543799
       }
     },
-    "decision": {
-      "state": "FULL_CONTEXT_MODEL_PP_MIXED",
-      "retain_PP_positive": false,
-      "AR_guard_negative_both_orders": false,
-      "retain_for_normal_delivery": false,
-      "normal_artifact_promoted": false,
-      "minimum_gain_threshold": null,
-      "post_hoc_context_selector": false,
-      "all_signed_samples_retained": true
-    },
-    "normal_promotion": false,
-    "context_order_sign_counts": {
-      "PP": {
-        "both_positive": 27,
-        "both_negative": 36,
-        "opposed": 65,
-        "includes_tie": 0
+    "per_context": [
+      {
+        "context": 2048,
+        "PP": {
+          "control_tps": 1713.916580936735,
+          "candidate_tps": 1715.5842787514039,
+          "delta_percent": 0.09730332463189217
+        },
+        "AR": {
+          "control_tps": 27.757159873271636,
+          "candidate_tps": 27.782006493988238,
+          "delta_percent": 0.08951427606440632
+        }
       },
-      "AR": {
-        "both_positive": 1,
-        "both_negative": 4,
-        "opposed": 123,
-        "includes_tie": 0
-      }
-    },
-    "order_pair_delta_percent": {
-      "PP": {
-        "a": -0.010202747866583373,
-        "b": 0.021116850755498184
+      {
+        "context": 4096,
+        "PP": {
+          "control_tps": 1609.8796294219496,
+          "candidate_tps": 1608.2847168548162,
+          "delta_percent": -0.0990702992935022
+        },
+        "AR": {
+          "control_tps": 27.75717534869015,
+          "candidate_tps": 27.780283733600193,
+          "delta_percent": 0.08325193258951202
+        }
       },
-      "AR": {
-        "a": -0.15449735189311253,
-        "b": 0.0891216564371744
+      {
+        "context": 6144,
+        "PP": {
+          "control_tps": 1583.2281700949627,
+          "candidate_tps": 1583.2505867153282,
+          "delta_percent": 0.0014158805906161476
+        },
+        "AR": {
+          "control_tps": 27.77721770636408,
+          "candidate_tps": 27.798556073349136,
+          "delta_percent": 0.07681967002823864
+        }
+      },
+      {
+        "context": 8192,
+        "PP": {
+          "control_tps": 1578.1034788835022,
+          "candidate_tps": 1579.8139915204063,
+          "delta_percent": 0.10839039770156322
+        },
+        "AR": {
+          "control_tps": 27.782483927371544,
+          "candidate_tps": 27.795971685937026,
+          "delta_percent": 0.048547705816148756
+        }
+      }
+    ],
+    "whole_curve_orders": {
+      "AB": {
+        "PP": {
+          "control_tps": 1619.8644835847408,
+          "candidate_tps": 1619.733562615688,
+          "delta_percent": -0.008082217394078661
+        },
+        "AR": {
+          "control_tps": 27.780284971104074,
+          "candidate_tps": 27.818810219488846,
+          "delta_percent": 0.1386783772191036
+        }
+      },
+      "BA": {
+        "PP": {
+          "control_tps": 1619.1118088986698,
+          "candidate_tps": 1620.0902397462182,
+          "delta_percent": 0.06043009767273677
+        },
+        "AR": {
+          "control_tps": 27.756733929835036,
+          "candidate_tps": 27.75965697040982,
+          "delta_percent": 0.01053092407117262
+        }
       }
     },
-    "artifact_hashes_verified": 147,
-    "full_output_ID_streams": 768,
-    "complete_physical_frontiers": 128,
+    "context_orders": [
+      {
+        "context": 2048,
+        "order": "AB",
+        "PP_delta_percent": -0.14108061066933075,
+        "AR_delta_percent": 0.24887427373239124
+      },
+      {
+        "context": 2048,
+        "order": "BA",
+        "PP_delta_percent": 0.33609801242551196,
+        "AR_delta_percent": -0.06923909122037442
+      },
+      {
+        "context": 4096,
+        "order": "AB",
+        "PP_delta_percent": 0.05595114786327571,
+        "AR_delta_percent": 0.20201385391878102
+      },
+      {
+        "context": 4096,
+        "order": "BA",
+        "PP_delta_percent": -0.2540384576680821,
+        "AR_delta_percent": -0.03514210805258822
+      },
+      {
+        "context": 6144,
+        "order": "AB",
+        "PP_delta_percent": -0.07067703758087962,
+        "AR_delta_percent": 0.06225894757181383
+      },
+      {
+        "context": 6144,
+        "order": "BA",
+        "PP_delta_percent": 0.07350869454147979,
+        "AR_delta_percent": 0.0913584170201931
+      },
+      {
+        "context": 8192,
+        "order": "AB",
+        "PP_delta_percent": 0.11408975172599867,
+        "AR_delta_percent": 0.04171482529449211
+      },
+      {
+        "context": 8192,
+        "order": "BA",
+        "PP_delta_percent": 0.1026932502960376,
+        "AR_delta_percent": 0.05537999620361944
+      }
+    ],
+    "all24_unprofiled_samples_retained": true,
+    "measured_frontiers": 16,
+    "predeclared_warmup_frontiers": 8,
+    "diagnostic_frontiers": 2,
+    "all_full128_output_streams_identical": true,
+    "excluded_samples": 0,
+    "minimum_gain_threshold": null,
+    "post_hoc_context_fitting": false,
+    "isolated_component_positive_retained": true,
+    "full_context_tested": false,
     "quality_assessed": false,
-    "driver_elapsed_s": 5657.962284273002,
-    "CPU_peak_C": 86.25,
-    "GPU_peak_C": 85.0,
-    "label": "R702",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702.md",
-    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md",
-    "full_context_gate_pending": false,
-    "all_context_noninferiority_proven": false,
-    "actual_model_test": true,
+    "MTP_optimization_paused": true,
+    "profile_target_control_ns": 8768576,
+    "profile_target_candidate_ns": 8707939,
+    "profile_target_delta_ns": -60637,
+    "profile_other_decode_kernel_delta_ns": 10535,
+    "achieved_bandwidth_or_hardware_cause_proven": false,
+    "CPU_peak_C": 81.375,
+    "GPU_peak_C": 76.0,
+    "driver_elapsed_s": 264.15258767800697,
+    "artifact_hashes_verified": 147,
     "exact_CPU_replay": true,
-    "external_retirement_passed": true
+    "integer_time_publication_verified": true,
+    "external_retirement_passed": true,
+    "plan_sha256": "4eb3ee7035428f5f1f385a247567e2a9e13e04a58c9ebd136118efae31dc2bbf",
+    "strong_sha256": "494dde42fd625093e4768acab18297264c1b6713aa94ff9625011405303e1f14",
+    "release_sha256": "290b2a3a4dca7ddfbe35943494f6fa2c0bf531ff86bbfa812fc8d9f4eb5fe93a",
+    "released_at": "2026-11-05T17:07:04.625025+00:00",
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
+    "goal_complete": false,
+    "next": "Retain the small positive. Qualify the same supported AR path through256K before automatic normal admission; no fitted context selector or unchanged negative retry.",
+    "label": "R745-r2",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md",
+    "record": "docs/development/validation/qwen-q8-cu-mode-model8k-r745-2026-11-05.json",
+    "source_result": "evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/result.json",
+    "source_result_sha256": "a92ba1e5870b9671d6c71f501ecd0023cc8d38d7b59dc0f3dda6c2f4987935a2"
   },
   "previous_latest_release_before_R701": {
     "label": "lie-ssm-group8-model8k-20261101-r699",
@@ -25713,78 +25973,202 @@
   },
   "latest_actual_model_result": {
     "passed": true,
+    "decision": "SMALL_POSITIVE_AR_MODEL_RETAIN_LONG_CONTEXT_GATE_PENDING",
+    "actual_original_model_test": true,
+    "selected_normal_build": "build/attention-tagged-normal-r718",
+    "normal_default_changed": false,
+    "shared_C17_model_entry_verified": true,
+    "same_binary_OFF_ON": true,
+    "diagnostic_environment": "LIE_DIAG_Q8_CU_MODE",
+    "actual_CU_calls_OFF_ON": [
+      0,
+      48
+    ],
+    "actual_target_calls_per_profile": 48,
+    "prefill_dispatch_unchanged": true,
+    "unchanged_other_dispatch_geometry_verified": true,
     "aggregate": {
       "PP": {
-        "control_tps": 1398.56300159454,
-        "candidate_tps": 1397.0402639891413,
-        "delta_percent": -0.1088787279273551,
-        "control_ns": 374876211799,
-        "candidate_ns": 375284817134,
-        "tokens_per_arm": 524288
+        "control_tps": 1619.4880587882737,
+        "candidate_tps": 1619.9118815473892,
+        "delta_percent": 0.02617016882684453
       },
       "AR": {
-        "control_tps": 26.5923211205771,
-        "candidate_tps": 26.59629843512656,
-        "delta_percent": 0.014956628010863329,
-        "control_ns": 1232235420572,
-        "candidate_ns": 1232051147265,
-        "tokens_per_arm": 32768
+        "control_tps": 27.76850445693951,
+        "candidate_tps": 27.789202115969672,
+        "delta_percent": 0.07453645572543799
       }
     },
-    "decision": {
-      "state": "FULL_CONTEXT_MODEL_PP_NEGATIVE",
-      "retain_PP_positive": false,
-      "AR_guard_negative_both_orders": false,
-      "retain_for_normal_delivery": false,
-      "normal_artifact_promoted": false,
-      "minimum_gain_threshold": null,
-      "post_hoc_context_selector": false,
-      "all_signed_samples_retained": true
-    },
-    "order_pair_delta_percent": {
-      "PP": {
-        "a": -0.16432534983743555,
-        "b": -0.05337239188583676
+    "per_context": [
+      {
+        "context": 2048,
+        "PP": {
+          "control_tps": 1713.916580936735,
+          "candidate_tps": 1715.5842787514039,
+          "delta_percent": 0.09730332463189217
+        },
+        "AR": {
+          "control_tps": 27.757159873271636,
+          "candidate_tps": 27.782006493988238,
+          "delta_percent": 0.08951427606440632
+        }
       },
-      "AR": {
-        "a": 0.06066414247561529,
-        "b": -0.03071909663670183
-      }
-    },
-    "context_order_sign_counts": {
-      "PP": {
-        "both_positive": 3,
-        "both_negative": 73,
-        "opposed": 52,
-        "includes_tie": 0
+      {
+        "context": 4096,
+        "PP": {
+          "control_tps": 1609.8796294219496,
+          "candidate_tps": 1608.2847168548162,
+          "delta_percent": -0.0990702992935022
+        },
+        "AR": {
+          "control_tps": 27.75717534869015,
+          "candidate_tps": 27.780283733600193,
+          "delta_percent": 0.08325193258951202
+        }
       },
-      "AR": {
-        "both_positive": 24,
-        "both_negative": 11,
-        "opposed": 93,
-        "includes_tie": 0
+      {
+        "context": 6144,
+        "PP": {
+          "control_tps": 1583.2281700949627,
+          "candidate_tps": 1583.2505867153282,
+          "delta_percent": 0.0014158805906161476
+        },
+        "AR": {
+          "control_tps": 27.77721770636408,
+          "candidate_tps": 27.798556073349136,
+          "delta_percent": 0.07681967002823864
+        }
+      },
+      {
+        "context": 8192,
+        "PP": {
+          "control_tps": 1578.1034788835022,
+          "candidate_tps": 1579.8139915204063,
+          "delta_percent": 0.10839039770156322
+        },
+        "AR": {
+          "control_tps": 27.782483927371544,
+          "candidate_tps": 27.795971685937026,
+          "delta_percent": 0.048547705816148756
+        }
+      }
+    ],
+    "whole_curve_orders": {
+      "AB": {
+        "PP": {
+          "control_tps": 1619.8644835847408,
+          "candidate_tps": 1619.733562615688,
+          "delta_percent": -0.008082217394078661
+        },
+        "AR": {
+          "control_tps": 27.780284971104074,
+          "candidate_tps": 27.818810219488846,
+          "delta_percent": 0.1386783772191036
+        }
+      },
+      "BA": {
+        "PP": {
+          "control_tps": 1619.1118088986698,
+          "candidate_tps": 1620.0902397462182,
+          "delta_percent": 0.06043009767273677
+        },
+        "AR": {
+          "control_tps": 27.756733929835036,
+          "candidate_tps": 27.75965697040982,
+          "delta_percent": 0.01053092407117262
+        }
       }
     },
-    "artifact_hashes_verified": 147,
-    "full_output_ID_streams": 768,
-    "complete_physical_frontiers": 128,
+    "context_orders": [
+      {
+        "context": 2048,
+        "order": "AB",
+        "PP_delta_percent": -0.14108061066933075,
+        "AR_delta_percent": 0.24887427373239124
+      },
+      {
+        "context": 2048,
+        "order": "BA",
+        "PP_delta_percent": 0.33609801242551196,
+        "AR_delta_percent": -0.06923909122037442
+      },
+      {
+        "context": 4096,
+        "order": "AB",
+        "PP_delta_percent": 0.05595114786327571,
+        "AR_delta_percent": 0.20201385391878102
+      },
+      {
+        "context": 4096,
+        "order": "BA",
+        "PP_delta_percent": -0.2540384576680821,
+        "AR_delta_percent": -0.03514210805258822
+      },
+      {
+        "context": 6144,
+        "order": "AB",
+        "PP_delta_percent": -0.07067703758087962,
+        "AR_delta_percent": 0.06225894757181383
+      },
+      {
+        "context": 6144,
+        "order": "BA",
+        "PP_delta_percent": 0.07350869454147979,
+        "AR_delta_percent": 0.0913584170201931
+      },
+      {
+        "context": 8192,
+        "order": "AB",
+        "PP_delta_percent": 0.11408975172599867,
+        "AR_delta_percent": 0.04171482529449211
+      },
+      {
+        "context": 8192,
+        "order": "BA",
+        "PP_delta_percent": 0.1026932502960376,
+        "AR_delta_percent": 0.05537999620361944
+      }
+    ],
+    "all24_unprofiled_samples_retained": true,
+    "measured_frontiers": 16,
+    "predeclared_warmup_frontiers": 8,
+    "diagnostic_frontiers": 2,
+    "all_full128_output_streams_identical": true,
+    "excluded_samples": 0,
+    "minimum_gain_threshold": null,
+    "post_hoc_context_fitting": false,
+    "isolated_component_positive_retained": true,
+    "full_context_tested": false,
     "quality_assessed": false,
-    "driver_elapsed_s": 5647.2482207099965,
-    "CPU_peak_C": 87.125,
-    "GPU_peak_C": 85.0,
+    "MTP_optimization_paused": true,
+    "profile_target_control_ns": 8768576,
+    "profile_target_candidate_ns": 8707939,
+    "profile_target_delta_ns": -60637,
+    "profile_other_decode_kernel_delta_ns": 10535,
+    "achieved_bandwidth_or_hardware_cause_proven": false,
+    "CPU_peak_C": 81.375,
+    "GPU_peak_C": 76.0,
+    "driver_elapsed_s": 264.15258767800697,
+    "artifact_hashes_verified": 147,
     "exact_CPU_replay": true,
+    "integer_time_publication_verified": true,
     "external_retirement_passed": true,
-    "label": "R735",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md",
-    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md",
-    "result_sha256": "0c9cb97f030d1665e455db211a9d0fa605430ccc51768bcc5c5448fb4095f8f0",
-    "publication_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/publication-verification.json",
-    "publication_verification_sha256": "c93b0eac038f217269b866c840d7180895cf52ae340eabe6007c2c5024eba652",
-    "model_gate_pending": false,
-    "actual_model_test": true,
-    "normal_selected": "R718",
-    "candidate_default_enabled": false,
-    "both_existing_variant_envelopes_PP_negative": true
+    "plan_sha256": "4eb3ee7035428f5f1f385a247567e2a9e13e04a58c9ebd136118efae31dc2bbf",
+    "strong_sha256": "494dde42fd625093e4768acab18297264c1b6713aa94ff9625011405303e1f14",
+    "release_sha256": "290b2a3a4dca7ddfbe35943494f6fa2c0bf531ff86bbfa812fc8d9f4eb5fe93a",
+    "released_at": "2026-11-05T17:07:04.625025+00:00",
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
+    "goal_complete": false,
+    "next": "Retain the small positive. Qualify the same supported AR path through256K before automatic normal admission; no fitted context selector or unchanged negative retry.",
+    "label": "R745-r2",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md",
+    "record": "docs/development/validation/qwen-q8-cu-mode-model8k-r745-2026-11-05.json",
+    "source_result": "evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/result.json",
+    "source_result_sha256": "a92ba1e5870b9671d6c71f501ecd0023cc8d38d7b59dc0f3dda6c2f4987935a2"
   },
   "latest_chunk_model_preparation": {
     "passed": true,
@@ -25854,12 +26238,12 @@
     "external_scans": 2
   },
   "latest_CPU_completion_result": {
-    "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/finish-closed-result.json",
-    "sha256": "dea63f6b49630acbb587f636b59bcaf246134d3dc40b7011a390f6d4a5177d73",
     "passed": true,
-    "all_six_steps_exit0": true,
+    "replay": "evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/independent-exact-CPU-replay.json",
+    "publication": "evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/result.json",
     "new_GPU_work": false,
-    "artifact_promotion": false
+    "original_replay_failure_preserved": true,
+    "comparison": "Same exact JSON representation as frozen CLI"
   },
   "historical_canonical_points_before_R735_reconciliation": {
     "points": [
@@ -26085,7 +26469,217 @@
     },
     "actual_GPU_test": true,
     "model_link_built": true,
-    "model_performance_measured": false,
-    "default_enabled": false
+    "model_performance_measured": true,
+    "default_enabled": false,
+    "model_result": "docs/development/validation/qwen-q8-cu-mode-model8k-r745-2026-11-05.json",
+    "model_report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md",
+    "model_aggregate": {
+      "PP": {
+        "control_tps": 1619.4880587882737,
+        "candidate_tps": 1619.9118815473892,
+        "delta_percent": 0.02617016882684453
+      },
+      "AR": {
+        "control_tps": 27.76850445693951,
+        "candidate_tps": 27.789202115969672,
+        "delta_percent": 0.07453645572543799
+      }
+    },
+    "model_order_results": {
+      "AB": {
+        "PP": {
+          "control_tps": 1619.8644835847408,
+          "candidate_tps": 1619.733562615688,
+          "delta_percent": -0.008082217394078661
+        },
+        "AR": {
+          "control_tps": 27.780284971104074,
+          "candidate_tps": 27.818810219488846,
+          "delta_percent": 0.1386783772191036
+        }
+      },
+      "BA": {
+        "PP": {
+          "control_tps": 1619.1118088986698,
+          "candidate_tps": 1620.0902397462182,
+          "delta_percent": 0.06043009767273677
+        },
+        "AR": {
+          "control_tps": 27.756733929835036,
+          "candidate_tps": 27.75965697040982,
+          "delta_percent": 0.01053092407117262
+        }
+      }
+    }
+  },
+  "historical_latest_model_checkpoint_before_R745": {
+    "latest_actual_model_result": {
+      "passed": true,
+      "aggregate": {
+        "PP": {
+          "control_tps": 1398.56300159454,
+          "candidate_tps": 1397.0402639891413,
+          "delta_percent": -0.1088787279273551,
+          "control_ns": 374876211799,
+          "candidate_ns": 375284817134,
+          "tokens_per_arm": 524288
+        },
+        "AR": {
+          "control_tps": 26.5923211205771,
+          "candidate_tps": 26.59629843512656,
+          "delta_percent": 0.014956628010863329,
+          "control_ns": 1232235420572,
+          "candidate_ns": 1232051147265,
+          "tokens_per_arm": 32768
+        }
+      },
+      "decision": {
+        "state": "FULL_CONTEXT_MODEL_PP_NEGATIVE",
+        "retain_PP_positive": false,
+        "AR_guard_negative_both_orders": false,
+        "retain_for_normal_delivery": false,
+        "normal_artifact_promoted": false,
+        "minimum_gain_threshold": null,
+        "post_hoc_context_selector": false,
+        "all_signed_samples_retained": true
+      },
+      "order_pair_delta_percent": {
+        "PP": {
+          "a": -0.16432534983743555,
+          "b": -0.05337239188583676
+        },
+        "AR": {
+          "a": 0.06066414247561529,
+          "b": -0.03071909663670183
+        }
+      },
+      "context_order_sign_counts": {
+        "PP": {
+          "both_positive": 3,
+          "both_negative": 73,
+          "opposed": 52,
+          "includes_tie": 0
+        },
+        "AR": {
+          "both_positive": 24,
+          "both_negative": 11,
+          "opposed": 93,
+          "includes_tie": 0
+        }
+      },
+      "artifact_hashes_verified": 147,
+      "full_output_ID_streams": 768,
+      "complete_physical_frontiers": 128,
+      "quality_assessed": false,
+      "driver_elapsed_s": 5647.2482207099965,
+      "CPU_peak_C": 87.125,
+      "GPU_peak_C": 85.0,
+      "exact_CPU_replay": true,
+      "external_retirement_passed": true,
+      "label": "R735",
+      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md",
+      "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md",
+      "result_sha256": "0c9cb97f030d1665e455db211a9d0fa605430ccc51768bcc5c5448fb4095f8f0",
+      "publication_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/publication-verification.json",
+      "publication_verification_sha256": "c93b0eac038f217269b866c840d7180895cf52ae340eabe6007c2c5024eba652",
+      "model_gate_pending": false,
+      "actual_model_test": true,
+      "normal_selected": "R718",
+      "candidate_default_enabled": false,
+      "both_existing_variant_envelopes_PP_negative": true
+    },
+    "latest_model_attempt": {
+      "passed": true,
+      "aggregate": {
+        "PP": {
+          "control_tps": 1394.4407285664404,
+          "candidate_tps": 1394.5168962578919,
+          "delta_percent": 0.005462239440601202
+        },
+        "AR": {
+          "control_tps": 26.590234759244062,
+          "candidate_tps": 26.581525913073573,
+          "delta_percent": -0.03275204694257461
+        }
+      },
+      "decision": {
+        "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+        "retain_PP_positive": false,
+        "AR_guard_negative_both_orders": false,
+        "retain_for_normal_delivery": false,
+        "normal_artifact_promoted": false,
+        "minimum_gain_threshold": null,
+        "post_hoc_context_selector": false,
+        "all_signed_samples_retained": true
+      },
+      "normal_promotion": false,
+      "context_order_sign_counts": {
+        "PP": {
+          "both_positive": 27,
+          "both_negative": 36,
+          "opposed": 65,
+          "includes_tie": 0
+        },
+        "AR": {
+          "both_positive": 1,
+          "both_negative": 4,
+          "opposed": 123,
+          "includes_tie": 0
+        }
+      },
+      "order_pair_delta_percent": {
+        "PP": {
+          "a": -0.010202747866583373,
+          "b": 0.021116850755498184
+        },
+        "AR": {
+          "a": -0.15449735189311253,
+          "b": 0.0891216564371744
+        }
+      },
+      "artifact_hashes_verified": 147,
+      "full_output_ID_streams": 768,
+      "complete_physical_frontiers": 128,
+      "quality_assessed": false,
+      "driver_elapsed_s": 5657.962284273002,
+      "CPU_peak_C": 86.25,
+      "GPU_peak_C": 85.0,
+      "label": "R702",
+      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702.md",
+      "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md",
+      "full_context_gate_pending": false,
+      "all_context_noninferiority_proven": false,
+      "actual_model_test": true,
+      "exact_CPU_replay": true,
+      "external_retirement_passed": true
+    },
+    "latest_release": {
+      "label": "lie-q8-cu-mode-model-build-20261105-r744",
+      "plan_sha256": "fb3cb7b3a7c2e2e29cc71b111d0d3f76636bd29d76c4d8968486e899a9bc0cff",
+      "strong_sha256": "1d4c8a35b70252ed0f699b6d5ac1e74063643c0220b9baf11f8b662e3bdd386b",
+      "release_sha256": "e8dcc829c1fb0dd255cfe3ce7b4124b65203bf269fd0528699c11e27ab2efe91",
+      "released_at": "2026-11-05T16:37:03.328925+00:00",
+      "passed": true,
+      "retirement_passed": true,
+      "actual_launch_exit": 0,
+      "GPU_used": false,
+      "leases": [],
+      "ports": [],
+      "lease_policy": "owner-waived-five-fds",
+      "external_scans": 2,
+      "future_grant": false,
+      "verification": "evidence/q2-ar-prefill-recovery-20261019/r744-q8-cu-mode-model-build/verification.json"
+    },
+    "latest_CPU_completion_result": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/finish-closed-result.json",
+      "sha256": "dea63f6b49630acbb587f636b59bcaf246134d3dc40b7011a390f6d4a5177d73",
+      "passed": true,
+      "all_six_steps_exit0": true,
+      "new_GPU_work": false,
+      "artifact_promotion": false
+    },
+    "latest_completed_block": "R742native-CU compile/eight CTests702hashes;R743full103pairs/76FP64/graphs/31hashes/exact CPU replay pass. CU improves all24pairs,latency-0.834707%/-0.684132%. R744shared C17bench/server/captured link,13CTests,all38native+exactCU images,861hashes pass. Model rates unmeasured;normalR718 selected,MTPpaused.",
+    "last_completed_block": "R735 complete original-Q2 C1AR2K..256K model test:8commands/review/147hashes/768streams/replay/publication/two scans pass. PP-0.108879%,both orders and both existing early/late envelopes negative. Private OFF;normalR718 selected;broader2300PP/37AR target open.",
+    "current_work": "Close and retain the completed R735 negative qualification;all samples and existing-envelope counterevidence remain. Selected normalR718 and MTP pause preserved."
   }
 }

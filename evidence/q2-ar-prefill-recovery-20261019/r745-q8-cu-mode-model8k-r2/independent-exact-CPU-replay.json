@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "saved_review_exactly_reproduced": true,
+  "frozen_reviewer_changed": false,
+  "plan_sha256": "4eb3ee7035428f5f1f385a247567e2a9e13e04a58c9ebd136118efae31dc2bbf",
+  "strong_sha256": "494dde42fd625093e4768acab18297264c1b6713aa94ff9625011405303e1f14",
+  "reviewer_sha256": "24fec50d5485785c08521a38458068d947db526ba1dd111e4b2060fba9e65173",
+  "actual_CPU_replay": true,
+  "new_GPU_work": false,
+  "read_only_path_mapping": "Remote logical names map only to hash-verified collected files and pinned local binaries; no frozen assertions or artifact bytes changed",
+  "artifact_hashes_verified": 147,
+  "saved_artifact_hashes_reverified_after_replay": true,
+  "final_progress_journal_verified": true,
+  "comparison_representation": "Exact JSON roundtrip used by the frozen remote CLI; integer object keys become strings; no values removed or rounded"
+}

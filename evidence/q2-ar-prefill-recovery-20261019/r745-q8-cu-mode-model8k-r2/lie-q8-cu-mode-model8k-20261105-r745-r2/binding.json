@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "shared_frontends": true,
+  "C17_phase_owner": true,
+  "all38_selected_GPU_images_exact": true,
+  "accepted_full_function_metadata_exact": true,
+  "actual_host_call_chain_verified": true,
+  "complete_model_overhead_included": true,
+  "build_receipt_sha256": "8ddc12ce57113507e25187d65a79971c102498cd864ac4e967b9f47e23819af5",
+  "binary_sha256": "7d03d7ef86f30a40b21b8cf1b29316e70da9000dd0ca7caa68d81eedd610d167",
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "native_kernel": "lie::qwen_hip::vector::mul_mat_vec_q8_k_cooperative(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+  "candidate_kernel": "lie::qwen_hip::vector::mul_mat_vec_q8_k_cu_mode(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+  "expected_image": {
+    "parent": {
+      "bytes": 1245528,
+      "sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+    },
+    "candidate": {
+      "bytes": 56872,
+      "sha256": "dd5eb3a45b3947eb3df5ecd1c59ba95c4c259f30cffd96359a244c7b93813b0c"
+    }
+  },
+  "model_launch_verified": false,
+  "actual_linked_key_intercepted": true,
+  "original_archives_unchanged": true
+}

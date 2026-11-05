@@ -57,7 +57,7 @@ archives and the numerical oracle are outside the timed interval. Full saved
 CPU replay matches the frozen GPU review;all31artifact hashes are checked
 before andafter replay. Raw synthetic arrays remain on.157 outside Git.
 
-## Shared model linkage completed by R744; model execution pending
+## Shared model linkage R744 and actual model execution R745 complete
 
 The actual bench,server andcaptured-bench clients now link the exact qualified
 CU object through a private C17 ordinary-AR selector. All original model/core
@@ -72,18 +72,20 @@ actual linked HIP bridge is intercepted using the actual imported8byte host
 key object. Its address is required;the old stored-value mistake is explicitly
 rejected. Failed residency,wrong block size andwrong LDS remain errors.
 
-The benefit is not admitted to the normal model yet. The next gate is the
-canonical original-Q2 C1AR/noMTP corpus-walk,PP2048/chunk2048/TG128 at2K/4K/
-6K/8K,with two profiles,two process warmups andfull ABBA,unchanged capacity/
-cache/snapshot policy,full output IDs andactual CU/native dispatch proof.
-Only supported model evidence can justify automatic normal selection andthe
-later256K curve. R735 remains the latest completed original-model benchmark.
+The benefit is not admitted to the normal model yet. R745-r2 now completes
+the canonical original-Q2 C1AR/noMTP PP2048/chunk2048/TG128 corpus-walk at
+2K/4K/6K/8K, two profiles, two process warmups and full ABBA. All eight commands,
+147hashes, exact replay and external retirement pass. AR27.7685to27.7892tok/s
+(+0.074536%), positive in both whole-curve orders; two individual order cells
+lose. PP guard has mixed order signs. The small positive is retained without
+a gain floor. The same supported path still needs long-context qualification
+and automatic normal delivery. [Full model test and all samples](Q8-CU-MODE-MODEL8K-R745.md).
 
 - [x] One-axis source,actual ISA/descriptors and exact native control.
 - [x] Full GPU arrays/FP64/guards/changed graphs/loaded images.
 - [x] Both reached shapes,all timings,exact saved CPU replay andretirement.
 - [x] Shared C17model linkage,13tests andthree exact client compositions.
-- [ ] Actual original-model2K..8K PP2048/TG128 andwhole-model guards.
+- [x] Actual original-model2K..8K PP2048/TG128 andwhole-model guards: R745-r2.
 - [ ] Long-context follow-up andnormal default admission when qualified.
 
 No owned job,waiter,reservation orfuture grant remains. Scope CPU100C,

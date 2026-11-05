@@ -1,4 +1,35 @@
-## 2026-11-05 — Q8 CU-mode positive and shared model linkage tested
+## 2026-11-05 — R745-r2 actual Q8 CU-mode model test complete
+
+All eight original-model commands, both masked preflights, per-case/final
+reviews, 147 collected hashes, exact CPU replay and two external retirement
+scans pass. Same saved R744 binary OFF/ON, shared C17 core, canonical C1
+corpus-walk PP2048/chunk2048/TG128 at2K/4K/6K/8K, noMTP; unchanged capacity,
+cache, snapshots and physical corpus. All24complete128-token output streams
+match the selected reference. Profiles prove48native-to-CU ordinary-AR calls,
+zero target prefill calls and identical other counts/geometries.
+
+Aggregate AR27.7685to27.7892tok/s (+0.074536%); whole-curve AB+0.138678% and
+BA+0.010531%. Retain the small positive. Two individual AR order cells lose
+and remain published. PP1619.488to1619.912 (+0.026170%) is an unchanged-dispatch
+guard with mixed order signs. No gain floor or fitted context selector.
+NormalR718 remains selected; long-context/default gate open, MTP paused.
+
+Initial R745-r1 launcher was withdrawn before stage due to SSH argument size;
+r2 uses the existing qualified streaming transport and identical artifacts.
+Local method/runtime failures and first CPU replay failure remain. The replay
+failure was Python integer shape-map keys versus JSON string keys; comparing
+the frozen remote CLI's same JSON serialization reproduces all data exactly.
+No frozen review, numerical code or saved sample was changed or rerun on GPU.
+
+Strong `494dde42fd625093e4768acab18297264c1b6713aa94ff9625011405303e1f14`;
+release `290b2a3a4dca7ddfbe35943494f6fa2c0bf531ff86bbfa812fc8d9f4eb5fe93a`
+at2026-11-05T17:07:04.625025Z. Owner-waived leases=[]/ports=[]; owned PID/start/
+groups absent, KFD empty and unchanged boot/modelstat/registry links verified.
+No owned GPU work, waiter, reservation or future grant remains. No deployment,
+merge, push, model hash/conversion, installation, tuning or task-quality claim.
+[Full table, all24samples, AB/BA cells and signed profile ledger](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md).
+
+## Earlier checkpoint — Q8 CU-mode positive and shared model linkage tested
 
 R742one native-body CU-mode compile/eight CTests/702hashes passes.
 R743full GPU103pairs/76FP64/guards/graphs/loaded images,31hashes andexact saved

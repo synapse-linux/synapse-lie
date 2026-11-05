@@ -80,8 +80,13 @@
       R742/R743distinct native-body CU-mode compile/GPU gates pass;all24pairs
       improve,latency-0.834707%/-0.684132%. Small positive retained. R744shared
       C17bench/server/captured linkage,13normal/sanitizer/key CTests and861hashes
-      pass;all38native+qualifiedCU images exact. Original-model2K..8K PP2048/
-      TG128 andlong-context/default gates remain open;no claimed model gain.
+      pass;all38native+qualifiedCU images exact. R745-r2 closes the original-model
+      2K..8K PP2048/TG128 gate:8commands/review/147hashes/exact CPU replay/two
+      scans pass,all24full output streams match. AR27.7685to27.7892tok/s
+      (+0.074536%),whole-curve AB+0.138678%/BA+0.010531%;small gain retained,
+      two losing individual AR cells remain. Prefill dispatch unchanged,
+      guard order signs mixed. Long-context/default gates remain open.
+      [Actual model tests and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md).
       [Complete CU result andremaining checks](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md).
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
 

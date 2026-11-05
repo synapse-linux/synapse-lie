@@ -13,15 +13,20 @@
   "operator_performance_measured": true,
   "component_positive_retained": true,
   "model_link_built": true,
-  "model_performance_measured": false,
+  "model_performance_measured": true,
   "model_selector_automatic": false,
   "default_enabled": false,
   "candidate_image_sha256": "dd5eb3a45b3947eb3df5ecd1c59ba95c4c259f30cffd96359a244c7b93813b0c",
   "native_image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
-  "actual_runtime_caller": "R743lie_qualify_q8_cu_mode;R744shared model wrapper linked,model runtime gate pending",
+  "actual_runtime_caller": "R743lie_qualify_q8_cu_mode;R744shared C17 model submit;R745-r2 actual captured corpus-walk OFF/ON dispatch verified",
   "qualification": "docs/development/validation/qwen-q8-cu-mode-component-r743-2026-11-05.json",
   "qualification_sha256": "748f279cc9d50dff70a94ca62f73613dc3d5e8e1783280e25151a2f030c0ee82",
   "normal_selected": "R718",
   "MTP_optimization_paused": true,
-  "future_grant": false
+  "future_grant": false,
+  "model_qualification": "docs/development/validation/qwen-q8-cu-mode-model8k-r745-2026-11-05.json",
+  "model_qualification_sha256": "a92ba1e5870b9671d6c71f501ecd0023cc8d38d7b59dc0f3dda6c2f4987935a2",
+  "model_report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md",
+  "model_AR_delta_percent": 0.07453645572543799,
+  "long_context_qualified": false
 }

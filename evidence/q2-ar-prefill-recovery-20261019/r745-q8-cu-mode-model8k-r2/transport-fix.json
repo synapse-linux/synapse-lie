@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "withdrawn_original_plan_sha256": "3e90828cabeacbab92ad533adfd1c9a3a2e13c17b68afc530c66535a89c609df",
+  "reference_launcher": "r720-attention-tagged-normal-model256k/launch-window.py",
+  "reference_launcher_sha256": "ddcae63f5286f21a79729b0f63f0581e86b335e5b7a3fd7f96061f2cef7adb53",
+  "exact_qualified_streaming_launcher": true,
+  "numerical_binary_unchanged": true,
+  "core_walk_protocol_unchanged": true,
+  "runner_bytes": 160806,
+  "stage_or_GPU_started": false,
+  "future_grant": false
+}

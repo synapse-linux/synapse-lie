@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## R745-r2 complete: latest Q8 tested on the original model
+
+Eight commands, two masked preflights, every per-case/final review, 147 hashes,
+exact saved CPU replay and two external retirement scans pass. Same R744
+binary OFF/ON, C1 corpus-walk, PP2048/chunk2048/TG128, no MTP; cache/snapshot
+policy and all 24 complete output streams match the selected reference.
+
+| Context | Native PP tok/s | CU PP tok/s | Native AR tok/s | CU AR tok/s |
+|---|---:|---:|---:|---:|
+| 2K | 1713.917 | 1715.584 | 27.7572 | 27.7820 |
+| 4K | 1609.880 | 1608.285 | 27.7572 | 27.7803 |
+| 6K | 1583.228 | 1583.251 | 27.7772 | 27.7986 |
+| 8K | 1578.103 | 1579.814 | 27.7825 | 27.7960 |
+| Aggregate | 1619.488 | 1619.912 | 27.7685 | 27.7892 |
+
+AR +0.074536%; whole-curve AB/BA +0.138678%/+0.010531%. Retain the small
+positive. Two individual AR order cells lose and remain visible. PP guard
++0.026170%, with opposing order signs; prefill dispatch is unchanged.
+Actual profiles prove native48/CU0 versus native0/CU48 ordinary-AR calls;
+other counts/geometries match. Normal R718 remains selected. Long-context
+qualification and automatic normal delivery remain open; MTP stays paused.
+
+[Full test, every sample/order and signed profile ledger](Q8-CU-MODE-MODEL8K-R745.md).
+R735 below is the latest completed private 256K comparison, not the latest
+model test of any context. R745-r1 was withdrawn before stage; local method,
+runtime and replay-format failures are retained separately from passed GPU work.
+
 ## R743 complete: Q8 CU-mode positive; shared model link tested
 
 | Q8 shape, K2560 | Native us/call | CU candidate us/call | Latency change | Faster pairs |
@@ -14,8 +41,9 @@ CPU replay pass. Latency191.692to190.092us(-0.834707%) and156.555to155.484us
 (-0.684132%);all24pairs andboth orders improve. Retain the small positive.
 R744shared C17bench/server/captured link passes13CTest cases and861hashes;
 all38selected images plus the exact qualified CU image agree. No numerical
-recompile ororiginal archive replacement. Actual model PP2048/TG128 remains
-pending;normalR718 unchanged,MTP optimization paused.
+recompile ororiginal archive replacement. The R745 result above now closes
+the previously pending 2K..8K model PP2048/TG128 gate. Long-context/default
+checks remain; normal R718 unchanged, MTP optimization paused.
 
 [Complete actual tests andall28pairs](Q8-CU-MODE-COMPONENT-R743.md).
 The following R741 negative is another geometry axis andstays excluded.
@@ -33,8 +61,8 @@ real shapes are slower in every measured pair;privateOFF,normalR718 unchanged.
 | M13312 | 156.784922 | 166.709988 | +6.330370% | 0/12 |
 
 [Complete actual test and all28 timing pairs](Q8-SUBWAVE-PAIRS-COMPONENT-R741.md).
-These are operator timings,not model PP/TG. R735 below remains the latest
-original-model corpus-walk;no unchanged model retry follows this operator loss.
+These are operator timings, not model PP/TG. R735 was the latest model test at
+that checkpoint; R745 above is newer. No unchanged model retry follows R741's loss.
 R740 compile/link/five CTests pass;its frozen review-path failure remains1,
 with separate682hash artifact audit passed. R739's numeric failure remains
 failed and is superseded only by the corrected R741 image/test.

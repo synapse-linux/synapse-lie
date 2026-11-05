@@ -3,7 +3,15 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
-[R735 latest complete original-model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md):
+[R745 latest original-model test: Q8 CU-mode](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md):
+all eight commands, review, 147 hashes, exact CPU replay and external retirement
+pass. Canonical C1 corpus-walk, PP2048/chunk2048/TG128, 2K/4K/6K/8K, no MTP.
+Aggregate ordinary AR 27.7685 to 27.7892 tok/s (+0.074536%), positive in both
+whole-curve orders. PP 1619.488 to 1619.912 is an unchanged-dispatch guard
+with mixed order signs. All 24 samples and local losses remain published.
+Small benefit retained; long-context/default gate open, normal R718 selected.
+
+[R735 latest complete 256K private-model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md):
 eight commands through256K, review,147 hashes,768 output streams and saved
 replay pass. Chunk-attention PP1398.563 to1397.040tok/s(-0.108879%),both
 orders negative;candidate stays OFF and normalR718 remains selected.
@@ -14,8 +22,8 @@ CPU replay pass. Latency191.692to190.092us(-0.834707%) and156.555to155.484us
 (-0.684132%);all24pairs andboth orders improve. Retain the small positive.
 R744shared C17bench/server/captured link passes13CTest cases and861hashes;
 all38selected images plus the exact qualified CU image agree. No numerical
-recompile ororiginal archive replacement. Actual model PP2048/TG128 remains
-pending;normalR718 unchanged,MTP optimization paused.
+recompile ororiginal archive replacement. R745 above closes the 2K..8K model
+PP2048/TG128 gate; long-context/default checks remain. MTP optimization paused.
 
 [R720 actual normal-artifact model result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md)
 is complete through256K:8/8commands,148hashes,exact CPU replay,publication

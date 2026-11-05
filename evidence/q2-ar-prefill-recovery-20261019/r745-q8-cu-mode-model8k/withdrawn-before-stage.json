@@ -1,0 +1,13 @@
+{
+  "withdrawn": true,
+  "plan_sha256": "3e90828cabeacbab92ad533adfd1c9a3a2e13c17b68afc530c66535a89c609df",
+  "label": "lie-q8-cu-mode-model8k-20261105-r745",
+  "reason": "160803-byte runner exceeds Linux per-argument limit in old SSH launcher;use already-qualified streaming transport",
+  "remote_stage_started": false,
+  "remote_job_started": false,
+  "GPU_used": false,
+  "admitted": false,
+  "owned_FD": false,
+  "no_future_grant": true,
+  "failed_local_method_attempts_retained": true
+}
