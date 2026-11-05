@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
-# R720: automatic normal-attention model test is running
+# R720: frozen scope and earlier live checkpoint
+
+Completed result: [all128contexts and every sample](ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md).
+All8commands/review,148hashes,replay/publication/external retirement pass.
+Subsequent normal selection is recorded separately;the earlier checkpoint below
+is historical and superseded by the terminal receipts.
 
 At the saved checkpoint 2026-11-05T08:58:42.247947+00:00,**6/8 commands pass**:
 both complete256K diagnostic commands,both complete128-frontier warmups and

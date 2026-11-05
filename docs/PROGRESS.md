@@ -1,4 +1,29 @@
-## 2026-11-05 — R720 actual automatic GPU path passes; throughput comparison live
+## 2026-11-05 — R720 normal delivery complete; first HC-up GPU parity test fails
+
+All8 original-Q2 C1AR PP2048/chunk2048/TG128 full2K..256K commands/reviews pass.
+148hashes,exact saved CPU replay,two external retirement scans and independent
+integer-time publication verification pass. PP1391.687686to1396.899737tok/s,
++0.374513%;AB+0.710280%/BA+0.039025%. AR26.580512to26.606093tok/s is an
+unchanged-dispatch guard,not an isolated decode gain. All768samples/128contexts
+remain,including2KPP-0.246526%and9both-negative context pairs. Diagnostic
+target/other-kernel sums worsen;no hardware cause inferred. Exact normal R718
+bench/server/captured composition is selected locally after independent
+publication;R654 retained. No deployment,merge,push or task-quality claim.
+The initial CPU admission script compared the public-bench hash with the
+actually measured captured frontend and exited1;the corrected role check
+passes,with that failure/source retained. No model/GPU work was repeated.
+
+R721 then actually runs the separate private HC-up fixture. Masked preflight
+passes,but the first exact output check exits1 before any completed numerical
+case or timing. All21failure-artifact hashes and two external scans pass;
+owned groups absent,KFD empty,model metadata unchanged. Strict oracle remains.
+Old archive ordering retained only the8-byte header;full failed arrays and
+module capture must precede the refusal in the diagnostic follow-up. Earlier
+CPU/static passes are not numerical GPU qualification. HC-up remains excluded,
+normalR718 selected,MTP optimization paused,broader2300PP/37ARtarget open.
+[Actual latest tests and every measurement](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
+## 2026-11-05 — earlier R720 live checkpoint, superseded by terminal receipts
 
 The normal R654 versus automatic R718 full256K C1AR comparison is admitted
 under plan8930a6e0. Both256K diagnostic commands and independent case reviews

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "actual_model_results_read": false,
+  "actual_premature_admission_exit_code": 1,
+  "refused": "Missing completed result",
+  "no_admission_written": true
+}

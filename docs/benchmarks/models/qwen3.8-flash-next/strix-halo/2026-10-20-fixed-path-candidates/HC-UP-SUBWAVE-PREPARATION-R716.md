@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R716: private C1 HC-up/mix subwave preparation
 
+Subsequent actual GPU gate: [R721](HC-UP-SUBWAVE-COMPONENT-R721.md) fails its
+first exact output comparison. Zero qualified cases/timings;the private path
+stays excluded. The CPU/static preparation below is not GPU parity evidence.
+
+
 A distinct private numerical instance is implemented and compiled for gfx1151.
 Four focused normal/ASan/UBSan/LSan tests,source composition,actual host link,
 compiled-entry interception and complete native-image import pass. GPU numerics,launches,complete operator

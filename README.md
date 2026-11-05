@@ -3,24 +3,23 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
-[R720 actual normal-artifact model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720-PLAN.md)
-is running:6/8commands pass at the saved Nov5 checkpoint,both256K profiles,
-both full warmups and first measured control/candidate pair. Automatic tagged
-GPU dispatch and each completed case review pass. Candidate-b/control-b and
-final PP/TG remain pending. R719 capture failure is preserved;normalR654 still selected.
+[R720 actual normal-artifact model result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md)
+is complete through256K:8/8commands,148hashes,exact CPU replay,publication
+verification and external retirement pass. Aggregate PP1391.688to1396.900
+(+0.374513%),both orders positive;ordinary AR26.5805to26.6061,unchanged dispatch.
+Normal R718 is selected by the separate artifact-admission receipt;R654 remains
+retained. The2K PP loss and every other signed sample remain;no fitted cutoff
+or gain floor. No deployment or new task-quality result;MTP optimization paused.
 
-**Latest preparation is not benchmarked:** R716/R717 HC-up has no GPU timings;
-[R718 automatic attention delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md)
-has 19 passing CPU/sanitizer CTests and passing three-frontend build/image audits;
-actual default GPU launch now passes in R720;full unprofiled PP/TG remains open. R715 below remains the latest completed model performance test.
+[R721 actual HC-up GPU failure](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-COMPONENT-R721.md):
+first exact comparison exits1,zero qualified numerical/timing cases. All21
+failure artifacts and two external scans verify retirement. Private HC-up stays
+excluded;normal R718 is independent. Diagnostic failure retention is next.
 
-[R715 complete original-model comparison through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715.md):
-all8 commands,147 hashes,exact CPU replay,publication verification and external
-retirement pass. Aggregate PP1395.992 to1398.527 tok/s(+0.181577%),both full-curve
-orders positive;AR26.5964 to26.6069. At2K PP1713.862 to1714.631;at256K
-1286.997 to1288.723. The8K PP loss(-0.092580%) and every signed cell remain.
-Retained for automatic normal delivery qualification;normalR654 is still selected,
-MTP optimization paused. This completed result supersedes the earlier live checkpoint.
+The earlier [R715 full256K result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715.md)
+retains its private same-binary PP+0.181577%scope;it is not substituted for the
+new normal-artifact measurement. Earlier live/selected checkpoints below are
+historical and superseded by the completed receipts above.
 
 [R716 private HC-up preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-PREPARATION-R716.md)
 passes four CPU/sanitizer tests,local HIP compilation and actual native-object

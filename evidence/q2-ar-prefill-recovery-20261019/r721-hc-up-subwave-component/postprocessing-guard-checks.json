@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "local_method_pins_still_exact": true,
+  "new_remote_queries": 0,
+  "new_admission": false,
+  "actual_premature_publication_refusals": [
+    {
+      "program": "collect.py",
+      "actual_exit_code": 1,
+      "refused": "Keeper has not terminated"
+    },
+    {
+      "program": "replay.py",
+      "actual_exit_code": 1,
+      "refused": "verification.json"
+    },
+    {
+      "program": "publish-result.py",
+      "actual_exit_code": 1,
+      "refused": "window-plan.json"
+    }
+  ],
+  "no_partial_report_or_archive_written": true
+}

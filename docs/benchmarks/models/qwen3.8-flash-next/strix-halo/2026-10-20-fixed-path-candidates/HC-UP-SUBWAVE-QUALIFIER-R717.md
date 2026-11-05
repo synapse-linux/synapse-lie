@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R717: compiled HC-up fixture and tested independent saved-data reader
 
+Subsequent actual GPU gate: [R721](HC-UP-SUBWAVE-COMPONENT-R721.md) fails its
+first exact output comparison. Zero qualified cases/timings;the private path
+stays excluded. The CPU/static preparation below is not GPU parity evidence.
+
+
 This is CPU/static preparation. No R716/R717 GPU kernel executes and no
 operator speed or model PP/TG result is available. Normal R654 is unchanged;
 MTP work remains paused. R715's separate original-model window is now closed.

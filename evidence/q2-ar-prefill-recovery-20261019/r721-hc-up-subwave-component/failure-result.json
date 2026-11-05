@@ -1,0 +1,72 @@
+{
+  "label": "R721",
+  "passed": false,
+  "actual_GPU_fixture_executed": true,
+  "actual_GPU_fixture_exit": 1,
+  "failure": "Complete output bits differ",
+  "completed_numerical_cases": 0,
+  "completed_raw_array_records": 0,
+  "complete_loaded_images_verified": false,
+  "numerical_qualification": false,
+  "operator_performance_assessed": false,
+  "model_inference": false,
+  "model_performance_assessed": false,
+  "quality_assessed": false,
+  "private_option_enabled": false,
+  "normal_default_changed": false,
+  "artifact_hashes_verified": 21,
+  "failure_artifacts_collected": true,
+  "external_retirement_passed": true,
+  "frozen_reviewer_changed": false,
+  "numerical_tolerance_changed": false,
+  "plan_sha256": "88db1cf20363e0b701b6eecc1a9559d0c43b16cd9fee53aeafa8465336e18be9",
+  "strong_sha256": "bf8e778c938cc6fb62b5f59244bb2d41d19e7cecb199b8bbfb4343fa1ad940f6",
+  "release_sha256": "ecbf1cc2671df45bdaf809b73327bbac3b7a5eb7a3eacf0be0afed331dd25ab3",
+  "released_at": "2026-11-05T09:26:12.409252+00:00",
+  "source_snapshot": {
+    "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/audit-binary.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/audit-binary.py",
+      "sha256": "b1b4fb7602bf42dbfeae68eeb23a4047c6d1d22fe4d2decb3ee70b7fc307e4c4"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/build.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/build.py",
+      "sha256": "10a5a12f979bb95bb80799b6999c0fefb8bb0e63d7dcad11a559378847ddf09a"
+    },
+    "tools/qualification/hc-up-subwave-binding.h": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/tools/qualification/hc-up-subwave-binding.h",
+      "sha256": "3fc86ba57fc32bf0dfb3ad41765df99a3d2a1c42b0fb81986889ba531172f703"
+    },
+    "tools/qualification/hc-up-subwave-entry.c": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/tools/qualification/hc-up-subwave-entry.c",
+      "sha256": "7e41359176fcace279d520da253c4ea7ec577fd10c2f7730b653f348d137ba24"
+    },
+    "tools/qualification/hc-up-subwave-gpu.cpp": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/tools/qualification/hc-up-subwave-gpu.cpp",
+      "sha256": "b17193dfb9da0da4c087c464591e34096aaaee8cb6537221c0ac89e0f461c24b"
+    },
+    "tools/qualification/hc_up_subwave_arrays.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/tools/qualification/hc_up_subwave_arrays.py",
+      "sha256": "1bc8a3db3aaf2b2d0018ca229618f7926372e56db8e9e010403ce01622252ef5"
+    },
+    "tools/qualification/hc_up_subwave_component/CMakeLists.txt": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/tools/qualification/hc_up_subwave_component/CMakeLists.txt",
+      "sha256": "5b8ad5c019508f49ce71072da8a55a9fa8e55f7e13539121e39f1d80c3e42a97"
+    },
+    "tools/qualification/review-hc-up-subwave.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/tools/qualification/review-hc-up-subwave.py",
+      "sha256": "786399e488c0866d4a7e652fcc84ace3bcdfb2bd680d65f0be1b88163465a82a"
+    },
+    "tools/qualification/test_hc_up_subwave_arrays.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/tools/qualification/test_hc_up_subwave_arrays.py",
+      "sha256": "59012b26340f74559ab292d5f0753bff9d23a2f81438d23128922d54c0df2f52"
+    },
+    "tools/qualification/test_hc_up_subwave_review.py": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r721-hc-up-subwave-component/failed-source-snapshot/tools/qualification/test_hc_up_subwave_review.py",
+      "sha256": "093fb886cf8fe6f42c74465f8523a33dcf4ed056e928f3426afd6b731cb5363f"
+    }
+  },
+  "driver_elapsed_s": 1.6010542869917117,
+  "GPU_work_remaining": false,
+  "future_grant": false,
+  "next": "Retain full input and both output arrays before the failing exact comparison, then diagnose the same numerical objects in a new bounded scope. Preserve the strict oracle and this original failure."
+}

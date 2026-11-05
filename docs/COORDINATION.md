@@ -17302,3 +17302,23 @@ Plan `1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d`;strong `
 ## 2026-11-01 — R715 full256K model scope admitted
 
 Plan `56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483`,run `lie-q2-attention-tagged-model256k-20261101-r715`;admitted `2026-11-01T05:28:30.890289+00:00`,supervisor202954/start91207935. Both masked preflights exit0. Read-only observation at2026-11-01T05:29:51.772762+00:00 proves that supervisor and one descendant KFD client live,first control profile pending. Original Qwen Q2,C1AR/noMTP,PP2048/chunk2048/TG128 through256K;two profiles,two full warmups,four ABBA walks. Same R714 binary/path,all128frontiers/outputs/early+late geometry. CPU100C,whole12000s;owned closure/release/external verification required. Leases=[]/ports=[] under owner waiver,no waived operation claimed,no remote build/install/tuning/hash/conversion/foreign cleanup/future grant. This is admission,not a completed test result or release.
+
+## 2026-11-05 — R720 FINE and R721 numerical failure FINE, both retired
+
+R720 plan8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee:
+all8commands/review/driver0,148hashes/exact CPU replay/publication/two external
+scans pass. Strong3dad55a9968d9b165a9c70e8ec126203b48334099fafa41d91fd947015fe8d8a;
+release407e1b81cf10b950881fb71c64150675ebf0c7abd05ad2b74ef4b7f7950b0f1e
+at2026-11-05T09:23:50.185420+00:00. NormalR718 selected locally,no deployment.
+R721 then freezes against that exact release and fresh boot/registry/KFD/model
+metadata/SDK/resources. Plan88db1cf20363e0b701b6eecc1a9559d0c43b16cd9fee53aeafa8465336e18be9.
+One masked preflight passes;actual synthetic HC-up command exits1 at its first
+exact output check. Driver1,zero completed numerical cases or timing;strict
+oracle preserved. All21failure hashes and two external retirement scans pass.
+Strongbf8e778c938cc6fb62b5f59244bb2d41d19e7cecb199b8bbfb4343fa1ad940f6;
+releaseecbf1cc2671df45bdaf809b73327bbac3b7a5eb7a3eacf0be0afed331dd25ab3
+at2026-11-05T09:26:12.409340+00:00. No model inference in R721,no overlapping
+GPU scope. Owned identities/groups absent,KFD empty,boot/model metadata and
+exact registry/receipt links verified for each release. Owner-waived leases=[]/
+ports=[];no waived-lock or port-scan claim,no future grant. A diagnostic retry
+must preserve actual failed arrays/modules and use a new frozen fresh scope.

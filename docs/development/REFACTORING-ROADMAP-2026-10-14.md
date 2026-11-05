@@ -11,22 +11,22 @@
       all8 commands/review,147 hashes,replay/two scans/publication verifier.
       PP+0.181577%,AB+0.187331%/BA+0.175820%;AR order signs oppose,aggregate
       +0.039659%. All768 samples,128 contexts and local losses retained.
-- [ ] Deliver the qualified compact-tag path as the automatic normal shared
-      core selection and verify its actual default artifact/caller/launch.
-      NormalR654 remains selected;the report alone does not promote a build.
-      R718: 19 focused CPU/sanitizer CTests pass and match current sources.
-      Public bench/server/captured build and complete image audit now pass;
-      1,246 collected hashes/external retirement pass. Actual default GPU
-      launch now passes both R720256K profile/case gates. At the saved Nov5
-      checkpoint6/8commands pass:profiles,warmups and first measured pair.
-      Second pair and final model PP/TG remain open;R719 failure stays failed.
-- [x] R716 distinct HC-up subwave scheduling,exact selected native object,
-      C17 span/entry owner,four CPU/sanitizer CTests and static image/ISA gate.
-- [ ] Complete HC-up GPU numerics,changed-input graphs,full loaded images and
-      operator timing. R717's compiled fixture and tested saved-array reader
-      are preparation only. Seven full-reviewer CPU tests pass;R721 staged CLI/
-      lifecycle tests now pass68method/28fresh-state refusals. Actual GPU
-      arrays/timings still required;no overlapping GPU scope or model claim.
+- [x] Deliver the compact-tag path through automatic normal shared C17 core.
+      R718source/build/19CPU/sanitizer tests and1246build hashes pass. R720
+      actual normal full256K comparison passes8commands/review,148hashes,
+      exact CPU replay/publication/two external scans. PP+0.374513%,both
+      orders positive;ARguard+0.096240%,unchanged dispatch. NormalR718 selected
+      locally;R654 retained. All128contexts/768samples and local losses remain.
+- [x] R716 distinct HC-up subwave scheduling and R717 compiled fixture;
+      four entry/schedule CPU/sanitizer tests,15reader/seven full-reviewer tests.
+      R721CLI/lifecycle68method/28fresh-state refusals also pass on CPU.
+- [x] Run the first actual HC-up GPU parity gate:R721 exits1 at the first
+      complete-output comparison. Zero qualified cases/timings. All21failure
+      hashes and independent retirement pass;private candidate stays excluded.
+- [ ] Preserve full failed input/output arrays and actual loaded modules before
+      refusal,then diagnose the same HC-up objects. Do not relax the oracle.
+- [ ] Complete HC-up GPU numerics/graphs/images/operator timings;only supported
+      evidence warrants a shared C17ordinary-AR caller/model throughput test.
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged
 negative retry. Broader2300PP/37ordinaryAR remains open;MTP work stays paused.

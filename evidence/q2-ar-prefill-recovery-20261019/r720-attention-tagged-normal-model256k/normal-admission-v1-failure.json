@@ -1,0 +1,8 @@
+{
+  "actual_script_sha256": "22edaaffe5e2b55aa5847c5f0cd75a010216bc284bbe22c46bd901eb28a75704",
+  "actual_exit_code": 1,
+  "failed_assertion": "Public bench hash compared with actual measured captured-bench hash",
+  "frozen_model_plan_changed": false,
+  "GPU_work_restarted": false,
+  "actual_measured_binary": "build/attention-tagged-normal-r718/synapse-lie-bench-captured"
+}
