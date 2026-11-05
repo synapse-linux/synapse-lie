@@ -35,8 +35,17 @@
       twoexternal scans. Latency+11.410540%,bothorders/all12pairs slower.
 - [x] Keep this regressing HC-up subwave variant excluded;no unchanged model
       retry or default admission. Allsamples/failures remain;normalR718 selected.
-- [ ] Re-attribute the selected ordinary-AR critical path and implement a
-      distinct measured-family hypothesis. Broader PP2300/AR37 remains open.
+- [x] R727re-attribute selected R720 preparation/prefill/decode,198kernel/
+      58family rows,zero unknown duration,three independent decode divisors.
+- [x] R728implement distinct full2048-row tagged-attention parameter instance;
+      shared C17 view owner/fallback,normal/sanitizer entry tests,3actual CTests,
+      privateHIPcompile and whole selected-parent/ABI/function audit. Frozen
+      build metadata-count failure retained;post-release audit is separate.
+- [ ] Complete R728actual GPU fixture/bit/FP64/mask/tail/image/changed-graph
+      qualification and all operator timings through256K. No speed claim yet.
+- [ ] If supported,bind the exact object through the ordinary-prefill shared
+      C17model owner and measure original-model PP2048/TG128 before admission.
+      Broader PP2300/AR37 remains open;Q8/IQ2/dense families are not finished.
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged
 negative retry. Broader2300PP/37ordinaryAR remains open;MTP work stays paused.

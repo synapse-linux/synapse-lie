@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
+[R727 selected phase intake](CURRENT-PHASE-COSTS-R727.md) and
+[R728 private complete-chunk implementation](ATTENTION-CHUNK2048-PREPARATION-R728.md)
+are newer CPU/static work;R728actual GPU/operator tests remain open.
 
 The current original-model result is [R720](ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md):
 normalR718 selected,all128contexts through256K measured. The latest actual

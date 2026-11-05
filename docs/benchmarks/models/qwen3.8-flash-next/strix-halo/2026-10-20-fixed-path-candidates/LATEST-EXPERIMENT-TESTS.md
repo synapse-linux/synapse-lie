@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## R727/R728: newer private candidate, GPU tests still open
+
+[R727](CURRENT-PHASE-COSTS-R727.md) re-attributes all selected R720 phase costs
+without a new hardware run. [R728](ATTENTION-CHUNK2048-PREPARATION-R728.md)
+implements complete2048-row attention parameter specialization. Actual HIP
+compile,three CTests and local source-entry/sanitizer checks pass. The original
+build's hidden-argument audit fails;that failure stays retained. Independent
+post-release full-byte/ABI audit verifies the compiled object and selected
+parent. Actual GPU numerical/graph/operator/model tests for R728 are still open;
+no new performance number or normal-default change is claimed. Latest completed
+GPU operator result remains R726 below;latest full model curve remains R720.
+
 ## R726 complete: actual HC-up GPU correctness and operator performance
 
 All263 complete output pairs match bit for bit. Full-row FP64,39operand sets,

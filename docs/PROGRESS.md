@@ -1,3 +1,22 @@
+## 2026-11-05 — R727 selected phase intake and R728 private chunk specialization
+
+R727replays both closed R720 traces:198kernel rows/58family rows,zero unknown
+duration;preparation,128prefill chunks and one diagnostic decode step remain
+separate. Experts25.2556%prefill,attention/indexer21.1335%,dense20.7787%,HC20.1623%;
+ordinarydecodeQ8/small-dense50.9527%. No new throughput/bandwidth-ceiling claim.
+The actual selected attention ISA already hoists P and reads four tags together.
+
+R728implements one private parameter axis:n_tokens2048/first_query_group0.
+Original numerical body/masks/precision/barriers and10-argument ABI remain;
+partial/last groups use the exact selected R718tagged control. Local entry/
+ASan/UBSan/LSan and actual remote3CTests/HIP compilation pass. Frozen build
+exits1 at an incorrect explicit+hidden-argument count;failure retained. Separate
+post-release byte/ABI audit accepts the actual artifact:ten explicit/thirteen
+hidden fields unchanged,15fewerstaticpackets/function,VGPR/LDS/spill/WMMA/barrier
+counts unchanged. These are CPU/static findings,not GPU numerical or speed
+results. [Actual checks and concrete remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-PREPARATION-R728.md). NormalR718
+selected,MTPpaused;no candidate model caller/default or new GPU forward.
+
 ## 2026-11-05 — R726 actual HC-up numerics complete; operator slower, excluded
 
 After preserving the actual R721/R723 failures, all263 full native/candidate

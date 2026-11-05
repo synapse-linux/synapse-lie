@@ -1,0 +1,13 @@
+{
+  "schema": "lie.attention-chunk2048.next-qualification.v1",
+  "status": "NOT_BUILT_OR_ADMITTED",
+  "normal_selected": "R718",
+  "numerical_objects_to_reuse": "Exact R728 candidate.o and current-R718 control-tagged.o; no numerical recompile",
+  "host_qualifier": "Derive from the existing strict attention query-group fixture, retain its original23 cases/masks/timing protocol; add complete2048 changed-input graphs for both early and late specialized functions while retaining partial/last-only fallback coverage",
+  "oracle": "Full-output exact-to-parent bits; unchanged independent FP64 bounds, guards and operand immutability; verify every actual graph function, dimension and scalar/pointer argument against a frozen plan",
+  "timing": "Complete operator on unchanged original and identical masks at8K/32K/128K/256K;all warmups/order strata/slow samples retained; no model throughput claim",
+  "fresh_admission_required": true,
+  "GPU_work_started": false,
+  "future_grant": false,
+  "subsequent_model_gate": "Only supported operator evidence warrants original-model shared-C17 ordinary-prefill binding and canonical PP2048/TG128 C1AR through256K; MTP remains paused"
+}

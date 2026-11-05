@@ -17344,3 +17344,20 @@ verify. Owner-waived leases=[]/ports=[];no waived-lock/portcheck claim. Scans
 precede CPU replay,no later live scan claimed. No ownedjob/waiter/reservation/
 futuregrant remains. No install,tuning,model hash/conversion,foreign cleanup,
 deployment or remote GPU build;numeric build was masked CPU compilation only.
+
+## 2026-11-05 — R728 masked numerical build closed, no GPU forward
+
+Run`lie-attention-chunk2048-build-20261105-r728`,plan`237d06658ae045e900934c82156c7602f21d91f9af7ed149962166fafebac58a`.
+Fresh R726release/strong/registry/KFD/boot/modelstat/SDK/resources pass before
+stage. One GPU-masked private HIP compilation plus C17/C++20 normal/sanitizer
+CTests;configure/build/3CTests exit0. Workload/driver1:original static checker
+mistakes13hidden runtime fields for explicit parameters. Failure/source retained;
+independent post-release CPU byte/ABI audit passes on the same artifact. No GPU
+numerical/operator/model result or new admission is inferred from that audit.
+All606artifact hashes/twoexternal scans pass. Strong`438f5d50db4496b904e0e253a2a5a8562017ffb5867498c44b0f25880a5ae89d`;
+release`4d1bc11409fb1c1a1e7a11fe37c0e36db2ac421fa05a34c07e31ac0db15c3716`at2026-11-05T10:56:57.842943+00:00.
+Owned PID/start/groups absent,KFDempty,boot/modelstat/registry receipt links
+exact. CPU100C,owner-waived leases=[]/ports=[];no waived-lock/portscan claim.
+No installation,tuning,model payload access/hash/conversion,foreign cleanup,
+deployment or futuregrant. No owned job/waiter/reservation remains;any actual
+GPU test needs a new frozen fresh scope. R727is local saved-trace analysis only.
